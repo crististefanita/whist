@@ -48,3 +48,7 @@
 - [Harta reutilizării componentelor](./component/component-reuse.json) și instantaneele per origine păstrează filiația dovezilor. Suita de proveniență recuperată include încercările inițiale și reluate.
 - [Diagnosticele build-ului și semnatarului](./diagnostics/) leagă identitatea APK-ului semnat.
 - Extent canonic: [raportul principal de componentă ATF](component/atf-tests/component-report.html).
+
+## Strategia comună de testare
+
+Raportul urmează [strategia de testare ATF](../../../docs/testing/README.md), inclusiv selecția determinată de diff și matricea module × nivel de testare.

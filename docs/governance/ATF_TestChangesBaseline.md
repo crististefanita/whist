@@ -96,8 +96,8 @@ testChanges:
     status: VERIFIED
     base: 5a188a7b82b4d356404624c1eaa5d3aca4788f0c
     expires: 2026-12-26
-    reason: Leagă admiterea recipisei per control și recuperarea lotului complet de diff-ul exact al sursei; înregistrează ordinea încercărilor și identitățile recipiselor în Extent; oprește curatorul de corpus în timpul copierii etapizate și verifică recuperarea explicită cu identitatea controlată.
-    proof: "mvn -o -pl atf-tests -am '-Dtest=TestChangeBatchComponentTest#publishesBothControlsAfterCheckingTheSnapshot,TestChangeBatchComponentTest#failedControlDoesNotStopTheRemainingControlsOrPublishTheirProofs,TestChangeBatchComponentTest#isolatedDriverCorrectionRerunsTheBundleAndSharedInputDriftRejectsPromotion,TestChangeBatchComponentTest#changedSourcePreventsPublicationOfPassingControls,TestChangeBatchComponentTest#changedReviewPreventsPublicationOfPassingControls,TestChangeBatchComponentTest#invalidProofReceiptOrReportIdentityPreventsBatchPublication,CorpusPublicationComponentTest#hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim,CorpusPublicationComponentTest#curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources,CorpusPublicationComponentTest#curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity,CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals' '-Datf.governance.testChanges.baseRef=5a188a7b82b4d356404624c1eaa5d3aca4788f0c' '-Dsurefire.failIfNoSpecifiedTests=false' test"
+    reason: Leagă admiterea recipisei per control și recuperarea lotului complet de diff-ul exact al sursei; înregistrează ordinea încercărilor și identitățile recipiselor în Extent; oprește curatorul de corpus în timpul copierii etapizate și verifică recuperarea explicită cu identitatea controlată. Califică metadatele release-ului cu înregistrarea publicării și notele legate de commit.
+    proof: "mvn -o -pl atf-tests -am '-Dtest=TestChangeBatchComponentTest#publishesBothControlsAfterCheckingTheSnapshot,TestChangeBatchComponentTest#failedControlDoesNotStopTheRemainingControlsOrPublishTheirProofs,TestChangeBatchComponentTest#isolatedDriverCorrectionRerunsTheBundleAndSharedInputDriftRejectsPromotion,TestChangeBatchComponentTest#changedSourcePreventsPublicationOfPassingControls,TestChangeBatchComponentTest#changedReviewPreventsPublicationOfPassingControls,TestChangeBatchComponentTest#invalidProofReceiptOrReportIdentityPreventsBatchPublication,CorpusPublicationComponentTest#hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim,CorpusPublicationComponentTest#curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources,CorpusPublicationComponentTest#curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity,CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals,ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes,ReleasePresentationGovernanceTest#everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset' '-Datf.governance.testChanges.baseRef=5a188a7b82b4d356404624c1eaa5d3aca4788f0c' '-Dsurefire.failIfNoSpecifiedTests=false' test"
     checks:
       positive:
         - atf.tests.execution.components.TestChangeBatchComponentTest#publishesBothControlsAfterCheckingTheSnapshot
@@ -106,6 +106,8 @@ testChanges:
         - atf.tests.learning.publication.CorpusPublicationComponentTest#hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim
         - atf.tests.learning.publication.CorpusPublicationComponentTest#curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources
         - atf.tests.learning.publication.CorpusPublicationComponentTest#curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity
+        - atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes
+        - atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest#everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset
       negative:
         - atf.tests.execution.components.TestChangeBatchComponentTest#changedSourcePreventsPublicationOfPassingControls
         - atf.tests.execution.components.TestChangeBatchComponentTest#changedReviewPreventsPublicationOfPassingControls
@@ -118,6 +120,9 @@ testChanges:
       - whist-lab-app/ai-lab/tools/qualification/atomic-directory-hard-stop-child.mjs
       - whist-lab-app/ai-lab/tools/qualification/active-corpus-hard-stop-child.mjs
       - whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs
+      - release/0.26.0/github-release.json
+      - release/0.26.0/release-presentation.json
+      - release/0.26.0/reports/README.md
 ```
 
 </details>
