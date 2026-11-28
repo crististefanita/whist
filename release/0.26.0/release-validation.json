@@ -318,7 +318,7 @@
   "integrity": {
     "schemaVersion": 1,
     "kind": "OBSERVED_PAYLOAD_HASHES",
-    "observedUtc": "2026-11-28T18:05:47.395Z",
+    "observedUtc": "2026-11-28T18:16:51.549Z",
     "files": [
       {
         "path": "README.md",
@@ -338,7 +338,7 @@
       {
         "path": "release-notes.md",
         "bytes": 820,
-        "sha256": "b8dcd1a64d1f9a0fba26b52f0d8a106286698bf5fbe5b65b2f14428b57c50f1c"
+        "sha256": "3e1fc8736a9d7ef56c181be587d479da32157591ac85283b39ed871d2328d348"
       },
       {
         "path": "reports/README.md",
