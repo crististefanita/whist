@@ -8,6 +8,7 @@
 - Unique component invocations: 1746; zero failures, errors or skips.
 - Android E2E: 7/7 PASS, reused against byte-identical signed APK SHA-256. No emulator rerun was needed.
 - Extent screenshots are inline Base64; no loose screenshot directory is included.
+- Published APK download: authenticated GitHub response 200, exact bytes and SHA-256, with all ZIP entry CRCs verified in the [distribution receipt](distribution-verification.json).
 
 ## Component reports
 
