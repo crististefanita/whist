@@ -318,7 +318,7 @@
   "integrity": {
     "schemaVersion": 1,
     "kind": "OBSERVED_PAYLOAD_HASHES",
-    "observedUtc": "2026-11-28T18:16:51.549Z",
+    "observedUtc": "2026-11-28T18:22:42.245Z",
     "files": [
       {
         "path": "README.md",
@@ -342,8 +342,8 @@
       },
       {
         "path": "reports/README.md",
-        "bytes": 4958,
-        "sha256": "e05dd5faa2e1df71c506b4f1c0b510ddb3bfca4138e457751997bdcf9ec0c0ce"
+        "bytes": 4956,
+        "sha256": "98a35a67fa24015ae23a37e0cc045bd05e04e17a11772c63335842d701f67003"
       },
       {
         "path": "reports/apk-inputs.json",

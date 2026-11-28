@@ -46,4 +46,4 @@
 - [Source input manifest](./apk-inputs.json) pins 1619 files at commit `6f36b0d6785acde9611209a8f1a09eee5879aa9f`.
 - [Component reuse map](./component/component-reuse.json) and per-origin snapshots preserve evidence lineage. The recovered provenance suite includes original and retry attempts.
 - [Build and signer diagnostics](./diagnostics/) bind the signed APK identity.
-- Canonical Extent: [ATF component report](./component/atf-tests/component-report.html).
+- Canonical Extent: [ATF component report](component/atf-tests/component-report.html).
