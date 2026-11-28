@@ -322,7 +322,7 @@
   "integrity": {
     "schemaVersion": 1,
     "kind": "OBSERVED_PAYLOAD_HASHES",
-    "observedUtc": "2026-11-28T18:23:57.609Z",
+    "observedUtc": "2026-11-28T21:22:57.414Z",
     "files": [
       {
         "path": "README.md",
@@ -330,14 +330,44 @@
         "sha256": "b460835d74c73dc33cd3094b00a681da6eec9251949eb6d05e151d714805f411"
       },
       {
+        "path": "WhistLab-0.26.0.apk",
+        "bytes": 2262881,
+        "sha256": "ba4fad67af1fcd9758fffdd67bddad0ef5113120ed9c571bab636d2d876cb692"
+      },
+      {
+        "path": "WhistLab-0.26.0.apk.sha256",
+        "bytes": 86,
+        "sha256": "0b59623e4dd04e0f8de0e2c4114724e0788fe60efeb1373ab58239fba27f8f74"
+      },
+      {
+        "path": "github-release.json",
+        "bytes": 873,
+        "sha256": "2b511116a41afdacda8ded5e497d706a8d2408a17703ac7f147455b2027e4e31"
+      },
+      {
         "path": "release-notes.md",
         "bytes": 820,
         "sha256": "cec3d9fa8f9bae58664f38bb787c30600d165e23be7c16683734f344f2725638"
       },
       {
+        "path": "release-presentation.json",
+        "bytes": 717,
+        "sha256": "dbfc380bd1944903593ec0d300c7704ced5e431a35a163c71909eea22f0fbebd"
+      },
+      {
+        "path": "reports/README.md",
+        "bytes": 5316,
+        "sha256": "3fd8e0c5b01dab41027a23d49b318535e6d58bc6d083664b1e1d701d6a0d6a5b"
+      },
+      {
         "path": "reports/apk-inputs.json",
         "bytes": 302588,
         "sha256": "6a918131f188ac027a26e874a8dd19a9f9134f53751be5d363b631cd5de8ce69"
+      },
+      {
+        "path": "reports/component/README.md",
+        "bytes": 3171,
+        "sha256": "0136b751aea993dc68261d976f0281e358f72f43d9023d81832f4efe3cd5b89e"
       },
       {
         "path": "reports/component/atf-test-android/component-report.html",
@@ -388,6 +418,11 @@
         "path": "reports/component/atf-tests-orchestration/execution.json",
         "bytes": 48723,
         "sha256": "f3cd263fc4f112ba56f7e8c1e83b5238688681ef0cfc3b3aa81a056853c1962e"
+      },
+      {
+        "path": "reports/component/atf-tests-provenance/README.md",
+        "bytes": 628,
+        "sha256": "89a507f8a565bc8ec1471b274221ea1eb8def7919691cd068ef2d3216a79ad8b"
       },
       {
         "path": "reports/component/atf-tests-provenance/attempts/original-checkpoint.json",
@@ -1060,11 +1095,6 @@
         "sha256": "4c436ba2de5ca5ce1c5d9dd2f157f6b3f4b046a16501988c811e3ab97f0083e0"
       },
       {
-        "path": "reports/component/atf-tests-provenance/README.md",
-        "bytes": 628,
-        "sha256": "89a507f8a565bc8ec1471b274221ea1eb8def7919691cd068ef2d3216a79ad8b"
-      },
-      {
         "path": "reports/component/atf-tests-reporting/component-report.html",
         "bytes": 3904671,
         "sha256": "f817c7e33eaa3ca19eb738c926a01b269574df2592a030d2ce5336b4fdfb5635"
@@ -1098,11 +1128,6 @@
         "path": "reports/component/component-reuse.json",
         "bytes": 162273,
         "sha256": "f95a3cf2b39dc22fd5c11cca649c0a7bb3954f6e9e6242e589475333e53b2612"
-      },
-      {
-        "path": "reports/component/README.md",
-        "bytes": 3171,
-        "sha256": "0136b751aea993dc68261d976f0281e358f72f43d9023d81832f4efe3cd5b89e"
       },
       {
         "path": "reports/component/refreshes/atf-tests-reporting.json",
@@ -1340,6 +1365,11 @@
         "sha256": "8a19fd81b04055a0fba1faf55dfb85a2883f23b7c68c33684885ee5c37b0afd5"
       },
       {
+        "path": "reports/e2e/README.md",
+        "bytes": 2605,
+        "sha256": "5980cf309fb18af7e2c5022095ab33b52e1c266081505bfb485439d7ba0199d8"
+      },
+      {
         "path": "reports/e2e/history-release-sanity/execution.json",
         "bytes": 1490,
         "sha256": "6aa141947f692608c7021c54e1ed7ef447475598a8ede3e4c98ea287dad500d4"
@@ -1423,11 +1453,6 @@
         "path": "reports/e2e/isolation/c1031b0ccf3d4fb09e560b517dadd9bc/data-isolation-ready.json",
         "bytes": 1702,
         "sha256": "cc9995c3aa5f26d3440fe60b8b38893e6fd026c82d11c2806e3ec36cc279c24a"
-      },
-      {
-        "path": "reports/e2e/README.md",
-        "bytes": 2605,
-        "sha256": "5980cf309fb18af7e2c5022095ab33b52e1c266081505bfb485439d7ba0199d8"
       },
       {
         "path": "reports/e2e/responsive-ui-sanity/execution.json",
@@ -1528,21 +1553,6 @@
         "path": "reports/qualification-plan.json",
         "bytes": 275366,
         "sha256": "26384571eeb3e55e39831c531134692373be9cdbf5d126b92d8ccca39e82bf3d"
-      },
-      {
-        "path": "reports/README.md",
-        "bytes": 5138,
-        "sha256": "21451e007fbf2cb253466c90d863bfd22def53b346200dc0e0cf6ab608d73e27"
-      },
-      {
-        "path": "WhistLab-0.26.0.apk",
-        "bytes": 2262881,
-        "sha256": "ba4fad67af1fcd9758fffdd67bddad0ef5113120ed9c571bab636d2d876cb692"
-      },
-      {
-        "path": "WhistLab-0.26.0.apk.sha256",
-        "bytes": 86,
-        "sha256": "0b59623e4dd04e0f8de0e2c4114724e0788fe60efeb1373ab58239fba27f8f74"
       }
     ]
   },
