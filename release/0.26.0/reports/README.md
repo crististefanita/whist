@@ -48,3 +48,7 @@
 - [Component reuse map](./component/component-reuse.json) and per-origin snapshots preserve evidence lineage. The recovered provenance suite includes original and retry attempts.
 - [Build and signer diagnostics](./diagnostics/) bind the signed APK identity.
 - Canonical Extent: [ATF component report](component/atf-tests/component-report.html).
+
+## Shared testing strategy
+
+This report follows the [ATF testing strategy](../../../docs/testing/README.md), including diff-based selection and the module × test-level matrix.
