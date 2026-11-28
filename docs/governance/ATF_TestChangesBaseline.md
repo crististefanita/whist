@@ -56,6 +56,46 @@ testChanges:
 
 </details>
 
+<details>
+<summary>RPT-03 and WEB-16: orthogonal report profiles and successive-deal continuity</summary>
+
+```yaml
+testChanges:
+  - id: RPT-03-ORTHOGONAL-PROFILES
+    status: VERIFIED
+    base: 1fcfc43c0fc3fb7098a3877ad479171f8629586d
+    expires: 2026-12-28
+    reason: Vary consumer report comparison volume, body size and failure density independently under a fixed heap and artifact guard while preserving every failure and complete value.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap
+      negative:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#invalidProfileCouplingIsRejectedBeforeAnyChildStarts
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/BoundedReportProbe.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/report-heap-profile.json
+  - id: WEB-16-SUCCESSIVE-DEALS
+    status: VERIFIED
+    base: 1fcfc43c0fc3fb7098a3877ad479171f8629586d
+    expires: 2026-12-28
+    reason: Verify stable native/Web table and card anchors across consecutive 8, 5 and 1 card deals for three to six seats, and reject one-unit drift or malformed removal traces.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.browser.WebTableContinuityComponentTest#successiveDealContinuityOraclePassesInTheWebComponentOwner
+      negative:
+        - atf.tests.reporting.browser.WebTableContinuityComponentTest#aiDriftAndMalformedTracesAreRejectedByTheSameContinuityOracle
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/WebTableContinuityComponentTest.java
+      - atf-ui-browser/tests/table-continuity.test.mjs
+```
+
+</details>
+
 
 <details>
 <summary>Release report navigation without rewriting historical evidence</summary>

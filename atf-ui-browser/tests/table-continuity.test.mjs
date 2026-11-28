@@ -25,6 +25,33 @@ function phaseTrace(players){
  ];
 }
 
+function successiveHandTrace(players,sizes){
+ const seatFrames=Array.from({length:players},(_,index)=>(
+  {player:`Player ${index+1}`,rectangle:[20+index*13,80+(index%2)*12,70,54]}));
+ const regions={header:[0,0,414,90],'.board':[35,180,344,360],'.hand':[0,720,414,150]};
+ const samples=[];
+ for(const [handIndex,size] of sizes.entries()){
+  const hand=`Hand ${handIndex+1}`;
+  const suit=['♠','♥','♦','♣'][handIndex];
+  const faces=Array.from({length:size},(_,index)=>`${['A','K','Q','J','10','9','8','7'][index]}${suit}`);
+  const fan=values=>{
+   const start=(414-(50+20*Math.max(0,values.length-1)))/2;
+   return values.map((face,index)=>card(face,start+20*index));
+  };
+  const aiCard={key:`1/${faces.at(-1)}`,rectangle:[180,270,50,70]};
+  const humanCard={key:`0/${faces[0]}`,rectangle:[180,330,50,70]};
+  const create=(phase,handFaces,played=[])=>({hand,phase,regions:structuredClone(regions),
+   seats:structuredClone(seatFrames),handFaces,played:structuredClone(played)});
+  const remaining=fan(faces.slice(1));
+  samples.push(create('bidding',fan(faces)));
+  samples.push(create('ai-action',fan(faces),[aiCard]));
+  samples.push(create('human-turn',fan(faces),[aiCard]));
+  samples.push(create('human-card-deposited',remaining,[aiCard,humanCard]));
+  samples.push(create('trick-collected',remaining,[aiCard,humanCard]));
+ }
+ return samples;
+}
+
 function assertNoUnexpectedFrameMotion(trace){
  const result=tableContinuity(trace);
  if(result.maxFrameDelta!==0)throw new Error(`Frame geometry changed by ${result.maxFrameDelta} layout units`);
@@ -59,6 +86,25 @@ test('player frames stay fixed across bidding, AI handoff, human play and collec
    stableRemainingHand:result.maxHandDelta,acceptedHumanRemovals:result.acceptedRemovals,oneUnitDriftRejected:true};
  });
  console.log('Table phase stability observations: '+JSON.stringify(observations));
+ assert.equal(observations.length,4);
+});
+test('successive eight-to-one-card hands preserve table geometry and authorize only confirmed recentering',()=>{
+ const observations=[];
+ for(const players of [3,4,5,6]){
+  const trace=successiveHandTrace(players,[8,5,1]),result=assertNoUnexpectedFrameMotion(trace);
+  assert.equal(result.maxPlacedDelta,0,`${players} seats: deposited card anchors stay fixed across hands`);
+  assert.equal(result.maxHandDelta,0,`${players} seats: each fan stays fixed between accepted moves`);
+  assert.equal(result.acceptedRemovals,3,`${players} seats: exactly one confirmed card is removed per dealt hand`);
+  assert.equal(tableContinuity(trace).maxFrameDelta,0);
+  const mutated=successiveHandTrace(players,[8,5,1]);
+  const target=mutated.find(sample=>sample.hand==='Hand 2'&&sample.phase==='ai-action');
+  target.seats[players-1].rectangle[1]++;
+  assert.equal(tableContinuity(mutated).maxFrameDelta,1,`${players} seats: one-unit drift in a later deal is not masked by the first deal`);
+  observations.push({players,hands:[8,5,1],acceptedRemovals:result.acceptedRemovals,
+   stableFrames:result.maxFrameDelta,stableDepositedFaces:result.maxPlacedDelta,stableRemainingHand:result.maxHandDelta,
+   laterHandOneUnitDriftDetected:true});
+ }
+ console.log('Successive-hand continuity observations: '+JSON.stringify(observations));
  assert.equal(observations.length,4);
 });
 test('empty, malformed and unconfirmed-removal traces cannot pass silently',()=>{

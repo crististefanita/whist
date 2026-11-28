@@ -24,6 +24,7 @@ import org.junit.platform.suite.api.*;
     "^atf\\.tests\\.reporting\\.autonomy\\.StandaloneReportContractComponentTest$",
     "^atf\\.tests\\.reporting\\.autonomy\\.DetachedReviewComponentTest$",
     "^atf\\.tests\\.reporting\\.browser\\.BrowserExtentPublicationComponentTest$",
+    "^atf\\.tests\\.reporting\\.browser\\.WebTableContinuityComponentTest$",
     "^atf\\.tests\\.reporting\\.text\\.ReportTextValueMatcherTest$"
 })
 @IncludeTags("component")
