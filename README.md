@@ -13,7 +13,7 @@ Whist Lab is a local trick-taking game for 3–6 players and a laboratory for ve
 
 ## Game
 
-- **[Download APK 0.25.0](https://github.com/crististefanita/whist/releases/download/v0.25.0/WhistLab-0.25.0.apk)**
+- **[Download APK 0.26.0](https://github.com/crististefanita/whist/releases/download/v0.26.0/WhistLab-0.26.0.apk)**
 - **[Play in browser](https://crististefanita.github.io/whist/)**
 
 ## Module map

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "currentVersion": "0.25.0",
+  "currentVersion": "0.26.0",
   "versions": [
-    "0.25.0",
-    "0.24.2"
+    "0.26.0",
+    "0.25.0"
   ],
   "webDossier": "WEB/index.json"
 }

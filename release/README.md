@@ -8,18 +8,18 @@ The catalog tracks the current Android edition and its immediate predecessor. A 
 
 ## Current version
 
-[0.25.0 — Android release](0.25.0/README.md) is published; the APK download and checksum passed complete verification.
+[0.26.0 — Android release](0.26.0/README.md) is published; the APK download and checksum passed complete verification.
 
 ## Previous version
 
-[0.24.2 — Android release and evidence](0.24.2/README.md) is the immediately preceding published edition.
+[0.25.0 — Android release and evidence](0.25.0/README.md) is the immediately preceding published edition.
 
 ## Available versions
 
 | Version | State | Dossier |
 |---|---|---|
-| 0.25.0 | Published; APK and checksum verified | [APK and evidence](0.25.0/README.md) |
-| 0.24.2 | Previous published edition | [APK and evidence](0.24.2/README.md) |
+| 0.26.0 | Published; APK and checksum verified | [APK and evidence](0.26.0/README.md) |
+| 0.25.0 | Previous published edition | [APK and evidence](0.25.0/README.md) |
 
 ## Publication and verification
 
