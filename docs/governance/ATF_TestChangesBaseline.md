@@ -98,7 +98,7 @@ testChanges:
     base: 5a188a7b82b4d356404624c1eaa5d3aca4788f0c
     expires: 2026-12-26
     reason: Bind per-control proof receipt admission and whole-bundle recovery to the exact source diff; record attempt order and receipt identities in Extent; stop the production curator during staged copy and verify explicit identity-checked recovery. Qualify release metadata against the live publication record and commit-bound notes.
-    proof: "mvn -o -pl atf-tests -am '-Dtest=TestChangeBatchComponentTest#publishesBothControlsAfterCheckingTheSnapshot,TestChangeBatchComponentTest#failedControlDoesNotStopTheRemainingControlsOrPublishTheirProofs,TestChangeBatchComponentTest#isolatedDriverCorrectionRerunsTheBundleAndSharedInputDriftRejectsPromotion,TestChangeBatchComponentTest#changedSourcePreventsPublicationOfPassingControls,TestChangeBatchComponentTest#changedReviewPreventsPublicationOfPassingControls,TestChangeBatchComponentTest#invalidProofReceiptOrReportIdentityPreventsBatchPublication,CorpusPublicationComponentTest#hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim,CorpusPublicationComponentTest#curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources,CorpusPublicationComponentTest#curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity,CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals,ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes,ReleasePresentationGovernanceTest#everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset' '-Datf.governance.testChanges.baseRef=5a188a7b82b4d356404624c1eaa5d3aca4788f0c' '-Dsurefire.failIfNoSpecifiedTests=false' test"
+    proof: "mvn -o -pl atf-tests -am '-Dtest=TestChangeBatchComponentTest#publishesBothControlsAfterCheckingTheSnapshot,TestChangeBatchComponentTest#failedControlDoesNotStopTheRemainingControlsOrPublishTheirProofs,TestChangeBatchComponentTest#isolatedDriverCorrectionRerunsTheBundleAndSharedInputDriftRejectsPromotion,TestChangeBatchComponentTest#changedSourcePreventsPublicationOfPassingControls,TestChangeBatchComponentTest#changedReviewPreventsPublicationOfPassingControls,TestChangeBatchComponentTest#invalidProofReceiptOrReportIdentityPreventsBatchPublication,CorpusPublicationComponentTest#hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim,CorpusPublicationComponentTest#curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources,CorpusPublicationComponentTest#curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity,CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals,ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes,ReleasePresentationGovernanceTest#everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset,TestChangeGovernanceTest#protectedChangesRequireOneCurrentControlOnTheReviewedGitBase' '-Datf.governance.testChanges.baseRef=5a188a7b82b4d356404624c1eaa5d3aca4788f0c' '-Dsurefire.failIfNoSpecifiedTests=false' test"
     checks:
       positive:
         - atf.tests.execution.components.TestChangeBatchComponentTest#publishesBothControlsAfterCheckingTheSnapshot
@@ -109,6 +109,7 @@ testChanges:
         - atf.tests.learning.publication.CorpusPublicationComponentTest#curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity
         - atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes
         - atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest#everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset
+        - atf.tests.governance.source.changes.TestChangeGovernanceTest#protectedChangesRequireOneCurrentControlOnTheReviewedGitBase
       negative:
         - atf.tests.execution.components.TestChangeBatchComponentTest#changedSourcePreventsPublicationOfPassingControls
         - atf.tests.execution.components.TestChangeBatchComponentTest#changedReviewPreventsPublicationOfPassingControls
@@ -124,6 +125,9 @@ testChanges:
       - release/0.26.0/github-release.json
       - release/0.26.0/release-presentation.json
       - release/0.26.0/reports/README.md
+      - config/documentation-editions.json
+      - docs/feedback/README.md
+      - docs/governance/ATF_TestChangesBaseline.md
 ```
 
 </details>
