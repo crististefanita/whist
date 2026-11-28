@@ -8,6 +8,7 @@
 - Invocări unice de componentă: 1746; zero eșecuri, erori sau cazuri omise.
 - E2E Android: 7/7 PASS, reutilizate pentru APK-ul semnat cu SHA-256 identic octet cu octet. Nu a fost necesară o nouă rulare pe emulator.
 - Capturile Extent sunt inline în Base64; nu este inclus un director separat pentru imagini.
+- Descărcarea APK-ului publicat: răspuns GitHub autentificat 200, octeți și SHA-256 exacți, cu CRC-urile tuturor intrărilor ZIP verificate în [receipt-ul distribuției](distribution-verification.json).
 
 ## Rapoarte de componentă
 
