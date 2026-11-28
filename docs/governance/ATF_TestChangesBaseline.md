@@ -95,18 +95,21 @@ testChanges:
 testChanges:
   - id: RAG-36-LAB-01-RECOVERY
     status: VERIFIED
-    base: 9e0f8b630a8a302b7bcb922fe1d93a73671ecbe6
+    base: 5a188a7b82b4d356404624c1eaa5d3aca4788f0c
     expires: 2026-12-26
-    reason: Bind per-control proof receipt admission and whole-bundle recovery to the exact source diff; stop the production corpus curator during staged copy and verify explicit identity-checked recovery.
-    proof: "mvn -o -pl atf-tests -am '-Dtest=TestChangeBatchComponentTest#isolatedDriverCorrectionRerunsTheBundleAndSharedInputDriftRejectsPromotion,TestChangeBatchComponentTest#changedSourcePreventsPublicationOfPassingControls,TestChangeBatchComponentTest#invalidProofReceiptOrReportIdentityPreventsBatchPublication,CorpusPublicationComponentTest#hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim,CorpusPublicationComponentTest#curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources,CorpusPublicationComponentTest#curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity,CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals' '-Dsurefire.failIfNoSpecifiedTests=false' test"
+    reason: Bind per-control proof receipt admission and whole-bundle recovery to the exact source diff; record attempt order and receipt identities in Extent; stop the production curator during staged copy and verify explicit identity-checked recovery.
+    proof: "mvn -o -pl atf-tests -am '-Dtest=TestChangeBatchComponentTest#publishesBothControlsAfterCheckingTheSnapshot,TestChangeBatchComponentTest#failedControlDoesNotStopTheRemainingControlsOrPublishTheirProofs,TestChangeBatchComponentTest#isolatedDriverCorrectionRerunsTheBundleAndSharedInputDriftRejectsPromotion,TestChangeBatchComponentTest#changedSourcePreventsPublicationOfPassingControls,TestChangeBatchComponentTest#changedReviewPreventsPublicationOfPassingControls,TestChangeBatchComponentTest#invalidProofReceiptOrReportIdentityPreventsBatchPublication,CorpusPublicationComponentTest#hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim,CorpusPublicationComponentTest#curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources,CorpusPublicationComponentTest#curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity,CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals' '-Datf.governance.testChanges.baseRef=5a188a7b82b4d356404624c1eaa5d3aca4788f0c' '-Dsurefire.failIfNoSpecifiedTests=false' test"
     checks:
       positive:
+        - atf.tests.execution.components.TestChangeBatchComponentTest#publishesBothControlsAfterCheckingTheSnapshot
+        - atf.tests.execution.components.TestChangeBatchComponentTest#failedControlDoesNotStopTheRemainingControlsOrPublishTheirProofs
         - atf.tests.execution.components.TestChangeBatchComponentTest#isolatedDriverCorrectionRerunsTheBundleAndSharedInputDriftRejectsPromotion
         - atf.tests.learning.publication.CorpusPublicationComponentTest#hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim
         - atf.tests.learning.publication.CorpusPublicationComponentTest#curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources
         - atf.tests.learning.publication.CorpusPublicationComponentTest#curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity
       negative:
         - atf.tests.execution.components.TestChangeBatchComponentTest#changedSourcePreventsPublicationOfPassingControls
+        - atf.tests.execution.components.TestChangeBatchComponentTest#changedReviewPreventsPublicationOfPassingControls
         - atf.tests.execution.components.TestChangeBatchComponentTest#invalidProofReceiptOrReportIdentityPreventsBatchPublication
         - atf.tests.learning.publication.CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals
     paths:

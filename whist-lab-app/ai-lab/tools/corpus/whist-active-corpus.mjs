@@ -34,45 +34,93 @@ export function lessons(game){
  }
  return [...tokens].sort();
 }
+function uniqueTraceCandidates(entries,protectedIds){
+ const byId=new Map(entries.map(entry=>[entry.id,entry]));
+ for(const id of protectedIds)check(byId.has(id),'Missing protected regression origin '+id);
+ const protectedSet=new Set(protectedIds),groups=new Map();
+ for(const entry of entries){const group=groups.get(entry.traceHash)??[];group.push(entry);groups.set(entry.traceHash,group);}
+ return [...groups.values()].map(group=>{
+  group.sort((left,right)=>left.id.localeCompare(right.id));
+  return {...group[0],aliases:group.map(entry=>entry.id),protected:group.some(entry=>protectedSet.has(entry.id))};
+ }).sort((left,right)=>left.traceHash.localeCompare(right.traceHash));
+}
+function lessonFrequencies(candidates){
+ const frequency=new Map();
+ for(const candidate of candidates)for(const token of candidate.lessons)
+  frequency.set(token,(frequency.get(token)??0)+1);
+ return frequency;
+}
+function addCandidate(candidate,remaining,selected,covered){
+ remaining.delete(candidate);
+ selected.push({...candidate,newLessons:candidate.lessons.filter(token=>!covered.has(token))});
+ for(const token of candidate.lessons)covered.add(token);
+}
+function mostValuableCandidate(remaining,covered,frequency){
+ let best=null,value=0;
+ for(const candidate of remaining){
+  const score=candidate.lessons.reduce((sum,token)=>sum+(covered.has(token)?0:1/Math.sqrt(frequency.get(token))),0);
+  if(score>value+1e-12){value=score;best=candidate;}
+ }
+ return best;
+}
+function lessonCounts(candidates){
+ const counts=new Map();
+ for(const candidate of candidates)for(const token of candidate.lessons)counts.set(token,(counts.get(token)??0)+1);
+ return counts;
+}
+function bestCoverageExchange(selected,candidates,counts){
+ const chosen=new Set(selected.map(candidate=>candidate.traceHash));
+ const prospects=candidates.filter(candidate=>!chosen.has(candidate.traceHash)).map(entry=>({
+  entry,tokens:new Set(entry.lessons),added:entry.lessons.filter(token=>!counts.has(token)).length
+ })).filter(prospect=>prospect.added>0);
+ let best=null,gain=0;
+ for(let index=0;index<selected.length;index++)if(!selected[index].protected){
+  const lost=selected[index].lessons.filter(token=>counts.get(token)===1);
+  for(const prospect of prospects){
+   const delta=prospect.added-lost.filter(token=>!prospect.tokens.has(token)).length;
+   if(delta>gain){gain=delta;best={index,entry:prospect.entry};}
+  }
+ }
+ return best;
+}
+function replaceCandidate(selected,counts,exchange){
+ for(const token of selected[exchange.index].lessons){
+  const count=counts.get(token)-1;if(count)counts.set(token,count);else counts.delete(token);
+ }
+ for(const token of exchange.entry.lessons)counts.set(token,(counts.get(token)??0)+1);
+ selected[exchange.index]=exchange.entry;
+}
+function attributeFirstCoverage(selected){
+ const covered=new Set();
+ const attributed=[];
+ for(const candidate of selected){
+  attributed.push({...candidate,newLessons:candidate.lessons.filter(token=>!covered.has(token))});
+  for(const token of candidate.lessons)covered.add(token);
+ }
+ return {selected:attributed,covered};
+}
 /** Rarity cover followed by bounded one-for-one exchanges. No change to protected origins or cap. */
 export function selectGames(entries,{maxGames=100,protectedIds=[]}={}){
  check(Number.isSafeInteger(maxGames)&&maxGames>0,'Positive integral maxGames required');
- const byId=new Map(entries.map(e=>[e.id,e]));for(const id of protectedIds)check(byId.has(id),'Missing protected regression origin '+id);
- const groups=new Map();for(const e of entries){const group=groups.get(e.traceHash)??[];group.push(e);groups.set(e.traceHash,group);}
- const candidates=[...groups.values()].map(group=>{group.sort((a,b)=>a.id.localeCompare(b.id));return {...group[0],aliases:group.map(x=>x.id),protected:group.some(x=>protectedIds.includes(x.id))};}).sort((a,b)=>a.traceHash.localeCompare(b.traceHash));
- const frequency=new Map();for(const e of candidates)for(const token of e.lessons)frequency.set(token,(frequency.get(token)??0)+1);
+ const candidates=uniqueTraceCandidates(entries,protectedIds),frequency=lessonFrequencies(candidates);
  const remaining=new Set(candidates),covered=new Set(),selected=[];
- const add=e=>{remaining.delete(e);selected.push({...e,newLessons:e.lessons.filter(t=>!covered.has(t))});for(const t of e.lessons)covered.add(t);};
- for(const e of candidates)if(e.protected)add(e);
+ for(const candidate of candidates)if(candidate.protected)addCandidate(candidate,remaining,selected,covered);
  check(selected.length<=maxGames,'Protected games exceed active limit');
  while(selected.length<maxGames){
-  let best=null,value=0;
-  for(const e of remaining){const score=e.lessons.reduce((s,t)=>s+(covered.has(t)?0:1/Math.sqrt(frequency.get(t))),0);if(score>value+1e-12){value=score;best=e;}}
-  if(!best)break;add(best);
+  const candidate=mostValuableCandidate(remaining,covered,frequency);
+  if(!candidate)break;
+  addCandidate(candidate,remaining,selected,covered);
  }
- const optimized=selected.map(e=>({...e})),counts=new Map();
- for(const e of optimized)for(const token of e.lessons)counts.set(token,(counts.get(token)??0)+1);
+ const optimized=selected.map(candidate=>({...candidate})),counts=lessonCounts(optimized);
  let exchangeImprovements=0;
  while(counts.size<frequency.size){
-  const chosen=new Set(optimized.map(e=>e.traceHash));
-  const prospects=candidates.filter(e=>!chosen.has(e.traceHash)).map(e=>({entry:e,tokens:new Set(e.lessons),
-   added:e.lessons.filter(t=>!counts.has(t)).length})).filter(e=>e.added>0);
-  let best=null,gain=0;
-  for(let i=0;i<optimized.length;i++)if(!optimized[i].protected){
-   const lost=optimized[i].lessons.filter(t=>counts.get(t)===1);
-   for(const p of prospects){const delta=p.added-lost.filter(t=>!p.tokens.has(t)).length;
-    if(delta>gain){gain=delta;best={index:i,entry:p.entry};}}
-  }
-  if(!best)break;
-  for(const t of optimized[best.index].lessons){const n=counts.get(t)-1;if(n)counts.set(t,n);else counts.delete(t);}
-  for(const t of best.entry.lessons)counts.set(t,(counts.get(t)??0)+1);
-  optimized[best.index]=best.entry;exchangeImprovements++;
+  const exchange=bestCoverageExchange(optimized,candidates,counts);
+  if(!exchange)break;
+  replaceCandidate(optimized,counts,exchange);exchangeImprovements++;
  }
- const finalCovered=new Set();
- const finalSelection=optimized.map(e=>{const result={...e,newLessons:e.lessons.filter(t=>!finalCovered.has(t))};
-  for(const t of e.lessons)finalCovered.add(t);return result;});
- return {selected:finalSelection,exchangeImprovements,uniqueTraces:candidates.length,lessonCount:frequency.size,
-  coveredLessons:finalCovered.size,missingLessons:[...frequency.keys()].filter(t=>!finalCovered.has(t)).sort()};
+ const result=attributeFirstCoverage(optimized);
+ return {selected:result.selected,exchangeImprovements,uniqueTraces:candidates.length,lessonCount:frequency.size,
+  coveredLessons:result.covered.size,missingLessons:[...frequency.keys()].filter(token=>!result.covered.has(token)).sort()};
 }
 export async function curate(archive,output,options={},publication={}){
  const began=performance.now();archive=path.resolve(archive);output=path.resolve(output);

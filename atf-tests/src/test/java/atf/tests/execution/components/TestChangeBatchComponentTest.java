@@ -1,9 +1,11 @@
 package atf.tests.execution.components;
 
+import atf.android.evidence.component.ComponentInputs;
 import atf.android.process.CommandProcess;
 import atf.testkit.AtfComponentTest;
 import atf.testkit.assertions.AuditedAssertions;
 import atf.tests.governance.support.GovernanceProject;
+import atf.tests.reporting.GameReportAudit;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
@@ -15,9 +17,11 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
 
 @AtfComponentTest
+@ExtendWith(GameReportAudit.class)
 class TestChangeBatchComponentTest {
     private static final String FIRST = "FIRST-CONTROL";
     private static final String SECOND = "SECOND-CONTROL";
@@ -25,10 +29,12 @@ class TestChangeBatchComponentTest {
     private static final ObjectMapper JSON = new ObjectMapper();
     @TempDir Path scratch;
 
-    @Test void publishesBothControlsAfterCheckingTheSnapshot() throws Exception {
+    @Test void publishesBothControlsAfterCheckingTheSnapshot(ComponentInputs inputs) throws Exception {
         var result = execute("success");
+        inputs.add("Precondition", "Two mocked control receipts pass exact identity and report-digest admission before one final protected-snapshot check.");
         AuditedAssertions.assertEquals(0, result.exitCode(), diagnostic(result));
         AuditedAssertions.assertEquals(List.of(FIRST, SECOND, "snapshot"), calls());
+        inputs.add("Observed invocation order", calls().toString());
         for (String id : List.of(FIRST, SECOND)) {
             Path folder = scratch.resolve("proofs").resolve(id);
             JsonNode proof = JSON.readTree(Files.readString(folder.resolve("proof.json")));
@@ -37,24 +43,36 @@ class TestChangeBatchComponentTest {
             AuditedAssertions.assertEquals(id, proof.at("/identity/id").asText());
             AuditedAssertions.assertEquals(sha256(Files.readAllBytes(folder.resolve("component-report.html"))),
                     proof.path("reportSha256").asText());
+            inputs.add("Published proof identity " + id, proof.path("identity").toString()
+                    + " reportSha256=" + proof.path("reportSha256").asText());
         }
         AuditedAssertions.assertFalse(Files.exists(scratch.resolve("proofs.pending")));
     }
 
-    @Test void failedControlDoesNotStopTheRemainingControlsOrPublishTheirProofs() throws Exception {
-        assertUnpublished(execute("control"), "TEST-CHANGE-BATCH-CONTROL", List.of(FIRST, SECOND, "THIRD-CONTROL"));
+    @Test void failedControlDoesNotStopTheRemainingControlsOrPublishTheirProofs(ComponentInputs inputs) throws Exception {
+        var result = execute("control");
+        inputs.add("Precondition", "The second mocked control exits nonzero; the final control still runs, but no control proof may be promoted.");
+        inputs.add("Observed calls and refusal", calls() + " " + diagnostic(result));
+        assertUnpublished(result, "TEST-CHANGE-BATCH-CONTROL", List.of(FIRST, SECOND, "THIRD-CONTROL"));
         AuditedAssertions.assertTrue(Files.isRegularFile(scratch.resolve("proofs.pending/THIRD-CONTROL/proof.pending.json")));
     }
 
-    @Test void changedSourcePreventsPublicationOfPassingControls() throws Exception {
-        assertUnpublished(execute("snapshot"), "QUALIFICATION-SNAPSHOT-CHANGED", List.of(FIRST, SECOND, "snapshot"));
+    @Test void changedSourcePreventsPublicationOfPassingControls(ComponentInputs inputs) throws Exception {
+        var result = execute("snapshot");
+        inputs.add("Precondition", "A passing control mutates a protected source after proof generation; the final snapshot check must block promotion.");
+        inputs.add("Observed calls and refusal", calls() + " " + diagnostic(result));
+        assertUnpublished(result, "QUALIFICATION-SNAPSHOT-CHANGED", List.of(FIRST, SECOND, "snapshot"));
     }
 
-    @Test void changedReviewPreventsPublicationOfPassingControls() throws Exception {
-        assertUnpublished(execute("review"), "TEST-CHANGE-BATCH-PLAN", List.of(FIRST, SECOND, "snapshot"));
+    @Test void changedReviewPreventsPublicationOfPassingControls(ComponentInputs inputs) throws Exception {
+        var result = execute("review");
+        inputs.add("Precondition", "The dynamic review changes the declared selector plan while the batch is running; the final plan check must block promotion.");
+        inputs.add("Observed calls and refusal", calls() + " " + diagnostic(result));
+        assertUnpublished(result, "TEST-CHANGE-BATCH-PLAN", List.of(FIRST, SECOND, "snapshot"));
     }
 
-    @Test void invalidProofReceiptOrReportIdentityPreventsBatchPublication() throws Exception {
+    @Test void invalidProofReceiptOrReportIdentityPreventsBatchPublication(ComponentInputs inputs) throws Exception {
+        inputs.add("Precondition", "Each negative attempt corrupts one proof contract while preserving the same two-control invocation order.");
         for (String mode : List.of("empty-proof", "empty-report", "malformed-proof", "foreign-control", "report-digest",
                 "missing-diff-identity", "empty-positive-checks", "failed-negative-check", "duplicate-check")) {
             Path attempt = Files.createDirectories(scratch.resolve(mode));
@@ -64,10 +82,12 @@ class TestChangeBatchComponentTest {
             AuditedAssertions.assertEquals(List.of(FIRST, SECOND), calls(attempt));
             AuditedAssertions.assertFalse(Files.exists(attempt.resolve("proofs")));
             AuditedAssertions.assertTrue(Files.isRegularFile(attempt.resolve("proofs.pending/" + FIRST + "/proof.pending.json")));
+            inputs.add("Rejected proof case " + mode, "exit=" + result.exitCode() + "; " + diagnostic(result));
         }
     }
 
-    @Test void isolatedDriverCorrectionRerunsTheBundleAndSharedInputDriftRejectsPromotion() throws Exception {
+    @Test void isolatedDriverCorrectionRerunsTheBundleAndSharedInputDriftRejectsPromotion(ComponentInputs inputs) throws Exception {
+        inputs.add("Precondition", "A driver failure leaves passing receipts unpromoted. A corrected attempt executes every selected control with fresh report identities; later shared-input drift blocks promotion without rewriting either prior attempt.");
         Path sharedSource = scratch.resolve("shared-input.txt");
         Files.writeString(sharedSource, "pinned-shared-input", StandardCharsets.UTF_8);
         String pinnedHash = sha256(Files.readAllBytes(sharedSource));
@@ -79,12 +99,14 @@ class TestChangeBatchComponentTest {
         AuditedAssertions.assertTrue(Files.isRegularFile(failedAttempt.resolve("proofs.pending/" + FIRST + "/proof.pending.json")));
         AuditedAssertions.assertFalse(Files.exists(failedAttempt.resolve("proofs")));
         var originalIdentities = identities(failedAttempt.resolve("proofs.pending"), List.of(FIRST, THIRD), true);
+        inputs.add("Failed attempt", "calls=" + calls(failedAttempt) + "; original receipt hashes=" + originalIdentities);
 
         Path correctedAttempt = Files.createDirectories(scratch.resolve("driver-corrected"));
         var corrected = execute(correctedAttempt, sharedSource, "success", "attempt-two", pinnedHash);
         AuditedAssertions.assertEquals(0, corrected.exitCode(), diagnostic(corrected));
         AuditedAssertions.assertEquals(List.of(FIRST, SECOND, THIRD, "snapshot"), calls(correctedAttempt));
         var correctedIdentities = identities(correctedAttempt.resolve("proofs"), List.of(FIRST, SECOND, THIRD), false);
+        inputs.add("Corrected full-bundle attempt", "calls=" + calls(correctedAttempt) + "; fresh report and JUnit hashes=" + correctedIdentities);
         for (String id : List.of(FIRST, SECOND, THIRD)) {
             verifyPopulation(correctedAttempt.resolve("proofs").resolve(id), id, "attempt-two", pinnedHash);
         }
@@ -96,6 +118,7 @@ class TestChangeBatchComponentTest {
 
         Path sharedChangeAttempt = Files.createDirectories(scratch.resolve("shared-input-change"));
         var changed = execute(sharedChangeAttempt, sharedSource, "shared-change", "attempt-three", pinnedHash);
+        inputs.add("Shared-input drift rejection", "calls=" + calls(sharedChangeAttempt) + "; " + diagnostic(changed));
         AuditedAssertions.assertEquals(1, changed.exitCode(), diagnostic(changed));
         AuditedAssertions.assertTrue(diagnostic(changed).contains("QUALIFICATION-SNAPSHOT-CHANGED"), diagnostic(changed));
         AuditedAssertions.assertEquals(List.of(FIRST, SECOND, THIRD, "snapshot"), calls(sharedChangeAttempt));
