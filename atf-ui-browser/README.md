@@ -300,7 +300,7 @@ Whist uses the same native table policy through [WhistBoardAdapter](whist/src/ma
 
 ## Verification
 
-- Components own the combinations, using explicit preconditions and controlled renderer data without screenshots. [Seat handoff regression](tests/seat-handoff.test.mjs) varies text scale, width, anchor, prior frame height and active state through the production measurement adapter; it compares intrinsic demand against an independently unanchored probe.
+- Components own the combinations, using explicit preconditions and controlled renderer data without screenshots. [Seat handoff regression](tests/seat-handoff.test.mjs) varies text scale, width, anchor, prior frame height and active state through the production measurement adapter; it compares intrinsic demand against an independently unanchored probe. [Table phase continuity](tests/table-continuity.test.mjs) drives bidding, AI handoff, human card deposit and collection for three to six seats; it permits fan recentering only after a deposited face and rejects one-unit frame drift.
 
 - Keep illustrated E2E coverage small: one readable viewport and a relevant manual/AutoGame journey, with ordered before/after observations and individual assertions. [Current Web dossier](../release/WEB/README.md) links original reports by relative path and separates the active flow, reused components, references and rejected diagnostics. Components qualify the combinations; a browser flow confirms their integration without claiming native APK acceptance.
 

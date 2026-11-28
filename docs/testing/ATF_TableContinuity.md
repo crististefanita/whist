@@ -37,6 +37,8 @@ The neutral [observation port](../../whist-lab-app/card-table-core/src/testFixtu
 
 The oracle compares every ordered seat against the same match baseline, checks population, positive bounds and separation from controls. Controlled renderer fixtures additionally measure all six anchor classes and preserve fitted rows and mounted nodes. Components have preconditions, captured values and assertions without screenshots.
 
+The Web adapter also feeds a bounded phase trace through this oracle: bidding, AI action, human return, confirmed human-card deposit and settled collection. The trace repeats for three through six seats, permits remaining-hand recentering only at the deposited-face boundary, and mutates one frame coordinate to prove that a single-unit change is observable.
+
 ## E2E and audit organization
 
 | Layer | APK and Web organization |

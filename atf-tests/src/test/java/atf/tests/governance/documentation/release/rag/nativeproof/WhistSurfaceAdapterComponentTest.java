@@ -49,6 +49,7 @@ class WhistSurfaceAdapterComponentTest {
         assertTrue(output.contains("Seat measurement observations:"), "Bid and trick values cannot change the native-style fitted line height");
         assertTrue(output.contains("Intrinsic table observations:"), "Allocated board slack cannot inflate the next hand");
         assertTrue(output.contains("Table continuity oracle observations:"), "Accepted fan recentering does not conceal frame or AI-turn drift");
+        assertTrue(output.contains("Table phase stability observations:"), "Bidding, AI handoff, human play and collection preserve all four 3–6-seat frame profiles");
         assertTrue(output.contains("Layout delivery observations:"), "Delayed or reordered layout replies cannot overwrite committed frame and card positions");
         assertTrue(output.contains("Hand lifecycle observations:"), "A retained hand has one live input owner and rejects disposed callbacks");
         assertTrue(output.contains("Asset revision observations:"), "The live shell cannot load an obsolete delegated-hand adapter");
