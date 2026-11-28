@@ -4,8 +4,17 @@
   "childHeapMiB": 384,
   "timeoutSeconds": 180,
   "maximumReportBytes": 67108864,
-  "populations": [32, 256, 2048],
-  "valueCharacters": 512,
+  "baseline": {
+    "comparisons": 256,
+    "valueCharacters": 512,
+    "capturedFailures": 1
+  },
+  "profiles": [
+    { "name": "baseline", "comparisons": 256, "valueCharacters": 512, "capturedFailures": 1 },
+    { "name": "comparison-volume", "comparisons": 2048, "valueCharacters": 512, "capturedFailures": 1 },
+    { "name": "body-volume", "comparisons": 256, "valueCharacters": 4096, "capturedFailures": 1 },
+    { "name": "failure-density", "comparisons": 256, "valueCharacters": 512, "capturedFailures": 64 }
+  ],
   "bodyPartCharacters": 4096,
-  "diagnostic": "RENDER_AND_FINALIZE includes opaque J24 rendering and navigation; VERIFY is distinct. Cumulative pool peaks are upper bounds, not isolated per-stage peaks."
+  "diagnostic": "Consumer profiles vary comparison volume, body volume and failure density independently from baseline. RENDER_AND_FINALIZE includes opaque J24 rendering and navigation; VERIFY is distinct. Cumulative pool peaks are upper bounds, not isolated per-stage peaks."
 }

@@ -27,9 +27,9 @@ Consumatorul deține înregistrările jocului, selecția, oracolul și indexarea
 
 - [ ] Expuneți în bibliotecă măsurători independente ale vârfurilor pentru randare și navigație. Chitanțele consumatorului observă acum granița lor comună; vârfurile cumulative din pool-uri nu substituie vârfurile izolate pe etapă.
 - [ ] Reduceți copiile integrale repetate din randarea generică și verificarea DOM. Sigiliile incrementale ale consumatorului evită o copie locală suplimentară, dar nu stabilesc alocările bibliotecii.
-- [ ] Extindeți profilul de resurse separat pentru volumul comparațiilor, corpurilor și capturilor. Profilul sintetic limitat verifică valorile complete și octeții PNG; nu califică orice raport aflat sub limita de dimensiune a artefactului.
+- [ ] Calificați domeniul de resurse rămas, în special volumul capturilor și interacțiunile dintre comparațiile mari și corpurile obligatorii. Componenta consumatorului variază acum independent numărul comparațiilor, dimensiunea corpurilor și densitatea eșecurilor, păstrează toate eșecurile deliberate și verifică limita artefactului; nu califică orice raport aflat sub această limită.
 
-Componenta consumatorului leagă profilurile limitate de receipt-ul bibliotecii de raportare fixate și verifică etapele denumite de randare/finalizare, verificare și promovare, duratele lor și limitele cumulative ale pool-urilor. Randarea/navigarea sunt raportate intenționat ca o singură etapă opacă a bibliotecii; acest contract al consumatorului nu satisface criteriile pentru vârfuri independente sau reducerea copiilor.
+Componenta consumatorului leagă patru profiluri izolate de recipisa bibliotecii de raportare fixate și verifică etapele denumite de randare/finalizare, verificare și promovare, duratele lor și limitele cumulative ale pool-urilor. Randarea/navigarea sunt raportate intenționat ca o singură etapă opacă a bibliotecii; acest contract al consumatorului nu satisface criteriile pentru vârfuri independente sau reducerea copiilor.
 
 [Publicarea verificată a componentelor](../reporting/ATF_Audit.md#publicarea-verificată-a-componentelor) deține pregătirea privată, inspecția înainte de promovare, înlocuirea atomică și diagnosticele cu cauza originală. Păstrați aceste granițe de regresie active; criteriile rămase țin de resursele native și alocările bibliotecii.
 

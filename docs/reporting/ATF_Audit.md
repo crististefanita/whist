@@ -232,7 +232,7 @@ Publicarea nu rescrie rezultatele JUnit și nu transformă o comparație eșuat�
 | `VERIFY` | Verifică dimensiunea artefactului, inventarul declarat și octeții neschimbați. Sigiliile consumatorului citesc incremental fișierul; nu materializează încă un șir HTML complet. |
 | `PROMOTE` | Folosește coordonatorul comun de publicare atomică după verificare. |
 
-- [Profilul de memorie](../../config/report-heap-profile.json) declară heap-ul procesului copil, timeout-ul, populațiile de comparații și dimensiunea corpurilor. Procese izolate verifică suite sintetice mici, medii și mari, comparația finală eșuată, valorile complete între părțile corpurilor și payload-uri PNG inline repetate. Fixture-urile nu se numără ca invocări JUnit suplimentare sau poze ale produsului.
+- [Profilul de memorie](../../config/report-heap-profile.json) declară profilul de bază și variante independente pentru volumul comparațiilor, volumul corpurilor și densitatea eșecurilor, sub același heap al procesului copil, timeout și limită de artefact. Procese izolate verifică fiecare comparație eșuată, valorile complete între părțile corpurilor și payload-uri PNG inline repetate. Fixture-urile nu se numără ca invocări JUnit suplimentare sau poze ale produsului.
 
 - Producătorul împarte textul obligatoriu folosind aceeași limită transmisă rendererului. Etichetele fragmentelor nu dovedesc valorile complete: un oracol incremental independent verifică fiecare proprietar și sufix original între fragmente și respinge trunchierea la preview chiar dacă inventarul încă se potrivește.
 

@@ -57,6 +57,46 @@ testChanges:
 </details>
 
 <details>
+<summary>RPT-03 și WEB-16: profiluri de raport independente și continuitatea mâinilor succesive</summary>
+
+```yaml
+testChanges:
+  - id: RPT-03-ORTHOGONAL-PROFILES
+    status: VERIFIED
+    base: 1fcfc43c0fc3fb7098a3877ad479171f8629586d
+    expires: 2026-12-28
+    reason: Variază independent volumul comparațiilor raportului consumatorului, dimensiunea corpurilor și densitatea eșecurilor sub același heap și aceeași limită de artefact, păstrând fiecare eșec și valoare completă.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap
+      negative:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#invalidProfileCouplingIsRejectedBeforeAnyChildStarts
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/BoundedReportProbe.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfReportingComponentSuite.java
+      - config/atf-component-collections.json
+      - config/report-heap-profile.json
+  - id: WEB-16-SUCCESSIVE-DEALS
+    status: VERIFIED
+    base: 1fcfc43c0fc3fb7098a3877ad479171f8629586d
+    expires: 2026-12-28
+    reason: Verifică ancore stabile pentru tablă și cărți în mâini consecutive de 8, 5 și 1 carte pentru trei până la șase locuri și respinge deplasarea de un pixel sau trasările de eliminare malformate.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.browser.WebTableContinuityComponentTest#successiveDealContinuityOraclePassesInTheWebComponentOwner
+      negative:
+        - atf.tests.reporting.browser.WebTableContinuityComponentTest#aiDriftAndMalformedTracesAreRejectedByTheSameContinuityOracle
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/WebTableContinuityComponentTest.java
+      - atf-ui-browser/tests/table-continuity.test.mjs
+```
+
+</details>
+
+<details>
 <summary>Navigarea rapoartelor release fără rescrierea dovezilor istorice</summary>
 
 ```yaml

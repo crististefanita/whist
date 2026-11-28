@@ -15,8 +15,10 @@ public final class BoundedReportProbe {
     public static void main(String[] arguments) throws Exception {
         Path directory=Path.of(arguments[0]);Files.createDirectories(directory);
         int population=Integer.parseInt(arguments[1]), characters=Integer.parseInt(arguments[2]);
-        long maximum=Long.parseLong(arguments[3]);Path report=directory.resolve("bounded.html");
-        var settings=new atf.reporting.configuration.ReportingSettings(240,Integer.parseInt(arguments[4]));
+        int failureCount=Integer.parseInt(arguments[3]);
+        if(population<1||characters<1||failureCount<1||failureCount>population)throw new IllegalArgumentException("Invalid profile population");
+        long maximum=Long.parseLong(arguments[4]);Path report=directory.resolve("bounded.html");
+        var settings=new atf.reporting.configuration.ReportingSettings(240,Integer.parseInt(arguments[5]));
         String png=syntheticPng();
         var required=new ArrayList<ReportArtifactProfile.Evidence>();
         ComponentReportPublication.publish(report,maximum,staged->{
@@ -26,15 +28,17 @@ public final class BoundedReportProbe {
                         for(int offset=0;offset<population;offset+=64){
                             int end=Math.min(population,offset+64);var rows=new ArrayList<AtfAssertion>();
                             var comparisons=new ArrayList<ReportArtifactProfile.Comparison>();var raw=new StringBuilder();
+                            int failedInBatch=0;
                             for(int index=offset;index<end;index++){
-                                boolean passed=index!=population-1;String name="Comparison "+index;
+                                boolean passed=index<population-failureCount;if(!passed)failedInBatch++;
+                                String name="Comparison "+index;
                                 rows.add(new AtfAssertion(name,"expected-"+index,passed?"expected-"+index:"actual-final",passed));
                                 comparisons.add(new ReportArtifactProfile.Comparison(name,passed));
                                 raw.append("owner=").append(index).append("; value=").append("x".repeat(characters))
                                         .append("; final=").append(index).append(';').append('\n');
                             }
                             String title="Captured comparisons "+offset;
-                            try(var step=phase.startAssertionStep(title)){step.assertions(rows);step.complete(end==population?AtfReportStatus.FAIL:AtfReportStatus.PASS);}
+                            try(var step=phase.startAssertionStep(title)){step.assertions(rows);step.complete(failedInBatch>0?AtfReportStatus.FAIL:AtfReportStatus.PASS);}
                             required.add(new ReportArtifactProfile.Assertions(title,comparisons));
                             var bodies=new ArrayList<ReportObservation.Body>();var labels=new ArrayList<String>();
                             for(String part:atf.android.evidence.text.EvidenceTextParts.split(raw.toString(),settings.bodyMaxDisplayCharacters())){
@@ -61,18 +65,18 @@ public final class BoundedReportProbe {
                 }
             }
         },staged->{
-            var profile=new ReportArtifactProfile(ReportArtifactProfile.Renderer.EXTENT,List.of(
+            var artifactProfile=new ReportArtifactProfile(ReportArtifactProfile.Renderer.EXTENT,List.of(
                     new ReportArtifactProfile.Scenario("HeapContract","bounded-"+population,AtfReportStatus.FAIL,List.of(
                             new ReportArtifactProfile.Phase("TEST BODY",AtfReportStatus.FAIL,required),
                             new ReportArtifactProfile.Phase("Synthetic media",AtfReportStatus.PASS,mediaProfile())))));
-            var result=ReportArtifactInspector.inspect(staged,profile);
+            var result=ReportArtifactInspector.inspect(staged,artifactProfile);
             if(!result.violations().isEmpty())throw new java.io.IOException("PROFILE_PARITY: "+result.violations());
             if(!contains(staged,png))throw new java.io.IOException("MANDATORY_INLINE_PNG_MISSING");
             CapturedTextProbe.verify(staged,population,characters);
         });
         var json=new ObjectMapper();var result=json.readTree(report.resolveSibling("bounded.html.publication.json").toFile());
-        var output=json.createObjectNode();output.put("status","PASS");output.put("population",population);
-        output.put("comparisons",population);output.put("capturedFailures",1);output.put("valueCharacters",characters);
+        var output=json.createObjectNode();output.put("status","PASS");output.put("profile",directory.getFileName().toString());output.put("population",population);
+        output.put("comparisons",population);output.put("capturedFailures",failureCount);output.put("valueCharacters",characters);
         output.put("profileParity",true);output.set("publication",result);
         output.put("mandatoryPngRetained",true);
         output.put("mediaComparisons",2);
