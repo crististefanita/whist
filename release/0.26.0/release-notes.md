@@ -10,4 +10,4 @@ Score-aware independent play, durable AI learning batches and improved table-sta
 
 ## Audit
 
-The commit-pinned Extent audit link is added after the qualified dossier commit is pushed.
+The qualified component and Android flow evidence is indexed at [the commit-pinned Extent dossier](https://github.com/crististefanita/whist/blob/8437fddaa0ca0fd84fd73ad6988fecd987e893f7/release/0.26.0/reports/README.md).

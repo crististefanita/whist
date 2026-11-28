@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "publication": {
-    "state": "QUALIFIED",
+    "state": "PREPARED",
     "channel": "TEST",
     "repository": "crististefanita/whist",
     "accessMode": "AUTHENTICATED",
@@ -220,7 +220,7 @@
         "errors": 0,
         "skipped": 0,
         "report": "reports/component/atf-tests-reporting/component-report.html",
-        "componentEvidenceOrigin": "8a91daad486b28cfd40f8bce440f241054e01a3057901888f6df1bb3573e6143"
+        "componentEvidenceOrigin": "a2b390db007dcdf58e0b60251b8b44689876dadfb9771574d63074ae486acf3b"
       }
     },
     "e2eGroups": {
@@ -318,7 +318,7 @@
   "integrity": {
     "schemaVersion": 1,
     "kind": "OBSERVED_PAYLOAD_HASHES",
-    "observedUtc": "2026-11-28T17:02:57.461Z",
+    "observedUtc": "2026-11-28T18:05:47.395Z",
     "files": [
       {
         "path": "README.md",
@@ -337,13 +337,13 @@
       },
       {
         "path": "release-notes.md",
-        "bytes": 690,
-        "sha256": "aa60754f408b7126f12d051cdd3d3a152ee9a33f2ae85292b0b8a31bffa1fda8"
+        "bytes": 820,
+        "sha256": "b8dcd1a64d1f9a0fba26b52f0d8a106286698bf5fbe5b65b2f14428b57c50f1c"
       },
       {
         "path": "reports/README.md",
-        "bytes": 4894,
-        "sha256": "c3b9b7fe12783be2262b1f867ae5f3bee4ab0c4b77eabba232f379adff1b467f"
+        "bytes": 4958,
+        "sha256": "e05dd5faa2e1df71c506b4f1c0b510ddb3bfca4138e457751997bdcf9ec0c0ce"
       },
       {
         "path": "reports/apk-inputs.json",
@@ -352,8 +352,8 @@
       },
       {
         "path": "reports/component/README.md",
-        "bytes": 3096,
-        "sha256": "3479bb338941aaaf4920eb079f13733ae68d81d8659fc889bfa1f02813da23f8"
+        "bytes": 3171,
+        "sha256": "0136b751aea993dc68261d976f0281e358f72f43d9023d81832f4efe3cd5b89e"
       },
       {
         "path": "reports/component/atf-test-android/component-report.html",
@@ -1082,13 +1082,13 @@
       },
       {
         "path": "reports/component/atf-tests-reporting/component-report.html",
-        "bytes": 3904348,
-        "sha256": "34b4e3b622f8444b76dd6526b276d7bf314e5d4ec57df3709a88cbbf3f5a3923"
+        "bytes": 3904671,
+        "sha256": "f817c7e33eaa3ca19eb738c926a01b269574df2592a030d2ce5336b4fdfb5635"
       },
       {
         "path": "reports/component/atf-tests-reporting/execution.json",
         "bytes": 27925,
-        "sha256": "63bbe9b26cea8c6934295c0976762c5ab916caec6791a2fce196087adae6c686"
+        "sha256": "4cc0e59f575fe0a8393f68258979e94a5e5e304ed8c5b928d2fe21bef6e5d0fa"
       },
       {
         "path": "reports/component/atf-tests/component-report.html",
@@ -1112,8 +1112,13 @@
       },
       {
         "path": "reports/component/component-reuse.json",
-        "bytes": 161877,
-        "sha256": "a90f0b7c92bd1f6061dda3393cf9f85032ac07a6a0a1f6268eec4e961b77102e"
+        "bytes": 162273,
+        "sha256": "f95a3cf2b39dc22fd5c11cca649c0a7bb3954f6e9e6242e589475333e53b2612"
+      },
+      {
+        "path": "reports/component/refreshes/atf-tests-reporting.json",
+        "bytes": 1265,
+        "sha256": "41cf541e36f541f5a7cf582f306e22dd423dc8b653ff14aa3dfa72d07f39bee5"
       },
       {
         "path": "reports/component/release-inputs.json",
@@ -1209,6 +1214,26 @@
         "path": "reports/component/snapshots/8a91daad486b28cfd40f8bce440f241054e01a3057901888f6df1bb3573e6143/source-provenance.json",
         "bytes": 1757,
         "sha256": "8a91daad486b28cfd40f8bce440f241054e01a3057901888f6df1bb3573e6143"
+      },
+      {
+        "path": "reports/component/snapshots/a2b390db007dcdf58e0b60251b8b44689876dadfb9771574d63074ae486acf3b/release-inputs.json",
+        "bytes": 36207,
+        "sha256": "8a7f98fb09fa74c0292a3c530730c15292fe90209bf0240a433d979f3a25eea1"
+      },
+      {
+        "path": "reports/component/snapshots/a2b390db007dcdf58e0b60251b8b44689876dadfb9771574d63074ae486acf3b/source-component-run.json",
+        "bytes": 32123,
+        "sha256": "4f8f8ce4de0dfca2af5429f8915fa39c053b9a54e050a53fe1917075372baede"
+      },
+      {
+        "path": "reports/component/snapshots/a2b390db007dcdf58e0b60251b8b44689876dadfb9771574d63074ae486acf3b/source-inputs.json",
+        "bytes": 260328,
+        "sha256": "a952917e44fadde0a45bc087a5de9c63a2c1c72cfa3cb56a88d831b22a625ebe"
+      },
+      {
+        "path": "reports/component/snapshots/a2b390db007dcdf58e0b60251b8b44689876dadfb9771574d63074ae486acf3b/source-provenance.json",
+        "bytes": 1758,
+        "sha256": "a2b390db007dcdf58e0b60251b8b44689876dadfb9771574d63074ae486acf3b"
       },
       {
         "path": "reports/component/source-component-run.json",

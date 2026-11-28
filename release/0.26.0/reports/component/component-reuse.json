@@ -3207,8 +3207,8 @@
     },
     {
       "group": "atf-tests-reporting",
-      "decision": "REUSE",
-      "reason": "RAG_GATE_ONLY",
+      "decision": "RUN",
+      "reason": "SOURCE_BINDING_REFRESH",
       "affectedGroups": [
         "atf-tests",
         "atf-tests-android",
@@ -4032,10 +4032,17 @@
           "readerSealsSha256": "86024f4da2ad50e5947ef75385108a3cbdd0d5bca62148fc5b315e75c4e80ffd"
         }
       ],
-      "componentEvidenceOrigin": "8a91daad486b28cfd40f8bce440f241054e01a3057901888f6df1bb3573e6143",
+      "componentEvidenceOrigin": "a2b390db007dcdf58e0b60251b8b44689876dadfb9771574d63074ae486acf3b",
       "tests": 82,
-      "reportSha256": "34b4e3b622f8444b76dd6526b276d7bf314e5d4ec57df3709a88cbbf3f5a3923",
-      "executionSha256": "63bbe9b26cea8c6934295c0976762c5ab916caec6791a2fce196087adae6c686"
+      "reportSha256": "f817c7e33eaa3ca19eb738c926a01b269574df2592a030d2ce5336b4fdfb5635",
+      "executionSha256": "4cc0e59f575fe0a8393f68258979e94a5e5e304ed8c5b928d2fe21bef6e5d0fa",
+      "supersededReuse": {
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "componentEvidenceOrigin": "8a91daad486b28cfd40f8bce440f241054e01a3057901888f6df1bb3573e6143",
+        "reportSha256": "34b4e3b622f8444b76dd6526b276d7bf314e5d4ec57df3709a88cbbf3f5a3923",
+        "executionSha256": "63bbe9b26cea8c6934295c0976762c5ab916caec6791a2fce196087adae6c686"
+      }
     }
   ]
 }

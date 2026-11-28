@@ -257,7 +257,7 @@
     "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.reporting.GameReportPublicationContractTest]/[test-template:individualAndSuiteRetainEveryComparisonAndPng(atf.tests.learning.EvidencePolicy$DetailLevel, boolean, int)]/[test-template-invocation:#12]",
     "outcome" : "PASS"
   } ],
-  "invocationCheckpointSha256" : "5bdad910da69b1416330b94707bca2f03b0c57ff0aae7f3158a05255e2019983",
-  "provenanceSha256" : "8a91daad486b28cfd40f8bce440f241054e01a3057901888f6df1bb3573e6143",
-  "reportSha256" : "34b4e3b622f8444b76dd6526b276d7bf314e5d4ec57df3709a88cbbf3f5a3923"
+  "invocationCheckpointSha256" : "c7500a17bf343221b8dde75558785dcd6e9c9d6a4196e07030355fdfee8874bf",
+  "provenanceSha256" : "a2b390db007dcdf58e0b60251b8b44689876dadfb9771574d63074ae486acf3b",
+  "reportSha256" : "f817c7e33eaa3ca19eb738c926a01b269574df2592a030d2ce5336b4fdfb5635"
 }

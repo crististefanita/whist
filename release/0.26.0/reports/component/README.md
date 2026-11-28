@@ -23,6 +23,6 @@ Each newly executed selection has its own Extent report and execution receipt. T
 | atf-tests-android | MATCH | [Extent](atf-tests-android/component-report.html) | [Execution](atf-tests-android/execution.json) |
 | atf-tests-github | MATCH | [Extent](atf-tests-github/component-report.html) | [Execution](atf-tests-github/execution.json) |
 | atf-tests-orchestration | MATCH | [Extent](atf-tests-orchestration/component-report.html) | [Execution](atf-tests-orchestration/execution.json) |
-| atf-tests-reporting | REUSE | [Extent](atf-tests-reporting/component-report.html) | [Execution](atf-tests-reporting/execution.json) |
+| atf-tests-reporting | RUN | [Extent](atf-tests-reporting/component-report.html) | [Execution](atf-tests-reporting/execution.json) |
 
-The source manifest, provenance and aggregate receipt bind each new execution to the pinned source fingerprint. The reuse plan records each selection decision and its original evidence directory. JUnit XML files remain temporary inputs to the audited report.
+The source manifest, provenance and aggregate receipt bind each new execution to the pinned source fingerprint. The reuse plan records the initial decisions; a source-binding refresh receipt records the focused execution that supersedes the reporting-group reuse decision. JUnit XML files remain temporary inputs to the audited report.

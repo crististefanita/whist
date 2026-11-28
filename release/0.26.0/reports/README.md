@@ -4,7 +4,7 @@
 
 - Candidate APK: WhistLab-0.26.0.apk
 - APK SHA-256: `ba4fad67af1fcd9758fffdd67bddad0ef5113120ed9c571bab636d2d876cb692`
-- Component collections: 18; 17 reused and 1 recovered after a bounded timeout.
+- Component collections: 18; 16 reused, 1 recovered after a bounded timeout and 1 reporting group refreshed after the RAG source-binding check.
 - Unique component invocations: 1746; zero failures, errors or skips.
 - Android E2E: 7/7 PASS, reused against byte-identical signed APK SHA-256. No emulator rerun was needed.
 - Extent screenshots are inline Base64; no loose screenshot directory is included.
