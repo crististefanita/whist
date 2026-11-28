@@ -37,6 +37,8 @@ flowchart LR
 
 Oracle-ul compară fiecare loc ordonat cu aceeași referință a partidei și verifică populația, limitele pozitive și separarea de controale. Fixture-urile controlate ale rendererului măsoară suplimentar toate cele șase clase de ancore și păstrează rândurile încadrate și nodurile montate. Componentele au precondiții, valori capturate și aserțiuni fără poze.
 
+Adaptorul Web trece prin oracol și o trasare de faze limitată: licitare, acțiune AI, revenirea la jucător, depunerea confirmată a cărții și colectarea încheiată. Trasarea se repetă pentru trei până la șase locuri, permite recentrarea mâinii rămase numai la depunerea cărții și modifică o coordonată de chenar pentru a demonstra că o deplasare de un pixel este detectată.
+
 ## E2E și organizarea auditului
 
 | Nivel | Organizare APK și Web |

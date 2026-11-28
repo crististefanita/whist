@@ -29,7 +29,7 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 - Selectați ID-uri explicite înaintea unei iterații și numiți-le în auditul și răspunsul final.
 - Un subcriteriu calificat nu închide pragul părinte; eliminați doar criteriile finalizate și precizați limita rămasă.
 - Indexul prioritizează lucrări din registrele tematice; numărul rândurilor sale nu numără iterațiile finalizate.
-- Această ediție are două pachete de lucru offline și cincisprezece praguri agregate de acceptanță sau cercetare.
+- Această ediție are două pachete de lucru offline și paisprezece praguri agregate de acceptanță sau cercetare.
 
 ### Pachete de lucru offline
 
@@ -42,14 +42,13 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 
 | ID | Prioritate | Scor | ToDo rămas și criteriul scurt de închidere |
 |---|---:|---:|---|
-| RAG-37 | P1 | 93 | `release-tools` deține politica, porțile Java, semnarea și adaptoarele de operare; calificarea comună, instrumentele de dovezi, Android și raportarea rămân la proprietarii ATF existenți. Au fost corectate trei contracte ale fixture-urilor, iar respingerea fizică a rădăcinii temp a fost mutată înaintea probelor de capabilitate Java/Maven; testul negativ focalizat trece fără staging, director de execuție sau marker Maven. Colecția completă a proprietarului și calificarea candidatului 0.26.0 rămân în așteptare. Păstrează intacte dosarele vechi; apoi califică fluxurile Android obligatorii, APK-ul semnat/hash-ul și descărcarea din README înainte de publicare. [Registru](ATF_Governance.md#control-activ-rag-37-release-tools) |
 | AND-02 | P1 | 92 | Califică pe APK actorul, geometria stabilă și mâna vizibilă în licitație/joc/AutoGame pentru 3–6 locuri, RO/EN și text mărit. [Registru](ATF_Android.md) |
 | AI-01 | P1 | 91 | Calibrați inferența Hard la 2–8 cărți pe loturi noi; admiterea atomică a eșantioanelor și oracolele frecvențelor din modele finite nu stabilesc calibrarea posteriorului sau câștiguri de forță de joc. [Registru](ATF_Ai.md) |
 | UI-04 | P1 | 90 | Calificați legăturile Whist montate, vizibilitatea fonturilor native și redesenarea unui proprietar vechi pe un renderer identificat; componentele controlate de legare rămân separate de acceptanța glifelor. [Registru](ATF_CardUi_Extraction.md#ui-three-module-plan) |
 | ACH-01 | P1 | 90 | Calificați pe APK snapshot-ul Realizărilor deținut de activitate: restaurarea nativă a derulării/selecției și reluarea notificărilor înainte și după confirmare. [Registru](ATF_Achievements.md) |
 | AND-03 | P1 | 89 | Califică API 37, navigarea sistemului, reluarea, fonturile mărite și memoria pe un dispozitiv identificat. [Registru](ATF_Android.md) |
 | RPT-03 | P1 | 88 | Componenta consumatorului verifică acum etapele de publicare denumite și limitele cumulative în trei profiluri. Vârfurile independente pe etape ale bibliotecii, reducerea copiilor integrale și profilul mai larg rămân deschise; recuperarea procesului consumatorului este separată. [Registru](ATF_Reporting.md#rpt-bounded-report-heap--finalizare-sigură-pentru-suite-mari) |
-| WEB-16 | P1 | 88 | Calificați mărirea scenei calibrată după APK, textul chenarelor, listele, tipografia scorului și benzile acțiunilor pe un Android, RO/EN și text mărit; numai istoricul are derulare verticală. [Registru](ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
+| WEB-16 | P1 | 88 | O trasare simulată cu cinci faze verifică acum chenarele stabile și recentrarea după depunerea confirmată a cărții pentru 3–6 locuri și respinge deplasarea de un pixel. Calibrarea scenei și acceptanța APK/browser pe același dispozitiv rămân deschise; numai istoricul permite derulare verticală. [Registru](ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | UI-01 | P1 | 86 | Califică antetul, chenarele și notificările pe APK-urile consumatorilor și verifică nativ intrarea Unicode a numelui. [Registru](ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
 | UI-02 | P2 | 84 | Calificați rolurile comune ale comenzilor și acțiunilor secundare și derularea pe APK-urile consumatorilor în RO/EN cu text mărit. [Registru](ATF_CardUi_Extraction.md#acceptanța-acțiunilor-de-rezultat) |
 | RAG-21 | P2 | 84 | Componentele existente dovedesc reluarea legată de sursă, populația exactă a invocărilor și paritatea raport/JUnit pentru lansatorul determinist. Nu există un coordonator LangGraph executabil sau o comparație măsurată; paritatea grafului și pragurile de recuperare/supraîncărcare rămân deschise. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |

@@ -300,7 +300,7 @@ Whist folosește aceeași politică nativă a mesei prin [WhistBoardAdapter](whi
 
 ## Verificare
 
-- Componentele dețin combinațiile, cu precondiții explicite și date controlate ale rendererului, fără capturi. [Regresia trecerii între jucători](tests/seat-handoff.test.mjs) variază scara textului, lățimea, ancora, înălțimea anterioară și starea activă prin adaptorul de măsurare din producție; compară cerința intrinsecă cu o probă independentă fără ancore.
+- Componentele dețin combinațiile, cu precondiții explicite și date controlate ale rendererului, fără capturi. [Regresia trecerii între jucători](tests/seat-handoff.test.mjs) variază scara textului, lățimea, ancora, înălțimea anterioară și starea activă prin adaptorul de măsurare din producție; compară cerința intrinsecă cu o probă independentă fără ancore. [Continuitatea fazelor tablei](tests/table-continuity.test.mjs) parcurge licitarea, transferul AI, depunerea cărții de către jucător și colectarea pentru trei până la șase locuri; recentrarea evantaiului este permisă doar după depunerea unei fețe, iar deplasarea chenarelor cu un pixel este respinsă.
 
 - Păstrați puține E2E-uri ilustrate: un viewport lizibil și un parcurs relevant manual/AutoGame, cu observații ordonate înainte/după și aserțiuni individuale. [Dosarul Web curent](../release/WEB/README.md) leagă rapoartele originale prin căi relative și separă parcursul activ, componentele refolosite, referințele și diagnosticele respinse. Componentele califică combinațiile; parcursul browser confirmă integrarea fără a pretinde acceptanță nativă APK.
 
