@@ -8,18 +8,18 @@ Catalogul urmărește ediția Android curentă și predecesoarea imediată. Un r
 
 ## Versiunea curentă
 
-[0.25.0 — Release Android](0.25.0/README.md) este publicat; descărcarea APK-ului și checksum-ul au trecut verificarea completă.
+[0.26.0 — Release Android](0.26.0/README.md) este publicat; descărcarea APK-ului și checksum-ul au trecut verificarea completă.
 
 ## Versiunea precedentă
 
-[0.24.2 — Release Android și dovezi](0.24.2/README.md) este ediția publicată imediat precedentă.
+[0.25.0 — Release Android și dovezi](0.25.0/README.md) este ediția publicată imediat precedentă.
 
 ## Versiuni disponibile
 
 | Versiune | Stare | Dosar |
 |---|---|---|
-| 0.25.0 | Publicat; APK și checksum verificate | [APK și dovezi](0.25.0/README.md) |
-| 0.24.2 | Ediția publicată precedentă | [APK și dovezi](0.24.2/README.md) |
+| 0.26.0 | Publicat; APK și checksum verificate | [APK și dovezi](0.26.0/README.md) |
+| 0.25.0 | Ediția publicată precedentă | [APK și dovezi](0.25.0/README.md) |
 
 ## Publicare și verificare
 
