@@ -4,12 +4,35 @@
 
 Whist Lab este un joc local de levate pentru 3–6 jucători și un laborator pentru verificarea regulilor, interfețelor și politicilor sale de joc. Edițiile Android și browser folosesc același motor Java; proiectul păstrează corectitudinea jocului, comportamentul randat și calificarea livrării ca responsabilități de verificare distincte.
 
-| Zonă | Ce oferă |
-|---|---|
-| Joc | Comenzi legale, licitație, levate, calculul punctajului și istoricul scorului. |
-| Aplicații | Adaptoare Android și Web active; puntea iOS este suspendată. |
-| Cercetare | Comparații offline ale politicilor pe distribuiri controlate, separate de acceptanța livrării. |
-| Dovezi | Comparații JVM, verificări de platformă, rapoarte Extent și un dosar de versiune. |
+### Module pe scurt — responsabilități
+
+| Zonă | Module sau căi sursă | Responsabilitate |
+|---|---|---|
+| Reguli și politici | `game-core`, `whist-presentation`, `ai-lab`, `card-table-names` | Comenzi legale, punctaj, proiecții Whist și evaluarea offline a politicilor. |
+| Prezentare comună | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Contracte portabile pentru masă, cu adaptoare de randare Android și Web. |
+| Aplicații | `app` | Clientul Android; clientul de browser este construit din `card-table-web`. |
+| Verificare | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Validarea regulilor, scenarii Android, dovezi pentru componente și guvernanța proiectului. |
+| Livrare | `release-tools`, `scripts/`, `release/` | Calificare RAG, orchestrarea buildului și dosarul livrării curente. |
+
+Modulul Gradle declarat `ios-bridge` este suspendat; buildurile și calificarea iOS nu sunt în scop.
+
+<details>
+<summary><strong>Stack tehnologic — execuție, raportare și verificare</strong></summary>
+
+| Tehnologie | Responsabilitate în Whist | Declarație canonică |
+|---|---|---|
+| Java 21 · ținte de bytecode Java 17 | ATF-ul Maven, validarea și uneltele de livrare rulează pe Java 21; modulele Android și Gradle comune țintesc Java 17. | [Compilatorul Maven](pom.xml) · [Modulul UI Android](whist-lab-app/atf-card-table-ui/build.gradle) |
+| Maven · Gradle 9.6.1 | Maven deține reactorul ATF; wrapperul Gradle fixat construiește aplicația Android, prezentarea comună și modulele JVM pentru politici. | [Reactorul Maven](pom.xml) · [Wrapperul Gradle](whist-lab-app/gradle/wrapper/gradle-wrapper.properties) |
+| Android Gradle Plugin 9.5.0 · Android SDK 36 | Construiește aplicația nativă și componentele reutilizabile ale mesei Android. | [Buildul Gradle](whist-lab-app/build.gradle) · [Aplicația Android](whist-lab-app/app/build.gradle) |
+| TeaVM 0.15.0 | Compilează traseul Java al jocului pentru ediția statică de browser. | [Dependențele browserului](atf-ui-browser/pages/teavm-dependencies.xml) |
+| JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Teste Maven de guvernanță/scenarii și teste Gradle unitare/de componente. | [Versiunile Maven](pom.xml) · [Fixture-uri de audit Gradle](whist-lab-app/test-audit/build.gradle) |
+| ATF Reporting · ExtentReports 5.1.2 | Publică HTML auditabil pentru suitele selectate de componente și platformă. Testele unitare rămân în afara Extent. | [Contractul bibliotecii de raportare](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
+| Playwright Java 1.49.0 · Node.js | Interacțiune headless cu browserul, verificări ale site-ului static și unelte offline pentru politici. | [Dependența Playwright](atf-tests/pom.xml) · [Verificări browser](atf-ui-browser/README.md) · [Laboratorul AI](whist-lab-app/ai-lab/README.md) |
+| PowerShell 7 | Coordonează verificarea izolată, RAG și pregătirea livrării. | [Punctele de intrare ale scripturilor](scripts/README.md) · [Uneltele de release](release-tools/README.md) |
+
+Versiunile rezumă declarațiile curente din build; POM-urile, fișierele Gradle și manifestele legate rămân autoritative.
+
+</details>
 
 ## Jocul
 
@@ -148,7 +171,7 @@ flowchart LR
     APK -->|candidat| Gate
     Platform -->|observații| Evidence
     Evidence -->|acceptanță| Gate
-    ReleaseTools -->|doar recomandă| Gate
+    ReleaseTools -->|recomandă| Gate
     Gate -->|păstrează| Dossier
 ```
 
