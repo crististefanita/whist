@@ -1259,9 +1259,9 @@ testChanges:
       - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
   - id: LIBRARY-PROVENANCE-RELOCATION
     status: VERIFIED
-    base: 9a7b3a9107ecb7b70eeed7729d9df3bd306dc0e1
+    base: 6b2021f778c677b53a1fb3d5b75fa653bac8a269
     expires: 2026-12-29
-    reason: Move the binary provenance manifest into its platform documentation owner while preserving its exact bytes, JAR/POM hashes and consumer acceptance; reject a root-only legacy copy.
+    reason: Mută manifestul de proveniență în directorul responsabil de documentația platformei, păstrând octeții, hash-urile JAR/POM și acceptanța consumatorilor; respinge copia veche din rădăcină.
     proof: 'mvn -o -pl atf-tests -am -Dtest=PlatformLibraryIntegrityTest,PlatformLibraryContractTest,CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:
