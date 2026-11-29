@@ -50,7 +50,7 @@ Mâinile și partidele furnizează fapte distincte. Evaluarea actualizează star
 
 ## Navigarea deținută de activitate
 
-`WhistAchievementScreenOwner` păstrează câte un `AchievementScreen.State` comun pentru fiecare activitate. Activitatea îl restaurează înainte de deschiderea catalogului și salvează un snapshot Bundle imbricat prin codecul comun.
+`WhistAchievementScreenOwner` păstrează câte un `AchievementScreen.State` comun pentru fiecare activitate. Activitatea îl restaurează înainte de deschiderea catalogului și salvează un snapshot Bundle imbricat prin codecul comun. Starea comună expune un snapshot independent de limbă, cu poziția primului rând vizibil și cheia stabilă selectată; după reconstruirea catalogului localizat, rândul selectat este găsit după această cheie.
 
 | Proprietar | Responsabilitate |
 |---|---|
@@ -60,7 +60,7 @@ Mâinile și partidele furnizează fapte distincte. Evaluarea actualizează star
 | Depozitul realizărilor | Progres persistent, chei de idempotentă și notificări în așteptare; navigarea nu rescrie aceste date. |
 | Coordonatorul notificărilor | Confirmă notificarea curentă, păstrează obiectivele neconfirmate și refuză callback-urile depășite de confirmare. |
 
-Componentele Bundle controlate folosesc codecul State comun real și verifică compoziția activității. Poziționarea nativă a derulării, recrearea activității și etichetele traduse vizibile rămân criterii separate de acceptanță pe APK.
+Componenta Gradle verifică recrearea snapshot-ului, limitele poziției, rezolvarea aceleiași chei stabile în rânduri RO și EN reconstruite și eliminarea unei chei care lipsește din catalogul curent. Componenta Bundle controlată existentă verifică proprietarul Whist și compoziția Bundle-ului. Poziționarea nativă în ListView, recrearea completă a activității și etichetele traduse vizibile rămân criterii separate de acceptanță pe APK.
 
 ## Sursa de adevăr
 

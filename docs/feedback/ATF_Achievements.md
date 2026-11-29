@@ -2,13 +2,13 @@
 
 ## Pe scurt
 
-Validarea YAML la build și compatibilitatea progresului sunt documentate în [contractul realizărilor](../game/ATF_Achievements.md). Lucrările de mai jos urmăresc restaurarea ecranului Android și calibrarea cu jucători umani.
+Validarea YAML la build și compatibilitatea progresului sunt documentate în [contractul realizărilor](../game/ATF_Achievements.md). Componenta stării comune verifică acum selecția stabilă și poziția listei după reconstruirea cataloagelor localizate. Lucrările P1 rămase sunt recrearea nativă pe APK și reluarea notificărilor, urmate de calibrarea cu jucători umani.
 
 ## P1 · Restaurarea stării ecranului comun pe Android
 
-[Contractul snapshot-ului de navigare](../game/ATF_Achievements.md#activity-owned-navigation) separă starea listei/selecției deținută de activitate de progresul persistent. Transferurile Bundle controlate și verificările compoziției activității nu certifică poziționarea nativă a listei, glifele traduse sau recrearea platformei.
+[Contractul snapshot-ului de navigare](../game/ATF_Achievements.md#activity-owned-navigation) separă starea listei/selecției deținută de activitate de progresul persistent. Componentele Gradle acoperă limitele snapshot-ului, rezolvarea cheii stabile în rânduri RO/EN reconstruite și eliminarea cheilor expirate; componenta Bundle controlată verifică proprietarul. Aceste verificări nu certifică poziționarea nativă a listei, glifele traduse sau recrearea platformei.
 
-- Pe un APK identificat în RO/EN, selectează un obiectiv, derulează până la un rând, recreează activitatea și verifică aceeași poziție și selecție, inclusiv după schimbarea limbii.
+- Pe un APK identificat în RO/EN, selectează un obiectiv, derulează până la un rând, recreează activitatea și verifică aceeași poziție și selecție, inclusiv după schimbarea limbii. Păstrează aceasta drept poartă de acceptanță nativă; nu duplica în E2E matricea de limite și chei independente de limbă.
 - Componentele acoperă păstrarea cozii la închidere, reapariția notificării neconfirmate și refuzul unei confirmări depășite. Pe APK, recreează activitatea înainte și după confirmare și confruntă fiecare apariție cu starea cozii și progresul salvat. [Componentele notificării](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementNoticeCoordinatorComponentTest.java)
 - Folosește checkpoint-urile existente pentru catalog și detaliu. Extinde proba cu recrearea activității în ambele limbi și verifică revenirea la același obiectiv, la aceeași poziție și cu etichetele vizibile corecte.
 
