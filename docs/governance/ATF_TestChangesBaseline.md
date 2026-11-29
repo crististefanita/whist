@@ -1259,7 +1259,7 @@ testChanges:
       - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
   - id: LIBRARY-PROVENANCE-RELOCATION
     status: VERIFIED
-    base: 6b2021f778c677b53a1fb3d5b75fa653bac8a269
+    base: 9a7b3a9107ecb7b70eeed7729d9df3bd306dc0e1
     expires: 2026-12-29
     reason: Mută manifestul de proveniență în directorul responsabil de documentația platformei, păstrând octeții, hash-urile JAR/POM și acceptanța consumatorilor; respinge copia veche din rădăcină.
     proof: 'mvn -o -pl atf-tests -am -Dtest=PlatformLibraryIntegrityTest,PlatformLibraryContractTest,CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar -Dsurefire.failIfNoSpecifiedTests=false test'
