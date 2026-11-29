@@ -68,7 +68,7 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         require(!Files.exists(root.resolve("atf-" + artifact)), "LIB-SOURCE-SHADOW");
         require(text(project, "version").equals(version(root, artifact)), "LIB-COORDINATE");
         if (!artifact.equals("test-kit")) require(text(project, "atf.core.version").equals(version(root, "core")), "LIB-CORE-VERSION");
-        var ownership = new ObjectMapper().readTree(root.resolve("library-provenance.json").toFile()).path("platformLibraryOwnership");
+        var ownership = provenanceDocument(root).path("platformLibraryOwnership");
         require(ownership.path("sourceOwner").asText().equals("atf_j0")
                 && ownership.path("feedbackOwner").asText().equals("atf_j0")
                 && ownership.path("feedbackRegistry").asText().equals("atf_j0/docs/feedback/README.md")
@@ -148,7 +148,13 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         return value;
     }
     private JsonNode metadata() throws Exception {
-        return new ObjectMapper().readTree(root.resolve("library-provenance.json").toFile()).path("platformLibraries").path(artifact);
+        return provenanceDocument(root).path("platformLibraries").path(artifact);
+    }
+    public static Path provenance(Path root) { return root.resolve("docs/platform/library-provenance.json"); }
+    private JsonNode provenanceDocument(Path root) throws Exception {
+        Path file = provenance(root);
+        require(Files.isRegularFile(file), "LIB-PROVENANCE-MISSING");
+        return new ObjectMapper().readTree(file.toFile());
     }
     public static String hash(Path path) throws Exception { return digest(Files.readAllBytes(path)); }
     private static String digest(byte[] bytes) throws Exception { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)); }

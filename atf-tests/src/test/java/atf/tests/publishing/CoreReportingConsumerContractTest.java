@@ -53,9 +53,11 @@ class CoreReportingConsumerContractTest {
 
     @Test
     void allLibrariesLoadTheDeclaredSingleFlatJar() throws Exception {
-        Path root = Path.of("").toAbsolutePath();
-        while (root != null && !Files.isRegularFile(root.resolve("library-provenance.json"))) root = root.getParent();
-        if (root == null) throw new IllegalStateException("Missing Whist library provenance root");
+        Path root = atf.libraries.PlatformLibrarySurface.workspace();
+        assertTrue(Files.isRegularFile(atf.libraries.PlatformLibrarySurface.provenance(root)),
+                "Library provenance must remain with platform documentation");
+        assertTrue(Files.notExists(root.resolve("library-provenance.json")),
+                "The repository root must not contain the library provenance manifest");
         String pom = Files.readString(root.resolve("pom.xml"));
         for (String artifact : List.of("core", "reporting", "console", "mock")) {
             var version = java.util.regex.Pattern.compile("<atf\\." + artifact + "\\.version>([^<]+)</atf\\." + artifact + "\\.version>").matcher(pom);
