@@ -44,7 +44,7 @@ Console și Mock nu depind de Reporting, Validation sau modulele aplicației. PO
 
 - [POM-ul rădăcină](../../pom.xml) selectează coordonatele și versiunile efective.
 - `lib` conține o singură pereche fizică JAR/POM pentru fiecare bibliotecă, direct în director, alături de indexul README și cele cinci ghiduri de utilizare.
-- `library-provenance.json` păstrează hash-urile, intrările producătorului, catalogul testelor native și referința acceptanței curente.
+- [`library-provenance.json`](library-provenance.json) păstrează hash-urile bibliotecilor, intrările producătorului, catalogul testelor native și referința acceptanței curente. Fișierul aparține lângă registrul platformei, nu în rădăcina depozitului.
 - POM-ul încorporat în JAR coincide octet cu octet cu POM-ul publicat alăturat.
 - Sursele paralele, versiunile suplimentare, perechile incomplete și depozitele imbricate sunt refuzate.
 - Istoricul livrărilor și verificările concrete se păstrează în exterior, cu integritatea originală.

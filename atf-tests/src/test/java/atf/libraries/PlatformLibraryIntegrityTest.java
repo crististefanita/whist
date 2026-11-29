@@ -38,7 +38,7 @@ class PlatformLibraryIntegrityTest {
 
     @Test void rejectsUntrustedNativeCatalogAndEmbeddedPomEvenWhenOuterHashesAreUpdated() throws Exception {
         prepare("mock"); var surface = new PlatformLibrarySurface(root, "mock");
-        var mapper = new ObjectMapper(); Path file = root.resolve("library-provenance.json");
+        var mapper = new ObjectMapper(); Path file = PlatformLibrarySurface.provenance(root);
         var metadata = mapper.readTree(file.toFile());
         var library = (com.fasterxml.jackson.databind.node.ObjectNode) metadata.path("platformLibraries").path("mock");
         ((com.fasterxml.jackson.databind.node.ObjectNode) library.path("producerInputs"))
@@ -53,12 +53,30 @@ class PlatformLibraryIntegrityTest {
 
     @Test void consumerCannotBecomeTheLibrarySourceOrFeedbackOwner() throws Exception {
         for (String field : List.of("sourceOwner", "feedbackOwner")) {
-            prepare("mock"); var mapper = new ObjectMapper(); Path file = root.resolve("library-provenance.json");
+            prepare("mock"); var mapper = new ObjectMapper(); Path file = PlatformLibrarySurface.provenance(root);
             var metadata = mapper.readTree(file.toFile());
             ((com.fasterxml.jackson.databind.node.ObjectNode) metadata.path("platformLibraryOwnership")).put(field, "whist");
             mapper.writeValue(file.toFile(), metadata);
             AuditedAssertions.assertEquals("LIB-OWNERSHIP", AuditedAssertions.assertThrows(IllegalStateException.class,
                     () -> new PlatformLibrarySurface(root, "mock").inspect()).getMessage());
+        }
+    }
+
+    @Test void provenanceLivesWithPlatformDocsAndRejectsRootPlacement() throws Exception {
+        Path project = PlatformLibrarySurface.workspace();
+        Path provenance = PlatformLibrarySurface.provenance(project);
+        AuditedAssertions.assertTrue(Files.isRegularFile(provenance), "Library provenance belongs to platform documentation");
+        AuditedAssertions.assertFalse(Files.exists(project.resolve("library-provenance.json")),
+                "The repository root must not retain a duplicate provenance manifest");
+
+        Path legacyRootCopy = project.resolve("library-provenance.json");
+        Files.move(provenance, legacyRootCopy);
+        try {
+            AuditedAssertions.assertEquals("LIB-PROVENANCE-MISSING",
+                    AuditedAssertions.assertThrows(IllegalStateException.class,
+                            () -> new PlatformLibrarySurface(project, "console").inspect()).getMessage());
+        } finally {
+            Files.move(legacyRootCopy, provenance);
         }
     }
 
@@ -104,7 +122,10 @@ class PlatformLibraryIntegrityTest {
         library.put("publishedPomSha256", PlatformLibrarySurface.hash(publishedPom));
         var inputs = library.putObject("producerInputs"); inputs.put("files", 1); inputs.put("sha256", "a".repeat(64));
         inputs.putArray("nativeTests").addObject().put("path", "src/test/java/NativeTest.java").put("sha256", "b".repeat(64));
-        refreshInputsDigest(library); mapper.writeValue(root.resolve("library-provenance.json").toFile(), metadata);
+        refreshInputsDigest(library);
+        Path provenance = PlatformLibrarySurface.provenance(root);
+        Files.createDirectories(provenance.getParent());
+        mapper.writeValue(provenance.toFile(), metadata);
     }
     private void pack(String artifact, String pom) throws Exception {
         try (var archive = new JarOutputStream(Files.newOutputStream(root.resolve("lib/atf-" + artifact + "-fixture.jar")))) {

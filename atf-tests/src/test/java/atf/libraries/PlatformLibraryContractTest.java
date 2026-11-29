@@ -18,7 +18,7 @@ class PlatformLibraryContractTest {
             var surface = new PlatformLibrarySurface(root, artifact);
             surface.inspect();
             surface.assertLoaded(artifact.equals("console") ? AtfConsoleReporter.class : artifact.equals("mock") ? AtfMockTransport.class : atf.testkit.assertions.RecordedAssertions.class);
-            if (Files.exists(root.resolve("library-provenance.json"))) assertFalse(surface.source(), "Every binary consumer declares both platform libraries");
+            if (Files.exists(PlatformLibrarySurface.provenance(root))) assertFalse(surface.source(), "Every binary consumer declares both platform libraries");
         }
     }
 

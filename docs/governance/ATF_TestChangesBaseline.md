@@ -1257,6 +1257,22 @@ testChanges:
       - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
       - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
       - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+  - id: LIBRARY-PROVENANCE-RELOCATION
+    status: VERIFIED
+    base: 9a7b3a9107ecb7b70eeed7729d9df3bd306dc0e1
+    expires: 2026-12-29
+    reason: Move the binary provenance manifest into its platform documentation owner while preserving its exact bytes, JAR/POM hashes and consumer acceptance; reject a root-only legacy copy.
+    proof: 'pwsh -NoProfile -File scripts/run-component-suites.ps1 -TestChangeControl LIBRARY-PROVENANCE-RELOCATION -TestChangeBaseRef 9a7b3a9107ecb7b70eeed7729d9df3bd306dc0e1 -RunRoot <external-run-root>'
+    checks:
+      positive:
+        - atf.libraries.PlatformLibraryIntegrityTest#provenanceLivesWithPlatformDocsAndRejectsRootPlacement
+      negative:
+        - atf.libraries.PlatformLibraryIntegrityTest#rejectsUntrustedNativeCatalogAndEmbeddedPomEvenWhenOuterHashesAreUpdated
+    paths:
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - atf-tests/src/test/java/atf/tests/publishing/CoreReportingConsumerContractTest.java
 ```
 
 Exemplele sunt extrase din README-uri și verificate pe JAR-urile fizice. Schimbarea păstrează perechile publicate și oracolele existente.
