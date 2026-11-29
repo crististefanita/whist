@@ -52,9 +52,12 @@ public final class ZeroMatchPairedMatchTest extends GradleAuditedTest {
     @Test public void playsTheSameDealsWithAndWithoutTheZeroRule() throws Exception {
         GradleInputs.fixture("Offline paired match input", "rules and seed", scenario,
                 "arms", List.of("classic control", "zero enabled"),
+                "zero-enabled arm executed first", (scenario.seed() & 1L) != 0,
                 "visibility", "Policies observe own cards and public play; report stores deal digests");
         var pair = ZeroMatchPair.play(scenario);
         write(pair);
+        assertEquals("Paired executions use the seed's counterbalanced order", (scenario.seed() & 1L) != 0,
+                pair.zeroEnabledFirst());
         assertEquals("Identical distributions, dealers and trumps in both arms", pair.off().deals(), pair.on().deals());
         assertEquals("No strategic zero activation in the disabled arm", List.of(), pair.off().pivots());
         if (scenario.pressureSeat() != null) {
@@ -75,7 +78,13 @@ public final class ZeroMatchPairedMatchTest extends GradleAuditedTest {
                     arm.seats().stream().map(ZeroMatchPair.SeatResult::finalScore).toList());
         }
         GradleInputs.fixture("Outcome by seat", "control", pair.off().seats(), "zero", pair.on().seats(),
-                "eligible decisions and selections", pair.on().pivots());
+                "eligible decisions and selections", pair.on().pivots(),
+                "search nanoseconds by seat, control", pair.offSearchNanos(),
+                "search nanoseconds by seat, zero enabled", pair.onSearchNanos());
+        assertEquals("Control latency is recorded for every seat", scenario.players(), pair.offSearchNanos().size());
+        assertEquals("Enabled latency is recorded for every seat", scenario.players(), pair.onSearchNanos().size());
+        assertTrue("Every control seat made measured decisions", pair.offSearchNanos().stream().allMatch(nanos -> nanos > 0));
+        assertTrue("Every enabled seat made measured decisions", pair.onSearchNanos().stream().allMatch(nanos -> nanos > 0));
         compareReference(pair);
     }
 

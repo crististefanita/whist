@@ -15,7 +15,7 @@ Same-device Android Chrome acceptance remains open; desktop mobile emulation doe
 | ID | Remaining sample | Closure criterion |
 |---|---|---|
 | WEB-07 | Up to two Romanian 1–8–1 hands with four seats, from the same legal checkpoint in APK and Chrome on Android. | Compare legal moves, actor, last card and collection, score and history with adjustments. Check settings, Achievements, Play again and resume after reopening in RO/EN, with normal text and enlarged. |
-| WEB-11 | A maximum-size hand in Android Chrome at 360 × 800 and 414 × 896, with enlarged text. | Confirm access to all 17 cards, including A, K, Q, J and `10`. Compare glyphs in hand, on the table and during collection, including browsers without `font-variant-emoji`. |
+| WEB-11 | A maximum-size hand in Android Chrome at 360 × 800 and 414 × 896, with enlarged text. | Confirm access to all 17 cards, including A, K, Q, J and `10`. Compare glyphs in hand, on the table and during collection, including browsers without `font-variant-emoji`. The shared component also verifies text-presentation output for every rank/suit pair in the hand and compact-table forms; this does not replace native Chrome rendering acceptance. |
 
 Use the same useful profile and document the density, scale of text, language, browser version and APK hash. Compare geometry by the reserved areas of the system. Record separately the rounding of edges, font measurement and interactive areas. [Display matrix](../testing/ATF_Display.md)
 
@@ -32,7 +32,7 @@ Extend coverage of AI decisions, streaks and playing for zero through component 
 
 ## WEB-16 Responsive game surface and menu typography
 
-**P1 · 88/100 · Native-calibrated proportional fitting and portable contracts available; same-device APK/browser acceptance remains open.**
+**P1 · 90/100 · Native-calibrated proportional fitting and portable contracts available; same-device APK/browser acceptance remains open.**
 
 Whist shares native seat, card and animation policies. Preserve that boundary and qualify the physical renderers independently.
 

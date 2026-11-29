@@ -46,15 +46,28 @@ final class ZeroMatchPair {
         List<String> deals() { return hands.stream().map(Hand::dealDigest).toList(); }
     }
 
-    record Pair(Case scenario, Arm off, Arm on) { }
+    record Pair(Case scenario, boolean zeroEnabledFirst, Arm off, Arm on,
+                List<Long> offSearchNanos, List<Long> onSearchNanos) { }
 
     private ZeroMatchPair() { }
 
     static Pair play(Case scenario) {
-        return new Pair(scenario, play(scenario, false), play(scenario, true));
+        var offSearchNanos = new long[scenario.players()];
+        var onSearchNanos = new long[scenario.players()];
+        boolean zeroEnabledFirst = (scenario.seed() & 1L) != 0;
+        Arm off;
+        Arm on;
+        if (zeroEnabledFirst) {
+            on = play(scenario, true, onSearchNanos);
+            off = play(scenario, false, offSearchNanos);
+        } else {
+            off = play(scenario, false, offSearchNanos);
+            on = play(scenario, true, onSearchNanos);
+        }
+        return new Pair(scenario, zeroEnabledFirst, off, on, boxed(offSearchNanos), boxed(onSearchNanos));
     }
 
-    private static Arm play(Case scenario, boolean enabled) {
+    private static Arm play(Case scenario, boolean enabled, long[] searchNanos) {
         var config = GameConfig.newMatch(scenario.players(), scenario.mode(), AiDifficulty.NORMAL,
                 scenario.seed(), scenario.series(), 10, enabled);
         var game = GameSession.newGame(config);
@@ -62,7 +75,7 @@ final class ZeroMatchPair {
         var pivots = new ArrayList<Pivot>();
         while (true) {
             Snapshot start = game.snapshot();
-            while (game.snapshot().phase() != GamePhase.SCORE) move(scenario, game, pivots);
+            while (game.snapshot().phase() != GamePhase.SCORE) move(scenario, game, pivots, searchNanos);
             Snapshot end = game.snapshot();
             hands.add(new Hand(end.handNumber(), end.handSize(), end.dealerSeat(), end.trump().name(),
                     label(end.turnedCard()), dealDigest(start), bids(end),
@@ -75,39 +88,44 @@ final class ZeroMatchPair {
         }
     }
 
-    private static void move(Case scenario, GameSession game, List<Pivot> pivots) {
+    private static void move(Case scenario, GameSession game, List<Pivot> pivots, long[] searchNanos) {
         Snapshot state = game.snapshot();
         boolean bidding = state.phase() == GamePhase.BIDDING;
         int seat = bidding ? state.biddingSeat() : state.currentSeat();
         boolean prefix = scenario.pressurePrefix(state.handNumber());
         Snapshot observed = prefix && state.allowZeroGame() ? classicObservation(state) : state;
         String action;
+        Integer bid = null;
+        Card card = null;
+        SearchWork.Metrics metrics;
         try (var work = SearchWork.measure(Long.MAX_VALUE)) {
-            if (bidding) {
-                int bid = AiPolicy.chooseBid(observed, seat, scenario.level(seat));
-                if (prefix && scenario.pressureSeat() == seat && state.players().get(seat).totalScore() > 2) {
-                    // A legal adverse prefix keeps one real player near zero. Both arms use the same prefix.
-                    var legal = GameRules.allowedBids(state.handSize(), state.bidTotal(),
-                            state.bidsSubmitted() == scenario.players() - 1);
-                    int high = legal.get(legal.size() - 1);
-                    int low = legal.get(0);
-                    bid = high - bid >= bid - low ? high : low;
-                }
-                game.submitBid(seat, bid);
-                action = Integer.toString(bid);
-            } else {
-                Card card = AiPolicy.chooseCard(observed, seat, scenario.level(seat));
-                game.playCard(seat, card);
-                action = label(card);
+            if (bidding) bid = AiPolicy.chooseBid(observed, seat, scenario.level(seat));
+            else card = AiPolicy.chooseCard(observed, seat, scenario.level(seat));
+            metrics = work.snapshot();
+        }
+        searchNanos[seat] = Math.addExact(searchNanos[seat], metrics.elapsedNanos());
+        var events = metrics.events();
+        if (bidding) {
+            if (prefix && scenario.pressureSeat() == seat && state.players().get(seat).totalScore() > 2) {
+                // A legal adverse prefix keeps one real player near zero. Both arms use the same prefix.
+                var legal = GameRules.allowedBids(state.handSize(), state.bidTotal(),
+                        state.bidsSubmitted() == scenario.players() - 1);
+                int high = legal.get(legal.size() - 1);
+                int low = legal.get(0);
+                bid = high - bid >= bid - low ? high : low;
             }
-            var events = work.snapshot().events();
-            boolean reserved = events.get(SearchWork.Event.ZERO_RESERVED) > 0;
-            if (events.get(SearchWork.Event.ZERO_ELIGIBLE) > 0 || reserved) {
-                pivots.add(new Pivot(state.handNumber(), state.handSize(), seat, state.phase(),
-                        state.history().size(), events.get(SearchWork.Event.ZERO_SELECTED) > 0,
-                        action, totals(state), bids(state), state.players().stream().map(PlayerSnapshot::tricksWon).toList(),
-                        reserved));
-            }
+            game.submitBid(seat, bid);
+            action = Integer.toString(bid);
+        } else {
+            game.playCard(seat, card);
+            action = label(card);
+        }
+        boolean reserved = events.get(SearchWork.Event.ZERO_RESERVED) > 0;
+        if (events.get(SearchWork.Event.ZERO_ELIGIBLE) > 0 || reserved) {
+            pivots.add(new Pivot(state.handNumber(), state.handSize(), seat, state.phase(),
+                    state.history().size(), events.get(SearchWork.Event.ZERO_SELECTED) > 0,
+                    action, totals(state), bids(state), state.players().stream().map(PlayerSnapshot::tricksWon).toList(),
+                    reserved));
         }
     }
 
@@ -133,6 +151,10 @@ final class ZeroMatchPair {
 
     private static List<Integer> totals(Snapshot state) {
         return state.players().stream().map(PlayerSnapshot::totalScore).toList();
+    }
+
+    private static List<Long> boxed(long[] values) {
+        return java.util.Arrays.stream(values).boxed().toList();
     }
 
     private static List<Integer> bids(Snapshot state) {

@@ -26,6 +26,13 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 - Offline work packages have bounded component/governance criteria; acceptance and research gates retain their device, consumer, library or fresh-data requirements.
 - Each ID is unique across tracks and links to its owning register.
 
+### Latest verified component slices — 2026-11-29
+
+- **AI-02:** paired-match output now records per-seat policy-search nanoseconds separately for control and zero-enabled play, with execution order counterbalanced by seed parity. A fresh natural 16-match component sample passed both schedules, 3–6 seats and streak bonuses on/off; it observed 0 exact-zero conversions in 72 seat outcomes. This validates the metric/order contract, not conversion rates, ranking impact or representative latency; warm-up and larger batches remain open.
+- **WEB-11:** the shared card-face component now checks text-presentation output for all 52 rank/suit combinations in both hand and compact-table forms. The 17-card Android Chrome rendering check remains open.
+
+These are verified advances within two existing priorities, not closed priorities. Keep their scores and open-gate count unchanged until the registered acceptance criteria pass.
+
 - Select explicit IDs before an iteration and name them in the final audit and reply.
 - A qualified subcriterion does not close its parent gate; remove only completed criteria and state the remaining boundary.
 - The index prioritizes work from the thematic registers; its row count is not a count of completed iterations.
@@ -52,9 +59,9 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 | UI-01 | P1 | 86 | Qualify headers, player boxes and notifications on consumer APKs, including Unicode name entry. [Register](ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
 | UI-02 | P2 | 84 | Qualify shared command and supporting action roles and scrolling on the consumer APKs in RO/EN with enlarged text. [Register](ATF_CardUi_Extraction.md#result-action-acceptance) |
 | RAG-21 | P2 | 84 | Existing components prove source-bound restart, exact invocation population and report/JUnit parity for the deterministic runner. No executable LangGraph coordinator or comparison run exists; graph parity and recovery/overhead thresholds remain open. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
-| AI-02 | P2 | 82 | Measure opportunities, conversions to 500, ranking impact and latency on new batches; separate natural play from controlled prefixes. [Register](ATF_Ai.md#playing-for-zero) |
+| AI-02 | P2 | 82 | The paired component now reports per-seat policy-search latency for both arms across 3–6 seats and both schedules, with arm order counterbalanced by seed parity. Still measure opportunities, conversions to 500, ranking impact and representative latency after warm-up on adequately sized batches; separate natural play from controlled prefixes. [Register](ATF_Ai.md#playing-for-zero) |
 | WEB-07 | P2 | 79 | Qualify settings, resume, Play again and history in APK and Chrome on the same Android in RO/EN and with increased text. [Register](ATF_UiBrowser.md#qualification-on-the-same-device) |
-| WEB-11 | P2 | 78 | Qualify ranks and suit glyphs in a 17-card hand with enlarged text in Android Chrome. [Register](ATF_UiBrowser.md#qualification-on-the-same-device) |
+| WEB-11 | P2 | 78 | Shared component coverage checks text-presentation output for all rank/suit pairs in hand and compact-table forms. Still qualify the glyphs and access to all 17 cards with enlarged text in Android Chrome. [Register](ATF_UiBrowser.md#qualification-on-the-same-device) |
 | WEB-15 | P2 | 77 | Complete adoption qualification in remaining consumers, preserving matching runtime/test JAR hashes and game-specific adapters. [Register](ATF_UiBrowser.md#shared-package-adoption) |
 
 ## Change ownership
