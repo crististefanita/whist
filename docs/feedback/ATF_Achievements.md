@@ -2,13 +2,13 @@
 
 ## Overview
 
-YAML validation at the building and compatibility of progress are documented in [contract of achievements](../game/ATF_Achievements.md). The works below aim at restoring the Android screen and calibration with human players.
+YAML validation at build time and progress compatibility are documented in the [achievement contract](../game/ATF_Achievements.md). The common snapshot component now verifies stable selection and list position across reconstructed localized catalogs. The remaining P1 work is native APK recreation and notification resumption, followed by calibration with human players.
 
 ## P1 · Restoration of the status of the common screen on Android
 
-The [navigation snapshot contract](../game/ATF_Achievements.md#activity-owned-navigation) separates activity-owned list/selection state from durable progress. Controlled Bundle round trips and activity-composition checks do not certify native list placement, translated glyphs or platform recreation.
+The [navigation snapshot contract](../game/ATF_Achievements.md#activity-owned-navigation) separates activity-owned list/selection state from durable progress. Gradle components cover snapshot bounds, stable-key resolution against rebuilt RO/EN rows, and stale-key clearing; the controlled Bundle component covers owner composition. These checks do not certify native list placement, translated glyphs or platform recreation.
 
-- On an identified APK in RO/EN, select an objective, scroll to a row, recreate the activity and verify the same position and selection, including a language change.
+- On an identified APK in RO/EN, select an objective, scroll to a row, recreate the activity and verify the same position and selection, including a language change. Keep this as the native acceptance gate; do not duplicate the locale-independent key and bounds matrix in E2E.
 - The components shall cover the retention of the tail upon closure, the reappearance of unconfirmed notification and the refusal of an outdated confirmation. On APK, recreate activity before and after confirmation and face each appearance with tail status and saved progress. [Components of notification](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementNoticeCoordinatorComponentTest.java)
 - Use existing checkpoints for catalogue and detail. Extend the sample with the recreation of activity in both languages and check for the return to the same objective, the same position and with the correct visible labels.
 

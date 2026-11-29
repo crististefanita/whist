@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.Test;
 import static atf.gradle.audit.assertions.GradleAssertions.assertEquals;
+import static atf.gradle.audit.assertions.GradleAssertions.assertNull;
 import static atf.gradle.audit.assertions.GradleAssertions.assertThrows;
 
 public class AchievementScreenRowsTest extends GradleAuditedTest {
@@ -36,6 +37,52 @@ public class AchievementScreenRowsTest extends GradleAuditedTest {
                 () -> AchievementScreen.checkedRows(List.of(first, goal(1, "first"))));
         assertThrows("Reject Android's invalid ID sentinel", IllegalArgumentException.class,
                 () -> AchievementScreen.checkedRows(List.of(goal(Long.MIN_VALUE, "invalid"))));
+    }
+
+    @Test public void restoresPositionAndStableSelectionAcrossLocalizedCatalogRebuild() {
+        var saved = new AchievementScreen.State();
+        saved.restore(new AchievementScreen.State.Snapshot(48, "exact_small_rate"));
+        var reopened = new AchievementScreen.State();
+        reopened.restore(saved.snapshot());
+
+        var english = localizedRows("Exact contracts", "Five small-hand contracts");
+        var romanian = localizedRows("Contracte exacte", "Cinci contracte cu puține cărți");
+        GradleInputs.fixture("Achievement screen recreation", "saved position", 48,
+                "stable selected key", "exact_small_rate", "catalog labels", "RO and EN");
+
+        assertEquals("Scroll position survives state recreation", 48, reopened.positionFor(english.size()));
+        assertEquals("Selection resolves by stable key in English", "Five small-hand contracts",
+                reopened.selectedRow(english).title());
+        assertEquals("Selection resolves by the same stable key in Romanian", "Cinci contracte cu puține cărți",
+                reopened.selectedRow(romanian).title());
+        assertEquals("Localization does not rewrite persisted identity", "exact_small_rate",
+                reopened.snapshot().selectedKey());
+    }
+
+    @Test public void clearsMissingSelectionAndBoundsRestoredPosition() {
+        var state = new AchievementScreen.State();
+        state.restore(new AchievementScreen.State.Snapshot(-4, "removed_goal"));
+        var currentRows = localizedRows("Exact contracts", "Five small-hand contracts");
+        GradleInputs.fixture("Stale achievement checkpoint", "negative position", -4,
+                "missing stable key", "removed_goal", "current catalog size", currentRows.size());
+
+        assertEquals("Negative saved positions normalize to the first row", 0,
+                state.positionFor(currentRows.size()));
+        assertNull("Removed objectives cannot reopen stale detail", state.selectedRow(currentRows));
+        assertNull("Missing selection is cleared from future snapshots", state.snapshot().selectedKey());
+        state.restore(new AchievementScreen.State.Snapshot(99, null));
+        assertEquals("Saved positions clamp to the rebuilt catalog", currentRows.size() - 1,
+                state.positionFor(currentRows.size()));
+        assertEquals("Empty catalogs retain a safe zero position", 0, state.positionFor(0));
+    }
+
+    private static List<AchievementScreen.Row> localizedRows(String heading, String title) {
+        var rows = new ArrayList<AchievementScreen.Row>();
+        rows.add(AchievementScreen.Row.heading(-1, heading));
+        for (int index = 0; index < 47; index++) rows.add(goal(100 + index, "filler_" + index));
+        rows.add(new AchievementScreen.Row(7, "exact_small_rate", title, "2/5", false,
+                () -> new AchievementScreen.Detail("2/5", List.of())));
+        return AchievementScreen.checkedRows(rows);
     }
 
     private static AchievementScreen.Row goal(long id, String key) {

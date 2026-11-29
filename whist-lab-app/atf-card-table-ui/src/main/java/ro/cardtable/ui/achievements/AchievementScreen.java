@@ -48,16 +48,44 @@ public final class AchievementScreen {
         private int position;
         private String selected;
 
+        public record Snapshot(int firstVisiblePosition, String selectedKey) {
+            public Snapshot {
+                firstVisiblePosition = Math.max(0, firstVisiblePosition);
+            }
+        }
+
         public void resetPosition() { position = 0; }
 
+        public Snapshot snapshot() { return new Snapshot(position, selected); }
+
+        public void restore(Snapshot snapshot) {
+            Objects.requireNonNull(snapshot);
+            position = snapshot.firstVisiblePosition();
+            selected = snapshot.selectedKey();
+        }
+
+        public int positionFor(int itemCount) {
+            position = Math.min(position, Math.max(0, itemCount - 1));
+            return position;
+        }
+
+        public Row selectedRow(List<Row> items) {
+            if (selected == null) return null;
+            for (var row : items) {
+                if (selected.equals(row.key())) return row;
+            }
+            selected = null;
+            return null;
+        }
+
         public void save(Bundle bundle) {
-            bundle.putInt("achievementPosition", position);
-            bundle.putString("achievementSelected", selected);
+            var snapshot = snapshot();
+            bundle.putInt("achievementPosition", snapshot.firstVisiblePosition());
+            bundle.putString("achievementSelected", snapshot.selectedKey());
         }
 
         public void restore(Bundle bundle) {
-            position = Math.max(0, bundle.getInt("achievementPosition"));
-            selected = bundle.getString("achievementSelected");
+            restore(new Snapshot(bundle.getInt("achievementPosition"), bundle.getString("achievementSelected")));
         }
     }
 
@@ -117,7 +145,7 @@ public final class AchievementScreen {
     }
 
     public void update(List<Row> items, String summary) {
-        int position = Math.min(state.position, Math.max(0, items.size() - 1));
+        int position = state.positionFor(items.size());
         rows.items = checkedRows(items);
         rows.notifyDataSetChanged();
         list.setSelection(position);
@@ -142,14 +170,8 @@ public final class AchievementScreen {
     }
 
     public void restoreDetail() {
-        if (state.selected == null) return;
-        for (var row : rows.items) {
-            if (state.selected.equals(row.key())) {
-                showDetail(row);
-                return;
-            }
-        }
-        state.selected = null;
+        var selected = state.selectedRow(rows.items);
+        if (selected != null) showDetail(selected);
     }
 
     private void tableAction(LinearLayout page, Action action) {

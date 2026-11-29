@@ -50,7 +50,7 @@ Hands and matches provide distinct facts. Evaluation updates local progress usin
 
 ## Activity-owned navigation
 
-`WhistAchievementScreenOwner` retains one shared `AchievementScreen.State` per activity. The activity restores it before opening the catalog and saves a nested Bundle snapshot through the common codec.
+`WhistAchievementScreenOwner` retains one shared `AchievementScreen.State` per activity. The activity restores it before opening the catalog and saves a nested Bundle snapshot through the common codec. The shared state exposes a locale-neutral snapshot containing the first visible position and selected stable key; localized rows resolve the selection by that key after catalog reconstruction.
 
 | Owner | Responsibility |
 |---|---|
@@ -60,7 +60,7 @@ Hands and matches provide distinct facts. Evaluation updates local progress usin
 | Achievement repository | Durable progress, idempotency keys and pending notifications; navigation never rewrites these data. |
 | Notice coordinator | Acknowledge the current notice, preserve unacknowledged goals and refuse stale acknowledgement callbacks. |
 
-Controlled Bundle components use the real shared State codec and check activity composition. Native scroll placement, activity recreation and visible translated labels remain separate APK acceptance criteria.
+The Gradle component verifies snapshot recreation, position bounds, resolution of one stable key against rebuilt RO and EN rows, and clearing a key absent from the current catalog. The existing controlled-Bundle component verifies the Whist owner and Bundle composition. Native ListView placement, full activity recreation and visible translated labels remain separate APK acceptance criteria.
 
 ## Source of truth
 
