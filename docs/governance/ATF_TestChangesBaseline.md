@@ -4756,3 +4756,42 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary>RAG-40 și RAG-41: volumul capturilor din raport și continuitatea la predarea AI</summary>
+
+```yaml
+testChanges:
+  - id: RAG-DOMAIN-REPORTING-20261129
+    status: VERIFIED
+    base: 5ba3980789490d8f15b8c856fc32d40cfa974441
+    expires: 2026-12-29
+    reason: Califică independent volumul capturilor inline și anvelopa combinată a raportului consumatorului, păstrând fiecare comparație, eșec, corp complet, etapă de publicare și sigiliu al cititorului.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap
+      negative:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#invalidProfileCouplingIsRejectedBeforeAnyChildStarts
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/BoundedReportProbe.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java
+      - config/atf-component-reader-seals.json
+      - config/report-heap-profile.json
+  - id: RAG-DOMAIN-WEB-20261129
+    status: VERIFIED
+    base: 5ba3980789490d8f15b8c856fc32d40cfa974441
+    expires: 2026-12-29
+    reason: Respinge recentrarea neautorizată a mâinii când este depusă o carte a AI-ului, păstrând limitele legale ale eliminării de către jucător și geometria stabilă pentru trei până la șase locuri.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.browser.WebTableContinuityComponentTest#successiveDealContinuityOraclePassesInTheWebComponentOwner
+      negative:
+        - atf.tests.reporting.browser.WebTableContinuityComponentTest#aiDriftAndMalformedTracesAreRejectedByTheSameContinuityOracle
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/WebTableContinuityComponentTest.java
+      - atf-ui-browser/tests/table-continuity.test.mjs
+```
+
+</details>
