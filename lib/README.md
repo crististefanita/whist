@@ -37,7 +37,7 @@ For example, declare `atf.api:atf-reporting:<versiunea din POM>` as a dependency
 ## Identity and verification
 
 - One JAR/POM pair per library, the index and five guides, directly in lib.
-- In ATF, pom.xml selects versions; [platform library provenance](../docs/platform/library-provenance.json) records hashes and origin outside the repository root.
+- In ATF, pom.xml selects versions; [library provenance](library-provenance.json) records hashes and origin beside the distributed binaries.
 - Governance and acceptance run in TMP; each consumer verifies its own profile and classpath.
 
 ## Choice of minimum verification

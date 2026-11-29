@@ -1257,15 +1257,15 @@ testChanges:
       - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
   - id: LIBRARY-PROVENANCE-RELOCATION
     status: VERIFIED
-    base: 9a7b3a9107ecb7b70eeed7729d9df3bd306dc0e1
+    base: 5b226d8370679dbbaa8654b5718e6d95a9f6acff
     expires: 2026-12-29
-    reason: Move the binary provenance manifest into its platform documentation owner while preserving its exact bytes, JAR/POM hashes and consumer acceptance; reject a root-only legacy copy.
+    reason: Move the binary provenance manifest beside the distributed platform libraries while preserving its exact bytes, JAR/POM hashes and consumer acceptance; reject copies in the platform docs or repository root.
     proof: 'mvn -o -pl atf-tests -am -Dtest=PlatformLibraryIntegrityTest,PlatformLibraryContractTest,CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:
-        - atf.libraries.PlatformLibraryIntegrityTest#provenanceLivesWithPlatformDocsAndRejectsRootPlacement
+        - atf.libraries.PlatformLibraryIntegrityTest#provenanceLivesWithLibrariesAndRejectsPlatformDocsPlacement
       negative:
-        - atf.libraries.PlatformLibraryIntegrityTest#rejectsUntrustedNativeCatalogAndEmbeddedPomEvenWhenOuterHashesAreUpdated
+        - atf.libraries.PlatformLibraryIntegrityTest#rejectsProvenanceStoredOnlyWithPlatformDocs
     paths:
       - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
       - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java

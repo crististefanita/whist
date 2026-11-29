@@ -43,8 +43,8 @@ Console and Mock do not depend on Reporting, Validation or application modules. 
 ## Identity and integrity
 
 - [Root POM](../../pom.xml) selects the actual coordinates and versions.
-- `lib` contains one physical JAR/POM pair for each library, directly in the directory, along with the README index and the five user guides.
-- [`library-provenance.json`](library-provenance.json) keeps library hashes, producer inputs, the native-test catalog and the current acceptance reference. It belongs beside this platform record, not in the repository root.
+- `lib` contains one physical JAR/POM pair for each library, directly in the directory, along with the README index, the five user guides and the provenance manifest.
+- [`library-provenance.json`](../../lib/library-provenance.json) records library hashes, producer inputs, the native-test catalog and the current acceptance reference beside the distributed binaries.
 - The JAR-embedded POM matches the adjacent published POM byte for byte.
 - Parallel sources, additional versions, incomplete pairs and nested artifact stores are rejected.
 - Delivery records and concrete checks remain external, preserving original integrity.
