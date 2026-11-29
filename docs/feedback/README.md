@@ -26,6 +26,13 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 - Pachetele offline au criterii delimitate de componentă/guvernanță; pragurile de acceptanță și cercetare păstrează cerințele de dispozitiv, consumator, bibliotecă ori date noi.
 - Fiecare ID este unic între categorii și indică registrul proprietar.
 
+### Ultimele subcriterii de componentă verificate — 2026-11-29
+
+- **AI-02:** rezultatul partidelor pereche înregistrează acum nanosecundele de căutare AI per loc, separat pentru control și Joc la 0, cu ordinea execuției alternată după paritatea seed-ului. Un lot natural nou de 16 partide a trecut pentru ambele programe, 3–6 locuri și seriile pornite/oprite; a observat 0 conversii din scor exact zero în 72 de rezultate de jucător. Contractul de măsurare/ordine este verificat, nu și frecvența conversiilor, efectul asupra clasamentului sau latența reprezentativă; încălzirea și loturile mai mari rămân deschise.
+- **WEB-11:** componenta comună pentru fața cărții verifică text-presentation pentru toate cele 52 de perechi rang/simbol, în forma din mână și în cea compactă de pe masă. Verificarea redării în Chrome Android pentru mâna de 17 cărți rămâne deschisă.
+
+Acestea sunt progrese verificate în două priorități existente, nu priorități închise. Păstrați scorurile și numărul pragurilor deschise până la trecerea criteriilor de acceptanță înregistrate.
+
 - Selectați ID-uri explicite înaintea unei iterații și numiți-le în auditul și răspunsul final.
 - Un subcriteriu calificat nu închide pragul părinte; eliminați doar criteriile finalizate și precizați limita rămasă.
 - Indexul prioritizează lucrări din registrele tematice; numărul rândurilor sale nu numără iterațiile finalizate.
@@ -52,9 +59,9 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 | UI-01 | P1 | 86 | Califică antetul, chenarele și notificările pe APK-urile consumatorilor și verifică nativ intrarea Unicode a numelui. [Registru](ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
 | UI-02 | P2 | 84 | Calificați rolurile comune ale comenzilor și acțiunilor secundare și derularea pe APK-urile consumatorilor în RO/EN cu text mărit. [Registru](ATF_CardUi_Extraction.md#acceptanța-acțiunilor-de-rezultat) |
 | RAG-21 | P2 | 84 | Componentele existente dovedesc reluarea legată de sursă, populația exactă a invocărilor și paritatea raport/JUnit pentru lansatorul determinist. Nu există un coordonator LangGraph executabil sau o comparație măsurată; paritatea grafului și pragurile de recuperare/supraîncărcare rămân deschise. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |
-| AI-02 | P2 | 82 | Măsoară ocaziile, conversiile la 500, efectul asupra clasamentului și latența pe loturi noi, cu joc natural separat de prefixul controlat. [Registru](ATF_Ai.md#joc-la-0) |
+| AI-02 | P2 | 82 | Componenta de partide pereche raportează acum latența căutării AI per loc, separat pentru ambele brațe și ambele programe, cu ordinea alternată după paritatea seed-ului. Încă trebuie măsurate ocaziile, conversiile la 500, efectul asupra clasamentului și latența reprezentativă după încălzire, pe loturi noi suficient de mari; jocul natural rămâne separat de prefixul controlat. [Registru](ATF_Ai.md#joc-la-0) |
 | WEB-07 | P2 | 79 | Califică setările, reluarea, Joacă din nou și istoricul în APK și Chrome pe același Android, în RO/EN și cu text mărit. [Registru](ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
-| WEB-11 | P2 | 78 | Califică rangurile și glifele într-o mână de 17 cărți, la text mărit pe Chrome Android. [Registru](ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
+| WEB-11 | P2 | 78 | Componenta comună verifică text-presentation pentru toate perechile rang/simbol în formele din mână și compactă de pe masă. Mai trebuie calificată redarea glifelor și accesul la toate cele 17 cărți, la text mărit în Chrome Android. [Registru](ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
 | WEB-15 | P2 | 77 | Finalizează calificarea adoptării în consumatorii rămași, păstrând hash-urile JAR-urilor de execuție/teste și adaptoarele specifice jocului. [Registru](ATF_UiBrowser.md#adoptarea-pachetului-comun) |
 
 ## Responsabilitatea schimbării

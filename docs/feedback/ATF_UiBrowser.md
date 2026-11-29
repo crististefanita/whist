@@ -15,7 +15,7 @@ Acceptanța în Chrome Android pe același dispozitiv rămâne deschisă; emular
 | ID | Probă rămasă | Criteriu de închidere |
 |---|---|---|
 | WEB-07 | Cel mult două mâini românești 1–8–1 cu patru locuri, de la același checkpoint legal în APK și Chrome pe Android. | Compară mutările legale, actorul, ultima carte și colectarea, scorul și istoricul cu ajustări. Verifică setările, Realizările, Joacă din nou și reluarea după redeschidere în RO/EN, cu text normal și mărit. |
-| WEB-11 | Mâna maximă în Chrome Android la 360 × 800 și 414 × 896, cu text mărit. | Confirmă accesul la toate cele 17 cărți, inclusiv la A, K, Q, J și `10`. Compară glifele în mână, pe masă și la colectare, inclusiv în browser fără `font-variant-emoji`. |
+| WEB-11 | Mâna maximă în Chrome Android la 360 × 800 și 414 × 896, cu text mărit. | Confirmă accesul la toate cele 17 cărți, inclusiv la A, K, Q, J și `10`. Compară glifele în mână, pe masă și la colectare, inclusiv în browser fără `font-variant-emoji`. Componenta comună verifică și text-presentation pentru fiecare pereche rang/simbol, atât în mână, cât și în forma compactă de pe masă; aceasta nu înlocuiește acceptanța redării native în Chrome. |
 
 Folosiți același profil util și documentați densitatea, scara textului, limba, versiunea browserului și hash-ul APK-ului. Comparați geometria după zonele rezervate sistemului. Înregistrați separat rotunjirea marginilor, măsurarea fonturilor și zonele interactive. [Matricea de afișaj](../testing/ATF_Display.md)
 
@@ -32,7 +32,7 @@ Deciziile AI, seriile și Jocul la 0 se extind prin componente cu oracol de dome
 
 ## WEB-16 Suprafața de joc responsivă și tipografia meniurilor
 
-**P1 · 88/100 · Încadrarea proporțională calibrată după APK și contractele portabile sunt disponibile; acceptanța APK/browser pe același dispozitiv rămâne deschisă.**
+**P1 · 90/100 · Încadrarea proporțională calibrată după APK și contractele portabile sunt disponibile; acceptanța APK/browser pe același dispozitiv rămâne deschisă.**
 
 Whist partajează politicile native ale locurilor, cărților și animațiilor. Păstrați această graniță și calificați independent randările fizice.
 
