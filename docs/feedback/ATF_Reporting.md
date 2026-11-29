@@ -27,9 +27,9 @@ The [Gradle component guide](../testing/ATF_GradleComponents.md#bounded-matrix-i
 
 - [ ] Expose independent rendering and navigation peak measurements in the library. Consumer receipts currently observe their combined boundary; cumulative pool peaks cannot substitute isolated phase peaks.
 - [ ] Reduce repeated full-document copies inside generic rendering and DOM verification. Streaming consumer seals avoid an extra local copy but do not establish the library's allocation behavior.
-- [ ] Qualify the remaining resource envelope, especially capture volume and interactions between large comparisons and mandatory bodies. The consumer component now varies comparison count, body size and failure density independently, retains all deliberate failures and verifies the artifact guard; it does not qualify every report below that guard.
+- [ ] Qualify the remaining resource envelope inside the generic library. The consumer component now varies comparison count, body size, failure density and inline capture volume independently, then runs a combined envelope of all four. It retains every deliberate failure, full body and declared capture and verifies the artifact guard; it does not qualify every report below that guard.
 
-The consumer component binds four isolated profiles to the pinned reporting-library receipt and verifies the named render/finalize, verify and promote stages, their durations and cumulative pool bounds. It deliberately reports rendering/navigation as one combined library phase; this consumer contract does not satisfy the independent peak or copy-reduction criteria above.
+The consumer component binds six isolated profiles to the pinned reporting-library receipt and verifies the named render/finalize, verify and promote stages, their durations and cumulative pool bounds. It deliberately reports rendering/navigation as one combined library phase; this consumer contract does not satisfy the independent peak or copy-reduction criteria above.
 
 [Verified component publication](../reporting/ATF_Audit.md#verified-component-publication) owns private staging, pre-promotion inspection, atomic replacement and original-cause diagnostics. Keep those regression boundaries active; the remaining criteria concern native resource behavior and library allocation.
 

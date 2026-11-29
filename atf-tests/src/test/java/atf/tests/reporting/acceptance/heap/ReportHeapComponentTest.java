@@ -32,9 +32,9 @@ class ReportHeapComponentTest {
         var source = GovernanceProject.locateProjectRoot();
         var profile = new ObjectMapper().readTree(source.resolve("config/report-heap-profile.json").toFile());
         inputs.add("Declared resource profile", profile.toPrettyString());
-        inputs.add("Independent expected population", "Every profile contains comparisons rows and exactly capturedFailures deliberate mismatches. Each full body is owner=i; value=x repeated valueCharacters times; final=i;. Two additional PNG-signature comparisons pass. Synthetic rows are not extra JUnit tests.");
+        inputs.add("Independent expected population", "Every profile contains comparisons rows, exactly capturedFailures deliberate mismatches and mediaImages inline PNG comparisons. Each full body is owner=i; value=x repeated valueCharacters times; final=i;. Synthetic rows are not extra JUnit tests.");
         assertOrthogonalProfileMatrix(profile);
-        inputs.add("Qualification limits", "Real pinned Reporting JAR; isolated child per consumer profile; comparison count, body size and failure density vary one axis at a time. Repeated synthetic PNG bytes only; no product screenshots, emulator or APK. Rendering and navigation remain one combined opaque library phase; pool peaks are cumulative upper bounds, not isolated phase measurements.");
+        inputs.add("Qualification limits", "Real pinned Reporting JAR; isolated child per consumer profile; comparison count, body size, failure density and capture count vary independently, followed by a combined envelope profile. Synthetic PNG bytes only; no product screenshots, emulator or APK. Rendering and navigation remain one combined opaque library phase; pool peaks are cumulative upper bounds, not isolated phase measurements.");
         for (JsonNode candidate : profile.path("profiles")) verifyPopulation(inputs, profile, candidate);
     }
 
@@ -51,7 +51,7 @@ class ReportHeapComponentTest {
 
     private static void assertOrthogonalProfileMatrix(JsonNode profile) {
         assertEquals("WHIST_REPORT_HEAP_QUALIFICATION", profile.path("kind").asText());
-        assertEquals(4, profile.path("profiles").size(), "Baseline and three independent resource axes are declared");
+        assertEquals(6, profile.path("profiles").size(), "Baseline, four isolated resource axes and one combined envelope are declared");
         assertTrue(profile.path("childHeapMiB").asInt() > 0 && profile.path("childHeapMiB").asInt() <= 768,
                 "The profile cannot silently increase the suite heap");
         assertEquals(atf.android.evidence.component.publication.ComponentReportPublication.DEFAULT_MAX_BYTES,
@@ -60,6 +60,7 @@ class ReportHeapComponentTest {
         assertTrue(baseline.path("comparisons").asInt() > 0 && baseline.path("valueCharacters").asInt() > 0,
                 "The baseline is positive");
         assertEquals(1, baseline.path("capturedFailures").asInt(), "The baseline keeps one failure");
+        assertEquals(2, baseline.path("mediaImages").asInt(), "The baseline keeps two inline captures");
         var names = new java.util.HashSet<String>();
         for (JsonNode candidate : profile.path("profiles")) {
             String name = candidate.path("name").asText();
@@ -67,27 +68,43 @@ class ReportHeapComponentTest {
             int comparisons = candidate.path("comparisons").asInt();
             int characters = candidate.path("valueCharacters").asInt();
             int failures = candidate.path("capturedFailures").asInt();
+            int images = candidate.path("mediaImages").asInt();
             assertTrue(comparisons > 0 && failures > 0 && failures <= comparisons && characters > 0,
                     "Each profile has a valid independent population: " + name);
+            assertTrue(images > 0 && images <= 64, "Each profile keeps a bounded, positive inline capture population: " + name);
             if (name.equals("baseline")) {
                 assertEquals(baseline.path("comparisons").asInt(), comparisons);
                 assertEquals(baseline.path("valueCharacters").asInt(), characters);
                 assertEquals(baseline.path("capturedFailures").asInt(), failures);
+                assertEquals(baseline.path("mediaImages").asInt(), images);
             } else if (name.equals("comparison-volume")) {
                 assertTrue(comparisons > baseline.path("comparisons").asInt());
                 assertEquals(baseline.path("valueCharacters").asInt(), characters);
                 assertEquals(baseline.path("capturedFailures").asInt(), failures);
+                assertEquals(baseline.path("mediaImages").asInt(), images);
             } else if (name.equals("body-volume")) {
                 assertEquals(baseline.path("comparisons").asInt(), comparisons);
                 assertTrue(characters > baseline.path("valueCharacters").asInt());
                 assertEquals(baseline.path("capturedFailures").asInt(), failures);
+                assertEquals(baseline.path("mediaImages").asInt(), images);
             } else if (name.equals("failure-density")) {
                 assertEquals(baseline.path("comparisons").asInt(), comparisons);
                 assertEquals(baseline.path("valueCharacters").asInt(), characters);
                 assertTrue(failures > baseline.path("capturedFailures").asInt());
+                assertEquals(baseline.path("mediaImages").asInt(), images);
+            } else if (name.equals("capture-volume")) {
+                assertEquals(baseline.path("comparisons").asInt(), comparisons);
+                assertEquals(baseline.path("valueCharacters").asInt(), characters);
+                assertEquals(baseline.path("capturedFailures").asInt(), failures);
+                assertTrue(images > baseline.path("mediaImages").asInt());
+            } else if (name.equals("combined-envelope")) {
+                assertTrue(comparisons > baseline.path("comparisons").asInt());
+                assertTrue(characters > baseline.path("valueCharacters").asInt());
+                assertTrue(failures > baseline.path("capturedFailures").asInt());
+                assertTrue(images > baseline.path("mediaImages").asInt());
             } else throw new AssertionError("Unowned consumer profile axis: " + name);
         }
-        assertEquals(List.of("baseline", "body-volume", "comparison-volume", "failure-density"),
+        assertEquals(List.of("baseline", "body-volume", "capture-volume", "combined-envelope", "comparison-volume", "failure-density"),
                 names.stream().sorted().toList(), "Every declared axis has exactly one owner");
     }
 
@@ -96,6 +113,7 @@ class ReportHeapComponentTest {
         int population = candidate.path("comparisons").asInt();
         int characters = candidate.path("valueCharacters").asInt();
         int failures = candidate.path("capturedFailures").asInt();
+        int imageCount = candidate.path("mediaImages").asInt();
         Path directory = Files.createDirectory(root.resolve(name));
         Path log = directory.resolve("child.log");
         String java = Path.of(System.getProperty("java.home"), "bin",
@@ -103,6 +121,7 @@ class ReportHeapComponentTest {
         var process = new ProcessBuilder(java, "-Xmx" + profile.path("childHeapMiB").asInt() + "m", "-XX:ActiveProcessorCount=2",
                 "-Djava.io.tmpdir=" + directory, "-cp", System.getProperty("java.class.path"), BoundedReportProbe.class.getName(),
                 directory.toString(), Integer.toString(population), Integer.toString(characters), Integer.toString(failures),
+                Integer.toString(imageCount),
                 profile.path("maximumReportBytes").asText(), profile.path("bodyPartCharacters").asText())
                 .redirectErrorStream(true).redirectOutput(log.toFile()).start();
         boolean finished;
@@ -124,7 +143,9 @@ class ReportHeapComponentTest {
         assertEquals(name, observed.path("profile").asText());
         assertEquals(population, observed.path("comparisons").asInt());
         assertEquals(failures, observed.path("capturedFailures").asInt(), "Every deliberate mismatch remains visible");
-        assertEquals(2, observed.path("mediaComparisons").asInt(), "Synthetic PNG validations have their own authored assertion owners");
+        assertEquals(imageCount, observed.path("mediaComparisons").asInt(), "Synthetic PNG validations have their own authored assertion owners");
+        assertEquals(imageCount, observed.path("mediaImages").asInt(), "The physical HTML retains the declared image population");
+        assertTrue(observed.path("inlinePngCharacters").asLong() > 0, "The report records the inline payload volume");
         assertTrue(observed.path("profileParity").asBoolean(), "All authored comparison identities and body labels remain in the physical HTML");
         assertTrue(observed.path("mandatoryPngRetained").asBoolean(), "The original synthetic PNG remains inline after finalization");
         assertEquals(population, observed.path("completeValuesVerified").asInt(),

@@ -110,4 +110,11 @@ test('successive eight-to-one-card hands preserve table geometry and authorize o
 test('empty, malformed and unconfirmed-removal traces cannot pass silently',()=>{
  assert.throws(()=>tableContinuity([]),TypeError);const a=sample(),b=sample();b.handFaces=[card('K♥',25)];
  assert.throws(()=>tableContinuity([a,b]),/lacks its deposited/);b.handFaces=sample().handFaces;b.seats=[{rectangle:[null,20,50,70]}];assert.throws(()=>tableContinuity([a,b]),/finite rectangle/);
+ for(const players of [3,4,5,6]){
+  const trace=phaseTrace(players),aiTurn=structuredClone(trace[1]);
+  aiTurn.handFaces=[card('K♥',25)];aiTurn.played=[{key:'1/A♠',rectangle:[115,230,50,70]}];
+  assert.throws(()=>tableContinuity([trace[0],aiTurn]),/lacks its deposited/,
+   `${players} seats: an AI deposit cannot authorize recentering the human fan`);
+ }
+ console.log('AI handoff rejection observations: an AI-owned card never authorizes a human hand removal for three to six seats');
 });

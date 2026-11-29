@@ -4755,3 +4755,42 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary>RAG-40 and RAG-41: report capture envelope and AI handoff continuity</summary>
+
+```yaml
+testChanges:
+  - id: RAG-DOMAIN-REPORTING-20261129
+    status: VERIFIED
+    base: 5ba3980789490d8f15b8c856fc32d40cfa974441
+    expires: 2026-12-29
+    reason: Qualify independent inline-capture volume and the combined consumer report envelope while preserving every comparison, failure, full body, publication stage and reader seal.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap
+      negative:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#invalidProfileCouplingIsRejectedBeforeAnyChildStarts
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/BoundedReportProbe.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java
+      - config/atf-component-reader-seals.json
+      - config/report-heap-profile.json
+  - id: RAG-DOMAIN-WEB-20261129
+    status: VERIFIED
+    base: 5ba3980789490d8f15b8c856fc32d40cfa974441
+    expires: 2026-12-29
+    reason: Reject unauthorized hand recentering when an AI-owned card is deposited, while preserving legal human-removal boundaries and stable geometry for three to six seats.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=AtfReportingComponentSuite -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.browser.WebTableContinuityComponentTest#successiveDealContinuityOraclePassesInTheWebComponentOwner
+      negative:
+        - atf.tests.reporting.browser.WebTableContinuityComponentTest#aiDriftAndMalformedTracesAreRejectedByTheSameContinuityOracle
+    paths:
+      - atf-tests/src/test/java/atf/tests/reporting/browser/WebTableContinuityComponentTest.java
+      - atf-ui-browser/tests/table-continuity.test.mjs
+```
+
+</details>
