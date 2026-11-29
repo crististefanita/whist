@@ -63,18 +63,18 @@ class PlatformLibraryIntegrityTest {
     }
 
     @Test void provenanceLivesWithPlatformDocsAndRejectsRootPlacement() throws Exception {
-        Path project = PlatformLibrarySurface.workspace();
-        Path provenance = PlatformLibrarySurface.provenance(project);
+        prepare("console");
+        Path provenance = PlatformLibrarySurface.provenance(root);
         AuditedAssertions.assertTrue(Files.isRegularFile(provenance), "Library provenance belongs to platform documentation");
-        AuditedAssertions.assertFalse(Files.exists(project.resolve("library-provenance.json")),
+        AuditedAssertions.assertFalse(Files.exists(root.resolve("library-provenance.json")),
                 "The repository root must not retain a duplicate provenance manifest");
 
-        Path legacyRootCopy = project.resolve("library-provenance.json");
+        Path legacyRootCopy = root.resolve("library-provenance.json");
         Files.move(provenance, legacyRootCopy);
         try {
             AuditedAssertions.assertEquals("LIB-PROVENANCE-MISSING",
                     AuditedAssertions.assertThrows(IllegalStateException.class,
-                            () -> new PlatformLibrarySurface(project, "console").inspect()).getMessage());
+                            () -> new PlatformLibrarySurface(root, "console").inspect()).getMessage());
         } finally {
             Files.move(legacyRootCopy, provenance);
         }

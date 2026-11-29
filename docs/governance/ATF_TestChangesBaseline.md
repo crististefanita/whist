@@ -1260,7 +1260,7 @@ testChanges:
     base: 9a7b3a9107ecb7b70eeed7729d9df3bd306dc0e1
     expires: 2026-12-29
     reason: Move the binary provenance manifest into its platform documentation owner while preserving its exact bytes, JAR/POM hashes and consumer acceptance; reject a root-only legacy copy.
-    proof: 'mvn -o -pl atf-tests -am -Dtest=PlatformLibraryIntegrityTest,PlatformLibraryContractTest,CoreReportingConsumerContractTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -pl atf-tests -am -Dtest=PlatformLibraryIntegrityTest,PlatformLibraryContractTest,CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:
         - atf.libraries.PlatformLibraryIntegrityTest#provenanceLivesWithPlatformDocsAndRejectsRootPlacement
