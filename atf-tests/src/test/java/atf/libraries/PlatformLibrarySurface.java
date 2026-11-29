@@ -130,7 +130,7 @@ public record PlatformLibrarySurface(Path root, String artifact) {
 
     public static void assertFlatLayout(Path root) throws Exception {
         var expected = new java.util.HashSet<String>();
-        expected.addAll(List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md"));
+        expected.addAll(List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "library-provenance.json"));
         for (String artifact : List.of("core", "reporting", "console", "mock", "test-kit")) {
             String version = version(root, artifact);
             if (!version.isBlank()) for (String extension : List.of("jar", "pom")) expected.add("atf-" + artifact + "-" + version + "." + extension);
@@ -150,7 +150,7 @@ public record PlatformLibrarySurface(Path root, String artifact) {
     private JsonNode metadata() throws Exception {
         return provenanceDocument(root).path("platformLibraries").path(artifact);
     }
-    public static Path provenance(Path root) { return root.resolve("docs/platform/library-provenance.json"); }
+    public static Path provenance(Path root) { return root.resolve("lib/library-provenance.json"); }
     private JsonNode provenanceDocument(Path root) throws Exception {
         Path file = provenance(root);
         require(Files.isRegularFile(file), "LIB-PROVENANCE-MISSING");

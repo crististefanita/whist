@@ -37,7 +37,7 @@ Declarați, de exemplu, `atf.api:atf-reporting:<versiunea din POM>` în dependen
 ## Identitate și verificare
 
 - O singură pereche JAR/POM per bibliotecă, indexul și cele cinci ghiduri, direct în lib.
-- În ATF, pom.xml selectează versiunile; [proveniența bibliotecilor platformei](../docs/platform/library-provenance.json) păstrează hash-urile și originea în afara rădăcinii depozitului.
+- În ATF, pom.xml selectează versiunile; [proveniența bibliotecilor](library-provenance.json) păstrează hash-urile și originea lângă binarele distribuite.
 - Guvernanța și acceptanța rulează în TMP; fiecare consumer verifică propriul profil și classpath.
 
 ## Alegerea verificării minime

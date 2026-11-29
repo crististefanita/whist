@@ -62,22 +62,26 @@ class PlatformLibraryIntegrityTest {
         }
     }
 
-    @Test void provenanceLivesWithPlatformDocsAndRejectsRootPlacement() throws Exception {
+    @Test void provenanceLivesWithLibrariesAndRejectsPlatformDocsPlacement() throws Exception {
         prepare("console");
         Path provenance = PlatformLibrarySurface.provenance(root);
-        AuditedAssertions.assertTrue(Files.isRegularFile(provenance), "Library provenance belongs to platform documentation");
+        AuditedAssertions.assertTrue(Files.isRegularFile(provenance), "Library provenance belongs beside the distributed libraries");
+        AuditedAssertions.assertFalse(Files.exists(root.resolve("docs/platform/library-provenance.json")),
+                "Platform documentation must not retain a second provenance manifest");
         AuditedAssertions.assertFalse(Files.exists(root.resolve("library-provenance.json")),
                 "The repository root must not retain a duplicate provenance manifest");
+        new PlatformLibrarySurface(root, "console").inspect();
+    }
 
-        Path legacyRootCopy = root.resolve("library-provenance.json");
-        Files.move(provenance, legacyRootCopy);
-        try {
-            AuditedAssertions.assertEquals("LIB-PROVENANCE-MISSING",
-                    AuditedAssertions.assertThrows(IllegalStateException.class,
-                            () -> new PlatformLibrarySurface(root, "console").inspect()).getMessage());
-        } finally {
-            Files.move(legacyRootCopy, provenance);
-        }
+    @Test void rejectsProvenanceStoredOnlyWithPlatformDocs() throws Exception {
+        prepare("console");
+        Path provenance = PlatformLibrarySurface.provenance(root);
+        Path platformDocsCopy = root.resolve("docs/platform/library-provenance.json");
+        Files.createDirectories(platformDocsCopy.getParent());
+        Files.move(provenance, platformDocsCopy);
+        AuditedAssertions.assertEquals("LIB-PROVENANCE-MISSING",
+                AuditedAssertions.assertThrows(IllegalStateException.class,
+                        () -> new PlatformLibrarySurface(root, "console").inspect()).getMessage());
     }
 
     @Test void gradleAuditFixturesFollowThePomSelectedTestKitPair() throws Exception {

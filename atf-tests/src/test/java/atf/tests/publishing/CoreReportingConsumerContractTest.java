@@ -55,7 +55,9 @@ class CoreReportingConsumerContractTest {
     void allLibrariesLoadTheDeclaredSingleFlatJar() throws Exception {
         Path root = atf.libraries.PlatformLibrarySurface.workspace();
         assertTrue(Files.isRegularFile(atf.libraries.PlatformLibrarySurface.provenance(root)),
-                "Library provenance must remain with platform documentation");
+                "Library provenance must remain beside the distributed libraries");
+        assertTrue(Files.notExists(root.resolve("docs/platform/library-provenance.json")),
+                "Platform documentation must not retain a duplicate provenance manifest");
         assertTrue(Files.notExists(root.resolve("library-provenance.json")),
                 "The repository root must not contain the library provenance manifest");
         String pom = Files.readString(root.resolve("pom.xml"));

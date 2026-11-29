@@ -26,6 +26,7 @@ class PlatformLibraryContractTest {
         Files.writeString(root.resolve("pom.xml"), "<project><properties><atf.console.version>fixture</atf.console.version>"
                 + "<atf.mock.version>fixture</atf.mock.version></properties></project>");
         Path lib = Files.createDirectory(root.resolve("lib"));
+        Files.writeString(lib.resolve("library-provenance.json"), "{}\n");
         for (String guide : List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md")) Files.writeString(lib.resolve(guide), "# Library usage\n");
         for (String artifact : List.of("console", "mock")) for (String extension : List.of("jar", "pom"))
             Files.writeString(lib.resolve("atf-" + artifact + "-fixture." + extension), "fixture");
@@ -45,6 +46,7 @@ class PlatformLibraryContractTest {
         assertThrows(IllegalStateException.class, () -> PlatformLibrarySurface.assertFlatLayout(root), "The usage guides are required");
         var guides = List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md");
         for (String guide : guides) Files.writeString(lib.resolve(guide), "# Usage\n");
+        Files.writeString(lib.resolve("library-provenance.json"), "{}\n");
         PlatformLibrarySurface.assertFlatLayout(root);
         for (String guide : guides) {
             Path file = lib.resolve(guide); Files.delete(file);
