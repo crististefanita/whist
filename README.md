@@ -4,12 +4,35 @@
 
 Whist Lab is a local trick-taking game for 3–6 players and a laboratory for verifying its rules, interfaces and playing policies. Android and browser editions use the same Java engine; the project keeps game correctness, rendered behavior and release qualification as distinct verification responsibilities.
 
-| Area | What it provides |
-|---|---|
-| Game | Legal commands, bidding, tricks, settlement and score history. |
-| Applications | Active Android and Web adapters; the iOS bridge is parked. |
-| Research | Offline policy comparisons on controlled deals, separate from release acceptance. |
-| Evidence | JVM comparisons, platform checks, Extent reports and a versioned release dossier. |
+### At a glance — modules and responsibilities
+
+| Area | Modules or source paths | Responsibility |
+|---|---|---|
+| Rules and policy | `game-core`, `whist-presentation`, `ai-lab`, `card-table-names` | Legal commands, scoring, Whist projections and offline policy evaluation. |
+| Shared presentation | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Portable table contracts with platform-specific Android and Web rendering adapters. |
+| Applications | `app` | Android client; the browser client is built from `card-table-web`. |
+| Verification | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Rule validation, Android scenarios, component evidence and project governance. |
+| Release | `release-tools`, `scripts/`, `release/` | RAG qualification, build orchestration and the current delivery dossier. |
+
+The declared `ios-bridge` module is parked; iOS builds and qualification are out of scope.
+
+<details>
+<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
+
+| Technology | Responsibility in Whist | Canonical declaration |
+|---|---|---|
+| Java 21 · Java 17 bytecode targets | Maven ATF, validation and release tooling run on Java 21; Android and shared Gradle modules target Java 17. | [Maven compiler](pom.xml) · [Android UI module](whist-lab-app/atf-card-table-ui/build.gradle) |
+| Maven · Gradle 9.6.1 | Maven owns the ATF reactor; the pinned Gradle wrapper builds the Android app, shared presentation and JVM policy modules. | [Maven reactor](pom.xml) · [Gradle wrapper](whist-lab-app/gradle/wrapper/gradle-wrapper.properties) |
+| Android Gradle Plugin 9.5.0 · Android SDK 36 | Builds the native application and reusable Android table widgets. | [Gradle build](whist-lab-app/build.gradle) · [Android app](whist-lab-app/app/build.gradle) |
+| TeaVM 0.15.0 | Compiles the Java game path for the static browser edition. | [Browser dependencies](atf-ui-browser/pages/teavm-dependencies.xml) |
+| JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Maven governance/scenario tests and Gradle unit/component tests. | [Maven versions](pom.xml) · [Gradle audit fixtures](whist-lab-app/test-audit/build.gradle) |
+| ATF Reporting · ExtentReports 5.1.2 | Publishes auditable HTML for selected component and platform suites. Unit tests remain outside Extent. | [Reporting library contract](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
+| Playwright for Java 1.49.0 · Node.js | Headless browser interaction, static-site checks and offline policy tooling. | [Playwright dependency](atf-tests/pom.xml) · [Browser checks](atf-ui-browser/README.md) · [AI laboratory](whist-lab-app/ai-lab/README.md) |
+| PowerShell 7 | Coordinates isolated verification, RAG and release preparation. | [Script entry points](scripts/README.md) · [Release tools](release-tools/README.md) |
+
+The versions above summarize the current build declarations; the linked POMs, Gradle files and dependency manifests remain authoritative.
+
+</details>
 
 ## Game
 
