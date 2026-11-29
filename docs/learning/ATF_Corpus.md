@@ -87,8 +87,8 @@ Publication uses a sibling on the same filesystem. This is a cooperative-writer 
 
 Pure unit tests cover the publisher's filesystem boundaries and error retention. Auditable [publication components](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) generate legal games locally, compare source and published hashes independently, and control concurrent writers and write/promotion faults; they require neither an external archive nor screenshots.
 
-- **Hard-stop recovery:** a child test leaves the production claim and private stage in place. It proves that a live competitor is refused, observes child termination, rechecks the exact claim and source/copy hashes, then performs explicit owned cleanup and republishes.
-- **Limit:** this qualifies the generic directory publisher. Archive-scale curator traversal and its peak-resource/recovery profile remain open.
+- **Hard-stop recovery:** child tests leave the production claim and private stage in place for both the curator and paired-batch composer. They refuse a live competitor, observe child termination, recheck the exact claim inode/content and immutable source hashes, then remove only that owned stage and claim before re-running the original operation. Composer recovery verifies the original invocation and game bytes and the complete pair population.
+- **Limit:** the archive and pair data are generated locally in temporary storage. These components qualify production traversal and interruption behavior; they do not claim provenance or performance qualification for a retained historical external archive.
 
 A focused component measures deterministic set-cover selection on synthetic input:
 

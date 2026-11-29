@@ -63,6 +63,8 @@ public final class TestChangeReview {
             "atf-tests/tools/android-e2e-provenance.mjs", "atf-tests/tools/android-e2e-evidence.mjs",
             "atf-tests/tools/source-input-identity.mjs",
             "atf-tests/tools/prepare-android-e2e.mjs", "atf-tests/tools/apply-android-e2e.mjs",
+            "whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs",
+            "whist-lab-app/ai-lab/tools/qualification/learning-batches-hard-stop-child.mjs",
             "atf-ui-browser/tests/ro/cardtable/browser/WhistSurfaceContract.java",
             "atf-ui-browser/tests/whist-surface-contract.test.mjs",
             "atf-ui-browser/tests/shared-presentation.test.mjs", "atf-ui-browser/tests/trick-playback.mjs",
@@ -137,13 +139,19 @@ public final class TestChangeReview {
 
     public static List<String> requiredProofs(Path root, String base, String expectedCommit, LocalDate today)
             throws IOException, InterruptedException {
+        return requiredProofPlans(root, base, expectedCommit, today).stream()
+                .map(plan -> plan.identity().id()).toList();
+    }
+
+    public static List<TestChangeProof.Plan> requiredProofPlans(Path root, String base, String expectedCommit, LocalDate today)
+            throws IOException, InterruptedException {
         Review review = proofReview(root, base, today);
         if (!review.snapshot().head().equals(expectedCommit))
             throw TestChangeProof.failure("COMMIT", "staged checkout moved");
         String diff = GitTestChangeSnapshot.proofDiff(review.snapshot());
-        var required = new ArrayList<String>();
+        var required = new ArrayList<TestChangeProof.Plan>();
         for (Control control : review.verified().values()) {
-            required.add(plan(review.snapshot(), control, diff).identity().id());
+            required.add(plan(review.snapshot(), control, diff));
         }
         return List.copyOf(required);
     }

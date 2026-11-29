@@ -1,8 +1,8 @@
 package atf.tests.execution.components;
 
 import atf.tests.execution.proofs.StaticProofRun;
-import atf.tests.testchange.TestChangeProof;
 import atf.tests.testchange.TestChangeReview;
+import atf.tests.testchange.TestChangeProof;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.nio.file.Files;
@@ -17,8 +17,14 @@ import java.util.stream.Stream;
 public final class TestChangeProofExecution {
     public static void main(String[] args) throws Exception {
         if (args.length == 4 && args[0].equals("--list")) {
-            TestChangeReview.requiredProofs(Path.of(args[1]), args[2], args[3], LocalDate.now(ZoneOffset.UTC))
-                    .forEach(System.out::println);
+            var plans = TestChangeReview.requiredProofPlans(Path.of(args[1]), args[2], args[3], LocalDate.now(ZoneOffset.UTC));
+            var rows = plans.stream().map(plan -> {
+                var identity = plan.identity();
+                return Map.of("id", identity.id(), "base", identity.base(), "commit", identity.commit(),
+                        "diffSha256", identity.diffSha256());
+            }).toList();
+            new ObjectMapper().writeValue(System.out, rows);
+            System.out.println();
             return;
         }
         if (args.length != 7 && args.length != 8)

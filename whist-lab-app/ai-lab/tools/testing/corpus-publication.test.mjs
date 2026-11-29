@@ -249,3 +249,58 @@ test('hard-stopped active curator preserves the archive and recovers only after 
         if(child.exitCode===null&&child.signalCode===null){child.kill();await Promise.race([closed,delay(5000)]);}
     }
 });
+
+test('hard-stopped paired-batch composer preserves inputs and recovers only after exact claim validation',async t=>{
+    const root=await scratch(t),f=await batchFixture(root),output=path.join(root,'composed'),marker=path.join(root,'composer-ready.json');
+    const protocolFile=path.join(root,'protocol.json');await fs.writeFile(protocolFile,JSON.stringify(f.protocol));
+    const sourceRows=[...f.originals],sourceHashes=new Map();
+    for(const entry of sourceRows)sourceHashes.set(entry.file,hash(entry.bytes));
+    const corpusFiles=[];
+    for(const seat of [0,1,2,3])for(const kind of ['before','after'])
+        corpusFiles.push(path.join(f.corpus,'games','development',`pair-${seat}-${kind}.json`));
+    const corpusHashes=new Map();for(const file of corpusFiles)corpusHashes.set(file,hash(await fs.readFile(file)));
+    const childScript=fileURLToPath(new URL('../qualification/learning-batches-hard-stop-child.mjs',import.meta.url));
+    const child=spawn(process.execPath,[childScript,f.source,f.corpus,protocolFile,'development',output,marker],{stdio:['ignore','pipe','pipe']});let diagnostic='';
+    child.stdout.on('data',chunk=>{diagnostic+=chunk.toString();});child.stderr.on('data',chunk=>{diagnostic+=chunk.toString();});
+    const closed=new Promise(resolve=>child.once('close',(code,signal)=>resolve({code,signal})));
+    try{
+        const observed=await waitForPublisherMarker(marker,child,15000),claim=JSON.parse(observed.claimContent);
+        assert.equal(observed.pid,child.pid);assert.equal(observed.source,f.source);assert.equal(observed.corpus,f.corpus);assert.equal(observed.output,output);
+        assert.equal(claim.kind,'OWNED_DIRECTORY_PUBLICATION');assert.equal(claim.destination,output);
+        assert.equal(path.dirname(await fs.realpath(observed.stage)),await fs.realpath(root));
+        assert.ok(path.basename(observed.stage).startsWith('.composed.pending-'));
+        assert.equal(path.basename(path.dirname(observed.stagedFile)),'invocations');
+        assert.equal((await fs.lstat(observed.stage)).isSymbolicLink(),false);assert.equal(await exists(output),false);
+        assert.equal(await fs.readFile(observed.stagedFile).then(bytes=>bytes.length),0);
+        const claimStat=await fs.lstat(observed.claimPath);
+        assert.equal(claimStat.dev,observed.claimDev);assert.equal(claimStat.ino,observed.claimIno);
+        assert.equal(await fs.readFile(observed.claimPath,'utf8'),observed.claimContent);
+        await assert.rejects(composeBatches([f.source],f.corpus,f.protocol,'development',output),
+            error=>error.code==='EEXIST'&&error.message.includes('PUBLICATION_BUSY'));
+        assert.equal(await exists(output),false);
+        assert.equal(child.kill('SIGKILL'),true,diagnostic);
+        const stopped=await Promise.race([closed,delay(5000).then(()=>null)]);
+        assert.ok(stopped,'The composer child must be observed stopped before recovery');assert.notEqual(stopped.code,0);
+        assert.equal(await fs.readFile(observed.claimPath,'utf8'),observed.claimContent);
+        const currentClaim=await fs.lstat(observed.claimPath);
+        assert.equal(currentClaim.dev,observed.claimDev);assert.equal(currentClaim.ino,observed.claimIno);
+        const stage=await fs.realpath(observed.stage);assert.equal(path.dirname(stage),await fs.realpath(root));
+        assert.equal(path.basename(stage).startsWith('.composed.pending-'),true);assert.equal(await exists(output),false);
+        for(const [file,expected] of sourceHashes)assert.equal(hash(await fs.readFile(file)),expected,'Original invocation bytes remain unchanged');
+        for(const [file,expected] of corpusHashes)assert.equal(hash(await fs.readFile(file)),expected,'Original game bytes remain unchanged');
+        await fs.rm(stage,{recursive:true,force:false});
+        const stillOwned=await fs.lstat(observed.claimPath);assert.equal(stillOwned.dev,observed.claimDev);assert.equal(stillOwned.ino,observed.claimIno);
+        assert.equal(await fs.readFile(observed.claimPath,'utf8'),observed.claimContent);await fs.unlink(observed.claimPath);
+        const recovered=await composeBatches([f.source],f.corpus,f.protocol,'development',output);
+        assert.equal(recovered.completedPairs,4);assert.equal(recovered.independentGameAudits,8);
+        for(const entry of f.originals)assert.equal(hash(await fs.readFile(entry.file)),hash(entry.bytes));
+        assert.equal(JSON.parse(await fs.readFile(path.join(output,'batch-provenance.json'))).completedPairs,4);
+        await noPrivateState(root,'composed');
+        console.log('Composer hard-stop observations: '+JSON.stringify({sourceFiles:sourceHashes.size,corpusFiles:corpusHashes.size,
+            originalInvocationHashesPreserved:true,originalGameHashesPreserved:true,liveCompetitorRefused:true,
+            forcedStopObserved:true,outputAbsentUntilExactRecovery:true,recoveryRequiredDeadWriterAndExactClaim:true,
+            recoveredPairs:recovered.completedPairs,recoveredGameAudits:recovered.independentGameAudits}));
+    }finally{
+        if(child.exitCode===null&&child.signalCode===null){child.kill();await Promise.race([closed,delay(5000)]);}
+    }
+});

@@ -146,8 +146,8 @@ $env:ATF_TEST_CHANGE_PROOF_ROOT = Join-Path $runRoot 'proofs'
 |---|---|
 | Selectors | Declare distinct `checks.positive` and `checks.negative` component methods in `package.Class#method` form. |
 | Negative control | The test injects the defect and asserts the expected rejection. Both the valid case and the rejection case must pass at the JUnit level. |
-| Identity | The receipt binds the control ID, base SHA, reviewed commit SHA and raw Git diff SHA-256, including blobs and file modes. |
-| Diff batch | One compilation feeds all required `VERIFIED` controls. Each control has its own JVM, log and HTML report. Publish `proofs` only after every control passes and the source and selection are reconfirmed. |
+| Identity | The receipt binds the control ID, base SHA, reviewed commit SHA and raw Git diff SHA-256, including blobs and file modes. Batch admission compares these fields with the exact plan row for that control. |
+| Diff batch | One compilation feeds all required `VERIFIED` controls. Each control has its own JVM, log and HTML report. Publish `proofs` only after every control passes and the full plan identity and source snapshot are reconfirmed. |
 | Execution | The launcher runs exactly the declared selectors and reconciles invocations with Extent. The receipt and HTML are stored together under the control ID. |
 | Verification | A changed executable input, protected diff or control, missing selectors, or an HTML hash mismatch blocks `VERIFIED` authorization. Only an admitted editorial descendant can reuse an original commit's proof. |
 | History | Keep prior controls in the register. A `VERIFIED` control applies only when its selection and proof match the reviewed diff. |
@@ -187,7 +187,7 @@ flowchart LR
 <details>
 <summary>Legend: omission and reuse have different meanings</summary>
 
-An unchanged domain is absent from the execution plan; its original evidence keeps its original commit and scope. Exclusion does not turn that evidence into a proof for a new control or source. A mixed diff restores every affected owner, and a missing or ambiguous owner blocks qualification.
+An unchanged domain is absent from the execution plan; its original evidence keeps its original commit and scope. Exclusion does not turn that evidence into a proof for a new control or source. A mixed diff restores every affected owner, and a missing or ambiguous owner blocks qualification. Reusing a passing control while rerunning another control is not yet supported: separate production, test, runtime and shared-dependency closures must first be admitted per control.
 
 </details>
 

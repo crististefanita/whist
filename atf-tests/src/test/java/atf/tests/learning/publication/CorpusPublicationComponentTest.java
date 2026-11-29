@@ -169,6 +169,27 @@ class CorpusPublicationComponentTest {
             AuditedAssertions.assertTrue(observation.path(field).asBoolean(), field + " must be observed by the original process");
     }
 
+    @Test void composerHardStopPreservesPairsAndRecoversByExactClaimIdentity(ComponentInputs inputs) throws Exception {
+        var root = GovernanceProject.locateProjectRoot();
+        inputs.add("Precondition", "The real paired-batch composer is force-stopped while writing its private invocation stage from generated legal fixtures. Recovery waits for confirmed process termination, checks the same claim inode/content and sibling stage, preserves every invocation and game hash, refuses a live competitor, then reruns the original composer. No external archive, APK, emulator or screenshot is used.");
+        String output = runNode(List.of("node", "--test", "--test-concurrency=1", "--test-name-pattern",
+                        "hard-stopped paired-batch composer preserves inputs",
+                        root.resolve("whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs").toString()),
+                root, Duration.ofSeconds(45), text -> inputs.add("Original composer interruption observations", text));
+        AuditedAssertions.assertTrue(output.contains("Composer hard-stop observations:"), output);
+        var observation = JSON.readTree(output.lines().filter(line -> line.contains("Composer hard-stop observations:"))
+                .findFirst().orElseThrow().split("Composer hard-stop observations:", 2)[1].trim());
+        AuditedAssertions.assertEquals(4, observation.path("sourceFiles").asInt());
+        AuditedAssertions.assertEquals(8, observation.path("corpusFiles").asInt());
+        AuditedAssertions.assertEquals(4, observation.path("recoveredPairs").asInt());
+        AuditedAssertions.assertEquals(8, observation.path("recoveredGameAudits").asInt());
+        for (String field : List.of("originalInvocationHashesPreserved", "originalGameHashesPreserved",
+                "liveCompetitorRefused", "forcedStopObserved", "outputAbsentUntilExactRecovery",
+                "recoveryRequiredDeadWriterAndExactClaim"))
+            AuditedAssertions.assertTrue(observation.path(field).asBoolean(), field + " must be observed by the original process");
+        inputs.add("Recovery comparison", observation.toPrettyString());
+    }
+
     private static String exercise(String selection, ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         inputs.add("Precondition", "Locally generated legal Whist traces, 3–6 seats; four declared paired seats. Actual byte hashes, fresh directories and real cooperative writers. Injected write/promotion faults; no archive, device or screenshots. Node heap is bounded at 128 MiB.");

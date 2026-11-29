@@ -41,6 +41,9 @@ class TestChangeBatchComponentTest {
             AuditedAssertions.assertEquals(1, proof.path("schemaVersion").asInt());
             AuditedAssertions.assertEquals("ATF_TEST_CHANGE_PROOF", proof.path("kind").asText());
             AuditedAssertions.assertEquals(id, proof.at("/identity/id").asText());
+            AuditedAssertions.assertEquals("a".repeat(40), proof.at("/identity/base").asText());
+            AuditedAssertions.assertEquals("b".repeat(40), proof.at("/identity/commit").asText());
+            AuditedAssertions.assertEquals("c".repeat(64), proof.at("/identity/diffSha256").asText());
             AuditedAssertions.assertEquals(sha256(Files.readAllBytes(folder.resolve("component-report.html"))),
                     proof.path("reportSha256").asText());
             inputs.add("Published proof identity " + id, proof.path("identity").toString()
@@ -71,10 +74,18 @@ class TestChangeBatchComponentTest {
         assertUnpublished(result, "TEST-CHANGE-BATCH-PLAN", List.of(FIRST, SECOND, "snapshot"));
     }
 
+    @Test void changedControlIdentityPreventsPublicationEvenWhenTheIdsStayTheSame(ComponentInputs inputs) throws Exception {
+        var result = execute("identity-drift");
+        inputs.add("Precondition", "The final review preserves the selected control IDs but changes one control's reviewed commit identity.");
+        inputs.add("Observed calls and refusal", calls() + " " + diagnostic(result));
+        assertUnpublished(result, "TEST-CHANGE-BATCH-PLAN", List.of(FIRST, SECOND, "snapshot"));
+    }
+
     @Test void invalidProofReceiptOrReportIdentityPreventsBatchPublication(ComponentInputs inputs) throws Exception {
         inputs.add("Precondition", "Each negative attempt corrupts one proof contract while preserving the same two-control invocation order.");
         for (String mode : List.of("empty-proof", "empty-report", "malformed-proof", "foreign-control", "report-digest",
-                "missing-diff-identity", "empty-positive-checks", "failed-negative-check", "duplicate-check")) {
+                "missing-diff-identity", "wrong-base", "wrong-commit", "wrong-diff", "empty-positive-checks",
+                "failed-negative-check", "duplicate-check")) {
             Path attempt = Files.createDirectories(scratch.resolve(mode));
             var result = execute(attempt, mode);
             AuditedAssertions.assertEquals(1, result.exitCode(), diagnostic(result));
@@ -160,10 +171,12 @@ class TestChangeBatchComponentTest {
                 $calls = Join-Path $root 'calls.txt'
                 $source = Join-Path $root 'input.txt'
                 [IO.File]::WriteAllText($source, 'pinned')
+                function New-Plan([string]$id,[string]$commit) { [pscustomobject]@{id=$id;base=('a' * 40);commit=$commit;diffSha256=('c' * 64)} }
                 Invoke-AtfTestChangeBatch -RunRoot $root -ReadPlan {
-                    'FIRST-CONTROL'
-                    if ($mode -ne 'review' -or !(Test-Path -LiteralPath $calls)) { 'SECOND-CONTROL' }
-                    if ($mode -eq 'control') { 'THIRD-CONTROL' }
+                    $firstCommit = $(if ($mode -eq 'identity-drift' -and (Test-Path -LiteralPath $calls)) { 'd' * 40 } else { 'b' * 40 })
+                    New-Plan 'FIRST-CONTROL' $firstCommit
+                    if ($mode -ne 'review' -or !(Test-Path -LiteralPath $calls)) { New-Plan 'SECOND-CONTROL' ('b' * 40) }
+                    if ($mode -eq 'control') { New-Plan 'THIRD-CONTROL' ('b' * 40) }
                 } -RunControl {
                     param($id,$output)
                     Add-Content -LiteralPath $calls -Value $id
@@ -176,7 +189,10 @@ class TestChangeBatchComponentTest {
                     $proofId = $(if ($id -eq 'SECOND-CONTROL' -and $mode -eq 'foreign-control') { 'FOREIGN-CONTROL' } else { $id })
                     $reportHash = (Get-FileHash -LiteralPath $report -Algorithm SHA256).Hash.ToLowerInvariant()
                     if ($id -eq 'SECOND-CONTROL' -and $mode -eq 'report-digest') { $reportHash = '0' * 64 }
-                    $identity = @{id=$proofId;base=('a' * 40);commit=('b' * 40);diffSha256=('c' * 64)}
+                    $base = $(if ($id -eq 'SECOND-CONTROL' -and $mode -eq 'wrong-base') { 'd' * 40 } else { 'a' * 40 })
+                    $commit = $(if ($id -eq 'SECOND-CONTROL' -and $mode -eq 'wrong-commit') { 'e' * 40 } else { 'b' * 40 })
+                    $diff = $(if ($id -eq 'SECOND-CONTROL' -and $mode -eq 'wrong-diff') { 'f' * 64 } else { 'c' * 64 })
+                    $identity = @{id=$proofId;base=$base;commit=$commit;diffSha256=$diff}
                     if ($id -eq 'SECOND-CONTROL' -and $mode -eq 'missing-diff-identity') { $identity.Remove('diffSha256') }
                     $positive = @(@{selector='atf.tests.execution.components.TestChangeBatchComponentTest#fixturePositive';verdict='PASS'})
                     $negative = @(@{selector='atf.tests.execution.components.TestChangeBatchComponentTest#fixtureNegative';verdict='PASS'})
@@ -211,10 +227,11 @@ class TestChangeBatchComponentTest {
                 $attempt = $env:ATF_TEST_BATCH_RUN_ID
                 $expectedHash = $env:ATF_TEST_BATCH_EXPECTED_SOURCE_HASH
                 $calls = Join-Path $root 'calls.txt'
+                function New-Plan([string]$id) { [pscustomobject]@{id=$id;base=('a' * 40);commit=('b' * 40);diffSha256=('c' * 64)} }
                 Invoke-AtfTestChangeBatch -RunRoot $root -ReadPlan {
-                    'FIRST-CONTROL'
-                    'SECOND-CONTROL'
-                    'THIRD-CONTROL'
+                    New-Plan 'FIRST-CONTROL'
+                    New-Plan 'SECOND-CONTROL'
+                    New-Plan 'THIRD-CONTROL'
                 } -RunControl {
                     param($id,$output)
                     Add-Content -LiteralPath $calls -Value $id

@@ -194,8 +194,10 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
             $proofRunner = 'atf.tests.execution.components.TestChangeProofExecution'
             $proofJvm = $suiteJvm + @('-cp', $classpath, $proofRunner)
             Invoke-AtfTestChangeBatch -RunRoot $RunRoot -ReadPlan {
-                & $java @proofJvm --list $sourceRoot $TestChangeBaseRef $proofCommit 2>> (Join-Path $RunRoot 'test-change-plan.log')
+                $planOutput = & $java @proofJvm --list $sourceRoot $TestChangeBaseRef $proofCommit 2>> (Join-Path $RunRoot 'test-change-plan.log')
                 if ($LASTEXITCODE -ne 0) { throw 'testChanges selection failed. Inspect test-change-plan.log.' }
+                $planRows = ($planOutput -join [Environment]::NewLine) | ConvertFrom-Json -AsHashtable
+                foreach ($planRow in @($planRows)) { $planRow }
             } -RunControl {
                 param($id, $output)
                 Invoke-AtfQualificationPhase $timing "components.test-change.$id" {

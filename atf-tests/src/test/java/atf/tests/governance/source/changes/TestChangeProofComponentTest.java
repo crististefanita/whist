@@ -138,6 +138,14 @@ class TestChangeProofComponentTest {
         git.commit("two verified controls and one approved control");
         String head = git.git("rev-parse", "HEAD");
         AuditedAssertions.assertEquals(List.of(second, ID), TestChangeReview.requiredProofs(git.root, git.base, head, TODAY));
+        var plans = TestChangeReview.requiredProofPlans(git.root, git.base, head, TODAY);
+        AuditedAssertions.assertEquals(List.of(second, ID), plans.stream().map(plan -> plan.identity().id()).toList());
+        for (var plan : plans) {
+            AuditedAssertions.assertEquals(git.base, plan.identity().base());
+            AuditedAssertions.assertEquals(head, plan.identity().commit());
+            AuditedAssertions.assertTrue(plan.identity().diffSha256().matches("[a-f0-9]{64}"));
+            AuditedAssertions.assertTrue(!plan.checks().positive().isEmpty() && !plan.checks().negative().isEmpty());
+        }
         git.put("README.md", "changed during proof generation");
         var error = AuditedAssertions.assertThrows(IOException.class,
                 () -> TestChangeReview.requiredProofs(git.root, git.base, head, TODAY));
