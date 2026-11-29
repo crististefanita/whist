@@ -146,8 +146,8 @@ $env:ATF_TEST_CHANGE_PROOF_ROOT = Join-Path $runRoot 'proofs'
 |---|---|
 | Selectori | Declarați verificări `checks.positive` și `checks.negative` distincte, prin metode de componentă în forma `pachet.Clasă#metodă`. |
 | Control negativ | Testul injectează defectul și verifică refuzul așteptat. Atât cazul valid, cât și cel de refuz trebuie să aibă verdict JUnit `PASS`. |
-| Identitate | Chitanța leagă ID-ul controlului, SHA-ul bazei, SHA-ul commitului revizuit și SHA-256 al diff-ului Git brut, inclusiv bloburi și moduri de fișiere. |
-| Lotul diff-ului | O singură compilare deservește toate controalele `VERIFIED` cerute. Fiecare control are JVM, jurnal și raport HTML proprii. Publicați `proofs` numai după trecerea tuturor controalelor și reconfirmarea sursei și a selecției. |
+| Identitate | Chitanța leagă ID-ul controlului, SHA-ul bazei, SHA-ul commitului revizuit și SHA-256 al diff-ului Git brut, inclusiv bloburi și moduri de fișiere. Admiterea lotului compară aceste câmpuri cu rândul exact din plan pentru controlul respectiv. |
+| Lotul diff-ului | O singură compilare deservește toate controalele `VERIFIED` cerute. Fiecare control are JVM, jurnal și raport HTML proprii. Publicați `proofs` numai după trecerea tuturor controalelor și reconfirmarea identității complete a planului și a snapshot-ului sursei. |
 | Execuție | Lansatorul rulează exact selectorii declarați și reconciliază invocările cu Extent. Chitanța și HTML-ul se păstrează împreună, sub ID-ul controlului. |
 | Verificare | O intrare executabilă, un diff protejat ori un control modificat, selectorii lipsă sau un hash HTML diferit blochează autorizarea `VERIFIED`. Numai un descendent editorial admis poate reutiliza proba commitului original. |
 | Istoric | Păstrați controalele anterioare în registru. Un control `VERIFIED` se aplică numai dacă selecția și dovada corespund diff-ului revizuit. |
@@ -187,7 +187,7 @@ flowchart LR
 <details>
 <summary>Legendă: omiterea și reutilizarea au semnificații diferite</summary>
 
-Un domeniu neschimbat lipsește din planul execuției; dovezile sale originale își păstrează commitul și perimetrul originale. Excluderea nu transformă acele dovezi într-o probă pentru un control sau o sursă nouă. Un diff mixt restabilește fiecare proprietar afectat, iar un proprietar lipsă sau ambiguu blochează calificarea.
+Un domeniu neschimbat lipsește din planul execuției; dovezile sale originale își păstrează commitul și perimetrul originale. Excluderea nu transformă acele dovezi într-o probă pentru un control sau o sursă nouă. Un diff mixt restabilește fiecare proprietar afectat, iar un proprietar lipsă sau ambiguu blochează calificarea. Reutilizarea unui control reușit în timp ce altul este rerulat nu este încă acceptată: mai întâi trebuie admise separat dependențele de producție, test, runtime și suport comun pentru fiecare control.
 
 </details>
 

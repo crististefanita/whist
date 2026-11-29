@@ -7,6 +7,43 @@ Acest registru definește controalele revizuite, baza Git și căile lor exacte.
 ## Controale verificate
 
 <details>
+<summary>RAG-36 și LAB-02: identitatea exactă a controlului și recuperarea compozitorului</summary>
+
+```yaml
+testChanges:
+  - id: RAG-36-LAB-02-IDENTITY-COMPOSER
+    status: VERIFIED
+    base: 2b906f7a8b79693ccf3dc9325f074573f7cf1a7e
+    expires: 2026-12-29
+    reason: Leagă fiecare recipisă a lotului de identitatea completă a controlului revizuit și califică recuperarea compozitorului real de perechi după o oprire brutală, fără schimbarea jocurilor sursă imuabile sau a dovezilor invocărilor.
+    proof: "mvn -o -pl atf-tests -am \"-Dtest=TestChangeBatchComponentTest#publishesBothControlsAfterCheckingTheSnapshot,TestChangeBatchComponentTest#changedControlIdentityPreventsPublicationEvenWhenTheIdsStayTheSame,TestChangeBatchComponentTest#invalidProofReceiptOrReportIdentityPreventsBatchPublication,TestChangeProofComponentTest#requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff,CorpusPublicationComponentTest#composerHardStopPreservesPairsAndRecoversByExactClaimIdentity,CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals\" \"-Dsurefire.failIfNoSpecifiedTests=false\" test"
+    checks:
+      positive:
+        - atf.tests.execution.components.TestChangeBatchComponentTest#publishesBothControlsAfterCheckingTheSnapshot
+        - atf.tests.governance.source.changes.TestChangeProofComponentTest#requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff
+        - atf.tests.learning.publication.CorpusPublicationComponentTest#composerHardStopPreservesPairsAndRecoversByExactClaimIdentity
+      negative:
+        - atf.tests.execution.components.TestChangeBatchComponentTest#changedControlIdentityPreventsPublicationEvenWhenTheIdsStayTheSame
+        - atf.tests.execution.components.TestChangeBatchComponentTest#invalidProofReceiptOrReportIdentityPreventsBatchPublication
+        - atf.tests.learning.publication.CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals
+    paths:
+      - atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java
+      - atf-tests/src/test/java/atf/tests/execution/components/TestChangeBatchComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/components/TestChangeProofExecution.java
+      - atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeProofComponentTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+      - scripts/AtfTestChangeBatch.ps1
+      - scripts/run-component-suites.ps1
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/documentation-editions.json
+      - whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs
+      - whist-lab-app/ai-lab/tools/qualification/learning-batches-hard-stop-child.mjs
+```
+
+</details>
+
+<details>
 <summary>Preflight-ul lansatoarelor și măsurarea generării probelor</summary>
 
 ```yaml

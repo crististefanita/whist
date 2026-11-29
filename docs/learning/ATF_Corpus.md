@@ -87,8 +87,8 @@ Publicarea folosește un director alăturat pe același sistem de fișiere. Este
 
 Testele unitare pure acoperă granițele sistemului de fișiere și păstrarea erorilor publicatorului. [Componentele auditabile de publicare](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) generează local partide legale, compară independent hash-urile surselor și ale rezultatelor și controlează scriitorii concurenți și eșecurile la scriere/promovare; nu cer nici arhivă externă, nici capturi de ecran.
 
-- **Recuperare după oprire brutală:** un test cu proces copil lasă rezervarea de producție și directorul privat. Demonstrează refuzul unui concurent activ, observă ieșirea copilului, verifică din nou rezervarea exactă și hash-urile sursei/copiei, apoi curăță explicit resursele deținute și publică din nou.
-- **Limită:** este calificat publicatorul generic. Parcurgerea arhivei la scară mare și profilul său de resurse/recuperare rămân deschise.
+- **Recuperare după oprire brutală:** testele cu procese copil lasă rezervarea de producție și directorul privat atât pentru curator, cât și pentru compozitorul de perechi. Refuză un concurent activ, observă terminarea copilului, reverifică inode-ul/conținutul rezervării exacte și hash-urile surselor imuabile, apoi elimină numai staging-ul și rezervarea deținute înainte de a rerula operația originală. Recuperarea compozitorului verifică octeții originali ai invocărilor și jocurilor, precum și populația completă de perechi.
+- **Limită:** arhiva și perechile sunt generate local în spațiu temporar. Componentele califică parcurgerea și comportamentul de recuperare din producție; nu pretind proveniența sau calificarea de performanță pentru o arhivă istorică externă păstrată.
 
 O componentă focalizată măsoară selecția deterministă de tip set-cover pe intrări sintetice:
 
