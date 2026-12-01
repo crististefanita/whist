@@ -2,6 +2,12 @@ import XCTest
 
 /// Matched checkpoint captures complement the larger screenshot-free shared component matrix.
 final class WhistLabParityTests: XCTestCase {
+    private var observations:[[String:Any]]=[]
+    override func tearDownWithError() throws {
+        let data=try JSONSerialization.data(withJSONObject:["id":"IOS-ANDROID-MATCHED","observations":observations],options:[.prettyPrinted,.sortedKeys])
+        let a=XCTAttachment(data:data,uniformTypeIdentifier:"public.json");a.name="Matched native viewport observations";a.lifetime = .keepAlways;add(a)
+        try super.tearDownWithError()
+    }
     func testMatchedCheckpointsKeepTheVisibleTableInsideTheNativeViewport() throws {
         continueAfterFailure=false
         let url=try XCTUnwrap(Bundle(for:Self.self).url(forResource:"android-ios-parity",withExtension:"json"))
@@ -9,12 +15,6 @@ final class WhistLabParityTests: XCTestCase {
         let cases=try XCTUnwrap(fixture["cases"] as? [[String:Any]])
         let first=try XCTUnwrap(cases.first?["checkpoint"] as? String)
         let long=try XCTUnwrap(fixture["longHandCheckpoint"] as? String)
-        var observations:[[String:Any]]=[]
-        defer {
-            if let data=try? JSONSerialization.data(withJSONObject:["id":"IOS-ANDROID-MATCHED","observations":observations],options:[.prettyPrinted,.sortedKeys]) {
-                let a=XCTAttachment(data:data,uniformTypeIdentifier:"public.json");a.name="Matched native viewport observations";a.lifetime = .keepAlways;add(a)
-            }
-        }
         for (caseID,checkpoint) in [("IOS-ADVICE-NORMAL",first),("IOS-LONG-HAND",long)] {
             for (language,scale) in [("en",1.0),("ro",1.3)] {
                 let app=XCUIApplication()
@@ -39,8 +39,12 @@ final class WhistLabParityTests: XCTestCase {
                     XCTAssertTrue(inside,"A player label must be inside the local WebKit content viewport")
                     elements.append(["role":"player-name","text":name,"rectangle":rectangle(node.frame),"expectedContained":true,"actualContained":inside])
                 }
-                let cards=app.webViews.buttons.matching(NSPredicate(format:"label MATCHES %@",".*[♠♣♥♦].*"))
+                let hand=SharedNativeControls.hand(app,language:language)
+                XCTAssertTrue(hand.exists,"The shared localized hand group is accessible")
+                let cards=hand.buttons
                 let expectedCards=try XCTUnwrap(players[0]["hand"] as? [[String:Any]]).count
+                let image=XCTAttachment(screenshot:app.screenshot());image.name=caseID+" · "+language+" · text "+String(scale);image.lifetime = .keepAlways;add(image)
+                observations.append(["caseID":caseID,"language":language,"textScale":scale,"viewport":[viewport.width,viewport.height],"expectedCards":expectedCards,"actualCards":cards.count])
                 XCTAssertEqual(cards.count,expectedCards,"Every held face reaches native accessibility")
                 for card in cards.allElementsBoundByIndex {
                     let visible=card.frame.width>0 && card.frame.height>0 && viewport.insetBy(dx:-1,dy:-1).contains(card.frame)
@@ -49,7 +53,6 @@ final class WhistLabParityTests: XCTestCase {
                 }
                 observations.append(["caseID":caseID,"language":language,"textScale":scale,"viewport":[viewport.width,viewport.height],"elements":elements,"expectedCards":expectedCards,"actualCards":cards.count,
                     "bidControl":["text":bid.label,"rectangle":rectangle(bid.frame),"expectedHittable":true,"actualHittable":bid.isHittable]])
-                let image=XCTAttachment(screenshot:app.screenshot());image.name=caseID+" · "+language+" · text "+String(scale);image.lifetime = .keepAlways;add(image)
                 app.terminate()
             }
         }
