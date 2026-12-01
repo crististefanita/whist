@@ -43,7 +43,7 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 
 | ID | Prioritate | Scor | ToDo rămas și criteriul scurt de închidere |
 |---|---:|---:|---|
-| IOS-01 | P1 | 96 | Checkpoint-urile native pereche oferă observații de geometrie și text. Vizibilitatea recomandării inițiale și desenul simbolului de atu diferă încă de Android; corectați contractele de layout confirmat și desen explicit, apoi calificați suprafețele rămase. [Registru](ATF_iOS.md#ios-presentation-parity) |
+| IOS-01 | P1 | 96 | Calificați suprafețele pereche rămase și animația intermediară, inclusiv originea inițială a derulării mâinilor dense. Reutilizați normalizarea măsurată slot/față; aceleași ID-uri de cărți sau accesul la capete nu demonstrează același viewport inițial. [Registru](ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Păstrați parcursul limitat calificat separat de acceptanța rămasă de randare pereche și animație intermediară. Legați roluri numite de observație și păstrați identitățile originale ale rezultatelor reutilizate; sloturile accesibile și fețele desenate au semantici distincte. [Registru](ATF_iOS.md#ios-conformance-parity) |
 | AND-02 | P1 | 92 | Califică pe APK actorul, geometria stabilă și mâna vizibilă în licitație/joc/AutoGame pentru 3–6 locuri, RO/EN și text mărit. [Registru](ATF_Android.md) |
 | AI-01 | P1 | 91 | Calibrați inferența Hard la 2–8 cărți pe loturi noi; admiterea atomică a eșantioanelor și oracolele frecvențelor din modele finite nu stabilesc calibrarea posteriorului sau câștiguri de forță de joc. [Registru](ATF_Ai.md) |
