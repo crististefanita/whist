@@ -22,7 +22,7 @@ Verificările native de inginerie exercită motorul tradus și aplicația SwiftU
 
 ## Stare
 
-Calificarea nativă în simulator este în curs. Regulile, licitațiile, scorul, adversarii și
+Calea nativă de simulator construiește și verifică jocul local. Regulile, licitațiile, scorul, adversarii și
 validarea acțiunilor rămân în motorul Java comun. Adaptorul expune starea publică și
 acțiunile validate ale omului, cu un checkpoint local dispozitivului. Această rulare
 de inginerie nu activează și nu modifică RAG sau comportamentul release-ului Android.
@@ -43,7 +43,7 @@ vizuală și funcțională completă cu modulele de prezentare Android/Web este 
 | `project.yml` | Configurația XcodeGen, identificatorul iOS și deployment target-ul. |
 | `scripts/prepare-shared-core.sh` | Traduce sursele Java și verifică artefactele J2ObjC. |
 | `scripts/stage-java-sources.py` | Copiază sursele comune în arborele de build iOS și aplică o adaptare de sintaxă protejată pentru compilatorul fixat. |
-| `scripts/select-simulator.py` | Selectează un simulator iPhone instalat și disponibil sau eșuează explicit. |
+| `scripts/select-simulator.py` | Selectează un simulator iPhone instalat, compatibil cu Xcode-ul ales, sau eșuează explicit. |
 | `../whist-lab-app/ios-bridge/` | API-ul iOS și testele JVM pentru contractul punții. |
 
 ## Dezvoltare și verificare
@@ -57,6 +57,7 @@ vizuală și funcțională completă cu modulele de prezentare Android/Web este 
   runtime-ului J2ObjC. Vezi [ghidul iOS](../docs/platform/ATF_iOSDelivery.md).
 
 ```sh
+python3 -B -m unittest discover -s ios/scripts -p 'test_*.py' -v
 export J2OBJC_HOME=/absolute/path/to/j2objc/dist
 bash ios/scripts/prepare-shared-core.sh "$J2OBJC_HOME"
 xcodegen generate --spec ios/project.yml --project ios
@@ -67,7 +68,20 @@ xcodebuild test -project ios/WhistLab.xcodeproj -scheme WhistLab \
   -resultBundlePath /absolute/external/results.xcresult CODE_SIGNING_ALLOWED=NO
 ```
 
+Pentru joc interactiv pe același Mac local, după build:
+
+```sh
+xcrun simctl install "$IOS_DEVICE" /absolute/external/build/Build/Products/Debug-iphonesimulator/WhistLab.app
+xcrun simctl launch "$IOS_DEVICE" ro.whistlab.app.ios
+open -a Simulator
+```
+
+Aplicația compilată include motorul și păstrează checkpoint-ul în simulatorul
+respectiv. Jocul nu are nevoie de instrumentele Java, de server de joc sau de conexiune la rețea.
+
 - Build-ul simulatorului nu este un IPA semnat și nu îl instalează pe un iPhone.
+- Contractele de adaptare a sintaxei și de selecție a simulatorului rulează pe gazdă
+  fără dispozitiv Apple; nu înlocuiesc verificările native ale motorului și interfeței.
 - Capturile și aserțiunile sunt păstrate în rezultatul Xcode. Cazurile de componentă
   acoperă confidențialitatea stării publice, comenzi respinse, salvări corupte, persistența
   mâinii cu scor și checkpoint-ul cu 17 cărți în jocul Descrescător în trei.

@@ -20,7 +20,7 @@ punctajului și comportamentului salvărilor.
 
 Reactivarea cere o modificare revizuită a politicii și porți native de livrare
 calificate. Înainte de activarea platformei, verificați toolchain-ul Apple și
-disponibilitatea runner-elor, restabiliți o cale completă de teste native, produceți
+disponibilitatea runner-elor, păstrați o cale completă de teste native, produceți
 artefactul Apple declarat și validați separat semnarea și distribuția față de
 Android. Politica trebuie apoi să declare explicit iOS ca platformă activă de
 release; documentația sau un release Android reușit nu pot face acest lucru implicit.
@@ -38,7 +38,7 @@ timp politica marchează iOS drept pus în așteptare.
 
 ## Limitele livrării
 
-Când lucrul va fi reluat, construiți și testați aplicația nativă pe un commit
+Înainte de activarea distribuției, construiți și testați aplicația nativă pe un commit
 revizuit, păstrați rezultatul simulatorului, apoi calificați separat semnarea,
 instalarea pe dispozitive fizice și canalul Apple de distribuție ales. Păstrați
 `xcarchive` sau IPA-ul rezultat și dovezile lui distincte de APK-ul Android și
