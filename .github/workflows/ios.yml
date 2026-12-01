@@ -9,6 +9,7 @@ on:
       - 'whist-lab-app/game-core/src/main/**'
       - 'whist-lab-app/card-table-names/src/main/**'
       - 'whist-lab-app/ios-bridge/src/main/**'
+      - 'whist-lab-app/ios-bridge/src/test/resources/**'
   pull_request:
     paths:
       - '.github/workflows/ios.yml'
@@ -17,6 +18,7 @@ on:
       - 'whist-lab-app/game-core/src/main/**'
       - 'whist-lab-app/card-table-names/src/main/**'
       - 'whist-lab-app/ios-bridge/src/main/**'
+      - 'whist-lab-app/ios-bridge/src/test/resources/**'
   workflow_dispatch:
 permissions:
   contents: read

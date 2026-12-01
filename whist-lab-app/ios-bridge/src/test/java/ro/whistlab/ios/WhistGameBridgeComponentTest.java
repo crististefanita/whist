@@ -71,11 +71,24 @@ public final class WhistGameBridgeComponentTest extends GradleAuditedTest {
     }
 
     @Test
-    public void humanAdviceMatchesAndroidRegardlessOfOpponentDifficulty() {
-        long seed = 20261202L;
-        for (AiDifficulty difficulty : AiDifficulty.values()) {
+    public void humanAdviceMatchesAndroidRegardlessOfOpponentDifficulty() throws Exception {
+        JSONObject fixture;
+        try (var input = java.util.Objects.requireNonNull(
+                getClass().getResourceAsStream("/android-ios-parity.json"), "Shared iOS parity fixture")) {
+            fixture = new JSONObject(new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+        }
+        GradleInputs.fixture("Shared Android/iOS cases", "original fixture", fixture.toString());
+        assertEquals(1, fixture.getInt("schemaVersion"));
+        JSONArray cases = fixture.getJSONArray("cases");
+        assertEquals(2, cases.length());
+        for (int index = 0; index < cases.length(); index++) {
+            JSONObject scenario = cases.getJSONObject(index);
+            AiDifficulty difficulty = AiDifficulty.valueOf(scenario.getString("difficulty"));
             GameSession reference = GameSession.newGame(GameConfig.newMatch(
-                    3, GameMode.ROMANIAN_WHIST, difficulty, seed, true, 10, true), "Tester");
+                    fixture.getInt("playerCount"), GameMode.valueOf(fixture.getString("mode")), difficulty,
+                    fixture.getLong("seed"), fixture.getBoolean("streakBonuses"),
+                    fixture.getInt("streakPoints"), fixture.getBoolean("allowZeroGame")),
+                    fixture.getString("humanName"));
             while (reference.snapshot().biddingSeat() != 0) {
                 var state = reference.snapshot();
                 reference.submitBid(state.biddingSeat(), AiPolicy.chooseBid(state, state.biddingSeat(), difficulty));
@@ -83,11 +96,12 @@ public final class WhistGameBridgeComponentTest extends GradleAuditedTest {
             var before = reference.snapshot();
             int expected = new HumanBidSelection().request(reference).orElseThrow().evaluate();
             JSONObject actual = new JSONObject(WhistGameBridge.startGame(
-                    3, "ROMANIAN_WHIST", difficulty.name(), "Tester", true, 10, true, seed));
-            GradleInputs.fixture("Same Android/iOS human advice", "seed", seed, "players", 3,
-                    "opponent difficulty", difficulty, "Android recommendation", expected);
-            assertEquals(expected, actual.getInt("recommendedBid"));
-            assertEquals(1, expected);
+                    fixture.getInt("playerCount"), fixture.getString("mode"), difficulty.name(),
+                    fixture.getString("humanName"), fixture.getBoolean("streakBonuses"),
+                    fixture.getInt("streakPoints"), fixture.getBoolean("allowZeroGame"), fixture.getLong("seed")));
+            GradleInputs.created(scenario.getString("id") + " / native bridge projection", actual.toString());
+            assertEquals(scenario.getString("id"), expected, actual.getInt("recommendedBid"));
+            assertEquals(scenario.getInt("expectedBid"), expected);
             assertEquals(before, reference.snapshot());
             assertTrue(actual.getJSONArray("players").getJSONObject(0).isNull("bid"));
         }
