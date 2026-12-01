@@ -27,11 +27,15 @@ final class WhistLabParityTests: XCTestCase {
                 let bid=app.webViews.buttons[language=="en" ? "Place bid":"Licitează"]
                 XCTAssertTrue(bid.waitForExistence(timeout:30));XCTAssertTrue(bid.isHittable)
                 let viewport=app.webViews.firstMatch.frame
+                let image=XCTAttachment(screenshot:app.screenshot());image.name=caseID+" · "+language+" · text "+String(scale);image.lifetime = .keepAlways;add(image)
                 if caseID=="IOS-LONG-HAND" {
                     let advised=try XCTUnwrap(fixture["expectedLongBid"] as? Int)
-                    let choice=app.webViews.buttons[String(advised)]
-                    let visible=choice.exists && choice.isHittable
-                    observations.append(["caseID":caseID,"language":language,"textScale":scale,"advice":advised,"expectedAdviceVisible":true,"actualAdviceVisible":visible])
+                    // Pressed WebKit controls may have a different native accessibility role.
+                    let choice=app.webViews.descendants(matching:.any).matching(NSPredicate(format:"label == %@",String(advised))).firstMatch
+                    let exists=choice.exists || choice.waitForExistence(timeout:5)
+                    let visible=exists && choice.isHittable && viewport.insetBy(dx:-1,dy:-1).contains(choice.frame)
+                    observations.append(["caseID":caseID,"language":language,"textScale":scale,"advice":advised,"expectedAdviceVisible":true,"actualAdviceVisible":visible,
+                        "accessibleRole":exists ? String(describing:choice.elementType):"missing"])
                     XCTAssertTrue(visible,"The initial long-hand advice is visible without manual scrolling")
                 }
 
@@ -52,7 +56,6 @@ final class WhistLabParityTests: XCTestCase {
                 XCTAssertTrue(hand.exists,"The shared localized hand group is accessible")
                 let cards=hand.buttons
                 let expectedCards=try XCTUnwrap(players[0]["hand"] as? [[String:Any]]).count
-                let image=XCTAttachment(screenshot:app.screenshot());image.name=caseID+" · "+language+" · text "+String(scale);image.lifetime = .keepAlways;add(image)
                 observations.append(["caseID":caseID,"language":language,"textScale":scale,"viewport":[viewport.width,viewport.height],"expectedCards":expectedCards,"actualCards":cards.count])
                 XCTAssertEqual(cards.count,expectedCards,"Every held face reaches native accessibility")
                 for card in cards.allElementsBoundByIndex {
