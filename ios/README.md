@@ -48,7 +48,7 @@ vizuală și funcțională completă cu modulele de prezentare Android/Web este 
 
 ## Dezvoltare și verificare
 
-- **Cerințe:** macOS, Xcode cu un simulator iOS instalat, JDK 21, XcodeGen și
+- **Cerințe:** macOS pe Apple silicon, Xcode cu un simulator iOS instalat, JDK 21, XcodeGen și
   J2ObjC 3.1 la commit-ul complet fixat de workflow. Windows nu include Xcode.
 - **Workflow:** [verificarea nativă separată](../.github/workflows/ios.yml) consemnează
   toolchain-ul Apple instalat, construiește motorul nativ, rulează componentele și un
@@ -77,5 +77,12 @@ xcodebuild test -project ios/WhistLab.xcodeproj -scheme WhistLab \
   să fie evaluată printr-o variabilă locală. Pregătirea aplică rescrierea echivalentă
   numai copiei iOS, respinge modificări neașteptate ale sursei și consemnează valorile
   SHA-256 originale/adaptate în `ios/build/java-source-provenance.json`.
+- Compilatorul fixat are nevoie și de atribuiri canonice explicite pentru constructorii
+  compacți de record revizuiți. Pregătirea păstrează validarea și normalizarea
+  parametrilor, adaugă atribuirile echivalente ale câmpurilor și respinge modificarea
+  inventarului constructorilor. Fișierele Java comune originale nu sunt rescrise.
+- Copia iOS declară și egalitatea după valoare pentru componenta imbricată din
+  `PlayedCard`; compilatorul fixat compară altfel componenta `Card` după identitate.
+  Aceasta păstrează validarea strictă a istoricului după deserializare, fără să o relaxeze.
 - Publicarea prin TestFlight sau App Store necesită arhivare și semnare Apple;
   pașii de distribuție iOS rămân separați de APK-ul Android.
