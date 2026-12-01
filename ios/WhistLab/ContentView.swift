@@ -182,7 +182,7 @@ struct ContentView: View {
                     }
                     Spacer(minLength: 3)
                     Text(player.bid.map(String.init) ?? "—").frame(width: 54)
-                    Text("\(player.tricksWon)/\(player.handSize)").frame(width: 58)
+                    Text("\(player.tricksWon)").frame(width: 58)
                     Text("\(player.totalScore)").frame(width: 64, alignment: .trailing).monospacedDigit()
                 }
                 .padding(.vertical, 9)
@@ -232,13 +232,13 @@ struct ContentView: View {
                 Text(isRomanian ? "Alege licitația" : "Choose your bid").font(.headline)
                 handCards(game, interactive: false)
                 if let recommended = game.recommendedBid {
-                    Text("\(isRomanian ? "Recomandat de Hard" : "Hard recommendation"): \(recommended)")
+                    Text("\(isRomanian ? "Licitație recomandată" : "Recommended bid"): \(recommended)")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 Picker(isRomanian ? "Levate" : "Tricks", selection: $store.selectedBid) {
                     ForEach(game.allowedBids, id: \.self) { value in Text("\(value)").tag(value) }
                 }
-                .pickerStyle(.segmented)
+                .pickerStyle(.menu)
                 Button(isRomanian ? "Confirmă licitația" : "Confirm bid") { store.bid() }
                     .accessibilityIdentifier("game.bid")
                     .buttonStyle(.borderedProminent)
