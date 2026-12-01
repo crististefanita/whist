@@ -65,6 +65,8 @@ open -a Simulator
 
 Pentru ținta completă de teste de referință, pregătiți distribuția J2ObjC fixată și rulați [pregătirea de referință](scripts/prepare-shared-core.sh) înainte de generarea proiectului. Ținta aplicației fără teste nu are nevoie de motorul de referință. Workflow-ul păstrează rezultatele native, comparațiile de componentă, capturile și aplicația pentru simulator.
 
+Lansați `test_scope=ui-only` numai pentru calificare UI nativă parțială, păstrând un rezultat de componente admis separat, cu aceleași intrări protejate de producție/test și același toolchain. Acest mod nu pretinde că au fost rerulate componentele. Inițializarea Accessibility poate fi recuperată o singură dată înainte de începerea oricărui caz UI, păstrând logul și rezultatul eșuate; cazurile începute și aserțiunile eșuate nu se reîncearcă, iar limitele fiecărui test rămân neschimbate.
+
 ## Adaptare nativă și precondiții comune
 
 - Dimensiunea preferată a textului UIKit se mapează la scala logică a rendererului comun, folosind aceeași intrare la admiterea documentului și la actualizările ulterioare. Inactivitatea scenei debifează AutoGame prin controlul existent; o comandă acceptată rămâne aplicată, iar revenirea nu repornește deciziile umane automate.

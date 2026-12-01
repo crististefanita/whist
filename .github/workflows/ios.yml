@@ -41,6 +41,11 @@ on:
       - 'scripts/AtfBrowserToolchain.ps1'
   workflow_dispatch:
     inputs:
+      test_scope:
+        description: Native collection; UI-only is partial qualification and reuses separately admitted components
+        type: choice
+        default: complete
+        options: [complete, ui-only]
       native_runner:
         description: Standard macOS runner architecture
         type: choice
@@ -104,7 +109,7 @@ jobs:
           retention-days: 7
 
   ios-simulator:
-    name: Native shared renderer, components and iPhone journey
+    name: Native iPhone — ${{ inputs.test_scope || 'complete' }}
     needs: shared-interface
     runs-on: ${{ inputs.native_runner || 'macos-15-intel' }}
     timeout-minutes: 80
@@ -195,6 +200,7 @@ jobs:
           xcrun simctl boot "$IOS_DEVICE" || true
           xcrun simctl bootstatus "$IOS_DEVICE" -b
       - name: Verify native engine and persistence components
+        if: github.event_name != 'workflow_dispatch' || inputs.test_scope != 'ui-only'
         timeout-minutes: 8
         run: |
           set -o pipefail
@@ -208,17 +214,17 @@ jobs:
             -resultBundlePath "$RUNNER_TEMP/whist-ios/Components.xcresult" \
             WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/whist-ios/Components.log"
       - name: Verify the local iPhone game journey
-        timeout-minutes: 8
+        timeout-minutes: 14
         run: |
-          set -o pipefail
-          xcodebuild test-without-building \
+          python3 ios/scripts/run-native-ui.py "$IOS_DEVICE" "$RUNNER_TEMP/whist-ios/Journey.log" \
+            xcodebuild test-without-building \
             -project ios/WhistLab.xcodeproj -scheme WhistLab \
             -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
             -parallel-testing-enabled NO -only-testing:WhistLabUITests \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 180 \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
             -resultBundlePath "$RUNNER_TEMP/whist-ios/Journey.xcresult" \
-            WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/whist-ios/Journey.log"
+            WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO
       - name: Compile the device application without distribution signing
         run: |
           xcodebuild build \
@@ -229,7 +235,7 @@ jobs:
       - name: Export native test screenshots
         if: always()
         run: |
-          for suite in Components Journey; do
+          for suite in Components Journey JourneyRetry; do
             if [ -d "$RUNNER_TEMP/whist-ios/$suite.xcresult" ]; then
               xcrun xcresulttool export attachments --path "$RUNNER_TEMP/whist-ios/$suite.xcresult" --output-path "$RUNNER_TEMP/whist-ios/attachments/$suite"
             fi
@@ -242,6 +248,7 @@ jobs:
           path: |
             ${{ runner.temp }}/whist-ios/Components.xcresult
             ${{ runner.temp }}/whist-ios/Journey.xcresult
+            ${{ runner.temp }}/whist-ios/JourneyRetry.xcresult
             ${{ runner.temp }}/whist-ios/attachments
             ${{ runner.temp }}/whist-ios/*.log
             ios/build/java-source-provenance.json
