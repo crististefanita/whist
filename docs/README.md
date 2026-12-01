@@ -33,7 +33,7 @@ This is a reading map, not a build graph. Choose the area that owns the contract
 | [Offline learning](learning/README.md) | How do we use the corpus, comparisons and holdout evaluation? |
 | [Testing](testing/README.md) | Which test layer, collection and oracle verify the change? [Module × level matrix](testing/ATF_TestingGuide.md#detailed-module--test-level-matrix). |
 | [Reporting](reporting/README.md) | How do we retain results and verify that they were published? |
-| [Platform](platform/README.md) | How do we integrate binary libraries and deliver the Android app? |
+| [Platform](platform/README.md) | How do we integrate binary libraries, deliver Android and verify the local iOS adapter? |
 | [Governance](governance/README.md) | How do we maintain the quality of code, documentation and changes? |
 | [Feedback](feedback/README.md) | Which gaps or qualifications remain open, and who owns them? |
 

@@ -65,13 +65,15 @@ open -a Simulator
 
 For the full reference test target, prepare the pinned J2ObjC distribution and run [reference staging](scripts/prepare-shared-core.sh) before project generation. The app-only target does not need the reference engine. The workflow retains native results, component comparisons, captures and the simulator application.
 
-- Dispatch `test_scope=ui-only` or `test_scope=journey-only` only for partial native UI qualification, retaining a separately admitted component result whose protected production/test inputs and toolchain are unchanged. This scope does not claim that components ran again.
+- Select `test_scope=complete` for the whole native collection. `ui-only` runs both UI cases, `journey-only` runs the functional journey, and `renderer-only` runs bundle/runtime components plus matched rendering.
+- Partial qualification requires separately admitted results for omitted owners, with unchanged protected production/test inputs and toolchain. A selected scope never claims that omitted cases ran again.
 - Accessibility initialization may recover once before any UI case starts, preserving the failed log and result bundle; the wrapper never replays started cases or assertion failures, and per-test deadlines stay unchanged. Xcode's own execution and recovery outcomes remain in the original result bundle.
 
 ## Native adaptation and matched preconditions
 
 - UIKit preferred text size maps to the shared renderer's logical text scale, using the same input at document admission and subsequent refreshes. Scene inactivity deselects AutoGame through its existing control; an accepted command stays committed, and returning does not restart automatic human decisions.
-- The native adapter bounds display-frame waits while draining accepted playback. Late frame callbacks cannot duplicate a step; ordinary browsers retain their own frame clock. Suit ink requests monochrome text presentation without changing card identities or accessible names.
+- The native adapter bounds display-frame waits while draining accepted playback. Late frame callbacks cannot duplicate a step; ordinary browsers retain their own frame clock. Card faces request monochrome suit text while trump preserves the approved Android presentation role; neither changes card identity or accessible names.
+- Center an overflowing bid strip only after its view is committed and measured. Keep the advised value unchanged, ignore detached controls after late callbacks and preserve subsequent manual scrolling.
 - Debug-only launch fixtures admit one bounded, versioned profile record and an explicit locale. An invocation ID prevents reloads from applying the fixture twice; production builds omit this launch port.
 - The same legal checkpoints are consumed by host/native Worker components and paired Android/iPhone observations. Native viewport bounds and system insets remain separate from portable coordinates; captures do not replace the geometry components.
 - Compare the same observation role: Android accessibility may expose the complete card slot, including lift clearance, while WebKit exposes the painted face. Normalize slot and face bounds explicitly before comparing; different container semantics are not a card-size regression.

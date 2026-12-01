@@ -45,4 +45,4 @@ installation and the chosen Apple distribution channel. Keep the resulting
 `xcarchive` or IPA and its evidence distinct from the Android APK and release
 receipts.
 
-[Android delivery](ATF_AndroidDelivery.md) · [iOS bridge](../../ios/README.md)
+[Android delivery](ATF_AndroidDelivery.md) · [Local iOS adapter](../../ios/README.md)

@@ -114,8 +114,8 @@ The static edition distributes the Java engine compiled with TeaVM in a Web Work
 - The collection shall apply the time-setting in the common module. The complete trick and the winner's current trick count are in the collection event. The hand is laid out again immediately after a card is played, and the stable table contains the cards in the current trick. Resize can remove the temporary drawing, and the next card retains its scheduled delay.
 - AutoGame is activated for the current hand. Pending commands and open dialogs pause scheduling while preserving selection; completion resumes it only when both owners release the gate. Deselection cancels the next decision and committed moves finish. A rejected automated command stops without retries. Score and the main menu clear selection.
 
-- The build requires PowerShell 7, JDK 21, Maven and the environment of generating the catalogue. `$WorkRoot` and `$EvidenceRoot` indicate external directories.
-- The Node.js check verifies the public inventory and play through the compiled engine. For gestures and profile reopening, run [scenarios Playwright](#verification).
+- The build requires PowerShell 7, JDK 21, Maven and the achievement-catalog generator. `$WorkRoot` and `$EvidenceRoot` indicate external directories.
+- The Node.js check verifies the public inventory and play through the compiled engine. For gestures and profile reopening, run the [Playwright scenarios](#verification).
 
 ```powershell
 $Site = .\atf-ui-browser\Build-WhistPages.ps1 -WorkRoot $WorkRoot
@@ -123,7 +123,7 @@ node .\atf-ui-browser\pages\verify.mjs $Site $EvidenceRoot
 ```
 
 - For bidding changes, AutoGame, language or achievements, run `node .\atf-ui-browser\pages\verify-controls.mjs $Site $EvidenceRoot`. The sample uses the engine compiled and replaces the timer and the browser storage in controlled cases.
-- Add `--ui-only` to geometry and rhythm of the moves. To include the visual path, cross the path to Chrome or Edge before option. `--browser-only` selects only the visual course and asks the executable.
+- With `verify.mjs`, `--ui-only` selects geometry and move pacing. Supply the Chrome or Edge executable before the option to include rendered checks. `--browser-only` selects only the browser journey and requires that executable.
 - For score history and checkpoint compatibility, generate legal data with [WhistRecordsFixture](pages/WhistRecordsFixture.java) and run [checking Pages](pages/verify-records.mjs) with site directory, evidence file and JSON data file. The fixture compiles with the JVM launcher and `ScoredHandFixture` of the application tests.
 - For language, settings, navigation and Play again, run `node .\atf-ui-browser\pages\verify-navigation.mjs $Site $EvidenceRoot`. The sample also produces a local checkpoint for visual check of resumption from the final score.
 - For bookmarking, trick order and resize, run `node .\atf-ui-browser\pages\verify-effects.mjs $Site $EvidenceRoot`.
@@ -132,7 +132,7 @@ node .\atf-ui-browser\pages\verify.mjs $Site $EvidenceRoot
 
 The workflow [.github/workflows/whist-pages.yml](https://github.com/crististefanita/whist/blob/main/.github/workflows/whist-pages.yml) builds and verifies the static site before deploying it from `main` through GitHub Actions. After deployment, open the public URL in an anonymous session and verify the assets and the start of a hand.
 
-The artifacts of static distribution are on the publishing branch. The [TeaVM dependencies](pages/teavm-dependencies.xml) file serves the Pages building independently of the Maven ATF reactor.
+The Pages workflow uploads the static-site artifact and deploys it through GitHub Pages; it does not require a separate publishing branch. The [TeaVM dependencies](pages/teavm-dependencies.xml) file serves the Pages building independently of the Maven ATF reactor.
 
 ## Running locally
 

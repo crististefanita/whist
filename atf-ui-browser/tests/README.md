@@ -16,6 +16,8 @@ Shared contract for components and E2E. The adapter owns the platform protocol; 
 
 [Display-frame and suit-ink units](display-frame.test.mjs) use a controlled clock to cover normal frames, a stalled native frame, late callbacks and invalid budgets. Text-presentation checks preserve card identity and accessible names. These units start no browser and produce no Extent or pictures; mounted interaction and rendered acceptance remain separate.
 
+[Bid-viewport units](bid-viewport.test.mjs) cover post-commit centering, proportional zoom, detached controls and retained manual scrolling. Native mounted components check the real selected bid against the independent Android advice owner; the short native probe checks its initial visibility.
+
 ## Components
 
 Core owns neutral observations and the continuity oracle; Whist supplies legal schedules and both adapters. Components verify all legal combinations, actors and winners without pictures, capturing preconditions and original comparisons in Extent. [Executable module × level matrix](../../docs/testing/ATF_TestingGuide.md)

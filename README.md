@@ -111,7 +111,7 @@ flowchart LR
 | Area | Owner and guide |
 |---|---|
 | Rules and policies | [game-core](whist-lab-app/game-core/README.md) · [card-table-names](whist-lab-app/card-table-names/README.md) · [ai-lab](whist-lab-app/ai-lab/README.md) |
-| Active applications | [Android](whist-lab-app/app/src/main/java/ro/whistlab/app/README.md) · [Core](whist-lab-app/card-table-core/README.md) · [Android table adapter](whist-lab-app/atf-card-table-ui/README.md) · [Web](atf-ui-browser/README.md) |
+| Interfaces and local adapters | [Android](whist-lab-app/app/src/main/java/ro/whistlab/app/README.md) · [Core](whist-lab-app/card-table-core/README.md) · [Android table adapter](whist-lab-app/atf-card-table-ui/README.md) · [Web](atf-ui-browser/README.md) · [Local iOS](ios/README.md) |
 | Validation and device scenarios | [atf-validation](atf-validation/README.md) · [atf-test-android](atf-test-android/README.md) |
 | Verification and audit | [atf-tests](atf-tests/README.md) · [test-audit](whist-lab-app/test-audit/README.md) · [JVM build](whist-lab-app/algorithm-build/README.md) |
 | Execution and delivery | [Scripts](scripts/README.md) · [Release tools](release-tools/README.md) · [Release catalog](release/README.md) |
