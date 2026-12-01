@@ -68,7 +68,7 @@ final class WhistLabJourneyTests: XCTestCase {
     }
 
     private func element(_ app:XCUIApplication,_ label:String,prefix:Bool=false)->XCUIElement {
-        app.webViews.descendants(matching:.any).matching(NSPredicate(format:prefix ? "label BEGINSWITH %@" : "label == %@",label)).firstMatch
+        app.webViews.descendants(matching:.any).matching(NSPredicate(format:prefix ? "label BEGINSWITH[c] %@" : "label ==[c] %@",label)).firstMatch
     }
     private func tap(_ app:XCUIApplication,_ label:String,prefix:Bool=false) {
         let item=element(app,label,prefix:prefix)
@@ -77,7 +77,7 @@ final class WhistLabJourneyTests: XCTestCase {
     }
     private func waitForScore(_ app:XCUIApplication) {
         let next=app.webViews.buttons["Next hand"]
-        let close=app.webViews.buttons["Close"]
+        let close=app.webViews.buttons.matching(NSPredicate(format:"label ==[c] %@","Close")).firstMatch
         let ready=XCTNSPredicateExpectation(predicate:NSPredicate{_,_ in next.exists || close.exists},object:nil)
         check("Score or its achievement acknowledgement is available",XCTWaiter.wait(for:[ready],timeout:30) == .completed)
         if close.waitForExistence(timeout:1)&&close.isHittable { close.tap() }
