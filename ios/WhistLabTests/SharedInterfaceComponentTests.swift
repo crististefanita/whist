@@ -3,6 +3,13 @@ import WebKit
 import UIKit
 @testable import WhistLab
 
+private let textScaleSerializationTolerance = 0.0000001
+
+private func matchesTextScale(_ actual:Double?, _ expected:Double) -> Bool {
+    guard let actual,actual.isFinite,expected.isFinite,actual>0,expected>0 else { return false }
+    return abs(actual-expected)<=textScaleSerializationTolerance
+}
+
 private func admittedBundle() throws -> SharedInterfaceBundle {
     try SharedInterfaceBundle(root:XCTUnwrap(Bundle.main.url(forResource:"SharedInterface",withExtension:nil)),
         expectedFingerprint:XCTUnwrap(Bundle.main.object(forInfoDictionaryKey:"WhistSharedInputFingerprint") as? String))
@@ -69,6 +76,12 @@ final class SharedInterfaceAssetTests: XCTestCase {
 
 @MainActor
 final class SharedInterfaceRuntimeTests: XCTestCase {
+    func testTextScaleComparisonAdmitsSerializationNoiseOnly() {
+        for value in [1.3,1.2999999375,1.3000000625] { XCTAssertTrue(matchesTextScale(value,1.3)) }
+        for value in [0,-1,1.0,1.29999,1.30001,Double.nan,Double.infinity] { XCTAssertFalse(matchesTextScale(value,1.3)) }
+        XCTAssertFalse(matchesTextScale(nil,1.3));XCTAssertFalse(matchesTextScale(1.3,Double.nan))
+    }
+
     private func ready(_ controller:WebGameController) async throws {
         for _ in 0..<600 {
             if let error=controller.failure { XCTFail(error);throw NSError(domain:"WhistUI",code:1) }
@@ -174,10 +187,12 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
             let visible=try await waitFor("(()=>{const row=document.querySelector('.whist-match:not([data-preparing]) .bid-strip'),chosen=row?.querySelector('[aria-pressed=true]');if(!row||!chosen)return false;const a=row.getBoundingClientRect(),b=chosen.getBoundingClientRect();return b.left>=a.left-1&&b.right<=a.right+1;})()",controller)
             let adviceKey=try await controller.webView.callAsyncJavaScript("return document.querySelector('.whist-match .bid-strip [aria-pressed=true]')?.dataset.bid;",arguments:[:],in:nil,contentWorld:.page) as? String
             let observedScale=try await controller.webView.callAsyncJavaScript("return parseFloat(getComputedStyle(document.documentElement).fontSize)/16;",arguments:[:],in:nil,contentWorld:.page) as? Double
-            checks.append(["name":"Native long-hand text scale: "+locale,"expected":scale,"actual":observedScale ?? -1,"passed":observedScale==scale])
+            let scaleMatches=matchesTextScale(observedScale,scale)
+            checks.append(["name":"Native long-hand text scale: "+locale,"expected":true,"actual":scaleMatches,"passed":scaleMatches,
+                "measurement":["expected":scale,"actual":observedScale ?? -1,"absoluteTolerance":textScaleSerializationTolerance]])
             checks.append(["name":"Long-hand advice remains selected after native view commitment: "+locale,"expected":"bid:"+String(advised),"actual":adviceKey ?? "missing","passed":adviceKey=="bid:"+String(advised)])
             checks.append(["name":"The committed overflowing strip exposes the complete advised option: "+locale,"expected":true,"actual":visible,"passed":visible])
-            XCTAssertEqual(observedScale,scale);XCTAssertEqual(adviceKey,"bid:"+String(advised));XCTAssertTrue(visible)
+            XCTAssertTrue(scaleMatches,"Raw text scale \(observedScale ?? -1), expected \(scale) ± \(textScaleSerializationTolerance)");XCTAssertEqual(adviceKey,"bid:"+String(advised));XCTAssertTrue(visible)
         }
 
     }
