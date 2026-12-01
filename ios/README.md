@@ -40,6 +40,14 @@ The existing interface owns menus, explicit RO/EN selection, profile validation,
 
 A Mac with Xcode and an installed iPhone simulator runs the native app. The standalone workflow stages the common interface on Windows, verifies its fingerprint again on macOS and runs components, one two-hand UI journey and a short matched-rendering probe.
 
+Before the Mac commands, obtain `SharedInterface` from the native workflow or stage it on Windows with PowerShell 7, Java 21, Maven and the Gradle wrapper. Set `$WorkRoot` to an external staging directory:
+
+```powershell
+.\ios\scripts\Build-SharedInterface.ps1 -WorkRoot $WorkRoot -TryPagesReuse
+```
+
+Copy the admitted `SharedInterface` directory, including `bundle-provenance.json`, into `ios/build/SharedInterface` on a Mac checkout of the same source commit. The verification below rejects a bundle from different production inputs. Xcode and XcodeGen must be installed before project generation; the generated project and staging directory are disposable.
+
 ```sh
 node ios/scripts/shared-interface.mjs verify "$PWD" "$PWD/ios/build/SharedInterface"
 export WHIST_SHARED_INPUT=$(node -p "JSON.parse(require('fs').readFileSync('ios/build/SharedInterface/bundle-provenance.json')).inputFingerprint")

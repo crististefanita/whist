@@ -11,7 +11,7 @@ This directory verifies the reference adaptation between the shared engine and i
 - Rejected bids preserve the active state; an invalid checkpoint clears the partial session.
 - Human bid advice is compared with the Android advice owner for the same seed and Normal/Hard opponents; recommendations never submit a bid.
 
-The [shared advice fixture](resources/android-ios-parity.json) supplies identical case IDs, settings and expected bids to the JVM component and the native XCTest component. The JVM side also evaluates the real Android advice owner; a matching fixture alone does not establish display or feature parity.
+The [shared advice fixture](resources/android-ios-parity.json) supplies identical case IDs, settings and expected bids to the JVM component and the native XCTest component. Mounted-input checkpoints are also replayed through the original JVM engine, with independently verified score expectations. The JVM side evaluates the real Android advice owner; a matching fixture alone does not establish display or feature parity.
 
 ## Running tests
 
