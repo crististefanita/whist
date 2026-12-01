@@ -20,7 +20,7 @@ scoring and saved-game behavior.
 
 Reactivation requires a reviewed policy change and qualified native delivery gates.
 Before enabling the platform, verify the current Apple toolchain and runner
-availability, restore a complete native test path, produce the declared Apple
+availability, retain a complete native test path, produce the declared Apple
 artifact, and validate signing and distribution independently from Android. The
 policy must then explicitly make iOS an active release target; documentation or a
 successful Android release cannot do this implicitly.
@@ -38,7 +38,7 @@ the policy marks iOS as parked.
 
 ## Delivery boundary
 
-When work resumes, build and test the native app on a reviewed source commit,
+Before activating distribution, build and test the native app on a reviewed source commit,
 retain the simulator result, then separately qualify signing, physical-device
 installation and the chosen Apple distribution channel. Keep the resulting
 `xcarchive` or IPA and its evidence distinct from the Android APK and release

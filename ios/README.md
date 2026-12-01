@@ -1,4 +1,4 @@
-# Application iOS Whist Lab
+# Whist Lab for iOS
 
 ## Overview
 
@@ -22,7 +22,7 @@ Native engineering checks exercise the translated engine and the SwiftUI applica
 
 ## Status
 
-Native simulator qualification is in progress. Rules, bids, scoring, opponents and
+The native simulator path builds and exercises the local game. Rules, bids, scoring, opponents and
 action validation remain in the shared Java engine. The adapter exposes public
 state and validated human actions, with a device-local checkpoint. No RAG or Android
 release behavior is enabled or changed by this engineering run.
@@ -43,8 +43,8 @@ feature parity with the Android/Web presentation modules is a separate acceptanc
 | `project.yml` | XcodeGen configuration, iOS identifier and deployment target. |
 | `scripts/prepare-shared-core.sh` | Translate Java sources and check J2ObjC artifacts. |
 | `scripts/stage-java-sources.py` | Copy shared sources into the iOS build tree and apply a guarded syntax adaptation for the pinned compiler. |
-| `scripts/select-simulator.py` | Select an installed, available iPhone simulator or fail explicitly. |
-| `../whist-lab-app/ios-bridge/` | API iOS and JVM tests for the bridge contract. |
+| `scripts/select-simulator.py` | Select an installed iPhone simulator compatible with the selected Xcode, or fail explicitly. |
+| `../whist-lab-app/ios-bridge/` | iOS API and JVM tests for the bridge contract. |
 
 ## Development and verification
 
@@ -53,10 +53,11 @@ feature parity with the Android/Web presentation modules is a separate acceptanc
 - **Workflow:** the [standalone native check](../.github/workflows/ios.yml) records the
   installed Apple toolchain, builds the native engine, runs components and one UI
   journey, then compiles an unsigned device target. Its result does not qualify distribution.
-- **Native dependencies:** project connects `libjre_emul` and `libiconv`, necessary
-  J2ObjC runtime. See [Guide iOS](../docs/platform/ATF_iOSDelivery.md).
+- **Native dependencies:** the project links `libjre_emul` and `libiconv` for the
+  J2ObjC runtime. See the [iOS guide](../docs/platform/ATF_iOSDelivery.md).
 
 ```sh
+python3 -B -m unittest discover -s ios/scripts -p 'test_*.py' -v
 export J2OBJC_HOME=/absolute/path/to/j2objc/dist
 bash ios/scripts/prepare-shared-core.sh "$J2OBJC_HOME"
 xcodegen generate --spec ios/project.yml --project ios
@@ -67,7 +68,20 @@ xcodebuild test -project ios/WhistLab.xcodeproj -scheme WhistLab \
   -resultBundlePath /absolute/external/results.xcresult CODE_SIGNING_ALLOWED=NO
 ```
 
+To play interactively on the same local Mac after the build:
+
+```sh
+xcrun simctl install "$IOS_DEVICE" /absolute/external/build/Build/Products/Debug-iphonesimulator/WhistLab.app
+xcrun simctl launch "$IOS_DEVICE" ro.whistlab.app.ios
+open -a Simulator
+```
+
+The compiled application includes the engine and keeps its checkpoint on that
+simulator. Playing does not require the Java tools, a game server or a network connection.
+
 - A simulator build is not a signed IPA and does not install on an iPhone.
+- The syntax-adaptation and simulator-selection contracts run on the host without
+  an Apple device; they do not replace the native engine and UI checks.
 - Screenshots and assertions are retained in the Xcode result bundle. Component
   cases cover public-state privacy, rejected commands, malformed saves, scored-hand
   persistence and the 17-card checkpoint in three-player Descending.
@@ -85,4 +99,4 @@ xcodebuild test -project ios/WhistLab.xcodeproj -scheme WhistLab \
   compiler otherwise compares its `Card` component by identity. This preserves
   strict checkpoint-history validation after deserialization rather than relaxing it.
 - Publication via TestFlight or App Store requires Apple archiving and signing;
-  distribution steps iOS remain separate from Android APK.
+  iOS distribution steps remain separate from the Android APK.
