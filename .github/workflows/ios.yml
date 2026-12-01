@@ -45,7 +45,7 @@ on:
         description: Native collection; UI-only is partial qualification and reuses separately admitted components
         type: choice
         default: complete
-        options: [complete, ui-only, journey-only]
+        options: [complete, ui-only, journey-only, renderer-only]
       native_runner:
         description: Standard macOS runner architecture
         type: choice
@@ -76,7 +76,7 @@ jobs:
         shell: pwsh
         run: |
           $env:WHIST_TEST_ROOT=Join-Path $env:RUNNER_TEMP 'whist-ios-units'
-          node --test ios/scripts/shared-interface.test.mjs atf-ui-browser/tests/display-frame.test.mjs
+          node --test ios/scripts/shared-interface.test.mjs atf-ui-browser/tests/display-frame.test.mjs atf-ui-browser/tests/bid-viewport.test.mjs
           if($LASTEXITCODE){throw 'UI admission units failed'}
       - name: Admit or build the shared UI bundle
         id: bundle
@@ -200,15 +200,19 @@ jobs:
           xcrun simctl boot "$IOS_DEVICE" || true
           xcrun simctl bootstatus "$IOS_DEVICE" -b
       - name: Verify native engine and persistence components
-        if: github.event_name != 'workflow_dispatch' || inputs.test_scope == 'complete'
+        if: github.event_name != 'workflow_dispatch' || inputs.test_scope == 'complete' || inputs.test_scope == 'renderer-only'
         timeout-minutes: 8
+        env:
+          NATIVE_TEST_SCOPE: ${{ inputs.test_scope || 'complete' }}
         run: |
           set -o pipefail
+          selectors=(-only-testing:WhistLabTests)
+          if [ "$NATIVE_TEST_SCOPE" = renderer-only ]; then selectors=(-only-testing:WhistLabTests/SharedInterfaceAssetTests -only-testing:WhistLabTests/SharedInterfaceRuntimeTests); fi
           xcodebuild test-without-building \
             -project ios/WhistLab.xcodeproj -scheme WhistLab \
             -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
             -parallel-testing-enabled NO \
-            -only-testing:WhistLabTests \
+            "${selectors[@]}" \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 90 -maximum-test-execution-time-allowance 180 \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
             -resultBundlePath "$RUNNER_TEMP/whist-ios/Components.xcresult" \
@@ -220,6 +224,7 @@ jobs:
         run: |
           target=WhistLabUITests
           if [ "$NATIVE_TEST_SCOPE" = journey-only ]; then target=WhistLabUITests/WhistLabJourneyTests; fi
+          if [ "$NATIVE_TEST_SCOPE" = renderer-only ]; then target=WhistLabUITests/WhistLabParityTests; fi
           python3 ios/scripts/run-native-ui.py "$IOS_DEVICE" "$RUNNER_TEMP/whist-ios/Journey.log" \
             xcodebuild test-without-building \
             -project ios/WhistLab.xcodeproj -scheme WhistLab \

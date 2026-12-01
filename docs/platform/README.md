@@ -9,6 +9,7 @@ Proiectul consumă Core, Reporting, Console, Mock și Test Kit ca perechi JAR/PO
 - [Cod, feedback și sincronizare](../../lib/README.md) explică responsabilitatea comună și acceptanța separată a consumatorilor.
 - [Integrarea API-urilor](ATF_Integration.md) definește identitatea binară, adaptoarele și sincronizarea.
 - [Livrarea Android](ATF_AndroidDelivery.md) explică build-ul, publicarea și instalarea APK-ului, inclusiv păstrarea salvărilor. [Verificarea accesului anonim](ATF_AndroidDelivery.md#accesul-anonim-și-ruta-publică) acoperă ruta publică și diagnosticul HTTP 404.
+- [Scopul iOS local](ATF_iOSDelivery.md) separă ingineria în simulator de semnarea și distribuția suspendate; [ghidul nativ](../../ios/README.md) deține pregătirea, instalarea și selecția testelor.
 - [Retenția și pregătirea release-ului](ATF_ReleaseRetention.md) separă candidatul local, publicarea și retragerea versiunilor precedente.
 
 ## Responsabilități

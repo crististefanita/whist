@@ -53,6 +53,7 @@ export async function verifyLocalGameConformance(driver, fixture) {
   driver.writeRecord({...empty(),name:fixture.humanName,checkpoint:fixture.longHandCheckpoint});
   transport=driver.createTransport();state=await transport.request('/api/state');
   check('Seventeen held cards are exposed',17,state.view.hand.length);
+  check('Long-hand advice matches the Android reference','bid:'+fixture.expectedLongBid,state.view.actions.find(action=>action.emphasized&&action.key.startsWith('bid:'))?.key);
   check('Long-hand fixture exposes every large index',true,['10','J','Q','K','A'].every(rank=>state.view.hand.some(card=>card.rank===rank)));
   const longRecord=driver.readRecord();
   const restored=await driver.createTransport().request('/api/state');

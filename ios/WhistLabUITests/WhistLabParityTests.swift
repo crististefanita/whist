@@ -27,6 +27,14 @@ final class WhistLabParityTests: XCTestCase {
                 let bid=app.webViews.buttons[language=="en" ? "Place bid":"Licitează"]
                 XCTAssertTrue(bid.waitForExistence(timeout:30));XCTAssertTrue(bid.isHittable)
                 let viewport=app.webViews.firstMatch.frame
+                if caseID=="IOS-LONG-HAND" {
+                    let advised=try XCTUnwrap(fixture["expectedLongBid"] as? Int)
+                    let choice=app.webViews.buttons[String(advised)]
+                    let visible=choice.exists && choice.isHittable
+                    observations.append(["caseID":caseID,"language":language,"textScale":scale,"advice":advised,"expectedAdviceVisible":true,"actualAdviceVisible":visible])
+                    XCTAssertTrue(visible,"The initial long-hand advice is visible without manual scrolling")
+                }
+
                 func rectangle(_ r:CGRect)->[Double] { [r.minX-viewport.minX,r.minY-viewport.minY,r.width,r.height].map(Double.init) }
                 var elements:[[String:Any]]=[]
                 let state=try XCTUnwrap(JSONSerialization.jsonObject(with:Data(checkpoint.utf8)) as? [String:Any])

@@ -45,4 +45,4 @@ instalarea pe dispozitive fizice și canalul Apple de distribuție ales. Păstra
 `xcarchive` sau IPA-ul rezultat și dovezile lui distincte de APK-ul Android și
 receipt-urile release-ului.
 
-[Livrarea Android](ATF_AndroidDelivery.md) · [Adaptorul iOS](../../ios/README.md)
+[Livrarea Android](ATF_AndroidDelivery.md) · [Adaptorul iOS local](../../ios/README.md)

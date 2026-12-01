@@ -72,11 +72,7 @@ public final class WhistGameBridgeComponentTest extends GradleAuditedTest {
 
     @Test
     public void humanAdviceMatchesAndroidRegardlessOfOpponentDifficulty() throws Exception {
-        JSONObject fixture;
-        try (var input = java.util.Objects.requireNonNull(
-                getClass().getResourceAsStream("/android-ios-parity.json"), "Shared iOS parity fixture")) {
-            fixture = new JSONObject(new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
-        }
+        JSONObject fixture = sharedFixture();
         GradleInputs.fixture("Shared Android/iOS cases", "original fixture", fixture.toString());
         assertEquals(1, fixture.getInt("schemaVersion"));
         JSONArray cases = fixture.getJSONArray("cases");
@@ -116,11 +112,7 @@ public final class WhistGameBridgeComponentTest extends GradleAuditedTest {
 
     @Test
     public void mountedInputFixtureRemainsLegalAndHasIndependentJvmScores() throws Exception {
-        JSONObject fixture;
-        try (var input = java.util.Objects.requireNonNull(
-                getClass().getResourceAsStream("/android-ios-parity.json"), "Shared iOS parity fixture")) {
-            fixture = new JSONObject(new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
-        }
+        JSONObject fixture = sharedFixture();
         String checkpoint = fixture.getString("uiManualCheckpoint");
         GameSession game = ro.whistlab.app.persistence.GameCheckpointCodec.fromJson(checkpoint);
         GradleInputs.fixture("Mounted human-to-AI input", "checkpoint", checkpoint,
@@ -139,5 +131,24 @@ public final class WhistGameBridgeComponentTest extends GradleAuditedTest {
         var actual = game.snapshot().players().stream().map(player -> player.totalScore()).toList();
         GradleInputs.created("scores after one human card and three AI cards", actual.toString());
         assertEquals(fixture.getJSONArray("uiManualTotals").toList(), actual);
+    }
+
+    @Test
+    public void longHandAdviceUsesTheSameNonMutatingAndroidOwner() throws Exception {
+        JSONObject fixture = sharedFixture();
+        GameSession game = ro.whistlab.app.persistence.GameCheckpointCodec.fromJson(fixture.getString("longHandCheckpoint"));
+        var before = game.snapshot();
+        GradleInputs.fixture("Long-hand Android/iOS advice", "checkpoint", fixture.getString("longHandCheckpoint"),
+                "expected advice", fixture.getInt("expectedLongBid"));
+        int advised = new HumanBidSelection().request(game).orElseThrow().evaluate();
+        assertEquals(fixture.getInt("expectedLongBid"), advised);
+        assertEquals(before, game.snapshot());
+    }
+
+    private static JSONObject sharedFixture() throws java.io.IOException {
+        try (var input = java.util.Objects.requireNonNull(
+                WhistGameBridgeComponentTest.class.getResourceAsStream("/android-ios-parity.json"), "Shared iOS parity fixture")) {
+            return new JSONObject(new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+        }
     }
 }

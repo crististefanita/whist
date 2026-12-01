@@ -33,7 +33,7 @@ Aceasta este o hartă de lectură, fără a reprezenta dependențe de build. Ale
 | [Învățare offline](learning/README.md) | Cum folosim corpusul, comparațiile și evaluarea rezervată? |
 | [Testare](testing/README.md) | Ce nivel, colecție și oracol verifică schimbarea? [Matrice modul × nivel](testing/ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare). |
 | [Raportare](reporting/README.md) | Cum păstrăm rezultatele și verificăm publicarea lor? |
-| [Platformă](platform/README.md) | Cum integrăm bibliotecile binare și livrăm aplicația Android? |
+| [Platformă](platform/README.md) | Cum integrăm bibliotecile binare, livrăm Android și verificăm adaptorul iOS local? |
 | [Guvernanță](governance/README.md) | Cum menținem calitatea codului, documentelor și schimbărilor? |
 | [Feedback](feedback/README.md) | Ce lacune sau calificări rămân deschise și cine le deține? |
 

@@ -8,6 +8,7 @@ import { historyFirst, menuFromEntries } from "./table-menu.mjs?v=0.13";
 import { createProfileDialogs, deviceProfile, dismissGameMenuOnOutsideClick, preferredLanguage, saveLanguage } from "./profile.mjs?v=0.13";
 import { surfaceFitter } from "./surface-fit.mjs?v=0.13";
 import { nextDisplayFrame, cardSuitText } from "./display-frame.mjs";
+import { centerInitialBid } from "./bid-viewport.mjs";
 
 const stage = document.querySelector("#table");
 const frame = document.querySelector("#frame");
@@ -474,7 +475,7 @@ function isRedSuit(suit) {
   return suit === "♥" || suit === "♦";
 }
 
-function card(face, interactive = false, acceptsFeedback = false) {
+function card(face, interactive = false, acceptsFeedback = false, suitRole = "face") {
   const node = element(interactive ? "button" : "span", "", "card");
   if (interactive) {
     node.type = "button";
@@ -488,12 +489,12 @@ function card(face, interactive = false, acceptsFeedback = false) {
   if (interactive && face.action) node.classList.add("legal-card");
   const index = () => {
     const corner = element("span", "", "card-index");
-    corner.append(element("span", face.rank, "card-rank"), element("span", cardSuitText(face.suit)));
+    corner.append(element("span", face.rank, "card-rank"), element("span", cardSuitText(face.suit, suitRole)));
     return corner;
   };
   const inverted = index();
   inverted.classList.add("inverted");
-  node.append(index(), element("span", cardSuitText(face.suit), "suit"), inverted);
+  node.append(index(), element("span", cardSuitText(face.suit, suitRole), "suit"), inverted);
   return node;
 }
 
@@ -749,16 +750,6 @@ async function placeTable(content = stage.firstElementChild) {
         })) controls.style.setProperty("--bid-" + prop, layout.bids[key] + "px");
       }
     }
-    if (!board.dataset.layout) {
-      const strip = board.querySelector(".bid-strip");
-      const selected = strip?.querySelector("[aria-pressed='true']");
-      if (selected) {
-        const row = strip.getBoundingClientRect();
-        const face = selected.getBoundingClientRect();
-        const delta = face.left + face.width / 2 - row.left - row.width / 2;
-        strip.scrollLeft += delta * strip.clientWidth / row.width;
-      }
-    }
     board.dataset.layout = "ready";
   } catch (failure) {
     if (layoutRequests.get(board) === request && board.isConnected) errorBox.textContent = failure.message;
@@ -829,8 +820,8 @@ function whistHeader(match) {
     element("p", match.header.bids, "whist-bids"));
   const trump = element("div", "", "whist-trump");
   trump.setAttribute("aria-label", match.header.trumpDescription);
-  const trumpValue = match.center.length ? card(match.center[0])
-    : element("span", cardSuitText(match.header.trump), "whist-trump-value");
+  const trumpValue = match.center.length ? card(match.center[0], false, false, "trump")
+    : element("span", cardSuitText(match.header.trump, "trump"), "whist-trump-value");
   if (isRedSuit(match.header.trump)) trumpValue.classList.add("red");
   trump.append(element("strong", copy("trump", "Atu")), trumpValue);
   details.append(status, trump);
@@ -972,6 +963,7 @@ async function render() {
   const committed=commitTableView(stage,content,{retainHand:!!match.header&&!!timing});
   committed.style.removeProperty('height');committed.style.removeProperty('min-height');
   resize(false);
+  await centerInitialBid(committed.querySelector(':scope > .board'));
   playedLayouts.set(committed.querySelector('.cards-on-table'),playedLayout);
   layoutRequests.set(committed.querySelector(':scope > .board'),{});
   if (acceptsFeedback) {

@@ -65,13 +65,15 @@ open -a Simulator
 
 Pentru ținta completă de teste de referință, pregătiți distribuția J2ObjC fixată și rulați [pregătirea de referință](scripts/prepare-shared-core.sh) înainte de generarea proiectului. Ținta aplicației fără teste nu are nevoie de motorul de referință. Workflow-ul păstrează rezultatele native, comparațiile de componentă, capturile și aplicația pentru simulator.
 
-- Lansați `test_scope=ui-only` sau `test_scope=journey-only` numai pentru calificare UI nativă parțială, păstrând un rezultat de componente admis separat, cu aceleași intrări protejate de producție/test și același toolchain. Acest mod nu pretinde că au fost rerulate componentele.
+- Selectați `test_scope=complete` pentru întreaga colecție nativă. `ui-only` rulează ambele cazuri UI, `journey-only` rulează parcursul funcțional, iar `renderer-only` rulează componentele bundle/runtime și randarea pereche.
+- Calificarea parțială cere rezultate admise separat pentru responsabilii omiși, cu aceleași intrări protejate de producție/test și același toolchain. Scopul selectat nu pretinde că au fost rerulate cazurile omise.
 - Inițializarea Accessibility poate fi recuperată o singură dată înainte de începerea oricărui caz UI, păstrând logul și rezultatul eșuate; lansatorul nu repetă cazurile începute sau aserțiunile eșuate, iar limitele fiecărui test rămân neschimbate. Execuția și recuperarea internă Xcode rămân în rezultatul original.
 
 ## Adaptare nativă și precondiții comune
 
 - Dimensiunea preferată a textului UIKit se mapează la scala logică a rendererului comun, folosind aceeași intrare la admiterea documentului și la actualizările ulterioare. Inactivitatea scenei debifează AutoGame prin controlul existent; o comandă acceptată rămâne aplicată, iar revenirea nu repornește deciziile umane automate.
-- Adaptorul nativ limitează așteptarea cadrelor în timpul redării mutărilor acceptate. Callback-urile întârziate nu pot dubla un pas; browserele obișnuite își păstrează propriul ceas de cadre. Simbolurile cărților cer prezentare text monocromă fără schimbarea identității sau a numelor accesibile.
+- Adaptorul nativ limitează așteptarea cadrelor în timpul redării mutărilor acceptate. Callback-urile întârziate nu pot dubla un pas; browserele obișnuite își păstrează propriul ceas de cadre. Fețele cărților cer simboluri text monocrome, iar atuul păstrează rolul de prezentare Android aprobat; niciunul nu schimbă identitatea cărții sau numele accesibile.
+- Centrați banda de licitații care depășește lățimea numai după montarea și măsurarea ecranului. Păstrați valoarea recomandată, ignorați controalele detașate după callback-uri întârziate și păstrați derularea manuală ulterioară.
 - Fixture-urile de pornire disponibile numai în Debug admit un singur profil versionat cu dimensiune limitată și o limbă explicită. Identificatorul invocării împiedică reaplicarea la reîncărcare; buildurile de producție omit acest port de test.
 - Aceleași checkpoint-uri legale sunt consumate de componentele Worker pe gazdă și nativ, precum și de observațiile pereche Android/iPhone. Limitele viewport-ului și insets-urile sistemului rămân separate de coordonatele portabile; capturile nu înlocuiesc componentele de geometrie.
 - Comparați același rol al observației: accesibilitatea Android poate expune întregul slot al cărții, inclusiv spațiul de ridicare, iar WebKit expune fața desenată. Normalizați explicit limitele slotului și feței înaintea comparării; semantica diferită a containerelor nu este o regresie a dimensiunii cărții.

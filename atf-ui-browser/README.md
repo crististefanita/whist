@@ -114,7 +114,7 @@ Ediția statică distribuie motorul Java compilat cu TeaVM într-un Web Worker. 
 - Colectarea aplică temporizarea din modulul comun. Levata completă și numărătoarea actualizată a câștigătorului sunt în evenimentul de colectare. Mâna se recentrează imediat după depunere, iar masa stabilă conține cărțile din levata curentă. Redimensionarea poate înlătura desenul temporar, iar următoarea carte respectă intervalul deja programat.
 - AutoGame se activează pentru mâna curentă. Comenzile în curs și dialogurile deschise suspendă programarea, păstrând selecția; încheierea o reia numai după eliberarea ambelor condiții de ocupare. Debifarea anulează următoarea decizie, iar mutările confirmate se încheie. O comandă automată respinsă oprește automatizarea fără reîncercări. Scorul și meniul principal sting selecția.
 
-- Buildul cere PowerShell 7, JDK 21, Maven și mediul de generare a catalogului. `$WorkRoot` și `$EvidenceRoot` indică directoare externe.
+- Buildul cere PowerShell 7, JDK 21, Maven și generatorul catalogului de realizări. `$WorkRoot` și `$EvidenceRoot` indică directoare externe.
 - Proba Node.js verifică inventarul public și joacă prin motorul compilat. Pentru gesturi și redeschiderea profilului, rulați [scenariile Playwright](#verificare).
 
 ```powershell
@@ -123,7 +123,7 @@ node .\atf-ui-browser\pages\verify.mjs $Site $EvidenceRoot
 ```
 
 - Pentru modificările de licitare, AutoGame, limbă sau realizări, rulați `node .\atf-ui-browser\pages\verify-controls.mjs $Site $EvidenceRoot`. Proba folosește motorul compilat și înlocuiește temporizatoarele și stocarea browserului în cazurile controlate.
-- Adăugați `--ui-only` pentru geometrie și ritmul mutărilor. Pentru a include parcursul vizual, treceți calea către Chrome sau Edge înainte de opțiune. `--browser-only` selectează doar parcursul vizual și cere executabilul.
+- În `verify.mjs`, `--ui-only` selectează geometria și ritmul mutărilor. Furnizați executabilul Chrome sau Edge înaintea opțiunii pentru a include verificările randate. `--browser-only` selectează numai parcursul în browser și cere acel executabil.
 - Pentru istoricul scorului și compatibilitatea checkpointului, generați datele legale cu [WhistRecordsFixture](pages/WhistRecordsFixture.java) și rulați [verificarea Pages](pages/verify-records.mjs) cu directorul site, dosarul de dovezi și fișierul JSON al datelor. Fixture-ul compilează cu classpath-ul lansatorului JVM și `ScoredHandFixture` din testele aplicației.
 - Pentru limbă, setări, navigare și Joacă din nou, rulați `node .\atf-ui-browser\pages\verify-navigation.mjs $Site $EvidenceRoot`. Proba produce și un checkpoint local pentru verificarea vizuală a reluării de la scorul final.
 - Pentru marcajul cărților, ordinea levatelor și redimensionare, rulați `node .\atf-ui-browser\pages\verify-effects.mjs $Site $EvidenceRoot`.
@@ -132,7 +132,7 @@ node .\atf-ui-browser\pages\verify.mjs $Site $EvidenceRoot
 
 Workflow-ul [.github/workflows/whist-pages.yml](https://github.com/crististefanita/whist/blob/main/.github/workflows/whist-pages.yml) construiește și verifică site-ul static înainte de publicarea din `main` prin GitHub Actions. După publicare, deschideți URL-ul public într-o sesiune anonimă și verificați resursele și pornirea unei mâini.
 
-Artefactele distribuției statice se află pe ramura de publicare. Fișierul [dependențelor TeaVM](pages/teavm-dependencies.xml) servește buildului Pages independent de reactorul Maven ATF.
+Workflow-ul Pages încarcă artefactul site-ului static și îl publică prin GitHub Pages; nu cere o ramură separată de publicare. Fișierul [dependențelor TeaVM](pages/teavm-dependencies.xml) servește buildului Pages independent de reactorul Maven ATF.
 
 ## Pornire locală
 

@@ -26,8 +26,13 @@ test('a suspended native frame clock drains accepted playback once and ignores l
 test('invalid optional native budgets fail before requesting a frame',()=>{
   for(const value of [0,-1,15,1001,NaN,Infinity,'250'])assert.throws(()=>nextDisplayFrame(clock(value)),RangeError);
 });
-test('all suit ink uses text presentation while card identities stay untouched',()=>{
+test('card-face ink uses text presentation while card identities stay untouched',()=>{
   for(const suit of ['♠','♣','♥','♦'])for(const suffix of ['','\uFE0E','\uFE0F'])
     assert.equal(cardSuitText(suit+suffix),suit+'\uFE0E');
   assert.equal(cardSuitText('—'),'—');assert.throws(()=>cardSuitText(null),TypeError);
+});
+
+test('trump preserves the existing platform presentation without changing card-face ink',()=>{
+ for(const suit of ['♠','♣','♥','♦'])for(const suffix of ['','\uFE0E','\uFE0F']){assert.equal(cardSuitText(suit+suffix,'trump'),suit+'\uFE0F');assert.equal(cardSuitText(suit+suffix),suit+'\uFE0E');}
+ assert.throws(()=>cardSuitText('♠','unknown'),TypeError);
 });

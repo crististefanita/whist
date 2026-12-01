@@ -16,6 +16,8 @@ Contract comun pentru componente și E2E. Adaptorul deține protocolul platforme
 
 [Unitarele pentru cadre și simboluri](display-frame.test.mjs) folosesc un ceas controlat pentru cadre normale, cadre native suspendate, callback-uri întârziate și bugete invalide. Verificarea prezentării text păstrează identitatea cărților și numele accesibile. Aceste teste nu pornesc browser și nu produc Extent sau poze; interacțiunea montată și acceptanța redată rămân separate.
 
+[Unitarele benzii de licitații](bid-viewport.test.mjs) acoperă centrarea după montare, zoomul proporțional, controalele detașate și păstrarea derulării manuale. Componentele native montate compară selecția reală cu responsabilul independent al recomandării Android; proba nativă scurtă verifică vizibilitatea inițială.
+
 ## Componente
 
 Core deține observațiile neutre și oracolul de continuitate; Whist oferă programele legale și ambele adaptoare. Componentele verifică toate combinațiile legale, actorii și câștigătorii fără poze, capturând precondițiile și comparațiile originale în Extent. [Matricea executabilă modul × nivel](../../docs/testing/ATF_TestingGuide.md)
