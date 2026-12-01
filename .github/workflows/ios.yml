@@ -158,8 +158,8 @@ jobs:
           if [ -d "$J2OBJC_HOME" ]; then ditto "$J2OBJC_HOME" "$source/dist"; fi
           if [ ! -x "$source/dist/j2objc" ] || [ ! -f "$source/dist/lib/j2objc.jar" ]; then make -C "$source" -j3 translator_dist; fi
           missing=""
-          xcrun lipo -verify_arch arm64 "$source/dist/lib/iphone/libjre_emul.a" >/dev/null 2>&1 || missing="iphone64"
-          xcrun lipo -verify_arch "$IOS_SIMULATOR_ARCH" "$source/dist/lib/simulator/libjre_emul.a" >/dev/null 2>&1 || missing="$missing $J2OBJC_SIMULATOR"
+          xcrun lipo "$source/dist/lib/iphone/libjre_emul.a" -verify_arch arm64 >/dev/null 2>&1 || missing="iphone64"
+          xcrun lipo "$source/dist/lib/simulator/libjre_emul.a" -verify_arch "$IOS_SIMULATOR_ARCH" >/dev/null 2>&1 || missing="$missing $J2OBJC_SIMULATOR"
           if [ -n "$missing" ]; then J2OBJC_ARCHS="$missing" WARNINGS="-Wno-error=implicit-const-int-float-conversion" make -C "$source/jre_emul" -j3 lib; fi
           mkdir -p "$J2OBJC_HOME"
           ditto "$source/dist" "$J2OBJC_HOME"
@@ -171,8 +171,8 @@ jobs:
           key: ${{ steps.compiler.outputs.cache-primary-key }}
       - name: Verify native runtime architecture before compilation
         run: |
-          xcrun lipo -verify_arch "$IOS_SIMULATOR_ARCH" "$J2OBJC_HOME/lib/simulator/libjre_emul.a"
-          xcrun lipo -verify_arch arm64 "$J2OBJC_HOME/lib/iphone/libjre_emul.a"
+          xcrun lipo "$J2OBJC_HOME/lib/simulator/libjre_emul.a" -verify_arch "$IOS_SIMULATOR_ARCH"
+          xcrun lipo "$J2OBJC_HOME/lib/iphone/libjre_emul.a" -verify_arch arm64
       - name: Stage and translate the shared game engine
         run: |
           python3 -B -m unittest discover -s ios/scripts -p 'test_*.py' -v
