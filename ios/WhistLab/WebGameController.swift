@@ -13,6 +13,7 @@ final class WebGameController: NSObject, WKNavigationDelegate {
     @ObservationIgnored private var host: LocalAssetHost?
     private var origin: URL?
     private var started = false
+    private var sceneActive = true
 
     init(port:UInt16=LocalAssetHost.applicationPort, dataStore:WKWebsiteDataStore = .default()) {
         self.port=port
@@ -84,6 +85,12 @@ final class WebGameController: NSObject, WKNavigationDelegate {
         }
         decisionHandler(.allow)
     }
+    /// Reuse the common control's cancellation path; never mutate the game checkpoint here.
+    func sceneActivityChanged(active:Bool) {
+        sceneActive=active
+        guard ready,!active else { return }
+        webView.evaluateJavaScript("document.querySelector('.whist-auto input:checked')?.click();")
+    }
     func refreshTypography() {
         var scale=Double(UIFontMetrics(forTextStyle:.body).scaledValue(for:16,compatibleWith:webView.traitCollection))/16
         #if DEBUG
@@ -94,7 +101,7 @@ final class WebGameController: NSObject, WKNavigationDelegate {
     }
     func reload() { ready=false;webView.reload() }
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) { ready=false }
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { refreshTypography();ready=true }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { refreshTypography();ready=true;sceneActivityChanged(active:sceneActive) }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failure=problemText }
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { reload() }
     deinit { host?.stop() }

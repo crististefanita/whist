@@ -30,7 +30,8 @@ final class WhistLabParityTests: XCTestCase {
                 func rectangle(_ r:CGRect)->[Double] { [r.minX-viewport.minX,r.minY-viewport.minY,r.width,r.height].map(Double.init) }
                 var elements:[[String:Any]]=[]
                 let state=try XCTUnwrap(JSONSerialization.jsonObject(with:Data(checkpoint.utf8)) as? [String:Any])
-                for player in try XCTUnwrap(state["players"] as? [[String:Any]]) {
+                let players=try XCTUnwrap(state["players"] as? [[String:Any]])
+                for player in players {
                     let name=try XCTUnwrap(player["name"] as? String)
                     let node=app.webViews.staticTexts[name].firstMatch
                     XCTAssertTrue(node.exists,name)
@@ -39,13 +40,14 @@ final class WhistLabParityTests: XCTestCase {
                     elements.append(["role":"player-name","text":name,"rectangle":rectangle(node.frame),"expectedContained":true,"actualContained":inside])
                 }
                 let cards=app.webViews.buttons.matching(NSPredicate(format:"label MATCHES %@",".*[♠♣♥♦].*"))
-                XCTAssertGreaterThan(cards.count,0)
+                let expectedCards=try XCTUnwrap(players[0]["hand"] as? [[String:Any]]).count
+                XCTAssertEqual(cards.count,expectedCards,"Every held face reaches native accessibility")
                 for card in cards.allElementsBoundByIndex {
-                    let visible=viewport.insetBy(dx:-1,dy:-1).contains(card.frame)
+                    let visible=card.frame.width>0 && card.frame.height>0 && viewport.insetBy(dx:-1,dy:-1).contains(card.frame)
                     XCTAssertTrue(visible,"Held card "+card.label+" must remain in the viewport")
                     elements.append(["role":"held-card","text":card.label,"rectangle":rectangle(card.frame),"expectedContained":true,"actualContained":visible])
                 }
-                observations.append(["caseID":caseID,"language":language,"textScale":scale,"viewport":[viewport.width,viewport.height],"elements":elements,
+                observations.append(["caseID":caseID,"language":language,"textScale":scale,"viewport":[viewport.width,viewport.height],"elements":elements,"expectedCards":expectedCards,"actualCards":cards.count,
                     "bidControl":["text":bid.label,"rectangle":rectangle(bid.frame),"expectedHittable":true,"actualHittable":bid.isHittable]])
                 let image=XCTAttachment(screenshot:app.screenshot());image.name=caseID+" · "+language+" · text "+String(scale);image.lifetime = .keepAlways;add(image)
                 app.terminate()

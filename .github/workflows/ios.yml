@@ -113,7 +113,6 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
       J2OBJC_REVISION: 1671e9afb72a16126d448f468db3e582358fba47
-      J2OBJC_ARCHS: iphone64 simulator64
       J2OBJC_HOME: ${{ github.workspace }}/.ios-toolchain/dist
     steps:
       - uses: actions/checkout@v4
@@ -136,28 +135,44 @@ jobs:
         run: |
           xcodebuild -version
           xcrun simctl list runtimes
+          python3 ios/scripts/reference-architecture.py "$RUNNER_ARCH" > "$RUNNER_TEMP/native-architecture.json"
+          echo "IOS_SIMULATOR_ARCH=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["clang"])' "$RUNNER_TEMP/native-architecture.json")" >> "$GITHUB_ENV"
+          echo "J2OBJC_SIMULATOR=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["simulator"])' "$RUNNER_TEMP/native-architecture.json")" >> "$GITHUB_ENV"
+          echo "flavor=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["flavor"])' "$RUNNER_TEMP/native-architecture.json")" >> "$GITHUB_OUTPUT"
           echo "xcode=$(xcodebuild -version | tr '\n' '-' | tr -d ' ')" >> "$GITHUB_OUTPUT"
           command -v xcodegen || brew install xcodegen
       - uses: actions/cache/restore@v4
         id: compiler
         with:
           path: .ios-toolchain/dist
-          key: j2objc-3.1-${{ runner.os }}-${{ runner.arch }}-${{ env.J2OBJC_REVISION }}-${{ steps.apple.outputs.xcode }}
+          key: j2objc-3.1-${{ runner.os }}-${{ runner.arch }}-${{ env.J2OBJC_REVISION }}-${{ steps.apple.outputs.xcode }}-${{ steps.apple.outputs.flavor }}
+          restore-keys: j2objc-3.1-${{ runner.os }}-${{ runner.arch }}-${{ env.J2OBJC_REVISION }}-${{ steps.apple.outputs.xcode }}
       - name: Build pinned Java-to-native compiler and runtime
         if: steps.compiler.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
-          git clone --filter=blob:none --no-checkout https://github.com/google/j2objc.git .ios-toolchain
-          git -C .ios-toolchain checkout "$J2OBJC_REVISION"
-          test "$(git -C .ios-toolchain rev-parse HEAD)" = "$J2OBJC_REVISION"
-          make -C .ios-toolchain -j3 translator_dist
-          WARNINGS="-Wno-error=implicit-const-int-float-conversion" make -C .ios-toolchain/jre_emul -j3 lib
+          source="$RUNNER_TEMP/whist-j2objc-source"
+          git clone --filter=blob:none --no-checkout https://github.com/google/j2objc.git "$source"
+          git -C "$source" checkout "$J2OBJC_REVISION"
+          test "$(git -C "$source" rev-parse HEAD)" = "$J2OBJC_REVISION"
+          if [ -d "$J2OBJC_HOME" ]; then ditto "$J2OBJC_HOME" "$source/dist"; fi
+          if [ ! -x "$source/dist/j2objc" ] || [ ! -f "$source/dist/lib/j2objc.jar" ]; then make -C "$source" -j3 translator_dist; fi
+          missing=""
+          xcrun lipo -verify_arch arm64 "$source/dist/lib/iphone/libjre_emul.a" >/dev/null 2>&1 || missing="iphone64"
+          xcrun lipo -verify_arch "$IOS_SIMULATOR_ARCH" "$source/dist/lib/simulator/libjre_emul.a" >/dev/null 2>&1 || missing="$missing $J2OBJC_SIMULATOR"
+          if [ -n "$missing" ]; then J2OBJC_ARCHS="$missing" WARNINGS="-Wno-error=implicit-const-int-float-conversion" make -C "$source/jre_emul" -j3 lib; fi
+          mkdir -p "$J2OBJC_HOME"
+          ditto "$source/dist" "$J2OBJC_HOME"
       - name: Retain the completed native compiler independently of app tests
         if: steps.compiler.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: .ios-toolchain/dist
           key: ${{ steps.compiler.outputs.cache-primary-key }}
+      - name: Verify native runtime architecture before compilation
+        run: |
+          xcrun lipo -verify_arch "$IOS_SIMULATOR_ARCH" "$J2OBJC_HOME/lib/simulator/libjre_emul.a"
+          xcrun lipo -verify_arch arm64 "$J2OBJC_HOME/lib/iphone/libjre_emul.a"
       - name: Stage and translate the shared game engine
         run: |
           python3 -B -m unittest discover -s ios/scripts -p 'test_*.py' -v
@@ -229,6 +244,7 @@ jobs:
             ios/build/java-source-provenance.json
             ios/build/SharedInterface/bundle-provenance.json
             ${{ runner.temp }}/whist-shared-ui-admission.json
+            ${{ runner.temp }}/native-architecture.json
             ${{ runner.temp }}/whist-ios/DerivedData/Build/Products/Debug-iphonesimulator/WhistLab.app
           if-no-files-found: warn
           retention-days: 7
