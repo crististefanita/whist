@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFile, readdir, realpath, lstat, writeFile } from 'node:fs/promises';
+import { readFile, readdir, realpath, lstat, writeFile, unlink } from 'node:fs/promises';
 import { resolve, relative, sep, isAbsolute } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -20,6 +20,19 @@ const required = ['index.html', 'table.mjs', 'table.css', 'whist-engine.mjs', 'e
   'viewport.mjs', 'Roboto-Regular.ttf', 'Roboto-Bold.ttf', 'card-suits.woff2', 'menu-footer.png'];
 const manifestName = 'bundle-provenance.json';
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
+
+/** Pages deployment metadata is not an executable asset in the local application. */
+export async function prepareLocalAssets(site) {
+  const directory=await realpath(site),marker=resolve(directory,'.nojekyll');
+  let entry;
+  try { entry=await lstat(marker); }
+  catch(error) { if(error.code==='ENOENT')return {excludedDeploymentMarkers:[]};throw error; }
+  if(!entry.isFile()||entry.isSymbolicLink())throw new Error('IOS-BUNDLE: indirect deployment marker');
+  const bytes=await readFile(marker);
+  if(bytes.length>16||bytes.toString('utf8').trim())throw new Error('IOS-BUNDLE: unexpected deployment marker content');
+  await unlink(marker);
+  return {excludedDeploymentMarkers:['.nojekyll']};
+}
 
 export async function fingerprint(root, ref) {
   root = await realpath(root);
@@ -85,6 +98,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     const result = command==='fingerprint' ? await fingerprint(root)
       : command==='fingerprint-ref' ? await fingerprint(root,site)
       : command==='owners' ? owners
+      : command==='prepare-local' ? await prepareLocalAssets(root)
       : command==='seal' ? await seal(root,site,originFile?JSON.parse(await readFile(originFile,'utf8')):undefined)
       : command==='verify' ? await verify(root,site) : null;
     if (!result) throw new Error('Use fingerprint|owners|seal|verify <checkout> [site] [origin.json]');

@@ -68,6 +68,8 @@ gradle.beforeProject { project ->
     Get-ChildItem -LiteralPath $site -File | Copy-Item -Destination $Destination
     $origin=@{kind='local-build'}
 }
+$prepared=Manifest @('prepare-local',$Destination)
+$origin.excludedDeploymentMarkers=@($prepared.excludedDeploymentMarkers)
 $originFile=Join-Path $work 'ui-origin.json'
 $origin | ConvertTo-Json | Set-Content -LiteralPath $originFile -Encoding utf8
 $null=Manifest @('seal',$root,$Destination,$originFile)

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm,symlink} from 'node:fs/promises';
 import {resolve,join,sep} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {fingerprint,seal,verify} from './shared-interface.mjs';
+import {fingerprint,seal,verify,prepareLocalAssets} from './shared-interface.mjs';
 
 const output=process.env.WHIST_TEST_ROOT;
 if(!output)throw new Error('Declare an external WHIST_TEST_ROOT');
@@ -25,6 +25,17 @@ async function fixture(t){
 
 test('A sealed bundle retains all immutable asset bytes',async t=>{const f=await fixture(t);await seal(f.checkout,f.site);assert.equal((await verify(f.checkout,f.site)).files.length,16);});
 test('The native playback port is required before a bundle can be sealed',async t=>{const f=await fixture(t);await rm(join(f.site,'display-frame.mjs'));await assert.rejects(seal(f.checkout,f.site),/missing display-frame.mjs/);});
+test('Empty deployment metadata is excluded explicitly before immutable asset admission',async t=>{
+ const f=await fixture(t);await writeFile(join(f.site,'.nojekyll'),'');
+ assert.deepEqual(await prepareLocalAssets(f.site),{excludedDeploymentMarkers:['.nojekyll']});
+ assert.deepEqual(await prepareLocalAssets(f.site),{excludedDeploymentMarkers:[]});
+ await seal(f.checkout,f.site);await verify(f.checkout,f.site);
+});
+test('Unexpected deployment metadata cannot be silently deleted',async t=>{
+ const f=await fixture(t);await writeFile(join(f.site,'.nojekyll'),'unexpected');
+ await assert.rejects(prepareLocalAssets(f.site),/unexpected deployment marker/);
+ assert.equal(await readFile(join(f.site,'.nojekyll'),'utf8'),'unexpected');
+});
 test('Editorial and native-shell changes preserve the renderer fingerprint',async t=>{const f=await fixture(t);await seal(f.checkout,f.site);await writeFile(join(f.checkout,'README.md'),'Edited guide');await mkdir(join(f.checkout,'ios'));await writeFile(join(f.checkout,'ios','Surface.swift'),'native shell');await verify(f.checkout,f.site);});
 test('An owned uncommitted source change cannot reuse a committed bundle',async t=>{const f=await fixture(t);await seal(f.checkout,f.site);const reference=await fingerprint(f.checkout,f.ref);await writeFile(join(f.source,'table.mjs'),'changed production');assert.notEqual((await fingerprint(f.checkout)).inputFingerprint,reference.inputFingerprint);await assert.rejects(verify(f.checkout,f.site),/owned production inputs changed/);});
 test('Untracked production inputs are refused',async t=>{const f=await fixture(t);await writeFile(join(f.source,'new.mjs'),'new production');await assert.rejects(fingerprint(f.checkout),/untracked production input/);});
