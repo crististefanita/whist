@@ -11,11 +11,12 @@ The local iOS application reuses the complete shared interface and TeaVM engine.
 | Boundary | Remaining criterion | Owner |
 |---|---|---|
 | Matched table | Compare header, trump, seats, held/played cards and hit areas on the same legal checkpoint and available logical viewport, in RO/EN with normal/enlarged text. Normalize Android card slots and WebKit painted faces before comparing. | Shared presentation and native adapter |
+| Dense-hand viewport | Compare the initial fan scroll origin on the same ordered hand, text scale and viewport. Reaching both boundary cards does not establish equal initial centering. | Hand adapters |
 | Native glyphs | Qualify the explicit card-face/trump ink roles on native captures. A presentation selector or matching card ID does not prove equal font fallback, glyph shape or painted bounds. | Rendering adapters |
 | Temporal behavior | Compare intermediate human lift, AI deposit and collection states, including the last trick. Reaching score proves the journey completed; it does not establish equal intermediate animation. | Playback and platform acceptance |
 | Feature surfaces | Compare the rendered profile, setup, achievements, rankings, score and history against Android. Component repositories and process-restart checks do not replace measurements of the remaining surfaces. | Feature adapters |
 
-The initial long-hand recommendation must be visible after committed layout without changing the advice or overriding later manual scrolling. Its unit and mounted-component regressions require a native rendered observation before this subcriterion can close.
+Native accessibility selectors must admit the actual semantic role of a pressed bid control while retaining hit-area and containment assertions. Keep a selector failure separate from an observed rendering defect; neither can silently change the original test outcome.
 
 <a id="ios-conformance-parity"></a>
 

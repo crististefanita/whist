@@ -43,7 +43,7 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 
 | ID | Priority | Score | ToDo remaining and short closing criterion |
 |---|---:|---:|---|
-| IOS-01 | P1 | 96 | Paired native checkpoints provide geometry and text observations. Initial advice visibility and trump suit ink still differ from Android; correct the committed-layout and explicit ink contracts, then qualify remaining surfaces. [Register](ATF_iOS.md#ios-presentation-parity) |
+| IOS-01 | P1 | 96 | Qualify remaining paired surfaces and intermediate animation, including the initial scroll origin of dense hands. Reuse measured slot/face normalization; matching card IDs or boundary reachability alone do not establish equal starting viewports. [Register](ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Keep the qualified bounded journey separate from remaining paired rendering and intermediate-animation acceptance. Bind named observation roles and preserve the original identities of reused results; accessibility slots and painted faces have distinct semantics. [Register](ATF_iOS.md#ios-conformance-parity) |
 | AND-02 | P1 | 92 | Qualify the active actor, stable geometry and visible hand in bidding, play and AutoGame on the APK, for 3–6 players, RO/EN and enlarged text. [Register](ATF_Android.md) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on fresh lots; atomic sample admission and finite-model frequency oracles do not establish posterior calibration or playing-strength gains. [Register](ATF_Ai.md) |
