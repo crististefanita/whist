@@ -31,18 +31,15 @@ final class WhistLabJourneyTests: XCTestCase {
             comparisons.append(["step":currentStep,"name":"Initial variant","expected":"Oh Hell","actual":actual,"passed":actual=="Oh Hell"])
             XCTAssertEqual(actual,"Oh Hell")
             tap(app,"Game type")
-            let wheel=app.pickerWheels.firstMatch
-            if wheel.waitForExistence(timeout:2) {
-                wheel.adjust(toPickerWheelValue:"Romanian (1–8–1)")
-                let done=app.buttons["Done"];if done.exists { done.tap() }
-            } else { tap(app,"Romanian (1–8–1)") }
+            SharedNativeControls.chooseRomanian(app)
+            check("The selected variant is Romanian",mode.value as? String == "Romanian (1–8–1)")
             tap(app,"Start game")
             check("Manual bidding is available",app.webViews.buttons["Place bid"].waitForExistence(timeout:30))
             capture("01 · Shared bidding table",app:app)
         }
         step("WHEN the human confirms advice and plays the first hand manually") {
             tap(app,"Place bid")
-            let card=app.webViews.buttons.matching(NSPredicate(format:"label MATCHES %@",".*[♠♣♥♦].*")).firstMatch
+            let card=SharedNativeControls.hand(app).buttons.firstMatch
             check("A legal human card is accessible",card.waitForExistence(timeout:30));card.tap()
             check("The hand reaches score",app.webViews.buttons["Next hand"].waitForExistence(timeout:30))
             closeNotice(app)

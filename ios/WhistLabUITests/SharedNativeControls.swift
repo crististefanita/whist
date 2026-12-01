@@ -1,0 +1,18 @@
+import XCTest
+
+/// WebKit exposes native select options outside the WebView, but cards inside a named group.
+enum SharedNativeControls {
+    static func hand(_ app:XCUIApplication, language:String="en") -> XCUIElement {
+        app.webViews.descendants(matching:.any).matching(NSPredicate(format:"label == %@",
+            language == "ro" ? "Cărțile tale":"Your hand")).firstMatch
+    }
+
+    static func chooseRomanian(_ app:XCUIApplication) {
+        let option=app.buttons["Romanian (1–8–1)"]
+        if option.waitForExistence(timeout:3) { option.tap();return }
+        let wheel=app.pickerWheels.firstMatch
+        XCTAssertTrue(wheel.waitForExistence(timeout:3),"The native variant picker is accessible")
+        wheel.adjust(toPickerWheelValue:"Romanian (1–8–1)")
+        let done=app.buttons["Done"];if done.exists { done.tap() }
+    }
+}
