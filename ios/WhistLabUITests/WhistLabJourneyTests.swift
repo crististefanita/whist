@@ -1,56 +1,78 @@
 import XCTest
 
 final class WhistLabJourneyTests: XCTestCase {
-    func testBidPlayScoreAndRelaunchKeepTheSameHand() throws {
-        continueAfterFailure = false
-        let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    func testSharedMenusManualAndAutomaticHandsPersistAfterRelaunch() throws {
+        continueAfterFailure=false
+        let app=XCUIApplication()
+        app.launchArguments=["-AppleLanguages","(en)","-AppleLocale","en_US"]
         app.launch()
-        let start = app.buttons["setup.start"]
-        XCTAssertTrue(start.waitForExistence(timeout: 20), "A fresh install opens setup")
-        start.tap()
-        let bid = app.buttons["game.bid"]
-        reveal(bid, in: app)
-        let heldCard = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'game.card.'")).firstMatch
-        XCTAssertTrue(heldCard.exists, "The human sees the held card before choosing a bid")
-        XCTAssertFalse(heldCard.isEnabled, "Bidding does not play a card")
-        capture("01 · Native bidding", app: app)
-        bid.tap()
-        let card = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'game.card.'")).firstMatch
-        reveal(card, in: app)
-        XCTAssertTrue(card.isEnabled, "The engine offers a legal human action")
-        card.tap()
-        let score = app.staticTexts["game.score"]
-        reveal(score, in: app)
-        XCTAssertEqual(score.label, "Hand complete")
-        let handBeforeRelaunch = app.staticTexts["game.hand"].label
-        capture("02 · Completed hand", app: app)
-        app.terminate()
-        app.launch()
-        reveal(app.staticTexts["game.score"], in: app)
-        XCTAssertEqual(app.staticTexts["game.score"].label, "Hand complete")
-        XCTAssertEqual(app.staticTexts["game.hand"].label, handBeforeRelaunch)
-        capture("03 · Saved score after relaunch", app: app)
-        let next = app.buttons["game.nextHand"]
-        reveal(next, in: app)
-        next.tap()
-        reveal(app.buttons["game.bid"], in: app)
-        XCTAssertTrue(app.staticTexts["game.hand"].label.contains("HAND 2"))
-    }
-
-    private func reveal(_ element: XCUIElement, in app: XCUIApplication) {
-        XCTAssertTrue(element.waitForExistence(timeout: 30))
-        for _ in 0..<8 {
-            if element.isHittable { return }
-            app.swipeUp()
+        XCTContext.runActivity(named:"GIVEN the local shared home and a saved profile") { _ in
+            tap(app,"Your name: You",prefix:true)
+            let input=app.webViews.textFields.firstMatch
+            XCTAssertTrue(input.waitForExistence(timeout:10));input.tap()
+            input.typeText(String(repeating:XCUIKeyboardKey.delete.rawValue,count:20)+"TeoiOS")
+            tap(app,"Save")
+            XCTAssertTrue(element(app,"Your name: TeoiOS").waitForExistence(timeout:10))
         }
-        XCTAssertTrue(element.isHittable, "The action is reachable on the native screen")
+        XCTContext.runActivity(named:"WHEN a four-player Romanian match is configured") { _ in
+            tap(app,"New game")
+            tap(app,"Oh Hell")
+            let wheel=app.pickerWheels.firstMatch
+            if wheel.waitForExistence(timeout:2) {
+                wheel.adjust(toPickerWheelValue:"Romanian (1–8–1)")
+                let done=app.buttons["Done"];if done.exists { done.tap() }
+            } else { tap(app,"Romanian (1–8–1)") }
+            tap(app,"Start game")
+            XCTAssertTrue(app.webViews.buttons["Place bid"].waitForExistence(timeout:30))
+            capture("01 · Shared bidding table",app:app)
+        }
+        XCTContext.runActivity(named:"WHEN the human confirms advice and plays the first hand manually") { _ in
+            tap(app,"Place bid")
+            let card=app.webViews.buttons.matching(NSPredicate(format:"label MATCHES %@",".*[♠♣♥♦].*")).firstMatch
+            XCTAssertTrue(card.waitForExistence(timeout:30));card.tap()
+            XCTAssertTrue(app.webViews.buttons["Next hand"].waitForExistence(timeout:30))
+            closeNotice(app)
+            capture("02 · Manual score and totals",app:app)
+            tap(app,"Score history");tap(app,"Close")
+        }
+        XCTContext.runActivity(named:"WHEN AutoGame plays only the second hand") { _ in
+            tap(app,"Next hand")
+            XCTAssertTrue(app.webViews.buttons["Place bid"].waitForExistence(timeout:30))
+            tap(app,"Auto play")
+            XCTAssertTrue(app.webViews.buttons["Next hand"].waitForExistence(timeout:30))
+            closeNotice(app)
+            capture("03 · AutoGame score and history",app:app)
+            tap(app,"Main menu")
+        }
+        XCTContext.runActivity(named:"THEN achievements, rankings and rules use the shared routes") { _ in
+            tap(app,"Achievements");tap(app,"Close")
+            tap(app,"High scores");tap(app,"Close")
+            tap(app,"How to play");tap(app,"Close")
+            XCTAssertTrue(element(app,"Your name: TeoiOS").exists)
+        }
+        XCTContext.runActivity(named:"THEN profile and the scored match survive process termination") { _ in
+            app.terminate();app.launch()
+            XCTAssertTrue(element(app,"Your name: TeoiOS").waitForExistence(timeout:30))
+            tap(app,"Resume game")
+            XCTAssertTrue(app.webViews.buttons["Next hand"].waitForExistence(timeout:30))
+            closeNotice(app)
+            capture("04 · Saved profile and score restored",app:app)
+        }
     }
 
-    private func capture(_ name: String, app: XCUIApplication) {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = name
-        attachment.lifetime = .keepAlways
-        add(attachment)
+    private func element(_ app:XCUIApplication,_ label:String,prefix:Bool=false)->XCUIElement {
+        app.webViews.descendants(matching:.any).matching(NSPredicate(format:prefix ? "label BEGINSWITH %@" : "label == %@",label)).firstMatch
+    }
+    private func tap(_ app:XCUIApplication,_ label:String,prefix:Bool=false) {
+        let item=element(app,label,prefix:prefix)
+        XCTAssertTrue(item.waitForExistence(timeout:30),label)
+        XCTAssertTrue(item.isHittable,label);item.tap()
+    }
+    private func closeNotice(_ app:XCUIApplication) {
+        let close=app.webViews.buttons["Close"]
+        if close.exists&&close.isHittable { close.tap() }
+    }
+    private func capture(_ name:String,app:XCUIApplication) {
+        let image=XCTAttachment(screenshot:app.screenshot());image.name=name;image.lifetime = .keepAlways;add(image)
     }
 }

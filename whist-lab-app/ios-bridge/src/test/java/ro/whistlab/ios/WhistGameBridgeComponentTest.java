@@ -93,6 +93,8 @@ public final class WhistGameBridgeComponentTest extends GradleAuditedTest {
                 var state = reference.snapshot();
                 reference.submitBid(state.biddingSeat(), AiPolicy.chooseBid(state, state.biddingSeat(), difficulty));
             }
+            assertEquals(reference.snapshot(), ro.whistlab.app.persistence.GameCheckpointCodec
+                    .fromJson(scenario.getString("checkpoint")).snapshot());
             var before = reference.snapshot();
             int expected = new HumanBidSelection().request(reference).orElseThrow().evaluate();
             JSONObject actual = new JSONObject(WhistGameBridge.startGame(

@@ -283,3 +283,12 @@ testChanges:
       - 'whist-lab-app/app/build.gradle'
     allowDelete: true
 ```
+
+## GOV-EDITION-CODE-PARITY — keep language editions on the same executable contract
+
+**Priority: P1. Owner:** edition maintenance and source-governance owners.
+
+- Current main/main_RO differences include executable admission logic and test orchestration, beyond localized prose or deliberate edition identities.
+- Close after reconciling Java, scripts and build contracts, retaining intentional locale/identity differences explicitly, then running the same affected selectors and documentation checks in both editions. Preserve pending work and original evidence; a documentation hash alone does not qualify different code.
+
+[Admission owner](../../atf-tests/src/main/java/atf/tests/testchange/GitTestChangeSnapshot.java) · [Documentation](../README.md)

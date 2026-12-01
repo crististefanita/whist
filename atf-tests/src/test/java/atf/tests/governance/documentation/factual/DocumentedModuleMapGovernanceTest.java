@@ -39,7 +39,9 @@ class DocumentedModuleMapGovernanceTest {
                 List.of("| Gradle | game-core | testImplementation | ai-lab |",
                         "| Gradle | game-core | implementation | ai-lab |", "dependency scopes"),
                 List.of("app -->|" + uses + "| game_core",
-                        "game_core -->|" + uses + "| app", "product diagram edges"))) {
+                        "game_core -->|" + uses + "| app", "product diagram edges"),
+                List.of("ios -->|" + uses + "| card_table_web",
+                        "ios -->|" + uses + "| ios_bridge", "product diagram edges"))) {
             AuditedAssertions.assertTrue(readme.contains(mutation.get(0)), "The mutation must change a real documented claim");
             var failures = DocumentedModuleMap.inspect(root, readme.replace(mutation.get(0), mutation.get(1)));
             AuditedAssertions.assertTrue(failures.stream().anyMatch(failure -> failure.contains(mutation.get(2))), failures.toString());

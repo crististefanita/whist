@@ -24,8 +24,9 @@ The `ios-bridge` module supports a separate native simulator path. iOS release q
 | Java 21 · Java 17 bytecode targets | Maven ATF, validation and release tooling run on Java 21; Android and shared Gradle modules target Java 17. | [Maven compiler](pom.xml) · [Android UI module](whist-lab-app/atf-card-table-ui/build.gradle) |
 | Maven · Gradle 9.6.1 | Maven owns the ATF reactor; the pinned Gradle wrapper builds the Android app, shared presentation and JVM policy modules. | [Maven reactor](pom.xml) · [Gradle wrapper](whist-lab-app/gradle/wrapper/gradle-wrapper.properties) |
 | Android Gradle Plugin 9.5.0 · Android SDK 36 | Builds the native application and reusable Android table widgets. | [Gradle build](whist-lab-app/build.gradle) · [Android app](whist-lab-app/app/build.gradle) |
-| SwiftUI · Xcode · J2ObjC 3.1 | Builds and tests the experimental local iOS adapter with the translated Java engine. | [Native project](ios/project.yml) · [iOS workflow](.github/workflows/ios.yml) |
-| TeaVM 0.15.0 | Compiles the Java game path for the static browser edition. | [Browser dependencies](atf-ui-browser/pages/teavm-dependencies.xml) |
+| SwiftUI · WKWebView · Xcode | Hosts the complete shared interface locally; platform storage and rendering require native acceptance. | [Native project](ios/project.yml) · [iOS workflow](.github/workflows/ios.yml) |
+| TeaVM 0.15.0 | Compiles the Java game path for browser and bundled iOS execution. | [Browser dependencies](atf-ui-browser/pages/teavm-dependencies.xml) |
+| J2ObjC 3.1 | Translates the engine for reference conformance tests; it is not linked into the production iOS interface. | [Reference staging](ios/scripts/prepare-shared-core.sh) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Maven governance/scenario tests and Gradle unit/component tests. | [Maven versions](pom.xml) · [Gradle audit fixtures](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publishes auditable HTML for selected component and platform suites. Unit tests remain outside Extent. | [Reporting library contract](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
 | Playwright for Java 1.49.0 · Node.js | Headless browser interaction, static-site checks and offline policy tooling. | [Playwright dependency](atf-tests/pom.xml) · [Browser checks](atf-ui-browser/README.md) · [AI laboratory](whist-lab-app/ai-lab/README.md) |
@@ -81,7 +82,8 @@ This map shows direct native application dependencies. The browser path is descr
 flowchart LR
     app["Android app"]
     card_table_android["card-table-android"]
-    ios["iOS · engineering"]
+    ios["iOS · local WebKit"]
+    card_table_web["Shared UI bundle"]
     ios_bridge["ios-bridge"]
     game_core["game-core"]
     whist_presentation["Whist projection"]
@@ -89,7 +91,7 @@ flowchart LR
     app -->|uses| card_table_android
     app -->|uses| game_core
     app -->|uses| whist_presentation
-    ios -->|uses| ios_bridge
+    ios -->|uses| card_table_web
     ios_bridge -->|exposes| game_core
     game_core -->|uses| card_table_names
     classDef parked fill:#f5f5f5,stroke:#777,stroke-dasharray:4 3
@@ -101,7 +103,7 @@ flowchart LR
 
 - Arrows point from consumer to dependency. The module inventory and dependency configurations below are checked against the POMs and Gradle files.
 - `game-core` owns rules, scoring and AI decisions. A playing policy receives its own hand and public table information; offline evaluation belongs to `ai-lab`.
-- Android owns screens, preferences and checkpoints. The native simulator path verifies local play and checkpoints; it does not establish APK presentation parity or signed iOS distribution. [Platform scope](docs/platform/ATF_iOSDelivery.md)
+- Android owns screens, preferences and checkpoints. iOS packages the same complete shared interface and engine used by the static browser adapter. The Java bridge is reference-test support; native rendering, persistence and signed distribution keep separate acceptance criteria. [Platform scope](docs/platform/ATF_iOSDelivery.md)
 
 </details>
 

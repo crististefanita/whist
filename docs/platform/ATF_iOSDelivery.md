@@ -3,9 +3,10 @@
 ## Overview
 
 The Whist APK is an Android package and cannot be installed on iPhone or iPad. The
-iOS bridge is a separate SwiftUI application that adapts the shared Java game
-engine through J2ObjC. The shared engine remains the source for rules, AI, bidding,
-scoring and saved-game behavior.
+iOS application packages the complete shared interface and TeaVM engine in
+WKWebView, with native asset admission, local delivery and persistent storage.
+Shared Java rules remain the source for AI, bidding, scoring and checkpoints;
+J2ObjC is confined to reference tests.
 
 ## Release status
 
@@ -26,9 +27,9 @@ policy must then explicitly make iOS an active release target; documentation or 
 successful Android release cannot do this implicitly.
 
 The standalone [iOS workflow](../../.github/workflows/ios.yml) performs native
-engineering checks: it translates the shared engine, compiles SwiftUI, exercises a
-scored hand and native checkpoint persistence, and runs an iPhone simulator journey
-with screenshots. The game executes locally inside the app; the runner supplies
+engineering checks: it admits a source-bound interface bundle, runs shared
+conformance comparisons in the real WebKit Worker, checks the translated reference
+engine independently and runs one short iPhone journey with screenshots. The game executes locally inside the app; the runner supplies
 the Mac and Xcode used for qualification. Such a run does not qualify a release while
 the policy marks iOS as parked.
 

@@ -74,7 +74,7 @@ These rows describe executable boundaries, not Maven annotations. Source-set own
 | `atf-ui-browser/whist` | — | ✅ | — | — | Whist Web engine, projection and storage contracts through Maven adapter components. |
 | `whist-lab-app/card-table-names` | — | — | — | — | Shared naming vocabulary checked through game-core consumers; no independent source suite is declared. |
 | `whist-lab-app/ios-bridge` | — | ✅ | — | — | Portable JVM state/checkpoint contracts and Android human-advice regression; native iOS release delivery remains parked. |
-| `ios/` | ✅ | ✅ | — | ✅ | Host staging/selection units, translated-engine and local checkpoint XCTest components, and one short native journey. Android display and feature parity remain unqualified. [Native scope](../../ios/README.md) |
+| `ios/` | ✅ | ✅ | — | ✅ | Host staging/admission units, one shared conformance driver in the real WebKit Worker, independent translated-engine reference components and one two-hand native journey. Paired Android display acceptance remains unqualified. [Native scope](../../ios/README.md) |
 
 | Shared responsibility | Executable contract |
 |---|---|
