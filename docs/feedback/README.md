@@ -37,12 +37,13 @@ These are verified advances within two existing priorities, not closed prioritie
 - Select explicit IDs before an iteration and name them in the final audit and reply.
 - A qualified subcriterion does not close its parent gate; remove only completed criteria and state the remaining boundary.
 - The index prioritizes work from the thematic registers; its row count is not a count of completed iterations.
-- This revision has two offline work packages and sixteen aggregate acceptance or research gates.
+- This revision has three offline work packages and sixteen aggregate acceptance or research gates.
 
 ### Offline work packages
 
 | ID | Priority | Score | ToDo remaining and short closing criterion |
 |---|---:|---:|---|
+| GOV-07 | P1 | 94 | Reconcile executable editions, including the Maven module inventory, while preserving explicit locale identities; run the affected controls in both editions. Localized prose parity does not qualify different code. [Register](ATF_Governance.md#gov-edition-code-parity--keep-language-editions-on-the-same-executable-contract) |
 | RAG-36 | P2 | 84 | Batch admission now compares every receipt's control ID, base, commit and protected-diff digest with the exact reviewed plan, then rechecks the complete plan before promotion. Negative coverage rejects an identity change even when control IDs stay unchanged. Mixed per-control proof-bundle reuse remains open until production, test, runtime and shared-dependency closures can be admitted independently. [Register](ATF_Governance.md#qualification-of-claims-and-launchers) |
 | LAB-02 | P2 | 82 | The production curator's generated-archive scale and hard-stop recovery remain qualified. A new composer component now stops the real paired-batch writer during staged invocation copy, refuses a concurrent writer, verifies the original claim and all 4 invocation/8 game hashes, then recovers 4 pairs. Qualification against a retained external historical archive remains open; fixtures are generated and temporary. [Register](ATF_Ai.md#autonomous-laboratory-verification) |
 
@@ -104,5 +105,3 @@ Reports must remain readable and auditable without a runner, additional JARs or 
 ## Common test support
 
 The Kit is consumed as a pinned JAR/POM pair. Local tests verify integration, lifecycle, concurrency and invocation propagation; library results do not replace Android-adapter or product-suite qualification.
-
-[Executable edition alignment](ATF_Governance.md#gov-edition-code-parity--keep-language-editions-on-the-same-executable-contract) remains open separately from prose review and each platform’s qualification.
