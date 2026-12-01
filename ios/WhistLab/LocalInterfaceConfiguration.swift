@@ -3,6 +3,18 @@ import Foundation
 /// Maps native text scale to the existing renderer's logical 16-pixel text contract.
 struct LocalInterfaceConfiguration {
     enum InvalidConfiguration: Error { case textScale, fixture }
+    static let frameScript="Object.defineProperty(globalThis,'__whistNativeFrameBudget',{value:250});"
+    static func preferredTextScale(native:Double,environment:[String:String]) throws -> Double {
+        var scale=native
+        #if DEBUG
+        if let encoded=environment["WHIST_UI_FONT_SCALE"] {
+            guard let controlled=Double(encoded) else { throw InvalidConfiguration.textScale }
+            scale=controlled
+        }
+        #endif
+        _ = try typographyScript(scale:scale)
+        return scale
+    }
     static func typographyScript(scale: Double) throws -> String {
         guard scale.isFinite, scale > 0 else { throw InvalidConfiguration.textScale }
         return "document.documentElement.style.fontSize='\(16*scale)px';"

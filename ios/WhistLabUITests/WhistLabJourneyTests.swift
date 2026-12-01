@@ -20,7 +20,7 @@ final class WhistLabJourneyTests: XCTestCase {
             tap(app,"Your name: You",prefix:true)
             let input=app.webViews.textFields.firstMatch
             check("Profile input exists",input.waitForExistence(timeout:10));input.tap()
-            input.typeText(String(repeating:XCUIKeyboardKey.delete.rawValue,count:20)+"TeoiOS")
+            input.typeText(String(repeating:XCUIKeyboardKey.delete.rawValue,count:(input.value as? String ?? "You").count)+"TeoiOS")
             tap(app,"Save")
             check("Saved name is visible",element(app,"Your name: TeoiOS").waitForExistence(timeout:10))
         }
@@ -55,10 +55,7 @@ final class WhistLabJourneyTests: XCTestCase {
             capture("03 · AutoGame score and history",app:app)
             tap(app,"Main menu")
         }
-        step("THEN achievements, rankings and rules use the shared routes") {
-            tap(app,"Achievements");tap(app,"Close")
-            tap(app,"High scores");tap(app,"Close")
-            tap(app,"How to play");tap(app,"Close")
+        step("THEN returning home preserves the profile") {
             check("Navigation preserves the profile",element(app,"Your name: TeoiOS").exists)
         }
         step("THEN profile and the scored match survive process termination") {

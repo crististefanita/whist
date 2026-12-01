@@ -21,6 +21,8 @@ final class WebGameController: NSObject, WKNavigationDelegate {
         config.websiteDataStore = dataStore
         config.preferences.javaScriptCanOpenWindowsAutomatically=false
         config.mediaTypesRequiringUserActionForPlayback = .all
+        config.userContentController.addUserScript(WKUserScript(source:LocalInterfaceConfiguration.frameScript,
+            injectionTime:.atDocumentStart,forMainFrameOnly:true))
         let language=Locale.current.language.languageCode?.identifier == "ro" ? "ro" : "en"
         config.userContentController.addUserScript(WKUserScript(source:
             "if(localStorage.getItem('whistlab:web:language:v1')===null)localStorage.setItem('whistlab:web:language:v1','\(language)');",
@@ -31,8 +33,9 @@ final class WebGameController: NSObject, WKNavigationDelegate {
             config.userContentController.addUserScript(WKUserScript(source:script,injectionTime:.atDocumentStart,forMainFrameOnly:true))
         } } catch { fixtureError=error }
         #endif
-        let initialScale=Double(UIFontMetrics(forTextStyle:.body).scaledValue(for:16))/16
-        if let script=try? LocalInterfaceConfiguration.typographyScript(scale:initialScale) {
+        let nativeScale=Double(UIFontMetrics(forTextStyle:.body).scaledValue(for:16))/16
+        if let scale=try? LocalInterfaceConfiguration.preferredTextScale(native:nativeScale,environment:ProcessInfo.processInfo.environment),
+           let script=try? LocalInterfaceConfiguration.typographyScript(scale:scale) {
             config.userContentController.addUserScript(WKUserScript(source:script,injectionTime:.atDocumentEnd,forMainFrameOnly:true))
         }
         webView=WKWebView(frame:.zero,configuration:config)
@@ -92,11 +95,9 @@ final class WebGameController: NSObject, WKNavigationDelegate {
         webView.evaluateJavaScript("document.querySelector('.whist-auto input:checked')?.click();")
     }
     func refreshTypography() {
-        var scale=Double(UIFontMetrics(forTextStyle:.body).scaledValue(for:16,compatibleWith:webView.traitCollection))/16
-        #if DEBUG
-        if let encoded=ProcessInfo.processInfo.environment["WHIST_UI_FONT_SCALE"],let controlled=Double(encoded) { scale=controlled }
-        #endif
-        guard let script=try? LocalInterfaceConfiguration.typographyScript(scale:scale) else { return }
+        let nativeScale=Double(UIFontMetrics(forTextStyle:.body).scaledValue(for:16,compatibleWith:webView.traitCollection))/16
+        guard let scale=try? LocalInterfaceConfiguration.preferredTextScale(native:nativeScale,environment:ProcessInfo.processInfo.environment),
+              let script=try? LocalInterfaceConfiguration.typographyScript(scale:scale) else { return }
         webView.evaluateJavaScript(script)
     }
     func reload() { ready=false;webView.reload() }

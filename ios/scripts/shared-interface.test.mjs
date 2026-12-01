@@ -18,12 +18,13 @@ async function fixture(t){
  const ref=execFileSync('git',['-C',checkout,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','-c','commit.gpgsign=false','commit-tree',tree,'-m','Fixture'],{encoding:'utf8'}).trim();
  execFileSync('git',['-C',checkout,'update-ref','HEAD',ref]);
  for(const name of ['index.html','table.mjs','table.css','whist-engine.mjs','engine-worker.mjs','local-transport.mjs',
-  'profile.mjs','records.mjs','auto-game.mjs','collection.mjs','viewport.mjs','Roboto-Regular.ttf','Roboto-Bold.ttf','card-suits.woff2','menu-footer.png'])
+  'profile.mjs','records.mjs','auto-game.mjs','collection.mjs','display-frame.mjs','viewport.mjs','Roboto-Regular.ttf','Roboto-Bold.ttf','card-suits.woff2','menu-footer.png'])
   await writeFile(join(site,name),name==='index.html'?'<html data-engine="whist"><meta content="connect-src \'none\'">':'fixture '+name);
  return {checkout,site,source,ref};
 }
 
-test('A sealed bundle retains all immutable asset bytes',async t=>{const f=await fixture(t);await seal(f.checkout,f.site);assert.equal((await verify(f.checkout,f.site)).files.length,15);});
+test('A sealed bundle retains all immutable asset bytes',async t=>{const f=await fixture(t);await seal(f.checkout,f.site);assert.equal((await verify(f.checkout,f.site)).files.length,16);});
+test('The native playback port is required before a bundle can be sealed',async t=>{const f=await fixture(t);await rm(join(f.site,'display-frame.mjs'));await assert.rejects(seal(f.checkout,f.site),/missing display-frame.mjs/);});
 test('Editorial and native-shell changes preserve the renderer fingerprint',async t=>{const f=await fixture(t);await seal(f.checkout,f.site);await writeFile(join(f.checkout,'README.md'),'Edited guide');await mkdir(join(f.checkout,'ios'));await writeFile(join(f.checkout,'ios','Surface.swift'),'native shell');await verify(f.checkout,f.site);});
 test('An owned uncommitted source change cannot reuse a committed bundle',async t=>{const f=await fixture(t);await seal(f.checkout,f.site);const reference=await fingerprint(f.checkout,f.ref);await writeFile(join(f.source,'table.mjs'),'changed production');assert.notEqual((await fingerprint(f.checkout)).inputFingerprint,reference.inputFingerprint);await assert.rejects(verify(f.checkout,f.site),/owned production inputs changed/);});
 test('Untracked production inputs are refused',async t=>{const f=await fixture(t);await writeFile(join(f.source,'new.mjs'),'new production');await assert.rejects(fingerprint(f.checkout),/untracked production input/);});

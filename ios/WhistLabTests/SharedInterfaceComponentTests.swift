@@ -1,5 +1,6 @@
 import XCTest
 import WebKit
+import UIKit
 @testable import WhistLab
 
 private func admittedBundle() throws -> SharedInterfaceBundle {
@@ -81,6 +82,12 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
 
     func testRealWebKitWorkerUsesTheSharedAndroidConformanceCases() async throws {
         let controller=WebGameController(port:0,dataStore:.nonPersistent())
+        let scene=try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap{$0 as? UIWindowScene}.first)
+        let previous=scene.windows.first(where:{$0.isKeyWindow})
+        let window=UIWindow(windowScene:scene),host=UIViewController()
+        window.rootViewController=host;window.makeKeyAndVisible()
+        host.view.addSubview(controller.webView)
+        defer { window.isHidden=true;previous?.makeKeyAndVisible() }
         controller.webView.frame=CGRect(x:0,y:0,width:414,height:896)
         controller.start()
         try await ready(controller)
@@ -97,6 +104,12 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
         """
         let result=try await controller.webView.callAsyncJavaScript(code,arguments:["fixture":fixture],in:nil,contentWorld:.page)
         var checks=try XCTUnwrap(result as? [[String:Any]])
+        defer {
+            if let data=try? JSONSerialization.data(withJSONObject:checks,options:[.prettyPrinted,.sortedKeys]) {
+                let attachment=XCTAttachment(data:data,uniformTypeIdentifier:"public.json")
+                attachment.name="Shared Android–iOS component comparisons";attachment.lifetime = .keepAlways;add(attachment)
+            }
+        }
         XCTAssertGreaterThan(checks.count,30)
         for check in checks { XCTAssertEqual(check["passed"] as? Bool,true,check["name"] as? String ?? "Shared check") }
         let before=try await controller.webView.callAsyncJavaScript("return localStorage.getItem('whistlab:pages:profile:v1');",arguments:[:],in:nil,contentWorld:.page) as? String
@@ -124,8 +137,39 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
             checks.append(["name":name,"expected":expected,"actual":actual.map{$0 as Any} ?? NSNull(),"passed":actual==expected])
         }
         checks.append(["name":"Native reload preserves the complete saved profile","expected":SharedInterfaceBundle.hash(Data((before ?? "").utf8)),"actual":SharedInterfaceBundle.hash(Data((after ?? "").utf8)),"passed":before==after])
-        let attachment=XCTAttachment(data:try JSONSerialization.data(withJSONObject:checks,options:[.prettyPrinted,.sortedKeys]),uniformTypeIdentifier:"public.json")
-        attachment.name="Shared Android–iOS component comparisons";attachment.lifetime = .keepAlways;add(attachment)
+        // Drain accepted playback, then exercise the mounted routes without native UI automation.
+        let idle=try await waitFor("document.querySelector('#table')?.getAttribute('aria-busy')==='false'",controller)
+        XCTAssertTrue(idle)
+        controller.reload();try await ready(controller)
+        for (label,selector) in [("Achievements","dialog.achievement-catalogue[open]"),("High scores","dialog.game-rankings[open]"),("How to play",".whist-help")] {
+            _ = try await controller.webView.callAsyncJavaScript("[...document.querySelectorAll('.whist-home button')].find(button=>button.textContent===label).click();",arguments:["label":label],in:nil,contentWorld:.page)
+            let opened=try await waitFor("!!document.querySelector('"+selector+"')",controller)
+            checks.append(["name":"Mounted route opens: "+label,"expected":true,"actual":opened,"passed":opened]);XCTAssertTrue(opened)
+            _ = try await controller.webView.callAsyncJavaScript("[...document.querySelector(selector).querySelectorAll('button')].find(button=>button.textContent==='Close').click();",arguments:["selector":selector],in:nil,contentWorld:.page)
+            let closed=try await waitFor("!document.querySelector('"+selector+"')",controller)
+            checks.append(["name":"Mounted route closes: "+label,"expected":true,"actual":closed,"passed":closed]);XCTAssertTrue(closed)
+        }
+        let mounted=try XCTUnwrap((fixture as? [String:Any])?["uiManualCheckpoint"] as? String)
+        _ = try await controller.webView.callAsyncJavaScript("localStorage.setItem('whistlab:pages:profile:v1',JSON.stringify({name:'Tester',checkpoint:checkpoint,progress:null,rankings:null}));",arguments:["checkpoint":mounted],in:nil,contentWorld:.page)
+        controller.reload();try await ready(controller)
+        _ = try await controller.webView.callAsyncJavaScript("[...document.querySelectorAll('.whist-home button')].find(button=>button.textContent==='Resume game').click();",arguments:[:],in:nil,contentWorld:.page)
+        let legal=try await waitFor("!!document.querySelector('.fan .legal-card')",controller);XCTAssertTrue(legal)
+        _ = try await controller.webView.callAsyncJavaScript("document.querySelector('.fan .legal-card').click();",arguments:[:],in:nil,contentWorld:.page)
+        let scored=try await waitFor("!!document.querySelector('.whist-score')",controller)
+        checks.append(["name":"Mounted human lift and following AI playback reach score","expected":true,"actual":scored,"passed":scored]);XCTAssertTrue(scored)
+        let saved=try await controller.webView.callAsyncJavaScript("return JSON.stringify(JSON.parse(JSON.parse(localStorage.getItem('whistlab:pages:profile:v1')).checkpoint).players.map(player=>player.totalScore));",arguments:[:],in:nil,contentWorld:.page) as? String
+        let actual=try JSONSerialization.jsonObject(with:Data((saved ?? "null").utf8))
+        let expected=try XCTUnwrap((fixture as? [String:Any])?["uiManualTotals"])
+        let same=NSDictionary(dictionary:["value":expected]).isEqual(to:["value":actual])
+        checks.append(["name":"Mounted score matches the independent JVM oracle","expected":expected,"actual":actual,"passed":same]);XCTAssertTrue(same)
+    }
+
+    private func waitFor(_ expression:String,_ controller:WebGameController) async throws -> Bool {
+        for _ in 0..<300 {
+            if (try await controller.webView.callAsyncJavaScript("return "+expression+";",arguments:[:],in:nil,contentWorld:.page)) as? Bool == true { return true }
+            try await Task.sleep(for:.milliseconds(50))
+        }
+        return false
     }
 }
 
@@ -133,6 +177,8 @@ final class LocalInterfaceConfigurationTests: XCTestCase {
     func testNativeTextScaleUsesTheSharedLogicalBaseWithoutClamping() throws {
         XCTAssertEqual(try LocalInterfaceConfiguration.typographyScript(scale:1),"document.documentElement.style.fontSize='16.0px';")
         XCTAssertEqual(try LocalInterfaceConfiguration.typographyScript(scale:1.3),"document.documentElement.style.fontSize='20.8px';")
+        XCTAssertEqual(try LocalInterfaceConfiguration.preferredTextScale(native:1,environment:["WHIST_UI_FONT_SCALE":"1.3"]),1.3)
+        XCTAssertThrowsError(try LocalInterfaceConfiguration.preferredTextScale(native:1,environment:["WHIST_UI_FONT_SCALE":"invalid"]))
         for scale in [Double.nan,Double.infinity,0,-1] { XCTAssertThrowsError(try LocalInterfaceConfiguration.typographyScript(scale:scale)) }
     }
     func testDevelopmentFixturesAreExplicitBoundedAndDoNotResetEveryReload() throws {
