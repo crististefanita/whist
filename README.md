@@ -28,6 +28,7 @@ Modulul Gradle declarat `ios-bridge` este suspendat; buildurile și calificarea 
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Teste Maven de guvernanță/scenarii și teste Gradle unitare/de componente. | [Versiunile Maven](pom.xml) · [Fixture-uri de audit Gradle](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publică HTML auditabil pentru suitele selectate de componente și platformă. Testele unitare rămân în afara Extent. | [Contractul bibliotecii de raportare](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
 | Playwright Java 1.49.0 · Node.js | Interacțiune headless cu browserul, verificări ale site-ului static și unelte offline pentru politici. | [Dependența Playwright](atf-tests/pom.xml) · [Verificări browser](atf-ui-browser/README.md) · [Laboratorul AI](whist-lab-app/ai-lab/README.md) |
+| GitHub Actions | Construiește și publică ediția statică din browser din `main`; oferă o calificare a componentelor cu sursa fixată, pornită manual. | [Workflow Pages](.github/workflows/whist-pages.yml) · [Calificarea componentelor](.github/workflows/whist-components.yml) |
 | PowerShell 7 | Coordonează verificarea izolată, RAG și pregătirea livrării. | [Punctele de intrare ale scripturilor](scripts/README.md) · [Uneltele de release](release-tools/README.md) |
 
 Versiunile rezumă declarațiile curente din build; POM-urile, fișierele Gradle și manifestele legate rămân autoritative.
