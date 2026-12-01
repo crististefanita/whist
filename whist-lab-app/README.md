@@ -3,9 +3,9 @@
 ## Pe scurt
 
 Aplicația Android Whist Lab rulează local cu motorul Java comun și adversari AI.
-Proiectul nativ iOS este pus în așteptare; adaptorul SwiftUI și puntea către motorul
-comun nu sunt construite, testate sau calificate pentru release în prezent. Fișierele
-rămân în `../ios`; iOS este în afara ariei active Android și browser.
+Adaptorul iOS local include interfața comună completă și motorul TeaVM în
+WKWebView. Calificarea pe simulator și paritatea Android sunt separate de
+politica iOS suspendată; puntea Java–nativ rămâne suport pentru testele de referință.
 
 ## Folosire
 
@@ -42,18 +42,21 @@ Automatizarea afectează numai tura de licitare și turele de joc ale mâinii ac
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
 flowchart LR
-UI["Android activ;<br/>SwiftUI în<br/>așteptare"] -->|trimite comenzi| SESSION["GameSession"]
+UI["Adaptor Android"] -->|trimite comenzi| SESSION["GameSession"]
 SESSION -->|produce| VIEW["Stare capturată"]
 VIEW -->|alimentează| UI
 SESSION -->|solicită decizii| AI["AiPolicy"]
 STORE["Salvare locală"] -->|restaurează| SESSION
-IOS["J2ObjC"] -->|traduce motorul comun| SESSION
+WEB["UI local comun"] -->|trimite comenzi| SESSION
+VIEW -->|alimentează| WEB
+IOS["iOS · WKWebView"] -->|găzduiește local| WEB
+SESSION -->|traduce pentru| REF["Referință J2ObjC"]
 ```
 
 <details>
 <summary>Legendă și limite</summary>
 
-GameSession validează comenzile înaintea schimbării stării; UI-ul redă starea capturată. Persistența restaurează numai informația disponibilă în schema salvării.
+GameSession validează comenzile înaintea schimbării stării; fiecare renderer consumă proiecția publică. iOS găzduiește același renderer local inclus ca browserul static, iar J2ObjC este folosit numai de testele de referință. Persistența restaurează numai informația disponibilă în schema salvării.
 
 </details>
 
@@ -71,7 +74,7 @@ GameSession validează comenzile înaintea schimbării stării; UI-ul redă star
 | [ai-lab](ai-lab/README.md) | Modul JVM al jucătorului independent, uneltelor și experimentelor offline; consumat numai la testare. |
 | [test-audit](test-audit/README.md) | Fixture-uri JVM pentru captura și verificarea componentelor; exclus din runtime-ul aplicației. |
 | [algorithm-build](algorithm-build/README.md) | Intrare Gradle exclusiv JVM, fără configurarea aplicației Android. |
-| [iOS](../ios/README.md) | Adaptor SwiftUI și punte către motorul comun, puse în așteptare; în afara calificării release-urilor active. |
+| [iOS](../ios/README.md) | Gazdă locală WKWebView cu interfață comună inclusă; ingineria pe simulator rămâne separată de calificarea activă a release-urilor. |
 | [atf-test-android](../atf-test-android/README.md) | Componente de verificare și scenarii Android activate explicit. |
 
 Versiunea aplicației, SDK-urile și identificatorul pachetului au ca sursă
@@ -87,17 +90,17 @@ ce binar rulează pe dispozitiv. [Contractul acceptanței Android](../docs/testi
 | APK de dezvoltare | `:app:assembleDebug` | JDK, SDK Android și dependențele construirii. |
 | Colecție cu identitate și rezultat extern | [run-whist-collection.ps1](../scripts/run-whist-collection.ps1) | Configurația și precondițiile [colecției](../docs/testing/ATF_Collections.md). |
 
-Executați compilările într-o copie de lucru proprie din `%TEMP%`. Din acea copie
-a directorului `whist-lab-app`:
+Executați compilările într-o copie externă folosind rădăcina configurată pentru dovezi,
+nu în checkout-ul surselor. Din directorul `whist-lab-app` al acelei copii:
 
 ```powershell
 .\gradlew.bat -p algorithm-build :game-core:quickRegressionTest --offline --no-daemon
 .\gradlew.bat :app:assembleDebug --offline --no-daemon
 ```
 
-Prima comandă necesită JDK și dependențele JVM disponibile local. A doua cere și
-SDK-ul Android declarat în configurație; APK-ul este produs în `app/build/outputs/apk`
-din copia de lucru. `--offline` refuză dependențele care nu sunt deja în cache.
+Prima comandă necesită JDK și dependențele JVM disponibile local. A doua
+necesită SDK-ul Android configurat; APK-ul este produs în `app/build/outputs/apk`
+din copia externă. `--offline` refuză dependențele absente din cache.
 
 Din rădăcina proiectului, [lansatorul colecțiilor](../scripts/run-whist-collection.ps1)
 creează propria copie temporară și acceptă selecții explicite precum `quick`,

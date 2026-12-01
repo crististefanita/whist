@@ -22,16 +22,16 @@ $ErrorActionPreference = 'Stop'
 Assert-AtfComponentJavaEnvironment
 . (Join-Path $PSScriptRoot 'AtfQualificationSnapshot.ps1')
 . (Join-Path $PSScriptRoot 'AtfQualificationTiming.ps1')
+. (Join-Path $PSScriptRoot 'AtfComponentSelection.ps1')
 . (Join-Path $PSScriptRoot 'AtfTestChangeBatch.ps1')
 . (Join-Path $PSScriptRoot 'AtfTestChangeAdmission.ps1')
 . (Join-Path $PSScriptRoot 'AtfComponentResume.ps1')
 . (Join-Path $PSScriptRoot 'AtfComponentMaven.ps1')
 . (Join-Path $PSScriptRoot 'AtfCompilerIdentity.ps1')
 . (Join-Path $PSScriptRoot 'AtfComponentMavenReuse.ps1')
+. (Join-Path $PSScriptRoot 'AtfLauncherCapabilities.ps1')
 $sourceRoot = [IO.Path]::GetFullPath($SourceRoot)
-$evidenceRoot = if (-not [string]::IsNullOrWhiteSpace($env:WHIST_EVIDENCE_ROOT) -or -not $RunRoot) {
-    Ensure-AtfEvidenceRoot $sourceRoot
-} else { $null }
+$tempRoot = Get-AtfQualificationTempRoot $sourceRoot
 if ($ResumeFrom) {
     if ($ReuseFrom -or $AllTestChangeControls) {
         throw 'ResumeFrom requires a normal component run or one static proof control and its own validated evidence source.'
@@ -55,6 +55,15 @@ if ($TestChangeControl -or $AllTestChangeControls) {
     $dirty = & git -C $sourceRoot status --porcelain=v1 --untracked-files=all
     if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'testChanges proof requires a clean checkout.' }
 }
+$selection = Resolve-AtfComponentSelection $sourceRoot $Groups
+$selectedMaven = @($selection.primaryComponents | Where-Object { $_.group -cin $selection.groups })
+$selectedGradle = @($selection.gradleGroups | Where-Object { $_.group -cin $selection.groups })
+$gradleRoot = if ($selectedGradle.Count) { Join-Path $sourceRoot 'whist-lab-app' } else { '' }
+$launcherCapabilities = Assert-AtfLauncherCapabilities -JavaHome $JavaHome -Maven $Maven `
+    -RequireMaven:([bool]($selectedMaven.Count)) -RequireNode -GradleRoot $gradleRoot
+$evidenceRoot = if (-not [string]::IsNullOrWhiteSpace($env:WHIST_EVIDENCE_ROOT) -or -not $RunRoot) {
+    Ensure-AtfEvidenceRoot $sourceRoot
+} else { $null }
 if (-not $RunRoot) {
     $RunRoot = Join-Path $evidenceRoot ('component-suites/' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8))
 }
@@ -89,6 +98,20 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
         Write-AtfQualificationDecision $timing 'components.compiler-reuse' 'NOT_RUN' $reuseDecision.reason
     }
     $buildWork = if ($prepared -and $prepared.buildWorkspace) { $prepared.buildWorkspace } else { $workspace }
+    $mavenTemp = Join-Path $workspace 'maven-process-temp'
+    New-Item -ItemType Directory -Path $mavenTemp -Force | Out-Null
+    function Invoke-AtfMavenWithWorkspaceTemp([scriptblock]$Action) {
+        $savedTemp = $env:TEMP
+        $savedTmp = $env:TMP
+        try {
+            $env:TEMP = $mavenTemp
+            $env:TMP = $mavenTemp
+            & $Action
+        } finally {
+            $env:TEMP = $savedTemp
+            $env:TMP = $savedTmp
+        }
+    }
     Push-Location $stage
     try {
         Invoke-AtfQualificationPhase $timing 'components.preparation-snapshot' {
@@ -114,9 +137,11 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
                 }
             }
             $compileExit = Invoke-AtfQualificationPhase $timing 'components.maven-compile' {
-                [string[]]$goals = @(if ($retry) { @('clean','install') } else { 'install' })
-                & $Maven -B -o -ntp "-Dmaven.repo.local=$repository" '-DskipTests' @goals *> (Join-Path $RunRoot 'compile.log')
-                $LASTEXITCODE
+                Invoke-AtfMavenWithWorkspaceTemp {
+                    [string[]]$goals = @(if ($retry) { @('clean','install') } else { 'install' })
+                    & $Maven -B -o -ntp "-Dmaven.repo.local=$repository" '-DskipTests' @goals *> (Join-Path $RunRoot 'compile.log')
+                    $LASTEXITCODE
+                }
             } -ExitCode
             if ($compileExit -ne 0) { throw "Compilation failed: $RunRoot/compile.log" }
             Invoke-AtfQualificationPhase $timing 'components.post-compile-snapshot' {
@@ -144,8 +169,10 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
         } else {
             if (Test-Path -LiteralPath $classpathFile) { Remove-Item -LiteralPath $classpathFile }
             $classpathExit = Invoke-AtfQualificationPhase $timing 'components.maven-classpath' {
-                & $Maven -B -o -ntp "-Dmaven.repo.local=$repository" -pl atf-tests 'org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath' '-DincludeScope=test' "-Dmdep.outputFile=$classpathFile" *> (Join-Path $RunRoot 'classpath.log')
-                $LASTEXITCODE
+                Invoke-AtfMavenWithWorkspaceTemp {
+                    & $Maven -B -o -ntp "-Dmaven.repo.local=$repository" -pl atf-tests 'org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath' '-DincludeScope=test' "-Dmdep.outputFile=$classpathFile" *> (Join-Path $RunRoot 'classpath.log')
+                    $LASTEXITCODE
+                }
             } -ExitCode
             if ($classpathExit -ne 0) { throw "Classpath-ul nu a fost rezolvat: $RunRoot/classpath.log" }
             $mavenReceipt.classpathSha256 = (Get-FileHash -LiteralPath $classpathFile).Hash
@@ -156,7 +183,10 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
         $entries = @($policy.mavenModules | ForEach-Object { Join-Path $buildWork "project/$_/target/test-classes" })
         $entries += @($policy.mavenModules | ForEach-Object { Join-Path $buildWork "project/$_/target/classes" })
         $classpath = ($entries + @((Get-Content -LiteralPath $classpathFile -Raw).Trim())) -join [IO.Path]::PathSeparator
-        $suiteJvm = @(Get-AtfComponentJvmArguments -InputPartCharacters $InputPartCharacters -SourceRoot $sourceRoot)
+        $suiteTemp = Join-Path $workspace 'component-jvm-temp'
+        New-Item -ItemType Directory -Path $suiteTemp -Force | Out-Null
+        $suiteJvm = @(Get-AtfComponentJvmArguments -InputPartCharacters $InputPartCharacters -SourceRoot $sourceRoot `
+            -TempDirectory $suiteTemp)
         if ($TestChangeControl -or $AllTestChangeControls) {
             Write-AtfComponentJson (Join-Path $workspace 'proof-compiler-context.json') $mavenReceipt
         }
@@ -164,8 +194,10 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
             $proofRunner = 'atf.tests.execution.components.TestChangeProofExecution'
             $proofJvm = $suiteJvm + @('-cp', $classpath, $proofRunner)
             Invoke-AtfTestChangeBatch -RunRoot $RunRoot -ReadPlan {
-                & $java @proofJvm --list $sourceRoot $TestChangeBaseRef $proofCommit 2>> (Join-Path $RunRoot 'test-change-plan.log')
+                $planOutput = & $java @proofJvm --list $sourceRoot $TestChangeBaseRef $proofCommit 2>> (Join-Path $RunRoot 'test-change-plan.log')
                 if ($LASTEXITCODE -ne 0) { throw 'testChanges selection failed. Inspect test-change-plan.log.' }
+                $planRows = ($planOutput -join [Environment]::NewLine) | ConvertFrom-Json -AsHashtable
+                foreach ($planRow in @($planRows)) { $planRow }
             } -RunControl {
                 param($id, $output)
                 Invoke-AtfQualificationPhase $timing "components.test-change.$id" {
@@ -198,12 +230,20 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
                 }
             }
             Push-Location (Join-Path $stage $gate.module)
+            $savedSuiteTemp = $env:TEMP
+            $savedSuiteTmp = $env:TMP
             try {
+                $env:TEMP = $suiteTemp
+                $env:TMP = $suiteTemp
                 $exit = Invoke-AtfQualificationPhase $timing ("components.run." + $gate.group) {
                     & $java @suiteJvm -cp $classpath @arguments *> (Join-Path $RunRoot ($gate.group + '.log'))
                     $LASTEXITCODE
                 } -ExitCode
-            } finally { Pop-Location }
+            } finally {
+                $env:TEMP = $savedSuiteTemp
+                $env:TMP = $savedSuiteTmp
+                Pop-Location
+            }
             $receipt = Join-Path $destination 'execution.json'
             $result = [pscustomobject]@{module=$gate.group;suite=$gate.suite;exitCode=$exit;receipt=if(Test-Path -LiteralPath $receipt){Get-Content -LiteralPath $receipt -Raw | ConvertFrom-Json}else{$null}}
             if (!$TestChangeControl) { Save-AtfComponentCheckpoint @($result) }
@@ -229,8 +269,8 @@ function Read-AtfGradleResults($Selections, [string]$Journal) {
     }
 }
 
-$tempRoot = Get-AtfQualificationTempRoot $sourceRoot
 New-Item -ItemType Directory -Path $RunRoot | Out-Null
+$launcherCapabilities | ConvertTo-Json -Depth 7 | Set-Content -LiteralPath (Join-Path $RunRoot 'launcher-capabilities.json') -Encoding utf8
 $timing = New-AtfQualificationTiming 'components' (Join-Path $RunRoot 'timing.json')
 function Assert-ComponentTestChangeAdmission([string]$Receipt) {
     Invoke-AtfTestChangeAdmission -SourceRoot $sourceRoot -BaseRef $TestChangeBaseRef -TempRoot $tempRoot `
@@ -256,47 +296,35 @@ try {
         [IO.File]::WriteAllText((Join-Path $RunRoot 'source-inputs.json'),$snapshot.source)
         [IO.File]::WriteAllText((Join-Path $RunRoot 'release-inputs.json'),$snapshot.release)
         Write-AtfQualificationDecision $timing 'components.snapshot-preflight' 'REUSED' 'Verified live and staged snapshot.'
+        if ($selection.includeReleasePayload -and !$snapshot.includeReleasePayload) {
+            throw 'COMPONENT_RESUME_RELEASE_SNAPSHOT_REQUIRED'
+        }
     } else {
         New-Item -ItemType Directory -Path $stage | Out-Null
         $snapshot = Invoke-AtfQualificationPhase $timing 'components.snapshot-preflight' {
-            New-AtfQualificationSnapshot $sourceRoot $stage $RunRoot $PinnedSourceInputs $timing
+            New-AtfQualificationSnapshot $sourceRoot $stage $RunRoot $PinnedSourceInputs $timing $selection.includeReleasePayload
         }
     }
+    Invoke-AtfQualificationPhase $timing 'components.selection-recheck' {
+        Assert-AtfComponentSelectionSnapshot $stage $selection
+    }
     Invoke-AtfQualificationPhase $timing 'components.metadata-recheck' {
-        Assert-AtfMetadataSnapshot $stage $RunRoot
+        $metadataRoot = if ($snapshot.includeReleasePayload) { $stage } else { $sourceRoot }
+        Assert-AtfMetadataSnapshot $metadataRoot $RunRoot
     }
     Invoke-AtfQualificationPhase $timing 'components.test-change-recheck' {
         Assert-ComponentTestChangeAdmission 'test-change-admission-recheck.json'
     }
-    $catalog = Get-Content -LiteralPath (Join-Path $stage 'config/atf-test-suites.json') -Raw | ConvertFrom-Json
-    $primaryComponents = @($catalog.suites | Where-Object {$_.role -eq 'primary' -and $_.layer -eq 'component'} | ForEach-Object {
-        if (-not $_.group) { $_ | Add-Member -NotePropertyName group -NotePropertyValue $_.module }
-        $_
-    })
-    $collectionProperties = ConvertFrom-StringData (Get-Content -LiteralPath (Join-Path $stage 'config/gradle-app-collections.properties') -Raw)
-    $gradleGroups = @($collectionProperties.Values | Sort-Object -Unique | ForEach-Object {
-        $suffix = [Globalization.CultureInfo]::InvariantCulture.TextInfo.ToTitleCase($_)
-        $task = 'testDebug' + $suffix + 'Components'
-        [pscustomobject]@{group="whist-lab-app-$_";project='whist-lab-app/app';task=$task;path=":app:$task";selection=$task}
-    })
-    $uiTask = ':card-table-android:testDebugUnitTest'
-    $gradleGroups += [pscustomobject]@{group='whist-lab-app-atf-card-table-ui';project='whist-lab-app/atf-card-table-ui';task='testDebugUnitTest';path=$uiTask;selection=$uiTask}
-    $gradleGroups += [pscustomobject]@{group='whist-lab-app-card-table-core';project='whist-lab-app/card-table-core';task='test';path=':card-table-core:test';selection=':card-table-core:test'}
-    $rulesTask = ':game-core:releaseRulesComponents'
-    $gradleGroups += [pscustomobject]@{group='whist-lab-app-rules';project='whist-lab-app/game-core';task='releaseRulesComponents';path=$rulesTask;selection=$rulesTask}
-    $knownGroups = @($primaryComponents.group) + @($gradleGroups.group)
-    if (@($Groups | Where-Object {$_ -cnotin $knownGroups}).Count -or
-            @($Groups | Sort-Object -Unique).Count -ne $Groups.Count) {
-        throw 'Groups must contain only distinct identifiers from the component catalog.'
-    }
-    $selectedGroups = @(if ($Groups.Count) { $Groups } else { $knownGroups })
+    $primaryComponents = $selection.primaryComponents
+    $gradleGroups = $selection.gradleGroups
+    $selectedGroups = $selection.groups
 
     $fingerprint = Get-AtfInputFingerprint $snapshot.source
     $releaseFingerprint = Get-AtfInputFingerprint $snapshot.release
     $qualificationContext = Get-AtfQualifiedCatalogContext $snapshot
     $libraries = @($snapshot.source | ConvertFrom-Json | Where-Object {$_.path -like 'lib/*.jar'})
     $provenance = [ordered]@{schemaVersion=2;qualificationContext=$qualificationContext;kind='live-source-components';apkQualification=$false;androidExecution=$false;observedUtc=[DateTime]::UtcNow.ToString('o');sourceFingerprint=$fingerprint;inputCount=$snapshot.inputCount;inputManifest='source-inputs.json';inputPartCharacters=$InputPartCharacters;libraries=$libraries
-        releaseFingerprint=$releaseFingerprint;releaseInputManifest='release-inputs.json'}
+        releaseFingerprint=$releaseFingerprint;releaseInputManifest='release-inputs.json';includeReleasePayload=$snapshot.includeReleasePayload}
     $provenanceReceipt = Join-Path $RunRoot 'source-provenance.json'
     $provenance | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $provenanceReceipt -Encoding utf8
     $provenanceFingerprint = (Get-FileHash -LiteralPath $provenanceReceipt -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -311,6 +339,7 @@ try {
             schemaVersion=2;qualificationContext=$qualificationContext;kind='live-source-components';apkQualification=$false
             sourceFingerprint=$fingerprint;provenanceReceiptSha256=$provenanceFingerprint;inputManifest='source-inputs.json'
             sourceStable=$true;inputCount=$snapshot.inputCount;releaseFingerprint=$releaseFingerprint;releaseInputManifest='release-inputs.json'
+            includeReleasePayload=$snapshot.includeReleasePayload
             status=if (@($completedComponents | Where-Object exitCode -ne 0).Count) {'FAIL'} else {'PASS'}
             results=$completedComponents.ToArray()
         }
@@ -345,10 +374,25 @@ try {
         $savedJavaHome = $env:JAVA_HOME
         $savedAndroidHome = $env:ANDROID_HOME
         $savedAndroidSdkRoot = $env:ANDROID_SDK_ROOT
+        $savedEvidenceRoot = $env:WHIST_EVIDENCE_ROOT
+        $savedFixtureDiagnostics = $env:WHIST_FIXTURE_DIAGNOSTICS
         try {
             $env:ATF_RELEASE_STAGE_TIMING_ROOT = $RunRoot
             if ($JavaHome) { $env:JAVA_HOME = $JavaHome }
+            $fixtureDiagnosticsRoot = Join-Path $RunRoot 'fixture-diagnostics'
+            New-Item -ItemType Directory -Path $fixtureDiagnosticsRoot -Force | Out-Null
+            $env:WHIST_EVIDENCE_ROOT = $RunRoot
+            $env:WHIST_FIXTURE_DIAGNOSTICS = $fixtureDiagnosticsRoot
             if ($mavenSelections.Count) {
+                if (@($mavenSelections | Where-Object group -ceq 'atf-tests-android').Count) {
+                    $AndroidSdk = Get-AtfAndroidSdkRoot $AndroidSdk
+                    $androidJar = Join-Path $AndroidSdk 'platforms/android-36/android.jar'
+                    if (-not (Test-Path -LiteralPath $androidJar -PathType Leaf)) {
+                        throw 'Android API 36 is required by the Android component fixture selection.'
+                    }
+                    $env:ANDROID_HOME = [IO.Path]::GetFullPath($AndroidSdk)
+                    $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
+                }
                 if ($AllTestChangeControls) {
                     $proofRoot = Invoke-MavenSelections $mavenSelections $stage $provenanceFile
                     Write-Output "PASS: $proofRoot"
@@ -403,6 +447,8 @@ try {
             $env:JAVA_HOME = $savedJavaHome
             $env:ANDROID_HOME = $savedAndroidHome
             $env:ANDROID_SDK_ROOT = $savedAndroidSdkRoot
+            $env:WHIST_EVIDENCE_ROOT = $savedEvidenceRoot
+            $env:WHIST_FIXTURE_DIAGNOSTICS = $savedFixtureDiagnostics
         }
     }
 
@@ -427,7 +473,7 @@ try {
         schemaVersion=2;qualificationContext=$qualificationContext;kind='live-source-components';apkQualification=$false
         sourceFingerprint=$fingerprint;provenanceReceiptSha256=$provenanceFingerprint;inputManifest='source-inputs.json'
         sourceStable=$stable;status=if($passed){'PASS'}else{'FAIL'};stage='isolated-staging-copy';inputCount=$snapshot.inputCount
-        releaseFingerprint=$releaseFingerprint;releaseInputManifest='release-inputs.json';snapshotDifferences=$snapshotDifferences
+        releaseFingerprint=$releaseFingerprint;releaseInputManifest='release-inputs.json';includeReleasePayload=$snapshot.includeReleasePayload;snapshotDifferences=$snapshotDifferences
         results=$results;reusedGroups=@($reused | ForEach-Object {$_.group});gradleBatch=$gradleBatch
         androidComponentsReceipt=$androidComponentsReceipt
     }

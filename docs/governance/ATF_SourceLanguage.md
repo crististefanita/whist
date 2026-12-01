@@ -8,7 +8,7 @@ Implementarea folosește engleza pe ambele ramuri documentare. Identificatorii, 
 
 [Verificatorul](../../atf-tests/tools/source-language.mjs) inventariază intrările de implementare versionate și neignorate, precum și sursele ignorate din responsabilitățile declarate din checkout-ul Git configurat. Verifică Java, JavaScript, PowerShell, Python, shell și scripturile de construire, plus comentariile din configurare, marcaj, CSS și `.gitignore`.
 
-Livrabilele de release rămân observații imuabile, nu implementarea curentă. Adaptorul iOS parcat este în afara calificării acestei iterații.
+Livrabilele de release rămân observații imuabile, nu implementarea curentă. Distribuția iOS rămâne în afara calificării active a release-ului; ingineria nativă locală urmează [contractul iOS](../platform/ATF_iOSDelivery.md) separat.
 
 | Intrare | Tratare obligatorie |
 |---|---|

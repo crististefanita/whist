@@ -74,6 +74,7 @@ Confruntați rolurile din hartă cu [reactorul Maven](../../pom.xml), [modulele 
 ## Limbă, stil și proză
 
 - Toate documentele Markdown sunt în engleză pe `main` și în română cu diacritice pe `main_RO`, la aceleași căi. Numele stabile ale fișierelor și identificatorii API își păstrează forma. Nivelurile titlurilor, forma tabelelor, topologia diagramelor, destinațiile legăturilor și comenzile se mențin sincronizate.
+- Fișierele executabile rămân identice între ediții. Variază numai limba documentației și metadatele reviziei bilingve fixate; comparați identitatea bloburilor Git și verificați harta Maven/Gradle documentată înaintea publicării oricărei ediții.
 - Titlurile, tabelele, diagramele și rezumatele pliabile folosesc limba documentului.
 - Verificarea limbii clasifică proza vizibilă; destinațiile Markdown, codul în linie și atributele ancorelor HTML rămân date tehnice. Textul din ancoră sau de lângă ea este verificat în continuare, iar marcajul redat literal rămâne proză vizibilă.
 - Identificatorii API, comenzile și etichetele originale citate își păstrează forma exactă.

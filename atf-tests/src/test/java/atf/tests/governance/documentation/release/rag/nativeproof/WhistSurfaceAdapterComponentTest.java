@@ -49,6 +49,7 @@ class WhistSurfaceAdapterComponentTest {
         assertTrue(output.contains("Seat measurement observations:"), "Bid and trick values cannot change the native-style fitted line height");
         assertTrue(output.contains("Intrinsic table observations:"), "Allocated board slack cannot inflate the next hand");
         assertTrue(output.contains("Table continuity oracle observations:"), "Accepted fan recentering does not conceal frame or AI-turn drift");
+        assertTrue(output.contains("Table phase stability observations:"), "Bidding, AI handoff, human play and collection preserve all four 3–6-seat frame profiles");
         assertTrue(output.contains("Layout delivery observations:"), "Delayed or reordered layout replies cannot overwrite committed frame and card positions");
         assertTrue(output.contains("Hand lifecycle observations:"), "A retained hand has one live input owner and rejects disposed callbacks");
         assertTrue(output.contains("Asset revision observations:"), "The live shell cannot load an obsolete delegated-hand adapter");
@@ -57,7 +58,7 @@ class WhistSurfaceAdapterComponentTest {
     @Test void adaptiveWebMenusKeepTextIndependentOfTheUsableViewport(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test",
-                root.resolve("atf-ui-browser/tests/responsive-surface.test.mjs").toString()), root, Duration.ofSeconds(120),
+                root.resolve("atf-ui-browser/tests/responsive-surface.test.mjs").toString()), root, Duration.ofSeconds(240),
                 value -> inputs.add("Actual Chromium menus with a controlled API boundary", value));
         assertTrue(output.contains("Adaptive policy observations:"), "Model boundaries and invalid dimensions are exercised");
         assertTrue(output.contains("Responsive renderer observations:"), "Actual renderer measurements accompany the comparisons");

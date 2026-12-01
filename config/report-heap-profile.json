@@ -7,14 +7,17 @@
   "baseline": {
     "comparisons": 256,
     "valueCharacters": 512,
-    "capturedFailures": 1
+    "capturedFailures": 1,
+    "mediaImages": 2
   },
   "profiles": [
-    { "name": "baseline", "comparisons": 256, "valueCharacters": 512, "capturedFailures": 1 },
-    { "name": "comparison-volume", "comparisons": 2048, "valueCharacters": 512, "capturedFailures": 1 },
-    { "name": "body-volume", "comparisons": 256, "valueCharacters": 4096, "capturedFailures": 1 },
-    { "name": "failure-density", "comparisons": 256, "valueCharacters": 512, "capturedFailures": 64 }
+    { "name": "baseline", "comparisons": 256, "valueCharacters": 512, "capturedFailures": 1, "mediaImages": 2 },
+    { "name": "comparison-volume", "comparisons": 2048, "valueCharacters": 512, "capturedFailures": 1, "mediaImages": 2 },
+    { "name": "body-volume", "comparisons": 256, "valueCharacters": 4096, "capturedFailures": 1, "mediaImages": 2 },
+    { "name": "failure-density", "comparisons": 256, "valueCharacters": 512, "capturedFailures": 64, "mediaImages": 2 },
+    { "name": "capture-volume", "comparisons": 256, "valueCharacters": 512, "capturedFailures": 1, "mediaImages": 16 },
+    { "name": "combined-envelope", "comparisons": 1024, "valueCharacters": 2048, "capturedFailures": 64, "mediaImages": 16 }
   ],
   "bodyPartCharacters": 4096,
-  "diagnostic": "Consumer profiles vary comparison volume, body volume and failure density independently from baseline. RENDER_AND_FINALIZE includes opaque J24 rendering and navigation; VERIFY is distinct. Cumulative pool peaks are upper bounds, not isolated per-stage peaks."
+  "diagnostic": "Consumer profiles vary comparison volume, body volume, failure density and capture volume independently from baseline, then qualify a combined envelope. RENDER_AND_FINALIZE includes opaque J24 rendering and navigation; VERIFY is distinct. Cumulative pool peaks are upper bounds, not isolated per-stage peaks."
 }

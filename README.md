@@ -10,11 +10,11 @@ Whist Lab este un joc local de levate pentru 3–6 jucători și un laborator pe
 |---|---|---|
 | Reguli și politici | `game-core`, `whist-presentation`, `ai-lab`, `card-table-names` | Comenzi legale, punctaj, proiecții Whist și evaluarea offline a politicilor. |
 | Prezentare comună | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Contracte portabile pentru masă, cu adaptoare de randare Android și Web. |
-| Aplicații | `app`, `ios/` | Clientul Android și un client SwiftUI local experimental; clientul de browser este construit din `card-table-web`. |
+| Aplicații | `app`, `ios/` | Clientul Android și o gazdă locală iOS WebKit; rendererul browserului și interfața inclusă în iOS provin din `card-table-web`. |
 | Verificare | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Validarea regulilor, scenarii Android, dovezi pentru componente și guvernanța proiectului. |
 | Livrare | `release-tools`, `scripts/`, `release/` | Calificare RAG, orchestrarea buildului și dosarul livrării curente. |
 
-Modulul `ios-bridge` susține o cale nativă separată de simulator. Calificarea release-ului iOS rămâne suspendată, iar paritatea funcțională și vizuală Android–iOS nu este demonstrată. [Scopul iOS](docs/platform/ATF_iOSDelivery.md)
+Aplicația iOS locală reutilizează interfața de browser inclusă; `ios-bridge` susține teste independente de referință ale motorului tradus. Calificarea release-ului iOS rămâne suspendată, iar paritatea funcțională și vizuală Android–iOS nu este demonstrată. [Scopul iOS](docs/platform/ATF_iOSDelivery.md)
 
 <details>
 <summary><strong>Stack tehnologic — execuție, raportare și verificare</strong></summary>
@@ -62,13 +62,14 @@ flowchart LR
     CORE -->|definește| WEB
     ANDROID -->|randează| APK
     WEB -->|randează| BROWSER
+    WEB -->|include| IOS["iOS local"]
 ```
 
 <details>
 <summary>Legendă — comenzi, stare și afișare</summary>
 
 - Fluxul descrie responsabilități la execuție, fără a reprezenta dependențe de build. Motorul validează comenzile și expune starea; adaptoarele dețin interacțiunea cu ecranul și măsurătorile de platformă.
-- Android folosește interfața nativă a mesei. Browserul rulează printr-un server JVM local sau un Web Worker TeaVM; ediția statică păstrează comenzile pe dispozitiv după încărcare.
+- Android folosește interfața nativă a mesei. Browserul rulează printr-un server JVM local sau un Web Worker TeaVM; iOS local include interfața statică și motorul complet în WKWebView, fără backend de joc.
 - Contractele portabile de geometrie și tipografie cer verificări randate separate pentru fonturi, insets și ținte tactile. [Contractul Android–Web](atf-ui-browser/README.md#what-android-and-web-share)
 
 </details>

@@ -3,6 +3,8 @@ import WebKit
 
 @MainActor
 struct ContentView: View {
+    @Environment(\.scenePhase) private var scene
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var controller=WebGameController()
     var body: some View {
         ZStack {
@@ -16,6 +18,8 @@ struct ContentView: View {
         .ignoresSafeArea(.keyboard,edges:.bottom)
         .preferredColorScheme(.dark)
         .onAppear { controller.start() }
+        .onChange(of:textSize) { _,_ in controller.refreshTypography() }
+        .onChange(of:scene) { _,phase in controller.sceneActivityChanged(active:phase == .active) }
     }
 }
 

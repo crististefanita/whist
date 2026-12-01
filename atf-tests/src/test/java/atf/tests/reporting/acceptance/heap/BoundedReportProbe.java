@@ -16,9 +16,11 @@ public final class BoundedReportProbe {
         Path directory=Path.of(arguments[0]);Files.createDirectories(directory);
         int population=Integer.parseInt(arguments[1]), characters=Integer.parseInt(arguments[2]);
         int failureCount=Integer.parseInt(arguments[3]);
+        int imageCount=Integer.parseInt(arguments[4]);
         if(population<1||characters<1||failureCount<1||failureCount>population)throw new IllegalArgumentException("Invalid profile population");
-        long maximum=Long.parseLong(arguments[4]);Path report=directory.resolve("bounded.html");
-        var settings=new atf.reporting.configuration.ReportingSettings(240,Integer.parseInt(arguments[5]));
+        if(imageCount<1||imageCount>64)throw new IllegalArgumentException("Invalid inline image population");
+        long maximum=Long.parseLong(arguments[5]);Path report=directory.resolve("bounded.html");
+        var settings=new atf.reporting.configuration.ReportingSettings(240,Integer.parseInt(arguments[6]));
         String png=syntheticPng();
         var required=new ArrayList<ReportArtifactProfile.Evidence>();
         ComponentReportPublication.publish(report,maximum,staged->{
@@ -55,8 +57,8 @@ public final class BoundedReportProbe {
                         atf.reporting.evidence.profile.ReportEvidenceProfile.forScreenshotPolicy(
                                 atf.reporting.evidence.ReportScreenshotPolicy.EACH_CHECKPOINT),"Synthetic PNG retention")){
                     try(var phase=media.startPhase("Synthetic media")){
-                        for(int image=0;image<2;image++)phase.uiValidationAsMedia("Synthetic payload "+image,
-                                "Controlled 3 by 2 pixel image, not an application capture",png,
+                        for(int image=0;image<imageCount;image++)phase.uiValidationAsMedia("Synthetic payload "+image,
+                                "Controlled 64 by 64 pixel image, not an application capture",png,
                                 List.of(new AtfAssertion("PNG signature "+image,"true",
                                         Boolean.toString(atf.reporting.model.ReportScreenshot.hasPngSignature(png)),
                                         atf.reporting.model.ReportScreenshot.hasPngSignature(png))),List.of(),AtfReportStatus.PASS);
@@ -68,7 +70,7 @@ public final class BoundedReportProbe {
             var artifactProfile=new ReportArtifactProfile(ReportArtifactProfile.Renderer.EXTENT,List.of(
                     new ReportArtifactProfile.Scenario("HeapContract","bounded-"+population,AtfReportStatus.FAIL,List.of(
                             new ReportArtifactProfile.Phase("TEST BODY",AtfReportStatus.FAIL,required),
-                            new ReportArtifactProfile.Phase("Synthetic media",AtfReportStatus.PASS,mediaProfile())))));
+                            new ReportArtifactProfile.Phase("Synthetic media",AtfReportStatus.PASS,mediaProfile(imageCount))))));
             var result=ReportArtifactInspector.inspect(staged,artifactProfile);
             if(!result.violations().isEmpty())throw new java.io.IOException("PROFILE_PARITY: "+result.violations());
             if(!contains(staged,png))throw new java.io.IOException("MANDATORY_INLINE_PNG_MISSING");
@@ -79,21 +81,23 @@ public final class BoundedReportProbe {
         output.put("comparisons",population);output.put("capturedFailures",failureCount);output.put("valueCharacters",characters);
         output.put("profileParity",true);output.set("publication",result);
         output.put("mandatoryPngRetained",true);
-        output.put("mediaComparisons",2);
+        output.put("mediaComparisons",imageCount);output.put("mediaImages",imageCount);
+        output.put("inlinePngCharacters",(long)png.length()*imageCount);
         output.put("completeValuesVerified",population);
         System.out.println(json.writeValueAsString(output));
     }
-    private static List<ReportArtifactProfile.Evidence> mediaProfile() {
+    private static List<ReportArtifactProfile.Evidence> mediaProfile(int imageCount) {
         var required=new ArrayList<ReportArtifactProfile.Evidence>();
-        for(int image=0;image<2;image++)required.add(new ReportArtifactProfile.HttpExchange(
+        for(int image=0;image<imageCount;image++)required.add(new ReportArtifactProfile.HttpExchange(
                 AtfGherkinKeyword.THEN.text()+" Synthetic payload "+image,false,false,List.of(),
                 List.of(new ReportArtifactProfile.Assertions("UI validation",
                         List.of(new ReportArtifactProfile.Comparison("PNG signature "+image,true)))),AtfReportStatus.PASS));
         return List.copyOf(required);
     }
     private static String syntheticPng() throws Exception {
-        var image=new java.awt.image.BufferedImage(3,2,java.awt.image.BufferedImage.TYPE_INT_RGB);
-        image.setRGB(0,0,0xff0000);image.setRGB(2,1,0x00ff00);
+        var image=new java.awt.image.BufferedImage(64,64,java.awt.image.BufferedImage.TYPE_INT_RGB);
+        var random=new Random(0x5eedL);
+        for(int y=0;y<image.getHeight();y++)for(int x=0;x<image.getWidth();x++)image.setRGB(x,y,random.nextInt(1<<24));
         var output=new java.io.ByteArrayOutputStream();javax.imageio.ImageIO.write(image,"png",output);
         return Base64.getEncoder().encodeToString(output.toByteArray());
     }

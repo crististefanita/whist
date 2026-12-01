@@ -87,16 +87,18 @@ test('browser package rotation preserves native reports and their original sourc
 
 test('verification maintenance reuses original native evidence without changing its commit or bytes',async t=>{
   const verification = {path:'atf-tests/src/test/java/atf/tests/GovernanceTest.java',sha256:digest('old test')};
-  const seals = {path:'config/atf-component-dependencies.json',sha256:digest('old reader seals')};
-  const f=await nativeFixture(t,{extraInputs:[verification,seals,web]});
+  const dependencies = {path:'config/atf-component-dependencies.json',sha256:digest('old dependencies')};
+  const readerSeals = {path:'config/atf-component-reader-seals.json',sha256:digest('old reader seals')};
+  const f=await nativeFixture(t,{extraInputs:[verification,dependencies,readerSeals,web]});
   const receiptFile=e2eSourcePath(flow),original=await fs.readFile(path.join(f.candidate,receiptFile));
   const report=path.join(f.candidate,e2ePaths(flow).report), originalReport=await fs.readFile(report);
-  const next=f.files.map(row=>[verification.path,seals.path,web.path].includes(row.path)?{...row,sha256:digest('reviewed '+row.path)}:row);
+  const next=f.files.map(row=>[verification.path,dependencies.path,readerSeals.path,web.path].includes(row.path)
+    ?{...row,sha256:digest('reviewed '+row.path)}:row);
   await setSources(f.candidate,f.current,next);
   const [row]=await planAndroidE2e(f.candidate,f.current,request);
   assert.equal(row.decision,'REUSE',row.reason);
   assert.equal(row.provenance.runtimeAdmission.kind,'UNCHANGED_ANDROID_BUILD_WITH_VERIFICATION_ONLY_INPUTS');
-  assert.deepEqual(row.provenance.runtimeAdmission.changedInputs,[verification.path,web.path,seals.path].sort());
+  assert.deepEqual(row.provenance.runtimeAdmission.changedInputs,[verification.path,web.path,dependencies.path,readerSeals.path].sort());
   assert.equal(row.provenance.executionSourceCommit,f.manifest.source.sourceCommit);
   assert.deepEqual(await fs.readFile(path.join(f.candidate,receiptFile)),original);
   assert.deepEqual(await fs.readFile(report),originalReport);
@@ -104,7 +106,24 @@ test('verification maintenance reuses original native evidence without changing 
   console.log('Verification-only native readmission: original execution bytes and source commit preserved');
 });
 
-for(const file of ['config/release-platform-rag-policy.json','whist-lab-app/app/build.gradle',
+test('release-tools script and component-test edits preserve native execution evidence when the APK runtime is unchanged',async t=>{
+  const buildAdapter = {path:'release-tools/scripts/Build-SignedReleaseApk.ps1',sha256:digest('old build adapter')};
+  const releaseToolsTest = {path:'release-tools/src/test/java/atf/release/tools/ReleaseToolsScriptBoundaryComponentTest.java',sha256:digest('old test')};
+  const f=await nativeFixture(t,{extraInputs:[buildAdapter,releaseToolsTest]});
+  const receiptFile=e2eSourcePath(flow),original=await fs.readFile(path.join(f.candidate,receiptFile));
+  const report=path.join(f.candidate,e2ePaths(flow).report),originalReport=await fs.readFile(report);
+  const next=f.files.map(row=>[buildAdapter.path,releaseToolsTest.path].includes(row.path)
+    ?{...row,sha256:digest('reviewed '+row.path)}:row);
+  await setSources(f.candidate,f.current,next);
+  const [row]=await planAndroidE2e(f.candidate,f.current,request);
+  assert.equal(row.decision,'REUSE',row.reason);
+  assert.equal(row.provenance.runtimeAdmission.kind,'UNCHANGED_ANDROID_BUILD_WITH_VERIFICATION_ONLY_INPUTS');
+  assert.deepEqual(row.provenance.runtimeAdmission.changedInputs,[buildAdapter.path,releaseToolsTest.path].sort());
+  assert.deepEqual(await fs.readFile(path.join(f.candidate,receiptFile)),original);
+  assert.deepEqual(await fs.readFile(report),originalReport);
+});
+
+for(const file of ['release-tools/config/release-platform-rag-policy.json','whist-lab-app/app/build.gradle',
   'whist-lab-app/card-table-core/src/main/java/CardFaceMetrics.java','whist-lab-app/app/src/main/assets/table.bin',
   'lib/core.jar','config/whist-hard-policy.yaml'])
 test('verification admission cannot conceal a changed native build or scenario '+file,()=>{

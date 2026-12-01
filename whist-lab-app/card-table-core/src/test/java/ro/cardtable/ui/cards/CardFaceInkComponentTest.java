@@ -19,6 +19,10 @@ public final class CardFaceInkComponentTest extends GradleAuditedTest {
                 var held = new CardFace(rank, suit, red);
                 var played = new PlayedCardContent(0, rank + suit, red, "Ana", "Ana " + rank + suit);
                 assertEquals("A deposited " + rank + suit + " retains the hand face", held, played.face());
+                assertEquals("Hand text keeps " + rank + suit + " in text presentation",
+                        rank + "\n" + suit + "\uFE0E", CardFaceInk.textPresentation(rank + "\n" + suit));
+                assertEquals("Compact table text keeps " + rank + suit + " in text presentation",
+                        rank + suit + "\uFE0E", CardFaceInk.textPresentation(rank + suit));
             });
         }
     }

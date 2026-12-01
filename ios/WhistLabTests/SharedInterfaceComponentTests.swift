@@ -96,11 +96,9 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
           readRecord:()=>JSON.parse(localStorage.getItem(key)),writeRecord:value=>localStorage.setItem(key,JSON.stringify(value))},fixture);
         """
         let result=try await controller.webView.callAsyncJavaScript(code,arguments:["fixture":fixture],in:nil,contentWorld:.page)
-        let checks=try XCTUnwrap(result as? [[String:Any]])
+        var checks=try XCTUnwrap(result as? [[String:Any]])
         XCTAssertGreaterThan(checks.count,30)
         for check in checks { XCTAssertEqual(check["passed"] as? Bool,true,check["name"] as? String ?? "Shared check") }
-        let attachment=XCTAttachment(data:try JSONSerialization.data(withJSONObject:checks,options:[.prettyPrinted,.sortedKeys]),uniformTypeIdentifier:"public.json")
-        attachment.name="Shared Android–iOS component comparisons";attachment.lifetime = .keepAlways;add(attachment)
         let before=try await controller.webView.callAsyncJavaScript("return localStorage.getItem('whistlab:pages:profile:v1');",arguments:[:],in:nil,contentWorld:.page) as? String
         controller.reload()
         try await ready(controller)
@@ -108,5 +106,43 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
         XCTAssertEqual(before,after,"A reloaded native page keeps the profile, checkpoint, achievement IDs and rankings")
         let supported=try await controller.webView.callAsyncJavaScript("return isSecureContext && typeof Worker==='function';",arguments:[:],in:nil,contentWorld:.page) as? Bool
         XCTAssertEqual(supported,true)
+        _ = try await controller.webView.callAsyncJavaScript("[...document.querySelectorAll('.whist-home button')].find(button=>button.textContent==='Resume game').click();",arguments:[:],in:nil,contentWorld:.page)
+        for _ in 0..<600 {
+            let visible=try await controller.webView.callAsyncJavaScript("return !!document.querySelector('.whist-auto input');",arguments:[:],in:nil,contentWorld:.page) as? Bool
+            if visible == true { break }
+            try await Task.sleep(for:.milliseconds(50))
+        }
+        let selected=try await controller.webView.callAsyncJavaScript("const control=document.querySelector('.whist-auto input');control.click();return control.checked;",arguments:[:],in:nil,contentWorld:.page) as? Bool
+        XCTAssertEqual(selected,true,"The real common AutoGame control is selected")
+        controller.sceneActivityChanged(active:false)
+        let paused=try await controller.webView.callAsyncJavaScript("return document.querySelector('.whist-auto input')?.checked;",arguments:[:],in:nil,contentWorld:.page) as? Bool
+        XCTAssertEqual(paused,false,"Native inactivity uses the same cancellation command as manual deselection")
+        controller.sceneActivityChanged(active:true)
+        let resumed=try await controller.webView.callAsyncJavaScript("return document.querySelector('.whist-auto input')?.checked;",arguments:[:],in:nil,contentWorld:.page) as? Bool
+        XCTAssertEqual(resumed,false,"Returning to the app keeps human control")
+        for (name,expected,actual) in [("Native AutoGame selection",true,selected),("Inactive scene cancels AutoGame",false,paused),("Active scene keeps manual control",false,resumed)] {
+            checks.append(["name":name,"expected":expected,"actual":actual.map{$0 as Any} ?? NSNull(),"passed":actual==expected])
+        }
+        checks.append(["name":"Native reload preserves the complete saved profile","expected":SharedInterfaceBundle.hash(Data((before ?? "").utf8)),"actual":SharedInterfaceBundle.hash(Data((after ?? "").utf8)),"passed":before==after])
+        let attachment=XCTAttachment(data:try JSONSerialization.data(withJSONObject:checks,options:[.prettyPrinted,.sortedKeys]),uniformTypeIdentifier:"public.json")
+        attachment.name="Shared Android–iOS component comparisons";attachment.lifetime = .keepAlways;add(attachment)
+    }
+}
+
+final class LocalInterfaceConfigurationTests: XCTestCase {
+    func testNativeTextScaleUsesTheSharedLogicalBaseWithoutClamping() throws {
+        XCTAssertEqual(try LocalInterfaceConfiguration.typographyScript(scale:1),"document.documentElement.style.fontSize='16.0px';")
+        XCTAssertEqual(try LocalInterfaceConfiguration.typographyScript(scale:1.3),"document.documentElement.style.fontSize='20.8px';")
+        for scale in [Double.nan,Double.infinity,0,-1] { XCTAssertThrowsError(try LocalInterfaceConfiguration.typographyScript(scale:scale)) }
+    }
+    func testDevelopmentFixturesAreExplicitBoundedAndDoNotResetEveryReload() throws {
+        XCTAssertNil(try LocalInterfaceConfiguration.fixtureScript(environment:[:]))
+        let identity=UUID().uuidString
+        let valid=["WHIST_UI_PROFILE":"{\"name\":\"Tester\",\"checkpoint\":null,\"progress\":null,\"rankings\":null}","WHIST_UI_FIXTURE_ID":identity,"WHIST_UI_LANGUAGE":"ro"]
+        let script=try XCTUnwrap(LocalInterfaceConfiguration.fixtureScript(environment:valid))
+        XCTAssertTrue(script.contains("!==\""+identity+"\""));XCTAssertTrue(script.contains("whistlab:pages:profile:v1"))
+        for mutation in [["WHIST_UI_PROFILE":"not-json"],["WHIST_UI_FIXTURE_ID":"foreign"],["WHIST_UI_LANGUAGE":"xx"],["WHIST_UI_PROFILE":"{}"]] {
+            XCTAssertThrowsError(try LocalInterfaceConfiguration.fixtureScript(environment:valid.merging(mutation){_,new in new}))
+        }
     }
 }

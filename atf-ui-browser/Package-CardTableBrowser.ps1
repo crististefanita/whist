@@ -59,7 +59,7 @@ function Get-CleanCommit {
 }
 function Get-InputManifest {
     $files = @($PSCommandPath, $starter, (Join-Path $checkout 'scripts/CardTableLibraryVersion.psm1'),
-        (Join-Path $checkout 'whist-lab-app/card-table-core/build.gradle'), (Join-Path $source 'build.gradle')) + @(& $starter @launch -ListSources) + $testInputs
+        (Join-Path $checkout 'whist-lab-app/card-table-core/build.gradle'), (Join-Path $PSScriptRoot 'build.gradle')) + @(& $starter @launch -ListSources) + $testInputs
     $files += @(Get-ChildItem -LiteralPath (Join-Path $source 'web') -Recurse -File | ForEach-Object FullName)
     $order = [string[]]$files
     [Array]::Sort($order, [StringComparer]::Ordinal)

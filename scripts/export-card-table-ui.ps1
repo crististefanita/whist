@@ -39,7 +39,7 @@ $receiptName = 'card-ui-build.json'
 
 $productionRoots = @("$module/build.gradle", "$module/src/main", 'whist-lab-app/card-table-core/build.gradle',
     'whist-lab-app/card-table-core/src/main', 'whist-lab-app/card-table-core/src/testFixtures', 'whist-lab-app/settings.gradle',
-    'whist-lab-app/build.gradle', 'whist-lab-app/gradle.properties', 'whist-lab-app/gradlew.bat',
+    'whist-lab-app/card-table-names/build.gradle', 'whist-lab-app/build.gradle', 'whist-lab-app/gradle.properties', 'whist-lab-app/gradlew.bat',
     'whist-lab-app/gradle/wrapper')
 $paths = [Collections.Generic.List[string]]::new()
 foreach ($relative in $productionRoots) {

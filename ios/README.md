@@ -30,7 +30,7 @@ Aplicația de producție conține rendererul comun, fonturile, cărțile și mot
 | [Admiterea manifestului](scripts/shared-interface.mjs) | Sigilați și verificați fiecare resursă, octeții și intrările sursă. Modificările editoriale sau ale învelișului nativ nu invalidează intrările neschimbate ale rendererului. |
 | [Admiterea nativă](WhistLab/SharedInterfaceBundle.swift) | Respingeți conținutul lipsă, modificat, din afara perimetrului sau neinventariat înainte de încărcarea WebKit. |
 | [Gazda resurselor locale](WhistLab/LocalAssetHost.swift) | Serviți numai fișiere admise pe loopback IPv4; originea fixă păstrează stocarea locală între porniri. Un conflict de port este o eroare, niciodată o nouă origine pentru profil. |
-| [Controlerul WebKit](WhistLab/WebGameController.swift) | Păstrați o singură suprafață WebKit, stocarea persistentă a site-ului și navigarea locală. Comenzile jocului se execută în Workerul real. |
+| [Controlerul WebKit](WhistLab/WebGameController.swift) | Păstrați o singură suprafață WebKit, stocarea persistentă a site-ului și navigarea locală. Adaptați dimensiunea nativă a textului și inactivitatea scenei prin rendererul comun și controlul AutoGame; comenzile jocului se execută în Workerul real. |
 
 Interfața existentă deține meniurile, selecția explicită RO/EN, validarea profilului, realizările, notificările, clasamentele, AutoGame, punctajul și istoricul. Geometria mesei, tipografia, fețele cărților, ridicarea și colectarea rămân în adaptorul comun; iOS nativ nu le redefinește constantele.
 
@@ -46,12 +46,20 @@ IOS_DEVICE=$(python3 ios/scripts/select-simulator.py)
 xcodebuild build -project ios/WhistLab.xcodeproj -scheme WhistLab \
   -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
   -derivedDataPath /absolute/external/build WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO
+xcrun simctl boot "$IOS_DEVICE" || true
+xcrun simctl bootstatus "$IOS_DEVICE" -b
 xcrun simctl install "$IOS_DEVICE" /absolute/external/build/Build/Products/Debug-iphonesimulator/WhistLab.app
 xcrun simctl launch "$IOS_DEVICE" ro.whistlab.app.ios
 open -a Simulator
 ```
 
 Pentru ținta completă de teste de referință, pregătiți distribuția J2ObjC fixată și rulați [pregătirea de referință](scripts/prepare-shared-core.sh) înainte de generarea proiectului. Ținta aplicației fără teste nu are nevoie de motorul de referință. Workflow-ul păstrează rezultatele native, comparațiile de componentă, capturile și aplicația pentru simulator.
+
+## Adaptare nativă și precondiții comune
+
+- Dimensiunea preferată a textului UIKit se mapează la scala logică a rendererului comun. Inactivitatea scenei debifează AutoGame prin controlul existent; o comandă acceptată rămâne aplicată, iar revenirea nu repornește deciziile umane automate.
+- Fixture-urile de pornire disponibile numai în Debug admit un singur profil versionat cu dimensiune limitată și o limbă explicită. Identificatorul invocării împiedică reaplicarea la reîncărcare; buildurile de producție omit acest port de test.
+- Aceleași checkpoint-uri legale sunt consumate de componentele Worker pe gazdă și nativ, precum și de observațiile pereche Android/iPhone. Limitele viewport-ului și insets-urile sistemului rămân separate de coordonatele portabile; capturile nu înlocuiesc componentele de geometrie.
 
 ## Limitele testelor
 
@@ -60,7 +68,7 @@ Pentru ținta completă de teste de referință, pregătiți distribuția J2ObjC
 | Unitare pe gazdă | Selecția intrărilor de producție, admiterea octeților/inventarului, extragerea sigură a artefactelor și selecția simulatorului. |
 | Componente comune | Aceleași checkpoint-uri legale și comparații executabile acoperă recomandarea, alegerea manuală, numele Unicode, scorul, istoricul, rejucarea, realizările și clasamentele. |
 | Componente native | Exercită Workerul WebKit real, restricțiile bundle-ului, originea locală și stocarea. Combinațiile rămân în principal în suitele comune de geometrie. |
-| E2E nativ | Un singur parcurs lizibil la patru jucători: profil, mână manuală, mână AutoGame, rezultate, terminare și redeschidere; cel mult patru capturi normale. |
+| E2E nativ | Un parcurs lizibil la patru jucători pentru profil, joc manual/AutoGame, rezultate și redeschidere; un caz de acceptanță cu checkpoint comun pentru randare RO/EN normală și mărită. Fiecare caz păstrează cel mult patru capturi normale. |
 | Componente de referință | Motorul tradus și formatul checkpoint-ului prototipului rămân verificate independent, fără a înlocui rendererul de producție. |
 
 Implementarea și calificarea sunt distincte. [IOS-01 și IOS-02](../docs/feedback/ATF_iOS.md) rămân deschise pentru acceptanța Android–iOS lipsă sau nemăsurată; bundle-ul comun singur nu demonstrează geometrie desenată egal pe orice dispozitiv.

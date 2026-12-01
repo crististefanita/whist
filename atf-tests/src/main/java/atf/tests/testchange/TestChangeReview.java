@@ -36,12 +36,17 @@ public final class TestChangeReview {
             "atf-tests/src/main/java/atf/tests/jvm/JavaSourceParser.java",
             "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
             "config/atf-governance-policy.json", "config/atf-test-suites.json", "config/atf-component-collections.json", "config/gradle-app-collections.properties",
-            "config/gradle-audit-collections.properties", "config/test-collections.json", "config/release-platform-rag-policy.json",
+            "config/gradle-audit-collections.properties", "config/test-collections.json", "release-tools/config/README.md",
+            "release-tools/config/release-platform-rag-policy.json",
             "scripts/run-atf-governance.ps1", "scripts/run-component-suites.ps1",
+            "scripts/AtfLauncherCapabilities.ps1", "scripts/run-whist-collection.ps1",
+            "scripts/AtfBrowserToolchain.ps1",
+            "atf-test-android/tools/AndroidDeviceSetup.psm1",
             "scripts/AtfLocalPaths.ps1", "scripts/run-documentation-governance.ps1", "scripts/run-jvm-inventory.ps1",
             "atf-tests/tools/android-user-ownership.test.mjs",
             "scripts/export-card-table-ui.ps1",
             "scripts/AtfQualificationSnapshot.ps1", "scripts/AtfTestChangeBatch.ps1", "scripts/AtfComponentJvm.ps1",
+            "scripts/AtfComponentSelection.ps1",
             "scripts/AtfTestChangeAdmission.ps1", "scripts/AtfStandaloneJava.ps1",
             "scripts/AtfComponentResume.ps1", "scripts/AtfComponentWorkspace.ps1", "scripts/AtfComponentMaven.ps1",
             "scripts/AtfCompilerIdentity.ps1", "scripts/AtfComponentMavenReuse.ps1",
@@ -58,6 +63,8 @@ public final class TestChangeReview {
             "atf-tests/tools/android-e2e-provenance.mjs", "atf-tests/tools/android-e2e-evidence.mjs",
             "atf-tests/tools/source-input-identity.mjs",
             "atf-tests/tools/prepare-android-e2e.mjs", "atf-tests/tools/apply-android-e2e.mjs",
+            "whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs",
+            "whist-lab-app/ai-lab/tools/qualification/learning-batches-hard-stop-child.mjs",
             "atf-ui-browser/tests/ro/cardtable/browser/WhistSurfaceContract.java",
             "atf-ui-browser/tests/whist-surface-contract.test.mjs",
             "atf-ui-browser/tests/shared-presentation.test.mjs", "atf-ui-browser/tests/trick-playback.mjs",
@@ -69,9 +76,14 @@ public final class TestChangeReview {
             "config/atf-component-dependencies.json", "config/atf-component-reader-seals.json", "atf-tests/tools/atf-component-dependencies.mjs",
             "atf-tests/tools/component-qualification-context.mjs",
             "atf-tests/tools/atf-dependency-references.mjs", "atf-tests/tools/atf-script-references.mjs",
-            "atf-tests/tools/atf-dependency-cli.mjs");
+            "atf-tests/tools/atf-dependency-cli.mjs",
+            ".atf-signing/.gitignore", ".atf-signing/README.md",
+            ".atf-signing/whist-android-test.pem", ".atf-signing/whist-android-test.fingerprint",
+            "release-tools/.atf-signing/.gitignore", "release-tools/.atf-signing/README.md",
+            "release-tools/.atf-signing/whist-android-test.pem", "release-tools/.atf-signing/whist-android-test.fingerprint");
     private static final List<String> GATE_DIRECTORIES = List.of(
-            "atf-tests/src/main/java/atf/tests/testchange/", "whist-lab-app/gradle/", ".github/workflows/");
+            "atf-tests/src/main/java/atf/tests/testchange/", "release-tools/src/main/java/", "release-tools/scripts/",
+            "whist-lab-app/gradle/", ".github/workflows/");
 
     private TestChangeReview() { }
 
@@ -98,6 +110,25 @@ public final class TestChangeReview {
         return new Result(result.base(), result.protectedPaths(), result.diagnostics(), List.copyOf(continuations));
     }
 
+    public static Generation prepareProofGeneration(Path root, String explicitBase, String requestedControl,
+                                                     LocalDate today) throws IOException, InterruptedException {
+        long started = System.nanoTime();
+        Review review = proofReview(root, explicitBase, today);
+        var controlIds = review.verified().keySet().stream().toList();
+        if (!requestedControl.isBlank() && !controlIds.contains(requestedControl)) {
+            throw TestChangeProof.failure("CONTROL", requestedControl + " must authorize this diff as VERIFIED");
+        }
+        if (!controlIds.isEmpty()) {
+            String diff = GitTestChangeSnapshot.proofDiff(review.snapshot());
+            for (Control control : review.verified().values()) plan(review.snapshot(), control, diff);
+        }
+        GitTestChangeSnapshot.assertReviewStillCurrent(review.snapshot());
+        long elapsedMs = Math.max(0, (System.nanoTime() - started) / 1_000_000);
+        return new Generation(review.result(), controlIds,
+                new GenerationMeasurements(1, 1, controlIds.isEmpty() ? 0 : 1,
+                        controlIds.isEmpty() ? 1 : 2, elapsedMs));
+    }
+
     public static TestChangeProof.Plan proofPlan(Path root, String base, String id, LocalDate today)
             throws IOException, InterruptedException {
         Review review = proofReview(root, base, today);
@@ -108,13 +139,19 @@ public final class TestChangeReview {
 
     public static List<String> requiredProofs(Path root, String base, String expectedCommit, LocalDate today)
             throws IOException, InterruptedException {
+        return requiredProofPlans(root, base, expectedCommit, today).stream()
+                .map(plan -> plan.identity().id()).toList();
+    }
+
+    public static List<TestChangeProof.Plan> requiredProofPlans(Path root, String base, String expectedCommit, LocalDate today)
+            throws IOException, InterruptedException {
         Review review = proofReview(root, base, today);
         if (!review.snapshot().head().equals(expectedCommit))
             throw TestChangeProof.failure("COMMIT", "staged checkout moved");
         String diff = GitTestChangeSnapshot.proofDiff(review.snapshot());
-        var required = new ArrayList<String>();
+        var required = new ArrayList<TestChangeProof.Plan>();
         for (Control control : review.verified().values()) {
-            required.add(plan(review.snapshot(), control, diff).identity().id());
+            required.add(plan(review.snapshot(), control, diff));
         }
         return List.copyOf(required);
     }
@@ -215,7 +252,9 @@ public final class TestChangeReview {
 
     private static boolean generated(String path) {
         if (path == null) return false;
-        for (String segment : path.split("/")) if (OUTPUTS.contains(segment)) return true;
+        int sourceBoundary = path.indexOf("/src/");
+        String generatedArea = sourceBoundary < 0 ? path : path.substring(0, sourceBoundary);
+        for (String segment : generatedArea.split("/")) if (OUTPUTS.contains(segment)) return true;
         return false;
     }
 
@@ -237,4 +276,8 @@ public final class TestChangeReview {
             this(base, protectedPaths, diagnostics, List.of());
         }
     }
+
+    public record Generation(Result result, List<String> controls, GenerationMeasurements measurements) { }
+    public record GenerationMeasurements(int snapshotPasses, int reviewPasses, int protectedDiffDigests,
+                                         int stableCheckoutChecks, long elapsedMs) { }
 }

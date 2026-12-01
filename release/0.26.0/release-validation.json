@@ -322,12 +322,12 @@
   "integrity": {
     "schemaVersion": 1,
     "kind": "OBSERVED_PAYLOAD_HASHES",
-    "observedUtc": "2026-11-28T21:22:58.689Z",
+    "observedUtc": "2026-11-28T21:22:57.414Z",
     "files": [
       {
         "path": "README.md",
-        "bytes": 622,
-        "sha256": "af286520ad8d353cb210b04e6eb572877baa2f082367e59a15bd200bed8c4322"
+        "bytes": 565,
+        "sha256": "b460835d74c73dc33cd3094b00a681da6eec9251949eb6d05e151d714805f411"
       },
       {
         "path": "WhistLab-0.26.0.apk",
@@ -346,8 +346,8 @@
       },
       {
         "path": "release-notes.md",
-        "bytes": 945,
-        "sha256": "728ad95672349687c264e33fa3484942fcfc32c35ac39ede677dcebda1294002"
+        "bytes": 820,
+        "sha256": "cec3d9fa8f9bae58664f38bb787c30600d165e23be7c16683734f344f2725638"
       },
       {
         "path": "release-presentation.json",
@@ -356,8 +356,8 @@
       },
       {
         "path": "reports/README.md",
-        "bytes": 5676,
-        "sha256": "c11784c00a5c876eddf19ca5400356be84b049464e09da238dbd2ff0838e5377"
+        "bytes": 5316,
+        "sha256": "3fd8e0c5b01dab41027a23d49b318535e6d58bc6d083664b1e1d701d6a0d6a5b"
       },
       {
         "path": "reports/apk-inputs.json",
@@ -366,8 +366,8 @@
       },
       {
         "path": "reports/component/README.md",
-        "bytes": 3224,
-        "sha256": "652985702f7675d10cd2e3118da5f424b31ff601ae08cfee3d64e299c8d80ce4"
+        "bytes": 3171,
+        "sha256": "0136b751aea993dc68261d976f0281e358f72f43d9023d81832f4efe3cd5b89e"
       },
       {
         "path": "reports/component/atf-test-android/component-report.html",
@@ -421,8 +421,8 @@
       },
       {
         "path": "reports/component/atf-tests-provenance/README.md",
-        "bytes": 684,
-        "sha256": "d5f866607e1c78757466a43a3f006d3c401017ba81ac2e4e78f9e98fc77e817d"
+        "bytes": 628,
+        "sha256": "89a507f8a565bc8ec1471b274221ea1eb8def7919691cd068ef2d3216a79ad8b"
       },
       {
         "path": "reports/component/atf-tests-provenance/attempts/original-checkpoint.json",
@@ -1366,8 +1366,8 @@
       },
       {
         "path": "reports/e2e/README.md",
-        "bytes": 2736,
-        "sha256": "648ab2487d442d4dba0d37c1dfcbe501fe6a6bca1e33a29351a510c4c1fd2633"
+        "bytes": 2605,
+        "sha256": "5980cf309fb18af7e2c5022095ab33b52e1c266081505bfb485439d7ba0199d8"
       },
       {
         "path": "reports/e2e/history-release-sanity/execution.json",

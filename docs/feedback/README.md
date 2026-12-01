@@ -27,23 +27,15 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 - Pachetele offline au criterii delimitate de componentă/guvernanță; pragurile de acceptanță și cercetare păstrează cerințele de dispozitiv, consumator, bibliotecă ori date noi.
 - Fiecare ID este unic între categorii și indică registrul proprietar.
 
-### Ultimele subcriterii de componentă verificate — 2026-11-29
-
-- **AI-02:** rezultatul partidelor pereche înregistrează acum nanosecundele de căutare AI per loc, separat pentru control și Joc la 0, cu ordinea execuției alternată după paritatea seed-ului. Un lot natural nou de 16 partide a trecut pentru ambele programe, 3–6 locuri și seriile pornite/oprite; a observat 0 conversii din scor exact zero în 72 de rezultate de jucător. Contractul de măsurare/ordine este verificat, nu și frecvența conversiilor, efectul asupra clasamentului sau latența reprezentativă; încălzirea și loturile mai mari rămân deschise.
-- **WEB-11:** componenta comună pentru fața cărții verifică text-presentation pentru toate cele 52 de perechi rang/simbol, în forma din mână și în cea compactă de pe masă. Verificarea redării în Chrome Android pentru mâna de 17 cărți rămâne deschisă.
-
-Acestea sunt progrese verificate în două priorități existente, nu priorități închise. Păstrați scorurile și numărul pragurilor deschise până la trecerea criteriilor de acceptanță înregistrate.
-
 - Selectați ID-uri explicite înaintea unei iterații și numiți-le în auditul și răspunsul final.
 - Un subcriteriu calificat nu închide pragul părinte; eliminați doar criteriile finalizate și precizați limita rămasă.
 - Indexul prioritizează lucrări din registrele tematice; numărul rândurilor sale nu numără iterațiile finalizate.
-- Această ediție are trei pachete de lucru offline și șaisprezece praguri agregate de acceptanță sau cercetare.
+- Această ediție are două pachete de lucru offline și șaisprezece praguri agregate de acceptanță sau cercetare.
 
 ### Pachete de lucru offline
 
 | ID | Prioritate | Scor | ToDo rămas și criteriul scurt de închidere |
 |---|---:|---:|---|
-| GOV-07 | P1 | 94 | Reconciliați edițiile executabile, inclusiv inventarul modulelor Maven, păstrând identitățile explicite de limbă; rulați controalele afectate în ambele ediții. Paritatea prozei localizate nu califică un cod diferit. [Registru](ATF_Governance.md#gov-edition-code-parity--keep-language-editions-on-the-same-executable-contract) |
 | RAG-36 | P2 | 84 | Admiterea lotului compară acum ID-ul, baza, commit-ul și digestul diff-ului protejat din fiecare recipisă cu planul exact revizuit, apoi reverifică planul complet înainte de promovare. Cazurile negative resping schimbarea identității chiar dacă ID-urile controalelor rămân neschimbate. Reutilizarea mixtă a pachetelor de probe per control rămâne deschisă până când se admit independent închiderile de producție, test, runtime și dependențe comune. [Registru](ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor) |
 | LAB-02 | P2 | 82 | Calificările curatorului de producție pentru scalarea arhivei generate și recuperarea după oprire rămân active. O componentă nouă întrerupe writer-ul real al compozitorului de perechi în timpul copierii invocărilor în staging, refuză concurența, verifică revendicarea originală și hash-urile tuturor celor 4 invocări/8 jocuri, apoi recuperează cele 4 perechi. Calificarea pe o arhivă istorică externă păstrată rămâne deschisă; fixture-urile sunt generate temporar. [Registru](ATF_Ai.md#verificarea-autonomă-a-laboratorului) |
 
