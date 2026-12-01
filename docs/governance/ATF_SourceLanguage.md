@@ -8,7 +8,7 @@ Implementation uses English on both documentation branches. Identifiers, comment
 
 The [governor](../../atf-tests/tools/source-language.mjs) inventories tracked and nonignored implementation inputs, plus ignored sources within declared owners from the configured Git checkout. It checks Java, JavaScript, PowerShell, Python, shell and build scripts, plus comments in configuration, markup, CSS and `.gitignore`.
 
-Release payloads remain immutable observations, not current implementation. The parked iOS adapter is outside this iteration's qualification.
+Release payloads remain immutable observations, not current implementation. iOS distribution remains outside active release qualification; local native engineering follows the separate [iOS contract](../platform/ATF_iOSDelivery.md).
 
 | Input | Required treatment |
 |---|---|

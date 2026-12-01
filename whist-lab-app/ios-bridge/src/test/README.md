@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory verifies the adaptation between the shared engine and the native iOS interface. The tests run on the JVM; they do not qualify an Xcode build, simulator rendering or device distribution.
+This directory verifies the reference adaptation between the shared engine and its Java-to-native bridge. The tests run on the JVM; they do not qualify an Xcode build, simulator rendering or device distribution.
 
 ## Verified contract
 
@@ -21,6 +21,6 @@ From directory `whist-lab-app`, run:
 ./gradlew :ios-bridge:test --no-daemon
 ```
 
-The [native workflow](../../../../.github/workflows/ios.yml) separately exercises the translated engine, local checkpoint components and one iPhone journey. Its native regression retains the Android advice fixture; full feature/display parity and signed distribution remain outside this bridge suite.
+The [native workflow](../../../../.github/workflows/ios.yml) separately exercises the translated reference engine, the bundled interface in a real WebKit Worker and one short iPhone journey. Its native regression retains the Android advice fixture; full feature/display parity and signed distribution remain outside this bridge suite.
 
 [Common test strategy](../../../../docs/testing/README.md)

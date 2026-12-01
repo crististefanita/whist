@@ -30,7 +30,7 @@ The production application contains the shared renderer, fonts, cards and engine
 | [Manifest admission](scripts/shared-interface.mjs) | Seal and verify every asset, its bytes and source inputs. Editorial/native-shell changes do not invalidate unchanged renderer inputs. |
 | [Native admission](WhistLab/SharedInterfaceBundle.swift) | Refuse missing, changed, escaping or unlisted bundle contents before WebKit loads. |
 | [Local asset host](WhistLab/LocalAssetHost.swift) | Serve only admitted files on IPv4 loopback; a fixed origin preserves local storage across launches. A port conflict is an error, never a new profile origin. |
-| [WebKit controller](WhistLab/WebGameController.swift) | Keep one WebKit surface, persistent website storage and local navigation. Game commands execute in the real Worker. |
+| [WebKit controller](WhistLab/WebGameController.swift) | Keep one WebKit surface, persistent website storage and local navigation. Adapt native text size and scene inactivity through the shared renderer and AutoGame control; game commands execute in the real Worker. |
 
 The existing interface owns menus, explicit RO/EN selection, profile validation, achievements, notices, rankings, AutoGame, scoring and history. Table geometry, typography, card faces, lifting and collection stay in the shared adapter; native iOS does not redefine their constants.
 
@@ -46,12 +46,20 @@ IOS_DEVICE=$(python3 ios/scripts/select-simulator.py)
 xcodebuild build -project ios/WhistLab.xcodeproj -scheme WhistLab \
   -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
   -derivedDataPath /absolute/external/build WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO
+xcrun simctl boot "$IOS_DEVICE" || true
+xcrun simctl bootstatus "$IOS_DEVICE" -b
 xcrun simctl install "$IOS_DEVICE" /absolute/external/build/Build/Products/Debug-iphonesimulator/WhistLab.app
 xcrun simctl launch "$IOS_DEVICE" ro.whistlab.app.ios
 open -a Simulator
 ```
 
 For the full reference test target, prepare the pinned J2ObjC distribution and run [reference staging](scripts/prepare-shared-core.sh) before project generation. The app-only target does not need the reference engine. The workflow retains native results, component comparisons, captures and the simulator application.
+
+## Native adaptation and matched preconditions
+
+- UIKit preferred text size maps to the shared renderer's logical text scale. Scene inactivity deselects AutoGame through its existing control; an accepted command stays committed, and returning does not restart automatic human decisions.
+- Debug-only launch fixtures admit one bounded, versioned profile record and an explicit locale. An invocation ID prevents reloads from applying the fixture twice; production builds omit this launch port.
+- The same legal checkpoints are consumed by host/native Worker components and paired Android/iPhone observations. Native viewport bounds and system insets remain separate from portable coordinates; captures do not replace the geometry components.
 
 ## Test boundaries
 
@@ -60,7 +68,7 @@ For the full reference test target, prepare the pinned J2ObjC distribution and r
 | Host units | Production-input selection, byte/inventory admission, safe artifact extraction and simulator selection. |
 | Shared components | The same legal checkpoints and executable comparisons cover advice, manual choice, Unicode names, score, history, replay, achievements and rankings. |
 | Native components | Exercise the actual WebKit Worker, bundle restrictions, local origin and storage. Combinations stay primarily in the shared geometry suites. |
-| Native E2E | One readable four-player journey: profile, manual hand, AutoGame hand, records, termination and reopen; at most four normal captures. |
+| Native E2E | One readable four-player journey for profile, manual/AutoGame play, records and reopening; one matched-checkpoint acceptance case for normal/enlarged RO/EN rendering. Each case keeps at most four normal captures. |
 | Reference components | The translated engine and prototype checkpoint format remain independently checked, without standing in for the production renderer. |
 
 Implementation and qualification are distinct. [IOS-01 and IOS-02](../docs/feedback/ATF_iOS.md) remain open for missing or unmeasured Android–iOS acceptance; a shared bundle alone does not establish equal painted geometry on every device.

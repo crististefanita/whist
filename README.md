@@ -10,11 +10,11 @@ Whist Lab is a local trick-taking game for 3–6 players and a laboratory for ve
 |---|---|---|
 | Rules and policy | `game-core`, `whist-presentation`, `ai-lab`, `card-table-names` | Legal commands, scoring, Whist projections and offline policy evaluation. |
 | Shared presentation | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Portable table contracts with platform-specific Android and Web rendering adapters. |
-| Applications | `app`, `ios/` | Android client and an experimental local SwiftUI client; the browser client is built from `card-table-web`. |
+| Applications | `app`, `ios/` | Android client and a local iOS WebKit host; the browser renderer and bundled iOS interface come from `card-table-web`. |
 | Verification | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Rule validation, Android scenarios, component evidence and project governance. |
 | Release | `release-tools`, `scripts/`, `release/` | RAG qualification, build orchestration and the current delivery dossier. |
 
-The `ios-bridge` module supports a separate native simulator path. iOS release qualification remains parked, and Android–iOS feature and display parity is not established. [iOS scope](docs/platform/ATF_iOSDelivery.md)
+The local iOS app reuses the bundled browser interface; `ios-bridge` supports independent translated-engine reference tests. iOS release qualification remains parked, and Android–iOS feature and display parity is not established. [iOS scope](docs/platform/ATF_iOSDelivery.md)
 
 <details>
 <summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
@@ -62,13 +62,14 @@ flowchart LR
     CORE -->|defines| WEB
     ANDROID -->|renders| APK
     WEB -->|renders| BROWSER
+    WEB -->|packages for| IOS["Local iOS"]
 ```
 
 <details>
 <summary>Legend — commands, state and display</summary>
 
 - The flow describes runtime responsibilities, not build dependencies. The engine validates commands and exposes state; adapters own screen interaction and platform measurements.
-- Android uses the native table UI. The browser runs through a local JVM server or a TeaVM Web Worker; the static edition keeps commands on the device after loading.
+- Android uses the native table UI. The browser runs through a local JVM server or a TeaVM Web Worker; local iOS bundles the complete static interface and engine in WKWebView, without a game backend.
 - The portable geometry and typography contracts require separate rendered checks for fonts, insets and touch targets. [Android–Web contract](atf-ui-browser/README.md#what-android-and-web-share)
 
 </details>

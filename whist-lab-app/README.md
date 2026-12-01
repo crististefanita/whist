@@ -3,9 +3,9 @@
 ## Overview
 
 The Android Whist Lab app runs locally with the shared Java engine and AI opponents.
-The native iOS project is parked; its SwiftUI adapter and shared-engine bridge are not currently
-built, tested or release-qualified. The files remain in `../ios`; iOS is outside the active
-Android and browser release scope.
+The local iOS adapter packages the complete shared interface and TeaVM engine in
+WKWebView. Native simulator qualification and Android parity are separate from
+the parked iOS release policy; the Java-to-native bridge remains reference-test support.
 
 ## Usage
 
@@ -42,18 +42,21 @@ Automation only affects bidding and play in the active hand. It does not change 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
 flowchart LR
-UI["Android active;<br/>SwiftUI parked"] -->|sends commands| SESSION["GameSession"]
+UI["Android adapter"] -->|sends commands| SESSION["GameSession"]
 SESSION -->|produce| VIEW["State captured"]
 VIEW -->|feeds| UI
 SESSION -->|calls for decisions| AI["AiPolicy"]
 STORE["Local save"] -->|restore| SESSION
-IOS["J2ObjC"] -->|translate the common<br/>engine| SESSION
+WEB["Shared local UI"] -->|sends commands| SESSION
+VIEW -->|feeds| WEB
+IOS["iOS · WKWebView"] -->|hosts locally| WEB
+SESSION -->|translates for| REF["J2ObjC reference"]
 ```
 
 <details>
 <summary>Legend and limits</summary>
 
-GameSession validates the controls before changing state; the UI renders the captured state. Persistence restores only information available in the save schema.
+GameSession validates commands before changing state; each renderer consumes its public projection. iOS hosts the same bundled local renderer as the static browser, while J2ObjC is used only by reference tests. Persistence restores only information available in the save schema.
 
 </details>
 
@@ -71,7 +74,7 @@ GameSession validates the controls before changing state; the UI renders the cap
 | [ai-lab](ai-lab/README.md) | JVM module of independent player, tools and experiments offline; consumed only on testing. |
 | [test-audit](test-audit/README.md) | JVM fixtures for component capture and verification; excluded from application runtime. |
 | [algorithm-build](algorithm-build/README.md) | JVM-only Gradle entry without Android application configuration. |
-| [iOS](../ios/README.md) | Parked SwiftUI adapter and shared-engine bridge; outside active release qualification. |
+| [iOS](../ios/README.md) | Local WKWebView host with a bundled shared interface; simulator engineering remains separate from active release qualification. |
 | [atf-test-android](../atf-test-android/README.md) | Android verification components and scenarios explicitly activated. |
 
 The application version, the SDKs and package identifier have as source
@@ -87,17 +90,17 @@ APK previously installed have distinct origins; source version does not prove
 | APK Development | `:app:assembleDebug` | JDK, SDK Android and building dependencies. |
 | Collection with identity and external result | [run-whist-collection.ps1](../scripts/run-whist-collection.ps1) | Configuration and preconditions [collection](../docs/testing/ATF_Collections.md). |
 
-Execute compilers in your own `%TEMP%` work copy. From that copy
-Director `whist-lab-app`:
+Execute compilers in an external work copy using the configured evidence root,
+not in the source checkout. From its `whist-lab-app` directory:
 
 ```powershell
 .\gradlew.bat -p algorithm-build :game-core:quickRegressionTest --offline --no-daemon
 .\gradlew.bat :app:assembleDebug --offline --no-daemon
 ```
 
-The first command requires JDK and locally available JVM dependencies. The second asks and
-Android SDK declared in configuration; APK is produced in `app/build/outputs/apk`
-`--offline` refuses dependencies that are not already in cache.
+The first command requires the JDK and locally available JVM dependencies. The second
+requires the configured Android SDK; its APK is produced in `app/build/outputs/apk`
+inside the external work copy. `--offline` refuses dependencies absent from the cache.
 
 From the root of the project, [Collections launcher](../scripts/run-whist-collection.ps1)
 creates its own temporary copy and accepts explicit selections such as `quick`,
