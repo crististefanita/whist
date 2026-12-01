@@ -67,8 +67,10 @@ jobs:
         with:
           path: .ios-toolchain/dist
           key: ${{ steps.compiler.outputs.cache-primary-key }}
-      - name: Translate the unchanged shared game engine
-        run: bash ios/scripts/prepare-shared-core.sh "$J2OBJC_HOME"
+      - name: Stage and translate the shared game engine
+        run: |
+          python3 -B -m unittest discover -s ios/scripts -p 'test_*.py' -v
+          bash ios/scripts/prepare-shared-core.sh "$J2OBJC_HOME"
       - name: Generate the native project and select an installed simulator
         run: |
           xcodegen generate --spec ios/project.yml --project ios
@@ -92,6 +94,12 @@ jobs:
             -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/Device" \
             CODE_SIGNING_ALLOWED=NO
+      - name: Export native test screenshots
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/whist-ios/TestResults.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/whist-ios/TestResults.xcresult" --output-path "$RUNNER_TEMP/whist-ios/attachments"
+          fi
       - name: Preserve native results, screenshots and simulator application
         if: always()
         uses: actions/upload-artifact@v4
@@ -99,6 +107,8 @@ jobs:
           name: whist-ios-native-${{ github.sha }}
           path: |
             ${{ runner.temp }}/whist-ios/TestResults.xcresult
+            ${{ runner.temp }}/whist-ios/attachments
+            ios/build/java-source-provenance.json
             ${{ runner.temp }}/whist-ios/DerivedData/Build/Products/Debug-iphonesimulator/WhistLab.app
           if-no-files-found: warn
           retention-days: 7

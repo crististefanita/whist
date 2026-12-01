@@ -16,13 +16,12 @@ curl --fail --location --silent --show-error \
   "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar" \
   --output "$annotations"
 
-core_sources="$repo_root/whist-lab-app/game-core/src/main/java"
-names_sources="$repo_root/whist-lab-app/card-table-names/src/main/java"
-bridge_sources="$repo_root/whist-lab-app/ios-bridge/src/main/java"
+staged_sources="$ios_root/build/java"
+python3 -B "$ios_root/scripts/stage-java-sources.py" "$staged_sources"
 java_sources=()
 while IFS= read -r source; do
   java_sources+=("$source")
-done < <(find "$core_sources" "$names_sources" "$bridge_sources" -type f -name '*.java' | LC_ALL=C sort)
+done < <(find "$staged_sources" -type f -name '*.java' | LC_ALL=C sort)
 if [[ "${#java_sources[@]}" -eq 0 ]]; then
   echo "No shared Java sources were found." >&2
   exit 3
@@ -31,7 +30,7 @@ fi
 "$j2objc_home/j2objc" \
   -source 17 \
   -encoding UTF-8 \
-  -sourcepath "$core_sources:$names_sources:$bridge_sources" \
+  -sourcepath "$staged_sources" \
   -classpath "$annotations" \
   -d "$generated" \
   "${java_sources[@]}"
