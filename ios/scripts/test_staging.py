@@ -48,6 +48,15 @@ class StagingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "needs review"):
             staging.expand_compact_constructors("class Changed {}", {"Sample"})
 
+    def testRestoredPlayedCardsUseNestedValueEquality(self):
+        source = 'public record PlayedCard(int seat, Card card) {\n    public PlayedCard { }\n}'
+        expanded = staging.adapt(staging.PLAYED_CARD_PATH, source)
+        self.assertIn("java.util.Objects.equals(card, other.card)", expanded)
+        self.assertIn("this.card = card;", expanded)
+        with self.assertRaisesRegex(ValueError, "needs review"):
+            staging.adapt(staging.PLAYED_CARD_PATH,
+                          source.replace("public PlayedCard { }", "public PlayedCard { }\n public boolean equals(Object value) { return false; }"))
+
 
 if __name__ == "__main__":
     unittest.main()

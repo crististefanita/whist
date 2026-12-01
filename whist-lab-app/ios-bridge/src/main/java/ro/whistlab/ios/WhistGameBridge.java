@@ -122,7 +122,7 @@ public final class WhistGameBridge {
             return stateJson();
         } catch (IOException | RuntimeException invalidCheckpoint) {
             session = null;
-            return errorJson(new IllegalArgumentException("Saved game is invalid or unsupported"));
+            return errorJson(new IllegalArgumentException("Saved game is invalid or unsupported", invalidCheckpoint));
         }
     }
 

@@ -20,6 +20,16 @@ LOCAL_BUDGET = """        int proofNodes = switch (remaining) {
         };
         var budget = new Budget(proofNodes, remaining == 4);"""
 ADAPTED_PATH = "ro/whistlab/core/ai/zero/ZeroMatchReserve.java"
+PLAYED_CARD_PATH = "ro/whistlab/core/model/PlayedCard.java"
+PLAYED_CARD_EQUALS = """
+    @Override
+    public boolean equals(Object value) {
+        if (this == value) return true;
+        if (!(value instanceof PlayedCard)) return false;
+        PlayedCard other = (PlayedCard) value;
+        return seat == other.seat && java.util.Objects.equals(card, other.card);
+    }
+"""
 COMPACT_RECORDS = {
     "ro/whistlab/core/ai/engine/MonteCarloAi.java": {"View", "BidDecision", "Decision"},
     "ro/whistlab/core/ai/engine/OneCardBidBelief.java": {"Domain"},
@@ -96,6 +106,15 @@ def expand_compact_constructors(source, expected):
 
 def adapt(relative_path, source):
     source = expand_compact_constructors(source, COMPACT_RECORDS.get(relative_path, set()))
+    if relative_path == PLAYED_CARD_PATH:
+        masked = mask_java(source)
+        declaration = re.search(r"\brecord\s+PlayedCard\s*\(int seat, Card card\)\s*\{", masked)
+        if not declaration or re.search(r"\bboolean\s+equals\s*\(", masked):
+            raise ValueError("The pinned PlayedCard value-equality adaptation needs review")
+        closing = closing_delimiter(masked, declaration.end() - 1, "{", "}")
+        # 3.1's generated equals compares a nested Card by identity. Java record
+        # equality requires its value comparison, including after deserialization.
+        source = source[:closing] + PLAYED_CARD_EQUALS + source[closing:]
     if relative_path != ADAPTED_PATH:
         return source
     # 3.1 emits a bare C switch inside a constructor call. A local initializer

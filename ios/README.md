@@ -81,5 +81,8 @@ xcodebuild test -project ios/WhistLab.xcodeproj -scheme WhistLab \
   compact record constructors. Staging preserves validation and parameter
   normalization, appends the equivalent field assignments, and rejects a changed
   constructor inventory. The original shared Java files are never rewritten.
+- The iOS copy also declares nested value equality for `PlayedCard`; the pinned
+  compiler otherwise compares its `Card` component by identity. This preserves
+  strict checkpoint-history validation after deserialization rather than relaxing it.
 - Publication via TestFlight or App Store requires Apple archiving and signing;
   distribution steps iOS remain separate from Android APK.
