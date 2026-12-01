@@ -78,9 +78,14 @@ jobs:
       - name: Build and test actual iOS binaries
         run: |
           set -euo pipefail
+          xcodebuild build-for-testing \
+            -project ios/WhistLab.xcodeproj -scheme WhistLab \
+            -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
+            -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO
           xcrun simctl boot "$IOS_DEVICE" || true
           xcrun simctl bootstatus "$IOS_DEVICE" -b
-          xcodebuild test \
+          xcodebuild test-without-building \
             -project ios/WhistLab.xcodeproj -scheme WhistLab \
             -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
             -parallel-testing-enabled NO \
