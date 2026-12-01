@@ -74,6 +74,7 @@ Verify the map against the [Maven reactor](../../pom.xml), [Gradle modules](../.
 ## Language, style and prose
 
 - All Markdown documents use English on `main` and Romanian with diacritics on `main_RO`, at matching paths. Stable filenames and API identifiers retain their spelling. Keep heading levels, table shapes, diagram topology, link destinations and commands synchronized.
+- Executable files remain identical between editions. Only the documentation language and pinned bilingual-review metadata vary; compare Git blob identities and check the documented Maven/Gradle map before publishing either edition.
 - The titles, tables, diagrams and foldable summaries shall use the language of the document.
 - Language checks classify visible prose; Markdown destinations, inline code and HTML anchor attributes remain technical data. Text inside or beside an anchor is still checked, and escaped markup remains visible prose.
 - API identifiers, the quoted commands and labels shall be kept in accurate form.

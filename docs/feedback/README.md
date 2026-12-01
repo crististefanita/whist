@@ -27,23 +27,15 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 - Offline work packages have bounded component/governance criteria; acceptance and research gates retain their device, consumer, library or fresh-data requirements.
 - Each ID is unique across tracks and links to its owning register.
 
-### Latest verified component slices — 2026-11-29
-
-- **AI-02:** paired-match output now records per-seat policy-search nanoseconds separately for control and zero-enabled play, with execution order counterbalanced by seed parity. A fresh natural 16-match component sample passed both schedules, 3–6 seats and streak bonuses on/off; it observed 0 exact-zero conversions in 72 seat outcomes. This validates the metric/order contract, not conversion rates, ranking impact or representative latency; warm-up and larger batches remain open.
-- **WEB-11:** the shared card-face component now checks text-presentation output for all 52 rank/suit combinations in both hand and compact-table forms. The 17-card Android Chrome rendering check remains open.
-
-These are verified advances within two existing priorities, not closed priorities. Keep their scores and open-gate count unchanged until the registered acceptance criteria pass.
-
 - Select explicit IDs before an iteration and name them in the final audit and reply.
 - A qualified subcriterion does not close its parent gate; remove only completed criteria and state the remaining boundary.
 - The index prioritizes work from the thematic registers; its row count is not a count of completed iterations.
-- This revision has three offline work packages and sixteen aggregate acceptance or research gates.
+- This revision has two offline work packages and sixteen aggregate acceptance or research gates.
 
 ### Offline work packages
 
 | ID | Priority | Score | ToDo remaining and short closing criterion |
 |---|---:|---:|---|
-| GOV-07 | P1 | 94 | Reconcile executable editions, including the Maven module inventory, while preserving explicit locale identities; run the affected controls in both editions. Localized prose parity does not qualify different code. [Register](ATF_Governance.md#gov-edition-code-parity--keep-language-editions-on-the-same-executable-contract) |
 | RAG-36 | P2 | 84 | Batch admission now compares every receipt's control ID, base, commit and protected-diff digest with the exact reviewed plan, then rechecks the complete plan before promotion. Negative coverage rejects an identity change even when control IDs stay unchanged. Mixed per-control proof-bundle reuse remains open until production, test, runtime and shared-dependency closures can be admitted independently. [Register](ATF_Governance.md#qualification-of-claims-and-launchers) |
 | LAB-02 | P2 | 82 | The production curator's generated-archive scale and hard-stop recovery remain qualified. A new composer component now stops the real paired-batch writer during staged invocation copy, refuses a concurrent writer, verifies the original claim and all 4 invocation/8 game hashes, then recovers 4 pairs. Qualification against a retained external historical archive remains open; fixtures are generated and temporary. [Register](ATF_Ai.md#autonomous-laboratory-verification) |
 
