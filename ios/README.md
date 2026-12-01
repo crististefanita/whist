@@ -65,6 +65,8 @@ open -a Simulator
 
 For the full reference test target, prepare the pinned J2ObjC distribution and run [reference staging](scripts/prepare-shared-core.sh) before project generation. The app-only target does not need the reference engine. The workflow retains native results, component comparisons, captures and the simulator application.
 
+Dispatch `test_scope=ui-only` only for partial native UI qualification, retaining a separately admitted component result whose protected production/test inputs and toolchain are unchanged. This scope does not claim that components ran again. Accessibility initialization may recover once before any UI case starts, preserving the failed log and result bundle; started cases and assertion failures are never retried, and per-test deadlines stay unchanged.
+
 ## Native adaptation and matched preconditions
 
 - UIKit preferred text size maps to the shared renderer's logical text scale, using the same input at document admission and subsequent refreshes. Scene inactivity deselects AutoGame through its existing control; an accepted command stays committed, and returning does not restart automatic human decisions.
