@@ -11,7 +11,7 @@ Acest director verifică adaptarea de referință dintre motorul comun și punte
 - Licitațiile refuzate păstrează starea activă; un checkpoint invalid șterge sesiunea parțială.
 - Recomandarea licitației umane este comparată cu responsabilul Android pentru aceeași sămânță și adversari Normal/Hard; recomandările nu depun niciodată contractul.
 
-[Fixture-ul comun de recomandare](resources/android-ios-parity.json) furnizează aceleași ID-uri, setări și licitații așteptate componentei JVM și componentei native XCTest. Partea JVM evaluează și responsabilul Android real; potrivirea fixture-ului singură nu demonstrează paritatea afișajului sau a funcțiilor.
+[Fixture-ul comun de recomandare](resources/android-ios-parity.json) furnizează aceleași ID-uri, setări și licitații așteptate componentei JVM și componentei native XCTest. Checkpoint-urile pentru interacțiunea montată sunt rejucate și prin motorul JVM original, cu așteptări de scor verificate independent. Partea JVM evaluează responsabilul Android real; potrivirea fixture-ului singură nu demonstrează paritatea afișajului sau a funcțiilor.
 
 ## Rulare
 

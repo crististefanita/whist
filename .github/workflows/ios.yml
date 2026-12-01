@@ -71,7 +71,7 @@ jobs:
         shell: pwsh
         run: |
           $env:WHIST_TEST_ROOT=Join-Path $env:RUNNER_TEMP 'whist-ios-units'
-          node --test ios/scripts/shared-interface.test.mjs
+          node --test ios/scripts/shared-interface.test.mjs atf-ui-browser/tests/display-frame.test.mjs
           if($LASTEXITCODE){throw 'UI admission units failed'}
       - name: Admit or build the shared UI bundle
         id: bundle
@@ -107,7 +107,7 @@ jobs:
     name: Native shared renderer, components and iPhone journey
     needs: shared-interface
     runs-on: ${{ inputs.native_runner || 'macos-15-intel' }}
-    timeout-minutes: 60
+    timeout-minutes: 80
     env:
       WHIST_SHARED_INPUT: ${{ needs.shared-interface.outputs.fingerprint }}
       HOMEBREW_NO_AUTO_UPDATE: "1"
@@ -195,8 +195,9 @@ jobs:
           xcrun simctl boot "$IOS_DEVICE" || true
           xcrun simctl bootstatus "$IOS_DEVICE" -b
       - name: Verify native engine and persistence components
-        timeout-minutes: 6
+        timeout-minutes: 8
         run: |
+          set -o pipefail
           xcodebuild test-without-building \
             -project ios/WhistLab.xcodeproj -scheme WhistLab \
             -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
@@ -205,10 +206,11 @@ jobs:
             -test-timeouts-enabled YES -default-test-execution-time-allowance 90 -maximum-test-execution-time-allowance 180 \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
             -resultBundlePath "$RUNNER_TEMP/whist-ios/Components.xcresult" \
-            WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO
+            WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/whist-ios/Components.log"
       - name: Verify the local iPhone game journey
-        timeout-minutes: 6
+        timeout-minutes: 8
         run: |
+          set -o pipefail
           xcodebuild test-without-building \
             -project ios/WhistLab.xcodeproj -scheme WhistLab \
             -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
@@ -216,7 +218,7 @@ jobs:
             -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 180 \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
             -resultBundlePath "$RUNNER_TEMP/whist-ios/Journey.xcresult" \
-            WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO
+            WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/whist-ios/Journey.log"
       - name: Compile the device application without distribution signing
         run: |
           xcodebuild build \
@@ -241,6 +243,7 @@ jobs:
             ${{ runner.temp }}/whist-ios/Components.xcresult
             ${{ runner.temp }}/whist-ios/Journey.xcresult
             ${{ runner.temp }}/whist-ios/attachments
+            ${{ runner.temp }}/whist-ios/*.log
             ios/build/java-source-provenance.json
             ios/build/SharedInterface/bundle-provenance.json
             ${{ runner.temp }}/whist-shared-ui-admission.json

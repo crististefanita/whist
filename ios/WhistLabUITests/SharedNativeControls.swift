@@ -15,4 +15,15 @@ enum SharedNativeControls {
         wheel.adjust(toPickerWheelValue:"Romanian (1–8–1)")
         let done=app.buttons["Done"];if done.exists { done.tap() }
     }
+
+    static func reveal(_ card:XCUIElement, in hand:XCUIElement, viewport:CGRect) -> CGRect {
+        for _ in 0..<4 {
+            let bounds=card.frame
+            if viewport.insetBy(dx:-1,dy:-1).contains(bounds) { return bounds }
+            if bounds.minX < viewport.minX { hand.swipeRight() }
+            else if bounds.maxX > viewport.maxX { hand.swipeLeft() }
+            else { return bounds }
+        }
+        return card.frame
+    }
 }

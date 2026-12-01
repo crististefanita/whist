@@ -113,4 +113,31 @@ public final class WhistGameBridgeComponentTest extends GradleAuditedTest {
         return WhistGameBridge.startGame(4, "ROMANIAN_WHIST", "NORMAL", "Cristi",
                 true, 10, true, 20261107L);
     }
+
+    @Test
+    public void mountedInputFixtureRemainsLegalAndHasIndependentJvmScores() throws Exception {
+        JSONObject fixture;
+        try (var input = java.util.Objects.requireNonNull(
+                getClass().getResourceAsStream("/android-ios-parity.json"), "Shared iOS parity fixture")) {
+            fixture = new JSONObject(new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+        }
+        String checkpoint = fixture.getString("uiManualCheckpoint");
+        GameSession game = ro.whistlab.app.persistence.GameCheckpointCodec.fromJson(checkpoint);
+        GradleInputs.fixture("Mounted human-to-AI input", "checkpoint", checkpoint,
+                "independent expected totals", fixture.getJSONArray("uiManualTotals").toString());
+        assertEquals(4, game.snapshot().players().size());
+        assertEquals(1, game.snapshot().handSize());
+        assertEquals(0, game.snapshot().currentSeat());
+        int accepted = 0;
+        while (game.snapshot().phase() == ro.whistlab.core.session.GamePhase.PLAYING && accepted < 4) {
+            var state = game.snapshot();
+            game.playCard(state.currentSeat(), AiPolicy.chooseCard(state, state.currentSeat(), AiDifficulty.NORMAL));
+            accepted++;
+        }
+        assertEquals(4, accepted);
+        assertEquals(ro.whistlab.core.session.GamePhase.SCORE, game.snapshot().phase());
+        var actual = game.snapshot().players().stream().map(player -> player.totalScore()).toList();
+        GradleInputs.created("scores after one human card and three AI cards", actual.toString());
+        assertEquals(fixture.getJSONArray("uiManualTotals").toList(), actual);
+    }
 }

@@ -7,6 +7,7 @@ import { fitSeatLines, commitTableView, updateSeatFact, measureSeatActionClearan
 import { historyFirst, menuFromEntries } from "./table-menu.mjs?v=0.13";
 import { createProfileDialogs, deviceProfile, dismissGameMenuOnOutsideClick, preferredLanguage, saveLanguage } from "./profile.mjs?v=0.13";
 import { surfaceFitter } from "./surface-fit.mjs?v=0.13";
+import { nextDisplayFrame, cardSuitText } from "./display-frame.mjs";
 
 const stage = document.querySelector("#table");
 const frame = document.querySelector("#frame");
@@ -244,7 +245,8 @@ async function playCards(steps) {
       markSeat(node, seat === step.play.seat, false);
     }
     if (step.delayMillis) {
-      await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, step.delayMillis)));
+      await nextDisplayFrame();
+      await new Promise(resolve => setTimeout(resolve, step.delayMillis));
     }
     if (!center.isConnected) return;
     const face = step.play.card;
@@ -258,7 +260,7 @@ async function playCards(steps) {
     center.append(playedCard(step.play, state.view.seats));
     placePlayed(center);
     if (!step.collection) {
-      if (!reducedMotion) await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (!reducedMotion) { await nextDisplayFrame(); await nextDisplayFrame(); }
       continue;
     }
     stage.dataset.collectionStep = String(++collectionNumber);
@@ -486,18 +488,18 @@ function card(face, interactive = false, acceptsFeedback = false) {
   if (interactive && face.action) node.classList.add("legal-card");
   const index = () => {
     const corner = element("span", "", "card-index");
-    corner.append(element("span", face.rank, "card-rank"), element("span", face.suit));
+    corner.append(element("span", face.rank, "card-rank"), element("span", cardSuitText(face.suit)));
     return corner;
   };
   const inverted = index();
   inverted.classList.add("inverted");
-  node.append(index(), element("span", face.suit, "suit"), inverted);
+  node.append(index(), element("span", cardSuitText(face.suit), "suit"), inverted);
   return node;
 }
 
 function compactFace(play) {
   const face = element("span", "", "card compact-play-face");
-  face.append(element("span", play.card.rank, "card-rank"), element("span", play.card.suit, "compact-suit"));
+  face.append(element("span", play.card.rank, "card-rank"), element("span", cardSuitText(play.card.suit), "compact-suit"));
   face.classList.toggle("red", isRedSuit(play.card.suit));
   face.setAttribute("aria-hidden", "true");
   return face;
@@ -828,7 +830,7 @@ function whistHeader(match) {
   const trump = element("div", "", "whist-trump");
   trump.setAttribute("aria-label", match.header.trumpDescription);
   const trumpValue = match.center.length ? card(match.center[0])
-    : element("span", match.header.trump, "whist-trump-value");
+    : element("span", cardSuitText(match.header.trump), "whist-trump-value");
   if (isRedSuit(match.header.trump)) trumpValue.classList.add("red");
   trump.append(element("strong", copy("trump", "Atu")), trumpValue);
   details.append(status, trump);

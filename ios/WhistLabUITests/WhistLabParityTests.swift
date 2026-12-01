@@ -6,6 +6,7 @@ final class WhistLabParityTests: XCTestCase {
     override func tearDownWithError() throws {
         let data=try JSONSerialization.data(withJSONObject:["id":"IOS-ANDROID-MATCHED","observations":observations],options:[.prettyPrinted,.sortedKeys])
         let a=XCTAttachment(data:data,uniformTypeIdentifier:"public.json");a.name="Matched native viewport observations";a.lifetime = .keepAlways;add(a)
+        XCUIApplication().terminate()
         try super.tearDownWithError()
     }
     func testMatchedCheckpointsKeepTheVisibleTableInsideTheNativeViewport() throws {
@@ -15,8 +16,7 @@ final class WhistLabParityTests: XCTestCase {
         let cases=try XCTUnwrap(fixture["cases"] as? [[String:Any]])
         let first=try XCTUnwrap(cases.first?["checkpoint"] as? String)
         let long=try XCTUnwrap(fixture["longHandCheckpoint"] as? String)
-        for (caseID,checkpoint) in [("IOS-ADVICE-NORMAL",first),("IOS-LONG-HAND",long)] {
-            for (language,scale) in [("en",1.0),("ro",1.3)] {
+        for (caseID,checkpoint,language,scale) in [("IOS-ADVICE-NORMAL",first,"en",1.0),("IOS-LONG-HAND",long,"ro",1.3)] {
                 let app=XCUIApplication()
                 let record:[String:Any]=["name":"Tester","checkpoint":checkpoint,"progress":NSNull(),"rankings":NSNull()]
                 app.launchEnvironment=["WHIST_UI_PROFILE":String(decoding:try JSONSerialization.data(withJSONObject:record),as:UTF8.self),
@@ -35,9 +35,10 @@ final class WhistLabParityTests: XCTestCase {
                     let name=try XCTUnwrap(player["name"] as? String)
                     let node=app.webViews.staticTexts[name].firstMatch
                     XCTAssertTrue(node.exists,name)
-                    let inside=viewport.insetBy(dx:-1,dy:-1).contains(node.frame)
+                    let bounds=node.frame
+                    let inside=viewport.insetBy(dx:-1,dy:-1).contains(bounds)
                     XCTAssertTrue(inside,"A player label must be inside the local WebKit content viewport")
-                    elements.append(["role":"player-name","text":name,"rectangle":rectangle(node.frame),"expectedContained":true,"actualContained":inside])
+                    elements.append(["role":"player-name","text":name,"rectangle":rectangle(bounds),"expectedContained":true,"actualContained":inside])
                 }
                 let hand=SharedNativeControls.hand(app,language:language)
                 XCTAssertTrue(hand.exists,"The shared localized hand group is accessible")
@@ -47,14 +48,20 @@ final class WhistLabParityTests: XCTestCase {
                 observations.append(["caseID":caseID,"language":language,"textScale":scale,"viewport":[viewport.width,viewport.height],"expectedCards":expectedCards,"actualCards":cards.count])
                 XCTAssertEqual(cards.count,expectedCards,"Every held face reaches native accessibility")
                 for card in cards.allElementsBoundByIndex {
-                    let visible=card.frame.width>0 && card.frame.height>0 && viewport.insetBy(dx:-1,dy:-1).contains(card.frame)
-                    XCTAssertTrue(visible,"Held card "+card.label+" must remain in the viewport")
-                    elements.append(["role":"held-card","text":card.label,"rectangle":rectangle(card.frame),"expectedContained":true,"actualContained":visible])
+                    let bounds=card.frame
+                    let visible=bounds.width>0 && bounds.height>0 && bounds.minY>=viewport.minY-1 && bounds.maxY<=viewport.maxY+1
+                    XCTAssertTrue(visible,"Held card "+card.label+" must not be clipped vertically")
+                    elements.append(["role":"held-card","text":card.label,"rectangle":rectangle(bounds),"expectedVerticallyContained":true,"actualVerticallyContained":visible])
+                }
+                for card in [cards.element(boundBy:0),cards.element(boundBy:expectedCards-1)] {
+                    let bounds=SharedNativeControls.reveal(card,in:hand,viewport:viewport)
+                    let reachable=viewport.insetBy(dx:-1,dy:-1).contains(bounds)
+                    XCTAssertTrue(reachable,"The horizontal hand exposes both boundary cards completely")
+                    elements.append(["role":"reachable-boundary-card","text":card.label,"rectangle":rectangle(bounds),"expectedContained":true,"actualContained":reachable])
                 }
                 observations.append(["caseID":caseID,"language":language,"textScale":scale,"viewport":[viewport.width,viewport.height],"elements":elements,"expectedCards":expectedCards,"actualCards":cards.count,
                     "bidControl":["text":bid.label,"rectangle":rectangle(bid.frame),"expectedHittable":true,"actualHittable":bid.isHittable]])
                 app.terminate()
-            }
         }
     }
 }

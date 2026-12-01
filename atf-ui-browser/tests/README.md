@@ -12,6 +12,10 @@ Contract comun pentru componente și E2E. Adaptorul deține protocolul platforme
 
 [Matrice și proprietate](../../docs/testing/ATF_TableContinuity.md)
 
+## Unitare
+
+[Unitarele pentru cadre și simboluri](display-frame.test.mjs) folosesc un ceas controlat pentru cadre normale, cadre native suspendate, callback-uri întârziate și bugete invalide. Verificarea prezentării text păstrează identitatea cărților și numele accesibile. Aceste teste nu pornesc browser și nu produc Extent sau poze; interacțiunea montată și acceptanța redată rămân separate.
+
 ## Componente
 
 Core deține observațiile neutre și oracolul de continuitate; Whist oferă programele legale și ambele adaptoare. Componentele verifică toate combinațiile legale, actorii și câștigătorii fără poze, capturând precondițiile și comparațiile originale în Extent. [Matricea executabilă modul × nivel](../../docs/testing/ATF_TestingGuide.md)

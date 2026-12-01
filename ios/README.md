@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Aplicația iOS găzduiește interfața Whist comună completă în WKWebView. Motorul TeaVM inclus folosește regulile și prezentarea Java existente, iar codul nativ deține admiterea resurselor, livrarea pe loopback, zonele sigure și ciclul de viață WebKit. Jocul nu încarcă site-ul public și nu cere un backend de joc.
+Aplicația iOS găzduiește interfața Whist comună completă în WKWebView. Motorul TeaVM inclus folosește regulile și prezentarea Java existente, iar codul nativ deține admiterea resurselor, livrarea pe loopback, zonele sigure, adaptarea textului, programarea cadrelor și ciclul de viață WebKit. Jocul nu încarcă site-ul public și nu cere un backend de joc.
 
 ## Arhitectură
 
@@ -32,11 +32,21 @@ Aplicația de producție conține rendererul comun, fonturile, cărțile și mot
 | [Gazda resurselor locale](WhistLab/LocalAssetHost.swift) | Serviți numai fișiere admise pe loopback IPv4; originea fixă păstrează stocarea locală între porniri. Un conflict de port este o eroare, niciodată o nouă origine pentru profil. |
 | [Controlerul WebKit](WhistLab/WebGameController.swift) | Păstrați o singură suprafață WebKit, stocarea persistentă a site-ului și navigarea locală. Adaptați dimensiunea nativă a textului și inactivitatea scenei prin rendererul comun și controlul AutoGame; comenzile jocului se execută în Workerul real. |
 
+Pregătirea exclude numai metadatele de publicare Pages validate și înregistrează excluderea în proveniență. Resursele de execuție lipsă, modificate sau goale rămân erori.
+
 Interfața existentă deține meniurile, selecția explicită RO/EN, validarea profilului, realizările, notificările, clasamentele, AutoGame, punctajul și istoricul. Geometria mesei, tipografia, fețele cărților, ridicarea și colectarea rămân în adaptorul comun; iOS nativ nu le redefinește constantele.
 
 ## Build și verificare locală
 
-Un Mac cu Xcode și un simulator iPhone instalat rulează aplicația nativă. Workflow-ul separat pregătește interfața comună pe Windows, verifică din nou amprenta pe macOS și rulează componentele plus un singur parcurs UI de două mâini.
+Un Mac cu Xcode și un simulator iPhone instalat rulează aplicația nativă. Workflow-ul separat pregătește interfața comună pe Windows, verifică din nou amprenta pe macOS și rulează componentele, un parcurs UI de două mâini și o probă scurtă de randare cu checkpoint comun.
+
+Înaintea comenzilor pe Mac, obțineți `SharedInterface` din workflow-ul nativ sau pregătiți-l pe Windows cu PowerShell 7, Java 21, Maven și wrapperul Gradle. Setați `$WorkRoot` la un director extern de pregătire:
+
+```powershell
+.\ios\scripts\Build-SharedInterface.ps1 -WorkRoot $WorkRoot -TryPagesReuse
+```
+
+Copiați directorul admis `SharedInterface`, inclusiv `bundle-provenance.json`, în `ios/build/SharedInterface` pe un checkout Mac al aceluiași commit sursă. Verificarea de mai jos respinge un bundle cu alte intrări de producție. Xcode și XcodeGen trebuie instalate înainte de generarea proiectului; proiectul generat și directorul de pregătire pot fi refăcute.
 
 ```sh
 node ios/scripts/shared-interface.mjs verify "$PWD" "$PWD/ios/build/SharedInterface"
@@ -57,7 +67,8 @@ Pentru ținta completă de teste de referință, pregătiți distribuția J2ObjC
 
 ## Adaptare nativă și precondiții comune
 
-- Dimensiunea preferată a textului UIKit se mapează la scala logică a rendererului comun. Inactivitatea scenei debifează AutoGame prin controlul existent; o comandă acceptată rămâne aplicată, iar revenirea nu repornește deciziile umane automate.
+- Dimensiunea preferată a textului UIKit se mapează la scala logică a rendererului comun, folosind aceeași intrare la admiterea documentului și la actualizările ulterioare. Inactivitatea scenei debifează AutoGame prin controlul existent; o comandă acceptată rămâne aplicată, iar revenirea nu repornește deciziile umane automate.
+- Adaptorul nativ limitează așteptarea cadrelor în timpul redării mutărilor acceptate. Callback-urile întârziate nu pot dubla un pas; browserele obișnuite își păstrează propriul ceas de cadre. Simbolurile cărților cer prezentare text monocromă fără schimbarea identității sau a numelor accesibile.
 - Fixture-urile de pornire disponibile numai în Debug admit un singur profil versionat cu dimensiune limitată și o limbă explicită. Identificatorul invocării împiedică reaplicarea la reîncărcare; buildurile de producție omit acest port de test.
 - Aceleași checkpoint-uri legale sunt consumate de componentele Worker pe gazdă și nativ, precum și de observațiile pereche Android/iPhone. Limitele viewport-ului și insets-urile sistemului rămân separate de coordonatele portabile; capturile nu înlocuiesc componentele de geometrie.
 
@@ -67,8 +78,8 @@ Pentru ținta completă de teste de referință, pregătiți distribuția J2ObjC
 |---|---|
 | Unitare pe gazdă | Selecția intrărilor de producție, admiterea octeților/inventarului, extragerea sigură a artefactelor și selecția simulatorului. |
 | Componente comune | Aceleași checkpoint-uri legale și comparații executabile acoperă recomandarea, alegerea manuală, numele Unicode, scorul, istoricul, rejucarea, realizările și clasamentele. |
-| Componente native | Exercită Workerul WebKit real, restricțiile bundle-ului, originea locală și stocarea. Combinațiile rămân în principal în suitele comune de geometrie. |
-| E2E nativ | Un parcurs lizibil la patru jucători pentru profil, joc manual/AutoGame, rezultate și redeschidere; un caz de acceptanță cu checkpoint comun pentru randare RO/EN normală și mărită. Fiecare caz păstrează cel mult patru capturi normale. |
+| Componente native | Exercită Workerul WebKit real, restricțiile bundle-ului, originea locală, stocarea, meniurile montate și redarea jucător–AI. Combinațiile rămân în principal în suitele comune de geometrie. |
+| E2E nativ | Un parcurs lizibil la patru jucători pentru profil, joc manual/AutoGame, scor/istoric și redeschidere; un caz de acceptanță cu checkpoint comun pentru randare RO/EN normală și mărită, inclusiv acces orizontal la o mână lungă. Fiecare caz păstrează cel mult patru capturi normale. |
 | Componente de referință | Motorul tradus și formatul checkpoint-ului prototipului rămân verificate independent, fără a înlocui rendererul de producție. |
 
 Implementarea și calificarea sunt distincte. [IOS-01 și IOS-02](../docs/feedback/ATF_iOS.md) rămân deschise pentru acceptanța Android–iOS lipsă sau nemăsurată; bundle-ul comun singur nu demonstrează geometrie desenată egal pe orice dispozitiv.

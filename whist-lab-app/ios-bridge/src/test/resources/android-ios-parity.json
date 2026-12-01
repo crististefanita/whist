@@ -24,7 +24,14 @@
     51,
     58
   ],
+  "uiManualTotals": [
+    5,
+    -1,
+    5,
+    5
+  ],
   "streakBonuses": true,
+  "uiManualCheckpoint": "{\"trump\":\"HEARTS\",\"seed\":20470689,\"handSize\":1,\"scores\":{\"hands\":[],\"bids\":[],\"tricks\":[],\"priorHands\":0,\"opening\":[0,0,0,0]},\"playerCount\":4,\"handIndex\":0,\"currentSeat\":0,\"mode\":\"ROMANIAN_WHIST\",\"dealerSeat\":3,\"bidsSubmitted\":4,\"streakBonusPoints\":10,\"allowZeroGame\":false,\"bidTotal\":0,\"matchId\":\"bdd7ea75-1b45-43a8-9169-000000000300\",\"phase\":\"PLAYING\",\"players\":[{\"seat\":0,\"streakPoints\":0,\"name\":\"Tester\",\"tricksWon\":0,\"streak\":0,\"bid\":0,\"human\":true,\"totalScore\":0,\"hand\":[{\"rank\":11,\"suit\":\"DIAMONDS\"}]},{\"seat\":1,\"streakPoints\":0,\"name\":\"Ion\",\"tricksWon\":0,\"streak\":0,\"bid\":0,\"human\":false,\"totalScore\":0,\"hand\":[{\"rank\":10,\"suit\":\"HEARTS\"}]},{\"seat\":2,\"streakPoints\":0,\"name\":\"Oana\",\"tricksWon\":0,\"streak\":0,\"bid\":0,\"human\":false,\"totalScore\":0,\"hand\":[{\"rank\":7,\"suit\":\"HEARTS\"}]},{\"seat\":3,\"streakPoints\":0,\"name\":\"Dora\",\"tricksWon\":0,\"streak\":0,\"bid\":0,\"human\":false,\"totalScore\":0,\"hand\":[{\"rank\":14,\"suit\":\"CLUBS\"}]}],\"currentTrick\":[],\"history\":[],\"version\":8,\"streakBonuses\":true,\"difficulty\":\"NORMAL\",\"turnedCard\":{\"rank\":9,\"suit\":\"HEARTS\"},\"biddingSeat\":3,\"lastTrickWinnerSeat\":-1,\"streakPenaltyPoints\":10,\"lastTrick\":[]}",
   "humanName": "Tester",
   "mode": "ROMANIAN_WHIST",
   "completedHands": 24,

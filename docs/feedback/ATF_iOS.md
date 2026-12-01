@@ -8,7 +8,7 @@ Adaptorul iOS local include acum interfața comună completă și motorul TeaVM 
 
 ## Implementarea guvernată a adaptorului
 
-Implementarea folosește rendererul comun complet existent, în locul unei a doua interfețe de joc SwiftUI. Motorul TeaVM inclus și modulele existente pentru meniu, masă, profil, realizări, clasamente și istoric rulează local în WKWebView. Codul nativ deține numai admiterea resurselor incluse, livrarea pe loopback, măsurarea zonelor sigure, ciclul de viață WebKit și originea locală persistentă.
+Implementarea folosește rendererul comun complet existent, în locul unei a doua interfețe de joc SwiftUI. Motorul TeaVM inclus și modulele existente pentru meniu, masă, profil, realizări, clasamente și istoric rulează local în WKWebView. Codul nativ deține numai admiterea resurselor incluse, livrarea pe loopback, măsurarea zonelor sigure, adaptarea textului, programarea limitată a cadrelor, ciclul de viață WebKit și originea locală persistentă.
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ Bundle-ul conține motorul, fonturile, cărțile și resursele interfeței; nu a
 | Proveniența bundle-ului | Comparați intrările de producție deținute și hash-ul fiecărui fișier inclus; respingeți resursele lipsă, modificate, din afara perimetrului sau neinventariate înainte de încărcarea WebKit. Modificările numai în documentație nu trebuie să invalideze un bundle neschimbat al rendererului. |
 | Execuție exclusiv locală | Porniți fără backend de joc sau navigare la site-ul public. Restricționați cererile HTTP la spațiul resurselor incluse și păstrați încărcarea Workerului, modulelor și fonturilor pe aceeași origine. |
 | Stare locală durabilă | Redeschideți aceeași origine după terminarea procesului și păstrați numele, limba, checkpoint-ul, ID-urile/progresul realizărilor și clasamentele. Respingeți portul local ocupat, fără alegerea silențioasă a unei noi origini de stocare. |
-| Acoperire la execuție | Reutilizați componentele motorului compilat și rendererului pentru combinații. Componentele native exercită Workerul și stocarea reale; un parcurs UI scurt acoperă meniul, jocul manual/AutoGame, scorul, rezultatele și redeschiderea. |
+| Acoperire la execuție | Reutilizați componentele motorului compilat și rendererului pentru combinații. Componentele native exercită Workerul real, stocarea, meniurile montate ale rezultatelor și redarea jucător–AI; un parcurs UI scurt acoperă configurarea, jocul manual/AutoGame, scorul/istoricul și redeschiderea. |
 | Acceptanță vizuală | Măsurați un checkpoint și un viewport logic identice pe Android și iOS, inclusiv zonele sigure, RO/EN și textul mărit. Păstrați IOS-01/IOS-02 deschise pentru orice suprafață nemăsurată sau diferită. |
 
 [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview) · [Excepția ATS locală](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity/nsallowslocalnetworking)
@@ -66,9 +66,9 @@ Nu reproduceți geometria Android prin constante Swift independente și nu decla
 |---|---|---|
 | Componente comune | Un singur set de checkpoint-uri legale, scripturi de acțiuni, valori așteptate de scor/istoric și observații normalizate de prezentare, evaluate prin adaptoarele Android și iOS. | Aceleași ID-uri, precondiții și comparații evaluate așteptat/obținut. Acțiunile lipsă pe o platformă rămân eșecuri explicite sau cazuri neimplementate, niciodată omisiuni reușite. |
 | Componente de traducere | Rulați regresiile de stare, validare și checkpoint pe motorul tradus și pe motorul JVM original. | Testele Java nu demonstrează semantica nativă pentru constructori, egalitate, colecții sau numere. Păstrați identitatea sursei/copiei adaptate și toolchain-ul nativ exact. |
-| Randare | Coordonate logice și roluri de text comune, urmate de probe native pereche mici. | Folosiți aceeași mână, același viewport, RO/EN și text normal/mărit; comparați limitele conținutului, rangurile cărților, tăierea și capturile randate. Chrome-ul de sistem și zonele sigure se măsoară separat. |
+| Randare | Coordonate logice și roluri de text comune, urmate de probe native pereche mici. O mână lungă poate derula orizontal ca referința Android; verificați încadrarea verticală și accesul, fără a cere toate cărțile vizibile simultan. | Folosiți aceeași mână, același viewport, RO/EN și text normal/mărit; comparați limitele conținutului, rangurile cărților, tăierea și capturile randate. Chrome-ul de sistem și zonele sigure se măsoară separat. |
 | E2E | Parcursuri locale scurte pentru meniu/configurare, joc manual și automat până la scor, istoric și redeschidere/reluare. | Cel mult două mâini pe parcurs sanity. Păstrați pașii, aserțiunile și capturile inline; combinațiile de rezoluții/jucători aparțin în principal componentelor. |
 
-O singură fixtură legală de checkpoint furnizează așteptările recomandării Android, starea salvată și un scor final evaluat independent. Același driver executabil de conformitate rulează pe gazdă și în Workerul WebKit nativ; testele de referință ale motorului tradus rămân separate. IOS-02 se închide numai după execuția nativă și acceptanța randată pereche, nu din fișiere sursă egale sau o rulare reușită pe gazdă.
+Catalogul comun de fixture-uri furnizează așteptările recomandării Android, stări salvate legale și scoruri JVM evaluate independent. Același driver executabil de conformitate rulează pe gazdă și în Workerul WebKit nativ; testele de referință ale motorului tradus rămân separate. IOS-02 se închide numai după execuția nativă și acceptanța randată pereche, nu din fișiere sursă egale sau o rulare reușită pe gazdă.
 
 [Implementarea nativă](../../ios/README.md) · [Contractele Android](ATF_Android.md) · [Prezentarea portabilă](ATF_CardUi_Extraction.md) · [Strategia de testare](../testing/ATF_TestingGuide.md)

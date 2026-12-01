@@ -4,7 +4,7 @@
 
 Alege testul după granița care poate eșua, apoi selectează colecția responsabilă. Ghidul mapează modulele Whist la verificările executabile, inclusiv convențiile diferite folosite de Maven, Gradle și adaptorul browser. [Strategia de testare](README.md) rămâne proprietarul normativ al politicii de risc și acceptare; matricea oferă harta implementării.
 
-Android și Web sunt platforme active de release. iOS are o cale nativă separată de simulator local, în timp ce calificarea release-ului rămâne suspendată. Un test JVM al punții nu califică execuția nativă, paritatea vizuală sau aplicația iOS completă.
+Livrarea Android și publicarea Web sunt active, cu responsabili de calificare distincți. iOS are o cale nativă separată de simulator local, în timp ce calificarea release-ului său rămâne suspendată. Un test JVM al punții nu califică execuția nativă, paritatea vizuală sau aplicația iOS completă.
 
 ```mermaid
 flowchart LR
