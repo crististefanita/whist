@@ -8,7 +8,7 @@ The local iOS adapter now packages the complete shared interface and TeaVM engin
 
 ## Governed adapter implementation
 
-The implementation uses the existing complete shared renderer rather than a second SwiftUI game interface. A bundled TeaVM engine and the existing menu, table, profile, achievement, ranking and history modules run locally in WKWebView. Native code owns only bundled-asset admission, loopback delivery, safe-area measurement, WebKit lifecycle and persistent local origin.
+The implementation uses the existing complete shared renderer rather than a second SwiftUI game interface. A bundled TeaVM engine and the existing menu, table, profile, achievement, ranking and history modules run locally in WKWebView. Native code owns only bundled-asset admission, loopback delivery, safe-area measurement, text adaptation, bounded frame scheduling, WebKit lifecycle and persistent local origin.
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ The bundle contains the engine, fonts, cards and interface assets; it does not f
 | Bundle provenance | Compare owned production inputs and every packaged file hash; reject missing, changed, escaping or unlisted assets before loading WebKit. Documentation-only changes must not invalidate an unchanged renderer bundle. |
 | Local-only execution | Start without a game backend or public-site navigation. Restrict HTTP requests to the packaged asset namespace and preserve Worker/module/font loading on the same origin. |
 | Durable local state | Reopen the same origin after process termination and retain name, language, checkpoint, achievement IDs/progress and rankings. Refuse an occupied local port rather than silently selecting a new storage origin. |
-| Runtime coverage | Reuse compiled-engine and renderer components for combinations. Native components exercise the real Worker and storage; one short UI journey covers menu, manual/AutoGame play, score, records and reopening. |
+| Runtime coverage | Reuse compiled-engine and renderer components for combinations. Native components exercise the real Worker, storage, mounted record menus and human-to-AI playback; one short UI journey covers setup, manual/AutoGame play, score/history and reopening. |
 | Visual acceptance | Measure a matched checkpoint and logical viewport on Android and iOS, including safe areas, RO/EN and enlarged text. Keep IOS-01/IOS-02 open for any unmeasured or mismatching surface. |
 
 [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview) · [Local ATS exception](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity/nsallowslocalnetworking)
@@ -66,9 +66,9 @@ Do not reproduce Android geometry as unrelated Swift constants or declare visual
 |---|---|---|
 | Shared components | One set of legal checkpoint fixtures, action scripts, expected score/history values and normalized presentation observations, evaluated through Android and iOS adapters. | Same case IDs, preconditions and evaluated expected/actual comparisons. Missing platform actions remain explicit failures or unimplemented cases, never successful skips. |
 | Translation components | Run state, validation and checkpoint regressions against the translated engine as well as the original JVM engine. | Java tests do not establish native constructor, equality, collection or numeric semantics. Retain the source/staged identity and the exact native toolchain. |
-| Rendering | Common logical coordinates and text roles, followed by small paired native samples. | Use the same hand, viewport, RO/EN and normal/enlarged text; compare content bounds, card indices, clipping and rendered captures. System chrome and safe areas are measured separately. |
+| Rendering | Common logical coordinates and text roles, followed by small paired native samples. A long hand may scroll horizontally like the Android reference; verify vertical containment and reachability rather than requiring every card to fit simultaneously. | Use the same hand, viewport, RO/EN and normal/enlarged text; compare content bounds, card indices, clipping and rendered captures. System chrome and safe areas are measured separately. |
 | E2E | Short local journeys for menu/setup, manual and automated play to score, history and reopen/resume. | At most two hands per sanity journey. Keep steps, assertions and inline captures; resolution/player combinations belong primarily in components. |
 
-One legal checkpoint fixture supplies Android advice expectations, saved state and an independently evaluated final score. The same executable conformance driver runs on the host and in the native WebKit Worker; translated-engine reference tests remain separate. IOS-02 closes only after native execution and paired rendered acceptance, not from equal source files or a successful host run.
+The shared fixture catalog supplies Android advice expectations, legal saved states and independently evaluated JVM scores. The same executable conformance driver runs on the host and in the native WebKit Worker; translated-engine reference tests remain separate. IOS-02 closes only after native execution and paired rendered acceptance, not from equal source files or a successful host run.
 
 [Native implementation](../../ios/README.md) · [Android contracts](ATF_Android.md) · [Portable presentation](ATF_CardUi_Extraction.md) · [Test strategy](../testing/ATF_TestingGuide.md)

@@ -2,7 +2,7 @@
 
 ## Overview
 
-The iOS application hosts the complete shared Whist interface in WKWebView. Its bundled TeaVM engine uses the existing Java rules and presentation, while native code owns asset admission, loopback delivery, safe areas and WebKit lifecycle. Playing does not load the public website or require a game backend.
+The iOS application hosts the complete shared Whist interface in WKWebView. Its bundled TeaVM engine uses the existing Java rules and presentation, while native code owns asset admission, loopback delivery, safe areas, text adaptation, frame scheduling and WebKit lifecycle. Playing does not load the public website or require a game backend.
 
 ## Architecture
 
@@ -32,11 +32,13 @@ The production application contains the shared renderer, fonts, cards and engine
 | [Local asset host](WhistLab/LocalAssetHost.swift) | Serve only admitted files on IPv4 loopback; a fixed origin preserves local storage across launches. A port conflict is an error, never a new profile origin. |
 | [WebKit controller](WhistLab/WebGameController.swift) | Keep one WebKit surface, persistent website storage and local navigation. Adapt native text size and scene inactivity through the shared renderer and AutoGame control; game commands execute in the real Worker. |
 
+Staging excludes only validated Pages deployment metadata and records the exclusion in provenance. Missing, changed or empty runtime assets remain errors.
+
 The existing interface owns menus, explicit RO/EN selection, profile validation, achievements, notices, rankings, AutoGame, scoring and history. Table geometry, typography, card faces, lifting and collection stay in the shared adapter; native iOS does not redefine their constants.
 
 ## Local build and verification
 
-A Mac with Xcode and an installed iPhone simulator runs the native app. The standalone workflow stages the common interface on Windows, verifies its fingerprint again on macOS and runs components plus one two-hand UI journey.
+A Mac with Xcode and an installed iPhone simulator runs the native app. The standalone workflow stages the common interface on Windows, verifies its fingerprint again on macOS and runs components, one two-hand UI journey and a short matched-rendering probe.
 
 ```sh
 node ios/scripts/shared-interface.mjs verify "$PWD" "$PWD/ios/build/SharedInterface"
@@ -57,7 +59,8 @@ For the full reference test target, prepare the pinned J2ObjC distribution and r
 
 ## Native adaptation and matched preconditions
 
-- UIKit preferred text size maps to the shared renderer's logical text scale. Scene inactivity deselects AutoGame through its existing control; an accepted command stays committed, and returning does not restart automatic human decisions.
+- UIKit preferred text size maps to the shared renderer's logical text scale, using the same input at document admission and subsequent refreshes. Scene inactivity deselects AutoGame through its existing control; an accepted command stays committed, and returning does not restart automatic human decisions.
+- The native adapter bounds display-frame waits while draining accepted playback. Late frame callbacks cannot duplicate a step; ordinary browsers retain their own frame clock. Suit ink requests monochrome text presentation without changing card identities or accessible names.
 - Debug-only launch fixtures admit one bounded, versioned profile record and an explicit locale. An invocation ID prevents reloads from applying the fixture twice; production builds omit this launch port.
 - The same legal checkpoints are consumed by host/native Worker components and paired Android/iPhone observations. Native viewport bounds and system insets remain separate from portable coordinates; captures do not replace the geometry components.
 
@@ -67,8 +70,8 @@ For the full reference test target, prepare the pinned J2ObjC distribution and r
 |---|---|
 | Host units | Production-input selection, byte/inventory admission, safe artifact extraction and simulator selection. |
 | Shared components | The same legal checkpoints and executable comparisons cover advice, manual choice, Unicode names, score, history, replay, achievements and rankings. |
-| Native components | Exercise the actual WebKit Worker, bundle restrictions, local origin and storage. Combinations stay primarily in the shared geometry suites. |
-| Native E2E | One readable four-player journey for profile, manual/AutoGame play, records and reopening; one matched-checkpoint acceptance case for normal/enlarged RO/EN rendering. Each case keeps at most four normal captures. |
+| Native components | Exercise the actual WebKit Worker, bundle restrictions, local origin, storage, mounted menus and the human-to-AI playback path. Combinations stay primarily in the shared geometry suites. |
+| Native E2E | One readable four-player journey for profile, manual/AutoGame play, score/history and reopening; one matched-checkpoint acceptance case for normal/enlarged RO/EN rendering, including horizontal access to a long hand. Each case keeps at most four normal captures. |
 | Reference components | The translated engine and prototype checkpoint format remain independently checked, without standing in for the production renderer. |
 
 Implementation and qualification are distinct. [IOS-01 and IOS-02](../docs/feedback/ATF_iOS.md) remain open for missing or unmeasured Android–iOS acceptance; a shared bundle alone does not establish equal painted geometry on every device.
