@@ -24,8 +24,9 @@ Modulul `ios-bridge` susține o cale nativă separată de simulator. Calificarea
 | Java 21 · ținte de bytecode Java 17 | ATF-ul Maven, validarea și uneltele de livrare rulează pe Java 21; modulele Android și Gradle comune țintesc Java 17. | [Compilatorul Maven](pom.xml) · [Modulul UI Android](whist-lab-app/atf-card-table-ui/build.gradle) |
 | Maven · Gradle 9.6.1 | Maven deține reactorul ATF; wrapperul Gradle fixat construiește aplicația Android, prezentarea comună și modulele JVM pentru politici. | [Reactorul Maven](pom.xml) · [Wrapperul Gradle](whist-lab-app/gradle/wrapper/gradle-wrapper.properties) |
 | Android Gradle Plugin 9.5.0 · Android SDK 36 | Construiește aplicația nativă și componentele reutilizabile ale mesei Android. | [Buildul Gradle](whist-lab-app/build.gradle) · [Aplicația Android](whist-lab-app/app/build.gradle) |
-| SwiftUI · Xcode · J2ObjC 3.1 | Construiește și testează adaptorul iOS local experimental cu motorul Java tradus. | [Proiectul nativ](ios/project.yml) · [Workflow iOS](.github/workflows/ios.yml) |
-| TeaVM 0.15.0 | Compilează traseul Java al jocului pentru ediția statică de browser. | [Dependențele browserului](atf-ui-browser/pages/teavm-dependencies.xml) |
+| SwiftUI · WKWebView · Xcode | Găzduiește local interfața comună completă; stocarea și randarea platformei cer acceptanță nativă. | [Proiectul nativ](ios/project.yml) · [Workflow iOS](.github/workflows/ios.yml) |
+| TeaVM 0.15.0 | Compilează traseul Java al jocului pentru execuția în browser și inclusă în iOS. | [Dependențele browserului](atf-ui-browser/pages/teavm-dependencies.xml) |
+| J2ObjC 3.1 | Traduce motorul pentru teste de conformitate de referință; nu este legat în interfața iOS de producție. | [Pregătirea de referință](ios/scripts/prepare-shared-core.sh) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Teste Maven de guvernanță/scenarii și teste Gradle unitare/de componente. | [Versiunile Maven](pom.xml) · [Fixture-uri de audit Gradle](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publică HTML auditabil pentru suitele selectate de componente și platformă. Testele unitare rămân în afara Extent. | [Contractul bibliotecii de raportare](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
 | Playwright Java 1.49.0 · Node.js | Interacțiune headless cu browserul, verificări ale site-ului static și unelte offline pentru politici. | [Dependența Playwright](atf-tests/pom.xml) · [Verificări browser](atf-ui-browser/README.md) · [Laboratorul AI](whist-lab-app/ai-lab/README.md) |
@@ -81,7 +82,8 @@ Această hartă arată dependențele directe ale aplicațiilor native. Traseul b
 flowchart LR
     app["Android app"]
     card_table_android["card-table-android"]
-    ios["iOS · inginerie"]
+    ios["iOS · WebKit local"]
+    card_table_web["Bundle UI comun"]
     ios_bridge["ios-bridge"]
     game_core["game-core"]
     whist_presentation["Proiecție Whist"]
@@ -89,7 +91,7 @@ flowchart LR
     app -->|folosește| card_table_android
     app -->|folosește| game_core
     app -->|folosește| whist_presentation
-    ios -->|folosește| ios_bridge
+    ios -->|folosește| card_table_web
     ios_bridge -->|expune| game_core
     game_core -->|folosește| card_table_names
     classDef parked fill:#f5f5f5,stroke:#777,stroke-dasharray:4 3
@@ -101,7 +103,7 @@ flowchart LR
 
 - Săgețile pleacă de la consumator spre dependență. Inventarul modulelor și configurațiile dependențelor de mai jos sunt verificate față de POM-uri și fișierele Gradle.
 - `game-core` deține regulile, calculul scorului și deciziile AI. O politică de joc primește mâna proprie și informațiile publice ale mesei; evaluarea offline aparține `ai-lab`.
-- Android deține ecranele, preferințele și checkpointurile. Calea nativă de simulator verifică jocul local și checkpoint-urile; nu demonstrează paritatea prezentării APK sau distribuția iOS semnată. [Scopul platformei](docs/platform/ATF_iOSDelivery.md)
+- Android deține ecranele, preferințele și checkpointurile. iOS include aceeași interfață comună completă și același motor folosite de adaptorul static de browser. Puntea Java susține testele de referință; randarea nativă, persistența și distribuția semnată păstrează criterii separate de acceptanță. [Scopul platformei](docs/platform/ATF_iOSDelivery.md)
 
 </details>
 

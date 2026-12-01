@@ -64,7 +64,12 @@ final class DocumentedModuleMap {
                 productArrows.add(edge.owner() + " -> " + edge.target());
             }
         }
-        productArrows.add("ios -> ios-bridge");
+        String iosProject = java.nio.file.Files.readString(root.resolve("ios/project.yml"));
+        String iosApp = section(iosProject.replace("\r\n", "\n"), "  WhistLab:", "\n  WhistLabTests:");
+        boolean sharedInterface = iosApp.contains("path: build/SharedInterface");
+        boolean referenceEngine = iosApp.contains("path: build/generated");
+        if (sharedInterface == referenceEngine) failures.add("DOC-BUILD-MAP iOS must declare exactly one production renderer");
+        else productArrows.add(sharedInterface ? "ios -> card-table-web" : "ios -> ios-bridge");
         compare(failures, "product diagram edges", productArrows, actualArrows);
         return List.copyOf(failures);
     }

@@ -37,12 +37,13 @@ Acestea sunt progrese verificate în două priorități existente, nu priorită�
 - Selectați ID-uri explicite înaintea unei iterații și numiți-le în auditul și răspunsul final.
 - Un subcriteriu calificat nu închide pragul părinte; eliminați doar criteriile finalizate și precizați limita rămasă.
 - Indexul prioritizează lucrări din registrele tematice; numărul rândurilor sale nu numără iterațiile finalizate.
-- Această ediție are două pachete de lucru offline și șaisprezece praguri agregate de acceptanță sau cercetare.
+- Această ediție are trei pachete de lucru offline și șaisprezece praguri agregate de acceptanță sau cercetare.
 
 ### Pachete de lucru offline
 
 | ID | Prioritate | Scor | ToDo rămas și criteriul scurt de închidere |
 |---|---:|---:|---|
+| GOV-07 | P1 | 94 | Reconciliați edițiile executabile, inclusiv inventarul modulelor Maven, păstrând identitățile explicite de limbă; rulați controalele afectate în ambele ediții. Paritatea prozei localizate nu califică un cod diferit. [Registru](ATF_Governance.md#gov-edition-code-parity--keep-language-editions-on-the-same-executable-contract) |
 | RAG-36 | P2 | 84 | Admiterea lotului compară acum ID-ul, baza, commit-ul și digestul diff-ului protejat din fiecare recipisă cu planul exact revizuit, apoi reverifică planul complet înainte de promovare. Cazurile negative resping schimbarea identității chiar dacă ID-urile controalelor rămân neschimbate. Reutilizarea mixtă a pachetelor de probe per control rămâne deschisă până când se admit independent închiderile de producție, test, runtime și dependențe comune. [Registru](ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor) |
 | LAB-02 | P2 | 82 | Calificările curatorului de producție pentru scalarea arhivei generate și recuperarea după oprire rămân active. O componentă nouă întrerupe writer-ul real al compozitorului de perechi în timpul copierii invocărilor în staging, refuză concurența, verifică revendicarea originală și hash-urile tuturor celor 4 invocări/8 jocuri, apoi recuperează cele 4 perechi. Calificarea pe o arhivă istorică externă păstrată rămâne deschisă; fixture-urile sunt generate temporar. [Registru](ATF_Ai.md#verificarea-autonomă-a-laboratorului) |
 
@@ -50,8 +51,8 @@ Acestea sunt progrese verificate în două priorități existente, nu priorită�
 
 | ID | Prioritate | Scor | ToDo rămas și criteriul scurt de închidere |
 |---|---:|---:|---|
-| IOS-01 | P1 | 96 | Implementați contractele Android de prezentare și aplicație în adaptorul iOS local: geometria mesei/cărților, actor/colectare, meniuri, profil, realizări, clasamente și marcaje în istoric. O mână nativă de bază nu este paritate 1:1. [Registru](ATF_iOS.md#ios-presentation-parity) |
-| IOS-02 | P1 | 95 | Reutilizați cazurile comune de checkpoint/acțiuni prin ambele adaptoare, apoi calificați o probă pereche mică Android/iPhone pentru randare și reluare locală. Testele native de bază și proiecția JVM nu oferă acoperire echivalentă a suitelor. [Registru](ATF_iOS.md#ios-conformance-parity) |
+| IOS-01 | P1 | 96 | Calificați interfața comună inclusă pe iOS: geometria mesei/cărților, actor/colectare, meniuri, profil, realizări, clasamente și marcaje în istoric. Implementarea reutilizează rendererul complet; acceptanța nativă pereche vizuală și a ciclului de viață rămâne deschisă. [Registru](ATF_iOS.md#ios-presentation-parity) |
+| IOS-02 | P1 | 95 | Rulați comparațiile comune checkpoint/acțiuni în Workerul WebKit real și păstrați rezultatele native, apoi calificați o probă pereche Android/iPhone pentru randare și reluare locală. Reușita pe gazdă nu înlocuiește execuția nativă sau acoperirea egală a suitelor. [Registru](ATF_iOS.md#ios-conformance-parity) |
 | AND-02 | P1 | 92 | Califică pe APK actorul, geometria stabilă și mâna vizibilă în licitație/joc/AutoGame pentru 3–6 locuri, RO/EN și text mărit. [Registru](ATF_Android.md) |
 | AI-01 | P1 | 91 | Calibrați inferența Hard la 2–8 cărți pe loturi noi; admiterea atomică a eșantioanelor și oracolele frecvențelor din modele finite nu stabilesc calibrarea posteriorului sau câștiguri de forță de joc. [Registru](ATF_Ai.md) |
 | UI-04 | P1 | 90 | Calificați legăturile Whist montate, vizibilitatea fonturilor native și redesenarea unui proprietar vechi pe un renderer identificat; componentele controlate de legare rămân separate de acceptanța glifelor. [Registru](ATF_CardUi_Extraction.md#ui-three-module-plan) |

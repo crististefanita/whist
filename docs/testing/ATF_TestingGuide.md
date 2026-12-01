@@ -74,7 +74,7 @@ Rândurile descriu granițe executabile, nu adnotări Maven. Proprietatea setulu
 | `atf-ui-browser/whist` | — | ✅ | — | — | Contractele motorului Web Whist, proiecției și stocării prin componentele adaptorului Maven. |
 | `whist-lab-app/card-table-names` | — | — | — | — | Vocabularul comun de nume verificat prin consumatorii game-core; fără suită proprie declarată. |
 | `whist-lab-app/ios-bridge` | — | ✅ | — | — | Contracte JVM portabile pentru stare/checkpoint și regresia recomandării umane Android; livrarea release-ului nativ iOS rămâne suspendată. |
-| `ios/` | ✅ | ✅ | — | ✅ | Unitare de gazdă pentru pregătire/selecție, componente XCTest ale motorului tradus și checkpoint-ului local și un parcurs nativ scurt. Paritatea funcțională și vizuală Android rămâne necalificată. [Scopul nativ](../../ios/README.md) |
+| `ios/` | ✅ | ✅ | — | ✅ | Unitare de pregătire/admitere pe gazdă, un driver comun de conformitate în Workerul WebKit real, componente independente ale motorului de referință tradus și un parcurs nativ de două mâini. Acceptanța vizuală pereche Android rămâne necalificată. [Scop nativ](../../ios/README.md) |
 
 | Responsabilitate comună | Contract executabil |
 |---|---|

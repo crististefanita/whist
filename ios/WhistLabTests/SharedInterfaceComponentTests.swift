@@ -1,0 +1,112 @@
+import XCTest
+import WebKit
+@testable import WhistLab
+
+private func admittedBundle() throws -> SharedInterfaceBundle {
+    try SharedInterfaceBundle(root:XCTUnwrap(Bundle.main.url(forResource:"SharedInterface",withExtension:nil)),
+        expectedFingerprint:XCTUnwrap(Bundle.main.object(forInfoDictionaryKey:"WhistSharedInputFingerprint") as? String))
+}
+
+final class SharedInterfaceAssetTests: XCTestCase {
+    func testPackagedBytesAndLocalOnlyConfigurationAreAdmitted() throws {
+        let bundle=try admittedBundle()
+        XCTAssertGreaterThan(bundle.manifest.files.count,15)
+        XCTAssertTrue(try XCTUnwrap(String(data:XCTUnwrap(bundle.data(named:"index.html")),encoding:.utf8)).contains("connect-src 'none'"))
+        let ats=try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey:"NSAppTransportSecurity") as? [String:Any])
+        XCTAssertEqual(ats["NSAllowsLocalNetworking"] as? Bool,true)
+        XCTAssertNil(ats["NSAllowsArbitraryLoads"])
+    }
+
+    func testChangedMissingAndUnlistedAssetsAreRefused() throws {
+        let original=try admittedBundle()
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.copyItem(at:original.root,to:root)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let expected=original.manifest.inputFingerprint
+        try Data("changed".utf8).write(to:root.appendingPathComponent("table.css"))
+        XCTAssertThrowsError(try SharedInterfaceBundle(root:root,expectedFingerprint:expected))
+        try FileManager.default.removeItem(at:root.appendingPathComponent("table.css"))
+        XCTAssertThrowsError(try SharedInterfaceBundle(root:root,expectedFingerprint:expected))
+        try FileManager.default.copyItem(at:original.root.appendingPathComponent("table.css"),to:root.appendingPathComponent("table.css"))
+        try Data("unlisted".utf8).write(to:root.appendingPathComponent("foreign.mjs"))
+        XCTAssertThrowsError(try SharedInterfaceBundle(root:root,expectedFingerprint:expected))
+        XCTAssertThrowsError(try SharedInterfaceBundle(root:original.root,expectedFingerprint:String(repeating:"0",count:64)))
+    }
+
+    func testHttpRouteServesModulesAndRefusesForeignOrEscapingRequests() throws {
+        let bundle=try admittedBundle(), host="localhost:47913", prefix="/case/"
+        func response(_ target:String,method:String="GET",authority:String?=nil)->LocalAssetResponse {
+            LocalAssetRequest.response(Data("\(method) \(target) HTTP/1.1\r\nHost: \(authority ?? host)\r\n\r\n".utf8),host:host,prefix:prefix,bundle:bundle)
+        }
+        XCTAssertEqual(response("/case/table.mjs?v=1").status,200)
+        XCTAssertEqual(response("/case/table.mjs").type,"text/javascript; charset=utf-8")
+        let head=response("/case/table.css",method:"HEAD")
+        XCTAssertEqual(head.status,200)
+        XCTAssertTrue(String(decoding:head.wire(),as:UTF8.self).hasSuffix("\r\n\r\n"))
+        for path in ["/other/table.mjs","/case/../index.html","/case/%2e%2e%2findex.html","/case/%252e%252e","/case/foreign.mjs","http://foreign/case/table.mjs"] {
+            XCTAssertEqual(response(path).status,404,path)
+        }
+        XCTAssertEqual(response("/case/table.mjs",method:"POST").status,405)
+        XCTAssertEqual(response("/case/table.mjs",authority:"foreign.example").status,403)
+    }
+
+    func testOccupiedPortIsReportedWithoutChangingTheOrigin() async throws {
+        let first=LocalAssetHost(bundle:try admittedBundle(),port:0)
+        defer { first.stop() }
+        let url:URL=try await withCheckedThrowingContinuation { continuation in first.start { continuation.resume(with:$0) } }
+        XCTAssertEqual(url.host,"localhost")
+        let second=LocalAssetHost(bundle:try admittedBundle(),port:UInt16(try XCTUnwrap(url.port)))
+        defer { second.stop() }
+        let rejected=expectation(description:"An occupied origin must not silently change its port")
+        second.start { result in
+            if case .failure=result { rejected.fulfill() }
+            else { XCTFail("The occupied origin was unexpectedly reused") }
+        }
+        await fulfillment(of:[rejected],timeout:8)
+    }
+}
+
+@MainActor
+final class SharedInterfaceRuntimeTests: XCTestCase {
+    private func ready(_ controller:WebGameController) async throws {
+        for _ in 0..<600 {
+            if let error=controller.failure { XCTFail(error);throw NSError(domain:"WhistUI",code:1) }
+            if controller.ready,
+               (try? await controller.webView.callAsyncJavaScript("return !!document.querySelector('.whist-home .primary');",arguments:[:],in:nil,contentWorld:.page)) as? Bool == true { return }
+            try await Task.sleep(for:.milliseconds(50))
+        }
+        XCTFail("The local shared interface did not become ready")
+        throw NSError(domain:"WhistUI",code:2)
+    }
+
+    func testRealWebKitWorkerUsesTheSharedAndroidConformanceCases() async throws {
+        let controller=WebGameController(port:0,dataStore:.nonPersistent())
+        controller.webView.frame=CGRect(x:0,y:0,width:414,height:896)
+        controller.start()
+        try await ready(controller)
+        let fixtureURL=try XCTUnwrap(Bundle(for:Self.self).url(forResource:"android-ios-parity",withExtension:"json"))
+        let fixture=try JSONSerialization.jsonObject(with:Data(contentsOf:fixtureURL))
+        let moduleURL=try XCTUnwrap(Bundle(for:Self.self).url(forResource:"local-game-conformance",withExtension:"mjs"))
+        let module=try String(contentsOf:moduleURL,encoding:.utf8).replacingOccurrences(of:"export async function",with:"async function")
+        let code=module+"""
+
+        const {localTransport}=await import(new URL('local-transport.mjs',location.href));
+        const key='whistlab:pages:profile:v1';
+        return await verifyLocalGameConformance({createTransport:()=>localTransport(),
+          readRecord:()=>JSON.parse(localStorage.getItem(key)),writeRecord:value=>localStorage.setItem(key,JSON.stringify(value))},fixture);
+        """
+        let result=try await controller.webView.callAsyncJavaScript(code,arguments:["fixture":fixture],in:nil,contentWorld:.page)
+        let checks=try XCTUnwrap(result as? [[String:Any]])
+        XCTAssertGreaterThan(checks.count,30)
+        for check in checks { XCTAssertEqual(check["passed"] as? Bool,true,check["name"] as? String ?? "Shared check") }
+        let attachment=XCTAttachment(data:try JSONSerialization.data(withJSONObject:checks,options:[.prettyPrinted,.sortedKeys]),uniformTypeIdentifier:"public.json")
+        attachment.name="Shared Android–iOS component comparisons";attachment.lifetime = .keepAlways;add(attachment)
+        let before=try await controller.webView.callAsyncJavaScript("return localStorage.getItem('whistlab:pages:profile:v1');",arguments:[:],in:nil,contentWorld:.page) as? String
+        controller.reload()
+        try await ready(controller)
+        let after=try await controller.webView.callAsyncJavaScript("return localStorage.getItem('whistlab:pages:profile:v1');",arguments:[:],in:nil,contentWorld:.page) as? String
+        XCTAssertEqual(before,after,"A reloaded native page keeps the profile, checkpoint, achievement IDs and rankings")
+        let supported=try await controller.webView.callAsyncJavaScript("return isSecureContext && typeof Worker==='function';",arguments:[:],in:nil,contentWorld:.page) as? Bool
+        XCTAssertEqual(supported,true)
+    }
+}

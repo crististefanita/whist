@@ -279,3 +279,14 @@ testChanges:
       - 'whist-lab-app/app/build.gradle'
     allowDelete: true
 ```
+
+<a id="gov-edition-code-parity--keep-language-editions-on-the-same-executable-contract"></a>
+
+## GOV-07 — păstrarea aceluiași contract executabil în edițiile de limbă
+
+**Prioritate: P1. Responsabil:** proprietarii mentenanței edițiilor și ai guvernanței surselor.
+
+- Diferențele curente main/main_RO includ înregistrarea modulelor Maven, logică executabilă de admitere și orchestrarea testelor, dincolo de proza localizată sau identitățile deliberate ale edițiilor.
+- Închideți după reconcilierea Java, scripturilor și contractelor de build, păstrând explicit diferențele intenționate de limbă/identitate, apoi rulând aceiași selectori afectați și aceleași controale de documentație în ambele ediții. Păstrați lucrul în curs și dovezile originale; un hash al documentației singur nu califică un cod diferit.
+
+[Responsabilul admiterii](../../atf-tests/src/main/java/atf/tests/testchange/GitTestChangeSnapshot.java) · [Documentație](../README.md)

@@ -32,14 +32,16 @@ class DocumentedModuleMapGovernanceTest {
         String uses = atf.tests.documentation.policy.DocumentationContentPolicy.documentationLanguage(root).equals("en")
                 ? "uses" : "folosește";
         for (var mutation : List.of(
-                List.of("| Maven | atf-validation, atf-test-android, atf-tests |",
+                List.of("| Maven | atf-validation, atf-test-android, release-tools, atf-tests |",
                         "| Maven | atf-validation, atf-tests |", "Maven modules"),
                 List.of("| Maven | atf-validation | test | atf-test-kit |",
                         "| Maven | atf-validation | compile | atf-test-kit |", "dependency scopes"),
                 List.of("| Gradle | game-core | testImplementation | ai-lab |",
                         "| Gradle | game-core | implementation | ai-lab |", "dependency scopes"),
                 List.of("app -->|" + uses + "| game_core",
-                        "game_core -->|" + uses + "| app", "product diagram edges"))) {
+                        "game_core -->|" + uses + "| app", "product diagram edges"),
+                List.of("ios -->|" + uses + "| card_table_web",
+                        "ios -->|" + uses + "| ios_bridge", "product diagram edges"))) {
             AuditedAssertions.assertTrue(readme.contains(mutation.get(0)), "The mutation must change a real documented claim");
             var failures = DocumentedModuleMap.inspect(root, readme.replace(mutation.get(0), mutation.get(1)));
             AuditedAssertions.assertTrue(failures.stream().anyMatch(failure -> failure.contains(mutation.get(2))), failures.toString());

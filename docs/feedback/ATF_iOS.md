@@ -2,19 +2,59 @@
 
 ## Pe scurt
 
-Aplicația iOS locală include motorul comun de reguli prin J2ObjC și îl prezintă printr-o interfață SwiftUI de bază. Nu este un port Android complet funcțional sau echivalent vizual. Reușita în simulator califică numai comenzile, starea și parcursul exercitate efectiv; RAG rămâne neschimbat.
+Adaptorul iOS local include acum interfața comună completă și motorul TeaVM în WKWebView. Calificarea nativă a adaptorului este în curs; reutilizarea surselor nu demonstrează paritatea completă a randării Android. RAG rămâne neschimbat.
 
 <a id="ios-presentation-parity"></a>
+
+## Implementarea guvernată a adaptorului
+
+Implementarea folosește rendererul comun complet existent, în locul unei a doua interfețe de joc SwiftUI. Motorul TeaVM inclus și modulele existente pentru meniu, masă, profil, realizări, clasamente și istoric rulează local în WKWebView. Codul nativ deține numai admiterea resurselor incluse, livrarea pe loopback, măsurarea zonelor sigure, ciclul de viață WebKit și originea locală persistentă.
+
+```mermaid
+flowchart LR
+    Rules["Reguli și prezentare Java comune"] -->|compilează| Bundle["Bundle UI local legat de surse"]
+    Bundle -->|randează prin| Web["Adaptor browser"]
+    Bundle -->|randează prin| IOS["Adaptor WKWebView"]
+    Rules -->|proiectează prin| Android["Renderer Android"]
+    Cases["Cazuri comune de componentă"] -->|verifică| Bundle
+    Cases -->|verifică| Android
+```
+
+<details>
+<summary>Legendă — comportament reutilizat și responsabilitate nativă</summary>
+
+Bundle-ul conține motorul, fonturile, cărțile și resursele interfeței; nu accesează site-ul public în timpul jocului. Gazda nativă servește numai fișiere incluse admise pe loopback, păstrează originea stabilă pentru stocarea locală și respinge navigarea externă. Puntea nativă anterioară rămâne suport pentru teste de referință, nu un al doilea motor de producție.
+
+</details>
+
+| Control | Verificare necesară înainte de închidere |
+|---|---|
+| Proveniența bundle-ului | Comparați intrările de producție deținute și hash-ul fiecărui fișier inclus; respingeți resursele lipsă, modificate, din afara perimetrului sau neinventariate înainte de încărcarea WebKit. Modificările numai în documentație nu trebuie să invalideze un bundle neschimbat al rendererului. |
+| Execuție exclusiv locală | Porniți fără backend de joc sau navigare la site-ul public. Restricționați cererile HTTP la spațiul resurselor incluse și păstrați încărcarea Workerului, modulelor și fonturilor pe aceeași origine. |
+| Stare locală durabilă | Redeschideți aceeași origine după terminarea procesului și păstrați numele, limba, checkpoint-ul, ID-urile/progresul realizărilor și clasamentele. Respingeți portul local ocupat, fără alegerea silențioasă a unei noi origini de stocare. |
+| Acoperire la execuție | Reutilizați componentele motorului compilat și rendererului pentru combinații. Componentele native exercită Workerul și stocarea reale; un parcurs UI scurt acoperă meniul, jocul manual/AutoGame, scorul, rezultatele și redeschiderea. |
+| Acceptanță vizuală | Măsurați un checkpoint și un viewport logic identice pe Android și iOS, inclusiv zonele sigure, RO/EN și textul mărit. Păstrați IOS-01/IOS-02 deschise pentru orice suprafață nemăsurată sau diferită. |
+
+[WKWebView](https://developer.apple.com/documentation/webkit/wkwebview) · [Excepția ATS locală](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity/nsallowslocalnetworking)
+
+## Responsabilitatea acceptanței
+
+| ID | Responsabil | Poartă înainte de închidere |
+|---|---|---|
+| IOS-01 | Responsabilii adaptorului iOS și ai prezentării comune | Interfață locală completă plus observații Android/iOS pereche pentru geometrie, glife, controale, animații și funcții locale persistente. |
+| IOS-02 | Responsabilii verificării de componentă și native | ID-uri de caz comune și checkpoint-uri legale, execuție reală pe platformă, comparații explicite așteptat/obținut și un parcurs nativ scurt cu capturi legate de surse. |
+
+Fiecare rezultat păstrează commitul sursă, amprenta intrărilor deținute, toolchain-ul nativ și rezultatul original al testului. Un caz eșuat sau neexecutat pe platformă rămâne deschis; porțile Android, Web și de release neafectate nu sunt slăbite. Calificarea în simulator nu demonstrează instalarea sau distribuția pe dispozitive fizice.
 
 ## IOS-01 — prezentare reutilizabilă și paritate funcțională completă
 
 | Limită | Diferența actuală | Închidere necesară |
 |---|---|---|
-| Masă și cărți | SwiftUI folosește un rezumat cu derulare verticală, cadre fixe pentru cărți și fețe din text; Android folosește geometria comună a mesei, desenul cărților, marcajele actorului și tipografia. | Consumați contractul portabil de prezentare printr-un renderer iOS. Comparați același checkpoint public, spațiul logic disponibil, limba și scara textului; măsurați locurile, cărțile din mână/de pe masă, antetul, atuul, etichetele și zonele tactile. |
-| Actor și colectare | Puntea iOS avansează acțiunile calculatorului într-un singur apel; nu expune secvența de animație Android sau anularea AutoGame. | Prezentați fiecare mutare acceptată cu contractul comun de temporizare și colectare. Acoperiți callback-uri întârziate, anulare manuală, pauză/reluare și ultima levată înainte de scor. |
-| Meniuri și configurare | iOS deschide direct configurarea și pornește implicit cu Whist românesc; Android deschide meniul principal și pornește implicit cu Oh Hell. Limba urmează setarea dispozitivului în iOS. | Reutilizați conținutul meniurilor, valorile inițiale și selecția explicită RO/EN persistentă. Păstrați navigarea, validarea numelui, opțiunile reținute și continuarea jocului. |
-| Funcții locale | iOS păstrează checkpoint-ul activ, dar nu are rute echivalente pentru profil, realizări, notificări sau clasamente. | Adaptați repository-urile existente, catalogul, progresul și admiterea idempotentă a rezultatelor la stocarea locală iOS; păstrați proprietarul comenzilor și recuperarea coruperii. |
-| Scor și istoric | iOS enumeră scorurile și istoricul fără ruta Android de calcul, diagonala licitației ratate sau dreptunghiul din celula de serie. | Reutilizați proiecția și marcajele de scor/istoric, inclusiv totalurile cumulative, premiile/penalizările după cinci mâini și ultima mână. |
+| Masă și cărți | Adaptorul WKWebView consumă acum modulele comune de geometrie, desen al cărților, actor și tipografie; proporțiile și glifele native cer calificare. | Consumați contractul portabil de prezentare printr-un renderer iOS. Comparați același checkpoint public, spațiul logic disponibil, limba și scara textului; măsurați locurile, cărțile din mână/de pe masă, antetul, atuul, etichetele și zonele tactile. |
+| Actor și colectare | Temporizarea comună, ridicarea, colectarea și AutoGame sunt incluse acum; planificarea și anularea native cer acceptanță. | Prezentați fiecare mutare acceptată cu contractul comun de temporizare și colectare. Acoperiți callback-uri întârziate, anulare manuală, pauză/reluare și ultima levată înainte de scor. |
+| Meniuri și configurare | Meniul principal comun, valorile inițiale Oh Hell și selecția explicită RO/EN persistentă sunt implementate; traseul nativ de meniu și tastatură se califică. | Reutilizați conținutul meniurilor, valorile inițiale și selecția explicită RO/EN persistentă. Păstrați navigarea, validarea numelui, opțiunile reținute și continuarea jocului. |
+| Funcții locale | Proprietarii existenți ai profilului, checkpoint-ului, realizărilor, notificărilor și clasamentelor sunt incluși; durabilitatea la repornirea procesului nativ se califică. | Adaptați repository-urile existente, catalogul, progresul și admiterea idempotentă a rezultatelor la stocarea locală iOS; păstrați proprietarul comenzilor și recuperarea coruperii. |
+| Scor și istoric | Ruta comună de calcul al scorului, grila istoricului, diagonala licitației ratate și dreptunghiul de serie sunt incluse; randarea nativă trebuie observată. | Reutilizați proiecția și marcajele de scor/istoric, inclusiv totalurile cumulative, premiile/penalizările după cinci mâini și ultima mână. |
 
 Nu reproduceți geometria Android prin constante Swift independente și nu declarați paritate vizuală din egalitatea hash-urilor surselor. Proiecția punții poate trece când rendererul, navigarea sau funcția de stocare lipsește.
 
@@ -29,6 +69,6 @@ Nu reproduceți geometria Android prin constante Swift independente și nu decla
 | Randare | Coordonate logice și roluri de text comune, urmate de probe native pereche mici. | Folosiți aceeași mână, același viewport, RO/EN și text normal/mărit; comparați limitele conținutului, rangurile cărților, tăierea și capturile randate. Chrome-ul de sistem și zonele sigure se măsoară separat. |
 | E2E | Parcursuri locale scurte pentru meniu/configurare, joc manual și automat până la scor, istoric și redeschidere/reluare. | Cel mult două mâini pe parcurs sanity. Păstrați pașii, aserțiunile și capturile inline; combinațiile de rezoluții/jucători aparțin în principal componentelor. |
 
-O fixtură comună pentru recomandarea umană este consumată de componentele JVM și XCTest. Celelalte cazuri XCTest native și un singur parcurs sunt o bază, nu o mapare 1:1 a suitelor Android. Motorul comun oferă reutilizare utilă, dar nu acoperă proprietarii de prezentare și aplicație care lipsesc din iOS.
+O singură fixtură legală de checkpoint furnizează așteptările recomandării Android, starea salvată și un scor final evaluat independent. Același driver executabil de conformitate rulează pe gazdă și în Workerul WebKit nativ; testele de referință ale motorului tradus rămân separate. IOS-02 se închide numai după execuția nativă și acceptanța randată pereche, nu din fișiere sursă egale sau o rulare reușită pe gazdă.
 
 [Implementarea nativă](../../ios/README.md) · [Contractele Android](ATF_Android.md) · [Prezentarea portabilă](ATF_CardUi_Extraction.md) · [Strategia de testare](../testing/ATF_TestingGuide.md)

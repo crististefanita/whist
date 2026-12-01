@@ -10,6 +10,16 @@ on:
       - 'whist-lab-app/card-table-names/src/main/**'
       - 'whist-lab-app/ios-bridge/src/main/**'
       - 'whist-lab-app/ios-bridge/src/test/resources/**'
+      - '.github/workflows/whist-pages.yml'
+      - 'atf-ui-browser/src/main/**'
+      - 'atf-ui-browser/whist/src/main/**'
+      - 'atf-ui-browser/pages/**'
+      - 'atf-ui-browser/tests/local-game-conformance.mjs'
+      - 'whist-lab-app/card-table-core/src/main/**'
+      - 'whist-lab-app/whist-presentation/src/main/**'
+      - 'whist-lab-app/whist-presentation/achievement-catalog.gradle'
+      - 'whist-lab-app/app/src/main/res/drawable-nodpi/teo_dedication.png'
+      - 'scripts/AtfBrowserToolchain.ps1'
   pull_request:
     paths:
       - '.github/workflows/ios.yml'
@@ -19,18 +29,81 @@ on:
       - 'whist-lab-app/card-table-names/src/main/**'
       - 'whist-lab-app/ios-bridge/src/main/**'
       - 'whist-lab-app/ios-bridge/src/test/resources/**'
+      - '.github/workflows/whist-pages.yml'
+      - 'atf-ui-browser/src/main/**'
+      - 'atf-ui-browser/whist/src/main/**'
+      - 'atf-ui-browser/pages/**'
+      - 'atf-ui-browser/tests/local-game-conformance.mjs'
+      - 'whist-lab-app/card-table-core/src/main/**'
+      - 'whist-lab-app/whist-presentation/src/main/**'
+      - 'whist-lab-app/whist-presentation/achievement-catalog.gradle'
+      - 'whist-lab-app/app/src/main/res/drawable-nodpi/teo_dedication.png'
+      - 'scripts/AtfBrowserToolchain.ps1'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  shared-interface:
+    name: Admit the same complete local interface
+    runs-on: windows-latest
+    outputs:
+      fingerprint: ${{ steps.bundle.outputs.fingerprint }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify native bundle admission units
+        shell: pwsh
+        run: |
+          $env:WHIST_TEST_ROOT=Join-Path $env:RUNNER_TEMP 'whist-ios-units'
+          node --test ios/scripts/shared-interface.test.mjs
+          if($LASTEXITCODE){throw 'UI admission units failed'}
+      - name: Admit or build the shared UI bundle
+        id: bundle
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $work=Join-Path $env:RUNNER_TEMP 'whist-ios-ui'
+          $site=& ./ios/scripts/Build-SharedInterface.ps1 -WorkRoot $work -TryPagesReuse
+          if($LASTEXITCODE){throw 'Shared UI staging failed'}
+          $manifest=Get-Content -LiteralPath (Join-Path $site 'bundle-provenance.json') -Raw | ConvertFrom-Json
+          "fingerprint=$($manifest.inputFingerprint)" >> $env:GITHUB_OUTPUT
+          "site=$site" >> $env:GITHUB_OUTPUT
+      - name: Verify the shared local-game components
+        shell: pwsh
+        run: |
+          node ios/scripts/verify-shared-game.mjs "${{ steps.bundle.outputs.site }}" whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json "$env:RUNNER_TEMP/whist-ios-components"
+          if($LASTEXITCODE){throw 'Shared local-game components failed'}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: whist-shared-components-${{ github.sha }}
+          path: ${{ runner.temp }}/whist-ios-components
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: whist-shared-ui-${{ github.sha }}
+          path: ${{ steps.bundle.outputs.site }}
+          include-hidden-files: true
+          retention-days: 7
+
   ios-simulator:
-    name: Native shared engine and iPhone journey
+    name: Native shared renderer, components and iPhone journey
+    needs: shared-interface
     runs-on: macos-15
     timeout-minutes: 60
     env:
+      WHIST_SHARED_INPUT: ${{ needs.shared-interface.outputs.fingerprint }}
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
       J2OBJC_REVISION: 1671e9afb72a16126d448f468db3e582358fba47
@@ -42,6 +115,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: whist-shared-ui-${{ github.sha }}
+          path: ios/build/SharedInterface
+      - name: Verify the shared interface before native compilation
+        run: |
+          node ios/scripts/shared-interface.mjs verify "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/ios/build/SharedInterface" > "$RUNNER_TEMP/whist-shared-ui-admission.json"
       - name: Record Apple toolchain and install project generator
         id: apple
         run: |
@@ -84,7 +167,7 @@ jobs:
             -project ios/WhistLab.xcodeproj -scheme WhistLab \
             -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
-            CODE_SIGNING_ALLOWED=NO
+            WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO
       - name: Boot the installed iPhone simulator
         timeout-minutes: 7
         run: |
@@ -101,7 +184,7 @@ jobs:
             -test-timeouts-enabled YES -default-test-execution-time-allowance 90 -maximum-test-execution-time-allowance 180 \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
             -resultBundlePath "$RUNNER_TEMP/whist-ios/Components.xcresult" \
-            CODE_SIGNING_ALLOWED=NO
+            WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO
       - name: Verify the local iPhone game journey
         timeout-minutes: 6
         run: |
@@ -112,14 +195,14 @@ jobs:
             -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 180 \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
             -resultBundlePath "$RUNNER_TEMP/whist-ios/Journey.xcresult" \
-            CODE_SIGNING_ALLOWED=NO
+            WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO
       - name: Compile the device application without distribution signing
         run: |
           xcodebuild build \
             -project ios/WhistLab.xcodeproj -scheme WhistLab \
             -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/Device" \
-            CODE_SIGNING_ALLOWED=NO
+            WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO
       - name: Export native test screenshots
         if: always()
         run: |
@@ -138,6 +221,8 @@ jobs:
             ${{ runner.temp }}/whist-ios/Journey.xcresult
             ${{ runner.temp }}/whist-ios/attachments
             ios/build/java-source-provenance.json
+            ios/build/SharedInterface/bundle-provenance.json
+            ${{ runner.temp }}/whist-shared-ui-admission.json
             ${{ runner.temp }}/whist-ios/DerivedData/Build/Products/Debug-iphonesimulator/WhistLab.app
           if-no-files-found: warn
           retention-days: 7

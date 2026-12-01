@@ -3,9 +3,10 @@
 ## Pe scurt
 
 APK-ul Whist este un pachet Android și nu se poate instala pe iPhone sau iPad.
-Adaptorul iOS este o aplicație SwiftUI separată, care adaptează motorul comun de
-joc Java prin J2ObjC. Motorul comun rămâne sursa regulilor, AI-ului, licitării,
-punctajului și comportamentului salvărilor.
+Aplicația iOS include interfața comună completă și motorul TeaVM în WKWebView,
+cu admitere nativă a resurselor, livrare locală și stocare persistentă. Regulile
+Java comune rămân sursa AI-ului, licitării, scorului și checkpoint-urilor;
+J2ObjC este limitat la testele de referință.
 
 ## Starea release-ului
 
@@ -26,9 +27,9 @@ Android. Politica trebuie apoi să declare explicit iOS ca platformă activă de
 release; documentația sau un release Android reușit nu pot face acest lucru implicit.
 
 [Workflow-ul iOS](../../.github/workflows/ios.yml) separat execută verificări native
-de inginerie: traduce motorul comun, compilează SwiftUI, exercită o mână cu scor și
-persistența checkpoint-ului nativ, apoi rulează un parcurs în simulatorul iPhone,
-cu capturi. Jocul se execută local în aplicație; runner-ul furnizează Mac-ul și
+de inginerie: admite un bundle de interfață legat de surse, rulează comparațiile
+comune de conformitate în Workerul WebKit real, verifică independent motorul
+de referință tradus și rulează un parcurs iPhone scurt cu capturi. Jocul se execută local în aplicație; runner-ul furnizează Mac-ul și
 Xcode-ul folosite pentru calificare. O astfel de rulare nu califică un release cât
 timp politica marchează iOS drept pus în așteptare.
 
