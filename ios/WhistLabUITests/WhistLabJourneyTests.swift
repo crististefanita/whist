@@ -11,6 +11,9 @@ final class WhistLabJourneyTests: XCTestCase {
         start.tap()
         let bid = app.buttons["game.bid"]
         reveal(bid, in: app)
+        let heldCard = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'game.card.'")).firstMatch
+        XCTAssertTrue(heldCard.exists, "The human sees the held card before choosing a bid")
+        XCTAssertFalse(heldCard.isEnabled, "Bidding does not play a card")
         capture("01 · Native bidding", app: app)
         bid.tap()
         let card = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'game.card.'")).firstMatch

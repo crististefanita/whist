@@ -230,6 +230,7 @@ struct ContentView: View {
         if game.phase == "BIDDING" && game.biddingSeat == 0 {
             VStack(alignment: .leading, spacing: 10) {
                 Text(isRomanian ? "Alege licitația" : "Choose your bid").font(.headline)
+                handCards(game, interactive: false)
                 if let recommended = game.recommendedBid {
                     Text("\(isRomanian ? "Recomandat de Hard" : "Hard recommendation"): \(recommended)")
                         .font(.subheadline).foregroundStyle(.secondary)
@@ -249,17 +250,7 @@ struct ContentView: View {
         } else if game.phase == "PLAYING" && game.currentSeat == 0 {
             VStack(alignment: .leading, spacing: 10) {
                 Text(isRomanian ? "Alege o carte legală" : "Choose a legal card").font(.headline)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(game.legalCards) { card in
-                            Button { store.play(card) } label: { cardFace(card) }
-                                .buttonStyle(.plain)
-                                .disabled(store.isBusy)
-                                .accessibilityLabel(card.label)
-                                .accessibilityIdentifier("game.card.\(card.id)")
-                        }
-                    }
-                }
+                handCards(game, interactive: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)
@@ -292,6 +283,23 @@ struct ContentView: View {
             Text(isRomanian ? "Se așteaptă adversarii…" : "Waiting for opponents…")
                 .frame(maxWidth: .infinity)
                 .padding()
+        }
+    }
+
+    private func handCards(_ game: GameState, interactive: Bool) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(game.hand) { card in
+                    let legal = game.legalCards.contains(card)
+                    Button { store.play(card) } label: {
+                        cardFace(card).opacity(interactive && !legal ? 0.4 : 1)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!interactive || !legal || store.isBusy)
+                    .accessibilityLabel(card.label)
+                    .accessibilityIdentifier("game.card.\(card.id)")
+                }
+            }
         }
     }
 
