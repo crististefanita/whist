@@ -7,7 +7,7 @@ final class WhistLabJourneyTests: XCTestCase {
         let data=try JSONSerialization.data(withJSONObject:["id":"IOS-LOCAL-JOURNEY","checks":comparisons],options:[.prettyPrinted,.sortedKeys])
         let attachment=XCTAttachment(data:data,uniformTypeIdentifier:"public.json")
         attachment.name="iOS journey expected and actual comparisons";attachment.lifetime = .keepAlways;add(attachment)
-        XCUIApplication().terminate()
+        if testRun?.failureCount == 0 { XCUIApplication().terminate() }
         try super.tearDownWithError()
     }
     private func step(_ title:String,_ body:()->Void){ currentStep=title;XCTContext.runActivity(named:title){_ in body()} }
@@ -20,10 +20,10 @@ final class WhistLabJourneyTests: XCTestCase {
         step("GIVEN the local shared home and a saved profile") {
             tap(app,"Your name: You",prefix:true)
             let input=app.webViews.textFields.firstMatch
-            check("Profile input exists",input.waitForExistence(timeout:10));input.tap()
+            check("Profile input exists",available(input,timeout:10));input.tap()
             input.typeText(String(repeating:XCUIKeyboardKey.delete.rawValue,count:(input.value as? String ?? "You").count)+"TeoiOS")
             tap(app,"Save")
-            check("Saved name is visible",element(app,"Your name: TeoiOS").waitForExistence(timeout:10))
+            check("Saved name is visible",available(element(app,"Your name: TeoiOS"),timeout:10))
         }
         step("WHEN a four-player Romanian match is configured") {
             tap(app,"New game")
@@ -35,7 +35,7 @@ final class WhistLabJourneyTests: XCTestCase {
             SharedNativeControls.chooseRomanian(app)
             check("The selected variant is Romanian",mode.value as? String == "Romanian (1–8–1)")
             tap(app,"Start game")
-            check("Manual bidding is available",app.webViews.buttons["Place bid"].waitForExistence(timeout:30))
+            check("Manual bidding is available",available(app.webViews.buttons["Place bid"]))
             capture("01 · Shared bidding table",app:app)
         }
         step("WHEN the human confirms advice and plays the first hand manually") {
@@ -60,9 +60,10 @@ final class WhistLabJourneyTests: XCTestCase {
         }
         step("THEN profile and the scored match survive process termination") {
             app.terminate();app.launch()
-            check("Process restart preserves the profile",element(app,"Your name: TeoiOS").waitForExistence(timeout:30))
+            check("Process restart preserves the profile",available(element(app,"Your name: TeoiOS")))
             tap(app,"Resume game")
-            waitForScore(app)
+            check("The saved score is restored",available(app.webViews.buttons["Next hand"]))
+            check("Reopening does not repeat an achievement acknowledgement",!app.webViews.buttons.matching(NSPredicate(format:"label ==[c] %@","Close")).firstMatch.exists)
             capture("04 · Saved profile and score restored",app:app)
         }
     }
@@ -70,9 +71,12 @@ final class WhistLabJourneyTests: XCTestCase {
     private func element(_ app:XCUIApplication,_ label:String,prefix:Bool=false)->XCUIElement {
         app.webViews.descendants(matching:.any).matching(NSPredicate(format:prefix ? "label BEGINSWITH[c] %@" : "label ==[c] %@",label)).firstMatch
     }
+    private func available(_ item:XCUIElement,timeout:TimeInterval=30)->Bool {
+        item.exists || item.waitForExistence(timeout:timeout)
+    }
     private func tap(_ app:XCUIApplication,_ label:String,prefix:Bool=false) {
         let item=element(app,label,prefix:prefix)
-        check("Control exists: "+label,item.waitForExistence(timeout:30))
+        check("Control exists: "+label,available(item))
         check("Control is hittable: "+label,item.isHittable);item.tap()
     }
     private func waitForScore(_ app:XCUIApplication) {
@@ -80,8 +84,8 @@ final class WhistLabJourneyTests: XCTestCase {
         let close=app.webViews.buttons.matching(NSPredicate(format:"label ==[c] %@","Close")).firstMatch
         let ready=XCTNSPredicateExpectation(predicate:NSPredicate{_,_ in next.exists || close.exists},object:nil)
         check("Score or its achievement acknowledgement is available",XCTWaiter.wait(for:[ready],timeout:30) == .completed)
-        if close.waitForExistence(timeout:1)&&close.isHittable { close.tap() }
-        check("The hand reaches score",next.waitForExistence(timeout:30))
+        if close.exists&&close.isHittable { close.tap() }
+        check("The hand reaches score",available(next))
     }
     private func capture(_ name:String,app:XCUIApplication) {
         let image=XCTAttachment(screenshot:app.screenshot());image.name=name;image.lifetime = .keepAlways;add(image)
