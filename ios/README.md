@@ -48,7 +48,7 @@ feature parity with the Android/Web presentation modules is a separate acceptanc
 
 ## Development and verification
 
-- **Requirements:** macOS, Xcode with an installed iOS simulator, JDK 21, XcodeGen and
+- **Requirements:** macOS on Apple silicon, Xcode with an installed iOS simulator, JDK 21, XcodeGen and
   J2ObjC 3.1 at the workflow's pinned full commit. Windows does not include Xcode.
 - **Workflow:** the [standalone native check](../.github/workflows/ios.yml) records the
   installed Apple toolchain, builds the native engine, runs components and one UI
