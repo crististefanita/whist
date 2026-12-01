@@ -27,6 +27,8 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
       J2OBJC_REVISION: 1671e9afb72a16126d448f468db3e582358fba47
       J2OBJC_ARCHS: iphone64 simulator64
       J2OBJC_HOME: ${{ github.workspace }}/.ios-toolchain/dist
@@ -37,15 +39,17 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Record Apple toolchain and install project generator
+        id: apple
         run: |
           xcodebuild -version
           xcrun simctl list runtimes
-          brew install xcodegen
+          echo "xcode=$(xcodebuild -version | tr '\n' '-' | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          command -v xcodegen || brew install xcodegen
       - uses: actions/cache@v4
         id: compiler
         with:
           path: .ios-toolchain/dist
-          key: j2objc-3.1-${{ runner.os }}-${{ runner.arch }}-${{ env.J2OBJC_REVISION }}-${{ hashFiles('ios/scripts/prepare-shared-core.sh', '.github/workflows/ios.yml') }}
+          key: j2objc-3.1-${{ runner.os }}-${{ runner.arch }}-${{ env.J2OBJC_REVISION }}-${{ steps.apple.outputs.xcode }}
       - name: Build pinned Java-to-native compiler and runtime
         if: steps.compiler.outputs.cache-hit != 'true'
         run: |

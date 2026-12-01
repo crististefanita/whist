@@ -71,20 +71,22 @@ struct GameState: Decodable {
 @Observable
 final class GameStore {
     private let checkpointKey = "whistlab.ios.checkpoint.v1"
+    private let defaults: UserDefaults
     private(set) var game: GameState?
     var selectedBid = 0
     var isBusy = false
     var errorMessage: String?
 
-    init() {
-        guard let checkpoint = UserDefaults.standard.string(forKey: checkpointKey),
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        guard let checkpoint = defaults.string(forKey: checkpointKey),
               !checkpoint.isEmpty else { return }
         do {
             let state = try Self.decode(WhistGameBridge.restoreGame(withCheckpoint: checkpoint))
             game = state
             selectedBid = state.recommendedBid ?? state.allowedBids.first ?? 0
         } catch {
-            UserDefaults.standard.removeObject(forKey: checkpointKey)
+            defaults.removeObject(forKey: checkpointKey)
             errorMessage = Self.message(for: error, romanian: Self.isRomanian)
         }
     }
@@ -118,7 +120,7 @@ final class GameStore {
     func newGame() {
         game = nil
         errorMessage = nil
-        UserDefaults.standard.removeObject(forKey: checkpointKey)
+        defaults.removeObject(forKey: checkpointKey)
     }
 
     private func perform(_ action: @escaping @Sendable () -> String) {
@@ -131,7 +133,7 @@ final class GameStore {
                 let state = try Self.decode(json)
                 game = state
                 selectedBid = state.recommendedBid ?? state.allowedBids.first ?? 0
-                UserDefaults.standard.set(WhistGameBridge.saveCheckpoint(), forKey: checkpointKey)
+                defaults.set(WhistGameBridge.saveCheckpoint(), forKey: checkpointKey)
             } catch {
                 errorMessage = Self.message(for: error, romanian: Self.isRomanian)
             }

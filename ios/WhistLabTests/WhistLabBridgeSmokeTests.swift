@@ -48,9 +48,9 @@ final class WhistLabBridgeSmokeTests: XCTestCase {
         XCTAssertTrue(WhistGameBridge.currentState().isEmpty)
     }
 
-    func testSeventeenCardCheckpointRestoresOnThreePlayerOhHell() throws {
+    func testSeventeenCardCheckpointRestoresOnThreePlayerDescending() throws {
         let json = WhistGameBridge.startGame(
-            withPlayerCount: 3, mode: "OH_HELL", difficulty: "NORMAL",
+            withPlayerCount: 3, mode: "DESCENDING", difficulty: "NORMAL",
             humanName: "Tester", streakBonuses: false, streakPoints: 5,
             allowZeroGame: false, seed: 20261201)
         let initial = try Self.state(json)
