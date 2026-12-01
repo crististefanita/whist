@@ -42,6 +42,7 @@ feature parity with the Android/Web presentation modules is a separate acceptanc
 | `WhistLabUITests/` | Native bid, play, score, termination, relaunch and next-hand journey. |
 | `project.yml` | XcodeGen configuration, iOS identifier and deployment target. |
 | `scripts/prepare-shared-core.sh` | Translate Java sources and check J2ObjC artifacts. |
+| `scripts/stage-java-sources.py` | Copy shared sources into the iOS build tree and apply a guarded syntax adaptation for the pinned compiler. |
 | `scripts/select-simulator.py` | Select an installed, available iPhone simulator or fail explicitly. |
 | `../whist-lab-app/ios-bridge/` | API iOS and JVM tests for the bridge contract. |
 
@@ -72,5 +73,9 @@ xcodebuild test -project ios/WhistLab.xcodeproj -scheme WhistLab \
   persistence and the 17-card checkpoint in three-player Descending.
 - The compiler cache is specific to its source revision, OS, architecture and Xcode.
   The simulator is selected from the installed inventory rather than an assumed model.
+- J2ObjC 3.1 requires the zero-route budget's constructor switch expression to be
+  evaluated through a local variable. Staging applies that equivalent rewrite only
+  to the iOS copy, rejects unexpected source changes, and records original/staged
+  SHA-256 values in `ios/build/java-source-provenance.json`.
 - Publication via TestFlight or App Store requires Apple archiving and signing;
   distribution steps iOS remain separate from Android APK.
