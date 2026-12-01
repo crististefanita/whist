@@ -73,7 +73,7 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
         for _ in 0..<600 {
             if let error=controller.failure { XCTFail(error);throw NSError(domain:"WhistUI",code:1) }
             if controller.ready,
-               (try? await controller.webView.callAsyncJavaScript("return !!document.querySelector('.whist-home .primary');",arguments:[:],in:nil,contentWorld:.page)) as? Bool == true { return }
+               (try? await controller.webView.callAsyncJavaScript("return !!document.querySelector('.whist-home .primary') && document.querySelector('#table')?.getAttribute('aria-busy')==='false';",arguments:[:],in:nil,contentWorld:.page)) as? Bool == true { return }
             try await Task.sleep(for:.milliseconds(50))
         }
         XCTFail("The local shared interface did not become ready")
@@ -87,8 +87,9 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
         let window=UIWindow(windowScene:scene),host=UIViewController()
         window.rootViewController=host;window.makeKeyAndVisible()
         host.view.addSubview(controller.webView)
-        defer { window.isHidden=true;previous?.makeKeyAndVisible() }
-        controller.webView.frame=CGRect(x:0,y:0,width:414,height:896)
+        host.view.layoutIfNeeded()
+        controller.webView.frame=host.view.safeAreaLayoutGuide.layoutFrame
+        defer { window.rootViewController=nil;window.isHidden=true;window.windowScene=nil;previous?.makeKeyAndVisible() }
         controller.start()
         try await ready(controller)
         let fixtureURL=try XCTUnwrap(Bundle(for:Self.self).url(forResource:"android-ios-parity",withExtension:"json"))
@@ -153,10 +154,11 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
         _ = try await controller.webView.callAsyncJavaScript("localStorage.setItem('whistlab:pages:profile:v1',JSON.stringify({name:'Tester',checkpoint:checkpoint,progress:null,rankings:null}));",arguments:["checkpoint":mounted],in:nil,contentWorld:.page)
         controller.reload();try await ready(controller)
         _ = try await controller.webView.callAsyncJavaScript("[...document.querySelectorAll('.whist-home button')].find(button=>button.textContent==='Resume game').click();",arguments:[:],in:nil,contentWorld:.page)
-        let legal=try await waitFor("!!document.querySelector('.fan .legal-card')",controller);XCTAssertTrue(legal)
-        _ = try await controller.webView.callAsyncJavaScript("document.querySelector('.fan .legal-card').click();",arguments:[:],in:nil,contentWorld:.page)
+        let legal=try await waitFor("document.querySelector('#table')?.getAttribute('aria-busy')==='false' && !!document.querySelector('.whist-match:not([data-preparing]) .fan .legal-card')",controller);XCTAssertTrue(legal)
+        _ = try await controller.webView.callAsyncJavaScript("document.querySelector('.whist-match:not([data-preparing]) .fan .legal-card').click();",arguments:[:],in:nil,contentWorld:.page)
         let scored=try await waitFor("!!document.querySelector('.whist-score')",controller)
-        checks.append(["name":"Mounted human lift and following AI playback reach score","expected":true,"actual":scored,"passed":scored]);XCTAssertTrue(scored)
+        let diagnostic=try await controller.webView.callAsyncJavaScript("return JSON.stringify({busy:document.querySelector('#table')?.getAttribute('aria-busy'),played:document.querySelectorAll('.played-card').length,problem:document.querySelector('.error')?.textContent});",arguments:[:],in:nil,contentWorld:.page) as? String ?? "No native diagnostic"
+        checks.append(["name":"Mounted human lift and following AI playback reach score","expected":true,"actual":scored,"passed":scored,"diagnostic":diagnostic]);XCTAssertTrue(scored,diagnostic)
         let saved=try await controller.webView.callAsyncJavaScript("return JSON.stringify(JSON.parse(JSON.parse(localStorage.getItem('whistlab:pages:profile:v1')).checkpoint).players.map(player=>player.totalScore));",arguments:[:],in:nil,contentWorld:.page) as? String
         let actual=try JSONSerialization.jsonObject(with:Data((saved ?? "null").utf8))
         let expected=try XCTUnwrap((fixture as? [String:Any])?["uiManualTotals"])

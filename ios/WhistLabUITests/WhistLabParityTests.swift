@@ -6,6 +6,7 @@ final class WhistLabParityTests: XCTestCase {
     override func tearDownWithError() throws {
         let data=try JSONSerialization.data(withJSONObject:["id":"IOS-ANDROID-MATCHED","observations":observations],options:[.prettyPrinted,.sortedKeys])
         let a=XCTAttachment(data:data,uniformTypeIdentifier:"public.json");a.name="Matched native viewport observations";a.lifetime = .keepAlways;add(a)
+        XCUIApplication().terminate()
         try super.tearDownWithError()
     }
     func testMatchedCheckpointsKeepTheVisibleTableInsideTheNativeViewport() throws {
