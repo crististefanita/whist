@@ -12,6 +12,7 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 | Area | Ownership and criteria |
 |---|---|
 | [AI players](ATF_Ai.md) | Inference, estimates, policy qualification on new data, and remaining laboratory volume/recovery limits. |
+| [iOS](ATF_iOS.md) | Local native adapter, Android feature/display parity and shared conformance acceptance. |
 | [Android](ATF_Android.md) | Full history, persistence, geometry, location and accessibility. |
 | [Shared interface](ATF_CardUi_Extraction.md) | Boundaries between reusable presentation and the Whist adapter: menu, profile, table, history and animation. |
 | [Browser](ATF_UiBrowser.md) | Responsive viewport, menu typography and parity with APKs for the shared Edge and Chrome adapter. |
@@ -36,7 +37,7 @@ These are verified advances within two existing priorities, not closed prioritie
 - Select explicit IDs before an iteration and name them in the final audit and reply.
 - A qualified subcriterion does not close its parent gate; remove only completed criteria and state the remaining boundary.
 - The index prioritizes work from the thematic registers; its row count is not a count of completed iterations.
-- This revision has two offline work packages and fourteen aggregate acceptance or research gates.
+- This revision has two offline work packages and sixteen aggregate acceptance or research gates.
 
 ### Offline work packages
 
@@ -49,6 +50,8 @@ These are verified advances within two existing priorities, not closed prioritie
 
 | ID | Priority | Score | ToDo remaining and short closing criterion |
 |---|---:|---:|---|
+| IOS-01 | P1 | 96 | Implement the Android presentation and application contracts in the local iOS adapter: table/card geometry, actor/collection, menus, profile, achievements, rankings and history markings. A basic native hand is not 1:1 parity. [Register](ATF_iOS.md#ios-presentation-parity) |
+| IOS-02 | P1 | 95 | Reuse shared checkpoint/action cases through both adapters, then qualify a small paired Android/iPhone rendering and local-resume sample. Native smoke tests and JVM projection checks are not equivalent suite coverage. [Register](ATF_iOS.md#ios-conformance-parity) |
 | AND-02 | P1 | 92 | Qualify the active actor, stable geometry and visible hand in bidding, play and AutoGame on the APK, for 3–6 players, RO/EN and enlarged text. [Register](ATF_Android.md) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on fresh lots; atomic sample admission and finite-model frequency oracles do not establish posterior calibration or playing-strength gains. [Register](ATF_Ai.md) |
 | UI-04 | P1 | 90 | Qualify mounted Whist bindings, native font visibility and late-owner repaint on an identified renderer; controlled binding components remain separate from glyph acceptance. [Register](ATF_CardUi_Extraction.md#ui-three-module-plan) |

@@ -22,16 +22,22 @@ Native engineering checks exercise the translated engine and the SwiftUI applica
 
 ## Status
 
-The native simulator path builds and exercises the local game. Rules, bids, scoring, opponents and
-action validation remain in the shared Java engine. The adapter exposes public
-state and validated human actions, with a device-local checkpoint. No RAG or Android
-release behavior is enabled or changed by this engineering run.
+The native simulator path builds and exercises the local game. Release activation and full Android parity have separate acceptance criteria.
 
-The deployment and simulator values in project files are implementation settings, not a
-current support matrix. No physical-device installation, signed IPA or distribution
-result is included in active releases. A successful native workflow demonstrates
-only the simulator/device compilation and checks that actually ran. Full visual and
-feature parity with the Android/Web presentation modules is a separate acceptance boundary.
+| Boundary | Scope |
+|---|---|
+| Rules and decisions | Bids, scoring, opponents and action validation stay in the shared Java engine. |
+| Native adapter | Exposes public state and validated human actions, with a device-local checkpoint. |
+| Active releases | This engineering path does not activate or change RAG or Android release behavior. |
+| Native qualification | Toolchain and simulator values identify the exercised build; they are not a general support matrix. |
+| Distribution | Active releases do not include physical-device installation, a signed IPA or an iOS distribution result. |
+| Android/Web parity | Complete visual and feature equivalence remains a separate acceptance boundary. |
+
+## Android parity boundary
+
+The current SwiftUI screen is a basic native adapter, not the Android table renderer. Shared rules and a successful local hand do not establish equal menus, profiles, achievements, rankings, AutoGame, animation or card geometry. The [iOS parity register](../docs/feedback/ATF_iOS.md) defines the missing owners and shared test acceptance.
+
+Human bid advice uses the same advanced evaluator as Android, independently of opponent difficulty. The JVM regression compares the actual Android advice owner against the iOS bridge; its native counterpart checks that the deterministic result survives translation. Both consume the same [conformance fixture](../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json).
 
 ## Structure
 

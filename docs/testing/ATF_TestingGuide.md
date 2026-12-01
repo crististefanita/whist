@@ -4,7 +4,7 @@
 
 Choose a test by the boundary that can fail, then select the collection that owns it. This guide maps Whist's modules to executable verification, including the different conventions used by Maven, Gradle and the browser adapter. The [test strategy](README.md) remains the normative owner of risk and acceptance policy; this matrix provides the implementation map.
 
-Android and Web are active. Native iOS qualification is parked. A local JVM test of the bridge does not qualify an iOS application.
+Android and Web are active release targets. iOS has a separate local native simulator path, while release qualification remains parked. A JVM bridge test does not qualify native execution, display parity or the complete iOS application.
 
 ```mermaid
 flowchart LR
@@ -73,7 +73,8 @@ These rows describe executable boundaries, not Maven annotations. Source-set own
 | `atf-ui-browser/pages` | — | ✅ | — | — | Static-host engine and browser storage boundary through the owning Maven adapter collection; no native iOS acceptance. |
 | `atf-ui-browser/whist` | — | ✅ | — | — | Whist Web engine, projection and storage contracts through Maven adapter components. |
 | `whist-lab-app/card-table-names` | — | — | — | — | Shared naming vocabulary checked through game-core consumers; no independent source suite is declared. |
-| `whist-lab-app/ios-bridge` | — | ✅ | — | — | Portable JVM bridge contracts through the rules collection; native iOS delivery remains parked. |
+| `whist-lab-app/ios-bridge` | — | ✅ | — | — | Portable JVM state/checkpoint contracts and Android human-advice regression; native iOS release delivery remains parked. |
+| `ios/` | ✅ | ✅ | — | ✅ | Host staging/selection units, translated-engine and local checkpoint XCTest components, and one short native journey. Android display and feature parity remain unqualified. [Native scope](../../ios/README.md) |
 
 | Shared responsibility | Executable contract |
 |---|---|
