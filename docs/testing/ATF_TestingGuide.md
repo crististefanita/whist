@@ -4,7 +4,7 @@
 
 Choose a test by the boundary that can fail, then select the collection that owns it. This guide maps Whist's modules to executable verification, including the different conventions used by Maven, Gradle and the browser adapter. The [test strategy](README.md) remains the normative owner of risk and acceptance policy; this matrix provides the implementation map.
 
-Android and Web are active release targets. iOS has a separate local native simulator path, while release qualification remains parked. A JVM bridge test does not qualify native execution, display parity or the complete iOS application.
+Android delivery and Web deployment are active, with distinct qualification owners. iOS has a separate local native simulator path, while its release qualification remains parked. A JVM bridge test does not qualify native execution, display parity or the complete iOS application.
 
 ```mermaid
 flowchart LR
