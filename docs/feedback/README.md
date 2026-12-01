@@ -12,6 +12,7 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 | Arie | Responsabilitate și criterii |
 |---|---|
 | [Jucători AI](ATF_Ai.md) | Inferență, estimări, calificarea politicilor pe date noi și limitele rămase de volum/recuperare ale laboratorului. |
+| [iOS](ATF_iOS.md) | Adaptor nativ local, paritate funcțională/vizuală Android și acceptanță comună de conformitate. |
 | [Android](ATF_Android.md) | Istoric complet, persistență, geometrie, localizare și accesibilitate. |
 | [Interfață comună](ATF_CardUi_Extraction.md) | Limitele dintre prezentarea reutilizabilă și adaptorul Whist: meniu, profil, masă, istoric și animații. |
 | [Browser](ATF_UiBrowser.md) | Viewport responsiv, tipografia meniurilor și paritatea cu APK-urile pentru adaptorul comun Edge și Chrome. |
@@ -36,7 +37,7 @@ Acestea sunt progrese verificate în două priorități existente, nu priorită�
 - Selectați ID-uri explicite înaintea unei iterații și numiți-le în auditul și răspunsul final.
 - Un subcriteriu calificat nu închide pragul părinte; eliminați doar criteriile finalizate și precizați limita rămasă.
 - Indexul prioritizează lucrări din registrele tematice; numărul rândurilor sale nu numără iterațiile finalizate.
-- Această ediție are două pachete de lucru offline și paisprezece praguri agregate de acceptanță sau cercetare.
+- Această ediție are două pachete de lucru offline și șaisprezece praguri agregate de acceptanță sau cercetare.
 
 ### Pachete de lucru offline
 
@@ -49,6 +50,8 @@ Acestea sunt progrese verificate în două priorități existente, nu priorită�
 
 | ID | Prioritate | Scor | ToDo rămas și criteriul scurt de închidere |
 |---|---:|---:|---|
+| IOS-01 | P1 | 96 | Implementați contractele Android de prezentare și aplicație în adaptorul iOS local: geometria mesei/cărților, actor/colectare, meniuri, profil, realizări, clasamente și marcaje în istoric. O mână nativă de bază nu este paritate 1:1. [Registru](ATF_iOS.md#ios-presentation-parity) |
+| IOS-02 | P1 | 95 | Reutilizați cazurile comune de checkpoint/acțiuni prin ambele adaptoare, apoi calificați o probă pereche mică Android/iPhone pentru randare și reluare locală. Testele native de bază și proiecția JVM nu oferă acoperire echivalentă a suitelor. [Registru](ATF_iOS.md#ios-conformance-parity) |
 | AND-02 | P1 | 92 | Califică pe APK actorul, geometria stabilă și mâna vizibilă în licitație/joc/AutoGame pentru 3–6 locuri, RO/EN și text mărit. [Registru](ATF_Android.md) |
 | AI-01 | P1 | 91 | Calibrați inferența Hard la 2–8 cărți pe loturi noi; admiterea atomică a eșantioanelor și oracolele frecvențelor din modele finite nu stabilesc calibrarea posteriorului sau câștiguri de forță de joc. [Registru](ATF_Ai.md) |
 | UI-04 | P1 | 90 | Calificați legăturile Whist montate, vizibilitatea fonturilor native și redesenarea unui proprietar vechi pe un renderer identificat; componentele controlate de legare rămân separate de acceptanța glifelor. [Registru](ATF_CardUi_Extraction.md#ui-three-module-plan) |

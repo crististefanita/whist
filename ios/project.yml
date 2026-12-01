@@ -47,6 +47,8 @@ targets:
     platform: iOS
     sources:
       - path: WhistLabTests
+      - path: ../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json
+        buildPhase: resources
     dependencies:
       - target: WhistLab
     settings:

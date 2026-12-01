@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "playerCount": 3,
+  "mode": "ROMANIAN_WHIST",
+  "humanName": "Tester",
+  "streakBonuses": true,
+  "streakPoints": 10,
+  "allowZeroGame": true,
+  "seed": 20261202,
+  "cases": [
+    {
+      "id": "IOS-ADVICE-NORMAL",
+      "difficulty": "NORMAL",
+      "expectedBid": 1
+    },
+    {
+      "id": "IOS-ADVICE-HARD",
+      "difficulty": "HARD",
+      "expectedBid": 1
+    }
+  ]
+}

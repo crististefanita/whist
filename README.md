@@ -10,11 +10,11 @@ Whist Lab este un joc local de levate pentru 3–6 jucători și un laborator pe
 |---|---|---|
 | Reguli și politici | `game-core`, `whist-presentation`, `ai-lab`, `card-table-names` | Comenzi legale, punctaj, proiecții Whist și evaluarea offline a politicilor. |
 | Prezentare comună | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Contracte portabile pentru masă, cu adaptoare de randare Android și Web. |
-| Aplicații | `app` | Clientul Android; clientul de browser este construit din `card-table-web`. |
+| Aplicații | `app`, `ios/` | Clientul Android și un client SwiftUI local experimental; clientul de browser este construit din `card-table-web`. |
 | Verificare | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Validarea regulilor, scenarii Android, dovezi pentru componente și guvernanța proiectului. |
 | Livrare | `release-tools`, `scripts/`, `release/` | Calificare RAG, orchestrarea buildului și dosarul livrării curente. |
 
-Modulul Gradle declarat `ios-bridge` este suspendat; buildurile și calificarea iOS nu sunt în scop.
+Modulul `ios-bridge` susține o cale nativă separată de simulator. Calificarea release-ului iOS rămâne suspendată, iar paritatea funcțională și vizuală Android–iOS nu este demonstrată. [Scopul iOS](docs/platform/ATF_iOSDelivery.md)
 
 <details>
 <summary><strong>Stack tehnologic — execuție, raportare și verificare</strong></summary>
@@ -24,11 +24,12 @@ Modulul Gradle declarat `ios-bridge` este suspendat; buildurile și calificarea 
 | Java 21 · ținte de bytecode Java 17 | ATF-ul Maven, validarea și uneltele de livrare rulează pe Java 21; modulele Android și Gradle comune țintesc Java 17. | [Compilatorul Maven](pom.xml) · [Modulul UI Android](whist-lab-app/atf-card-table-ui/build.gradle) |
 | Maven · Gradle 9.6.1 | Maven deține reactorul ATF; wrapperul Gradle fixat construiește aplicația Android, prezentarea comună și modulele JVM pentru politici. | [Reactorul Maven](pom.xml) · [Wrapperul Gradle](whist-lab-app/gradle/wrapper/gradle-wrapper.properties) |
 | Android Gradle Plugin 9.5.0 · Android SDK 36 | Construiește aplicația nativă și componentele reutilizabile ale mesei Android. | [Buildul Gradle](whist-lab-app/build.gradle) · [Aplicația Android](whist-lab-app/app/build.gradle) |
+| SwiftUI · Xcode · J2ObjC 3.1 | Construiește și testează adaptorul iOS local experimental cu motorul Java tradus. | [Proiectul nativ](ios/project.yml) · [Workflow iOS](.github/workflows/ios.yml) |
 | TeaVM 0.15.0 | Compilează traseul Java al jocului pentru ediția statică de browser. | [Dependențele browserului](atf-ui-browser/pages/teavm-dependencies.xml) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Teste Maven de guvernanță/scenarii și teste Gradle unitare/de componente. | [Versiunile Maven](pom.xml) · [Fixture-uri de audit Gradle](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publică HTML auditabil pentru suitele selectate de componente și platformă. Testele unitare rămân în afara Extent. | [Contractul bibliotecii de raportare](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
 | Playwright Java 1.49.0 · Node.js | Interacțiune headless cu browserul, verificări ale site-ului static și unelte offline pentru politici. | [Dependența Playwright](atf-tests/pom.xml) · [Verificări browser](atf-ui-browser/README.md) · [Laboratorul AI](whist-lab-app/ai-lab/README.md) |
-| GitHub Actions | Construiește și publică ediția statică din browser din `main`; oferă o calificare a componentelor cu sursa fixată, pornită manual. | [Workflow Pages](.github/workflows/whist-pages.yml) · [Calificarea componentelor](.github/workflows/whist-components.yml) |
+| GitHub Actions | Construiește și publică ediția statică din browser din `main`; oferă calificarea componentelor cu sursa fixată și un workflow nativ iOS separat de inginerie. | [Workflow Pages](.github/workflows/whist-pages.yml) · [Calificarea componentelor](.github/workflows/whist-components.yml) · [Inginerie iOS](.github/workflows/ios.yml) |
 | PowerShell 7 | Coordonează verificarea izolată, RAG și pregătirea livrării. | [Punctele de intrare ale scripturilor](scripts/README.md) · [Uneltele de release](release-tools/README.md) |
 
 Versiunile rezumă declarațiile curente din build; POM-urile, fișierele Gradle și manifestele legate rămân autoritative.
@@ -73,14 +74,14 @@ flowchart LR
 
 ### Motorul și platformele
 
-Această hartă arată dependențele directe ale aplicațiilor native. Traseul browserului este descris mai sus; puntea suspendată rămâne vizibilă deoarece este încă declarată în buildul Gradle implicit.
+Această hartă arată dependențele directe ale aplicațiilor native. Traseul browserului este descris mai sus; puntea iOS experimentală rămâne vizibilă deoarece este declarată în buildul Gradle implicit.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
     app["Android app"]
     card_table_android["card-table-android"]
-    ios["iOS · suspendat"]
+    ios["iOS · inginerie"]
     ios_bridge["ios-bridge"]
     game_core["game-core"]
     whist_presentation["Proiecție Whist"]
@@ -96,11 +97,11 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — direcția dependențelor și scopul suspendat</summary>
+<summary>Legendă — direcția dependențelor și scopul release-ului</summary>
 
 - Săgețile pleacă de la consumator spre dependență. Inventarul modulelor și configurațiile dependențelor de mai jos sunt verificate față de POM-uri și fișierele Gradle.
 - `game-core` deține regulile, calculul scorului și deciziile AI. O politică de joc primește mâna proprie și informațiile publice ale mesei; evaluarea offline aparține `ai-lab`.
-- Android deține ecranele, preferințele și checkpointurile. Puntea iOS suspendată nu implică un build IPA activ sau calificarea pe simulator. [Scopul platformei](docs/platform/ATF_iOSDelivery.md)
+- Android deține ecranele, preferințele și checkpointurile. Calea nativă de simulator verifică jocul local și checkpoint-urile; nu demonstrează paritatea prezentării APK sau distribuția iOS semnată. [Scopul platformei](docs/platform/ATF_iOSDelivery.md)
 
 </details>
 
@@ -142,6 +143,7 @@ Dependențele directe folosesc configurația din modulul consumator.
 | Gradle | game-core | implementation | card-table-names |
 | Gradle | game-core | testImplementation | ai-lab |
 | Gradle | ios-bridge | implementation | game-core |
+| Gradle | ios-bridge | testImplementation | whist-presentation |
 | Gradle | fixture-uri comune | testImplementation | test-audit |
 
 Tabelul Gradle descrie modulele buildului implicit și dependențele directe între ele. Rândul `fixture-uri comune` descrie configurarea partajată a testelor. Maven listează dependențele directe din grupul ATF și folosește `compile` când POM-ul omite scope-ul.

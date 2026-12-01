@@ -71,6 +71,44 @@ final class WhistLabBridgeSmokeTests: XCTestCase {
         XCTAssertEqual(initial, WhistGameBridge.currentState())
     }
 
+    func testHumanAdviceKeepsTheAndroidRegressionWithNormalOrHardOpponents() throws {
+        let fixtureURL = try XCTUnwrap(Bundle(for: Self.self)
+            .url(forResource: "android-ios-parity", withExtension: "json"))
+        let fixture = try JSONDecoder().decode(AdviceFixture.self, from: Data(contentsOf: fixtureURL))
+        XCTAssertEqual(fixture.schemaVersion, 1)
+        XCTAssertEqual(fixture.cases.count, 2)
+        for scenario in fixture.cases {
+            let initial = try Self.state(WhistGameBridge.startGame(
+                withPlayerCount: Int32(fixture.playerCount), mode: fixture.mode,
+                difficulty: scenario.difficulty, humanName: fixture.humanName,
+                streakBonuses: fixture.streakBonuses, streakPoints: Int32(fixture.streakPoints),
+                allowZeroGame: fixture.allowZeroGame, seed: fixture.seed))
+            XCTAssertEqual(initial["phase"] as? String, "BIDDING", scenario.id)
+            XCTAssertEqual(initial["biddingSeat"] as? Int, 0, scenario.id)
+            XCTAssertEqual(initial["recommendedBid"] as? Int, scenario.expectedBid, scenario.id)
+            let players = try XCTUnwrap(initial["players"] as? [[String: Any]])
+            XCTAssertTrue(players[0]["bid"] is NSNull, "Advice does not submit the human bid")
+        }
+    }
+
+    private struct AdviceFixture: Decodable {
+        let schemaVersion: Int
+        let playerCount: Int
+        let mode: String
+        let humanName: String
+        let streakBonuses: Bool
+        let streakPoints: Int
+        let allowZeroGame: Bool
+        let seed: Int64
+        let cases: [Scenario]
+
+        struct Scenario: Decodable {
+            let id: String
+            let difficulty: String
+            let expectedBid: Int
+        }
+    }
+
     private static func state(_ json: String) throws -> [String: Any] {
         try XCTUnwrap(JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
     }

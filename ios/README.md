@@ -22,16 +22,22 @@ Verificările native de inginerie exercită motorul tradus și aplicația SwiftU
 
 ## Stare
 
-Calea nativă de simulator construiește și verifică jocul local. Regulile, licitațiile, scorul, adversarii și
-validarea acțiunilor rămân în motorul Java comun. Adaptorul expune starea publică și
-acțiunile validate ale omului, cu un checkpoint local dispozitivului. Această rulare
-de inginerie nu activează și nu modifică RAG sau comportamentul release-ului Android.
+Calea nativă de simulator construiește și verifică jocul local. Activarea release-ului și paritatea completă cu Android au criterii separate de acceptanță.
 
-Valorile deployment și simulator din fișiere sunt setări de implementare, nu o matrice
-curentă de suport. Release-urile active nu includ instalare pe dispozitiv fizic, IPA
-semnat sau rezultat de distribuție. Un workflow nativ reușit demonstrează numai
-compilările pentru simulator/dispozitiv și verificările executate efectiv. Paritatea
-vizuală și funcțională completă cu modulele de prezentare Android/Web este o limită separată de acceptanță.
+| Limită | Scop |
+|---|---|
+| Reguli și decizii | Licitațiile, scorul, adversarii și validarea acțiunilor rămân în motorul Java comun. |
+| Adaptor nativ | Expune starea publică și acțiunile validate ale omului, cu un checkpoint local dispozitivului. |
+| Release-uri active | Această cale de inginerie nu activează și nu modifică RAG sau comportamentul release-ului Android. |
+| Calificare nativă | Valorile toolchain-ului și simulatorului identifică build-ul exercitat; nu sunt o matrice generală de suport. |
+| Distribuție | Release-urile active nu includ instalare pe dispozitiv fizic, IPA semnat sau rezultat de distribuție iOS. |
+| Paritate Android/Web | Echivalența vizuală și funcțională completă rămâne o limită separată de acceptanță. |
+
+## Limita parității cu Android
+
+Ecranul SwiftUI actual este un adaptor nativ de bază, nu rendererul mesei Android. Regulile comune și o mână locală reușită nu demonstrează egalitatea meniurilor, profilurilor, realizărilor, clasamentelor, AutoGame, animației sau geometriei cărților. [Registrul parității iOS](../docs/feedback/ATF_iOS.md) definește proprietarii lipsă și acceptanța testelor comune.
+
+Recomandarea licitației umane folosește același evaluator avansat ca Android, independent de dificultatea adversarilor. Regresia JVM compară proprietarul efectiv al recomandării Android cu puntea iOS; corespondentul nativ verifică păstrarea rezultatului determinist după traducere. Ambele consumă aceeași [fixtură de conformitate](../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json).
 
 ## Structură
 
