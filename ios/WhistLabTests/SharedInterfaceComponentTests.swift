@@ -166,14 +166,19 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
         checks.append(["name":"Mounted score matches the independent JVM oracle","expected":expected,"actual":actual,"passed":same]);XCTAssertTrue(same)
         let longCheckpoint=try XCTUnwrap((fixture as? [String:Any])?["longHandCheckpoint"] as? String)
         let advised=try XCTUnwrap((fixture as? [String:Any])?["expectedLongBid"] as? Int)
-        _ = try await controller.webView.callAsyncJavaScript("localStorage.setItem('whistlab:pages:profile:v1',JSON.stringify({name:'Tester',checkpoint:checkpoint,progress:null,rankings:null}));",arguments:["checkpoint":longCheckpoint],in:nil,contentWorld:.page)
-        controller.reload();try await ready(controller)
-        _ = try await controller.webView.callAsyncJavaScript("[...document.querySelectorAll('.whist-home button')].find(button=>button.textContent==='Resume game').click();",arguments:[:],in:nil,contentWorld:.page)
-        let visible=try await waitFor("(()=>{const row=document.querySelector('.whist-match:not([data-preparing]) .bid-strip'),chosen=row?.querySelector('[aria-pressed=true]');if(!row||!chosen)return false;const a=row.getBoundingClientRect(),b=chosen.getBoundingClientRect();return b.left>=a.left-1&&b.right<=a.right+1;})()",controller)
-        let adviceKey=try await controller.webView.callAsyncJavaScript("return document.querySelector('.whist-match .bid-strip [aria-pressed=true]')?.dataset.bid;",arguments:[:],in:nil,contentWorld:.page) as? String
-        checks.append(["name":"Long-hand advice remains selected after native view commitment","expected":"bid:"+String(advised),"actual":adviceKey ?? "missing","passed":adviceKey=="bid:"+String(advised)])
-        checks.append(["name":"The committed overflowing strip exposes the complete advised option","expected":true,"actual":visible,"passed":visible])
-        XCTAssertEqual(adviceKey,"bid:"+String(advised));XCTAssertTrue(visible)
+        for (locale,scale,resume) in [("en",1.0,"Resume game"),("ro",1.3,"Reia partida")] {
+            _ = try await controller.webView.callAsyncJavaScript("localStorage.setItem('whistlab:pages:profile:v1',JSON.stringify({name:'Tester',checkpoint:checkpoint,progress:null,rankings:null}));localStorage.setItem('whistlab:web:language:v1',language);",arguments:["checkpoint":longCheckpoint,"language":locale],in:nil,contentWorld:.page)
+            controller.reload();try await ready(controller)
+            _ = try await controller.webView.callAsyncJavaScript(try LocalInterfaceConfiguration.typographyScript(scale:scale),arguments:[:],in:nil,contentWorld:.page)
+            _ = try await controller.webView.callAsyncJavaScript("[...document.querySelectorAll('.whist-home button')].find(button=>button.textContent===label).click();",arguments:["label":resume],in:nil,contentWorld:.page)
+            let visible=try await waitFor("(()=>{const row=document.querySelector('.whist-match:not([data-preparing]) .bid-strip'),chosen=row?.querySelector('[aria-pressed=true]');if(!row||!chosen)return false;const a=row.getBoundingClientRect(),b=chosen.getBoundingClientRect();return b.left>=a.left-1&&b.right<=a.right+1;})()",controller)
+            let adviceKey=try await controller.webView.callAsyncJavaScript("return document.querySelector('.whist-match .bid-strip [aria-pressed=true]')?.dataset.bid;",arguments:[:],in:nil,contentWorld:.page) as? String
+            let observedScale=try await controller.webView.callAsyncJavaScript("return parseFloat(getComputedStyle(document.documentElement).fontSize)/16;",arguments:[:],in:nil,contentWorld:.page) as? Double
+            checks.append(["name":"Native long-hand text scale: "+locale,"expected":scale,"actual":observedScale ?? -1,"passed":observedScale==scale])
+            checks.append(["name":"Long-hand advice remains selected after native view commitment: "+locale,"expected":"bid:"+String(advised),"actual":adviceKey ?? "missing","passed":adviceKey=="bid:"+String(advised)])
+            checks.append(["name":"The committed overflowing strip exposes the complete advised option: "+locale,"expected":true,"actual":visible,"passed":visible])
+            XCTAssertEqual(observedScale,scale);XCTAssertEqual(adviceKey,"bid:"+String(advised));XCTAssertTrue(visible)
+        }
 
     }
 
