@@ -33,6 +33,6 @@ test('card-face ink uses text presentation while card identities stay untouched'
 });
 
 test('trump preserves the existing platform presentation without changing card-face ink',()=>{
- for(const suit of ['♠','♣','♥','♦']){assert.equal(cardSuitText(suit,'trump'),suit);assert.equal(cardSuitText(suit+'\uFE0E','trump'),suit);assert.equal(cardSuitText(suit),suit+'\uFE0E');}
+ for(const suit of ['♠','♣','♥','♦'])for(const suffix of ['','\uFE0E','\uFE0F']){assert.equal(cardSuitText(suit+suffix,'trump'),suit+'\uFE0F');assert.equal(cardSuitText(suit+suffix),suit+'\uFE0E');}
  assert.throws(()=>cardSuitText('♠','unknown'),TypeError);
 });

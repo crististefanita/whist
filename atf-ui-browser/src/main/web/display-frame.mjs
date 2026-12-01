@@ -22,6 +22,6 @@ export function nextDisplayFrame(clock = globalThis) {
 export function cardSuitText(symbol, role = 'face') {
   if (typeof symbol !== 'string') throw new TypeError('Expected suit text');
   if (!['face','trump'].includes(role)) throw new TypeError('Unknown suit presentation role');
-  if (role === 'trump') return symbol.replace(/[\uFE0E\uFE0F]/g, '');
-  return /^[♠♣♥♦][\uFE0E\uFE0F]?$/.test(symbol) ? symbol[0] + '\uFE0E' : symbol;
+  return /^[♠♣♥♦][\uFE0E\uFE0F]?$/.test(symbol)
+    ? symbol[0] + (role === 'trump' ? '\uFE0F' : '\uFE0E') : symbol;
 }

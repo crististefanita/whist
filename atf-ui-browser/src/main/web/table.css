@@ -749,7 +749,7 @@ html[data-surface="whist"] { font-family: WhistRoboto, Roboto, sans-serif; }
 }
 .whist-trump strong { font-size: var(--whist-trump-heading-size, .5625rem); line-height: .78125rem; }
 .whist-trump-value, .whist-trump .card {
-  font-family: CardTableSuits, Roboto, "Segoe UI", sans-serif;
+  font-family: WhistRoboto, Roboto, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
   font-size: var(--whist-trump-value-size, 1.25rem);
   font-weight: 700;
   line-height: 1.6875rem;
