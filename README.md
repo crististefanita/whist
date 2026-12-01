@@ -28,6 +28,7 @@ The declared `ios-bridge` module is parked; iOS builds and qualification are out
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Maven governance/scenario tests and Gradle unit/component tests. | [Maven versions](pom.xml) · [Gradle audit fixtures](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publishes auditable HTML for selected component and platform suites. Unit tests remain outside Extent. | [Reporting library contract](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
 | Playwright for Java 1.49.0 · Node.js | Headless browser interaction, static-site checks and offline policy tooling. | [Playwright dependency](atf-tests/pom.xml) · [Browser checks](atf-ui-browser/README.md) · [AI laboratory](whist-lab-app/ai-lab/README.md) |
+| GitHub Actions | Builds and deploys the static browser edition from `main`; provides a manually dispatched, source-pinned component qualification workflow. | [Pages workflow](.github/workflows/whist-pages.yml) · [Component qualification](.github/workflows/whist-components.yml) |
 | PowerShell 7 | Coordinates isolated verification, RAG and release preparation. | [Script entry points](scripts/README.md) · [Release tools](release-tools/README.md) |
 
 The versions above summarize the current build declarations; the linked POMs, Gradle files and dependency manifests remain authoritative.
