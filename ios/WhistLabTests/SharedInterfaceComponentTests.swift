@@ -110,3 +110,21 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
         XCTAssertEqual(supported,true)
     }
 }
+
+final class LocalInterfaceConfigurationTests: XCTestCase {
+    func testNativeTextScaleUsesTheSharedLogicalBaseWithoutClamping() throws {
+        XCTAssertEqual(try LocalInterfaceConfiguration.typographyScript(scale:1),"document.documentElement.style.fontSize='16.0px';")
+        XCTAssertEqual(try LocalInterfaceConfiguration.typographyScript(scale:1.3),"document.documentElement.style.fontSize='20.8px';")
+        for scale in [Double.nan,Double.infinity,0,-1] { XCTAssertThrowsError(try LocalInterfaceConfiguration.typographyScript(scale:scale)) }
+    }
+    func testDevelopmentFixturesAreExplicitBoundedAndDoNotResetEveryReload() throws {
+        XCTAssertNil(try LocalInterfaceConfiguration.fixtureScript(environment:[:]))
+        let identity=UUID().uuidString
+        let valid=["WHIST_UI_PROFILE":"{\"name\":\"Tester\",\"checkpoint\":null,\"progress\":null,\"rankings\":null}","WHIST_UI_FIXTURE_ID":identity,"WHIST_UI_LANGUAGE":"ro"]
+        let script=try XCTUnwrap(LocalInterfaceConfiguration.fixtureScript(environment:valid))
+        XCTAssertTrue(script.contains("!==\""+identity+"\""));XCTAssertTrue(script.contains("whistlab:pages:profile:v1"))
+        for mutation in [["WHIST_UI_PROFILE":"not-json"],["WHIST_UI_FIXTURE_ID":"foreign"],["WHIST_UI_LANGUAGE":"xx"],["WHIST_UI_PROFILE":"{}"]] {
+            XCTAssertThrowsError(try LocalInterfaceConfiguration.fixtureScript(environment:valid.merging(mutation){_,new in new}))
+        }
+    }
+}

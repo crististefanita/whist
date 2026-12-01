@@ -50,10 +50,10 @@ export async function verifyLocalGameConformance(driver, fixture) {
     check(scenario.id+' English history','Cards',english.view.history.grid.cardsLabel);
   }
 
-  driver.writeRecord({...empty(),name:fixture.humanName});
+  driver.writeRecord({...empty(),name:fixture.humanName,checkpoint:fixture.longHandCheckpoint});
   transport=driver.createTransport();state=await transport.request('/api/state');
-  state=await transport.request('/api/start',{revision:state.revision,mode:'DESCENDING',players:3,difficulty:'NORMAL'});
   check('Seventeen held cards are exposed',17,state.view.hand.length);
+  check('Long-hand fixture exposes every large index',true,['10','J','Q','K','A'].every(rank=>state.view.hand.some(card=>card.rank===rank)));
   const longRecord=driver.readRecord();
   const restored=await driver.createTransport().request('/api/state');
   check('Seventeen-card checkpoint preserves cards',state.view.hand,restored.view.hand);

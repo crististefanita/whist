@@ -1,0 +1,55 @@
+import XCTest
+
+/// Matched checkpoint captures complement the larger screenshot-free shared component matrix.
+final class WhistLabParityTests: XCTestCase {
+    func testMatchedCheckpointsKeepTheVisibleTableInsideTheNativeViewport() throws {
+        continueAfterFailure=false
+        let url=try XCTUnwrap(Bundle(for:Self.self).url(forResource:"android-ios-parity",withExtension:"json"))
+        let fixture=try XCTUnwrap(JSONSerialization.jsonObject(with:Data(contentsOf:url)) as? [String:Any])
+        let cases=try XCTUnwrap(fixture["cases"] as? [[String:Any]])
+        let first=try XCTUnwrap(cases.first?["checkpoint"] as? String)
+        let long=try XCTUnwrap(fixture["longHandCheckpoint"] as? String)
+        var observations:[[String:Any]]=[]
+        defer {
+            if let data=try? JSONSerialization.data(withJSONObject:["id":"IOS-ANDROID-MATCHED","observations":observations],options:[.prettyPrinted,.sortedKeys]) {
+                let a=XCTAttachment(data:data,uniformTypeIdentifier:"public.json");a.name="Matched native viewport observations";a.lifetime = .keepAlways;add(a)
+            }
+        }
+        for (caseID,checkpoint) in [("IOS-ADVICE-NORMAL",first),("IOS-LONG-HAND",long)] {
+            for (language,scale) in [("en",1.0),("ro",1.3)] {
+                let app=XCUIApplication()
+                let record:[String:Any]=["name":"Tester","checkpoint":checkpoint,"progress":NSNull(),"rankings":NSNull()]
+                app.launchEnvironment=["WHIST_UI_PROFILE":String(decoding:try JSONSerialization.data(withJSONObject:record),as:UTF8.self),
+                    "WHIST_UI_FIXTURE_ID":UUID().uuidString,"WHIST_UI_LANGUAGE":language,"WHIST_UI_FONT_SCALE":String(scale)]
+                app.launch()
+                let resume=app.webViews.buttons[language=="en" ? "Resume game":"Reia partida"]
+                XCTAssertTrue(resume.waitForExistence(timeout:30));resume.tap()
+                let bid=app.webViews.buttons[language=="en" ? "Place bid":"Licitează"]
+                XCTAssertTrue(bid.waitForExistence(timeout:30));XCTAssertTrue(bid.isHittable)
+                let viewport=app.webViews.firstMatch.frame
+                func rectangle(_ r:CGRect)->[Double] { [r.minX-viewport.minX,r.minY-viewport.minY,r.width,r.height].map(Double.init) }
+                var elements:[[String:Any]]=[]
+                let state=try XCTUnwrap(JSONSerialization.jsonObject(with:Data(checkpoint.utf8)) as? [String:Any])
+                for player in try XCTUnwrap(state["players"] as? [[String:Any]]) {
+                    let name=try XCTUnwrap(player["name"] as? String)
+                    let node=app.webViews.staticTexts[name].firstMatch
+                    XCTAssertTrue(node.exists,name)
+                    let inside=viewport.insetBy(dx:-1,dy:-1).contains(node.frame)
+                    XCTAssertTrue(inside,"A player label must be inside the local WebKit content viewport")
+                    elements.append(["role":"player-name","text":name,"rectangle":rectangle(node.frame),"expectedContained":true,"actualContained":inside])
+                }
+                let cards=app.webViews.buttons.matching(NSPredicate(format:"label MATCHES %@",".*[♠♣♥♦].*"))
+                XCTAssertGreaterThan(cards.count,0)
+                for card in cards.allElementsBoundByIndex {
+                    let visible=viewport.insetBy(dx:-1,dy:-1).contains(card.frame)
+                    XCTAssertTrue(visible,"Held card "+card.label+" must remain in the viewport")
+                    elements.append(["role":"held-card","text":card.label,"rectangle":rectangle(card.frame),"expectedContained":true,"actualContained":visible])
+                }
+                observations.append(["caseID":caseID,"language":language,"textScale":scale,"viewport":[viewport.width,viewport.height],"elements":elements,
+                    "bidControl":["text":bid.label,"rectangle":rectangle(bid.frame),"expectedHittable":true,"actualHittable":bid.isHittable]])
+                let image=XCTAttachment(screenshot:app.screenshot());image.name=caseID+" · "+language+" · text "+String(scale);image.lifetime = .keepAlways;add(image)
+                app.terminate()
+            }
+        }
+    }
+}

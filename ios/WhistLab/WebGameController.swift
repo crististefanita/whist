@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import WebKit
+import UIKit
 
 @MainActor
 @Observable
@@ -23,8 +24,19 @@ final class WebGameController: NSObject, WKNavigationDelegate {
         config.userContentController.addUserScript(WKUserScript(source:
             "if(localStorage.getItem('whistlab:web:language:v1')===null)localStorage.setItem('whistlab:web:language:v1','\(language)');",
             injectionTime:.atDocumentStart,forMainFrameOnly:true))
+        var fixtureError:Error?
+        #if DEBUG
+        do { if let script=try LocalInterfaceConfiguration.fixtureScript(environment:ProcessInfo.processInfo.environment) {
+            config.userContentController.addUserScript(WKUserScript(source:script,injectionTime:.atDocumentStart,forMainFrameOnly:true))
+        } } catch { fixtureError=error }
+        #endif
+        let initialScale=Double(UIFontMetrics(forTextStyle:.body).scaledValue(for:16))/16
+        if let script=try? LocalInterfaceConfiguration.typographyScript(scale:initialScale) {
+            config.userContentController.addUserScript(WKUserScript(source:script,injectionTime:.atDocumentEnd,forMainFrameOnly:true))
+        }
         webView=WKWebView(frame:.zero,configuration:config)
         super.init()
+        if fixtureError != nil { failure=problemText }
         webView.navigationDelegate=self
         webView.isOpaque=false
         webView.backgroundColor = .init(red:0.09,green:0.31,blue:0.24,alpha:1)
@@ -36,7 +48,7 @@ final class WebGameController: NSObject, WKNavigationDelegate {
     }
 
     func start() {
-        guard !started else { return };started=true
+        guard failure == nil,!started else { return };started=true
         do {
             guard let root=Bundle.main.url(forResource:"SharedInterface",withExtension:nil),
                   let expected=Bundle.main.object(forInfoDictionaryKey:"WhistSharedInputFingerprint") as? String else {
@@ -72,9 +84,17 @@ final class WebGameController: NSObject, WKNavigationDelegate {
         }
         decisionHandler(.allow)
     }
+    func refreshTypography() {
+        var scale=Double(UIFontMetrics(forTextStyle:.body).scaledValue(for:16,compatibleWith:webView.traitCollection))/16
+        #if DEBUG
+        if let encoded=ProcessInfo.processInfo.environment["WHIST_UI_FONT_SCALE"],let controlled=Double(encoded) { scale=controlled }
+        #endif
+        guard let script=try? LocalInterfaceConfiguration.typographyScript(scale:scale) else { return }
+        webView.evaluateJavaScript(script)
+    }
     func reload() { ready=false;webView.reload() }
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) { ready=false }
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { ready=true }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { refreshTypography();ready=true }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { failure=problemText }
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { reload() }
     deinit { host?.stop() }
