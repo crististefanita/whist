@@ -19,7 +19,10 @@ curl --fail --location --silent --show-error \
 core_sources="$repo_root/whist-lab-app/game-core/src/main/java"
 names_sources="$repo_root/whist-lab-app/card-table-names/src/main/java"
 bridge_sources="$repo_root/whist-lab-app/ios-bridge/src/main/java"
-mapfile -t java_sources < <(find "$core_sources" "$names_sources" "$bridge_sources" -type f -name '*.java' | sort)
+java_sources=()
+while IFS= read -r source; do
+  java_sources+=("$source")
+done < <(find "$core_sources" "$names_sources" "$bridge_sources" -type f -name '*.java' | LC_ALL=C sort)
 if [[ "${#java_sources[@]}" -eq 0 ]]; then
   echo "No shared Java sources were found." >&2
   exit 3
@@ -27,6 +30,7 @@ fi
 
 "$j2objc_home/j2objc" \
   -source 17 \
+  -encoding UTF-8 \
   -sourcepath "$core_sources:$names_sources:$bridge_sources" \
   -classpath "$annotations" \
   -d "$generated" \
@@ -36,5 +40,6 @@ if ! find "$generated" -type f -name 'WhistGameBridge.h' -print -quit | grep -q 
   echo "The translated bridge header was not generated." >&2
   exit 4
 fi
-test -f "$j2objc_home/lib/libjre_emul.a"
+test -f "$j2objc_home/lib/simulator/libjre_emul.a"
+test -f "$j2objc_home/lib/iphone/libjre_emul.a"
 echo "Translated ${#java_sources[@]} shared Java sources into $generated"

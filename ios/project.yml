@@ -8,7 +8,6 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: ""
-    CODE_SIGNING_ALLOWED: "NO"
 targets:
   WhistLab:
     type: application
@@ -22,8 +21,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ro.whistlab.app.ios
         PRODUCT_NAME: WhistLab
-        MARKETING_VERSION: 0.13.0
-        CURRENT_PROJECT_VERSION: 19
+        MARKETING_VERSION: 0.26.0
+        CURRENT_PROJECT_VERSION: 1
         INFOPLIST_KEY_CFBundleDisplayName: Whist Lab
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.card-games
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
@@ -33,7 +32,8 @@ targets:
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
         TARGETED_DEVICE_FAMILY: "1,2"
         HEADER_SEARCH_PATHS: "$(inherited) $(J2OBJC_HOME)/include $(SRCROOT)/build/generated/**"
-        LIBRARY_SEARCH_PATHS: "$(inherited) $(J2OBJC_HOME)/lib"
+        LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]: "$(inherited) $(J2OBJC_HOME)/lib/simulator"
+        LIBRARY_SEARCH_PATHS[sdk=iphoneos*]: "$(inherited) $(J2OBJC_HOME)/lib/iphone"
         OTHER_LDFLAGS: "$(inherited) -ljre_emul -liconv"
         # J2ObjC emits manual-reference-counted Objective-C by default.
         CLANG_ENABLE_OBJC_ARC: NO
@@ -41,6 +41,7 @@ targets:
     scheme:
       testTargets:
         - WhistLabTests
+        - WhistLabUITests
   WhistLabTests:
     type: bundle.unit-test
     platform: iOS
@@ -51,6 +52,19 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ro.whistlab.app.ios.tests
+        GENERATE_INFOPLIST_FILE: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+  WhistLabUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: WhistLabUITests
+    dependencies:
+      - target: WhistLab
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ro.whistlab.app.ios.uitests
         GENERATE_INFOPLIST_FILE: YES
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
         TARGETED_DEVICE_FAMILY: "1,2"

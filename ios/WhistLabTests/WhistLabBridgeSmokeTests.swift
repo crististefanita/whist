@@ -48,6 +48,29 @@ final class WhistLabBridgeSmokeTests: XCTestCase {
         XCTAssertTrue(WhistGameBridge.currentState().isEmpty)
     }
 
+    func testSeventeenCardCheckpointRestoresOnThreePlayerOhHell() throws {
+        let json = WhistGameBridge.startGame(
+            withPlayerCount: 3, mode: "OH_HELL", difficulty: "NORMAL",
+            humanName: "Tester", streakBonuses: false, streakPoints: 5,
+            allowZeroGame: false, seed: 20261201)
+        let initial = try Self.state(json)
+        XCTAssertEqual(initial["handSize"] as? Int, 17)
+        XCTAssertEqual((initial["hand"] as? [Any])?.count, 17)
+        let checkpoint = WhistGameBridge.saveCheckpoint()
+        XCTAssertFalse(checkpoint.isEmpty)
+        XCTAssertEqual(json, WhistGameBridge.restoreGame(withCheckpoint: checkpoint))
+    }
+
+    func testRejectedBidKeepsTheNativeSessionPlayable() throws {
+        let initial = WhistGameBridge.startGame(
+            withPlayerCount: 4, mode: "ROMANIAN_WHIST", difficulty: "HARD",
+            humanName: "Tester", streakBonuses: true, streakPoints: 10,
+            allowZeroGame: true, seed: 20261201)
+        XCTAssertNil(try Self.state(initial)["error"])
+        XCTAssertNotNil(try Self.state(WhistGameBridge.submitBid(withBid: 99))["error"])
+        XCTAssertEqual(initial, WhistGameBridge.currentState())
+    }
+
     private static func state(_ json: String) throws -> [String: Any] {
         try XCTUnwrap(JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
     }
