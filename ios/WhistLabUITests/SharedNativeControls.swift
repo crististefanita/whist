@@ -4,7 +4,7 @@ import XCTest
 enum SharedNativeControls {
     static func hand(_ app:XCUIApplication, language:String="en") -> XCUIElement {
         app.webViews.descendants(matching:.any).matching(NSPredicate(format:"label == %@",
-            language == "ro" ? "Cărțile tale":"Your hand")).firstMatch
+            language == "ro" ? "Cărțile tale":"Your cards")).firstMatch
     }
 
     static func chooseRomanian(_ app:XCUIApplication) {
