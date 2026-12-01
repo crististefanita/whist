@@ -25,9 +25,12 @@ artifact, and validate signing and distribution independently from Android. The
 policy must then explicitly make iOS an active release target; documentation or a
 successful Android release cannot do this implicitly.
 
-The retained [iOS workflow](../../.github/workflows/ios.yml) can still be invoked
-for isolated engineering checks. Such a run does not qualify a release while the
-policy marks iOS as parked.
+The standalone [iOS workflow](../../.github/workflows/ios.yml) performs native
+engineering checks: it translates the shared engine, compiles SwiftUI, exercises a
+scored hand and native checkpoint persistence, and runs an iPhone simulator journey
+with screenshots. The game executes locally inside the app; the runner supplies
+the Mac and Xcode used for qualification. Such a run does not qualify a release while
+the policy marks iOS as parked.
 
 [Apple platform releases](https://developer.apple.com/news/releases/) ·
 [Xcode system requirements](https://developer.apple.com/xcode/system-requirements/) ·

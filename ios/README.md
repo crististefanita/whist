@@ -2,7 +2,7 @@
 
 ## Overview
 
-The native target iOS is separated from the Android APK and requires qualification on Xcode and simulator prior to distribution.
+The iOS application embeds the shared Java engine through J2ObjC and presents it with SwiftUI. The game runs locally in the application, without a game server. The Android APK remains a separate Android artifact.
 
 
 ```mermaid
@@ -16,46 +16,61 @@ flowchart LR
 <details>
 <summary>Legend — ownership and verification boundary</summary>
 
-The native translation route is parked. JVM bridge checks exercise the Java contract; they do not establish simulator execution, an IPA build or iOS distribution. Resume native qualification only against an explicitly reviewed Apple toolchain and platform scope.
+Native engineering checks exercise the translated engine and the SwiftUI application. JVM bridge checks alone do not establish simulator execution. The release policy remains parked for iOS while this separate simulator path is qualified.
 
 </details>
 
 ## Status
 
-The native iOS target is parked. The project records a SwiftUI adapter and a J2ObjC
-translation path for the shared Java engine, keeping rules, bids, scoring, opponents
-and action validation single-sourced. This design is not a supported or
-release-qualified application; the adapter exposes only public state and human actions.
+Native simulator qualification is in progress. Rules, bids, scoring, opponents and
+action validation remain in the shared Java engine. The adapter exposes public
+state and validated human actions, with a device-local checkpoint. No RAG or Android
+release behavior is enabled or changed by this engineering run.
 
 The deployment and simulator values in project files are implementation settings, not a
-current support matrix. No iOS runner, simulator, physical device, signed IPA or distribution
-result is included in active releases. Resume this platform only after its scope and a current
-Apple toolchain baseline are reviewed and the qualification workflow passes.
+current support matrix. No physical-device installation, signed IPA or distribution
+result is included in active releases. A successful native workflow demonstrates
+only the simulator/device compilation and checks that actually ran. Full visual and
+feature parity with the Android/Web presentation modules is a separate acceptance boundary.
 
 ## Structure
 
 | Path | Role |
 |---|---|
 | `WhistLab/` | SwiftUI interface, screen model, local checkpoint and Objective-C bridge. |
-| `WhistLabTests/` | Smoke tests for the translated engine, intended for the simulator. |
+| `WhistLabTests/` | Translated-engine checks and isolated native checkpoint components. |
+| `WhistLabUITests/` | Native bid, play, score, termination, relaunch and next-hand journey. |
 | `project.yml` | XcodeGen configuration, iOS identifier and deployment target. |
 | `scripts/prepare-shared-core.sh` | Translate Java sources and check J2ObjC artifacts. |
+| `scripts/select-simulator.py` | Select an installed, available iPhone simulator or fail explicitly. |
 | `../whist-lab-app/ios-bridge/` | API iOS and JVM tests for the bridge contract. |
 
 ## Development and verification
 
-- **Requirements:** macOS, Xcode 27.2, JDK 21, Homebrew, XcodeGen and J2ObjC 3.1.
-  Windows Development Machine does not include Xcode.
-- **Workflow:** the repository retains a separate iOS CI path for shared-engine checks.
-  Its result is not required by Android releases and does not qualify iOS support or distribution.
+- **Requirements:** macOS, Xcode with an installed iOS simulator, JDK 21, XcodeGen and
+  J2ObjC 3.1 at the workflow's pinned full commit. Windows does not include Xcode.
+- **Workflow:** the [standalone native check](../.github/workflows/ios.yml) records the
+  installed Apple toolchain, builds the native engine, runs components and one UI
+  journey, then compiles an unsigned device target. Its result does not qualify distribution.
 - **Native dependencies:** project connects `libjre_emul` and `libiconv`, necessary
   J2ObjC runtime. See [Guide iOS](../docs/platform/ATF_iOSDelivery.md).
 
 ```sh
-cd whist-lab-app
-./gradlew :game-core:test :ios-bridge:test
+export J2OBJC_HOME=/absolute/path/to/j2objc/dist
+bash ios/scripts/prepare-shared-core.sh "$J2OBJC_HOME"
+xcodegen generate --spec ios/project.yml --project ios
+IOS_DEVICE=$(python3 ios/scripts/select-simulator.py)
+xcodebuild test -project ios/WhistLab.xcodeproj -scheme WhistLab \
+  -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
+  -parallel-testing-enabled NO -derivedDataPath /absolute/external/build \
+  -resultBundlePath /absolute/external/results.xcresult CODE_SIGNING_ALLOWED=NO
 ```
 
 - A simulator build is not a signed IPA and does not install on an iPhone.
+- Screenshots and assertions are retained in the Xcode result bundle. Component
+  cases cover public-state privacy, rejected commands, malformed saves, scored-hand
+  persistence and the 17-card checkpoint in three-player Descending.
+- The compiler cache is specific to its source revision, OS, architecture and Xcode.
+  The simulator is selected from the installed inventory rather than an assumed model.
 - Publication via TestFlight or App Store requires Apple archiving and signing;
   distribution steps iOS remain separate from Android APK.

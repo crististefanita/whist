@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/ios.yml'
       - 'ios/**'
+      - '!ios/**/*.md'
       - 'whist-lab-app/game-core/src/main/**'
       - 'whist-lab-app/card-table-names/src/main/**'
       - 'whist-lab-app/ios-bridge/src/main/**'
@@ -12,6 +13,7 @@ on:
     paths:
       - '.github/workflows/ios.yml'
       - 'ios/**'
+      - '!ios/**/*.md'
       - 'whist-lab-app/game-core/src/main/**'
       - 'whist-lab-app/card-table-names/src/main/**'
       - 'whist-lab-app/ios-bridge/src/main/**'
@@ -45,7 +47,7 @@ jobs:
           xcrun simctl list runtimes
           echo "xcode=$(xcodebuild -version | tr '\n' '-' | tr -d ' ')" >> "$GITHUB_OUTPUT"
           command -v xcodegen || brew install xcodegen
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         id: compiler
         with:
           path: .ios-toolchain/dist
@@ -58,7 +60,13 @@ jobs:
           git -C .ios-toolchain checkout "$J2OBJC_REVISION"
           test "$(git -C .ios-toolchain rev-parse HEAD)" = "$J2OBJC_REVISION"
           make -C .ios-toolchain -j3 translator_dist
-          make -C .ios-toolchain/jre_emul -j3 lib
+          WARNINGS="-Wno-error=implicit-const-int-float-conversion" make -C .ios-toolchain/jre_emul -j3 lib
+      - name: Retain the completed native compiler independently of app tests
+        if: steps.compiler.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .ios-toolchain/dist
+          key: ${{ steps.compiler.outputs.cache-primary-key }}
       - name: Translate the unchanged shared game engine
         run: bash ios/scripts/prepare-shared-core.sh "$J2OBJC_HOME"
       - name: Generate the native project and select an installed simulator
