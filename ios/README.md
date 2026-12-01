@@ -77,5 +77,9 @@ xcodebuild test -project ios/WhistLab.xcodeproj -scheme WhistLab \
   evaluated through a local variable. Staging applies that equivalent rewrite only
   to the iOS copy, rejects unexpected source changes, and records original/staged
   SHA-256 values in `ios/build/java-source-provenance.json`.
+- The pinned compiler also needs explicit canonical assignments for the reviewed
+  compact record constructors. Staging preserves validation and parameter
+  normalization, appends the equivalent field assignments, and rejects a changed
+  constructor inventory. The original shared Java files are never rewritten.
 - Publication via TestFlight or App Store requires Apple archiving and signing;
   distribution steps iOS remain separate from Android APK.
