@@ -1,6 +1,12 @@
 package ro.whistlab.ios;
 
 import org.junit.Test;
+import ro.whistlab.app.bidding.HumanBidSelection;
+import ro.whistlab.core.ai.policy.AiPolicy;
+import ro.whistlab.core.config.AiDifficulty;
+import ro.whistlab.core.config.GameConfig;
+import ro.whistlab.core.rules.GameMode;
+import ro.whistlab.core.session.GameSession;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import atf.gradle.audit.GradleAuditedTest;
@@ -62,6 +68,29 @@ public final class WhistGameBridgeComponentTest extends GradleAuditedTest {
 
         assertTrue(response.has("error"));
         assertTrue(WhistGameBridge.currentState().isEmpty());
+    }
+
+    @Test
+    public void humanAdviceMatchesAndroidRegardlessOfOpponentDifficulty() {
+        long seed = 20261202L;
+        for (AiDifficulty difficulty : AiDifficulty.values()) {
+            GameSession reference = GameSession.newGame(GameConfig.newMatch(
+                    3, GameMode.ROMANIAN_WHIST, difficulty, seed, true, 10, true), "Tester");
+            while (reference.snapshot().biddingSeat() != 0) {
+                var state = reference.snapshot();
+                reference.submitBid(state.biddingSeat(), AiPolicy.chooseBid(state, state.biddingSeat(), difficulty));
+            }
+            var before = reference.snapshot();
+            int expected = new HumanBidSelection().request(reference).orElseThrow().evaluate();
+            JSONObject actual = new JSONObject(WhistGameBridge.startGame(
+                    3, "ROMANIAN_WHIST", difficulty.name(), "Tester", true, 10, true, seed));
+            GradleInputs.fixture("Same Android/iOS human advice", "seed", seed, "players", 3,
+                    "opponent difficulty", difficulty, "Android recommendation", expected);
+            assertEquals(expected, actual.getInt("recommendedBid"));
+            assertEquals(1, expected);
+            assertEquals(before, reference.snapshot());
+            assertTrue(actual.getJSONArray("players").getJSONObject(0).isNull("bid"));
+        }
     }
 
     private static String startGame() {

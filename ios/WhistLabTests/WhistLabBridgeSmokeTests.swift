@@ -71,6 +71,21 @@ final class WhistLabBridgeSmokeTests: XCTestCase {
         XCTAssertEqual(initial, WhistGameBridge.currentState())
     }
 
+    func testHumanAdviceKeepsTheAndroidRegressionWithNormalOrHardOpponents() throws {
+        for difficulty in ["NORMAL", "HARD"] {
+            let initial = try Self.state(WhistGameBridge.startGame(
+                withPlayerCount: 3, mode: "ROMANIAN_WHIST", difficulty: difficulty,
+                humanName: "Tester", streakBonuses: true, streakPoints: 10,
+                allowZeroGame: true, seed: 20261202))
+            XCTAssertEqual(initial["phase"] as? String, "BIDDING")
+            XCTAssertEqual(initial["biddingSeat"] as? Int, 0)
+            XCTAssertEqual(initial["recommendedBid"] as? Int, 1,
+                           "The Android human-advice fixture must survive native translation")
+            let players = try XCTUnwrap(initial["players"] as? [[String: Any]])
+            XCTAssertTrue(players[0]["bid"] is NSNull, "Advice does not submit the human bid")
+        }
+    }
+
     private static func state(_ json: String) throws -> [String: Any] {
         try XCTUnwrap(JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
     }

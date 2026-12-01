@@ -10,11 +10,11 @@ Whist Lab is a local trick-taking game for 3–6 players and a laboratory for ve
 |---|---|---|
 | Rules and policy | `game-core`, `whist-presentation`, `ai-lab`, `card-table-names` | Legal commands, scoring, Whist projections and offline policy evaluation. |
 | Shared presentation | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Portable table contracts with platform-specific Android and Web rendering adapters. |
-| Applications | `app` | Android client; the browser client is built from `card-table-web`. |
+| Applications | `app`, `ios/` | Android client and an experimental local SwiftUI client; the browser client is built from `card-table-web`. |
 | Verification | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Rule validation, Android scenarios, component evidence and project governance. |
 | Release | `release-tools`, `scripts/`, `release/` | RAG qualification, build orchestration and the current delivery dossier. |
 
-The declared `ios-bridge` module is parked; iOS builds and qualification are out of scope.
+The `ios-bridge` module supports a separate native simulator path. iOS release qualification remains parked, and Android–iOS feature and display parity is not established. [iOS scope](docs/platform/ATF_iOSDelivery.md)
 
 <details>
 <summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
@@ -24,11 +24,12 @@ The declared `ios-bridge` module is parked; iOS builds and qualification are out
 | Java 21 · Java 17 bytecode targets | Maven ATF, validation and release tooling run on Java 21; Android and shared Gradle modules target Java 17. | [Maven compiler](pom.xml) · [Android UI module](whist-lab-app/atf-card-table-ui/build.gradle) |
 | Maven · Gradle 9.6.1 | Maven owns the ATF reactor; the pinned Gradle wrapper builds the Android app, shared presentation and JVM policy modules. | [Maven reactor](pom.xml) · [Gradle wrapper](whist-lab-app/gradle/wrapper/gradle-wrapper.properties) |
 | Android Gradle Plugin 9.5.0 · Android SDK 36 | Builds the native application and reusable Android table widgets. | [Gradle build](whist-lab-app/build.gradle) · [Android app](whist-lab-app/app/build.gradle) |
+| SwiftUI · Xcode · J2ObjC 3.1 | Builds and tests the experimental local iOS adapter with the translated Java engine. | [Native project](ios/project.yml) · [iOS workflow](.github/workflows/ios.yml) |
 | TeaVM 0.15.0 | Compiles the Java game path for the static browser edition. | [Browser dependencies](atf-ui-browser/pages/teavm-dependencies.xml) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Maven governance/scenario tests and Gradle unit/component tests. | [Maven versions](pom.xml) · [Gradle audit fixtures](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publishes auditable HTML for selected component and platform suites. Unit tests remain outside Extent. | [Reporting library contract](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
 | Playwright for Java 1.49.0 · Node.js | Headless browser interaction, static-site checks and offline policy tooling. | [Playwright dependency](atf-tests/pom.xml) · [Browser checks](atf-ui-browser/README.md) · [AI laboratory](whist-lab-app/ai-lab/README.md) |
-| GitHub Actions | Builds and deploys the static browser edition from `main`; provides a manually dispatched, source-pinned component qualification workflow. | [Pages workflow](.github/workflows/whist-pages.yml) · [Component qualification](.github/workflows/whist-components.yml) |
+| GitHub Actions | Builds and deploys the static browser edition from `main`; provides source-pinned component qualification and a separate native iOS engineering workflow. | [Pages workflow](.github/workflows/whist-pages.yml) · [Component qualification](.github/workflows/whist-components.yml) · [iOS engineering](.github/workflows/ios.yml) |
 | PowerShell 7 | Coordinates isolated verification, RAG and release preparation. | [Script entry points](scripts/README.md) · [Release tools](release-tools/README.md) |
 
 The versions above summarize the current build declarations; the linked POMs, Gradle files and dependency manifests remain authoritative.
@@ -73,14 +74,14 @@ flowchart LR
 
 ### Engine and platforms
 
-This map shows direct native application dependencies. The browser path is described above; the parked bridge remains visible because it is still declared by the default Gradle build.
+This map shows direct native application dependencies. The browser path is described above; the experimental iOS bridge remains visible because it is declared by the default Gradle build.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
     app["Android app"]
     card_table_android["card-table-android"]
-    ios["iOS · parked"]
+    ios["iOS · engineering"]
     ios_bridge["ios-bridge"]
     game_core["game-core"]
     whist_presentation["Whist projection"]
@@ -96,11 +97,11 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — dependency direction and parked scope</summary>
+<summary>Legend — dependency direction and release scope</summary>
 
 - Arrows point from consumer to dependency. The module inventory and dependency configurations below are checked against the POMs and Gradle files.
 - `game-core` owns rules, scoring and AI decisions. A playing policy receives its own hand and public table information; offline evaluation belongs to `ai-lab`.
-- Android owns screens, preferences and checkpoints. The parked iOS bridge does not imply an active IPA build or simulator qualification. [Platform scope](docs/platform/ATF_iOSDelivery.md)
+- Android owns screens, preferences and checkpoints. The native simulator path verifies local play and checkpoints; it does not establish APK presentation parity or signed iOS distribution. [Platform scope](docs/platform/ATF_iOSDelivery.md)
 
 </details>
 
@@ -142,6 +143,7 @@ Direct dependencies use the configuration declared by the consuming module.
 | Gradle | game-core | implementation | card-table-names |
 | Gradle | game-core | testImplementation | ai-lab |
 | Gradle | ios-bridge | implementation | game-core |
+| Gradle | ios-bridge | testImplementation | whist-presentation |
 | Gradle | shared fixtures | testImplementation | test-audit |
 
 The Gradle table describes default-build modules and direct dependencies between them. The `shared fixtures` row describes shared test configuration. Maven lists direct dependencies from the ATF group and uses `compile` when a POM omits scope.

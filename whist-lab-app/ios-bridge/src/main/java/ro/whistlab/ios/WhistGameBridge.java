@@ -2,6 +2,7 @@ package ro.whistlab.ios;
 
 import com.google.j2objc.annotations.ObjectiveCName;
 import ro.whistlab.core.ai.policy.AiPolicy;
+import ro.whistlab.core.ai.engine.MonteCarloAi;
 import ro.whistlab.core.config.AiDifficulty;
 import ro.whistlab.core.config.GameConfig;
 import ro.whistlab.core.model.Card;
@@ -175,7 +176,8 @@ public final class WhistGameBridge {
                 .append("\"bidTotal\":").append(state.bidTotal()).append(',')
                 .append("\"recommendedBid\":");
         if (state.phase() == GamePhase.BIDDING && state.biddingSeat() == 0) {
-            json.append(AiPolicy.chooseBid(state, 0, session.config().aiDifficulty()));
+            // Human advice uses the same advanced evaluator as Android, independent of opponent level.
+            json.append(MonteCarloAi.chooseBid(MonteCarloAi.observe(state, 0)));
         } else {
             json.append("null");
         }
