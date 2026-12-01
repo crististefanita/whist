@@ -29,15 +29,15 @@ final class WhistLabBridgeSmokeTests: XCTestCase {
         let legalCards = try XCTUnwrap(playing["legalCards"] as? [[String: Any]])
         let card = try XCTUnwrap(legalCards.first)
 
-        let completedJson = WhistGameBridge.playCard(
+        let completedJson = try XCTUnwrap(WhistGameBridge.playCard(
             withSuitName: try XCTUnwrap(card["suit"] as? String),
-            rank: Int32(try XCTUnwrap(card["rank"] as? Int)))
+            rank: Int32(try XCTUnwrap(card["rank"] as? Int))))
         let completedHand = try Self.state(completedJson)
         XCTAssertEqual(completedHand["phase"] as? String, "SCORE")
         XCTAssertEqual((completedHand["history"] as? [[String: Any]])?.count, 4)
         XCTAssertEqual((completedHand["scoreHistory"] as? [[String: Any]])?.count, 1)
 
-        let checkpoint = WhistGameBridge.saveCheckpoint()
+        let checkpoint = try XCTUnwrap(WhistGameBridge.saveCheckpoint())
         XCTAssertFalse(checkpoint.isEmpty)
         XCTAssertEqual(completedJson, WhistGameBridge.restoreGame(withCheckpoint: checkpoint))
     }
@@ -45,27 +45,27 @@ final class WhistLabBridgeSmokeTests: XCTestCase {
     func testInvalidCheckpointReturnsBridgeErrorWithoutObjectiveCException() throws {
         let response = try Self.state(WhistGameBridge.restoreGame(withCheckpoint: "not-base64"))
         XCTAssertNotNil(response["error"] as? String)
-        XCTAssertTrue(WhistGameBridge.currentState().isEmpty)
+        XCTAssertTrue(try XCTUnwrap(WhistGameBridge.currentState()).isEmpty)
     }
 
     func testSeventeenCardCheckpointRestoresOnThreePlayerDescending() throws {
-        let json = WhistGameBridge.startGame(
+        let json = try XCTUnwrap(WhistGameBridge.startGame(
             withPlayerCount: 3, mode: "DESCENDING", difficulty: "NORMAL",
             humanName: "Tester", streakBonuses: false, streakPoints: 5,
-            allowZeroGame: false, seed: 20261201)
+            allowZeroGame: false, seed: 20261201))
         let initial = try Self.state(json)
         XCTAssertEqual(initial["handSize"] as? Int, 17)
         XCTAssertEqual((initial["hand"] as? [Any])?.count, 17)
-        let checkpoint = WhistGameBridge.saveCheckpoint()
+        let checkpoint = try XCTUnwrap(WhistGameBridge.saveCheckpoint())
         XCTAssertFalse(checkpoint.isEmpty)
         XCTAssertEqual(json, WhistGameBridge.restoreGame(withCheckpoint: checkpoint))
     }
 
     func testRejectedBidKeepsTheNativeSessionPlayable() throws {
-        let initial = WhistGameBridge.startGame(
+        let initial = try XCTUnwrap(WhistGameBridge.startGame(
             withPlayerCount: 4, mode: "ROMANIAN_WHIST", difficulty: "HARD",
             humanName: "Tester", streakBonuses: true, streakPoints: 10,
-            allowZeroGame: true, seed: 20261201)
+            allowZeroGame: true, seed: 20261201))
         XCTAssertNil(try Self.state(initial)["error"])
         XCTAssertNotNil(try Self.state(WhistGameBridge.submitBid(withBid: 99))["error"])
         XCTAssertEqual(initial, WhistGameBridge.currentState())
