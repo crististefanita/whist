@@ -127,6 +127,7 @@ public final class WhistGameBridge {
     }
 
     private static String errorJson(RuntimeException error) {
+        error.printStackTrace();
         String message = error.getMessage();
         if (message == null || message.isBlank()) message = error.getClass().getSimpleName();
         return "{\"error\":" + quoted(message) + "}";

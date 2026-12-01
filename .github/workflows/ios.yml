@@ -75,7 +75,7 @@ jobs:
         run: |
           xcodegen generate --spec ios/project.yml --project ios
           echo "IOS_DEVICE=$(python3 ios/scripts/select-simulator.py)" >> "$GITHUB_ENV"
-      - name: Build and test actual iOS binaries
+      - name: Build the native application and test binaries
         run: |
           set -euo pipefail
           xcodebuild build-for-testing \
@@ -83,14 +83,33 @@ jobs:
             -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
             CODE_SIGNING_ALLOWED=NO
+      - name: Boot the installed iPhone simulator
+        timeout-minutes: 7
+        run: |
           xcrun simctl boot "$IOS_DEVICE" || true
           xcrun simctl bootstatus "$IOS_DEVICE" -b
+      - name: Verify native engine and persistence components
+        timeout-minutes: 6
+        run: |
           xcodebuild test-without-building \
             -project ios/WhistLab.xcodeproj -scheme WhistLab \
             -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
             -parallel-testing-enabled NO \
+            -only-testing:WhistLabTests \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 90 -maximum-test-execution-time-allowance 180 \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
-            -resultBundlePath "$RUNNER_TEMP/whist-ios/TestResults.xcresult" \
+            -resultBundlePath "$RUNNER_TEMP/whist-ios/Components.xcresult" \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Verify the local iPhone game journey
+        timeout-minutes: 6
+        run: |
+          xcodebuild test-without-building \
+            -project ios/WhistLab.xcodeproj -scheme WhistLab \
+            -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
+            -parallel-testing-enabled NO -only-testing:WhistLabUITests \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 180 \
+            -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
+            -resultBundlePath "$RUNNER_TEMP/whist-ios/Journey.xcresult" \
             CODE_SIGNING_ALLOWED=NO
       - name: Compile the device application without distribution signing
         run: |
@@ -102,16 +121,19 @@ jobs:
       - name: Export native test screenshots
         if: always()
         run: |
-          if [ -d "$RUNNER_TEMP/whist-ios/TestResults.xcresult" ]; then
-            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/whist-ios/TestResults.xcresult" --output-path "$RUNNER_TEMP/whist-ios/attachments"
-          fi
+          for suite in Components Journey; do
+            if [ -d "$RUNNER_TEMP/whist-ios/$suite.xcresult" ]; then
+              xcrun xcresulttool export attachments --path "$RUNNER_TEMP/whist-ios/$suite.xcresult" --output-path "$RUNNER_TEMP/whist-ios/attachments/$suite"
+            fi
+          done
       - name: Preserve native results, screenshots and simulator application
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: whist-ios-native-${{ github.sha }}
           path: |
-            ${{ runner.temp }}/whist-ios/TestResults.xcresult
+            ${{ runner.temp }}/whist-ios/Components.xcresult
+            ${{ runner.temp }}/whist-ios/Journey.xcresult
             ${{ runner.temp }}/whist-ios/attachments
             ios/build/java-source-provenance.json
             ${{ runner.temp }}/whist-ios/DerivedData/Build/Products/Debug-iphonesimulator/WhistLab.app

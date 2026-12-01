@@ -90,7 +90,8 @@ struct ContentView: View {
             Section {
                 Button {
                     store.start(playerCount: playerCount, mode: mode.rawValue, hard: hard,
-                                name: playerName, streaks: streaks, bonus: streakPoints,
+                                name: playerName,
+                                streaks: streaks && (mode == .romanian || mode == .longRomanian), bonus: streakPoints,
                                 zeroGame: zeroGame && (mode == .romanian || mode == .longRomanian))
                 } label: {
                     HStack {
