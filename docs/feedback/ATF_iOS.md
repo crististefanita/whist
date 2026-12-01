@@ -58,6 +58,11 @@ Fiecare rezultat păstrează commitul sursă, amprenta intrărilor deținute, to
 
 Nu reproduceți geometria Android prin constante Swift independente și nu declarați paritate vizuală din egalitatea hash-urilor surselor. Proiecția punții poate trece când rendererul, navigarea sau funcția de stocare lipsește.
 
+| Limita de randare rămasă | Corecția și regresia necesare |
+|---|---|
+| Viewport-ul inițial al benzii de licitare | Licitația recomandată poate rămâne în afara zonei vizibile după confirmarea unei vederi pregătite în WebKit. Restabiliți vizibilitatea recomandării după layout-ul confirmat; păstrați derularea manuală ulterioară și nu schimbați recomandarea selectată. Acoperiți o mână lungă cu depășire și una scurtă fără depășire. |
+| Desenul simbolului de atu | Rendererul inclus cere simboluri monocrome ca text, în timp ce zona de atu Android livrată poate folosi desenul emoji al platformei. Definiți un contract explicit reutilizabil pentru simbolul de atu și comparați aceeași culoare la text normal/mărit; nu schimbați implicit referința Android aprobată și nu deduceți identitatea simbolurilor din ID-uri de cărți egale. |
+
 <a id="ios-conformance-parity"></a>
 
 ## IOS-02 — cazuri comune de conformitate și acceptanță nativă

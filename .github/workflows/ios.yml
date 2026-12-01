@@ -45,7 +45,7 @@ on:
         description: Native collection; UI-only is partial qualification and reuses separately admitted components
         type: choice
         default: complete
-        options: [complete, ui-only]
+        options: [complete, ui-only, journey-only]
       native_runner:
         description: Standard macOS runner architecture
         type: choice
@@ -200,7 +200,7 @@ jobs:
           xcrun simctl boot "$IOS_DEVICE" || true
           xcrun simctl bootstatus "$IOS_DEVICE" -b
       - name: Verify native engine and persistence components
-        if: github.event_name != 'workflow_dispatch' || inputs.test_scope != 'ui-only'
+        if: github.event_name != 'workflow_dispatch' || inputs.test_scope == 'complete'
         timeout-minutes: 8
         run: |
           set -o pipefail
@@ -215,12 +215,16 @@ jobs:
             WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/whist-ios/Components.log"
       - name: Verify the local iPhone game journey
         timeout-minutes: 14
+        env:
+          NATIVE_TEST_SCOPE: ${{ inputs.test_scope || 'complete' }}
         run: |
+          target=WhistLabUITests
+          if [ "$NATIVE_TEST_SCOPE" = journey-only ]; then target=WhistLabUITests/WhistLabJourneyTests; fi
           python3 ios/scripts/run-native-ui.py "$IOS_DEVICE" "$RUNNER_TEMP/whist-ios/Journey.log" \
             xcodebuild test-without-building \
             -project ios/WhistLab.xcodeproj -scheme WhistLab \
             -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
-            -parallel-testing-enabled NO -only-testing:WhistLabUITests \
+            -parallel-testing-enabled NO -only-testing:"$target" \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 180 \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
             -resultBundlePath "$RUNNER_TEMP/whist-ios/Journey.xcresult" \
