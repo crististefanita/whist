@@ -40,6 +40,12 @@ on:
       - 'whist-lab-app/app/src/main/res/drawable-nodpi/teo_dedication.png'
       - 'scripts/AtfBrowserToolchain.ps1'
   workflow_dispatch:
+    inputs:
+      native_runner:
+        description: Standard macOS runner architecture
+        type: choice
+        default: macos-15-intel
+        options: [macos-15-intel, macos-15]
 permissions:
   contents: read
   actions: read
@@ -100,7 +106,7 @@ jobs:
   ios-simulator:
     name: Native shared renderer, components and iPhone journey
     needs: shared-interface
-    runs-on: macos-15
+    runs-on: ${{ inputs.native_runner || 'macos-15-intel' }}
     timeout-minutes: 60
     env:
       WHIST_SHARED_INPUT: ${{ needs.shared-interface.outputs.fingerprint }}
