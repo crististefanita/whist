@@ -164,6 +164,17 @@ final class SharedInterfaceRuntimeTests: XCTestCase {
         let expected=try XCTUnwrap((fixture as? [String:Any])?["uiManualTotals"])
         let same=NSDictionary(dictionary:["value":expected]).isEqual(to:["value":actual])
         checks.append(["name":"Mounted score matches the independent JVM oracle","expected":expected,"actual":actual,"passed":same]);XCTAssertTrue(same)
+        let longCheckpoint=try XCTUnwrap((fixture as? [String:Any])?["longHandCheckpoint"] as? String)
+        let advised=try XCTUnwrap((fixture as? [String:Any])?["expectedLongBid"] as? Int)
+        _ = try await controller.webView.callAsyncJavaScript("localStorage.setItem('whistlab:pages:profile:v1',JSON.stringify({name:'Tester',checkpoint:checkpoint,progress:null,rankings:null}));",arguments:["checkpoint":longCheckpoint],in:nil,contentWorld:.page)
+        controller.reload();try await ready(controller)
+        _ = try await controller.webView.callAsyncJavaScript("[...document.querySelectorAll('.whist-home button')].find(button=>button.textContent==='Resume game').click();",arguments:[:],in:nil,contentWorld:.page)
+        let visible=try await waitFor("(()=>{const row=document.querySelector('.whist-match:not([data-preparing]) .bid-strip'),chosen=row?.querySelector('[aria-pressed=true]');if(!row||!chosen)return false;const a=row.getBoundingClientRect(),b=chosen.getBoundingClientRect();return b.left>=a.left-1&&b.right<=a.right+1;})()",controller)
+        let adviceKey=try await controller.webView.callAsyncJavaScript("return document.querySelector('.whist-match .bid-strip [aria-pressed=true]')?.dataset.bid;",arguments:[:],in:nil,contentWorld:.page) as? String
+        checks.append(["name":"Long-hand advice remains selected after native view commitment","expected":"bid:"+String(advised),"actual":adviceKey ?? "missing","passed":adviceKey=="bid:"+String(advised)])
+        checks.append(["name":"The committed overflowing strip exposes the complete advised option","expected":true,"actual":visible,"passed":visible])
+        XCTAssertEqual(adviceKey,"bid:"+String(advised));XCTAssertTrue(visible)
+
     }
 
     private func waitFor(_ expression:String,_ controller:WebGameController) async throws -> Bool {

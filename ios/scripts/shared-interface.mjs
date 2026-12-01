@@ -16,7 +16,7 @@ export const owners = [
   'whist-lab-app/app/src/main/res/drawable-nodpi/teo_dedication.png'
 ];
 const required = ['index.html', 'table.mjs', 'table.css', 'whist-engine.mjs', 'engine-worker.mjs',
-  'local-transport.mjs', 'profile.mjs', 'records.mjs', 'auto-game.mjs', 'collection.mjs', 'display-frame.mjs',
+  'local-transport.mjs', 'profile.mjs', 'records.mjs', 'auto-game.mjs', 'collection.mjs', 'display-frame.mjs', 'bid-viewport.mjs',
   'viewport.mjs', 'Roboto-Regular.ttf', 'Roboto-Bold.ttf', 'card-suits.woff2', 'menu-footer.png'];
 const manifestName = 'bundle-provenance.json';
 export const sha256 = value => createHash('sha256').update(value).digest('hex');

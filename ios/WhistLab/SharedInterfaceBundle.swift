@@ -35,7 +35,7 @@ struct SharedInterfaceBundle {
             }
         }
         guard ["index.html", "whist-engine.mjs", "engine-worker.mjs", "local-transport.mjs",
-               "table.css", "table.mjs", "display-frame.mjs", "Roboto-Regular.ttf", "Roboto-Bold.ttf", "card-suits.woff2"]
+               "table.css", "table.mjs", "display-frame.mjs", "bid-viewport.mjs", "Roboto-Regular.ttf", "Roboto-Bold.ttf", "card-suits.woff2"]
             .allSatisfy(names.contains) else { throw AdmissionError.invalidManifest }
         self.manifest = manifest
         admitted = Dictionary(uniqueKeysWithValues:manifest.files.map { ($0.path,$0) })

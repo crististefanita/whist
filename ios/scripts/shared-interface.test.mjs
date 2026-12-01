@@ -18,12 +18,12 @@ async function fixture(t){
  const ref=execFileSync('git',['-C',checkout,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','-c','commit.gpgsign=false','commit-tree',tree,'-m','Fixture'],{encoding:'utf8'}).trim();
  execFileSync('git',['-C',checkout,'update-ref','HEAD',ref]);
  for(const name of ['index.html','table.mjs','table.css','whist-engine.mjs','engine-worker.mjs','local-transport.mjs',
-  'profile.mjs','records.mjs','auto-game.mjs','collection.mjs','display-frame.mjs','viewport.mjs','Roboto-Regular.ttf','Roboto-Bold.ttf','card-suits.woff2','menu-footer.png'])
+  'profile.mjs','records.mjs','auto-game.mjs','collection.mjs','display-frame.mjs','bid-viewport.mjs','viewport.mjs','Roboto-Regular.ttf','Roboto-Bold.ttf','card-suits.woff2','menu-footer.png'])
   await writeFile(join(site,name),name==='index.html'?'<html data-engine="whist"><meta content="connect-src \'none\'">':'fixture '+name);
  return {checkout,site,source,ref};
 }
 
-test('A sealed bundle retains all immutable asset bytes',async t=>{const f=await fixture(t);await seal(f.checkout,f.site);assert.equal((await verify(f.checkout,f.site)).files.length,16);});
+test('A sealed bundle retains all immutable asset bytes',async t=>{const f=await fixture(t);await seal(f.checkout,f.site);assert.equal((await verify(f.checkout,f.site)).files.length,17);});
 test('The native playback port is required before a bundle can be sealed',async t=>{const f=await fixture(t);await rm(join(f.site,'display-frame.mjs'));await assert.rejects(seal(f.checkout,f.site),/missing display-frame.mjs/);});
 test('Empty deployment metadata is excluded explicitly before immutable asset admission',async t=>{
  const f=await fixture(t);await writeFile(join(f.site,'.nojekyll'),'');
@@ -44,3 +44,5 @@ test('Unlisted assets and missing manifests cannot pass admission',async t=>{con
 test('Forged fingerprints and source inventories cannot pass admission',async t=>{const f=await fixture(t);await seal(f.checkout,f.site);const path=join(f.site,'bundle-provenance.json');const manifest=JSON.parse(await readFile(path));manifest.inputs=[];await writeFile(path,JSON.stringify(manifest));await assert.rejects(verify(f.checkout,f.site),/owned production inputs/);});
 
 test('A tracked source under an escaping directory link is refused',async t=>{const f=await fixture(t);const foreign=join(f.checkout,'..','outside');await mkdir(foreign);await writeFile(join(foreign,'table.mjs'),'production\n');await rm(f.source,{recursive:true});await symlink(foreign,f.source,'junction');await assert.rejects(fingerprint(f.checkout),/source escapes checkout/);});
+
+test('The committed bid viewport adapter is required by native bundles',async t=>{const f=await fixture(t);await rm(join(f.site,'bid-viewport.mjs'));await assert.rejects(seal(f.checkout,f.site),/missing bid-viewport.mjs/);});
