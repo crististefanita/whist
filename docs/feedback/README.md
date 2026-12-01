@@ -43,8 +43,8 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 
 | ID | Priority | Score | ToDo remaining and short closing criterion |
 |---|---:|---:|---|
-| IOS-01 | P1 | 96 | Qualify the bundled shared interface on iOS: table/card geometry, actor/collection, menus, profile, achievements, rankings and history markings. Implementation reuses the complete renderer; paired native visual and lifecycle acceptance remains open. [Register](ATF_iOS.md#ios-presentation-parity) |
-| IOS-02 | P1 | 95 | Shared checkpoint/action comparisons already execute in the real WebKit Worker, with a separate JVM score oracle. Qualify mounted human-to-AI playback, native restart and matched Android/iPhone rendering; host/API success does not establish these remaining boundaries. [Register](ATF_iOS.md#ios-conformance-parity) |
+| IOS-01 | P1 | 96 | Paired native checkpoints provide geometry and text observations. Initial advice visibility and trump suit ink still differ from Android; correct the committed-layout and explicit ink contracts, then qualify remaining surfaces. [Register](ATF_iOS.md#ios-presentation-parity) |
+| IOS-02 | P1 | 95 | Reusable Worker/checkpoint comparisons and independent JVM scores are available. Complete corrected history/AutoGame/process-restart UI acceptance and bind the remaining visual-role assertions to Android/iOS observations; accessibility slots and painted faces have distinct semantics. [Register](ATF_iOS.md#ios-conformance-parity) |
 | AND-02 | P1 | 92 | Qualify the active actor, stable geometry and visible hand in bidding, play and AutoGame on the APK, for 3–6 players, RO/EN and enlarged text. [Register](ATF_Android.md) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on fresh lots; atomic sample admission and finite-model frequency oracles do not establish posterior calibration or playing-strength gains. [Register](ATF_Ai.md) |
 | UI-04 | P1 | 90 | Qualify mounted Whist bindings, native font visibility and late-owner repaint on an identified renderer; controlled binding components remain separate from glyph acceptance. [Register](ATF_CardUi_Extraction.md#ui-three-module-plan) |

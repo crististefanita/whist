@@ -58,6 +58,11 @@ Every result retains the source commit, owned-input fingerprint, native toolchai
 
 Do not reproduce Android geometry as unrelated Swift constants or declare visual parity from equal source hashes. A bridge projection can pass while the renderer, navigation or storage feature is missing.
 
+| Remaining rendering boundary | Required correction and regression |
+|---|---|
+| Initial bid-strip viewport | The advised bid can remain outside the visible band after a prepared view is committed on WebKit. Restore initial recommendation visibility after committed layout; preserve later manual scrolling and do not change the selected advice. Cover an overflowing long hand as well as a non-overflowing short hand. |
+| Trump suit ink | The bundled renderer requests monochrome suit text while the shipped Android trump tile can use platform emoji ink. Define one explicit reusable trump-ink contract and compare the same suit at normal/enlarged text; do not silently change the approved Android reference or infer glyph identity from equal card IDs. |
+
 <a id="ios-conformance-parity"></a>
 
 ## IOS-02 — shared conformance cases and native acceptance
