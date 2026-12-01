@@ -25,9 +25,12 @@ artefactul Apple declarat și validați separat semnarea și distribuția față
 Android. Politica trebuie apoi să declare explicit iOS ca platformă activă de
 release; documentația sau un release Android reușit nu pot face acest lucru implicit.
 
-Workflow-ul [iOS](../../.github/workflows/ios.yml) păstrat poate fi invocat
-separat pentru verificări de inginerie. O astfel de rulare nu califică un release
-cât timp politica marchează iOS drept pus în așteptare.
+[Workflow-ul iOS](../../.github/workflows/ios.yml) separat execută verificări native
+de inginerie: traduce motorul comun, compilează SwiftUI, exercită o mână cu scor și
+persistența checkpoint-ului nativ, apoi rulează un parcurs în simulatorul iPhone,
+cu capturi. Jocul se execută local în aplicație; runner-ul furnizează Mac-ul și
+Xcode-ul folosite pentru calificare. O astfel de rulare nu califică un release cât
+timp politica marchează iOS drept pus în așteptare.
 
 [Versiuni Apple](https://developer.apple.com/news/releases/) ·
 [Cerințe de sistem Xcode](https://developer.apple.com/xcode/system-requirements/) ·

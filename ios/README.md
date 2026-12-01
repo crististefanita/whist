@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Ținta nativă iOS este separată de APK-ul Android și necesită calificare pe Xcode și simulator înainte de distribuire.
+Aplicația iOS include motorul Java comun prin J2ObjC și îl prezintă prin SwiftUI. Jocul rulează local în aplicație, fără server de joc. APK-ul Android rămâne un artefact Android separat.
 
 
 ```mermaid
@@ -16,46 +16,66 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și limita verificării</summary>
 
-Traseul traducerii native este suspendat. Verificările JVM ale punții exercită contractul Java; nu demonstrează execuție pe simulator, build IPA sau distribuție iOS. Reia calificarea nativă numai față de un toolchain Apple și un scop de platformă revizuite explicit.
+Verificările native de inginerie exercită motorul tradus și aplicația SwiftUI. Verificările JVM ale punții nu demonstrează singure execuția în simulator. Politica de release rămâne în așteptare pentru iOS pe durata calificării acestei căi separate de simulator.
 
 </details>
 
 ## Stare
 
-Ținta nativă iOS este pusă în așteptare. Proiectul păstrează un adaptor SwiftUI și o
-cale de traducere J2ObjC pentru motorul Java comun, astfel încât regulile și licitațiile,
-scorul, adversarii și validarea acțiunilor să rămână într-o singură implementare; această
-arhitectură nu reprezintă o aplicație suportată sau calificată pentru release. Adaptorul expune doar starea publică și acțiunile omului.
+Calificarea nativă în simulator este în curs. Regulile, licitațiile, scorul, adversarii și
+validarea acțiunilor rămân în motorul Java comun. Adaptorul expune starea publică și
+acțiunile validate ale omului, cu un checkpoint local dispozitivului. Această rulare
+de inginerie nu activează și nu modifică RAG sau comportamentul release-ului Android.
 
 Valorile deployment și simulator din fișiere sunt setări de implementare, nu o matrice
-curentă de suport. Release-urile active nu includ un runner iOS, simulator, dispozitiv
-fizic, IPA semnat sau rezultat de distribuție. Reluăm platforma numai după revizuirea
-scopului și a unei baze curente de toolchain Apple, apoi după trecerea workflow-ului de calificare.
+curentă de suport. Release-urile active nu includ instalare pe dispozitiv fizic, IPA
+semnat sau rezultat de distribuție. Un workflow nativ reușit demonstrează numai
+compilările pentru simulator/dispozitiv și verificările executate efectiv. Paritatea
+vizuală și funcțională completă cu modulele de prezentare Android/Web este o limită separată de acceptanță.
 
 ## Structură
 
 | Cale | Rol |
 |---|---|
 | `WhistLab/` | Interfața SwiftUI, modelul ecranului, checkpoint-ul local și puntea Objective-C. |
-| `WhistLabTests/` | Smoke test pe motorul tradus, rulat în simulator. |
+| `WhistLabTests/` | Verificări ale motorului tradus și componente izolate pentru checkpoint-ul nativ. |
+| `WhistLabUITests/` | Parcurs nativ: licitare, joc, scor, închidere, redeschidere și mâna următoare. |
 | `project.yml` | Configurația XcodeGen, identificatorul iOS și deployment target-ul. |
 | `scripts/prepare-shared-core.sh` | Traduce sursele Java și verifică artefactele J2ObjC. |
+| `scripts/stage-java-sources.py` | Copiază sursele comune în arborele de build iOS și aplică o adaptare de sintaxă protejată pentru compilatorul fixat. |
+| `scripts/select-simulator.py` | Selectează un simulator iPhone instalat și disponibil sau eșuează explicit. |
 | `../whist-lab-app/ios-bridge/` | API-ul iOS și testele JVM pentru contractul punții. |
 
 ## Dezvoltare și verificare
 
-- **Cerințe:** macOS, Xcode 27.2, JDK 21, Homebrew, XcodeGen și J2ObjC 3.1.
-  Mașina Windows de dezvoltare nu include Xcode.
-- **Workflow:** repository-ul păstrează o cale CI iOS separată pentru verificări ale motorului comun.
-  Rezultatul nu este obligatoriu pentru release-urile Android și nu califică suportul sau distribuția iOS.
+- **Cerințe:** macOS, Xcode cu un simulator iOS instalat, JDK 21, XcodeGen și
+  J2ObjC 3.1 la commit-ul complet fixat de workflow. Windows nu include Xcode.
+- **Workflow:** [verificarea nativă separată](../.github/workflows/ios.yml) consemnează
+  toolchain-ul Apple instalat, construiește motorul nativ, rulează componentele și un
+  parcurs UI, apoi compilează o țintă nesemnată pentru dispozitiv. Rezultatul nu califică distribuția.
 - **Dependențe native:** proiectul leagă `libjre_emul` și `libiconv`, necesare
   runtime-ului J2ObjC. Vezi [ghidul iOS](../docs/platform/ATF_iOSDelivery.md).
 
 ```sh
-cd whist-lab-app
-./gradlew :game-core:test :ios-bridge:test
+export J2OBJC_HOME=/absolute/path/to/j2objc/dist
+bash ios/scripts/prepare-shared-core.sh "$J2OBJC_HOME"
+xcodegen generate --spec ios/project.yml --project ios
+IOS_DEVICE=$(python3 ios/scripts/select-simulator.py)
+xcodebuild test -project ios/WhistLab.xcodeproj -scheme WhistLab \
+  -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
+  -parallel-testing-enabled NO -derivedDataPath /absolute/external/build \
+  -resultBundlePath /absolute/external/results.xcresult CODE_SIGNING_ALLOWED=NO
 ```
 
 - Build-ul simulatorului nu este un IPA semnat și nu îl instalează pe un iPhone.
+- Capturile și aserțiunile sunt păstrate în rezultatul Xcode. Cazurile de componentă
+  acoperă confidențialitatea stării publice, comenzi respinse, salvări corupte, persistența
+  mâinii cu scor și checkpoint-ul cu 17 cărți în jocul Descrescător în trei.
+- Cache-ul compilatorului este specific reviziei sursei, sistemului de operare,
+  arhitecturii și Xcode-ului. Simulatorul provine din inventarul instalat, nu dintr-un model presupus.
+- J2ObjC 3.1 cere ca expresia switch din constructorul bugetului pentru ruta spre zero
+  să fie evaluată printr-o variabilă locală. Pregătirea aplică rescrierea echivalentă
+  numai copiei iOS, respinge modificări neașteptate ale sursei și consemnează valorile
+  SHA-256 originale/adaptate în `ios/build/java-source-provenance.json`.
 - Publicarea prin TestFlight sau App Store necesită arhivare și semnare Apple;
   pașii de distribuție iOS rămân separați de APK-ul Android.

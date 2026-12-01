@@ -61,6 +61,7 @@ struct ContentView: View {
             Section(isRomanian ? "Masa" : "Table") {
                 TextField(isRomanian ? "Numele tău" : "Your name", text: $playerName)
                     .textInputAutocapitalization(.words)
+                    .accessibilityIdentifier("setup.playerName")
                 Picker(isRomanian ? "Jucători" : "Players", selection: $playerCount) {
                     ForEach(3...6, id: \.self) { Text("\($0)").tag($0) }
                 }
@@ -100,6 +101,7 @@ struct ContentView: View {
                     }
                 }
                 .disabled(store.isBusy || playerName.trimmingCharacters(in: .whitespaces).isEmpty)
+                .accessibilityIdentifier("setup.start")
             }
 
             Section {
@@ -143,6 +145,7 @@ struct ContentView: View {
     private func matchSummary(_ game: GameState) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(isRomanian ? "MÂNA \(game.handNumber) · \(game.handSize) CĂRȚI" : "HAND \(game.handNumber) · \(game.handSize) CARDS")
+                .accessibilityIdentifier("game.hand")
                 .font(.headline)
                 .foregroundStyle(Color(red: 0.12, green: 0.39, blue: 0.29))
             Text("\(isRomanian ? "Variantă" : "Variant"): \(GameModeChoice(rawValue: game.mode)?.title(romanian: isRomanian) ?? game.mode)")
@@ -236,6 +239,7 @@ struct ContentView: View {
                 }
                 .pickerStyle(.segmented)
                 Button(isRomanian ? "Confirmă licitația" : "Confirm bid") { store.bid() }
+                    .accessibilityIdentifier("game.bid")
                     .buttonStyle(.borderedProminent)
                     .disabled(store.isBusy || !game.allowedBids.contains(store.selectedBid))
             }
@@ -252,6 +256,7 @@ struct ContentView: View {
                                 .buttonStyle(.plain)
                                 .disabled(store.isBusy)
                                 .accessibilityLabel(card.label)
+                                .accessibilityIdentifier("game.card.\(card.id)")
                         }
                     }
                 }
@@ -265,6 +270,7 @@ struct ContentView: View {
                      ? (isRomanian ? "Partidă încheiată" : "Match complete")
                      : (isRomanian ? "Mâna s-a încheiat" : "Hand complete"))
                     .font(.headline)
+                    .accessibilityIdentifier("game.score")
                 if game.finalHand && game.allowZeroGame {
                     Text(isRomanian ? "Totalul exact zero valorează 500 de puncte." : "An exact zero match total is worth 500 points.")
                         .font(.subheadline).foregroundStyle(.secondary)
@@ -274,6 +280,7 @@ struct ContentView: View {
                         .buttonStyle(.borderedProminent)
                 } else {
                     Button(isRomanian ? "Mâna următoare" : "Next hand", action: store.nextHand)
+                        .accessibilityIdentifier("game.nextHand")
                         .buttonStyle(.borderedProminent)
                         .disabled(store.isBusy)
                 }

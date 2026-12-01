@@ -372,7 +372,7 @@ public final class WhistGameBridge {
     }
 
     private static List<Card> readCards(DataInputStream in) throws IOException {
-        int count = boundedCount(in.readInt(), 0, 13);
+        int count = boundedCount(in.readInt(), 0, 52);
         List<Card> cards = new ArrayList<>(count);
         for (int index = 0; index < count; index++) cards.add(new Card(Suit.valueOf(in.readUTF()), in.readInt()));
         return cards;

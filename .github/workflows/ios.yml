@@ -1,100 +1,114 @@
 name: iOS simulator qualification
-
 on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/ios.yml"
-      - "ios/**"
-      - "whist-lab-app/game-core/**"
-      - "whist-lab-app/card-table-names/**"
-      - "whist-lab-app/ios-bridge/**"
-      - "whist-lab-app/gradle/**"
-      - "whist-lab-app/settings.gradle"
+      - '.github/workflows/ios.yml'
+      - 'ios/**'
+      - '!ios/**/*.md'
+      - 'whist-lab-app/game-core/src/main/**'
+      - 'whist-lab-app/card-table-names/src/main/**'
+      - 'whist-lab-app/ios-bridge/src/main/**'
   pull_request:
     paths:
-      - ".github/workflows/ios.yml"
-      - "ios/**"
-      - "whist-lab-app/game-core/**"
-      - "whist-lab-app/card-table-names/**"
-      - "whist-lab-app/ios-bridge/**"
-      - "whist-lab-app/gradle/**"
-      - "whist-lab-app/settings.gradle"
+      - '.github/workflows/ios.yml'
+      - 'ios/**'
+      - '!ios/**/*.md'
+      - 'whist-lab-app/game-core/src/main/**'
+      - 'whist-lab-app/card-table-names/src/main/**'
+      - 'whist-lab-app/ios-bridge/src/main/**'
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   ios-simulator:
-    name: iOS 27.2 simulator and shared-engine tests
-    runs-on: xcode-27
+    name: Native shared engine and iPhone journey
+    runs-on: macos-26
     timeout-minutes: 60
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      J2OBJC_REVISION: 1671e9afb72a16126d448f468db3e582358fba47
+      J2OBJC_ARCHS: iphone64 simulator64
+      J2OBJC_HOME: ${{ github.workspace }}/.ios-toolchain/dist
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
-
-      - name: Select Xcode 27.2 and install build tools
-        shell: bash
+          java-version: '21'
+      - name: Record Apple toolchain and install project generator
+        id: apple
         run: |
-          sudo xcode-select --switch /Applications/Xcode_27.2.app
           xcodebuild -version
-          brew install abseil protobuf maven xcodegen
-
-      - name: Build pinned J2ObjC distribution for iOS and simulator
-        shell: bash
+          xcrun simctl list runtimes
+          echo "xcode=$(xcodebuild -version | tr '\n' '-' | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          command -v xcodegen || brew install xcodegen
+      - uses: actions/cache/restore@v4
+        id: compiler
+        with:
+          path: .ios-toolchain/dist
+          key: j2objc-3.1-${{ runner.os }}-${{ runner.arch }}-${{ env.J2OBJC_REVISION }}-${{ steps.apple.outputs.xcode }}
+      - name: Build pinned Java-to-native compiler and runtime
+        if: steps.compiler.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
-          source_dir="$RUNNER_TEMP/j2objc-source"
-          git clone --depth 1 --branch 3.1 https://github.com/google/j2objc.git "$source_dir"
-          export PROTOBUF_ROOT_DIR="$(brew --prefix)"
-          export J2OBJC_ARCHS="iphone64 simulator64"
-          make -C "$source_dir" -j4 dist
-          echo "J2OBJC_HOME=$source_dir/dist" >> "$GITHUB_ENV"
-
-      - name: Run focused game engine rule and session components
-        working-directory: whist-lab-app
-        run: >-
-          ./gradlew :game-core:test --no-daemon
-          --tests ro.whistlab.core.rules.GameRulesTest
-          --tests ro.whistlab.core.rules.RomanianWhistRulesTest
-          --tests ro.whistlab.core.session.GameSessionTest
-
-      - name: Run iOS bridge component tests
-        working-directory: whist-lab-app
-        run: ./gradlew :ios-bridge:test --no-daemon
-
-      - name: Translate shared Java engine
-        run: bash ios/scripts/prepare-shared-core.sh "$J2OBJC_HOME"
-
-      - name: Generate the Xcode project
+          git clone --filter=blob:none --no-checkout https://github.com/google/j2objc.git .ios-toolchain
+          git -C .ios-toolchain checkout "$J2OBJC_REVISION"
+          test "$(git -C .ios-toolchain rev-parse HEAD)" = "$J2OBJC_REVISION"
+          make -C .ios-toolchain -j3 translator_dist
+          WARNINGS="-Wno-error=implicit-const-int-float-conversion" make -C .ios-toolchain/jre_emul -j3 lib
+      - name: Retain the completed native compiler independently of app tests
+        if: steps.compiler.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .ios-toolchain/dist
+          key: ${{ steps.compiler.outputs.cache-primary-key }}
+      - name: Stage and translate the shared game engine
         run: |
-          cd ios
-          xcodegen generate --spec project.yml
-
-      - name: Build and test on iOS 27.2 simulator
-        run: >-
-          xcodebuild test
-          -project ios/WhistLab.xcodeproj
-          -scheme WhistLab
-          -destination 'platform=iOS Simulator,OS=27.2,name=iPhone 18 Pro'
-          -derivedDataPath ios/build/DerivedData
-          -resultBundlePath ios/build/TestResults.xcresult
-          CODE_SIGNING_ALLOWED=NO
-
-      - name: Preserve simulator test results
+          python3 -B -m unittest discover -s ios/scripts -p 'test_*.py' -v
+          bash ios/scripts/prepare-shared-core.sh "$J2OBJC_HOME"
+      - name: Generate the native project and select an installed simulator
+        run: |
+          xcodegen generate --spec ios/project.yml --project ios
+          echo "IOS_DEVICE=$(python3 ios/scripts/select-simulator.py)" >> "$GITHUB_ENV"
+      - name: Build and test actual iOS binaries
+        run: |
+          set -euo pipefail
+          xcrun simctl boot "$IOS_DEVICE" || true
+          xcrun simctl bootstatus "$IOS_DEVICE" -b
+          xcodebuild test \
+            -project ios/WhistLab.xcodeproj -scheme WhistLab \
+            -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
+            -parallel-testing-enabled NO \
+            -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
+            -resultBundlePath "$RUNNER_TEMP/whist-ios/TestResults.xcresult" \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Compile the device application without distribution signing
+        run: |
+          xcodebuild build \
+            -project ios/WhistLab.xcodeproj -scheme WhistLab \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/whist-ios/Device" \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Export native test screenshots
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/whist-ios/TestResults.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/whist-ios/TestResults.xcresult" --output-path "$RUNNER_TEMP/whist-ios/attachments"
+          fi
+      - name: Preserve native results, screenshots and simulator application
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ios-simulator-results
-          path: ios/build/TestResults.xcresult
-          if-no-files-found: ignore
-          retention-days: 14
+          name: whist-ios-native-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/whist-ios/TestResults.xcresult
+            ${{ runner.temp }}/whist-ios/attachments
+            ios/build/java-source-provenance.json
+            ${{ runner.temp }}/whist-ios/DerivedData/Build/Products/Debug-iphonesimulator/WhistLab.app
+          if-no-files-found: warn
+          retention-days: 7
