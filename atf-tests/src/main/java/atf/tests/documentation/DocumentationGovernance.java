@@ -1,6 +1,7 @@
 package atf.tests.documentation;
 
 import atf.tests.documentation.DocumentationGovernanceSupport.Violation;
+import atf.tests.documentation.diagram.DocumentationDiagramRules;
 import atf.tests.documentation.links.DocumentationLocalLinks;
 import atf.tests.documentation.policy.DocumentationContentPolicy;
 import atf.tests.documentation.policy.DocumentationTerminologyRules;

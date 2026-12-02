@@ -1,4 +1,4 @@
-package atf.tests.governance.documentation;
+package atf.tests.governance.documentation.diagram;
 
 import atf.testkit.AtfUnitTest;
 import atf.tests.documentation.DocumentationGovernance;

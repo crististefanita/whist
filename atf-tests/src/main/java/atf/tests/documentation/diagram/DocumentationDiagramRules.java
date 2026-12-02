@@ -1,19 +1,20 @@
-package atf.tests.documentation;
+package atf.tests.documentation.diagram;
 
+import atf.tests.documentation.DocumentationGovernanceSupport;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** Checks the stable visual contract of Mermaid diagrams embedded in README files. */
-final class DocumentationDiagramRules {
+public final class DocumentationDiagramRules {
     private static final int ROOT_MODULE_MAP_MAX_NODE_LABEL_CHARS = 18;
     private static final int ROOT_MODULE_MAP_MAX_EDGE_LABEL_CHARS = 12;
     private static final Pattern NODE_LABEL = Pattern.compile("^\\w+\\[(.+)]$");
     private static final Pattern EDGE_LABEL = Pattern.compile("(?:-->|-\\.->)\\|([^|]+)\\|");
     private static final Pattern FENCE = Pattern.compile("^(`{3,}|~{3,})([^`~]*)$");
 
-    static void validate(Path path, Path root,
+    public static void validate(Path path, Path root,
                          List<String> lines, List<DocumentationGovernanceSupport.Violation> violations) {
         for (int index = 0; index < lines.size(); index++) {
             Matcher fence = FENCE.matcher(lines.get(index).trim());

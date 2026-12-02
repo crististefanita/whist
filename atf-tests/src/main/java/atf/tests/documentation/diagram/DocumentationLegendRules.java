@@ -1,5 +1,6 @@
-package atf.tests.documentation;
+package atf.tests.documentation.diagram;
 
+import atf.tests.documentation.DocumentationGovernanceSupport;
 import atf.tests.documentation.DocumentationGovernanceSupport.Violation;
 import java.nio.file.Path;
 import java.util.List;

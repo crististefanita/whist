@@ -117,7 +117,7 @@ Release guides use the branch language at their canonical paths. Translating pre
 | `DOC-DIAG-LEGEND` | Restore the immediate collapsed block, explicit summary and closing delimiter. |
 | `DOC-DIAG-LEGEND-BULLETS` | Replace unstructured or empty legend content with concise responsibility and boundary bullets. |
 
-[Diagram governance](../../atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationDiagramGovernanceTest.java) scans the live inventory. [Parser regressions](../../atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationLegendRulesUnitTest.java) cover syntax combinations; [CLI components](../../atf-tests/src/test/java/atf/tests/governance/documentation/cli/DocumentationGovernanceCliComponentTest.java) compare full and file-selected diagnostics without changing the source.
+[Diagram governance](../../atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationDiagramGovernanceTest.java) scans the live inventory. [Parser regressions](../../atf-tests/src/test/java/atf/tests/governance/documentation/diagram/DocumentationLegendRulesUnitTest.java) cover syntax combinations; [CLI components](../../atf-tests/src/test/java/atf/tests/governance/documentation/cli/DocumentationGovernanceCliComponentTest.java) compare full and file-selected diagnostics without changing the source.
 
 ## Stable content and variable data
 
