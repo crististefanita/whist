@@ -799,7 +799,7 @@ Keep `component-report.html` beside the original receipt. No library-adoption ac
 ```yaml
 testChanges:
   - id: GOV-NATIVE-QUALITY-20261202
-    status: ACTIVE
+    status: VERIFIED
     reason: >-
       Add pinned Checkstyle, PMD/CPD, SpotBugs and test-scoped ArchUnit with explicit Maven main/test and build-helper source projections. Preserve original native observations, reject narrowed policy, stale or incomplete outputs and missing classes, and retain actual invalid/repaired bytecode controls. Repairs remove confirmed unused imports and simplify a redundant method-spacing loop without changing game behavior or test expectations. Native producer scope and remaining unbridged Gradle qualification remain explicit.
     base: 65806db5de1c166f2c592a7c8894b4979c367100
