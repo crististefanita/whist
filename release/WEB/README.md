@@ -2,13 +2,14 @@
 
 ## Overview
 
-Source-bound components and one short public browser flow. The public mobile-emulation check passes; physical APK/Chrome comparison on the same Android remains open.
+Source-bound components, one primary table journey and focused offline/Safari probes. Physical APK/Chrome comparison on the same Android remains open.
 
 ## Reading path
 
-Components own the combinations; E2E verifies two real hands and keeps four inline captures. Reused HTML retains its original source, verdict and bytes.
+Components own the combinations; the primary E2E verifies two real hands and keeps four inline captures. Reused HTML retains its original source, verdict and bytes.
 
-The supplemental delivery journey uses one additional hand to verify a local profile and scored checkpoint after cache recovery and replacement of the game document with network disabled. It does not repeat the geometry matrix or qualify iPhone standalone installation; Safari acceptance has its own identity.
+- The offline delivery probe uses one hand to verify local profile/checkpoint retention after cache recovery and document replacement without network.
+- The Safari probe uses one hand and a full Safari restart on an iPhone simulator. Neither probe qualifies installed Home Screen lifecycle or complete Android/iOS pixel parity.
 
 ```mermaid
 flowchart LR
@@ -16,6 +17,8 @@ flowchart LR
     CORE -->|shares contracts with| ADAPTERS["Android and Web adapters"]
     ADAPTERS -->|wires through| SANITY["Two-hand browser sanity"]
     SANITY -->|indexes in| AUDIT["Relative suite dossier"]
+    ADAPTERS -->|checks lifecycle through| DELIVERY["Short delivery probes"]
+    DELIVERY -->|indexes in| AUDIT
 ```
 
 <details>
@@ -36,6 +39,7 @@ Components own combinations and deliberate negative cases without photos. Unit p
 | [mobile-geometry-admission](governance/current/component-report.html) | `PRIMARY` | `PASS` |
 | [offline-delivery-components](component/offline/extent.html) | `PRIMARY` | `PASS` |
 | [PWA-PUBLIC-OFFLINE-JOURNEY](e2e/offline/extent.html) | `SUPPLEMENTAL` | `PASS` |
+| [IOS-SAFARI-JOURNEY](e2e/safari/extent.html) | `SUPPLEMENTAL` | `PASS` |
 
 ## Categories
 

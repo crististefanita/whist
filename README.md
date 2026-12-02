@@ -43,7 +43,7 @@ The versions above summarize the current build declarations; the linked POMs, Gr
 - **[Download APK 0.26.0](https://github.com/crististefanita/whist/releases/download/v0.26.0/WhistLab-0.26.0.apk)**
 - **[Play on iPhone, Android or desktop](https://crististefanita.github.io/whist/)**
 
-Android installs the APK above. On iPhone or iPad, open the Web link in Safari and use **Share → Add to Home Screen → Open as Web App**. The first complete online load prepares offline play; profile and match remain in local site storage. [Installation and storage](atf-ui-browser/README.md#install-on-iphone-android-or-desktop)
+Android installs the APK above. On iPhone or iPad, open the Web link in Safari and use **Share → Add to Home Screen** (enable **Open as Web App** if offered). Open the installed Web app online once to prepare offline play; profile and match remain in local site storage. [Installation and storage](atf-ui-browser/README.md#install-on-iphone-android-or-desktop)
 
 ## Module map
 

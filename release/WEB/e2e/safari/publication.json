@@ -1,0 +1,116 @@
+{
+  "kind": "RECORDED_NATIVE_EVIDENCE_PUBLICATION",
+  "originalWorkflow": {
+    "runId": 46836088580,
+    "sourceCommit": "4d1060c7bf5a1ae2dc0e86f00e9e8cf6ab5cb69a",
+    "outcome": "SUCCESS",
+    "caseOutcome": "PASS",
+    "caseElapsedSeconds": 88.542
+  },
+  "publisher": {
+    "className": "NativeEvidenceReport",
+    "sourceSha256": "0ef4601a0fb1aef40bd673a4448d699cdcac27c1d1093265e225fa4f416db227",
+    "javaSource": "import java.nio.file.*;\nimport java.util.*;\nimport com.fasterxml.jackson.databind.*;\nimport atf.reporting.extent.session.ExtentReportSession;\nimport atf.reporting.audit.AssertionAuditReport;\nimport atf.reporting.contract.*;\nimport atf.reporting.model.*;\nimport atf.reporting.ui.UiExtentReportSession;\nimport atf.reporting.evidence.profile.ReportEvidenceProfile;\nimport atf.reporting.evidence.ReportScreenshotPolicy;\n\n/** Publishes original native outcomes; this program never executes a game or upgrades a verdict. */\npublic final class NativeEvidenceReport {\n    public static void main(String[] args) throws Exception {\n        Path input=Path.of(args[0]).toRealPath(), root=input.getParent();\n        var data=new ObjectMapper().readTree(input.toFile());\n        try(var session=new ExtentReportSession(Path.of(args[1]))) {\n            for(var item:data.path(\"scenarios\")) {\n                boolean passed=true;int count=0;\n                try(var scenario=session.startScenario(item.path(\"title\").asText(),\"Native iOS local qualification\",\n                        item.path(\"id\").asText(),List.of(item.path(\"layer\").asText(),\"original-native-results\"))) {\n                    try(var phase=scenario.startPhase(\"GIVEN — identified native execution\")) {\n                        phase.observation(new ReportObservation(\"Original execution and publication boundary\",List.of(\n                            ReportField.of(\"GitHub run\",data.path(\"run\").asText()),\n                            ReportField.of(\"Source commit\",data.path(\"sourceCommit\").asText()),\n                            ReportField.of(\"Runtime\",data.path(\"runtime\").asText()),\n                            ReportField.of(\"Provenance\",item.path(\"provenance\").asText()),\n                            ReportField.of(\"Publication\",\"Captured comparisons and original UI images; no re-execution or inferred pass\")),List.of(),List.of()));\n                        phase.complete(AtfReportStatus.INFO);\n                    }\n                    for(var step:item.path(\"steps\")) {\n                        var assertions=new ArrayList<AtfAssertion>();\n                        for(var c:step.path(\"checks\")) {\n                            if(!c.has(\"expected\")||!c.has(\"actual\")||!c.path(\"passed\").isBoolean())throw new IllegalArgumentException(\"Incomplete original comparison\");\n                            boolean same=c.get(\"expected\").equals(c.get(\"actual\"));\n                            if(same!=c.path(\"passed\").asBoolean())throw new IllegalArgumentException(\"Contradictory comparison: \"+c.path(\"name\"));\n                            passed &= same;count++;\n                            assertions.add(new AtfAssertion(c.path(\"name\").asText(),c.get(\"expected\").toString(),c.get(\"actual\").toString(),same));\n                        }\n                        try(var phase=scenario.startPhase(step.path(\"title\").asText())) {\n                            for(var c:step.path(\"checks\")) if(c.has(\"measurement\")) {\n                                var m=c.path(\"measurement\");\n                                double expected=m.path(\"expected\").asDouble(Double.NaN),actual=m.path(\"actual\").asDouble(Double.NaN),tolerance=m.path(\"absoluteTolerance\").asDouble(Double.NaN);\n                                if(!Double.isFinite(expected)||!Double.isFinite(actual)||!Double.isFinite(tolerance)||tolerance<=0\n                                  ||!c.path(\"actual\").isBoolean()||((Math.abs(actual-expected)<=tolerance)!=c.path(\"actual\").asBoolean()))\n                                    throw new IllegalArgumentException(\"Contradictory numeric measurement\");\n                                phase.observation(new ReportObservation(c.path(\"name\").asText()+\" — original numeric measurement\",List.of(\n                                    ReportField.of(\"Expected raw scale\",String.valueOf(expected)),ReportField.of(\"Observed raw scale\",String.valueOf(actual)),\n                                    ReportField.of(\"Absolute serialization bound\",String.valueOf(tolerance)),ReportField.of(\"Rule\",\"abs(observed - expected) <= declared bound\")),List.of(),List.of()));\n                            }\n                            AssertionAuditReport.publishStep(phase,\"Original expected and actual comparisons\",assertions,AtfReportStatus.INFO);\n                            phase.complete(assertions.stream().allMatch(AtfAssertion::passed)?AtfReportStatus.PASS:AtfReportStatus.FAIL);\n                        }\n                        if(step.path(\"captures\").size()>0) {\n                            if(!item.path(\"layer\").asText().equals(\"e2e\"))throw new IllegalArgumentException(\"Component reports do not contain images\");\n                            var visual=UiExtentReportSession.adaptScenario(scenario,ReportEvidenceProfile.forScreenshotPolicy(ReportScreenshotPolicy.EACH_CHECKPOINT),item.path(\"title\").asText());\n                            try(var phase=visual.startPhase(\"OBSERVE — original native checkpoint\")) {\n                                for(var capture:step.path(\"captures\")) {\n                                    Path image=root.resolve(capture.path(\"file\").asText()).toRealPath();\n                                    if(!image.startsWith(root))throw new IllegalArgumentException(\"Escaping capture\");\n                                    phase.uiValidationAsMedia(capture.path(\"title\").asText(),\"Original XCTest capture from the identified simulator; system chrome remains visible\",\n                                        Base64.getEncoder().encodeToString(Files.readAllBytes(image)),List.of(),List.of(),AtfReportStatus.INFO);\n                                }\n                                phase.complete(AtfReportStatus.INFO);\n                            }\n                        }\n                    }\n                    boolean originalPass=item.path(\"outcome\").asText().equals(\"PASS\");\n                    if(originalPass&&(!passed||count==0))throw new IllegalArgumentException(\"Original success contradicts its assertions\");\n                    scenario.complete(originalPass&&passed?AtfReportStatus.PASS:AtfReportStatus.FAIL);\n                }\n            }\n        }\n    }\n}\n"
+  },
+  "dependencies": [
+    {
+      "repositoryPath": "atf/api/atf-reporting/1.0.0-j24/atf-reporting-1.0.0-j24.jar",
+      "bytes": 1069843,
+      "sha256": "8dd71735de004853210a91169297d8965691f6c4bf6781195594be50f70b69ef"
+    },
+    {
+      "repositoryPath": "atf/api/atf-core/1.0.0-c4/atf-core-1.0.0-c4.jar",
+      "bytes": 199588,
+      "sha256": "7c72a3f08c27f1a5cc1b2d61e2378801e130dd4d54d7eec99481348e1b1752b4"
+    },
+    {
+      "repositoryPath": "org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar",
+      "bytes": 334352,
+      "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b"
+    },
+    {
+      "repositoryPath": "org/jsoup/jsoup/1.23.2/jsoup-1.23.2.jar",
+      "bytes": 537806,
+      "sha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+    },
+    {
+      "repositoryPath": "io/reactivex/rxjava3/rxjava/3.1.6/rxjava-3.1.6.jar",
+      "bytes": 2659416,
+      "sha256": "34682bd3ec6f043c5defb589a2d18113ba3e2d2372dd401744f8e4815c1db638"
+    },
+    {
+      "repositoryPath": "org/freemarker/freemarker/2.3.32/freemarker-2.3.32.jar",
+      "bytes": 1736381,
+      "sha256": "04d65ec1bde6cea20e3495d5e78ef96ab774d9936434861d3254bd88e7e94f92"
+    },
+    {
+      "repositoryPath": "org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar",
+      "bytes": 11640,
+      "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+    },
+    {
+      "repositoryPath": "com/google/code/gson/gson/2.12.1/gson-2.12.1.jar",
+      "bytes": 285943,
+      "sha256": "ebee13d5fb7477cd7f1cc010e0c356df8ca80709715248da97f79e35ccb4fbec"
+    },
+    {
+      "repositoryPath": "com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.17.2/jackson-datatype-jsr310-2.17.2.jar",
+      "bytes": 132264,
+      "sha256": "9b80024a9822e70b07f6bb13824c76c137c1064a1b5eb518374ab141870fdbcc"
+    },
+    {
+      "repositoryPath": "com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.17.2/jackson-dataformat-yaml-2.17.2.jar",
+      "bytes": 55416,
+      "sha256": "941bcd8b1381bb3b0d726fab41624fa8ece0ee7b6cf2860ad95e8157ce673376"
+    },
+    {
+      "repositoryPath": "com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.jar",
+      "bytes": 1649454,
+      "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+    },
+    {
+      "repositoryPath": "com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.jar",
+      "bytes": 581927,
+      "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+    },
+    {
+      "repositoryPath": "com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar",
+      "bytes": 78492,
+      "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+    },
+    {
+      "repositoryPath": "com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar",
+      "bytes": 1016385,
+      "sha256": "256bc4e2a0f0f393b23b977fe88c3e6e630acaf0a1479f84870b7090414be0c5"
+    },
+    {
+      "repositoryPath": "atf/api/atf-console/1.0.0-c2/atf-console-1.0.0-c2.jar",
+      "bytes": 32224,
+      "sha256": "5a1cc9f3125a2e43134a2048476793e0b733b61e37a7f00b171a42990cc2a6aa"
+    },
+    {
+      "repositoryPath": "commons-logging/commons-logging/1.2/commons-logging-1.2.jar",
+      "bytes": 61829,
+      "sha256": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636"
+    }
+  ],
+  "command": "Compile NativeEvidenceReport.java against only the admitted JAR dependencies, then run NativeEvidenceReport <execution.json> <new-extent-path>. Restore original captures by SHA-256 from the images embedded in the delivered HTML, or retrieve the identified GitHub artifact while available; the dossier needs no PNG sidecars.",
+  "originalArtifactId": 15582527622,
+  "captureHashes": [
+    {
+      "file": "4836596B-6FEB-4DE8-AABA-7635DFB90031.png",
+      "sha256": "96face116e92264e0a2e9edfdfa5429c1a0a82ba064e4f75ebbe56cbc06ed322",
+      "bytes": 130364
+    },
+    {
+      "file": "6CCFB39F-103A-4A94-98AA-9C1B6E0AFBF3.png",
+      "sha256": "fc3121c0f5b7b6446ce47cf65e33fbcb23969adf36b7c3dd5e3e549e4cc7b28a",
+      "bytes": 130390
+    },
+    {
+      "file": "1D7CF3EB-6E94-4978-A141-1C85491A85BC.png",
+      "sha256": "b39a9fda5b7697f8d7585ea053e5629c30747029fed73f3248b6b80630b87d9f",
+      "bytes": 128623
+    }
+  ]
+}

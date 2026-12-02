@@ -30,8 +30,6 @@ Native accessibility selectors must admit the actual semantic role of a pressed 
 
 The bounded local journey covers manual and AutoGame play, score/history and profile restoration after process termination. Keep these flow checks separate from the outstanding paired rendering and intermediate-animation criteria; do not extend E2E into a resolution matrix.
 
-The installable HTTPS browser edition has separate delivery ownership: source-bound assets, complete-cache admission and local profile/checkpoint retention. Browser installation does not close either native parity ID or activate Apple signing/distribution. Retain the public Safari journey independently of the bundled WebKit evidence.
-
 ## Closure and ownership
 
 - Keep both parent IDs open while required Android–iOS observations are missing or mismatching; remove only demonstrated subcriteria.

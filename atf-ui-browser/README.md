@@ -140,7 +140,7 @@ Open the [public Whist game](https://crististefanita.github.io/whist/) online be
 
 | Platform | Installation |
 |---|---|
-| iPhone / iPad | Safari: **Share → Add to Home Screen → Open as Web App**. |
+| iPhone / iPad | Safari: **Share → Add to Home Screen**; enable **Open as Web App** if offered, then **Add**. |
 | Android | Chrome: **Install app** or **Add to Home screen**. |
 | Desktop | Chrome or Edge: use installation when the site is eligible. |
 
@@ -148,6 +148,7 @@ Browser wording varies. The Android APK remains a separate native package; it ca
 
 The Web edition uses the same local game engine, interface and checkpoint store on every supported browser. Installation does not convert an APK or add a server account.
 
+- Open the installed app online once so its own complete offline cache can be prepared.
 - Keep using the installed app for its saved profile; a browser tab and an installed app may have separate storage on iOS.
 - Clearing site/app data, private browsing or browser storage eviction can remove saved progress.
 - Installation is not a cloud backup.

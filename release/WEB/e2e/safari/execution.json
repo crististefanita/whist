@@ -1,0 +1,507 @@
+{
+  "run": "https://github.com/crististefanita/whist/actions/runs/46836088580",
+  "sourceCommit": "4d1060c7bf5a1ae2dc0e86f00e9e8cf6ab5cb69a",
+  "runtime": "Safari on iPhone SE (3rd generation), iOS simulator; Xcode 16.4; original XCTest elapsed 88.542 seconds",
+  "publishedSite": {
+    "url": "https://crististefanita.github.io/whist/",
+    "buildId": "2542517fb5dde23073759c23a4f56b954860b08fe0d92d106223f76a0bc3f219"
+  },
+  "originalOutcome": "PASS",
+  "originalComparisons": {
+    "checks": [
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control exists: Numele tău:",
+        "passed": true,
+        "step": "GIVEN the public site in iPhone Safari"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control is hittable: Numele tău:",
+        "passed": true,
+        "step": "GIVEN the public site in iPhone Safari"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "The local profile field exists",
+        "passed": true,
+        "step": "GIVEN the public site in iPhone Safari"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control exists: Salvează",
+        "passed": true,
+        "step": "GIVEN the public site in iPhone Safari"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control is hittable: Salvează",
+        "passed": true,
+        "step": "GIVEN the public site in iPhone Safari"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "The saved profile is visible",
+        "passed": true,
+        "step": "GIVEN the public site in iPhone Safari"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control exists: Joc nou",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control is hittable: Joc nou",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "The variant selector exists",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control exists: Începe partida",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control is hittable: Începe partida",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Bidding is available",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control exists: Automat",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control is hittable: Automat",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "AutoGame reaches score or its acknowledgement",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "The scored hand is available",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control exists: Meniu principal",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control is hittable: Meniu principal",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "The local profile remains saved",
+        "passed": true,
+        "step": "WHEN a Romanian hand is played through the browser adapter"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "The local profile survives",
+        "passed": true,
+        "step": "THEN profile and score survive Safari process restart"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control exists: Reia partida",
+        "passed": true,
+        "step": "THEN profile and score survive Safari process restart"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "Control is hittable: Reia partida",
+        "passed": true,
+        "step": "THEN profile and score survive Safari process restart"
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "The saved score survives",
+        "passed": true,
+        "step": "THEN profile and score survive Safari process restart"
+      }
+    ],
+    "id": "IOS-SAFARI-JOURNEY"
+  },
+  "attachments": [
+    {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "4E62D48E-A75F-4AF3-BDC2-1C74916B5810",
+      "deviceName": "iPhone SE (3rd generation)",
+      "exportedFileName": "F822B6B7-A71D-40C8-9CDA-D6F55BEE4878.json",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "Safari journey expected and actual comparisons_0_6378A31E-EB2C-456D-9EDA-20A0121AEE62.json",
+      "timestamp": 1796198431.706,
+      "sha256": "09372497270e22a668ac3f4849c5deac351b522ccaccdcfe857b7a1ab9165a06",
+      "bytes": 4701
+    },
+    {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "4E62D48E-A75F-4AF3-BDC2-1C74916B5810",
+      "deviceName": "iPhone SE (3rd generation)",
+      "exportedFileName": "4836596B-6FEB-4DE8-AABA-7635DFB90031.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "03 · Public Safari profile and score restored_0_27AC9BF5-A70A-457F-BF9C-57CDC8CC0D78.png",
+      "timestamp": 1796198431.699,
+      "sha256": "96face116e92264e0a2e9edfdfa5429c1a0a82ba064e4f75ebbe56cbc06ed322",
+      "bytes": 130364
+    },
+    {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "4E62D48E-A75F-4AF3-BDC2-1C74916B5810",
+      "deviceName": "iPhone SE (3rd generation)",
+      "exportedFileName": "6CCFB39F-103A-4A94-98AA-9C1B6E0AFBF3.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "02 · Public Safari score_0_291473CA-4456-4324-A5A4-518E080B2C7D.png",
+      "timestamp": 1796198395.991,
+      "sha256": "fc3121c0f5b7b6446ce47cf65e33fbcb23969adf36b7c3dd5e3e549e4cc7b28a",
+      "bytes": 130390
+    },
+    {
+      "configurationName": "Test Scheme Action",
+      "deviceId": "4E62D48E-A75F-4AF3-BDC2-1C74916B5810",
+      "deviceName": "iPhone SE (3rd generation)",
+      "exportedFileName": "1D7CF3EB-6E94-4978-A141-1C85491A85BC.png",
+      "isAssociatedWithFailure": false,
+      "suggestedHumanReadableName": "01 · Public Safari bidding and saved profile_0_EE10ACF5-87CD-402B-8A55-79A730CDEB1D.png",
+      "timestamp": 1796198373.719,
+      "sha256": "b39a9fda5b7697f8d7585ea053e5629c30747029fed73f3248b6b80630b87d9f",
+      "bytes": 128623
+    }
+  ],
+  "visualReview": {
+    "source": "Manual inspection of the original score screenshots before and after Safari restart; separate from the 23 automated XCTest assertions",
+    "columns": [
+      "player",
+      "bid",
+      "tricks",
+      "delta",
+      "total"
+    ],
+    "expectedRows": [
+      [
+        "TeoSafari",
+        0,
+        0,
+        5,
+        5
+      ],
+      [
+        "Alex",
+        1,
+        1,
+        6,
+        6
+      ],
+      [
+        "Dinu",
+        0,
+        0,
+        5,
+        5
+      ],
+      [
+        "Oana",
+        1,
+        0,
+        -1,
+        -1
+      ]
+    ],
+    "observedRows": [
+      [
+        "TeoSafari",
+        0,
+        0,
+        5,
+        5
+      ],
+      [
+        "Alex",
+        1,
+        1,
+        6,
+        6
+      ],
+      [
+        "Dinu",
+        0,
+        0,
+        5,
+        5
+      ],
+      [
+        "Oana",
+        1,
+        0,
+        -1,
+        -1
+      ]
+    ],
+    "outcome": "PASS",
+    "files": [
+      {
+        "file": "6CCFB39F-103A-4A94-98AA-9C1B6E0AFBF3.png",
+        "sha256": "fc3121c0f5b7b6446ce47cf65e33fbcb23969adf36b7c3dd5e3e549e4cc7b28a"
+      },
+      {
+        "file": "4836596B-6FEB-4DE8-AABA-7635DFB90031.png",
+        "sha256": "96face116e92264e0a2e9edfdfa5429c1a0a82ba064e4f75ebbe56cbc06ed322"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "IOS-SAFARI-JOURNEY",
+      "title": "iPhone Safari - public Whist, scored hand and profile restoration",
+      "layer": "e2e",
+      "outcome": "PASS",
+      "provenance": "One source-pinned XCTest case, 23 original automated comparisons and three unmodified captures. A separate manual visual review confirms all four score rows are identical before and after restart: TeoSafari 0/0/+5/5; Alex 1/1/+6/6; Dinu 0/0/+5/5; Oana 1/0/-1/-1. These row values are image observations, not extra automated assertions.",
+      "steps": [
+        {
+          "title": "GIVEN the public site in iPhone Safari",
+          "checks": [
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control exists: Numele tău:",
+              "passed": true,
+              "step": "GIVEN the public site in iPhone Safari"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control is hittable: Numele tău:",
+              "passed": true,
+              "step": "GIVEN the public site in iPhone Safari"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "The local profile field exists",
+              "passed": true,
+              "step": "GIVEN the public site in iPhone Safari"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control exists: Salvează",
+              "passed": true,
+              "step": "GIVEN the public site in iPhone Safari"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control is hittable: Salvează",
+              "passed": true,
+              "step": "GIVEN the public site in iPhone Safari"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "The saved profile is visible",
+              "passed": true,
+              "step": "GIVEN the public site in iPhone Safari"
+            }
+          ],
+          "captures": []
+        },
+        {
+          "title": "WHEN a Romanian hand is played through the browser adapter",
+          "checks": [
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control exists: Joc nou",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control is hittable: Joc nou",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "The variant selector exists",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control exists: Începe partida",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control is hittable: Începe partida",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Bidding is available",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control exists: Automat",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control is hittable: Automat",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "AutoGame reaches score or its acknowledgement",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "The scored hand is available",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control exists: Meniu principal",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control is hittable: Meniu principal",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "The local profile remains saved",
+              "passed": true,
+              "step": "WHEN a Romanian hand is played through the browser adapter"
+            }
+          ],
+          "captures": [
+            {
+              "file": "1D7CF3EB-6E94-4978-A141-1C85491A85BC.png",
+              "title": "01 · Public Safari bidding and saved profile"
+            },
+            {
+              "file": "6CCFB39F-103A-4A94-98AA-9C1B6E0AFBF3.png",
+              "title": "02 · Public Safari score"
+            }
+          ]
+        },
+        {
+          "title": "THEN profile and score survive Safari process restart",
+          "checks": [
+            {
+              "actual": true,
+              "expected": true,
+              "name": "The local profile survives",
+              "passed": true,
+              "step": "THEN profile and score survive Safari process restart"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control exists: Reia partida",
+              "passed": true,
+              "step": "THEN profile and score survive Safari process restart"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "Control is hittable: Reia partida",
+              "passed": true,
+              "step": "THEN profile and score survive Safari process restart"
+            },
+            {
+              "actual": true,
+              "expected": true,
+              "name": "The saved score survives",
+              "passed": true,
+              "step": "THEN profile and score survive Safari process restart"
+            }
+          ],
+          "captures": [
+            {
+              "file": "4836596B-6FEB-4DE8-AABA-7635DFB90031.png",
+              "title": "03 · Public Safari profile and score restored"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
