@@ -1,0 +1,83 @@
+# Analiză statică și calitate revizuită a codului
+
+## Pe scurt
+
+Analizoarele native furnizează observații asupra surselor și bytecode-ului. Guvernanța protejează identitatea, domeniul intrărilor și integritatea dovezilor; o constatare este un candidat pentru revizie, nu un test executat sau un verdict automat de defect.
+
+## Unelte și responsabilități
+
+| Unealtă | Contract întreținut | Limita dovezii |
+|---|---|---|
+| Checkstyle | Plugin 3.6.0, motor 14.5.0; opt verificări explicite, producție și teste | Importuri cu wildcard, redundante și neutilizate; instrucțiuni multiple, acolade, instrucțiuni goale, fall-through și perechea equals/hashCode. |
+| PMD | Plugin 3.28.0; bune practici, proiectare, cod predispus la erori, concurență și performanță | Observațiile asupra surselor păstrează regula, poziția și explicația. Valoarea implicită neconfigurată pentru cuplare este înlocuită cu aceeași regulă configurată pentru utilitarele de calitate. |
+| CPD | Pluginul PMD fixat; 100 de tokenuri, identificatorii și literalii sunt păstrați | Pozițiile duplicărilor necesită revizie: algoritmii independenți, oracolele de test și fixture-urile pot repeta intenționat cod. |
+| SpotBugs | Plugin 4.10.5.0; efort Max, prag Low, bytecode de producție și test | Erorile de rezolvare a claselor și de procesare fac analiza incompletă. |
+| ArchUnit | 1.5.1, numai în domeniul testelor | Ieșirile de producție Maven compilate respectă aceleași spații de nume interzise ca guvernanța surselor; un fixture real invalid și reparat protejează regula. |
+
+[Profilul părinte](../../pom.xml) declară producătorii nativi. [Admiterea politicii](../../atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java) respinge versiunile schimbate, lipsa domeniului testelor, erorile de procesare ascunse și excluderile nerevizuite. Guvernanța obișnuită verifică acest contract; generarea rapoartelor este selectată explicit.
+
+## De la sursă la reparație
+
+```mermaid
+flowchart LR
+    SOURCE["Inventarul surselor înghețate"] -->|compilează o dată| JVM["Bytecode deținut"]
+    SOURCE -->|analizează| TOOLS["Checkstyle / PMD / CPD"]
+    JVM -->|analizează| BUGS["SpotBugs / ArchUnit"]
+    TOOLS -->|păstrează| REPORT["Rapoarte native originale"]
+    BUGS -->|păstrează| REPORT
+    REPORT -->|fundamentează| REVIEW["Revizie și reparație delimitată"]
+    REVIEW -->|verifică| TEST["Cazuri unitare/de componentă afectate"]
+```
+
+<details>
+<summary>Legendă — observații și teste executate</summary>
+
+- XML-ul nativ rămâne dovada originală a analizorului, cu invocarea, identitatea intrărilor și diagnosticele de procesare.
+- Componentele exercită contractele invalide și reparate în Extent fără poze; matricile unitare rămân în afara Extent.
+- O reparație necesită o regresie relevantă și o observație nouă pentru sursa schimbată; rezultatele anterioare își păstrează identitatea originală.
+- Numerele și prioritățile ajută revizia; nu sunt un procent de calitate și nu înlocuiesc înțelegerea codului.
+
+</details>
+
+## Domeniu și limite
+
+- Auditul întreținut compilează și analizează sursele Maven de producție/test, inclusiv rădăcinile motorului, AI-ului și browserului conectate explicit prin build-helper.
+- Adaptorul înregistrează căile originale și rolurile Maven main/test fără să schimbe proprietatea canonică a surselor; ArchUnit inspectează ieșirile de producție compilate.
+- Guvernatorul Java extins verifică fiecare rădăcină Maven și Gradle declarată.
+- Artefactele Gradle independente și seturile de surse neconectate pentru teste de joc, prezentare și Android necesită o extindere separată a domeniului. [Domeniu deschis](../feedback/ATF_Governance.md#analiza-statică-nativă)
+- Rapoartele lipsă sau expirate, fișierele străine, inventarele contradictorii, clasele lipsă și eșecurile producătorilor fac analiza incompletă.
+- Execuția completă poate păstra constatări. Un defect revizuit sau un tipar justificat păstrează regula nativă, poziția, raționamentul și responsabilul.
+- Suprimarea globală, excluderile ascunse și ștergerea așteptărilor independente nu sunt reparații.
+
+## Comanda auditului izolat
+
+Folosiți PowerShell 7, JDK 21, Maven și Git. Alegeți un dosar extern nou pentru rulare și un depozit Maven extern dedicat rulărilor de calitate cooperante. Căile sunt configurate de apelant, nu constante ale proiectului.
+
+```powershell
+.\scripts\run-code-quality.ps1 -RunRoot $auditRun -MavenRepository $qualityCache
+```
+
+- [Lansatorul](../../scripts/run-code-quality.ps1) capturează intrările sursă fără material privat de semnare, compilează o dată, rulează componentele focalizate de calitate și generează rapoarte native.
+- [Adaptorul de proces](../../scripts/AtfCodeQualityProcess.ps1) deține fiecare JVM Maven, transportul argumentelor UTF-8, fișierele temporare externe, jurnalele, bugetul heap și termenul-limită; nu setează variabile globale de injectare JVM.
+- Un blocaj cooperant al cache-ului împiedică producătorii de calitate concurenți să înlocuiască dependențele aceluiași snapshot.
+
+| Artefact | Interpretare |
+|---|---|
+| `source-inputs.json` | Căile exacte ale intrărilor înghețate și valorile SHA-256, separate de ieșirile generate. |
+| `quality-audit.json` | Commitul sursei, domeniul declarat, rezultatele producătorilor și hash-urile rapoartelor native; execuția incompletă rămâne explicită. |
+| Invocare și jurnale per etapă | Obiectivele exacte, heap-ul, termenul-limită, codul de ieșire și durata. |
+| `native/` | XML original per modul și admitere independentă; constatările nu sunt transformate în cazuri JUnit. |
+| `components/` | Dovezi Extent pentru componentele executate de guvernanță a calității. |
+
+Cititorul nativ verifică inventarele complete Checkstyle și CPD, bytecode-ul SpotBugs main/test și totalurile, diagnosticele de procesare și limitele identității surselor. PMD listează fișierele cu constatări, nu intrările curate; domeniul său se bazează pe configurația admisă, inventarul surselor înghețate și producătorul încheiat. Versiunile uneltelor/pluginurilor și artefactele rezolvate trebuie păstrate pentru revizie; un proces reușit cu dovezi lipsă este insuficient.
+
+## Revizie și întreținere
+
+1. Stabiliți execuția nativă și domeniul exact al surselor/intrărilor.
+2. Prioritizați corectitudinea, proprietatea resurselor și concurența înaintea schimbărilor ample de stil.
+3. Păstrați distincte implementările independente ale algoritmilor și așteptările testelor când revizuiți duplicarea.
+4. Reparați cel mai mic defect confirmat; păstrați comportamentul cu un oracol independent de componentă sau unitar.
+5. Rerulați doar testele și producătorii afectați când sursa, configurația și dependențele lor rămân neschimbate.
+6. Promovați regulile stabile în acest ghid și eliminați criteriile de feedback demonstrate ca încheiate.
+
+[Indexul guvernanței](README.md) · [Responsabilitățile pachetelor](ATF_Packages.md) · [Strategia de testare](../testing/ATF_TestingGuide.md)

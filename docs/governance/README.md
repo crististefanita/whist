@@ -10,6 +10,8 @@ Guvernanța transformă principiile de structură în verificări executabile lo
 - [Schimbarea testelor](ATF_TestChanges.md): așteptări independente, control negativ și transferul responsabilității.
 - [Responsabilitățile pachetelor](ATF_Packages.md): structura motorului, aplicației și testelor, coeziune și limite de dependență.
 
+- [Analiză statică nativă](ATF_StaticAnalysis.md): unelte fixate, domeniul main/test, limitele bytecode-ului și revizia observațiilor originale.
+
 ## Perimetru și responsabilități
 
 ```mermaid

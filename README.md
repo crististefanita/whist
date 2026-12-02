@@ -128,7 +128,7 @@ Dependențele directe folosesc configurația din modulul consumator.
 | Maven | atf-test-android | test | atf-console |
 | Maven | release-tools | test | atf-test-kit |
 | Maven | atf-tests | compile | atf-test-kit, atf-core, atf-test-android, atf-reporting |
-| Maven | atf-tests | test | atf-validation |
+| Maven | atf-tests | test | atf-validation, release-tools |
 | Maven | atf-tests | test | atf-console, atf-mock |
 | Gradle | app | implementation | game-core, card-table-android, whist-presentation |
 | Gradle | app | testImplementation | card-table-core |
@@ -206,6 +206,7 @@ Din rădăcina repository-ului, folosește Java 21, PowerShell 7 și Node.js. Co
 | TeaVM 0.15.0 | Compilează traseul Java al jocului pentru execuția în browser și inclusă în iOS. | [Dependențele browserului](atf-ui-browser/pages/teavm-dependencies.xml) |
 | Web App Manifest · Service Worker | Instalează ediția de browser pe ecranul principal și admite un runtime offline complet, verificat prin hash. | [Ediția Web instalabilă](atf-ui-browser/README.md#instalare-pe-iphone-android-sau-desktop) |
 | J2ObjC 3.1 | Traduce motorul pentru teste de conformitate de referință; nu este legat în interfața iOS de producție. | [Pregătirea de referință](ios/scripts/prepare-shared-core.sh) |
+| Checkstyle · PMD/CPD · SpotBugs · ArchUnit | Analiză statică nativă și guvernanța dependențelor compilate; constatările necesită revizia sursei. | [Contractul calității](docs/governance/ATF_StaticAnalysis.md) · [Profil Maven](pom.xml) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Teste Maven de guvernanță/scenarii și teste Gradle unitare/de componente. | [Versiunile Maven](pom.xml) · [Fixture-uri de audit Gradle](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publică HTML auditabil pentru suitele selectate de componente și platformă. Testele unitare rămân în afara Extent. | [Contractul bibliotecii de raportare](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
 | Playwright Java 1.49.0 · Node.js | Interacțiune headless cu browserul, verificări ale site-ului static și unelte offline pentru politici. | [Dependența Playwright](atf-tests/pom.xml) · [Verificări browser](atf-ui-browser/README.md) · [Laboratorul AI](whist-lab-app/ai-lab/README.md) |

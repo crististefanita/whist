@@ -4823,11 +4823,11 @@ Generatorul original leagă acest control de commit-ul revizuit, diferența Git 
 testChanges:
   - id: GOV-SHARED-LIBRARY-EXTRACTION
     status: VERIFIED
-    base: d3f4df3ea1877cd3121869b8e8caaa2fbe0204fa
+    base: 1234d98078bacc0d64f202c8e4d6b852efd3d9d2
     expires: 2027-01-01
     reason: >-
       Extract portable documentation, syntax and publication algorithms into the pinned Governance Kit without removing native test identities or local Whist policy. The consumer keeps explicit inventories, the BULLET_ONLY legend profile, release/APK/content/ownership checks and existing negative fixtures. Qualification uses the real parent Git base, validates the loaded pair and source input digest, and exercises native discovery, rejection and repair.
-    proof: 'mvn -o -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest,DocumentationStyleGovernanceTest,DocumentationReadmeStructureGovernanceTest,DocumentationProseGovernanceTest,DocumentationDiagramGovernanceTest,DocumentationAnchorGovernanceTest,DocumentationLegendRulesUnitTest,DocumentationLinkTargetsUnitTest,DocumentationLinkGovernanceTest,DocumentationGovernanceCliComponentTest,DocumentationPolicyGovernanceTest,DocumentationOwnershipComponentTest,DocumentationTerminologyGovernanceTest,DocumentationTerminologyComponentTest,DocumentationLanguageComponentTest,FeedbackIndexGovernanceTest,FeedbackIndexUnitTest,ModuleBoundaryGovernanceTest,PackageCohesionGovernanceTest,SourceLanguageGovernanceTest,SourceLanguageUnitTest,SourceLanguageComponentTest,TestLayerGovernanceTest,TestLayerSyntaxTest,JvmInventoryCliComponentTest,TestChangeGovernanceTest,TestChangeReviewComponentTest,TestChangeSelectorComponentTest,TestChangeProofComponentTest,QualificationLauncherComponentTest -Datf.governance.testChanges.baseRef=d3f4df3ea1877cd3121869b8e8caaa2fbe0204fa -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest,DocumentationStyleGovernanceTest,DocumentationReadmeStructureGovernanceTest,DocumentationProseGovernanceTest,DocumentationDiagramGovernanceTest,DocumentationAnchorGovernanceTest,DocumentationLegendRulesUnitTest,DocumentationLinkTargetsUnitTest,DocumentationLinkGovernanceTest,DocumentationGovernanceCliComponentTest,DocumentationPolicyGovernanceTest,DocumentationOwnershipComponentTest,DocumentationTerminologyGovernanceTest,DocumentationTerminologyComponentTest,DocumentationLanguageComponentTest,FeedbackIndexGovernanceTest,FeedbackIndexUnitTest,ModuleBoundaryGovernanceTest,PackageCohesionGovernanceTest,SourceLanguageGovernanceTest,SourceLanguageUnitTest,SourceLanguageComponentTest,TestLayerGovernanceTest,TestLayerSyntaxTest,JvmInventoryCliComponentTest,TestChangeGovernanceTest,TestChangeReviewComponentTest,TestChangeSelectorComponentTest,TestChangeProofComponentTest,QualificationLauncherComponentTest -Datf.governance.testChanges.baseRef=1234d98078bacc0d64f202c8e4d6b852efd3d9d2 -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:
         - atf.tests.governance.library.GovernanceLibraryAdoptionTest#loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance
@@ -4882,3 +4882,12 @@ testChanges:
 - Setați `ATF_TEST_CHANGE_PROOF_ROOT` la rădăcina externă a dovezii originale pentru această ediție.
 - Păstrați `proof.json` și `component-report.html` împreună sub ID-ul controlului; EN și RO păstrează execuții originale independente.
 
+
+<details>
+<summary>Declarații canonice și execuții originale specifice ediției</summary>
+
+- Declarațiile arhivate traduse păstrează baza tehnică și comanda canonice engleze; proza explicativă este localizată.
+- [Declarația română originală](https://github.com/crististefanita/whist/blob/d5ab6714c37e3dc4a5a14ae3c4d09e237a1c1a52/docs/governance/ATF_TestChangesBaseline.md#control-pentru-extragerea-guvernanței-comune) își păstrează baza revizuită separată și istoricul generației.
+- Chitanțele și rapoartele originale își păstrează propria sursă, bază Git și propriii octeți; o declarație tradusă nu le rescrie și nu certifică o execuție nouă.
+
+</details>

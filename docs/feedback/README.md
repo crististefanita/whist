@@ -34,6 +34,7 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Califică suprafețele pereche rămase, animația intermediară și viewport-ul inițial al mâinilor dense pe iOS și Android. [Registru](ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Califică perechile funcționale și de randare rămase, păstrând rolurile observațiilor și proveniența dovezilor reutilizate. [Registru](ATF_iOS.md#ios-conformance-parity) |
+| CQA-01 | P1 | 94 | Extinde adaptoarele de analiză statică nativă la sursele main/test și bytecode-ul deținute de Gradle, cu inventar exact și admiterea dependențelor. [Registru](ATF_Governance.md#analiza-statică-nativă) |
 | AND-02 | P1 | 92 | Califică vizibilitatea actorului activ, geometria fixă și mâinile accesibile la licitare, joc și AutoGame pentru 3–6 jucători, ambele limbi și text mărit. [Registru](ATF_Android.md) |
 | AI-01 | P1 | 91 | Calibrează inferența Hard la 2–8 cărți pe loturi noi independente; califică separat interpretarea distribuției posterioare și progresul strategic. [Registru](ATF_Ai.md) |
 | UI-04 | P1 | 90 | Califică legăturile Whist montate, vizibilitatea fonturilor native și redesenarea de la un proprietar întârziat pe un renderer identificat. [Registru](ATF_CardUi_Extraction.md#ui-three-module-plan) |
@@ -44,6 +45,7 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 | UI-01 | P1 | 86 | Califică anteturile, chenarele jucătorilor, notificările și numele Unicode în APK-urile consumatoare. [Registru](ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
 | UI-02 | P2 | 84 | Califică rolurile comune ale acțiunilor de rezultat și derularea în APK-urile consumatoare, în ambele limbi și cu text mărit. [Registru](ATF_CardUi_Extraction.md#acceptanța-acțiunilor-de-rezultat) |
 | RAG-21 | P2 | 84 | Implementează un pilot opțional LangGraph în umbră și compară paritatea grafului, recuperarea idempotentă și costul coordonării cu runnerul determinist. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |
+| CQA-02 | P2 | 83 | Revizuiește constatările native de corectitudine/resurse și reparațiile de stil etapizate, păstrând oracolele independente și dovezile originale ale analizorului. [Registru](ATF_Governance.md#analiza-statică-nativă) |
 | AI-02 | P2 | 82 | Măsoară ocaziile de țintire a zeroului, conversiile la 500, impactul în clasament și latența pe loc după încălzire, pe loturi naturale și controlate independente. [Registru](ATF_Ai.md#joc-la-0) |
 | WEB-07 | P2 | 79 | Califică setările, reluarea, Joacă din nou și istoricul în APK și Chrome pe același Android, în ambele limbi și cu text mărit. [Registru](ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
 | WEB-11 | P2 | 78 | Califică glifele tuturor rangurilor/culorilor și accesul la toate cele 17 cărți în Android Chrome cu text mărit. [Registru](ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |

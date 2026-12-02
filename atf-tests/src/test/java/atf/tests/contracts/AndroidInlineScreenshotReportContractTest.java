@@ -2,7 +2,6 @@ package atf.tests.contracts;
 
 import atf.testkit.assertions.AuditedAssertions;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import atf.android.evidence.AndroidScreenshotEvidence;
 import atf.reporting.configuration.AtfReportConfigurationLoader;

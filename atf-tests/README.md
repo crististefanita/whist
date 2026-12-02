@@ -91,6 +91,8 @@ Componentele verifică selecția, adaptoarele și publicarea; integrarea verific
 
 [Guvernanță](../docs/governance/README.md) · [Arhitectura publicării](../docs/reporting/README.md) · [Indexul documentației](../docs/README.md)
 
+[Analiza statică](../docs/governance/ATF_StaticAnalysis.md) separă observațiile Checkstyle, PMD/CPD și SpotBugs de testele executate. ArchUnit verifică limitele dependențelor Maven compilate; componentele politicii de calitate și rapoartelor native aparțin colecției primare foundation.
+
 ## Limite și calificare
 
 Responsabilul consumatorului păstrează auditabilitatea și la intrări mari sau predominant cu eșec. [Feedback-ul de volum](../docs/feedback/ATF_Reporting.md#costul-intrărilor-consumatorului) deține calificarea costului, iar [predarea rezultatelor](../docs/reporting/ATF_Handoff.md) deține identitatea și refuzul provenienței contradictorii.

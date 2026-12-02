@@ -2,7 +2,6 @@ package atf.tests.execution.jvm;
 
 import atf.android.process.CommandProcess;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Base64;

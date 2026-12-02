@@ -2,7 +2,6 @@ package atf.android.e2e.driver;
 
 import atf.testkit.assertions.AuditedAssertions;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import atf.android.AdbClient;
 import atf.reporting.contract.AtfReportStatus;

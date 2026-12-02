@@ -10,6 +10,15 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 [Contractul limbii implementării](../governance/ATF_SourceLanguage.md) deține inventarul surselor, controalele lexicale revizuite, limitele datelor localizate și revizia semantică obligatorie.
 
+## Analiza statică nativă
+
+[Ghidul analizei statice](../governance/ATF_StaticAnalysis.md) deține Checkstyle, PMD/CPD, SpotBugs, ArchUnit și distincția dintre execuția completă a producătorului și calitatea revizuită a codului. Politica fixată, controalele negative și ieșirea nativă originală rămân roluri distincte ale dovezilor.
+
+| ID | Prioritate | Lacună delimitată | Criteriu de închidere |
+|---|---|---|---|
+| CQA-01 | P1 | Auditul nativ întreținut acoperă proprietarii surselor/bytecode-ului Maven; seturile de surse Gradle neconectate și artefactele independente de prezentare/Android sunt în afara calificării acestui analizor. | Extinde adaptoarele sursă/bytecode din inventarul de module existent. Reconciliază populațiile exacte main/test, cerințele numai pentru compilare și dependențele Android/JVM lipsă; respinge proprietarii absenți și păstrează proveniența nativă fără emulator sau excluderi globale. |
+| CQA-02 | P2 | Descoperirea nativă include observații ample de stil, proiectare și duplicare care necesită revizie contextuală. | Prioritizează defectele confirmate de corectitudine/resurse, apoi revizuiește importurile neutilizate, acoladele și dispunerea instrucțiunilor în loturi mici deținute. Păstrează oracolele independente ale algoritmilor/testelor și ieșirea CLI intenționată. Fiecare reparație acceptată are o regresie și o observație nativă nouă legată de sursă; tiparele justificate își păstrează raționamentul. |
+
 ## Coeziunea și evoluția pachetelor
 
 [Responsabilitățile pachetelor](../governance/ATF_Packages.md), [guvernanța calității](../governance/README.md) și [practicile documentare](../governance/ATF_Documentation.md) dețin contractele implementate. [Spațierea declarațiilor](../governance/ATF_Packages.md#spațierea-declarațiilor) este impusă prin inventarul JVM și CLI-ul comune; este o regulă menținută, nu un TODO deschis. [Limitele testelor de browser](../../atf-ui-browser/tests/README.md#granițele-runnerului-de-diagnostic) separă componentele controlate de traseele randate.
@@ -780,5 +789,79 @@ Integrarea păstrează regula locală `GOV-METHOD-SPACING`, selecția explicită
 - Autoritate portabilă: `ATF_TEST_CHANGE_PROOF_ROOT/GOV-SHARED-LIBRARY-EXTRACTION/proof.json`.
 
 Păstrează raportul `component-report.html` lângă chitanța originală. Nu mai există acțiuni deschise pentru adoptarea bibliotecii; acceptanța produsului și controalele istorice păstrează propriul domeniu.
+
+</details>
+
+## Controlul integrării calității native
+
+<details>
+<summary>Control nativ de calitate întreținut</summary>
+
+```yaml
+testChanges:
+  - id: GOV-NATIVE-QUALITY-20261202
+    status: ACTIVE
+    reason: >-
+      Adaugă Checkstyle, PMD/CPD, SpotBugs și ArchUnit limitat la teste, cu versiuni fixate și proiecții explicite ale surselor Maven main/test și build-helper. Păstrează observațiile native originale, respinge politica restrânsă, ieșirile expirate sau incomplete și clasele lipsă și păstrează controalele reale de bytecode invalid/reparat. Reparațiile elimină importurile neutilizate confirmate și simplifică o buclă redundantă de spațiere a metodelor fără să schimbe comportamentul jocului sau așteptările testelor. Domeniul producătorilor nativi și calificarea Gradle neconectată rămasă sunt explicite.
+    base: 65806db5de1c166f2c592a7c8894b4979c367100
+    expires: 2027-01-03
+    proof: "mvn -o -pl atf-tests -am -Dtest=StaticQualityGovernanceTest,StaticQualityPolicyUnitTest,NativeQualityReportComponentTest,NativeQualityReportUnitTest,MavenQualitySourcesComponentTest,ArchitectureBytecodeGovernanceTest,JavaMethodSpacingUnitTest,JavaMethodSpacingComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.governance.source.quality.StaticQualityGovernanceTest#liveProfilePinsNativeToolsAndPreservesProductionAndTestScope
+        - atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest#declaredSharedSourcesRetainTheirMavenAnalysisRole
+        - atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest#compiledMavenOwnersRespectTheirProductionBoundaries
+      negative:
+        - atf.tests.governance.source.quality.StaticQualityGovernanceTest#narrowingToolScopeIsRejectedAndTheOriginalPolicyRepairsIt
+        - atf.tests.governance.source.quality.NativeQualityReportComponentTest#cliRejectsFailedProducersMissingMetadataAndStaleReports
+        - atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest#unknownEscapingAndDynamicSourceBridgesCannotHideInputs
+        - atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest#aConcreteTestDependencyLeakIsRejectedAndTheNeutralContractRepairsIt
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistDenseLayoutE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveMenuChecks.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverActionTraceTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/SeriesRankingScenarios.java
+      - atf-tests/pom.xml
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/src/main/java/atf/tests/jvm/JavaMethodSpacing.java
+      - atf-tests/src/main/java/atf/tests/quality/MavenQualitySources.java
+      - atf-tests/src/main/java/atf/tests/quality/NativeQualityReports.java
+      - atf-tests/src/main/java/atf/tests/quality/QualityRuleSets.java
+      - atf-tests/src/main/java/atf/tests/quality/QualityXml.java
+      - atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java
+      - atf-tests/src/main/java/atf/tests/quality/cli/QualityAuditCli.java
+      - atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/execution/jvm/ComponentJvmFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationAnchorGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagEvaluatorProbe.java
+      - atf-tests/src/test/java/atf/tests/governance/source/PackageCohesionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/ArchitectureBytecodeGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/QualityReportFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/StaticQualityGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/StaticQualityPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/sources/MavenQualitySourcesComponentTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
+      - atf-tests/src/test/java/atf/tests/suites/AtfComponentSuite.java
+      - atf-validation/src/test/java/atf/validation/ai/AiEvaluationEvaluatorTest.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/documentation-editions.json
+      - config/quality/checkstyle.xml
+      - config/quality/pmd.xml
+      - pom.xml
+      - release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseEvidenceGateComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseProjectRootComponentTest.java
+      - scripts/AtfCodeQualityEvidence.ps1
+      - scripts/AtfCodeQualityProcess.ps1
+      - scripts/run-code-quality.ps1
+```
 
 </details>

@@ -20,7 +20,6 @@ import java.util.regex.Pattern;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import static atf.android.e2e.display.flow.responsive.ResponsiveTableState.scrollUntilVisible;
 import static atf.android.e2e.display.flow.responsive.ResponsiveEvidence.checkCaptureSize;
 
 /** Audits the two previously missed intersections, using the actual rendered glyph bands and hit targets. */

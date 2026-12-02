@@ -31,7 +31,12 @@
         "atf.tests.governance.source.reporting.ReportProducerInventoryComponentTest",
         "atf.tests.governance.source.language.SourceLanguageComponentTest",
         "atf.tests.governance.source.language.SourceLanguageGovernanceTest",
-        "atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest"
+        "atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest",
+        "atf.tests.governance.source.quality.StaticQualityGovernanceTest",
+        "atf.tests.governance.source.quality.NativeQualityReportComponentTest",
+        "atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest",
+        "atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest",
+        "atf.tests.governance.library.GovernanceLibraryAdoptionTest"
       ]
     },
     {
@@ -65,7 +70,9 @@
         "atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest",
         "atf.tests.governance.source.TestLayerGovernanceTest",
         "atf.tests.governance.source.changes.TestChangeGovernanceTest",
-        "atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest"
+        "atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest",
+        "atf.tests.governance.configuration.ConfigurationLocationComponentTest",
+        "atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest"
       ]
     },
     {
@@ -148,7 +155,8 @@
         "atf.tests.governance.support.SourceInventoryContractTest",
         "atf.tests.governance.documentation.release.rag.scope.launcher.LauncherFixtureComponentTest",
         "atf.tests.learning.publication.CorpusPublicationComponentTest",
-        "atf.tests.browser.toolchain.BrowserToolchainComponentTest"
+        "atf.tests.browser.toolchain.BrowserToolchainComponentTest",
+        "atf.tests.execution.proofs.TestChangeBatchRecoveryComponentTest"
       ]
     },
     {

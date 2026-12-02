@@ -1,6 +1,5 @@
 package atf.release.tools;
 
-import atf.testkit.assertions.AuditedAssertions;
 import atf.testkit.AtfComponentTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;

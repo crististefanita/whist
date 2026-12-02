@@ -27,10 +27,6 @@ import static atf.validation.ai.AiFieldExpectation.ComparisonMode.SET;
 import static atf.validation.ai.AiFieldExpectation.ComparisonMode.ORDERED_LIST;
 import static atf.validation.ai.AiFieldExpectation.ComparisonMode.ALLOWED_VARIANTS;
 import static atf.validation.ai.AiFieldExpectation.ComparisonMode.UNDECLARED;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @AtfComponentTest
 class AiEvaluationEvaluatorTest {

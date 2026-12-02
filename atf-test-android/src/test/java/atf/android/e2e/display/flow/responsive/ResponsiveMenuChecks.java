@@ -11,7 +11,6 @@ import static atf.android.e2e.display.flow.responsive.ResponsiveSettings.APP;
 import static atf.android.e2e.display.flow.responsive.ResponsiveSettings.HAND_CARD_FACE_HEIGHT_DP;
 import static atf.android.e2e.display.flow.responsive.ResponsiveSettings.WAIT;
 import static atf.android.e2e.display.flow.responsive.ResponsiveTableState.awaitPlayableTurn;
-import static atf.android.e2e.display.flow.responsive.ResponsiveTableState.scrollUntilVisible;
 import static atf.android.e2e.display.flow.responsive.ResponsiveTableState.seatBounds;
 import static atf.android.e2e.display.flow.responsive.ResponsiveTableState.seatCount;
 

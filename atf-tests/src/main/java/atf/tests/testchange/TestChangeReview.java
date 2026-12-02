@@ -43,6 +43,7 @@ public final class TestChangeReview {
             "scripts/AtfBrowserToolchain.ps1",
             "atf-test-android/tools/AndroidDeviceSetup.psm1",
             "scripts/AtfLocalPaths.ps1", "scripts/run-documentation-governance.ps1", "scripts/run-jvm-inventory.ps1",
+            "scripts/run-code-quality.ps1", "scripts/AtfCodeQualityProcess.ps1", "scripts/AtfCodeQualityEvidence.ps1",
             "atf-tests/tools/android-user-ownership.test.mjs",
             "scripts/export-card-table-ui.ps1",
             "scripts/AtfQualificationSnapshot.ps1", "scripts/AtfTestChangeBatch.ps1", "scripts/AtfComponentJvm.ps1",
@@ -82,7 +83,8 @@ public final class TestChangeReview {
             "release-tools/.atf-signing/.gitignore", "release-tools/.atf-signing/README.md",
             "release-tools/.atf-signing/whist-android-test.pem", "release-tools/.atf-signing/whist-android-test.fingerprint");
     private static final List<String> GATE_DIRECTORIES = List.of(
-            "atf-tests/src/main/java/atf/tests/testchange/", "release-tools/src/main/java/", "release-tools/scripts/",
+            "atf-tests/src/main/java/atf/tests/testchange/", "atf-tests/src/main/java/atf/tests/quality/", "config/quality/",
+            "release-tools/src/main/java/", "release-tools/scripts/",
             "whist-lab-app/gradle/", ".github/workflows/");
 
     private TestChangeReview() { }

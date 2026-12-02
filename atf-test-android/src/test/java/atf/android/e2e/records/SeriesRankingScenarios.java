@@ -4,7 +4,6 @@ import static atf.android.e2e.records.RecordsContext.equal;
 import static atf.android.e2e.records.NameHistoryScenarios.names;
 import static atf.android.e2e.records.NameHistoryScenarios.totals;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
