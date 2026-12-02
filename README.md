@@ -257,3 +257,7 @@ flowchart LR
 | Where are deeper contracts and open gaps? | [Documentation index](docs/README.md) · [Active feedback](docs/feedback/README.md) |
 
 Dependency contracts and provenance are collected in the [local library index](lib/README.md).
+
+## Reusable governance
+
+The [library contract](docs/ATF_Governance_Library.md) and [integration guide](lib/README.Governance.md) separate shared rules from local policies. Project JUnit wrappers retain selection, negative fixtures and additional requirements.

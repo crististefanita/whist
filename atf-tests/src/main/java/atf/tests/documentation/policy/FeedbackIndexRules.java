@@ -1,7 +1,7 @@
 package atf.tests.documentation.policy;
 
 import atf.tests.documentation.DocumentationGovernanceSupport.Violation;
-import atf.tests.documentation.links.MarkdownAnchorIndex;
+import atf.governance.documentation.links.MarkdownAnchorIndex;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;

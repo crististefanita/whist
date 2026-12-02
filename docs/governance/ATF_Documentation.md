@@ -108,6 +108,13 @@ Release guides use the branch language at their canonical paths. Translating pre
 | Payload inventory | Re-observe hashes after presentation changes; preserve all qualification and binary facts |
 | Romanian edition | Keep the same document structure and technical examples; verify the pinned EN/RO review |
 
+## Shared algorithms and local accountability
+
+[Governance Kit integration](../ATF_Governance_Library.md) defines the pinned common library. The [local facade](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java) owns required file selection, edition and release-evidence classification; it delegates portable rules and translates immutable findings without changing their identifiers or source positions.
+
+This consumer selects the explicit `BULLET_ONLY` legend profile. Flat bullets remain mandatory here even when another consumer uses an approved composite or adjacency profile. Release integrity, ownership, terminology, feedback criteria and source-review admission remain local policy.
+
+[Native adoption](../../atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) checks the loaded physical publication, source-free ownership and actual native suite discovery. The retained parser and CLI fixtures still reject malformed, empty and missing inputs and verify the corresponding repair.
 ## Diagrams and tables
 
 - A diagram answers a question and uses short concepts with verbs on the edges.

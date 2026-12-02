@@ -1,8 +1,7 @@
 package atf.tests.documentation;
 
 import atf.tests.documentation.DocumentationGovernanceSupport.Violation;
-import atf.tests.documentation.diagram.DocumentationDiagramRules;
-import atf.tests.documentation.links.DocumentationLocalLinks;
+import atf.governance.documentation.DocumentationProfile;
 import atf.tests.documentation.policy.DocumentationContentPolicy;
 import atf.tests.documentation.policy.DocumentationTerminologyRules;
 import atf.tests.documentation.policy.FeedbackIndexRules;
@@ -61,16 +60,11 @@ public final class DocumentationGovernance {
                 continue;
             }
             for (Rule rule : rules) switch (rule) {
-                case STRUCTURE -> DocumentationReadmeStructureRules.validate(file, root, lines, language, violations);
-                case LINKS -> DocumentationLocalLinks.validate(file, root, lines, violations);
-                case DIAGRAM -> DocumentationDiagramRules.validate(file, root, lines, violations);
-                case STYLE -> DocumentationStyleRules.validate(file, root, lines, violations);
+                case STRUCTURE, LINKS, DIAGRAM, STYLE, PATHS, ARTIFACT_NAMES -> shared(file, root, lines, language, rule, violations);
                 case PROSE -> {
                     if (!DocumentationInventory.isReleaseReportIndex(root, file))
-                        DocumentationProseRules.validate(file, root, lines, violations);
+                        shared(file, root, lines, language, rule, violations);
                 }
-                case PATHS -> DocumentationPathRules.validatePaths(file, root, lines, violations);
-                case ARTIFACT_NAMES -> DocumentationPathRules.validateGeneratedReportNames(file, root, lines, violations);
                 case CONTENT -> DocumentationContentPolicy.validate(file, root, lines, context, violations);
                 case TERMINOLOGY -> DocumentationTerminologyRules.validate(file, root, lines, language, violations);
                 case FEEDBACK_ROWS -> { if (isFeedbackIndex(root, file)) FeedbackIndexRules.inspectRows(lines, file, root, violations); }
@@ -81,10 +75,20 @@ public final class DocumentationGovernance {
         return new Result(documents.stream().map(file -> relative(root, file)).toList(), violations);
     }
 
+    private static void shared(Path file, Path root, List<String> lines, String language, Rule rule, List<Violation> violations) throws IOException {
+        String edition = language == null ? "ro" : language;
+        var profile = new DocumentationProfile(edition, List.of(edition.equals("en") ? "Overview" : "Pe scurt"),
+            rule != Rule.STRUCTURE || !DocumentationInventory.isReleaseEvidence(root, file), true);
+        atf.governance.documentation.DocumentationGovernance.validate(root, file, lines, profile,
+            atf.governance.documentation.DocumentationGovernance.Rule.valueOf(rule.name())).stream()
+            .map(item -> new Violation(item.code(), item.file(), item.line(), item.finding(), item.rule(), item.fix()))
+            .forEach(violations::add);
+    }
+
     private static List<Path> select(Path root, List<String> selectedFiles) throws IOException {
-        var files = new ArrayList<Path>();
-        for (String selection : selectedFiles) files.add(DocumentationInventory.selectedDocument(root, selection));
-        return files.stream().distinct().sorted().toList();
+        for (String selection : selectedFiles) DocumentationInventory.selectedDocument(root, selection);
+        return atf.governance.ProjectScope.required(root,
+            selectedFiles.stream().map(selection -> selection.replace('\\', '/')).toList()).files().stream().sorted().toList();
     }
 
     private static String relative(Path root, Path file) {

@@ -60,3 +60,7 @@ Libraries are consumed as versioned JAR/POM pairs; their source code belongs out
 
 > **Library sources:** [Catalog · ATF J0](https://github.com/crististefanita/atf_j0/blob/HEAD/lib/README.md).
 > This project’s POM, provenance and tests define the consumed version and local acceptance.
+
+## Shared governance
+
+[Governance Kit](README.Governance.md) supplies portable algorithms; the [contract](../docs/ATF_Governance_Library.md) describes distribution and local acceptance.

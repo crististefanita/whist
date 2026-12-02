@@ -18,6 +18,7 @@
     </modules>
 
     <properties>
+        <atf.governancekit.version>1.0.0-g1</atf.governancekit.version>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.11.0</junit.version>
@@ -33,6 +34,7 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency><groupId>atf.api</groupId><artifactId>atf-governance-kit</artifactId><version>${atf.governancekit.version}</version></dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>
@@ -55,6 +57,11 @@
                 <artifactId>maven-install-plugin</artifactId>
                 <inherited>false</inherited>
                 <executions>
+<execution><id>bootstrap-governance-kit-library</id><phase>validate</phase><goals><goal>install-file</goal></goals><configuration>
+                            <file>${maven.multiModuleProjectDirectory}/lib/atf-governance-kit-${atf.governancekit.version}.jar</file>
+                            <pomFile>${maven.multiModuleProjectDirectory}/lib/atf-governance-kit-${atf.governancekit.version}.pom</pomFile>
+                            <generatePom>false</generatePom>
+                        </configuration></execution>
                     <execution>
                         <id>bootstrap-core-library</id><phase>validate</phase><goals><goal>install-file</goal></goals>
                         <configuration>

@@ -763,3 +763,11 @@ testChanges:
 ```
 
 </details>
+
+## Shared governance extraction acceptance
+
+The portable implementation has moved to the pinned Governance Kit. [The integration contract](../ATF_Governance_Library.md) owns algorithms, explicit profiles, local rules and publication identity. Existing Whist native wrappers and negative fixtures remain in this project.
+
+| Priority | Bounded gap | Closure criterion |
+|---|---|---|
+| P1 | The final shared publication and retained local gates still need qualification together after extraction. | Run the final pinned pair through native documentation, source, module-boundary and adoption checks. Require the original negative fixtures and repaired controls, real discovery, matching provenance and both documentation editions; keep device and release acceptance separate. |

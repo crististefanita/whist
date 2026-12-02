@@ -71,6 +71,18 @@ Choose the check after the changed contract:
 
 [Time measurement contract](../docs/reporting/ATF_PhaseTiming.md) keeps the original ranges and their association with the actions. The verification of this contract on captured logs has a different purpose from executing new Android interactions.
 
+## Shared governance and local policy
+
+[Governance Kit](../lib/README.Governance.md) owns portable documentation, syntax and publication checks. This module retains native JUnit wrappers, explicit inventories and product-specific release, APK, terminology, feedback and ownership policy.
+
+| Owner | Contract |
+|---|---|
+| Shared library | Markdown parsing, style, structure, prose, links, paths, diagrams, secure XML and syntax-only Java facts. |
+| Local facade | Required documents, edition, release-evidence classification and the `BULLET_ONLY` legend profile. |
+| Native wrappers | Original test identities, negative fixtures, actionable hints and real suite discovery. |
+| Application policy | Whist release identity, source review, Android evidence and publication eligibility. |
+
+[Adoption checks](src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) compare the loaded binary with pinned provenance, refuse shared-package shadow copies and require actual discovery of the retained native gates. [Integration guide](../docs/ATF_Governance_Library.md) explains the binary dependency and upgrade process.
 ## Levels and governance
 
 Components check selection, adapters and publication; integration checks physical binaries, configuration and composition of modules. [Test layer matrix](../docs/testing/ATF_Architecture.md) is confronted with test statements.

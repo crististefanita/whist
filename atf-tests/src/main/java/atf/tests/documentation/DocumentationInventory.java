@@ -18,7 +18,7 @@ public final class DocumentationInventory {
     private static final Set<String> EXCLUDED = Set.of(".git", ".locks", ".gradle", ".idea", "target", "build",
             "artifacts", "dist", "node_modules", ".presentation-build", "migration-copy-rejected", "migration-quarantine");
     private static final Set<String> LIBRARY_GUIDES = Set.of("README.md", "README.Core.md", "README.Reporting.md",
-            "README.Console.md", "README.Mock.md", "README.TestKit.md");
+            "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.Governance.md");
 
     public static List<Path> documents(Path root) throws IOException {
         var files = new ArrayList<Path>();

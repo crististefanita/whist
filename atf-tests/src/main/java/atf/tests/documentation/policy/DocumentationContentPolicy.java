@@ -6,7 +6,7 @@ import atf.tests.distribution.ReleasePaths;
 import atf.tests.testchange.TestChangeControls;
 import atf.tests.documentation.DocumentationGovernanceSupport.Violation;
 import atf.tests.documentation.DocumentationInventory;
-import atf.tests.documentation.links.MarkdownAnchorIndex;
+import atf.governance.documentation.links.MarkdownAnchorIndex;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
