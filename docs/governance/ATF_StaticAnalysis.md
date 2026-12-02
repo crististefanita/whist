@@ -92,8 +92,9 @@ Configurați Android SDK pentru platforma declarată, un director extern de util
 1. Stabiliți execuția nativă și domeniul exact al surselor/intrărilor.
 2. Prioritizați corectitudinea, proprietatea resurselor și concurența înaintea schimbărilor ample de stil.
 3. Păstrați distincte implementările independente ale algoritmilor și așteptările testelor când revizuiți duplicarea.
-4. Reparați cel mai mic defect confirmat; păstrați comportamentul cu un oracol independent de componentă sau unitar.
-5. Rerulați doar testele și producătorii afectați când sursa, configurația și dependențele lor rămân neschimbate.
-6. Promovați regulile stabile în acest ghid și eliminați criteriile de feedback demonstrate ca încheiate.
+4. Reparați cel mai mic defect confirmat. Testați unitar snapshoturile imuabile și proprietatea datelor apelantului. Păstrați în componente izolarea între fire, reluările fixture-urilor și reconstrucția fragmentelor.
+5. Comparați XML-ul nativ original cu cel reparat folosind aceeași versiune a uneltei și domenii echivalente de surse și compilare. Documentați cazurile care justifică observațiile păstrate.
+6. Refolosiți verificările anterioare pentru sursele, configurația și dependențele neafectate.
+7. Promovați regulile stabile în acest ghid și eliminați criteriile de feedback demonstrate ca încheiate.
 
 [Indexul guvernanței](README.md) · [Responsabilitățile pachetelor](ATF_Packages.md) · [Strategia de testare](../testing/ATF_TestingGuide.md)

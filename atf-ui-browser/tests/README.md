@@ -18,6 +18,8 @@ Contract comun pentru componente și E2E. Adaptorul deține protocolul platforme
 
 [Unitarele benzii de licitații](bid-viewport.test.mjs) acoperă centrarea după montare, zoomul proporțional, controalele detașate și păstrarea derulării manuale. Componentele native montate compară selecția reală cu responsabilul independent al recomandării Android; proba nativă scurtă verifică vizibilitatea inițială.
 
+[Verificarea căilor de build Web](browser-build-path.unit.test.mjs) exercită lansatorul JVM cu căi din checkout și căi externe. Pe Windows verifică și diagnosticul unui volum indisponibil. Verificările se opresc înaintea compilării adaptorului, fără pornirea unui browser.
+
 ## Componente
 
 - [Componentele livrării offline](offline-delivery.component.mjs) exercită handler-ele Service Worker și adaptorul de înregistrare HTTPS reale cu porturi controlate pentru rețea, cache și mesaje. Precondițiile și comparațiile așteptat/observat sunt păstrate fără poze.

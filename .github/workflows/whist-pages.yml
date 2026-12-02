@@ -61,8 +61,8 @@ jobs:
           & node atf-ui-browser/pages/verify-card-adapter.mjs $site (Join-Path $root 'verification')
           if ($LASTEXITCODE -ne 0) { throw 'Whist compiled browser components failed.' }
           $env:WHIST_TEST_WORK_ROOT = Join-Path $root 'offline-unit-fixtures'
-          & node --test atf-ui-browser/tests/offline-delivery.unit.test.mjs
-          if ($LASTEXITCODE -ne 0) { throw 'Offline packaging units failed.' }
+          & node --test atf-ui-browser/tests/offline-delivery.unit.test.mjs atf-ui-browser/tests/browser-build-path.unit.test.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Offline packaging and browser work-path checks failed.' }
           & node atf-ui-browser/tests/offline-delivery.component.mjs (Join-Path $root 'offline-components')
           if ($LASTEXITCODE -ne 0) { throw 'Offline delivery components failed.' }
           "path=$site" >> $env:GITHUB_OUTPUT

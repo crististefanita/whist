@@ -49,16 +49,14 @@ public class SearchWorkComponentTest extends atf.gradle.audit.GradleAuditedTest 
         } finally {Thread.interrupted();}
     }
 
-    @Test public void scopesAreThreadOwnedNonNestedAndReturnImmutableFrozenMetrics() throws Exception {
+    @Test public void scopesAreThreadOwnedAndKeepIndependentWorkLimits() throws Exception {
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", -1, "declared constant 2", 2, "declared constant 3", "Foreign owner closed scope", "declared constant 4", 1, "declared constant 5", 5000, "declared constant 6", "NONE");
         assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->SearchWork.measure(-1));
         var scope=SearchWork.measure(2);
-        try {
+        try (scope) {
             assertThrows("The operation rejects its input with IllegalStateException.class", IllegalStateException.class,()->SearchWork.measure(2));
-            SearchCancellation.check();SearchWork.event(SearchWork.Event.SAMPLE);
-            var copied=scope.snapshot();
-            assertThrows("The operation rejects its input with UnsupportedOperationException.class", UnsupportedOperationException.class,()->copied.events().clear());
+            SearchCancellation.check();
             AtomicReference<Throwable> failure=new AtomicReference<>();
             var other=new Thread(()->{
                 try {scope.close();failure.set(new AssertionError("Foreign owner closed scope"));}
@@ -68,10 +66,11 @@ public class SearchWorkComponentTest extends atf.gradle.audit.GradleAuditedTest 
                 }
             });
             other.start();other.join(5000);assertFalse("other.isAlive() must remain false", other.isAlive());assertNull("failure.get() remains absent", failure.get());
-            SearchCancellation.check();assertEquals("copied.workUnits() must equal 1", 1,copied.workUnits());
+            assertEquals("The worker must leave the owner's work count unchanged", 1, scope.snapshot().workUnits());
+            SearchCancellation.check();
             assertThrows("The operation rejects its input with SearchWork.LimitExceeded.class", SearchWork.LimitExceeded.class,SearchCancellation::check);
             assertEquals("scope.snapshot().workUnits() must equal 2", 2,scope.snapshot().workUnits());
-        } finally {scope.close();}
+        }
         var closed=scope.snapshot();scope.close();assertEquals("scope.snapshot() must equal closed", closed,scope.snapshot());
         try(var next=SearchWork.measure(1)){SearchCancellation.check();assertEquals("next.snapshot().stopReason() must equal \"NONE\"", "NONE",next.snapshot().stopReason());}
     }

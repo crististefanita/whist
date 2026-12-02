@@ -13,6 +13,7 @@ Gradle separă unitarele izolate, componentele auditate și observațiile opțio
 | Renderer Android | `:card-table-android:testDebugUnitTest` | Contractele adaptorului nativ și proprietatea surselor; widgeturile reale cer instrumentare separată. |
 | Proiecții Whist | Colecțiile de componentă ale aplicației și contractele browserului | Conținutul comun al jocului, configurarea, realizările și codec-urile checkpointurilor din `whist-presentation`. |
 | Motorul jocului | Colecțiile de reguli ale release-ului | Comenzi legale, punctaj, checkpointuri și programe de joc; măsurătorile AI rămân separate. |
+| Unitarele motorului | `:game-core:unitTest` | Imutabilitatea metricilor de lucru și proprietatea snapshoturilor. Folosește JUnit fără Extent. Izolarea concurentă a sesiunilor rămâne în `:game-core:test`. |
 | Jucător independent | `:ai-lab:test` | Observații publice, decizii legale și izolarea politicilor. |
 | Suport de audit | `:test-audit:test` | Ciclul capturii, verdictele originale, identitățile parametrilor și publicarea. |
 

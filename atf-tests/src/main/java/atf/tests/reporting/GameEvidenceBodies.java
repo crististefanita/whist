@@ -106,7 +106,11 @@ public final class GameEvidenceBodies {
                     ? merge(result.get(entry.getKey()), entry.getValue()) : entry.getValue().deepCopy()));
             return result;
         }
-        if (left.isArray() && right.isArray()) { ArrayNode result = left.deepCopy(); result.addAll((ArrayNode) right); return result; }
+        if (left.isArray() && right.isArray()) {
+            ArrayNode result = left.deepCopy();
+            right.forEach(item -> result.add(item.deepCopy()));
+            return result;
+        }
         if (!left.equals(right)) throw new IllegalArgumentException("Conflicting JSON evidence fragments");
         return left.deepCopy();
     }

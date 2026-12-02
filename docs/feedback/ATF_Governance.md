@@ -14,10 +14,6 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 [Ghidul analizei statice](../governance/ATF_StaticAnalysis.md) deține Checkstyle, PMD/CPD, SpotBugs, ArchUnit și distincția dintre execuția completă a producătorului și calitatea revizuită a codului. Politica fixată, controalele negative și ieșirea nativă originală rămân roluri distincte ale dovezilor.
 
-| ID | Prioritate | Lacună delimitată | Criteriu de închidere |
-|---|---|---|---|
-| CQA-02 | P2 | Descoperirea nativă include observații ample de stil, proiectare și duplicare care necesită revizie contextuală. | Prioritizează defectele confirmate de corectitudine/resurse, apoi revizuiește importurile neutilizate, acoladele și dispunerea instrucțiunilor în loturi mici deținute. Păstrează oracolele independente ale algoritmilor/testelor și ieșirea CLI intenționată. Fiecare reparație acceptată are o regresie și o observație nativă nouă legată de sursă; tiparele justificate își păstrează raționamentul. |
-
 ## Coeziunea și evoluția pachetelor
 
 [Responsabilitățile pachetelor](../governance/ATF_Packages.md), [guvernanța calității](../governance/README.md) și [practicile documentare](../governance/ATF_Documentation.md) dețin contractele implementate. [Spațierea declarațiilor](../governance/ATF_Packages.md#spațierea-declarațiilor) este impusă prin inventarul JVM și CLI-ul comune; este o regulă menținută, nu un TODO deschis. [Limitele testelor de browser](../../atf-ui-browser/tests/README.md#granițele-runnerului-de-diagnostic) separă componentele controlate de traseele randate.
