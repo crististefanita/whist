@@ -11,6 +11,7 @@ Guvernanța transformă principiile de structură în verificări executabile lo
 - [Responsabilitățile pachetelor](ATF_Packages.md): structura motorului, aplicației și testelor, coeziune și limite de dependență.
 
 - [Analiză statică nativă](ATF_StaticAnalysis.md): unelte fixate, domeniul main/test, limitele bytecode-ului și revizia observațiilor originale.
+- [Acoperirea testelor Java](ATF_TestCoverage.md) explică selecția cohortelor JaCoCo, comparația contoarelor și păstrarea comportamentului testat la schimbarea nivelului.
 
 ## Perimetru și responsabilități
 

@@ -36,6 +36,8 @@
         "atf.tests.governance.source.quality.NativeQualityReportComponentTest",
         "atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest",
         "atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest",
+        "atf.tests.governance.source.quality.gradle.GradleQualityInventoryComponentTest",
+        "atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest",
         "atf.tests.governance.library.GovernanceLibraryAdoptionTest"
       ]
     },

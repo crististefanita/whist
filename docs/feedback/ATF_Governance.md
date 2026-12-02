@@ -16,8 +16,13 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 | ID | Prioritate | Lacună delimitată | Criteriu de închidere |
 |---|---|---|---|
-| CQA-01 | P1 | Auditul nativ întreținut acoperă proprietarii surselor/bytecode-ului Maven; seturile de surse Gradle neconectate și artefactele independente de prezentare/Android sunt în afara calificării acestui analizor. | Extinde adaptoarele sursă/bytecode din inventarul de module existent. Reconciliază populațiile exacte main/test, cerințele numai pentru compilare și dependențele Android/JVM lipsă; respinge proprietarii absenți și păstrează proveniența nativă fără emulator sau excluderi globale. |
+| CQA-01 | P1 | Adaptorul Gradle exportă intrări și clase pentru toate modulele JVM și Android declarate, fără execuție pe dispozitiv. Calificarea producătorilor pe întregul inventar rămâne deschisă. | Rulează și admite un raport complet pentru fiecare producător și verifică dependențele de bytecode în fiecare variantă. Păstrează manifestul compilării, amprentele bibliotecilor și rezultatul nativ original. |
 | CQA-02 | P2 | Descoperirea nativă include observații ample de stil, proiectare și duplicare care necesită revizie contextuală. | Prioritizează defectele confirmate de corectitudine/resurse, apoi revizuiește importurile neutilizate, acoladele și dispunerea instrucțiunilor în loturi mici deținute. Păstrează oracolele independente ale algoritmilor/testelor și ieșirea CLI intenționată. Fiecare reparație acceptată are o regresie și o observație nativă nouă legată de sursă; tiparele justificate își păstrează raționamentul. |
+| CQA-03 | P2 | Fișierele folosite pentru verificarea rapoartelor de calitate reproduc eșecul rezolvării claselor atât la nivel unitar, cât și la componentă. Respingerea directă de către analizor poate fi acoperită unitar. | Compară cohortele unitare și de componentă pe aceiași octeți ai claselor de producție. Mută diagnosticul clasei lipsă, intrarea reparată și așteptările exacte în matricea unitară. Păstrează în Extent un contract de admitere a raportului și controalele CLI pentru codul de ieșire al producătorului, metadatele lipsă și dovada expirată. Respinge mutarea dacă dispare o așteptare existentă sau o ramură afectată. |
+
+- Prima comparație pe același bytecode a acoperit în `NativeQualityReports` 69/81 linii și 58/80 ramuri cu selecția unitară, respectiv 79/81 linii și 63/80 ramuri cu testele de componentă.
+- Aceleași selecții au acoperit 0/43, respectiv 27/43 linii în `QualityAuditCli`.
+- Folosiți contoarele pentru a delimita revizia analizorului și păstrați contractul de la limita CLI. Verificați aserțiunile înainte de a muta un caz.
 
 ## Coeziunea și evoluția pachetelor
 

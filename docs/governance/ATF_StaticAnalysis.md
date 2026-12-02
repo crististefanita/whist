@@ -12,7 +12,7 @@ Analizoarele native furnizează observații asupra surselor și bytecode-ului. G
 | PMD | Plugin 3.28.0; bune practici, proiectare, cod predispus la erori, concurență și performanță | Observațiile asupra surselor păstrează regula, poziția și explicația. Valoarea implicită neconfigurată pentru cuplare este înlocuită cu aceeași regulă configurată pentru utilitarele de calitate. |
 | CPD | Pluginul PMD fixat; 100 de tokenuri, identificatorii și literalii sunt păstrați | Pozițiile duplicărilor necesită revizie: algoritmii independenți, oracolele de test și fixture-urile pot repeta intenționat cod. |
 | SpotBugs | Plugin 4.10.5.0; efort Max, prag Low, bytecode de producție și test | Erorile de rezolvare a claselor și de procesare fac analiza incompletă. |
-| ArchUnit | 1.5.1, numai în domeniul testelor | Ieșirile de producție Maven compilate respectă aceleași spații de nume interzise ca guvernanța surselor; un fixture real invalid și reparat protejează regula. |
+| ArchUnit | 1.5.1 | Clasele de producție compilate respectă aceleași limite între spații de nume ca guvernanța surselor. O regresie executată pe clase compilate protejează regula. |
 
 [Profilul părinte](../../pom.xml) declară producătorii nativi. [Admiterea politicii](../../atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java) respinge versiunile schimbate, lipsa domeniului testelor, erorile de procesare ascunse și excluderile nerevizuite. Guvernanța obișnuită verifică acest contract; generarea rapoartelor este selectată explicit.
 
@@ -44,7 +44,9 @@ flowchart LR
 - Auditul întreținut compilează și analizează sursele Maven de producție/test, inclusiv rădăcinile motorului, AI-ului și browserului conectate explicit prin build-helper.
 - Adaptorul înregistrează căile originale și rolurile Maven main/test fără să schimbe proprietatea canonică a surselor; ArchUnit inspectează ieșirile de producție compilate.
 - Guvernatorul Java extins verifică fiecare rădăcină Maven și Gradle declarată.
-- Artefactele Gradle independente și seturile de surse neconectate pentru teste de joc, prezentare și Android necesită o extindere separată a domeniului. [Domeniu deschis](../feedback/ATF_Governance.md#analiza-statică-nativă)
+- Adaptorul Gradle admite seturile de surse JVM de producție, de test, de fixture-uri și personalizate. Inventariază variantele Android de producție și clasele testelor locale, instrumentate și de randare raster pe gazdă din sarcinile lor de compilare. Contractele Playwright pentru browser sunt compilate prin adaptorul Maven.
+- Variantele Android debug și release au domenii separate pentru bytecode unde compilează clase cu același nume. SpotBugs rezolvă dependențele prin classpath-ul compilatorului și clasele Android folosite la pornire.
+- Inventarul Gradle înregistrează sursele Java întreținute în proiect, intrările generate ale compilatorului și directoarele de clase împreună cu identitatea sarcinii. Punctele de intrare TeaVM independente își păstrează propriul perimetru de build.
 - Rapoartele lipsă sau expirate, fișierele străine, inventarele contradictorii, clasele lipsă și eșecurile producătorilor fac analiza incompletă.
 - Execuția completă poate păstra constatări. Un defect revizuit sau un tipar justificat păstrează regula nativă, poziția, raționamentul și responsabilul.
 - Suprimarea globală, excluderile ascunse și ștergerea așteptărilor independente nu sunt reparații.
@@ -70,6 +72,19 @@ Folosiți PowerShell 7, JDK 21, Maven și Git. Alegeți un dosar extern nou pent
 | `components/` | Dovezi Extent pentru componentele executate de guvernanță a calității. |
 
 Cititorul nativ verifică inventarele complete Checkstyle și CPD, bytecode-ul SpotBugs main/test și totalurile, diagnosticele de procesare și limitele identității surselor. PMD listează fișierele cu constatări, nu intrările curate; domeniul său se bazează pe configurația admisă, inventarul surselor înghețate și producătorul încheiat. Versiunile uneltelor/pluginurilor și artefactele rezolvate trebuie păstrate pentru revizie; un proces reușit cu dovezi lipsă este insuficient.
+
+## Auditul Gradle fără dispozitiv
+
+Configurați Android SDK pentru platforma declarată, un director extern de utilizator Gradle și un cache Maven care conține dependențele Java cu versiuni fixate ale cititorului. Folosiți un director extern nou pentru rulare.
+
+```powershell
+.\scripts\run-gradle-code-quality.ps1 -RunRoot $auditRun -GradleUserHome $gradleCache -MavenRepository $qualityCache -AndroidSdk $androidSdk
+```
+
+- [Lansatorul Gradle](../../scripts/run-gradle-code-quality.ps1) fixează același inventar de surse și rulează sarcinile de compilare ale modulelor prin wrapperul cu versiune fixată.
+- Graful de sarcini admite compilarea și cerințele ei. Respinge execuția testelor, împachetarea APK, instalarea și semnarea.
+- Inventarul compilatorului, classpath-ul uneltelor, XML-ul nativ și confirmările de admitere rămân lângă metadatele rulării. Păstrați octeții rapoartelor împreună cu identitățile surselor, bytecode-ului și dependențelor.
+- Folosiți [acoperirea testelor](ATF_TestCoverage.md) pentru a verifica nivelul de testare care execută o decizie și aserțiunile care o protejează.
 
 ## Revizie și întreținere
 

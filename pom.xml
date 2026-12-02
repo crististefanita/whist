@@ -30,6 +30,7 @@
         <atf.mock.version>1.0.0-m3</atf.mock.version>
         <atf.testkit.version>1.0.0-k6</atf.testkit.version>
         <atf.test.heap.max>1g</atf.test.heap.max>
+        <atf.test.jvm.options>-Xms32m -Xmx${atf.test.heap.max} -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC</atf.test.jvm.options>
     </properties>
 
     <dependencyManagement>
@@ -102,7 +103,7 @@
                 <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <workingDirectory>${project.basedir}</workingDirectory>
-                    <argLine>-Xms32m -Xmx${atf.test.heap.max} -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC</argLine>
+                    <argLine>${atf.test.jvm.options}</argLine>
                 </configuration>
             </plugin>
         </plugins>
@@ -175,6 +176,53 @@
               <linkXRef>false</linkXRef>
               <skip>false</skip>
               <failsOnError>false</failsOnError>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <profile>
+      <id>coverage-audit</id>
+      <properties>
+        <argLine></argLine>
+        <atf.coverage.argLine></atf.coverage.argLine>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.jacoco</groupId>
+            <artifactId>jacoco-maven-plugin</artifactId>
+            <version>0.8.16</version>
+            <executions>
+              <execution>
+                <id>coverage-data</id>
+                <phase>initialize</phase>
+                <goals><goal>prepare-agent</goal></goals>
+                <configuration>
+                  <propertyName>atf.coverage.argLine</propertyName>
+                  <destFile>${project.build.directory}/coverage/jacoco.exec</destFile>
+                  <append>false</append>
+                </configuration>
+              </execution>
+              <execution>
+                <id>coverage-report</id>
+                <phase>verify</phase>
+                <goals><goal>report</goal></goals>
+                <configuration>
+                  <dataFile>${project.build.directory}/coverage/jacoco.exec</dataFile>
+                  <outputDirectory>${project.build.directory}/coverage/report</outputDirectory>
+                  <formats><format>HTML</format><format>XML</format><format>CSV</format></formats>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <argLine>@{atf.coverage.argLine} ${atf.test.jvm.options} ${argLine}</argLine>
+              <forkCount>1</forkCount>
+              <reuseForks>true</reuseForks>
             </configuration>
           </plugin>
         </plugins>

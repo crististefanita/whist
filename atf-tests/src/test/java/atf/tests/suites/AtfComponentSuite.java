@@ -15,6 +15,8 @@ import org.junit.platform.suite.api.*;
     "^atf\\.tests\\.contracts\\.validation\\.SchemaBudgetComponentTest$",
     "^atf\\.tests\\.governance\\.source\\.AtfSourceQualityGovernanceTest$",
     "^atf\\.tests\\.governance\\.source\\.quality\\.sources\\.MavenQualitySourcesComponentTest$",
+    "^atf\\.tests\\.governance\\.source\\.quality\\.gradle\\.GradleQualityInventoryComponentTest$",
+    "^atf\\.tests\\.governance\\.source\\.quality\\.coverage\\.MavenCoverageProfileComponentTest$",
     "^atf\\.tests\\.governance\\.source\\.quality\\.(?:StaticQualityGovernanceTest|NativeQualityReportComponentTest|ArchitectureBytecodeGovernanceTest)$",
     "^atf\\.tests\\.governance\\.source\\.spacing\\.JavaMethodSpacingComponentTest$",
     "^atf\\.tests\\.governance\\.source\\.ai\\.AiSampleEvidenceComponentTest$",

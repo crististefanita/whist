@@ -1,0 +1,49 @@
+import org.gradle.api.attributes.Bundling
+import org.gradle.api.attributes.Category
+import org.gradle.api.attributes.LibraryElements
+import org.gradle.api.attributes.Usage
+import org.gradle.api.attributes.java.TargetJvmEnvironment
+
+// Resolve each tool in an isolated runtime so one engine cannot override another's dependencies.
+gradle.projectsLoaded {
+    def root = gradle.rootProject
+    def output = root.providers.gradleProperty('atfQualityToolClasspath')
+    root.tasks.register('atfQualityToolClasspath') {
+        outputs.upToDateWhen { false }
+        doLast {
+            if (!output.present || !new File(output.get()).absolute) {
+                throw new GradleException('QUALITY-TOOL-CLASSPATH: declare an absolute output path')
+            }
+            def destination = new File(output.get()).canonicalFile
+            if (destination.toPath().startsWith(root.projectDir.parentFile.canonicalFile.toPath())) {
+                throw new GradleException('QUALITY-TOOL-CLASSPATH: keep analyzer outputs outside the source snapshot')
+            }
+            def engines = [
+                checkstyle: ['com.puppycrawl.tools:checkstyle:14.5.0'],
+                pmd: ['net.sourceforge.pmd:pmd-cli:7.17.0', 'net.sourceforge.pmd:pmd-java:7.17.0'],
+                spotbugs: ['com.github.spotbugs:spotbugs:4.10.5']
+            ]
+            def rows = ['tool\tpath']
+            engines.each { engine, artifacts ->
+                def runtime = root.configurations.detachedConfiguration(
+                        artifacts.collect { root.dependencies.create(it) } as org.gradle.api.artifacts.Dependency[])
+                runtime.attributes {
+                    attribute(Usage.USAGE_ATTRIBUTE, root.objects.named(Usage, Usage.JAVA_RUNTIME))
+                    attribute(Category.CATEGORY_ATTRIBUTE, root.objects.named(Category, Category.LIBRARY))
+                    attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, root.objects.named(LibraryElements, LibraryElements.JAR))
+                    attribute(Bundling.BUNDLING_ATTRIBUTE, root.objects.named(Bundling, Bundling.EXTERNAL))
+                    attribute(TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE,
+                            root.objects.named(TargetJvmEnvironment, TargetJvmEnvironment.STANDARD_JVM))
+                }
+                runtime.files.each { artifact ->
+                    def path = artifact.toPath().toRealPath().toString()
+                    if (!(artifact.isFile() && path.endsWith('.jar')) || path =~ /[\t\r\n]/) {
+                        throw new GradleException("QUALITY-TOOL-CLASSPATH: invalid runtime artifact ${artifact.name}")
+                    }
+                    rows.add("${engine}\t${path}")
+                }
+            }
+            destination.setText(rows.join('\n') + '\n', 'UTF-8')
+        }
+    }
+}

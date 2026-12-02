@@ -71,6 +71,16 @@
     },
     {
       "module": "whist-lab-app/app",
+      "test": false,
+      "path": "whist-lab-app/app/src/debug/java"
+    },
+    {
+      "module": "whist-lab-app/app",
+      "test": false,
+      "path": "whist-lab-app/app/src/release/java"
+    },
+    {
+      "module": "whist-lab-app/app",
       "test": true,
       "path": "whist-lab-app/app/src/test/java"
     },
