@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { join, resolve } from "node:path";
@@ -24,21 +25,26 @@ async function check(name, expected, exercise) {
   console.log(checks.at(-1).status + " " + name);
 }
 
-const files = [".nojekyll", "auto-game.mjs", "card-suits-OFL.txt", "card-suits.woff2", "collection.mjs",
-  "engine-worker.mjs", "hand-feedback.mjs", "index.html", "local-transport.mjs", "menu-footer.png",
-  "profile.mjs", "records.mjs", "table.css", "table.mjs", "viewport.mjs", "whist-engine.mjs"];
+const inventory = JSON.parse(await readFile(join(directory,"offline-assets.json"),"utf8"));
+const files = [".nojekyll", "offline-assets.json", "service-worker.js", ...inventory.files.map(file=>file.path)];
 
-if (!selection) await check("Pages · inventarul public", "Only static resources and relative links inside the project subdirectory", async () => {
+if (!selection) await check("Pages: public asset inventory", "Only verified static resources and relative links inside the project subdirectory", async () => {
   assert.deepEqual((await readdir(directory)).sort(), files.toSorted());
+  for(const file of inventory.files){
+    const bytes=await readFile(join(directory,file.path));
+    assert.equal(bytes.length,file.bytes,file.path);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),file.sha256,file.path);
+  }
   const markup = await readFile(join(directory, "index.html"), "utf8");
   const nativePhoto = new URL("../../whist-lab-app/app/src/main/res/drawable-nodpi/teo_dedication.png", import.meta.url);
   assert.deepEqual(await readFile(join(directory, "menu-footer.png")), await readFile(nativePhoto));
   assert.match(markup, /data-engine="whist"/);
   assert.match(markup, /connect-src 'none'/);
-  const styleRevision = markup.match(/href="\.\/table\.css\?v=([0-9]+\.[0-9]+\.[0-9]+)"/)?.[1];
-  const tableRevision = markup.match(/src="\.\/table\.mjs\?v=([0-9]+\.[0-9]+\.[0-9]+)"/)?.[1];
+  const styleRevision = markup.match(/href="\.\/table\.css\?v=([a-f0-9]{20})"/)?.[1];
+  const tableRevision = markup.match(/src="\.\/table\.mjs\?v=([0-9]+\.[0-9]+(?:\.[0-9]+)?)"/)?.[1];
   assert.ok(styleRevision, "Expected a relative stylesheet URL with a revision");
-  assert.equal(tableRevision, styleRevision, "Load matching versions of the stylesheet and main script");
+  assert.equal(styleRevision,createHash('sha256').update(await readFile(join(directory,'table.css'))).digest('hex').slice(0,20));
+  assert.ok(tableRevision,"Expected a versioned main module");
   const table = await readFile(join(directory, "table.mjs"), "utf8");
   assert.ok(table.includes(`"./profile.mjs?v=${tableRevision}"`), "Load the matching game-menu module");
   assert.ok((await readFile(join(directory, "whist-engine.mjs"))).length < 2_000_000);

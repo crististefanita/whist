@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Whist Lab",
+  "short_name": "Whist",
+  "description": "Whist and Oh Hell with local profiles, saved games and AI opponents.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#174f3c",
+  "theme_color": "#174f3c",
+  "icons": [
+    {"src": "whist-icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "whist-icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
