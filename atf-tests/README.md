@@ -91,6 +91,8 @@ Components check selection, adapters and publication; integration checks physica
 
 [Governance](../docs/governance/README.md) · [Publication architecture](../docs/reporting/README.md) · [Documentation index](../docs/README.md)
 
+[Static analysis](../docs/governance/ATF_StaticAnalysis.md) separates Checkstyle, PMD/CPD and SpotBugs observations from executed tests. ArchUnit checks compiled Maven dependency boundaries; quality-policy and native-report components belong to the primary foundation collection.
+
 ## Limits and qualification
 
 The consumer must retain auditability for large or predominantly failing inputs. [Volume feedback](../docs/feedback/ATF_Reporting.md#cost-of-consumer-inputs) tracks cost qualification; [result handoff](../docs/reporting/ATF_Handoff.md) owns identity and rejection of contradictory provenance.

@@ -4881,3 +4881,12 @@ testChanges:
 - Set `ATF_TEST_CHANGE_PROOF_ROOT` to this edition's original external proof root.
 - Keep `proof.json` and `component-report.html` together under the control ID; EN and RO retain independent original executions.
 
+
+<details>
+<summary>Canonical declarations and original edition-specific executions</summary>
+
+- Translated archived declarations retain the canonical English technical base and command; their explanatory prose is localized.
+- The [original Romanian declaration](https://github.com/crististefanita/whist/blob/d5ab6714c37e3dc4a5a14ae3c4d09e237a1c1a52/docs/governance/ATF_TestChangesBaseline.md#control-pentru-extragerea-guvernanței-comune) retains its separate reviewed base and generation history.
+- Original receipts and reports keep their own source, Git base and bytes; a translated declaration neither rewrites them nor certifies a new execution.
+
+</details>

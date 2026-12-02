@@ -7,7 +7,6 @@ import atf.tests.governance.support.GovernanceProject;
 import atf.tests.jvm.PackageCohesionRules;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 @AtfComponentTest

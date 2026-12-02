@@ -63,11 +63,7 @@ public final class JavaMethodSpacing {
         String normalized = gap.replaceAll("(?s)/\\*.*?\\*/", "x").replaceAll("//[^\\r\\n]*", "x")
                 .replace("\r\n", "\n").replace('\r', '\n');
         String[] lines = normalized.split("\n", -1);
-        for (int line = 1; line < lines.length - 1; line++) {
-            if (lines[line].isBlank()) return true;
-            return false;
-        }
-        return false;
+        return lines.length > 2 && lines[1].isBlank();
     }
 
     /** Zero-based UTF-16 offset follows the preceding declaration, before the next comments or annotations. */

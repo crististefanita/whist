@@ -8,7 +8,6 @@ import atf.tests.reporting.GameReportPolicy;
 import atf.testkit.AtfComponentTest;
 
 import static org.junit.jupiter.api.Assertions.*;
-import atf.tests.learning.*;
 import atf.tests.reporting.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;

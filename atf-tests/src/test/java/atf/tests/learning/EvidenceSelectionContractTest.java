@@ -4,7 +4,6 @@ import atf.testkit.assertions.AuditedAssertions;
 
 import atf.testkit.AtfComponentTest;
 
-import atf.tests.learning.*;
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.node.*;
 import java.nio.file.*;

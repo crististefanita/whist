@@ -132,6 +132,31 @@
         "**/*.json",
         ".gitignore"
       ]
+    },
+    {
+      "source": "atf-tests/src/test/java/atf/tests/governance/source/quality/StaticQualityGovernanceTest.java",
+      "inputs": [
+        "pom.xml",
+        "atf-tests/pom.xml",
+        "config/quality/**"
+      ]
+    },
+    {
+      "source": "atf-tests/src/test/java/atf/tests/governance/source/quality/ArchitectureBytecodeGovernanceTest.java",
+      "inputs": [
+        "config/atf-governance-policy.json",
+        "atf-validation/src/main/java/**",
+        "atf-test-android/src/main/java/**",
+        "release-tools/src/main/java/**",
+        "atf-tests/src/main/java/**"
+      ]
+    },
+    {
+      "source": "atf-tests/src/test/java/atf/tests/governance/source/quality/sources/MavenQualitySourcesComponentTest.java",
+      "inputs": [
+        "**/pom.xml",
+        "config/atf-governance-policy.json"
+      ]
     }
   ],
   "readerContract": "Reviewed body seals are separate from global topology. Regenerate both proposals; narrowing requires the same admitted topology, complete source population and valid reader seals in both evidence generations.",
@@ -154,5 +179,5 @@
     }
   ],
   "readerSealsPath": "config/atf-component-reader-seals.json",
-  "topologySha256": "85f609c184a4ddd719f89b929179582bc643d600e27e343f41f17d392dd53826"
+  "topologySha256": "26f0d8153a443887a2a05bf984b1f294539fabb9189d58ce4738bee85abe372b"
 }

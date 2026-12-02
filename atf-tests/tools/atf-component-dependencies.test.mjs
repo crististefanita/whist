@@ -110,7 +110,8 @@ test('live dependency graph admits the complete catalog and keeps unrelated docu
   const policy = JSON.parse(fs.readFileSync(path.join(root, atfDependencyPolicyPath)));
   const model = buildAtfDependencyModel(inputs, file => fs.readFileSync(path.join(root, file)), policy, atfCollections);
   assert.equal(model.closures.size, atfCollections.length);
-  const file = 'atf-tests/src/main/java/atf/tests/documentation/DocumentationPathRules.java';
+  const file = 'atf-tests/src/main/java/atf/tests/documentation/links/DocumentationLocalLinks.java';
+  assert(inputs.has(file), 'The live documentation adapter must be part of the governed source inventory');
   assert.deepEqual(model.owners(file), ['atf-tests', 'atf-tests-documentation', 'atf-tests-orchestration']);
   const decisions = dependencyDecision(file, inputs, inputs, () => model);
   assert.equal(decisions.status, 'ADMITTED');

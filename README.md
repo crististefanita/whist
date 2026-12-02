@@ -128,7 +128,7 @@ Direct dependencies use the configuration declared by the consuming module.
 | Maven | atf-test-android | test | atf-console |
 | Maven | release-tools | test | atf-test-kit |
 | Maven | atf-tests | compile | atf-test-kit, atf-core, atf-test-android, atf-reporting |
-| Maven | atf-tests | test | atf-validation |
+| Maven | atf-tests | test | atf-validation, release-tools |
 | Maven | atf-tests | test | atf-console, atf-mock |
 | Gradle | app | implementation | game-core, card-table-android, whist-presentation |
 | Gradle | app | testImplementation | card-table-core |
@@ -206,6 +206,7 @@ From the repository root, use Java 21, PowerShell 7 and Node.js. The quick colle
 | TeaVM 0.15.0 | Compiles the Java game path for browser and bundled iOS execution. | [Browser dependencies](atf-ui-browser/pages/teavm-dependencies.xml) |
 | Web App Manifest · Service Worker | Installs the browser edition on the home screen and admits a complete, hash-verified offline runtime. | [Installable Web edition](atf-ui-browser/README.md#install-on-iphone-android-or-desktop) |
 | J2ObjC 3.1 | Translates the engine for reference conformance tests; it is not linked into the production iOS interface. | [Reference staging](ios/scripts/prepare-shared-core.sh) |
+| Checkstyle · PMD/CPD · SpotBugs · ArchUnit | Native static analysis and compiled dependency governance; findings require source review. | [Quality contract](docs/governance/ATF_StaticAnalysis.md) · [Maven profile](pom.xml) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Maven governance/scenario tests and Gradle unit/component tests. | [Maven versions](pom.xml) · [Gradle audit fixtures](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publishes auditable HTML for selected component and platform suites. Unit tests remain outside Extent. | [Reporting library contract](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
 | Playwright for Java 1.49.0 · Node.js | Headless browser interaction, static-site checks and offline policy tooling. | [Playwright dependency](atf-tests/pom.xml) · [Browser checks](atf-ui-browser/README.md) · [AI laboratory](whist-lab-app/ai-lab/README.md) |

@@ -6,8 +6,6 @@ import atf.testkit.AtfIntegrationTest;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
-import atf.tests.learning.*;
-import atf.tests.learning.LearningReportHtmlAudit;
 import java.nio.file.*;
 import java.util.*;
 import org.junit.jupiter.api.Test;

@@ -10,6 +10,15 @@ Open governance and release-integration gaps are listed here. Stable mechanisms 
 
 The [implementation-language contract](../governance/ATF_SourceLanguage.md) owns the source inventory, reviewed lexical checks, localized-data boundaries and mandatory semantic review.
 
+## Native static analysis
+
+[The static-analysis guide](../governance/ATF_StaticAnalysis.md) owns Checkstyle, PMD/CPD, SpotBugs, ArchUnit and the distinction between complete producer execution and reviewed code quality. Pinned policy, negative controls and original native output remain separate evidence roles.
+
+| ID | Priority | Bounded gap | Closure criterion |
+|---|---|---|---|
+| CQA-01 | P1 | The maintained native audit covers Maven source/bytecode owners; unbridged Gradle source sets and standalone presentation/Android artifacts are outside that analyzer qualification. | Extend source/bytecode adapters from the existing module inventory. Reconcile exact main/test populations, compile-only prerequisites and missing Android/JVM dependencies; reject absent owners and preserve native provenance without emulator or blanket exclusions. |
+| CQA-02 | P2 | Native discovery includes broad style, design and duplication observations that require contextual review. | Prioritize confirmed correctness/resource defects, then review unused imports, braces and statement layout in small owned batches. Preserve independent algorithm/test oracles and intentional CLI output. Each accepted repair has a regression and a new source-bound native observation; justified patterns retain their rationale. |
+
 ## Cohesion and package development
 
 [Package responsibilities](../governance/ATF_Packages.md), [quality governance](../governance/README.md) and [documentation practices](../governance/ATF_Documentation.md) own the implemented contracts. [Declaration spacing](../governance/ATF_Packages.md#declaration-spacing) is enforced through the shared JVM inventory and CLI; it is a maintained rule, not an open TODO. [Browser test boundaries](../../atf-ui-browser/tests/README.md#diagnostic-runner-boundaries) separate controlled components from rendered journeys.
@@ -779,5 +788,79 @@ The integration preserves local `GOV-METHOD-SPACING`, its explicit native suite 
 - Portable authority: `ATF_TEST_CHANGE_PROOF_ROOT/GOV-SHARED-LIBRARY-EXTRACTION/proof.json`.
 
 Keep `component-report.html` beside the original receipt. No library-adoption action remains open; product acceptance and historical controls retain their own scope.
+
+</details>
+
+## Native quality integration control
+
+<details>
+<summary>Maintained native quality control</summary>
+
+```yaml
+testChanges:
+  - id: GOV-NATIVE-QUALITY-20261202
+    status: ACTIVE
+    reason: >-
+      Add pinned Checkstyle, PMD/CPD, SpotBugs and test-scoped ArchUnit with explicit Maven main/test and build-helper source projections. Preserve original native observations, reject narrowed policy, stale or incomplete outputs and missing classes, and retain actual invalid/repaired bytecode controls. Repairs remove confirmed unused imports and simplify a redundant method-spacing loop without changing game behavior or test expectations. Native producer scope and remaining unbridged Gradle qualification remain explicit.
+    base: 65806db5de1c166f2c592a7c8894b4979c367100
+    expires: 2027-01-03
+    proof: "mvn -o -pl atf-tests -am -Dtest=StaticQualityGovernanceTest,StaticQualityPolicyUnitTest,NativeQualityReportComponentTest,NativeQualityReportUnitTest,MavenQualitySourcesComponentTest,ArchitectureBytecodeGovernanceTest,JavaMethodSpacingUnitTest,JavaMethodSpacingComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.governance.source.quality.StaticQualityGovernanceTest#liveProfilePinsNativeToolsAndPreservesProductionAndTestScope
+        - atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest#declaredSharedSourcesRetainTheirMavenAnalysisRole
+        - atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest#compiledMavenOwnersRespectTheirProductionBoundaries
+      negative:
+        - atf.tests.governance.source.quality.StaticQualityGovernanceTest#narrowingToolScopeIsRejectedAndTheOriginalPolicyRepairsIt
+        - atf.tests.governance.source.quality.NativeQualityReportComponentTest#cliRejectsFailedProducersMissingMetadataAndStaleReports
+        - atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest#unknownEscapingAndDynamicSourceBridgesCannotHideInputs
+        - atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest#aConcreteTestDependencyLeakIsRejectedAndTheNeutralContractRepairsIt
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistDenseLayoutE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveMenuChecks.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverActionTraceTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/SeriesRankingScenarios.java
+      - atf-tests/pom.xml
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/src/main/java/atf/tests/jvm/JavaMethodSpacing.java
+      - atf-tests/src/main/java/atf/tests/quality/MavenQualitySources.java
+      - atf-tests/src/main/java/atf/tests/quality/NativeQualityReports.java
+      - atf-tests/src/main/java/atf/tests/quality/QualityRuleSets.java
+      - atf-tests/src/main/java/atf/tests/quality/QualityXml.java
+      - atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java
+      - atf-tests/src/main/java/atf/tests/quality/cli/QualityAuditCli.java
+      - atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/execution/jvm/ComponentJvmFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationAnchorGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagEvaluatorProbe.java
+      - atf-tests/src/test/java/atf/tests/governance/source/PackageCohesionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/ArchitectureBytecodeGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/QualityReportFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/StaticQualityGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/StaticQualityPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/sources/MavenQualitySourcesComponentTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
+      - atf-tests/src/test/java/atf/tests/suites/AtfComponentSuite.java
+      - atf-validation/src/test/java/atf/validation/ai/AiEvaluationEvaluatorTest.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/documentation-editions.json
+      - config/quality/checkstyle.xml
+      - config/quality/pmd.xml
+      - pom.xml
+      - release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseEvidenceGateComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseProjectRootComponentTest.java
+      - scripts/AtfCodeQualityEvidence.ps1
+      - scripts/AtfCodeQualityProcess.ps1
+      - scripts/run-code-quality.ps1
+```
 
 </details>
