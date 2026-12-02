@@ -4891,3 +4891,77 @@ testChanges:
 - Chitanțele și rapoartele originale își păstrează propria sursă, bază Git și propriii octeți; o declarație tradusă nu le rescrie și nu certifică o execuție nouă.
 
 </details>
+
+## Controlul integrării calității native
+
+<details>
+<summary>Control nativ de calitate întreținut</summary>
+
+```yaml
+testChanges:
+  - id: GOV-NATIVE-QUALITY-20261202
+    status: VERIFIED
+    reason: >-
+      Adaugă Checkstyle, PMD/CPD, SpotBugs și ArchUnit limitat la teste, cu versiuni fixate și proiecții explicite ale surselor Maven main/test și build-helper. Păstrează observațiile native originale, respinge politica restrânsă, ieșirile expirate sau incomplete și clasele lipsă și păstrează controalele reale de bytecode invalid/reparat. Reparațiile elimină importurile neutilizate confirmate și simplifică o buclă redundantă de spațiere a metodelor fără să schimbe comportamentul jocului sau așteptările testelor. Domeniul producătorilor nativi și calificarea Gradle neconectată rămasă sunt explicite.
+    base: 65806db5de1c166f2c592a7c8894b4979c367100
+    expires: 2027-01-03
+    proof: "mvn -o -pl atf-tests -am -Dtest=StaticQualityGovernanceTest,StaticQualityPolicyUnitTest,NativeQualityReportComponentTest,NativeQualityReportUnitTest,MavenQualitySourcesComponentTest,ArchitectureBytecodeGovernanceTest,JavaMethodSpacingUnitTest,JavaMethodSpacingComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.governance.source.quality.StaticQualityGovernanceTest#liveProfilePinsNativeToolsAndPreservesProductionAndTestScope
+        - atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest#declaredSharedSourcesRetainTheirMavenAnalysisRole
+        - atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest#compiledMavenOwnersRespectTheirProductionBoundaries
+      negative:
+        - atf.tests.governance.source.quality.StaticQualityGovernanceTest#narrowingToolScopeIsRejectedAndTheOriginalPolicyRepairsIt
+        - atf.tests.governance.source.quality.NativeQualityReportComponentTest#cliRejectsFailedProducersMissingMetadataAndStaleReports
+        - atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest#unknownEscapingAndDynamicSourceBridgesCannotHideInputs
+        - atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest#aConcreteTestDependencyLeakIsRejectedAndTheNeutralContractRepairsIt
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistDenseLayoutE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/responsive/ResponsiveMenuChecks.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverActionTraceTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/SeriesRankingScenarios.java
+      - atf-tests/pom.xml
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/src/main/java/atf/tests/jvm/JavaMethodSpacing.java
+      - atf-tests/src/main/java/atf/tests/quality/MavenQualitySources.java
+      - atf-tests/src/main/java/atf/tests/quality/NativeQualityReports.java
+      - atf-tests/src/main/java/atf/tests/quality/QualityRuleSets.java
+      - atf-tests/src/main/java/atf/tests/quality/QualityXml.java
+      - atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java
+      - atf-tests/src/main/java/atf/tests/quality/cli/QualityAuditCli.java
+      - atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/execution/jvm/ComponentJvmFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationAnchorGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagEvaluatorProbe.java
+      - atf-tests/src/test/java/atf/tests/governance/source/PackageCohesionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/ArchitectureBytecodeGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/QualityReportFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/StaticQualityGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/StaticQualityPolicyUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/sources/MavenQualitySourcesComponentTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java
+      - atf-tests/src/test/java/atf/tests/suites/AtfComponentSuite.java
+      - atf-validation/src/test/java/atf/validation/ai/AiEvaluationEvaluatorTest.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/documentation-editions.json
+      - config/quality/checkstyle.xml
+      - config/quality/pmd.xml
+      - pom.xml
+      - release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseEvidenceGateComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseProjectRootComponentTest.java
+      - scripts/AtfCodeQualityEvidence.ps1
+      - scripts/AtfCodeQualityProcess.ps1
+      - scripts/run-code-quality.ps1
+```
+
+</details>
