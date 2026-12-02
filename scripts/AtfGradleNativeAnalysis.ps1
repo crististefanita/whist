@@ -14,9 +14,10 @@ function Invoke-AtfGradleNativeAnalysis {
     $compilations = @(Get-Content -LiteralPath (Join-Path $inventoryOutput 'stdout.log') -Raw | ConvertFrom-Json -NoEnumerate)
     if ($compilations.Count -eq 1 -and $compilations[0] -is [array]) { $compilations = $compilations[0] }
     $tools = Read-AtfGradleQualityTools $ToolClasspath
+    $androidRuntime = Get-AtfGradleAndroidRuntime -Java $Java -Compilations $compilations
     $reports = [Collections.Generic.List[object]]::new()
     $arguments = @{Java=$Java; AdmissionVm=$admissionVm; Native=$native; Tools=$tools; Stage=$Stage;
-        HeapMb=$HeapMb; TimeoutSeconds=$TimeoutSeconds}
+        HeapMb=$HeapMb; TimeoutSeconds=$TimeoutSeconds; AndroidRuntime=$androidRuntime}
     foreach ($module in ($compilations | Group-Object -Property module)) {
         $name = $module.Name.TrimStart(':')
         $sources = @($module.Group | ForEach-Object { $_.sources } | Sort-Object -Unique -CaseSensitive)
@@ -38,11 +39,30 @@ function Invoke-AtfGradleNativeAnalysis {
         inventorySha256=(Get-FileHash -LiteralPath $Inventory).Hash.ToLowerInvariant()
         authoredFiles=@($compilations | ForEach-Object { $_.sources } | Sort-Object -Unique -CaseSensitive).Count
         compilations=@($compilations)
+        androidSpotBugsRuntime=$androidRuntime
         producerArtifacts=@($tools.Values | ForEach-Object { $_ } | Sort-Object -Unique -CaseSensitive | ForEach-Object {
             [ordered]@{path=$_;sha256=(Get-FileHash -LiteralPath $_).Hash.ToLowerInvariant()}
         })
         reports=@($reports.ToArray())
     }
+}
+
+function Test-AtfGradleAndroidClasspath([string[]]$Paths) {
+    return [bool]($Paths | Where-Object { [IO.Path]::GetFileName($_) -ceq 'android.jar' } | Select-Object -First 1)
+}
+
+function Get-AtfGradleAndroidRuntime([string]$Java, [object[]]$Compilations) {
+    if (-not (Test-AtfGradleAndroidClasspath @($Compilations | ForEach-Object { $_.dependencies }))) { return $null }
+    $javaHome = Split-Path -Parent (Split-Path -Parent $Java)
+    $provider = Join-Path $javaHome 'lib/jrt-fs.jar'
+    $image = Join-Path $javaHome 'lib/modules'
+    foreach ($artifact in @($provider,$image)) {
+        Assert-AtfDirectSourcePath $artifact
+        if (-not (Test-Path -LiteralPath $artifact -PathType Leaf)) {
+            throw "QUALITY-GRADLE-RUNTIME: SpotBugs requires the selected JDK runtime image: $artifact"
+        }
+    }
+    return [ordered]@{provider=$provider; images=@(Get-FileHash -LiteralPath $provider,$image -Algorithm SHA256)}
 }
 
 function Read-AtfGradleQualityTools([string]$ToolClasspath) {
@@ -76,7 +96,7 @@ function Read-AtfGradleQualityTools([string]$ToolClasspath) {
 function Invoke-AtfGradleQualityTool {
     param([string]$Java, [string[]]$AdmissionVm, [string]$Native, [Collections.IDictionary]$Tools, [string]$Stage,
         [int]$HeapMb, [int]$TimeoutSeconds, [string]$Tool, [string]$Module, [string]$Compilation,
-        [string[]]$Sources, [string[]]$Bytecode = @(), [string[]]$Dependencies)
+        [string[]]$Sources, [string[]]$Bytecode = @(), [string[]]$Dependencies, [Collections.IDictionary]$AndroidRuntime)
     $label = "$Module-$Tool"
     if ($Compilation) { $label += "-$Compilation" }
     $report = Join-Path $Native "$label.xml"
@@ -99,7 +119,13 @@ function Invoke-AtfGradleQualityTool {
         'cpd' { @($pmdCli,'cpd','--language','java','--minimum-tokens','100') + $pmdInputs }
         'spotbugs' {
             $aux = Join-Path $Native "$label-aux.txt"
-            [IO.File]::WriteAllLines($aux, [string[]]@($Dependencies | Where-Object { $Bytecode -cnotcontains $_ }), $encoding)
+            $auxPaths = @($Dependencies | Where-Object { $Bytecode -cnotcontains $_ })
+            # android.jar provides Object, so SpotBugs skips implicit JRT discovery. Retain the Android precedence.
+            if (Test-AtfGradleAndroidClasspath $auxPaths) {
+                if (-not $AndroidRuntime) { throw 'QUALITY-GRADLE-RUNTIME: the Android analysis runtime was not admitted' }
+                if ($auxPaths -cnotcontains $AndroidRuntime.provider) { $auxPaths += $AndroidRuntime.provider }
+            }
+            [IO.File]::WriteAllLines($aux, [string[]]$auxPaths, $encoding)
             @('edu.umd.cs.findbugs.LaunchAppropriateUI','-textui','-effort:max','-low','-xml:withMessages','-output',$report,
                 '-auxclasspathFromFile',$aux) + $Bytecode
         }

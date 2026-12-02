@@ -45,7 +45,7 @@ flowchart LR
 - The adapter records original paths and Maven main/test roles without changing canonical source ownership; ArchUnit inspects compiled production outputs.
 - The broader Java source governor checks every declared Maven and Gradle root.
 - The Gradle adapter admits JVM main, test, fixture and custom source sets. It inventories Android production variants, local tests, instrumented test classes and host raster classes from their compile tasks. Browser Playwright contracts are compiled by the Maven bridge.
-- Android debug and release have separate bytecode scopes where they compile the same class name. SpotBugs uses the compiler classpath and Android boot classes for dependency resolution.
+- Android debug and release have separate bytecode scopes where they compile the same class name. SpotBugs keeps Android compiler dependencies first, then appends the selected JDK runtime and records its provider and module-image hashes.
 - The Gradle inventory records authored Java, generated compiler inputs and class directories with their task identity. Standalone TeaVM entry points keep their own build perimeter.
 - Missing or stale reports, foreign files, mismatched inventories, missing classes and producer failures make analysis incomplete.
 - Complete execution can retain findings. A reviewed defect or justified pattern retains its native rule, location, rationale and responsible owner.
