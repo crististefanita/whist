@@ -4,9 +4,12 @@ import atf.android.evidence.component.ComponentInputs;
 import atf.testkit.AtfComponentTest;
 import atf.testkit.assertions.AuditedAssertions;
 import atf.tests.governance.support.GovernanceProject;
+import atf.tests.jvm.JvmSourceInventory;
+import atf.tests.quality.cli.QualityAuditCli;
 import atf.tests.reporting.GameReportAudit;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.lang.ArchRule;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -22,15 +25,18 @@ class ArchitectureBytecodeGovernanceTest {
     void compiledMavenOwnersRespectTheirProductionBoundaries(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         var policy = GovernanceProject.policy(root);
-        for (var module : policy.required("mavenModules")) {
+        Path buildRoot = compiledReactor(QualityAuditCli.class);
+        var modules = policy.required("mavenModules");
+        AuditedAssertions.assertFalse(modules.isEmpty(), "The Maven architecture check requires production owners");
+        for (var module : modules) {
             String owner = module.asText();
-            Path bytecode = root.resolve(owner + "/target/classes");
-            AuditedAssertions.assertTrue(Files.isDirectory(bytecode), "Compile the owned Maven production output before checking " + owner);
+            Path bytecode = JvmSourceInventory.safeDirectory(buildRoot, owner + "/target/classes");
             var classes = new ClassFileImporter().importPath(bytecode);
             AuditedAssertions.assertFalse(classes.isEmpty(), "An empty bytecode import cannot prove " + owner);
             var forbidden = new ArrayList<String>();
             policy.required("productionForbiddenNamespaces").required(owner).forEach(value -> forbidden.add(value.asText() + ".."));
-            inputs.add("Compiled owner " + owner, "Production classes=" + classes.size() + "; forbidden namespaces=" + forbidden);
+            inputs.add("Compiled owner " + owner, "Production classes=" + classes.size() + "; forbidden namespaces=" + forbidden
+                    + "; compiler output outside policy snapshot=" + !bytecode.startsWith(root));
             var evaluation = boundary(owner, forbidden).evaluate(classes);
             inputs.add("Dependency evaluation " + owner, evaluation.getFailureReport().toString());
             AuditedAssertions.assertFalse(evaluation.hasViolation(),
@@ -38,8 +44,24 @@ class ArchitectureBytecodeGovernanceTest {
         }
     }
 
+    private static Path compiledReactor(Class<?> anchor) throws Exception {
+        // The JVM can load admitted compiler outputs from a different workspace than the policy snapshot.
+        var source = anchor.getProtectionDomain().getCodeSource();
+        AuditedAssertions.assertNotNull(source, "The production anchor has a class-loading location");
+        URI location = source.getLocation().toURI();
+        AuditedAssertions.assertEquals("file", location.getScheme(), "The Maven compiler output is local");
+        Path output = Path.of(location).toRealPath();
+        Path expected = Path.of("atf-tests", "target", "classes");
+        Path classFile = output.resolve(anchor.getName().replace('.', '/') + ".class");
+        AuditedAssertions.assertTrue(output.endsWith(expected) && Files.isRegularFile(classFile),
+                "The anchor must load from the compiled production directory " + expected);
+        return output.getParent().getParent().getParent();
+    }
+
     @Test
     void aConcreteTestDependencyLeakIsRejectedAndTheNeutralContractRepairsIt(ComponentInputs inputs) {
+        AuditedAssertions.assertThrows(AssertionError.class, () -> compiledReactor(TestDependencyLeak.class),
+                "A class loaded from the test output cannot stand in for production bytecode");
         var rule = boundary("fixture", List.of("org.junit.."));
         inputs.add("Injected bytecode defect", "A test-only interface refers to org.junit.jupiter.api.Test; the repaired contract returns String");
         var failure = AuditedAssertions.assertThrows(AssertionError.class,
