@@ -44,6 +44,7 @@ public final class TestChangeReview {
             "atf-test-android/tools/AndroidDeviceSetup.psm1",
             "scripts/AtfLocalPaths.ps1", "scripts/run-documentation-governance.ps1", "scripts/run-jvm-inventory.ps1",
             "scripts/run-code-quality.ps1", "scripts/AtfCodeQualityProcess.ps1", "scripts/AtfCodeQualityEvidence.ps1",
+            "scripts/run-gradle-code-quality.ps1", "scripts/AtfGradleNativeAnalysis.ps1",
             "atf-tests/tools/android-user-ownership.test.mjs",
             "scripts/export-card-table-ui.ps1",
             "scripts/AtfQualificationSnapshot.ps1", "scripts/AtfTestChangeBatch.ps1", "scripts/AtfComponentJvm.ps1",

@@ -1,0 +1,125 @@
+import java.nio.charset.StandardCharsets
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.Paths
+import java.nio.file.StandardCopyOption
+import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.tasks.compile.JavaCompile
+import org.gradle.api.tasks.testing.Test
+
+def requiredExternalPath(project, String property) {
+    def value = project.providers.gradleProperty(property).orNull
+    if (!value || !Paths.get(value).isAbsolute()) {
+        throw new GradleException("Supply -P${property} with an absolute path outside the checkout")
+    }
+    Path path = Paths.get(value).normalize()
+    Path existing = path
+    while (!Files.exists(existing)) existing = existing.parent
+    Path resolved = existing.toRealPath().resolve(existing.relativize(path))
+    if (resolved.startsWith(project.projectDir.parentFile.toPath().toRealPath())) {
+        throw new GradleException("${property} must be outside the checkout: ${path}")
+    }
+    resolved
+}
+
+def compileScopes(project) {
+    if (project.plugins.hasPlugin('com.android.application') || project.plugins.hasPlugin('com.android.library')) {
+        def scopes = [compileDebugJavaWithJavac: 'production', compileReleaseJavaWithJavac: 'production',
+                      compileDebugUnitTestJavaWithJavac: 'test', compileDebugAndroidTestJavaWithJavac: 'test']
+        if (project.tasks.names.contains('compileHistoryRasterTestJava')) {
+            scopes.compileHistoryRasterTestJava = 'test'
+        }
+        return scopes
+    }
+    def java = project.extensions.findByType(JavaPluginExtension)
+    if (java == null) throw new GradleException("No Java source-set adapter for ${project.path}")
+    // The browser's Playwright test sources are compiled by the Maven atf-tests module.
+    java.sourceSets.findAll { set -> project.path != ':card-table-web' || set.name != 'test' }.collectEntries { set ->
+        [(set.compileJavaTaskName): set.name == 'main' ? 'production' : 'test']
+    }
+}
+
+def appendPaths(List<String> rows, List<String> identity, String kind, Iterable<File> files) {
+    def paths = files.collect { it.toPath().toRealPath().toString() }.unique()
+    if (kind != 'dependency') paths.sort()
+    paths.each { path ->
+        if (path.find(/[\t\r\n]/)) throw new GradleException("The quality inventory cannot encode path: ${path}")
+        rows.add((identity + [kind, path]).join('\t'))
+    }
+}
+
+def appendCompile(List<String> rows, JavaCompile compile, String scope) {
+    def owner = compile.project
+    def sources = compile.source.files.findAll { it.name.endsWith('.java') }
+    if (sources.isEmpty()) return
+
+    def root = owner.projectDir.toPath().toRealPath()
+    def build = owner.layout.buildDirectory.get().asFile.toPath().toRealPath()
+    def (generated, authored) = sources.split { it.toPath().toRealPath().startsWith(build) }
+    if (authored.any { !it.toPath().toRealPath().startsWith(root) }) {
+        throw new GradleException("Java inputs for ${compile.path} include sources outside ${root}")
+    }
+    def output = compile.destinationDirectory.get().asFile
+    if (!output.isDirectory() || !output.toPath().toRealPath().startsWith(build)) {
+        throw new GradleException("No isolated classes directory for ${compile.path}: ${output}")
+    }
+
+    def identity = [owner.path, scope, compile.path]
+    appendPaths(rows, identity, 'source', authored)
+    appendPaths(rows, identity, 'generated', generated)
+    appendPaths(rows, identity, 'classes', [output])
+    def sdk = owner.extensions.findByName('androidComponents')?.sdkComponents
+    def boot = sdk?.bootClasspath?.get()?.collect { it.asFile } ?: []
+    def dependencies = (compile.options.bootstrapClasspath?.files ?: []) + compile.classpath.files + boot
+    // Gradle may include a non-existent classes directory for a NO-SOURCE dependency.
+    appendPaths(rows, identity, 'dependency', dependencies.findAll { it.exists() })
+}
+
+gradle.projectsLoaded { current ->
+    def root = current.rootProject
+    if (root.name != 'whist-lab-app' || root.providers.gradleProperty('cardui.only').getOrElse('')) {
+        throw new GradleException('Quality inventory requires the full Whist Gradle build')
+    }
+    def buildRoot = requiredExternalPath(root, 'atfQualityBuildRoot').toFile()
+    root.allprojects { owner ->
+        def buildPath = owner == root ? 'root' : 'projects/' + owner.path.substring(1).replace(':', '/')
+        owner.layout.buildDirectory.set(new File(buildRoot, buildPath))
+    }
+}
+
+gradle.projectsEvaluated { current ->
+    def root = current.rootProject
+    def output = requiredExternalPath(root, 'atfQualityInventory')
+    def compiles = root.subprojects.sort { it.path }.collectMany { owner ->
+        compileScopes(owner).collect { name, scope -> [owner.tasks.named(name, JavaCompile), scope] }
+    }
+    def inventory = root.tasks.register('atfQualityInventory') {
+        group = 'verification'
+        description = 'Compiles Java and inventories analysis inputs without executing tests or packaging an APK.'
+        dependsOn compiles.collect { it[0] }
+        outputs.file(output)
+        outputs.upToDateWhen { false }
+        doLast {
+            def rows = ['module\tscope\ttask\tkind\tpath']
+            compiles.each { task, scope -> appendCompile(rows, task.get(), scope) }
+            Files.createDirectories(output.parent)
+            def staged = Files.createTempFile(output.parent, '.quality-inventory-', '.tsv')
+            try {
+                Files.writeString(staged, rows.join('\n') + '\n', StandardCharsets.UTF_8)
+                Files.move(staged, output, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+            } finally {
+                Files.deleteIfExists(staged)
+            }
+        }
+    }
+    current.taskGraph.whenReady { graph ->
+        if (graph.hasTask(inventory.get())) {
+            def forbidden = graph.allTasks.findAll { task ->
+                task instanceof Test || task.name ==~ /(?i)(assemble.*|install.*|uninstall.*|connected.*|managedDevice.*|package(Debug|Release)(AndroidTest)?|bundle(Debug|Release)|sign(Debug|Release).*)/
+            }
+            if (!forbidden.isEmpty()) {
+                throw new GradleException("Quality inventory cannot schedule packaging or test execution: ${forbidden*.path}")
+            }
+        }
+    }
+}

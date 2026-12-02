@@ -19,6 +19,8 @@
     "whist-lab-app/ai-lab/src/main/java",
     "whist-lab-app/ai-lab/src/test/java",
     "whist-lab-app/app/src/main/java",
+    "whist-lab-app/app/src/debug/java",
+    "whist-lab-app/app/src/release/java",
     "whist-lab-app/app/src/test/java",
     "whist-lab-app/app/src/androidTest/java",
     "whist-lab-app/app/src/rasterTest/java",
@@ -142,6 +144,19 @@
       ]
     },
     {
+      "source": "atf-tests/src/test/java/atf/tests/governance/source/quality/coverage/MavenCoverageProfileComponentTest.java",
+      "inputs": [
+        "pom.xml"
+      ]
+    },
+    {
+      "source": "atf-tests/src/test/java/atf/tests/governance/source/gradle/GradleAuditGovernanceTest.java",
+      "inputs": [
+        "whist-lab-app/gradle/**",
+        "whist-lab-app/**/*.gradle"
+      ]
+    },
+    {
       "source": "atf-tests/src/test/java/atf/tests/governance/source/quality/ArchitectureBytecodeGovernanceTest.java",
       "inputs": [
         "config/atf-governance-policy.json",
@@ -179,5 +194,5 @@
     }
   ],
   "readerSealsPath": "config/atf-component-reader-seals.json",
-  "topologySha256": "6edcaea62766afc6f1436bdb14ec51708bf4a6716e5a5e49a19cbba698b51a38"
+  "topologySha256": "6633bf8d7c468401347c437f907e650ac38a9bf02779f7e5121e3ec79ff2dda6"
 }

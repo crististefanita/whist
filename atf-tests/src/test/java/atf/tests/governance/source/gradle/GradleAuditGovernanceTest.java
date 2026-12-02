@@ -17,6 +17,41 @@ import static atf.testkit.assertions.AuditedAssertions.*;
 @AtfComponentTest
 public final class GradleAuditGovernanceTest {
     private static final Pattern JUNIT4_TEST_IMPORT = Pattern.compile("\\bimport\\s+org\\.junit\\.(?:Test|\\*)\\s*;");
+    private static final Pattern QUALITY_GRAPH_FENCE = Pattern.compile(
+            "(?ms)^\\s*current\\.taskGraph\\.whenReady\\s*\\{.*?instanceof\\s+Test\\s*\\|\\|\\s*task\\.name\\s*==~\\s*/([^/]+)/"
+                    + ".*?if\\s*\\(\\s*!forbidden\\.isEmpty\\(\\)\\s*\\)\\s*\\{\\s*throw\\s+new\\s+GradleException\\b");
+
+    @Test void qualityInventoryRejectsTestExecutionAndApkTasksWhileAllowingCompilerDependencies() throws Exception {
+        var fence = QUALITY_GRAPH_FENCE.matcher(qualityInventory());
+        assertTrue(fence.find(), "The inventory rejects forbidden work in the graph callback, before task execution");
+        var forbidden = Pattern.compile(fence.group(1));
+        for (String task : List.of("assembleDebug", "installDebug", "connectedDebugAndroidTest", "packageRelease",
+                "packageDebugAndroidTest", "bundleRelease", "signReleaseBundle")) {
+            assertTrue(forbidden.matcher(task).matches(), "Quality inventory rejects " + task);
+        }
+        for (String task : List.of("compileDebugAndroidTestJavaWithJavac", "compileHistoryRasterTestJava",
+                "packageDebugResources", "processDebugManifestForPackage", "bundleLibCompileToJarDebug")) {
+            assertFalse(forbidden.matcher(task).matches(), "Quality inventory allows compiler prerequisite " + task);
+        }
+    }
+
+    @Test void qualityInventoryOwnsEachAndroidCompilerRoleAndUsesActualCompilationInputs() throws Exception {
+        String inventory = qualityInventory();
+        assertTrue(inventory.contains("compileDebugJavaWithJavac: 'production'")
+                && inventory.contains("compileReleaseJavaWithJavac: 'production'"),
+                "Debug and release implementations retain separate production compiler identities");
+        assertTrue(inventory.contains("compileDebugUnitTestJavaWithJavac: 'test'")
+                && inventory.contains("compileDebugAndroidTestJavaWithJavac: 'test'")
+                && inventory.contains("compileHistoryRasterTestJava = 'test'"),
+                "Unit, instrumentation and raster inputs are compiled and attributed to test scope");
+        assertTrue(inventory.contains("compile.source.files") && inventory.contains("compile.destinationDirectory")
+                && inventory.contains("compile.classpath.files") && inventory.contains("bootClasspath"),
+                "The inventory reads sources, bytecode and dependencies from JavaCompile and the Android SDK");
+    }
+
+    private static String qualityInventory() throws Exception {
+        return Files.readString(GovernanceProject.locateProjectRoot().resolve("whist-lab-app/gradle/quality-inventory.init.gradle"));
+    }
 
     @Test void everyGradleTestClassHasOneExplicitLayerAndAnAuditedBase() throws Exception {
         var root = GovernanceProject.locateProjectRoot(); var found = new TreeMap<String, String>();

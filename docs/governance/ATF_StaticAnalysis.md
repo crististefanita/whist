@@ -12,7 +12,7 @@ Native analyzers supply source-level and bytecode observations. Governance prote
 | PMD | Plugin 3.28.0; best practices, design, error-prone code, multithreading and performance | Source observations retain rule, location and explanation. The unconfigured coupling default is replaced with the same rule configured for quality helpers. |
 | CPD | The pinned PMD plugin; 100 tokens, identifiers and literals retained | Duplication locations require review: independent algorithms, test oracles and fixtures may intentionally repeat code. |
 | SpotBugs | Plugin 4.10.5.0; Max effort, Low threshold, production and test bytecode | Class-resolution and processing failures make the analysis incomplete. |
-| ArchUnit | 1.5.1, test scope only | Compiled Maven production outputs follow the same forbidden dependency namespaces as source governance; a real invalid and repaired fixture protects the rule. |
+| ArchUnit | 1.5.1 | Compiled production classes follow the same namespace boundaries as source governance. A real compiled regression protects the rule. |
 
 The [parent profile](../../pom.xml) declares the native producers. [Policy admission](../../atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java) rejects changed versions, missing test scope, suppressed processing errors and unreviewed exclusions. Ordinary governance checks this contract; report generation is explicitly selected.
 
@@ -44,7 +44,9 @@ flowchart LR
 - The maintained audit compiles and analyzes Maven production/test sources, including engine, AI and browser roots explicitly bridged by build-helper.
 - The adapter records original paths and Maven main/test roles without changing canonical source ownership; ArchUnit inspects compiled production outputs.
 - The broader Java source governor checks every declared Maven and Gradle root.
-- Standalone Gradle artifacts and unbridged game-test, presentation and Android source sets require a separate scope extension. [Open scope](../feedback/ATF_Governance.md#native-static-analysis)
+- The Gradle adapter admits JVM main, test, fixture and custom source sets. It inventories Android production variants, local tests, instrumented test classes and host raster classes from their compile tasks. Browser Playwright contracts are compiled by the Maven bridge.
+- Android debug and release have separate bytecode scopes where they compile the same class name. SpotBugs uses the compiler classpath and Android boot classes for dependency resolution.
+- The Gradle inventory records authored Java, generated compiler inputs and class directories with their task identity. Standalone TeaVM entry points keep their own build perimeter.
 - Missing or stale reports, foreign files, mismatched inventories, missing classes and producer failures make analysis incomplete.
 - Complete execution can retain findings. A reviewed defect or justified pattern retains its native rule, location, rationale and responsible owner.
 - Blanket suppression, silent exclusions and deleted independent expectations are not repairs.
@@ -70,6 +72,19 @@ Use PowerShell 7, JDK 21, Maven and Git. Choose a new external run directory and
 | `components/` | Extent evidence for executed quality-governance components. |
 
 The native reader checks full Checkstyle and CPD file inventories, SpotBugs main/test bytecode and summary counts, processing diagnostics and source identity boundaries. PMD lists files with findings rather than clean inputs; its scope relies on the admitted configuration, frozen source inventory and completed producer. Tool/plugin versions and their resolved artifacts must be retained for review; a successful process with missing evidence is insufficient.
+
+## Gradle audit without a device
+
+Configure the Android SDK for the declared platform, an external Gradle user home and a Maven cache containing the pinned Java reader dependencies. Use a new external run directory.
+
+```powershell
+.\scripts\run-gradle-code-quality.ps1 -RunRoot $auditRun -GradleUserHome $gradleCache -MavenRepository $qualityCache -AndroidSdk $androidSdk
+```
+
+- The [Gradle launcher](../../scripts/run-gradle-code-quality.ps1) freezes the same source inventory and compiles owned tasks with the pinned wrapper.
+- The task graph admits compilation and its prerequisites. It rejects test execution, APK packaging, installation and signing.
+- The compiler inventory, tool classpath, native XML and admission receipts remain beside the run metadata. Keep the report bytes with their source, bytecode and dependency identities.
+- Use [test coverage](ATF_TestCoverage.md) to review which test layer executes a decision and which assertions protect it.
 
 ## Review and maintenance
 

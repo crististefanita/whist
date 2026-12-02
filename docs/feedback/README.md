@@ -34,7 +34,7 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](ATF_iOS.md#ios-conformance-parity) |
-| CQA-01 | P1 | 94 | Extend native static-analysis adapters to Gradle-owned main/test sources and bytecode, with exact inventory and dependency admission. [Register](ATF_Governance.md#native-static-analysis) |
+| CQA-01 | P1 | 94 | Qualify all native reports against the compiled Gradle inventory, with complete provenance and dependency admission. [Register](ATF_Governance.md#native-static-analysis) |
 | AND-02 | P1 | 92 | Qualify active-actor visibility, fixed geometry and accessible hands through bidding, play and AutoGame for 3–6 players, both languages and enlarged text. [Register](ATF_Android.md) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on independent fresh lots; qualify posterior interpretation and playing-strength gains separately. [Register](ATF_Ai.md) |
 | UI-04 | P1 | 90 | Qualify mounted Whist bindings, native font visibility and late-owner repaint on an identified renderer. [Register](ATF_CardUi_Extraction.md#ui-three-module-plan) |
@@ -47,6 +47,7 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 | RAG-21 | P2 | 84 | Implement an optional LangGraph shadow pilot and compare graph parity, idempotent recovery and coordination overhead with the deterministic runner. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
 | CQA-02 | P2 | 83 | Review native correctness/resource findings and staged style repairs, preserving independent oracles and original analyzer evidence. [Register](ATF_Governance.md#native-static-analysis) |
 | AI-02 | P2 | 82 | Measure zero-target opportunities, conversions to 500, ranking impact and warmed-up per-seat latency on independent natural and controlled batches. [Register](ATF_Ai.md#playing-for-zero) |
+| CQA-03 | P2 | 81 | Move duplicate native-report parser cases to unit level after a same-bytecode JaCoCo comparison and assertion review. [Register](ATF_Governance.md#native-static-analysis) |
 | WEB-07 | P2 | 79 | Qualify settings, resume, Play again and history in APK and Chrome on the same Android, both languages and enlarged text. [Register](ATF_UiBrowser.md#qualification-on-the-same-device) |
 | WEB-11 | P2 | 78 | Qualify all rank/suit glyphs and access to all 17 cards in Android Chrome with enlarged text. [Register](ATF_UiBrowser.md#qualification-on-the-same-device) |
 | WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](ATF_UiBrowser.md#shared-package-adoption) |

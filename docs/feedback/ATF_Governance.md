@@ -16,8 +16,13 @@ The [implementation-language contract](../governance/ATF_SourceLanguage.md) owns
 
 | ID | Priority | Bounded gap | Closure criterion |
 |---|---|---|---|
-| CQA-01 | P1 | The maintained native audit covers Maven source/bytecode owners; unbridged Gradle source sets and standalone presentation/Android artifacts are outside that analyzer qualification. | Extend source/bytecode adapters from the existing module inventory. Reconcile exact main/test populations, compile-only prerequisites and missing Android/JVM dependencies; reject absent owners and preserve native provenance without emulator or blanket exclusions. |
+| CQA-01 | P1 | The Gradle adapter exports inputs and classes for all declared JVM and Android modules without device execution. Producer qualification across the full inventory remains open. | Run and admit a complete report for every producer and verify bytecode dependency resolution in each variant. Keep the compilation manifest, library hashes and original native output. |
 | CQA-02 | P2 | Native discovery includes broad style, design and duplication observations that require contextual review. | Prioritize confirmed correctness/resource defects, then review unused imports, braces and statement layout in small owned batches. Preserve independent algorithm/test oracles and intentional CLI output. Each accepted repair has a regression and a new source-bound native observation; justified patterns retain their rationale. |
+| CQA-03 | P2 | Quality report fixtures exercise missing class resolution at both unit and component level. The direct parser rejection does not need a component report. | Compare unit and component cohorts on identical main class bytes. Move the missing-class diagnostic, its repaired input and its exact expectations to the unit matrix. Keep one report admission contract and the CLI controls for producer exit, missing metadata and staleness in Extent. Reject the move if any old expectation or affected method branch disappears. |
+
+- The first comparison on identical bytecode covered 69/81 lines and 58/80 branches in `NativeQualityReports` from the unit selection and 79/81 lines and 63/80 branches from components.
+- The same selections covered 0/43 and 27/43 lines in `QualityAuditCli`.
+- Use the counters to focus the parser review and keep the CLI boundary. Review the assertions before moving a case.
 
 ## Cohesion and package development
 

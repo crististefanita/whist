@@ -14,18 +14,19 @@ import java.io.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
-
 /** Debug-only recorded inputs. All outcomes are calculated by the normal game engine. */
 public final class OriginalMatchReplay implements DebugReplay {
     private final Properties recorded=new Properties();
     private final File observedFile;
     private final List<Integer> actualMoves=new ArrayList<>();
     private int hand;
+
     public OriginalMatchReplay(File directory)throws IOException {
         try(InputStream in=new FileInputStream(new File(directory,"original-match.properties"))){recorded.load(in);}
         if(!"true".equals(recorded.getProperty("match.complete")))throw new IOException("Original match is incomplete");
         observedFile=new File(directory,"replay-observed.properties");
     }
+
     public GameSession startHand(int index,ScoreHistory scores) {
         hand=index;actualMoves.clear();
         GameConfig config=new GameConfig(4,GameMode.OH_HELL,AiDifficulty.NORMAL,20261101L);
@@ -40,9 +41,13 @@ public final class OriginalMatchReplay implements DebugReplay {
                 saved.dealerSeat(),saved.biddingSeat(),saved.currentSeat(),0,0,saved.trump(),-1,players,
                 Collections.emptyList(),Collections.emptyList(),Collections.emptyList(),null,scores));
     }
+
     public int bid(int seat){return numbers("bids").get(seat);}
+
     public Card nextCard(){return card(numbers("plays").get(actualMoves.size()));}
+
     public void played(Card card){actualMoves.add(id(card));}
+
     public void export(GameSession game) {
         GameSession.Snapshot s=game.snapshot();Properties p=new Properties();
         p.setProperty("hand",Integer.toString(s.handIndex()));p.setProperty("size",Integer.toString(s.handSize()));
@@ -62,10 +67,15 @@ public final class OriginalMatchReplay implements DebugReplay {
                     java.nio.file.StandardCopyOption.REPLACE_EXISTING,java.nio.file.StandardCopyOption.ATOMIC_MOVE);
         } catch(IOException e){throw new IllegalStateException("Cannot export replay observation",e);}
     }
+
     private int number(String key){return Integer.parseInt(recorded.getProperty("hand."+hand+"."+key));}
+
     private List<Integer> numbers(String key){return Arrays.stream(recorded.getProperty("hand."+hand+"."+key).split(","))
             .map(Integer::parseInt).collect(Collectors.toList());}
+
     private static Card card(int id){return new Card(Suit.values()[id/13],id%13+2);}
+
     private static int id(Card card){return card.suit().ordinal()*13+card.rank()-2;}
+
     private static String csv(List<Integer> values){return values.stream().map(String::valueOf).collect(Collectors.joining(","));}
 }

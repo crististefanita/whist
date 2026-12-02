@@ -10,6 +10,7 @@ Governance converts the principles of structure into local executable checks. Th
 - [Change of tests](ATF_TestChanges.md): independent expectations, negative control and responsibility transfer.
 - [Package responsibilities](ATF_Packages.md): engine structure, application and tests, cohesion and dependency limits.
 - [Native static analysis](ATF_StaticAnalysis.md): pinned tools, main/test scope, bytecode boundaries and review of original observations.
+- [Java test coverage](ATF_TestCoverage.md): selected JaCoCo cohorts, comparable counters and preservation of test behavior when changing layers.
 
 ## Perimeter and responsibilities
 

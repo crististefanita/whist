@@ -4964,3 +4964,52 @@ testChanges:
 ```
 
 </details>
+
+## Gradle quality and coverage control
+
+<details>
+<summary>Maintained Gradle quality and coverage control</summary>
+
+```yaml
+testChanges:
+  - id: GOV-GRADLE-QUALITY-COVERAGE-20261202
+    status: VERIFIED
+    base: 161c6b55d8bec0c31b3eec7910f267997cea7e18
+    expires: 2027-01-03
+    reason: >-
+      Qualify Gradle compiler inputs and output ownership independently of Maven. Retain the Android compile-only boundary and reject missing, misclassified or borrowed inputs. Check the opt-in Maven coverage profile against missing report data, accidental activation and lost JVM options.
+    proof: "mvn -o -pl atf-tests -am -Dtest=GradleQualityInventoryComponentTest,GradleAuditGovernanceTest,MavenCoverageProfileComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.governance.source.quality.gradle.GradleQualityInventoryComponentTest#inventoriesVariantBytecodeSeparatelyAndMergesOnlyAuthoredSourceMembership
+        - atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest#liveProfileCapturesUnfilteredCoverageInOneOptInFork
+        - atf.tests.governance.source.gradle.GradleAuditGovernanceTest#qualityInventoryOwnsEachAndroidCompilerRoleAndUsesActualCompilationInputs
+      negative:
+        - atf.tests.governance.source.quality.gradle.GradleQualityInventoryComponentTest#rejectsMissingAuthoredInputsAndBorrowedBytecode
+        - atf.tests.governance.source.quality.gradle.GradleQualityInventoryComponentTest#rejectsMisclassifiedOrForeignSources
+        - atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest#rejectsActivationStaleDataFilteringAndIncompleteReports
+        - atf.tests.governance.source.gradle.GradleAuditGovernanceTest#qualityInventoryRejectsTestExecutionAndApkTasksWhileAllowingCompilerDependencies
+    paths:
+      - atf-tests/src/main/java/atf/tests/quality/MavenCoverageProfile.java
+      - atf-tests/src/main/java/atf/tests/quality/gradle/GradleQualityCli.java
+      - atf-tests/src/main/java/atf/tests/quality/gradle/GradleQualityInventory.java
+      - atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java
+      - atf-tests/src/test/java/atf/tests/governance/source/gradle/GradleAuditGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/coverage/MavenCoverageProfileComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/gradle/GradleQualityInventoryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/suites/AtfComponentSuite.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/atf-governance-policy.json
+      - config/documentation-editions.json
+      - pom.xml
+      - scripts/AtfCodeQualityProcess.ps1
+      - scripts/AtfGradleNativeAnalysis.ps1
+      - scripts/run-gradle-code-quality.ps1
+      - whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java
+      - whist-lab-app/gradle/quality-inventory.init.gradle
+      - whist-lab-app/gradle/quality-tool-classpaths.init.gradle
+```
+
+</details>
