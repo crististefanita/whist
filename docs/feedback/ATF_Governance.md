@@ -768,4 +768,16 @@ testChanges:
 
 The portable implementation is owned by the pinned Governance Kit. [The integration contract](../ATF_Governance_Library.md) defines shared algorithms and documented local policy; retained native wrappers and regression fixtures keep Whist acceptance local.
 
-The integration preserves local `GOV-METHOD-SPACING`, its explicit native suite admission and all nine regression cases. The `ParsedSource` adapter reuses syntax positions from the pinned publication; final acceptance requires a fresh original execution bound to the integrated source.
+The integration preserves local `GOV-METHOD-SPACING`, its explicit native suite admission and all nine regression cases. The `ParsedSource` adapter reuses syntax positions from the pinned publication; all 21 native checks and the three original acceptance cases passed on the integrated source.
+
+<details>
+<summary>Original acceptance authority</summary>
+
+- Generation source: `2e13927a71ad272d97909fbb65754fee827498e0`.
+- Review base: `1234d98078bacc0d64f202c8e4d6b852efd3d9d2`.
+- Original HTML SHA-256: `57ab980c1fbacfd291f285b15c50cb7703f91ac0c914b4a3e0e0009700964279`.
+- Portable authority: `ATF_TEST_CHANGE_PROOF_ROOT/GOV-SHARED-LIBRARY-EXTRACTION/proof.json`.
+
+Keep `component-report.html` beside the original receipt. No library-adoption action remains open; product acceptance and historical controls retain their own scope.
+
+</details>
