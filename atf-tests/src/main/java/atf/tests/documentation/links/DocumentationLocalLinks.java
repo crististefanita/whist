@@ -13,5 +13,6 @@ public final class DocumentationLocalLinks {
         shared.stream().map(item -> new Violation(item.code(), item.file(), item.line(), item.finding(), item.rule(), item.fix()))
             .forEach(violations::add);
     }
+
     private DocumentationLocalLinks() { }
 }

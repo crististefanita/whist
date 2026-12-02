@@ -72,6 +72,7 @@ class GovernanceLibraryAdoptionTest {
         assertTrue(new String(result.stdout(), java.nio.charset.StandardCharsets.UTF_8).contains("PINNED-BRIDGE-PASS"));
         assertTrue(new String(result.stdout(), java.nio.charset.StandardCharsets.UTF_8).contains("MISSING-PIN-REJECTED"));
     }
+
     @Test @ExtendWith(GameReportAudit.class)
     void nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair(@TempDir Path root) throws Exception {
         Files.writeString(root.resolve("Guide.md"), "# Guide\n\n* noncanonical marker\n");
@@ -81,6 +82,7 @@ class GovernanceLibraryAdoptionTest {
         Files.writeString(root.resolve("Guide.md"), "# Guide\n\n- canonical marker\n");
         assertTrue(DocumentationGovernance.scanFile(root, "Guide.md", DocumentationGovernance.Rule.STYLE).violations().isEmpty());
     }
+
     @Test @ExtendWith(GameReportAudit.class)
     void loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance() throws Exception {
         Path root = GovernanceProject.locateProjectRoot();
@@ -105,6 +107,7 @@ class GovernanceLibraryAdoptionTest {
             core.required("pom").asText(), core.required("jarSha256").asText(), core.required("pomSha256").asText()),
             LibraryIdentity.loaded(atf.core.files.AtfJavaSourceReferences.class));
     }
+
     @Test void requiredWrappersAreActuallyDiscoveredByTheNativeSuite() {
         var request = LauncherDiscoveryRequestBuilder.request().selectors(selectClass(AtfQualityGovernanceSuite.class)).build();
         var plan = LauncherFactory.create().discover(request); var discovered = new java.util.HashSet<String>();
@@ -123,6 +126,7 @@ class GovernanceLibraryAdoptionTest {
         assertTrue(assertThrows(IllegalStateException.class, () -> Admission.requireRules(required, missing))
             .getMessage().contains(GovernanceLibraryAdoptionTest.class.getName()));
     }
+
     @Test void consumerSourcesCannotShadowTheSharedImplementation() throws Exception {
         Path root = GovernanceProject.locateProjectRoot();
         try (var parser = new atf.governance.jvm.JavaSourceParser()) {

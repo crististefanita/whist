@@ -767,3 +767,5 @@ testChanges:
 ## Shared governance and native ownership
 
 The portable implementation is owned by the pinned Governance Kit. [The integration contract](../ATF_Governance_Library.md) defines shared algorithms and documented local policy; retained native wrappers and regression fixtures keep Whist acceptance local.
+
+The integration preserves local `GOV-METHOD-SPACING`, its explicit native suite admission and all nine regression cases. The `ParsedSource` adapter reuses syntax positions from the pinned publication; final acceptance requires a fresh original execution bound to the integrated source.
