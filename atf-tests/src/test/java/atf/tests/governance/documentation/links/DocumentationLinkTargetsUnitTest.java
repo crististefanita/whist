@@ -1,7 +1,7 @@
 package atf.tests.governance.documentation.links;
 
 import atf.testkit.AtfUnitTest;
-import atf.tests.documentation.links.DocumentationLinkTargets;
+import atf.governance.documentation.links.DocumentationLinkTargets;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

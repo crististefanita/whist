@@ -2,8 +2,8 @@ package atf.tests.documentation.ownership;
 
 import atf.tests.documentation.DocumentationGovernanceSupport;
 import atf.tests.documentation.DocumentationGovernanceSupport.Violation;
-import atf.tests.documentation.links.MarkdownAnchorIndex;
-import atf.tests.documentation.links.DocumentationLinkTargets;
+import atf.governance.documentation.links.MarkdownAnchorIndex;
+import atf.governance.documentation.links.DocumentationLinkTargets;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;

@@ -71,6 +71,18 @@ Alegeți verificarea după contractul schimbat:
 
 [Contractul măsurării timpilor](../docs/reporting/ATF_PhaseTiming.md) păstrează intervalele originale și asocierea lor cu acțiunile. Verificarea acestui contract pe jurnale capturate are un scop distinct de executarea unor interacțiuni Android noi.
 
+## Guvernanță comună și politică locală
+
+[Governance Kit](../lib/README.Governance.md) deține verificările portabile de documentație, sintaxă și publicare. Acest modul păstrează adaptoarele JUnit native, inventarele explicite și politica de produs pentru livrare, APK, terminologie, feedback și responsabilități.
+
+| Responsabil | Contract |
+|---|---|
+| Biblioteca comună | Parsare Markdown, stil, structură, proză, legături, căi, diagrame, XML securizat și fapte sintactice Java. |
+| Fațada locală | Documente obligatorii, ediție, clasificarea dovezilor de livrare și profilul de legendă `BULLET_ONLY`. |
+| Adaptoare native | Identități originale de teste, exemple negative, indicații utile și descoperirea reală a suitei. |
+| Politica aplicației | Identitatea livrării Whist, revizia sursei, dovezile Android și eligibilitatea publicării. |
+
+[Verificările de adoptare](src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) compară binarul încărcat cu proveniența fixată, refuză copiile pachetelor comune și cer descoperirea efectivă a porților native păstrate. [Ghidul de integrare](../docs/ATF_Governance_Library.md) explică dependența binară și actualizarea.
 ## Niveluri și guvernanță
 
 Componentele verifică selecția, adaptoarele și publicarea; integrarea verifică binarele fizice, configurația și compoziția modulelor. [Matricea nivelurilor](../docs/testing/ATF_Architecture.md) este confruntată cu declarațiile testelor.

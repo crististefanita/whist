@@ -108,6 +108,13 @@ Ghidurile edițiilor folosesc limba ramurii la căile canonice. Traducerea preze
 | Inventarul livrării | Reobservă hash-urile după schimbarea prezentării; păstrează toate faptele despre calificare și binare |
 | Ediția română | Păstrează aceeași structură și aceleași exemple tehnice; verifică revizia EN/RO fixată |
 
+## Algoritmi comuni și răspundere locală
+
+[Integrarea Governance Kit](../ATF_Governance_Library.md) definește biblioteca comună fixată. [Fațada locală](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java) deține selecția obligatorie de fișiere, ediția și clasificarea dovezilor de livrare; deleagă regulile portabile și traduce constatările imuabile fără să schimbe identificatorii sau pozițiile sursă.
+
+Acest consumator selectează profilul explicit de legendă `BULLET_ONLY`. Punctele simple rămân obligatorii aici chiar dacă alt consumator folosește un profil compozit sau de adiacență aprobat. Integritatea livrării, responsabilitatea, terminologia, criteriile de feedback și admiterea reviziei sursei rămân politică locală.
+
+[Adoptarea nativă](../../atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) verifică publicația fizică încărcată, responsabilitatea fără sursă copiată și descoperirea reală a suitei native. Exemplele păstrate de parsare și CLI continuă să respingă intrările incorecte, vide și lipsă și verifică remedierea corespunzătoare.
 ## Diagrame și tabele
 
 - O diagramă răspunde unei întrebări și folosește concepte scurte, cu verbe pe muchii.

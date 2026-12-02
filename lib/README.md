@@ -60,3 +60,7 @@ Bibliotecile sunt consumate ca perechi versionate JAR/POM; codul lor sursă nu f
 
 > **Sursa bibliotecilor:** [Catalog · ATF J0](https://github.com/crististefanita/atf_j0/blob/HEAD/lib/README.md).
 > POM-ul, proveniența și testele acestui proiect stabilesc versiunea consumată și acceptanța locală.
+
+## Guvernanță comună
+
+[Governance Kit](README.Governance.md) furnizează algoritmii portabili; [contractul](../docs/ATF_Governance_Library.md) descrie distribuirea și acceptanța locală.

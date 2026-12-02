@@ -257,3 +257,7 @@ flowchart LR
 | Unde sunt contractele detaliate și lacunele deschise? | [Indexul documentației](docs/README.md) · [Feedback activ](docs/feedback/README.md) |
 
 Contractele dependențelor și proveniența sunt reunite în [indexul local al bibliotecilor](lib/README.md).
+
+## Guvernanță reutilizabilă
+
+[Contractul bibliotecii](docs/ATF_Governance_Library.md) și [ghidul de integrare](lib/README.Governance.md) separă regulile comune de politicile locale. Wrapper-ele JUnit ale proiectului păstrează selecția, fixture-urile negative și cerințele suplimentare.

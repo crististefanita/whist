@@ -763,3 +763,11 @@ testChanges:
 ```
 
 </details>
+
+## Acceptanța extragerii guvernanței comune
+
+Implementarea portabilă a fost mutată în Governance Kit fixat. [Contractul de integrare](../ATF_Governance_Library.md) deține algoritmii, profilurile explicite, regulile locale și identitatea publicării. Adaptoarele native Whist și exemplele negative existente rămân în acest proiect.
+
+| Prioritate | Lipsă delimitată | Criteriu de închidere |
+|---|---|---|
+| P1 | Publicația comună finală și porțile locale păstrate trebuie încă să fie calificate împreună după extragere. | Rulați perechea finală fixată prin verificările native de documentație, sursă, granițe de module și adoptare. Cereți exemplele negative originale, controalele remediate, descoperire reală, proveniență concordantă și ambele ediții ale documentației; păstrați separat acceptanța pe dispozitiv și a livrării. |
