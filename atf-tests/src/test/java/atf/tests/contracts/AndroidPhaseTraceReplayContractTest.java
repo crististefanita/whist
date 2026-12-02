@@ -91,9 +91,11 @@ public class AndroidPhaseTraceReplayContractTest {
         }
         Path manifest = output.resolve("captured-flow.properties"); store(p, manifest); return manifest;
     }
+
     private static Properties load(Path path) throws Exception {
         var p = new Properties(); try (var input = Files.newInputStream(path)) { p.load(input); } return p;
     }
+
     private static void store(Properties p, Path path) throws Exception {
         try (var output = Files.newOutputStream(path)) { p.store(output, "Controlled captured timing fixture; no device"); }
     }

@@ -17,12 +17,15 @@ public final class PlayerSeatFrame {
     private final Context context;
     private final boolean compact;
     public PlayerSeatFrame(Context context, boolean compact) { this.context = context; this.compact = compact; }
+
     public LinearLayout build(SeatContent content, int verticalPaddingDp) {
         return build(content, verticalPaddingDp, false);
     }
+
     public LinearLayout buildInlineFacts(SeatContent content, int verticalPaddingDp) {
         return build(content, verticalPaddingDp, true);
     }
+
     private LinearLayout build(SeatContent content, int verticalPaddingDp, boolean inlineFacts) {
         boolean active = content.active();
         LinearLayout seat = new LinearLayout(context);
@@ -53,6 +56,7 @@ public final class PlayerSeatFrame {
         seat.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         return seat;
     }
+
     private void addSeatFact(LinearLayout seat, String label, String value, boolean active) {
         LinearLayout row = new LinearLayout(context);
         int color = factColor(active);
@@ -65,7 +69,9 @@ public final class PlayerSeatFrame {
         row.addView(amount, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         seat.addView(row, matchWrap());
     }
+
     private static int factColor(boolean active) { return active ? INK : Color.rgb(229, 239, 230); }
+
     private TextView text(String value, int size, int color, boolean bold) {
         TextView view = new TextView(context);
         view.setText(value);
@@ -75,9 +81,11 @@ public final class PlayerSeatFrame {
         if (bold) view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         return view;
     }
+
     private int dp(int value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
     }
+
     private LayoutParams matchWrap() {
         return new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }

@@ -116,7 +116,9 @@ final class BrowserReportFixture {
     }
 
     static String payload(Path image) throws Exception { return Base64.getEncoder().encodeToString(Files.readAllBytes(image)); }
+
     private static Map<String, String> image(String file, String title) { return Map.of("file", file, "title", title); }
+
     private static void png(Path file, int color) throws Exception {
         var image = new BufferedImage(2, 2, BufferedImage.TYPE_INT_ARGB);
         image.setRGB(0, 0, color);

@@ -6,6 +6,7 @@ import java.util.*;
 public final class RoundThreeIndependentPlayer {
     public record Seat(int remaining,Integer bid,int won,int total,int streak) {
         public Seat(int remaining,Integer bid,int won,int total){this(remaining,bid,won,total,0);}
+
         @Override public int hashCode(){int h=((remaining*31+Objects.hashCode(bid))*31+won)*31+total;return streak==0?h:31*h+streak;}
     }
     public record Play(int seat,int card) { }
@@ -13,12 +14,15 @@ public final class RoundThreeIndependentPlayer {
             List<Play> trick,List<Play> history,int turnedCard,boolean streakBonuses,int streakBonusPoints) {
         public Position(int seat,int dealer,int size,int trump,List<Integer> hand,List<Seat> seats,
                 List<Play> trick,List<Play> history,int turnedCard){this(seat,dealer,size,trump,hand,seats,trick,history,turnedCard,false,5);}
+
         public Position {hand=hand.stream().sorted().toList();seats=List.copyOf(seats);trick=List.copyOf(trick);history=List.copyOf(history);}
+
         // Preserve the frozen V1 random stream for the classic profile.
         @Override public int hashCode(){int h=((seat*31+dealer)*31+size)*31+trump;h=h*31+hand.hashCode();h=h*31+seats.hashCode();h=h*31+trick.hashCode();h=h*31+history.hashCode();h=h*31+turnedCard;return streakBonuses?h*31+streakBonusPoints:h;}
     }
     public record Choice(int value,String explanation) { }
     private RoundThreeIndependentPlayer() { }
+
     public static Choice bid(Position p){
         int prior=p.seats.stream().filter(s->s.bid!=null).mapToInt(s->s.bid).sum();boolean last=p.seats.stream().filter(s->s.bid!=null).count()==p.seats.size()-1;
         double[] values=new double[p.size+1];int samples=0;
@@ -29,6 +33,7 @@ public final class RoundThreeIndependentPlayer {
         int best=-1;for(int b=0;b<=p.size;b++)if((!last||b+prior!=p.size)&&(best<0||values[b]>values[best]))best=b;
         return new Choice(best,"Independent planner; own cards/public facts; "+samples+" possible deals; counterfactual contract values="+Arrays.toString(values));
     }
+
     public static Choice card(Position p){
         var allowed=legal(p.hand,p.trick.isEmpty()?-1:p.trick.get(0).card/13,p.trump);if(allowed.isEmpty())throw new IllegalArgumentException("No playable card");
         if(allowed.size()==1)return new Choice(allowed.get(0),"Only legal card under independent follow-suit/mandatory-trump rules");
@@ -44,6 +49,7 @@ public final class RoundThreeIndependentPlayer {
         int best=0;for(int c=1;c<allowed.size();c++)if(values[c]>values[best]+1e-8||Math.abs(values[c]-values[best])<1e-8&&rivals[c]<rivals[best])best=c;
         return new Choice(allowed.get(best),"Independent planner; "+samples+" possible deals; candidates="+allowed+"; contract sums="+Arrays.toString(values)+"; strongest-rival sums="+Arrays.toString(rivals));
     }
+
     private static int[] goals(Position p,List<List<Integer>> world,int own){
         int[] targets=new int[p.seats.size()];int sum=0;
         for(int i=1;i<=targets.length;i++){int s=(p.dealer+i)%targets.length;Integer known=p.seats.get(s).bid;
@@ -52,6 +58,7 @@ public final class RoundThreeIndependentPlayer {
             targets[s]=bid;sum+=bid;
         }return targets;
     }
+
     // Offline diagnostic solver; not selected by the accepted policy after development regressions.
     static int[] exactAfter(Position p,List<List<Integer>> world,int first,int[] goals){
         var hands=copy(world);if(!hands.get(p.seat).remove(Integer.valueOf(first)))throw new IllegalArgumentException("First card not held");
@@ -59,6 +66,7 @@ public final class RoundThreeIndependentPlayer {
         if(trick.size()==hands.size()){actor=winner(trick,p.trump);won[actor]++;trick.clear();}
         return solve(p,hands,trick,actor,won,goals);
     }
+
     private static int[] solve(Position p,List<List<Integer>> hands,List<Play> trick,int actor,int[] won,int[] goals){
         if(hands.stream().allMatch(List::isEmpty))return won;
         var choices=new ArrayList<>(legal(hands.get(actor),trick.isEmpty()?-1:trick.get(0).card/13,p.trump));Collections.sort(choices);int[] best=null;
@@ -68,8 +76,11 @@ public final class RoundThreeIndependentPlayer {
             if(best==null||score(p,actor,value[actor],goals[actor])>score(p,actor,best[actor],goals[actor])||score(p,actor,value[actor],goals[actor])==score(p,actor,best[actor],goals[actor])&&rival(p,value,goals,actor)<rival(p,best,goals,actor))best=value;
         }return best;
     }
+
     private static int rival(Position p,int[] won,int[] goals,int actor){int best=Integer.MIN_VALUE;for(int s=0;s<won.length;s++)if(s!=actor)best=Math.max(best,p.seats.get(s).total+score(p,s,won[s],goals[s]));return best;}
+
     private static int estimate(List<Integer> hand,int trump){double value=0;for(int c:hand)value+=(c%13==12?0.92:c%13==11?0.60:c%13==10?0.33:c%13==9?0.15:0.02)+(c/13==trump?0.19:0);return Math.min(hand.size(),(int)Math.round(value));}
+
     static List<List<Integer>> deal(Position p,Random r){
         boolean[] used=new boolean[52];for(int c:p.hand)used[c]=true;for(Play x:p.history)used[x.card]=true;for(Play x:p.trick)used[x.card]=true;if(p.turnedCard>=0)used[p.turnedCard]=true;
         var pool=new ArrayList<Integer>();for(int suit=0;suit<4;suit++)for(int rank=13-2*p.seats.size();rank<13;rank++)if(!used[suit*13+rank])pool.add(suit*13+rank);
@@ -86,6 +97,7 @@ public final class RoundThreeIndependentPlayer {
             }if(valid)return hands;
         }return feasibleDeal(p,r);
     }
+
     static List<List<Integer>> feasibleDeal(Position p,Random r){
         boolean[] used=new boolean[52];for(int c:p.hand)used[c]=true;for(Play x:p.history)used[x.card]=true;for(Play x:p.trick)used[x.card]=true;if(p.turnedCard>=0)used[p.turnedCard]=true;
         var pool=new ArrayList<Integer>();for(int suit=0;suit<4;suit++)for(int rank=13-2*p.seats.size();rank<13;rank++)if(!used[suit*13+rank])pool.add(suit*13+rank);
@@ -102,6 +114,7 @@ public final class RoundThreeIndependentPlayer {
             if(!placed)throw new IllegalStateException("Hall-feasible deal lost a viable assignment");
         }return hands;
     }
+
     /** Hall conditions over groups of identical seat slots; at most 63 subsets for six seats. */
     static boolean feasible(int[] need,int[] counts,boolean[][] voids){
         for(int n:need)if(n<0)return false;
@@ -110,13 +123,16 @@ public final class RoundThreeIndependentPlayer {
             int available=0;for(int suit=0;suit<4;suit++)if((allowed&(1<<suit))!=0)available+=counts[suit];if(required>available)return false;
         }return true;
     }
+
     static double oneCardWinChance(Position p){
         int own=p.hand.get(0),pool=0,threats=0,lower=0;boolean trump=own/13==p.trump;
         for(int suit=0;suit<4;suit++)for(int rank=13-2*p.seats.size();rank<13;rank++){int c=suit*13+rank;if(c==own||c==p.turnedCard)continue;pool++;if(suit==own/13&&rank<own%13)lower++;if(trump?suit==own/13&&rank>own%13:suit==p.trump||suit==own/13&&rank>own%13)threats++;}
         int others=p.seats.size()-1;long winning=trump||p.seat==(p.dealer+1)%p.seats.size()?ordered(pool-threats,others):lower*ordered(pool-1-threats,others-1);
         return winning/(double)ordered(pool,others);
     }
+
     private static long ordered(int available,int count){if(available<count)return 0;long value=1;for(int i=0;i<count;i++)value*=available-i;return value;}
+
     private static int[] roll(Position p,List<List<Integer>> hands,int first,int[] goals,Random r){
         int n=hands.size(),actor=first<0?(p.dealer+1)%n:p.seat;int[] won=p.seats.stream().mapToInt(Seat::won).toArray();var trick=new ArrayList<>(p.trick);int left=hands.stream().mapToInt(List::size).sum();boolean initial=true;
         while(left-->0){int c=initial&&first>=0?first:greedy(hands.get(actor),trick,p.trump,actor,goals[actor]-won[actor],r);initial=false;
@@ -124,6 +140,7 @@ public final class RoundThreeIndependentPlayer {
             if(trick.size()==n){actor=winner(trick,p.trump);won[actor]++;trick.clear();}else actor=(actor+1)%n;
         }return won;
     }
+
     private static int greedy(List<Integer> hand,List<Play> trick,int trump,int seat,int needed,Random r){
         var legal=legal(hand,trick.isEmpty()?-1:trick.get(0).card/13,trump);Comparator<Integer> power=Comparator.comparingInt(c->c%13+(c/13==trump?13:0));
         if(trick.isEmpty())return needed>0?legal.stream().max(power).orElseThrow():legal.stream().min(power).orElseThrow();
@@ -132,9 +149,13 @@ public final class RoundThreeIndependentPlayer {
         // When avoiding tricks, discard dangerous high losers while another player owns the trick.
         return needed>0?preferred.stream().min(power).orElseThrow():preferred.stream().max(power).orElseThrow();
     }
+
     public static List<Integer> legal(List<Integer> hand,int led,int trump){if(led<0)return hand;var follows=hand.stream().filter(c->c/13==led).toList();if(!follows.isEmpty())return follows;var cuts=hand.stream().filter(c->c/13==trump).toList();return cuts.isEmpty()?hand:cuts;}
+
     private static int winner(List<Play> t,int trump){Play best=t.get(0);int led=best.card/13;for(Play p:t)if(strength(p.card,led,trump)>strength(best.card,led,trump))best=p;return best.seat;}
+
     private static int strength(int c,int led,int trump){return (c/13==trump?200:c/13==led?100:0)+c%13;}
+
     private static int score(Position p,int seat,int won,int bid){
         int base=won==bid?5+won:-Math.abs(won-bid);
         if(!p.streakBonuses||p.size==1)return base;
@@ -143,7 +164,9 @@ public final class RoundThreeIndependentPlayer {
         if(won!=bid&&previous==-4)return base-5;
         return base;
     }
+
     private static List<List<Integer>> copy(List<List<Integer>> w){var r=new ArrayList<List<Integer>>();for(var h:w)r.add(new ArrayList<>(h));return r;}
+
     private static long seed(Position p,int sample){
         int seats=1;for(Seat s:p.seats){int h=((s.remaining*31+Objects.hashCode(s.bid))*31+s.won)*31+s.total;seats=31*seats+h;}
         int h=((p.seat*31+p.dealer)*31+p.size)*31+p.trump;h=h*31+p.hand.hashCode();h=h*31+seats;h=h*31+p.trick.hashCode();h=h*31+p.history.hashCode();h=h*31+p.turnedCard;

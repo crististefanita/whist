@@ -78,6 +78,7 @@ public final class ComponentReportPublication {
             }
         }
     }
+
     private static void write(Path receipt, Map<String,Object> value) throws IOException {
         Path pending = Files.createTempFile(receipt.getParent(), "publication-receipt-", ".writing");
         try {
@@ -85,6 +86,7 @@ public final class ComponentReportPublication {
             Files.move(pending, receipt, StandardCopyOption.REPLACE_EXISTING);
         } finally { Files.deleteIfExists(pending); }
     }
+
     private static String digest(Path report) throws IOException {
         try (var input = Files.newInputStream(report)) {
             var digest = MessageDigest.getInstance("SHA-256"); byte[] buffer = new byte[16384]; int count;

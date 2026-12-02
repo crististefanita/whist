@@ -14,11 +14,13 @@ public class FontScaleRestorationComponentTest {
         assertEquals(List.of("shell", "settings", "delete", "system", "font_scale"),
                 List.of(FontScaleRestoration.command("null")), "Restore the original absence of the Android setting");
     }
+
     @Test void observedNumericValueIsRestoredExactly() {
         for (String scale : List.of("1.0", "1.3", "1.5")) assertEquals(
                 List.of("shell", "settings", "put", "system", "font_scale", scale),
                 List.of(FontScaleRestoration.command(scale)), "Restore the observed numeric font scale");
     }
+
     @Test void unknownOrInvalidOriginalValuesCannotSilentlyBecomeDefaults() {
         for (String scale : new String[] {null, "", "NaN", "Infinity", "0", "-1"})
             assertThrows(IllegalArgumentException.class, () -> FontScaleRestoration.command(scale), "Unknown original scale must stop restoration");

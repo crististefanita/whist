@@ -70,7 +70,9 @@ public final class HandInput {
     }
 
     boolean rejects(HandCard card) { return card.equals(rejected); }
+
     boolean suggests(HandCard card) { return rejected != null && card.playable(); }
+
     long revision() { return revision; }
 
     public boolean clearHint(long expectedRevision) {

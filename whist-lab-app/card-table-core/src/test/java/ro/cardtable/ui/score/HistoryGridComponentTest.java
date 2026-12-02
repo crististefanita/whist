@@ -34,12 +34,15 @@ public final class HistoryGridComponentTest extends atf.gradle.audit.GradleAudit
         assertThrows("Zero players is not a layout", IllegalArgumentException.class,
                 () -> HistoryGridMetrics.fit(300, 40, 50, List.of(20, 30), 1, 0));
     }
+
     @Test public void scrollsFollowEitherPaneWithoutFeedbackLoopsAndRecoverAfterFailure() {
         atf.gradle.audit.GradleInputs.fixture("Bidirectional pane events", "drags px", List.of(140,270,270,0), "failure", "detached target");
         var sync = new HistoryScrollSync(); var events = new ArrayList<String>();
         class Pane implements HistoryScrollSync.Pane {
             int x; String id; Pane other; Pane(String id) { this.id = id; }
+
             public int position() { return x; }
+
             public void scrollTo(int value) { x = value; events.add(id + ":" + value); sync.follow(other, value); }
         }
         var header = new Pane("header"); var body = new Pane("body"); header.other = body; body.other = header;
@@ -49,7 +52,9 @@ public final class HistoryGridComponentTest extends atf.gradle.audit.GradleAudit
         assertEquals("Body drag follows once", List.of("body:140", "header:270"), events);
         sync.follow(header, 270); assertEquals("Equal positions do not trigger layout churn", 2, events.size());
         assertThrows("A failed target is surfaced", IllegalStateException.class, () -> sync.follow(new HistoryScrollSync.Pane() {
-            public int position() { return 0; } public void scrollTo(int x) { throw new IllegalStateException("detached"); }
+            public int position() { return 0; }
+
+            public void scrollTo(int x) { throw new IllegalStateException("detached"); }
         }, 10));
         sync.follow(header, 0); assertEquals("Failure does not lock later scrolling", 0, header.x);
     }

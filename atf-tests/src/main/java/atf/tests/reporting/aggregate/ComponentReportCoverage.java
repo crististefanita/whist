@@ -31,5 +31,6 @@ public final class ComponentReportCoverage {
         observed.keySet().stream().filter(id -> !expected.containsKey(id)).forEach(id -> problems.add("Unexpected HTML invocation: " + id));
         return List.copyOf(problems);
     }
+
     private ComponentReportCoverage() { }
 }

@@ -30,6 +30,7 @@ public final class ReleaseIntegrity {
         JsonNode retained = manifest.path("evidenceRetention");
         require(hash(inside(folder, text(retained, "canonicalReport"))).equals(digest(retained, "canonicalReportSha256")), "REPORT-HASH", folder);
     }
+
     private static void payload(Path folder, JsonNode integrity) throws IOException {
         require(integer(integrity, "schemaVersion") == 1, "RECEIPT-SCHEMA", folder);
         require(text(integrity, "kind").equals("OBSERVED_PAYLOAD_HASHES"), "RECEIPT-KIND", folder);
@@ -47,6 +48,7 @@ public final class ReleaseIntegrity {
         var actual = inventory(folder);actual.remove("release-validation.json");
         require(actual.equals(declared), "PAYLOAD-INVENTORY", folder);
     }
+
     private static void inputManifest(Path folder, JsonNode source) throws IOException {
         JsonNode inputs = json(inside(folder, text(source, "inputManifest")));
         require(digest(inputs, "fingerprint").equals(digest(source, "workingTreeFingerprint")), "SOURCE-FINGERPRINT", folder);
@@ -60,5 +62,6 @@ public final class ReleaseIntegrity {
             String name = relative(text(file, "path"));require(names.add(name), "SOURCE-DUPLICATE", name);digest(file, "sha256");
         }
     }
+
     private ReleaseIntegrity() { }
 }

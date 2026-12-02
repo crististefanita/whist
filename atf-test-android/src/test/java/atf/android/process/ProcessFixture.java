@@ -57,15 +57,23 @@ public final class ProcessFixture {
         return new Process() {
             private boolean released;
             @Override public java.io.OutputStream getOutputStream() { return delegate.getOutputStream(); }
+
             @Override public java.io.InputStream getInputStream() { return delegate.getInputStream(); }
+
             @Override public java.io.InputStream getErrorStream() { return delegate.getErrorStream(); }
+
             @Override public int waitFor() throws InterruptedException { return delegate.waitFor(); }
+
             @Override public boolean waitFor(long time, java.util.concurrent.TimeUnit unit) throws InterruptedException {
                 return delegate.waitFor(time, unit);
             }
+
             @Override public int exitValue() { return delegate.exitValue(); }
+
             @Override public void destroy() { delegate.destroy(); }
+
             @Override public Process destroyForcibly() { delegate.destroyForcibly(); return this; }
+
             @Override public java.util.stream.Stream<ProcessHandle> descendants() {
                 var observed = delegate.descendants().toList();
                 if (!released && !observed.isEmpty()) {

@@ -14,10 +14,15 @@ public final class TrickCollectionRun {
 
     public interface Surface {
         Runnable watch(Runnable ready, Runnable invalidated, Runnable resized);
+
         boolean animationsEnabled();
+
         Geometry measure(CollectionTarget request);
+
         void render(List<TrickCollectionMotion.Frame> frames);
+
         Runnable animate(TrickCollectionMotion.Timing timing, Consumer<Float> frame, Runnable finished);
+
         void release(boolean completed);
     }
 

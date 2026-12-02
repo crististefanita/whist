@@ -9,17 +9,21 @@ import org.jsoup.nodes.*;
 /** Consumer audit of canonical scenario owners, ordered rows, typed context and actual execution timing. */
 public final class LearningReportHtmlAudit {
     private static final ObjectMapper JSON=new ObjectMapper();
-    private LearningReportHtmlAudit(){};
+    private LearningReportHtmlAudit(){}
+
+;
     public static long verify(Path html,List<LearningRunReport.Input> inputs)throws Exception{
         long comparisons=0;try(var reader=Files.newBufferedReader(html);var parser=new org.jsoup.parser.StreamParser(org.jsoup.parser.Parser.htmlParser()).parse(reader,"")){
             for(var input:inputs){var scenario=parser.selectNext("#test-view .test-list-item > li.test-item");require(scenario!=null,"Missing canonical invocation");assets(scenario);comparisons+=scenario(scenario,input);scenario.remove();}
             require(parser.selectNext("#test-view .test-list-item > li.test-item")==null,"Unexpected canonical invocation");assets(parser.document());
         }return comparisons;
     }
+
     public static long verify(Document doc,List<LearningRunReport.Input> inputs)throws Exception{
         var scenarios=doc.select("#test-view .test-list-item > li.test-item");require(scenarios.size()==inputs.size(),"Canonical invocation count");assets(doc);long comparisons=0;for(int i=0;i<inputs.size();
             i++)comparisons+=scenario(scenarios.get(i),inputs.get(i));return comparisons;
     }
+
     public static void verifyScope(Path html,EvidenceSelection selection)throws Exception {
         try(var reader=Files.newBufferedReader(html);var parser=new org.jsoup.parser.StreamParser(org.jsoup.parser.Parser.htmlParser()).parse(reader,"")){
             var first=parser.selectNext("#test-view .test-list-item > li.test-item");require(first!=null,"Missing scope owner");
@@ -30,8 +34,10 @@ public final class LearningReportHtmlAudit {
             require(first.text().toLowerCase(Locale.ROOT).contains("reader guide")&&first.text().contains("Seats 0..3")&&hasField(first,"Independent expected values"),"Missing reader glossary or oracle explanation");
         }
     }
+
     private static void assets(Element element){require(element.select("script[src],link[rel=stylesheet][href]").isEmpty(),"External asset dependency");
         require(element.select("a[href^=file:],a[href^=http:],a[href^=https:]").isEmpty(),"External evidence dependency");}
+
     private static long scenario(Element scenario,LearningRunReport.Input input)throws Exception{
         long assertions=0;
         var r=input.receipt();require(field(scenario,"Invocation ID").equals(r.path("invocationId").asText()),"Invocation owner/order changed");
@@ -69,6 +75,7 @@ public final class LearningReportHtmlAudit {
 
         return assertions;
     }
+
     private static JsonNode readBody(Element observation,String label)throws Exception{
         var bodies=observation.select("pre").stream().filter(pre->{
             Element details=pre.closest("details");String title=details==null?"":details.select("> summary").text();
@@ -83,6 +90,7 @@ public final class LearningReportHtmlAudit {
         }
         return combined;
     }
+
     private static void cellValue(JsonNode value,Element cell)throws Exception{
         String expected=LearningRunReport.text(value),actual=cell.wholeText();
         if(expected.codePointCount(0,expected.length())<=240){if(value.isContainerNode())require(JSON.readTree(actual).equals(value),"Native structured cell changed");else require(expected.equals(actual),"Native assertion scalar changed");}
@@ -90,11 +98,15 @@ public final class LearningReportHtmlAudit {
             require(prefix.codePointCount(0,prefix.length())>=Math.min(32,original.codePointCount(0,original.length()))&&original.startsWith(prefix),"Native bounded cell prefix changed");require(actual.codePointCount(0,
             actual.length())<=240,"Native assertion preview exceeded240");}
     }
+
     // Ignore formatting whitespace only outside JSON strings; preserve digits, signs and escaped/string content.
     private static String jsonTokens(String value){var out=new StringBuilder();boolean quoted=false,escaped=false;for(int i=0;i<value.length();i++){char c=value.charAt(i);if(quoted){out.append(c);if(escaped)escaped=false;else
         if(c=='\\')escaped=true;else if(c=='"')quoted=false;}else if(c=='"'){quoted=true;out.append(c);}else if(!Character.isWhitespace(c))out.append(c);}return out.toString();}
+
     private static boolean hasField(Element e,String label){return e.select("tr").stream().anyMatch(row->row.childrenSize()==2&&row.child(0).text().equalsIgnoreCase(label));}
+
     private static String field(Element e,String label){var rows=e.select("tr").stream().filter(row->row.childrenSize()==2&&row.child(0).text().equalsIgnoreCase(label)).toList();require(!rows.isEmpty(),"Missing field "+label);
         String value=rows.get(0).child(1).wholeText();for(var row:rows)require(row.child(1).wholeText().equals(value),"Conflicting field "+label);return value;}
+
     private static void require(boolean condition,String message){if(!condition)throw new IllegalArgumentException(message);}
 }

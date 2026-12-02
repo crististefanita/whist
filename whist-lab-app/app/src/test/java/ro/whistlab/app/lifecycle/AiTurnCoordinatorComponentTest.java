@@ -170,14 +170,20 @@ public class AiTurnCoordinatorComponentTest extends atf.gradle.audit.GradleAudit
         private final ArrayDeque<Runnable> tasks = new ArrayDeque<>();
         private boolean closed;
         void runNext() { tasks.remove().run(); }
+
         @Override public void execute(Runnable task) {
             if (closed) throw new RejectedExecutionException();
             tasks.add(task);
         }
+
         @Override public void shutdown() { closed = true; }
+
         @Override public List<Runnable> shutdownNow() { closed = true; var rest = List.copyOf(tasks); tasks.clear(); return rest; }
+
         @Override public boolean isShutdown() { return closed; }
+
         @Override public boolean isTerminated() { return closed && tasks.isEmpty(); }
+
         @Override public boolean awaitTermination(long timeout, TimeUnit unit) { return isTerminated(); }
     }
 }

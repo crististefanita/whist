@@ -27,6 +27,7 @@ public final class BridgeCases {
     }
     public static class LongText extends GradleAuditedTest {
         static String value() { return "{\"schemaVersion\":1,\"invocationId\":\"forged\",\"junitOutcome\":\"PASS\",\"comparisons\":1,\"fixtureCaptured\":true,\"padding\":\"" + "<fixture>\r\n" + "x".repeat(70000) + "é😀 final value\"}"; }
+
         @Test public void valid() {
             String text = value();
             GradleInputs.fixture("Actual text fixture", "text", text);
@@ -58,6 +59,7 @@ public final class BridgeCases {
         @Parameterized.Parameters(name="{0} players") public static Object[][] parameters() { return new Object[][]{{3},{6}}; }
         private final int players;
         public ParameterCases(int players) { this.players=players; }
+
         @Test public void valid() { assertTrue(players >= 3 && players <= 6); }
     }
 }

@@ -19,6 +19,7 @@ public final class ExhaustiveMatrixChecksComponentTest extends GradleAuditedTest
         assertEquals("Mismatches also contribute to coverage", 4L, checks.checkedPairs());
         assertThrows("Catching an earlier failure cannot turn the aggregate green", AssertionError.class, checks::publish);
     }
+
     @Test public void anEmptyScanCannotProducePassingCoverage() {
         GradleInputs.fixture("Controlled empty ledger scan", "pairs", 0);
         assertThrows("Coverage requires evaluated pairs", AssertionError.class, () -> new ExhaustiveMatrixChecks().publish());

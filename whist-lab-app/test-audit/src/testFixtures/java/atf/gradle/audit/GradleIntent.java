@@ -12,6 +12,7 @@ import org.junit.runner.Description;
 public final class GradleIntent {
     public static final String TITLE = "Captured publication intent";
     private GradleIntent() { }
+
     static ReportArtifactProfile.Scenario describe(Description description, GradleInputs input, ComponentAssertionAudit.Result result) {
         var phases = new ArrayList<ReportArtifactProfile.Phase>();
         for (var observed : result.phases()) {
@@ -31,6 +32,7 @@ public final class GradleIntent {
         String owner = description.getTestClass().getName().substring(description.getTestClass().getPackageName().length() + 1);
         return new ReportArtifactProfile.Scenario(owner, label(description.getMethodName()), status(result.outcome()), phases);
     }
+
     public static ReportArtifactProfile.Scenario withMetadata(ReportArtifactProfile.Scenario source, String serialized) {
         var phases = new ArrayList<ReportArtifactProfile.Phase>();
         for (var phase : source.phases()) {
@@ -40,6 +42,7 @@ public final class GradleIntent {
         }
         return new ReportArtifactProfile.Scenario(source.testClass(), source.name(), source.status(), phases);
     }
+
     private static ReportArtifactProfile.Observation observation(String name, String value) {
         var labels = new ArrayList<String>(); int at = 0;
         do { int end = Math.min(value.length(), at + 16384); if (end < value.length() && Character.isHighSurrogate(value.charAt(end - 1))) end--;
@@ -47,6 +50,7 @@ public final class GradleIntent {
         } while (at < value.length());
         return new ReportArtifactProfile.Observation(label(name), List.of(), labels);
     }
+
     public static ReportArtifactProfile.Scenario read(JsonNode source) {
         var phases = new ArrayList<ReportArtifactProfile.Phase>();
         for (var phase : source.required("phases")) {
@@ -62,11 +66,15 @@ public final class GradleIntent {
         }
         return new ReportArtifactProfile.Scenario(source.required("testClass").asText(), source.required("name").asText(), AtfReportStatus.valueOf(source.required("status").asText()), phases);
     }
+
     private static List<ReportArtifactProfile.Comparison> comparisons(JsonNode rows) {
         var result = new ArrayList<ReportArtifactProfile.Comparison>();
         for (var row : rows) result.add(new ReportArtifactProfile.Comparison(row.required("name").asText(), AtfReportStatus.valueOf(row.required("status").asText()))); return result;
     }
+
     private static List<String> strings(JsonNode values) { var result = new ArrayList<String>(); for (var value : values) result.add(value.asText()); return result; }
+
     private static String label(String value) { return value.replaceAll("[\\t\\n\\r\\f \\u00a0]+", " ").trim(); }
+
     private static AtfReportStatus status(ComponentAssertionAudit.Outcome outcome) { return outcome == ComponentAssertionAudit.Outcome.PASS ? AtfReportStatus.PASS : outcome == ComponentAssertionAudit.Outcome.ABORTED ? AtfReportStatus.SKIP : AtfReportStatus.FAIL; }
 }

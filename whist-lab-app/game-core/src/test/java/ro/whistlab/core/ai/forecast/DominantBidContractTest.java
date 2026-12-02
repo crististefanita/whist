@@ -14,6 +14,7 @@ import java.util.*;import org.junit.Test;import org.junit.runner.RunWith;import 
 public class DominantBidContractTest extends atf.gradle.audit.GradleAuditedTest {
  @Parameterized.Parameters(name="cards={0},lastBid={1}")public static Collection<Object[]> cases(){var rows=new ArrayList<Object[]>();for(int k=2;k<=8;k++)for(boolean last:List.of(false,true))rows.add(new Object[]{k,last});return rows;}
  final int size;final boolean last;public DominantBidContractTest(int size,boolean last){this.size=size;this.last=last;}
+
  @Test public void allTopTrumpsBidTheForcedCountOrNearestLegalContract()throws Exception{
   var hand=new ArrayList<Card>();for(int rank=15-size;rank<=14;rank++)hand.add(new Card(Suit.SPADES,rank));var seats=new ArrayList<MonteCarloAi.Seat>();
   for(int s=0;s<4;s++)seats.add(new MonteCarloAi.Seat(size,last&&s!=0?0:null,0,0,0));

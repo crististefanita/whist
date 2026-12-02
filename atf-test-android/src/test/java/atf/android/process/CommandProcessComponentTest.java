@@ -54,6 +54,7 @@ public class CommandProcessComponentTest {
             assertTrue(destroyed.await(WATCHDOG_SECONDS, TimeUnit.SECONDS), "A late process must not escape after timeout");
         } finally { release.countDown(); }
     }
+
     @Test void separatesBinaryOutputAndKeepsNonzeroExit() throws Exception {
         var result = CommandProcess.execute(ProcessFixture.command("output"), Map.of(), Duration.ofSeconds(30), false);
         assertEquals(7, result.exitCode());
@@ -88,6 +89,7 @@ public class CommandProcessComponentTest {
                 try { release.await(); return -1; }
                 catch (InterruptedException failure) { throw new IOException(failure); }
             }
+
             @Override public void close() { release.countDown(); }
         }) {
             @Override public boolean waitFor(long time, TimeUnit unit) throws InterruptedException {
@@ -119,11 +121,13 @@ public class CommandProcessComponentTest {
                     @Override public byte[] readAllBytes() { byte[] value = super.readAllBytes(); drained.countDown(); return value; }
                 };
             }
+
             @Override public boolean waitFor(long time, TimeUnit unit) throws InterruptedException {
                 if (!drained.await(WATCHDOG_SECONDS, TimeUnit.SECONDS)) throw new IllegalStateException("Output fixture not ready");
                 ticks.set(149);
                 return true;
             }
+
             @Override public int exitValue() { return 7; }
         };
         inputs.add("Controlled transport clock", "start=0; deadline=150 ns; completion=149 ns; watchdog is not a latency oracle");
@@ -161,6 +165,7 @@ public class CommandProcessComponentTest {
                 try { release.await(); return -1; }
                 catch (InterruptedException failure) { throw new IOException(failure); }
             }
+
             @Override public void close() { release.countDown(); }
         }) {
             @Override public InputStream getErrorStream() {
@@ -222,18 +227,27 @@ public class CommandProcessComponentTest {
         private boolean destroyed;
         private boolean failDestroy;
         StubProcess(InputStream input) { this.input = input; }
+
         @Override public OutputStream getOutputStream() { return new ByteArrayOutputStream(); }
+
         @Override public InputStream getInputStream() { return input; }
+
         @Override public InputStream getErrorStream() { return new ByteArrayInputStream(new byte[0]); }
+
         @Override public int waitFor() { return 0; }
+
         @Override public boolean waitFor(long time, TimeUnit unit) throws InterruptedException { return true; }
+
         @Override public int exitValue() { return 0; }
+
         @Override public void destroy() { destroyed = true; }
+
         @Override public Process destroyForcibly() {
             destroyed = true;
             if (failDestroy) throw new IllegalStateException("controlled cleanup failure");
             return this;
         }
+
         @Override public Stream<ProcessHandle> descendants() { return Stream.empty(); }
     }
 }

@@ -18,6 +18,7 @@ final class TableGeometry {
 
     private static final class Shared {
         static Rect box(ro.cardtable.ui.table.TableGeometry.Rect r) { return new Rect(r.left(), r.top(), r.right(), r.bottom()); }
+
         static Plan plan(ro.cardtable.ui.table.TableGeometry.Plan p) {
             return new Plan(p.seats().stream().map(Shared::box).collect(java.util.stream.Collectors.collectingAndThen(
                     java.util.stream.Collectors.toList(), List::copyOf)), box(p.center()));
@@ -26,12 +27,14 @@ final class TableGeometry {
     static int minimumHeight(int players, int seatHeight, int centerHeight, int gap) {
         return ro.cardtable.ui.table.TableGeometry.minimumHeight(players, seatHeight, centerHeight, gap);
     }
+
     static Plan arrangeDisplay(int width, int height, int players, int seatWidth, int seatHeight,
             int centerWidth, int centerHeight, int gap, boolean fullWidthCardRows, CenterAlignment alignment) {
         return Shared.plan(ro.cardtable.ui.table.TableGeometry.arrangeDisplay(width, height, players, seatWidth,
                 seatHeight, centerWidth, centerHeight, gap, fullWidthCardRows,
                 ro.cardtable.ui.table.TableGeometry.CenterAlignment.valueOf(alignment.name())));
     }
+
     static Plan arrangeDisplay(int width, int height, int players, int seatWidth, int seatHeight,
             int centerWidth, int centerHeight, int gap, boolean fullWidthCardRows, CenterAlignment alignment,
             int requestedHandClearance) {
@@ -39,12 +42,15 @@ final class TableGeometry {
                 seatHeight, centerWidth, centerHeight, gap, fullWidthCardRows,
                 ro.cardtable.ui.table.TableGeometry.CenterAlignment.valueOf(alignment.name()), requestedHandClearance));
     }
+
     static Plan arrange(int width, int height, int players, int seatWidth, int seatHeight, int centerWidth, int centerHeight, int gap) {
         return arrange(width, height, players, seatWidth, seatHeight, centerWidth, centerHeight, gap, false);
     }
+
     static Plan arrange(int width, int height, int players, int seatWidth, int seatHeight, int centerWidth, int centerHeight, int gap, boolean fullWidthCardRows) {
         return arrange(width, height, players, seatWidth, seatHeight, centerWidth, centerHeight, gap, fullWidthCardRows, CenterAlignment.BALANCED);
     }
+
     static Plan arrange(int width, int height, int players, int seatWidth, int seatHeight, int centerWidth,
             int centerHeight, int gap, boolean fullWidthCardRows, CenterAlignment alignment) {
         return Shared.plan(ro.cardtable.ui.table.TableGeometry.arrange(width, height, players, seatWidth,

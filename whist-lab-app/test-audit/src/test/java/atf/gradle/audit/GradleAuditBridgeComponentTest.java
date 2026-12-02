@@ -21,10 +21,13 @@ public final class GradleAuditBridgeComponentTest extends GradleAuditedTest {
         System.setProperty("atf.gradle.audit.report", report.toString()); System.clearProperty("atf.gradle.audit.catalog");
         GradleInputs.fixture("Bridge qualification environment", "engine", "JUnit 4", "renderer", "Extent", "controlled report", report);
     }
+
     @After public void restore() {
         GradleReport.closeCurrent(); set("atf.gradle.audit.report", reportBefore); set("atf.gradle.audit.catalog", catalogBefore);
     }
+
     private static void set(String name, String value) { if (value == null) System.clearProperty(name); else System.setProperty(name, value); }
+
     @Test public void evaluatedInputsAndComparisonsAreInTheOnlyHtml() throws Exception {
         var result = JUnitCore.runClasses(BridgeCases.Passing.class); GradleReport.closeCurrent();
         assertTrue(result.getFailures().toString(), result.wasSuccessful());
@@ -34,12 +37,14 @@ public final class GradleAuditBridgeComponentTest extends GradleAuditedTest {
         assertTrue(html.contains("players")); assertTrue(html.contains("Fixture supplied to the component"));
         assertEquals(1, java.nio.file.Files.list(temporary.getRoot().toPath()).count());
     }
+
     @Test public void noInputAndNoAuditedComparisonCannotProducePassingInvocations() throws Exception {
         var result = JUnitCore.runClasses(BridgeCases.MissingInput.class, BridgeCases.MissingComparison.class); GradleReport.closeCurrent();
         assertEquals(2, result.getFailureCount());
         assertEquals(2, GradleReportVerifier.receipts(report).size());
         assertTrue(GradleReportVerifier.receipts(report).values().stream().allMatch("FAIL"::equals));
     }
+
     @Test public void failureErrorAndAssumptionRetainTheirOutcomeAndDoNotHideTheNextInvocation() throws Exception {
         var result = JUnitCore.runClasses(BridgeCases.Failure.class, BridgeCases.Error.class,
                 BridgeCases.Abort.class, BridgeCases.Passing.class); GradleReport.closeCurrent();
@@ -49,22 +54,26 @@ public final class GradleAuditBridgeComponentTest extends GradleAuditedTest {
         assertEquals(java.util.Set.of("FAIL", "ERROR", "SKIP", "PASS"), new java.util.HashSet<>(receipts.values()));
         assertTrue("The original failure remains inspectable", java.nio.file.Files.readString(report).contains("Controlled original mismatch"));
     }
+
     @Test public void expectedNestedAssertionFailureDoesNotPoisonTheOuterContract() throws Exception {
         var result = JUnitCore.runClasses(BridgeCases.ExpectedFailure.class); GradleReport.closeCurrent();
         assertTrue(result.getFailures().toString(), result.wasSuccessful());
         assertEquals(java.util.List.of("PASS"), GradleReportVerifier.receipts(report).values().stream().toList());
     }
+
     @Test public void parametrizedCasesKeepIndependentIdentitiesAndValues() throws Exception {
         var result = JUnitCore.runClasses(BridgeCases.ParameterCases.class); GradleReport.closeCurrent();
         assertTrue(result.getFailures().toString(), result.wasSuccessful());
         assertEquals(2, GradleReportVerifier.receipts(report).size());
     }
+
     @Test public void aMissingOriginalInvocationFailsTheInventoryGate() throws Exception {
         var result = JUnitCore.runClasses(BridgeCases.Passing.class); GradleReport.closeCurrent(); assertTrue(result.wasSuccessful());
         Path xml = temporary.newFolder("junit").toPath();
         java.nio.file.Files.writeString(xml.resolve("TEST-controlled.xml"), "<testsuite><testcase classname=\"unadapted.Case\" name=\"missing\"/></testsuite>");
         assertThrows(IllegalStateException.class, () -> GradleReportVerifier.verify(report, xml));
     }
+
     @Test public void duplicateReceiptsAreRejectedAndInputTextCannotForgeAnInvocation() throws Exception {
         var result = JUnitCore.runClasses(BridgeCases.LongText.class); GradleReport.closeCurrent(); assertTrue(result.wasSuccessful());
         assertEquals(1, GradleReportVerifier.receipts(report).size());
@@ -79,6 +88,7 @@ public final class GradleAuditBridgeComponentTest extends GradleAuditedTest {
         Path duplicate = temporary.getRoot().toPath().resolve("duplicate.html"); java.nio.file.Files.writeString(duplicate, document.outerHtml());
         assertThrows(IllegalStateException.class, () -> GradleReportVerifier.receipts(duplicate));
     }
+
     @Test public void removedComparisonAndMismatchedPublicationIntentAreRejected() throws Exception {
         var result = JUnitCore.runClasses(BridgeCases.Passing.class); GradleReport.closeCurrent(); assertTrue(result.wasSuccessful());
         var document = org.jsoup.Jsoup.parse(report.toFile(), "UTF-8");
@@ -86,11 +96,13 @@ public final class GradleAuditBridgeComponentTest extends GradleAuditedTest {
         Path missing = temporary.getRoot().toPath().resolve("missing-comparison.html"); java.nio.file.Files.writeString(missing, document.outerHtml());
         assertThrows(IllegalStateException.class, () -> GradleReportVerifier.receipts(missing));
     }
+
     @Test public void numericAndArrayBoundariesKeepTheOriginalJUnitContracts() throws Exception {
         var result = JUnitCore.runClasses(BridgeCases.Numeric.class); GradleReport.closeCurrent();
         assertTrue(result.getFailures().toString(), result.wasSuccessful());
         assertEquals(1, GradleReportVerifier.receipts(report).size());
     }
+
     @Test public void declaredRasterBytesAreInlineAndTheNeutralProfileQualifiesThem() throws Exception {
         var result = JUnitCore.runClasses(BridgeCases.Image.class); GradleReport.closeCurrent();
         assertTrue(result.getFailures().toString(), result.wasSuccessful());

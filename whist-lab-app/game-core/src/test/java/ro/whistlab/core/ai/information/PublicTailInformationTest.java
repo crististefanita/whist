@@ -24,15 +24,18 @@ public class PublicTailInformationTest extends atf.gradle.audit.GradleAuditedTes
                         new IndependentPlayer.Seat(2,0,0,0),new IndependentPlayer.Seat(2,0,0,0)),
                 List.of(),HISTORY,21,true,10);
     }
+
     private static boolean[] seen() {
         boolean[] seen=new boolean[52];for(int c:OWN)seen[c]=true;
         for(var p:HISTORY)seen[p.card()]=true;seen[21]=true;return seen;
     }
+
     private static int oldChoice(List<List<Integer>> world) throws Exception {
         var method=Class.forName("ro.whistlab.coach.RolloutPlanner").getDeclaredMethod("choose",
                 IndependentPlayer.Position.class,List.class,List.class,int.class,int.class,Random.class);
         method.setAccessible(true);return (int)method.invoke(null,position(),world,List.of(),0,0,new Random(0));
     }
+
     @Test public void indistinguishableWorldsCannotSelectOppositeFutureActions() throws Exception {
         var a=List.of(OWN,List.of(5,6),List.of(8,10),List.of(31,35));
         var b=List.of(OWN,List.of(48,24),List.of(38,22),List.of(32,5));
@@ -50,6 +53,7 @@ public class PublicTailInformationTest extends atf.gradle.audit.GradleAuditedTes
             c.equal("Either single public action has the attainable mean2.5",2.5,(6.0-1)/2);
         });
     }
+
     @Test public void lowTrumpCanBeSaferThanLeadingAnOffSuitAce() throws Exception {
         var hand=List.of(5,25); // 7S, AH; spades trump
         boolean[] seen=new boolean[52];for(int c:hand)seen[c]=true;seen[6]=true;
@@ -64,6 +68,7 @@ public class PublicTailInformationTest extends atf.gradle.audit.GradleAuditedTes
             c.equal("Public continuation leads7S",5,PublicTailPlannerProbe.choose(p,hand,List.of(),0,seen,new int[]{2,2,2,2}));
         });
     }
+
     @Test public void followSuitAndMandatoryTrumpRemainHardConstraints() {
         var hand=List.of(7,19,51);
         var p=new IndependentPlayer.Position(0,3,3,1,hand,
@@ -75,6 +80,7 @@ public class PublicTailInformationTest extends atf.gradle.audit.GradleAuditedTes
         assertEquals("PublicTailPlannerProbe.choose(p, hand, List.of(new IndependentPlayer.Play(3, 18)), 0, seen(), new int[]{3, 3, 3, 2}) must equal 19", 19,PublicTailPlannerProbe.choose(p,hand,List.of(new IndependentPlayer.Play(3,18)),0,seen(),new int[]{3,3,3,2}));
         assertEquals("PublicTailPlannerProbe.choose(p, hand, List.of(new IndependentPlayer.Play(3, 31)), 0, seen(), new int[]{3, 3, 3, 2}) must equal 19", 19,PublicTailPlannerProbe.choose(p,hand,List.of(new IndependentPlayer.Play(3,31)),0,seen(),new int[]{3,3,3,2}));
     }
+
     @Test public void rankingDoesNotMutateObservedInformation() {
         boolean[] known=seen(),original=known.clone();int[] remaining={2,2,2,2},originalCounts=remaining.clone();
         PublicTailPlannerProbe.choose(position(),OWN,List.of(),0,known,remaining);

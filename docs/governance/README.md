@@ -58,7 +58,7 @@ Sunt necesare PowerShell 7, JDK 21 și cache-ul local Jackson.
 | Ieșire `0` sau `2` | JSON cu versiune de schemă, module, rădăcini, roluri, număr de fișiere și pachete, excepții declarate și diagnostice. `0` indică succes, iar `2` indică abateri în inventarul complet. |
 | Ieșire `1` | Intrarea sau perimetrul sunt invalide. Detaliul este scris pe stderr. |
 
-CLI-ul și suita aplică aceleași reguli de cale a pachetului, importuri, coeziune și dependențe. [Probele de componentă](../../atf-tests/src/test/java/atf/tests/governance/support/JvmInventoryCliComponentTest.java) verifică inventarul și diagnosticele pe un proiect separat. Compilarea reactorului, stratificarea testelor și guvernanța documentară au verificări proprii.
+CLI-ul și suita aplică aceleași reguli de cale a pachetului, importuri, spațiere a metodelor, coeziune și dependențe. [Probele de componentă](../../atf-tests/src/test/java/atf/tests/governance/support/JvmInventoryCliComponentTest.java) verifică inventarul și diagnosticele pe un proiect separat. Compilarea reactorului, stratificarea testelor și guvernanța documentară au verificări proprii.
 
 ## Reguli executabile
 
@@ -68,6 +68,7 @@ CLI-ul și suita aplică aceleași reguli de cale a pachetului, importuri, coezi
 | Pachete | Declarația corespunde căii; coeziunea se verifică separat pe modul și set de surse | Numărul de fișiere nu măsoară singur calitatea semantică. |
 | Coeziune | Maximum opt fișiere Java pe pachet; inventarul curent nu folosește derogări | O acumulare de responsabilități cere separare, fără mărirea pragului. |
 | Importuri | Fără importuri duplicate; comentariile și șirurile nu devin cod | Verificarea lexicală folosește parserul comun. |
+| Spațierea metodelor | Cel puțin o linie goală separă metodele și constructorii adiacenți, înaintea comentariilor sau adnotărilor | Parserul sintactic acoperă fiecare rădăcină Java declarată; matricile unitare și componentele auditabile resping separatorii lipsă și sintaxa invalidă. |
 | Dependențe | Motorul nu cunoaște Android, ATF sau JUnit; infrastructura respectă direcțiile declarate | Test Kit deține integrarea JUnit locală; implementarea consolei și probele sale native sunt consumate prin livrarea binară. |
 | Niveluri | O clasă executabilă Maven are un singur nivel; tabelul ghidului corespunde codului | Clasele ajutătoare și modulele Gradle au politici explicite. |
 | Documentație | Structură, proză, stil, diagrame, legende, linkuri, fragmente și căi relocabile | Formularea în română și corectitudinea conceptuală cer și revizie editorială. |
@@ -78,7 +79,7 @@ Politica nu permite mărirea automată a pragului sau generarea derogărilor pen
 
 [Parserul sintactic](../../atf-tests/src/test/java/atf/tests/governance/source/JavaTestDeclarations.java) folosește JDK-ul activ, în memorie, fără generare de clase sau procesarea adnotărilor. [Regulile nivelurilor](../../atf-tests/src/test/java/atf/tests/governance/source/TestLayerRules.java) consumă această structură și păstrează separat rezolvarea adnotărilor compuse.
 
-O inspecție deține și închide propriul manager de fișiere JDK, reutilizat între sursele aceleiași inspecții. Fiecare sursă are o sarcină și diagnostice noi; o eroare de sintaxă nu contaminează următoarea sursă, iar contextul închis nu mai poate fi folosit.
+O inspecție deține și închide propriul manager de fișiere JDK. Inspecțiile șirurilor folosesc sarcini și diagnostice independente; loturile explicite de fișiere împart o singură sarcină exclusiv sintactică. O eroare de sintaxă respinge inspecția fără să contamineze o sarcină ulterioară, iar un parser închis nu poate fi reutilizat.
 
 | Frontieră | Contract |
 |---|---|

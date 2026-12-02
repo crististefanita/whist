@@ -9,6 +9,7 @@ import ro.whistlab.core.session.GameSession;
 public final class WhistAchievementRepository {
     public interface Storage {
         String read() throws IOException;
+
         void write(String json) throws IOException;
     }
 

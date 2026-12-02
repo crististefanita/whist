@@ -37,6 +37,7 @@ class AndroidUiActionsComponentTest {
                 if (args[0].equals("pull")) Files.writeString(Path.of(args[2]), "<hierarchy/>");
                 return new AdbClient.Result(0, List.of(args).contains("uiautomator") ? "dumped to: fixture" : "", List.of(args));
             }
+
             public AdbClient.BinaryResult runBinary(String... args) { throw new AssertionError("No screenshot in an action component"); }
         };
         var driver = new AndroidUiDriver(device, output, ticks::get, millis -> {
@@ -94,6 +95,7 @@ class AndroidUiActionsComponentTest {
                 getClass().getSimpleName(), getClass().getPackageName(), "fixture.game", List.of("component"), ticks::get);
         var device = new AndroidUiDriver.Device() {
             public AdbClient.Result run(String... args) { ticks.addAndGet(7_000_000); return new AdbClient.Result(0,"",List.of(args)); }
+
             public AdbClient.BinaryResult runBinary(String... args) { throw new AssertionError("No capture in this contract"); }
         };
         var driver = new AndroidUiDriver(device, output.resolve("driver"), ticks::get, millis -> ticks.addAndGet(millis*1_000_000));

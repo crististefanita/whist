@@ -21,12 +21,15 @@ import ro.whistlab.coach.IndependentPlayer;
 /** Reachable public prefixes and universal outcomes, not fixed honor-to-trick values. */
 public class ContextualHonorDiscardTest extends atf.gradle.audit.GradleAuditedTest {
     private static Card card(String text){return LossMiningTest.card(text);}
+
     private static List<Card> hand(String... cards){return Arrays.stream(cards).map(ContextualHonorDiscardTest::card).toList();}
+
     private static List<PlayedCard> row(int leader,String... cards){
         var plays=new ArrayList<PlayedCard>();
         for(int i=0;i<cards.length;i++)plays.add(new PlayedCard((leader+i)%4,card(cards[i])));
         return plays;
     }
+
     private static List<List<PlayedCard>> past(String honor,boolean mandatoryTrump){
         var rows=new ArrayList<List<PlayedCard>>();
         rows.add(row(0,"7S","8S","9S",honor.equals("KS")?"AS":"10S"));
@@ -37,6 +40,7 @@ public class ContextualHonorDiscardTest extends atf.gradle.audit.GradleAuditedTe
         rows.add(row(2,"JH","JC","10H","QH"));
         return rows;
     }
+
     private static MonteCarloAi.View view(String honor,int bid,boolean mandatoryTrump){
         var table=row(1,"AC","KC","QC");
         var history=new ArrayList<PlayedCard>();past(honor,mandatoryTrump).forEach(history::addAll);history.addAll(table);
@@ -108,6 +112,7 @@ public class ContextualHonorDiscardTest extends atf.gradle.audit.GradleAuditedTe
         r.equal(label+"completed trick conservation",v.history().size()/4,Arrays.stream(won).sum());
         proof.put("publicPrefixLegal",true);
     }
+
     private static List<String> codes(List<Card> cards){return cards.stream().map(LossMiningTest::code).sorted().toList();}
 
     private static void checkHonor(String honor,int need)throws Exception{
@@ -130,8 +135,11 @@ public class ContextualHonorDiscardTest extends atf.gradle.audit.GradleAuditedTe
             r.equal("Independent uses the same public quota",expected,PublicEndgameOracle.code(IndependentPlayer.card(PlayerObservations.independent(v)).value()));
         });
     }
+
     @Test public void sideHonorsCanBeDiscardedAfterTheContractIsMade()throws Exception{for(String honor:List.of("AS","KS"))checkHonor(honor,0);}
+
     @Test public void theSameHonorMustBeRetainedWhenOneTrickIsStillNeeded()throws Exception{for(String honor:List.of("AS","KS"))checkHonor(honor,1);}
+
     @Test public void mandatoryTrumpPreventsTheSideHonorDiscardEvenAtZero()throws Exception{
         var v=view("AS",0,true);var context=new LinkedHashMap<String,Object>();context.put("before",v);
         context.put("rule","In a reachable7-card Romanian trump hand, holding7D makes7D the only legal response to clubs. The targetzero cannot authorize discardingAS. The public turned8D and three undealt cards are separate from the remaining opponent hands.");
@@ -143,6 +151,7 @@ public class ContextualHonorDiscardTest extends atf.gradle.audit.GradleAuditedTe
             r.equal("Independent obeys mandatory trump","7D",PublicEndgameOracle.code(IndependentPlayer.card(PlayerObservations.independent(v)).value()));
         });
     }
+
     @Test public void aHigherTrumpStillOnTheTableCanConsumeOneHeldMaster()throws Exception{
         for(String lead:List.of("AS","KS")){
             var own=lead.equals("AS")?List.of(card("KS"),card("QS")):List.of(card("AS"),card("QS"));
@@ -166,6 +175,7 @@ public class ContextualHonorDiscardTest extends atf.gradle.audit.GradleAuditedTe
             });
         }
     }
+
     @Test public void completedOrTurnedAcesDoNotConsumeARetainedMaster()throws Exception{
         var own=List.of(card("KS"),card("QS"));
         var seats=List.of(new MonteCarloAi.Seat(2,1,1),new MonteCarloAi.Seat(2,1,0),
@@ -196,6 +206,7 @@ public class ContextualHonorDiscardTest extends atf.gradle.audit.GradleAuditedTe
             r.equal("Illegal trump discard cannot reduce the lower bound",1,PublicSalvage.quota(mustFollow).forcedMasterTrumps());
         });
     }
+
     @Test public void anUnderbookedTableDoesNotOverrideNeedingEveryRemainingTrick()throws Exception{
         var history=new ArrayList<PlayedCard>();history.addAll(row(1,"9H","AH","10H","7H"));history.addAll(row(2,"KH","JH","8H","QH"));
         var table=row(2,"JS","10S");history.addAll(table);

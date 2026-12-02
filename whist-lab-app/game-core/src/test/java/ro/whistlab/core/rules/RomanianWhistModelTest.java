@@ -174,6 +174,7 @@ public class RomanianWhistModelTest extends atf.gradle.audit.GradleAuditedTest {
         trace.setProperty(key+"phase",phase);trace.setProperty(key+"rules",rules);trace.setProperty(key+"title",title);
         trace.setProperty(key+"expected",expected);trace.setProperty(key+"actual",actual);trace.setProperty(key+"context",context);
     }
+
     private static List<Card> independentLegal(List<Card> hand,Suit led,Trump trump) {
         if(led==null)return new ArrayList<>(hand);
         List<Card> following=hand.stream().filter(c->c.suit()==led).toList();if(!following.isEmpty())return following;
@@ -183,6 +184,7 @@ public class RomanianWhistModelTest extends atf.gradle.audit.GradleAuditedTest {
         }
         return new ArrayList<>(hand);
     }
+
     private static int independentWinner(List<PlayedCard> trick,Trump trump) {
         Suit led=trick.get(0).card().suit();PlayedCard best=trick.get(0);
         for(PlayedCard play:trick) {

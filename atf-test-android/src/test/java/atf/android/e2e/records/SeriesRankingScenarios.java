@@ -119,12 +119,16 @@ final class SeriesRankingScenarios {
                 equal("Changing visible profile does not mutate stored rankings",ranked,c.scores()));
         c.tap("Close");
     }
+
     private static List<Integer> values(JsonNode state,String field) {var values=new ArrayList<Integer>();state.path("players").forEach(player->values.add(player.path(field).asInt()));return values;}
+
     private static Comparator<JsonNode> order() {
         return Comparator.<JsonNode>comparingInt(entry->entry.path("score").asInt()).reversed()
                 .thenComparing(entry->entry.path("sample").asBoolean()).thenComparingLong(entry->entry.path("recordedAt").asLong())
                 .thenComparing(entry->entry.path("matchId").asText()).thenComparingInt(entry->entry.path("seat").asInt());
     }
+
     private static List<String> summary(Iterable<JsonNode> entries){var values=new ArrayList<String>();entries.forEach(entry->values.add(entry.path("name").asText()+" | "+entry.path("score").asInt()+" | AI="+entry.path("ai").asBoolean()+" | sample="+entry.path("sample").asBoolean()+" | seat="+entry.path("seat").asInt()));return values;}
+
     static String rankingDescription(JsonNode row,int rank){String name=row.path("name").asText();if(!row.path("ai").asBoolean()&&name.equals("You"))name="You";return rank+". "+name+(row.path("ai").asBoolean()?" · AI":"")+(row.path("sample").asBoolean()?" · Sample":"")+", "+row.path("score").asInt()+" pts";}
 }

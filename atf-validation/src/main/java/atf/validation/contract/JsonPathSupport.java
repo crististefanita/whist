@@ -11,9 +11,13 @@ final class JsonPathSupport {
     enum State { INVALID_DOCUMENT, INVALID_PATH, MISSING, PRESENT }
     record Value(State state, JsonNode node, String diagnostic) {
         boolean present() { return state == State.PRESENT; }
+
         String display() { return present() ? node.toString() : diagnostic; }
+
         String text() { return present() ? node.isValueNode() ? node.asText() : node.toString() : diagnostic; }
+
         boolean matchesScalar(String expected) { return present() && scalarEquals(node, expected); }
+
         String type() {
             if (!present()) return diagnostic;
             return node.isNull() ? "null" : node.isObject() ? "object" : node.isArray() ? "array"

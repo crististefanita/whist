@@ -44,6 +44,7 @@ public final class WhistTableContent {
     public static boolean showsTurnBadge(SeatContent seat, boolean bidding) {
         return seat.active() && (!bidding || seat.seat() != 0);
     }
+
     public static List<HandCard> hand(GameSession.Snapshot state, Set<Card> legalCards,
             Turn turn, boolean bidding, WhistUiText copy) {
         java.util.Objects.requireNonNull(turn);
@@ -53,6 +54,7 @@ public final class WhistTableContent {
                     + copy.cardState(bidding, turn.manual(), playable), playable);
         }).collect(java.util.stream.Collectors.collectingAndThen(java.util.stream.Collectors.toList(), List::copyOf));
     }
+
     public static List<PlayedCardContent> plays(GameSession.Snapshot state, List<PlayedCard> visible, WhistUiText copy) {
         return visible.stream().map(play -> {
             var player = state.players().get(play.seat());
@@ -60,7 +62,9 @@ public final class WhistTableContent {
                     copy.trickPlayer(player), copy.trickCardAccessibility(player, play.card()));
         }).collect(java.util.stream.Collectors.collectingAndThen(java.util.stream.Collectors.toList(), List::copyOf));
     }
+
     public static String id(Card card) { return card.suit().name() + ":" + card.rank(); }
+
     public static Card selected(List<Card> hand, String id) {
         return hand.stream().filter(card -> id(card).equals(id)).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Unknown card in the displayed Whist snapshot"));

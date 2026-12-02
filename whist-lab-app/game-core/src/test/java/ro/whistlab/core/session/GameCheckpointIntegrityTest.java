@@ -59,6 +59,7 @@ public class GameCheckpointIntegrityTest extends atf.gradle.audit.GradleAuditedT
     }
 
     private static GameSession fresh(){return GameSession.newGame(atf.gradle.audit.GradleInputs.created("Game configuration before creation", new GameConfig(4,GameMode.ROMANIAN_WHIST,AiDifficulty.NORMAL,17)));}
+
     private static GameSession.SaveState copy(GameSession.SaveState s,List<GameSession.PlayerState> players,int total,int bidder) {
         return new GameSession.SaveState(s.config(),s.phase(),s.handIndex(),s.handSize(),s.dealerSeat(),bidder,s.currentSeat(),
                 s.bidsSubmitted(),total,s.trump(),s.lastTrickWinnerSeat(),players,s.currentTrick(),s.lastTrick(),s.history());

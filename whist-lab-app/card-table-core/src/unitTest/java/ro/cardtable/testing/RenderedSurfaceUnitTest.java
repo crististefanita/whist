@@ -14,15 +14,18 @@ public class RenderedSurfaceUnitTest {
         return new RenderedSurface("match", 1, scale,
                 List.of(new RenderedSurface.Region("seat:0", moved, moved, List.of(text), ellipsis)));
     }
+
     @Test public void normalizedMeasurementsRetainGeometryAcrossDensity() {
         for (double density : new double[]{1,1.25,1.5,2,2.75,3,4})
             RenderedSurfaceAudit.stable(sample(1,0,false,false), sample(density,0,false,false), 0.001);
     }
+
     @Test public void unchangedFramesCannotHideClippingEllipsisOrMovement() {
         assertThrows(AssertionError.class, () -> RenderedSurfaceAudit.visible(sample(1,0,true,false),0));
         assertThrows(AssertionError.class, () -> RenderedSurfaceAudit.visible(sample(1,0,false,true),0));
         assertThrows(AssertionError.class, () -> RenderedSurfaceAudit.stable(sample(1,0,false,false),sample(1,1,false,false),0));
     }
+
     @Test public void disposedAndReplacedOwnersCannotReplayEqualOrForgedTickets() {
         var epoch = new SurfaceEpoch(); var first = epoch.begin("match");
         assertThrows(IllegalStateException.class, () -> epoch.requireCurrent(new SurfaceEpoch.Ticket("match",first.revision())));
@@ -31,6 +34,7 @@ public class RenderedSurfaceUnitTest {
         assertThrows(IllegalStateException.class, () -> epoch.requireCurrent(first));
         epoch.requireCurrent(next);
     }
+
     @Test public void malformedValuesAndDuplicateIdsAreRejected() {
         for (double scale : new double[]{Double.NaN,Double.POSITIVE_INFINITY,0,-1})
             assertThrows(IllegalArgumentException.class, () -> sample(scale,0,false,false));

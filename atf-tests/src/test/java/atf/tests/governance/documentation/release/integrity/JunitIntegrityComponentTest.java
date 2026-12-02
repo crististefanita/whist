@@ -26,12 +26,14 @@ class JunitIntegrityComponentTest {
         fixture.group().put("failures", failures).put("errors", errors).put("skipped", skipped);fixture.capture();
         rejected(fixture, "JUNIT-VERDICT");
     }
+
     @ParameterizedTest @ValueSource(strings = {"failure", "error", "skipped"})
     void zeroSummaryAttributesCannotHideAnActualNonPassingCase(String outcome) throws Exception {
         var fixture = ReleaseFixture.create(temporary);
         fixture.xml(suite("<testcase classname=\"example.Game\" name=\"plays\"><" + outcome + "/></testcase>", 1, 0, 0, 0));
         fixture.capture();rejected(fixture, "JUNIT-COUNTS");
     }
+
     @ParameterizedTest @ValueSource(strings = {"missing-file", "extra-file", "duplicate-file", "duplicate-case", "extra-group", "empty"})
     void theManifestCannotLoseAddOrCountTheSameInvocationTwice(String defect) throws Exception {
         var fixture = ReleaseFixture.create(temporary);
@@ -50,6 +52,7 @@ class JunitIntegrityComponentTest {
         }
         fixture.capture();rejected(fixture, defect.equals("missing-file") ? "FILE" : "JUNIT-");
     }
+
     @ParameterizedTest @ValueSource(strings = {"bad-total", "missing-count", "fractional-count", "overflow", "unknown-element", "contradictory", "missing-name", "doctype", "malformed", "wrong-root"})
     void malformedOrAmbiguousXmlIsRefusedAfterItsReceiptHasBeenUpdated(String defect) throws Exception {
         var fixture = ReleaseFixture.create(temporary);
@@ -70,6 +73,7 @@ class JunitIntegrityComponentTest {
         Files.writeString(temporary.resolve("secret.txt"), "private-fixture-sentinel");
         fixture.xml(xml);fixture.capture();rejected(fixture, "JUNIT-");
     }
+
     @Test void nestedSuitesAreRecountedOnceAndEmptyWrappersDoNotInventTests() throws Exception {
         var fixture = ReleaseFixture.create(temporary);
         fixture.xml("<testsuites tests=\"2\" failures=\"0\" errors=\"0\" skipped=\"0\">"
@@ -78,10 +82,12 @@ class JunitIntegrityComponentTest {
         fixture.group().put("tests", 2);fixture.capture();
         AuditedAssertions.assertDoesNotThrow(() -> ReleaseIntegrity.verify(temporary, fixture.folder()));
     }
+
     @Test void aDeclaredAggregateMustMatchTheCasesActuallyRead() throws Exception {
         var fixture = ReleaseFixture.create(temporary);fixture.group().put("tests", 2);fixture.save();
         rejected(fixture, "JUNIT-TOTALS");
     }
+
     private static void rejected(ReleaseFixture fixture, String code) {
         var failure = AuditedAssertions.assertThrows(IOException.class, () -> ReleaseIntegrity.verify(fixture.project(), fixture.folder()));
         AuditedAssertions.assertTrue(failure.getMessage().startsWith("RELEASE-INTEGRITY-" + code), failure::toString);

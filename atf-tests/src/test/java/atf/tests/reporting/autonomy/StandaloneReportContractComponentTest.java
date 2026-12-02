@@ -54,6 +54,7 @@ class StandaloneReportContractComponentTest {
             assertTrue(failure.getMessage().startsWith("REPORT_"), "The handoff refusal identifies its autonomy boundary");
         }
     }
+
     private static String hash(Path file) throws Exception {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
     }

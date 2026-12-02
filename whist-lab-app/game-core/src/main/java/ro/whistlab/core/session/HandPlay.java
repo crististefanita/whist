@@ -176,20 +176,35 @@ final class HandPlay {
     private int nextSeat(int seat) { return (seat + 1) % seats.size(); }
 
     int size() { return handSize; }
+
     int dealerSeat() { return dealerSeat; }
+
     int biddingSeat() { return biddingSeat; }
+
     int currentSeat() { return currentSeat; }
+
     int bidsSubmitted() { return bidsSubmitted; }
+
     int bidTotal() { return bidTotal; }
+
     int lastTrickWinnerSeat() { return lastTrickWinnerSeat; }
+
     Trump trump() { return trump; }
+
     Card turnedCard() { return turnedCard; }
+
     GamePhase phase() { return phase; }
+
     List<PlayedCard> currentTrick() { return trick; }
+
     List<PlayedCard> lastTrick() { return lastTrick; }
+
     List<PlayedCard> history() { return history; }
+
     List<Card> cards(int seat) { return seats.get(seat).cards; }
+
     Integer bid(int seat) { return seats.get(seat).bid; }
+
     int tricksWon(int seat) { return seats.get(seat).tricksWon; }
 
     private static final class SeatHand {

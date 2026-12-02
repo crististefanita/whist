@@ -29,6 +29,7 @@ class JsonPresenceContractTest {
             assertTrue(decision.rows().stream().allMatch(row -> row.actual().contains("JSON document")));
         }
     }
+
     @Test void missingNullAndDiagnosticTextRemainDistinct() {
         var missing = evaluate(new ResponseContract().jsonPathAbsent("$.x").jsonPathType("$.x", "null")
                 .jsonPathEquals("$.x", "<missing>"), "{}", false);
@@ -43,12 +44,14 @@ class JsonPresenceContractTest {
                 "{\"x\":\"<missing>\"}", false).status());
         assertEquals(AtfReportStatus.PASS, evaluate(new ResponseContract().jsonPathType("$", "null"), "null", false).status());
     }
+
     @ParameterizedTest @ValueSource(strings = {"$..x", "$.*", "$[?(@.x)]", "$[01]", "$['x']", "/x~2y", "$.x/secret"})
     void unsupportedPathsCannotBecomeAbsence(String path) {
         var result = evaluate(new ResponseContract().jsonPathAbsent(path), "{}", false);
         assertEquals(AtfReportStatus.FAIL, result.status());
         assertEquals("<unsupported JSON path>", result.rows().getFirst().actual());
     }
+
     @Test void supportedPathsAndEvaluationIsolationPreserveFacts() {
         assertEquals(AtfReportStatus.PASS, evaluate(new ResponseContract().jsonPathEquals("$[0].x", "7"), "[{\"x\":7}]", false).status());
         assertEquals(AtfReportStatus.PASS, evaluate(new ResponseContract().jsonPathEquals("/a~1b/~0x", "7"), "{\"a/b\":{\"~x\":7}}", false).status());
@@ -60,6 +63,7 @@ class JsonPresenceContractTest {
         assertEquals(240, longValue.rows().getFirst().actual().length());
         assertThrows(IllegalArgumentException.class, () -> new ResponseContract().jsonPathType("$.x", "unsupported"));
     }
+
     @Test void containersCannotMasqueradeAsEmptyScalarValues() {
         for (String container : new String[]{"{}", "[]"}) {
             var scalar = evaluate(new ResponseContract().jsonPathEquals("$.x", ""), "{\"x\":" + container + "}", false);
@@ -70,6 +74,7 @@ class JsonPresenceContractTest {
         }
         assertEquals(AtfReportStatus.PASS, evaluate(new ResponseContract().jsonPathEquals("$.x", ""), "{\"x\":\"\"}", false).status());
     }
+
     private static atf.validation.evaluation.ValidationDecision evaluate(ResponseContract contract, String body, boolean warning) {
         return new ValidationEvaluator().evaluate(contract, new ApiResponse(200, body, Map.of(), Duration.ZERO, ""), warning);
     }

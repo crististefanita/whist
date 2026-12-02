@@ -8,10 +8,12 @@ public final class CapturedRegression {
   try{atf.gradle.audit.assertions.GradleAssertions.assertEquals(name,expected,actual);retain(name,expected,actual,true);}
   catch(AssertionError failure){retain(name,expected,actual,false);throw failure;}
  }
+
  private void retain(String name,Object expected,Object actual,boolean passed){
   if(System.getProperty("whist.componentEvidence","").isBlank())return;
   var row=new LinkedHashMap<String,Object>();row.put("name",name);row.put("expected",expected);row.put("actual",actual);row.put("passed",passed);rows.add(row);
  }
+
  public static void run(String id,String owner,String method,Map<String,Object> context,Work work)throws Exception{
   long begin=System.nanoTime();String start=Instant.now().toString(),status="PASS",failure="";var capture=new CapturedRegression();
   atf.gradle.audit.GradleInputs.fixture("Regression inputs before execution","case",id,"owner",owner,"method",method,"context",context);

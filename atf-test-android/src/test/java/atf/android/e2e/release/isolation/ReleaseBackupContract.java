@@ -21,5 +21,6 @@ final class ReleaseBackupContract {
         if (!expected.matches("[0-9a-f]{64}") || !expected.equals(actual))
             throw new IllegalStateException("Backup bytes differ from the verified runner receipt");
     }
+
     private ReleaseBackupContract() { }
 }

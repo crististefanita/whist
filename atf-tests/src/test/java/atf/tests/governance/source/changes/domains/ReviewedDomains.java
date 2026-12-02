@@ -42,12 +42,16 @@ final class ReviewedDomains {
     }
 
     JsonNode row(String id) { return rows.get(id); }
+
     List<String> domainIds() { return rows.keySet().stream().filter(id -> !id.equals(LEGACY)).sorted().toList(); }
+
     List<String> paths(String id) { return values(row(id).path("paths")); }
+
     List<String> checks(String id) {
         return Stream.concat(values(row(id).path("checks").path("positive")).stream(),
                 values(row(id).path("checks").path("negative")).stream()).toList();
     }
+
     static List<String> values(JsonNode node) {
         var values = new java.util.ArrayList<String>();
         node.forEach(value -> values.add(value.asText()));

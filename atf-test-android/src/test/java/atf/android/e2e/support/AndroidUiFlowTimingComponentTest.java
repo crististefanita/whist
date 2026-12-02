@@ -119,6 +119,7 @@ class AndroidUiFlowTimingComponentTest {
         assertTrue(failure.getMessage().contains("unfinished Android phase"));
         assertFalse(Files.exists(output.resolve("unfinished.html")));
     }
+
     private static void checkpoint(AndroidUiFlowTrace trace, AtomicLong ticks, Path png, String phase, long execution, long capture, long dispatch) throws Exception {
         trace.beginPhase(phase); ticks.addAndGet(execution * 1_000_000L);
         if (dispatch > 0) trace.recordAction(new AtfUiActionRecord(1, "Tap", "Continue", "accepted", "accepted", dispatch, AtfReportStatus.PASS));
@@ -127,9 +128,11 @@ class AndroidUiFlowTimingComponentTest {
                 List.of(new AtfUiActionRecord(trace.nextActionSequence(), "Inspect", "screen", "ready", "ready", 0, AtfReportStatus.PASS, AtfUiEvidenceSource.OBSERVE)),
                 List.of(new AtfAssertion("Same assertion title", "ready", "ready", true)), AtfReportStatus.PASS, List.of());
     }
+
     private static Properties load(Path file) throws Exception {
         var result = new Properties(); try (var input = Files.newInputStream(file)) { result.load(input); } return result;
     }
+
     private static void preserve(Path report, String name) throws Exception {
         String directory = System.getProperty("atf.android.timingReviewDirectory", "");
         if (directory.isBlank()) return;

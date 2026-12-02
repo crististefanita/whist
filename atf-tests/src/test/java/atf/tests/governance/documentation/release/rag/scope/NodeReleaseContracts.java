@@ -12,6 +12,7 @@ import java.util.Map;
 
 public final class NodeReleaseContracts {
     private NodeReleaseContracts() { }
+
     public static String runContracts(Duration timeout, String... scripts) throws Exception {
         return runContracts(timeout, ignored -> { }, scripts);
     }

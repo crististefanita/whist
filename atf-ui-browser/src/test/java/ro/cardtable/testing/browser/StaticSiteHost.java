@@ -78,6 +78,7 @@ public final class StaticSiteHost implements AutoCloseable {
     }
 
     public String url() { return "http://127.0.0.1:" + server.getAddress().getPort() + PREFIX; }
+
     @Override public void close() { server.stop(0); }
 
     public static void main(String[] args) throws IOException {

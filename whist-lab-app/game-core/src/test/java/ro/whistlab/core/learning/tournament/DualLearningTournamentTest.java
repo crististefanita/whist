@@ -57,12 +57,14 @@ public class DualLearningTournamentTest extends atf.gradle.audit.GradleAuditedTe
         receipt.put("status",passed?"PASS":"REGRESSION");receipt.put("pairsCompleted",pairs);write(Path.of(out,phase+"-results.json"),receipt);
         assertTrue("Candidate failed the prespecified comparison; retained all complete games and results",passed);
     }
+
     private static Map<String,String> sourceHashes()throws Exception{
         var result=new TreeMap<String,String>();Path project=Path.of(System.getProperty("user.dir")).getParent();
         for(String file:List.of("game-core/src/main/java/ro/whistlab/core/ai/policy/AiPolicy.java","game-core/src/main/java/ro/whistlab/core/ai/engine/MonteCarloAi.java","game-core/src/main/java/ro/whistlab/core/ai/engine/ContractEndgame.java","game-core/src/main/java/ro/whistlab/core/ai/forecast/ExactContractRates.java","game-core/src/main/java/ro/whistlab/core/ai/forecast/StreakForecast.java","ai-lab/src/main/java/ro/whistlab/coach/IndependentPlayer.java"))
             result.put(file,HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(project.resolve(file)))));
         return result;
     }
+
     private static Result game(Path folder,String phase,String id,long seed,int hero,OfflineMatchHarness.Policy policy,OfflineMatchHarness.Policy opponent)throws Exception{
         Path target=folder.resolve(id+".json");JsonNode data;
         if(Files.exists(target)){data=JSON.readTree(Files.readString(target));assertEquals("data.path(\"id\").asText() must equal id", id,data.path("id").asText());assertEquals("data.path(\"partition\").asText() must equal phase", phase,data.path("partition").asText());assertEquals("data.path(\"hands\").size() must equal 24", 24,data.path("hands").size());}
@@ -72,7 +74,9 @@ public class DualLearningTournamentTest extends atf.gradle.audit.GradleAuditedTe
         for(var hand:data.path("hands")){var s=hand.path("scores").get(hero);if(s.path("bid").asInt()==s.path("won").asInt())exact++;}
         return new Result(score,exact,score==best?1.0/ties:0);
     }
+
     private static String property(String name){String value=System.getProperty(name,"");assertFalse("Required "+name,value.isBlank());return value;}
+
     private static void write(Path target,Object value)throws Exception{
         Path tmp=Files.createTempFile(target.getParent(),"learning-",".tmp");Files.writeString(tmp,JSON.writerWithDefaultPrettyPrinter().writeValueAsString(value)+"\n");
         try{Files.move(tmp,target,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);}catch(AtomicMoveNotSupportedException unavailable){Files.move(tmp,target,StandardCopyOption.REPLACE_EXISTING);}

@@ -42,6 +42,7 @@ final class JunitIntegrity {
         }
         return Set.copyOf(identities);
     }
+
     private static void group(Path directory, JsonNode declared, Set<String> identities) throws IOException {
         require(Files.isDirectory(directory), "JUNIT-DIRECTORY", directory);
         var files = declared.path("files");require(files.isArray() && !files.isEmpty(), "JUNIT-FILES", directory);
@@ -57,6 +58,7 @@ final class JunitIntegrity {
         require(actual.equals(expected) && actual.tests > 0, "JUNIT-TOTALS", directory);
         require(actual.failures == 0 && actual.errors == 0 && actual.skipped == 0, "JUNIT-VERDICT", directory);
     }
+
     private static Counts xml(Path file, Set<String> identities) throws IOException {
         try {
             var factory = DocumentBuilderFactory.newInstance();
@@ -69,6 +71,7 @@ final class JunitIntegrity {
             var builder = factory.newDocumentBuilder();
             builder.setErrorHandler(new DefaultHandler() {
                 @Override public void error(SAXParseException error) throws SAXException { throw error; }
+
                 @Override public void fatalError(SAXParseException error) throws SAXException { throw error; }
             });
             return suite(builder.parse(file.toFile()).getDocumentElement(), identities);
@@ -76,6 +79,7 @@ final class JunitIntegrity {
             throw new IOException("RELEASE-INTEGRITY-JUNIT-XML: " + file, invalid);
         } catch (ArithmeticException overflow) { throw new IOException("RELEASE-INTEGRITY-JUNIT-COUNTS: " + file, overflow); }
     }
+
     private static Counts suite(Element suite, Set<String> identities) throws IOException {
         require(Set.of("testsuite", "testsuites").contains(suite.getTagName()), "JUNIT-ROOT", suite.getTagName());
         var actual = new Counts(0, 0, 0, 0);
@@ -93,6 +97,7 @@ final class JunitIntegrity {
         if (suite.hasAttribute("disabled")) require(number(suite, "disabled") == 0, "JUNIT-VERDICT", "disabled cases");
         return actual;
     }
+
     private static Counts testcase(Element testcase, Set<String> identities) throws IOException {
         String name = testcase.getAttribute("name"), owner = testcase.getAttribute("classname");
         require(!name.isBlank() && !owner.isBlank() && identities.add(owner + "\u0000" + name), "JUNIT-IDENTITY", owner + "#" + name);
@@ -110,11 +115,13 @@ final class JunitIntegrity {
         require(failed + errors + skipped <= 1, "JUNIT-OUTCOME", name);
         return new Counts(1, failed, errors, skipped);
     }
+
     private static long number(Element element, String name) throws IOException {
         String value = element.getAttribute(name);
         require(value.matches("0|[1-9][0-9]*"), "JUNIT-NUMBER", name);
         try { return Long.parseLong(value); }
         catch (NumberFormatException overflow) { throw new IOException("RELEASE-INTEGRITY-JUNIT-NUMBER: " + name, overflow); }
     }
+
     private JunitIntegrity() { }
 }

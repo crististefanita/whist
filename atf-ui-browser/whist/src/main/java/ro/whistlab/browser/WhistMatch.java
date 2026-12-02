@@ -138,10 +138,15 @@ final class WhistMatch implements BrowserGame.Match {
     }
 
     @Override public List<BrowserGame.CollectionCue> collections() { return List.copyOf(collections); }
+
     @Override public List<BrowserGame.PlayStep> playback() { return List.copyOf(playback); }
+
     int handNumber() { return game.snapshot().handNumber(); }
+
     boolean finished() { return game.snapshot().phase() == GamePhase.SCORE && game.snapshot().finalHand(); }
+
     void validateName(String value) { game.validateHumanName(value); }
+
     void rename(String value) { game.renameHuman(value); }
 
     void recordAchievements(WhistAchievementRepository repository) throws IOException {

@@ -12,6 +12,7 @@ public class GameRulesBoundaryTest extends atf.gradle.audit.GradleAuditedTest {
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion");
         assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->GameRules.winningSeat(List.of(),Trump.NO_TRUMP));
     }
+
     @Test public void bidsAndTricksCannotBeNegativeInEitherScoringProfile() {
         for(GameMode mode:List.of(GameMode.ROMANIAN_WHIST,GameMode.OH_HELL)) {
 
@@ -20,6 +21,7 @@ public class GameRulesBoundaryTest extends atf.gradle.audit.GradleAuditedTest {
             assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->GameRules.scoreDelta(-1,0,mode));
         }
     }
+
     @Test public void finalBidPredicateRejectsImpossibleInputRanges() {
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", -1, "declared constant 2", 0, "declared constant 3", 1);
@@ -27,6 +29,7 @@ public class GameRulesBoundaryTest extends atf.gradle.audit.GradleAuditedTest {
         assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->GameRules.isForbiddenLastBid(0,-1,1));
         assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->GameRules.isForbiddenLastBid(0,0,0));
     }
+
     @Test public void bidOptionsRejectInvalidHandSizeAndNegativePriorTotal() {
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 0, "declared constant 2", true, "declared constant 3", 1, "declared constant 4", -1);

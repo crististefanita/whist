@@ -38,6 +38,7 @@ public class GameSessionTest extends atf.gradle.audit.GradleAuditedTest {
         }
         assertEquals("trumps.size() must equal 4", 4, trumps.size()); assertEquals("dealers.size() must equal 4", 4, dealers.size());
     }
+
     @Test
     public void seededNewGameDealsUniqueCardsAndCanBeRecreated() {
         GameConfig config = new GameConfig(4, GameMode.DESCENDING, AiDifficulty.NORMAL, 42L);

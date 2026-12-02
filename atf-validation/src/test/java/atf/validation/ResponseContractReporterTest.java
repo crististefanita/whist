@@ -54,16 +54,22 @@ class ResponseContractReporterTest {
         private AtfReportStatus validationStatus;
 
         @Override public void detail(String name, String value) { }
+
         @Override public void json(String label, String json) { }
+
         @Override public AtfReportPorts.Validation startValidation(String title) {
             validationCount++;
             return new AtfReportPorts.Validation() {
                 @Override public void assertions(Collection<AtfAssertion> rows) { assertions = List.copyOf(rows); }
+
                 @Override public void complete(AtfReportStatus status) { validationStatus = status; }
+
                 @Override public void close() { }
             };
         }
+
         @Override public void complete(AtfReportStatus status) { }
+
         @Override public void close() { }
     }
 }

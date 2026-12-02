@@ -42,6 +42,7 @@ public final class HandFan {
         this.rejectedTapHint = rejectedTapHint;
         if (cards.stream().map(HandCard::id).distinct().count() != cards.size()) throw new IllegalArgumentException("Duplicate visible card identity");
     }
+
     public View build(int widthPx) {
         int cardCount = cards.size();
         float fontScale = context.getResources().getConfiguration().fontScale;
@@ -121,6 +122,7 @@ public final class HandFan {
         repaint.run();
         return fan;
     }
+
     private int dp(int value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
     }

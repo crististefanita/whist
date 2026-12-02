@@ -487,6 +487,7 @@ public final class WhistAchievementComponentTest extends atf.gradle.audit.Gradle
         private int writes;
         private IOException failure;
         @Override public String read() { return value; }
+
         @Override public void write(String json) throws IOException {
             if (failure != null) throw failure;
             value = json;

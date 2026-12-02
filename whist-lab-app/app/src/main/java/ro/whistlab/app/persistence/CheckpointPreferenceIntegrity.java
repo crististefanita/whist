@@ -58,6 +58,7 @@ public final class CheckpointPreferenceIntegrity {
         private final String key;
         private boolean root, checkpoint;
         private PreferenceDocument(String key) { this.key = key; }
+
         @Override public void startElement(String uri, String local, String name, Attributes attributes) throws SAXException {
             if (!root) {
                 if (!name.equals("map")) throw new SAXException("Expected a preferences map");
@@ -65,7 +66,9 @@ public final class CheckpointPreferenceIntegrity {
             }
             if (key.equals(attributes.getValue("name"))) checkpoint = true;
         }
+
         @Override public void error(org.xml.sax.SAXParseException failure) throws SAXException { throw failure; }
+
         @Override public void fatalError(org.xml.sax.SAXParseException failure) throws SAXException { throw failure; }
     }
 }

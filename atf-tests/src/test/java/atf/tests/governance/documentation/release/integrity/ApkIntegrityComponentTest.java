@@ -25,6 +25,7 @@ class ApkIntegrityComponentTest {
         AuditedAssertions.assertArrayEquals(apk, Files.readAllBytes(fixture.apk()));
         AuditedAssertions.assertArrayEquals(manifest, Files.readAllBytes(fixture.folder().resolve("release-validation.json")));
     }
+
     @ParameterizedTest @ValueSource(strings = {"missing", "same-size-change", "valid-changed-zip", "truncated", "checksum", "missing-checksum", "path", "legacy-dist", "name", "hash"})
     void missingChangedOrMisidentifiedBinariesCannotPass(String defect) throws Exception {
         var fixture = ReleaseFixture.create(temporary);
@@ -50,6 +51,7 @@ class ApkIntegrityComponentTest {
         }
         fixture.save();rejected(fixture, defect.equals("missing-checksum") ? "FILE" : "APK-");
     }
+
     @ParameterizedTest @ValueSource(strings = {"bad-zip", "bad-crc", "no-manifest", "no-dex", "traversal", "duplicate"})
     void matchingHashesDoNotSubstituteForAConsistentApkArchive(String defect) throws Exception {
         var fixture = ReleaseFixture.create(temporary);
@@ -74,6 +76,7 @@ class ApkIntegrityComponentTest {
         fixture.refreshApk();fixture.capture();
         rejected(fixture, defect.equals("traversal") ? "PATH" : "APK-");
     }
+
     private static void rejected(ReleaseFixture fixture, String code) {
         var error = AuditedAssertions.assertThrows(java.io.IOException.class, () -> ReleaseIntegrity.verify(fixture.project(), fixture.folder()));
         AuditedAssertions.assertTrue(error.getMessage().startsWith("RELEASE-INTEGRITY-" + code), error::toString);

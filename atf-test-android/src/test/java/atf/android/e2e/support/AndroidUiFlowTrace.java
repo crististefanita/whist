@@ -76,15 +76,18 @@ public final class AndroidUiFlowTrace implements atf.android.e2e.support.flow.An
     }
 
     public synchronized AndroidPhaseClock.Scope capture() { return clock.capture(); }
+
     public synchronized void useSanityPlan(atf.android.evidence.flow.UiSanityPlan plan) throws IOException {
         if (sanityPlan != null || phases.values().stream().anyMatch(steps -> !steps.isEmpty()))
             throw new IllegalStateException("E2E_PLAN_ALREADY_STARTED");
         sanityPlan = Objects.requireNonNull(plan);
         flush();
     }
+
     @Override public synchronized java.util.Optional<atf.android.evidence.flow.UiSanityPlan> sanityPlan() {
         return java.util.Optional.ofNullable(sanityPlan);
     }
+
     public synchronized boolean hasOpenPhase() { return phases.keySet().stream().anyMatch(clock::running); }
 
     @Override public java.util.Optional<atf.reporting.configuration.ReportingSettings> publicationSettings() {
@@ -175,15 +178,25 @@ public final class AndroidUiFlowTrace implements atf.android.e2e.support.flow.An
     public Path manifest() { return manifest; }
 
     public String id() { return id; }
+
     public String name() { return name; }
+
     public synchronized String activePhaseName() { return required(activePhase,"active phase"); }
+
     public String testClass() { return testClass; }
+
     public String testPackage() { return testPackage; }
+
     public String appPackage() { return appPackage; }
+
     public List<String> tags() { return tags; }
+
     public synchronized AtfReportStatus status() { return status; }
+
     public synchronized String failure() { return failure; }
+
     public synchronized String failurePhase() { return failurePhase; }
+
     public synchronized List<AtfUiActionRecord> pendingActions() {
         var retained = new ArrayList<>(failedActions);
         retained.addAll(pendingActions);
@@ -249,6 +262,7 @@ public final class AndroidUiFlowTrace implements atf.android.e2e.support.flow.An
 
     public record PhaseSnapshot(String name, List<CheckpointSnapshot> checkpoints, java.util.Optional<AndroidPhaseTiming> timing) {
         public PhaseSnapshot(String name, List<CheckpointSnapshot> checkpoints) { this(name, checkpoints, java.util.Optional.empty()); }
+
         public PhaseSnapshot { checkpoints = List.copyOf(checkpoints); }
     }
 

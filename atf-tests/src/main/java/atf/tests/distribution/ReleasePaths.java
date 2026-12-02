@@ -11,8 +11,10 @@ public final class ReleasePaths {
         for (String part : value.split("/", -1)) require(!Set.of("", ".", "..").contains(part), value);
         return value;
     }
+
     private static void require(boolean valid, String value) throws IOException {
         if (!valid) throw new IOException("PATH: " + value);
     }
+
     private ReleasePaths() { }
 }

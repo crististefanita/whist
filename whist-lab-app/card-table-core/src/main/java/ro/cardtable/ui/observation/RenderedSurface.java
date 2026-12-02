@@ -11,6 +11,7 @@ public record RenderedSurface(String owner, long revision, double scale, List<Re
                     || !Double.isFinite(bottom) || right <= left || bottom <= top)
                 throw new IllegalArgumentException("INVALID_RENDERED_BOX");
         }
+
         public boolean contains(Box other, double tolerance) {
             return other.left >= left - tolerance && other.top >= top - tolerance
                     && other.right <= right + tolerance && other.bottom <= bottom + tolerance;

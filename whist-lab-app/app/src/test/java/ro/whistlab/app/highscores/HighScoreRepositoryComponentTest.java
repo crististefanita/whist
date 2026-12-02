@@ -23,6 +23,7 @@ public class HighScoreRepositoryComponentTest extends atf.gradle.audit.GradleAud
     private static final class Memory implements HighScoreRepository.Storage {
         String json; int writes; boolean fail;
         public String read() { return json; }
+
         public void write(String value) throws IOException { if (fail) throw new IOException("disk full"); json = value; writes++; }
     }
 
@@ -173,6 +174,7 @@ public class HighScoreRepositoryComponentTest extends atf.gradle.audit.GradleAud
         var folder = Files.createTempDirectory("whist-scores-"); var file = folder.resolve("highestScores.json");
         HighScoreRepository.Storage disk = new HighScoreRepository.Storage() {
             public String read() throws IOException { return Files.exists(file) ? new String(Files.readAllBytes(file), java.nio.charset.StandardCharsets.UTF_8) : null; }
+
             public void write(String json) throws IOException { Files.write(file, json.getBytes(java.nio.charset.StandardCharsets.UTF_8)); }
         };
         try {

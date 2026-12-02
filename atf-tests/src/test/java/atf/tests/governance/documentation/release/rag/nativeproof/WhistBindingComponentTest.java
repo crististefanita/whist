@@ -17,10 +17,12 @@ class WhistBindingComponentTest {
         String output = run("current content", inputs);
         assertTrue(output.contains("regions=10; current=8; rejected=0"), "The real consumer binder reads header, fact rows, trump and current card/index Views; detached cards are not cached");
     }
+
     @Test void missingDuplicateClippedAndDisposedWhistBindingsAreRejected(ComponentInputs inputs) throws Exception {
         String output = run("reject missing", inputs);
         assertTrue(output.contains("regions=10; current=8; rejected=6"), "Wrong-thread reads, missing or duplicate roles, clipped text and disposed/during-capture owners fail closed");
     }
+
     private static String run(String pattern, ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         inputs.add("Precondition", "Production Whist binding and common native measurement API; controlled View/Layout responses and screen composition guards. No APK, native fonts or glyph acceptance.");

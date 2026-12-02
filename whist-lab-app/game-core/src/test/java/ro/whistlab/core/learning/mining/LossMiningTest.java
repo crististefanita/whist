@@ -12,7 +12,9 @@ import java.nio.file.*;import java.util.*;import com.fasterxml.jackson.databind.
 public class LossMiningTest extends atf.gradle.audit.GradleAuditedTest {
  static final ObjectMapper JSON=new ObjectMapper();
  public static Card card(String code){String r=code.substring(0,code.length()-1);return new Card(Suit.values()["SHCD".indexOf(code.charAt(code.length()-1))],switch(r){case "A"->14;case "K"->13;case "Q"->12;case "J"->11;default->Integer.parseInt(r);});}
+
  public static String code(Card c){return c.rankLabel()+"SHCD".charAt(c.suit().ordinal());}
+
  @Test public void minesPublicInformationMistakesFromLostDevelopmentGames()throws Exception {
   Path source=Path.of(System.getProperty("whist.mine.receipts")),corpus=Path.of(System.getProperty("whist.mine.corpus")),out=Path.of(System.getProperty("whist.mine.output"));Files.createDirectories(out);int games=0,positions=0,proofs=0,mistakes=0;var summary=new ArrayList<Map<String,Object>>();
   for(Path receipt:Files.list(source).filter(f->f.getFileName().toString().startsWith("development-")).sorted().toList()){

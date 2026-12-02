@@ -129,9 +129,11 @@ class JsonScalarEqualityContractTest {
         assertEquals(matches, decision.rows().getFirst().passed(), body);
         assertEquals(expectedStatus, decision.rows().getFirst().resultStatus(), body);
     }
+
     private static atf.validation.evaluation.ValidationDecision evaluate(ResponseContract contract, String body, boolean warning) {
         return new ValidationEvaluator().evaluate(contract, response(body), warning);
     }
+
     private static ApiResponse response(String body) {
         return new ApiResponse(200, body, Map.of(), Duration.ZERO, "");
     }
@@ -142,7 +144,9 @@ class JsonScalarEqualityContractTest {
         @Override public Scope startValidation(String title) {
             return new Scope() {
                 @Override public void assertions(Collection<AtfAssertion> comparisons) { tables++; rows = List.copyOf(comparisons); }
+
                 @Override public void complete(AtfReportStatus result) { completions++; status = result; }
+
                 @Override public void close() { closes++; }
             };
         }

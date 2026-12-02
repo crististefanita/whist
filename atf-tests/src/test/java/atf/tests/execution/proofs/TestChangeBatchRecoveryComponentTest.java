@@ -149,6 +149,7 @@ class TestChangeBatchRecoveryComponentTest {
     }
 
     private long count(String id, String role) throws Exception { return Files.readAllLines(scratch.resolve(id + "-" + role + ".count")).size(); }
+
     private static Map<String, String> hashes(Path root) throws Exception {
         var hashes = new LinkedHashMap<String, String>();
         try (var files = Files.walk(root)) {
@@ -157,5 +158,6 @@ class TestChangeBatchRecoveryComponentTest {
         }
         return hashes;
     }
+
     private static String diagnostic(CommandProcess.Output output) { return new String(output.stdout(), StandardCharsets.UTF_8) + output.stderr(); }
 }

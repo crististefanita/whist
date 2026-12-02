@@ -11,6 +11,8 @@ public final class NameEdit {
     public NameEdit(UnaryOperator<String> normalize, Consumer<String> save) {
         this.normalize=Objects.requireNonNull(normalize); this.save=Objects.requireNonNull(save);
     }
+
     public void save(String value) { save.accept(normalize.apply(value)); }
+
     public void reset() { save.accept(""); }
 }

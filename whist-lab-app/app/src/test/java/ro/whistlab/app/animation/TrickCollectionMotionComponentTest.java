@@ -20,6 +20,7 @@ public class TrickCollectionMotionComponentTest extends atf.gradle.audit.GradleA
         assertEquals("A late final callback finishes immediately", 1f, TrickCollectionMotion.progress(timing, 620), .001f);
         assertEquals("A new surface keeps the fraction already spent", .8f, TrickCollectionMotion.progress(reattached, 100), .001f);
     }
+
     @Test public void collectionUsesTheEndOfTheExistingPauseAndAccountsForLayoutDelay() {
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 1000, "declared constant 2", 500, "declared constant 3", 0, "declared constant 4", 1500, "declared constant 5", 700, "declared constant 6", 300, "declared constant 7", 1200, "declared constant 8", .4f, "declared constant 9", .00001f, "declared constant 10", 1);

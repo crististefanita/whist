@@ -48,24 +48,30 @@ final class TrickCardMetrics {
     }
 
     private TrickCardMetrics() { }
+
     private static Layout local(ro.cardtable.ui.table.PlayedCardMetrics.Layout p) {
         return new Layout(p.columns(), p.rows(), p.cardWidthDp(), p.cardHeightDp(), p.playerLabelHeightDp(),
                 p.itemVerticalPaddingDp(), p.centerWidthDp(), p.safeCenterWidthDp(), p.cellHeightDp(),
                 p.rowStrideDp(), p.centerHeightDp(), p.slots().stream().map(s -> new Slot(s.seat(), s.row(), s.leftDp()))
                         .collect(java.util.stream.Collectors.toList()));
     }
+
     static Layout forTable(int players, int tableWidthDp) {
         return local(ro.cardtable.ui.table.PlayedCardMetrics.forTable(players, tableWidthDp));
     }
+
     static Layout forTable(int players, int tableWidthDp, float fontScale) {
         return local(ro.cardtable.ui.table.PlayedCardMetrics.forTable(players, tableWidthDp, fontScale));
     }
+
     static Layout forTable(int players, int tableWidthDp, float fontScale, int cardHeightDp) {
         return local(ro.cardtable.ui.table.PlayedCardMetrics.forTable(players, tableWidthDp, fontScale, cardHeightDp));
     }
+
     static Layout forTable(int players, int tableWidthDp, float fontScale, int cardHeightDp, int paddingDp) {
         return local(ro.cardtable.ui.table.PlayedCardMetrics.forTable(players, tableWidthDp, fontScale, cardHeightDp, paddingDp));
     }
+
     static Layout forTable(int players, int tableWidthDp, float fontScale, ro.cardtable.ui.table.TableViewportPolicy viewport) {
         return local(ro.cardtable.ui.table.PlayedCardMetrics.forTable(players, tableWidthDp, fontScale, viewport));
     }

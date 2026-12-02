@@ -46,6 +46,7 @@ class ApkDownloadComponentTest {
             assertEquals(fixture.expected.sha256(), ApkPayload.hash(proof.file()), "Final file remains complete");
         }
     }
+
     @Test void assetRedirectCannotForwardTheApiCredentialToAnotherOrigin() throws Exception {
         try (var fixture = new Fixture("healthy", true)) {
             var proof = fixture.client().download(fixture.expected, temporary);
@@ -54,6 +55,7 @@ class ApkDownloadComponentTest {
             assertEquals("Bearer SYNTHETIC-CREDENTIAL", fixture.apiAuthorization.get(), "Only the API origin receives its credential");
         }
     }
+
     @ParameterizedTest
     @ValueSource(strings = {"404", "error-text", "forged-error-metadata", "short", "oversize", "same-size-change", "bad-crc", "wrong-tag", "draft", "duplicate", "fractional-size"})
     void incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(String defect) throws Exception {
@@ -69,6 +71,7 @@ class ApkDownloadComponentTest {
             }
         }
     }
+
     private static String expectedFailure(String defect) {
         return switch (defect) {
             case "404" -> "Release download HTTP 404";
@@ -128,7 +131,9 @@ class ApkDownloadComponentTest {
             });
             api.start();edge.start();
         }
+
         GitHubApkDownload client() { return new GitHubApkDownload(URI.create("http://127.0.0.1:" + api.getAddress().getPort() + "/"), "SYNTHETIC-CREDENTIAL"); }
+
         @Override public void close() { api.stop(0);edge.stop(0); }
     }
     private static byte[] archive() throws Exception {
@@ -143,5 +148,6 @@ class ApkDownloadComponentTest {
         }
         return bytes.toByteArray();
     }
+
     private static String digest(byte[] bytes) throws Exception { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)); }
 }

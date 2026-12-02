@@ -11,6 +11,7 @@ public class CardPresentationTest extends atf.gradle.audit.GradleAuditedTest {
         assertTrue("Suit.HEARTS.red() must hold", Suit.HEARTS.red());assertTrue("Suit.DIAMONDS.red() must hold", Suit.DIAMONDS.red());
         assertFalse("Suit.SPADES.red() must remain false", Suit.SPADES.red());assertFalse("Suit.CLUBS.red() must remain false", Suit.CLUBS.red());
     }
+
     @Test public void allFiftyTwoCardsHaveUniqueReadableAndAccessibleIdentities() {
         Set<String> shortLabels=new HashSet<>(),accessible=new HashSet<>();
         for(Suit suit:Suit.values())for(int rank=2;rank<=14;rank++) {
@@ -26,6 +27,7 @@ assertTrue("shortLabels.add(card.shortLabel()) must hold", shortLabels.add(card.
         assertEquals("new Card(Suit.HEARTS, 12).accessibleLabel() must equal \"Queen of Hearts\"", "Queen of Hearts",new Card(Suit.HEARTS,12).accessibleLabel());
         assertEquals("new Card(Suit.CLUBS, 13).accessibleLabel() must equal \"King of Clubs\"", "King of Clubs",new Card(Suit.CLUBS,13).accessibleLabel());
     }
+
     @Test public void ranksOutsideTheStandardDeckAreRejected() {
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 1, "declared constant 2", 15);

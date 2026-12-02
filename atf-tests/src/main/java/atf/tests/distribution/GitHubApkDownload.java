@@ -22,6 +22,7 @@ public final class GitHubApkDownload {
     private final HttpClient client = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NEVER).connectTimeout(Duration.ofSeconds(15)).build();
 
     public GitHubApkDownload(String token) { this(URI.create("https://api.github.com/"), token); }
+
     /** An explicit loopback endpoint supports offline transport component tests. */
     public GitHubApkDownload(URI api, String token) {
         boolean github = api.equals(URI.create("https://api.github.com/"));
@@ -69,6 +70,7 @@ public final class GitHubApkDownload {
                     Files.size(destination), ApkPayload.hash(destination), "PASS", response.statusCode(), destination);
         }
     }
+
     private JsonNode metadata(URI uri) throws IOException, InterruptedException {
         var response = response(uri, "application/vnd.github+json");
         try (var input = response.body()) {
@@ -78,6 +80,7 @@ public final class GitHubApkDownload {
             require(value != null && value.isObject(), "Release metadata is not an object");return value;
         }
     }
+
     private HttpResponse<java.io.InputStream> response(URI initial, String accept) throws IOException, InterruptedException {
         URI uri = initial;
         for (int redirect = 0; redirect < 6; redirect++) {
@@ -96,13 +99,16 @@ public final class GitHubApkDownload {
         }
         throw new IOException("Release redirect limit exceeded");
     }
+
     private boolean allowed(URI uri) {
         if (uri.getUserInfo() != null || uri.getFragment() != null || uri.getHost() == null || uri.getScheme() == null) return false;
         if (api.getScheme().equals("http")) return uri.getScheme().equals("http") && uri.getHost().equals("127.0.0.1");
         return uri.getScheme().equals("https") && ASSET_HOSTS.contains(uri.getHost()) && (uri.getPort() == -1 || uri.getPort() == 443);
     }
+
     private static boolean sameOrigin(URI first, URI second) {
         return first.getScheme().equals(second.getScheme()) && first.getHost().equals(second.getHost()) && first.getPort() == second.getPort();
     }
+
     private static void require(boolean valid, String message) throws IOException { if (!valid) throw new IOException(message); }
 }

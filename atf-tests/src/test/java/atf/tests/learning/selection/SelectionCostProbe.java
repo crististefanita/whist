@@ -43,5 +43,6 @@ public final class SelectionCostProbe {
         result.put("elapsedNanos", elapsed); result.put("maximumHeapBytes", Runtime.getRuntime().maxMemory());
         System.out.println(SelectionFixture.JSON.writeValueAsString(result));
     }
+
     private SelectionCostProbe() { }
 }

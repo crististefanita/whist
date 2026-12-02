@@ -7,6 +7,7 @@ final class GradlePublication {
         var thread = new Thread(action, "whist-gradle-report-owner"); thread.setDaemon(true); owner = thread; return thread;
     });
     private GradlePublication() { }
+
     static void run(Runnable action) {
         if (Thread.currentThread() == owner) { action.run(); return; }
         try { WORKER.submit(action).get(); }
@@ -17,5 +18,6 @@ final class GradlePublication {
             throw new IllegalStateException("Report publication failed", error.getCause());
         }
     }
+
     static void shutdown() { WORKER.shutdown(); }
 }

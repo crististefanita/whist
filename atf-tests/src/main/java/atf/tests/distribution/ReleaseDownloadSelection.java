@@ -27,13 +27,17 @@ public final class ReleaseDownloadSelection {
                 && publication.path("targetUrl").isMissingNode(), "MAIN-BRANCH-PUBLICATION");
         return mainBranch;
     }
+
     private static long number(JsonNode node, String key) throws IOException {
         JsonNode value = node.path(key);require(value.isIntegralNumber() && value.canConvertToLong() && value.longValue() > 0, "NUMBER-" + key);
         return value.longValue();
     }
+
     private static String text(JsonNode node, String key) throws IOException {
         JsonNode value = node.path(key);require(value.isTextual() && !value.textValue().isBlank(), "FIELD-" + key);return value.textValue();
     }
+
     private static void require(boolean valid, String code) throws IOException { if (!valid) throw new IOException("RELEASE-DOWNLOAD-" + code); }
+
     private ReleaseDownloadSelection() { }
 }

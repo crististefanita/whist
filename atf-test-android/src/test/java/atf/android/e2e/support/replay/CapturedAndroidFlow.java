@@ -23,12 +23,15 @@ public record CapturedAndroidFlow(Path manifest, String id, String name, String 
         tags = List.copyOf(tags);pendingActions = List.copyOf(pendingActions);phaseSnapshots = List.copyOf(phaseSnapshots);
         java.util.Objects.requireNonNull(sanityPlan);
     }
+
     @Override public boolean hasOpenPhase() { return false; }
+
     public CapturedAndroidFlow(Path manifest, String id, String name, String testClass, String testPackage,
             String appPackage, List<String> tags, AtfReportStatus status, String failure,
             List<AtfUiActionRecord> pendingActions, List<AndroidUiFlowTrace.PhaseSnapshot> phaseSnapshots) {
         this(manifest, id, name, testClass, testPackage, appPackage, tags, status, failure, pendingActions, phaseSnapshots, java.util.Optional.empty());
     }
+
     public static CapturedAndroidFlow read(Path manifest) throws IOException {
         manifest = manifest.toAbsolutePath().normalize();var input = new Properties();
         try (var stream = Files.newInputStream(manifest)) { input.load(stream); }
@@ -64,6 +67,7 @@ public record CapturedAndroidFlow(Path manifest, String id, String name, String 
                 actions(input, "flow.pendingAction", count(input, "flow.pendingActionCount")), phases,
                 input.containsKey("flow.sanityPlan") ? java.util.Optional.of(atf.android.evidence.flow.UiSanityPlan.parse(input.getProperty("flow.sanityPlan"))) : java.util.Optional.empty());
     }
+
     private static List<AtfUiActionRecord> actions(Properties input, String prefix, int count) {
         var values = new ArrayList<AtfUiActionRecord>();
         for (int index = 0; index < count; index++) {
@@ -75,27 +79,32 @@ public record CapturedAndroidFlow(Path manifest, String id, String name, String 
         }
         return List.copyOf(values);
     }
+
     private static Path artifact(Path manifest, String name) throws IOException {
         Path root = manifest.getParent(), file = root.resolve(name).normalize();
         if (Path.of(name).isAbsolute() || !file.startsWith(root) || !Files.isRegularFile(file) || Files.isSymbolicLink(file)
                 || !file.toRealPath().startsWith(root.toRealPath())) throw new IOException("Captured artifact escapes or is missing: " + name);
         return file;
     }
+
     private static int count(Properties input, String key) {
         long value = number(input, key);
         if (value > input.size()) throw new IllegalArgumentException("Invalid captured population: " + key);
         return Math.toIntExact(value);
     }
+
     private static long number(Properties input, String key) {
         String value = required(input, key);
         if (!value.matches("0|[1-9][0-9]*")) throw new IllegalArgumentException("Invalid captured number: " + key);
         return Long.parseLong(value);
     }
+
     private static String required(Properties input, String key) {
         String value = value(input, key);
         if (value.isBlank()) throw new IllegalArgumentException("Missing captured field: " + key);
         return value;
     }
+
     private static String value(Properties input, String key) {
         String value = input.getProperty(key);
         if (value == null) throw new IllegalArgumentException("Missing captured field: " + key);

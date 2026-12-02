@@ -21,6 +21,7 @@ public final class HtmlInvocationIntegrityComponentTest {
                     "A valid invocation cannot hide an external audit dependency");
         }
     }
+
     @Test void aPassingOwnedReceiptMatchesItsActualRowsAndCannotBeCountedTwice() throws Exception {
         Path file = html("PASS", 1, true, false);
         var identities = new HashSet<String>();
@@ -28,6 +29,7 @@ public final class HtmlInvocationIntegrityComponentTest {
         assertThrows(java.io.IOException.class, () -> HtmlInvocationIntegrity.inspect(file, "GRADLE_COMPONENT_V1", identities),
                 "A repeated invocation cannot become a second primary suite population");
     }
+
     @Test void missingComparisonsFailureSkipAndMissingFixtureCannotQualify() throws Exception {
         for (String outcome : java.util.List.of("FAIL", "ERROR", "SKIP")) {
             Path file = html(outcome, 1, true, false);
@@ -39,10 +41,12 @@ public final class HtmlInvocationIntegrityComponentTest {
         Path noFixture = html("PASS", 1, false, false);
         assertThrows(java.io.IOException.class, () -> HtmlInvocationIntegrity.inspect(noFixture, "GRADLE_COMPONENT_V1", new HashSet<>()), "A passing component needs captured runtime context");
     }
+
     @Test void receiptsOutsideTheirRenderedOwnerCannotIncreaseThePopulation() throws Exception {
         Path file = html("PASS", 1, true, true);
         assertThrows(java.io.IOException.class, () -> HtmlInvocationIntegrity.inspect(file, "GRADLE_COMPONENT_V1", new HashSet<>()), "Orphan receipt is not an executable test owner");
     }
+
     @Test void modernQualificationRefusesMissingHtmlGroupsAndDuplicateXmlReporting() throws Exception {
         var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
         var qualification = mapper.readTree("{\"schemaVersion\":2,\"groups\":{},\"uniqueJunitInvocations\":1}");
@@ -55,6 +59,7 @@ public final class HtmlInvocationIntegrityComponentTest {
         Files.createDirectories(temporary.resolve("reports/test-results/app"));
         assertThrows(java.io.IOException.class, () -> HtmlInvocationIntegrity.verify(temporary, qualification, java.util.Set.of()), "Audited HTML and raw component JUnit cannot be retained as duplicate reports");
     }
+
     @Test void currentAtfExtentReceiptsQualifyWithoutDuplicateJunitXml() throws Exception {
         Path file = componentHtml();
         assertEquals(1L, HtmlInvocationIntegrity.inspect(file, "ATF_J24_COMPONENT_EXTENT", new HashSet<>()));
@@ -69,6 +74,7 @@ public final class HtmlInvocationIntegrityComponentTest {
         HtmlInvocationIntegrity.verify(temporary, qualification, java.util.Set.of());
         assertFalse(Files.exists(temporary.resolve("reports/test-results/app")), "Canonical Extent keeps invocation evidence without duplicate XML");
     }
+
     @Test void selfReportingGovernanceExtentIsBoundByItsExecutionReceiptAfterTheSuite() throws Exception {
         var qualification = new com.fasterxml.jackson.databind.ObjectMapper().readTree("""
                 {"schemaVersion":2,"uniqueJunitInvocations":2,"auditedGroups":{"app":{"report":"reports/component/app.html","protocol":"ATF_J24_COMPONENT_EXTENT","tests":1,"failures":0,"errors":0,"skipped":0},"atf-tests":{"report":"reports/component/atf-tests.html","protocol":"ATF_J24_COMPONENT_EXTENT","tests":1,"failures":0,"errors":0,"skipped":0}}}
@@ -83,6 +89,7 @@ public final class HtmlInvocationIntegrityComponentTest {
                 temporary, qualification, java.util.Set.of(), java.util.Set.of("atf-tests")),
                 "Deferred report binding still rejects duplicate JUnit output");
     }
+
     private Path html(String outcome, int comparisons, boolean fixture, boolean orphan) throws Exception {
         String receipt = "<details class='atf-observation-evidence'><summary>JUnit invocation receipt</summary><pre>{\"schemaVersion\":1,\"invocationId\":\"fixture.Component#case\",\"junitOutcome\":\""
                 + outcome + "\",\"comparisons\":" + comparisons + ",\"fixtureCaptured\":" + fixture + "}</pre></details>";
@@ -91,6 +98,7 @@ public final class HtmlInvocationIntegrityComponentTest {
                 + "</div></div></div></div></div></div></div></section>" + (orphan ? receipt : "") + "</body></html>";
         Path file = Files.createTempFile(temporary, "controlled-component-", ".html"); Files.writeString(file, source); return file;
     }
+
     private Path componentHtml() throws Exception {
         String receipt = "<details class='atf-observation-evidence'><summary>Component invocation receipt</summary><details><summary>Full captured input</summary><pre>{\"schemaVersion\":1,\"invocationId\":\"suite.Component#current\",\"outcome\":\"PASS\",\"comparisons\":1}</pre></details></details>";
         String source = "<!doctype html><html><body><section id='test-view'><div class='test-list-wrapper'><div class='test-list-item'><div class='test-item'><div class='test-contents'><div class='mt-4'><div class='accordion'><div class='card'>"

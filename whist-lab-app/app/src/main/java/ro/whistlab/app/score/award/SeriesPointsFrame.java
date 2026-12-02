@@ -7,6 +7,7 @@ public final class SeriesPointsFrame {
     public static final int PENALTY_INK = 0xff97462e;
 
     public static int requiredWidth(int textWidth, int unit) { return padded(textWidth, unit); }
+
     public static int requiredHeight(int textHeight, int unit) { return padded(textHeight, unit); }
 
     public static int color(int seriesPoints) {

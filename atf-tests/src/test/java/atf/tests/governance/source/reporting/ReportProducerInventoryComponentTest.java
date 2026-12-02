@@ -72,6 +72,7 @@ class ReportProducerInventoryComponentTest {
     private static JsonNode inventory(Path root) throws Exception {
         return new ObjectMapper().readTree(root.resolve("config/report-producers.json").toFile());
     }
+
     private static Map<String, String> sources(Path root) throws Exception {
         var result = new HashMap<String, String>();
         for (var source : GovernanceProject.sources(root)) result.put(GovernanceProject.relative(root, source.file()), Files.readString(source.file()));
@@ -79,6 +80,7 @@ class ReportProducerInventoryComponentTest {
         result.put(GovernanceProject.relative(root, browser), Files.readString(browser));
         return result;
     }
+
     private static List<String> inspect(Map<String, String> sources, JsonNode inventory) {
         var errors = new ArrayList<String>(); var actual = new HashSet<String>(); var declared = new HashSet<String>();
         var methods = new HashMap<String, Set<String>>(); var fixtures = new HashSet<String>();
@@ -89,10 +91,12 @@ class ReportProducerInventoryComponentTest {
                     @Override public Void visitMethod(com.sun.source.tree.MethodTree node, Void unused) {
                         methods.get(path).add(node.getName().toString()); return super.visitMethod(node, unused);
                     }
+
                     @Override public Void visitAnnotation(com.sun.source.tree.AnnotationTree node, Void unused) {
                         if (Set.of("Test", "ParameterizedTest").contains(node.getAnnotationType().toString())) fixtures.add(path);
                         return super.visitAnnotation(node, unused);
                     }
+
                     @Override public Void visitNewClass(NewClassTree node, Void unused) {
                         String type = node.getIdentifier().toString();
                         if (Set.of("ExtentReportSession", "HtmlReportSession").contains(type.substring(type.lastIndexOf('.') + 1))) actual.add(path);

@@ -16,6 +16,7 @@ public final class InvocationRecovery {
     public record Plan(List<Invocation> original,List<CapturedInvocation> captured,List<CapturedInvocation> reused,
                        List<String> retry,String checkpointSha256,String originalReportSha256,Path previous) {
         public Plan { original=List.copyOf(original);captured=List.copyOf(captured);reused=List.copyOf(reused);retry=List.copyOf(retry); }
+
         public void validatePopulation(org.junit.platform.launcher.TestPlan current) throws IOException {
             var known=new LinkedHashMap<String,org.junit.platform.launcher.TestIdentifier>();
             for(var root:current.getRoots()) for(var node:current.getDescendants(root)) known.put(node.getUniqueId(),node);
@@ -33,6 +34,7 @@ public final class InvocationRecovery {
                     throw invalid("FOREIGN_IDENTITY",row.id());
             }
         }
+
         public List<Invocation> reconcile(List<Invocation> executed) throws IOException {
             var fresh=new LinkedHashMap<String,String>();
             for(var row:executed) if(fresh.put(row.id(),row.outcome())!=null) throw invalid("DUPLICATE_RETRY",row.id());
@@ -44,6 +46,7 @@ public final class InvocationRecovery {
     public static Plan admit(Path previous,String suite,byte[] currentProvenance) throws IOException {
         return admit(previous,suite,currentProvenance,previous.getParent().resolve("source-provenance.json"),List.of());
     }
+
     public static Plan admit(Path previous,String suite,byte[] currentProvenance,Path provenance,
                              List<String> additionalIdentityFields) throws IOException {
         Path checkpoint=previous.resolve("invocation-checkpoint.json"); ComponentCaptureJournal.direct(checkpoint);
@@ -102,6 +105,8 @@ public final class InvocationRecovery {
         }
         return new Plan(original,captured,reused,retry,ComponentCaptureJournal.sha256(checkpointBytes),reportHash,previous);
     }
+
     public static IOException invalid(String code,String detail) {return new IOException("COMPONENT_INVOCATION_RECOVERY_"+code+": "+detail);}
+
     private InvocationRecovery() { }
 }

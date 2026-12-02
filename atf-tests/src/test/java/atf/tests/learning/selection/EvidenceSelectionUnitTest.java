@@ -21,6 +21,7 @@ class EvidenceSelectionUnitTest {
                 assertEquals(size, (int)result.scope().get("retainedInvocations") + (int)result.scope().get("omittedInvocations"));
             }
     }
+
     @Test void exactOptionalRecordAndItemBudgetsKeepWholeFirstSeenDistinctFingerprints() throws Exception {
         var p = SelectionFixture.population(18, true);
         for (int budget : new int[]{0, 1, 2, 3}) {
@@ -35,12 +36,14 @@ class EvidenceSelectionUnitTest {
             assertEquals(18, result.inputs().size());
         }
     }
+
     @Test void mandatoryFailuresAndConfiguredCollectionsNeverConsumePassingExampleSlots() throws Exception {
         var p = SelectionFixture.population(100, false);
         var result = EvidenceSelection.choose(p.inputs(), SelectionFixture.policy(EvidencePolicy.DetailLevel.SUMMARY));
         assertTrue(((List<?>)result.scope().get("includedIds")).containsAll(p.specs().stream().filter(SelectionFixture.Spec::mandatory).map(SelectionFixture.Spec::id).toList()));
         assertEquals(List.of(), result.scope().get("optionalPolicyFingerprints"));
     }
+
     @Test void duplicateAndContradictoryReceiptsCannotEnterSelection() throws Exception {
         var p = SelectionFixture.population(1, false);var policy = SelectionFixture.policy(EvidencePolicy.DetailLevel.FULL);
         assertThrows(IllegalArgumentException.class, () -> EvidenceSelection.choose(List.of(p.inputs().get(0), p.inputs().get(0)), policy));
@@ -50,6 +53,7 @@ class EvidenceSelectionUnitTest {
         assertThrows(IllegalArgumentException.class, () -> EvidenceSelection.choose(List.of(invalid), policy));
         assertThrows(IllegalArgumentException.class, () -> EvidenceSelection.choose(List.of(), policy));
     }
+
     @Test void returnedSelectionAndScopeCannotMutateOriginalCapturedReceipts() throws Exception {
         var p = SelectionFixture.population(3, false);var result = EvidenceSelection.choose(p.inputs(), SelectionFixture.policy(EvidencePolicy.DetailLevel.FULL));
         ((ObjectNode)result.inputs().get(0).receipt()).put("status", "FAIL");
@@ -58,6 +62,7 @@ class EvidenceSelectionUnitTest {
         assertThrows(UnsupportedOperationException.class, () -> result.scope().clear());
         assertThrows(UnsupportedOperationException.class, () -> ((List<?>)result.scope().get("includedIds")).clear());
     }
+
     @Test void capturedTimingOverflowIsRejectedWithoutWrappedScope() throws Exception {
         var p = SelectionFixture.population(2, false);var entries = new ArrayList<LearningRunReport.Input>();
         for(var input:p.inputs()){var r=(ObjectNode)input.receipt();r.put("durationNanos",Long.MAX_VALUE);entries.add(new LearningRunReport.Input(input.source(),r,input.sha256()));}

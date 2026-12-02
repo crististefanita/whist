@@ -47,6 +47,7 @@ class RecordsRunContractComponentTest {
                 .put("installedApkSha256", "not-a-digest").put("requestedApkSha256", "a".repeat(64));
         assertThrows(IllegalArgumentException.class, () -> RecordsRunContract.installedApk(setup));
     }
+
     @Test void aVisibleLabelNeedsOneObservationAndKeepsTheActualUiSpelling() throws Exception {
         var reads = new java.util.concurrent.atomic.AtomicInteger();
         String actual = RecordsRunContract.visibleLabel(() -> { reads.incrementAndGet();return List.of("New game", "CLOSE"); },
@@ -179,6 +180,7 @@ class RecordsRunContractComponentTest {
     private static final class FakeDevice implements AndroidUiDriver.Device {
         int commands;
         public AdbClient.Result run(String... args) {commands++;return new AdbClient.Result(0,"ok",List.of(args));}
+
         public AdbClient.BinaryResult runBinary(String... args) {commands++;return new AdbClient.BinaryResult(0,new byte[]{1},"",List.of(args));}
     }
 }

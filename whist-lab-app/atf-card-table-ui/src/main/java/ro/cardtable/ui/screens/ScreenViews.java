@@ -36,7 +36,9 @@ public class ScreenViews {
         this.selectorLabel = java.util.Objects.requireNonNull(selectorLabel);
         this.protection = java.util.Objects.requireNonNull(protection);
     }
+
     public Activity activity() { return activity; }
+
     public LinearLayout page(String eyebrow, String title) {
         return page(eyebrow, title, 22);
     }

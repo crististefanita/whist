@@ -55,6 +55,7 @@ public final class StandaloneReportContract {
                 throw new IOException("REPORT_MISSING_INLINE_CAPTURE: " + id);
         }
     }
+
     private static void requireLocal(String value, String diagnostic) throws IOException {
         if (!value.strip().startsWith("data:")) throw new IOException(diagnostic + ": " + value);
     }

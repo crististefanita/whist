@@ -92,9 +92,11 @@ public record UiSanityPlan(String id, List<String> steps, List<String> captureSt
         for (JsonNode value : values) { require(value.isTextual(), "E2E_STEP_PLAN"); result.add(value.textValue()); }
         return result;
     }
+
     private static boolean integer(JsonNode value) {
         return value.isNumber() && value.canConvertToInt() && value.decimalValue().stripTrailingZeros().scale() <= 0;
     }
+
     private static void require(boolean condition, String reason) { if (!condition) throw new IllegalArgumentException(reason); }
     @FunctionalInterface public interface StepDriver { void execute(String step) throws Exception; }
     public record Frame(String id, String capture) { }

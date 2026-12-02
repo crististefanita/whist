@@ -34,9 +34,11 @@ class InvocationRecoveryComponentTest {
         if(originalOutcome.exitCode()!=1) throw new IllegalStateException("Original controlled fixture must fail: "+new String(originalOutcome.stdout(),StandardCharsets.UTF_8));
         originalFixtureHash=fixtureHash(root);
     }
+
     @org.junit.jupiter.api.AfterAll static void originalPreconditionsStayImmutable() throws Exception {
         if(originalFixtureHash!=null) org.junit.jupiter.api.Assertions.assertEquals(originalFixtureHash,fixtureHash(originalFixture),"Shared original observations stay immutable across all recovery controls");
     }
+
     @Test void concurrentDynamicRegistrationsKeepOneCompleteCheckpoint(ComponentInputs inputs) throws Exception {
         Path output=Files.createDirectory(temporary.resolve("concurrent-checkpoint"));
         var checkpoint=new InvocationCheckpoint(output,"controlled.concurrent", "{}".getBytes(StandardCharsets.UTF_8));
@@ -59,6 +61,7 @@ class InvocationRecoveryComponentTest {
 
     private static final class ConcurrentTestDescriptor extends AbstractTestDescriptor {
         ConcurrentTestDescriptor(String name) { super(UniqueId.forEngine("fixture").append("test",name),name); }
+
         @Override public TestDescriptor.Type getType() { return TestDescriptor.Type.TEST; }
     }
 
@@ -70,6 +73,7 @@ class InvocationRecoveryComponentTest {
         }
         return atf.android.evidence.component.snapshot.ComponentCaptureJournal.sha256(value.toString().getBytes(StandardCharsets.UTF_8));
     }
+
     @Test void retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons(ComponentInputs inputs) throws Exception {
         var fixture=prepare(RecoveryFixture.ControlledSuite.class);
         var first=execute(fixture,"initial",null);assertNotEquals(0,first.exitCode(),"The original controlled suite must actually fail");
@@ -108,6 +112,7 @@ class InvocationRecoveryComponentTest {
         assertTrue(index.contains("](attempts/original-report.html)") && index.contains("](attempts/retry-report.html)"),"The accompanying index links both reports with relative paths");
         inputs.add("Reconciled invocation outcomes and lineage",JSON.writerWithDefaultPrettyPrinter().writeValueAsString(result));
     }
+
     @Test void interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures(ComponentInputs inputs) throws Exception {
         var source=prepare(RecoveryFixture.InterruptedSuite.class);
         var first=execute(source,"initial",null);assertEquals(23,first.exitCode(),"The first child really halts before publication");
@@ -124,6 +129,7 @@ class InvocationRecoveryComponentTest {
         assertTrue(lineage.findValuesAsText("label").contains("Original captured prefix (republication)"),"Rebuilt prefix is explicitly identified after reconstructing all body parts");
         inputs.add("Original interruption checkpoint",Files.readString(initial.resolve("invocation-checkpoint.json")));
     }
+
     @Test void aFailedRetryStaysFailedUntilOnlyItsRemainingIdentitiesPass(ComponentInputs inputs) throws Exception {
         var source=prepare(RecoveryFixture.ControlledSuite.class);
         execute(source,"initial",null);
@@ -136,6 +142,7 @@ class InvocationRecoveryComponentTest {
         assertEquals(1,Files.readAllLines(temporary.resolve("pass.count")).size(),"An original successful body stays single across three attempts");
         assertEquals(3,Files.readAllLines(temporary.resolve("failure.count")).size(),"Only the unresolved body executes in each attempt");
     }
+
     @Test void changedSourcesUnknownPopulationsAndTamperedEvidenceAreRefused(ComponentInputs inputs) throws Exception {
         var source=prepare(RecoveryFixture.ControlledSuite.class);execute(source,"initial",null);
         Path initial=temporary.resolve("initial/group"),checkpoint=initial.resolve("invocation-checkpoint.json");
@@ -190,12 +197,14 @@ class InvocationRecoveryComponentTest {
         }
         return values;
     }
+
     @Test void successfulOwnerReusePreservesItsOriginalSealedAttemptArtifacts(ComponentInputs inputs) throws Exception {
         Path root=atf.tests.governance.support.GovernanceProject.locateProjectRoot();
         String result=atf.tests.governance.documentation.release.rag.scope.NodeReleaseContracts.runNode(List.of("node","--test","--test-name-pattern","recovery preserves",
                 root.resolve("atf-tests/tools/prepare-component-reuse.test.mjs").toString()),root,Duration.ofSeconds(30),value -> inputs.add("Original reuse and rejection observations",value));
         assertTrue(result.contains("Recovery artifact observations:"),"The real reuse copier verifies every retained attempt artifact");
     }
+
     @Test void currentSuiteDiscoveryRefusesMissingAndForeignOriginalIdentities(ComponentInputs inputs) throws Exception {
         var source=prepare(RecoveryFixture.ControlledSuite.class);execute(source,"initial",null);
         Path previous=temporary.resolve("initial/group");
@@ -216,12 +225,14 @@ class InvocationRecoveryComponentTest {
         }
         inputs.add("Discovery admission","The actual current suite admits the six original unique IDs; dropping a static case or adding an unrelated class is refused before dispatch.");
     }
+
     private Path prepare(Class<?> suite) throws Exception {
         selected=suite;
         Path source=temporary.resolve("source");Files.createDirectories(source.resolve("config"));
         JSON.writeValue(source.resolve("config/atf-test-suites.json").toFile(),Map.of("suites",List.of(Map.of("suite",suite.getName(),"role","primary","layer","component"))));
         return source;
     }
+
     private CommandProcess.Output execute(Path source,String attempt,Path previous) throws Exception {
         if(attempt.equals("initial") && selected==RecoveryFixture.ControlledSuite.class) {
             try(var paths=Files.walk(originalFixture)) {
@@ -236,6 +247,7 @@ class InvocationRecoveryComponentTest {
         }
         return fork(temporary,selected,source,attempt,previous);
     }
+
     private static CommandProcess.Output fork(Path temporary,Class<?> selected,Path source,String attempt,Path previous) throws Exception {
         Path run=temporary.resolve(attempt);Files.createDirectory(run);
         var provenance=Map.of("kind","live-source-components","apkQualification",false,"sourceFingerprint","a".repeat(64),"releaseFingerprint","b".repeat(64),

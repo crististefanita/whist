@@ -71,6 +71,7 @@ public final class CardFaceView {
         private RankSize(float sizePx) { this.sizePx = sizePx; }
 
         @Override public void updateDrawState(TextPaint paint) { paint.setTextSize(sizePx); }
+
         @Override public void updateMeasureState(TextPaint paint) { paint.setTextSize(sizePx); }
     }
 }

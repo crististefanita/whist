@@ -96,12 +96,15 @@ class WhistLabRomanianExpertE2eTest {
             trace.finish(AtfReportStatus.PASS);
         }catch(Throwable failure){trace.fail(failure);throw failure;}
     }
+
     private static void check(List<AtfAssertion> checks,String name,String expected,String actual) {
         checks.add(new AtfAssertion(name,expected,actual,expected.equals(actual)));
     }
+
     private static int id(JsonNode card) {
         return List.of("SPADES","HEARTS","CLUBS","DIAMONDS").indexOf(card.path("suit").asText())*13+card.path("rank").asInt()-2;
     }
+
     private static JsonNode saved(AdbClient adb,Path out,String label)throws Exception {
         String xml=adb.run("exec-out","run-as","ro.whistlab.app","cat","shared_prefs/whist_lab_game.xml").output();
         var factory=javax.xml.parsers.DocumentBuilderFactory.newInstance();factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);

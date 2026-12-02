@@ -18,11 +18,13 @@ public class EvidenceTextPartsComponentTest {
             assertTrue(parts.stream().allMatch(value -> value.length() <= 8), "Every part fits the effective budget");
         }
     }
+
     @Test void unicodePairsCannotBeSeparatedOrSilentlyTruncated() {
         assertEquals(java.util.List.of("ab", "😀z"), EvidenceTextParts.split("ab😀z", 3), "Whole supplementary character");
         assertThrows(IllegalArgumentException.class, () -> EvidenceTextParts.split("😀", 1), "Explicit unrepresentable body budget");
         assertThrows(IllegalArgumentException.class, () -> EvidenceTextParts.split("input", -1), "Negative budget refused");
     }
+
     @Test void unboundedAndExactFitPoliciesPreserveTheOriginalContent() {
         assertEquals(java.util.List.of("abcdef"), EvidenceTextParts.split("abcdef", 0), "Zero disables only the body display limit");
         assertEquals(java.util.List.of("abcdef"), EvidenceTextParts.split("abcdef", 6), "Exact fit needs no fragmentation");

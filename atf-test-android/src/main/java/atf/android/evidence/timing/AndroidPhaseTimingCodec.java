@@ -57,6 +57,7 @@ public final class AndroidPhaseTimingCodec {
     }
 
     private static long number(Properties input, String key) { return Long.parseLong(required(input, key)); }
+
     private static String required(Properties input, String key) {
         String value = input.getProperty(key);
         if (value == null || value.isBlank()) throw new IllegalArgumentException("Missing Android timing field: " + key);

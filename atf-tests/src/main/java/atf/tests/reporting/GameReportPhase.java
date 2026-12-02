@@ -19,6 +19,7 @@ public final class GameReportPhase implements AtfReportPorts.Phase {
     GameReportPhase(AtfReportPorts.Phase delegate, GameReportPresentation presentation) {
         this.delegate = delegate; this.presentation = presentation;
     }
+
     public static void optional(AtfReportPorts.Phase phase, ReportObservation observation) {
         if (!(phase instanceof GameReportPhase managed)) throw new IllegalArgumentException("Optional evidence requires a game report session");
         managed.optionalTouched = true;
@@ -27,23 +28,29 @@ public final class GameReportPhase implements AtfReportPorts.Phase {
         catch (IllegalArgumentException failure) { managed.incomplete(failure); throw failure; }
         if (keep) managed.observation(observation);
     }
+
     /** The producer has already attached complete values to this exact checkpoint. */
     public static AtfReportPorts.AssertionStep withCapturedValues(AtfReportPorts.Phase phase, String title) {
         if (!(phase instanceof GameReportPhase managed)) throw new IllegalArgumentException("Captured values require a game report session");
         return managed.assertionStep(title, false);
     }
+
     @Override public boolean supportsObservations() { return delegate.supportsObservations(); }
+
     @Override public void observation(ReportObservation observation) {
         try { presentation.required(observation).forEach(delegate::observation); }
         catch (IllegalArgumentException failure) { incomplete(failure); throw failure; }
     }
+
     private void incomplete(IllegalArgumentException failure) {
         if (presentation.refusal == null) presentation.refusal = failure;
         delegate.observation(new ReportObservation("Audit completeness — INCOMPLETE", List.of(
                 new ReportField("Audit acceptance", "INCOMPLETE"), new ReportField("Reason", failure.getMessage()),
                 new ReportField("Business outcome", "The captured outcome is independent; publication refusal is not a new game result")), List.of(), List.of()));
     }
+
     @Override public AtfReportPorts.AssertionStep startAssertionStep(String title) { return assertionStep(title, true); }
+
     private AtfReportPorts.AssertionStep assertionStep(String title, boolean captureFullValues) {
         var first = delegate.startAssertionStep(title);
         return new AtfReportPorts.AssertionStep() {
@@ -53,6 +60,7 @@ public final class GameReportPhase implements AtfReportPorts.Phase {
                 if (completed) throw new IllegalStateException("Assertion group is complete");
                 rows.addAll(List.copyOf(values));
             }
+
             @Override public void complete(AtfReportStatus status) {
                 if (completed) throw new IllegalStateException("Assertion group is complete");
                 int size = presentation.policy.rowsPerGroup();
@@ -70,11 +78,13 @@ public final class GameReportPhase implements AtfReportPorts.Phase {
                 completed = true;
                 if (captureFullValues) completeValues(title, rows);
             }
+
             @Override public void close() {
                 if (!completed) complete(rows.stream().map(AtfAssertion::resultStatus).reduce(AtfReportStatus.INFO, AtfReportStatus::worst));
             }
         };
     }
+
     private void completeValues(String title, List<AtfAssertion> rows) {
         var bodies = new ArrayList<ReportObservation.Body>();
         for (int i = 0; i < rows.size(); i++) {
@@ -86,16 +96,24 @@ public final class GameReportPhase implements AtfReportPorts.Phase {
         if (!bodies.isEmpty()) observation(new ReportObservation("Complete comparison values — " + title,
                 List.of(new ReportField("Original assertion group", title)), bodies, List.of()));
     }
+
     private static ReportObservation.Body body(String label, String value) {
         return new ReportObservation.Body(label, value, ReportObservation.Format.TEXT);
     }
+
     private void inventory() {
         if (optionalTouched && !inventoried) { observation(presentation.inventory()); inventoried = true; }
     }
+
     @Override public void executionTiming(ReportPhaseTiming timing) { delegate.executionTiming(timing); }
+
     @Override public AtfReportPorts.Request startRequest(String title, String method, String path) { return delegate.startRequest(title, method, path); }
+
     @Override public void detail(String name, String value) { delegate.detail(name, value); }
+
     @Override public void diagnostic(ReportPhaseDiagnostic.Kind kind, String message) { delegate.diagnostic(kind, message); }
+
     @Override public void complete(AtfReportStatus status) { inventory(); delegate.complete(status); }
+
     @Override public void close() { inventory(); delegate.close(); }
 }

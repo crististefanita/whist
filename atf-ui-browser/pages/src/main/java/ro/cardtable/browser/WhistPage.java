@@ -108,6 +108,7 @@ public final class WhistPage {
     private static final class Value implements Storage, ro.whistlab.app.highscores.HighScoreRepository.Storage {
         private String value;
         @Override public String read() { return value; }
+
         @Override public void write(String next) { value = next; }
     }
 }

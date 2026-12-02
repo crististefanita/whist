@@ -10,6 +10,7 @@ public final class PlayerSeatMetricsComponentTest extends atf.gradle.audit.Gradl
         assertEquals("Name typography is supplied once", 13, SeatTypography.NAME_SP);
         assertEquals("Fact typography is supplied once", 11, SeatTypography.FACT_SP);
     }
+
     @Test public void oneBadgeSlotUsesTheTallerMeasuredPhaseLabel() {
         atf.gradle.audit.GradleInputs.fixture("Measured phase badge heights", "bidding", 13, "playing", 24);
         assertEquals("The slot uses the taller playing label", 24,

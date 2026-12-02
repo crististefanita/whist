@@ -20,10 +20,13 @@ public record CapturedInvocation(AssertionAuditReport.Identity identity, String 
         if (inputs.stream().filter(i -> i.name().equals("JUnit invocation identity")).count()!=1)
             throw new IllegalArgumentException("One original JUnit identity is required");
     }
+
     public String id() { return inputs.stream().filter(i -> i.name().equals("JUnit invocation identity")).findFirst().orElseThrow().value(); }
+
     public ComponentAssertionAudit.Result result() {
         return new ComponentAssertionAudit.Result(phases.stream().map(Phase::restore).toList(),outcome,null,false);
     }
+
     public static CapturedInvocation capture(AssertionAuditReport.Identity identity, String scenario,
             List<ComponentInputs.Entry> inputs, ComponentAssertionAudit.Result result,
             atf.reporting.security.SensitiveDataRedactor redactor) {
@@ -40,6 +43,7 @@ public record CapturedInvocation(AssertionAuditReport.Identity identity, String 
             if (elapsedNanos == null ? intervals!=0 : elapsedNanos<0 || intervals<=0)
                 throw new IllegalArgumentException("Invalid original invocation timing");
         }
+
         ComponentAssertionAudit.PhaseResult restore() {
             return new ComponentAssertionAudit.PhaseResult(phase,checks,outcome,diagnostic,
                     elapsedNanos==null ? Optional.empty() : Optional.of(new InvocationTimer.Snapshot(Duration.ofNanos(elapsedNanos),intervals)));

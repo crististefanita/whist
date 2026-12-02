@@ -74,6 +74,7 @@ class AndroidUiDriverCaptureTimingTest {
             public AdbClient.Result run(String... args) {
                 throw new AssertionError("Image-only capture must not request a hierarchy");
             }
+
             public AdbClient.BinaryResult runBinary(String... args) throws IOException {
                 int attempt = attempts.incrementAndGet();
                 if (attempt == 1) return new AdbClient.BinaryResult(0, new byte[0], "", List.of(args));
@@ -99,6 +100,7 @@ class AndroidUiDriverCaptureTimingTest {
             public AdbClient.Result run(String... args) {
                 throw new AssertionError("Image-only capture must not request a hierarchy");
             }
+
             public AdbClient.BinaryResult runBinary(String... args) throws InterruptedException {
                 attempts.incrementAndGet();
                 throw interrupted;
@@ -128,6 +130,7 @@ class AndroidUiDriverCaptureTimingTest {
                 }
                 return new AdbClient.Result(0, "UI hierarchy dumped to: fixture", List.of(args));
             }
+
             public AdbClient.BinaryResult runBinary(String... args) {
                 ticks.addAndGet(30_000_000L);
                 if (fail) throw new UnsupportedOperationException("Controlled failed capture");
@@ -135,6 +138,7 @@ class AndroidUiDriverCaptureTimingTest {
             }
         };
     }
+
     private static byte[] wholeFixture() throws Exception {
         var image = new BufferedImage(200, 400, BufferedImage.TYPE_INT_RGB);
         var random = new Random(105);

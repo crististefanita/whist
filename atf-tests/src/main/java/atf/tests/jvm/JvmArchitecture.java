@@ -62,6 +62,11 @@ public final class JvmArchitecture {
         }
         adapters.properties().stream().map(Map.Entry::getKey).filter(path -> !observedAdapters.contains(path))
                 .forEach(path -> diagnostics.add(path + ": GOV-BOUNDARY-STALE: missing production source"));
+        JavaMethodSpacing.inspectFiles(inventory.files().stream().map(JvmSourceInventory.SourceFile::file).toList())
+                .forEach((file, findings) -> findings.forEach(finding -> diagnostics.add(
+                        JvmSourceInventory.relative(root, file) + ":" + finding.line()
+                                + ": GOV-METHOD-SPACING: insert a blank line before " + finding.method()
+                                + " and its comments or annotations")));
         packages.values().forEach(files -> files.sort(String::compareTo));
         diagnostics.addAll(PackageCohesionRules.check(packages, policy.get("packageLimit").intValue(), reviews));
         return new Report(inventory.modules(), inventory.sourceSets(), inventory.files().size(), packages.size(),

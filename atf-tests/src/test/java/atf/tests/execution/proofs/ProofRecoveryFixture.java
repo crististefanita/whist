@@ -33,15 +33,18 @@ final class ProofRecoveryFixture {
             Files.writeString(root.resolve(name + ".count"), "executed\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
             return root;
         }
+
         @Test @Order(1) void preserved() throws Exception {
             observed("preserved");
             AuditedAssertions.assertEquals("original comparison", "original comparison", "Original evaluated values are preserved");
         }
+
         @Test @Order(2) void resumable() throws Exception {
             Path root = observed("resumable");
             if (Files.exists(root.resolve("halt")) && !Files.exists(root.resolve("allow-pass"))) Runtime.getRuntime().halt(23);
             AuditedAssertions.assertTrue(Files.exists(root.resolve("allow-pass")), "The controlled root cause must be resolved before PASS");
         }
+
         @Test @Order(3) void pending() throws Exception {
             observed("pending");
             AuditedAssertions.assertTrue(true, "The known pending static invocation runs exactly once");

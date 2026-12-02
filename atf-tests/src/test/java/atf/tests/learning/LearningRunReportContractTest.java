@@ -29,10 +29,12 @@ class LearningRunReportContractTest {
     @TempDir Path folder;
     @BeforeEach void retainOwnedArtifacts(TestInfo info)throws Exception{String output=System.getProperty("atf.learning.contractOutput","");
         if(!output.isBlank()){folder=Path.of(output).resolve(info.getTestMethod().orElseThrow().getName());Files.createDirectories(folder);}}
+
     @Test void standaloneInvocationsPreserveFullTypedContextOutcomeAndTiming()throws Exception{
         var inputs=List.of(input("owner-a","PASS"),input("owner-b","FAIL"));Path html=folder.resolve("standalone.html");var result=LearningRunReport.publish(html,inputs,FIXTURE_REPORT);AuditedAssertions.assertEquals(2,result.invocations());AuditedAssertions.assertEquals(4,
             result.comparisons());AuditedAssertions.assertEquals(26_000_002,result.executionNanos());AuditedAssertions.assertEquals(4,LearningReportHtmlAudit.verify(html,inputs));
     }
+
     @Test void missingLastRowCrossOwnerFailedVerdictAndTimingMutantsAreRefused()throws Exception{
         var inputs=List.of(input("owner-a","PASS"),input("owner-b","FAIL"));Path html=folder.resolve("mutant-source.html");LearningRunReport.publish(html,inputs,FIXTURE_REPORT);String source=Files.readString(html);
             AuditedAssertions.assertDoesNotThrow(()->LearningReportHtmlAudit.verify(html,inputs));
@@ -46,6 +48,7 @@ class LearningRunReportContractTest {
             AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningReportHtmlAudit.verify(doc,inputs),mutation);
         }
     }
+
     @Test void shortJsonAndLongBoundedCellsRetainTheirFullOwnedComparisonBody()throws Exception{
         var receipt=fixture("structured","PASS");var rows=(ArrayNode)receipt.path("checkpoints").get(0).path("comparisons");var structured=rows.addObject();structured.put("name","Structured sequence");structured.set("expected",
             JSON.valueToTree(List.of(1,2,3)));structured.set("actual",JSON.valueToTree(List.of(1,2,3)));structured.put("passed",true);rows.addObject().put("name","Long text").put("expected","z".repeat(600)).put("actual",
@@ -54,12 +57,14 @@ class LearningRunReportContractTest {
         Path file=folder.resolve("structured.json");byte[] bytes=JSON.writeValueAsBytes(receipt);Files.write(file,bytes);var inputs=List.of(new LearningRunReport.Input(file,receipt,LearningRunReport.hash(bytes)));Path
             html=folder.resolve("structured.html");LearningRunReport.publish(html,inputs,FIXTURE_REPORT);AuditedAssertions.assertEquals(5,LearningReportHtmlAudit.verify(html,inputs));
     }
+
     @Test void skipAndErrorKeepTheirOriginalOutcomeAndEmptySelectionsCannotPass()throws Exception{
         var inputs=List.of(input("active","PASS"),input("skip","SKIP"),input("error","ERROR"));Path html=folder.resolve("outcomes.html");LearningRunReport.publish(html,inputs,FIXTURE_REPORT);AuditedAssertions.assertEquals(2,LearningReportHtmlAudit.verify(html,
             inputs));AuditedAssertions.assertEquals("FAIL",LearningRunReport.capturedSummary(inputs).capturedStatus());AuditedAssertions.assertEquals(2,LearningRunReport.capturedSummary(inputs).comparisons());
         AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.publish(folder.resolve("empty.html"),List.of(),FIXTURE_REPORT));AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.publish(folder.resolve("all-skip.html"),
             List.of(input("only-skip","SKIP")),FIXTURE_REPORT));
     }
+
     @Test void zeroDetailContradictoryPassAndChangedClosedSourceAreRefused()throws Exception{
         var pass=fixture("nominal","PASS");((ArrayNode)pass.path("checkpoints")).removeAll();AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.validate(pass));
         var contradiction=fixture("contradiction","FAIL");contradiction.put("status","PASS");AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.validate(contradiction));
@@ -67,12 +72,14 @@ class LearningRunReportContractTest {
             unknownSchema=fixture("unknown-schema","PASS");unknownSchema.put("schemaVersion",99);AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.validate(unknownSchema));
         var source=input("immutable","PASS");Files.writeString(source.source(),"{}");AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.publish(folder.resolve("changed.html"),List.of(source),FIXTURE_REPORT));
     }
+
     @Test void localInterningPreservesDifferentLongValuesWithoutUsingTheirVerdict(){
         var cp=JSON.createObjectNode();cp.putObject("context").put("scores","a".repeat(500));var rows=cp.putArray("comparisons");rows.addObject().put("name","Different after preview").put("expected","a".repeat(500)).put("actual",
             "a".repeat(499)+"b").put("passed",false);rows.addObject().put("name","Same payload").put("expected","a".repeat(500)).put("actual","a".repeat(500)).put("passed",true);
         var encoded=InlineComparisonValues.encode(cp);AuditedAssertions.assertEquals(1,encoded.path("values").size());AuditedAssertions.assertEquals(rows,InlineComparisonValues.decode(encoded,cp.path("context")));
             ((ObjectNode)encoded.path("rows").get(0).path("actual")).put("valueRef","missing");AuditedAssertions.assertThrows(IllegalArgumentException.class,()->InlineComparisonValues.decode(encoded,cp.path("context")));
     }
+
     @Test void missingSelectedReceiptCannotBeTurnedIntoASmallerAcceptedSuite()throws Exception{
         var inputs=List.of(input("selected-a","PASS"),input("selected-b","PASS"));var manifest=JSON.createObjectNode();manifest.put("schemaVersion",1);manifest.put("capturedGameplayInvocations",2);manifest.put(
             "capturedQualityInvocations",0);var
@@ -80,6 +87,7 @@ class LearningRunReportContractTest {
             input.receipt().path("invocationId").asText());Path file=folder.resolve("selection.json");Files.writeString(file,manifest.toString());AuditedAssertions.assertEquals(2,LearningRunReport.load(folder,file).size());entries.remove(1);
             Files.writeString(file,manifest.toString());AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningRunReport.load(folder,file));
     }
+
     @ParameterizedTest @EnumSource(EvidencePolicy.DetailLevel.class)
     void everyModePreservesChunkedCheckpointAndIndependentLastFailure(EvidencePolicy.DetailLevel mode)throws Exception{
         var receipt=fixture("segmented-"+mode,"FAIL");
@@ -103,8 +111,10 @@ class LearningRunReportContractTest {
         var parts=context.select("pre");AuditedAssertions.assertTrue(parts.size()>2);
         parts.first().remove();AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningReportHtmlAudit.verify(doc,inputs));
     }
+
     private LearningRunReport.Input input(String id,String status)throws Exception{var receipt=fixture(id,status);Path file=folder.resolve(id+".json");byte[] data=JSON.writeValueAsBytes(receipt);Files.write(file,data);return new
         LearningRunReport.Input(file,receipt,LearningRunReport.hash(data));}
+
     private static ObjectNode fixture(String id,String status){
         var r=JSON.createObjectNode();r.put("schemaVersion",1);r.put("runId","controlled-report-contract");r.put("invocationId",id);r.put("className","controlled.Component");r.put("methodName","sameName");
             r.putObject("parameters").put("caseId",id);r.put("startedAt","2026-11-02T17:00:00Z");r.put("endedAt","2026-11-02T17:00:00.013Z");r.put("durationNanos",13_000_001);r.put("status",status);

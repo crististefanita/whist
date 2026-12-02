@@ -20,5 +20,6 @@ public final class EvidenceTextParts {
         }
         return List.copyOf(parts);
     }
+
     private EvidenceTextParts() { }
 }

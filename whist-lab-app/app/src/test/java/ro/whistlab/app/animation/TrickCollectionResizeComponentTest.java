@@ -261,11 +261,17 @@ public class TrickCollectionResizeComponentTest extends atf.gradle.audit.GradleA
         CompletedTrickPause.DisplayState display;
         GamePhase nextPhase;
         Harness(GameSession game) { this.game = game; }
+
         void enter() { navigation.show(AppNavigation.Screen.GAME); show(); }
+
         void cancel() { refresh.cancel(); suspend(); }
+
         void suspend() { timeline.suspend(now); if (run != null) run.cancel(); }
+
         void drain() { for (var event : List.copyOf(queue)) event.run(); }
+
         ControlledCollectionSurface surface() { return surfaces.get(surfaces.size() - 1); }
+
         void show() {
             if (!foreground) return;
             refresh.cancel();

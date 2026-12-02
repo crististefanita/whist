@@ -22,6 +22,7 @@ public final class HumanBidContextComponentTest extends atf.gradle.audit.GradleA
             assertEquals("selection.selected(game).orElseThrow() must equal 1", 1, selection.selected(game).orElseThrow());
         }
     }
+
     @Test public void theDealerCannotSelectTheOtherwiseCertainWinningBidWhenItIsForbidden() {
         var game = BidSelectionFixtures.deal(List.of(new Card(Suit.SPADES, 14)), Trump.SPADES, 0);
         for (int seat = 1; seat < 4; seat++) game.submitBid(seat, 0);

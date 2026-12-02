@@ -112,9 +112,13 @@ class RomanianExpertExtentReportTest {
             p.setProperty("screenshotCheckpoints",""+images.size());p.setProperty("inlinePngUris",""+uris);p.setProperty("uniquePngByteHashes",""+hashes.size());p.setProperty("report.bytes",""+Files.size(report));
             p.setProperty("report.sha256",hashFile(report));try(var out=Files.newOutputStream(proof)){p.store(out,"Complete text and exact decoded PNG bytes verified");}
     }
+
     private static Properties load(Path p)throws Exception{Properties r=new Properties();try(var in=Files.newInputStream(p)){r.load(in);}return r;}
+
     private static String hash(byte[] b)throws Exception{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(b));}
+
     private static String hashFile(Path p)throws Exception{var d=java.security.MessageDigest.getInstance("SHA-256");try(var in=Files.newInputStream(p)){byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1)d.update(b,0,n);}return
         HexFormat.of().formatHex(d.digest());}
+
     private static ReportObservation.Artifact artifact(Path p){try{return new ReportObservation.Artifact(p.getFileName().toString(),p.toUri(),hashFile(p));}catch(Exception e){throw new IllegalStateException(e);}}
 }

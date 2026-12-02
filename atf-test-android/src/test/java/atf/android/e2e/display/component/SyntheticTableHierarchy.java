@@ -75,11 +75,14 @@ final class SyntheticTableHierarchy {
         }
         return xml.append("</node></node></hierarchy>").toString();
     }
+
     private int px(int dp){return (int)Math.round(dp*density);}
+
     private String bounds(int x,int y,int width,int height){
         int left=origin+px(x),top=px(y);
         return "["+left+","+top+"]["+(left+px(width))+","+(top+px(height))+"]";
     }
+
     private static String node(String type,String text,String description,String bounds){
         return "<node class=\""+type+"\" text=\""+text+"\" content-desc=\""+description+"\" bounds=\""+bounds+"\"/>";
     }

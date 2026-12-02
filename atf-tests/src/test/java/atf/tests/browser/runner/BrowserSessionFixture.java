@@ -59,6 +59,7 @@ final class BrowserSessionFixture {
     void event(String name) {
         events.add(name); var failure=failures.get(name); if(failure!=null) throw failure;
     }
+
     @SuppressWarnings("unchecked") private static Consumer<String> consumer(Object value) { return (Consumer<String>)value; }
     @FunctionalInterface private interface Call { Object invoke(String method,Object[] arguments); }
     private static <T>T stub(Class<T> type,Call call) {

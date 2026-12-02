@@ -32,10 +32,12 @@ public class IndependentPlayerModelTest extends atf.gradle.audit.GradleAuditedTe
         assertFalse("IndependentPlayer.feasible(new int[]{-1}, new int[4], new boolean[1][4]) must remain false", IndependentPlayer.feasible(new int[]{-1},new int[4],new boolean[1][4]));
         assertFalse("IndependentPlayer.feasible(new int[]{0}, new int[]{-1, 0, 0, 0}, new boolean[1][4]) must remain false", IndependentPlayer.feasible(new int[]{0},new int[]{-1,0,0,0},new boolean[1][4]));
     }
+
     private static boolean brute(int[] need,int[] counts,boolean[][] voids,int seat){
         if(seat==need.length)return true;if(need[seat]==0)return brute(need,counts,voids,seat+1);
         for(int suit=0;suit<4;suit++)if(counts[suit]>0&&!voids[seat][suit]){need[seat]--;counts[suit]--;boolean ok=brute(need,counts,voids,seat);counts[suit]++;need[seat]++;if(ok)return true;}return false;
     }
+
     @Test public void oneCardProbabilityMatchesEveryOrderedOpponentDealForLeaderFollowerAndTrump(){
         for(int seat=0;seat<4;seat++)for(int trump:new int[]{0,1,4})for(int own:List.of(5,9,12,18,25,38,51)){
             int turned=trump==4?-1:trump*13+6;if(turned==own)turned=trump*13+7;
@@ -47,13 +49,17 @@ public class IndependentPlayerModelTest extends atf.gradle.audit.GradleAuditedTe
             assertEquals(wins[0]/(double)wins[1],IndependentPlayer.oneCardWinChance(p),1e-12);
         }
     }
+
     private static void enumerate(List<Integer> pool,int[] cards,int own,int seat,int trump,int[] count){
         if(seat==4){int best=0,led=cards[0]/13;for(int s=1;s<4;s++)if(power(cards[s],led,trump)>power(cards[best],led,trump))best=s;count[1]++;if(best==own)count[0]++;return;}
         if(seat==own){enumerate(pool,cards,own,seat+1,trump,count);return;}
         for(int i=0;i<pool.size();i++){int c=pool.remove(i);cards[seat]=c;enumerate(pool,cards,own,seat+1,trump,count);pool.add(i,c);}
     }
+
     private static int power(int card,int led,int trump){return (card/13==trump?200:card/13==led?100:0)+card%13;}
+
     private static List<IndependentPlayer.Seat> seats(int remaining){return List.of(new IndependentPlayer.Seat(remaining,null,0,0),new IndependentPlayer.Seat(remaining,null,0,0),new IndependentPlayer.Seat(remaining,null,0,0),new IndependentPlayer.Seat(remaining,null,0,0));}
+
     @Test public void lastBidNeverChoosesForbiddenContractEvenWithCertainOneCardWin(){
         var players=new ArrayList<>(seats(1));for(int s=0;s<3;s++)players.set(s,new IndependentPlayer.Seat(1,0,0,0));
         var p=new IndependentPlayer.Position(3,3,1,0,List.of(12),players,List.of(),List.of(),5);
@@ -61,6 +67,7 @@ public class IndependentPlayerModelTest extends atf.gradle.audit.GradleAuditedTe
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "p", p, "players", players);
         assertEquals("IndependentPlayer.bid(p).value() must equal 0", 0,IndependentPlayer.bid(p).value());
     }
+
     @Test public void constrainedSamplerKeepsCardOwnershipCountsAndVoidEvidenceAcrossAllRandomDraws(){
         // Seat1 publicly discarded a diamond on a heart lead: both hearts and trumps are exhausted there.
         var history=List.of(new IndependentPlayer.Play(0,18),new IndependentPlayer.Play(1,44),new IndependentPlayer.Play(2,19),new IndependentPlayer.Play(3,20));
@@ -72,6 +79,7 @@ assertNotNull("hands is available", hands);var all=new HashSet<Integer>();
             assertEquals("hands.get(0) must equal p.hand()", p.hand(),hands.get(0));
         }
     }
+
     @Test public void currentTrickDiscardConstrainsIndependentWorldsEvenWhenHistoryOmitsItsSuffix(){
         var partial=List.of(new IndependentPlayer.Play(0,18),new IndependentPlayer.Play(1,44));
         var offSuit=new IndependentPlayer.Position(2,3,2,0,List.of(31),seats(1),partial,List.of(),5);
@@ -92,6 +100,7 @@ assertNotNull("hands is available", hands);var all=new HashSet<Integer>();
         for(int seed=0;seed<96;seed++)canStillHoldTrump|=IndependentPlayer.deal(forcedTrump,new Random(seed)).get(1).stream().anyMatch(c->c/13==0);
         assertTrue("A forced trump proves the led-suit void, not a trump void",canStillHoldTrump);
     }
+
     @Test public void independentCardOrderEnumeratesEverySmallPubliclyFeasibleWorld(){
         // Eight-card no-trump hand: after six completed tricks only six hidden cards remain.
         // Public voids constrain 19 legal assignments across clubs, diamonds and spades.
@@ -113,6 +122,7 @@ assertNotNull("hands is available", hands);var all=new HashSet<Integer>();
             assertTrue("world.get(1).stream().noneMatch((c)->c / 13 == 0 || c / 13 == 3) must hold", world.get(1).stream().noneMatch(c->c/13==0||c/13==3));
             assertTrue("world.get(3).stream().noneMatch((c)->c / 13 == 2 || c / 13 == 3) must hold", world.get(3).stream().noneMatch(c->c/13==2||c/13==3));}
     }
+
     @Test public void twoCardSolverMatchesAnOracleUsingRealEngineTransitionsAndTerminalScores(){
         var random=new Random(729);for(int k=0;k<24;k++){
             var deck=new ArrayList<>(GameRules.deck(GameMode.ROMANIAN_WHIST,4));Collections.shuffle(deck,random);var deal=new ArrayList<List<Card>>();for(int s=0;s<4;s++)deal.add(new ArrayList<>(deck.subList(2*s,2*s+2)));
@@ -125,6 +135,7 @@ atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "branch"
 assertArrayEquals("world="+k+" first="+first,oracle(branch),IndependentPlayer.exactAfter(p,world,id(first),goals));}
         }
     }
+
     @Test public void feasibleLateGameIsNotLostWhenEveryRejectionAttemptTakesTheWrongSuit()throws Exception{
         // Last two cards: our diamonds, unrestricted seat1 clubs, and seats2/3 spades/hearts.
         var actual=List.of(List.of(card(3,7),card(3,8),card(3,14),card(3,13),card(3,12),card(2,9),card(2,10),card(2,11)),List.of(card(2,7),card(2,8),card(2,14),card(2,13),card(2,12),card(3,9),card(3,10),card(3,11)),List.of(card(0,7),card(0,8),card(0,9),card(0,10),card(0,11),card(0,12),card(0,13),card(0,14)),List.of(card(1,7),card(1,8),card(1,9),card(1,10),card(1,11),card(1,12),card(1,13),card(1,14)));
@@ -138,19 +149,26 @@ assertArrayEquals("world="+k+" first="+first,oracle(branch),IndependentPlayer.ex
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "actual", actual, "game", game, "method", method, "old", old, "p", p, "rounds", rounds, "s", s);
         assertNull("method.invoke(null, old, identityShuffle()) remains absent", method.invoke(null,old,identityShuffle()));var rescued=IndependentPlayer.deal(p,identityShuffle());assertNotNull("rescued is available", rescued);assertEquals("rescued.get(1).size() must equal 2", 2,rescued.get(1).size());assertTrue("rescued.get(1).stream().allMatch((c)->c / 13 == 2) must hold", rescued.get(1).stream().allMatch(c->c/13==2));
     }
+
     private static Random identityShuffle(){return new Random(){@Override public int nextInt(int bound){return bound-1;}};}
+
     private static Card card(int suit,int rank){return new Card(Suit.values()[suit],rank);}
+
     private static int id(Card c){return c.suit().ordinal()*13+c.rank()-2;}
+
     private static int[] oracle(GameSession game){
         var s=game.snapshot();if(s.phase()!=GamePhase.PLAYING)return s.players().stream().mapToInt(GameSession.PlayerSnapshot::tricksWon).toArray();
         int actor=s.currentSeat();var choices=new ArrayList<>(GameRules.legalCards(s.players().get(actor).hand(),s.currentTrick().isEmpty()?null:s.currentTrick().get(0).card().suit(),s.trump(),s.mode()));choices.sort(Comparator.comparingInt(IndependentPlayerModelTest::id));int[] best=null;
         for(Card c:choices){var branch=copyGame(game);branch.playCard(actor,c);int[] value=oracle(branch);if(best==null||valueScore(value,s,actor)>valueScore(best,s,actor)||valueScore(value,s,actor)==valueScore(best,s,actor)&&rivalScore(value,s,actor)<rivalScore(best,s,actor))best=value;}return best;
     }
+
     private static GameSession copyGame(GameSession game){
         var s=game.snapshot();var deal=new ArrayList<List<Card>>();for(var p:s.players())deal.add(new ArrayList<>(p.hand()));for(var play:s.history())deal.get(play.seat()).add(play.card());
         var copy=GameSession.fromDeal(new GameConfig(4,GameMode.ROMANIAN_WHIST,AiDifficulty.EXPERT,0),deal,s.trump(),s.dealerSeat());
         for(int i=1;i<=4;i++){int seat=(s.dealerSeat()+i)%4;copy.submitBid(seat,s.players().get(seat).bid());}for(var play:s.history())copy.playCard(play.seat(),play.card());return copy;
     }
+
     private static int valueScore(int[] value,GameSession.Snapshot s,int seat){return GameRules.scoreDelta(value[seat],s.players().get(seat).bid(),GameMode.ROMANIAN_WHIST);}
+
     private static int rivalScore(int[] value,GameSession.Snapshot s,int actor){int best=Integer.MIN_VALUE;for(int seat=0;seat<4;seat++)if(seat!=actor)best=Math.max(best,valueScore(value,s,seat));return best;}
 }

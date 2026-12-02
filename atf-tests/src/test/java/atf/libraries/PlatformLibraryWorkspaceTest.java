@@ -19,14 +19,17 @@ class PlatformLibraryWorkspaceTest {
         Files.createDirectory(root.resolve("atf-tests"));
         withRoot(root.resolve("child/..").toString(), () -> assertEquals(root, PlatformLibrarySurface.workspace()));
     }
+
     @Test void aMissingExplicitRootCannotSilentlyFallBackToTheCurrentProject() {
         withRoot(temporary.resolve("missing").toString(), () -> assertTrue(
                 assertThrows(IllegalStateException.class, PlatformLibrarySurface::workspace).getMessage().contains("explicit root=")));
     }
+
     @Test void aPomWithoutTheConsumerModuleIsNotAnExplicitWorkspace() throws Exception {
         Files.writeString(temporary.resolve("pom.xml"), "<project/>");
         withRoot(temporary.toString(), () -> assertThrows(IllegalStateException.class, PlatformLibrarySurface::workspace));
     }
+
     private static void withRoot(String value, Runnable verify) {
         String previous = System.getProperty("atf.governance.root");
         try { System.setProperty("atf.governance.root", value);verify.run(); }

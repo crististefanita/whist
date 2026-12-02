@@ -163,14 +163,21 @@ class WhistAiTrainingExtentReportTest {
             receipt.setProperty("report.bytes",""+Files.size(report));receipt.setProperty("report.sha256",hash(Files.readAllBytes(report)));try(var out=Files.newOutputStream(proof)){receipt.store(out,
             "Native J0 Extent; complete text and exact Base64 PNG bytes verified");}
     }
+
     private static List<Path> files(Path root,java.util.function.Predicate<Path> filter)throws Exception{if(!Files.isDirectory(root))return List.of();try(var walk=Files.walk(root)){return walk.filter(Files::isRegularFile).filter(
         filter).sorted().toList();}}
+
     private static Properties load(Path p)throws Exception{var r=new Properties();try(var in=Files.newInputStream(p)){r.load(in);}return r;}
+
     private static org.w3c.dom.Document parse(Path p)throws Exception{var f=javax.xml.parsers.DocumentBuilderFactory.newInstance();f.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd",false);f.setFeature(
         "http://xml.org/sax/features/external-general-entities",false);f.setFeature("http://xml.org/sax/features/external-parameter-entities",false);return f.newDocumentBuilder().parse(p.toFile());}
+
     private static long number(org.w3c.dom.Element e,String key){return Long.parseLong(e.getAttribute(key));}
+
     private static String hash(byte[] bytes)throws Exception{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));}
+
     private static ReportObservation.Artifact artifact(Path p){try{return new ReportObservation.Artifact(p.getFileName().toString(),p.toUri(),hash(Files.readAllBytes(p)));}catch(Exception e){throw new IllegalStateException(e);}}
+
     private static void observeFile(java.util.function.Consumer<ReportObservation> observe,Path p,String title)throws Exception{if(Files.exists(p))observe.accept(new ReportObservation(title,List.of(),List.of(new
         ReportObservation.Body("Complete evidence",Files.readString(p),ReportObservation.Format.TEXT)),List.of(artifact(p))));}
 }

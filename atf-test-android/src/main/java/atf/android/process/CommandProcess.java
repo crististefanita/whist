@@ -188,6 +188,7 @@ public final class CommandProcess {
 
     public record Output(int exitCode, byte[] stdout, String stderr) {
         public Output { stdout = stdout.clone(); }
+
         @Override public byte[] stdout() { return stdout.clone(); }
     }
 }

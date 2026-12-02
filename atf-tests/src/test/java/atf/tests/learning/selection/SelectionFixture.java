@@ -67,6 +67,7 @@ final class SelectionFixture {
     private static final class CountingReceipt extends ObjectNode {
         private final AtomicInteger snapshots;
         CountingReceipt(AtomicInteger snapshots) { super(JSON.getNodeFactory()); this.snapshots = snapshots; }
+
         @Override public ObjectNode deepCopy() {
             snapshots.incrementAndGet();
             var copy = new CountingReceipt(snapshots);

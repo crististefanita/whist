@@ -12,8 +12,10 @@ public final class SurfaceEpoch {
         sequence = Math.addExact(sequence, 1);
         return current;
     }
+
     public synchronized void requireCurrent(Ticket ticket) {
         if (ticket == null || ticket != current) throw new IllegalStateException("STALE_RENDER_OWNER");
     }
+
     public synchronized void dispose() { current = null; }
 }

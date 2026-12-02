@@ -45,6 +45,7 @@ public final class TableGeometry {
 
     public record VerticalBand(int top, int bottom) {
         public int height() { return bottom - top; }
+
         public int centeredTop(int contentHeight) { return top + (height() - contentHeight) / 2; }
     }
 

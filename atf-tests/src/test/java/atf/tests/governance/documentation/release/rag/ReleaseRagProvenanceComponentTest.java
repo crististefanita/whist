@@ -494,5 +494,6 @@ class ReleaseRagProvenanceComponentTest {
             return hashText(input);
         }
     }
+
     private static String hashUnchecked(Path file) { try { return hash(file); } catch (Exception error) { throw new RuntimeException(error); } }
 }

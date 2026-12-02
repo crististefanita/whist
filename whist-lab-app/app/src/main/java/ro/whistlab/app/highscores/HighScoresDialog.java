@@ -19,6 +19,7 @@ import ro.whistlab.app.profile.PlayerPreferences;
 /** A compact local ranking selector; recorded and sample rows remain distinguishable. */
 public final class HighScoresDialog {
     private HighScoresDialog() { }
+
     public static AlertDialog show(Context context, WhistUiText copy, HighScoreRepository repository,
             HighScores.Profile preferred, PlayerPreferences preferences) throws IOException {
         repository.board(preferred);
@@ -77,6 +78,7 @@ public final class HighScoresDialog {
                 }
                 render.run();
             }
+
             public void onNothingSelected(AdapterView<?> parent) { }
         };
         profiles.setOnItemSelectedListener(listener);
@@ -93,11 +95,13 @@ public final class HighScoresDialog {
         spinner.setAdapter(adapter);
         return spinner;
     }
+
     private static TextView label(Context context, String value, int size, boolean bold) {
         TextView view = new TextView(context);
         view.setText(value); view.setTextSize(size); view.setTextColor(0xff29362e);
         if (bold) view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         return view;
     }
+
     private static int dp(Context context, int value) { return Math.round(value * context.getResources().getDisplayMetrics().density); }
 }

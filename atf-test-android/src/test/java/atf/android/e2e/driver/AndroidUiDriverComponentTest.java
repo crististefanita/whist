@@ -35,6 +35,7 @@ class AndroidUiDriverComponentTest {
         assertTrue(UiHierarchy.matchesSpinnerLabel("romanian-streak-value", "Five-hand exact-contract bonus"));
         assertFalse(UiHierarchy.matchesSpinnerLabel("romanian-streak-value", "Game type"));
     }
+
     @Test
     void clippedScrollViewDoesNotPassAsACompleteFirstViewport() throws Exception {
         String hierarchy = """
@@ -246,6 +247,7 @@ class AndroidUiDriverComponentTest {
                     }
                     return new AdbClient.Result(0, result, List.of(arguments));
                 }
+
                 public AdbClient.BinaryResult runBinary(String... arguments) {
                     throw new AssertionError("Waiting must not capture a screenshot");
                 }

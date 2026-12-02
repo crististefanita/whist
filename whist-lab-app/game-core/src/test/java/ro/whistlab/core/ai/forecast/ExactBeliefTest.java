@@ -25,12 +25,14 @@ atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "example
 assertEquals("total must equal 24360", 24360,total);assertEquals(won/(double)total,MonteCarloAi.oneCardWinProbability(view),1e-12);
         }
     }
+
     @Test public void exactOneCardUtilityStillHonorsTheForbiddenLastBid(){
         var v=new MonteCarloAi.View(GameMode.ROMANIAN_WHIST,Trump.SPADES,3,3,1,List.of(new Card(Suit.SPADES,14)),List.of(new MonteCarloAi.Seat(1,0,0),new MonteCarloAi.Seat(1,0,0),new MonteCarloAi.Seat(1,0,0),new MonteCarloAi.Seat(1,null,0)),List.of(),List.of(),new Card(Suit.SPADES,8));
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "v", v);
         assertEquals(1,MonteCarloAi.oneCardWinProbability(v),0);assertEquals("MonteCarloAi.chooseBid(v) must equal 0", 0,MonteCarloAi.chooseBid(v));
     }
+
     @Test public void lastTwoCardsEnumerateAllNinetyDistinctConsistentDeals(){
         var history=new ArrayList<PlayedCard>();for(int suit=0;suit<3;suit++)for(int high:new int[]{10,14}){
             history.add(new PlayedCard(0,new Card(Suit.values()[suit],high)));for(int seat=1;seat<4;seat++)history.add(new PlayedCard(seat,new Card(Suit.values()[suit],high-4+seat)));
@@ -43,6 +45,8 @@ assertEquals("worlds.size() must equal 90", 90,worlds.size());assertEquals("new 
         for(var world:worlds){Set<Card> seen=new HashSet<>();for(var hand:world){assertEquals("hand.size() must equal 2", 2,hand.size());for(Card c:hand){assertEquals("c.suit() must equal Suit.DIAMONDS", Suit.DIAMONDS,c.suit());assertTrue("seen.add(c) must hold", seen.add(c));}}assertEquals("seen.size() must equal 8", 8,seen.size());}
         var decision=MonteCarloAi.chooseCard(v);assertTrue("decision.candidates().stream().allMatch((c)->c.samples() == 90) must hold", decision.candidates().stream().allMatch(c->c.samples()==90));assertTrue("decision.method().contains(\"exhaustively enumerated\") must hold", decision.method().contains("exhaustively enumerated"));
     }
+
     private static int id(Card c){return c.suit().ordinal()*13+c.rank()-2;}
+
     private static int power(int c,int led){return (c/13==0?200:c/13==led?100:0)+c%13;}
 }

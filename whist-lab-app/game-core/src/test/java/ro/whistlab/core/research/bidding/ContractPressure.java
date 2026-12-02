@@ -92,6 +92,7 @@ final class ContractPressure {
         boolean[] unavailable=seen(v);for(Card c:v.hand())unavailable[id(c)]=true;
         return masterTrumps(v,v.hand(),unavailable);
     }
+
     static boolean irrecoverable(MonteCarloAi.View v) {
         if(v.seats().get(v.seat()).bid()==null)return false;
         int[] bids=v.seats().stream().mapToInt(s->s.bid()==null?0:s.bid()).toArray();
@@ -99,9 +100,11 @@ final class ContractPressure {
         var q=state(v.seat(),bids,won,remaining,v.trick().size());
         return q.impossible()||q.needed()<guaranteedOwnTricks(v);
     }
+
     static int masterTrumps(MonteCarloAi.View v,List<Card> hand,boolean[] unavailable) {
         int count=0;for(Card c:hand)if(isMasterTrump(v,c,unavailable))count++;return count;
     }
+
     private static boolean isMasterTrump(MonteCarloAi.View v,Card c,boolean[] unavailable) {
         if(c.suit().ordinal()!=v.trump().ordinal())return false;
         for(int r=c.rank()+1;r<=14;r++)if(!unavailable[c.suit().ordinal()*13+r-2])return false;
@@ -142,12 +145,15 @@ final class ContractPressure {
         }
         return result;
     }
+
     private static double combinations(int available,int count) {
         if(available<count||available<0)return 0;double result=1;
         for(int i=1;i<=count;i++)result=result*(available-i+1)/i;return result;
     }
+
     static boolean preferSalvage(double points,double misses,double rival,double bestPoints,double bestMisses,double bestRival){
         return points>bestPoints+1e-9||Math.abs(points-bestPoints)<1e-9&&(misses>bestMisses+1e-9||Math.abs(misses-bestMisses)<1e-9&&rival<bestRival);
     }
+
     static int id(Card c){return c.suit().ordinal()*13+c.rank()-2;}
 }

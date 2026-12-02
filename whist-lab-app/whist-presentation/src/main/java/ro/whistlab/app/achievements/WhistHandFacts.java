@@ -10,6 +10,7 @@ import ro.whistlab.core.session.ScoreHistory;
 /** Immutable, ledger-derived facts for every completed hand observed in a saved session. */
 record WhistHandFacts(int number, int size, int bid, int tricks, boolean positiveSeriesAward, int exactStreak) {
     boolean exact() { return bid == tricks; }
+
     boolean inLearningRange() { return size >= 2 && size <= 8; }
 
     boolean exactZeroLarge() { return exact() && bid == 0 && size >= 6 && size <= 8; }

@@ -29,6 +29,7 @@ public final class AndroidSurfaceObservation {
         return new RenderedSurface(ticket.owner(), ticket.revision(),
                 root.getResources().getDisplayMetrics().density, regions);
     }
+
     private static RenderedSurface.Region measure(View root, Binding binding, int[] origin) {
         var view = binding.view();
         if (view.getRootView() != root.getRootView()) throw new IllegalStateException("FOREIGN_NATIVE_VIEW: " + binding.id());

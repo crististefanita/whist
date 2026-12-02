@@ -32,6 +32,7 @@ class InvocationCaptureUnitTest {
         assertThrows(java.io.IOException.class,()->new ComponentCaptureJournal(directory).append(record));
         assertEquals(hash,ComponentCaptureJournal.sha256(Files.readAllBytes(file)));
     }
+
     @Test void checkpointWriteFailuresRemainFatalEvenIfJUnitWouldOnlyLogListenerFailures() throws Exception {
         Path blocked=directory.resolve("not-a-directory");Files.writeString(blocked,"owned fixture");
         var checkpoint=new InvocationCheckpoint(blocked,"controlled", "{}".getBytes(java.nio.charset.StandardCharsets.UTF_8));
@@ -39,6 +40,7 @@ class InvocationCaptureUnitTest {
         var retained=assertThrows(java.io.IOException.class,checkpoint::requireSaved);
         assertSame(error.getCause(),retained.getCause());assertTrue(retained.getMessage().contains("CHECKPOINT_WRITE"));
     }
+
     @Test void interruptionBeforeAnyCaptureKeepsEveryKnownIdentityPending() throws Exception {
         var json=new com.fasterxml.jackson.databind.ObjectMapper();
         byte[] provenance=json.writeValueAsBytes(java.util.Map.of("kind","live-source-components","apkQualification",false,

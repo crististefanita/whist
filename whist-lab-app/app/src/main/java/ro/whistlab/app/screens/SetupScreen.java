@@ -22,6 +22,7 @@ public final class SetupScreen {
     private final Activity activity;
     private final MenuScreens menus;
     public SetupScreen(ScreenViews views, MenuScreens menus) { this.views = views; this.activity = views.activity(); this.menus = menus; }
+
     public void show(WhistUiText copy, MatchSetup setup, java.util.function.Consumer<HowToPlay.Language> changed, java.util.function.Consumer<GameConfig> start, Runnable back) {
         LinearLayout page = views.page(null, copy.setupTitle());
         menus.languagePicker(page, copy, changed);
@@ -76,12 +77,14 @@ public final class SetupScreen {
             public void onItemSelected(AdapterView<?> parent,View view,int position,long id) {
                 setup.playerCount(position + 3);
             }
+
             public void onNothingSelected(AdapterView<?> parent) { }
         });
         streakValue.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             public void onItemSelected(AdapterView<?> parent,View view,int position,long id) {
                 setup.streakBonus(position == 0 ? 5 : 10);
             }
+
             public void onNothingSelected(AdapterView<?> parent) { }
         });
         Runnable updateModeDetails = () -> {
@@ -95,6 +98,7 @@ public final class SetupScreen {
                 setup.mode(WhistUiText.MENU_MODES.get(position));
                 updateModeDetails.run();
             }
+
             public void onNothingSelected(AdapterView<?> parent) { }
         });
 
@@ -106,6 +110,7 @@ public final class SetupScreen {
             public void onItemSelected(AdapterView<?> parent,View view,int position,long id) {
                 setup.difficulty(AiDifficulty.values()[position]);
             }
+
             public void onNothingSelected(AdapterView<?> parent) { }
         });
         views.addButton(page, copy.startGame(), "btn_start_game", true, () -> {

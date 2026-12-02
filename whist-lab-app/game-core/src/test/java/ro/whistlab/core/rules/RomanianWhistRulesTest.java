@@ -162,6 +162,7 @@ public class RomanianWhistRulesTest extends atf.gradle.audit.GradleAuditedTest {
     }
 
     private static Card card(Suit suit, int rank) { return new Card(suit, rank); }
+
     private static List<Card> legal(List<Card> hand, Suit led, Trump trump) {
         return GameRules.legalCards(hand, led, trump, RO);
     }

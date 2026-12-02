@@ -19,12 +19,16 @@ public final class HistoryRaster {
     public record Cell(String bid, String points, String handPoints, int series, boolean missed) { }
     public record Row(int hand, String cards, String status, List<Cell> cells) {
         public Row { cells = List.copyOf(cells); }
+
         public boolean current() { return status.equals("CURRENT"); }
     }
     public record Grid(int hand, int bid, int points, int separator, int padding) {
         public int group() { return bid + points; }
+
         public int width(int seats) { return 2 * padding + hand + seats * (separator + group()); }
+
         public int pointsLeft(int seat) { return padding + hand + seat * (separator + group()) + separator + bid; }
+
         public int separatorLeft(int seat) { return padding + hand + seat * (separator + group()); }
     }
     public record Spec(List<String> players, List<Row> rows, Grid grid, Fonts fonts,
@@ -49,10 +53,15 @@ public final class HistoryRaster {
                 captionMetrics = graphics.getFontMetrics(caption);
             } finally { graphics.dispose(); }
         }
+
         public int valueWidth(String text) { return boldMetrics.stringWidth(text); }
+
         public int captionWidth(String text) { return captionMetrics.stringWidth(text); }
+
         public int unit() { return Math.max(1, Math.round(density)); }
+
         public int textHeight() { return regularMetrics.getHeight(); }
+
         public int rowHeight() { return Math.max(Math.round(40 * density), textHeight() + 2 * Math.round(6 * density)); }
     }
 
@@ -121,11 +130,13 @@ public final class HistoryRaster {
     private static void fill(Graphics2D graphics, int color, int x, int y, int width, int height) {
         graphics.setColor(new Color(color, true));graphics.fillRect(x, y, width, height);
     }
+
     private static void text(Graphics2D graphics, String value, Font font, int color, int x, int y, int width, int height) {
         graphics.setFont(font);graphics.setColor(new Color(color, true));
         var metrics = graphics.getFontMetrics(font);
         graphics.drawString(value, x + (width - metrics.stringWidth(value)) / 2,
                 y + (height - metrics.getHeight()) / 2 + metrics.getAscent());
     }
+
     private HistoryRaster() { }
 }

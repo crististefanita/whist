@@ -12,6 +12,16 @@ Codul de implementare trebuie scris în engleză pe ambele ramuri documentare: i
 
 Revizia surselor trebuie să verifice sensul, nu doar ortografia. Guvernanța automată trebuie să identifice populația de surse inspectată și să respingă abaterile lingvistice revizuite, acceptând resursele localizate și literalii fixture-urilor. [Ghidul limbii implementării](ATF_SourceLanguage.md) definește admiterea executabilă, limitele datelor localizate și revizia semantică.
 
+## Spațierea declarațiilor
+
+Păstrați cel puțin o linie goală între metodele sau constructorii adiacenți, înaintea comentariilor și adnotărilor declarației următoare. Regula se aplică implementării, testelor și fixture-urilor din fiecare set de surse Java Maven sau Gradle declarat, inclusiv interfețelor, records și claselor imbricate sau anonime.
+
+- [Spațierea bazată pe sintaxă](../../atf-tests/src/main/java/atf/tests/jvm/JavaMethodSpacing.java) folosește parserul JDK comun fără rezolvarea dependențelor sau încărcarea claselor aplicației. Exemplele din șiruri, comentarii și blocuri de text nu devin declarații; spațiul gol dintr-un comentariu nu satisface separatorul.
+- [Guvernanța surselor](../../atf-tests/src/test/java/atf/tests/governance/source/AtfSourceQualityGovernanceTest.java) și [CLI-ul inventarului JVM](README.md#inventar-jvm-prin-cli) folosesc aceleași diagnostice: cale relativă, linie din sursă și `GOV-METHOD-SPACING`. Codul Java invalid respinge inspecția în loc să producă un succes cu inventar gol.
+- [Cazurile unitare](../../atf-tests/src/test/java/atf/tests/governance/source/spacing/JavaMethodSpacingUnitTest.java) acoperă combinațiile de sintaxă și terminatori de linie fără Extent. [Componentele](../../atf-tests/src/test/java/atf/tests/governance/source/spacing/JavaMethodSpacingComponentTest.java) injectează și repară defecte prin inventarul și CLI-ul reale, cu intrări capturate și comparații auditabile, fără capturi de ecran.
+
+Corecțiile de spațiere trebuie să păstreze corpurile metodelor, comentariile, adnotările și literalii. Rezultatele generate în afara rădăcinilor compilate sunt excluse prin responsabilitatea inventarului, nu printr-o excepție de la regula spațierii.
+
 ## Alegerea responsabilului
 
 ```mermaid

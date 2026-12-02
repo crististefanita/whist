@@ -116,9 +116,11 @@ public final class ScoreHistoryOutcomeComponentTest extends atf.gradle.audit.Gra
         var game = GameSession.newGame(atf.gradle.audit.GradleInputs.created("Game configuration before creation", new GameConfig(4, GameMode.ROMANIAN_WHIST, AiDifficulty.NORMAL, 401)));
         finish(game); game.startNextHand(); finish(game); return game;
     }
+
     private static void rejects(JSONObject state) {
         assertThrows("The operation rejects its input with IllegalStateException.class", IllegalStateException.class, () -> GameSessionStore.fromJson(state.toString()));
     }
+
     private static void finish(GameSession game) {
         while (game.snapshot().phase() == GamePhase.BIDDING) game.submitBid(game.snapshot().biddingSeat(), 0);
         while (game.snapshot().phase() == GamePhase.PLAYING) {

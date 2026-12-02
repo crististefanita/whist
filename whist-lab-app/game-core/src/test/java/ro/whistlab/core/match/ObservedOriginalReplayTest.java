@@ -52,6 +52,8 @@ public class ObservedOriginalReplayTest extends atf.gradle.audit.GradleAuditedTe
         }
         if(!Boolean.getBoolean("whist.allowPartialReplay"))assertEquals("moves must equal 436", 436,moves);
     }
+
     private static Card card(int id){return new Card(Suit.values()[id/13],id%13+2);}
+
     private static List<Integer> numbers(String csv){return Arrays.stream(csv.split(",")).map(Integer::parseInt).toList();}
 }

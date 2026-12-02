@@ -20,6 +20,7 @@ class ValidationPreviewRedactionTest {
             assertTrue(row.passed());
         }
     }
+
     @Test void preservesFullInputVerdictAndTheCustomAndDefaultBudgets() {
         String prefix = "x".repeat(240);
         var table = new ValidationTable();
@@ -29,6 +30,7 @@ class ValidationPreviewRedactionTest {
         assertTrue(table.rows().getFirst().actual().endsWith("…"));
         assertEquals(10, new ValidationTable(10).preview("x".repeat(11)).length());
     }
+
     @Test void keepsEscapedSecretSuffixesOutOfTheBoundedRows() throws Exception {
         String json = new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(java.util.Map.of(
                 "password", "prefix\"VALIDATION_ESCAPED_CANARY_" + "q".repeat(280)));

@@ -18,6 +18,7 @@ public final class ComponentCaptureJournal {
         this.directory=directory.toAbsolutePath().normalize();
         direct(this.directory); Files.createDirectories(this.directory); direct(this.directory);
     }
+
     public void append(CapturedInvocation invocation) throws IOException {
         Path file=directory.resolve(name(invocation.id()));
         byte[] bytes=JSON.writerWithDefaultPrettyPrinter().writeValueAsBytes(invocation);
@@ -28,6 +29,7 @@ public final class ComponentCaptureJournal {
             Files.move(temporary,file,StandardCopyOption.ATOMIC_MOVE);
         } finally { Files.deleteIfExists(temporary); }
     }
+
     public static CapturedInvocation read(Path directory,String id,String expectedHash) throws IOException {
         Path file=directory.resolve(name(id)); direct(file);
         byte[] bytes=Files.readAllBytes(file);
@@ -36,11 +38,14 @@ public final class ComponentCaptureJournal {
         if(!value.id().equals(id)) throw new IOException("COMPONENT_CAPTURE_ID: "+id);
         return value;
     }
+
     public static String name(String id) { return sha256(id.getBytes(java.nio.charset.StandardCharsets.UTF_8))+".json"; }
+
     public static String sha256(byte[] bytes) {
         try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)); }
         catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
     }
+
     public static void direct(Path file) throws IOException {
         for(Path part=file.toAbsolutePath().normalize();part!=null;part=part.getParent())
             if(Files.isSymbolicLink(part) || Files.exists(part,LinkOption.NOFOLLOW_LINKS) && !part.toRealPath().equals(part))

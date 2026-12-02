@@ -24,6 +24,7 @@ class WhistSurfaceAdapterComponentTest {
         assertTrue(actual.contains("\"regions\":4"),"Header, fact row, trump and card measurements reach the neutral port");
         assertTrue(actual.contains("\"rejected\":11"),"Clipping, ellipsis, owner replacement, pending layout and wrong-thread captures are refused");
     }
+
     @Test void webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test",

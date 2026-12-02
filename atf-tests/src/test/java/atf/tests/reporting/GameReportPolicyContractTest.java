@@ -31,6 +31,7 @@ class GameReportPolicyContractTest {
         assertThrows(IllegalArgumentException.class, () -> GameReportConfiguration.from(evidence,
                 new atf.reporting.configuration.ReportingSettings(239, 100)));
     }
+
     @Test void loadedPolicyDoesNotChangeAfterYamlMutation() throws Exception {
         Path file = folder.resolve("game.yaml");
         Files.writeString(file, BASE.replace("AUTO", "SUMMARY") + "rowsPerGroup: 7\n");
@@ -41,6 +42,7 @@ class GameReportPolicyContractTest {
         assertEquals(512, captured.settings().bodyMaxDisplayCharacters());
         assertEquals(240, captured.settings().assertionMaxDisplayCharacters());
     }
+
     @Test void optionalBudgetHasExactBoundaryAndNeverUsesRawSensitiveValues() {
         for (var mode : EvidencePolicy.DetailLevel.values()) for (int length : new int[] { 7, 8, 9 }) {
             var p = new GameReportPresentation(new GameReportPolicy(mode, 2, 2, 512, 1, 8));
@@ -55,6 +57,7 @@ class GameReportPolicyContractTest {
                 new atf.reporting.model.ReportField("password", "sensitive-value-that-must-never-be-counted-as-retained")), java.util.List.of(), java.util.List.of())));
         assertEquals(14, p.retainedCharacters);
     }
+
     private static atf.reporting.model.ReportObservation observation(String value) {
         return new atf.reporting.model.ReportObservation("optional", java.util.List.of(new atf.reporting.model.ReportField("note", value)),
                 java.util.List.of(), java.util.List.of());

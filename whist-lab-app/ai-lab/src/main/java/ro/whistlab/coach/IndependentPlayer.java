@@ -48,6 +48,7 @@ public final class IndependentPlayer {
             int streakBonusPoints) {
             this(seat, dealer, size, trump, hand, seats, trick, history, turnedCard, streakBonuses, streakBonusPoints, 5);
         }
+
         public Position(
                 int seat,
                 int dealer,

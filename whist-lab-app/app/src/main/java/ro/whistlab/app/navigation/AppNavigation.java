@@ -33,8 +33,11 @@ public final class AppNavigation {
     }
 
     public Screen screen() { return screen; }
+
     public boolean gameVisible() { return screen == Screen.GAME; }
+
     public boolean blocksAutomation() { return !dialogs.isEmpty(); }
+
     public boolean backReturnsHome() { return screen != Screen.HOME; }
 
     public void show(Screen target) {

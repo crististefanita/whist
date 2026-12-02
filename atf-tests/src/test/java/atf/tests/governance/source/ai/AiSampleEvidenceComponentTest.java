@@ -17,11 +17,13 @@ class AiSampleEvidenceComponentTest {
         String observed = run("finite weighted", inputs);
         assertTrue(observed.contains("contexts=224; scales=672"), "Two to eight cards, both decision objectives and representable weight scales retain independent frequency, points and effective-sample oracles");
     }
+
     @Test void invalidSamplesPreserveEvidenceAndTheOriginalDefectIsDetected(ComponentInputs inputs) throws Exception {
         String observed = run("invalid rows", inputs);
         assertTrue(observed.contains("rows=14; domains=3; continuation=unchanged"), "Every rejected row leaves the admitted evidence unchanged");
         assertTrue(observed.contains("Rejected row changed accumulated options"), "The same oracle catches a controlled mutant that restores the original partial-mutation defect");
     }
+
     private static String run(String pattern, ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         inputs.add("Precondition", "Actual weighted accumulator and Romanian score function, independent finite-population/decimal oracle; controlled outcomes are not new matches or posterior calibration.");

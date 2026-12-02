@@ -16,9 +16,11 @@ class AchievementOwnerComponentTest {
     @Test void activityOwnedStatePreservesTheSharedSelectionAndScroll(ComponentInputs inputs) throws Exception {
         assertTrue(run("restores the shared", inputs).contains("roundTrips=2; refusals=0"), "The shared State codec restores the row, selected stable goal and visible route without rewriting game state");
     }
+
     @Test void hiddenAbsentAndObsoleteStateCannotReopenAnotherRoute(ComponentInputs inputs) throws Exception {
         assertTrue(run("refuses hidden", inputs).contains("roundTrips=2; refusals=6"), "Hidden/missing routes, negative offsets and later old-owner mutation cannot overwrite the recreated owner");
     }
+
     private static String run(String pattern, ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         inputs.add("Precondition", "Actual Whist owner and common AchievementScreen.State, controlled Bundle port, real SDK API compilation and activity composition guards. No native recreation, pixels, translation or APK acceptance.");

@@ -10,6 +10,7 @@ public record HistoryGridMetrics(int label, List<Integer> columns, int separator
         if (label < 1 || columns.isEmpty() || columns.stream().anyMatch(n -> n < 1) || separator < 0 || players < 1)
             throw new IllegalArgumentException("Positive measured dimensions required");
     }
+
     public static HistoryGridMetrics fit(int viewport, int label, int name, List<Integer> minima, int separator, int players) {
         if (viewport < 2 || label < 1 || name < 0 || minima.isEmpty() || players < 1 || separator < 0
                 || minima.stream().anyMatch(n -> n < 1)) throw new IllegalArgumentException("Invalid history measurement");
@@ -24,8 +25,11 @@ public record HistoryGridMetrics(int label, List<Integer> columns, int separator
         }
         return new HistoryGridMetrics(pinned, widths, separator, players);
     }
+
     public int playerWidth() { return Math.addExact(separator, columns.stream().reduce(0, Math::addExact)); }
+
     public int scoresWidth() { return Math.multiplyExact(players, playerWidth()); }
+
     public static int bodyHeight(int available, int header, int legend, int rows, int firstRow) {
         if (header < 0 || legend < 0 || rows < 0 || firstRow < 0) throw new IllegalArgumentException("Negative measured height");
         if (rows == 0) return 0;

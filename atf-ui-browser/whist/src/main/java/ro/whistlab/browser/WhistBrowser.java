@@ -62,8 +62,11 @@ public final class WhistBrowser implements BrowserGame {
     }
 
     @Override public String title() { return "Whist Lab"; }
+
     @Override public String surface() { return "whist"; }
+
     @Override public boolean usesMeasuredSeatFrames() { return true; }
+
     @Override public List<Token> palette() {
         var tokens = new ArrayList<>(List.of(color("paper", TableColors.BACKGROUND), color("surface", TableColors.SURFACE),
                 color("pine", TableColors.PINE), color("accent", TableColors.ACCENT),
@@ -127,16 +130,19 @@ public final class WhistBrowser implements BrowserGame {
     private static Token color(String name, int argb) {
         return new Token("--whist-" + name, "#" + Integer.toHexString(argb).substring(2));
     }
+
     @Override public BoardProfile boardProfile(String mode, int players, int width, int bidOptions,
             TableViewportPolicy viewport) {
         return boardProfile(mode, players, width, bidOptions, viewport, 1f);
     }
+
     @Override public BoardProfile boardProfile(String mode, int players, int width, int bidOptions,
             TableViewportPolicy viewport, float fontScale) {
         return ro.whistlab.browser.presentation.WhistBoardAdapter.profile(mode, players, width, bidOptions, viewport, fontScale);
     }
 
     @Override public boolean hasProfile() { return true; }
+
     @Override public ro.cardtable.browser.BrowserExperience openProfile(String client) {
         return new WhistBrowserProfile(storage, client);
     }

@@ -183,6 +183,7 @@ public final class TableViewportObservation {
     private static boolean complete(Box parent,Box child) {
         return child.right()>child.left()&&child.bottom()>child.top()&&parent.contains(child);
     }
+
     private static String shortLabel(String card) {
         String[] parts=card.split(" of ",2);
         if(parts.length!=2)throw new IllegalArgumentException("Malformed played-card description: "+card);

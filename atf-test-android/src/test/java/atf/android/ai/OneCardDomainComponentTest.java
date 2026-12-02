@@ -98,11 +98,13 @@ class OneCardDomainComponentTest {
     private static ObjectNode manifest() throws Exception {
         return (ObjectNode) YAML.readTree(Files.readString(Path.of("..", "config", "whist-play-objectives.yaml"))).required("one_card_bid_model");
     }
+
     private static Set<String> strings(JsonNode values) {
         var result = new TreeSet<String>();
         values.forEach(value -> result.add(value.asText()));
         return result;
     }
+
     private static List<String> differences(JsonNode declared) {
         var domain = OneCardBidBelief.domain();
         var errors = new ArrayList<String>();
@@ -124,5 +126,6 @@ class OneCardDomainComponentTest {
         require(declared.path("forced_dealer_bid").asText().equals("NO_STRENGTH_EVIDENCE"), "forced_dealer_bid", errors);
         return errors;
     }
+
     private static void require(boolean valid, String field, List<String> errors) { if (!valid) errors.add(field); }
 }

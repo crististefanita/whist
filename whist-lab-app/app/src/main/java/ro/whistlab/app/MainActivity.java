@@ -90,9 +90,13 @@ public final class MainActivity extends Activity {
     private String matchId = java.util.UUID.randomUUID().toString();
 
     @Override protected void onResume(){super.onResume();automationActive=true;if(navigation.gameVisible()&&game!=null)driveAutomatedTurns();}
+
     @Override protected void onPause(){automationActive=false;cancelAutomatedTurns();super.onPause();}
+
     @Override protected void onStop(){automationActive=false;cancelAutomatedTurns();persistGame();super.onStop();}
+
     @Override protected void onDestroy(){automationActive=false;cancelAutomatedTurns();aiTurns.close();aiResults.removeCallbacksAndMessages(null);super.onDestroy();}
+
     @Override public void onBackPressed() { if (navigation.backReturnsHome()) renderHome(); else super.onBackPressed(); }
 
     @Override public void onConfigurationChanged(Configuration configuration) {

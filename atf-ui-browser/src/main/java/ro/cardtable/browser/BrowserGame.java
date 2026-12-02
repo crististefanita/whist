@@ -14,23 +14,33 @@ import ro.cardtable.ui.table.PlayedCardMetrics;
 /** A game exposes the human's cards and the public table. Commands are opaque to the web shell. */
 public interface BrowserGame {
     String title();
+
     default String surface() { return "table"; }
+
     /** Native frame measurements are adapter-owned; existing games retain their raw seat geometry. */
     default boolean usesMeasuredSeatFrames() { return false; }
+
     default List<Token> palette() { return List.of(); }
+
     default BoardProfile boardProfile(String mode, int players, int width, int bidOptions,
             TableViewportPolicy viewport, float fontScale) {
         return boardProfile(mode, players, width, bidOptions, viewport);
     }
+
     default BoardProfile boardProfile(String mode, int players, int width, int bidOptions,
             TableViewportPolicy viewport) {
         var center = new TableGeometry.CenterSpec(width, 188, true, TableGeometry.CenterAlignment.BALANCED);
         return new BoardProfile(center, 20, null);
     }
+
     List<Field> fields();
+
     default List<Field> fields(String language) { return fields(); }
+
     default Map<String, Object> interfaceCopy(String language) { return Map.of(); }
+
     default int autoDelayMillis() { return 0; }
+
     default Map<String, Object> setup(List<?> collectionSamples) {
         var setup = new java.util.LinkedHashMap<String, Object>(Map.of("title", title(), "fields", fields(), "englishFields", fields("en"),
                 "surface", surface(), "palette", palette(), "collectionSamples", collectionSamples,
@@ -46,15 +56,22 @@ public interface BrowserGame {
         setup.put("menuTypography", ro.cardtable.ui.menu.MenuTypography.browserRoles());
         return java.util.Collections.unmodifiableMap(setup);
     }
+
     Match start(Map<String, String> configuration);
+
     default boolean hasProfile() { return false; }
+
     default BrowserExperience openProfile(String client) { return null; }
 
     interface Match {
         View view();
+
         void act(String action);
+
         default void setLanguage(String language) { }
+
         default List<CollectionCue> collections() { return List.of(); }
+
         default List<PlayStep> playback() { return List.of(); }
     }
 
@@ -67,6 +84,7 @@ public interface BrowserGame {
 
     record Action(String key, String label, boolean emphasized, Integer minimum, Integer maximum) {
         public Action(String key, String label) { this(key, label, false); }
+
         public Action(String key, String label, boolean emphasized) { this(key, label, emphasized, null, null); }
 
         boolean accepts(String command) {
@@ -104,9 +122,11 @@ public interface BrowserGame {
         public CollectionCue(int winningSeat, long displayMillis, long travelMillis, List<Played> cards) {
             this(winningSeat, displayMillis, travelMillis, cards, displayMillis - travelMillis);
         }
+
         public CollectionCue(int winningSeat, long displayMillis, long travelMillis, List<Played> cards, long holdMillis) {
             this(winningSeat, displayMillis, travelMillis, cards, holdMillis, List.of());
         }
+
         public CollectionCue {
             cards = List.copyOf(cards);
             seatFacts = List.copyOf(seatFacts);
@@ -121,6 +141,7 @@ public interface BrowserGame {
                            String bidLabel, String pointsLabel, String legend) {
             this(players, rows, cardsLabel, bidLabel, pointsLabel, legend, Map.of());
         }
+
         public HistoryGrid { appearance = Map.copyOf(appearance); }
     }
 
@@ -166,6 +187,7 @@ public interface BrowserGame {
                 List<Played> played, List<Card> center, List<Action> actions, History history, Header header, Score score, ScoreDetails scoreDetails) {
             this(heading, subtitle, prompt, seats, hand, played, center, actions, history, header, score, scoreDetails, List.of());
         }
+
         public View(String heading, String subtitle, String prompt, List<Seat> seats, List<Card> hand,
                 List<Played> played, List<Card> center, List<Action> actions, History history, Header header, Score score) {
             this(heading, subtitle, prompt, seats, hand, played, center, actions, history, header, score, null);

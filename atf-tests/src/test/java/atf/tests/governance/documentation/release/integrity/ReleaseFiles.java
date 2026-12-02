@@ -17,35 +17,42 @@ public final class ReleaseFiles {
     public static void require(boolean valid, String code, Object context) throws IOException {
         if (!valid) throw new IOException("RELEASE-INTEGRITY-" + code + ": " + context);
     }
+
     static JsonNode json(Path file) throws IOException {
         try {
             JsonNode value = JSON.readTree(file.toFile());require(value != null && !value.isMissingNode(), "JSON", file);return value;
         }
         catch (IOException invalid) { throw new IOException("RELEASE-INTEGRITY-JSON: " + file, invalid); }
     }
+
     public static String text(JsonNode node, String key) throws IOException {
         JsonNode value = node.path(key);
         require(value.isTextual() && !value.textValue().isBlank(), "FIELD", key);
         return value.textValue();
     }
+
     public static long integer(JsonNode node, String key) throws IOException {
         JsonNode value = node.path(key);
         require(value.isIntegralNumber() && value.canConvertToLong() && value.longValue() >= 0, "NUMBER", key);
         return value.longValue();
     }
+
     static String digest(JsonNode node, String key) throws IOException {
         String value = text(node, key);require(value.matches("[0-9a-f]{64}"), "HASH-FORMAT", key);return value;
     }
+
     static String relative(String value) throws IOException {
         try { return atf.tests.distribution.ReleasePaths.relative(value); }
         catch (IOException invalid) { throw new IOException("RELEASE-INTEGRITY-" + invalid.getMessage(), invalid); }
     }
+
     public static Path inside(Path owner, String value) throws IOException {
         Path file = owner.resolve(relative(value)).normalize();
         require(Files.isRegularFile(file) && !Files.isSymbolicLink(file)
                 && file.toRealPath().startsWith(owner.toRealPath()), "FILE", file);
         return file;
     }
+
     static Set<String> inventory(Path folder) throws IOException {
         var result = new TreeSet<String>();
         try (var files = Files.walk(folder)) {
@@ -56,8 +63,10 @@ public final class ReleaseFiles {
         }
         return result;
     }
+
     static String hash(Path file) throws IOException {
         return atf.tests.distribution.ApkPayload.hash(file);
     }
+
     private ReleaseFiles() { }
 }

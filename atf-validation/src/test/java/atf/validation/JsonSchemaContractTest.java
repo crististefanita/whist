@@ -49,12 +49,14 @@ class JsonSchemaContractTest {
             assertEquals(AtfReportStatus.FAIL, evaluate(schema, entry.getKey().equals("null") ? "0" : "null", false).status(), entry.getKey());
         }
     }
+
     @ParameterizedTest @MethodSource("instances")
     void publicSchemaContractHonorsDeclaredConstraints(String schema, String body, boolean expected) throws Exception {
         var decision = evaluate(schema, body, false);
         assertEquals(expected ? AtfReportStatus.PASS : AtfReportStatus.FAIL, decision.status(), decision.rows().toString());
         assertEquals(expected, decision.rows().getFirst().passed());
     }
+
     static Stream<Arguments> instances() {
         return Stream.of(
                 Arguments.of("{}", "null", true),
@@ -94,6 +96,7 @@ class JsonSchemaContractTest {
                 Arguments.of("{\"enum\":[1,2]}", "3", false),
                 Arguments.of("{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"$comment\":\"note\",\"title\":\"t\",\"description\":\"d\",\"default\":{\"unknown\":true},\"examples\":[1]}", "{}", true));
     }
+
     @ParameterizedTest
     @ValueSource(strings = {"", "null", "[]", "1", "{} trailing", "{} {}", "{\"type\":\"number\",\"type\":\"string\"}",
             "{\"type\":\"not-a-type\"}", "{\"type\":[]}", "{\"type\":[\"string\",\"string\"]}", "{\"type\":1}",
@@ -110,6 +113,7 @@ class JsonSchemaContractTest {
             assertFalse(decision.rows().getFirst().actual().contains("schema matched"));
         }
     }
+
     @ParameterizedTest @ValueSource(strings = {"", " ", "not-json", "{} trailing", "{} {}", "{\"x\":1,\"x\":2}"})
     void evenUnconstrainedSchemasRequireOneCompleteDocument(String body) throws Exception {
         assertEquals(AtfReportStatus.FAIL, evaluate("{}", body, false).status());

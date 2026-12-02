@@ -15,6 +15,7 @@ import ro.whistlab.core.session.GameSession;
 public final class HistoryRecoveryProof {
     public record Expected(int center, List<Integer> totals, List<Integer> series) {
         public Expected { totals = List.copyOf(totals); series = List.copyOf(series); }
+
         public static Expected current(GameSession game) {
             return new Expected(game.snapshot().handIndex(),
                     game.snapshot().players().stream().map(GameSession.PlayerSnapshot::totalScore).toList(),
@@ -67,5 +68,6 @@ public final class HistoryRecoveryProof {
         assertEquals(id + " read-only projection", before, source.saveState());
         return restored;
     }
+
     private HistoryRecoveryProof() { }
 }

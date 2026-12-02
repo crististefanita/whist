@@ -38,5 +38,6 @@ final class DocumentationPathRules {
             }
         }
     }
+
     private DocumentationPathRules() { }
 }

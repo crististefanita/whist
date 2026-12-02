@@ -58,16 +58,26 @@ class AndroidUiFlowJournalUnitTest {
 
     private record Fixture(AtfReportStatus status) implements AndroidUiFlowEvidence {
         public Path manifest() { return Path.of("journal-unit-root").toAbsolutePath().resolve("flow.properties"); }
+
         public String id() { return "fixture"; }
+
         public String name() { return "Pure journal fixture"; }
+
         public String testClass() { return "Fixture"; }
+
         public String testPackage() { return "atf.android.journal"; }
+
         public String appPackage() { return "ro.whistlab.app"; }
+
         public List<String> tags() { return List.of("unit"); }
+
         public String failure() { return status == AtfReportStatus.FAIL ? "Original cause" : ""; }
+
         public boolean hasOpenPhase() { return false; }
+
         public List<AtfUiActionRecord> pendingActions() { return List.of(new AtfUiActionRecord(13,
                 "Tap", "Continue", "accepted", "accepted", 31, status)); }
+
         public List<PhaseSnapshot> phaseSnapshots() {
             var root = manifest().getParent();
             var observation = new AtfUiActionRecord(14, "Inspect", "score", "expected",

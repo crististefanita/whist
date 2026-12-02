@@ -11,6 +11,7 @@ import org.jsoup.nodes.Element;
 /** The captured raster is the oracle; theme assets and another scenario cannot substitute its bytes. */
 public final class CapturedPngVerifier {
     private CapturedPngVerifier() { }
+
     public static List<Map<String, Object>> inventory(List<ReportScreenshot> images) {
         return images.stream().map(image -> {
             byte[] bytes = Base64.getDecoder().decode(image.base64Png());
@@ -19,6 +20,7 @@ public final class CapturedPngVerifier {
                     "width", pixels.getWidth(), "height", pixels.getHeight());
         }).toList();
     }
+
     public static void verify(Document document, Element scenario, JsonNode expected) {
         if (!expected.isArray()) throw new IllegalStateException("Captured PNG inventory missing");
         var links = scenario.select("a.atf-ui-action-screenshot-link, a.atf-ui-evidence-screenshot-link");
@@ -40,6 +42,7 @@ public final class CapturedPngVerifier {
                 throw new IllegalStateException("Published PNG differs from captured raster: " + declared.required("title").asText());
         }
     }
+
     private static java.awt.image.BufferedImage pixels(byte[] bytes) {
         try {
             var image = javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(bytes));
@@ -47,6 +50,7 @@ public final class CapturedPngVerifier {
             return image;
         } catch (java.io.IOException invalid) { throw new java.io.UncheckedIOException(invalid); }
     }
+
     private static String hash(byte[] bytes) {
         try { return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes)); }
         catch (java.security.NoSuchAlgorithmException unavailable) { throw new IllegalStateException(unavailable); }

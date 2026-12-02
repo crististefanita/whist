@@ -90,10 +90,13 @@ class TableViewportAuditComponentTest {
     private static boolean passes(Snapshot state, Requirements requirements) {
         return TableViewportAudit.inspect(state, requirements).stream().allMatch(check -> check.passed());
     }
+
     private static Requirements requirements(int count, boolean complete) { return new Requirements(4, count, complete ? 4 : 0, 221, 212, 99); }
+
     private static Snapshot copy(Snapshot state, List<Box> seats, List<Box> faces, List<PlayedRegion> cards, boolean scroll, boolean header) {
         return new Snapshot(state.viewport(), state.board(), state.hand(), seats, faces, cards, scroll, header);
     }
+
     private static Snapshot baseline(int count, boolean complete) {
         var seats = List.of(new Box(300, 780, 420, 880), new Box(60, 420, 180, 520),
                 new Box(300, 120, 420, 220), new Box(540, 420, 660, 520));

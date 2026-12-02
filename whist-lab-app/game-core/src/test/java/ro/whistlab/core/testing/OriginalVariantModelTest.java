@@ -23,6 +23,7 @@ public class OriginalVariantModelTest extends atf.gradle.audit.GradleAuditedTest
     @Parameterized.Parameters(name="mode={0}, seats={1}, seriesReward={2}") public static Collection<Object[]> variants(){var rows=new ArrayList<Object[]>();for(GameMode m:GameMode.values())for(int n=3;n<=6;n++)for(int amount:m.isRomanian()?new int[]{0,5,10}:new int[]{0})rows.add(new Object[]{m,n,amount});return rows;}
     private final GameMode mode;private final int n,seriesReward;
     public OriginalVariantModelTest(GameMode mode,int n,int seriesReward){this.mode=mode;this.n=n;this.seriesReward=seriesReward;}
+
     @Test public void completeScheduleActorsLegalCardsWinnersScoresAndResumeMatchIndependentModel(){
         GameSession game=GameSession.newGame(atf.gradle.audit.GradleInputs.created("Game configuration before creation", new GameConfig(n,mode,AiDifficulty.NORMAL,87131,seriesReward!=0,seriesReward==0?5:seriesReward)));
         var checks = new ExhaustiveMatrixChecks();
@@ -67,6 +68,7 @@ public class OriginalVariantModelTest extends atf.gradle.audit.GradleAuditedTest
         }
         checks.publish();
     }
+
     private List<Integer> expectedSizes(){
         var r=new ArrayList<Integer>();
         if(mode.isRomanian()){
@@ -77,7 +79,10 @@ public class OriginalVariantModelTest extends atf.gradle.audit.GradleAuditedTest
         if(mode==GameMode.REVERSE_OH_HELL){for(int i=1;i<=max;i++)r.add(i);for(int i=max-1;i>=1;i--)r.add(i);return r;}
         for(int i=max;i>=1;i--)r.add(i);if(mode==GameMode.OH_HELL||mode==GameMode.DOWN_AND_UP)for(int i=2;i<=max;i++)r.add(i);return r;
     }
+
     private List<Card> legal(List<Card> hand,Suit led,Trump trump){if(led==null)return new ArrayList<>(hand);var r=new ArrayList<Card>();for(Card c:hand)if(c.suit()==led)r.add(c);if(!r.isEmpty())return r;if(mode.isRomanian())for(Card c:hand)if(c.suit().ordinal()==trump.ordinal())r.add(c);return r.isEmpty()?new ArrayList<>(hand):r;}
+
     private int winner(List<PlayedCard> trick,Trump trump){PlayedCard best=trick.get(0);Suit led=best.card().suit();for(PlayedCard p:trick)if(power(p.card(),led,trump)>power(best.card(),led,trump))best=p;return best.seat();}
+
     private int power(Card c,Suit led,Trump trump){return (c.suit().ordinal()==trump.ordinal()?200:c.suit()==led?100:0)+c.rank();}
 }

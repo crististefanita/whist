@@ -18,9 +18,11 @@ public final class BrowserAcceptanceSession implements AutoCloseable {
     private BrowserAcceptanceSession(Playwright playwright, Browser browser, Capture capture) {
         this.playwright=playwright; this.browser=browser; this.capture=capture;
     }
+
     public static BrowserAcceptanceSession open(Path executable) {
         return open(Playwright::create, executable, BrowserCheckSupport::screenshot);
     }
+
     public static BrowserAcceptanceSession open(Supplier<Playwright> create, Path executable, Capture capture) {
         Playwright playwright = create.get();
         try {

@@ -5,6 +5,7 @@ import java.util.*;
 /** Independent numeric trick-bound policy for simulated deals only. */
 public final class RolloutPlanner {
     private RolloutPlanner() { }
+
     public static int choose(IndependentPlayer.Position p,List<List<Integer>> hands,List<IndependentPlayer.Play> trick,int actor,int needed,Random random){
         int trump=p.trump(),led=trick.isEmpty()?-1:trick.get(0).card()/13;
         var cards=IndependentPlayer.legal(hands.get(actor),led,trump);var strong=new ArrayList<Integer>();var viable=new ArrayList<Integer>();
@@ -21,5 +22,6 @@ public final class RolloutPlanner {
         if(!viable.isEmpty())return viable.stream().min(cost).orElseThrow();
         return needed>0?cards.stream().min(cost).orElseThrow():cards.stream().max(cost).orElseThrow();
     }
+
     private static int power(int c,int led,int trump){return(c/13==trump?200:c/13==led?100:0)+c%13;}
 }

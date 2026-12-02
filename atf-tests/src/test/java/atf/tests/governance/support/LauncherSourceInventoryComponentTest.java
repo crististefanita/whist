@@ -70,6 +70,7 @@ class LauncherSourceInventoryComponentTest {
         String service = "atf-tests/src/test/resources/META-INF/services/org.junit.jupiter.api.extension.Extension";
         AuditedAssertions.assertTrue(inputs.containsKey(service), service);
     }
+
     @Test void alternateGradleEntriesExcludeOnlyTheirDeclaredGeneratedBoundaries(@TempDir Path scratch) throws Exception {
         Path root = Files.createDirectory(scratch.resolve("reactor JVM"));
         write(root, "config/atf-governance-policy.json", "{\"mavenModules\":[\"module\"],\"additionalSourceRoots\":[],\"buildRoots\":[\"jvm-entry\"]}");
@@ -86,6 +87,7 @@ class LauncherSourceInventoryComponentTest {
         AuditedAssertions.assertFalse(inputs.containsKey("jvm-entry/build/generated.txt"), "Build outputs are excluded at the declared boundary");
         AuditedAssertions.assertFalse(inputs.containsKey("jvm-entry/.gradle/cache"), "The alternate Gradle cache is not source");
     }
+
     @Test void aDeclaredBuildRootWithoutItsSettingsIsRefused(@TempDir Path scratch) throws Exception {
         Path root = Files.createDirectory(scratch.resolve("incomplete JVM reactor"));
         write(root, "config/atf-governance-policy.json", "{\"mavenModules\":[],\"additionalSourceRoots\":[],\"buildRoots\":[\"jvm-entry\"]}");

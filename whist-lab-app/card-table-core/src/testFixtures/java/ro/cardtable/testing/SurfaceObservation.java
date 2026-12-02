@@ -20,6 +20,7 @@ public record SurfaceObservation(Map<String, Bounds> regions) {
                     || !Double.isFinite(height) || width <= 0 || height <= 0)
                 throw new IllegalArgumentException("INVALID_BOUNDS");
         }
+
         public static Bounds measured(double left, double top, double width, double height,
                                       double originX, double originY, double scale) {
             if (!Double.isFinite(scale) || scale <= 0) throw new IllegalArgumentException("INVALID_SCALE");

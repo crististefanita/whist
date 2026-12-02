@@ -116,5 +116,6 @@ public final class GameTitleBar extends ViewGroup {
     }
 
     private static int exact(int size) { return MeasureSpec.makeMeasureSpec(size, MeasureSpec.EXACTLY); }
+
     private static int atMost(int size) { return MeasureSpec.makeMeasureSpec(size, MeasureSpec.AT_MOST); }
 }

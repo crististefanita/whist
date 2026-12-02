@@ -17,6 +17,7 @@ public final class RecoveryPublication {
     public static Map<String,Object> publish(InvocationRecovery.Plan plan,List<Invocation> executed,Path output) throws IOException {
         return publish(plan,executed,output,plan.previous().getParent().resolve("source-provenance.json"));
     }
+
     public static Map<String,Object> publish(InvocationRecovery.Plan plan,List<Invocation> executed,Path output,
                                               Path originalProvenance) throws IOException {
         var directory=output.resolve("attempts");Files.createDirectory(directory);
@@ -80,13 +81,16 @@ public final class RecoveryPublication {
                 "reusedInvocationIds",plan.reused().stream().map(CapturedInvocation::id).toList(),
                 "executedInvocationIds",executed.stream().map(Invocation::id).toList(),"artifacts",evidence);
     }
+
     private static ReportObservation.Artifact reference(String label,Path file) throws IOException {
         return new ReportObservation.Artifact(label,file.toUri(),ComponentCaptureJournal.sha256(Files.readAllBytes(file)));
     }
+
     private static void render(Path file,List<CapturedInvocation> values,List<ReportObservation.Artifact> artifacts) {
         try(var run=new AndroidComponentRun(file,false,AtfReportConfigurationLoader.load().reportingSettings())) {
             run.includeCaptured(values,artifacts);
         }
     }
+
     private RecoveryPublication() { }
 }

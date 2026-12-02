@@ -53,5 +53,6 @@ public final class AwardRasterFixture {
             game.startNextHand();
         } while (true);
     }
+
     private AwardRasterFixture() { }
 }

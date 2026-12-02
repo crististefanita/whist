@@ -172,6 +172,7 @@ final class JsonSchemaValidator {
 
     record Result(List<String> violations) {
         Result { violations = List.copyOf(violations); }
+
         boolean valid() { return violations.isEmpty(); }
     }
 }

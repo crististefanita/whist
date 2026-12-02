@@ -24,6 +24,7 @@ class GameEvidenceBodiesContractTest {
             assertTrue(parts.stream().noneMatch(p -> !p.text().isEmpty() && Character.isHighSurrogate(p.text().charAt(p.text().length() - 1))));
         }
     }
+
     @Test void jsonFragmentsRemainWholeTypedDocumentsWithEveryOrderedArrayValue() throws Exception {
         var expected = JSON.createObjectNode(); expected.put("integer", "9007199254740993");
         var values = expected.putObject("game").putArray("scores"); for (int i = 0; i < 31; i++) values.add(-i);
@@ -37,20 +38,24 @@ class GameEvidenceBodiesContractTest {
         combined.putObject("game").set("scores", actualScores); assertEquals(expected, combined);
         assertEquals(-30, actualScores.get(30).asInt());
     }
+
     @Test void anIndivisibleJsonValueIsRefusedInsteadOfPublishingHalfJsonOrAnExternalEscape() {
         assertThrows(IllegalArgumentException.class, () -> GameEvidenceBodies.prepare(
                 body("{\"state\":\"" + "x".repeat(600) + "\"}", ReportObservation.Format.JSON), 100, new SensitiveDataRedactor()));
     }
+
     @Test void emptyContainersCannotDisappearWhenTheBudgetIsTooSmall() {
         for (String value : List.of("{}", "[]")) assertThrows(IllegalArgumentException.class,
                 () -> GameEvidenceBodies.prepare(body(value, ReportObservation.Format.JSON), 1, new SensitiveDataRedactor()));
     }
+
     @Test void secretsAreRedactedBeforeSplittingAndBudgeting() {
         var parts = GameEvidenceBodies.prepare(body("{\"password\":\"keep-secret-out\",\"value\":-7}", ReportObservation.Format.JSON),
                 100, new SensitiveDataRedactor());
         assertFalse(parts.toString().contains("keep-secret-out"));
         assertTrue(parts.toString().contains("***REDACTED***"));
     }
+
     @Test void nativeNumericSpellingsSurviveWholeAndFragmentedJsonBodies() {
         String value="{\"negative\":-0,\"decimal\":9007199254740993.0100,\"exponent\":1E+400,\"values\":["
                 +java.util.stream.IntStream.range(0,31).mapToObj(Integer::toString).collect(java.util.stream.Collectors.joining(","))+"]}";
@@ -63,10 +68,12 @@ class GameEvidenceBodiesContractTest {
             assertEquals(limit==128,parts.size()>1);
         }
     }
+
     @Test void ambiguousOrTrailingJsonCannotBeSilentlyNormalizedAway() {
         for(String value:List.of("{\"n\":1,\"n\":2}","{} {}"," "))assertThrows(IllegalArgumentException.class,
                 ()->GameEvidenceBodies.prepare(body(value,ReportObservation.Format.JSON),512,new SensitiveDataRedactor()));
     }
+
     private static ReportObservation.Body body(String value, ReportObservation.Format format) {
         return new ReportObservation.Body("Captured state", value, format);
     }

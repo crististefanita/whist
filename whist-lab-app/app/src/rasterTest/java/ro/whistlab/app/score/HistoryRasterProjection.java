@@ -41,5 +41,6 @@ public final class HistoryRasterProjection {
                 grid.pointsWidthPx(), grid.separatorWidthPx(), grid.outerPaddingPx()), spec.fonts(),
                 spec.cardsHeading(), spec.bidHeading(), spec.pointsHeading());
     }
+
     private HistoryRasterProjection() { }
 }

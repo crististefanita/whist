@@ -35,11 +35,14 @@ public final class GameReportTextAudit {
             for (var group : groups.values()) join(group);
         }
     }
+
     public boolean contains(String value) {
         if (texts.contains(value)) return true;
         JsonNode json = json(value); return json != null && documents.contains(json);
     }
+
     private void add(String value) { texts.add(value); JsonNode json = json(value); if (json != null) documents.add(json); }
+
     private void join(List<Element> parts) {
         var text = new StringBuilder(); JsonNode combined = null; boolean allJson = true;
         for (int i = 0; i < parts.size(); i++) {
@@ -57,6 +60,7 @@ public final class GameReportTextAudit {
         }
         add(text.toString()); if (allJson && combined != null) documents.add(combined);
     }
+
     private static JsonNode json(String value) {
         String trimmed = value.strip(); if (!trimmed.startsWith("[") && !trimmed.startsWith("{")) return null;
         try { return JSON.readTree(trimmed); } catch (java.io.IOException invalid) { return null; }

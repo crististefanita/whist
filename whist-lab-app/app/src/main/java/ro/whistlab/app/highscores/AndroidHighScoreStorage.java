@@ -14,6 +14,7 @@ public final class AndroidHighScoreStorage implements HighScoreRepository.Storag
     public AndroidHighScoreStorage(Context context) {
         file = new AtomicFile(new File(context.getFilesDir(), "highestScores.json"));
     }
+
     @Override public String read() throws IOException {
         try { return new String(file.readFully(), StandardCharsets.UTF_8); }
         catch (FileNotFoundException absent) {
@@ -21,6 +22,7 @@ public final class AndroidHighScoreStorage implements HighScoreRepository.Storag
             throw absent;
         }
     }
+
     @Override public void write(String json) throws IOException {
         FileOutputStream stream = null;
         try {

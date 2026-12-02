@@ -20,6 +20,7 @@ class ReleaseBackupContractComponentTest {
         AuditedAssertions.assertDoesNotThrow(() -> ReleaseBackupContract.verify(run, receipt));
         AuditedAssertions.assertArrayEquals(before, Files.readAllBytes(run.resolve("app-data-before.tar")));
     }
+
     @Test void unknownFailedAndTextualScopeChecksCannotBeMistakenForAnEmptySuccessfulBackup() throws Exception {
         var good = fixture();
         for (String key : new String[] {"backupScopeValidated", "restoreRequired"}) {
@@ -31,6 +32,7 @@ class ReleaseBackupContractComponentTest {
             AuditedAssertions.assertThrows(IllegalStateException.class, () -> ReleaseBackupContract.verify(run, text));
         }
     }
+
     @Test void changedBytesAndMalformedDigestsAreRejectedBeforeTheDeviceIsUsed() throws Exception {
         var receipt = fixture();
         for (String digest : new String[] {"", "bad", "0".repeat(64)}) {
@@ -40,6 +42,7 @@ class ReleaseBackupContractComponentTest {
         Files.writeString(run.resolve("app-data-before.tar"), "changed bytes");
         AuditedAssertions.assertThrows(IllegalStateException.class, () -> ReleaseBackupContract.verify(run, receipt));
     }
+
     @Test void missingAndZeroLengthBackupsAreRejected() throws Exception {
         var receipt = fixture();
         Path absent = Files.createDirectory(run.resolve("no-backup"));
@@ -47,6 +50,7 @@ class ReleaseBackupContractComponentTest {
         Files.write(run.resolve("app-data-before.tar"), new byte[0]);
         AuditedAssertions.assertThrows(IllegalStateException.class, () -> ReleaseBackupContract.verify(run, receipt));
     }
+
     @Test void disposableSecondaryUserRequiresFreshPackageScopeAndExactReceiptHash() throws Exception {
         var setup = disposableUserFixture();
         AuditedAssertions.assertDoesNotThrow(() -> ReleaseTestDataBoundary.verify(run, setup));
@@ -107,6 +111,7 @@ class ReleaseBackupContractComponentTest {
         AuditedAssertions.assertThrows(IllegalStateException.class, () -> ReleaseTestDataBoundary.verify(run, matchingHash));
         disposableUserFixture();
     }
+
     private ObjectNode fixture() throws Exception {
         byte[] bytes = "component fixture: byte-identity contract, not TAR format qualification".getBytes(java.nio.charset.StandardCharsets.UTF_8);
         Files.write(run.resolve("app-data-before.tar"), bytes);

@@ -25,6 +25,7 @@ public class RoundSevenTournamentTest extends atf.gradle.audit.GradleAuditedTest
     }
     private final String role,opponent;private final int seed,seat;
     public RoundSevenTournamentTest(String role,String opponent,int seed,int seat){this.role=role;this.opponent=opponent;this.seed=seed;this.seat=seat;}
+
     @Test public void completePairedGamesMatchTheIndependentRuleAndScoreOracle()throws Exception{
         String output=required("whist.round7.output"),corpus=required("whist.round7.corpus"),candidate=required("whist.round7.candidate");String phase=System.getProperty("whist.round7.phase","development");
 
@@ -54,6 +55,7 @@ public class RoundSevenTournamentTest extends atf.gradle.audit.GradleAuditedTest
         catch(Exception error){receipt.put("status","ERROR");receipt.put("failure",error.toString());throw error;}
         finally{receipt.put("endedAt",Instant.now().toString());receipt.put("durationNanos",System.nanoTime()-begin);write(receiptFile,receipt);}
     }
+
     public static Map<String,String> policyHashes()throws Exception{
         var hashes=new TreeMap<String,String>();Path project=Path.of(System.getProperty("user.dir")).getParent();
         for(String tree:List.of("game-core/src/main/java","ai-lab/src/main/java","game-core/src/test/java/ro/whistlab/core/baseline","game-core/src/test/java/ro/whistlab/coach/baseline")){
@@ -61,8 +63,11 @@ public class RoundSevenTournamentTest extends atf.gradle.audit.GradleAuditedTest
         }
         for(String file:List.of("game-core/src/test/java/ro/whistlab/core/learning/mining/OfflineMatchHarness.java","game-core/src/test/java/ro/whistlab/core/testing/RoundFourGameOracle.java"))hashes.put(file,HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(project.resolve(file)))));return hashes;
     }
+
     private static int number(String key,int fallback){String raw=System.getProperty(key,"");return raw.isBlank()?fallback:Integer.parseInt(raw);}
+
     private static String required(String key){String value=System.getProperty(key,"");assertFalse("Missing "+key,value.isBlank());return value;}
+
     public static void write(Path file,Object data)throws Exception{
         Path temporary=Files.createTempFile(file.getParent(),"receipt-",".tmp");
         Files.writeString(temporary,JSON.writerWithDefaultPrettyPrinter().writeValueAsString(data)+"\n");

@@ -7,6 +7,7 @@ import java.util.*;import org.junit.Test;import org.junit.runner.RunWith;import 
 public class ArenaProfileReplayTest extends atf.gradle.audit.GradleAuditedTest {
  @Parameterized.Parameters(name="{0}")public static Collection<Object[]> cases(){return List.of(new Object[][]{{"factorial"},{"mixed"}});}
  final String league;public ArenaProfileReplayTest(String league){this.league=league;}
+
  @Test public void archivedArenaProfilesKeepTheirActualStrategiesAfterReleaseBinding()throws Exception{
   var json=new ObjectMapper();var expected=json.readTree(getClass().getResourceAsStream("/arena-replay/"+league+".json"));
   List<OfflineMatchHarness.Policy> policies=league.equals("factorial")?List.of(OfflineMatchHarness.Policy.PLAYER_V6,OfflineMatchHarness.Policy.PLAYER_V8,OfflineMatchHarness.Policy.SAFETY_GREEDY,OfflineMatchHarness.Policy.SAFETY_COVERS):List.of(OfflineMatchHarness.Policy.EXPERT_V6,OfflineMatchHarness.Policy.EXPERT_V10,OfflineMatchHarness.Policy.PLAYER_V8,OfflineMatchHarness.Policy.SAFETY_COVERS);

@@ -31,6 +31,7 @@ final class AndroidCollectionSurface implements TrickCollectionRun.Surface {
         };
         View.OnAttachStateChangeListener attachment = new View.OnAttachStateChangeListener() {
             @Override public void onViewAttachedToWindow(View view) { board.post(ready); }
+
             @Override public void onViewDetachedFromWindow(View view) { invalidated.run(); }
         };
         unwatch = new Runnable() {

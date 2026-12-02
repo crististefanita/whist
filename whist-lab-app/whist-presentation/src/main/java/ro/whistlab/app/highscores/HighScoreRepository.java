@@ -11,6 +11,7 @@ import ro.whistlab.core.session.GameSession;
 public final class HighScoreRepository {
     public interface Storage {
         String read() throws IOException;
+
         void write(String json) throws IOException;
     }
     private final Storage storage;

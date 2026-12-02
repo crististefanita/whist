@@ -134,6 +134,7 @@ class RuleComponentExtentReportTest {
         try(var stream=Files.newOutputStream(run.resolve("component-report-verification.properties"))){verification.store(stream,"Actual component results and native Extent output");}
         AuditedAssertions.assertTrue(pass,"Component or AI acceptance failed; the retained Extent report includes the failure");
     }
+
     private static org.w3c.dom.Document parse(Path p)throws Exception {
         var factory=javax.xml.parsers.DocumentBuilderFactory.newInstance();
         // JaCoCo emits an external DTD; never fetch it while parsing a local report.
@@ -142,8 +143,11 @@ class RuleComponentExtentReportTest {
         factory.setFeature("http://xml.org/sax/features/external-parameter-entities",false);
         return factory.newDocumentBuilder().parse(p.toFile());
     }
+
     private static long number(org.w3c.dom.Element e,String k){return Long.parseLong(e.getAttribute(k));}
+
     private static Properties load(Path p)throws Exception{Properties v=new Properties();try(var in=Files.newInputStream(p)){v.load(in);}return v;}
+
     private static ReportObservation.Artifact artifact(Path p) {
         try{return new ReportObservation.Artifact(p.getFileName().toString(),p.toUri(),HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(p))));}
         catch(Exception e){throw new IllegalStateException(e);}

@@ -14,6 +14,7 @@ public record ScoreTableContent(List<Column> columns, List<Row> rows) {
     }
     public record Cell(String text, String description, boolean underlined, boolean emphasized) {
         public Cell { Objects.requireNonNull(text); Objects.requireNonNull(description); }
+
         public Cell(String text) { this(text, text, false, false); }
     }
     public record Row(String id, List<Cell> cells, boolean highlighted) {

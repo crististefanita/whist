@@ -67,17 +67,29 @@ public final class AiEvaluationSnapshot {
     }
 
     public String caseId() { return caseId; }
+
     public int caseVersion() { return caseVersion; }
+
     public String inputReference() { return inputReference; }
+
     public Integer qualityScore() { return qualityScore; }
+
     public Verdict verdict() { return verdict; }
+
     public List<HardFailure> hardFailures() { return hardFailures; }
+
     public AiInvocationEvidence invocationEvidence() { return invocationEvidence; }
+
     public List<AiFieldComparison> comparisons() { return comparisons; }
+
     public List<AiGroundingObservation> groundingObservations() { return groundingObservations; }
+
     public AiEvaluationPolicy policy() { return policy; }
+
     public Instant completedAt() { return completedAt; }
+
     public Lifecycle lifecycle() { return Lifecycle.COMPLETE; }
+
     public boolean hardFail() { return !hardFailures.isEmpty(); }
 
     public enum Lifecycle { COMPLETE }

@@ -81,6 +81,7 @@ public final class CardTypographyMeasurement {
     }
 
     private static int exact(int pixels) { return View.MeasureSpec.makeMeasureSpec(pixels, View.MeasureSpec.EXACTLY); }
+
     private static void require(boolean condition, String message) {
         if (!condition) throw new IllegalStateException(message);
     }

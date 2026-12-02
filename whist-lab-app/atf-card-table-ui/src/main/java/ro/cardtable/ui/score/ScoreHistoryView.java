@@ -87,8 +87,11 @@ public class ScoreHistoryView extends ScrollView {
         labelMinimum = labelWidth; nameMinimum = maxWidth(names);
         columnMinima = columns.stream().map(ScoreHistoryView::maxWidth).collect(Collectors.toList());
     }
+
     public final HorizontalScrollView headingsView() { return headings; }
+
     public final ScrollView bodyView() { return rows; }
+
     public final HorizontalScrollView scoresView() { return scores; }
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
@@ -103,6 +106,7 @@ public class ScoreHistoryView extends ScrollView {
         }
         super.onMeasure(widthSpec, heightSpec);
     }
+
     private void fit(int width) {
         fittedWidth = width;
         var grid = HistoryGridMetrics.fit(width, labelMinimum, nameMinimum, columnMinima, separator, names.size());
@@ -121,6 +125,7 @@ public class ScoreHistoryView extends ScrollView {
         firstRow = rowViews.isEmpty() ? 0 : rowViews.get(0).label().getLayoutParams().height;
         size(scoreRows, grid.scoresWidth(), LayoutParams.WRAP_CONTENT);
     }
+
     private LinearLayout cells(List<ScoreTableContent.Cell> values, boolean captions) {
         var group = new LinearLayout(getContext());
         for (int i = 0; i < values.size(); i++) {
@@ -137,32 +142,45 @@ public class ScoreHistoryView extends ScrollView {
         }
         return group;
     }
+
     private void addGroup(LinearLayout line, LinearLayout group, int fill) {
         var border = new View(getContext()); border.setBackgroundColor(appearance.separatorColor());
         border.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         line.addView(border, new LinearLayout.LayoutParams(separator, LayoutParams.MATCH_PARENT));
         group.setBackgroundColor(fill); line.addView(group, new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT));
     }
+
     private TextView text(String value, boolean bold, int gravity) {
         var view = new TextView(getContext()); view.setText(value); view.setTextSize(13); view.setTextColor(ScoreGridStyle.INK);
         view.setGravity(gravity | Gravity.CENTER_VERTICAL); view.setPadding(dp(6), dp(5), dp(6), dp(5));
         view.setTypeface(Typeface.DEFAULT, bold && appearance.boldPlayerNames() ? Typeface.BOLD : Typeface.NORMAL);
         return view;
     }
+
     private LinearLayout column() { var layout = new LinearLayout(getContext()); layout.setOrientation(LinearLayout.VERTICAL); return layout; }
+
     private HorizontalScrollView horizontal() { var view = new HorizontalScrollView(getContext()); view.setOverScrollMode(OVER_SCROLL_IF_CONTENT_SCROLLS); return view; }
+
     private static HistoryScrollSync.Pane pane(HorizontalScrollView view) {
         return new HistoryScrollSync.Pane() {
             public int position() { return view.getScrollX(); }
+
             public void scrollTo(int x) { view.scrollTo(x, 0); }
         };
     }
+
     private static void heading(View view) { if (Build.VERSION.SDK_INT >= 28) view.setAccessibilityHeading(true); }
+
     private static LinearLayout.LayoutParams remainingWidth(int height) { return new LinearLayout.LayoutParams(0, height, 1f); }
+
     private static int maxWidth(List<TextView> views) { return views.stream().mapToInt(ScoreHistoryView::desiredWidth).max().orElse(1); }
+
     private static int desiredWidth(TextView view) { return (int) Math.ceil(Layout.getDesiredWidth(view.getText(), view.getPaint())) + view.getCompoundPaddingLeft() + view.getCompoundPaddingRight(); }
+
     private static void measureNatural(View view, int width) { view.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)); }
+
     private static void size(View view, int width, int height) { var params = view.getLayoutParams(); params.width = width; params.height = height; view.forceLayout(); }
+
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
     private record RowViews(TextView label, LinearLayout numbers) { }
 }

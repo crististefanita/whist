@@ -80,6 +80,7 @@ final class RecordsFixtures {
         while (game.snapshot().phase() == GamePhase.BIDDING) game.submitBid(game.snapshot().biddingSeat(),0);
         while (game.snapshot().phase() == GamePhase.PLAYING) playFirst(game);
     }
+
     static void playFirst(GameSession game) {
         var state = game.snapshot(); var player = state.players().get(state.currentSeat());
         Suit led = state.currentTrick().isEmpty() ? null : state.currentTrick().get(0).card().suit();
@@ -131,9 +132,11 @@ final class RecordsFixtures {
     static void addRetainedRankingPrecondition(ObjectNode scores) {
         retained(scores,8);
     }
+
     static void visibleTopTwenty(ObjectNode scores) {
         retained(scores,10);
     }
+
     private static void retained(ObjectNode scores,int count) {
         ObjectNode profile = rankingProfile(scores); ArrayNode rows = profile.withArray("entries");
         for (int index = 0; index < count; index++) {

@@ -11,9 +11,14 @@ public interface BrowserExperience {
     record Rankings(String preferred, List<RankBoard> boards) { }
 
     default Rankings rankings(BrowserGame.Match match, String language) { return null; }
+
     Details details(BrowserGame.Match match);
+
     default Details details(BrowserGame.Match match, String language) { return details(match); }
+
     void rename(BrowserGame.Match match, String name);
+
     void completedAction(BrowserGame.Match match);
+
     void dismissNotice();
 }

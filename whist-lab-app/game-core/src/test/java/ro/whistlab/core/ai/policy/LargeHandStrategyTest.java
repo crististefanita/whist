@@ -28,7 +28,9 @@ public class LargeHandStrategyTest extends atf.gradle.audit.GradleAuditedTest {
    }
   }assertTrue("The intended objective change must be exercised by this retained prefix set",changed>0);
  }
+
  private static Card c(String code){return RolloutPolicyRegressionTest.card(code);}
+
  private static GameSession frame(int which){
   List<List<Card>> deal=switch(which){
    case 0 ->List.of(RolloutPolicyRegressionTest.hand("KH","AS"),RolloutPolicyRegressionTest.hand("AH","7S"),RolloutPolicyRegressionTest.hand("7H","AC"),RolloutPolicyRegressionTest.hand("7D","7C"));
@@ -37,6 +39,7 @@ public class LargeHandStrategyTest extends atf.gradle.audit.GradleAuditedTest {
   var game=GameSession.fromDeal(new GameConfig(4,GameMode.ROMANIAN_WHIST,AiDifficulty.EXPERT,813+which,true,10),deal,which==0?Trump.SPADES:Trump.NO_TRUMP,which==2?0:3);
   while(game.snapshot().phase()==GamePhase.BIDDING){var s=game.snapshot();game.submitBid(s.biddingSeat(),which==1&&s.biddingSeat()==0?1:0);}if(which==2){game.playCard(1,c("10H"));game.playCard(2,c("JH"));game.playCard(3,c("QH"));}return game;
  }
+
  @Test public void safetyRankingDoesNotRelabelPointEvidenceAsProbability(){
   int compared=0;for(int which=0;which<3;which++){var game=frame(which);var view=MonteCarloAi.observe(game.snapshot(),0);var current=MonteCarloAi.chooseCard(view);var frozen=(RoundSixMonteCarloAi.View)RolloutPolicyRegressionTest.frozenView(view);var reference=RoundSixMonteCarloAi.chooseCard(frozen);
 

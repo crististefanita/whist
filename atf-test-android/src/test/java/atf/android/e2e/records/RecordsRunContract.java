@@ -52,6 +52,7 @@ final class RecordsRunContract {
             public AdbClient.Result run(String... arguments) throws IOException,InterruptedException {
                 lease(path,id,serial);return delegate.run(arguments);
             }
+
             public AdbClient.BinaryResult runBinary(String... arguments) throws IOException,InterruptedException {
                 lease(path,id,serial);return delegate.runBinary(arguments);
             }

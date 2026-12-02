@@ -105,12 +105,16 @@ public final class OriginalMatchOracle {
         }
         return checks;
     }
+
     int chooseHumanCard(OriginalWhistState s) {
         return s.hand(0).stream().filter(c->leadSuit<0||c/13==leadSuit||s.hand(0).stream().noneMatch(n->n/13==leadSuit))
                 .min(Integer::compareTo).orElseThrow();
     }
+
     public static int strength(int c,int lead,int trump){return (c/13==trump?200:c/13==lead?100:0)+c%13;}
+
     static String suit(int suit){return suit<0?"no suit led":List.of("Spades","Hearts","Clubs","Diamonds","No trump").get(suit);}
+
     public static void check(List<AtfAssertion> list,String name,String expected,String actual,boolean passed){
         list.add(new AtfAssertion(name,expected,actual,passed));
     }

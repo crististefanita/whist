@@ -18,6 +18,7 @@ import java.util.function.UnaryOperator;
 public final class GameEvidenceBodies {
     private static final ObjectMapper JSON = new ObjectMapper();
     private GameEvidenceBodies() { }
+
     public static List<ReportObservation.Body> prepare(ReportObservation.Body body, int limit, SensitiveDataRedactor redactor) {
         if (limit <= 0) throw new IllegalArgumentException("Body budget must be positive");
         String safe = redactor.redactField(body.label(), body.text());
@@ -53,6 +54,7 @@ public final class GameEvidenceBodies {
         }
         return List.copyOf(result);
     }
+
     private static JsonNode numericSpellings(String text) throws java.io.IOException {
         JsonNode tree=JsonDocuments.read(text);
         try(var parser=JSON.getFactory().createParser(text)) {
@@ -68,7 +70,9 @@ public final class GameEvidenceBodies {
         }
         return tree;
     }
+
     private static String format(JsonNode value) { return ReportJsonBodyFormatter.format(value.toString()); }
+
     private static void jsonParts(JsonNode value, int limit, UnaryOperator<JsonNode> wrap, List<String> parts) {
         String complete = format(wrap.apply(value));
         if (complete.length() <= limit) { parts.add(complete); return; }
@@ -93,6 +97,7 @@ public final class GameEvidenceBodies {
         }
         throw new IllegalArgumentException("Required JSON scalar exceeds body budget; increase bodyMaxCharacters");
     }
+
     /** Merges complete JSON fragments; contradictory scalar values are never silently overwritten. */
     public static JsonNode merge(JsonNode left, JsonNode right) {
         if (left.isObject() && right.isObject()) {

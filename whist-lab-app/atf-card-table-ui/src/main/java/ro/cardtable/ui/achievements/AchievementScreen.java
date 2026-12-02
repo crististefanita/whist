@@ -41,6 +41,7 @@ public final class AchievementScreen {
         public static Row heading(long stableId, String title) {
             return new Row(stableId, null, title, "", false, null);
         }
+
         public boolean heading() { return key == null; }
     }
 
@@ -131,6 +132,7 @@ public final class AchievementScreen {
         list.setOnItemClickListener((parent, view, position, id) -> showDetail(rows.getItem(position)));
         list.setOnScrollListener(new AbsListView.OnScrollListener() {
             @Override public void onScrollStateChanged(AbsListView view, int status) { }
+
             @Override public void onScroll(AbsListView view, int first, int visible, int total) {
                 if (visible > 0) state.position = first;
             }
@@ -217,13 +219,19 @@ public final class AchievementScreen {
     private final class Rows extends BaseAdapter {
         private List<Row> items = List.of();
         @Override public int getCount() { return items.size(); }
+
         @Override public Row getItem(int position) { return items.get(position); }
+
         @Override public long getItemId(int position) {
             return valid(position) ? getItem(position).stableId() : AdapterView.INVALID_ROW_ID;
         }
+
         @Override public boolean hasStableIds() { return true; }
+
         @Override public boolean areAllItemsEnabled() { return false; }
+
         @Override public boolean isEnabled(int position) { return valid(position) && !getItem(position).heading(); }
+
         private boolean valid(int position) { return position >= 0 && position < items.size(); }
 
         @Override public View getView(int position, View reusable, ViewGroup parent) {

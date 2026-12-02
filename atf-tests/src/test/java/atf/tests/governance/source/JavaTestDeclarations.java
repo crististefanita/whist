@@ -99,6 +99,7 @@ final class JavaTestDeclarations {
         }
         return Map.copyOf(result);
     }
+
     private static void selectorValues(com.sun.source.tree.ExpressionTree expression, List<String> values) {
         if (expression instanceof com.sun.source.tree.AssignmentTree named) selectorValues(named.getExpression(), values);
         else if (expression instanceof com.sun.source.tree.NewArrayTree array) {

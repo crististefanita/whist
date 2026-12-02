@@ -125,16 +125,22 @@ assertEquals("AiPolicy.chooseCard(game.snapshot(), 1, difficulty) must equal c(S
                 List.of(c(Suit.HEARTS,13),c(Suit.SPADES,14)),
                 List.of(c(Suit.HEARTS,7),c(Suit.DIAMONDS,14))),3,Trump.SPADES);
     }
+
     private static GameSession ready(List<List<Card>> hands,int dealer,Trump trump) {
         GameSession game=GameSession.fromDeal(config(),hands,trump,dealer);
         for (int i=0;i<4;i++) game.submitBid(game.snapshot().biddingSeat(),0);
         return game;
     }
+
     private static GameSession oneCard() { return GameSession.fromDeal(config(),oneCardHands(),Trump.SPADES,3); }
+
     private static List<List<Card>> oneCardHands() { return List.of(List.of(c(Suit.HEARTS,14)),
             List.of(c(Suit.HEARTS,13)),List.of(c(Suit.HEARTS,12)),List.of(c(Suit.HEARTS,11))); }
+
     private static GameConfig config() { return new GameConfig(4,RO,AiDifficulty.NORMAL,11L); }
+
     private static Card c(Suit suit,int rank) { return new Card(suit,rank); }
+
     private static List<Integer> totals(GameSession game) {
         return game.snapshot().players().stream().map(GameSession.PlayerSnapshot::totalScore).toList();
     }
