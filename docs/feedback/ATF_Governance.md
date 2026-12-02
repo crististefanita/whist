@@ -768,3 +768,5 @@ testChanges:
 ## Guvernanță comună și responsabilitate nativă
 
 Implementarea portabilă aparține Governance Kit fixat. [Contractul de integrare](../ATF_Governance_Library.md) definește algoritmii comuni și politica locală documentată; adaptoarele native și exemplele de regresie păstrate mențin acceptanța Whist în proiect.
+
+Integrarea păstrează regula locală `GOV-METHOD-SPACING`, selecția explicită în suita nativă și cele nouă exemple de regresie ale acesteia. Adaptorul `ParsedSource` reutilizează pozițiile sintactice din publicația fixată; acceptanța finală cere o execuție originală nouă, legată de sursa integrată.
