@@ -10,10 +10,10 @@ spec.loader.exec_module(native_ui)
 
 
 class NativeUiRecoveryTests(unittest.TestCase):
-    def exercise(self, outcomes):
+    def exercise(self, outcomes, suite="Journey"):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        log = pathlib.Path(directory.name) / "Journey.log"
+        log = pathlib.Path(directory.name) / (suite + ".log")
         calls, resets = [], []
 
         def invoke(command, destination):
@@ -23,7 +23,7 @@ class NativeUiRecoveryTests(unittest.TestCase):
             return code
 
         command = ["xcodebuild", "test-without-building", "-resultBundlePath",
-                   str(pathlib.Path(directory.name) / "Journey.xcresult")]
+                   str(pathlib.Path(directory.name) / (suite + ".xcresult"))]
         result = native_ui.run(command, "test-device", log, invoke, resets.append)
         return result, calls, resets, log
 
@@ -53,6 +53,12 @@ class NativeUiRecoveryTests(unittest.TestCase):
             (65, "Timed out while loading Accessibility"),
             (70, "Timed out while loading Accessibility")])
         self.assertEqual((result, len(calls), resets), (70, 2, ["test-device"]))
+
+    def test_separate_journeys_retain_separate_retry_bundles(self):
+        result, calls, _, _ = self.exercise([
+            (65, "Timed out while loading Accessibility"), (0, "Test Case passed")], "SafariRestart")
+        self.assertEqual(result, 0)
+        self.assertEqual(pathlib.Path(calls[1][-1]).name, "SafariRestartRetry.xcresult")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1350 @@
+[
+  {
+    "id": "OFFLINE-01",
+    "name": "Complete cache survives network loss",
+    "status": "PASS",
+    "expected": {
+      "assets": 2,
+      "network": "online then offline"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Readiness checks every cached byte",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "name": "Navigation serves the verified entry point",
+          "expected": "<html>Whist</html>",
+          "observed": "<html>Whist</html>",
+          "passed": true
+        },
+        {
+          "name": "Version query serves the same engine",
+          "expected": "export const version=1;",
+          "observed": "export const version=1;",
+          "passed": true
+        },
+        {
+          "name": "No network fallback is needed",
+          "expected": 2,
+          "observed": 2,
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Complete cache survives network loss",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 395,
+        "before": {
+          "assets": 2,
+          "network": "online then offline"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Readiness checks every cached byte",
+              "expected": true,
+              "observed": true,
+              "passed": true
+            },
+            {
+              "name": "Navigation serves the verified entry point",
+              "expected": "<html>Whist</html>",
+              "observed": "<html>Whist</html>",
+              "passed": true
+            },
+            {
+              "name": "Version query serves the same engine",
+              "expected": "export const version=1;",
+              "observed": "export const version=1;",
+              "passed": true
+            },
+            {
+              "name": "No network fallback is needed",
+              "expected": 2,
+              "observed": 2,
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Readiness checks every cached byte",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "name": "Navigation serves the verified entry point",
+            "expected": "<html>Whist</html>",
+            "observed": "<html>Whist</html>",
+            "passed": true
+          },
+          {
+            "name": "Version query serves the same engine",
+            "expected": "export const version=1;",
+            "observed": "export const version=1;",
+            "passed": true
+          },
+          {
+            "name": "No network fallback is needed",
+            "expected": 2,
+            "observed": 2,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-02",
+    "name": "Mixed deployment cannot replace a complete installation",
+    "status": "PASS",
+    "expected": {
+      "existing": "previous-build",
+      "download": "corrupt engine"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Installation refuses changed bytes",
+          "expected": "/identity changed/",
+          "observed": "Offline asset identity changed: engine.mjs",
+          "passed": true
+        },
+        {
+          "name": "Previous installation remains",
+          "expected": [
+            "card-table-web:/whist/:previous-build"
+          ],
+          "observed": [
+            "card-table-web:/whist/:previous-build"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Mixed deployment cannot replace a complete installation",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 62,
+        "before": {
+          "existing": "previous-build",
+          "download": "corrupt engine"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Installation refuses changed bytes",
+              "expected": "/identity changed/",
+              "observed": "Offline asset identity changed: engine.mjs",
+              "passed": true
+            },
+            {
+              "name": "Previous installation remains",
+              "expected": [
+                "card-table-web:/whist/:previous-build"
+              ],
+              "observed": [
+                "card-table-web:/whist/:previous-build"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Installation refuses changed bytes",
+            "expected": "/identity changed/",
+            "observed": "Offline asset identity changed: engine.mjs",
+            "passed": true
+          },
+          {
+            "name": "Previous installation remains",
+            "expected": [
+              "card-table-web:/whist/:previous-build"
+            ],
+            "observed": [
+              "card-table-web:/whist/:previous-build"
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-03",
+    "name": "Quota failure removes only the incomplete new cache",
+    "status": "PASS",
+    "expected": {
+      "existing": "previous-build",
+      "write": "quota failure"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Failed cache write is reported",
+          "expected": "/Quota/",
+          "observed": "Quota exceeded",
+          "passed": true
+        },
+        {
+          "name": "Previous installation remains",
+          "expected": [
+            "card-table-web:/whist/:previous-build"
+          ],
+          "observed": [
+            "card-table-web:/whist/:previous-build"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Quota failure removes only the incomplete new cache",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 14,
+        "before": {
+          "existing": "previous-build",
+          "write": "quota failure"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Failed cache write is reported",
+              "expected": "/Quota/",
+              "observed": "Quota exceeded",
+              "passed": true
+            },
+            {
+              "name": "Previous installation remains",
+              "expected": [
+                "card-table-web:/whist/:previous-build"
+              ],
+              "observed": [
+                "card-table-web:/whist/:previous-build"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Failed cache write is reported",
+            "expected": "/Quota/",
+            "observed": "Quota exceeded",
+            "passed": true
+          },
+          {
+            "name": "Previous installation remains",
+            "expected": [
+              "card-table-web:/whist/:previous-build"
+            ],
+            "observed": [
+              "card-table-web:/whist/:previous-build"
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-04",
+    "name": "Activation isolates each game project",
+    "status": "PASS",
+    "expected": {
+      "oldWhist": true,
+      "rentz": true
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Only obsolete Whist bytes are retired",
+          "expected": [
+            "card-table-web:/rentz/:old",
+            "card-table-web:/whist/:current-build"
+          ],
+          "observed": [
+            "card-table-web:/rentz/:old",
+            "card-table-web:/whist/:current-build"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Activation isolates each game project",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 69,
+        "before": {
+          "oldWhist": true,
+          "rentz": true
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Only obsolete Whist bytes are retired",
+              "expected": [
+                "card-table-web:/rentz/:old",
+                "card-table-web:/whist/:current-build"
+              ],
+              "observed": [
+                "card-table-web:/rentz/:old",
+                "card-table-web:/whist/:current-build"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Only obsolete Whist bytes are retired",
+            "expected": [
+              "card-table-web:/rentz/:old",
+              "card-table-web:/whist/:current-build"
+            ],
+            "observed": [
+              "card-table-web:/rentz/:old",
+              "card-table-web:/whist/:current-build"
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-05",
+    "name": "Private commands and other projects bypass the static cache",
+    "status": "PASS",
+    "expected": {
+      "requests": [
+        "POST engine",
+        "api/state",
+        "rentz/",
+        "other origin"
+      ]
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Request is not intercepted: engine.mjs",
+          "expected": "[undefined]",
+          "observed": "[undefined]",
+          "passed": true
+        },
+        {
+          "name": "Request is not intercepted: api/state",
+          "expected": "[undefined]",
+          "observed": "[undefined]",
+          "passed": true
+        },
+        {
+          "name": "Request is not intercepted: ../rentz/",
+          "expected": "[undefined]",
+          "observed": "[undefined]",
+          "passed": true
+        },
+        {
+          "name": "Request is not intercepted: https://other.test/whist/",
+          "expected": "[undefined]",
+          "observed": "[undefined]",
+          "passed": true
+        },
+        {
+          "name": "Only static installation assets touched the network",
+          "expected": 2,
+          "observed": 2,
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Private commands and other projects bypass the static cache",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 64,
+        "before": {
+          "requests": [
+            "POST engine",
+            "api/state",
+            "rentz/",
+            "other origin"
+          ]
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Request is not intercepted: engine.mjs",
+              "expected": "[undefined]",
+              "observed": "[undefined]",
+              "passed": true
+            },
+            {
+              "name": "Request is not intercepted: api/state",
+              "expected": "[undefined]",
+              "observed": "[undefined]",
+              "passed": true
+            },
+            {
+              "name": "Request is not intercepted: ../rentz/",
+              "expected": "[undefined]",
+              "observed": "[undefined]",
+              "passed": true
+            },
+            {
+              "name": "Request is not intercepted: https://other.test/whist/",
+              "expected": "[undefined]",
+              "observed": "[undefined]",
+              "passed": true
+            },
+            {
+              "name": "Only static installation assets touched the network",
+              "expected": 2,
+              "observed": 2,
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Request is not intercepted: engine.mjs",
+            "expected": "[undefined]",
+            "observed": "[undefined]",
+            "passed": true
+          },
+          {
+            "name": "Request is not intercepted: api/state",
+            "expected": "[undefined]",
+            "observed": "[undefined]",
+            "passed": true
+          },
+          {
+            "name": "Request is not intercepted: ../rentz/",
+            "expected": "[undefined]",
+            "observed": "[undefined]",
+            "passed": true
+          },
+          {
+            "name": "Request is not intercepted: https://other.test/whist/",
+            "expected": "[undefined]",
+            "observed": "[undefined]",
+            "passed": true
+          },
+          {
+            "name": "Only static installation assets touched the network",
+            "expected": 2,
+            "observed": 2,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-06",
+    "name": "Corrupt assets are repaired only with identical build bytes",
+    "status": "PASS",
+    "expected": {
+      "cached": "corrupt engine",
+      "network": "current then changed"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Corruption makes readiness false",
+          "expected": false,
+          "observed": false,
+          "passed": true
+        },
+        {
+          "name": "Current bytes repair the asset",
+          "expected": "export const version=1;",
+          "observed": "export const version=1;",
+          "passed": true
+        },
+        {
+          "name": "Repaired installation is complete",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "name": "New deployment cannot mix runtime versions",
+          "expected": 503,
+          "observed": 503,
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Corrupt assets are repaired only with identical build bytes",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 171,
+        "before": {
+          "cached": "corrupt engine",
+          "network": "current then changed"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Corruption makes readiness false",
+              "expected": false,
+              "observed": false,
+              "passed": true
+            },
+            {
+              "name": "Current bytes repair the asset",
+              "expected": "export const version=1;",
+              "observed": "export const version=1;",
+              "passed": true
+            },
+            {
+              "name": "Repaired installation is complete",
+              "expected": true,
+              "observed": true,
+              "passed": true
+            },
+            {
+              "name": "New deployment cannot mix runtime versions",
+              "expected": 503,
+              "observed": 503,
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Corruption makes readiness false",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          },
+          {
+            "name": "Current bytes repair the asset",
+            "expected": "export const version=1;",
+            "observed": "export const version=1;",
+            "passed": true
+          },
+          {
+            "name": "Repaired installation is complete",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "name": "New deployment cannot mix runtime versions",
+            "expected": 503,
+            "observed": 503,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-07",
+    "name": "Whole-cache eviction falls back online without inventing offline readiness",
+    "status": "PASS",
+    "expected": {
+      "cache": "evicted",
+      "network": "online"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Readiness is false",
+          "expected": false,
+          "observed": false,
+          "passed": true
+        },
+        {
+          "name": "Online entry point remains available",
+          "expected": "<html>Whist</html>",
+          "observed": "<html>Whist</html>",
+          "passed": true
+        },
+        {
+          "name": "No partial installation is created",
+          "expected": [],
+          "observed": [],
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Whole-cache eviction falls back online without inventing offline readiness",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 12,
+        "before": {
+          "cache": "evicted",
+          "network": "online"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Readiness is false",
+              "expected": false,
+              "observed": false,
+              "passed": true
+            },
+            {
+              "name": "Online entry point remains available",
+              "expected": "<html>Whist</html>",
+              "observed": "<html>Whist</html>",
+              "passed": true
+            },
+            {
+              "name": "No partial installation is created",
+              "expected": [],
+              "observed": [],
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Readiness is false",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          },
+          {
+            "name": "Online entry point remains available",
+            "expected": "<html>Whist</html>",
+            "observed": "<html>Whist</html>",
+            "passed": true
+          },
+          {
+            "name": "No partial installation is created",
+            "expected": [],
+            "observed": [],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-08",
+    "name": "Native HTTP and unrelated pages never register a worker",
+    "status": "PASS",
+    "expected": {
+      "native": "http://localhost:47913/session/",
+      "foreign": "https://other.test/"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Native host stays independent",
+          "expected": "not-applicable",
+          "observed": "not-applicable",
+          "passed": true
+        },
+        {
+          "name": "Foreign origin is excluded",
+          "expected": "not-applicable",
+          "observed": "not-applicable",
+          "passed": true
+        },
+        {
+          "name": "Registration was never called",
+          "expected": 0,
+          "observed": 0,
+          "passed": true
+        },
+        {
+          "name": "Unsupported browser stays playable",
+          "expected": "unsupported",
+          "observed": "unsupported",
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Native HTTP and unrelated pages never register a worker",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 1,
+        "before": {
+          "native": "http://localhost:47913/session/",
+          "foreign": "https://other.test/"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Native host stays independent",
+              "expected": "not-applicable",
+              "observed": "not-applicable",
+              "passed": true
+            },
+            {
+              "name": "Foreign origin is excluded",
+              "expected": "not-applicable",
+              "observed": "not-applicable",
+              "passed": true
+            },
+            {
+              "name": "Registration was never called",
+              "expected": 0,
+              "observed": 0,
+              "passed": true
+            },
+            {
+              "name": "Unsupported browser stays playable",
+              "expected": "unsupported",
+              "observed": "unsupported",
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Native host stays independent",
+            "expected": "not-applicable",
+            "observed": "not-applicable",
+            "passed": true
+          },
+          {
+            "name": "Foreign origin is excluded",
+            "expected": "not-applicable",
+            "observed": "not-applicable",
+            "passed": true
+          },
+          {
+            "name": "Registration was never called",
+            "expected": 0,
+            "observed": 0,
+            "passed": true
+          },
+          {
+            "name": "Unsupported browser stays playable",
+            "expected": "unsupported",
+            "observed": "unsupported",
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-09",
+    "name": "Secure installation is scoped and acknowledges complete bytes",
+    "status": "PASS",
+    "expected": {
+      "page": "https://example.test/whist/",
+      "worker": "active"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Readiness is returned",
+          "expected": {
+            "status": "ready",
+            "buildId": "current-build",
+            "pendingUpdate": false
+          },
+          "observed": {
+            "status": "ready",
+            "buildId": "current-build",
+            "pendingUpdate": false
+          },
+          "passed": true
+        },
+        {
+          "name": "Scope remains the project directory",
+          "expected": {
+            "scope": "https://example.test/whist/",
+            "updateViaCache": "none"
+          },
+          "observed": {
+            "scope": "https://example.test/whist/",
+            "updateViaCache": "none"
+          },
+          "passed": true
+        },
+        {
+          "name": "Both message ports are closed",
+          "expected": 2,
+          "observed": 2,
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Secure installation is scoped and acknowledges complete bytes",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 1,
+        "before": {
+          "page": "https://example.test/whist/",
+          "worker": "active"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Readiness is returned",
+              "expected": {
+                "status": "ready",
+                "buildId": "current-build",
+                "pendingUpdate": false
+              },
+              "observed": {
+                "status": "ready",
+                "buildId": "current-build",
+                "pendingUpdate": false
+              },
+              "passed": true
+            },
+            {
+              "name": "Scope remains the project directory",
+              "expected": {
+                "scope": "https://example.test/whist/",
+                "updateViaCache": "none"
+              },
+              "observed": {
+                "scope": "https://example.test/whist/",
+                "updateViaCache": "none"
+              },
+              "passed": true
+            },
+            {
+              "name": "Both message ports are closed",
+              "expected": 2,
+              "observed": 2,
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Readiness is returned",
+            "expected": {
+              "status": "ready",
+              "buildId": "current-build",
+              "pendingUpdate": false
+            },
+            "observed": {
+              "status": "ready",
+              "buildId": "current-build",
+              "pendingUpdate": false
+            },
+            "passed": true
+          },
+          {
+            "name": "Scope remains the project directory",
+            "expected": {
+              "scope": "https://example.test/whist/",
+              "updateViaCache": "none"
+            },
+            "observed": {
+              "scope": "https://example.test/whist/",
+              "updateViaCache": "none"
+            },
+            "passed": true
+          },
+          {
+            "name": "Both message ports are closed",
+            "expected": 2,
+            "observed": 2,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-10",
+    "name": "Scope mismatch and invalid worker responses are rejected",
+    "status": "PASS",
+    "expected": {
+      "registration": "foreign scope",
+      "response": "invalid identity"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Broader scope is rejected",
+          "expected": "/Unexpected.*scope/",
+          "observed": "Unexpected offline application scope",
+          "passed": true
+        },
+        {
+          "name": "Malformed readiness is rejected",
+          "expected": "/Invalid offline application/",
+          "observed": "Invalid offline application identity",
+          "passed": true
+        },
+        {
+          "name": "Malformed response still closes ports",
+          "expected": 2,
+          "observed": 2,
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Scope mismatch and invalid worker responses are rejected",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 1,
+        "before": {
+          "registration": "foreign scope",
+          "response": "invalid identity"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Broader scope is rejected",
+              "expected": "/Unexpected.*scope/",
+              "observed": "Unexpected offline application scope",
+              "passed": true
+            },
+            {
+              "name": "Malformed readiness is rejected",
+              "expected": "/Invalid offline application/",
+              "observed": "Invalid offline application identity",
+              "passed": true
+            },
+            {
+              "name": "Malformed response still closes ports",
+              "expected": 2,
+              "observed": 2,
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Broader scope is rejected",
+            "expected": "/Unexpected.*scope/",
+            "observed": "Unexpected offline application scope",
+            "passed": true
+          },
+          {
+            "name": "Malformed readiness is rejected",
+            "expected": "/Invalid offline application/",
+            "observed": "Invalid offline application identity",
+            "passed": true
+          },
+          {
+            "name": "Malformed response still closes ports",
+            "expected": 2,
+            "observed": 2,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-11",
+    "name": "Interrupted readiness releases resources and preserves the original error",
+    "status": "PASS",
+    "expected": {
+      "worker": "unresponsive then throwing"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Missing acknowledgment times out",
+          "expected": "/readiness timed out/",
+          "observed": "Offline readiness timed out",
+          "passed": true
+        },
+        {
+          "name": "Timed-out ports close",
+          "expected": 2,
+          "observed": 2,
+          "passed": true
+        },
+        {
+          "name": "Original cause remains visible",
+          "expected": "/Original channel failure/",
+          "observed": "Original channel failure",
+          "passed": true
+        },
+        {
+          "name": "Failed ports close",
+          "expected": 2,
+          "observed": 2,
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Interrupted readiness releases resources and preserves the original error",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 82,
+        "before": {
+          "worker": "unresponsive then throwing"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Missing acknowledgment times out",
+              "expected": "/readiness timed out/",
+              "observed": "Offline readiness timed out",
+              "passed": true
+            },
+            {
+              "name": "Timed-out ports close",
+              "expected": 2,
+              "observed": 2,
+              "passed": true
+            },
+            {
+              "name": "Original cause remains visible",
+              "expected": "/Original channel failure/",
+              "observed": "Original channel failure",
+              "passed": true
+            },
+            {
+              "name": "Failed ports close",
+              "expected": 2,
+              "observed": 2,
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Missing acknowledgment times out",
+            "expected": "/readiness timed out/",
+            "observed": "Offline readiness timed out",
+            "passed": true
+          },
+          {
+            "name": "Timed-out ports close",
+            "expected": 2,
+            "observed": 2,
+            "passed": true
+          },
+          {
+            "name": "Original cause remains visible",
+            "expected": "/Original channel failure/",
+            "observed": "Original channel failure",
+            "passed": true
+          },
+          {
+            "name": "Failed ports close",
+            "expected": 2,
+            "observed": 2,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-12",
+    "name": "Failed installation removes its state listener",
+    "status": "PASS",
+    "expected": {
+      "worker": "redundant"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Redundant installation is rejected",
+          "expected": "/installation failed/",
+          "observed": "Offline installation failed",
+          "passed": true
+        },
+        {
+          "name": "Listener is released",
+          "expected": 1,
+          "observed": 1,
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Failed installation removes its state listener",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 1,
+        "before": {
+          "worker": "redundant"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Redundant installation is rejected",
+              "expected": "/installation failed/",
+              "observed": "Offline installation failed",
+              "passed": true
+            },
+            {
+              "name": "Listener is released",
+              "expected": 1,
+              "observed": 1,
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Redundant installation is rejected",
+            "expected": "/installation failed/",
+            "observed": "Offline installation failed",
+            "passed": true
+          },
+          {
+            "name": "Listener is released",
+            "expected": 1,
+            "observed": 1,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-13",
+    "name": "Online reopening rebuilds a wholly evicted cache",
+    "status": "PASS",
+    "expected": {
+      "worker": "already active",
+      "cache": "evicted",
+      "network": "online then offline"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Read-only status does not invent readiness",
+          "expected": false,
+          "observed": false,
+          "passed": true
+        },
+        {
+          "name": "Explicit preparation restores the complete cache",
+          "expected": true,
+          "observed": true,
+          "passed": true
+        },
+        {
+          "name": "Rebuilt cache serves the engine offline",
+          "expected": "export const version=1;",
+          "observed": "export const version=1;",
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Online reopening rebuilds a wholly evicted cache",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 123,
+        "before": {
+          "worker": "already active",
+          "cache": "evicted",
+          "network": "online then offline"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Read-only status does not invent readiness",
+              "expected": false,
+              "observed": false,
+              "passed": true
+            },
+            {
+              "name": "Explicit preparation restores the complete cache",
+              "expected": true,
+              "observed": true,
+              "passed": true
+            },
+            {
+              "name": "Rebuilt cache serves the engine offline",
+              "expected": "export const version=1;",
+              "observed": "export const version=1;",
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Read-only status does not invent readiness",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          },
+          {
+            "name": "Explicit preparation restores the complete cache",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "name": "Rebuilt cache serves the engine offline",
+            "expected": "export const version=1;",
+            "observed": "export const version=1;",
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "OFFLINE-14",
+    "name": "Eviction between install and activation cannot retire the previous build",
+    "status": "PASS",
+    "expected": {
+      "previous": "complete",
+      "current": "evicted before activation"
+    },
+    "observed": {
+      "assertions": [
+        {
+          "name": "Activation refuses an incomplete installation",
+          "expected": "/incomplete before activation/",
+          "observed": "Offline installation is incomplete before activation",
+          "passed": true
+        },
+        {
+          "name": "The previous cache remains intact",
+          "expected": [
+            "card-table-web:/whist/:previous"
+          ],
+          "observed": [
+            "card-table-web:/whist/:previous"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "steps": [
+      {
+        "id": "VERIFY",
+        "name": "Eviction between install and activation cannot retire the previous build",
+        "keyword": "THEN",
+        "source": "ACTION",
+        "action": "Exercise the real delivery adapter with controlled network/cache boundaries",
+        "url": "https://example.test/whist/",
+        "status": "PASS",
+        "durationMillis": 46,
+        "before": {
+          "previous": "complete",
+          "current": "evicted before activation"
+        },
+        "after": {
+          "assertions": [
+            {
+              "name": "Activation refuses an incomplete installation",
+              "expected": "/incomplete before activation/",
+              "observed": "Offline installation is incomplete before activation",
+              "passed": true
+            },
+            {
+              "name": "The previous cache remains intact",
+              "expected": [
+                "card-table-web:/whist/:previous"
+              ],
+              "observed": [
+                "card-table-web:/whist/:previous"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "Activation refuses an incomplete installation",
+            "expected": "/incomplete before activation/",
+            "observed": "Offline installation is incomplete before activation",
+            "passed": true
+          },
+          {
+            "name": "The previous cache remains intact",
+            "expected": [
+              "card-table-web:/whist/:previous"
+            ],
+            "observed": [
+              "card-table-web:/whist/:previous"
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  }
+]

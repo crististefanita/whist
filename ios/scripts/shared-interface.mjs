@@ -8,6 +8,7 @@ export const owners = [
   '.github/workflows/whist-pages.yml', 'scripts/AtfBrowserToolchain.ps1',
   'atf-ui-browser/src/main', 'atf-ui-browser/whist/src/main', 'atf-ui-browser/pages/src/main',
   'atf-ui-browser/pages/web', 'atf-ui-browser/pages/CompileWhistPage.java',
+  'atf-ui-browser/pages/build-offline-app.mjs', 'atf-ui-browser/pages/offline-worker.template.js',
   'atf-ui-browser/pages/teavm-dependencies.xml', 'atf-ui-browser/Build-WhistPages.ps1',
   'atf-ui-browser/Start-WhistBrowser.ps1', 'atf-ui-browser/Start-CardTableBrowser.ps1',
   'whist-lab-app/card-table-core/src/main', 'whist-lab-app/card-table-names/src/main',
@@ -48,7 +49,7 @@ export async function fingerprint(root, ref) {
     if (!ref && ((await lstat(source)).isSymbolicLink() || isAbsolute(location) || location.split(sep).some(part => part === '..')))
       throw new Error('IOS-BUNDLE: source escapes checkout: ' + path);
     const bytes = ref ? execFileSync('git',['show',ref+':'+path],{cwd:root,maxBuffer:10_000_000}) : await readFile(source);
-    const content = /\.(java|mjs|js|css|html|xml|json|yaml|yml|gradle|ps1|properties|txt)$/.test(path)
+    const content = /\.(java|mjs|js|css|html|xml|json|webmanifest|yaml|yml|gradle|ps1|properties|txt)$/.test(path)
       ? Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n')) : bytes;
     inputs.push({path, sha256:sha256(content)});
   }

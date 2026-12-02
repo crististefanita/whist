@@ -32,7 +32,8 @@ def run(command, device, log, invoke=execute, reset=recover):
     reset(device)
     result = command.copy()
     index = result.index("-resultBundlePath") + 1
-    result[index] = str(pathlib.Path(result[index]).with_name("JourneyRetry.xcresult"))
+    bundle = pathlib.Path(result[index])
+    result[index] = str(bundle.with_name(bundle.stem + "Retry" + bundle.suffix))
     return invoke(result, log)
 
 

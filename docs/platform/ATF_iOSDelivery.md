@@ -8,9 +8,15 @@ cu admitere nativă a resurselor, livrare locală și stocare persistentă. Regu
 Java comune rămân sursa AI-ului, licitării, scorului și checkpoint-urilor;
 J2ObjC este limitat la testele de referință.
 
+## Instalare în browser pe iPhone
+
+Ediția Web publică este traseul de instalare pentru utilizatori pe iPhone și iPad: deschide Whist în Safari și adaugă-l pe ecranul principal ca aplicație Web. Motorul local complet și cache-ul de resurse verificate permit jocul după prima încărcare online. Profilurile și checkpoint-urile salvate aparțin stocării acelui browser/aplicații, nu unui cont Apple sau GitHub. [Instalare, admitere offline și limite de stocare](../../atf-ui-browser/README.md#instalare-pe-iphone-android-sau-desktop)
+
+Acest traseu de livrare este separat de aplicația nativă de simulator și de porțile distribuției Apple. APK-ul rămâne exclusiv Android.
+
 ## Starea release-ului
 
-- Livrarea iOS este pusă în așteptare; politica executabilă consemnează
+- Distribuția iOS nativă este pusă în așteptare; politica executabilă consemnează
   `platforms.ios.status = PARKED` și `activeReleaseGate = false`.
 - Planurile release-urilor curente califică numai Android. Un APK Android nu este
   dovadă de suport iOS.

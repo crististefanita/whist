@@ -46,3 +46,14 @@ test('Forged fingerprints and source inventories cannot pass admission',async t=
 test('A tracked source under an escaping directory link is refused',async t=>{const f=await fixture(t);const foreign=join(f.checkout,'..','outside');await mkdir(foreign);await writeFile(join(foreign,'table.mjs'),'production\n');await rm(f.source,{recursive:true});await symlink(foreign,f.source,'junction');await assert.rejects(fingerprint(f.checkout),/source escapes checkout/);});
 
 test('The committed bid viewport adapter is required by native bundles',async t=>{const f=await fixture(t);await rm(join(f.site,'bid-viewport.mjs'));await assert.rejects(seal(f.checkout,f.site),/missing bid-viewport.mjs/);});
+
+test('Manifest line endings preserve cross-platform identity while changed contents do not',async t=>{
+ const f=await fixture(t),directory=join(f.checkout,'atf-ui-browser/pages/web');await mkdir(directory,{recursive:true});
+ const file=join(directory,'manifest.webmanifest');await writeFile(file,'{\n"scope":"./"\n}\n');
+ execFileSync('git',['-C',f.checkout,'add','.']);
+ const reference=await fingerprint(f.checkout);
+ await writeFile(file,'{\r\n"scope":"./"\r\n}\r\n');
+ assert.deepEqual(await fingerprint(f.checkout),reference);
+ await writeFile(file,'{\n"scope":"/"\n}\n');
+ assert.notEqual((await fingerprint(f.checkout)).inputFingerprint,reference.inputFingerprint);
+});

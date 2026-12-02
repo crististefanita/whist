@@ -43,4 +43,16 @@ $policy = "default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inli
 $markup = $markup.Replace('<meta charset="utf-8">', "<meta charset=`"utf-8`">`n  <meta http-equiv=`"Content-Security-Policy`" content=`"$policy`">")
 [IO.File]::WriteAllText($index, $markup)
 [IO.File]::WriteAllText((Join-Path $site '.nojekyll'), '')
+$install = @'
+  <meta name="theme-color" content="#174f3c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Whist">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./whist-icon-180.png">
+  <script type="module" src="./web-app.mjs"></script>
+'@
+$markup = [IO.File]::ReadAllText($index).Replace('data-engine="whist"', 'data-engine="whist" data-offline-app="enabled"')
+[IO.File]::WriteAllText($index, $markup.Replace('</head>', $install + "`n</head>"))
+& node (Join-Path $pages 'build-offline-app.mjs') $site | Out-Host
+if ($LASTEXITCODE -ne 0) { throw 'Offline application admission failed.' }
 $site

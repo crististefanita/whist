@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "sourceCommit": "ac087ef495a856499261eef731115c36ac95d1c0",
+  "workflowRun": 46831325055,
+  "buildId": "2542517fb5dde23073759c23a4f56b954860b08fe0d92d106223f76a0bc3f219",
+  "files": [
+    {
+      "path": "Roboto-Bold.ttf",
+      "bytes": 306940,
+      "sha256": "36f3709dea3e3ce3c6aedc058079e55980825f898f1e901d091c73c40de8bab1"
+    },
+    {
+      "path": "Roboto-NOTICE.txt",
+      "bytes": 11562,
+      "sha256": "f2ffa5942b316849be283deaeb2912e2e5b5b17e91012bede8210210ff3e91e7"
+    },
+    {
+      "path": "Roboto-Regular.ttf",
+      "bytes": 305608,
+      "sha256": "797e35f7f5d6020a5c6ea13b42ecd668bcfb3bbc4baa0e74773527e5b6cb3174"
+    },
+    {
+      "path": "auto-game.mjs",
+      "bytes": 1476,
+      "sha256": "f2870c60e9ab64e511568430b4acae18225043f94f49f528ed22f94da4bac85e"
+    },
+    {
+      "path": "bid-viewport.mjs",
+      "bytes": 911,
+      "sha256": "e5ea9ee342153a731406c32cf8afc1bf35c69fe271ba3b141874db2c4d10db01"
+    },
+    {
+      "path": "card-suits-OFL.txt",
+      "bytes": 4476,
+      "sha256": "dee1e0758c6ce86a7aee4aa812387de573fbe1b9a78bfc8332515fac2762aba5"
+    },
+    {
+      "path": "card-suits.woff2",
+      "bytes": 992,
+      "sha256": "9d61ec200ed1ec29915f888b791d7a17673b9b3fa272571f7daaca41221ca7da"
+    },
+    {
+      "path": "collection.mjs",
+      "bytes": 2808,
+      "sha256": "4d866bddc9e9b71b790df916f2108a1185fe73373ae78dac2dc2110ca8645248"
+    },
+    {
+      "path": "display-frame.mjs",
+      "bytes": 1329,
+      "sha256": "c4edd4bb92f319726d2950e84c7b9a83bdbc61acd6a9b4cb0cca826f4469b483"
+    },
+    {
+      "path": "engine-worker.mjs",
+      "bytes": 615,
+      "sha256": "9487bdce71017decdede24751b1cedc80edf649a194047e6883c6bc0eed402c9"
+    },
+    {
+      "path": "hand-feedback.mjs",
+      "bytes": 3007,
+      "sha256": "f9382658b6cdb56a0178b566eec7e25724bb986d6bf4ff8bc9f368d7c378a6fe"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1297,
+      "sha256": "3703b728778cfff35bdf7ca478c6afd42e70e406115911ff2a6f9667571dca3e"
+    },
+    {
+      "path": "local-transport.mjs",
+      "bytes": 2595,
+      "sha256": "51a3bcfbe2596a81953423fd51f12e248f6e882b26c996832aca483c753f9c1f"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 494,
+      "sha256": "193f8f0537a31ca8c584b482f90e68ef14e47b2ae9a56bed0a4fabba0a786559"
+    },
+    {
+      "path": "menu-footer.png",
+      "bytes": 41479,
+      "sha256": "5110132e0100179ff7b43ef6017e46ac3be52d3ad86b567714045a7f998d810b"
+    },
+    {
+      "path": "profile.mjs",
+      "bytes": 6916,
+      "sha256": "6f05f9876f9a36e4675e70908da30b9f2b18bb32c6d7ed932bf7d9fd1babf0eb"
+    },
+    {
+      "path": "records.mjs",
+      "bytes": 4395,
+      "sha256": "6e73d3d875ed9ed4d86b36b656bf36af93b065ea7d5e8350f852378ffef43bd8"
+    },
+    {
+      "path": "seat-presentation.mjs",
+      "bytes": 9040,
+      "sha256": "d83a3985b15849abbfd7a18ce728cc2cc68f8605732f83140668cac7666471a9"
+    },
+    {
+      "path": "surface-fit.mjs",
+      "bytes": 5778,
+      "sha256": "80a2820d6174967bcf7f1a540bb6a03cb62471b502b970e0cdf4ac9537440ebf"
+    },
+    {
+      "path": "table-menu.mjs",
+      "bytes": 1516,
+      "sha256": "dcd5d0cfd158ff9b482c27681229bef10f1b093b4c7c93595143de600fae8dcf"
+    },
+    {
+      "path": "table.css",
+      "bytes": 36228,
+      "sha256": "c3ad2c833fd082ead0f46612a3a2cba8b4a7ca5b51966e29a8fbe132cfc35846"
+    },
+    {
+      "path": "table.mjs",
+      "bytes": 45767,
+      "sha256": "0bdc3e8985f2e3307059cb6144632f76d92ce7292a051610be3764dff0e2c8bf"
+    },
+    {
+      "path": "viewport.mjs",
+      "bytes": 3932,
+      "sha256": "c0e88672ca95de7291eb477689e2fab4af9b65bad1102c83abe34106a2191d8b"
+    },
+    {
+      "path": "web-app.mjs",
+      "bytes": 3066,
+      "sha256": "30026700f496180c3697b9dffe68bfe62c5f1742e0cd606b4e2fdd35ae5c0c72"
+    },
+    {
+      "path": "whist-engine.mjs",
+      "bytes": 832673,
+      "sha256": "dae6e0dc40e7079f035a7f9e31b5fac295e287af80d10581cb6a0a25d159bfbd"
+    },
+    {
+      "path": "whist-icon-180.png",
+      "bytes": 2400,
+      "sha256": "3e1dc2f13a562017ab42782e71443ae1b7c14f5200cdcfd2285daf5f8c4672b9"
+    },
+    {
+      "path": "whist-icon-192.png",
+      "bytes": 2564,
+      "sha256": "e747d3adc8c77b56c8d8e470ff68f9711d9574886afaf5d97b672a31479d7f99"
+    },
+    {
+      "path": "whist-icon-512.png",
+      "bytes": 8841,
+      "sha256": "ba179de7008a878b67d5ac44d0ba64e74542b3d381912000f9ea50f6a7f972f4"
+    }
+  ],
+  "workerSha256": "caf7fdfeed97e7832f07d7151fd26a3bfa43272b238d3a0f9b9cc310499a0cb6"
+}

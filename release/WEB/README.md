@@ -8,6 +8,8 @@ Componente legate de sursă și un singur flux public scurt în browser. Verific
 
 Componentele dețin combinațiile; E2E verifică două mâini reale și păstrează patru capturi inline. HTML-ul reutilizat își păstrează sursa, verdictul și octeții originali.
 
+Parcursul suplimentar de livrare folosește încă o mână pentru a verifica profilul local și checkpoint-ul cu scor după recuperarea cache-ului și înlocuirea documentului jocului, cu rețeaua oprită. Nu repetă matricea de geometrie și nu califică instalarea iPhone de sine stătătoare; acceptanța Safari are identitate proprie.
+
 ```mermaid
 flowchart LR
     GAME["Adaptorul jocului"] -->|proiectează prin| CORE["Componentele nucleului portabil"]
@@ -32,6 +34,8 @@ Componentele dețin combinațiile și cazurile negative deliberate, fără poze.
 | [portable-core-components](component/core/component-report.html) | `PRIMARY` | `PASS` |
 | [matrix-audit-inputs](component/matrix/component-report.html) | `SUPPLEMENTAL` | `PASS` |
 | [mobile-geometry-admission](governance/current/component-report.html) | `PRIMARY` | `PASS` |
+| [offline-delivery-components](component/offline/extent.html) | `PRIMARY` | `PASS` |
+| [PWA-PUBLIC-OFFLINE-JOURNEY](e2e/offline/extent.html) | `SUPPLEMENTAL` | `PASS` |
 
 ## Categorii
 

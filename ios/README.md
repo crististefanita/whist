@@ -65,7 +65,7 @@ open -a Simulator
 
 Pentru ținta completă de teste de referință, pregătiți distribuția J2ObjC fixată și rulați [pregătirea de referință](scripts/prepare-shared-core.sh) înainte de generarea proiectului. Ținta aplicației fără teste nu are nevoie de motorul de referință. Workflow-ul păstrează rezultatele native, comparațiile de componentă, capturile și aplicația pentru simulator.
 
-- Selectați `test_scope=complete` pentru întreaga colecție nativă. `ui-only` rulează ambele cazuri UI, `journey-only` rulează parcursul funcțional, iar `renderer-only` rulează componentele bundle/runtime și randarea pereche.
+- Selectați `test_scope=complete` pentru întreaga colecție nativă inclusă în aplicație. `ui-only` rulează ambele cazuri UI native, `journey-only` rulează parcursul funcțional, iar `renderer-only` rulează componentele bundle/runtime și randarea pereche. După publicarea Pages reușită, selectați `safari-only` pentru o mână pe site-ul public și restaurarea profilului/scorului după repornirea Safari; aceasta nu califică aplicația inclusă sau distribuția Apple.
 - Calificarea parțială cere rezultate admise separat pentru responsabilii omiși, cu aceleași intrări protejate de producție/test și același toolchain. Scopul selectat nu pretinde că au fost rerulate cazurile omise.
 - Inițializarea Accessibility poate fi recuperată o singură dată înainte de începerea oricărui caz UI, păstrând logul și rezultatul eșuate; lansatorul nu repetă cazurile începute sau aserțiunile eșuate, iar limitele fiecărui test rămân neschimbate. Execuția și recuperarea internă Xcode rămân în rezultatul original.
 

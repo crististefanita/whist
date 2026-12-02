@@ -134,6 +134,60 @@ Workflow-ul [.github/workflows/whist-pages.yml](https://github.com/crististefani
 
 Workflow-ul Pages încarcă artefactul site-ului static și îl publică prin GitHub Pages; nu cere o ramură separată de publicare. Fișierul [dependențelor TeaVM](pages/teavm-dependencies.xml) servește buildului Pages independent de reactorul Maven ATF.
 
+## Instalare pe iPhone, Android sau desktop
+
+Deschide [jocul public Whist](https://crististefanita.github.io/whist/) online înainte de instalare.
+
+| Platformă | Instalare |
+|---|---|
+| iPhone / iPad | Safari: **Partajare → Adaugă pe ecranul principal → Deschide ca aplicație Web**. |
+| Android | Chrome: **Instalează aplicația** sau **Adaugă pe ecranul principal**. |
+| Desktop | Chrome sau Edge: folosește instalarea când site-ul este eligibil. |
+
+Formularea depinde de browser. APK-ul Android rămâne un pachet nativ separat; nu poate fi instalat pe iOS. [Ghidul Apple pentru instalare](https://support.apple.com/guide/iphone/iphea86e5236/ios)
+
+Ediția Web folosește același motor local, aceeași interfață și același depozit de checkpoint-uri în fiecare browser acceptat. Instalarea nu convertește un APK și nu adaugă un cont pe server.
+
+- Continuă în aplicația instalată pentru profilul ei salvat; o filă de browser și o aplicație instalată pot avea stocări separate pe iOS.
+- Ștergerea datelor site-ului/aplicației, navigarea privată sau evacuarea stocării de către browser pot elimina progresul salvat.
+- Instalarea nu este un backup în cloud.
+
+### Admitere offline și actualizări
+
+[Manifestul](pages/web/manifest.webmanifest) fixează identitatea și domeniul aplicației la directorul proiectului. [Împachetarea](pages/build-offline-app.mjs) înregistrează dimensiunea și SHA-256 pentru fiecare resursă statică, leagă șablonul workerului de identitatea buildului și respinge căile indirecte sau pictogramele incomplete. Fonturile, cărțile, meniurile și motorul sunt împachetate local.
+
+```mermaid
+flowchart LR
+    ONLINE[Încărcare online completă] -->|descarcă| VERIFY[Verifică fiecare resursă]
+    VERIFY -->|admite| CACHE[Cache versionat al proiectului]
+    CACHE -->|furnizează| PLAY[Motor local și partidă salvată]
+    UPDATE[Publicare nouă] -->|pregătește| WAIT[Așteaptă închiderea paginilor existente]
+    WAIT -->|reia| VERIFY
+```
+
+<details>
+<summary>Legendă: admitere și activare</summary>
+
+Cache-ul conține numai octeți verificați. Actualizările în așteptare păstrează documentele deschise; profilurile și checkpoint-urile au propriul depozit local.
+
+</details>
+
+- [Adaptorul de livrare](src/main/web/web-app.mjs) se înregistrează numai pe originea HTTPS a proiectului corespunzător. Livrarea prin loopback iOS nativ și JVM păstrează ciclul de viață existent.
+- [Workerul](pages/offline-worker.template.js) verifică descărcarea completă înainte de instalare. Descărcările sau scrierile în cache eșuate nu pot înlocui instalarea completă anterioară. Un worker nou nu forțează activarea și nu preia controlul unei partide deschise.
+- Resursele din cache sunt verificate din nou înainte de utilizare. Repararea acceptă numai octeții buildului așteptat; o publicare amestecată sau o resursă offline lipsă produce un răspuns explicit de indisponibilitate. URL-urile necunoscute și comenzile jocului nu intră în cache-ul static.
+- Profilul, limba, realizările, clasamentele și checkpoint-urile rămân în înregistrarea locală existentă, în afara cache-ului de resurse. Închide toate ferestrele jocului și redeschide online pentru a activa o actualizare în așteptare. Prima încărcare și recuperarea după evacuarea completă a cache-ului browserului necesită rețea.
+
+### Limitele verificării
+
+| Strat | Responsabilitate |
+|---|---|
+| Unitare | Identități deterministe și manifeste invalide, fără Extent. |
+| Componente | Worker și adaptor de înregistrare reale cu porturi controlate pentru rețea/cache/mesaje; precondiții și aserțiuni originale în Extent, fără poze. |
+| E2E browser | O mână, apoi închiderea și redeschiderea paginii fără rețea; verifică același profil și scor salvat. |
+| Acceptanță Safari | Simulatorul iPhone, separat de paritatea nativă APK/WebKit și distribuția Apple. |
+
+[Indexul testelor](tests/README.md)
+
 ## Pornire locală
 
 Rulați comanda din proiect cu PowerShell 7, JDK 21 și mediul Gradle Android configurat pentru generarea catalogului. `$WorkRoot` indică directorul extern pentru build și datele profilului. Deschideți adresa completă din terminal în Edge sau Chrome.

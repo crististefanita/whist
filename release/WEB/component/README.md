@@ -9,6 +9,7 @@ Intrările controlate, oracolele comune de fază și comparațiile adaptoarelor 
 - [Controalele comune ale adaptoarelor](adapters/component-report.html)
 - [Componentele nucleului portabil](core/component-report.html)
 - [Auditul suplimentar al matricelor](matrix/component-report.html)
+- [Livrare offline: porturi controlate pentru rețea, cache și înregistrare](offline/extent.html)
 
 ## Responsabilitate
 

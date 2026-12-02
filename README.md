@@ -26,6 +26,7 @@ Aplicația iOS locală reutilizează interfața de browser inclusă; `ios-bridge
 | Android Gradle Plugin 9.5.0 · Android SDK 36 | Construiește aplicația nativă și componentele reutilizabile ale mesei Android. | [Buildul Gradle](whist-lab-app/build.gradle) · [Aplicația Android](whist-lab-app/app/build.gradle) |
 | SwiftUI · WKWebView · Xcode | Găzduiește local interfața comună completă; stocarea și randarea platformei cer acceptanță nativă. | [Proiectul nativ](ios/project.yml) · [Workflow iOS](.github/workflows/ios.yml) |
 | TeaVM 0.15.0 | Compilează traseul Java al jocului pentru execuția în browser și inclusă în iOS. | [Dependențele browserului](atf-ui-browser/pages/teavm-dependencies.xml) |
+| Web App Manifest · Service Worker | Instalează ediția de browser pe ecranul principal și admite un runtime offline complet, verificat prin hash. | [Ediția Web instalabilă](atf-ui-browser/README.md#instalare-pe-iphone-android-sau-desktop) |
 | J2ObjC 3.1 | Traduce motorul pentru teste de conformitate de referință; nu este legat în interfața iOS de producție. | [Pregătirea de referință](ios/scripts/prepare-shared-core.sh) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Teste Maven de guvernanță/scenarii și teste Gradle unitare/de componente. | [Versiunile Maven](pom.xml) · [Fixture-uri de audit Gradle](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publică HTML auditabil pentru suitele selectate de componente și platformă. Testele unitare rămân în afara Extent. | [Contractul bibliotecii de raportare](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
@@ -40,7 +41,9 @@ Versiunile rezumă declarațiile curente din build; POM-urile, fișierele Gradle
 ## Jocul
 
 - **[Descarcă APK 0.26.0](https://github.com/crististefanita/whist/releases/download/v0.26.0/WhistLab-0.26.0.apk)**
-- **[Joacă în browser](https://crististefanita.github.io/whist/)**
+- **[Joacă pe iPhone, Android sau desktop](https://crististefanita.github.io/whist/)**
+
+Android instalează APK-ul de mai sus. Pe iPhone sau iPad, deschide legătura Web în Safari și folosește **Partajare → Adaugă pe ecranul principal → Deschide ca aplicație Web**. Prima încărcare online completă pregătește jocul offline; profilul și partida rămân în stocarea locală a site-ului. [Instalare și stocare](atf-ui-browser/README.md#instalare-pe-iphone-android-sau-desktop)
 
 ## Harta modulelor
 
