@@ -34,7 +34,6 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Califică suprafețele pereche rămase, animația intermediară și viewport-ul inițial al mâinilor dense pe iOS și Android. [Registru](ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Califică perechile funcționale și de randare rămase, păstrând rolurile observațiilor și proveniența dovezilor reutilizate. [Registru](ATF_iOS.md#ios-conformance-parity) |
-| CQA-01 | P1 | 94 | Califică toate rapoartele native pe inventarul compilat Gradle, păstrând proveniența și admiterea dependențelor. [Registru](ATF_Governance.md#analiza-statică-nativă) |
 | AND-02 | P1 | 92 | Califică vizibilitatea actorului activ, geometria fixă și mâinile accesibile la licitare, joc și AutoGame pentru 3–6 jucători, ambele limbi și text mărit. [Registru](ATF_Android.md) |
 | AI-01 | P1 | 91 | Calibrează inferența Hard la 2–8 cărți pe loturi noi independente; califică separat interpretarea distribuției posterioare și progresul strategic. [Registru](ATF_Ai.md) |
 | UI-04 | P1 | 90 | Califică legăturile Whist montate, vizibilitatea fonturilor native și redesenarea de la un proprietar întârziat pe un renderer identificat. [Registru](ATF_CardUi_Extraction.md#ui-three-module-plan) |
