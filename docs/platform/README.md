@@ -11,6 +11,7 @@ The project consumes Core, Reporting, Console, Mock and Test Kit as versioned JA
 - [Android delivery](ATF_AndroidDelivery.md) explains APK build, publication and installation, including persistence. [Anonymous access verification](ATF_AndroidDelivery.md#anonymous-access-and-public-route) covers the public route and diagnosis of HTTP 404.
 - [Local iOS scope](ATF_iOSDelivery.md) separates simulator engineering from parked signing and distribution; the [native guide](../../ios/README.md) owns staging, installation and test selection.
 - [Release retention](ATF_ReleaseRetention.md) separates local candidate, publication and retirement of previous versions.
+- [Browser presentation](ATF_BrowserPresentation.md) owns responsive geometry, typography, lifecycle and browser verification; [the module](../../atf-ui-browser/README.md) owns transport, installation and package identity.
 
 ## Responsibilities
 

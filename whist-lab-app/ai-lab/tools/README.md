@@ -29,13 +29,13 @@ flowchart LR
 
 | Directory | Responsibility |
 |---|---|
-| [corpus](corpus/) | Game schema, curation, active-corpus analysis and example extraction. |
-| [patterns](patterns/) | Honor descriptions and descriptive calibration on development data. |
-| [bidding](bidding/) | Features, bidding models, controlled generation and Java pattern identified. |
-| [learning](learning/) | Composition of the lots and evaluation of protocols or arena. |
-| [diagnostics](diagnostics/) | Divergence, contextual pressure and finite responses. |
-| [qualification](qualification/) | Explicit criteria for local corrections and candidate characteristics. |
-| [testing](testing/) | A deterministic builder of legal games for components, without reading the archive. |
+| [corpus](corpus) | Game schema, curation, active-corpus analysis and example extraction. |
+| [patterns](patterns) | Honor descriptions and descriptive calibration on development data. |
+| [bidding](bidding) | Features, bidding models, controlled generation and Java pattern identified. |
+| [learning](learning) | Composition of the lots and evaluation of protocols or arena. |
+| [diagnostics](diagnostics) | Divergence, contextual pressure and finite responses. |
+| [qualification](qualification) | Explicit criteria for local corrections and candidate characteristics. |
+| [testing](testing) | A deterministic builder of legal games for components, without reading the archive. |
 
 [Validator of candidate base](qualification/WhistCandidateSource.psm1) retains the complete inventory of sources and the final copy verification. [The contract of the manifest](../../../docs/testing/ATF_Collections.md#full-identity-of-candidate-base) holds migration, canonical hash and the boundary between base and candidate; its components use temporary directories built without archived games.
 

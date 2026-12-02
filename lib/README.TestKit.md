@@ -33,6 +33,9 @@ public static void verifyState(RecordedAssertions audit, String actual) {
 - Inject the sanitizer through `AssertionValueDisplay` before preview. The comparison runs once; stored values are bounded and are not a complete archive. Pure units keep their own policy.
 - Scopes and resources are per invocation; close them and preserve the original cause. A local lock does not isolate global policies from external readers.
 
+
+AtfTestKitConfigurationLoader checks config for shared or dedicated YAML. Paths stay YAML-relative by default; `testKit.baseDirectory: project` selects the parent of config for bounded source/resource resolution.
+
 ---
 
 This project's tests define the integration used, its lifecycle and observable failure causes. For each incompatibility, retain the JAR/POM version and hash, minimal configuration and result; the [library guide](README.md#maintenance-and-feedback) describes the local process.

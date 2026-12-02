@@ -98,14 +98,14 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 - [Profiling, history, leaderboards and series scenarios](../testing/ATF_Android.md#profile-history-leaderboards-and-series) has automated mechanisms and preconditions; the existence of the scenario does not qualify for a version.
 - [Display components](../testing/ATF_DisplayComponents.md) cover mocked rendering and cache isolation; fonts and native interaction require separate verification.
 - [Qualification of publication](ATF_Reporting.md) keeps the gap in the early validation of checkpoint; [handing over results](../reporting/ATF_Handoff.md) holds the distinction between functional verdict and publication.
-- [Governance of publication](../testing/ATF_ReleaseQualification.md#evidence-freshness) follows the launcher and resumes after an incomplete GitHub response. [Guide RAG](../testing/ATF_ReleaseQualification.md#snapshot-and-preflight-before-maven) defines the identity of the file and the connection of the published audit.
+- [Governance of publication](../testing/ATF_ReleaseEvidence.md#evidence-freshness) follows the launcher and resumes after an incomplete GitHub response. [Guide RAG](../testing/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven) defines the identity of the file and the connection of the published audit.
 
 [Testarea Android](../testing/ATF_Android.md) · [Screen profiles](../testing/ATF_Display.md) · [Interface Atlas](../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)
 
 ## Cost of acceptance on device
 
 - Measure the reservation, profile preparation, ADB commands, execution and restoration separately. Check the active window to correctly assign an interruption.
-- Validate each Extent reference to the original capture. Resume the flows without accepted proof for the same APK, snapshot and profile. [Qualification of delivery](../testing/ATF_ReleaseQualification.md#work-profiles-for-resumption)
+- Validate each Extent reference to the original capture. Resume the flows without accepted proof for the same APK, snapshot and profile. [Qualification of delivery](../testing/ATF_QualificationExecution.md#work-profiles-for-resumption)
 
 ## ANI-02 · Hand of 17 cards on compact screen
 

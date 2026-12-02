@@ -6,6 +6,13 @@ The candidate dossier contains the test plan, results and report for each select
 
 The official repository branch is `main`. Push qualified code to `main` and tag the verified source commit for the version.
 
+## Mechanism map
+
+| Owner guide | Responsibility |
+|---|---|
+| [Release evidence selection and admission](ATF_ReleaseEvidence.md) | Select the required owners from the protected diff, then admit original evidence against its inputs, runtime and freshness boundaries. |
+| [Qualification execution and recovery](ATF_QualificationExecution.md) | The runner owns staging, preflight, invocation checkpoints and recovery. |
+
 ## Order of checks
 
 ```mermaid
@@ -29,7 +36,7 @@ flowchart LR
 
 | Step | Selection and required result |
 |---|---|
-| 1. Diff | Pin the complete copied-source and library inventory in external staging. The [selector](#selection-of-diff-tests) identifies the baseline, changed paths and evidence required by affected flows. |
+| 1. Diff | Pin the complete copied-source and library inventory in external staging. The [selector](ATF_ReleaseEvidence.md#selection-of-diff-tests) identifies the baseline, changed paths and evidence required by affected flows. |
 | 2. Components | Run the affected oracles and rejection checks. [Gradle components](ATF_GradleComponents.md) and the [history suite](ATF_DisplayComponents.md#reporting-of-historical-components) capture the context and comparisons. Each Gradle selection has its own Extent HTML report and receipt, published through `atf-reporting`. Temporary JUnit results are checked against the HTML before the temporary copies are removed. |
 | 3. Reporting | Reconcile exact JUnit and HTML identities and outcomes per selection. Check original causes, aborts, missing captures and inline Base64 images. Keep XML as a temporary independent oracle; controlled failures qualify reporting and remain separate from product verdicts. |
 | 4. HTML | Apply [minimum interactive revision](../reporting/ATF_Audit.md#minimum-interactive-revision) to the HTML identified by hash; keep owners, controls and sample limits. |
@@ -160,46 +167,7 @@ The component contract is in [ReleaseRagProvenanceComponentTest](../../atf-tests
 
 ### Orchestration and the LangGraph adoption gate
 
-The production RAG path is deterministic: Git inventory selects owners, the PowerShell runner stages and executes only missing or invalidated suites, receipts checkpoint accepted work, and the Node evaluator reads the completed dossier. LangGraph is not a production dependency or a verdict engine. Its official model adds explicit nodes and checkpoint boundaries; it does not make Maven or Gradle compilation faster, and a resumed node may repeat work from its start.
-
-Operational controls:
-
-- Both qualification launchers prepare the configured `WHIST_EVIDENCE_ROOT` before staging and reject a root inside the source checkout. Node fixtures also create a missing configured parent themselves, so direct and RAG-launched tests have the same filesystem precondition.
-- `AtfRagGovernanceSuite` has a closed selection contract for schema admission, provenance, Android/GitHub preflight, diff selection, launcher isolation, report integrity and publication sealing. Its contract test rejects missing gates and unrelated/live distribution checks.
-- The runner requires one Extent HTML, copies it to `component-extent.html`, and records its byte count and SHA-256 in `governance-report-manifest.json`. JUnit sidecars remain available for invocation diagnostics.
-- Component reuse currently operates at the declared selection boundary. If a selection fails, a passing isolated rerun does not replace its failed group receipt; rerun the complete selection or keep qualification blocked. Selective JUnit recovery requires a source-bound reconciliation receipt and a new Extent report that links the original failure and retry outcomes without rewriting either report.
-- Before resuming a persisted graph, read and validate its run ID and source fingerprint. Reject a mismatch without consuming the pending checkpoint or entering a side-effecting node.
-
-```mermaid
-flowchart LR
-    DIFF[Git diff and pinned inputs] -->|pins| SELECT[Diff ownership]
-    SELECT -->|checks| REUSE[Verify prior receipt]
-    SELECT -->|selects| RUN[PowerShell stage runner]
-    REUSE -->|verifies| IMPORT[Reuse original evidence]
-    REUSE -->|rejects| RUN
-    RUN -->|checkpoints| CHECKPOINT[Hash-bound invocation checkpoint]
-    IMPORT -->|preserves| DOSSIER[Release evidence dossier]
-    CHECKPOINT -->|binds| DOSSIER
-    DOSSIER -->|evaluates| RAG[Read-only Node evaluator]
-    RAG -->|presents| REVIEW[Human review]
-    PILOT[Optional LangGraph shadow] -.->|coordinates| RUN
-```
-
-<details>
-<summary>Legend — execution and decision ownership</summary>
-
-- The selector chooses owners from source changes.
-- The runner owns execution and checkpoint writes.
-- RAG owns only the cited readiness calculation; human review owns promotion.
-- A LangGraph pilot may coordinate existing commands, but it cannot create evidence, change the verdict, sign or publish.
-
-</details>
-
-- Inject an interruption at each stage and prove identical test selection, original report/JUnit identities and no repeated side effects.
-- Verify the graph cannot change a read-only verdict, sign an APK or publish a release.
-- Compare the same recovery cases with the existing runner; require at least 20% lower median recovery time and no more than 5% overhead on uninterrupted runs.
-
-Until those thresholds are demonstrated, LangGraph remains an optional evaluation. [LangGraph workflow reference](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-langgraph).
+See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate).
 
 ### Evaluator regression tests
 
@@ -241,7 +209,7 @@ flowchart LR
 
 | Android group | Required evidence |
 | --- | --- |
-| `atf-validation`, `atf-test-android` and [ATF owner collections](ATF_Collections.md#independent-atf-component-owners) | Each primary Maven suite has canonical Extent HTML and no FAIL, ERROR or SKIP. |
+| `atf-validation`, `atf-test-android` and [ATF owner collections](ATF_CollectionExecution.md#independent-atf-component-owners) | Each primary Maven suite has canonical Extent HTML and no FAIL, ERROR or SKIP. |
 | `whist-lab-app-commands`, `whist-lab-app-bidding`, `whist-lab-app-history`, `whist-lab-app-display` | Each base Android collection has its own Extent HTML and receipt. Changes to jointly compiled inputs require reevaluation. |
 | `whist-lab-app-achievements` | The collection introduced by `introducedComponentGroupsByPlatform`; `sinceReleaseVersion` makes it mandatory from the stated threshold. The report is separate, and JUnit XML alone does not satisfy the gate. |
 | `whist-lab-app-atf-card-table-ui` | JVM suite for shared-UI contracts, introduced at `0.20.2`, with a separate Extent report and receipt. |
@@ -249,249 +217,45 @@ flowchart LR
 
 ### Maven preparation boundaries
 
-[Snapshot recovery](../../scripts/AtfComponentResume.ps1) owns source identity and checkpoint persistence; [Maven admission](../../scripts/AtfComponentMaven.ps1) owns compiled outputs, dependencies and classpath verification.
-
-The component launcher composes these checks. A valid compilation survives an interrupted or altered classpath, but changed classes or a foreign, missing or malformed receipt require a new preparation. Tests exercise both decisions without Maven or a device.
+See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#maven-preparation-boundaries).
 
 ### Snapshot and preflight before Maven
+
+See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#snapshot-and-preflight-before-maven).
 
 <a id="early-release-metadata"></a>
 
 #### Early release metadata
 
-After source-control admission, both qualification entry points check metadata before source inventory, copying or Maven. [Metadata inspection](../../atf-tests/tools/release-metadata-preflight.mjs) verifies catalog identities and guide destinations, the active E2E decision, canonical flow inventory, paths, counts and execution-profile shape without opening APKs or report HTML.
-
-- The existing documentation CLI applies the same editorial rules as governance to `release/README.md`; original diagnostics are retained in `release-editorial.json`. Full document and publication-note governance remains mandatory later.
-- `release-metadata.json` binds JSON inputs and release-index bytes. A staged recheck rejects changed metadata before Maven, including a valid but different release index.
-- Metadata `PASS` is explicitly not qualification. Original component results, report hashes, payload bytes and final RAG admission remain authoritative; a focused diagnostic cannot replace a failed primary group.
-
-The [component launcher](../../scripts/run-component-suites.ps1) and [governance launcher](../../scripts/run-atf-governance.ps1) use the [same snapshot preparation](../../scripts/AtfQualificationSnapshot.ps1). Maven compiles and checks the same temporary copy. Published-evidence checks read historical Git objects at the specified commit rather than that checkout's live files.
-
-[Temporary-directory preflight](../../atf-tests/tools/qualification-temp-root.mjs) runs before capability/version probes, creating the run directory, copying sources or invoking Maven. The same order applies to the shared component and governance launchers and to the `release-tools` Java gate; an invalid `TMP`/`TEMP` must not leave JVM performance data or other files in the rejected checkout path.
-
-- `TMP`, `TEMP` and the system-selected temporary directory must resolve to existing external directories.
-- Check both declared paths and physical destinations after resolving links. A checkout in any ancestor, including a worktree `.git` file, produces `QUALIFICATION-TEMP-IN-CHECKOUT`.
-- A non-existent, relative or inaccessible path produces `QUALIFICATION-TEMP-INVALID`.
-- On Windows, keep the configured external root shallow and short to leave room for nested JVM, JUnit and PowerShell paths. Treat this as path hygiene only: it does not correct a fixture with missing module inputs or a mock executable that violates the launcher contract. The configured path remains machine-local, and the launcher still validates its physical location.
-- The governance launcher places Maven and Surefire temporary files under the isolated workspace (`maven-temp`) and restores the caller's `TEMP`/`TMP` afterward. The component launcher scopes Maven compile, classpath resolution and each suite to directories under the external run workspace, restoring the caller's `TEMP`/`TMP` after each process. Set `WHIST_QUALIFICATION_TEMP_ROOT` to keep both workspaces on a chosen disk.
-
-| Moment | Control and proof |
-| --- | --- |
-| Pinning | `source-inputs.json` identifies build sources. `release-inputs.json` separately inventories every retained `release/` file, including catalog and dossiers. |
-| Before Maven | [Artifact preflight](../../atf-tests/tools/check-release-artifacts.mjs) compares APK names, bytes and SHA-256 with catalog and `.sha256` files. `release-preflight.log` records observed identities or rejection causes. |
-| Closure | Compare copy and checkout inventories again. Any added, changed or deleted input invalidates the result; the receipt names its location and path. |
-
-Registered release dossiers are immutable inputs: do not edit a published version's report index to add current navigation. Add links to the root release catalog or the new candidate dossier, then qualify that candidate's exact bytes.
-
-`-PinnedSourceInputs` links the launch to the list used for selection. A change between plan and execution stops the process before Maven. The `release/` fingerprint shall be kept separately so that the evidence file does not fall into the APK source's fingerprint.
-
-- The [signing source boundary](../../release-tools/.atf-signing/README.md) excludes local private material from source identity and staging. The same Git revision must reconstruct with identical inputs with or without a local key.
-- Public certificate identity remains source input. Unrelated additions stay visible and invalidate a pinned source list.
-- [Component controls](../../atf-tests/src/test/java/atf/tests/governance/support/SigningSourceIsolationComponentTest.java) verify reconstruction, private-key rotation, forged manifests and indirect paths.
+See [Qualification execution and recovery](ATF_QualificationExecution.md#early-release-metadata).
 
 ### Selection of diff tests
 
-Calculate the selection before the build, from the snapshots copied by the inventory launchers.
-
-- For a new version, the base is the current edition of `release/index.json`.
-- When reassessing a retained version, the base is the previous edition of the same catalogue.
-- The base shall be published and qualified, with the inventory of sources linked by hash to the manifest.
-
-The checked-in `main` snapshot is the release source of truth. Selection compares its pinned files with the latest published source inventory in `release/index.json`; ownership is derived from declared module boundaries, not release labels or a manually chosen list.
+See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#selection-of-diff-tests).
 
 #### Component ownership and evidence reuse
 
-A suite is reusable only when its original passing receipt, report and source inventory are valid and the complete set of inputs owned by that suite has the same hashes as the candidate. An unchanged module therefore does not rerun just because another module, documentation or an independent test harness changed.
-
-```mermaid
-flowchart LR
-    DIFF[Candidate diff] -->|classify| OWNER{Known owner?}
-    OWNER -->|single package| GROUP[Owning suite]
-    OWNER -->|shared dependency| USERS[Dependent suites]
-    OWNER -->|unknown path| ALL[All suites]
-    GROUP -->|hash inputs| HASH{Inputs unchanged?}
-    USERS -->|hash inputs| HASH
-    ALL -->|fail closed| RUN[Run selected suites]
-    HASH -->|valid evidence| REUSE[Reuse receipt and Extent]
-    HASH -->|changed or stale| RUN
-    RUN -->|bind report| SEAL[Candidate snapshot]
-    REUSE -->|preserve provenance| SEAL
-```
-
-<details>
-<summary>Legend — suite ownership and evidence decisions</summary>
-
-- Each arrow names the decision it represents.
-- Reuse still requires matching input hashes and a valid original receipt.
-
-</details>
-
-| Input boundary | Selection rule |
-|---|---|
-| App package declared in `config/gradle-app-collections.properties` | Run its owning collection and framework governance; keep other app collections reusable when their inputs match. |
-| Shared game core, names, Android UI module, Gradle configuration or common library | Invalidate every suite that consumes that dependency. |
-| Maven infrastructure, release policy, suite ownership or evidence tooling | Run the [ATF owner collections](ATF_Collections.md#independent-atf-component-owners); product suites remain eligible for reuse when their inputs are unchanged. |
-| Markdown-only guides or release-dossier bytes | Run the editorial/payload owner and any declared rules or library-guide dependency; reuse other owners after hash verification. |
-| `config/documentation-editions.json` inventory only | Record `DOCUMENTATION_EDITIONS` as an always-run RAG check; keep Maven component evidence reusable. Changes to the evaluator, policy or document content retain their existing ownership rules. |
-| New, unknown or ambiguously owned path | Fail closed and run every component group. |
-| `versionCode`/`versionName` only | Reuse product evidence only when the published baseline is qualified and exact reconstruction proves that replacing those two fields restores the original build-file hash. Governance still runs. |
-
-Reuse is decided per suite, not per release. A passing run from another source fingerprint is insufficient: the original receipt must match the suite input hashes, Extent bytes, outcome counts and source provenance. Missing, failed, stale or mismatched evidence selects a fresh run.
-
-The bilingual inventory is not a Maven suite input: every RAG evaluation checks it and records that gate beside each affected reuse decision. This keeps the documentation inventory governed without recompiling unrelated framework tests.
-
-```powershell
-$ProjectRoot = (Get-Location).Path
-node .\atf-tests\tools\plan-release-tests.mjs $ProjectRoot $SourceSnapshotDir `
-  $SourceInputsFile $ReleaseVersion $SelectionFile
-```
-
-Configure machine-specific paths per workstation and keep generated files outside the source tree.
-
-- `WHIST_EVIDENCE_ROOT` selects the default report and archive root.
-- `WHIST_QUALIFICATION_TEMP_ROOT` selects the isolated source, build and component-suite temporary workspace.
-- `ANDROID_SDK_ROOT` or `ANDROID_HOME` identifies the Android SDK.
-- If unset, evidence uses the current user's local application data and qualification uses the operating system's temporary root.
-- Launchers reject a temporary root inside any checkout.
-
-`$SourceInputsFile` is the JSON list from [Get-AtfSourceInputs.ps1](../../scripts/Get-AtfSourceInputs.ps1), outside snapshot and checkout. `$SelectionFile` is a new external output file. The result lists added, modified and deleted paths, applied rules, mandatory suites and required E2E groups. [Selector rules](../../atf-tests/tools/release-test-scope.mjs)
-
-| Result | Action |
-| --- | --- |
-| RO/EN help | `HowToPlay.java` and related guide content run in the rules suite. Screen, navigation and engine-rule changes retain their flow gates. |
-| Editorial change | Run governance and reuse compatible evidence for other suites. E2E can remain `NOT_RUN` with a reason. |
-| Bidding change, table, score, profile or other identified flow | Select the native samples indicated in `requiredE2eGroups`. Component tests shall remain mandatory for their contracts. |
-| Product path or unclassified shared entry | Select all the flow samples provided by the selector and check the component perimeter. |
-| Android version increment | E2E exemption applies only if replacing exactly `versionName` and `versionCode` reproduces the published build-file hash. Check component evidence against its own inputs separately. Maintenance increments `y`; behavior or structural changes increment `x` and reset `y` to zero. Major `1` requires an explicit policy change. |
-
-In the `schemaVersion: 2` qualification plan, keep `releaseVersion`, `scope`, `componentGroups` and `userFlowChanged` from the selection.
-
-- Complete `channel`, `declaredPlatforms`, `changeRisk` and `e2e`. The plan may require further evidence.
-- For `e2e.status: PASS`, list passing groups in `e2e.groups`, including every group required by the diff.
-- The evaluator recomputes selection and rejects a different baseline, understated flow impact or missing group.
-
-Use the calculated selection when launching the components. `$PreviousComponentEvidence` indicates the folder with the evidence available for reuse.
-
-```powershell
-$Selection = Get-Content -LiteralPath $SelectionFile -Raw | ConvertFrom-Json
-.\scripts\run-component-suites.ps1 -SourceRoot $ProjectRoot -PinnedSourceInputs $SourceInputsFile `
-  -Groups $Selection.componentGroups -ReuseFrom $PreviousComponentEvidence
-```
-
-`runComponentGroups` identifies affected suites against the published baseline. The launcher verifies each evidence group's original sources before deciding which groups actually run.
+See [Release evidence selection and admission](ATF_ReleaseEvidence.md#component-ownership-and-evidence-reuse).
 
 ### Visual contracts and mandatory flows
 
-The [visual contract registry](../../atf-tests/tools/visual-change-contracts.mjs) narrows native selection only after verifying the source bytes before and after a change. Every changed path contributes its own required flows; the final selection is their union.
-
-| Contract | Allowed change | Required component owners | Required native sanity |
-|---|---|---|---|
-| Game header typography | Numeric initializers of `TITLE_SP`, `PROGRESS_SP`, `BID_SUMMARY_SP` | `whist-lab-app-display` | `signed-release-smoke`, `responsive-ui-sanity` |
-| Card rank typography | Numeric initializers of `INDEX_SIZE_SP`, `RANK_SCALE`, `INVERTED_SIZE_DP` | `whist-lab-app-display`, `whist-lab-app-atf-card-table-ui`, `whist-lab-app-card-table-core` | `signed-release-smoke`, `responsive-ui-sanity`, `signed-release-auto-game` |
-
-- [Source admission](../../atf-tests/tools/visual-contract-sources.mjs) reconstructs the baseline from its pinned Git commit and verifies both SHA-256 values. Uniform checkout EOL conversion is admitted only when it reproduces the recorded baseline hash.
-- All non-literal source text must remain equal. Added methods, expressions, changed names, missing owners, added or deleted contracts, invalid text and unavailable source bytes retain all native flow gates.
-- Mixed bidding, persistence, scoring, profile and achievement changes add their existing flows. Unknown runtime files and changed binaries, including a repackaged AAR or JAR, retain the conservative selection.
-- Component selection and evidence reuse keep their existing dependency boundaries. A `PROVEN` visual classification proves literal-change eligibility; it does not mark a native test as passed.
-
-```mermaid
-flowchart LR
-    DIFF[Pinned diff] -->|verify bytes| PROOF[Literal proof]
-    PROOF -->|select| VISUAL[Visual sanity]
-    DIFF -->|unproven| FULL[Conservative flows]
-    VISUAL -->|combine| UNION[Flow union]
-    FULL -->|combine| UNION
-    UNION -->|require| NATIVE[Signed APK evidence]
-```
-
-<details>
-<summary>Legend: selection and execution</summary>
-
-- Each path is classified independently.
-- Verified constants select their component owners and signed-APK sanity; other changed paths retain their own mandatory flows.
-- The evaluator recomputes the selection and rejects omitted native evidence even when all components pass.
-
-</details>
-
-[Component contracts](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/VisualContractScopeComponentTest.java) cover the literal proof, mixed changes, fallback decisions and the real planner with mock repositories. Native timing remains separate: `e2e.prepare-device`, `e2e.run.<group>` and `e2e.extent-evidence` record profile preparation, scenario execution and evidence validation; selection alone does not prove elapsed-time savings.
+See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#visual-contracts-and-mandatory-flows).
 
 ### Re-use of component evidence
 
-The evaluator compares the added, deleted and modified files. [Scope suite](../../atf-tests/tools/component-evidence-scope.mjs) determines what differences can affect the result.
-
-- Governance checks the complete inventory.
-- Shared-UI components have their own scope. Consumer-only changes can reuse the library report; library sources, tests, resources, compile configuration and audit bridge remain in scope.
-- Independent Maven modules can reuse results after Android-UI-only or Web-only changes when dependencies are unchanged. Known native collections also exclude the separate browser module; governance still runs, and changes to their own inputs, JVM libraries or unknown paths require execution.
-- Game Gradle collections follow jointly compiled code and configuration. Documentation and other-suite-only files do not invalidate them; unknown paths conservatively select `RUN`.
-
-| Decision | Action |
-|---|---|
-| `MATCH` | Use execution with identical inventory. |
-| `REUSE` | Keep original Extent HTML, receipt and execution fingerprint; every difference is outside suite scope. |
-| `RUN` | Run the selection and inspect affected inputs in the decision. |
-| `INVALID` | Recover original evidence or execute the selection if the Receipt, provenance or report cannot be validated. |
-
-- `componentEvidenceOrigin` identifies the original `reports/component/snapshots/{id}/` directory. Retain `source-inputs.json`, `source-provenance.json`, `source-component-run.json` and, when declared, `release-inputs.json`.
-- For a new candidate, the evaluator requires the `atf-tests` release inventory and compares it with the candidate catalog. Older provenance without that inventory can support other suites only within their dependency boundaries.
-- Extent HTML and `execution.json` retain canonical suite paths and belong to the candidate's integrity inventory.
-- A partially failed aggregate run can supply passing groups when sources remain stable. Every mandatory group still needs its own valid evidence.
-- The launcher accepts only catalog groups. `-ReuseFrom` takes a prior component run or `reports/component` directory with original receipts.
-- `component-reuse.json` records decisions and snapshot IDs. Retain it with Extent, execution receipts and original snapshots. Set `componentEvidenceOrigin` per reused group and `androidComponentsReceipt` relative to `reports/component` for the Android-component gate. [Launcher contract](../../scripts/README.md)
+See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#re-use-of-component-evidence).
 
 ### Native execution and validator provenance
 
-Native reports retain their original APK, execution commit, source fingerprint, scenario and captures. The [source admission](../../atf-tests/tools/android-e2e-provenance.mjs) separates those execution facts from the content-addressed revision of the running Node validator. Validation never relabels an old receipt with the current commit.
-
-| Input family | Reuse boundary |
-|---|---|
-| APK and runtime | Identical APK SHA-256 and Android runtime input fingerprint; changed game sources, native binaries, resources or unknown inputs require a new flow. |
-| Scenario | Native infrastructure and launcher inputs remain identical, along with flow selection, API, display profile and responsive matrix. |
-| Validator | Top-level Node modules under the release-tool directory have their own observed revision; changing them triggers validation, not native execution. An optional `validatorRevision` in the E2E request or plan pins that revision. |
-| Editorial metadata | Documentation and the bilingual review record can change without changing native runtime identity. |
-| Web-only module | `atf-ui-browser/` stays outside the Android build graph. Its changes may preserve APK evidence only with identical APK bytes and unchanged native and scenario inputs. |
-| Verification-only inputs | Maven `atf-tests/src/test/` and `atf-validation/src/test/`, plus the exact `config/atf-component-dependencies.json` reader policy, may change with identical APK bytes, unchanged native build inputs and unchanged scenarios. The validator records a separate admission and preserves original execution bytes and commit. Other configuration, binaries, runtime and unknown paths remain conservative. |
-| Original evidence | Preserve receipt, report and isolation bytes. Each group owns `source-provenance.json`; groups share the original source-input document under its fingerprint. |
-
-[Component contracts](../../atf-tests/tools/android-e2e-runtime-scope.test.mjs) check the browser build boundary, input addition, modification and removal, and reject mixed native or unknown changes. Original fingerprint fields remain intact; the current validator records a separate `runtimeAdmission` with changed paths and the unchanged Android fingerprint. Diff-derived mandatory flow selection remains unchanged.
-
-New executions record that provenance automatically. For older schema-2 evidence, export from the original qualified directory into a fresh external run containing `e2e-request.json`, then import into the prepared candidate. The export preserves original bytes and flattens prior reuse to the first execution snapshot.
-
-- `prepare-android-e2e.mjs export <original-edition> <external-run> <group>` prepares the bundle. `apply-android-e2e.mjs <prepared-candidate> <external-run>` validates and imports it. The normal planner and evaluator recheck runtime, scenario, validator pin, payload hashes and original captures; old evidence without sufficient provenance keeps the conservative `RUN` decision.
-
-- `prepare-android-e2e.mjs inspect <edition> <external-run>` performs the same read-only admission for the request in that run. Its profile is a recorded-evidence consistency check; a new release still requires the profile selected by RAG. Missing snapshots, forged validator fingerprints, changed runtime or scenario inputs and damaged captures block reuse.
+See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#native-execution-and-validator-provenance).
 
 ### Native samples and Android gates
 
-User-visible flow changes require focused E2E for the affected flow. Achievement-catalog acceptance opens the signed APK screen, checks local progress and returns home; components retain threshold, replenishment and popup-persistence oracles.
-
-- Platform gates require hash-linked receipts for components, APK build, identity and signature.
-- Published qualification requires a verified download in the declared mode: `AUTHENTICATED` or `ANONYMOUS`.
-- Unchanged flow: E2E can remain `NOT_RUN` with explicit justification.
-- Changed flow: require passing E2E evidence for its selected groups.
-- `NOT_RUN` never counts as a passing result.
+See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#native-samples-and-android-gates).
 
 ### Qualification timeline
 
-| Entry point | Measured ranges |
-|---|---|
-| Launcher `timing.json` | Snapshot and preflight, cache preparation, Maven compilation, suites or shared Gradle launch, report checks, Android preparation and restoration. |
-| Receipt beside HTML | Extent generation and HTML audit in JVM and Android; Gradle includes session completion and audit. |
-| RAG verdict and GitHub observation | Each gate, inventory, download, hashing and publication comparison. |
-| [Measured command](../../scripts/Measure-AtfReleaseCommand.ps1) | Build APK, signing, push, publication or audit executed separately. The control block returns a single numerical output code. |
-
-Each stage records UTC start and end, monotonic duration and outcome. `REUSED` and `NOT_RUN` carry reasons and zero execution time. For parallel processes, the [timeline assembler](../../atf-tests/tools/assemble-release-timeline.mjs) computes the union of observed intervals and reports gaps separately.
-
-The timeline shall keep the difference between the monotone duration and the UTC interval of the same stage.
-
-```powershell
-.\scripts\Measure-AtfReleaseCommand.ps1 -Stage apk.build -TimingFile $BuildTiming -Command {
-  & $GradleLauncher --offline :app:assembleRelease | Out-Host
-  $LASTEXITCODE
-}
-node .\atf-tests\tools\assemble-release-timeline.mjs $ProjectRoot $TimelineFile @TimingReceipts
-```
-
-Choose the receipts of the same qualification, including the RAG verdict. The timeline does not deduce durations for missing phases. [Verification before cleaning](../platform/ATF_ReleaseRetention.md#local-cleaning-after-delivery)
+See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#qualification-timeline).
 
 ### Promotion, push and public download link
 
@@ -556,201 +320,46 @@ node atf-tests/tools/documentation-editions.mjs verify . HEAD
 
 ### Evidence freshness
 
-Freshness policy reads UTC timestamps with milliseconds and a `Z` suffix. Expiry occurs exactly at the deadline; missing, invalid or future timestamps block new actions.
-
-| Evidence | Window | When a new observation is obtained |
-|---|---|---|
-| Android preflight | 5 minutes after successful ADB, boot and profile checks | Before protected actions when expired or when lease, serial, ADB route or requested profile changes. |
-| Post-publication GitHub inventory | 15 minutes after stable branch, tag and asset rereads | On expiry or catalog, tag, release, asset or access changes. Collect a fresh observation. |
-| GitHub rotation preflight | 5 minutes after download confirmation and branch/latest reread | Immediately before retirement; honor `expiresAtUtc` and repeat verification after state changes. |
-| Hash-pinned artifacts and evidence | No time-only expiry | Reverify when bytes, sources, scenario or required identity changes. APKs, signatures, reports, captures and historical download receipts retain their audit value. |
-
-The [executable policy](../../release-tools/config/release-platform-rag-policy.json) defines these windows. RAG rechecks GitHub inventory freshness at the end of current evaluation; historical revalidation uses the original verdict and pinned evidence.
+See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#evidence-freshness).
 
 ### Preflight Android
 
-The ADB command deadline starts after its process is launched; shell startup is a separate launcher boundary. Controlled components use the private process port to verify wait, termination, drain and disposal order, preserving original exit diagnostics. The actual-launcher timeout fixture publishes a readiness signal under its own deadline, so fixture startup failure cannot masquerade as a transport refusal.
-
-The [responsive launcher](../../scripts/run-whist-responsive-sanity.ps1) acquires the lease and runs [shared preflight](../../scripts/check-android-release-device.ps1) before copying Maven sources or cache. Signed-APK selections use the same check immediately after leasing, before installation, backup or interaction.
-
-```powershell
-$device = @{
-    AdbExecutable=$AdbExecutable; Serial=$Serial; AdbServerSocket=$AdbServerSocket
-    LeasePath=$LeasePath; LeaseId=$LeaseId; Receipt=(Join-Path $CandidateRun 'android-preflight.json')
-    ExpectedApi=$ExpectedApi; ExpectedDisplayProfile=$ExpectedDisplayProfile
-}
-.\scripts\check-android-release-device.ps1 @device
-```
-
-| Control | Acceptance criterion |
-| --- | --- |
-| Lease and ADB | Active lease matches serial and lease ID. ADB reports `device` through the requested route within each command's timeout. |
-| Boot | `sys.boot_completed` is exactly `1`. |
-| Profile | API is numeric and matches the requested value when specified. Compare effective resolution and density as `WIDTHxHEIGHT@DPI`, preferring `Override` over `Physical`. |
-
-- Signed E2E that changes game state requires verified backup/restore or a temporary secondary Android user. The [isolation script](../../scripts/Invoke-AtfAndroidDisposableUser.ps1) requires Whist absent in the fresh user and verified removal afterward, under the same active lease; it preserves the original user.
-- APK and `whist.records.runRoot`, `atf.android.artifacts` and `atf.match.evidenceDir` must stay outside the checkout. Installation files, profile/game exports, captures and receipts belong to the external run directory. Remove the device's temporary APK after installation; private saves stay in the disposable user until removal.
-
-- The expected values come from the selection plan; `ExpectedApi=0` and the empty profile require the observation of valid values. In responsive mode, the profile describes the initial state and `Profiles` describes the matrix applied in the scenario.
-
-- `android-preflight.json` keeps the result, UTC observation and the cause of the refusal. The responsive launcher rechecks the device after Maven and restores the second evidence in `android-preflight-execution.json`.
-- Temporary-user preparation checks preflight freshness before creation. Durable cleanup verifies the creation identity and active recovery lease separately; it never treats recovery as a passing application test.
-- Android user inventories accept LF and CRLF transport line endings. Duplicate IDs, incomplete rows and unavailable services remain refusals; normalization never authorizes cleanup of an unidentified profile.
+See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#preflight-android).
 
 ### Disposable-user recovery
 
-The [ownership helper](../../scripts/AtfAndroidUserOwnership.ps1) stores creation intent before `pm create-user` and the returned ID before package registration. By default, the durable journal is `.imp/local/android-ownership/<creationLeaseId>.json` under `WHIST_EVIDENCE_ROOT` or the default external evidence root. Keep that journal when removing regenerable staging.
-
-| State | Safe recovery action |
-|---|---|
-| `CREATING` | Match the generated name against the observed user list; reject absent or ambiguous ownership. |
-| `CREATED` / `READY` | Require the exact ID and name, exclude original and pre-existing users, verify original package state, then switch back. |
-| `REMOVING` / `REMOVED` | Confirm removal without repeating a completed deletion; reject an ID reused by another user. |
-
-Acquire an active lease for the same serial and original run path before recovery. Pass the original journal explicitly if the recovery lease differs; recreate a deleted run directory at that exact external path first. An unreadable user or package list stops cleanup without inferring absence.
-
-`Invoke-AtfAndroidDisposableUser.ps1 -Phase Recover` requires `RunRoot`, `Serial`, `AdbExecutable`, `LeasePath`, `LeaseId` and `OwnershipJournal`. It records creation and recovery lease IDs with `applicationVerdict: NOT_RUN`; it does not generate successful readiness or E2E-cleanup receipts. The journal preserves preparation and cleanup failures; rerun preparation only after ownership recovery is confirmed.
+See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#disposable-user-recovery).
 
 ### Resume a qualification
 
-| Evidence | When re-used | When repeated |
-|---|---|---|
-| Build and signing | Identical APK and input manifest, with matching package and certificate checks. | Changed build inputs require a new binary and impact evaluation. |
-| Components | Supply original `reports/component` receipts and provenance through `-ReuseFrom`; inspect group decisions. | Rerun affected or invalid groups; governance also checks the retained release inventory. |
-| Signed E2E | Preserve original HTML, verdict, captures, APK, profile and isolation receipts; compare scenario differences before reuse. | Rerun affected flows after relevant binary, contract, profile or scenario changes, or missing mandatory evidence. |
-
-Prepare isolated staging and Maven cache before leasing the device. Verify compiled-class provenance and validate each flow's captures and report on completion. Keep external run journals and original teardown receipts.
+See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#resume-a-qualification).
 
 ### Starting and resuming a game on the signed APK
 
-- Choose groups from the selection calculated by RAG. Prepare an external JSON with `releaseVersion`, `groups` and `executionProfile`. The profile contains `api` (number), `displayProfile` and `responsiveProfiles` (matrix portrait, separated by comma).
-- Use the same value at `e2e.executionProfile` in RAG plan. Since 0.21.5, E2E executions included in RAG require this profile and receipts v2. Evidence v1 keeps the contract of the published edition.
-
-```powershell
-.\scripts\run-whist-signed-e2e.ps1 -CandidateDir $CandidateDir `
-  -SourceRoot $SourceSnapshotDir -SelectionFile $AndroidSelectionJson `
-  -RunRoot $FreshRunRoot -Group $SelectedGroup -ApkPath $ExternalApk
-
-node .\atf-tests\tools\apply-android-e2e.mjs $CandidateDir $FreshRunRoot
-```
-
-- The launcher writes `e2e-reuse.json` before Maven or device leasing. Compatible evidence produces `REUSE` and ends the command.
-- For `RUN`, Maven compiles in isolated staging and cache. The launcher compares JAR/POM pairs and the selected compiled method, then invokes Surefire for that method only.
-- Option `-PrepareOnly` stops after compiling check without Android.
-
-- Execution verifies the exact JUnit case, PASS trace, original captures and Extent bytes. Check the restoration receipt as well.
-- Import revalidates the accepted dossier and updates the `PREPARED` manifest. Resume only `RUN` groups; preserve other groups' original reports and receipts. Then evaluate the whole candidate.
+See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#starting-and-resuming-a-game-on-the-signed-apk).
 
 ### Acceptance of signed APK
 
-- [WhistReleaseSmokeE2eTest](../../atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistReleaseSmokeE2eTest.java) verifies the installed package, home and configuration without starting a match. [Bidding acceptance](../../atf-test-android/src/test/java/atf/android/e2e/release/README.md) separately checks a real Romanian-Whist prefix, recommendation, manual choice, dialog and restored contract.
-
-| Selection | Additional precondition | Closure criterion |
-|---|---|---|
-| Home and configuration | Signed APK installed with verified hash | Visible controls, accessible settings and return home. |
-| Common interface | Temporary secondary user or backup checked with same identified APK | Language RO/EN, cancellation without saving, name preserved between languages and re-established preferences after relaunch. |
-| Bidding and restoration | Exclusive booking and isolation receipt with teardown checked | The legal recommendation remains unconfirmed; manual choice survives dialogue and the confirmed contract and public scores are maintained after the process has stopped. |
-| History and display | Explicit profile and inputs with the same verified binary identity | Columns, markers and content access selected by the diff; distinguish Debug fixtures from Release execution. |
-
-Verify APK identity and data isolation before changing application state. Unexecuted E2E stays `PENDING`. Static HTML audit verifies the file; interactive review verifies access and rendering.
-
-From the project root, the launcher prepares external staging and a private Maven cache:
-
-```powershell
-.\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly -ComponentSuite History
-.\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly -ComponentSuite History -ComponentRenderer fallback
-.\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly -ComponentSuite Display
-```
-
-- **History:** the selected suite report captures every comparison; `WORKING_STATE.json` records HTML path and selection.
-- **Display:** responsive-launcher HTML covers only its historical subset. Use aggregation for complete component coverage and provenance.
-- **Governance:** use the [isolated launcher](../governance/README.md#isolated-execution). Concurrent changes invalidate that copy's attestation.
-- **Promotion:** past results belong to executed sources. Later source changes require diff evaluation and relevant rechecks before the final build.
-
-[Common strategy](README.md) · [Display selections](ATF_Display.md) · [Delivery process](../platform/ATF_AndroidDelivery.md#process-of-a-version)
+See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#acceptance-of-signed-apk).
 
 ## Work profiles for resumption
 
-Set `$EvidenceRoot` to an existing external directory and `$Version` to the candidate version. From the qualified checkout, reserve separate working, report, evidence and device-test directories.
-
-```powershell
-$shortCommit = git rev-parse --short=12 HEAD
-$run = Join-Path $EvidenceRoot "$Version-$shortCommit"
-$scratch = Join-Path $run 'workspace'
-New-Item -ItemType Directory -Path $scratch -Force | Out-Null
-$env:TMP = $scratch
-$env:TEMP = $scratch
-```
-
-Resume the same identity in the same directory. Use a new one when commit, APK or input inventory changes. Keep each stage's verdict and receipt beside its report.
-
-| Work profile | Preparation | Resume condition |
-|---|---|---|
-| Components | Pin sources and active release inventory; retain isolated Maven cache, classes, classpath and stage receipts until delivery completes. | Reuse reports through selection and accepted hashes; compilation reuse also verifies sources, classes and libraries. |
-| Headless Android | Retain signed APK, requested API/display profile, selection and lease path. Give each test its own run directory and temporary user. | Run only flows lacking valid APK, snapshot, selection and profile evidence. Recheck boot, active window and clean profile; after host restart, verify lease and profile before cleanup. |
-| Publication | Retain verdict, draft ID, upload journal and APK/checksum hashes. | Resume the same journal after reconciling IDs and uploaded bytes. Check the `main` link and refresh expired GitHub observations. |
-
-Retain work profiles and caches during reruns. After verified publication and Git reconstruction, preserve final reports, receipts, required EOL recipe and learning data. Regenerable build directories and isolated caches can then be removed. [Post-delivery retention](../platform/ATF_ReleaseRetention.md#local-cleaning-after-delivery)
+See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#work-profiles-for-resumption).
 
 ### Reuse and cleanup boundaries
 
-| Resource | During qualification | After verified delivery |
-|---|---|---|
-| Component evidence | Reuse only groups admitted by the source, dependency and report hashes. Keep their original receipts and snapshots, including the honest status of a partially failed attempt. | Keep canonical Extent reports and all provenance needed to verify them; compiled classes and private dependency caches are regenerable. |
-| Runtime profile | The component launcher passes `atf.test.run.scope=suite` and its reporting properties directly to the owning JVM. Its preflight rejects inherited `JAVA_TOOL_OPTIONS`, `_JAVA_OPTIONS` and `JDK_JAVA_OPTIONS`, including whitespace values, before staging or Maven. | Keep the applied profile and its diagnosis with the final audit; remove temporary launchers once their mechanism is documented. |
-| Native evidence | Use one verified preparation through `-PrepareOnly` and `-PreparedFrom`. Reuse an accepted flow only when APK, relevant sources, scenario, profile and original captures satisfy admission. | Keep signed-APK identity, inline captures, execution and isolation receipts. A preparation cache is not a qualification result. |
-| Publication observations | Finish payload edits and push the evidence commit before collecting retention. Refresh expired or invalidated observations without rebuilding the APK or rerunning accepted suites. | Keep the publication journal, verified download and final verdict. A historical observation proves its recorded state, not current GitHub availability. |
-| Git reconstruction | Resolve the qualified tag locally and verify its commit before testing source and payload reconstruction. | Preserve the Git proof and EOL recipe. Delete staging only after `cleanupEligible: true` and verified local projection. |
-
-Use stage receipts for elapsed durations and state whether measurements overlap. When UTC timestamps and monotonic durations diverge, preserve both and use `elapsedMs` for measured stage cost. Do not claim an end-to-end duration or a speedup from incomplete or overlapping measurements. [Launcher boundaries](../feedback/ATF_Governance.md#qualification-of-claims-and-launchers)
-
-- Keep owner-retained local state in `.imp` under the external evidence root: signing material, local device configuration, valuable learning data and final receipts absent from Git. Cleanup must exclude that directory and every descendant, including paths reached through links.
-
-- Canonical sources and their Git repository belong to the project checkout, not a disposable build directory. Preserve uncommitted work before recovering a checkout; an old worktree is not a cache until that work is accounted for.
+See [Qualification execution and recovery](ATF_QualificationExecution.md#reuse-and-cleanup-boundaries).
 
 ### Snapshot Git and local projection
 
-The source snapshot records its reviewed Romanian documentation commit as well as both document inventories.
-
-- Verify that the pinned commit remains published in the Romanian branch ancestry.
-- Later branch edits do not rewrite the immutable release pair; the current English/Romanian pair has its own review.
-- Reject unreviewed source prose and unpublished translation commits while keeping release reproducibility separate from ongoing documentation maintenance.
-
-Maven checks source reconstruction and the published release projection separately. Each Node test uses the same bounded executor; fixtures use real Git and isolated directories for mixed EOL, changed payload, local edits and release rotation. [Reconstruction](../../atf-tests/tools/release-git-snapshot.test.mjs) · [Projection](../../atf-tests/tools/local-release-sync.test.mjs)
+See [Qualification execution and recovery](ATF_QualificationExecution.md#snapshot-git-and-local-projection).
 
 ### Resume validated steps
 
-After interruption, retain the run directory and workspace. Resume from the same pinned checkout with the same `TMP` and `TEMP` used during preparation. Give the next attempt a new output directory.
-
-```powershell
-& .\scripts\run-component-suites.ps1 -SourceRoot $ProjectRoot -RunRoot $NextAttempt `
-  -ResumeFrom $InterruptedAttempt -PinnedSourceInputs $SourceInputs -Groups $RequiredGroups
-```
-
-| Step | What validates and what resumes |
-|---|---|
-| Resume identity | Compare source and release fingerprints in workspace and checkout. Reject changed inventories and concurrent use of one workspace. |
-| Maven | Persist a receipt after each selection. Verify compiled classes, resources and JARs before resuming an interrupted run; missing or invalid compilation provenance requires fresh preparation. |
-| Gradle | Persist an atomic checkpoint after each task passes JUnit/Extent parity. HTML without its checkpoint can diagnose interruption but does not authorize reuse; rerun that task. |
-| Reports | Preserve accepted report bytes and provenance. Run missing, incomplete, corrupt or failed selections in the new directory. |
-| Signed-APK preparation | Compile with `-PrepareOnly` and reuse through `-PreparedFrom`. Verify APK SHA-256 and source fingerprint before reusing classes or libraries; each execution gets a fresh JUnit directory. |
-| Native flows | Import complete evidence through `apply-android-e2e.mjs`. Admission checks accepted reports before Maven preparation or device access. |
-
-| Level | Bid verification |
-|---|---|
-| Game component | Opening four one-card hands, dealer rotation, transition to two cards and score checkpoint. Check alternate choices, recommendation precedence and confirmed-contract persistence across hand sizes. |
-| Driver component | XML hierarchy and an achievement notification after the run starts. Mock ADB verifies observation order and gesture counts. |
-| APK E2E | Visible recommendation, alternate choice, score dialog and contract preserved after restart. Play at most one preparatory hand when the opening bid is forced. |
+See [Qualification execution and recovery](ATF_QualificationExecution.md#resume-validated-steps).
 
 <a id="qualification-journal-failures"></a>
 
 ## Qualification journal failures
 
-The [timing owner](../../scripts/AtfQualificationTiming.ps1) records command outcome separately from journal publication. A storage failure cannot replace the original command exception or turn an incomplete journal into qualified evidence.
-
-- Original command failures propagate unchanged. Attached `ATF_QUALIFICATION_TIMING_FAILURES` retain each secondary exception and its phase, including nested phases.
-- A publication failure after an accepted command still fails the operation. Native exit codes remain attached as `ATF_NATIVE_EXIT_CODE`; command acceptance does not prove journal publication.
-- Atomic replacement preserves the previous journal until the new document is committed. A remaining `.writing` file records an unpromoted observation and requires explicit, source-bound recovery.
-- The injectable writer belongs to controlled component probes. Production launchers use the real filesystem writer; the port grants no execution or qualification authority.
-
-[Component coverage](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/metrics/QualificationCostComponentTest.java) combines actual filesystem refusal with controlled storage errors. It preserves cause identity, phase ownership and existing output; no device or timing threshold is involved.
+See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#qualification-journal-failures).

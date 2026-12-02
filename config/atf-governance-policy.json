@@ -270,5 +270,6 @@
   "productionBoundaryAdapters": {},
   "buildRoots": [
     "whist-lab-app/algorithm-build"
-  ]
+  ],
+  "documentationOwnership": "config/documentation-ownership.json"
 }

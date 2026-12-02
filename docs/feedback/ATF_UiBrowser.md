@@ -22,7 +22,7 @@ Use the same useful profile and document the density, scale of text, language, b
 Extend coverage of AI decisions, streaks and playing for zero through component tests with a domain oracle. The screenshot-free continuity oracle also checks successive 8-, 5- and 1-card deals for three to six seats, rejects one-unit frame drift in a later deal, and rejects an AI-owned deposit as authority to remove a card from the human hand. Captures and physical interactions remain part of visual verification. [Test strategy](../testing/README.md)
 
 - Attach native and web inline captures in Extent, along with distribution, controls and comparisons.
-- Select the transitions for the sample on the device based on the already available checks. The continuity component runs under the reporting owner and captures its original Node TAP transcript in Extent; it uses no screenshots. [Components and Playwright](../../atf-ui-browser/README.md#verification)
+- Select the transitions for the sample on the device based on the already available checks. The continuity component runs under the reporting owner and captures its original Node TAP transcript in Extent; it uses no screenshots. [Components and Playwright](../platform/ATF_BrowserPresentation.md#verification)
 
 ## Shared-package adoption
 

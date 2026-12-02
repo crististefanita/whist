@@ -32,6 +32,11 @@ flowchart LR
 - A guide covering two mechanisms states their boundaries and links to each owning contract.
 - The priority index `docs/feedback/README.md` separates offline work packages from acceptance/research gates. IDs are unique across tracks, scores from 1–100 descend within each table, and local owner links include valid fragments; the [governance test](../../atf-tests/src/test/java/atf/tests/governance/documentation/feedback/FeedbackIndexGovernanceTest.java) checks every table and negative cases.
 
+
+- [Mechanism ownership](../../config/documentation-ownership.json) assigns one owning guide to each extracted mechanism; entry guides link directly to their owners, and owners link back.
+- `DOC-OWNER-CONFIG` rejects missing or ambiguous registry entries; `DOC-OWNER-ROUTE` identifies a missing direct route. Fenced or inline code examples cannot satisfy navigation.
+- [Ownership components](../../atf-tests/src/test/java/atf/tests/governance/documentation/ownership/DocumentationOwnershipComponentTest.java) compare selected/full CLI diagnostics and deliberately remove routes or corrupt the registry.
+
 The orientation name is `README.md`. Descriptive guides use `ATF_<PascalCase>.md`, with short names in the context of the area; language or profile is indicated only when they distinguish real contracts.
 
 A completed backlog has no minimum row quota. Declare a fully empty register with `<!-- feedback:empty -->`; the marker cannot coexist with active rows or come from a fenced example. Select named IDs before work, retain exact closure evidence externally, and remove a parent gate only when its required verification level is met.

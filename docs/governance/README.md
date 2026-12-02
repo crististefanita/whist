@@ -117,7 +117,7 @@ From the root of the project:
 .\scripts\run-atf-governance.ps1
 ```
 
-The launcher compiles and checks the same temporary copy. [Qualification preflight](../testing/ATF_ReleaseQualification.md#snapshot-and-preflight-before-maven) confronts the artifacts and locks the sources and release folder separately. The changes in checkout or copy invalidate the result.
+The launcher compiles and checks the same temporary copy. [Qualification preflight](../testing/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven) confronts the artifacts and locks the sources and release folder separately. The changes in checkout or copy invalidate the result.
 
 The run uses a Maven cache owned by its temporary workspace. The existing cache can initialize dependencies through `-MavenCache`; installing libraries in `lib` does not replace files used by other processes.
 

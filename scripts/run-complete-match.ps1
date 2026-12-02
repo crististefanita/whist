@@ -64,7 +64,7 @@ $referenceRecord = [ordered]@{
 } | ConvertTo-Json
 Set-Content -LiteralPath (Join-Path $RunRoot 'reference-input.json') -Value $referenceRecord -Encoding utf8
 
-Copy-Item -LiteralPath (Join-Path $root 'pom.xml'), (Join-Path $root 'atf.yaml'), (Join-Path $root 'lib'), (Join-Path $root 'config') -Destination $stage -Recurse
+Copy-Item -LiteralPath (Join-Path $root 'pom.xml'), (Join-Path $root 'lib'), (Join-Path $root 'config') -Destination $stage -Recurse
 $modules = @(([xml](Get-Content -LiteralPath "$root\pom.xml" -Raw)).project.modules.module)
 foreach ($module in $modules) {
     & robocopy (Join-Path $root $module) (Join-Path $stage $module) /E /XD target build .git .gradle artifacts /NFL /NDL /NJH /NJS /NP | Out-Null

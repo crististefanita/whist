@@ -25,13 +25,13 @@ flowchart LR
 
 ## Collections and responsibilities
 
-[Catalog](../../../config/atf-test-suites.json) declares unit and integration entries plus distinct primary component owners. The [component owner map](../../../docs/testing/ATF_Collections.md#independent-atf-component-owners) separates source structure, documentation, provenance, Android, GitHub, orchestration and reporting; focused suites declare their primary parents.
+[Catalog](../../../config/atf-test-suites.json) declares unit and integration entries plus distinct primary component owners. The [component owner map](../../../docs/testing/ATF_CollectionExecution.md#independent-atf-component-owners) separates source structure, documentation, provenance, Android, GitHub, orchestration and reporting; focused suites declare their primary parents.
 
 | Family | Entry and limit |
 |---|---|
 | Publication Whist | [GameReportComponentSuite](java/atf/tests/reporting/GameReportComponentSuite.java) is a focused selection for the policy and data captured on the physical JAR. |
 | Governance | [AtfQualityGovernanceSuite](java/atf/tests/governance/AtfQualityGovernanceSuite.java) reads the code, documents and contracts of binary; Android is not running. |
-| Integrity release | [ReleaseIntegrityGovernanceTest](java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java) checks the real folder; [focused checks](java/atf/tests/governance/documentation/release/integrity/) injects defects in temporary fixtures. |
+| Integrity release | [ReleaseIntegrityGovernanceTest](java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java) checks the real folder; [focused checks](java/atf/tests/governance/documentation/release/integrity) injects defects in temporary fixtures. |
 | hygiene workspace | [WorkspaceHygieneGovernanceTest](java/atf/tests/governance/source/workspace/WorkspaceHygieneGovernanceTest.java) detects temporary directories and files generated in the root without erasing anything. |
 
 ## How to pick evidence

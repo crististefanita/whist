@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "mechanisms": [
+    {
+      "id": "release-evidence",
+      "entry": "docs/testing/ATF_ReleaseQualification.md",
+      "owner": "docs/testing/ATF_ReleaseEvidence.md"
+    },
+    {
+      "id": "qualification-execution",
+      "entry": "docs/testing/ATF_ReleaseQualification.md",
+      "owner": "docs/testing/ATF_QualificationExecution.md"
+    },
+    {
+      "id": "collection-execution",
+      "entry": "docs/testing/ATF_Collections.md",
+      "owner": "docs/testing/ATF_CollectionExecution.md"
+    },
+    {
+      "id": "browser-presentation",
+      "entry": "atf-ui-browser/README.md",
+      "owner": "docs/platform/ATF_BrowserPresentation.md"
+    }
+  ]
+}

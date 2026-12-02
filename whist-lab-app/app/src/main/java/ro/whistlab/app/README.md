@@ -39,7 +39,7 @@ flowchart LR
 
 | Area | Responsibility and source |
 |---|---|
-| Routes and screens | [AppNavigation](navigation/AppNavigation.java) manages the current route and dialogues; [screens](screens/) composes the pages and [ScreenViews](screens/ScreenViews.java) builds common widgets. |
+| Routes and screens | [AppNavigation](navigation/AppNavigation.java) manages the current route and dialogues; [screens](screens) composes the pages and [ScreenViews](screens/ScreenViews.java) builds common widgets. |
 | Change of window | [PresentationRefresh](presentation/PresentationRefresh.java) groups the recovery requests and invalidate the callbacks of a replaced presentation; the coordinator reads the current geometry on delivery. |
 | Android Window | [WindowContent](window/WindowContent.java) applies native protection and measures useful space; [WindowPadding](window/WindowPadding.java) retains the immutable base. |
 | Table and bidding | [GameBoardLayout](table/GameBoardLayout.java), [TableGeometry](table/TableGeometry.java) and [BidGridMetrics](../../../../../../../whist-presentation/src/main/java/ro/whistlab/app/bidding/BidGridMetrics.java) measure the places and the central region. |

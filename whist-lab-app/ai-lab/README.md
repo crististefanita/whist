@@ -10,10 +10,10 @@ This JVM module brings together the independent player, offline tools and AI exp
 
 | Area | Responsibility |
 |---|---|
-| [src/main/java](src/main/java/) | The independent model and observation allowed to the actor. |
-| [src/test/java](src/test/java/) | Local Java contracts with legal positions built without engine or archive. |
+| [src/main/java](src/main/java) | The independent model and observation allowed to the actor. |
+| [src/test/java](src/test/java) | Local Java contracts with legal positions built without engine or archive. |
 | [tools](tools/README.md) | Corpus, models, diagnosis and qualification, with Node.js tests joined. |
-| [experiments](experiments/) | Prototypes and [alternative sources of bidding](experiments/bid-models/README.md), excluded from the default compilation. |
+| [experiments](experiments) | Prototypes and [alternative sources of bidding](experiments/bid-models/README.md), excluded from the default compilation. |
 | [build.gradle](build.gradle) | `check` combines Java and Node tests; the external replay has separate activation. |
 
 ## Input and information available

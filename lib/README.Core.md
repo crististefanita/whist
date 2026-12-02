@@ -49,6 +49,9 @@ var total = body.path("total").decimalValue();
 
 The example constructs local data; it sends no HTTP request. Verify transport separately through the explicitly selected real or mock adapter.
 
+
+Core/API/module discovery checks the nearest directory and its config child before walking upward; root files and explicit overrides retain priority.
+
 ---
 
 The Core pair is an external binary pinned in the POM and provenance register. This guide owns the locally consumed contract; report an incompatibility with the version, hash, minimal snippet and observed result. [Local procedure](README.md#maintenance-and-feedback)

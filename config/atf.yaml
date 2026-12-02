@@ -1,3 +1,7 @@
 reporting:
   assertionMaxDisplayCharacters: 240
   bodyMaxDisplayCharacters: 32768
+  extent:
+    outputDirectoryBase: project
+testKit:
+  baseDirectory: project

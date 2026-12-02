@@ -50,7 +50,7 @@ Sources of `experiments` are excluded from the default compilation of [lab](../.
 
 | Source | Preserved form | What needs to be resolved before integration |
 |---|---|---|
-| [Engine variant](engine/EstimatedBidPrior.java) | Class and method with package access in `ro.whistlab.core`; simple references to `Card` and `Trump`. | The current types are in [core.model](../../../game-core/src/main/java/ro/whistlab/core/model/). Set package, imports and access from the consumer; the form retained is not ready to copy in active policy. |
+| [Engine variant](engine/EstimatedBidPrior.java) | Class and method with package access in `ro.whistlab.core`; simple references to `Card` and `Trump`. | The current types are in [core.model](../../../game-core/src/main/java/ro/whistlab/core/model). Set package, imports and access from the consumer; the form retained is not ready to copy in active policy. |
 | [Independent variant](independent/EstimatedBidPrior.java) | `ro.whistlab.coach`, cards `13 × suit + rank − 2`, no imports from the engine. | Keep the order drop-cup-treflam-diamonds and code without the trump; check the equivalence of the extraction without joining the two models. |
 
 Metadata shall identify the vocabulary, coefficients and provenance of the model. Calibration metrics are given to that artifact; they do not certify integration or the strength of current policy and do not copy into the guide.

@@ -22,9 +22,12 @@ The level describes the boundary checked; the collection selects cases and execu
 | In what order are release checks and evidence prepared? | [Qualification workflow](ATF_ReleaseQualification.md) |
 | Where do shared presentation and adapter tests belong? | [Core and detailed module × level matrix](ATF_TestingGuide.md#gradle-and-browser-boundaries) |
 | What can I check about the display without the emulator? | [Display components](ATF_DisplayComponents.md) |
-| How do I check the game, geometry and gestures in the browser? | [Adapter and Playwright Components](../../atf-ui-browser/README.md#verification) |
+| How do I check the game, geometry and gestures in the browser? | [Adapter and Playwright Components](../platform/ATF_BrowserPresentation.md#verification) |
 | How do APK and Web reuse every-seat phase assertions? | [Shared table continuity](ATF_TableContinuity.md) |
 | How do I audit Gradle components without parallel reports? | [Gradle capture and collections](ATF_GradleComponents.md) |
+| How do I stage, compile, resume and reuse a collection? | [Collection execution](ATF_CollectionExecution.md) |
+| Which evidence remains valid for a changed release? | [Evidence selection and admission](ATF_ReleaseEvidence.md) |
+| Who owns qualification checkpoints and recovery? | [Qualification execution](ATF_QualificationExecution.md) |
 
 ## From property to result
 

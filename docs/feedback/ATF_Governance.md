@@ -55,18 +55,8 @@ The RAG-37 `testChanges` control remains active as regression coverage. Candidat
 - Android component fixtures receive the configured API 36 SDK only when the Android fixture collection is selected. The launcher rejects a missing SDK before Maven runs.
 - The test-signing key stays local under `release-tools/.atf-signing/`. Public certificate metadata is inventoried, and the APK must retain the pinned fingerprint. RAG can assess and block; it cannot sign, promote or publish.
 
-- The [journal failure contract](../testing/ATF_ReleaseQualification.md#qualification-journal-failures) preserves original command and publication causes separately.
+- The [journal failure contract](../testing/ATF_QualificationExecution.md#qualification-journal-failures) preserves original command and publication causes separately.
 - Controlled writer failures and actual filesystem refusal remain component regression boundaries; they do not qualify every capability or host-resource condition.
-
-<a id="documentation-cohesion"></a>
-
-## Documentation cohesion
-
-[The editorial contract](../governance/ATF_Documentation.md) owns hierarchy, schematic legends and review rules. This register retains the remaining work rather than restating completed governance.
-
-| ID | Priority | Remaining gap | Closure criterion |
-|---|---|---|---|
-| DOC-02 | P2 | Release qualification, collection execution and the browser module README still mix orientation with extensive mechanism details. | Route each mechanism to one owner, keep concise indexes and stable anchors, remove duplicated instructions, and verify source claims, selected/full diagnostics and EN/RO parity after consolidation. Keep existing acceptance limits explicit. |
 
 ## Download via browser
 
@@ -86,7 +76,7 @@ Android Download Manager transfer and certificate checks belong to the tested re
 
 ## Release qualification boundaries
 
-Native source and validator separation belongs to the [qualification contract](../testing/ATF_ReleaseQualification.md#native-execution-and-validator-provenance). Reuse remains conditional on unchanged runtime, scenario, APK and original evidence.
+Native source and validator separation belongs to the [qualification contract](../testing/ATF_ReleaseEvidence.md#native-execution-and-validator-provenance). Reuse remains conditional on unchanged runtime, scenario, APK and original evidence.
 
 ## Browser component execution budget
 
@@ -100,7 +90,7 @@ The production path remains a deterministic PowerShell stage runner with source-
 
 [Static proof recovery](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) and [invocation recovery](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) verify interruption, source-bound resume, exact invocation populations and report/JUnit parity for that runner. These results do not prove a LangGraph pilot: this checkout contains no executable graph coordinator or measured graph run.
 
-[Release qualification](../testing/ATF_ReleaseQualification.md#orchestration-and-the-langgraph-adoption-gate) owns the stable contracts for resume and platform-aware selection.
+[Release qualification](../testing/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) owns the stable contracts for resume and platform-aware selection.
 
 LangGraph offers explicit nodes, shared state and checkpoint boundaries, but it does not shorten compilation. A failed node can run again from its beginning, so a pilot must prove side-effect idempotency and bind every resume to the original source, command and evidence receipts. See the [official LangGraph workflow guidance](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-langgraph).
 
@@ -114,27 +104,27 @@ LangGraph offers explicit nodes, shared state and checkpoint boundaries, but it 
 
 The [early-admission contract](../governance/ATF_TestChanges.md#early-source-control-admission) owns canonical proof validation, generation-plan admission and rechecking after staging. Original proof reports, exact Git identities and final governance remain mandatory; selection or compiler reuse does not bypass admission.
 
-The [early metadata contract](../testing/ATF_ReleaseQualification.md#early-release-metadata) checks the active E2E declarations, catalog destinations and release-index editorial rules before inventory, copying or Maven. Its source-bound snapshot recheck remains separate from artifact bytes, primary-suite results and full publication qualification.
+The [early metadata contract](../testing/ATF_QualificationExecution.md#early-release-metadata) checks the active E2E declarations, catalog destinations and release-index editorial rules before inventory, copying or Maven. Its source-bound snapshot recheck remains separate from artifact bytes, primary-suite results and full publication qualification.
 
 
 <a id="framework-selection-boundaries"></a>
 
 ## Framework selection boundaries
 
-The [independent ATF owners](../testing/ATF_Collections.md#independent-atf-component-owners) separate editorial and payload checks from provenance, mocked Android, mocked GitHub, orchestration and reporting. Each primary collection has a positive class inventory, one canonical Extent and its own source-bound receipt.
+The [independent ATF owners](../testing/ATF_CollectionExecution.md#independent-atf-component-owners) separate editorial and payload checks from provenance, mocked Android, mocked GitHub, orchestration and reporting. Each primary collection has a positive class inventory, one canonical Extent and its own source-bound receipt.
 
 - Maven component classes have one positive primary owner, and each inventory matches its suite descriptor exactly. The governance suite rejects omitted or duplicate owners and unlisted suite classes.
 - Gradle test classes have one declared layer in `config/gradle-audit-collections.properties`. `unit` is limited to the isolated unit source set and cannot depend on component reporting; the inventory gate rejects missing or obsolete owners and unknown layers.
 
-The [dependency selection contract](../testing/ATF_Collections.md#executable-dependency-selection) derives consumers from current executable references and explicit repository-observer scopes. Reviewed reader bodies and generated providers bound what the analysis can admit. Unknown inputs, missing populations and unadmitted reader changes retain complete ATF qualification.
+The [dependency selection contract](../testing/ATF_CollectionExecution.md#executable-dependency-selection) derives consumers from current executable references and explicit repository-observer scopes. Reviewed reader bodies and generated providers bound what the analysis can admit. Unknown inputs, missing populations and unadmitted reader changes retain complete ATF qualification.
 
 - Markdown-only changes select the documentation owner without replaying independent launcher fixtures. Shared helpers, dependencies and unknown inputs still invalidate their consumers conservatively.
 - Reuse retains original JUnit identities, outcomes, comparisons and report hashes. Historical monolithic reports remain immutable and cannot qualify new partition identities.
 - A reviewed reader-seal update is validated against the complete current reader inventory and unchanged dependency topology. It selects consumers of changed reader bodies only; inventory observers do not broaden that selection. Multiple changed readers select the union of their consumers, while unexplained seal changes or unknown reader scopes retain complete qualification.
 
-The [launcher-fixture contract](../testing/ATF_Collections.md#launcher-fixtures) owns the resource profile, diagnostic retention before cleanup, independent invocation timings and the separation of pure matrices from real admission components.
+The [launcher-fixture contract](../testing/ATF_CollectionExecution.md#launcher-fixtures) owns the resource profile, diagnostic retention before cleanup, independent invocation timings and the separation of pure matrices from real admission components.
 
-Measure snapshot preparation, compilation and execution separately. A focused diagnostic remains distinct from qualification of a complete primary collection; Maven/Jupiter recovery within an owner follows the [invocation-recovery contract](../testing/ATF_Collections.md#recovery-within-a-maven-selection).
+Measure snapshot preparation, compilation and execution separately. A focused diagnostic remains distinct from qualification of a complete primary collection; Maven/Jupiter recovery within an owner follows the [invocation-recovery contract](../testing/ATF_CollectionExecution.md#recovery-within-a-maven-selection).
 
 ## Reporting schema admission
 

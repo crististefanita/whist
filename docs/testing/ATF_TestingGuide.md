@@ -18,7 +18,7 @@ flowchart LR
 <details>
 <summary>Legend — ownership before execution</summary>
 
-- A source change selects its consumers through the [dependency contract](ATF_Collections.md#executable-dependency-selection), rather than through a list inferred from filenames.
+- A source change selects its consumers through the [dependency contract](ATF_CollectionExecution.md#executable-dependency-selection), rather than through a list inferred from filenames.
 - Reused evidence retains its original invocation identities and report bytes.
 - A fresh execution has a new source-bound receipt.
 - A component result proves the exercised boundary.
@@ -66,7 +66,7 @@ These rows describe executable boundaries, not Maven annotations. Source-set own
 |---|---|---|---|---|---|
 | `whist-lab-app/card-table-core` | ✅ | ✅ | — | — | `unitTest` checks viewport thresholds, glyph fitting, normalization and snapshot ownership; `test` owns portable models, combined geometry, text roles and negative controls. [Core](../../whist-lab-app/card-table-core/README.md) |
 | `whist-lab-app/atf-card-table-ui` | — | ✅ | ✅ | — | `testDebugUnitTest` checks native adapter contracts. Focused instrumentation qualifies real widgets separately; no full resolution E2E matrix. [Android renderer](../../whist-lab-app/atf-card-table-ui/README.md) |
-| `atf-ui-browser` | ✅ | ✅ | ✅ | ✅ | Isolated frame, suit-role and viewport units; shared Java projection and controlled DOM/clock components; one explicit short browser sanity flow checks wiring. [Web renderer](../../atf-ui-browser/README.md#verification) |
+| `atf-ui-browser` | ✅ | ✅ | ✅ | ✅ | Isolated frame, suit-role and viewport units; shared Java projection and controlled DOM/clock components; one explicit short browser sanity flow checks wiring. [Web renderer](../platform/ATF_BrowserPresentation.md#verification) |
 | `whist-lab-app/whist-presentation` | — | ✅ | — | — | Game-specific portable projection; existing APK/Web component providers preserve catalog, checkpoint and presentation case identities. |
 | `whist-lab-app/app` | — | ✅ | — | — | Commands, bidding, display, history and achievement primary tasks test Whist projections and lifecycle without a device. Installed-app journeys are owned by Maven's Android E2E module. |
 | `whist-lab-app/game-core` | — | ✅ | — | — | Rules, score and checkpoints; release rule collections exclude AI learning experiments. |

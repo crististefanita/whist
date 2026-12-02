@@ -79,7 +79,7 @@ The [layer catalog](../../config/gradle-audit-collections.properties) declares e
 | Collaboration | Whist components combine viewport policy, seat layout, bidding targets and hand reservation. |
 | Migration | Preserve original axes and assertions; pass shared contracts and negative controls before retiring duplicates. Do not repeat pure policy matrices in APK and Web. |
 
-RAG records each validated task independently before starting the next task. Reuse requires unchanged relevant production inputs, transitive dependencies, tests, resources, toolchain and selection. A failed case is rerun after correction; unrelated valid collections remain reusable. [Checkpoint and reuse](ATF_ReleaseQualification.md#resume-validated-steps)
+RAG records each validated task independently before starting the next task. Reuse requires unchanged relevant production inputs, transitive dependencies, tests, resources, toolchain and selection. A failed case is rerun after correction; unrelated valid collections remain reusable. [Checkpoint and reuse](ATF_QualificationExecution.md#resume-validated-steps)
 
 ## Rules, policies and memory
 

@@ -73,6 +73,9 @@ The example verifies API usage and verdict propagation. HTML autonomy, interacti
 
 HTTP duration comes from `ReportResponse.duration()`; `detail(...)` preserves the caller's text without turning it into a transport measurement.
 
+
+AtfReportConfigurationLoader also discovers `config/atf.yaml/yml`. Output stays YAML-relative by default; `reporting.extent.outputDirectoryBase: project` selects the parent of config and rejects paths escaping that base.
+
 ---
 
 The Reporting pair is an external binary pinned in the POM and provenance register. This guide verifies the consumed API and application report result; identify an observed limitation by version, hash and a reproducible example. [Local procedure](README.md#maintenance-and-feedback)

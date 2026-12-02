@@ -24,11 +24,11 @@ The contracts implemented are explained in [decision model](../ai/ATF_DecisionMo
 
 ## Autonomous laboratory verification
 
-The AI module's manager shall have his own inputs and verification. The engine integration tests remain useful without replacing this responsibility.
+[The corpus contract](../learning/ATF_Corpus.md) owns generated legal fixtures, atomic publication and hard-stop recovery.
 
-| Priority | Gap and source | Level and criterion of closure |
+| Priority | Remaining gap | Closure criterion |
 |---|---|---|
-| P2 | Full corpus-tool cost and recovery on a retained external archive remain unqualified. One component exercises the production curator on 256 generated legal archive records (four semantic traces), including file traversal, full validation, inventory, bounded selection, byte-preserving copy and publication under a 256 MiB Node heap. A separate interruption component uses 64 legal records to reach the real staged-copy boundary promptly, refuses a competing writer, checks the exact claim and every source hash, then proves explicit recovery by clean re-curation. The production paired-batch composer now has its own forced-stop component: it is interrupted during real invocation staging, a live competitor is refused, all four input invocations and eight legal games retain exact hashes, and the original composer recovers four pairs after exact claim cleanup. The selector-only profile separately covers 100, 1,000 and 5,000 unique traces. | Qualify full validation, copy and publication against a retained external corpus at its declared size and resource budget. Generated temporary archives and pairs qualify production behavior and recovery but do not establish the cost or provenance of a historical external archive. |
+| P2 | End-to-end corpus-tool cost is not qualified for every independently selected workload. | Declare archive size, semantic diversity, traversal/validation/copy/publication cost and resource limits before measurement; verify recovery on that workload. A retained historical archive is optional, not a prerequisite for local component tests. |
 
 ## Re-use of mechanisms
 
@@ -47,9 +47,8 @@ The AI module's manager shall have his own inputs and verification. The engine i
 | P2 | Abstract weights can favour an arithmetic path hard to play. An example of a component does not determine the frequency of conversion to 500 or search cost. | Compare new paired matches with both schedules, 3–6 seats and streak bonuses enabled and disabled. Measure conversions to 500, target changes, ranking positions and per-seat policy-search latency before declaring strategic progress. Counterbalance arm order and warm up outside the measured cohort before drawing cross-arm latency conclusions. |
 | P2 | Rates in a controlled adverse prefix overestimate how frequently the opportunity occurs in the free game. Sampling may leave without support a possible arithmetic pathway. | Report the natural lot separately from the controlled lot, denominator, first election phase and conversions for each level. Keep larger lots with difficulty rotations and measure the cost for the hands where multiple targets are assessed. |
 
-- The paired-match component records each seat's accumulated policy-search time separately for the classic and zero-enabled arms. Seed parity alternates which arm runs first within each repeated scenario.
-- Measurement ends before the engine applies the selected bid or card; timings are diagnostic metadata and stay outside the deterministic arm digest.
-- A fresh natural 16-match sample checks order and timing across both schedules, 3–6 seats and streak bonuses on/off. It recorded zero exact-zero conversions in 72 seat outcomes; that sample cannot establish conversion frequency, ranking impact or a representative latency distribution. Dedicated warm-up and larger natural/controlled lots remain open. [Paired-match component](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java) · [Activation](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPolicyComponentTest.java) · [Limits and series](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchBoundsComponentTest.java) · [Decision contract](../ai/ATF_DecisionModel.md#when-the-ai-plays-for-zero)
+- Use the [paired-match component](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java), [activation](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPolicyComponentTest.java) and [bounds/series controls](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchBoundsComponentTest.java) as local regressions; they do not establish natural conversion rates.
+- The [decision contract](../ai/ATF_DecisionModel.md#when-the-ai-plays-for-zero) owns policy behavior. Keep cohort-specific observations and timings in the external audit.
 
 ## Engine evolution
 

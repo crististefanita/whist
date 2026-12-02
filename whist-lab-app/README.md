@@ -71,7 +71,7 @@ SESSION -->|translates for| REF["J2ObjC reference"]
 | [card-table-web](../atf-ui-browser/README.md) | Browser renderer and JVM/compiled-page adapter; consumes the same core contracts. |
 | [whist-presentation](whist-presentation/README.md) | Game-owned portable setup, labels, public content, achievements, score rows and checkpoint codecs for both renderers. |
 | [card-table-names](card-table-names/README.md) | Shared Java policy for seat-name assignment and human-name validation. |
-| [app](app/src/main/java/ro/whistlab/app/) | Android activity, table configuration, game presentation and local persistence. |
+| [app](app/src/main/java/ro/whistlab/app) | Android activity, table configuration, game presentation and local persistence. |
 | [ai-lab](ai-lab/README.md) | JVM module of independent player, tools and experiments offline; consumed only on testing. |
 | [test-audit](test-audit/README.md) | JVM fixtures for component capture and verification; excluded from application runtime. |
 | [algorithm-build](algorithm-build/README.md) | JVM-only Gradle entry without Android application configuration. |
@@ -116,7 +116,7 @@ distinct selections and activation. An external experimental candidate does not 
 merely by existing. Device access and APK installation are separate steps
 that require explicit activation.
 
-Current contracts and mechanisms are in [Documentation](../docs/).
+Current contracts and mechanisms are in [Documentation](../docs).
 
 ## Integration contracts
 

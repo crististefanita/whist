@@ -179,7 +179,7 @@ node .\atf-tests\tools\verify-release-git-snapshot.mjs --repo $ProjectRoot --can
 - If preparation or replacement fails, the existing directory remains available. The tool refuses local changes and unknown data.
 - The canonical catalog and GitHub retain two editions for audit, rotation and diff calculation.
 
-The local projection serves delivery. Git can show its `release/` differences in an older checkout; keep projection-only changes out of source commits. [Resume profiles](../testing/ATF_ReleaseQualification.md#work-profiles-for-resumption)
+The local projection serves delivery. Git can show its `release/` differences in an older checkout; keep projection-only changes out of source commits. [Resume profiles](../testing/ATF_QualificationExecution.md#work-profiles-for-resumption)
 
 ## Download verification before rotation
 
@@ -195,7 +195,7 @@ node .\atf-tests\tools\publish-github-release.mjs verify-rotation $ProjectRoot $
 - For a public repository, verify the direct anonymous links. For a private repository, compare canonical URLs with assets downloaded through the authenticated API.
 - The command rereads `main` before saving the verification receipt in the journal.
 
-Use a receipt obtained immediately before rotation and still within `expiresAtUtc`. Verify that `main` and the latest published edition still match. [Freshness windows](../testing/ATF_ReleaseQualification.md#evidence-freshness)
+Use a receipt obtained immediately before rotation and still within `expiresAtUtc`. Verify that `main` and the latest published edition still match. [Freshness windows](../testing/ATF_ReleaseEvidence.md#evidence-freshness)
 
 Retire only authorized editions outside the verified pair, then check the resulting inventory. A failed recheck clears rotation readiness in the journal.
 

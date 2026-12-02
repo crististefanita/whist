@@ -32,11 +32,11 @@ flowchart LR
 |---|---|
 | [AdbClient](src/main/java/atf/android/AdbClient.java) | Explicit device, maximum duration, text or binary outputs. |
 | [TableViewportAudit](src/main/java/atf/android/whist/evidence/TableViewportAudit.java) | Compare one observation of the table; E2E and components use the same oracle, with real or simulated data. |
-| [Capture](src/main/java/atf/android/evidence/AndroidScreenshotEvidence.java) and [timing](src/main/java/atf/android/evidence/timing/) | Original PNG, monotonic clock, intervals and serialization. |
-| [Whist audits](src/main/java/atf/android/whist/evidence/) | Pure checks and publication of the external index. |
-| [Scenarios and oracles](src/test/java/atf/android/e2e/) | Navigation, state extraction, actors and game comparisons. |
-| [Interpretation of the hierarchy](src/test/java/atf/android/e2e/driver/hierarchy/) | `HierarchyDocument` decodes XML and coordinates; `CardLabelText` keeps the card notation, and `CardHierarchy` interprets the accessible hand, edge and legality. |
-| [Flow support](src/test/java/atf/android/e2e/support/) | Control points, partial log and individual or aggregated publication. |
+| [Capture](src/main/java/atf/android/evidence/AndroidScreenshotEvidence.java) and [timing](src/main/java/atf/android/evidence/timing) | Original PNG, monotonic clock, intervals and serialization. |
+| [Whist audits](src/main/java/atf/android/whist/evidence) | Pure checks and publication of the external index. |
+| [Scenarios and oracles](src/test/java/atf/android/e2e) | Navigation, state extraction, actors and game comparisons. |
+| [Interpretation of the hierarchy](src/test/java/atf/android/e2e/driver/hierarchy) | `HierarchyDocument` decodes XML and coordinates; `CardLabelText` keeps the card notation, and `CardHierarchy` interprets the accessible hand, edge and legality. |
+| [Flow support](src/test/java/atf/android/e2e/support) | Control points, partial log and individual or aggregated publication. |
 
 [POM](pom.xml) adds the engine and independent player sources only to the test source set. The `responsive-sanity` profile uses the narrow selection declared in the POM; normal configuration remains the input for the complete set of components.
 
@@ -98,7 +98,7 @@ Geometric oracle and nodes have different limits to visibility in the PNG and ob
 
 [The suite of history](src/test/java/atf/android/suites/AndroidHistoryComponentSuite.java) is a JVM entry without SDK or device. [Component Guide](../docs/testing/ATF_DisplayComponents.md#reporting-of-historical-components) holds the selection, output in TMP and modes Extent/fallback.
 
-- The reusable capture and publication support is in [evidence.component](src/main/java/atf/android/evidence/component/); Kit holds JUnit protocol and comparisons and Reporting holds rendering.
+- The reusable capture and publication support is in [evidence.component](src/main/java/atf/android/evidence/component); Kit holds JUnit protocol and comparisons and Reporting holds rendering.
 - Liaison with JUnit metadata remains in [AndroidComponentAudit](src/test/java/atf/android/component/AndroidComponentAudit.java), without XML JUnit parsing for rebuilding assertions.
 - Kit is a compilation dependency for captured models used in the main; the Android adapter does not introduce JUnit types directly into its main sources.
 - The `history-components` profile compiles only this frontier. Profiles `display-components` and `responsive-sanity` select execution; do not remove from compilation the classes indirectly required by the suite.

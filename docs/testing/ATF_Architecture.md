@@ -76,7 +76,7 @@ Engine uses JUnit JVM via [configuration](../../whist-lab-app/game-core/build.gr
 | AI policies | Component | Allowed observations, decisions and independently justified properties | [AI test design](ATF_AiComponents.md). |
 | Decision cost | Component and integration between observation and the two decision APIs | Work, CPU time, legality and determinism on generated positions | [Explicit JVM profile](../ai/ATF_CostQualification.md). Android latency and strategic quality are evaluated separately. |
 | Simulated match | Domain integration | Policy collaboration with engine and oracle up to final score | Declared deals and seats. |
-| Android geometry and text | Unit or JVM component | Dimensions, regions, localization and presentation models | [App tests](../../whist-lab-app/app/src/test/java/ro/whistlab/app/). |
+| Android geometry and text | Unit or JVM component | Dimensions, regions, localization and presentation models | [App tests](../../whist-lab-app/app/src/test/java/ro/whistlab/app). |
 | Interaction in the installed app | E2E | The relationship between command, state, capture and score | [Android infrastructure](ATF_Android.md). |
 
 A tournament is a policy assessment with its own population and criteria. The number of games or victory does not replace the independent expectation of a regression of the component.

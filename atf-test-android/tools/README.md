@@ -8,7 +8,7 @@ Tools belong to Android infrastructure. PowerShell module checks ADB transport, 
 
 | Source | Contract |
 |---|---|
-| [AndroidDeviceSetup.psm1](AndroidDeviceSetup.psm1) | Running ADB commands, connecting the transport and observing the boot, API and actual display. [Preflight Android](../../docs/testing/ATF_ReleaseQualification.md#preflight-android) |
+| [AndroidDeviceSetup.psm1](AndroidDeviceSetup.psm1) | Running ADB commands, connecting the transport and observing the boot, API and actual display. [Preflight Android](../../docs/testing/ATF_QualificationExecution.md#preflight-android) |
 | [whist_ui_replay.py](whist_ui_replay.py) | Projections of public observation and independent verification of rules and score. |
 | [whist_ui_handoff.py](whist_ui_handoff.py) | The overflow republishment, the integrity of the descriptor and acceptance on purpose. |
 | [test_whist_ui_handoff.py](test_whist_ui_handoff.py) | Refusing corruption and keeping acceptance to failures or old republics. |

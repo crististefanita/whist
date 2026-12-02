@@ -50,6 +50,9 @@ Console depends on Core; Kit is optional for JUnit integration. The projection i
 
 Compiling the snippet verifies the API signature on the selected JAR. Inspecting the stream verifies message projection; the console changes neither the test result nor application rules.
 
+
+Console reuses Core discovery for `atf.yaml/yml`, including `config/atf.yaml/yml`, while explicit property/environment paths retain priority.
+
 ---
 
 The Console pair is an external binary pinned in the POM and provenance register. This guide verifies the output contract consumed by this project; attach the version, hash and reproducer to [local feedback](../docs/feedback/README.md).
