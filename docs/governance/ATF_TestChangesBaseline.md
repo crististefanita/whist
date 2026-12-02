@@ -4813,7 +4813,7 @@ testChanges:
 
 ## Shared governance extraction control
 
-This declaration is staged for the standard source-bound generation workflow. Normal VERIFIED admission requires the original receipt and Extent report; the declaration alone does not establish a pass.
+The original generator binds this control to its reviewed commit, Git difference and native cases. Normal admission verifies the original receipt and Extent report; metadata alone never establishes a pass.
 
 <details>
 <summary>Maintained shared-governance extraction control — technical declaration</summary>
@@ -4877,3 +4877,7 @@ testChanges:
 ```
 
 </details>
+
+- Set `ATF_TEST_CHANGE_PROOF_ROOT` to this edition's original external proof root.
+- Keep `proof.json` and `component-report.html` together under the control ID; EN and RO retain independent original executions.
+
