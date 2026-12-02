@@ -1,7 +1,22 @@
 #requires -Version 7.0
 
 function Invoke-AtfTestChangeBatch([string]$RunRoot, [scriptblock]$ReadPlan, [scriptblock]$RunControl,
-                                  [scriptblock]$CheckSnapshot) {
+                                  [scriptblock]$CheckSnapshot, [string]$PreviousRoot = '') {
+    $previousBundle = ''
+    if ($PreviousRoot) {
+        $previousRootPath = (Resolve-Path -LiteralPath $PreviousRoot -ErrorAction Stop).ProviderPath
+        $bundles = @('proofs', 'proofs.pending' | ForEach-Object { Join-Path $previousRootPath $_ } |
+            Where-Object { Test-Path -LiteralPath $_ -PathType Container })
+        if ($bundles.Count -ne 1) {
+            throw 'TEST-CHANGE-BATCH-RESUME: expected exactly one original proof bundle'
+        }
+        $previousBundle = $bundles[0]
+        $outputRoot = [IO.Path]::GetFullPath($RunRoot)
+        if ($outputRoot.Equals($previousRootPath, [StringComparison]::OrdinalIgnoreCase) -or
+                $outputRoot.StartsWith($previousRootPath + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'TEST-CHANGE-BATCH-RESUME: the new attempt must be separate from its original evidence'
+        }
+    }
     $plans = @(& $ReadPlan)
     $planById = @{}
     foreach ($plan in $plans) {
@@ -24,7 +39,10 @@ function Invoke-AtfTestChangeBatch([string]$RunRoot, [scriptblock]$ReadPlan, [sc
     $failures = [Collections.Generic.List[string]]::new()
     foreach ($id in $controls) {
         $output = Join-Path $pending $id
-        $exitCode = & $RunControl $id $output
+        $previous = if ($previousBundle -and (Test-Path -LiteralPath (Join-Path $previousBundle $id) -PathType Container)) {
+            Join-Path $previousBundle $id
+        } else { '' }
+        $exitCode = & $RunControl $id $output $previous
         $proof = Join-Path $output 'proof.pending.json'
         $report = Join-Path $output 'component-report.html'
         $proofReady = $false

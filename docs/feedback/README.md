@@ -28,13 +28,6 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 - Selectează ID-uri înainte de lucru; elimină numai criteriile demonstrate la nivelul cerut, păstrând dovezile originale.
 - ID-urile sunt unice între categorii. Registrele legate păstrează lacunele; tabelele le prioritizează, fără să numere iterațiile.
 
-### Pachete de lucru offline
-
-| ID | Prioritate | Scor | ToDo rămas și criteriul scurt de închidere |
-|---|---:|---:|---|
-| RAG-36 | P2 | 84 | Admite independent pachetele mixte de probe per control, după închiderea dependențelor de producție, test, runtime și comune. [Registru](ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor) |
-| LAB-02 | P2 | 82 | Califică validarea completă, copierea, publicarea și recuperarea corpusului pe o arhivă aleasă independent, la dimensiunea și bugetul de resurse declarate. [Registru](ATF_Ai.md#verificarea-autonomă-a-laboratorului) |
-
 ### Praguri de acceptanță și cercetare
 
 | ID | Prioritate | Scor | ToDo rămas și criteriul scurt de închidere |

@@ -245,6 +245,7 @@ Folosiți `run-component-suites.ps1 -ReuseFrom <rejected-run> -RunRoot <new-exte
 
 - [Runnerul colecțiilor](../../scripts/run-component-suites.ps1) cere SDK-ul API 36 configurat înaintea Maven numai pentru grupul de fixture-uri `atf-tests-android`. Celelalte grupuri Maven nu moștenesc această cerință; selecțiile Gradle ale aplicației își păstrează propriul prag SDK, iar runnerul restaurează valorile mediului la închiderea scopului.
 
+- Un fixture cu mai multe încercări pregătește o singură dată compilarea imuabilă, apoi rulează fiecare încercare într-un copil delimitat separat. Limita profilului se aplică fiecărui copil; bugetul scenariului include acele etape și costul explicit al harness-ului. Timpii pregătirii și încercărilor rămân separați, cu recipisele eșecurilor în afara rădăcinii temporare a fixture-ului.
 - [Suportul de proces](../../atf-tests/tools/fixture-process.mjs) scrie un receipt de diagnostic cu nume unic înaintea curățării fixture-ului. Receipt-ul păstrează identitatea cauzei originale, finalurile limitate ale fluxurilor stdout/stderr și durata măsurată.
 
 - Un proces copil eșuat emite acele observații limitate și către părinte, astfel încât auditul să nu depindă de o cale temporară. Configurați `WHIST_FIXTURE_DIAGNOSTICS`, `WHIST_EVIDENCE_ROOT` sau `WHIST_QUALIFICATION_TEMP_ROOT` în afara checkout-ului; ieșirile nu pot ajunge în directoarele surselor.

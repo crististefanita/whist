@@ -7,6 +7,7 @@ export async function verifyLocalGameConformance(driver, fixture) {
     if(!passed)throw new Error(name+': expected '+JSON.stringify(expected)+', observed '+JSON.stringify(actual));
   };
   const empty=()=>({name:null,progress:null,checkpoint:null,rankings:null});
+  const normalizedName='Ștefan';
   driver.writeRecord(empty());
   let transport=driver.createTransport();
   const setup=await transport.request('/api/setup');
@@ -16,12 +17,12 @@ export async function verifyLocalGameConformance(driver, fixture) {
   check('Six selectable variants',6,setup.fields.find(field=>field.key==='mode').options.length);
   let state=await transport.request('/api/state');
   state=await transport.request('/api/profile',{revision:state.revision,name:'S\u0326tefan'});
-  check('Unicode profile normalization','Ștefan',state.profile.name);
+  check('Unicode profile normalization',normalizedName,state.profile.name);
   let refused=false;
   try { await transport.request('/api/profile',{revision:state.revision,name:'𐐀'.repeat(11)}); }
   catch(error) { refused=error.status===400; }
   check('Eleven non-BMP characters are refused',true,refused);
-  check('Rejected profile keeps the saved name','Ștefan',driver.readRecord().name);
+  check('Rejected profile keeps the saved name',normalizedName,driver.readRecord().name);
 
   for(const scenario of fixture.cases){
     driver.writeRecord({...empty(),name:fixture.humanName,checkpoint:scenario.checkpoint});

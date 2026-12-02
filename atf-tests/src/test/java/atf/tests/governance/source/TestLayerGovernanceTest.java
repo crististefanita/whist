@@ -7,6 +7,7 @@ import atf.tests.jvm.AtfJavaSourceInventory;
 import atf.tests.governance.support.GovernanceProject;
 import org.junit.jupiter.api.Test;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.Set;
@@ -70,6 +71,17 @@ class TestLayerGovernanceTest {
         var expected = new TreeSet<String>();
         for (var source : AtfJavaSourceInventory.roots(root)) expected.add(GovernanceProject.relative(root, source.module()));
         for (var source : GovernanceProject.policy(root).path("additionalSourceRoots")) expected.add(source.path("module").asText());
+        Path nativeProject = root.resolve("ios/project.yml");
+        if (Files.isRegularFile(nativeProject)) {
+            try (var reader = Files.newBufferedReader(nativeProject)) {
+                var yaml = new org.yaml.snakeyaml.Yaml(new org.yaml.snakeyaml.constructor.SafeConstructor(new org.yaml.snakeyaml.LoaderOptions()));
+                Object specification = yaml.load(reader);
+                AuditedAssertions.assertTrue(specification instanceof Map<?, ?> declaration
+                        && declaration.get("targets") instanceof Map<?, ?> targets && !targets.isEmpty(),
+                        "The native source owner is declared by its XcodeGen target manifest, outside the JVM inventory");
+            }
+            expected.add("ios/");
+        }
         var documented = new TreeSet<String>();
         for (String row : Files.readAllLines(root.resolve("docs/testing/ATF_TestingGuide.md"))) {
             if (!row.startsWith("| `")) continue;

@@ -32,18 +32,27 @@ function Invoke-AtfTestChangeAdmission {
 `);
   const driver=path.join(root,'exercise.ps1');
   await fs.writeFile(driver,String.raw`
-param($Root,$HostRoot,$Mode)
+param($Root,$HostRoot,$Mode,[ValidateSet('prepare','run')]$Phase,[int]$Run=0)
 $ErrorActionPreference='Stop'
+$phaseClock=[Diagnostics.Stopwatch]::StartNew()
+function Mark-FixturePhase([string]$Name) {
+ if($env:PROOF_FIXTURE_PHASE_LOG){[IO.File]::AppendAllText($env:PROOF_FIXTURE_PHASE_LOG,
+  $Phase+':'+$Name+[char]9+$phaseClock.Elapsed.TotalMilliseconds.ToString('F3',[Globalization.CultureInfo]::InvariantCulture)+[Environment]::NewLine)}
+}
+Mark-FixturePhase 'driver-start'
 $scripts=Join-Path $HostRoot 'scripts'
 . (Join-Path $scripts 'AtfQualificationSnapshot.ps1')
 . (Join-Path $scripts 'AtfQualificationTiming.ps1')
 . (Join-Path $scripts 'AtfComponentResume.ps1')
 . (Join-Path $scripts 'AtfCompilerIdentity.ps1')
 . (Join-Path $scripts 'AtfComponentMaven.ps1')
+Mark-FixturePhase 'helpers-ready'
 function Put($File,$Text){$null=New-Item -ItemType Directory -Force (Split-Path -Parent $File);[IO.File]::WriteAllText($File,$Text)}
 $source=Join-Path $Root 'source';$javaHome=Join-Path $Root 'jdk';$java=Join-Path $javaHome 'bin/java.exe'
 $cache=Join-Path $Root 'cache';$previous=Join-Path $Root 'previous'
 $build=Join-Path $Root ('whist-component-suites-'+('a'*32))
+$maven=Join-Path $Root 'maven/bin/mvn.cmd'
+if($Phase -eq 'prepare') {
 foreach($dir in @($source,$cache,$previous,$build)){New-Item -ItemType Directory $dir | Out-Null}
 Copy-Item -LiteralPath (Join-Path $HostRoot 'atf-tests') -Destination (Join-Path $source 'atf-tests') -Recurse
 Put (Join-Path $source 'pom.xml') '<project/>'
@@ -73,6 +82,7 @@ $null=& git -C $source config core.autocrlf false
 $null=& git -C $source -c user.name=Fixture -c user.email=fixture@example.invalid add .
 $null=& git -C $source -c user.name=Fixture -c user.email=fixture@example.invalid commit -q -m 'Controlled source'
 $base=(& git -C $source rev-parse HEAD).Trim()
+Mark-FixturePhase 'source-ready'
 foreach($name in @('bin/javac.exe','bin/jar.exe','release','lib/modules','bin/server/jvm.dll')){Put (Join-Path $javaHome $name) 'fixed tool'}
 $csharp=Join-Path $Root 'MockJava.cs'
 Put $csharp @'
@@ -83,8 +93,22 @@ class MockJava {
   if(args.Length==1&&args[0]=="--version") { Console.WriteLine("openjdk version \"21.0.0\""); return 0; }
   int at=Array.IndexOf(args,"atf.tests.execution.components.TestChangeProofExecution");
   if(at<0)return 21;
-  File.AppendAllText(Environment.GetEnvironmentVariable("PROOF_RUN_MARKER"),"fresh-control\n");
   string mode=Environment.GetEnvironmentVariable("PROOF_RUN_MODE");
+  if(mode=="batch-resume" && args[at+1]=="--list") {
+   string sha=Environment.GetEnvironmentVariable("PROOF_REVIEW_BASE");
+   Console.WriteLine("[{\"id\":\"FIXTURE-COMPILER\",\"base\":\""+sha+"\",\"commit\":\""+sha+"\",\"diffSha256\":\""+new string('c',64)+"\"}]");
+   return 0;
+  }
+  File.AppendAllText(Environment.GetEnvironmentVariable("PROOF_RUN_MARKER"),"fresh-control\n");
+  if(mode=="batch-resume") {
+   string folder=args[at+3],sha=Environment.GetEnvironmentVariable("PROOF_REVIEW_BASE");
+   Directory.CreateDirectory(folder);
+   string report=Path.Combine(folder,"component-report.html");File.WriteAllText(report,"<html>Controlled launcher transport</html>");
+   string digest=BitConverter.ToString(System.Security.Cryptography.SHA256.Create().ComputeHash(File.ReadAllBytes(report))).Replace("-","").ToLowerInvariant();
+   File.WriteAllText(Path.Combine(folder,"proof.pending.json"),"{\"schemaVersion\":1,\"kind\":\"ATF_TEST_CHANGE_PROOF\",\"identity\":{\"id\":\"FIXTURE-COMPILER\",\"base\":\""+sha+"\",\"commit\":\""+sha+"\",\"diffSha256\":\""+new string('c',64)+"\"},\"positive\":[{\"selector\":\"atf.tests.fixture.Control#positive\",\"verdict\":\"PASS\"}],\"negative\":[{\"selector\":\"atf.tests.fixture.Control#negative\",\"verdict\":\"PASS\"}],\"reportSha256\":\""+digest+"\"}");
+   if(args.Length==at+9){File.AppendAllText(Environment.GetEnvironmentVariable("PROOF_RUN_MARKER"),"resumed-control:"+args[at+8]+"\n");return 0;}
+   return 7;
+  }
   if(mode=="failure")return 7;
   if(mode=="resume") {
    if(args.Length!=at+9)return 7;
@@ -100,6 +124,7 @@ class MockJava {
 $compiler=Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 & $compiler /nologo "/out:$java" $csharp | Out-Null
 if($LASTEXITCODE -ne 0){throw 'Controlled Java transport compilation failed'}
+Mark-FixturePhase 'transport-ready'
 $maven=Join-Path $Root 'maven/bin/mvn.cmd'
 Put $maven @'
 @echo off
@@ -126,10 +151,15 @@ Write-AtfComponentJson (Join-Path $previous 'release-inputs.json') @((Get-AtfRel
 $qualified=[pscustomobject]@{source=[IO.File]::ReadAllText((Join-Path $previous 'source-inputs.json'));release=[IO.File]::ReadAllText((Join-Path $previous 'release-inputs.json'))}
 Write-AtfComponentWorkspace $previous $build $qualified
 if($Mode -eq 'tampered'){Put $jar 'changed bytecode'}
+Put (Join-Path $Root 'review-base.txt') $base
+Mark-FixturePhase 'compiler-context-ready'
+return
+}
+$base=([IO.File]::ReadAllText((Join-Path $Root 'review-base.txt'))).Trim()
 $env:PROOF_RUN_MARKER=Join-Path $Root 'controls.marker';$env:MAVEN_RUN_MARKER=Join-Path $Root 'maven.marker';$env:PROOF_RUN_MODE=$Mode
 $env:WHIST_QUALIFICATION_TEMP_ROOT=$Root;$env:TEMP=$Root;$env:TMP=$Root
-$runs=@();$count=if($Mode -in @('success','gradle','catalog','resume')){2}else{1}
-for($n=0;$n -lt $count;$n++){
+$env:PROOF_REVIEW_BASE=$base
+$runs=@();$n=$Run
  if($Mode -eq 'gradle') {
   Put (Join-Path $source 'gradle/src/test/java/OnlyTest.java') "changed Gradle test $n"
   $null=& git -C $source -c user.name=Fixture -c user.email=fixture@example.invalid add .
@@ -141,17 +171,35 @@ for($n=0;$n -lt $count;$n++){
   $null=& git -C $source -c user.name=Fixture -c user.email=fixture@example.invalid commit -q -m "Changed catalog observation $n"
  }
  $clock=[Diagnostics.Stopwatch]::StartNew();$output=Join-Path $Root "run-$n";$log=Join-Path $Root "run-$n.log"
- $resume=@(if($Mode -eq 'resume' -and $n -eq 1){'-ResumeFrom';(Join-Path $Root 'run-0')})
- & pwsh -NoProfile -NonInteractive -File (Join-Path $scripts 'run-component-suites.ps1') -SourceRoot $source -RunRoot $output -TestChangeControl FIXTURE-COMPILER -TestChangeBaseRef $base -CompilerReuseFrom $previous @resume -JavaHome $javaHome -Maven $maven -MavenCache $cache *> $log
- $runs+=@{elapsedMs=$clock.Elapsed.TotalMilliseconds;exit=$LASTEXITCODE;proof=(Test-Path (Join-Path $output 'FIXTURE-COMPILER/proof.json'));sourceFingerprint=if(Test-Path (Join-Path $output 'source-provenance.json')){(Get-Content (Join-Path $output 'source-provenance.json') -Raw|ConvertFrom-Json).sourceFingerprint}else{''};releaseFingerprint=if(Test-Path (Join-Path $output 'source-provenance.json')){(Get-Content (Join-Path $output 'source-provenance.json') -Raw|ConvertFrom-Json).releaseFingerprint}else{''};phases=if(Test-Path (Join-Path $output 'timing.json')){(Get-Content (Join-Path $output 'timing.json') -Raw|ConvertFrom-Json).stages}else{@()};log=(Get-Content $log -Raw)}
-}
+ $resume=@(if($Mode -in @('resume','batch-resume') -and $n -eq 1){'-ResumeFrom';(Join-Path $Root 'run-0')})
+ $controlSelection=@(if($Mode -eq 'batch-resume'){'-AllTestChangeControls'}else{'-TestChangeControl';'FIXTURE-COMPILER'})
+ Mark-FixturePhase "run-$n-start"
+ & pwsh -NoProfile -NonInteractive -File (Join-Path $scripts 'run-component-suites.ps1') -SourceRoot $source -RunRoot $output @controlSelection -TestChangeBaseRef $base -CompilerReuseFrom $previous @resume -JavaHome $javaHome -Maven $maven -MavenCache $cache *> $log
+ Mark-FixturePhase "run-$n-complete"
+ $proofPath=if($Mode -eq 'batch-resume'){'proofs/FIXTURE-COMPILER/proof.json'}else{'FIXTURE-COMPILER/proof.json'}
+ $runs+=@{elapsedMs=$clock.Elapsed.TotalMilliseconds;exit=$LASTEXITCODE;proof=(Test-Path (Join-Path $output $proofPath));sourceFingerprint=if(Test-Path (Join-Path $output 'source-provenance.json')){(Get-Content (Join-Path $output 'source-provenance.json') -Raw|ConvertFrom-Json).sourceFingerprint}else{''};releaseFingerprint=if(Test-Path (Join-Path $output 'source-provenance.json')){(Get-Content (Join-Path $output 'source-provenance.json') -Raw|ConvertFrom-Json).releaseFingerprint}else{''};phases=if(Test-Path (Join-Path $output 'timing.json')){(Get-Content (Join-Path $output 'timing.json') -Raw|ConvertFrom-Json).stages}else{@()};log=(Get-Content $log -Raw)}
 @{runs=$runs;maven=(Test-Path $env:MAVEN_RUN_MARKER);controls=if(Test-Path $env:PROOF_RUN_MARKER){@(Get-Content $env:PROOF_RUN_MARKER).Count}else{0};controlLines=@(if(Test-Path $env:PROOF_RUN_MARKER){Get-Content $env:PROOF_RUN_MARKER})}|ConvertTo-Json -Depth 8
 `);
-  const environment={...process.env,MAVEN_OPTS:'',MAVEN_ARGS:'',JAVACMD:'',WHIST_EVIDENCE_ROOT:''};
+  const diagnosticsRoot=process.env.WHIST_FIXTURE_DIAGNOSTICS||root;
+  const phaseFile=path.join(diagnosticsRoot,path.basename(root)+'-phases.tsv');
+  const environment={...process.env,MAVEN_OPTS:'',MAVEN_ARGS:'',JAVACMD:'',WHIST_EVIDENCE_ROOT:'',PROOF_FIXTURE_PHASE_LOG:phaseFile};
   for(const name of ['JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS'])delete environment[name];
-  return JSON.parse(runFixtureProcess('pwsh',['-NoProfile','-NonInteractive','-File',driver,root,host,mode],{
-    fixture:'proof-compiler-'+mode,env:environment,diagnosticsRoot:root
-  }));
+  try {
+    const invoke=(phase,run=0)=>runFixtureProcess('pwsh',
+      ['-NoProfile','-NonInteractive','-File',driver,root,host,mode,phase,String(run)],
+      {fixture:'proof-compiler-'+mode+'-'+phase+'-'+run,env:environment,diagnosticsRoot});
+    invoke('prepare');
+    const count=['success','gradle','catalog','resume','batch-resume'].includes(mode)?2:1,runs=[];
+    let result;
+    for(let run=0;run<count;run++){
+      result=JSON.parse(invoke('run',run));runs.push(...result.runs);
+    }
+    return {...result,runs,fixturePhases:await fs.readFile(phaseFile,'utf8')};
+  } catch(error) {
+    console.error(JSON.stringify({fixture:'proof-compiler-'+mode,phaseFile,
+      phases:await fs.readFile(phaseFile,'utf8').catch(()=> 'No driver phase was recorded')}));
+    throw error;
+  }
 }
 
 test('proof compiler reuse keeps every control fresh and records compilation reuse twice', async t=>{
@@ -177,7 +225,7 @@ for(const mode of ['failure','partial','tampered'])test(`proof compiler reuse re
   if(mode==='tampered')assert.match(result.runs[0].phases.find(row=>row.stage==='components.compiler-reuse').reason,/COMPONENT_COMPILER_OUTPUTS_UNQUALIFIED/);
   observe(mode,result);
 });
-function observe(mode,result){process.stdout.write(JSON.stringify({fixture:'Mocked Java transport; real launcher, snapshot and compiler admission',mode,mavenStarted:result.maven,freshControlExecutions:result.controls,runs:result.runs.map(run=>({elapsedMs:run.elapsedMs,exit:run.exit,proofPromoted:run.proof,compilerStages:run.phases.filter(row=>row.stage.includes('compiler')||row.stage.includes('maven')).map(({stage,status})=>({stage,status}))}))})+'\n');}
+function observe(mode,result){process.stdout.write(JSON.stringify({fixture:'Mocked Java transport; real launcher, snapshot and compiler admission',mode,mavenStarted:result.maven,freshControlExecutions:result.controls,fixturePhases:result.fixturePhases,runs:result.runs.map(run=>({elapsedMs:run.elapsedMs,exit:run.exit,proofPromoted:run.proof,compilerStages:run.phases.filter(row=>row.stage.includes('compiler')||row.stage.includes('maven')).map(({stage,status})=>({stage,status}))}))})+'\n');}
 
 test('single static proof resume forwards only its original control and reuses admitted compilation',async t=>{
  const result=await exercise(t,'resume');
@@ -190,4 +238,14 @@ test('single static proof resume forwards only its original control and reuses a
  assert.match(result.controlLines.at(-1),/resumed-control:.*[/\\]run-0[/\\]FIXTURE-COMPILER$/);
  assert.equal(result.runs[1].phases.find(row=>row.stage==='components.maven-compile').status,'REUSED');
  observe('resume',result);
+});
+
+test('batch static proof resume forwards its original pending control and reuses admitted compilation',async t=>{
+ const result=await exercise(t,'batch-resume');
+ assert.notEqual(result.runs[0].exit,0);assert.equal(result.runs[0].proof,false);
+ assert.equal(result.runs[1].exit,0,result.runs[1].log);assert.equal(result.runs[1].proof,true);
+ assert.equal(result.maven,false);assert.equal(result.controls,3);
+ assert.match(result.controlLines.at(-1),/resumed-control:.*[/\\]run-0[/\\]proofs.pending[/\\]FIXTURE-COMPILER$/);
+ assert.equal(result.runs[1].phases.find(row=>row.stage==='components.maven-compile').status,'REUSED');
+ observe('batch-resume',result);
 });

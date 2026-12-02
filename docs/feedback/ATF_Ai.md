@@ -26,9 +26,7 @@ Contractele implementate sunt explicate în [modelul deciziei](../ai/ATF_Decisio
 
 [Contractul corpusului](../learning/ATF_Corpus.md) deține fixture-urile legale generate, publicarea atomică și recuperarea după oprire forțată.
 
-| Prioritate | Lacuna rămasă | Criteriu de închidere |
-|---|---|---|
-| P2 | Costul complet al uneltelor corpusului nu este calificat pentru orice volum de lucru ales independent. | Declară dimensiunea arhivei, diversitatea semantică, costul traversării/validării/copierii/publicării și limitele de resurse înaintea măsurării; verifică recuperarea pe acel volum. O arhivă istorică păstrată este opțională, nu o precondiție pentru componentele locale. |
+[Calificarea sarcinii declarate](../learning/ATF_Corpus.md#calificarea-sarcinii-declarate) leagă validarea completă, selecția, copierea, publicarea și recuperarea după oprire forțată de aceeași sarcină versionată și de limitele ei de resurse. O altă dimensiune a arhivei sau un alt profil semantic cere propria calificare; contractul nu extrapolează costul ori puterea strategică.
 
 ## Reutilizarea mecanismelor
 
@@ -70,3 +68,31 @@ Lucrările deschise de mai sus se verifică prin contractele responsabile; o sch
 Catalogul de onoruri și calibrarea descriptivă au [unități și precondiții proprii](../ai/ATF_HandPatternsRo.md). Coerența lor documentară și medierea grupurilor nu închid criteriul probabilităților calibrate sau progresul strategic.
 
 [Reguli și ponderi](../ai/ATF_RulesConfiguration.md) · [Testarea componentelor AI](../testing/ATF_AiComponents.md) · [Rutarea responsabilităților](README.md)
+
+## Control menținut pentru sarcina corpusului
+
+<details>
+<summary>Control de regresie legat de sursă — declarație tehnică</summary>
+
+```yaml
+testChanges:
+  - id: LAB-02-CORPUS-WORKLOAD
+    status: ACTIVE
+    base: 3a2e79a0b7ffce267c5d36cc3d200322192a9645
+    expires: 2026-12-27
+    reason: >-
+      The versioned workload fixes distinct legal traces, seat and series diversity, selection cap and resource limits before execution. The same immutable archive qualifies complete curation and exact-claim recovery; original source and publication hashes, inventory and recovered selection remain independent comparisons. Timings and peak RSS are bounded observations for that workload, without claims about other archive sizes or playing strength.
+    proof: "mvn -o -pl atf-tests -am -Dtest=CorpusPublicationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.learning.publication.CorpusPublicationComponentTest#declaredDistinctWorkloadQualifiesPublicationAndRecoveryWithinOneBudget
+      negative:
+        - atf.tests.learning.publication.CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals
+    paths:
+      - 'atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java'
+      - 'whist-lab-app/ai-lab/tools/qualification/active-corpus-hard-stop-child.mjs'
+      - 'whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json'
+      - 'whist-lab-app/ai-lab/tools/testing/corpus-workload.test.mjs'
+```
+
+</details>

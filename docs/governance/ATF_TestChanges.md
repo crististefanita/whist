@@ -194,18 +194,18 @@ flowchart LR
 - Un domeniu neschimbat lipsește din planul execuției; dovezile sale originale își păstrează commitul și perimetrul originale.
 - Excluderea nu transformă acele dovezi într-o probă pentru un control sau o sursă nouă.
 - Un diff mixt restabilește fiecare proprietar afectat, iar un proprietar lipsă sau ambiguu blochează calificarea.
-- Reutilizarea unui control reușit în timp ce altul este rerulat nu este încă acceptată: mai întâi trebuie admise separat dependențele de producție, test, runtime și suport comun pentru fiecare control.
+- Un lot poate relua controalele independent pe același snapshot calificat. Fiecare control admite în continuare sursele de producție/test, selectorii săi, runtime-ul și dependențele compilate comune înainte să păstreze o observație trecută.
 
 </details>
 
 - Folosiți controale coerente `RAG-DOMAIN-` și un ID/o bază nouă revizuite pentru o revizie nouă; păstrați imuabile declarațiile istorice calificate. Controalele expirate și baza Git incorectă rămân refuzuri.
 - Metadatele comune ale selecției au verificări independente pentru proprietatea suitelor. O schimbare a sursei UI selectează suplimentar domeniul nativ; proprietatea catalogului nu o poate ascunde.
 - [Componentele domeniilor](../../atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java) citesc declarațiile live, păstrează verificările originale, resping proprietatea suprapusă și rezolvă diff-uri reale comise în fixture prin verificatorul de producție. Simbolurile lor de componente sunt stub-uri neexecutate, nu acceptanță UI.
-- Un lot folosește în continuare o singură compilare și același classpath. Un control eșuat, sursa schimbată sau planul schimbat împiedică publicarea finală a probelor; separarea domeniilor nu relaxează aceste granițe. După corectarea izolată a unui driver, reluați întregul lot selectat într-o încercare nouă până la admiterea închiderilor per control. Păstrați identitățile JUnit/raport originale și refuzați deriva intrărilor comune. [Componenta lotului](../../atf-tests/src/test/java/atf/tests/execution/components/TestChangeBatchComponentTest.java) califică această variantă conservatoare cu populații și hash-uri de rapoarte simulate; nu activează reutilizarea parțială a probelor.
+- Un lot folosește în continuare o singură compilare și același classpath. Un control eșuat, sursa schimbată sau planul schimbat împiedică publicarea finală a probelor. [Componentele graniței lotului](../../atf-tests/src/test/java/atf/tests/execution/components/TestChangeBatchComponentTest.java) păstrează promovarea atomică; [componentele recuperării](../../atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java) compară corpurile JUnit numărate și dovezile imuabile cu fallback-ul conservator al întregului lot. Corectarea sursei, inclusiv a unui driver, cere dovezi noi; corectarea unei condiții tranzitorii poate reutiliza observațiile neschimbate.
 
 ### Reluarea unui control static al probei
 
-Folosiți un director extern nou al rulării și rularea originală ca `-ResumeFrom`, împreună cu același `-TestChangeControl` și aceeași bază Git. Lansatorul admite întâi snapshot-ul complet sursă/release și compilarea verificată. Generarea unui lot nou rămâne separată; `-AllTestChangeControls` nu acceptă reluarea.
+Folosiți un director extern nou al rulării și rularea originală ca `-ResumeFrom`, împreună cu același `-TestChangeControl` și aceeași bază Git. Lansatorul admite întâi snapshot-ul complet sursă/release și compilarea verificată.
 
 ```powershell
 .\scripts\run-component-suites.ps1 -TestChangeControl $control -TestChangeBaseRef $reviewBase -ResumeFrom $previousRun -RunRoot $newRun
@@ -222,6 +222,26 @@ Folosiți un director extern nou al rulării și rularea originală ca `-ResumeF
 | Publicare | Cereți reconcilierea completă Extent, reverificarea sursei/diff-ului și promovarea probei în așteptare de către lansator. |
 
 [Componentele controlate de recuperare](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) numără corpurile executate efectiv în JVM-uri copil, injectează întreruperea procesului și alterează dovezile. Acestea sunt componente offline fără poze; fixture-urile lor nu reprezintă acceptanță E2E a aplicației.
+
+### Reluarea unui lot de probe
+
+- Folosiți `-AllTestChangeControls -ResumeFrom` cu baza Git originală și un director extern nou al rulării; rularea originală trebuie să conțină exact un director `proofs` sau `proofs.pending`.
+- Ieșirea lipsă a unui control pornește de la zero; dovezile existente trec prin aceeași admitere a invocărilor folosită de un singur control.
+- Un control trecut nu execută niciun corp; un control parțial eșuat reia numai corpurile eșuate sau lipsă.
+
+```powershell
+.\scripts\run-component-suites.ps1 -AllTestChangeControls -TestChangeBaseRef $reviewBase -ResumeFrom $previousRun -RunRoot $newRun
+```
+
+| Domeniu al intrărilor | Admitere per control |
+|---|---|
+| Intrări de producție și test | Același snapshot complet sursă/release, ID/bază/commit/diff Git și exact selectorii declarați. Închiderea este conservatoare; modificările sursei nu împrumută probe din altă revizie. |
+| Dependențe comune | Aceleași intrări sigilate ale compilatorului, ieșiri compilate, classpath și identitate a uneltelor; reutilizarea compilării verifică independent octeții spațiului rezervat. |
+| Runtime | Același JDK/furnizor și aceleași opțiuni JVM. Numai directorul direct `component-jvm-temp` deținut de noua încercare externă este reprezentat printr-un rol stabil în locul adresei schimbătoare. |
+| Observații originale | Validați checkpoint-ul, capturile, hash-ul Extent original și populația invocărilor independent pentru fiecare control; păstrați identitățile lor în recipisa recuperării. |
+| Promovare finală | Reverificați planul complet și snapshot-ul sursei după toate controalele. Un control refuzat sau eșuat lasă lotul nou în așteptare; nu șterge încercarea originală. |
+
+Adaptorul runtime respinge opțiunile temporare lipsă, duplicate, relative sau străine. Schimbarea heap-ului, a altei proprietăți JVM, a unui selector sau a unei intrări comune rămâne semnificativă. Dacă s-a schimbat o sursă ori dependență, porniți un lot nou fără `-ResumeFrom`; acest fallback explicit nu prezintă dovezile vechi ca execuție nouă.
 
 ## Mutarea proprietății unei verificări
 

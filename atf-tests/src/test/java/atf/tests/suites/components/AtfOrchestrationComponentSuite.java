@@ -15,6 +15,7 @@ import org.junit.platform.suite.api.*;
     "^atf\\.tests\\.execution\\.components\\.ComponentAggregateAcceptanceTest$",
     "^atf\\.tests\\.execution\\.components\\.ComponentSuiteExecutionComponentTest$",
     "^atf\\.tests\\.execution\\.components\\.TestChangeBatchComponentTest$",
+    "^atf\\.tests\\.execution\\.proofs\\.TestChangeBatchRecoveryComponentTest$",
     "^atf\\.tests\\.execution\\.jvm\\.ComponentJvmLauncherComponentTest$",
     "^atf\\.tests\\.execution\\.proofs\\.StaticProofRecoveryComponentTest$",
     "^atf\\.tests\\.execution\\.recovery\\.InvocationRecoveryComponentTest$",

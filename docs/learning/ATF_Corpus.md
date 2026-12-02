@@ -97,3 +97,14 @@ O componentă focalizată măsoară selecția deterministă de tip set-cover pe 
 - **Populație:** 100, 1.000 și 5.000 de urme unice după o încălzire cu 128 de intrări; fiecare rând cere acoperire 64/64 a lecțiilor și respectă limita de 100 de partide.
 - **Observații:** octeții intrării serializate, numărul selectat, hash-urile selecției în ordine directă/inversă, durata selectorului și memoria JavaScript reținută după colectarea explicită a gunoiului.
 - **Limite:** procesul copil declară heap de 128 MiB și timeout de 60 de secunde. Memoria reținută nu este vârful de memorie; proba nu exercită parsarea arhivei, validarea/copierea/publicarea integrală sau recuperarea după oprire brutală.
+
+## Calificarea sarcinii declarate
+
+[Profilul versionat al sarcinii](../../whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json) declară populația arhivei, semințele distincte, numărul de locuri, regulile seriilor, plafonul activ și bugetele de octeți/heap/RSS/timp înaintea execuției. [Componentele sarcinii](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) folosesc construcția independentă a fixture-urilor legale și validatorul și curatorul de producție.
+
+- Cereți o trasă semantică distinctă pentru fiecare înregistrare declarată; redenumirea jocurilor repetate nu poate demonstra diversitatea sarcinii.
+- Exercitați traversarea, validarea completă a regulilor/scorului, selecția, copierea și publicarea atomică, apoi întrerupeți aceeași operație pe aceeași arhivă imuabilă și recuperați numai revendicarea exactă a procesului oprit.
+- Reconciliați inventarul complet, hash-urile surselor și copiilor, santinela heldout, publicarea originală și selecția recuperată.
+- Măsurați separat procesarea completă a corpusului și recuperarea. Scrierea/sincronizarea fișierelor și promovarea sunt observate prin portul sistemului de fișiere; restul timpului include citiri, validare, selecție și alte costuri și nu este prezentat drept măsurare izolată a parserului.
+- Impuneți heap-ul copilului la lansare și comparați vârful RSS conservator pe durata procesului, inclusiv pregătirea fixture-urilor, cu bugetul declarat. Un vârf RSS pe durata procesului nu este un vârf de heap eșantionat ori memoria simultană cumulată a părintelui/copilului.
+- Păstrați observațiile, SHA-256 al profilului, octeții efectivi și timpii în raportul auditabil al componentei. Calificarea acestui profil nu califică orice dimensiune de arhivă, proveniența istorică, politica învățată sau puterea de joc.

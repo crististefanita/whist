@@ -18,11 +18,7 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 [Admiterea probelor](../governance/ATF_TestChanges.md#domenii-independente-ale-probelor), [executarea colecțiilor](../testing/ATF_CollectionExecution.md) și [selectarea dovezilor](../testing/ATF_ReleaseEvidence.md) dețin regulile stabile.
 
-| ID | Prioritate | Lacuna rămasă | Criteriu de închidere |
-|---|---|---|---|
-| RAG-36 | P2 | Reutilizarea selectivă a controalelor trecute dintr-un pachet de probe nu este activată. | Admite independent închiderile de producție, test, runtime și dependențe comune; păstrează identitățile Git/raport originale, respinge schimbările selectorilor/intrărilor comune și compară recuperarea după eșec și corecție cu fallback-ul conservator al întregului pachet. |
-
-[Componentele lotului](../../atf-tests/src/test/java/atf/tests/execution/components/TestChangeBatchComponentTest.java) păstrează limita de regresie existentă. Trecerea acelei limite nu închide reutilizarea selectivă per control.
+[Recuperarea lotului](../governance/ATF_TestChanges.md#reluarea-unui-lot-de-probe) deține reutilizarea per control pe un snapshot calificat, dovezile originale și fallback-ul conservator după schimbarea sursei. Registrul nu repetă acel contract implementat.
 
 ## Proprietatea uneltelor de release și semnarea locală
 
@@ -226,6 +222,43 @@ testChanges:
       - 'scripts/run-component-suites.ps1'
       - 'whist-lab-app/app/build.gradle'
     allowDelete: true
+```
+
+</details>
+
+## Control menținut pentru recuperarea lotului
+
+<details>
+<summary>Control de regresie legat de sursă — declarație tehnică</summary>
+
+```yaml
+testChanges:
+  - id: RAG-36-BATCH-RECOVERY
+    status: ACTIVE
+    base: 3a2e79a0b7ffce267c5d36cc3d200322192a9645
+    expires: 2026-12-27
+    reason: >-
+      The launcher resumes each static proof control through the existing invocation admission port. Complete source and compiled dependencies remain conservative identity boundaries; only the validated attempt-owned JVM temporary address is represented by a stable role. Batch promotion still requires every control, the exact review plan and the final snapshot. Recovery components count real JUnit bodies and preserve original reports; units reject foreign, duplicate or missing temporary options. Adjacent governance keeps native source ownership and existing configuration/documentation components in their primary suite; Unicode fixture names remain localized data.
+    proof: "mvn -o -pl atf-tests -am -Dtest=TestChangeBatchRecoveryComponentTest,TestChangeBatchComponentTest,StaticProofRecoveryComponentTest,ProofRuntimeIdentityUnitTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.execution.proofs.TestChangeBatchRecoveryComponentTest#mixedBatchRecoveryExecutesOnlyTheFailedBodyAndPreservesOriginalReports
+      negative:
+        - atf.tests.execution.proofs.TestChangeBatchRecoveryComponentTest#sharedContextDriftAndAmbiguousBundlesCannotPromoteRecoveredProofs
+    paths:
+      - 'scripts/AtfTestChangeBatch.ps1'
+      - 'scripts/run-component-suites.ps1'
+      - 'atf-tests/src/test/java/atf/tests/execution/components/TestChangeProofExecution.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/BatchProofRecoveryFixture.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/ProofRuntimeIdentity.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/ProofRuntimeIdentityUnitTest.java'
+      - 'atf-tests/src/test/java/atf/tests/suites/components/AtfOrchestrationComponentSuite.java'
+      - 'atf-tests/src/test/java/atf/tests/suites/components/AtfDocumentationComponentSuite.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/source/TestLayerGovernanceTest.java'
+      - 'atf-ui-browser/tests/local-game-conformance.mjs'
+      - 'atf-tests/tools/component-proof-compiler-reuse.test.mjs'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java'
 ```
 
 </details>
