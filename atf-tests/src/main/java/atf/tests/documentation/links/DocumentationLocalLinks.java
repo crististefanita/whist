@@ -10,7 +10,6 @@ import java.util.regex.Pattern;
 /** One local-link parser shared by README structure, the docs scan and explicit targets. */
 public final class DocumentationLocalLinks {
     private static final Pattern MARKDOWN_LINK = Pattern.compile("\\[[^\\]]+\\]\\(([^)]+)\\)");
-    private static final Pattern DRIVE_PATH = Pattern.compile("^[A-Za-z]:");
     private DocumentationLocalLinks() { }
 
     public static void validate(Path path, Path root, List<String> lines,
@@ -22,24 +21,16 @@ public final class DocumentationLocalLinks {
             while (matcher.find()) {
                 if (matcher.start() > 0 && lines.get(index).charAt(matcher.start() - 1) == '!') continue;
                 String destination = matcher.group(1).trim();
-                String target = destination.replaceFirst("^<", "").replaceFirst(">$", "");
-                if (isExternalOrConfigured(target)) continue;
-                int fragment = target.indexOf('#');
-                String anchor = fragment < 0 ? "" : target.substring(fragment + 1);
-                String file = fragment < 0 ? target : target.substring(0, fragment);
+                String anchor;
                 Path resolved;
                 try {
-                    String local = decode(file);
-                    if (isMachinePath(local)) {
-                        nonPortable(violations, root, path, index + 1, destination);
-                        continue;
-                    }
-                    resolved = (file.isBlank() ? path : path.getParent().resolve(local)).toAbsolutePath().normalize();
-                    if (!resolved.startsWith(checkout)) {
-                        nonPortable(violations, root, path, index + 1, destination);
-                        continue;
-                    }
-                    anchor = decode(anchor);
+                    var target = DocumentationLinkTargets.resolve(checkout, path, destination);
+                    if (target.isEmpty()) continue;
+                    resolved = target.get().file();
+                    anchor = target.get().anchor();
+                } catch (DocumentationLinkTargets.NonPortable invalid) {
+                    nonPortable(violations, root, path, index + 1, destination);
+                    continue;
                 } catch (IllegalArgumentException invalid) {
                     violations.add(DocumentationGovernanceSupport.violation(
                             "DOC-README-LINK", root, path, index + 1,
@@ -89,21 +80,4 @@ public final class DocumentationLocalLinks {
                 "move the local contract into the checkout or link to the external owner by URL"));
     }
 
-    private static boolean isMachinePath(String path) {
-        return DRIVE_PATH.matcher(path).find() || path.startsWith("/") || path.startsWith("\\")
-                || path.regionMatches(true, 0, "file:", 0, 5);
-    }
-
-    private static String decode(String text) {
-        return java.net.URLDecoder.decode(text.replace("+", "%2B"), java.nio.charset.StandardCharsets.UTF_8);
-    }
-
-    private static boolean isExternalOrConfigured(String destination) {
-        String normalized = destination.toLowerCase(java.util.Locale.ROOT);
-        return normalized.startsWith("http://")
-                || normalized.startsWith("https://")
-                || normalized.startsWith("mailto:")
-                || destination.contains("${")
-                || destination.contains("<configured");
-    }
 }

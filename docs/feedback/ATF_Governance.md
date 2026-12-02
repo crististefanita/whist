@@ -1,8 +1,8 @@
-# Re-use of governance and Code Cohesion
+# Governance feedback
 
 ## Overview
 
-The project owns Android-boundary and adapter checks. Reusable contracts are requested through the [library ownership register](README.md), without copying producer implementations into consumers.
+Open governance and release-integration gaps are listed here. Stable mechanisms belong to their owning guides; maintained test-change controls remain explicit technical inputs.
 
 <a id="source-language-governance"></a>
 
@@ -12,51 +12,23 @@ The [implementation-language contract](../governance/ATF_SourceLanguage.md) owns
 
 ## Cohesion and package development
 
-[Executable policy](../../config/atf-governance-policy.json) enforces the package limit without exceptions. [Package responsibilities](../governance/ATF_Packages.md) separates public APIs, shared support and test selections.
-
-[Quality governance](../governance/README.md) · [Good documentation practices](../governance/ATF_Documentation.md)
-
-The [browser test index](../../atf-ui-browser/tests/README.md#diagnostic-runner-boundaries) owns the selection, lifecycle, scenario and result boundaries. Mocked components preserve case identities, resource ownership and failure causes; the short rendered journey remains separate.
+[Package responsibilities](../governance/ATF_Packages.md), [quality governance](../governance/README.md) and [documentation practices](../governance/ATF_Documentation.md) own the implemented contracts. [Browser test boundaries](../../atf-ui-browser/tests/README.md#diagnostic-runner-boundaries) separate controlled components from rendered journeys.
 
 ## Qualification of claims and launchers
 
-[RAG evaluator regressions](../testing/ATF_ReleaseQualification.md#evaluator-regression-tests) verify qualified-source attestations. [Release integrity governance](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java) separately verifies APK and payload bytes in the recorded dossiers.
+[Proof admission](../governance/ATF_TestChanges.md#independent-proof-domains), [collection execution](../testing/ATF_CollectionExecution.md) and [evidence selection](../testing/ATF_ReleaseEvidence.md) own the stable rules.
 
-| Priority | Owner and gap | Verification level and closure criterion |
-|---|---|---|
-| P2 | Proof recovery: static controls still share a complete protected Git diff identity. | Selective passing-control reuse remains gated on per-control production, test, runtime and shared dependency closures. Keep original source/report identities; reject changed shared or unknown inputs and changed selectors. The batch now compares each receipt's base, commit and protected-diff digest with the exact plan row, in addition to control ID, distinct passing selectors and exact Extent digest. It re-reads the complete plan after execution and rejects identity drift even when control IDs stay the same. The component regression still qualifies the conservative fallback: after one driver fails, the corrected attempt executes the entire selected bundle in a fresh run; original report identities remain unchanged and shared-input drift prevents promotion. Selective reuse is still not enabled. |
+| ID | Priority | Remaining gap | Closure criterion |
+|---|---|---|---|
+| RAG-36 | P2 | Selective passing-control reuse within a proof bundle is not enabled. | Admit production, test, runtime and shared-dependency closures independently; retain original Git/report identities, reject selector/shared-input drift, and compare failed-then-corrected recovery with the conservative full-bundle fallback. |
 
-- The bounded [batch component](../../atf-tests/src/test/java/atf/tests/execution/components/TestChangeBatchComponentTest.java) compares a corrected full-bundle run with shared-source, identity-drift and control-output negative cases. `ComponentInputs` records the precondition, invocation order, failed/corrected attempt identities, receipt hashes and drift diagnostics in Extent; each receipt is checked against the exact expected base, commit, diff and report bytes. These are component records without screenshots.
-- The synthetic per-control JUnit population and report hashes are fixtures; the generated component report records actual execution. The source-change control and exact positive/negative selectors are retained in the [verified testChanges baseline](../governance/ATF_TestChangesBaseline.md#rag-36-and-lab-02-receipt-admission-and-curator-recovery).
-
-- Component selection runs against the source catalogs before a run directory, source stage or Maven preparation is created; unknown and duplicate groups fail closed.
-- Groups that do not own release snapshots omit release payload bytes while retaining the complete release inventory, source/catalog identity, live pre/post checks and artifact preflight.
-- A selector hash binds the plan to the staged catalogs. Resume refuses a workspace whose omitted-payload mode cannot satisfy the selected owner.
-- The compiler boundary keeps its complete byte seal. Cold sealing and warm receipt admission are measured separately; warm admission requires the same output fingerprint and preserves all missing-class, tamper, foreign-receipt and path refusals.
-
-- The shared launcher capability check resolves every required executable before probing versions, records its source hash and verifies Java 17+, Maven, Node and the HTTPS/SHA-256-pinned Gradle wrapper inputs before workspace or Maven preparation.
-- Android release preflight remains transport-specific. Mocked ADB cases distinguish command refusal, timeout, bounded termination and cleanup failure from device readiness and display parsing.
-
-- Test-change proof generation performs one protected-source review, shares one exact protected-diff digest across eligible controls, then checks clean checkout and HEAD.
-- Component evidence records actual phase counts and elapsed time. Existing qualification timing separates inventory, copied bytes and compiler-output sealing.
-- These measurements establish reduced review work; they do not claim a general Maven or end-to-end release speedup. Full byte seals, unknown-reader rejection and original proof provenance remain unchanged.
-
-- [Independent proof domains](../governance/ATF_TestChanges.md#independent-proof-domains) owns path-based selection, mixed-diff union and separate evidence. Keep those regression boundaries active; excluding unchanged domains does not close the remaining snapshot, compilation or admission-cost criteria.
-
-- [Inline-image retention governance](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java) checks for duplicated PNG files beside HTML. It does not prove data autonomy, image readability or APK integrity; the [adapter criterion](../reporting/ATF_Audit.md) remains separate.
+[Batch components](../../atf-tests/src/test/java/atf/tests/execution/components/TestChangeBatchComponentTest.java) retain the existing regression boundary. Passing that boundary does not close selective per-control reuse.
 
 ## Release-tool ownership and local signing
 
-The RAG-37 `testChanges` control remains active as regression coverage. Candidate-specific qualification is recorded in its release dossier; completing one candidate does not create a standing backlog item or retire the control.
+[Release tools](../../release-tools/README.md) own release-only policy, signing and publication adapters. [Qualification execution](../testing/ATF_QualificationExecution.md) owns staging, preflight and journal failures; these are implemented contracts rather than open work.
 
-- `release-tools` owns release-only Java gates, policy, signing metadata and operation adapters. Its component suite is required starting with 0.26.0; older release manifests keep their original gate population.
-- Root `scripts/` and `config/` retain shared Android launchers, test-selection catalogs and governance rules. Android preflight and the evaluator read one policy from `release-tools/config/`.
-- Maven compilation, classpath resolution and Java suites use temporary directories inside the external qualification workspace. The launcher passes that run root to fixture processes and restores every environment value it changes.
-- Android component fixtures receive the configured API 36 SDK only when the Android fixture collection is selected. The launcher rejects a missing SDK before Maven runs.
-- The test-signing key stays local under `release-tools/.atf-signing/`. Public certificate metadata is inventoried, and the APK must retain the pinned fingerprint. RAG can assess and block; it cannot sign, promote or publish.
-
-- The [journal failure contract](../testing/ATF_QualificationExecution.md#qualification-journal-failures) preserves original command and publication causes separately.
-- Controlled writer failures and actual filesystem refusal remain component regression boundaries; they do not qualify every capability or host-resource condition.
+The RAG-37 declaration below remains maintained regression coverage; candidate-specific results belong to the release dossier.
 
 ## Download via browser
 
@@ -80,9 +52,7 @@ Native source and validator separation belongs to the [qualification contract](.
 
 ## Browser component execution budget
 
-The full responsive renderer matrix remains a component check with unchanged viewport, language, text-size and layout assertions. Its observed Windows duration exceeded the former two-minute Java wrapper limit; the DevTools command budget also needs headroom under suite load. Keep both limits above measured execution time so resource contention is reported as a test failure only when the browser operation itself fails.
-
-The verified test-change control is retained once in the governance baseline: [RAG-39-BROWSER-BUDGETS](../governance/ATF_TestChangesBaseline.md). The complete Chromium responsive matrix and its negative-style control remain covered there; this feedback entry records the measured timeout correction without duplicating executable control metadata.
+[The diagnostic runner](../../atf-ui-browser/tests/README.md#diagnostic-runner-boundaries) owns execution budgets and resource diagnostics. The RAG-39 control remains in the [test-change baseline](../governance/ATF_TestChangesBaseline.md); completed timing investigations are not open feedback.
 
 ## LangGraph shadow pilot
 
@@ -102,44 +72,24 @@ LangGraph offers explicit nodes, shared state and checkpoint boundaries, but it 
 
 ## testChanges admission before collection preparation
 
-The [early-admission contract](../governance/ATF_TestChanges.md#early-source-control-admission) owns canonical proof validation, generation-plan admission and rechecking after staging. Original proof reports, exact Git identities and final governance remain mandatory; selection or compiler reuse does not bypass admission.
-
-The [early metadata contract](../testing/ATF_QualificationExecution.md#early-release-metadata) checks the active E2E declarations, catalog destinations and release-index editorial rules before inventory, copying or Maven. Its source-bound snapshot recheck remains separate from artifact bytes, primary-suite results and full publication qualification.
-
+[Early proof admission](../governance/ATF_TestChanges.md#early-source-control-admission) and [early release metadata](../testing/ATF_QualificationExecution.md#early-release-metadata) own the source-bound checks before staging or Maven. Reuse does not bypass those checks.
 
 <a id="framework-selection-boundaries"></a>
 
 ## Framework selection boundaries
 
-The [independent ATF owners](../testing/ATF_CollectionExecution.md#independent-atf-component-owners) separate editorial and payload checks from provenance, mocked Android, mocked GitHub, orchestration and reporting. Each primary collection has a positive class inventory, one canonical Extent and its own source-bound receipt.
-
-- Maven component classes have one positive primary owner, and each inventory matches its suite descriptor exactly. The governance suite rejects omitted or duplicate owners and unlisted suite classes.
-- Gradle test classes have one declared layer in `config/gradle-audit-collections.properties`. `unit` is limited to the isolated unit source set and cannot depend on component reporting; the inventory gate rejects missing or obsolete owners and unknown layers.
-
-The [dependency selection contract](../testing/ATF_CollectionExecution.md#executable-dependency-selection) derives consumers from current executable references and explicit repository-observer scopes. Reviewed reader bodies and generated providers bound what the analysis can admit. Unknown inputs, missing populations and unadmitted reader changes retain complete ATF qualification.
-
-- Markdown-only changes select the documentation owner without replaying independent launcher fixtures. Shared helpers, dependencies and unknown inputs still invalidate their consumers conservatively.
-- Reuse retains original JUnit identities, outcomes, comparisons and report hashes. Historical monolithic reports remain immutable and cannot qualify new partition identities.
-- A reviewed reader-seal update is validated against the complete current reader inventory and unchanged dependency topology. It selects consumers of changed reader bodies only; inventory observers do not broaden that selection. Multiple changed readers select the union of their consumers, while unexplained seal changes or unknown reader scopes retain complete qualification.
-
-The [launcher-fixture contract](../testing/ATF_CollectionExecution.md#launcher-fixtures) owns the resource profile, diagnostic retention before cleanup, independent invocation timings and the separation of pure matrices from real admission components.
-
-Measure snapshot preparation, compilation and execution separately. A focused diagnostic remains distinct from qualification of a complete primary collection; Maven/Jupiter recovery within an owner follows the [invocation-recovery contract](../testing/ATF_CollectionExecution.md#recovery-within-a-maven-selection).
+[Independent owners](../testing/ATF_CollectionExecution.md#independent-atf-component-owners) own suite populations and evidence identities. [Dependency selection](../testing/ATF_CollectionExecution.md#executable-dependency-selection) owns invalidation, and [launcher fixtures](../testing/ATF_CollectionExecution.md#launcher-fixtures) own diagnostic isolation and cost; these contracts do not establish an unmeasured release speedup.
 
 ## Reporting schema admission
 
-The evaluator applies one reporting admission rule before readiness and preserves historical manifests. Accepted schema/report combinations are:
-
-- Versions 1 and 2 may omit `qualification.reportSchema` only while every declared component and E2E report is HTML.
-- Version 3 and later declare `ATF_EXTENT_HTML_INLINE_BASE64_V1`.
-- XML-only, unknown, missing-modern or mixed-format declarations block readiness. JUnit XML remains a temporary oracle, never the canonical report.
-
-The policy is in `release-tools/config/release-platform-rag-policy.json`, admission is enforced by `atf-tests/tools/evaluate-release-rag.mjs`, and component coverage belongs to `ReleaseRagProvenanceComponentTest` and `ReleaseRagPlatformGovernanceTest`.
-
+[Reporting schema admission](../testing/ATF_ReleaseQualification.md#reporting-schema-admission) owns accepted schema/report combinations and preservation of historical manifests. The register does not restate that implemented policy.
 
 ## Active control: RAG-37 release-tools
 
 The active review control covers the module boundary, public signing metadata move, protected-path classification, external suite temp ownership and executable qualification inputs. It excludes the local keystore bytes; those are protected by source filtering and certificate-continuity checks.
+
+<details>
+<summary>Maintained RAG-37 control — technical declaration</summary>
 
 ```yaml
 testChanges:
@@ -277,3 +227,5 @@ testChanges:
       - 'whist-lab-app/app/build.gradle'
     allowDelete: true
 ```
+
+</details>

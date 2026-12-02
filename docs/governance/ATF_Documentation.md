@@ -34,7 +34,9 @@ flowchart LR
 
 
 - [Mechanism ownership](../../config/documentation-ownership.json) assigns one owning guide to each extracted mechanism; entry guides link directly to their owners, and owners link back.
-- `DOC-OWNER-CONFIG` rejects missing or ambiguous registry entries; `DOC-OWNER-ROUTE` identifies a missing direct route. Fenced or inline code examples cannot satisfy navigation.
+- `DOC-OWNER-CONFIG` rejects missing declarations for existing registries, duplicate JSON keys, non-integer schema versions and non-text identities; no partial plan is admitted. Diagnostics retain the reviewed policy/registry path and parser line.
+- `DOC-OWNER-ROUTE` identifies a missing direct route. Ownership and local-link validation share URI decoding and checkout boundaries; external references cannot count as ownership or abort inspection, and valid encoded paths or fragments retain their meaning.
+- Fenced or inline code examples cannot satisfy navigation.
 - [Ownership components](../../atf-tests/src/test/java/atf/tests/governance/documentation/ownership/DocumentationOwnershipComponentTest.java) compare selected/full CLI diagnostics and deliberately remove routes or corrupt the registry.
 
 The orientation name is `README.md`. Descriptive guides use `ATF_<PascalCase>.md`, with short names in the context of the area; language or profile is indicated only when they distinguish real contracts.

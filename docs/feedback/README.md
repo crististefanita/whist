@@ -23,14 +23,10 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 
 ## Prioritized ToDos
 
-- The 1–100 score expresses priority within each track, not quality or completion percentage.
-- Offline work packages have bounded component/governance criteria; acceptance and research gates retain their device, consumer, library or fresh-data requirements.
-- Each ID is unique across tracks and links to its owning register.
-
-- Select explicit IDs before an iteration and name them in the final audit and reply.
-- A qualified subcriterion does not close its parent gate; remove only completed criteria and state the remaining boundary.
-- The index prioritizes work from the thematic registers; its row count is not a count of completed iterations.
-- The tables define the active inventory; a passing structural check does not close a device acceptance or research gate.
+- Scores from 1–100 express priority, not quality or completion percentage.
+- Offline work packages and acceptance/research gates keep their own owner, verification level and closure criterion.
+- Select named IDs before work; remove only criteria demonstrated at their required level, preserving original evidence.
+- IDs are unique across tracks. The linked registers hold the gaps; these tables prioritize them rather than counting iterations.
 
 ### Offline work packages
 
