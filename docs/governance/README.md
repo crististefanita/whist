@@ -58,7 +58,7 @@ PowerShell 7, JDK 21 and local cache Jackson are required.
 | Output `0` or `2` | JSON with scheme version, modules, roots, roles, number of files and packages, declared and diagnosed exceptions. `0` indicates success and `2` indicates deviations in the complete inventory. |
 | Exit `1` | Input or scope is invalid; details go to stderr. |
 
-The CLI and suite apply the same package-path, import, cohesion and dependency rules. [Component samples](../../atf-tests/src/test/java/atf/tests/governance/support/JvmInventoryCliComponentTest.java) checks inventory and diagnostics on a separate project. Reactor compiling, test stratification and documentary governance have their own checks.
+The CLI and suite apply the same package-path, import, method-spacing, cohesion and dependency rules. [Component samples](../../atf-tests/src/test/java/atf/tests/governance/support/JvmInventoryCliComponentTest.java) checks inventory and diagnostics on a separate project. Reactor compiling, test stratification and documentary governance have their own checks.
 
 ## Executable rules
 
@@ -68,6 +68,7 @@ The CLI and suite apply the same package-path, import, cohesion and dependency r
 | Packages | Declaration corresponds to path; cohesion is checked separately on module and set of sources | The number of files does not measure semantic quality alone. |
 | Cohesion | Maximum eight Java files per package; current inventory does not use derogations | A build up of responsibilities requires separation without increasing the threshold. |
 | Imports | No duplicate imports; comments and strings do not become code | Lexical verification uses the common parser. |
+| Method spacing | At least one blank line separates adjacent methods and constructors, before comments or annotations | The syntax parser covers every declared Java root; unit matrices and audited components reject missing separators and invalid syntax. |
 | Dependencies | Engine does not know Android, ATF or JUnit; infrastructure follows declared directions | Test Kit holds local JUnit integration; the implementation of the console and its native samples are consumed by binary delivery. |
 | Levels | A Maven executable class has one level; the guide table corresponds to the code | The helping classes and Gradle modules have explicit policies. |
 | Documentation | Structure, prose, style, diagrams, legends, links, fragments and relocatable paths | English wording and conceptual accuracy also require editorial review. |
@@ -78,7 +79,7 @@ The policy does not allow automatic threshold increase or the generation of dero
 
 [Parser syntactic](../../atf-tests/src/test/java/atf/tests/governance/source/JavaTestDeclarations.java) uses active JDK in memory without class generation or annotation processing. [Layer rules](../../atf-tests/src/test/java/atf/tests/governance/source/TestLayerRules.java) consumes this structure and keeps separate the solution of compound annotations.
 
-Each inspection owns and closes its JDK file manager, reusing it across sources in that inspection. Each source has a fresh parse task and diagnostic collector; a syntax error does not contaminate the following source, and the closed context cannot be used any longer.
+Each inspection owns and closes its JDK file manager. String inspections use independent tasks and diagnostics; explicit file batches share one syntax-only task. A syntax error rejects its inspection without contaminating a later task, and a closed parser cannot be reused.
 
 | Border | Contract |
 |---|---|

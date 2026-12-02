@@ -43,6 +43,7 @@ class ManifestIntegrityComponentTest {
         }
         fixture.save();rejected(fixture, code);
     }
+
     @ParameterizedTest @ValueSource(strings = {"duplicate-json-key", "trailing-json", "empty-json"})
     void jsonSyntaxCannotSilentlyReplaceOrIgnoreDeclaredFields(String defect) throws Exception {
         var fixture = ReleaseFixture.create(temporary);var file = fixture.folder().resolve("release-validation.json");
@@ -55,6 +56,7 @@ class ManifestIntegrityComponentTest {
         };
         Files.writeString(file, invalid);rejected(fixture, "JSON");
     }
+
     @ParameterizedTest @ValueSource(strings = {"fingerprint", "duplicate-source", "empty-source", "source-hash", "source-path", "missing-commit", "invalid-commit", "report"})
     void refreshedReceiptsDoNotHideInconsistentSourceOrReportDeclarations(String defect) throws Exception {
         var fixture = ReleaseFixture.create(temporary);Path input = fixture.folder().resolve("reports/apk-inputs.json");
@@ -73,6 +75,7 @@ class ManifestIntegrityComponentTest {
         }
         new ObjectMapper().writeValue(input.toFile(), source);fixture.capture();rejected(fixture, code);
     }
+
     @Test void theActualRecorderCapturesOnlyHashesWithoutPromotingAQualification() throws Exception {
         var fixture = ReleaseFixture.create(temporary.resolve("spațiu pentru probă"));
         fixture.manifest().remove("integrity");fixture.save();
@@ -83,12 +86,14 @@ class ManifestIntegrityComponentTest {
         after.remove("integrity");AuditedAssertions.assertEquals(before, after);
         AuditedAssertions.assertDoesNotThrow(() -> ReleaseIntegrity.verify(fixture.project(), fixture.folder()));
     }
+
     @Test void anInvalidRecorderTargetLeavesTheManifestUnchanged() throws Exception {
         var fixture = ReleaseFixture.create(temporary);Path manifest = fixture.folder().resolve("release-validation.json");
         byte[] before = Files.readAllBytes(manifest);
         AuditedAssertions.assertNotEquals(0, recorder(temporary, "../outside"));
         AuditedAssertions.assertArrayEquals(before, Files.readAllBytes(manifest));
     }
+
     private int recorder(Path project, String version) throws Exception {
         Path script = GovernanceProject.locateProjectRoot().resolve("atf-tests/tools/record-release-integrity.mjs");
         var process = new ProcessBuilder("node", script.toString(), "--project", project.toString(), "--version", version)
@@ -96,6 +101,7 @@ class ManifestIntegrityComponentTest {
         if (!process.waitFor(30, TimeUnit.SECONDS)) { process.destroyForcibly();fail("The local recorder exceeded its deadline"); }
         return process.exitValue();
     }
+
     private static void rejected(ReleaseFixture fixture, String code) {
         var failure = AuditedAssertions.assertThrows(IOException.class, () -> ReleaseIntegrity.verify(fixture.project(), fixture.folder()));
         AuditedAssertions.assertTrue(failure.getMessage().startsWith("RELEASE-INTEGRITY-" + code), failure::toString);

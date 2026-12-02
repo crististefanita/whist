@@ -17,6 +17,7 @@ public final class HomeMenu {
     private final ScreenViews views;
     private final Activity activity;
     public HomeMenu(ScreenViews views) { this.views=views; this.activity=views.activity(); }
+
     public void home(HomeMenuContent copy, String preferredName, boolean canResume,
             HomeMenuContent.Actions actions, IntConsumer changed) {
         homePage(copy, preferredName, canResume, actions, changed);
@@ -32,6 +33,7 @@ public final class HomeMenu {
         }
         return page;
     }
+
     public void languagePicker(LinearLayout parent, String languageLabel, int selectedLanguage, IntConsumer changed) {
         LinearLayout row = new LinearLayout(activity);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -48,6 +50,7 @@ public final class HomeMenu {
             public void onItemSelected(AdapterView<?> adapter, View view, int position, long id) {
                 changed.accept(position);
             }
+
             public void onNothingSelected(AdapterView<?> adapter) { }
         }));
     }

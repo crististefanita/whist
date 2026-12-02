@@ -16,12 +16,14 @@ class GameReportTextAuditContractTest {
         assertFalse(audit.contains("\nfirst\r\nlast & \r <x>"));
         assertFalse(audit.contains("first\r\nlast & &#13; <x>"));
     }
+
     @Test void jsonRequiresTheWholeTypedDocumentIncludingLargeNumbersAndLastScalar() {
         var audit = new GameReportTextAudit("<pre>{&quot;amount&quot;:9007199254740993.01,&quot;rows&quot;:[-7,2,3]}</pre>");
         assertTrue(audit.contains("{ \"amount\":9007199254740993.01, \"rows\":[-7, 2, 3] }"));
         assertFalse(audit.contains("{\"amount\":9007199254740993.00,\"rows\":[-7,2,3]}"));
         assertFalse(audit.contains("{\"amount\":9007199254740993.01,\"rows\":[-7,2]}"));
     }
+
     @Test void orderedTextFragmentsJoinOnlyInsideTheSameDisclosureAndNeedEveryPart() {
         String opening = "<details><summary>Captured context</summary>";
         String first = "<details><summary>State · part 1 of 2</summary><pre>first&#13;</pre></details>";

@@ -9,6 +9,7 @@ import org.jsoup.Jsoup;
 /** Recounts original JUnit and the actual HTML independently; omission and duplicate receipts are fatal. */
 public final class GradleReportVerifier {
     private GradleReportVerifier() { }
+
     public static void main(String[] args) throws Exception {
         Path report = Path.of(args[0]);
         var outcomes = verify(report, Path.of(args[1]));
@@ -43,6 +44,7 @@ public final class GradleReportVerifier {
         System.out.println("PASS: " + actual.size() + " exact JUnit/HTML identities and outcomes; one canonical HTML");
         return actual;
     }
+
     public static Map<String, String> receipts(Path report) throws Exception {
         var inventory = readReceipts(report);
         var profile = new atf.reporting.artifact.ReportArtifactProfile(atf.reporting.artifact.ReportArtifactProfile.Renderer.EXTENT, inventory.intent());
@@ -93,6 +95,7 @@ public final class GradleReportVerifier {
         if (receiptNodes(doc).size() != observed) throw new IllegalStateException("Orphan or duplicated invocation receipt outside rendered owners");
         return new ReceiptInventory(result, intent);
     }
+
     private static java.util.List<org.jsoup.nodes.Element> receiptNodes(org.jsoup.nodes.Element root) {
         return root.select("details.atf-observation-evidence").stream().filter(e -> e.children().stream()
                 .anyMatch(child -> child.tagName().equals("summary") && child.text().equals("JUnit invocation receipt"))).toList();

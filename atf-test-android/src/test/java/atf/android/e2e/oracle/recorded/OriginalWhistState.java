@@ -115,20 +115,26 @@ public final class OriginalWhistState {
     }
 
     public List<Integer> hand(int seat) {return Arrays.stream(cards[seat],0,remaining[seat]).boxed().toList();}
+
     public List<Integer> plays() {
         return !history.isEmpty() && history.getFirst()==trumpCard && trump<4
                 ? history.subList(1,history.size()) : history;
     }
+
     public static String card(int id) {
         int rank=id%13+2; return (rank==14?"A":rank==13?"K":rank==12?"Q":rank==11?"J":Integer.toString(rank))
                 + List.of("♠","♥","♣","♦").get(id/13);
     }
+
     public String summary() {return "serialized hand index="+handIndex+"; played/current cards="+handSize+"; serialized size="+serializedHandSize+"; mode="+mode+"; dealer="+dealer
             +"; trump="+trump+"; turned card="+(trump>=4?"none":trumpCard>=0&&trumpCard<52?card(trumpCard):"invalid("+trumpCard+")")+"; bids="+Arrays.toString(bids)
             +"; won="+Arrays.toString(won)+"; remaining="+Arrays.toString(remaining)+"; plays="+plays().size()
             +"; handOver="+handOver+"; bidding="+bidding+"; scores="+Arrays.deepToString(scores);}
+
     private static int signedLow(int i){int n=i&65535;return n==65535?-1:n;}
+
     private static int decode(int value,int[] key){int n=0;for(int i=0;i<30;i++)n|=((value>>>key[i])&1)<<i;return n;}
+
     private static String line(InputStream in)throws IOException {
         ByteArrayOutputStream out=new ByteArrayOutputStream();int b;
         while((b=in.read())!=-1 && b!='\n')out.write(b);

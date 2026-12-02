@@ -27,6 +27,7 @@ public final class ScoreContentComponentTest extends atf.gradle.audit.GradleAudi
         assertTrue("Underline is presentation supplied by the adapter", content.rows().get(0).cells().get(1).underlined());
         assertTrue("Human emphasis stays in the supplied row", content.rows().get(0).highlighted());
     }
+
     @Test public void malformedAndAmbiguousProjectionsFailBeforeRendering() {
         atf.gradle.audit.GradleInputs.fixture("Rejected projection shapes", "cases", List.of("duplicate row", "ragged cells", "NaN weight", "duplicate seat", "missing total"));
         var c = List.of(new ScoreTableContent.Column("Σ", 1, true));

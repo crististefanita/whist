@@ -25,6 +25,7 @@ public class RoundElevenTournamentTest extends atf.gradle.audit.GradleAuditedTes
     }
     private final String role,opponent;private final int seed,seat;
     public RoundElevenTournamentTest(String role,String opponent,int seed,int seat){this.role=role;this.opponent=opponent;this.seed=seed;this.seat=seat;}
+
     @Test public void completePairedGamesMatchTheIndependentRuleAndScoreOracle()throws Exception{
         String output=required("whist.round11.output"),corpus=required("whist.round11.corpus"),candidate=required("whist.round11.candidate");String phase=System.getProperty("whist.round11.phase","development");
 
@@ -54,6 +55,7 @@ public class RoundElevenTournamentTest extends atf.gradle.audit.GradleAuditedTes
         catch(Exception error){receipt.put("status","ERROR");receipt.put("failure",error.toString());throw error;}
         finally{receipt.put("endedAt",Instant.now().toString());receipt.put("durationNanos",System.nanoTime()-begin);write(receiptFile,receipt);}
     }
+
     static Map<String,String> policyHashes()throws Exception{
         var hashes=new TreeMap<String,String>();Path project=Path.of(System.getProperty("user.dir")).getParent();
         for(String tree:List.of("game-core/src/main/java","ai-lab/src/main/java","game-core/src/test/java/ro/whistlab/core/baseline","game-core/src/test/java/ro/whistlab/coach/baseline")){
@@ -61,10 +63,15 @@ public class RoundElevenTournamentTest extends atf.gradle.audit.GradleAuditedTes
         }
         for(String file:List.of("game-core/src/test/java/ro/whistlab/core/learning/mining/OfflineMatchHarness.java","game-core/src/test/java/ro/whistlab/core/testing/RoundFourGameOracle.java","game-core/src/test/java/ro/whistlab/core/learning/evaluation/RoundElevenTournamentTest.java"))hashes.put(file,HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(project.resolve(file)))));return hashes;
     }
+
     public static String playerBaseline(){return playerBaseline(System.getProperty("whist.round11.playerBaseline",""));}
+
     public static String playerBaseline(String configured){if(configured.isBlank())return "PLAYER_V8";if(!configured.equals("PLAYER_V8"))throw new IllegalArgumentException("Round11 requires the accepted IndependentV8 baseline");return configured;}
+
     private static int number(String key,int fallback){String raw=System.getProperty(key,"");return raw.isBlank()?fallback:Integer.parseInt(raw);}
+
     private static String required(String key){String value=System.getProperty(key,"");assertFalse("Missing "+key,value.isBlank());return value;}
+
     static void write(Path file,Object data)throws Exception{
         Path temporary=Files.createTempFile(file.getParent(),"receipt-",".tmp");
         Files.writeString(temporary,JSON.writerWithDefaultPrettyPrinter().writeValueAsString(data)+"\n");

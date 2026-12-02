@@ -19,6 +19,7 @@ public final class JsonSchemaCapabilities {
     public static List<String> inspect(JsonNode schema) {
         return inspect(schema, new JsonSchemaBudget());
     }
+
     public static List<String> inspect(JsonNode schema, JsonSchemaBudget budget) {
         var errors = new ArrayList<String>();
         try {
@@ -29,6 +30,7 @@ public final class JsonSchemaCapabilities {
         }
         return List.copyOf(errors);
     }
+
     private static void inspect(JsonNode schema, String path, List<String> errors, JsonSchemaBudget budget) {
         budget.step();
         if (schema.isBoolean()) return;
@@ -68,24 +70,28 @@ public final class JsonSchemaCapabilities {
             }
         });
     }
+
     private static boolean validTypes(JsonNode node) {
         if (node.isTextual()) return TYPES.contains(node.textValue());
         if (!uniqueStrings(node) || node.isEmpty()) return false;
         for (JsonNode type : node) if (!TYPES.contains(type.textValue())) return false;
         return true;
     }
+
     private static boolean uniqueStrings(JsonNode node) {
         if (!node.isArray()) return false;
         var values = new HashSet<String>();
         for (JsonNode value : node) if (!value.isTextual() || !values.add(value.textValue())) return false;
         return true;
     }
+
     private static boolean validEnum(JsonNode node, JsonSchemaBudget budget) {
         if (!node.isArray() || node.isEmpty()) return false;
         for (int i = 0; i < node.size(); i++)
             for (int j = 0; j < i; j++) if (JsonValueEquality.same(node.get(i), node.get(j), budget::step)) return false;
         return true;
     }
+
     private static void require(boolean valid, String path, List<String> errors) {
         if (!valid) errors.add(path + ": invalid keyword value");
     }

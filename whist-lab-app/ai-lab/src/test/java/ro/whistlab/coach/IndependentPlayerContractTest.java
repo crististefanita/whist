@@ -34,6 +34,7 @@ public class IndependentPlayerContractTest extends atf.gradle.audit.GradleAudite
             }
         }
     }
+
     @Test public void observationsOwnTheirListsAndExposeOnlyOwnAndPublicInformation() {
         var hand=new ArrayList<>(List.of(12,5));
         var seats=new ArrayList<>(List.of(new IndependentPlayer.Seat(2,0,0,0),new IndependentPlayer.Seat(2,0,0,0),
@@ -49,6 +50,7 @@ public class IndependentPlayerContractTest extends atf.gradle.audit.GradleAudite
         assertEquals("fields must equal Set.of(\"seat\", \"dealer\", \"size\", \"trump\", \"hand\", \"seats\", \"trick\", \"history\", \"turnedCard\", \"streakBonuses\", \"streakBonusPoints\", \"streakPenaltyPoints\")", Set.of("seat","dealer","size","trump","hand","seats","trick","history","turnedCard",
                 "streakBonuses","streakBonusPoints","streakPenaltyPoints"),fields);
     }
+
     @Test public void equivalentRelativeScoreContextsKeepIndependentSamplesAndDecisions() {
         var bid = LocalPositions.initial(4, 59, true, false);
         var translatedBid = translateScores(bid, 1200, -1);
@@ -80,6 +82,7 @@ public class IndependentPlayerContractTest extends atf.gradle.audit.GradleAudite
                 source.hand(), seats, source.trick(), source.history(), source.turnedCard(),
                 source.streakBonuses(), source.streakBonusPoints(), source.streakPenaltyPoints());
     }
+
     @Test public void bidsRespectTheRangeAndTheDealersForbiddenTotalAtTwoToEightCards() {
         for(int size=2;size<=8;size++)for(boolean last:List.of(false,true)) {
             var p=LocalPositions.initial(size,19,true,last);int bid=IndependentPlayer.bid(p).value();
@@ -88,6 +91,7 @@ public class IndependentPlayerContractTest extends atf.gradle.audit.GradleAudite
             assertTrue("bid >= 0 && bid <= size must hold", bid>=0&&bid<=size);if(last)assertNotEquals("bid must differ from size", size,bid);
         }
     }
+
     @Test public void cardsRespectTheIndependentFixtureOracleAtLeadAndFollowForTwoToEightCards() {
         for(int size=2;size<=8;size++)for(boolean follow:List.of(false,true)) {
             var p=LocalPositions.initial(size,23,false,follow);
@@ -96,6 +100,7 @@ public class IndependentPlayerContractTest extends atf.gradle.audit.GradleAudite
             assertTrue("LocalPositions.legal(p.hand(), p.trick(), p.trump()).contains(IndependentPlayer.card(p).value()) must hold", LocalPositions.legal(p.hand(),p.trick(),p.trump()).contains(IndependentPlayer.card(p).value()));
         }
     }
+
     @Test public void followSuitAndMandatoryTrumpDoNotRequireOvertrumping() {
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 5, "declared constant 2", 12, "declared constant 3", 18, "declared constant 4", 0, "declared constant 5", 1, "declared constant 6", 25, "declared constant 7", 31, "declared constant 8", 38, "declared constant 9", 44);
@@ -103,6 +108,7 @@ public class IndependentPlayerContractTest extends atf.gradle.audit.GradleAudite
         assertEquals("IndependentPlayer.legal(List.of(18, 25, 31), 0, 1) must equal List.of(18, 25)", List.of(18,25),IndependentPlayer.legal(List.of(18,25,31),0,1));
         assertEquals("IndependentPlayer.legal(List.of(31, 38, 44), 0, 1) must equal List.of(31, 38, 44)", List.of(31,38,44),IndependentPlayer.legal(List.of(31,38,44),0,1));
     }
+
     @Test public void measurementPreservesDecisionsAndDoesNotMutateTheObservation() {
         for(int size=2;size<=8;size++) {
             var bid=LocalPositions.initial(size,31,true,false);var card=LocalPositions.initial(size,31,false,false);
@@ -117,6 +123,7 @@ public class IndependentPlayerContractTest extends atf.gradle.audit.GradleAudite
             assertEquals("card.hashCode() must equal before", before,card.hashCode());assertEquals("IndependentPlayer.card(card) must equal expectedCard", expectedCard,IndependentPlayer.card(card));
         }
     }
+
     @Test public void cancellationAbortsEvenFastPathsAndPreservesTheInterruptFlag() {
         var p=LocalPositions.initial(2,3,false,false);
         try(var scope=PlannerControl.measure(100)) {
@@ -128,6 +135,7 @@ public class IndependentPlayerContractTest extends atf.gradle.audit.GradleAudite
             assertTrue("Thread.currentThread().isInterrupted() must hold", Thread.currentThread().isInterrupted());assertEquals("scope.snapshot().stopReason() must equal \"INTERRUPTED\"", "INTERRUPTED",scope.snapshot().stopReason());
         } finally { Thread.interrupted(); }
     }
+
     @Test public void exhaustedWorkNeverReturnsAPartialDecisionOrLeaksIntoTheNextCall() {
         var p=LocalPositions.initial(4,8,true,false);
         for(int limit:List.of(0,1,23))try(var scope=PlannerControl.measure(limit)) {
@@ -138,6 +146,7 @@ public class IndependentPlayerContractTest extends atf.gradle.audit.GradleAudite
         }
         assertNotNull("IndependentPlayer.bid(p) is available", IndependentPlayer.bid(p));
     }
+
     @Test public void samplingDetectsMidWorkCancellationWithoutMutatingPublicFacts() {
         var p=LocalPositions.initial(4,19,false,false);int before=p.hashCode();
         var random=new java.util.Random(17) {
@@ -150,6 +159,7 @@ public class IndependentPlayerContractTest extends atf.gradle.audit.GradleAudite
             assertTrue("Thread.currentThread().isInterrupted() must hold", Thread.currentThread().isInterrupted());assertEquals("p.hashCode() must equal before", before,p.hashCode());
         } finally {Thread.interrupted();}
     }
+
     @Test public void incompleteUniversalProofKeepsItsLegalProposalWithinTheNodeBudget() {
         var p=LocalPositions.endgame();int selected=LocalPositions.legal(p.hand(),p.trick(),p.trump()).get(0);
 

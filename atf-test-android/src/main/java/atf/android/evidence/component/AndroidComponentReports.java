@@ -23,6 +23,7 @@ public final class AndroidComponentReports {
         Path file = directory.resolve("component-whist-" + renderer + "-" + UUID.randomUUID() + ".html");
         return new AndroidComponentRun(file, renderer.equals("fallback"), settings);
     }
+
     static atf.reporting.configuration.ReportingSettings inputSettings(atf.reporting.configuration.ReportingSettings base, String configured) {
         if (configured == null) return base;
         int characters = Integer.parseInt(configured);

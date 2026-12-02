@@ -151,6 +151,7 @@ public class CompleteWhistLabMatchE2eTest {
             trace.finish(AtfReportStatus.PASS);
         }catch(Throwable failure){trace.fail(failure);throw failure;}
     }
+
     private static void tapVisibleCard(AdbClient adb,AndroidUiDriver ui,String card)throws Exception {
         for(int attempt=0;attempt<6;attempt++) {
             String xml=ui.dump();
@@ -159,6 +160,7 @@ public class CompleteWhistLabMatchE2eTest {
         }
         throw new IllegalStateException("Recorded human card is not visible: "+card);
     }
+
     private static void captureAndVerify(AndroidUiFlowTrace trace,AndroidUiDriver ui,Path out,String label,String title,
             OriginalWhistState state,OriginalMatchOracle oracle,int[] totals,int[] originalBids,int requestedCard,boolean retained)throws Exception {
         if(!retained)ui.capture(label);
@@ -193,6 +195,7 @@ public class CompleteWhistLabMatchE2eTest {
         WhistTestEvidence.checkpoint(trace,out,"TEST BODY",title+(retained?" (retained UI execution revalidated)":""),label,
                 (retained?"Retained real UI capture; no new tap issued. ":"")+state.summary(),checks,List.of(input));
     }
+
     private static OriginalWhistState awaitStable(AdbClient adb,Path out,String label,OriginalWhistState deal,int minimum)throws Exception {
         long deadline=System.nanoTime()+Duration.ofSeconds(25).toNanos();
         Properties p=new Properties();
@@ -208,7 +211,9 @@ public class CompleteWhistLabMatchE2eTest {
         }while(System.nanoTime()<deadline);
         throw new IllegalStateException("Whist Lab did not reach a stable human/score checkpoint: "+p);
     }
+
     static String handSizeLabel(int size){return size+(size==1?" card":" cards")+" in this hand";}
+
     static int retainedHands(Path out,Properties recorded)throws Exception {
         int count=0;
         for(int h=0;h<19;h++) {
@@ -222,10 +227,12 @@ public class CompleteWhistLabMatchE2eTest {
         }
         return count;
     }
+
     private static OriginalWhistState retainedState(Path out,String label,OriginalWhistState deal)throws Exception {
         Properties p=new Properties();try(var in=Files.newInputStream(out.resolve(label+"-lab-state.properties"))){p.load(in);}
         return fromObservation(p,deal);
     }
+
     private static OriginalWhistState fromObservation(Properties p,OriginalWhistState deal) {
                 String phase=p.getProperty("phase");
                 int[] moves=numbers(p.getProperty("moves",""));
@@ -241,5 +248,6 @@ public class CompleteWhistLabMatchE2eTest {
                 List<Integer> history=new ArrayList<>();history.add(deal.trumpCard);for(int c:moves)history.add(c);s.history=history;
                 return s;
     }
+
     static int[] numbers(String csv){return csv.isBlank()?new int[0]:Arrays.stream(csv.split(",")).mapToInt(Integer::parseInt).toArray();}
 }

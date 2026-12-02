@@ -84,5 +84,6 @@ public final class HistoryViewportRaster {
         if (!line.isEmpty()) lines.add(line);
         return List.copyOf(lines);
     }
+
     private HistoryViewportRaster() { }
 }

@@ -73,10 +73,12 @@ final class DomainGitFixture {
     List<String> selected() throws Exception {
         return TestChangeReview.requiredProofs(root, base, git("rev-parse", "HEAD"), TODAY);
     }
+
     List<String> checks(String id) throws Exception {
         var checks = TestChangeReview.proofPlan(root, base, id, TODAY).checks();
         return java.util.stream.Stream.concat(checks.positive().stream(), checks.negative().stream()).toList();
     }
+
     void duplicateUiOwner() throws Exception {
         ObjectNode duplicate = java.util.stream.StreamSupport.stream(declarations.path("testChanges").spliterator(), false)
                 .filter(row -> row.path("id").asText().equals(ReviewedDomains.UI)).findFirst().orElseThrow().deepCopy();
@@ -85,17 +87,21 @@ final class DomainGitFixture {
         put(ReviewedDomains.REGISTER, markdown());
         commit("controlled ambiguous owner");
     }
+
     private String markdown() throws Exception { return "```yaml\n" + yaml.writeValueAsString(declarations) + "```\n"; }
+
     private void put(String relative, String text) throws Exception {
         Path file = root.resolve(relative);
         Files.createDirectories(file.getParent());
         Files.writeString(file, text);
     }
+
     private void commit(String reason) throws Exception {
         git("add", "-A");
         git("-c", "user.name=ATF fixture", "-c", "user.email=fixture@example.invalid",
                 "-c", "commit.gpgSign=false", "commit", "-qm", reason);
     }
+
     private String git(String... args) throws Exception {
         var command = new ArrayList<>(List.of("git", "-C", root.toString()));
         command.addAll(List.of(args));

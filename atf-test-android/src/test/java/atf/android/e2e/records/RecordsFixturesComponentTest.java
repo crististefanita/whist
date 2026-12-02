@@ -25,6 +25,7 @@ class RecordsFixturesComponentTest {
             assertEquals(state,ro.whistlab.core.session.GameSession.restoreComplete(fixture.game().saveState()).snapshot());
         }
     }
+
     @Test void completeHistoryIsDiagnosticAndOwnsEverySeatAndHand() {
         var fixture=RecordsFixtures.history();var state=fixture.json();
         assertEquals(GamePhase.SCORE,fixture.game().snapshot().phase());

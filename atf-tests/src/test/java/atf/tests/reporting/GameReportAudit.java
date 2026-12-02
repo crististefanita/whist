@@ -26,9 +26,11 @@ public final class GameReportAudit implements ComponentAuditAdapter {
                 return new AndroidComponentPublication(run, identity, input);
             });
     @Override public ComponentAuditExtension auditExtension() { return extension; }
+
     @Override public boolean supportsParameter(ParameterContext parameter, ExtensionContext context) {
         return parameter.getParameter().getType() == ComponentInputs.class || extension.supportsParameter(parameter, context);
     }
+
     @Override public Object resolveParameter(ParameterContext parameter, ExtensionContext context) {
         return parameter.getParameter().getType() == ComponentInputs.class
                 ? java.util.Objects.requireNonNull(context.getStore(INPUTS).get(ComponentInputs.class, ComponentInputs.class))

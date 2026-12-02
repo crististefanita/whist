@@ -18,16 +18,19 @@ final class ResponseContractRuleSet {
     ResponseContractRuleSet(SchemaResourceResolver schemaResolver) {
         this.schemaResolver = java.util.Objects.requireNonNull(schemaResolver, "schemaResolver");
     }
+
     ResponseContractRuleDefinition status(int expected) {
         return rule("status:" + expected, "HTTP status", (response, table) ->
                 table.add("HTTP status", Integer.toString(expected), Integer.toString(response.status()), response.status() == expected));
     }
+
     ResponseContractRuleDefinition statusOneOf(int... expected) {
         if (expected == null || expected.length == 0) throw new IllegalArgumentException("expected statuses must not be empty");
         List<Integer> allowed = Arrays.stream(expected).boxed().toList();
         return rule("status-one-of:" + allowed, "HTTP status", (response, table) ->
                 table.add("HTTP status", allowed.toString(), Integer.toString(response.status()), allowed.contains(response.status())));
     }
+
     ResponseContractRuleDefinition contentTypeContains(String expected) {
         return rule("content-type:" + expected, "Content-Type", (response, table) -> {
             var actual = response.header(HttpHeader.CONTENT_TYPE.value());
@@ -35,6 +38,7 @@ final class ResponseContractRuleSet {
                     actual != null && actual.toLowerCase(Locale.ROOT).contains(expected.toLowerCase(Locale.ROOT)));
         });
     }
+
     ResponseContractRuleDefinition contentTypeJson() {
         return rule("content-type-json", "Content-Type JSON", (response, table) -> {
             var actual = response.header(HttpHeader.CONTENT_TYPE.value());
@@ -42,25 +46,31 @@ final class ResponseContractRuleSet {
                     MediaTypes.isJson(actual));
         });
     }
+
     ResponseContractRuleDefinition headerPresent(String name) {
         return rule("header:" + name.toLowerCase(Locale.ROOT), "Header " + name, (response, table) -> {
             var actual = response.header(name);
             table.add("Header " + name, "present", actual == null ? "<missing>" : actual, actual != null);
         });
     }
+
     ResponseContractRuleDefinition bodyContains(String expected) {
         return rule("body:" + expected, "Response body", (response, table) ->
                 table.add("Response body", expected, response.body(), response.body().contains(expected)));
     }
+
     ResponseContractRuleDefinition jsonPathExists(String path) {
         return jsonPresence("json-exists:", "JSON path exists: ", path, false);
     }
+
     ResponseContractRuleDefinition jsonPathRequired(String path) {
         return jsonPresence("json-required:", "JSON required: ", path, false);
     }
+
     ResponseContractRuleDefinition jsonPathAbsent(String path) {
         return jsonPresence("json-absent:", "JSON absent: ", path, true);
     }
+
     private ResponseContractRuleDefinition jsonPresence(String identity, String title, String path, boolean absent) {
         return contextual(identity + path, title + path, context -> {
             var value = context.at(path);
@@ -68,12 +78,14 @@ final class ResponseContractRuleSet {
             context.table().add(title + path, absent ? "missing" : "present", value.display(), passed);
         });
     }
+
     ResponseContractRuleDefinition jsonPathEquals(String path, String expected) {
         return contextual("json-equals:" + path + ":" + expected, "JSON path equals: " + path, context -> {
             var value = context.at(path);
             context.table().add("JSON path equals: " + path, expected, value.text(), value.matchesScalar(expected));
         });
     }
+
     ResponseContractRuleDefinition jsonPathType(String path, String expectedType) {
         String type = expectedType.trim().toLowerCase(Locale.ROOT);
         if (!Set.of("object", "array", "string", "integer", "number", "boolean", "null").contains(type))
@@ -83,6 +95,7 @@ final class ResponseContractRuleSet {
             context.table().add("JSON type: " + path, type, value.type(), value.present() && type.equals(value.type()));
         });
     }
+
     ResponseContractRuleDefinition jsonArraySize(String path, int expectedSize) {
         return contextual("json-array-size:" + path + ":" + expectedSize, "JSON array size: " + path, context -> {
             var value = context.at(path);
@@ -91,6 +104,7 @@ final class ResponseContractRuleSet {
                     array ? Integer.toString(value.node().size()) : value.display(), array && value.node().size() == expectedSize);
         });
     }
+
     ResponseContractRuleDefinition everyArrayItemEquals(String path, String property, String expected) {
         return contextual("every-array:" + path + ":" + property + ":" + expected, "Every " + path + " item " + property, context -> {
             var value = context.at(path);
@@ -100,6 +114,7 @@ final class ResponseContractRuleSet {
             context.table().add("Every " + path + " item " + property, expected, value.display(), passed);
         });
     }
+
     ResponseContractRuleDefinition jsonSchema(String schemaPath) {
         return contextual("schema:" + schemaPath, "JSON schema", context -> {
             var table = context.table();
@@ -116,9 +131,11 @@ final class ResponseContractRuleSet {
             }
         });
     }
+
     private static ResponseContractRuleDefinition rule(String identity, String title, ResponseValidationRule rule) {
         return contextual(identity, title, context -> rule.evaluate(context.response(), context.table()));
     }
+
     private static ResponseContractRuleDefinition contextual(String identity, String title, ContextualRule rule) {
         return new ResponseContractRuleDefinition(identity, title, rule);
     }
@@ -127,6 +144,7 @@ final class ResponseContractRuleSet {
 @FunctionalInterface
 interface ContextualRule extends ResponseValidationRule {
     void evaluate(ContractEvaluation context);
+
     @Override default void evaluate(ApiResponse response, ValidationTable table) { evaluate(new ContractEvaluation(response, table)); }
 }
 

@@ -9,6 +9,7 @@ public final class TableLayoutMetrics {
     public record CenterReservation(int biddingHeightDp, int reservedHeightDp, boolean useBidStrip,
                              TrickCardMetrics.Layout trickLayout) {
         int playingHeightDp() { return trickLayout.centerHeightDp(); }
+
         public ro.cardtable.ui.table.PlayedCardMetrics.Layout playedCards() { return trickLayout.shared(); }
 
         public ro.cardtable.ui.table.TableGeometry.CenterSpec center(int tableWidthDp, float fontScale,

@@ -13,6 +13,7 @@ import ro.whistlab.core.session.GameSession;
 public final class HumanBidSelection {
     public record Request(MonteCarloAi.View observation) {
         public Request { Objects.requireNonNull(observation); }
+
         public int evaluate() {
             int bid = MonteCarloAi.chooseBid(observation);
             if (!allowed(observation).contains(bid)) throw new IllegalStateException("AI suggested an illegal bid");

@@ -13,6 +13,7 @@ public final class OpeningBidEvidence {
   if(allowed.isEmpty()||leads<1)throw new IllegalArgumentException("Empty opening plan");
   points=new double[bids][leads];exact=new double[bids][leads];
  }
+
  public void add(double[][] scores,double[][] made) {
   for(int bid:allowed)for(int lead=0;lead<points[bid].length;lead++) {
    if(!Double.isFinite(scores[bid][lead])||!Double.isFinite(made[bid][lead])||made[bid][lead]<0||made[bid][lead]>1)
@@ -21,6 +22,7 @@ public final class OpeningBidEvidence {
   }
   worlds++;
  }
+
  public Plan best() {
   if(worlds==0)throw new IllegalStateException("An opening plan requires observed worlds");
   int bestBid=allowed.get(0),bestLead=0;

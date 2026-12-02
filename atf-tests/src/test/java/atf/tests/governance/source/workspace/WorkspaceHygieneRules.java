@@ -20,11 +20,13 @@ final class WorkspaceHygieneRules {
         policy.path("projectRootOwners").forEach(owner -> names.add(rootOwner(owner.asText())));
         return Set.copyOf(names);
     }
+
     private static String rootOwner(String owner) {
         if (owner.isBlank() || owner.contains("/") || owner.contains("\\") || owner.equals(".") || owner.equals(".."))
             throw new IllegalArgumentException("Expected a direct project-root owner: " + owner);
         return owner;
     }
+
     private static String first(String module) {
         if (module.isBlank() || module.startsWith("/") || module.contains("\\") || module.contains(":"))
             throw new IllegalArgumentException("Expected a relative module owner: " + module);
@@ -32,6 +34,7 @@ final class WorkspaceHygieneRules {
             throw new IllegalArgumentException("Expected a canonical module owner: " + module);
         return module.split("/")[0];
     }
+
     static List<Finding> inspect(Path root, Set<String> registered) throws IOException {
         var findings = new ArrayList<Finding>();
         try (var entries = Files.list(root)) {
@@ -48,5 +51,6 @@ final class WorkspaceHygieneRules {
         }
         return List.copyOf(findings);
     }
+
     private WorkspaceHygieneRules() { }
 }

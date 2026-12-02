@@ -10,7 +10,9 @@ import java.util.*;
 public final class RoundFourGameOracle {
     public record Comparison(String name,Object expected,Object actual,boolean passed) { }
     public record Checkpoint(String owner,String title,Object context,List<Comparison> comparisons) { }
-    private RoundFourGameOracle(){};
+    private RoundFourGameOracle(){}
+
+;
     public @SuppressWarnings("unchecked") static List<Checkpoint> audit(Map<String,Object> game){
         var checks=new ArrayList<Checkpoint>();String id=(String)game.get("id");var hands=(List<Map<String,Object>>)game.get("hands");
         List<Integer> sizes=new ArrayList<>(List.of(1,1,1,1,2,3,4,5,6,7,8,8,8,8,7,6,5,4,3,2,1,1,1,1));
@@ -40,8 +42,12 @@ public final class RoundFourGameOracle {
         }
         checks.add(new Checkpoint(id+"/final","Final scores",Map.of("games",1,"hands",hands.size()),List.of(compare("Final score vector",Arrays.stream(total).boxed().toList(),game.get("finalScores")))));return checks;
     }
+
     private static Comparison compare(String name,Object expected,Object actual){return new Comparison(name,expected,actual,Objects.equals(expected,actual));}
+
     private static int integer(Object x){return ((Number)x).intValue();}
+
     private static int suit(String c){return "SHCD".indexOf(c.charAt(c.length()-1));}
+
     private static int rank(String c){return switch(c.substring(0,c.length()-1)){case "A"->14;case "K"->13;case "Q"->12;case "J"->11;default->Integer.parseInt(c.substring(0,c.length()-1));};}
 }

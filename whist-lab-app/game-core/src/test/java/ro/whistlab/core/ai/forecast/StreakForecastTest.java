@@ -17,6 +17,7 @@ atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "actual"
 assertEquals("bonus="+bonus+" p="+p+" future="+future+" counter="+streak,enumerate(future,0,streak,bonus,p)-zero,actual[streak+4],1e-10); }
             }
     }
+
     // Enumerates every exact/miss sequence; intentionally does not call RomanianScoring or the DP.
     private static double enumerate(List<Integer> sizes,int index,int streak,int bonus,double p){
         if(index==sizes.size())return 0;double result=0;
@@ -26,6 +27,7 @@ assertEquals("bonus="+bonus+" p="+p+" future="+future+" counter="+streak,enumera
             result+=(exact?p:1-p)*(award+enumerate(sizes,index+1,next,bonus,p));
         }return result;
     }
+
     @Test public void noEligibleFutureMeansNoPhantomBonusAndBothRewardsUseTheSamePenalty(){
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 9, "declared constant 2", 1, "declared constant 3", 10, "declared constant 4", .7, "declared constant 5", 0, "declared constant 6", 6, "declared constant 7", 2, "declared constant 8", .6, "declared constant 9", 8, "declared constant 10", 1e-12, "declared constant 11", 3, "declared constant 12", 5, "declared constant 13", -2);
@@ -35,6 +37,7 @@ assertEquals("bonus="+bonus+" p="+p+" future="+future+" counter="+streak,enumera
         assertEquals(-2,StreakForecast.constantRate(List.of(2),10,.6)[0],1e-12);
         assertEquals(-2,StreakForecast.constantRate(List.of(2),5,.6)[0],1e-12);
     }
+
     @Test public void invalidInputsAreRejectedAndCalibratedRatesHaveAnExplicitDomain(){
         for(double p:new double[]{-.01,1.01,Double.NaN,Double.POSITIVE_INFINITY}){
 atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "p", p);

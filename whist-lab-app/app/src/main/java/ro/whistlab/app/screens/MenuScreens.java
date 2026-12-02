@@ -43,6 +43,7 @@ public final class MenuScreens {
         captionLayout.topMargin = views.dp(8);
         page.addView(caption, captionLayout);
     }
+
     public void instructions(WhistUiText copy, java.util.function.Consumer<HowToPlay.Language> changed, Runnable back) {
         HowToPlay.Language language = copy.language();
         LinearLayout page=views.page(HowToPlay.title(language),language==HowToPlay.Language.RO
@@ -51,6 +52,7 @@ public final class MenuScreens {
         for(var section:HowToPlay.sections(language))views.addRule(page,section.title(),section.explanation());
         views.addButton(page,copy.back(),"btn_instructions_back",true,back,true);
     }
+
     public void languagePicker(LinearLayout parent, WhistUiText copy, java.util.function.Consumer<HowToPlay.Language> changed) {
         home.languagePicker(parent,copy.languageLabel(),
                 copy.language()==HowToPlay.Language.EN?0:1,

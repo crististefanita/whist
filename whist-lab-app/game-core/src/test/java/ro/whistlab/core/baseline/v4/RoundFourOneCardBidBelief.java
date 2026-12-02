@@ -11,6 +11,7 @@ final class RoundFourOneCardBidBelief {
     private static final double[][] BID_ONE={{0.50000000000000000,0.50000000000000000,0.01,0.01,0.01,0.01,0.099173553719008267,0.074074074074074070,0.16071428571428573,0.66666666666666663,0.50000000000000000,0.88095238095238093,0.94545454545454544,0.50000000000000000,0.93548387096774188,0.50000000000000000,0.99,0.50000000000000000,0.99,0.99},
         {0.01,0.01,0.01,0.50000000000000000,0.50000000000000000,0.50000000000000000,0.50000000000000000,0.50000000000000000,0.50000000000000000,0.77272727272727271,0.50000000000000000,0.94936708860759489,0.92857142857142860,0.50000000000000000,0.99,0.50000000000000000,0.99,0.50000000000000000,0.99,0.99}};
     private RoundFourOneCardBidBelief(){}
+
     static double probability(RoundFourMonteCarloAi.View v){
         if(v.seats().size()!=4||!v.mode().isRomanian()||v.turnedCard()==null)return RoundFourMonteCarloAi.oneCardWinProbability(v);
         int own=id(v.hand().get(0)),turned=id(v.turnedCard()),leader=(v.dealer()+1)%4;int[] actor=new int[3];int at=0;
@@ -24,8 +25,12 @@ final class RoundFourOneCardBidBelief {
         for(int a=0;a<pool.size();a++)for(int b=0;b<pool.size();b++)if(b!=a)for(int c=0;c<pool.size();c++)if(c!=a&&c!=b){world[actor[0]]=id(pool.get(a));world[actor[1]]=id(pool.get(b));world[actor[2]]=id(pool.get(c));double weight=likelihood[actor[0]][world[actor[0]]]*likelihood[actor[1]][world[actor[1]]]*likelihood[actor[2]][world[actor[2]]];all+=weight;int best=leader;for(int s=0;s<4;s++)if(power(world[s],world[leader]/13,v.trump().ordinal())>power(world[best],world[leader]/13,v.trump().ordinal()))best=s;if(best==v.seat())win+=weight;}
         return win/all;
     }
+
     static double prior(int own,boolean leader,int turned){int trump=turned/13,suit=own/13,rank=own%13,pool=0,threat=0,lower=0;for(int s=0;s<4;s++)for(int r=5;r<13;r++){int c=s*13+r;if(c==own||c==turned)continue;pool++;if(s==suit&&r<rank)lower++;if(suit==trump?s==suit&&r>rank:s==trump||s==suit&&r>rank)threat++;}return suit==trump||leader?avoid(pool,threat,3):lower/(double)pool*avoid(pool-1,threat,2);}
+
     private static double avoid(int pool,int threats,int n){double p=1;for(int i=0;i<n;i++)p*=Math.max(0,pool-threats-i)/(double)(pool-i);return p;}
+
     private static int power(int c,int led,int trump){return (c/13==trump?200:c/13==led?100:0)+c%13;}
+
     private static int id(Card c){return c.suit().ordinal()*13+c.rank()-2;}
 }

@@ -37,6 +37,7 @@ class ProofRuntimeIdentityUnitTest {
         Files.createDirectory(parent.resolve("component-jvm-temp"));
         return Files.createDirectory(parent.resolve("project"));
     }
+
     private static List<String> options(Path stage) {
         return List.of("-Xmx256m", "-Djava.io.tmpdir=" + stage.getParent().resolve("component-jvm-temp"));
     }

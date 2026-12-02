@@ -77,9 +77,11 @@ class PairedSanityComponentTest {
     }
 
     private static UiSanityPlan plan() throws Exception { return UiSanityPlan.load(WhistLabScenario.checkoutRoot().resolve("config/table-sanity-plan.json")); }
+
     private AndroidUiFlowTrace trace() throws Exception {
         return new AndroidUiFlowTrace(root, "paired", "Paired sanity fixture", "Fixture", "atf.android.journal", "ro.whistlab.app", List.of("component"));
     }
+
     private void checkpoint(AndroidUiFlowTrace trace, String step, boolean captured, AtfReportStatus status) throws Exception {
         Path png = captured ? Files.write(root.resolve(step + ".png"), Base64.getDecoder().decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a7XcAAAAASUVORK5CYII=")) : null;
         var action = new AtfUiActionRecord(1, "Observe " + step, step, "captured", "captured", 1, status, AtfUiEvidenceSource.OBSERVE);

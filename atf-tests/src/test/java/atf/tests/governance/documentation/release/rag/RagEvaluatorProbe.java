@@ -27,11 +27,13 @@ final class RagEvaluatorProbe {
     static String check(JsonNode verdict, String code) {
         return findCheck(verdict, code).path("status").asText();
     }
+
     static List<String> details(JsonNode verdict, String code) {
         List<String> values = new ArrayList<>();
         for (JsonNode value : findCheck(verdict, code).path("details")) values.add(value.asText());
         return values;
     }
+
     static JsonNode findCheck(JsonNode verdict, String code) {
         for (JsonNode row : verdict.path("checks")) if (row.path("code").asText().equals(code)) return row;
         return com.fasterxml.jackson.databind.node.NullNode.getInstance();

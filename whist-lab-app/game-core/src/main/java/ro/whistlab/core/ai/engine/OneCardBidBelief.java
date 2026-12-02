@@ -17,10 +17,12 @@ public final class OneCardBidBelief {
             Set.of(GameMode.ROMANIAN_WHIST, GameMode.LONG_ROMANIAN), 4, true);
 
     public static Domain domain() { return DOMAIN; }
+
     public static boolean isOneCardAuction(MonteCarloAi.View view) {
         return view.handSize() == DOMAIN.handSize() && view.hand().size() == DOMAIN.privateCards()
                 && view.trick().size() == DOMAIN.trickCards() && view.history().size() == DOMAIN.historyCards();
     }
+
     public static boolean usesConditionedBids(MonteCarloAi.View view) {
         return view.seats().size() == DOMAIN.conditionedSeats() && DOMAIN.conditionedModes().contains(view.mode())
                 && (!DOMAIN.turnedCardRequired() || view.turnedCard() != null);
@@ -29,6 +31,7 @@ public final class OneCardBidBelief {
     private static final double[][] BID_ONE={{0.50000000000000000,0.50000000000000000,0.01,0.01,0.01,0.01,0.099173553719008267,0.074074074074074070,0.16071428571428573,0.66666666666666663,0.50000000000000000,0.88095238095238093,0.94545454545454544,0.50000000000000000,0.93548387096774188,0.50000000000000000,0.99,0.50000000000000000,0.99,0.99},
         {0.01,0.01,0.01,0.50000000000000000,0.50000000000000000,0.50000000000000000,0.50000000000000000,0.50000000000000000,0.50000000000000000,0.77272727272727271,0.50000000000000000,0.94936708860759489,0.92857142857142860,0.50000000000000000,0.99,0.50000000000000000,0.99,0.50000000000000000,0.99,0.99}};
     private OneCardBidBelief(){}
+
     public static double probability(MonteCarloAi.View v){
         if(!usesConditionedBids(v))return MonteCarloAi.oneCardWinProbability(v);
         int own=id(v.hand().get(0)),turned=id(v.turnedCard()),leader=(v.dealer()+1)%4;int[] actor=new int[3];int at=0;
@@ -53,8 +56,12 @@ public final class OneCardBidBelief {
         }
         return GameRules.allowedBids(1, prior, true).size() > 1;
     }
+
     static double prior(int own,boolean leader,int turned){int trump=turned/13,suit=own/13,rank=own%13,pool=0,threat=0,lower=0;for(int s=0;s<4;s++)for(int r=5;r<13;r++){int c=s*13+r;if(c==own||c==turned)continue;pool++;if(s==suit&&r<rank)lower++;if(suit==trump?s==suit&&r>rank:s==trump||s==suit&&r>rank)threat++;}return suit==trump||leader?avoid(pool,threat,3):lower/(double)pool*avoid(pool-1,threat,2);}
+
     private static double avoid(int pool,int threats,int n){double p=1;for(int i=0;i<n;i++)p*=Math.max(0,pool-threats-i)/(double)(pool-i);return p;}
+
     private static int power(int c,int led,int trump){return (c/13==trump?200:c/13==led?100:0)+c%13;}
+
     private static int id(Card c){return c.suit().ordinal()*13+c.rank()-2;}
 }

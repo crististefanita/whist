@@ -11,6 +11,7 @@ import java.util.*;import java.lang.reflect.*;import org.junit.Test;import org.j
 public class FrozenContinuationContractTest extends atf.gradle.audit.GradleAuditedTest {
  @Parameterized.Parameters(name="cards={0},trump={1}")public static Collection<Object[]> cases(){var out=new ArrayList<Object[]>();for(int size=2;size<=8;size++)for(Trump trump:List.of(Trump.NO_TRUMP,Trump.SPADES))out.add(new Object[]{size,trump});return out;}
  final int size;final Trump trump;public FrozenContinuationContractTest(int size,Trump trump){this.size=size;this.trump=trump;}
+
  @Test public void expertCardContinuationKeepsTheFrozenV6Policy()throws Exception{
   var deck=new ArrayList<Card>();for(Suit suit:Suit.values())for(int rank=7;rank<=14;rank++)deck.add(new Card(suit,rank));Collections.shuffle(deck,new Random(9800+size+trump.ordinal()*91L));var world=new ArrayList<List<Card>>();for(int seat=0;seat<4;seat++)world.add(new ArrayList<>(deck.subList(seat*size,(seat+1)*size)));
   int[] goals={1,0,1,0};var view=RolloutPolicyRegressionTest.view(world,0,3,trump,List.of(),goals);var old=RolloutPolicyRegressionTest.frozenView(view);Card first=world.get(0).get(0);

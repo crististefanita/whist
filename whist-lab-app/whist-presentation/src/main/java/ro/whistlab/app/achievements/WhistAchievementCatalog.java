@@ -47,12 +47,15 @@ public final class WhistAchievementCatalog {
                     || descriptionEn == null || descriptionEn.isBlank())
                 throw new IllegalArgumentException("Achievements require Romanian and English copy");
         }
+
         public String title(boolean romanian) { return romanian ? titleRo : titleEn; }
+
         public String description(boolean romanian) { return romanian ? descriptionRo : descriptionEn; }
     }
 
     public record Group(int number, String titleRo, String titleEn, List<Goal> goals) {
         public Group { goals = List.copyOf(goals); }
+
         public String title(boolean romanian) { return romanian ? titleRo : titleEn; }
     }
 
@@ -61,8 +64,11 @@ public final class WhistAchievementCatalog {
     private static final Map<String, Goal> BY_ID = GOALS.stream().collect(Collectors.toUnmodifiableMap(Goal::id, goal -> goal));
 
     private WhistAchievementCatalog() { }
+
     public static List<Goal> goals() { return GOALS; }
+
     public static List<Group> groups() { return GROUPS; }
+
     public static Goal goal(String id) {
         Goal goal = BY_ID.get(id);
         if (goal == null) throw new IllegalArgumentException("Unknown achievement: " + id);

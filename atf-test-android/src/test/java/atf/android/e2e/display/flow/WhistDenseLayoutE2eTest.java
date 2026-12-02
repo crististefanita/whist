@@ -168,6 +168,7 @@ class WhistDenseLayoutE2eTest {
                 evidence.stream().filter(path -> path.toString().endsWith(".xml")).toList());
         for (var check : recordedChecks) assertTrue(check.passed(), check.name() + ": " + check.actual());
     }
+
     private static List<ResponsiveDisplayProfile> profiles(String configured) {
         if (configured == null || configured.isBlank()) {
             return List.of(new ResponsiveDisplayProfile(720, 1280, 360),
@@ -177,25 +178,32 @@ class WhistDenseLayoutE2eTest {
         }
         return ResponsiveDisplayProfile.parse(configured);
     }
+
     private static AtfAssertion check(String name, Object expected, Object actual, boolean passed) {
         return new AtfAssertion(name, String.valueOf(expected), String.valueOf(actual), passed);
     }
+
     private static List<AndroidUiDriver.Bounds> seats(AndroidUiDriver ui, String xml) throws Exception {
         var seats = new ArrayList<AndroidUiDriver.Bounds>();
         for (String value : ui.descriptions(xml)) if (value.contains(". Bid ") && value.contains(". Score ")) seats.add(ui.boundsForDescription(xml, value));
         return seats;
     }
+
     private static String digest(List<AndroidUiDriver.Bounds> bounds) {
         return bounds.stream().map(b -> b.left() + "," + b.top() + ":" + b.right() + "," + b.bottom()).collect(java.util.stream.Collectors.joining("; "));
     }
+
     private static HandIndexAudit.Box box(AndroidUiDriver.Bounds b) { return new HandIndexAudit.Box(b.left(), b.top(), b.right(), b.bottom()); }
+
     private static boolean overlaps(AndroidUiDriver.Bounds a, AndroidUiDriver.Bounds b) {
         return a.left() < b.right() && a.right() > b.left() && a.top() < b.bottom() && a.bottom() > b.top();
     }
+
     private static String override(String output, String property) {
         var match = Pattern.compile("(?m)^Override " + property + ":\\s*(\\S+)").matcher(output);
         return match.find() ? match.group(1) : "reset";
     }
+
     private static int effectiveDensity(AdbClient adb) throws Exception {
         String output = adb.run("shell", "wm", "density").output();
         String value = override(output, "density");

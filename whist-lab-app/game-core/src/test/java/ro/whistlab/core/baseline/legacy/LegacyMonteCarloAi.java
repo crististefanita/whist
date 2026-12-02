@@ -22,6 +22,7 @@ public final class LegacyMonteCarloAi {
                 List<Card> hand, List<Seat> seats, List<PlayedCard> trick, List<PlayedCard> history) {
             this(mode,trump,seat,dealer,handSize,hand,seats,trick,history,null);
         }
+
         public View {
             hand=List.copyOf(hand);seats=List.copyOf(seats);trick=List.copyOf(trick);history=List.copyOf(history);
         }

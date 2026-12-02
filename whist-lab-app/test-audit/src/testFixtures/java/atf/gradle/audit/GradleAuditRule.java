@@ -12,11 +12,13 @@ import org.junit.runners.model.Statement;
 public final class GradleAuditRule implements TestRule {
     private final Object instance;
     public GradleAuditRule(Object instance) { this.instance = java.util.Objects.requireNonNull(instance); }
+
     @Override public Statement apply(Statement base, Description description) {
         return new Statement() {
             @Override public void evaluate() throws Throwable { run(base, description); }
         };
     }
+
     private void run(Statement base, Description description) throws Throwable {
         var input = GradleInputs.open(instance);
         var display = new AssertionValueDisplay(4096, (name, value) -> value, projection -> {

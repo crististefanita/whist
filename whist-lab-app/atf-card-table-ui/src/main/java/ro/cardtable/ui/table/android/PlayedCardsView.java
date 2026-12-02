@@ -21,6 +21,7 @@ public final class PlayedCardsView {
     private final Context context;
     private final boolean compact;
     public PlayedCardsView(Context context, boolean compact) { this.context = context; this.compact = compact; }
+
     public View build(List<PlayedCardContent> plays, PlayedCardMetrics.Layout layout, String description) {
         FrameLayout cards = new FrameLayout(context);
         cards.setContentDescription(description);
@@ -80,6 +81,7 @@ public final class PlayedCardsView {
         }
         return cards;
     }
+
     private FrameLayout rowFor(FrameLayout cards, int index) {
         return (FrameLayout) cards.getChildAt(index);
     }
@@ -92,6 +94,7 @@ public final class PlayedCardsView {
         view.setTextColor(PlayedCardStyle.PLAYER);
         return view;
     }
+
     private int dp(int value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
     }

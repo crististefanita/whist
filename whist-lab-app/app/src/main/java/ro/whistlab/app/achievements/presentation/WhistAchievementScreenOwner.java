@@ -10,6 +10,7 @@ public final class WhistAchievementScreenOwner {
     private boolean reopen;
 
     public AchievementScreen.State state() { return state; }
+
     public boolean reopen() { return reopen; }
 
     public void restore(Bundle activity) {

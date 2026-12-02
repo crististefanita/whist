@@ -26,6 +26,7 @@ public final class WindowContent {
     }
 
     public static int widthDp(Context context) { return dimensionDp(context, true); }
+
     public static int heightDp(Context context) { return dimensionDp(context, false); }
 
     private static int dimensionDp(Context context, boolean horizontal) {

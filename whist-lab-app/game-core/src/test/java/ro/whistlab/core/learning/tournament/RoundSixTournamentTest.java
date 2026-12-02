@@ -30,6 +30,7 @@ public class RoundSixTournamentTest extends atf.gradle.audit.GradleAuditedTest {
     }
     private final String role,opponent;private final int seed,seat;
     public RoundSixTournamentTest(String role,String opponent,int seed,int seat){this.role=role;this.opponent=opponent;this.seed=seed;this.seat=seat;}
+
     @Test public void completePairedGamesMatchTheIndependentRuleAndScoreOracle()throws Exception{
         String output=required("whist.round6.output"),corpus=required("whist.round6.corpus"),candidate=required("whist.round6.candidate");String phase=System.getProperty("whist.round6.phase","development");
 
@@ -59,11 +60,15 @@ public class RoundSixTournamentTest extends atf.gradle.audit.GradleAuditedTest {
         catch(Exception error){receipt.put("status","ERROR");receipt.put("failure",error.toString());throw error;}
         finally{receipt.put("endedAt",Instant.now().toString());receipt.put("durationNanos",System.nanoTime()-begin);write(receiptFile,receipt);}
     }
+
     static Map<String,String> policyHashes()throws Exception{
         var hashes=new TreeMap<String,String>();Path project=Path.of(System.getProperty("user.dir")).getParent();
         for(String file:List.of("game-core/src/main/java/ro/whistlab/core/ai/policy/AiPolicy.java","game-core/src/main/java/ro/whistlab/core/ai/engine/MonteCarloAi.java","game-core/src/main/java/ro/whistlab/core/ai/engine/ContractEndgame.java","game-core/src/main/java/ro/whistlab/core/ai/engine/OneCardBidBelief.java","game-core/src/main/java/ro/whistlab/core/ai/engine/LateDiscard.java","ai-lab/src/main/java/ro/whistlab/coach/IndependentPlayer.java","ai-lab/src/main/java/ro/whistlab/coach/OneCardBidBelief.java"))hashes.put(file,HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(project.resolve(file)))));return hashes;
     }
+
     private static int number(String key,int fallback){String raw=System.getProperty(key,"");return raw.isBlank()?fallback:Integer.parseInt(raw);}
+
     private static String required(String key){String value=System.getProperty(key,"");assertFalse("Missing "+key,value.isBlank());return value;}
+
     static void write(Path file,Object data)throws Exception{Path temporary=Files.createTempFile(file.getParent(),"receipt-",".tmp");Files.writeString(temporary,JSON.writerWithDefaultPrettyPrinter().writeValueAsString(data)+"\n");try{Files.move(temporary,file,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}catch(AtomicMoveNotSupportedException unavailable){Files.move(temporary,file,StandardCopyOption.REPLACE_EXISTING);}}
 }

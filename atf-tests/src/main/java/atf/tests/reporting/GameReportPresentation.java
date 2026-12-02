@@ -16,6 +16,7 @@ final class GameReportPresentation {
     boolean policyPublished;
     IllegalArgumentException refusal;
     GameReportPresentation(GameReportPolicy policy) { this.policy = policy; }
+
     List<ReportObservation> required(ReportObservation observation) {
         var fields = new ArrayList<>(observation.fields().stream()
                 .map(f -> new ReportField(f.name(), redactor.redactField(f.name(), f.value()))).toList());
@@ -36,6 +37,7 @@ final class GameReportPresentation {
         }
         return List.copyOf(result);
     }
+
     boolean retainOptional(ReportObservation observation) {
         long characters = 0;
         for (var field : observation.fields()) characters = Math.addExact(characters, redactor.redactField(field.name(), field.value()).length());
@@ -49,6 +51,7 @@ final class GameReportPresentation {
         if (keep) { retainedItems++; retainedCharacters = Math.addExact(retainedCharacters, characters); }
         return keep;
     }
+
     ReportObservation configuration() {
         return new ReportObservation("Game report presentation — effective policy", List.of(
                 new ReportField("Mode", policy.mode().name()), new ReportField("Assertion preview", "240 characters"),
@@ -61,6 +64,7 @@ final class GameReportPresentation {
                 new ReportField("Budget scope", "Optional context only. SUMMARY omits optional context; AUTO retains within budget; FULL refuses an incomplete projection.")),
                 List.of(), List.of());
     }
+
     ReportObservation inventory() {
         return new ReportObservation("Optional game context — cumulative run inventory", List.of(
                 new ReportField("Original / retained / omitted items", originalItems + " / " + retainedItems + " / " + (originalItems - retainedItems)),

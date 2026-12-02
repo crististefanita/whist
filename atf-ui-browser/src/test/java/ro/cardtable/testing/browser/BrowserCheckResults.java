@@ -21,12 +21,15 @@ public final class BrowserCheckResults implements AutoCloseable {
         file = output.resolve("browser-ui-checks.json");
         Files.createFile(file);
     }
+
     public void add(Result result) {
         if (closed) throw new IllegalStateException("Browser results are already published");
         if (results.stream().anyMatch(prior -> prior.id().equals(result.id()))) throw new IllegalArgumentException("Duplicate browser case: " + result.id());
         results.add(result);
     }
+
     public boolean failed() { return results.isEmpty() || results.stream().anyMatch(result -> !result.status().equals("PASS")); }
+
     @Override public void close() throws IOException {
         if (closed) return;
         Files.writeString(file, new Gson().toJson(results), StandardOpenOption.TRUNCATE_EXISTING);

@@ -27,10 +27,13 @@ public final class AndroidComponentAudit implements ComponentAuditAdapter {
                     return new AndroidComponentPublication(run, identity, inputs);
                 });
     public static AndroidComponentAudit extension() { return new AndroidComponentAudit(); }
+
     @Override public ComponentAuditExtension auditExtension() { return audit; }
+
     @Override public boolean supportsParameter(ParameterContext parameter, ExtensionContext context) {
         return parameter.getParameter().getType() == ComponentInputs.class || audit.supportsParameter(parameter, context);
     }
+
     @Override public Object resolveParameter(ParameterContext parameter, ExtensionContext context) {
         return parameter.getParameter().getType() == ComponentInputs.class
                 ? java.util.Objects.requireNonNull(context.getStore(INPUTS).get(ComponentInputs.class, ComponentInputs.class))

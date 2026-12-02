@@ -101,6 +101,7 @@ class HierarchyContractComponentTest {
             @Override public AdbClient.Result run(String... arguments) {
                 throw new AssertionError("A hierarchy contract must not command a device");
             }
+
             @Override public AdbClient.BinaryResult runBinary(String... arguments) {
                 throw new AssertionError("A hierarchy contract must not capture a device");
             }

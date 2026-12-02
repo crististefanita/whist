@@ -5,6 +5,7 @@ import ro.cardtable.ui.observation.RenderedSurface;
 /** Independent oracle for native and DOM measurements; does not call a layout policy. */
 public final class RenderedSurfaceAudit {
     private RenderedSurfaceAudit() { }
+
     public static void visible(RenderedSurface surface, double tolerancePixels) {
         tolerance(tolerancePixels);
         for (var region : surface.regions()) {
@@ -16,6 +17,7 @@ public final class RenderedSurfaceAudit {
                     throw new AssertionError("CLIPPED_TEXT: " + region.id() + "; line=" + line);
         }
     }
+
     public static void stable(RenderedSurface before, RenderedSurface after, double toleranceLogical) {
         tolerance(toleranceLogical);
         visible(before, toleranceLogical * before.scale());
@@ -34,10 +36,12 @@ public final class RenderedSurfaceAudit {
         }
         SurfaceContinuity.verify(new SurfaceObservation(left), new SurfaceObservation(right), toleranceLogical);
     }
+
     private static SurfaceObservation.Bounds logical(RenderedSurface.Box box, double scale) {
         return new SurfaceObservation.Bounds(box.left()/scale, box.top()/scale,
                 (box.right()-box.left())/scale, (box.bottom()-box.top())/scale);
     }
+
     private static void tolerance(double value) {
         if (!Double.isFinite(value) || value < 0) throw new IllegalArgumentException("INVALID_RENDER_TOLERANCE");
     }

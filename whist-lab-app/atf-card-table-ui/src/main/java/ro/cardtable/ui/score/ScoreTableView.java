@@ -34,6 +34,7 @@ public class ScoreTableView extends LinearLayout {
             view.setTag(row.id());
         }
     }
+
     private LinearLayout addRow(List<ScoreTableContent.Column> columns, List<ScoreTableContent.Cell> values,
             boolean header, boolean highlighted, int index) {
         var row = new LinearLayout(getContext()); row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(dp(8), 0, dp(8), 0);
@@ -56,5 +57,6 @@ public class ScoreTableView extends LinearLayout {
         addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(header ? ScoreGridStyle.HEADER_DP : ScoreGridStyle.ROW_DP)));
         return row;
     }
+
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
 }

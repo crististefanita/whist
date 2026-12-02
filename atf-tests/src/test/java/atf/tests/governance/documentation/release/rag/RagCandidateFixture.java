@@ -136,5 +136,6 @@ record RagCandidateFixture(Path candidate, Path source, Path plan, Path output, 
     }
 
     static String hash(Path file) throws Exception { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))); }
+
     static String hashText(String value) throws Exception { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8))); }
 }

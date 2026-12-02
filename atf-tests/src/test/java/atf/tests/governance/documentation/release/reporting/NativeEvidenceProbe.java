@@ -16,6 +16,7 @@ import static atf.testkit.assertions.AuditedAssertions.assertEquals;
 /** The release guard uses the same native-source admission as the RAG evaluator. */
 final class NativeEvidenceProbe {
     private NativeEvidenceProbe() { }
+
     static void verify(Path release, String group, JsonNode receipt, Path work) throws Exception {
         Files.createDirectories(work);
         var json = new ObjectMapper();

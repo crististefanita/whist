@@ -35,6 +35,7 @@ public final class TestLayerRules {
         }
         return List.copyOf(result);
     }
+
     public static Map<String, List<String>> suiteSelectors(String source, Map<String, String> knownTypes) {
         var unit = JavaTestDeclarations.parse(source);
         var selectors = new HashMap<>(unit.types().getFirst().selectors());
@@ -42,9 +43,11 @@ public final class TestLayerRules {
                 .map(name -> unit.qualified(name, knownTypes)).toList());
         return Map.copyOf(selectors);
     }
+
     public static boolean isConcreteExecutable(String source) {
         return JavaTestDeclarations.parse(source).types().stream().anyMatch(TestLayerRules::executable);
     }
+
     public static List<String> declaredLayers(String source, Map<String, String> annotations) {
         return declaredAnnotations(source, annotations, LAYER_ANNOTATIONS);
     }

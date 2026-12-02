@@ -146,6 +146,7 @@ public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleA
         assertEquals("Every declared region, pair and anchor in the Cartesian grid was checked", expectedPairs, checks.checkedPairs());
         checks.publish();
     }
+
     @Test public void nineBidsAtFourSeatsCannotOverlapTheSideNames() {
         var actions = BidGridMetrics.actionLayout(9, 353, 1f);
         int height = TableGeometry.minimumHeight(4, 70, actions.centerHeightDp(), 8);

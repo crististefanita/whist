@@ -397,6 +397,7 @@ class AndroidUiFlowReportPublisherTest {
         }
         assertTrue(ImageIO.write(image, "png", path.toFile()), "The JDK PNG writer must be available");
     }
+
     private static org.jsoup.nodes.Element assertObservationCheckpoint(
             String markup, String actionPng, String observationPng, boolean identicalCapture) {
         var document = Jsoup.parse(markup, "", org.jsoup.parser.Parser.htmlParser().setTrackPosition(true));

@@ -15,6 +15,7 @@ class ReportHeapUnitTest {
         var file=Files.writeString(root.resolve("fixture.txt"),"<html><pre>owner=0; val</pre><p>Unrelated label</p><pre>ue=xxxx; final=0;</pre></html>");
         CapturedTextProbe.verify(file,1,4);
     }
+
     @Test void wrongOwnersTruncatedValuesAndPrefixOnlySuffixesAreRejected() throws Exception {
         for(String text:new String[]{"owner=1; value=xxxx; final=0;","owner=0; value=xxx; final=0;",
                 "owner=0; value=xxxx; final=01;","owner=0; value=xxxx; final=0"}){
@@ -22,6 +23,7 @@ class ReportHeapUnitTest {
             assertThrows(IOException.class,()->CapturedTextProbe.verify(file,1,4));
         }
     }
+
     @Test void invalidByteLimitsCannotBeginPublication() {
         for(long limit:new long[]{0,-1,Long.MIN_VALUE})
             assertThrows(IllegalArgumentException.class,()->ComponentReportPublication.publish(root.resolve("output.html"),limit,

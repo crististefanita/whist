@@ -62,6 +62,7 @@ public final class ReleaseBidContext {
             public AdbClient.Result run(String... args) throws java.io.IOException, InterruptedException {
                 verifyLease(); return adb.run(args);
             }
+
             public AdbClient.BinaryResult runBinary(String... args) throws java.io.IOException, InterruptedException {
                 verifyLease(); return adb.runBinary(args);
             }

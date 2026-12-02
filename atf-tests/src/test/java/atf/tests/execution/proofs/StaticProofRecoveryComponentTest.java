@@ -151,6 +151,7 @@ class StaticProofRecoveryComponentTest {
     }
 
     private long count(String name) throws Exception { return Files.readAllLines(root.resolve(name + ".count")).size(); }
+
     private static String output(CommandProcess.Output value) {
         return new String(value.stdout(), StandardCharsets.UTF_8) + value.stderr();
     }

@@ -94,6 +94,7 @@ class BrowserRunnerComponentTest {
             assertEquals("FAIL",result.status());assertTrue(result.observed().toString().contains("Original JavaScript error"));
         }
     }
+
     private WhistBrowserChecks.Check check(String id,WhistBrowserChecks.Scenario scenario) {
         return new WhistBrowserChecks.Check(new Browser.NewContextOptions().setViewportSize(414,896),output,id,"Controlled "+id,"The declared observation is ready",scenario);
     }

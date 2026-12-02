@@ -45,9 +45,11 @@ public class AiTrainingTournamentTest extends atf.gradle.audit.GradleAuditedTest
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "first", first, "held", held, "newPoints", newPoints, "newWins", newWins, "oldPoints", oldPoints, "oldWins", oldWins, "p", p, "pair", pair, "passed", passed, "seeds", seeds);
         assertTrue("New Expert regressed against at least one declared opponent family; retained every game",passed);
     }
+
     private static void save(Properties p,boolean held)throws Exception{String out=System.getProperty("whist.componentEvidence","");if(!out.isBlank()){Files.createDirectories(Path.of(out));try(var s=Files.newOutputStream(Path.of(out,held?"ai-heldout.properties":"ai-development.properties"))){p.store(s,"Paired same-deal same-seat normal games; all results retained");}}}
 
     private static int id(Card c){return c.suit().ordinal()*13+c.rank()-2;}
+
     private static Result play(long seed,int hero,Player policy,Player opponent){
         GameSession g=GameSession.newGame(atf.gradle.audit.GradleInputs.created("Game configuration before creation", new GameConfig(4,GameMode.ROMANIAN_WHIST,AiDifficulty.EXPERT,seed,SERIES_REWARD!=0,SERIES_REWARD==0?5:SERIES_REWARD)));int exact=0;long max=0;
         while(true){

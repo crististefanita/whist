@@ -47,6 +47,7 @@ public final class AndroidComponentRun implements AutoCloseable {
                     ? null : new atf.android.evidence.component.snapshot.ComponentCaptureJournal(Path.of(directory));
         } catch(java.io.IOException failure) {throw new java.io.UncheckedIOException(failure);}
     }
+
     /** Scoped republication of admitted original observations; this method never executes or evaluates a test. */
     public synchronized void includeCaptured(List<atf.android.evidence.component.snapshot.CapturedInvocation> saved,
             List<ReportObservation.Artifact> lineage) {
@@ -58,15 +59,18 @@ public final class AndroidComponentRun implements AutoCloseable {
         }
         this.lineage=List.copyOf(lineage);
     }
+
     public AssertionValueDisplay display() {
         return new AssertionValueDisplay(settings.assertionMaxDisplayCharacters(), redactor::redactField);
     }
+
     public AssertionValueDisplay display(ComponentInputs inputs) {
         return new AssertionValueDisplay(settings.assertionMaxDisplayCharacters(), redactor::redactField, projection -> {
             if (projection.truncated()) inputs.add("Full comparison value — " + projection.role() + " — "
                     + redactor.redactText(String.valueOf(projection.name())), projection.fullText());
         });
     }
+
     synchronized void capture(AssertionAuditReport.Identity identity, ComponentAssertionAudit.Result result, ComponentInputs inputs) {
         if (closed) throw new IllegalStateException("Component report owner is closed");
         long ordinal = invocations.stream().filter(invocation -> invocation.identity().testClass().equals(identity.testClass())
@@ -80,6 +84,7 @@ public final class AndroidComponentRun implements AutoCloseable {
         } catch(java.io.IOException failure) {throw new java.io.UncheckedIOException(failure);}
         invocations.add(new Invocation(identity, result, List.copyOf(captured), scenarioName));
     }
+
     @Override public synchronized void close() {
         if (closed) return;
         closed = true;
@@ -100,6 +105,7 @@ public final class AndroidComponentRun implements AutoCloseable {
         } catch (java.io.IOException failure) { throw new java.io.UncheckedIOException(failure); }
         finally { invocations.clear(); expectedProfile=null; }
     }
+
     private void render(Path staged) {
         var environment = ReportEnvironmentSnapshot.builder()
                 .put(ReportEnvironmentField.ENVIRONMENT, "JVM — no Android device")
@@ -116,12 +122,14 @@ public final class AndroidComponentRun implements AutoCloseable {
                     : atf.reporting.artifact.ReportArtifactProfile.Renderer.EXTENT, scenarios);
         }
     }
+
     private void verify(Path staged) {
         if (expectedProfile != null) {
             var inspection = atf.reporting.artifact.ReportArtifactInspector.inspect(staged, expectedProfile);
             if (!inspection.violations().isEmpty()) throw new IllegalStateException("Published component report differs from captured intent: " + inspection.violations());
         }
     }
+
     private atf.reporting.artifact.ReportArtifactProfile.Scenario publish(AtfReportPorts.Session session, Invocation invocation) {
         var id = invocation.identity();
         var phases = new ArrayList<atf.reporting.artifact.ReportArtifactProfile.Phase>();
@@ -186,13 +194,16 @@ public final class AndroidComponentRun implements AutoCloseable {
         }
         return new atf.reporting.artifact.ReportArtifactProfile.Scenario(id.testClass(), visibleLabel(invocation.scenarioName()), status(invocation.result().outcome()), phases);
     }
+
     /** Profile labels describe visible HTML text; publication retains the original labels and comparison bodies. */
     private String visibleLabel(String value) {
         return redactor.redactText(value).replaceAll("[\\t\\n\\r\\f \\u00a0]+", " ").trim();
     }
+
     private static AtfReportStatus status(ComponentAssertionAudit.Outcome outcome) {
         return switch (outcome) { case PASS -> AtfReportStatus.PASS; case FAIL -> AtfReportStatus.FAIL; case ABORTED -> AtfReportStatus.SKIP; };
     }
+
     private List<ReportObservation.Body> inputBodies(ComponentInputs.Entry input) {
         var parts = atf.android.evidence.text.EvidenceTextParts.split(
                 redactor.redactField(input.name(), input.value()), settings.bodyMaxDisplayCharacters());

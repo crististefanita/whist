@@ -7,10 +7,13 @@ public final class HowToPlay {
     public enum Language { RO, EN }
     public record Section(String id, String title, String explanation) { }
     private HowToPlay() { }
+
     private static Section section(Language language,String id,String roTitle,String enTitle,String ro,String en) {
         return new Section(id,language==Language.RO?roTitle:enTitle,language==Language.RO?ro:en);
     }
+
     public static String title(Language language) { return language==Language.RO?"AJUTOR — CUM SE JOACĂ":"HELP — HOW TO PLAY"; }
+
     public static List<Section> sections(Language language) {
         Objects.requireNonNull(language,"language");
         return List.of(
@@ -49,6 +52,7 @@ public final class HowToPlay {
                 "This guide describes standard Romanian Whist in Whist Lab. In Oh Hell you may discard or trump when void, and score tricks plus 10 for an exact contract. Long Romanian plays the 8–1–8 schedule: each hand size N in 1–8–1 becomes 9 − N. Descending cycles spades, hearts, clubs, diamonds, no trump. House rules may differ; tests here explicitly fix the profile and bonus.")
         );
     }
+
     public static String markdown(Language language) {
         var text=new StringBuilder("# ").append(title(language)).append("\n\n");
         if (language == Language.RO) {

@@ -304,6 +304,7 @@ public final class GameTablePhaseGeometryComponentTest extends atf.gradle.audit.
                 IllegalArgumentException.class,
                 () -> TableLayoutMetrics.centerReservation(3, 18, 353, 1f, viewport));
     }
+
     private static void matrixAt(atf.gradle.audit.matrix.ExhaustiveMatrixChecks matrix, Object... inputs) {
         matrix.at(java.util.Arrays.deepToString(inputs));
     }

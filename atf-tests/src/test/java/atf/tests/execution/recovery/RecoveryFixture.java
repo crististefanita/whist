@@ -21,10 +21,12 @@ final class RecoveryFixture {
     @AtfComponentTest @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
     public static class InterruptedCases {
         @Test @Order(1) void completed() throws Exception { Cases.observed("completed");AuditedAssertions.assertTrue(true,"The completed body survives process interruption"); }
+
         @Test @Order(2) void interrupted() throws Exception {
             if(!Cases.observed("interrupted")) Runtime.getRuntime().halt(23);
             AuditedAssertions.assertTrue(true,"Only the interrupted body is resumed");
         }
+
         @Test @Order(3) void pending() throws Exception { Cases.observed("pending");AuditedAssertions.assertTrue(true,"The previously unseen static body executes once"); }
     }
     @AtfComponentTest public static class Cases {
@@ -33,11 +35,15 @@ final class RecoveryFixture {
             Files.writeString(root.resolve(id+".count"),"executed\n",StandardOpenOption.CREATE,StandardOpenOption.APPEND);
             return Files.exists(root.resolve("allow-pass"));
         }
+
         @Test void alwaysPass() throws Exception { observed("pass");AuditedAssertions.assertEquals("retained value","retained value","The original successful comparison remains unchanged"); }
+
         @Test void controlledFailure() throws Exception { AuditedAssertions.assertTrue(observed("failure"),"Only the failing fixture changes on retry"); }
+
         @ParameterizedTest @ValueSource(ints={0,1}) void parameters(int value) throws Exception {
             boolean allowed=observed("parameter-"+value);AuditedAssertions.assertTrue(value==0 || allowed,"Parameter IDs remain distinct even when only one fails");
         }
+
         @Test void controlledAbort() throws Exception {
             boolean allowed=observed("abort");Assumptions.assumeTrue(allowed,"Controlled aborted invocation");
             AuditedAssertions.assertTrue(allowed,"The resumed invocation has an evaluated body");

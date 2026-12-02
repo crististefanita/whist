@@ -28,6 +28,7 @@ public final class WhistUiTextTest extends atf.gradle.audit.GradleAuditedTest {
         assertEquals("Romanian recovery message", "Partida salvată nu a putut fi citită. Datele au fost păstrate.",
                 new WhistUiText(HowToPlay.Language.RO).savedGameReadError());
     }
+
     @Test public void historyExplainsBidAndCumulativePointsAndBothSeriesMarkers() {
         var en = new WhistUiText(HowToPlay.Language.EN);
         var ro = new WhistUiText(HowToPlay.Language.RO);
@@ -59,6 +60,7 @@ public final class WhistUiTextTest extends atf.gradle.audit.GradleAuditedTest {
             assertTrue("ro.contains(seats + \" juc\\u0103tori: \" + example) must hold", ro.contains(seats + " jucători: " + example));
         }
     }
+
     @Test public void centralBidGridAdaptsColumnsAndReservesSpaceForEveryRow() {
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 0, "declared constant 2", 353, "declared constant 3", 1, "declared constant 4", 3, "declared constant 5", 2, "declared constant 6", 9, "declared constant 7", 400, "declared constant 8", 18, "declared constant 9", 5, "declared constant 10", 240);

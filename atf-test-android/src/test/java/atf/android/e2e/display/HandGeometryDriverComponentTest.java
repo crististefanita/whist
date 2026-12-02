@@ -43,6 +43,7 @@ class HandGeometryDriverComponentTest {
     private static AndroidUiDriver driver(Path out) throws Exception {
         return new AndroidUiDriver(new AndroidUiDriver.Device() {
             public AdbClient.Result run(String... args) { throw new AssertionError("No device call in a parsing contract"); }
+
             public AdbClient.BinaryResult runBinary(String... args) { throw new AssertionError("No capture in a parsing contract"); }
         }, out);
     }

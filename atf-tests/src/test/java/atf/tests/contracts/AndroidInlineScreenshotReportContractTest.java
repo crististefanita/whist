@@ -37,6 +37,7 @@ class AndroidInlineScreenshotReportContractTest {
         }
         String html=Files.readString(report);AuditedAssertions.assertTrue(html.contains(capture.base64Png()));AuditedAssertions.assertTrue(html.contains("observation-only.png"));AuditedAssertions.assertTrue(html.contains("Read captured instructions"));
     }
+
     @Test
     void rendersAndroidPngAsAnInlineUiCheckpoint() throws Exception {
         byte[] png;

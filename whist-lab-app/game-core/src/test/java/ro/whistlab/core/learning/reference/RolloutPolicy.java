@@ -11,6 +11,7 @@ import java.util.*;
 /** Test-only guide reference for the independent player. It does not select Expert production moves. */
 public final class RolloutPolicy {
     private RolloutPolicy() { }
+
     public static Card choose(MonteCarloAi.View view,List<List<Card>> world,List<PlayedCard> trick,int actor,int needed,Random random) {
         Suit led=trick.isEmpty()?null:trick.get(0).card().suit();
         List<Card> legal=GameRules.legalCards(world.get(actor),led,view.trump(),view.mode());

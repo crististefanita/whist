@@ -25,6 +25,7 @@ class OriginalWhistStateTest {
         AuditedAssertions.assertEquals(40,java.util.stream.IntStream.range(0,4).boxed().flatMap(p->state.hand(p).stream()).distinct().count());
         AuditedAssertions.assertArrayEquals(new int[]{0,0,0,0},state.scores[0]);
     }
+
     @Test void extractsOnlyTheTargetSaveFromCompressedPackageBackup()throws Exception {
         byte[] save=fixture();ByteArrayOutputStream bytes=new ByteArrayOutputStream();
         bytes.write("ANDROID BACKUP\n5\n1\nnone\n".getBytes(StandardCharsets.US_ASCII));
@@ -40,6 +41,7 @@ class OriginalWhistStateTest {
         Path file=temp.resolve("package.ab");Files.write(file,bytes.toByteArray());
         AuditedAssertions.assertArrayEquals(save,OriginalWhistState.saveFileFromBackup(file));
     }
+
     @Test void recognizesCompletedScoreTableEvenWhenTheAnimationFlagWasCleared()throws Exception {
         try(var in=getClass().getResourceAsStream("/original-whist/v4.5-complete-hand.save2")) {
             var state=OriginalWhistState.read(Objects.requireNonNull(in).readAllBytes());
@@ -48,6 +50,7 @@ class OriginalWhistStateTest {
             AuditedAssertions.assertArrayEquals(new int[]{10,15,2,3},state.scores[state.handIndex]);
         }
     }
+
     @Test void resumedScoreMaySerializeNextHandSizeWithoutChangingTheCompletedDeal()throws Exception {
         try(var in=getClass().getResourceAsStream("/original-whist/v4.5-resumed-score-next-size.save2")) {
             var state=OriginalWhistState.read(Objects.requireNonNull(in).readAllBytes());
@@ -57,11 +60,13 @@ class OriginalWhistStateTest {
             AuditedAssertions.assertArrayEquals(new int[]{77,122,138,103},state.scores[state.handIndex]);
         }
     }
+
     @Test void rejectsTruncationAndEncryptedBackup()throws Exception {
         AuditedAssertions.assertThrows(IOException.class,()->OriginalWhistState.read(Arrays.copyOf(fixture(),180)));
         Path file=temp.resolve("encrypted.ab");Files.writeString(file,"ANDROID BACKUP\n5\n1\nAES-256\n");
         AuditedAssertions.assertThrows(IOException.class,()->OriginalWhistState.saveFileFromBackup(file));
     }
+
     @Test void readsTheOriginalCompletionFlagWithoutExportingOtherPreferences()throws Exception {
         for(boolean value:List.of(false,true)) {
             byte[] map=("<map><boolean name=\"gameover\" value=\""+value+"\"/></map>").getBytes(StandardCharsets.UTF_8);
@@ -79,6 +84,7 @@ class OriginalWhistStateTest {
             AuditedAssertions.assertEquals(value,OriginalWhistState.gameOverFromBackup(backup));
         }
     }
+
     private byte[] fixture()throws IOException {
         try(var in=getClass().getResourceAsStream("/original-whist/v4.5-bidding.save2")){return Objects.requireNonNull(in).readAllBytes();}
     }

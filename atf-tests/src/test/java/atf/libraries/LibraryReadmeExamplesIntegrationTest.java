@@ -122,7 +122,9 @@ class LibraryReadmeExamplesIntegrationTest {
     }
 
     private static Path root() { return GovernanceProject.locateProjectRoot(); }
+
     private static String guide(String name) throws Exception { return Files.readString(root().resolve("lib/README." + name + ".md")); }
+
     private static String classpath() throws Exception {
         PlatformLibrarySurface.assertFlatLayout(root());
         String inherited = System.getProperty("surefire.test.class.path", System.getProperty("java.class.path"));
@@ -136,10 +138,12 @@ class LibraryReadmeExamplesIntegrationTest {
                     + java.io.File.pathSeparator + dependencies;
         }
     }
+
     private static String fence(String text, String language) {
         var match = Pattern.compile("(?s)```" + language + "\\R(.*?)\\R```").matcher(text);
         assertTrue(match.find(), "Missing " + language + " guide fragment"); return match.group(1);
     }
+
     private static Map<Path, String> identity() throws Exception {
         var result = new java.util.LinkedHashMap<Path, String>();
         try (var files = Files.list(root().resolve("lib"))) {

@@ -14,13 +14,17 @@ final class CapturedTextProbe extends HTMLEditorKit.ParserCallback {
     private int pre, matched;
     private String tail="";
     private CapturedTextProbe(int population,int characters){this.population=population;this.characters=characters;}
+
     static void verify(Path report,int population,int characters) throws IOException {
         var probe=new CapturedTextProbe(population,characters);
         try(var reader=Files.newBufferedReader(report)){new ParserDelegator().parse(reader,probe,true);}
         if(probe.matched!=population)throw new IOException("FULL_VALUE_PARITY: "+probe.matched+" / "+population);
     }
+
     @Override public void handleStartTag(HTML.Tag tag,MutableAttributeSet attributes,int position){if(tag==HTML.Tag.PRE)pre++;}
+
     @Override public void handleEndTag(HTML.Tag tag,int position){if(tag==HTML.Tag.PRE)pre--;}
+
     @Override public void handleText(char[] text,int position){
         if(pre<1||matched==population)return;
         String window=tail+new String(text);int start=0;

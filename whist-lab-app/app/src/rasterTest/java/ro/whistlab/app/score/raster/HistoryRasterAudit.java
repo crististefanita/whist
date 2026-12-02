@@ -91,8 +91,10 @@ public final class HistoryRasterAudit {
             if (x >= 0 && y >= 0 && x < image.getWidth() && y < image.getHeight() && image.getRGB(x, y) == ink) count++;
         return count;
     }
+
     private static void violation(int[] counts, String[] first, int contract, int x, int y) {
         counts[contract]++; if (first[contract] == null) first[contract] = x + "," + y;
     }
+
     private HistoryRasterAudit() { }
 }

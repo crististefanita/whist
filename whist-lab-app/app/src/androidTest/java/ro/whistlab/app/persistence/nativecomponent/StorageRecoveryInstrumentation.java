@@ -14,6 +14,7 @@ public final class StorageRecoveryInstrumentation extends Instrumentation {
         phase = arguments == null ? "" : arguments.getString("phase", "");
         start();
     }
+
     @Override public void onStart() {
         var result = new Bundle(); var checks = new NativeStorageChecks(getTargetContext());
         try {

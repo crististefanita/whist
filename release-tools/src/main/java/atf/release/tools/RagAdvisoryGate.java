@@ -137,8 +137,11 @@ public final class RagAdvisoryGate {
     public record Assessment(String verdict, String releaseVersion, String verdictSha256,
                              String candidateManifestSha256, int checks) {
         public boolean humanReviewRequired() { return true; }
+
         public boolean mayPromote() { return false; }
+
         public boolean maySign() { return false; }
+
         public boolean mayPublish() { return false; }
     }
 }

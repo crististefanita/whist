@@ -144,6 +144,7 @@ class TestChangeEditorialProofComponentTest {
     }
 
     private static String git(Fixture f, String... args) throws Exception { return TestChangeAdmissionFixture.git(f.source(), args); }
+
     private static void put(Path root, String file, String text) throws IOException {
         Path target = root.resolve(file); Files.createDirectories(target.getParent()); Files.writeString(target, text);
     }

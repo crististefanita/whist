@@ -152,9 +152,13 @@ public class TrickCollectionFlowComponentTest extends atf.gradle.audit.GradleAud
         GamePhase nextPhase;
 
         Harness(GameSession game) { this.game = game; }
+
         void enter() { navigation.show(AppNavigation.Screen.GAME); show(); }
+
         void suspend() { timeline.suspend(now); if (run != null) run.cancel(); }
+
         ControlledCollectionSurface surface() { return surfaces.get(surfaces.size() - 1); }
+
         void show() {
             if (!foreground || navigation.blocksAutomation()) return;
             timeline.resume(now);

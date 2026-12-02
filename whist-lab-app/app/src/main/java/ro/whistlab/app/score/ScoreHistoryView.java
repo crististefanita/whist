@@ -176,12 +176,14 @@ public final class ScoreHistoryView extends LinearLayout {
         row.setBackgroundColor(fill);
         return row;
     }
+
     private TextView text(LinearLayout row, String value, ToIntFunction<ScoreHistoryGridMetrics> width, boolean bold, boolean accessible) {
         TextView view = new TextView(getContext());
         style(view, value, bold, accessible);
         row.addView(view, size(view, width, -2));
         return view;
     }
+
     private void style(TextView view, String value, boolean bold, boolean accessible) {
         view.setText(value);
         view.setTextSize(HistoryTypography.VALUE_SP);
@@ -193,9 +195,11 @@ public final class ScoreHistoryView extends LinearLayout {
         if (bold) view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         if (!accessible) view.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
+
     private LinearLayout.LayoutParams size(View view, ToIntFunction<ScoreHistoryGridMetrics> width, int height) {
         widths.put(view, width);
         return new LinearLayout.LayoutParams(width.applyAsInt(currentGrid), height);
     }
+
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
 }

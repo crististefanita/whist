@@ -33,6 +33,7 @@ public final class ApkPayload {
         require(names.contains("AndroidManifest.xml") && names.contains("classes.dex"), "APK-CONTENT", apk);
         require(Files.size(apk) == bytes && hash(apk).equals(expectedSha256), "APK-CHANGED", apk);
     }
+
     public static String hash(Path file) throws IOException {
         try {
             var digest = MessageDigest.getInstance("SHA-256");
@@ -43,8 +44,10 @@ public final class ApkPayload {
             return HexFormat.of().formatHex(digest.digest());
         } catch (java.security.NoSuchAlgorithmException impossible) { throw new IllegalStateException(impossible); }
     }
+
     private static void require(boolean valid, String code, Object context) throws IOException {
         if (!valid) throw new IOException(code + ": " + context);
     }
+
     private ApkPayload() { }
 }

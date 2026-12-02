@@ -50,11 +50,17 @@ final class CostProfile {
     }
 
     static CostProfile read(Path file) throws IOException { return parse(Files.readAllBytes(file)); }
+
     static CostProfile parse(byte[] bytes) throws IOException { return new CostProfile(bytes); }
+
     ObjectNode document() { return document.deepCopy(); }
+
     String sha256() { return sha256; }
+
     String scope() { return document.path("scope").textValue(); }
+
     List<Integer> seeds() { return seeds; }
+
     SearchLimits limits(CostPlayer player) { return player == CostPlayer.INDEPENDENT ? independent : core; }
 
     private SearchLimits limits(String prefix, long worlds) {

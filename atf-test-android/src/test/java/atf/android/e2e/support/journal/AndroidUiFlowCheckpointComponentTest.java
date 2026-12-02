@@ -150,13 +150,17 @@ class AndroidUiFlowCheckpointComponentTest {
         return new AndroidUiFlowTrace(root, "checkpoint", "Controlled checkpoint transaction", "Fixture",
                 "atf.android.journal", "ro.whistlab.app", List.of("component", "offline"));
     }
+
     private static AtfUiActionRecord dispatch(AtfReportStatus status) {
         return new AtfUiActionRecord(7, "Tap", "Continue", "accepted", "Original dispatch", 11, status);
     }
+
     private static AtfAssertion comparison() { return new AtfAssertion("Captured state", "ready", "ready", true); }
+
     private static void checkpoint(AndroidUiFlowTrace trace) throws IOException {
         trace.checkpoint("BODY", "THEN", "Accepted observation", "score", null, List.of(), List.of(comparison()), AtfReportStatus.PASS, List.of());
     }
+
     private static Properties read(Path path) throws IOException {
         var values = new Properties(); try (var input = Files.newInputStream(path)) { values.load(input); } return values;
     }

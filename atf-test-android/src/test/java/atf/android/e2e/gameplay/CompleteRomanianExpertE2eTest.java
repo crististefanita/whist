@@ -169,6 +169,7 @@ class CompleteRomanianExpertE2eTest {
             throw failure;
         }
     }
+
     private static void checkpoint(AndroidUiFlowTrace t,Path o,String phase,String title,String label,String actual,List<AtfAssertion>a,List<AtfUiActionRecord> actions)throws Exception{
         boolean passed=a.stream().allMatch(AtfAssertion::passed);AtfReportStatus status=passed?AtfReportStatus.PASS:AtfReportStatus.FAIL;
         String normalizedTitle=title.toLowerCase(Locale.ROOT);
@@ -186,13 +187,16 @@ class CompleteRomanianExpertE2eTest {
         t.checkpoint(phase,keyword.text(),title,"Android game",o.resolve(label+".png"),checkpointActions,a,status,supporting);
         assertTrue(passed,()->"Rule mismatch: "+a.stream().filter(assertion->!assertion.passed()).toList());
     }
+
     private static void publishReport(Path out,AdbClient adb,AndroidUiFlowTrace trace,String summary)throws Exception{
         List<Path> files;try(var stream=Files.list(out)){files=stream.filter(Files::isRegularFile).toList();}
         String installedApk=adb.run("shell","pm","path",APP_PACKAGE).output();
         AndroidUiFlowReportPublisher.publish(out.resolve("romanian-match-extent.html"),installedApk,
                 System.getProperty("atf.android.serial","unknown"),System.getProperty("atf.android.api","device reported at runtime"),summary,files,trace);
     }
+
     private static void save(Path o,String label,JsonNode s)throws Exception{Files.writeString(o.resolve(label+"-lab-state.json"),s.toPrettyString());}
+
     static JsonNode read(AdbClient adb)throws Exception{
         String xml=adb.run("exec-out","run-as",APP_PACKAGE,"cat","shared_prefs/whist_lab_game.xml").output();
         var f=javax.xml.parsers.DocumentBuilderFactory.newInstance();f.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);
@@ -200,14 +204,17 @@ class CompleteRomanianExpertE2eTest {
         for(int i=0;i<strings.getLength();i++)if(strings.item(i).getAttributes().getNamedItem("name").getNodeValue().equals("current_session_v1"))return JSON.readTree(strings.item(i).getTextContent());
         throw new IllegalStateException("Normal app checkpoint missing");
     }
+
     static JsonNode stable(AdbClient adb)throws Exception{
         long deadline=System.nanoTime()+Duration.ofSeconds(35).toNanos();JsonNode s;
         do{Thread.sleep(350);s=read(adb);String p=s.path("phase").asText();if(p.equals("SCORE")||p.equals("BIDDING")&&s.path("biddingSeat").asInt()==0||p.equals("PLAYING")&&s.path("currentSeat").asInt()==0){Thread.sleep(200);return s;}}while(System.nanoTime()<deadline);
         throw new IllegalStateException("No stable normal human/score checkpoint: "+s);
     }
+
     private static String stateFingerprint(JsonNode state)throws Exception{
         byte[] digest=java.security.MessageDigest.getInstance("SHA-256").digest(state.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
         return java.util.HexFormat.of().formatHex(digest);
     }
+
     private static void store(Properties p,Path file)throws Exception{try(var out=Files.newOutputStream(file)){p.store(out,"Romanian Whist live Android match — independently audited");}}
 }

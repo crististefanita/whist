@@ -35,6 +35,7 @@ class BrowserToolchainComponentTest {
         assertEquals(3,observed.path("bindings").size());
         for(var binding:observed.path("bindings"))assertTrue(binding.path("preflightBeforePreparation").asBoolean(),binding.path("name").asText());
     }
+
     @Test void missingOldAliasAndInterruptedToolsCannotPassOrMaskOriginalCauses(ComponentInputs inputs) throws Exception {
         var observed=fixture("failures",inputs);
         assertEquals(14,observed.path("rows").size(),"Four missing tools, four bad capabilities and six process failures");
@@ -45,6 +46,7 @@ class BrowserToolchainComponentTest {
             assertFalse(row.path("cause").asText().isBlank(),"Original refusal and nested causes remain visible");
         }
     }
+
     private static JsonNode fixture(String selection,ComponentInputs inputs) throws Exception {
         var root=GovernanceProject.locateProjectRoot();
         inputs.add("Precondition","PowerShell fixture with controlled application resolution, bounded version responses and process lifecycle; actual three browser launcher sources. Java 17/21, Maven runtime, missing tools, old/alias responses, refusal, read failure, timeout, kill and dispose failure. No browser, build, device, sleeps or screenshots.");

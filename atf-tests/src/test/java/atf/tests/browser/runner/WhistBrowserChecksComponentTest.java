@@ -30,6 +30,7 @@ class WhistBrowserChecksComponentTest {
         records.close();
         assertEquals(original,Files.readString(output.resolve("browser-ui-checks.json")),"Repeated cleanup cannot rewrite or extend a published selection");
     }
+
     @Test void everyDiagnosticSelectionRetainsItsOrderedCaseIdentitiesAndViewports(ComponentInputs inputs) {
         var expected=new LinkedHashMap<String,List<String>>();
         expected.put("playback",List.of("WEB-COMPONENT-PLAYBACK-PAINT"));

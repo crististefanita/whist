@@ -16,5 +16,6 @@ final class TestingStrategyRules {
         if (VERSION_PATH.matcher(text).find()) result.add("concrete release destination");
         return List.copyOf(result);
     }
+
     private TestingStrategyRules() { }
 }

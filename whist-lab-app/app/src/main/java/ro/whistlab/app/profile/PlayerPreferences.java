@@ -14,13 +14,18 @@ public final class PlayerPreferences {
     PlayerPreferences(SharedPreferences preferences) {
         this.preferences = preferences;
     }
+
     public String name() { return preferences.getString("name", ""); }
+
     public String sessionName() { return name().isBlank() ? PlayerNames.DEFAULT_HUMAN : name(); }
+
     public void saveName(String value) {
         String name = value.isBlank() ? "" : PlayerNames.normalize(value);
         if (!preferences.edit().putString("name", name).commit()) throw new IllegalStateException("Profile could not be saved");
     }
+
     public int rankingLimit() { return preferences.getInt("rankingLimit", 20) == 10 ? 10 : 20; }
+
     public void rankingLimit(int value) {
         if (value != 10 && value != 20) throw new IllegalArgumentException("Expected top 10 or top 20");
         if (!preferences.edit().putInt("rankingLimit", value).commit()) throw new IllegalStateException("Preference could not be saved");

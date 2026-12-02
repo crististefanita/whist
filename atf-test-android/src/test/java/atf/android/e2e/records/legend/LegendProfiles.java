@@ -19,10 +19,15 @@ public final class LegendProfiles {
             if (!Float.isFinite(fontScale) || fontScale < 1 || fontScale > 1.5f)
                 throw new IllegalArgumentException("Legend font scale must be between 1.0 and 1.5");
         }
+
         public String resolution() { return profile.width() + "x" + profile.height(); }
+
         public String id() { return profile.id() + "-font-" + fontScale + "-" + language; }
+
         public boolean romanian() { return language == Language.RO; }
+
         public boolean requiresColumnMovement() { return fontScale == 1.5f && profile.width() * 160f / profile.density() <= 360; }
+
         public int minimumRowPixels() { return Math.round(40 * profile.density() / 160f); }
     }
     private LegendProfiles() { }

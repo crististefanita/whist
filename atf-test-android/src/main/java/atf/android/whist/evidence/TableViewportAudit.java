@@ -82,11 +82,17 @@ public final class TableViewportAudit {
     private static AtfAssertion check(String name, Object expected, Object actual, boolean passed) {
         return new AtfAssertion(name, String.valueOf(expected), String.valueOf(actual), passed);
     }
+
     private static boolean positive(Box box) { return box.right() > box.left() && box.bottom() > box.top(); }
+
     private static int height(Box box) { return box.bottom() - box.top(); }
+
     private static int minimumHeight(List<Box> boxes) { return boxes.stream().mapToInt(TableViewportAudit::height).min().orElse(0); }
+
     private static int maximumHeight(List<Box> boxes) { return boxes.stream().mapToInt(TableViewportAudit::height).max().orElse(0); }
+
     private static String heights(List<Box> boxes) { return minimumHeight(boxes) + ".." + maximumHeight(boxes) + " px"; }
+
     private static boolean overlaps(Box first, Box second) {
         return first.left() < second.right() && first.right() > second.left()
                 && first.top() < second.bottom() && first.bottom() > second.top();

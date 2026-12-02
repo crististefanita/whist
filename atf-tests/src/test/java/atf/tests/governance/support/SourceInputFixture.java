@@ -14,6 +14,7 @@ import java.util.concurrent.TimeUnit;
 
 final class SourceInputFixture {
     private SourceInputFixture() { }
+
     static Map<String, String> inventory(Path root, Path scratch) throws Exception {
         String output = execute("Get-AtfSourceInputs.ps1", List.of("-SourceRoot", root.toString(), "-AsJson"), scratch, 0);
         Map<String, String> result = new LinkedHashMap<>();

@@ -36,11 +36,13 @@ class WhistReleaseSmokeE2eTest {
                         || !setup.path("serial").asText().equals(lease.path("serial").asText()))
                     throw new java.io.IOException("Signed APK smoke lost its exclusive device lease");
             }
+
             public AdbClient.Result run(String... args) throws java.io.IOException, InterruptedException {
                 try { requireLease(); } catch (java.io.IOException failure) { throw failure; }
                 catch (Exception failure) { throw new java.io.IOException("Lease could not be read", failure); }
                 return adb.run(args);
             }
+
             public AdbClient.BinaryResult runBinary(String... args) throws java.io.IOException, InterruptedException {
                 try { requireLease(); } catch (java.io.IOException failure) { throw failure; }
                 catch (Exception failure) { throw new java.io.IOException("Lease could not be read", failure); }
@@ -98,6 +100,7 @@ class WhistReleaseSmokeE2eTest {
         }
         if (failure != null) throw failure;
     }
+
     private static void record(AndroidUiDriver ui, AndroidUiFlowTrace trace, List<Path> files, String title,
                                List<AtfAssertion> checks) throws Exception {
         var captured = ui.capture(title.replace(' ', '-').toLowerCase(java.util.Locale.ROOT));

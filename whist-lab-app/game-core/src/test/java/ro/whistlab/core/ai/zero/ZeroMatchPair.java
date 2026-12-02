@@ -24,8 +24,11 @@ final class ZeroMatchPair {
         Case(GameMode mode, int players, long seed, int hardSeat, boolean series, Integer pressureSeat) {
             this(mode, players, seed, hardSeat, series, pressureSeat, false);
         }
+
         String id() { return mode.name() + "-" + players + "-" + seed; }
+
         AiDifficulty level(int seat) { return allHard || seat == hardSeat ? AiDifficulty.HARD : AiDifficulty.NORMAL; }
+
         boolean pressurePrefix(int handNumber) {
             return pressureSeat != null && handNumber <= GameRules.handSizes(mode, players).size() - 5;
         }

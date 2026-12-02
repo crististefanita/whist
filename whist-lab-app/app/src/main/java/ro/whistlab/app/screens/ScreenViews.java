@@ -12,6 +12,7 @@ public final class ScreenViews extends ro.cardtable.ui.screens.ScreenViews {
     public ScreenViews(Activity activity, Supplier<WhistUiText> language) {
         super(activity, labels(language), WindowContent::protect);
     }
+
     private static Function<String, String> labels(Supplier<WhistUiText> language) {
         Objects.requireNonNull(language);
         return key -> language.get().spinnerLabel(key);

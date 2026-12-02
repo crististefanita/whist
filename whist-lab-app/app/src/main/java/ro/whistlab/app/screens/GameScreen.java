@@ -80,6 +80,7 @@ public final class GameScreen {
         page.addView(table, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         observe(page, state);
     }
+
     public void playing(WhistUiText copy, GameSession.Snapshot state, List<PlayedCard> completedTrick,
             boolean pauseActive, boolean autoGame, LongSupplier startCollection, Runnable resized,
             java.util.function.Consumer<Card> selected, MenuActions actions) {
@@ -152,6 +153,7 @@ public final class GameScreen {
                 .removeOnPreDrawListener(firstDraw);
         observer.addOnPreDrawListener(firstDraw);
     }
+
     private void addGameHeader(LinearLayout page, GameSession.Snapshot state,
             WhistUiText copy, MenuActions actions) {
         LinearLayout header = new LinearLayout(activity);
@@ -211,6 +213,7 @@ public final class GameScreen {
         params.bottomMargin = views.dp(4);
         page.addView(header, params);
     }
+
     private void showMenu(View anchor, WhistUiText copy, MenuActions actions) {
         PopupMenu menu = new PopupMenu(activity, anchor);
         for (var entry : GameMenuContent.items(copy, actions)) {

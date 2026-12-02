@@ -16,6 +16,7 @@ public final class PlayerNameDialog {
             UnaryOperator<String> normalize, Consumer<String> save) {
         return show(context, copy, current, new InputFilter.LengthFilter(maximumLength), normalize, save);
     }
+
     public static AlertDialog show(Context context, Text copy, String current, InputFilter lengthFilter,
             UnaryOperator<String> normalize, Consumer<String> save) {
         NameEdit edit = new NameEdit(normalize, save);

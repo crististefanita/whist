@@ -8,11 +8,13 @@ import java.util.Random;
 /** Local legal observations; private fixture hands are never retained in Position. */
 final class LocalPositions {
     private LocalPositions() { }
+
     static IndependentPlayer.Position initial(int size, int seed, boolean bidding, boolean last) {
         State state = new State(size, seed, last ? 0 : 3);
         if (!bidding && last) while (state.actor != 0) state.play();
         return state.position(bidding, last);
     }
+
     static IndependentPlayer.Position endgame() {
         for (int seed=0;seed<100;seed++) {
             State state = new State(8, seed, 3);
@@ -23,6 +25,7 @@ final class LocalPositions {
         }
         throw new IllegalStateException("No eligible generated endgame");
     }
+
     static List<Integer> legal(List<Integer> hand, List<IndependentPlayer.Play> trick, int trump) {
         if(trick.isEmpty())return List.copyOf(hand);
         int led=trick.get(0).card()/13;
@@ -44,6 +47,7 @@ final class LocalPositions {
             for(int seat=0;seat<4;seat++)hands.add(new ArrayList<>(deck.subList(seat*size,(seat+1)*size)));
             turned=size==8?-1:deck.get(4*size);trump=turned<0?-1:turned/13;
         }
+
         void play() {
             int card=legal(hands.get(actor),trick,trump).stream().min(Integer::compare).orElseThrow();
             hands.get(actor).remove(Integer.valueOf(card));
@@ -56,7 +60,9 @@ final class LocalPositions {
                 actor=winner.seat();won[actor]++;completed++;trick.clear();
             }
         }
+
         int power(int card,int led) {return (card/13==trump?200:card/13==led?100:0)+card%13;}
+
         IndependentPlayer.Position position(boolean bidding,boolean last) {
             List<IndependentPlayer.Seat> seats=new ArrayList<>();
             for(int seat=0;seat<4;seat++) {

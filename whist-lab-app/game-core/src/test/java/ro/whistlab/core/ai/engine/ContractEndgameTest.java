@@ -33,6 +33,7 @@ assertArrayEquals("world "+t+" first "+first,expected,actual);compared++;
             }
         }assertEquals("compared must equal 128", 128,compared);
     }
+
     private static int[] reference(List<List<Integer>> h,int[] won,int[] bids,int actor,List<Integer> trick,int leadSeat,int trump){
         if(h.stream().allMatch(List::isEmpty))return won.clone();
         int led=trick.isEmpty()?-1:trick.get(0)/13;var legal=new ArrayList<Integer>();
@@ -45,9 +46,13 @@ assertArrayEquals("world "+t+" first "+first,expected,actual);compared++;
             if(best==null||score(value[actor],bids[actor])>score(best[actor],bids[actor])||score(value[actor],bids[actor])==score(best[actor],bids[actor])&&rival(value,bids,actor)<rival(best,bids,actor))best=value;
         }return best;
     }
+
     private static int score(int w,int b){return w==b?5+w:-Math.abs(w-b);}
+
     private static int rival(int[] w,int[] b,int actor){int best=-999;for(int s=0;s<4;s++)if(s!=actor)best=Math.max(best,s*2+score(w[s],b[s]));return best;}
+
     private static int power(int c,int led,int trump){return (c/13==trump?200:c/13==led?100:0)+c%13;}
+
     @Test public void constrainedDealsAlwaysRespectKnownVoidsAndAllCardCounts(){
         GameSession g=GameSession.newGame(atf.gradle.audit.GradleInputs.created("Game configuration before creation", new GameConfig(4,GameMode.ROMANIAN_WHIST,AiDifficulty.HARD,31)));
         while(g.snapshot().handSize()!=8){finish(g);g.startNextHand();}while(g.snapshot().phase()==GamePhase.BIDDING){var s=g.snapshot();g.submitBid(s.biddingSeat(),AiPolicy.chooseBid(s,s.biddingSeat(),AiDifficulty.HARD));}
@@ -84,7 +89,9 @@ assertArrayEquals("world "+t+" first "+first,expected,actual);compared++;
             }
         }
     }
+
     private static void finish(GameSession g){while(g.snapshot().phase()==GamePhase.BIDDING){var s=g.snapshot();g.submitBid(s.biddingSeat(),AiPolicy.chooseBid(s,s.biddingSeat(),AiDifficulty.HARD));}while(g.snapshot().phase()==GamePhase.PLAYING){var s=g.snapshot();g.playCard(s.currentSeat(),AiPolicy.chooseCard(s,s.currentSeat(),AiDifficulty.HARD));}}
+
     @Test public void turnedTrumpIsExcludedFromTheUnseenPoolAndEverySampledHand(){
         Card turned=new Card(Suit.SPADES,14);
         List<Card> own=List.of(new Card(Suit.HEARTS,7),new Card(Suit.HEARTS,8),new Card(Suit.CLUBS,7));
@@ -105,6 +112,7 @@ assertArrayEquals("world "+t+" first "+first,expected,actual);compared++;
             }
         }
     }
+
     @Test public void aRomanianDiscardProvesBothLedSuitAndTrumpAreMissing(){
         var history=List.of(new PlayedCard(0,new Card(Suit.HEARTS,7)),new PlayedCard(1,new Card(Suit.CLUBS,7)),new PlayedCard(2,new Card(Suit.HEARTS,8)),new PlayedCard(3,new Card(Suit.SPADES,7)),new PlayedCard(3,new Card(Suit.SPADES,9)));
         var seats=List.of(new MonteCarloAi.Seat(2,0,0),new MonteCarloAi.Seat(2,0,0),new MonteCarloAi.Seat(2,0,0),new MonteCarloAi.Seat(1,0,1));
@@ -113,6 +121,7 @@ assertArrayEquals("world "+t+" first "+first,expected,actual);compared++;
 atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "history", history, "i", i, "seats", seats, "view", view, "world", world);
 assertNotNull("world is available", world);assertTrue("world.get(1).stream().noneMatch((c)->c.suit() == Suit.HEARTS || c.suit() == Suit.SPADES) must hold", world.get(1).stream().noneMatch(c->c.suit()==Suit.HEARTS||c.suit()==Suit.SPADES));assertTrue("world.get(3).stream().noneMatch((c)->c.suit() == Suit.HEARTS) must hold", world.get(3).stream().noneMatch(c->c.suit()==Suit.HEARTS));assertEquals("world.get(3).size() must equal 1", 1,world.get(3).size());}
     }
+
     @Test public void currentTrickDiscardConstrainsHiddenHandsBeforeTheTrickIsScored(){
         List<PlayedCard> history=new ArrayList<>();
         List<List<Integer>> rankGroups=List.of(List.of(7,8,9,10),List.of(7,8,9,10),

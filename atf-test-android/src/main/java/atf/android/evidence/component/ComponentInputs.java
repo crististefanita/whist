@@ -12,5 +12,6 @@ public final class ComponentInputs {
         if (name == null || name.isBlank()) throw new IllegalArgumentException("Input name is required");
         entries.add(new Entry(name, Objects.requireNonNull(value)));
     }
+
     public List<Entry> snapshot() { return List.copyOf(entries); }
 }

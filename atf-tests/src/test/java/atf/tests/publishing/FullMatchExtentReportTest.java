@@ -217,16 +217,21 @@ class FullMatchExtentReportTest {
         verification.setProperty("report.sha256",hashFile(report));
         try(var out=Files.newOutputStream(verificationPath)){verification.store(out,"Exact PNG bytes and complete assertion texts verified");}
     }
+
     private static Properties load(Path file)throws Exception {Properties p=new Properties();try(var in=Files.newInputStream(file)){p.load(in);}return p;}
+
     private static void assertRendered(GameReportTextAudit audit,String value) {
         AuditedAssertions.assertTrue(audit.contains(value), "Missing complete rendered value: " + value);
     }
+
     private static String hash(byte[] bytes)throws Exception {return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));}
+
     private static String hashFile(Path path)throws Exception {
         var digest=java.security.MessageDigest.getInstance("SHA-256");byte[] buffer=new byte[65536];
         try(var in=Files.newInputStream(path)){int count;while((count=in.read(buffer))!=-1)digest.update(buffer,0,count);}
         return HexFormat.of().formatHex(digest.digest());
     }
+
     private static ReportObservation.Artifact artifact(Path path) {
         try{return new ReportObservation.Artifact(path.getFileName().toString(),path.toUri(),
                 HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))));}

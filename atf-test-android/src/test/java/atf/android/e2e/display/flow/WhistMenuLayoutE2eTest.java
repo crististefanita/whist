@@ -110,7 +110,9 @@ class WhistMenuLayoutE2eTest {
                 capture.stream().filter(path -> path.toString().endsWith(".xml")).toList());
         for (var check : checks) assertTrue(check.passed(), id + ": " + check.name());
     }
+
     private static AtfAssertion check(String name, boolean value) { return new AtfAssertion(name, "true", Boolean.toString(value), value); }
+
     private static String prior(String output, String name) {
         var match = Pattern.compile("(?m)^Override " + name + ":\\s*(\\S+)").matcher(output);
         return match.find() ? match.group(1) : "reset";

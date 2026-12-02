@@ -20,10 +20,13 @@ public final class LearningRunReport {
     public record Input(Path source,JsonNode receipt,String sha256) {
         public Input { source=Objects.requireNonNull(source).toAbsolutePath().normalize();receipt=Objects.requireNonNull(receipt).deepCopy();if(!sha256.matches("[0-9a-f]{64}"))throw new IllegalArgumentException(
             "Invalid captured source digest"); }
+
         @Override public JsonNode receipt(){return receipt.deepCopy();}
     }
     public record Result(int invocations,long comparisons,long executionNanos,String capturedStatus) { }
-    private LearningRunReport(){};
+    private LearningRunReport(){}
+
+;
     public static List<Input> load(Path folder,Path manifest)throws Exception{
         var data=JSON.readTree(Files.readString(manifest));if(data==null||!data.isObject()||data.path("schemaVersion").asInt()!=1||!data.path("receipts").isArray())throw new IllegalArgumentException("Invalid selection manifest");
             var inputs=new ArrayList<Input>();var ids=new HashSet<String>();Path base=folder.toAbsolutePath().normalize();
@@ -38,6 +41,7 @@ public final class LearningRunReport {
         if(declared!=inputs.size())throw new IllegalArgumentException("Selected invocation inventory changed");
         if(inputs.isEmpty()||inputs.stream().allMatch(i->i.receipt.path("status").asText().equals("SKIP")))throw new IllegalArgumentException("Empty/all-SKIP execution cannot be accepted");return List.copyOf(inputs);
     }
+
     public static void validate(JsonNode r){
         if(!r.path("schemaVersion").isIntegralNumber()||r.path("schemaVersion").asInt()!=1||!r.path("parameters").isObject())throw new IllegalArgumentException("Unsupported receipt schema or missing invocation parameters");
         for(String key:List.of("runId","invocationId","className","methodName","startedAt","endedAt","status"))if(!r.path(key).isTextual()||r.path(key).asText().isBlank())throw new IllegalArgumentException("Missing receipt field "+key);
@@ -52,15 +56,19 @@ public final class LearningRunReport {
         if(status.equals("PASS")&&(rows==0||failed))throw new IllegalArgumentException("Contradictory captured PASS");if((status.equals("ERROR")||status.equals("FAIL"))&&(!r.path("failure").isTextual()||r.path("failure").asText()
             .isBlank()))throw new IllegalArgumentException("Failure cause missing");
     }
+
     public static Result publish(Path report,List<Input> inputs)throws Exception{
         return publish(report,inputs,GameReportConfiguration.capture());
     }
+
     public static Result publish(Path report,List<Input> inputs,GameReportConfiguration configuration)throws Exception{
         return publish(report,EvidenceSelection.choose(inputs,configuration.selectionPolicy()),configuration);
     }
+
     public static Result publish(Path report,EvidenceSelection selection)throws Exception{
         return publish(report,selection,GameReportConfiguration.from(selection.policy(),AtfReportConfigurationLoader.load().reportingSettings()));
     }
+
     private static Result publish(Path report,EvidenceSelection selection,GameReportConfiguration configuration)throws Exception{
         if(!selection.policy().equals(configuration.selectionPolicy()))throw new IllegalArgumentException("Selection and presentation policies differ");
         List<Input> inputs=selection.inputs();
@@ -126,19 +134,25 @@ public final class LearningRunReport {
             }
         }return new Result(inputs.size(),rows,nanos,aggregate.name());
     }
+
     private static void requireBody(String text,ReportingSettings settings){if(text.length()>settings.bodyMaxDisplayCharacters())throw new IllegalArgumentException(
         "INCOMPLETE: required evidence exceeds configured body budget; select semantic cases or raise the explicit positive budget. No body was silently cut.");}
+
     private static String readerTitle(JsonNode r){var p=r.path("parameters");if(p.path("collection").asText().equals("regression"))return "Contract safety regression / "+p.path("caseId").asText();if(p.has("example"))return "How to play / "+p.path("language").asText()+" / "+p.path("example").asText();if(p.has("role"))return
         "Two complete Romanian games / "+p.path("role").asText()+" vs three "+p.path("opponent").asText()+" / seed "+p.path("seed").asText()+" / seat "+p.path("heroSeat").asText();if(r.path("executionKind").asText().equals(
         "NODE_COMPONENT_GATE"))return "Offline evidence validation — inspect the declared population and purpose";return r.path("methodName").asText()+" ["+text(p)+"]";}
+
     private static String checkpointSummary(JsonNode cp){var c=cp.path("context");if(c.has("rule"))return c.path("purpose").asText()+". "+c.path("rule").asText();if(c.has("deal"))return (cp.path("owner").asText().contains("-before/")?"Frozen baseline game; revision is declared in the invocation parameters. ":cp.path("owner").asText().contains("-after/")?"Candidate game under evaluation. ":"")+"Before: "+c.path("size").asText()
         +" cards per seat; dealer "+c.path("dealer").asText()+"; trump "+c.path("trump").asText()+(
         ". Input: dealt cards and ordered bids/plays below. After: score entries show bid, won, base, series, total and next streak. Comparisons independently verify eve" + "ry card, actor, winner and score.");return cp.path(
         "title").asText()+". Read the stated expected value against the captured actual value; verdicts come from execution, not presentation.";}
+
     public static String text(JsonNode n){return n.isTextual()?n.asText():n.toPrettyString();}
+
     public static Result capturedSummary(List<Input> inputs){
         long rows=0,nanos=0;AtfReportStatus status=AtfReportStatus.INFO;for(var input:inputs){var r=input.receipt;validate(r);status=AtfReportStatus.worst(status,AtfReportStatus.fromDisplayName(r.path("status").asText()));
             nanos=Math.addExact(nanos,r.path("durationNanos").asLong());for(var checkpoint:r.path("checkpoints"))rows=Math.addExact(rows,checkpoint.path("comparisons").size());}return new Result(inputs.size(),rows,nanos,status.name());
     }
+
     public static String hash(byte[] bytes)throws Exception{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));}
 }

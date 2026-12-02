@@ -223,6 +223,7 @@ public final class GameSession {
             int streakBonusPoints) {
             this(phase, handIndex, handNumber, handSize, trump, dealerSeat, biddingSeat, currentSeat, bidsSubmitted, bidTotal, players, currentTrick, lastTrick, lastTrickWinnerSeat, finalHand, mode, history, turnedCard, streakBonuses, streakBonusPoints, 5);
         }
+
         public Snapshot {
             players = ImmutableLists.copy(players);
             currentTrick = ImmutableLists.copy(currentTrick);

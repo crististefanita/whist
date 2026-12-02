@@ -29,6 +29,7 @@ class ComponentPublicationComponentTest {
                 JSON.convertValue(receipt.path("stages").findValues("name"),new com.fasterxml.jackson.core.type.TypeReference<List<String>>(){}));
         assertTrue(receipt.path("sha256").asText().matches("[a-f0-9]{64}"),"Streaming seal identifies the accepted bytes");
     }
+
     @Test void failedVerificationLimitsAndOriginalErrorsPreserveThePreviousReportAndJUnit(ComponentInputs inputs) throws Exception {
         inputs.add("Negative preconditions","Existing qualified HTML and unchanged JUnit XML; controlled render, verification, byte-limit, mutation and heap failures.");
         Path xml=Files.writeString(root.resolve("TEST-original.xml"),"<testsuite tests='1' failures='1'/>");
@@ -53,6 +54,7 @@ class ComponentPublicationComponentTest {
             assertTrue(Files.isRegularFile(Path.of(receipt.path("staged").asText())),"Available candidate evidence remains inspectable after failure");
         }
     }
+
     private static com.fasterxml.jackson.databind.JsonNode receipt(Path file) throws IOException {
         return JSON.readTree(file.resolveSibling(file.getFileName()+".publication.json").toFile());
     }

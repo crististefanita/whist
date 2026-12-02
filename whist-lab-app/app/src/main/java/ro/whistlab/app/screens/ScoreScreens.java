@@ -55,6 +55,7 @@ public final class ScoreScreens {
         views.addScoreAction(page, copy.scoreHistory(), "score_history", true, actions.history(), false);
         views.addScoreAction(page, copy.mainMenu(), "score_home", true, actions.home(), false);
     }
+
     public void live(WhistUiText copy, GameSession.Snapshot state, ScoreHistory history, Runnable dismissed, Runnable showHistory) {
         LinearLayout content = new LinearLayout(activity);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -88,6 +89,7 @@ public final class ScoreScreens {
             dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(view -> showHistory.run());
         }
     }
+
     public void history(WhistUiText copy, GameSession.Snapshot state, ScoreHistory history, Runnable dismissed) {
         AlertDialog dialog = new AlertDialog.Builder(activity).setTitle(copy.scoreHistory())
                 .setView(new HistoryContentScroll(activity, new ScoreHistoryView(activity, state, history, copy)))

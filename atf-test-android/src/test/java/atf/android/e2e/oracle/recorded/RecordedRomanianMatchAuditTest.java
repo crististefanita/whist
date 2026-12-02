@@ -48,6 +48,8 @@ class RecordedRomanianMatchAuditTest {
         Properties result=new Properties();result.setProperty("status","PASS");result.setProperty("hands","24");result.setProperty("moves",""+moves);result.setProperty("snapshots",""+snapshots);result.setProperty("finalTotals",Arrays.toString(totals));result.setProperty("processResume","exact retained checkpoint");
         try(var stream=Files.newOutputStream(out.resolve("offline-audit-result.properties"))){result.store(stream,"Reconstruction from retained real Android evidence; no emulator or engine");}
     }
+
     private static JsonNode read(Path out,String label)throws Exception{return JSON.readTree(Files.readString(out.resolve(label+"-lab-state.json")));}
+
     private static void pass(List<AtfAssertion> a){AuditedAssertions.assertTrue(a.stream().allMatch(AtfAssertion::passed),()->a.stream().filter(v->!v.passed()).toList().toString());}
 }

@@ -36,17 +36,22 @@ public record WhistAchievementState(Map<String, Integer> progress, Set<String> p
     }
 
     public int progress(String goalId) { return progress.getOrDefault(goalId, 0); }
+
     public boolean earned(WhistAchievementCatalog.Goal goal) { return progress(goal.id()) >= goal.target(); }
+
     public int earnedCount() { return (int) WhistAchievementCatalog.goals().stream().filter(this::earned).count(); }
+
     public List<WhistAchievementCatalog.Goal> pendingGoals() {
         return pendingNotifications.stream().map(WhistAchievementCatalog::goal)
                 .collect(java.util.stream.Collectors.toList());
     }
+
     public int earnedInGroup(int group) {
         if (group < 1 || group > WhistAchievementCatalog.groups().size())
             throw new IllegalArgumentException("Unknown achievement group: " + group);
         return (int) WhistAchievementCatalog.groups().get(group - 1).goals().stream().filter(this::earned).count();
     }
+
     /** The next group is guidance only; all goals remain visible and accrue from the first match. */
     public int recommendedGroup() {
         for (var group : WhistAchievementCatalog.groups()) if (earnedInGroup(group.number()) == 0) return group.number();

@@ -28,6 +28,7 @@ public class CapturedAndroidFlowComponentTest {
         assertTrue(captured.tags().contains("offline-republication"), "Republication is explicitly labelled");
         assertArrayEquals(original, Files.readAllBytes(trace.manifest()));
     }
+
     @Test void missingOrMalformedVerdictsCannotAcquireImplicitPass() throws Exception {
         var trace = fixture();var input = load(trace.manifest());
         for (String key : List.of("flow.status", "phase.0.step.0.assertion.0.passed", "phase.0.step.0.status")) {
@@ -35,6 +36,7 @@ public class CapturedAndroidFlowComponentTest {
             assertThrows(IllegalArgumentException.class, () -> CapturedAndroidFlow.read(trace.manifest()), "Malformed original verdict: " + key);
         }
     }
+
     @Test void escapingArtifactsAndForeignTimingOwnersAreRefused() throws Exception {
         var trace = fixture();var input = load(trace.manifest());
         input.setProperty("phase.0.step.0.artifact.0", "../outside.xml");store(input, trace.manifest());
@@ -43,6 +45,7 @@ public class CapturedAndroidFlowComponentTest {
         input.setProperty("phase.0.timing.flowId", "another-flow");store(input, trace.manifest());
         assertThrows(IllegalArgumentException.class, () -> CapturedAndroidFlow.read(trace.manifest()), "Timing cannot move between owners");
     }
+
     private AndroidUiFlowTrace fixture() throws Exception {
         Path png = Files.write(temporary.resolve("observed.png"), new byte[]{1});
         Path xml = Files.writeString(temporary.resolve("observed.xml"), "<hierarchy/>");
@@ -55,9 +58,11 @@ public class CapturedAndroidFlowComponentTest {
                 List.of(new AtfAssertion("Original comparison", "ready", "ready", true)), AtfReportStatus.PASS, List.of(xml));
         trace.finish(AtfReportStatus.PASS);return trace;
     }
+
     private static Properties load(Path file) throws Exception {
         var input = new Properties();try (var stream = Files.newInputStream(file)) { input.load(stream); }return input;
     }
+
     private static void store(Properties input, Path file) throws Exception {
         try (var output = Files.newOutputStream(file)) { input.store(output, "Controlled negative input"); }
     }

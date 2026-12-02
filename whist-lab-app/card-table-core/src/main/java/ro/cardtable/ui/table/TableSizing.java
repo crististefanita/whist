@@ -3,6 +3,7 @@ package ro.cardtable.ui.table;
 /** Shared seat footprint and perimeter inset; no game scoring or trump policy. */
 public final class TableSizing {
     private TableSizing() { }
+
     public static int topInsetPx(int boardHeightPx) { return Math.round(boardHeightPx * 0.05f); }
 
     public static int seatWidthDp(int tableWidthDp, boolean compact) {

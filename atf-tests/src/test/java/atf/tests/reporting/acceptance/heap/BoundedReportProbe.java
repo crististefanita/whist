@@ -12,6 +12,7 @@ import java.util.*;
 /** Isolated physical-JAR qualification; synthetic comparisons are not additional JUnit invocations. */
 public final class BoundedReportProbe {
     private BoundedReportProbe() { }
+
     public static void main(String[] arguments) throws Exception {
         Path directory=Path.of(arguments[0]);Files.createDirectories(directory);
         int population=Integer.parseInt(arguments[1]), characters=Integer.parseInt(arguments[2]);
@@ -86,6 +87,7 @@ public final class BoundedReportProbe {
         output.put("completeValuesVerified",population);
         System.out.println(json.writeValueAsString(output));
     }
+
     private static List<ReportArtifactProfile.Evidence> mediaProfile(int imageCount) {
         var required=new ArrayList<ReportArtifactProfile.Evidence>();
         for(int image=0;image<imageCount;image++)required.add(new ReportArtifactProfile.HttpExchange(
@@ -94,6 +96,7 @@ public final class BoundedReportProbe {
                         List.of(new ReportArtifactProfile.Comparison("PNG signature "+image,true)))),AtfReportStatus.PASS));
         return List.copyOf(required);
     }
+
     private static String syntheticPng() throws Exception {
         var image=new java.awt.image.BufferedImage(64,64,java.awt.image.BufferedImage.TYPE_INT_RGB);
         var random=new Random(0x5eedL);
@@ -101,6 +104,7 @@ public final class BoundedReportProbe {
         var output=new java.io.ByteArrayOutputStream();javax.imageio.ImageIO.write(image,"png",output);
         return Base64.getEncoder().encodeToString(output.toByteArray());
     }
+
     private static boolean contains(Path file,String needle) throws java.io.IOException {
         try(var reader=Files.newBufferedReader(file)){
             char[] chunk=new char[8192];String tail="";int count;

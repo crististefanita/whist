@@ -137,23 +137,41 @@ public final class AutoGameReleaseScenario {
 
     private record Labels(boolean ro) {
         String newGame() { return ro ? "Joc nou" : "New game"; }
+
         String players() { return ro ? "Jucători" : "Players"; }
+
         String mode() { return ro ? "Varianta de joc" : "Game type"; }
+
         String difficulty() { return ro ? "Nivelul adversarilor" : "AI level"; }
+
         String start() { return ro ? "Începe partida" : "Start game"; }
+
         String submit() { return ro ? "Licitează" : "Place bid"; }
+
         String handComplete() { return ro ? "Mână încheiată" : "Hand complete"; }
+
         String bidBadge() { return ro ? "LICITEAZĂ" : "BID NOW"; }
+
         String playBadge() { return ro ? "JOACĂ ACUM" : "PLAY NOW"; }
+
         String seatMarker() { return ro ? ". Licitat " : ". Bid "; }
+
         String handPrefix() { return ro ? "Cărțile tale, " : "Your hand, "; }
+
         String cardStateMarker() { return ". "; }
+
         String next() { return ro ? "Mâna următoare" : "Next hand"; }
+
         String title() { return ro ? "Whist · Românesc" : "Whist · Romanian"; }
+
         String trumpPrefix() { return ro ? "Atu " : "Trump "; }
+
         String noTrump() { return ro ? "Fără atu" : "No trump"; }
+
         String autoGameToggle() { return ro ? "Automat" : "Auto play"; }
+
         String startAutoGame() { return ro ? "Joacă automat mâna curentă" : "Auto-play this hand"; }
+
         String stopAutoGame() { return ro ? "Oprește jocul automat" : "Stop auto-play"; }
     }
 

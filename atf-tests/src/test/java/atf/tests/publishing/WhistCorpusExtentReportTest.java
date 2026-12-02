@@ -87,9 +87,13 @@ class WhistCorpusExtentReportTest {
             java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(report))));try(var out=Files.newOutputStream(run.resolve("corpus-report-verification.properties"))){proof.store(out,
             "Native J0 rendering; complete replay values and exact inline PNG bytes verified");}
     }
+
     private static JsonNode read(Path p)throws Exception{return JSON.readTree(Files.readString(p));}
+
     private static String text(JsonNode node){return node.isTextual()?node.asText():node.toPrettyString();}
+
     private static ReportObservation observation(String title,List<ReportField> fields){return new ReportObservation(title,fields,List.of(),List.of());}
+
     private static ReportObservation file(Path p,String title)throws Exception{return new ReportObservation(title,List.of(new ReportField("Evidence",p.getFileName().toString())),List.of(new ReportObservation.Body(
         "Complete evidence",Files.readString(p),ReportObservation.Format.TEXT)),List.of());}
 }

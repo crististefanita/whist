@@ -62,6 +62,7 @@ public final class MonteCarloAi {
             int streakBonusPoints) {
             this(mode, trump, seat, dealer, handSize, hand, seats, trick, history, turnedCard, streakBonuses, streakBonusPoints, 5);
         }
+
         public View(
                 GameMode mode,
                 Trump trump,
@@ -245,16 +246,23 @@ public final class MonteCarloAi {
         public BidSamples(List<Integer> allowed, int size, boolean safety) {
             evidence = new BidSampleEvidence(allowed, size, safety);
         }
+
         public void add(double[] scores, double[] exact) { evidence.add(scores, exact); }
+
         public void add(double[] scores, double[] exact, double weight) { evidence.add(scores, exact, weight); }
+
         public int best() { return evidence.best(); }
+
         List<BidOption> options() {
             return evidence.options().stream().map(value -> new BidOption(value.bid(),
                     value.exactContractProbability(), value.expectedPoints(), value.samples()))
                     .collect(java.util.stream.Collectors.toUnmodifiableList());
         }
+
         public boolean enough() { return evidence.enough(); }
+
         public double effectiveSamples() { return evidence.effectiveSamples(); }
+
         public int samples() { return evidence.samples(); }
     }
 

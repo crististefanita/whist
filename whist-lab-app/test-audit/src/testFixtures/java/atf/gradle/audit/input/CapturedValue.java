@@ -7,7 +7,9 @@ import java.util.Map;
 /** Projects values without invoking arbitrary getters; mutable sessions use their explicit public snapshot. */
 public final class CapturedValue {
     private CapturedValue() { }
+
     public static String text(Object value) { return text(value, new java.util.IdentityHashMap<>()); }
+
     private static String text(Object value, java.util.IdentityHashMap<Object, Boolean> active) {
         if (value == null || value instanceof Number || value instanceof Boolean || value instanceof CharSequence || value instanceof Enum<?>) return String.valueOf(value);
         if (active.put(value, true) != null) return "<cycle: " + value.getClass().getName() + ">";

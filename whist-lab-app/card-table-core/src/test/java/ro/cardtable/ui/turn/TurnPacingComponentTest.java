@@ -56,6 +56,7 @@ public final class TurnPacingComponentTest extends atf.gradle.audit.GradleAudite
     private static final class ManualFrame {
         private Runnable pending;
         private void await(Runnable action) { assertNull("Only one first-frame callback is registered", pending); pending = action; }
+
         private void draw() { assertNotNull("A frame callback must be registered", pending); Runnable action = pending; pending = null; action.run(); }
     }
 
@@ -63,6 +64,7 @@ public final class TurnPacingComponentTest extends atf.gradle.audit.GradleAudite
         private long now, due;
         private Runnable pending;
         private void schedule(Runnable action, Long delay) { assertNull("Only one timed action is pending", pending); pending = action; due = now + delay; }
+
         private void advanceTo(long time) { now = time; if (pending != null && now >= due) { Runnable action = pending; pending = null; action.run(); } }
     }
 }

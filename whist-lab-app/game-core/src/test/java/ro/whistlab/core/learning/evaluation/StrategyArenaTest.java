@@ -16,6 +16,7 @@ public class StrategyArenaTest extends atf.gradle.audit.GradleAuditedTest {
  }
  private final String league,protocolHash;private final int seed,seating;private final List<String> profiles;
  public StrategyArenaTest(String league,int seed,int seating,List<String> profiles,String protocolHash){this.league=league;this.seed=seed;this.seating=seating;this.profiles=profiles;this.protocolHash=protocolHash;}
+
  @Test public void completeHeterogeneousGameMatchesIndependentRulesAndScoring()throws Exception{
   Path protocol=Path.of(required("whist.arena.protocol"));byte[] protocolBytes=Files.readAllBytes(protocol);
 atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "protocol", protocol, "protocolBytes", protocolBytes);
@@ -39,6 +40,8 @@ assertEquals("Protocol changed after declaring cases",protocolHash,hash(protocol
    receipt.put("status","PASS");
   }catch(AssertionError error){receipt.put("status","FAIL");receipt.put("failure",error.toString());throw error;}catch(Exception error){receipt.put("status","ERROR");receipt.put("failure",error.toString());throw error;}finally{receipt.put("endedAt",Instant.now().toString());receipt.put("durationNanos",System.nanoTime()-begin);RoundSevenTournamentTest.write(receiptFile,receipt);}
  }
+
  private static String required(String key){String value=System.getProperty(key,"");assertFalse("Missing "+key,value.isBlank());return value;}
+
  private static String hash(byte[] bytes)throws Exception{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));}
 }

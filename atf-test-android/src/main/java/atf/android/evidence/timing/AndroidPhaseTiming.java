@@ -24,8 +24,11 @@ public record AndroidPhaseTiming(String flowId, String phaseName, int ordinal,
     }
 
     public long elapsedNanos() { return sum(Interval::elapsedNanos); }
+
     public long captureNanos() { return sum(Interval::captureNanos); }
+
     public long journalNanos() { return sum(Interval::journalNanos); }
+
     public long executionNanos() { return sum(Interval::executionNanos); }
 
     /** Current evidence projection is supplied separately; original trace IO is never replayed as device work. */
@@ -46,7 +49,9 @@ public record AndroidPhaseTiming(String flowId, String phaseName, int ordinal,
                 throw new IllegalArgumentException("Invalid Android phase interval or evidence axes");
             }
         }
+
         public long elapsedNanos() { return endedNanos - startedNanos; }
+
         public long executionNanos() { return elapsedNanos() - captureNanos - journalNanos; }
     }
 }

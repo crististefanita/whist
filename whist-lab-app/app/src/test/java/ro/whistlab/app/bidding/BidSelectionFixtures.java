@@ -33,11 +33,17 @@ final class BidSelectionFixtures {
         private final ArrayDeque<Runnable> queue = new ArrayDeque<>();
         private boolean closed;
         void runNext() { queue.remove().run(); }
+
         @Override public void execute(Runnable task) { queue.add(task); }
+
         @Override public void shutdown() { closed = true; }
+
         @Override public List<Runnable> shutdownNow() { closed = true; var rest = List.copyOf(queue); queue.clear(); return rest; }
+
         @Override public boolean isShutdown() { return closed; }
+
         @Override public boolean isTerminated() { return closed && queue.isEmpty(); }
+
         @Override public boolean awaitTermination(long timeout, TimeUnit unit) { return isTerminated(); }
     }
     private BidSelectionFixtures() { }

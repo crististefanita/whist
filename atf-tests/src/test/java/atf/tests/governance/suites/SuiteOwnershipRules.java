@@ -48,5 +48,6 @@ final class SuiteOwnershipRules {
         }
         return List.copyOf(errors);
     }
+
     private SuiteOwnershipRules() { }
 }

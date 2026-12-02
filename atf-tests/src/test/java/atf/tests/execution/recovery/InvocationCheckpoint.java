@@ -20,9 +20,11 @@ public final class InvocationCheckpoint {
         this.output=output; this.suite=suite; provenanceHash=ComponentCaptureJournal.sha256(provenance);
         context=JSON.readTree(provenance);
     }
+
     public void save(ComponentExecutionListener listener) {
         save(listener.invocations(),listener.populationComplete(),listener.containerFailures());
     }
+
     public synchronized void save(java.util.List<atf.tests.reporting.aggregate.ComponentReportCoverage.Invocation> invocations,
             boolean complete,java.util.List<String> failures) {
         try {
@@ -42,5 +44,6 @@ public final class InvocationCheckpoint {
             Files.move(temporary,target,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
         } catch(IOException error) {if(failure==null) failure=error;throw new UncheckedIOException(error);}
     }
+
     public void requireSaved() throws IOException {if(failure!=null) throw new IOException("COMPONENT_INVOCATION_CHECKPOINT_WRITE",failure);}
 }

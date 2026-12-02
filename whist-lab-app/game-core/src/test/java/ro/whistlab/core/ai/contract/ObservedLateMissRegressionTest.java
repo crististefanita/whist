@@ -13,7 +13,9 @@ import java.util.*;import com.fasterxml.jackson.databind.*;import org.junit.Test
 public class ObservedLateMissRegressionTest extends atf.gradle.audit.GradleAuditedTest {
  @Parameterized.Parameters(name="{0}")public static Collection<Object[]> cases(){return List.of(new Object[][]{{"observed-miss-006",1},{"observed-miss-019",3}});}
  private final String id;private final int expectedLastWinner;public ObservedLateMissRegressionTest(String id,int winner){this.id=id;expectedLastWinner=winner;}
+
  private static List<int[]> plays(JsonNode list){var result=new ArrayList<int[]>();for(var play:list)result.add(new int[]{play.path("seat").asInt(),PublicEndgameOracle.id(LossMiningTest.card(play.path("card").asText()))});return result;}
+
  @Test public void recordedMissBecomesExactWhenTheDangerousRetainedRankIsDiscarded()throws Exception {
   var json=new ObjectMapper();var fixture=json.readTree(getClass().getResourceAsStream("/regressions/observed-late/"+id+".json"));var view=ro.whistlab.core.testing.codec.ObservedPositionJson.view(json,fixture.path("before"));var context=new LinkedHashMap<String,Object>();context.put("purpose","Observed contract miss reduced to two final tricks");context.put("rule","With the current trick already lost, discard the high same-suit card when the contract is already met. Preserve the lower card for the forced final play.");context.put("scope",fixture.path("scope"));context.put("sourceGame",fixture.path("gameId"));context.put("before",fixture.path("before"));context.put("oracleContinuationNotGivenToPlayers",Map.of("originalPenultimateTrick",fixture.path("originalCurrentTrick"),"originalFinalTrick",fixture.path("lastTrick"),"correctedFinalTrick",fixture.path("swappedLastTrick")));
   CapturedRegression.run(id,getClass().getName(),"recordedMissBecomesExactWhenTheDangerousRetainedRankIsDiscarded",context,c->{

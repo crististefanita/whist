@@ -13,9 +13,11 @@ import org.junit.*;
 public class RoundFourGameOracleTest extends atf.gradle.audit.GradleAuditedTest {
     private static Map<String,Object> valid;
     @BeforeClass public static void completeReferenceGame(){valid=OfflineMatchHarness.play("oracle-reference-v3",811,0,PLAYER_V3,EXPERT_V3);}
+
     @Test public void everyHandHasEvaluatedComparisonsAndUniqueCheckpointIdentity(){var checks=RoundFourGameOracle.audit(valid);
 atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "checks", checks);
 assertEquals("checks.size() must equal 26", 26,checks.size());assertTrue("checks.stream().flatMap((c)->c.comparisons().stream()).allMatch(RoundFourGameOracle.Comparison::passed) must hold", checks.stream().flatMap(c->c.comparisons().stream()).allMatch(RoundFourGameOracle.Comparison::passed));assertEquals("checks.stream().map(RoundFourGameOracle.Checkpoint::owner).distinct().count() must equal 26", 26,checks.stream().map(RoundFourGameOracle.Checkpoint::owner).distinct().count());}
+
     @SuppressWarnings("unchecked") @Test public void wrongWinnerActorScoreAndFinalRowAreIndependentlyRefused(){
         for(String mutation:List.of("winner","actor","score","last")){
             Map<String,Object> changed=new ObjectMapper().convertValue(valid,Map.class);var hands=(List<Map<String,Object>>)changed.get("hands");var first=hands.get(0);var trick=((List<Map<String,Object>>)first.get("tricks")).get(0);

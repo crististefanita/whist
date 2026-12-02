@@ -39,7 +39,9 @@ public record PlatformLibrarySurface(Path root, String artifact) {
     }
 
     public boolean source() throws Exception { return version(root, artifact).isBlank(); }
+
     public Path jar() throws Exception { return root.resolve("lib/atf-" + artifact + "-" + version(root, artifact) + ".jar"); }
+
     public String pom() throws Exception {
         Path file = source() ? root.resolve("atf-" + artifact + "/pom.xml")
                 : root.resolve("lib/atf-" + artifact + "-" + version(root, artifact) + ".pom");
@@ -147,17 +149,23 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         require(value.isBlank() || value.matches("[A-Za-z0-9][A-Za-z0-9._-]*"), "LIB-UNSAFE-VERSION");
         return value;
     }
+
     private JsonNode metadata() throws Exception {
         return provenanceDocument(root).path("platformLibraries").path(artifact);
     }
+
     public static Path provenance(Path root) { return root.resolve("lib/library-provenance.json"); }
+
     private JsonNode provenanceDocument(Path root) throws Exception {
         Path file = provenance(root);
         require(Files.isRegularFile(file), "LIB-PROVENANCE-MISSING");
         return new ObjectMapper().readTree(file.toFile());
     }
+
     public static String hash(Path path) throws Exception { return digest(Files.readAllBytes(path)); }
+
     private static String digest(byte[] bytes) throws Exception { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)); }
+
     private static Element xml(String source) throws Exception {
         var factory = DocumentBuilderFactory.newInstance();
         factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
@@ -165,10 +173,12 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, ""); factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
         return factory.newDocumentBuilder().parse(new java.io.ByteArrayInputStream(source.getBytes(java.nio.charset.StandardCharsets.UTF_8))).getDocumentElement();
     }
+
     private static String text(Element parent, String tag) {
         var elements = parent.getElementsByTagName(tag);
         require(elements.getLength() <= 1 || !tag.startsWith("atf."), "LIB-DUPLICATE-VERSION");
         return elements.getLength() == 0 ? "" : elements.item(0).getTextContent().strip();
     }
+
     private static void require(boolean condition, String diagnostic) { if (!condition) throw new IllegalStateException(diagnostic); }
 }

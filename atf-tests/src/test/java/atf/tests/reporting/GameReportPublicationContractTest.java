@@ -36,6 +36,7 @@ class GameReportPublicationContractTest {
         return Arrays.stream(EvidencePolicy.DetailLevel.values()).flatMap(mode -> Stream.of(true, false)
                 .flatMap(extent -> Stream.of(1, 2).map(owners -> Arguments.of(mode, extent, owners))));
     }
+
     @ParameterizedTest @MethodSource("selections")
     void individualAndSuiteRetainEveryComparisonAndPng(EvidencePolicy.DetailLevel mode, boolean extent, int owners) throws Exception {
         String retained = System.getProperty("atf.game.contractOutput", "");
@@ -78,6 +79,7 @@ class GameReportPublicationContractTest {
         assertTrue(Files.readString(report).contains(Base64.getEncoder().encodeToString(png)), "Original full-screen PNG bytes");
         assertFalse(doc.select("details").stream().anyMatch(e -> e.hasAttr("open")), "Evidence defaults to collapsed");
     }
+
     @Test void fullOverflowAndIndivisibleRequiredValuesDeclareIncompleteWithoutChangingCapturedFailure() throws Exception {
         Path html = folder.resolve("incomplete.html");
         var config = new GameReportConfiguration(new GameReportPolicy(EvidencePolicy.DetailLevel.FULL, 2, 20, 256, 1, 8));
@@ -101,6 +103,7 @@ class GameReportPublicationContractTest {
         assertEquals("fail", doc.select("#test-view .test-list-item > li.test-item").first().attr("status"));
         assertEquals(1, doc.select("#test-view table.helm-validation-table > tbody > tr").size());
     }
+
     @Test void interruptedCallerRetainsCapturedRowsAndOriginalException() throws Exception {
         Path report = folder.resolve("interrupted.html");
         var original = new IllegalStateException("Controlled original caller failure");
@@ -122,6 +125,7 @@ class GameReportPublicationContractTest {
         assertEquals(1, doc.select("#test-view table.helm-validation-table > tbody > tr").size());
         assertTrue(doc.select("#test-view table.helm-validation-table").text().contains("42"));
     }
+
     @Test void selectionAndPresentationShareOneOptionalBudget() throws Exception {
         Path report=folder.resolve("shared-budget.html");
         var config=new GameReportConfiguration(new GameReportPolicy(EvidencePolicy.DetailLevel.AUTO,2,20,512,2,8));
@@ -139,6 +143,7 @@ class GameReportPublicationContractTest {
         var doc=Jsoup.parse(Files.readString(report));assertFalse(doc.text().contains("SHOULD-OMIT"));
         assertTrue(doc.text().contains("4 / 2 / 2"));assertTrue(doc.text().contains("23 / 8 / 15"));
     }
+
     @Test void fieldGroupsKeepEveryOriginalRowAndTheFullLastValue() throws Exception {
         Path report=folder.resolve("fields.html");String last="x".repeat(300)+"LAST-FIELD-TAIL";
         var config=new GameReportConfiguration(new GameReportPolicy(EvidencePolicy.DetailLevel.AUTO,2,2,512,2,64));
@@ -159,6 +164,7 @@ class GameReportPublicationContractTest {
         }
         assertTrue(new GameReportTextAudit(html).contains(last));
     }
+
     private static void publish(GameReportSession session, int owner, byte[] png) {
         var scenario = session.startScenario("Controlled game " + owner, "controlled.GameComponentTest", "Offline fixture", List.of("component", "mock"));
         try (var phase = scenario.startPhase("TEST BODY")) {
@@ -188,12 +194,15 @@ class GameReportPublicationContractTest {
             ui.complete(AtfReportStatus.FAIL);
         }
     }
+
     private static ReportObservation observation(String title, String value) {
         return new ReportObservation(title, List.of(new ReportField("Note", value)), List.of(), List.of());
     }
+
     private static String multiline(int owner) {
         return ("owner="+owner+" before=41 actual=42; literal & &#13; ♠\r\n").repeat(37)+"final-owner="+owner;
     }
+
     private static byte[] png() throws Exception {
         var image = new BufferedImage(320, 480, BufferedImage.TYPE_INT_RGB);
         for (int y = 0; y < 480; y++) for (int x = 0; x < 320; x++)

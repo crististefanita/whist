@@ -86,6 +86,7 @@ public final class GradleAuditGovernanceTest {
                     if (name.startsWith("atf.gradle.audit.") || name.startsWith("atf.reporting.")) found[0] = true;
                     return super.visitMemberSelect(node, ignored);
                 }
+
                 @Override public Void visitIdentifier(IdentifierTree node, Void ignored) {
                     if (node.getName().contentEquals("GradleAuditedTest")) found[0] = true;
                     return super.visitIdentifier(node, ignored);
@@ -94,6 +95,7 @@ public final class GradleAuditGovernanceTest {
         }
         return found[0];
     }
+
     @Test void inventoryRecognizesExplicitAndWildcardJUnit4ImportsWithoutTreatingJupiterAsJUnit4() {
         assertTrue(usesJUnit4Test("import org.junit.Test; class Explicit {}"));
         assertTrue(usesJUnit4Test("import org.junit.*; class Wildcard {}"));
@@ -139,6 +141,7 @@ public final class GradleAuditGovernanceTest {
     private static boolean usesJUnit4Test(String source) {
         return JUNIT4_TEST_IMPORT.matcher(source).find();
     }
+
     @Test void productTestsDoNotKeepRawJUnitAssertionsBesideTheAuditFacade() throws Exception {
         var root = GovernanceProject.locateProjectRoot(); var violations = new java.util.ArrayList<String>();
         for (var file : GovernanceProject.sources(root)) {
@@ -149,6 +152,7 @@ public final class GradleAuditGovernanceTest {
         }
         assertEquals(List.of(), violations, "Helpers and parametrized cases use the same evaluated-assertion capture");
     }
+
     @Test void auditDependenciesRemainTestOnlyAndTheInventoryGateIsMandatory() throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String bridge = Files.readString(root.resolve("whist-lab-app/gradle/component-audit.gradle"));
@@ -158,6 +162,7 @@ public final class GradleAuditGovernanceTest {
         assertTrue(bridge.contains("reports.html.required = false"), "Gradle's duplicate presentation is disabled");
         assertTrue(bridge.contains("maxParallelForks = 1"), "The shared report owner does not claim unqualified parallel execution");
     }
+
     @Test void thePureJvmEntryUsesTheSameAuditWithoutConfiguringAndroid() throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String settings = Files.readString(root.resolve("whist-lab-app/algorithm-build/settings.gradle"));

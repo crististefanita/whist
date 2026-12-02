@@ -35,6 +35,7 @@ public class MonteCarloAiTest extends atf.gradle.audit.GradleAuditedTest {
         assertFalse("unknown.contains(after.turnedCard()) must remain false", unknown.contains(after.turnedCard()));
         assertEquals("MonteCarloAi.observe(GameSession.restore(game.saveState()).snapshot(), game.snapshot().currentSeat()) must equal after", after,MonteCarloAi.observe(GameSession.restore(game.saveState()).snapshot(),game.snapshot().currentSeat()));
     }
+
     @Test public void ai01PrivateOpponentsCardsCannotAffectObservationOrDecision() {
         GameSession first=fixture(false),second=fixture(true);
         var view=MonteCarloAi.observe(first.snapshot(),0);
@@ -133,6 +134,7 @@ public class MonteCarloAiTest extends atf.gradle.audit.GradleAuditedTest {
                 List.of(new MonteCarloAi.Seat(2,bid,0),new MonteCarloAi.Seat(1,0,0),
                         new MonteCarloAi.Seat(1,0,0),new MonteCarloAi.Seat(1,0,0)),trick,trick);
     }
+
     private static GameSession fixture(boolean swap) {
         List<Card> a=List.of(c(Suit.HEARTS,7),c(Suit.CLUBS,14));
         List<Card> b=List.of(c(Suit.HEARTS,14),c(Suit.SPADES,7));
@@ -140,5 +142,6 @@ public class MonteCarloAiTest extends atf.gradle.audit.GradleAuditedTest {
                 List.of(List.of(c(Suit.HEARTS,13),c(Suit.SPADES,14)),swap?b:a,swap?a:b,
                         List.of(c(Suit.DIAMONDS,14),c(Suit.CLUBS,7))),Trump.SPADES,3);
     }
+
     private static Card c(Suit suit,int rank){return new Card(suit,rank);}
 }

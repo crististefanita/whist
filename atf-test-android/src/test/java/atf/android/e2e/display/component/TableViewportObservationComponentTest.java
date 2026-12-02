@@ -28,6 +28,7 @@ class TableViewportObservationComponentTest {
         return profiles().stream().flatMap(profile->Stream.of(1f,1.3f,1.5f).flatMap(scale->Stream.of(false,true)
                 .map(trick->Arguments.of(profile,scale,trick))));
     }
+
     static Stream<Arguments> faults() {
         return Stream.of(Fault.MISSING_HUMAN,Fault.SHORT_SEAT,Fault.SHORT_FACE,Fault.SCROLL,
                 Fault.ZERO_TITLE,Fault.ZERO_TRUMP,Fault.OVERLAP,Fault.OBSTRUCTED_WINDOW,
@@ -147,9 +148,11 @@ class TableViewportObservationComponentTest {
                 new ResponsiveDisplayProfile(1080,1920,440),new ResponsiveDisplayProfile(1080,2448,440),
                 new ResponsiveDisplayProfile(1200,1920,320),new ResponsiveDisplayProfile(1440,3200,640));
     }
+
     private static AndroidUiDriver driver() throws Exception {
         return new AndroidUiDriver(new AndroidUiDriver.Device() {
             public AdbClient.Result run(String... args){throw new AssertionError("Display component attempted a device command");}
+
             public AdbClient.BinaryResult runBinary(String... args){throw new AssertionError("Display component attempted a capture");}
         },output);
     }

@@ -93,9 +93,12 @@ public final class ComponentSuiteExecution {
         System.out.println(mapper.writeValueAsString(result));
         if (!errors.isEmpty() || invocations.isEmpty() || !listener.containerFailures().isEmpty() || invocations.stream().anyMatch(row -> !row.outcome().equals("PASS"))) throw new IllegalStateException("Component execution or exact HTML coverage failed; inspect " + output);
     }
+
     private static String digest(byte[] bytes) throws Exception {
         return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
     }
+
     static String provenanceFingerprint(byte[] provenanceBytes) throws Exception { return digest(provenanceBytes); }
+
     private ComponentSuiteExecution() { }
 }

@@ -16,6 +16,7 @@ public record ScoreHistory(int priorHands, List<Integer> openingTotals, List<Lis
             List<List<Integer>> recordedBids) {
         this(priorHands, openingTotals, closingTotals, recordedBids, Collections.emptyList());
     }
+
     /** Older balances may precede the first hand with recorded bids. */
     public ScoreHistory(int priorHands, List<Integer> openingTotals, List<List<Integer>> closingTotals) {
         this(priorHands, openingTotals, closingTotals, Collections.emptyList());

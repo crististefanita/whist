@@ -27,5 +27,6 @@ final class AiBidFixtures {
         return new MonteCarloAi.View(base.mode(), base.trump(), base.seat(), base.dealer(), base.handSize(),
                 base.hand(), base.seats(), table ? List.of(card) : List.of(), history ? List.of(card) : List.of(), base.turnedCard());
     }
+
     private AiBidFixtures() { }
 }

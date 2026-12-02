@@ -42,11 +42,13 @@ public class GameCheckpointRejectionTest extends atf.gradle.audit.GradleAuditedT
     }
     private final Consumer<Builder> corrupt;
     public GameCheckpointRejectionTest(String name,Consumer<Builder> corrupt){this.corrupt=corrupt;}
+
     @Test public void rw07CannotResumeAnInconsistentContract() {
         Builder b=new Builder();corrupt.accept(b);
 atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "b", b);
 assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->GameSession.restore(b.build()));
     }
+
     private static void add(List<Object[]> cases,String name,Consumer<Builder> mutation){cases.add(new Object[]{name,mutation});}
     private static final class Builder {
         GameSession.SaveState base=GameSession.newGame(atf.gradle.audit.GradleInputs.created("Game configuration before creation", new GameConfig(4,GameMode.ROMANIAN_WHIST,AiDifficulty.NORMAL,91))).saveState();
@@ -55,10 +57,13 @@ assertThrows("The operation rejects its input with IllegalArgumentException.clas
         List<GameSession.PlayerState> players=new ArrayList<>(base.players());
         List<PlayedCard> trick=new ArrayList<>(),history=new ArrayList<>();
         void player(int seat,Integer bid,int won,int score){var p=players.get(seat);players.set(seat,new GameSession.PlayerState(seat,p.name(),p.human(),p.hand(),bid,won,score));}
+
         void allBids(){for(int seat=0;seat<4;seat++)player(seat,0,0,0);count=4;total=0;phase=GamePhase.PLAYING;}
+
         void firstPlay(){allBids();int seat=(dealer+1)%4;var p=players.get(seat);Card c=p.hand().get(0);
             players.set(seat,new GameSession.PlayerState(seat,p.name(),p.human(),List.of(),0,0,0));
             trick.add(new PlayedCard(seat,c));history.addAll(trick);current=(seat+1)%4;}
+
         GameSession.SaveState build(){return new GameSession.SaveState(base.config(),phase,index,base.handSize(),dealer,bidder,current,count,total,
                 base.trump(),winner,players,trick,List.of(),history);}
     }

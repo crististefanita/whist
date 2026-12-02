@@ -18,6 +18,7 @@ public final class RoundThreeMonteCarloAi {
 
     public record Seat(int remaining, Integer bid, int won,int total,int streak) {
         public Seat(int remaining,Integer bid,int won){this(remaining,bid,won,0);}
+
         public Seat(int remaining,Integer bid,int won,int total){this(remaining,bid,won,total,0);}
     }
     public record View(GameMode mode, Trump trump, int seat, int dealer, int handSize,
@@ -26,10 +27,12 @@ public final class RoundThreeMonteCarloAi {
                 List<Card> hand, List<Seat> seats, List<PlayedCard> trick, List<PlayedCard> history, Card turnedCard) {
             this(mode,trump,seat,dealer,handSize,hand,seats,trick,history,turnedCard,false,5);
         }
+
         public View(GameMode mode, Trump trump, int seat, int dealer, int handSize,
                 List<Card> hand, List<Seat> seats, List<PlayedCard> trick, List<PlayedCard> history) {
             this(mode,trump,seat,dealer,handSize,hand,seats,trick,history,null);
         }
+
         public View {
             List<Card> ordered=new ArrayList<>(hand);for(Card c:ordered)Objects.requireNonNull(c,"hand card");
             ordered.sort(Comparator.comparing(Card::suit).thenComparingInt(Card::rank));
@@ -73,6 +76,7 @@ public final class RoundThreeMonteCarloAi {
     public static Decision chooseCard(View view) {
         return chooseCard(view,.5);
     }
+
     static Decision chooseCard(View view,double exactWeight) {
         Suit led=view.trick().isEmpty()?null:view.trick().get(0).card().suit();
         List<Card> legal=GameRules.legalCards(view.hand(),led,view.trump(),view.mode());
@@ -96,6 +100,7 @@ public final class RoundThreeMonteCarloAi {
         }
         return new Decision(legal.get(best),evaluations,samples+(exactDeals.isEmpty()?" sampled":" exhaustively enumerated")+" feasible common possible deals; public void inference; small-endgame exact/heuristic mixture weight="+exactWeight+"; contract points then strongest-rival tie-break");
     }
+
     static double oneCardWinProbability(View v){
         Card own=v.hand().get(0);List<Card> pool=unknownCards(v);int threats=0,lower=0;
         boolean ownTrump=own.suit().ordinal()==v.trump().ordinal();
@@ -105,20 +110,25 @@ public final class RoundThreeMonteCarloAi {
         if(ownTrump||v.seat()==(v.dealer()+1)%v.seats().size())return avoid(pool.size(),threats,opponents);
         return lower/(double)pool.size()*avoid(pool.size()-1,threats,opponents-1);
     }
+
     private static double avoid(int pool,int threats,int draws){double p=1;for(int i=0;i<draws;i++){if(pool-threats-i<=0)return 0;p*=(pool-threats-i)/(double)(pool-i);}return p;}
+
     static List<List<List<Card>>> enumerateSmallDeals(View v){
         List<Card> pool=unknownCards(v);if(pool.size()>7||v.seats().stream().anyMatch(s->s.remaining()>2))return List.of();
         boolean[][] voids=knownVoids(v);List<List<Card>> hands=new ArrayList<>();for(int s=0;s<v.seats().size();s++)hands.add(new ArrayList<>());hands.set(v.seat(),new ArrayList<>(v.hand()));
         List<List<List<Card>>> result=new ArrayList<>();enumerate(v,pool,voids,hands,0,result);return result.size()>256?List.of():result;
     }
+
     private static void enumerate(View v,List<Card> available,boolean[][] voids,List<List<Card>> hands,int seat,List<List<List<Card>>> result){
         if(result.size()>256)return;if(seat==hands.size()){result.add(copy(hands));return;}if(seat==v.seat()){enumerate(v,available,voids,hands,seat+1,result);return;}
         choose(v,available,voids,hands,seat,0,v.seats().get(seat).remaining(),new ArrayList<>(),result);
     }
+
     private static void choose(View v,List<Card> available,boolean[][] voids,List<List<Card>> hands,int seat,int at,int need,List<Card> chosen,List<List<List<Card>>> result){
         if(result.size()>256)return;if(need==0){hands.set(seat,new ArrayList<>(chosen));List<Card> rest=new ArrayList<>(available);rest.removeAll(chosen);enumerate(v,rest,voids,hands,seat+1,result);return;}
         for(int i=at;i<=available.size()-need;i++)if(!voids[seat][available.get(i).suit().ordinal()]){chosen.add(available.get(i));choose(v,available,voids,hands,seat,i+1,need-1,chosen,result);chosen.remove(chosen.size()-1);}
     }
+
     private static double[] evaluate(View view,List<List<Card>> hands,Card first,int[] targets,long seed,double exactWeight){
         int[] greedy=rollout(view,copy(hands),first,targets,new Random(seed));
         double[] result=utility(view,greedy,targets);
@@ -127,6 +137,7 @@ public final class RoundThreeMonteCarloAi {
             for(int i=0;i<result.length;i++)result[i]=(1-exactWeight)*result[i]+exactWeight*exact[i];
         }return result;
     }
+
     private static double[] utility(View view,int[] won,int[] targets){int rival=Integer.MIN_VALUE;for(int s=0;s<won.length;s++)if(s!=view.seat())rival=Math.max(rival,view.seats().get(s).total()+points(view,s,won[s],targets[s]));return new double[]{points(view,view.seat(),won[view.seat()],targets[view.seat()]),rival};}
 
     static int points(View view,int seat,int won,int bid){
@@ -135,6 +146,7 @@ public final class RoundThreeMonteCarloAi {
     }
 
     private static List<List<Card>> copy(List<List<Card>> hands){List<List<Card>> result=new ArrayList<>();for(List<Card> hand:hands)result.add(new ArrayList<>(hand));return result;}
+
     static int[] biddingTargets(View view,List<List<Card>> hands,int own){
         int[] targets=new int[hands.size()];int sum=0;
         for(int i=1;i<=hands.size();i++){int seat=(view.dealer()+i)%hands.size();Integer known=view.seats().get(seat).bid();
@@ -143,6 +155,7 @@ public final class RoundThreeMonteCarloAi {
             targets[seat]=target;sum+=target;
         }return targets;
     }
+
     private static int estimate(List<Card> hand,Trump trump){double value=0;for(Card c:hand)value+=(c.rank()==14?1:c.rank()==13?.7:c.rank()==12?.4:c.rank()==11?.2:.03)+(c.suit().ordinal()==trump.ordinal()?.2:0);return Math.min(hand.size(),(int)Math.round(value));}
 
     private static long seed(View view,int sample) {
@@ -178,6 +191,7 @@ public final class RoundThreeMonteCarloAi {
         List<List<Card>> hands=new ArrayList<>();for(int s=0;s<view.seats().size();s++)hands.add(new ArrayList<>());hands.set(view.seat(),new ArrayList<>(view.hand()));
         for(int i=0;i<pool.size();i++)if(matched[i]>=0)hands.get(slots.get(matched[i])).add(pool.get(i));return hands;
     }
+
     private static boolean[][] knownVoids(View view){
         boolean[][] voids=new boolean[view.seats().size()][4];
         int index=0;Suit led=null;
@@ -192,6 +206,7 @@ public final class RoundThreeMonteCarloAi {
         }
         return voids;
     }
+
     private static boolean augment(int slot,List<Integer> owners,List<Card> pool,boolean[][] voids,int[] matched,boolean[] seen){
         for(int c=0;c<pool.size();c++)if(!seen[c]&&!voids[owners.get(slot)][pool.get(c).suit().ordinal()]){
             seen[c]=true;if(matched[c]<0||augment(matched[c],owners,pool,voids,matched,seen)){matched[c]=slot;return true;}

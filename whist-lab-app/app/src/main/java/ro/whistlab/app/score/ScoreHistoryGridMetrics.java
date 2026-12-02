@@ -15,6 +15,7 @@ record ScoreHistoryGridMetrics(int handWidthPx, int bidWidthPx, int pointsWidthP
             throw new IllegalArgumentException("History grid exceeds the pixel range", overflow);
         }
     }
+
     static ScoreHistoryGridMetrics forDensity(int players, float density) {
         if (players < 3 || players > 6 || !Float.isFinite(density) || density <= 0) {
             throw new IllegalArgumentException("History requires 3–6 players and a finite positive density");
@@ -35,7 +36,9 @@ record ScoreHistoryGridMetrics(int handWidthPx, int bidWidthPx, int pointsWidthP
     }
 
     int playerWidthPx() { return bidWidthPx + pointsWidthPx; }
+
     int contentWidthPx() { return handWidthPx + players * (separatorWidthPx + playerWidthPx()); }
+
     int tableWidthPx() { return contentWidthPx() + 2 * outerPaddingPx; }
 
     /** Extra pixels enlarge columns proportionally; narrow windows retain the measured minimum and scroll. */

@@ -17,12 +17,17 @@ public enum CardHighlight {
     }
 
     public int fill() { return this == REJECTED ? 0xffffeee8 : 0xfffff6d7; }
+
     public int outline() { return this == REJECTED ? 0xffb7544d : 0xffc99537; }
+
     public float radiusPx(float density) {
         return this == RAISED ? Math.round(radiusDp * density) : radiusDp * density;
     }
+
     public float strokeDp() { return strokeDp; }
+
     public int elevationDp() { return elevationDp; }
+
     public int strokeWidthPx(float density) { return Math.max(1, Math.round(strokeDp * density)); }
 
     public int liftDp(int cardHeightDp) {

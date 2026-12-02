@@ -69,6 +69,7 @@ class PublicationFailureProcessComponentTest {
         assertTrue(ended, "The failure probe terminates within its declared budget");
         return process.exitValue();
     }
+
     private static com.fasterxml.jackson.databind.JsonNode receipt(Path report) throws Exception {
         return JSON.readTree(report.resolveSibling(report.getFileName() + ".publication.json").toFile());
     }

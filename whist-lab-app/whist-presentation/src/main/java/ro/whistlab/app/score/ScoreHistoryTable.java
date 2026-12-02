@@ -13,6 +13,7 @@ public record ScoreHistoryTable(List<String> players, List<Row> rows) {
     public record Cell(String bid, String points, String total, String description, ScoreHistory.Outcome outcome,
             int seriesPoints) {
         String displayPoints() { return total; }
+
         boolean boxPoints() { return seriesPoints != 0; }
     }
     public record Row(int hand, int cards, Status status, List<Cell> cells) {

@@ -87,6 +87,7 @@ final class ParserCostProbe {
         var parser = new JavaSourceParser();
         return new Reader() {
             @Override public CompilationUnitTree parse(String source) { return parser.parse(source); }
+
             @Override public void close() { parser.close(); }
         };
     }
@@ -112,6 +113,7 @@ final class ParserCostProbe {
                 throw new IllegalArgumentException("GOV-JAVA-SYNTAX: reference parse rejected malformed source");
             return trees.getFirst();
         }
+
         @Override public void close() throws Exception { manager.close(); }
     }
 }

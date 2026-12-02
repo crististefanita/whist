@@ -17,6 +17,7 @@ class ComponentInputSettingsTest {
         assertEquals(16384,aggregation.bodyMaxDisplayCharacters());
         assertEquals(100,base.bodyMaxDisplayCharacters());
     }
+
     @ParameterizedTest @ValueSource(strings={"0","1","-2","invalid","2147483648"})
     void invalidOrUnicodeSplittingInputBudgetsAreRejected(String value) {
         assertThrows(IllegalArgumentException.class,()->AndroidComponentReports.inputSettings(ReportingSettings.defaults(),value));

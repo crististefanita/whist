@@ -12,6 +12,7 @@ public record GameReportPolicy(EvidencePolicy.DetailLevel mode, int rowsPerGroup
                 || optionalMaxItems <= 0 || optionalMaxCharacters <= 0)
             throw new IllegalArgumentException("Game report limits must be positive; zero never means unlimited");
     }
+
     public static GameReportPolicy defaults() {
         return new GameReportPolicy(EvidencePolicy.DetailLevel.AUTO, 100, 20, 32_768, 32, 65_536);
     }

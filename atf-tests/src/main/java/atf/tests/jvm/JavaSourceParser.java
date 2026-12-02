@@ -2,6 +2,8 @@ package atf.tests.jvm;
 
 import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.util.JavacTask;
+import com.sun.source.util.SourcePositions;
+import com.sun.source.util.Trees;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -29,6 +31,10 @@ public final class JavaSourceParser implements AutoCloseable {
     }
 
     public CompilationUnitTree parse(String source) {
+        return parseSource(source).unit();
+    }
+
+    public ParsedSource parseSource(String source) {
         var input = new SimpleJavaFileObject(URI.create("string:///Governed.java"), JavaFileObject.Kind.SOURCE) {
             @Override public CharSequence getCharContent(boolean ignoreEncodingErrors) { return source; }
         };
@@ -36,18 +42,23 @@ public final class JavaSourceParser implements AutoCloseable {
     }
 
     public List<CompilationUnitTree> parseFiles(List<Path> files) {
+        return parseSources(files).stream().map(ParsedSource::unit).toList();
+    }
+
+    public List<ParsedSource> parseSources(List<Path> files) {
         if (files.isEmpty()) return List.of();
         return parseInputs(manager.getJavaFileObjectsFromPaths(files));
     }
 
-    private List<CompilationUnitTree> parseInputs(Iterable<? extends JavaFileObject> inputs) {
+    private List<ParsedSource> parseInputs(Iterable<? extends JavaFileObject> inputs) {
         if (closed) throw new IllegalStateException("GOV-JAVA-PARSE: parser is closed");
         var diagnostics = new DiagnosticCollector<JavaFileObject>();
         try {
             var task = (JavacTask) compiler.getTask(null, manager, diagnostics,
                     List.of("-proc:none", "--class-path", "", "--processor-path", ""), null, inputs);
-            var result = new ArrayList<CompilationUnitTree>();
-            task.parse().forEach(result::add);
+            var result = new ArrayList<ParsedSource>();
+            var positions = Trees.instance(task).getSourcePositions();
+            task.parse().forEach(unit -> result.add(new ParsedSource(unit, positions)));
             var error = diagnostics.getDiagnostics().stream().filter(d -> d.getKind() == Diagnostic.Kind.ERROR).findFirst();
             if (error.isPresent()) {
                 var first = error.get();
@@ -66,4 +77,6 @@ public final class JavaSourceParser implements AutoCloseable {
         try { manager.close(); }
         catch (IOException failure) { throw new IllegalStateException("GOV-JAVA-PARSE: cannot close parser", failure); }
     }
+
+    public record ParsedSource(CompilationUnitTree unit, SourcePositions positions) { }
 }

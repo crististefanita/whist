@@ -9,13 +9,16 @@ import java.util.function.IntToDoubleFunction;
 /** Exact nine-state expectation of future series payments under declared contract-rate priors. */
 public final class StreakForecast {
     private StreakForecast() { }
+
     public static double[] calibrated(List<Integer> future,int bonus,GameMode mode,int players){
         return values(future,bonus,size->ExactContractRates.probability(mode,players,bonus,size));
     }
+
     public static double[] constantRate(List<Integer> future,int bonus,double exactProbability){
         if(!Double.isFinite(exactProbability)||exactProbability<0||exactProbability>1)throw new IllegalArgumentException("Probability must be in[0,1]");
         return values(future,bonus,size->exactProbability);
     }
+
     private static double[] values(List<Integer> future,int bonus,IntToDoubleFunction rate){
         if(bonus!=5&&bonus!=10)throw new IllegalArgumentException("Series reward must be5or10");
         double[] next=new double[9];

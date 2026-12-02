@@ -17,13 +17,16 @@ public record GameConfig(int playerCount, GameMode mode, AiDifficulty aiDifficul
             boolean streakBonuses, int streakBonusPoints) {
         this(playerCount, mode, aiDifficulty, seed, streakBonuses, streakBonusPoints, 5);
     }
+
     /** Existing saves and benchmarks use the explicitly retained classic profile. */
     public GameConfig(int playerCount, GameMode mode, AiDifficulty aiDifficulty, long seed) {
         this(playerCount, mode, aiDifficulty, seed, false, 5);
     }
+
     public GameConfig(int playerCount, GameMode mode, AiDifficulty aiDifficulty, long seed, boolean streakBonuses) {
         this(playerCount,mode,aiDifficulty,seed,streakBonuses,10);
     }
+
     public GameConfig {
         if (playerCount < 3 || playerCount > 6) {
             throw new IllegalArgumentException("Player count must be between 3 and 6");

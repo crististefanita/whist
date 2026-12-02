@@ -75,6 +75,7 @@ class AndroidUiDriverActionTraceTest {
 
         AuditedAssertions.assertEquals("6", driver.spinnerValue(hierarchy, "Players"));
     }
+
     private static AndroidUiDriver.Device device(Runnable dispatch) {
         return new AndroidUiDriver.Device() {
             @Override

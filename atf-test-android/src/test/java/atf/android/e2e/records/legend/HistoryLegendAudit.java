@@ -14,6 +14,7 @@ public final class HistoryLegendAudit {
     private HistoryLegendAudit() { }
     public record Box(int left, int top, int right, int bottom) {
         int width() { return right - left; }
+
         int height() { return bottom - top; }
     }
     public record Snapshot(Box legend, Box columns, Box rows, Box close, boolean outsideColumns, String firstHeading) {

@@ -32,6 +32,7 @@ public class OpeningBidEvidenceTest extends atf.gradle.audit.GradleAuditedTest {
             });
         }
     }
+
     @Test public void objectiveIsDeclaredSeparatelyForEachAcceptedRole() throws Exception {
         var scores=new double[4][9][1];var exact=new double[4][9][1];
         for(int w=0;w<4;w++) {scores[w][0][0]=w<3?5:-1;exact[w][0][0]=w<3?1:0;
@@ -48,6 +49,7 @@ public class OpeningBidEvidenceTest extends atf.gradle.audit.GradleAuditedTest {
             c.equal("Score is reported in points, not probability",5.5,points.get("points"));
         });
     }
+
     @Test public void noSampleCannotBecomeAnApparentlyCertainOpening() {
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 0, "declared constant 2", 1, "declared constant 3", 2, "declared constant 4", true, "declared constant 5", false);

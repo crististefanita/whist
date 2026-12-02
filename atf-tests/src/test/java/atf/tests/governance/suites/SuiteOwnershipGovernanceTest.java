@@ -41,6 +41,7 @@ class SuiteOwnershipGovernanceTest {
         AuditedAssertions.assertFalse(tests.isEmpty());
         AuditedAssertions.assertEquals(List.of(), SuiteOwnershipRules.violations(tests, gates));
     }
+
     @Test void newOmittedClassOverlapWrongLayerAndHiddenSelectionAreRejected() {
         var test = new SuiteOwnershipRules.TestSource("module", "example.component.ProbeTest", "component");
         var primary = gate("Primary", "primary", "component", List.of(), "example");
@@ -51,6 +52,7 @@ class SuiteOwnershipGovernanceTest {
         var hidden = new SuiteOwnershipRules.Gate("module", "Hidden", "primary", "component", List.of(), Map.of("SelectPackages", List.of("example"), "IncludeTags", List.of("component"), "ExcludeTags", List.of("slow")));
         AuditedAssertions.assertFalse(SuiteOwnershipRules.violations(List.of(test), List.of(hidden)).isEmpty());
     }
+
     @Test void focusedSubsetDoesNotCountTwiceButCannotEscapeItsParent() {
         var test = new SuiteOwnershipRules.TestSource("module", "example.component.ProbeTest", "component");
         var primary = gate("Primary", "primary", "component", List.of(), "example");
@@ -58,12 +60,14 @@ class SuiteOwnershipGovernanceTest {
         AuditedAssertions.assertTrue(SuiteOwnershipRules.violations(List.of(test), List.of(primary, focus)).isEmpty());
         AuditedAssertions.assertFalse(SuiteOwnershipRules.violations(List.of(test), List.of(primary, gate("Orphan", "focused", "", List.of("Missing"), "example"))).isEmpty());
     }
+
     @Test void packageScanningCannotIndependentlyLaunchNegativeNestedFixtures() {
         var test = new SuiteOwnershipRules.TestSource("module", "example.ProbeTest", "component");
         var unsafe = new SuiteOwnershipRules.Gate("module", "Primary", "primary", "component", List.of(),
                 Map.of("SelectPackages", List.of("example"), "IncludeTags", List.of("component"), "IncludeClassNamePatterns", List.of(".*")));
         AuditedAssertions.assertTrue(SuiteOwnershipRules.violations(List.of(test),List.of(unsafe)).stream().anyMatch(s -> s.contains("nested fixtures")));
     }
+
     @Test void focusedChannelFilteringCannotRemoveOrReplaceAPrimaryOwner() {
         var test = new SuiteOwnershipRules.TestSource("module", "example.ProbeTest", "component");
         var primary = gate("Primary", "primary", "component", List.of(), "example");
@@ -77,12 +81,14 @@ class SuiteOwnershipGovernanceTest {
         AuditedAssertions.assertTrue(SuiteOwnershipRules.violations(List.of(test), List.of(hiddenPrimary)).stream()
                 .anyMatch(problem -> problem.contains("Primary exclusion")), "Primary coverage still refuses negative filters");
     }
+
     @Test void selectorParsingUsesOnlyTheOwnerAndResolvesImportsAndNamedValues() {
         var parsed = TestLayerRules.suiteSelectors("package fixture; import other.Probe; @SelectClasses(value={Probe.class}) @SelectPackages(\"fixture\") class Gate { @ExcludeTags(\"hidden\") class Nested {} }", Map.of("other.Probe", ""));
         AuditedAssertions.assertEquals(List.of("other.Probe"), parsed.get("SelectClasses"));
         AuditedAssertions.assertFalse(parsed.containsKey("ExcludeTags"));
         AuditedAssertions.assertThrows(IllegalArgumentException.class, () -> TestLayerRules.suiteSelectors("@SelectPackages(PACKAGE) class Gate {}", Map.of()));
     }
+
     private static SuiteOwnershipRules.Gate gate(String name, String role, String layer, List<String> parents, String pack) {
         var selectors = new HashMap<String, List<String>>();selectors.put("SelectPackages", List.of(pack));
         selectors.put("IncludeClassNamePatterns", List.of("^[^$]+$"));

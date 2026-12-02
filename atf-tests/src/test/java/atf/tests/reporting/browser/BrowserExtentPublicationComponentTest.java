@@ -22,6 +22,7 @@ public class BrowserExtentPublicationComponentTest {
     private static URLClassLoader publisher;
     @TempDir Path root;
     @BeforeAll static void compilePublisher(@TempDir Path classes) throws Exception { publisher = BrowserReportFixture.compile(classes); }
+
     @AfterAll static void closePublisher() throws Exception { if (publisher != null) publisher.close(); }
 
     @Test void standardOverviewKeepsEnglishNarrativeAndScenarioOwnedCaptures(ComponentInputs inputs) throws Exception {

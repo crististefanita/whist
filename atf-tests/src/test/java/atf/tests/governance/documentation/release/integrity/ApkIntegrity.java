@@ -24,5 +24,6 @@ final class ApkIntegrity {
         require(Files.readString(checksum).strip().equals(expected + "  " + name), "APK-CHECKSUM", checksum);
         require(Files.size(apk) == bytes && hash(apk).equals(expected), "APK-CHANGED", apk);
     }
+
     private ApkIntegrity() { }
 }

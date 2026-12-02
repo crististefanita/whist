@@ -36,6 +36,7 @@ class DocumentationTerminologyComponentTest {
         assertEquals(List.of(1, 2), inspect(List.of("[READMEM](https://example.invalid)",
                 "| Source | source snack |"), "en").stream().map(Violation::line).toList());
     }
+
     @Test @org.junit.jupiter.api.extension.ExtendWith(atf.tests.reporting.GameReportAudit.class)
     void domainTermsRetainMeaningWithoutRejectingCodeOrExceptionTerminology(atf.android.evidence.component.ComponentInputs inputs) {
         var terms=List.of("invoicing","parametritions","pointeres","Immunobable","republican descriptor",

@@ -169,8 +169,11 @@ final class NameHistoryScenarios {
         c.tap("New game");c.ui.awaitText("Start game",Duration.ofSeconds(10));c.tap("Start game");
         c.ui.awaitText("Place bid",Duration.ofSeconds(20));
     }
+
     static List<String> names(JsonNode state) { var values=new ArrayList<String>();state.path("players").forEach(p->values.add(p.path("name").asText()));return values; }
+
     static List<Integer> totals(JsonNode state) { var values=new ArrayList<Integer>();state.path("players").forEach(p->values.add(p.path("totalScore").asInt()));return values; }
+
     static String description(JsonNode state,int hand,int seat,boolean romanian) {
         JsonNode scores=state.path("scores");int offset=hand-scores.path("priorHands").asInt()-1;
         int total=scores.path("hands").get(offset).get(seat).asInt();

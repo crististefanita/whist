@@ -12,6 +12,16 @@ Implementation code must use English on both documentation branches: identifiers
 
 Source review must check meaning as well as spelling. Automated governance must identify the inspected source population and reject reviewed language violations, while accepting localized resources and fixture literals. The [implementation-language guide](ATF_SourceLanguage.md) defines executable admission, localized-data boundaries and semantic-review limits.
 
+## Declaration spacing
+
+Keep at least one blank line between adjacent methods or constructors, before the next declaration's comments and annotations. The rule applies to production, tests and fixtures in every declared Maven or Gradle Java source set, including interfaces, records, nested and anonymous classes.
+
+- [Syntax-based spacing](../../atf-tests/src/main/java/atf/tests/jvm/JavaMethodSpacing.java) uses the shared JDK parser without resolving dependencies or loading application classes. Examples in strings, comments and text blocks do not become declarations; whitespace inside a comment does not satisfy the separator.
+- [Source governance](../../atf-tests/src/test/java/atf/tests/governance/source/AtfSourceQualityGovernanceTest.java) and the [JVM inventory CLI](README.md#jvm-inventory-via-cli) use the same diagnostics: relative path, source line and `GOV-METHOD-SPACING`. Invalid Java fails inspection rather than producing an empty success.
+- [Unit cases](../../atf-tests/src/test/java/atf/tests/governance/source/spacing/JavaMethodSpacingUnitTest.java) cover syntax and line-ending combinations without Extent. [Components](../../atf-tests/src/test/java/atf/tests/governance/source/spacing/JavaMethodSpacingComponentTest.java) inject and repair defects through the real inventory and CLI, with captured inputs and audited comparisons, without screenshots.
+
+Spacing repairs must preserve method bodies, comments, annotations and literals. Generated output outside compiled source roots is excluded by inventory ownership, rather than by a method-spacing waiver.
+
 ## Choosing an owner
 
 ```mermaid

@@ -27,6 +27,7 @@ class TestingStrategyGovernanceTest {
         }
         AuditedAssertions.assertEquals(java.util.List.of(owner), owners, "The strategy has one declared normative owner");
     }
+
     @Test void everyDeclaredTestRootHasAnExplanationLinkedToTheSameStrategy() throws Exception {
         Path root = GovernanceProject.locateProjectRoot(), strategy = root.resolve("docs/testing/README.md");
         var entries = new TreeSet<Path>();
@@ -40,13 +41,16 @@ class TestingStrategyGovernanceTest {
             AuditedAssertions.assertTrue(Files.readString(readme).contains("(" + href + ")"), "Link the common strategy: " + readme);
         }
     }
+
     private static Path entry(Path source) {
         return (source.getFileName().toString().equals("java") ? source.getParent() : source).resolve("README.md");
     }
+
     @ParameterizedTest @ValueSource(strings = {"203 teste fără erori", "159/159 trecute", "72 tests PASS", "[Probe](../../release/1.2.0/reports/README.md)"})
     void variableResultsAndConcreteReleaseLinksAreRefused(String source) {
         AuditedAssertions.assertFalse(TestingStrategyRules.violations(source).isEmpty());
     }
+
     @ParameterizedTest @ValueSource(strings = {"Un rezultat FAIL rămâne vizibil.", "Componenta refuză zero comparații.", "[Catalog](../../release/README.md)", "Datele sunt în release/<version>/reports/."})
     void genericContractsAndStableNavigationRemainAllowed(String source) {
         AuditedAssertions.assertTrue(TestingStrategyRules.violations(source).isEmpty());

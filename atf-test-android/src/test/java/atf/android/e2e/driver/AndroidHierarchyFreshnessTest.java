@@ -19,6 +19,7 @@ class AndroidHierarchyFreshnessTest {
         AuditedAssertions.assertThrows(IllegalStateException.class,driver::dump);
         AuditedAssertions.assertEquals(0,device.pulls);AuditedAssertions.assertEquals(4,device.removals);
     }
+
     @Test void retryOnlyPullsAConfirmedFreshHierarchy()throws Exception {
         FakeDevice device=new FakeDevice(true);
         String xml=new AndroidUiDriver(device,temp).dump();
@@ -29,6 +30,7 @@ class AndroidHierarchyFreshnessTest {
         String remote="<hierarchy><node text=\"Old menu\"/></hierarchy>";
         int dumps,pulls,removals;final boolean recover;
         FakeDevice(boolean recover){this.recover=recover;}
+
         public AdbClient.Result run(String... args)throws java.io.IOException {
             List<String> command=List.of(args);String output="";int exit=0;
             if(command.contains("rm")){remote=null;removals++;}
@@ -41,6 +43,7 @@ class AndroidHierarchyFreshnessTest {
             }else throw new AssertionError("Unexpected command "+command);
             return new AdbClient.Result(exit,output,command);
         }
+
         public AdbClient.BinaryResult runBinary(String... args){throw new AssertionError("Screenshot not expected");}
     }
 }

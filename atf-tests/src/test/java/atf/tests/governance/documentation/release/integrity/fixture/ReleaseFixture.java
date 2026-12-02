@@ -38,12 +38,19 @@ public record ReleaseFixture(Path project, Path folder, ObjectNode manifest) {
         fixture.archive(Map.of("AndroidManifest.xml", "manifest", "classes.dex", "DEX-FIXTURE"));
         fixture.capture();return fixture;
     }
+
     public Path apk() { return folder.resolve("WhistLab-" + VERSION + ".apk"); }
+
     public Path result(String name) { return folder.resolve("reports/test-results/component/" + name); }
+
     public ObjectNode group() { return (ObjectNode) manifest.path("qualification").path("groups").path("component"); }
+
     public ObjectNode release() { return (ObjectNode) manifest.path("release"); }
+
     public void xml(String xml) throws IOException { write(result(CASE_FILE), xml); }
+
     public void save() throws IOException { JSON.writerWithDefaultPrettyPrinter().writeValue(folder.resolve("release-validation.json").toFile(), manifest); }
+
     public void capture() throws Exception {
         var integrity = manifest.putObject("integrity").put("schemaVersion", 1).put("kind", "OBSERVED_PAYLOAD_HASHES")
                 .put("observedUtc", "2026-01-01T00:00:00Z");
@@ -57,6 +64,7 @@ public record ReleaseFixture(Path project, Path folder, ObjectNode manifest) {
         }
         save();
     }
+
     public void archive(Map<String, String> entries) throws Exception {
         Files.createDirectories(apk().getParent());
         try (var output = new ZipOutputStream(Files.newOutputStream(apk()))) {
@@ -69,17 +77,21 @@ public record ReleaseFixture(Path project, Path folder, ObjectNode manifest) {
         }
         refreshApk();
     }
+
     public void refreshApk() throws Exception {
         release().put("apkBytes", Files.size(apk())).put("apkSha256", hash(apk()));
         write(apk().resolveSibling(apk().getFileName() + ".sha256"), hash(apk()) + "  " + apk().getFileName() + "\n");save();
     }
+
     public static String suite(String body, int tests, int failures, int errors, int skipped) {
         return "<testsuite name=\"example.Game\" tests=\"" + tests + "\" failures=\"" + failures
                 + "\" errors=\"" + errors + "\" skipped=\"" + skipped + "\">" + body + "</testsuite>";
     }
+
     public static String hash(Path file) throws Exception {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
     }
+
     public static void write(Path file, String text) throws IOException {
         Files.createDirectories(file.getParent());Files.writeString(file, text);
     }

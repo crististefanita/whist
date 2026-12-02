@@ -220,6 +220,7 @@ public class GamePersistenceRankingComponentTest extends atf.gradle.audit.Gradle
         private int writes;
         private IOException failure;
         public String read() { return json; }
+
         public void write(String value) throws IOException {
             if (failure != null) throw failure;
             json = value;

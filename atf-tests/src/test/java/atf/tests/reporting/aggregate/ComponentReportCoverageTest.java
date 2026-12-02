@@ -18,11 +18,13 @@ class ComponentReportCoverageTest {
         assertFalse(ComponentReportCoverage.violations(List.of(), "").isEmpty());
         assertFalse(ComponentReportCoverage.violations(List.of(expected.getFirst(),expected.getFirst()), receipt("case-1","PASS",1)).isEmpty());
     }
+
     @Test void malformedAndNestedReceiptsCannotBecomeEvidence() {
         var expected = List.of(new ComponentReportCoverage.Invocation("case-1", "PASS"));
         assertFalse(ComponentReportCoverage.violations(expected, "<details><summary>Component invocation receipt</summary><pre>invalid</pre></details>").isEmpty());
         assertFalse(ComponentReportCoverage.violations(expected, receipt("", "PASS",1)).isEmpty());
     }
+
     private static String receipt(String id, String outcome, int count) {
         return "<details><summary>Component invocation receipt</summary><pre>{\"schemaVersion\":1,\"invocationId\":\"" + id
                 + "\",\"outcome\":\"" + outcome + "\",\"comparisons\":" + count + "}</pre></details>";

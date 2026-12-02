@@ -12,6 +12,7 @@ import ro.whistlab.core.player.PlayerNames;
 /** Whist keeps its validation and persistence; widgets are shared unchanged. */
 public final class PlayerSettingsDialog {
     private PlayerSettingsDialog() { }
+
     public static AlertDialog show(Context context, WhistUiText copy, String current, Consumer<String> save) {
         var text = new PlayerNameDialog.Text(copy.playerSettings(), copy.nameHint(), copy.save(), copy.resetName(),
                 copy.close(), copy.nameError(), copy.storageError());

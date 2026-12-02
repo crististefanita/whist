@@ -9,6 +9,7 @@ public final class PublicTailPlannerProbe {
                              int needed,boolean[] seen,int[] remaining) {
         return PublicTailPlanner.choose(p,hand,trick,p.seat(),needed,seen,remaining);
     }
+
     public static double threat(int card,int trump,boolean[] seen,int[] remaining,int seat) {
         return PublicTailPlanner.unopposedLeadScore(card,trump,seen,remaining,seat);
     }

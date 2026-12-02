@@ -38,6 +38,7 @@ final class RoundSeventeenPublicSalvage {
     }
 
     static Proof choose(RoundSeventeenMonteCarloAi.View v,Card selected) { return choose(v,selected,NODE_LIMIT); }
+
     static Proof choose(RoundSeventeenMonteCarloAi.View v,Card selected,int limit) {
         if(!v.mode().isRomanian()||v.seats().size()!=4||v.hand().size()!=2||!quota(v).impossible())return none(selected,0,0);
         var legal=GameRules.legalCards(v.hand(),v.trick().isEmpty()?null:v.trick().get(0).card().suit(),v.trump(),v.mode());
@@ -61,6 +62,7 @@ final class RoundSeventeenPublicSalvage {
         } catch(Exhausted incomplete) { return none(selected,worlds.size(),search.nodes); }
         return none(selected,worlds.size(),search.nodes);
     }
+
     private static Proof none(Card selected,int worlds,int nodes) { return new Proof(selected,false,worlds,nodes,0,0,0); }
     private static final class Exhausted extends RuntimeException { }
     private static final class Bounds {
@@ -70,11 +72,13 @@ final class RoundSeventeenPublicSalvage {
     private static final class Search {
         final RoundSeventeenMonteCarloAi.View view;final int limit;int nodes;
         Search(RoundSeventeenMonteCarloAi.View view,int limit){this.view=view;this.limit=limit;}
+
         Bounds after(List<List<Card>> world,Card first) {
             var hands=new ArrayList<List<Card>>();for(var hand:world)hands.add(new ArrayList<>(hand));
             int[] won=view.seats().stream().mapToInt(RoundSeventeenMonteCarloAi.Seat::won).toArray();
             var result=new Bounds();play(hands,new ArrayList<>(view.trick()),view.seat(),won,first,result);return result;
         }
+
         void all(List<List<Card>> hands,List<PlayedCard> table,int actor,int[] won,Bounds result) {
             if(++nodes>limit)throw new Exhausted();
             if(hands.stream().allMatch(List::isEmpty)) {
@@ -86,6 +90,7 @@ final class RoundSeventeenPublicSalvage {
             if(legal.isEmpty())throw new IllegalStateException("No legal response in public salvage proof");
             for(Card card:legal)play(hands,table,actor,won,card,result);
         }
+
         void play(List<List<Card>> hands,List<PlayedCard> table,int actor,int[] won,Card card,Bounds result) {
             int at=hands.get(actor).indexOf(card);if(at<0)throw new IllegalArgumentException("Unheld proof card");
             hands.get(actor).remove(at);int winner=-1;

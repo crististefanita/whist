@@ -12,9 +12,11 @@ import static atf.tests.governance.documentation.release.integrity.ReleaseFiles.
 /** Independently recounts canonical HTML invocations after temporary JUnit XML has been reconciled. */
 public final class HtmlInvocationIntegrity {
     private HtmlInvocationIntegrity() { }
+
     public static void verify(Path folder, JsonNode qualification, Set<String> originalIdentities) throws IOException {
         verify(folder, qualification, originalIdentities, Set.of());
     }
+
     public static void verify(Path folder, JsonNode qualification, Set<String> originalIdentities,
                               Set<String> deferredToExecutionReceipt) throws IOException {
         var groups = qualification.path("auditedGroups");
@@ -43,6 +45,7 @@ public final class HtmlInvocationIntegrity {
         }
         require(count == integer(qualification, "uniqueJunitInvocations"), "HTML-UNIQUE-TOTAL", folder);
     }
+
     static long inspect(Path file, String protocol, Set<String> identities) throws IOException {
         require(Set.of("GRADLE_COMPONENT_V1", "JUPITER_COMPONENT_V1", "ATF_J24_COMPONENT_EXTENT").contains(protocol), "HTML-PROTOCOL", protocol);
         var doc = Jsoup.parse(file.toFile(), "UTF-8");
@@ -83,6 +86,7 @@ public final class HtmlInvocationIntegrity {
         require(count > 0 && owned == count, "HTML-RECEIPT-OWNERSHIP", file);
         return count;
     }
+
     private static java.util.List<org.jsoup.nodes.Element> receiptNodes(org.jsoup.nodes.Element parent, String title) {
         return parent.select("details.atf-observation-evidence").stream().filter(node -> node.children().stream()
                 .anyMatch(child -> child.tagName().equals("summary") && child.text().equals(title))).toList();

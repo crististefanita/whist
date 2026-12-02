@@ -55,6 +55,7 @@ class DownloadSelectionComponentTest {
         var failure = assertThrows(IOException.class, () -> ReleaseDownloadSelection.select("published", "example/game", index, manifest));
         assertEquals("RELEASE-DOWNLOAD-SCOPE", failure.getMessage(), "An older release is never an alternative current acceptance target");
     }
+
     @Test void fractionalSizesAndDifferentCurrentIdentitiesRemainExplicitErrors() throws Exception {
         var json = new ObjectMapper();var index = json.createObjectNode().put("currentVersion", "1.2.0");
         var manifest = json.createObjectNode();manifest.putObject("publication").put("state", "PUBLISHED");

@@ -279,6 +279,7 @@ public final class WhistAchievementOfflineCalibrationTest extends atf.gradle.aud
     private static final class MemoryStorage implements WhistAchievementRepository.Storage {
         private String json;
         @Override public String read() { return json; }
+
         @Override public void write(String value) { json = value; }
     }
 }

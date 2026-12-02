@@ -37,6 +37,7 @@ public class DifficultyContractTest extends atf.gradle.audit.GradleAuditedTest {
                 submitted,bidTotal,players,v.trick(),List.of(),-1,false,v.mode(),v.history(),v.turnedCard(),
                 v.streakBonuses(),v.streakBonusPoints());
     }
+
     @Test public void onlyNormalAndHardAreSelectable() throws Exception {
         CapturedRegression.run("difficulty-two-levels",getClass().getName(),"onlyTwoMenuLevels",Map.of(
                 "purpose","Expose exactly Normal and Hard to the enum-driven menu",
@@ -46,6 +47,7 @@ public class DifficultyContractTest extends atf.gradle.audit.GradleAuditedTest {
             c.equal("Visible labels",List.of("Normal","Hard"),Arrays.stream(AiDifficulty.values()).map(AiDifficulty::label).toList());
         });
     }
+
     @Test public void oldExpertSavesMigrateWithoutSilentlyAcceptingAnUnknownLevel() throws Exception {
         CapturedRegression.run("difficulty-legacy-save",getClass().getName(),"legacyExpertBecomesHard",Map.of(
                 "purpose","Retain old saved matches after consolidating levels",
@@ -58,6 +60,7 @@ public class DifficultyContractTest extends atf.gradle.audit.GradleAuditedTest {
             assertThrows("The operation rejects its input with IllegalArgumentException.class", IllegalArgumentException.class,()->AiDifficulty.fromStoredName("IMPOSSIBLE"));
         });
     }
+
     @Test public void hardBiddingUsesAnExactPosteriorInsteadOfTheOldHonorHint() throws Exception {
         var seats=List.of(new MonteCarloAi.Seat(1,null,0),new MonteCarloAi.Seat(1,null,0),
                 new MonteCarloAi.Seat(1,null,0),new MonteCarloAi.Seat(1,null,0));
@@ -75,6 +78,7 @@ public class DifficultyContractTest extends atf.gradle.audit.GradleAuditedTest {
             c.equal("Legacy source alias uses Hard",0,AiPolicy.chooseBid(s,0,AiDifficulty.EXPERT));
         });
     }
+
     @Test public void hardBidsBothUnbeatableTopTrumps() throws Exception {
         var hands=List.of(RolloutPolicyRegressionTest.hand("AS","KS"),RolloutPolicyRegressionTest.hand("7H","8H"),
                 RolloutPolicyRegressionTest.hand("7C","8C"),RolloutPolicyRegressionTest.hand("7D","8D"));
@@ -87,6 +91,7 @@ public class DifficultyContractTest extends atf.gradle.audit.GradleAuditedTest {
             c.equal("Hard bids the guaranteed two tricks",2,AiPolicy.chooseBid(game.snapshot(),0,AiDifficulty.HARD));
         });
     }
+
     @Test public void hardKeepsTheCertifiedContractAcrossHiddenWorlds() throws Exception {
         var json=new ObjectMapper();var fixture=json.readTree(getClass().getResourceAsStream("/regressions/contract-certificate/cases.json")).path("positive");
         var v=ro.whistlab.core.testing.codec.ObservedPositionJson.view(json,fixture.path("input").path("before"));
@@ -101,6 +106,7 @@ public class DifficultyContractTest extends atf.gradle.audit.GradleAuditedTest {
             c.equal("Hard chooses10D in another hidden assignment","10D",LossMiningTest.code(AiPolicy.chooseCard(snapshot(v,worlds.get(worlds.size()-1),GamePhase.PLAYING),v.seat(),AiDifficulty.HARD)));
         });
     }
+
     @Test public void hardMatchesTheAcceptedExpertBiddingAtTwoThroughEightCards() throws Exception {
         for(int size=2;size<=8;size++) {
             var deck=new ArrayList<>(GameRules.deck(GameMode.ROMANIAN_WHIST,4));Collections.shuffle(deck,new Random(8200+size));

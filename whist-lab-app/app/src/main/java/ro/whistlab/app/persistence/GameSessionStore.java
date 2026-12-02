@@ -67,6 +67,7 @@ public final class GameSessionStore {
 
     public static final class UnsupportedSavedMode extends IllegalStateException {
         public UnsupportedSavedMode(String mode) { super("Unsupported saved mode: " + mode); }
+
         private UnsupportedSavedMode(String mode, Throwable cause) {
             super("Unsupported saved mode: " + mode, cause);
         }

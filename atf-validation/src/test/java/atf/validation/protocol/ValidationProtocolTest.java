@@ -90,13 +90,16 @@ class ValidationProtocolTest {
     private static ValidationDecision validate(Scope scope, int status, boolean warning, boolean strict) {
         return new ResponseContractReporter().validate(title -> scope, "contract", response(status), new ResponseContract().status(200), warning, strict);
     }
+
     private static ApiResponse response(int status) { return new ApiResponse(status, "{}", Map.of(), Duration.ZERO, "https://fixture.test"); }
     private static final class Scope implements ValidationSink.Scope {
         RuntimeException closeFailure, publishFailure, completeFailure;
         int publications, completions, closes;
         List<AtfAssertion> rows = List.of();
         public void assertions(Collection<AtfAssertion> value) { publications++; if (publishFailure != null) throw publishFailure; rows = List.copyOf(value); }
+
         public void complete(AtfReportStatus status) { completions++; if (completeFailure != null) throw completeFailure; }
+
         public void close() { closes++; if (closeFailure != null) throw closeFailure; }
     }
 }

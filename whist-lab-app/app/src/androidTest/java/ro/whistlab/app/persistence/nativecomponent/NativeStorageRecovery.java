@@ -21,6 +21,7 @@ import ro.whistlab.core.session.GameSession;
 
 final class NativeStorageRecovery {
     private NativeStorageRecovery() { }
+
     static void prepare(NativeStorageChecks c) throws Exception {
         var profile = new PlayerPreferences(c.context); profile.saveName("AuditȘtef"); profile.rankingLimit(10);
         var game = GameSession.newGame(GameConfig.defaults(2718));
@@ -35,11 +36,13 @@ final class NativeStorageRecovery {
         c.compare("interrupted-checkpoint", "Checkpoint write stopped with a committed backup", true, new java.io.File(c.preferences()+".bak").isFile());
         c.compare("interrupted-ranking", "Ranking write stopped with a committed backup", true, new java.io.File(c.ranking()+".bak").isFile());
     }
+
     private static void interruptedWrite(java.io.File file) throws Exception {
         // Intentionally omit finishWrite/failWrite; the host then stops this process before recovery.
         var stream = new AtomicFile(file).startWrite();
         stream.write("<partial".getBytes(StandardCharsets.UTF_8)); stream.flush(); stream.getFD().sync(); stream.close();
     }
+
     static void recover(NativeStorageChecks c) throws Exception {
         var reference = c.reference(); var game = GameSessionStore.load(c.context);
         c.compare("checkpoint-recovered", "The original engine state returns after process interruption", reference.getString("state"),
@@ -67,10 +70,12 @@ final class NativeStorageRecovery {
         storage.write(reference.getString("ranking"));
         c.compare("profile-after-recovery", "Checkpoint and ranking recovery preserve the local profile", reference.getString("profile"), new PlayerPreferences(c.context).name());
     }
+
     static void corruptXml(NativeStorageChecks c) throws Exception {
         NativeStorageChecks.write(c.preferences(), "<map><string");
         c.compare("xml-corruption-prepared", "Truncated XML is prepared before a separate process reads it", "<map><string", NativeStorageChecks.text(c.preferences()));
     }
+
     static void verifyXml(Instrumentation runner, NativeStorageChecks c) throws Exception {
         String hash = NativeStorageChecks.hash(c.preferences());
         c.compare("invalid-xml", "Android's unreadable XML is not silently treated as an absent game", "java.lang.IllegalStateException",

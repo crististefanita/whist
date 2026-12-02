@@ -23,11 +23,13 @@ public final class GradleReport {
     private record State(ExtentReportSession session, java.util.Set<String> identities,
                          java.util.List<atf.reporting.artifact.ReportArtifactProfile.Scenario> intent) { }
     private GradleReport() { }
+
     private static Path path() {
         String configured = System.getProperty("atf.gradle.audit.report", "");
         if (configured.isBlank() || !Path.of(configured).isAbsolute()) throw new IllegalStateException("An absolute atf.gradle.audit.report is required");
         return Path.of(configured).normalize();
     }
+
     private static State state() {
         return RUNS.computeIfAbsent(path(), file -> new State(new ExtentReportSession(file, new ReportingSettings(4096, 16384),
                 new SensitiveDataRedactor(), AtfConsoleSink.noOp(), Map.of(
@@ -37,9 +39,11 @@ public final class GradleReport {
                 "Lifecycle", "JUnit 4 invocation statement includes before/after fixtures; publication timing is separate",
                 "Source", System.getProperty("atf.gradle.audit.source", "not supplied"))), new java.util.LinkedHashSet<>(), new java.util.ArrayList<>()));
     }
+
     static void capture(Description description, GradleInputs input, ComponentAssertionAudit.Result result, Throwable failure) {
         GradlePublication.run(() -> publish(description, input, result, failure));
     }
+
     private static void publish(Description description, GradleInputs input, ComponentAssertionAudit.Result result, Throwable failure) {
         var run = state(); String id = description.getClassName() + "#" + description.getMethodName();
         if (!run.identities.add(id)) throw new IllegalStateException("Duplicate JUnit invocation: " + id);
@@ -88,6 +92,7 @@ public final class GradleReport {
         }
         run.intent.add(GradleIntent.withMetadata(logicalIntent, serializedIntent));
     }
+
     private static String layer(String owner) {
         String configured = System.getProperty("atf.gradle.audit.catalog", "");
         if (configured.isBlank()) return "component"; // Controlled bridge tests supply their own classes.
@@ -99,10 +104,12 @@ public final class GradleReport {
             throw new IllegalStateException("Unclassified Gradle test: " + owner + " (add it to the audit collection catalog)");
         return value;
     }
+
     private static AtfReportStatus status(ComponentAssertionAudit.Outcome value) {
         return value == ComponentAssertionAudit.Outcome.PASS ? AtfReportStatus.PASS
                 : value == ComponentAssertionAudit.Outcome.ABORTED ? AtfReportStatus.SKIP : AtfReportStatus.FAIL;
     }
+
     private static ReportObservation body(String title, String text) {
         var parts = new java.util.ArrayList<ReportObservation.Body>(); int at = 0;
         do {
@@ -112,9 +119,13 @@ public final class GradleReport {
         } while (at < text.length());
         return new ReportObservation(title, List.of(), parts, List.of());
     }
+
     public static void flush() { GradlePublication.run(() -> { for (var run : RUNS.values()) run.session.flush(); }); }
+
     public static void closeCurrent() { Path selected = path(); GradlePublication.run(() -> { var run = RUNS.remove(selected); if (run != null) finish(selected, run); }); }
+
     public static void close() { GradlePublication.run(() -> { try { for (var entry : RUNS.entrySet()) finish(entry.getKey(), entry.getValue()); } finally { RUNS.clear(); } }); }
+
     private static void finish(Path file, State run) {
         var started = java.time.Instant.now();
         long ticks = System.nanoTime();
@@ -128,6 +139,7 @@ public final class GradleReport {
         try { recordTiming(file, started, ticks, "PASS"); }
         catch (java.io.IOException failure) { throw new java.io.UncheckedIOException(failure); }
     }
+
     private static void recordTiming(Path file, java.time.Instant started, long ticks, String status) throws java.io.IOException {
         String root = System.getenv("ATF_RELEASE_STAGE_TIMING_ROOT");
         if (root == null || !file.toAbsolutePath().normalize().startsWith(Path.of(root))) return;
@@ -139,6 +151,7 @@ public final class GradleReport {
         java.nio.file.Files.write(file.resolveSibling(file.getFileName() + ".timing.json"),
                 new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsBytes(receipt), java.nio.file.StandardOpenOption.CREATE_NEW);
     }
+
     private static void finalizeReport(Path file, State run) {
         run.session.close();
         if (!run.intent.isEmpty()) {

@@ -74,6 +74,7 @@ public class ScoreHistoryTableComponentTest extends atf.gradle.audit.GradleAudit
         assertEquals("Every original hand, cell and language invariant remains covered", expectedPairs, checks.checkedPairs());
         checks.publish();
     }
+
     @Test public void currentBidsAreVisibleButUnfinishedPointsStayUnknown() {
         var game = GameSession.newGame(atf.gradle.audit.GradleInputs.created("Game configuration before creation", GameConfig.defaults(9)));
         int bidder = game.snapshot().biddingSeat();

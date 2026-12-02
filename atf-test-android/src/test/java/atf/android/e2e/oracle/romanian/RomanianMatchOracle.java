@@ -10,10 +10,15 @@ import java.util.*;
 public final class RomanianMatchOracle {
     static final List<String> SUITS=List.of("SPADES","HEARTS","CLUBS","DIAMONDS");
     public static List<Integer> schedule(int n){var r=new ArrayList<Integer>();for(int i=0;i<n;i++)r.add(1);for(int i=2;i<=7;i++)r.add(i);for(int i=0;i<n;i++)r.add(8);for(int i=7;i>=2;i--)r.add(i);for(int i=0;i<n;i++)r.add(1);return r;}
+
     public static int card(JsonNode p){return SUITS.indexOf(p.path("suit").asText())*13+p.path("rank").asInt()-2;}
+
     public static List<Integer> cards(JsonNode a){var r=new ArrayList<Integer>();a.forEach(c->r.add(card(c)));return r;}
+
     public static String label(int c){return OriginalWhistState.card(c);}
+
     static int strength(int c,int led,int trump){return (c/13==trump?200:c/13==led?100:0)+c%13;}
+
     static List<Integer> legal(List<Integer> hand,int led,int trump){
         if(led<0)return List.copyOf(hand);
         var follows=hand.stream().filter(c->c/13==led).toList();if(!follows.isEmpty())return follows;
@@ -28,15 +33,19 @@ public final class RomanianMatchOracle {
     private final String difficulty;
     private final List<String> events=new ArrayList<>();
     public String explanation(){return String.join("\n",events);}
+
     public RomanianMatchOracle(JsonNode start,int handIndex,int expectedDealer,int[] totals){
         this(start,handIndex,expectedDealer,totals,"EXPERT");
     }
+
     public RomanianMatchOracle(JsonNode start,int handIndex,int expectedDealer,int[] totals,String difficulty){
         this(start,handIndex,expectedDealer,totals,difficulty,new int[4],false,5);
     }
+
     public RomanianMatchOracle(JsonNode start,int handIndex,int expectedDealer,int[] totals,String difficulty,int[] streaks,boolean series,int seriesReward){
         this(start,handIndex,expectedDealer,totals,difficulty,streaks,series,seriesReward,5);
     }
+
     public RomanianMatchOracle(JsonNode start,int handIndex,int expectedDealer,int[] totals,String difficulty,int[] streaks,boolean series,int seriesReward,int seriesPenalty){
         if(seriesPenalty!=5&&seriesPenalty!=10)throw new IllegalArgumentException("Invalid series penalty");
         this.series=series;this.seriesReward=seriesReward;this.seriesPenalty=seriesPenalty;this.priorStreaks=streaks.clone();
@@ -45,6 +54,7 @@ public final class RomanianMatchOracle {
         trump=SUITS.indexOf(start.path("trump").asText());prior=totals.clone();bids=new int[n];won=new int[n];actor=(dealer+1)%n;
         for(JsonNode p:start.path("players"))hands.add(new ArrayList<>(cards(p.path("hand"))));
     }
+
     public List<AtfAssertion> start(JsonNode state){
         var a=new ArrayList<AtfAssertion>();equal(a,"RW01 profile","ROMANIAN_WHIST",state.path("mode").asText());
         equal(a,"Selected AI opponents",difficulty,state.path("difficulty").asText());equal(a,"Four seats",n,state.path("players").size());
@@ -59,6 +69,7 @@ public final class RomanianMatchOracle {
         else {int turned=card(state.path("turnedCard"));truth(a,"RW02 undealt card determines trump","unique reduced-deck card matching trump",state.path("turnedCard").toString(),!state.path("turnedCard").isNull()&&turned>=0&&turned<52&&turned%13>=5&&!unique.contains(turned)&&turned/13==trump);}
         a.addAll(verify(state));return a;
     }
+
     public List<AtfAssertion> verify(JsonNode state){
         events.clear();var a=new ArrayList<AtfAssertion>();equal(a,"Hand identity",index,state.path("handIndex").asInt());
         equal(a,"Selected five-hand series option",series,state.path("streakBonuses").asBoolean());
@@ -114,16 +125,28 @@ public final class RomanianMatchOracle {
         }
         return a;
     }
+
     private static List<Integer> seats(JsonNode a){var s=new ArrayList<Integer>();a.forEach(p->s.add(p.path("seat").asInt()));return s;}
+
     public int[] totals(){int[] t=prior.clone();for(int i=0;i<n;i++)t[i]+=delta(i);return t;}
+
     public int[] streaks(){int[] r=new int[n];for(int i=0;i<n;i++)r[i]=nextStreak(i);return r;}
+
     public int seriesBonus(int seat){if(!series||size==1)return 0;return won[seat]==bids[seat]&&priorStreaks[seat]==4?seriesReward:won[seat]!=bids[seat]&&priorStreaks[seat]==-4?-seriesPenalty:0;}
+
     private int nextStreak(int seat){if(!series)return 0;int wins=Math.max(priorStreaks[seat],0),losses=Math.max(-priorStreaks[seat],0);if(won[seat]==bids[seat]){losses=0;if(size>1)wins++;}else{wins=0;if(size>1)losses++;}return wins==5||losses==5?0:wins-losses;}
+
     private int delta(int seat){return (won[seat]==bids[seat]?5+won[seat]:-Math.abs(won[seat]-bids[seat]))+seriesBonus(seat);}
+
     public void scoreCoverage(){for(int i=0;i<n;i++)hit(won[i]==bids[i]?(bids[i]==0?"exact-zero":"exact-positive"):won[i]<bids[i]?"bid-too-high":"bid-too-low");}
+
     public List<Integer> humanLegal(){return legal(hands.get(0),trick.isEmpty()?-1:trick.get(0)/13,trump);}
+
     public int moves(){return history.size();}
+
     private void hit(String key){coverage.setProperty(key,""+(Integer.parseInt(coverage.getProperty(key,"0"))+1));}
+
     public static void equal(List<AtfAssertion>a,String name,Object expected,Object actual){a.add(new AtfAssertion(name,String.valueOf(expected),String.valueOf(actual),Objects.equals(String.valueOf(expected),String.valueOf(actual))));}
+
     public static void truth(List<AtfAssertion>a,String name,String expected,String actual,boolean pass){a.add(new AtfAssertion(name,expected,actual,pass));}
 }

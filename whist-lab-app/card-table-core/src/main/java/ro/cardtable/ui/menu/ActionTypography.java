@@ -6,5 +6,6 @@ public enum ActionTypography {
 
     private final int logicalPixels;
     ActionTypography(int logicalPixels) { this.logicalPixels = logicalPixels; }
+
     public int logicalPixels() { return logicalPixels; }
 }

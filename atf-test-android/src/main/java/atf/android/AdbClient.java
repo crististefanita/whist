@@ -75,7 +75,9 @@ public final class AdbClient {
 
     public record Result(int exitCode, String output, List<String> command) {
         public Result { Objects.requireNonNull(output); command = List.copyOf(command); }
+
         public boolean succeeded() { return exitCode == 0; }
+
         public void requireSuccess() throws IOException {
             if (!succeeded()) throw new IOException("ADB exited " + exitCode + ": " + output);
         }
@@ -87,8 +89,11 @@ public final class AdbClient {
             error = Objects.requireNonNull(error);
             command = List.copyOf(command);
         }
+
         @Override public byte[] output() { return output.clone(); }
+
         public boolean succeeded() { return exitCode == 0; }
+
         public void requireSuccess() throws IOException {
             if (!succeeded()) throw new IOException("ADB exited " + exitCode + ": " + error);
         }

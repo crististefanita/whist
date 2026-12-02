@@ -158,6 +158,7 @@ public final class ScoreHistorySeriesComponentTest extends atf.gradle.audit.Grad
             total = new int[seats]; streak = new int[seats]; positive = new int[seats]; negative = new int[seats];
             this.bonus = bonus; this.penalty = penalty; this.enabled = enabled;
         }
+
         void settle(int cards, List<Integer> bids, List<Integer> tricks) {
             int[] delta = new int[total.length], awards = new int[total.length];
             for (int seat = 0; seat < total.length; seat++) {
@@ -177,6 +178,7 @@ public final class ScoreHistorySeriesComponentTest extends atf.gradle.audit.Grad
             }
             rows.add(new Expected(integers(total), integers(delta), List.copyOf(bids), integers(awards)));
         }
+
         private static List<Integer> integers(int[] values) { return Arrays.stream(values).boxed().toList(); }
     }
 }
