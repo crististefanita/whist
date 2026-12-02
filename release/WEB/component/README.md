@@ -9,6 +9,7 @@ Controlled inputs, shared phase oracles and adapter comparisons carry the displa
 - [Shared adapter controls](adapters/component-report.html)
 - [Portable Core components](core/component-report.html)
 - [Supplemental matrix audit](matrix/component-report.html)
+- [Offline delivery: controlled network, cache and registration ports](offline/extent.html)
 
 ## Ownership
 

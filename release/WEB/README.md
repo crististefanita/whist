@@ -8,6 +8,8 @@ Source-bound components and one short public browser flow. The public mobile-emu
 
 Components own the combinations; E2E verifies two real hands and keeps four inline captures. Reused HTML retains its original source, verdict and bytes.
 
+The supplemental delivery journey uses one additional hand to verify a local profile and scored checkpoint after cache recovery and replacement of the game document with network disabled. It does not repeat the geometry matrix or qualify iPhone standalone installation; Safari acceptance has its own identity.
+
 ```mermaid
 flowchart LR
     GAME["Game adapter"] -->|projects through| CORE["Portable core components"]
@@ -32,6 +34,8 @@ Components own combinations and deliberate negative cases without photos. Unit p
 | [portable-core-components](component/core/component-report.html) | `PRIMARY` | `PASS` |
 | [matrix-audit-inputs](component/matrix/component-report.html) | `SUPPLEMENTAL` | `PASS` |
 | [mobile-geometry-admission](governance/current/component-report.html) | `PRIMARY` | `PASS` |
+| [offline-delivery-components](component/offline/extent.html) | `PRIMARY` | `PASS` |
+| [PWA-PUBLIC-OFFLINE-JOURNEY](e2e/offline/extent.html) | `SUPPLEMENTAL` | `PASS` |
 
 ## Categories
 

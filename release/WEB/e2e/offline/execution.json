@@ -1,0 +1,347 @@
+[
+  {
+    "id": "PWA-PUBLIC-OFFLINE-JOURNEY",
+    "name": "Public Whist: one scored hand, cache recovery and offline page reopening",
+    "status": "PASS",
+    "expected": {
+      "viewport": [
+        414,
+        896
+      ],
+      "hands": 1,
+      "profile": "TeoOffline",
+      "offlineDocumentReopen": true
+    },
+    "observed": {
+      "browserVersion": "Chrome/131.0.6778.33"
+    },
+    "steps": [
+      {
+        "id": "ONLINE",
+        "name": "Load the public site and prepare the complete offline runtime",
+        "keyword": "GIVEN",
+        "action": "Load the public site and prepare the complete offline runtime",
+        "url": "https://crististefanita.github.io/whist/",
+        "source": "ACTION",
+        "durationMillis": 6224,
+        "before": {
+          "url": "about:blank",
+          "online": true,
+          "score": [],
+          "controlled": false,
+          "storage": null
+        },
+        "after": {
+          "url": "https://crististefanita.github.io/whist/",
+          "online": true,
+          "offline": "ready",
+          "profile": "Numele tău: Tu",
+          "score": [],
+          "controlled": false,
+          "storage": null
+        },
+        "assertions": [
+          {
+            "name": "Navigation has no network error",
+            "expected": "",
+            "observed": "",
+            "passed": true
+          },
+          {
+            "name": "Every static asset was admitted",
+            "expected": "ready",
+            "observed": "ready",
+            "passed": true
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "PROFILE",
+        "name": "Save a local profile through the visible profile form",
+        "keyword": "THEN",
+        "action": "Save a local profile through the visible profile form",
+        "url": "https://crististefanita.github.io/whist/",
+        "source": "ACTION",
+        "durationMillis": 153,
+        "before": {
+          "url": "https://crististefanita.github.io/whist/",
+          "online": true,
+          "offline": "ready",
+          "profile": "Numele tău: Tu",
+          "score": [],
+          "controlled": false,
+          "storage": null
+        },
+        "after": {
+          "url": "https://crististefanita.github.io/whist/",
+          "online": true,
+          "offline": "ready",
+          "profile": "Numele tău: TeoOffline",
+          "score": [],
+          "controlled": false,
+          "storage": "{\"name\":\"TeoOffline\",\"progress\":null,\"checkpoint\":null,\"rankings\":null}"
+        },
+        "assertions": [
+          {
+            "name": "Saved profile appears in the menu",
+            "expected": "Numele tău: TeoOffline",
+            "observed": "Numele tău: TeoOffline",
+            "passed": true
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "PLAY",
+        "name": "Play one four-player Romanian hand through AutoGame",
+        "keyword": "THEN",
+        "action": "Play one four-player Romanian hand through AutoGame",
+        "url": "https://crististefanita.github.io/whist/",
+        "source": "ACTION",
+        "durationMillis": 4665,
+        "before": {
+          "url": "https://crististefanita.github.io/whist/",
+          "online": true,
+          "offline": "ready",
+          "profile": "Numele tău: TeoOffline",
+          "score": [],
+          "controlled": false,
+          "storage": "{\"name\":\"TeoOffline\",\"progress\":null,\"checkpoint\":null,\"rankings\":null}"
+        },
+        "after": {
+          "url": "https://crististefanita.github.io/whist/",
+          "online": true,
+          "offline": "ready",
+          "profile": "Numele tău: TeoOffline",
+          "score": [],
+          "controlled": false,
+          "storage": "{\"name\":\"TeoOffline\",\"progress\":\"{\\\"pendingNotifications\\\":[],\\\"processedMatches\\\":[],\\\"processedHands\\\":[\\\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\\\"],\\\"version\\\":2,\\\"progress\\\":{\\\"first_exact\\\":1,\\\"twenty_exact\\\":1,\\\"three_exact_in_row\\\":1,\\\"exact_one_card\\\":1}}\",\"checkpoint\":\"{\\\"matchId\\\":\\\"f4257adc-0303-4e43-93c7-492fb5a532a9\\\",\\\"streakBonusPoints\\\":10,\\\"bidsSubmitted\\\":4,\\\"bidTotal\\\":2,\\\"turnedCard\\\":{\\\"rank\\\":13,\\\"suit\\\":\\\"SPADES\\\"},\\\"handSize\\\":1,\\\"history\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"version\\\":8,\\\"trump\\\":\\\"SPADES\\\",\\\"currentTrick\\\":[],\\\"lastTrick\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"currentSeat\\\":1,\\\"biddingSeat\\\":1,\\\"lastTrickWinnerSeat\\\":0,\\\"scores\\\":{\\\"tricks\\\":[[1,0,0,0]],\\\"hands\\\":[[6,-1,5,5]],\\\"bids\\\":[[1,1,0,0]],\\\"opening\\\":[0,0,0,0],\\\"priorHands\\\":0},\\\"handIndex\\\":0,\\\"allowZeroGame\\\":true,\\\"mode\\\":\\\"ROMANIAN_WHIST\\\",\\\"streakPenaltyPoints\\\":10,\\\"playerCount\\\":4,\\\"streakBonuses\\\":true,\\\"seed\\\":6165760038349824868,\\\"players\\\":[{\\\"streakPoints\\\":0,\\\"seat\\\":0,\\\"tricksWon\\\":1,\\\"name\\\":\\\"TeoOffline\\\",\\\"bid\\\":1,\\\"human\\\":true,\\\"streak\\\":0,\\\"totalScore\\\":6,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":1,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Alex\\\",\\\"bid\\\":1,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":-1,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":2,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Dora\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":3,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Teo\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]}],\\\"phase\\\":\\\"SCORE\\\",\\\"difficulty\\\":\\\"NORMAL\\\",\\\"dealerSeat\\\":1}\",\"rankings\":null}"
+        },
+        "assertions": [
+          {
+            "name": "Romanian table is mounted",
+            "expected": "Whist · Românesc",
+            "observed": "Whist · Românesc",
+            "passed": true
+          },
+          {
+            "name": "All four players have a scored row",
+            "expected": 4,
+            "observed": 4,
+            "passed": true
+          },
+          {
+            "name": "Next hand is available",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "name": "A checkpoint was persisted",
+            "expected": "string",
+            "observed": "string",
+            "passed": true
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "RECOVER",
+        "name": "Evict only this game cache and rebuild it on an online reload",
+        "keyword": "THEN",
+        "action": "Evict only this game cache and rebuild it on an online reload",
+        "url": "https://crististefanita.github.io/whist/",
+        "source": "ACTION",
+        "durationMillis": 1795,
+        "before": {
+          "url": "https://crististefanita.github.io/whist/",
+          "online": true,
+          "offline": "ready",
+          "profile": "Numele tău: TeoOffline",
+          "score": [],
+          "controlled": false,
+          "storage": "{\"name\":\"TeoOffline\",\"progress\":\"{\\\"pendingNotifications\\\":[],\\\"processedMatches\\\":[],\\\"processedHands\\\":[\\\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\\\"],\\\"version\\\":2,\\\"progress\\\":{\\\"first_exact\\\":1,\\\"twenty_exact\\\":1,\\\"three_exact_in_row\\\":1,\\\"exact_one_card\\\":1}}\",\"checkpoint\":\"{\\\"matchId\\\":\\\"f4257adc-0303-4e43-93c7-492fb5a532a9\\\",\\\"streakBonusPoints\\\":10,\\\"bidsSubmitted\\\":4,\\\"bidTotal\\\":2,\\\"turnedCard\\\":{\\\"rank\\\":13,\\\"suit\\\":\\\"SPADES\\\"},\\\"handSize\\\":1,\\\"history\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"version\\\":8,\\\"trump\\\":\\\"SPADES\\\",\\\"currentTrick\\\":[],\\\"lastTrick\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"currentSeat\\\":1,\\\"biddingSeat\\\":1,\\\"lastTrickWinnerSeat\\\":0,\\\"scores\\\":{\\\"tricks\\\":[[1,0,0,0]],\\\"hands\\\":[[6,-1,5,5]],\\\"bids\\\":[[1,1,0,0]],\\\"opening\\\":[0,0,0,0],\\\"priorHands\\\":0},\\\"handIndex\\\":0,\\\"allowZeroGame\\\":true,\\\"mode\\\":\\\"ROMANIAN_WHIST\\\",\\\"streakPenaltyPoints\\\":10,\\\"playerCount\\\":4,\\\"streakBonuses\\\":true,\\\"seed\\\":6165760038349824868,\\\"players\\\":[{\\\"streakPoints\\\":0,\\\"seat\\\":0,\\\"tricksWon\\\":1,\\\"name\\\":\\\"TeoOffline\\\",\\\"bid\\\":1,\\\"human\\\":true,\\\"streak\\\":0,\\\"totalScore\\\":6,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":1,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Alex\\\",\\\"bid\\\":1,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":-1,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":2,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Dora\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":3,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Teo\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]}],\\\"phase\\\":\\\"SCORE\\\",\\\"difficulty\\\":\\\"NORMAL\\\",\\\"dealerSeat\\\":1}\",\"rankings\":null}"
+        },
+        "after": {
+          "url": "https://crististefanita.github.io/whist/",
+          "online": true,
+          "offline": "ready",
+          "profile": "Numele tău: TeoOffline",
+          "score": [],
+          "controlled": false,
+          "storage": "{\"name\":\"TeoOffline\",\"progress\":\"{\\\"pendingNotifications\\\":[],\\\"processedMatches\\\":[],\\\"processedHands\\\":[\\\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\\\"],\\\"version\\\":2,\\\"progress\\\":{\\\"first_exact\\\":1,\\\"twenty_exact\\\":1,\\\"three_exact_in_row\\\":1,\\\"exact_one_card\\\":1}}\",\"checkpoint\":\"{\\\"matchId\\\":\\\"f4257adc-0303-4e43-93c7-492fb5a532a9\\\",\\\"streakBonusPoints\\\":10,\\\"bidsSubmitted\\\":4,\\\"bidTotal\\\":2,\\\"turnedCard\\\":{\\\"rank\\\":13,\\\"suit\\\":\\\"SPADES\\\"},\\\"handSize\\\":1,\\\"history\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"version\\\":8,\\\"trump\\\":\\\"SPADES\\\",\\\"currentTrick\\\":[],\\\"lastTrick\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"currentSeat\\\":1,\\\"biddingSeat\\\":1,\\\"lastTrickWinnerSeat\\\":0,\\\"scores\\\":{\\\"tricks\\\":[[1,0,0,0]],\\\"hands\\\":[[6,-1,5,5]],\\\"bids\\\":[[1,1,0,0]],\\\"opening\\\":[0,0,0,0],\\\"priorHands\\\":0},\\\"handIndex\\\":0,\\\"allowZeroGame\\\":true,\\\"mode\\\":\\\"ROMANIAN_WHIST\\\",\\\"streakPenaltyPoints\\\":10,\\\"playerCount\\\":4,\\\"streakBonuses\\\":true,\\\"seed\\\":6165760038349824868,\\\"players\\\":[{\\\"streakPoints\\\":0,\\\"seat\\\":0,\\\"tricksWon\\\":1,\\\"name\\\":\\\"TeoOffline\\\",\\\"bid\\\":1,\\\"human\\\":true,\\\"streak\\\":0,\\\"totalScore\\\":6,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":1,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Alex\\\",\\\"bid\\\":1,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":-1,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":2,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Dora\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":3,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Teo\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]}],\\\"phase\\\":\\\"SCORE\\\",\\\"difficulty\\\":\\\"NORMAL\\\",\\\"dealerSeat\\\":1}\",\"rankings\":null}"
+        },
+        "assertions": [
+          {
+            "name": "One verified game cache was deliberately evicted",
+            "expected": 1,
+            "observed": 1,
+            "passed": true
+          },
+          {
+            "name": "Online reopening prepares offline play again",
+            "expected": "ready",
+            "observed": "ready",
+            "passed": true
+          },
+          {
+            "name": "Asset-cache eviction preserves profile and checkpoint",
+            "expected": {
+              "name": "TeoOffline",
+              "progress": "{\"pendingNotifications\":[],\"processedMatches\":[],\"processedHands\":[\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\"],\"version\":2,\"progress\":{\"first_exact\":1,\"twenty_exact\":1,\"three_exact_in_row\":1,\"exact_one_card\":1}}",
+              "checkpoint": "{\"matchId\":\"f4257adc-0303-4e43-93c7-492fb5a532a9\",\"streakBonusPoints\":10,\"bidsSubmitted\":4,\"bidTotal\":2,\"turnedCard\":{\"rank\":13,\"suit\":\"SPADES\"},\"handSize\":1,\"history\":[{\"seat\":2,\"rank\":10,\"suit\":\"CLUBS\"},{\"seat\":3,\"rank\":10,\"suit\":\"SPADES\"},{\"seat\":0,\"rank\":11,\"suit\":\"SPADES\"},{\"seat\":1,\"rank\":7,\"suit\":\"SPADES\"}],\"version\":8,\"trump\":\"SPADES\",\"currentTrick\":[],\"lastTrick\":[{\"seat\":2,\"rank\":10,\"suit\":\"CLUBS\"},{\"seat\":3,\"rank\":10,\"suit\":\"SPADES\"},{\"seat\":0,\"rank\":11,\"suit\":\"SPADES\"},{\"seat\":1,\"rank\":7,\"suit\":\"SPADES\"}],\"currentSeat\":1,\"biddingSeat\":1,\"lastTrickWinnerSeat\":0,\"scores\":{\"tricks\":[[1,0,0,0]],\"hands\":[[6,-1,5,5]],\"bids\":[[1,1,0,0]],\"opening\":[0,0,0,0],\"priorHands\":0},\"handIndex\":0,\"allowZeroGame\":true,\"mode\":\"ROMANIAN_WHIST\",\"streakPenaltyPoints\":10,\"playerCount\":4,\"streakBonuses\":true,\"seed\":6165760038349824868,\"players\":[{\"streakPoints\":0,\"seat\":0,\"tricksWon\":1,\"name\":\"TeoOffline\",\"bid\":1,\"human\":true,\"streak\":0,\"totalScore\":6,\"hand\":[]},{\"streakPoints\":0,\"seat\":1,\"tricksWon\":0,\"name\":\"Alex\",\"bid\":1,\"human\":false,\"streak\":0,\"totalScore\":-1,\"hand\":[]},{\"streakPoints\":0,\"seat\":2,\"tricksWon\":0,\"name\":\"Dora\",\"bid\":0,\"human\":false,\"streak\":0,\"totalScore\":5,\"hand\":[]},{\"streakPoints\":0,\"seat\":3,\"tricksWon\":0,\"name\":\"Teo\",\"bid\":0,\"human\":false,\"streak\":0,\"totalScore\":5,\"hand\":[]}],\"phase\":\"SCORE\",\"difficulty\":\"NORMAL\",\"dealerSeat\":1}",
+              "rankings": null
+            },
+            "observed": {
+              "name": "TeoOffline",
+              "progress": "{\"pendingNotifications\":[],\"processedMatches\":[],\"processedHands\":[\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\"],\"version\":2,\"progress\":{\"first_exact\":1,\"twenty_exact\":1,\"three_exact_in_row\":1,\"exact_one_card\":1}}",
+              "checkpoint": "{\"matchId\":\"f4257adc-0303-4e43-93c7-492fb5a532a9\",\"streakBonusPoints\":10,\"bidsSubmitted\":4,\"bidTotal\":2,\"turnedCard\":{\"rank\":13,\"suit\":\"SPADES\"},\"handSize\":1,\"history\":[{\"seat\":2,\"rank\":10,\"suit\":\"CLUBS\"},{\"seat\":3,\"rank\":10,\"suit\":\"SPADES\"},{\"seat\":0,\"rank\":11,\"suit\":\"SPADES\"},{\"seat\":1,\"rank\":7,\"suit\":\"SPADES\"}],\"version\":8,\"trump\":\"SPADES\",\"currentTrick\":[],\"lastTrick\":[{\"seat\":2,\"rank\":10,\"suit\":\"CLUBS\"},{\"seat\":3,\"rank\":10,\"suit\":\"SPADES\"},{\"seat\":0,\"rank\":11,\"suit\":\"SPADES\"},{\"seat\":1,\"rank\":7,\"suit\":\"SPADES\"}],\"currentSeat\":1,\"biddingSeat\":1,\"lastTrickWinnerSeat\":0,\"scores\":{\"tricks\":[[1,0,0,0]],\"hands\":[[6,-1,5,5]],\"bids\":[[1,1,0,0]],\"opening\":[0,0,0,0],\"priorHands\":0},\"handIndex\":0,\"allowZeroGame\":true,\"mode\":\"ROMANIAN_WHIST\",\"streakPenaltyPoints\":10,\"playerCount\":4,\"streakBonuses\":true,\"seed\":6165760038349824868,\"players\":[{\"streakPoints\":0,\"seat\":0,\"tricksWon\":1,\"name\":\"TeoOffline\",\"bid\":1,\"human\":true,\"streak\":0,\"totalScore\":6,\"hand\":[]},{\"streakPoints\":0,\"seat\":1,\"tricksWon\":0,\"name\":\"Alex\",\"bid\":1,\"human\":false,\"streak\":0,\"totalScore\":-1,\"hand\":[]},{\"streakPoints\":0,\"seat\":2,\"tricksWon\":0,\"name\":\"Dora\",\"bid\":0,\"human\":false,\"streak\":0,\"totalScore\":5,\"hand\":[]},{\"streakPoints\":0,\"seat\":3,\"tricksWon\":0,\"name\":\"Teo\",\"bid\":0,\"human\":false,\"streak\":0,\"totalScore\":5,\"hand\":[]}],\"phase\":\"SCORE\",\"difficulty\":\"NORMAL\",\"dealerSeat\":1}",
+              "rankings": null
+            },
+            "passed": true
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "REOPEN",
+        "name": "Close the game document and reopen it with the network disabled",
+        "keyword": "THEN",
+        "action": "Close the game document and reopen it with the network disabled",
+        "url": "https://crististefanita.github.io/whist/",
+        "source": "ACTION",
+        "durationMillis": 773,
+        "before": {
+          "url": "about:blank",
+          "online": false,
+          "score": [],
+          "controlled": false,
+          "storage": null
+        },
+        "after": {
+          "url": "https://crististefanita.github.io/whist/",
+          "online": false,
+          "offline": "ready",
+          "profile": "Numele tău: TeoOffline",
+          "score": [],
+          "controlled": true,
+          "storage": "{\"name\":\"TeoOffline\",\"progress\":\"{\\\"pendingNotifications\\\":[],\\\"processedMatches\\\":[],\\\"processedHands\\\":[\\\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\\\"],\\\"version\\\":2,\\\"progress\\\":{\\\"first_exact\\\":1,\\\"twenty_exact\\\":1,\\\"three_exact_in_row\\\":1,\\\"exact_one_card\\\":1}}\",\"checkpoint\":\"{\\\"matchId\\\":\\\"f4257adc-0303-4e43-93c7-492fb5a532a9\\\",\\\"streakBonusPoints\\\":10,\\\"bidsSubmitted\\\":4,\\\"bidTotal\\\":2,\\\"turnedCard\\\":{\\\"rank\\\":13,\\\"suit\\\":\\\"SPADES\\\"},\\\"handSize\\\":1,\\\"history\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"version\\\":8,\\\"trump\\\":\\\"SPADES\\\",\\\"currentTrick\\\":[],\\\"lastTrick\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"currentSeat\\\":1,\\\"biddingSeat\\\":1,\\\"lastTrickWinnerSeat\\\":0,\\\"scores\\\":{\\\"tricks\\\":[[1,0,0,0]],\\\"hands\\\":[[6,-1,5,5]],\\\"bids\\\":[[1,1,0,0]],\\\"opening\\\":[0,0,0,0],\\\"priorHands\\\":0},\\\"handIndex\\\":0,\\\"allowZeroGame\\\":true,\\\"mode\\\":\\\"ROMANIAN_WHIST\\\",\\\"streakPenaltyPoints\\\":10,\\\"playerCount\\\":4,\\\"streakBonuses\\\":true,\\\"seed\\\":6165760038349824868,\\\"players\\\":[{\\\"streakPoints\\\":0,\\\"seat\\\":0,\\\"tricksWon\\\":1,\\\"name\\\":\\\"TeoOffline\\\",\\\"bid\\\":1,\\\"human\\\":true,\\\"streak\\\":0,\\\"totalScore\\\":6,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":1,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Alex\\\",\\\"bid\\\":1,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":-1,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":2,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Dora\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":3,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Teo\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]}],\\\"phase\\\":\\\"SCORE\\\",\\\"difficulty\\\":\\\"NORMAL\\\",\\\"dealerSeat\\\":1}\",\"rankings\":null}"
+        },
+        "assertions": [
+          {
+            "name": "Cached navigation succeeds",
+            "expected": "",
+            "observed": "",
+            "passed": true
+          },
+          {
+            "name": "Browser is offline",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          },
+          {
+            "name": "The verified worker controls this document",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "name": "The local profile survives document replacement",
+            "expected": "Numele tău: TeoOffline",
+            "observed": "Numele tău: TeoOffline",
+            "passed": true
+          },
+          {
+            "name": "Profile and checkpoint bytes are preserved",
+            "expected": {
+              "name": "TeoOffline",
+              "progress": "{\"pendingNotifications\":[],\"processedMatches\":[],\"processedHands\":[\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\"],\"version\":2,\"progress\":{\"first_exact\":1,\"twenty_exact\":1,\"three_exact_in_row\":1,\"exact_one_card\":1}}",
+              "checkpoint": "{\"matchId\":\"f4257adc-0303-4e43-93c7-492fb5a532a9\",\"streakBonusPoints\":10,\"bidsSubmitted\":4,\"bidTotal\":2,\"turnedCard\":{\"rank\":13,\"suit\":\"SPADES\"},\"handSize\":1,\"history\":[{\"seat\":2,\"rank\":10,\"suit\":\"CLUBS\"},{\"seat\":3,\"rank\":10,\"suit\":\"SPADES\"},{\"seat\":0,\"rank\":11,\"suit\":\"SPADES\"},{\"seat\":1,\"rank\":7,\"suit\":\"SPADES\"}],\"version\":8,\"trump\":\"SPADES\",\"currentTrick\":[],\"lastTrick\":[{\"seat\":2,\"rank\":10,\"suit\":\"CLUBS\"},{\"seat\":3,\"rank\":10,\"suit\":\"SPADES\"},{\"seat\":0,\"rank\":11,\"suit\":\"SPADES\"},{\"seat\":1,\"rank\":7,\"suit\":\"SPADES\"}],\"currentSeat\":1,\"biddingSeat\":1,\"lastTrickWinnerSeat\":0,\"scores\":{\"tricks\":[[1,0,0,0]],\"hands\":[[6,-1,5,5]],\"bids\":[[1,1,0,0]],\"opening\":[0,0,0,0],\"priorHands\":0},\"handIndex\":0,\"allowZeroGame\":true,\"mode\":\"ROMANIAN_WHIST\",\"streakPenaltyPoints\":10,\"playerCount\":4,\"streakBonuses\":true,\"seed\":6165760038349824868,\"players\":[{\"streakPoints\":0,\"seat\":0,\"tricksWon\":1,\"name\":\"TeoOffline\",\"bid\":1,\"human\":true,\"streak\":0,\"totalScore\":6,\"hand\":[]},{\"streakPoints\":0,\"seat\":1,\"tricksWon\":0,\"name\":\"Alex\",\"bid\":1,\"human\":false,\"streak\":0,\"totalScore\":-1,\"hand\":[]},{\"streakPoints\":0,\"seat\":2,\"tricksWon\":0,\"name\":\"Dora\",\"bid\":0,\"human\":false,\"streak\":0,\"totalScore\":5,\"hand\":[]},{\"streakPoints\":0,\"seat\":3,\"tricksWon\":0,\"name\":\"Teo\",\"bid\":0,\"human\":false,\"streak\":0,\"totalScore\":5,\"hand\":[]}],\"phase\":\"SCORE\",\"difficulty\":\"NORMAL\",\"dealerSeat\":1}",
+              "rankings": null
+            },
+            "observed": {
+              "name": "TeoOffline",
+              "progress": "{\"pendingNotifications\":[],\"processedMatches\":[],\"processedHands\":[\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\"],\"version\":2,\"progress\":{\"first_exact\":1,\"twenty_exact\":1,\"three_exact_in_row\":1,\"exact_one_card\":1}}",
+              "checkpoint": "{\"matchId\":\"f4257adc-0303-4e43-93c7-492fb5a532a9\",\"streakBonusPoints\":10,\"bidsSubmitted\":4,\"bidTotal\":2,\"turnedCard\":{\"rank\":13,\"suit\":\"SPADES\"},\"handSize\":1,\"history\":[{\"seat\":2,\"rank\":10,\"suit\":\"CLUBS\"},{\"seat\":3,\"rank\":10,\"suit\":\"SPADES\"},{\"seat\":0,\"rank\":11,\"suit\":\"SPADES\"},{\"seat\":1,\"rank\":7,\"suit\":\"SPADES\"}],\"version\":8,\"trump\":\"SPADES\",\"currentTrick\":[],\"lastTrick\":[{\"seat\":2,\"rank\":10,\"suit\":\"CLUBS\"},{\"seat\":3,\"rank\":10,\"suit\":\"SPADES\"},{\"seat\":0,\"rank\":11,\"suit\":\"SPADES\"},{\"seat\":1,\"rank\":7,\"suit\":\"SPADES\"}],\"currentSeat\":1,\"biddingSeat\":1,\"lastTrickWinnerSeat\":0,\"scores\":{\"tricks\":[[1,0,0,0]],\"hands\":[[6,-1,5,5]],\"bids\":[[1,1,0,0]],\"opening\":[0,0,0,0],\"priorHands\":0},\"handIndex\":0,\"allowZeroGame\":true,\"mode\":\"ROMANIAN_WHIST\",\"streakPenaltyPoints\":10,\"playerCount\":4,\"streakBonuses\":true,\"seed\":6165760038349824868,\"players\":[{\"streakPoints\":0,\"seat\":0,\"tricksWon\":1,\"name\":\"TeoOffline\",\"bid\":1,\"human\":true,\"streak\":0,\"totalScore\":6,\"hand\":[]},{\"streakPoints\":0,\"seat\":1,\"tricksWon\":0,\"name\":\"Alex\",\"bid\":1,\"human\":false,\"streak\":0,\"totalScore\":-1,\"hand\":[]},{\"streakPoints\":0,\"seat\":2,\"tricksWon\":0,\"name\":\"Dora\",\"bid\":0,\"human\":false,\"streak\":0,\"totalScore\":5,\"hand\":[]},{\"streakPoints\":0,\"seat\":3,\"tricksWon\":0,\"name\":\"Teo\",\"bid\":0,\"human\":false,\"streak\":0,\"totalScore\":5,\"hand\":[]}],\"phase\":\"SCORE\",\"difficulty\":\"NORMAL\",\"dealerSeat\":1}",
+              "rankings": null
+            },
+            "passed": true
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "RESUME",
+        "name": "Resume the scored hand offline without duplicate progress",
+        "keyword": "THEN",
+        "action": "Resume the scored hand offline without duplicate progress",
+        "url": "https://crististefanita.github.io/whist/",
+        "source": "ACTION",
+        "durationMillis": 105,
+        "before": {
+          "url": "https://crististefanita.github.io/whist/",
+          "online": false,
+          "offline": "ready",
+          "profile": "Numele tău: TeoOffline",
+          "score": [],
+          "controlled": true,
+          "storage": "{\"name\":\"TeoOffline\",\"progress\":\"{\\\"pendingNotifications\\\":[],\\\"processedMatches\\\":[],\\\"processedHands\\\":[\\\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\\\"],\\\"version\\\":2,\\\"progress\\\":{\\\"first_exact\\\":1,\\\"twenty_exact\\\":1,\\\"three_exact_in_row\\\":1,\\\"exact_one_card\\\":1}}\",\"checkpoint\":\"{\\\"matchId\\\":\\\"f4257adc-0303-4e43-93c7-492fb5a532a9\\\",\\\"streakBonusPoints\\\":10,\\\"bidsSubmitted\\\":4,\\\"bidTotal\\\":2,\\\"turnedCard\\\":{\\\"rank\\\":13,\\\"suit\\\":\\\"SPADES\\\"},\\\"handSize\\\":1,\\\"history\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"version\\\":8,\\\"trump\\\":\\\"SPADES\\\",\\\"currentTrick\\\":[],\\\"lastTrick\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"currentSeat\\\":1,\\\"biddingSeat\\\":1,\\\"lastTrickWinnerSeat\\\":0,\\\"scores\\\":{\\\"tricks\\\":[[1,0,0,0]],\\\"hands\\\":[[6,-1,5,5]],\\\"bids\\\":[[1,1,0,0]],\\\"opening\\\":[0,0,0,0],\\\"priorHands\\\":0},\\\"handIndex\\\":0,\\\"allowZeroGame\\\":true,\\\"mode\\\":\\\"ROMANIAN_WHIST\\\",\\\"streakPenaltyPoints\\\":10,\\\"playerCount\\\":4,\\\"streakBonuses\\\":true,\\\"seed\\\":6165760038349824868,\\\"players\\\":[{\\\"streakPoints\\\":0,\\\"seat\\\":0,\\\"tricksWon\\\":1,\\\"name\\\":\\\"TeoOffline\\\",\\\"bid\\\":1,\\\"human\\\":true,\\\"streak\\\":0,\\\"totalScore\\\":6,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":1,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Alex\\\",\\\"bid\\\":1,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":-1,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":2,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Dora\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":3,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Teo\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]}],\\\"phase\\\":\\\"SCORE\\\",\\\"difficulty\\\":\\\"NORMAL\\\",\\\"dealerSeat\\\":1}\",\"rankings\":null}"
+        },
+        "after": {
+          "url": "https://crististefanita.github.io/whist/",
+          "online": false,
+          "offline": "ready",
+          "score": [
+            "TeoOffline\t1\t1\t+6\t6",
+            "Alex\t1\t0\t-1\t-1",
+            "Dora\t0\t0\t+5\t5",
+            "Teo\t0\t0\t+5\t5"
+          ],
+          "controlled": true,
+          "storage": "{\"name\":\"TeoOffline\",\"progress\":\"{\\\"pendingNotifications\\\":[],\\\"processedMatches\\\":[],\\\"processedHands\\\":[\\\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\\\"],\\\"version\\\":2,\\\"progress\\\":{\\\"first_exact\\\":1,\\\"twenty_exact\\\":1,\\\"three_exact_in_row\\\":1,\\\"exact_one_card\\\":1}}\",\"checkpoint\":\"{\\\"matchId\\\":\\\"f4257adc-0303-4e43-93c7-492fb5a532a9\\\",\\\"streakBonusPoints\\\":10,\\\"bidsSubmitted\\\":4,\\\"bidTotal\\\":2,\\\"turnedCard\\\":{\\\"rank\\\":13,\\\"suit\\\":\\\"SPADES\\\"},\\\"handSize\\\":1,\\\"history\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"version\\\":8,\\\"trump\\\":\\\"SPADES\\\",\\\"currentTrick\\\":[],\\\"lastTrick\\\":[{\\\"seat\\\":2,\\\"rank\\\":10,\\\"suit\\\":\\\"CLUBS\\\"},{\\\"seat\\\":3,\\\"rank\\\":10,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":0,\\\"rank\\\":11,\\\"suit\\\":\\\"SPADES\\\"},{\\\"seat\\\":1,\\\"rank\\\":7,\\\"suit\\\":\\\"SPADES\\\"}],\\\"currentSeat\\\":1,\\\"biddingSeat\\\":1,\\\"lastTrickWinnerSeat\\\":0,\\\"scores\\\":{\\\"tricks\\\":[[1,0,0,0]],\\\"hands\\\":[[6,-1,5,5]],\\\"bids\\\":[[1,1,0,0]],\\\"opening\\\":[0,0,0,0],\\\"priorHands\\\":0},\\\"handIndex\\\":0,\\\"allowZeroGame\\\":true,\\\"mode\\\":\\\"ROMANIAN_WHIST\\\",\\\"streakPenaltyPoints\\\":10,\\\"playerCount\\\":4,\\\"streakBonuses\\\":true,\\\"seed\\\":6165760038349824868,\\\"players\\\":[{\\\"streakPoints\\\":0,\\\"seat\\\":0,\\\"tricksWon\\\":1,\\\"name\\\":\\\"TeoOffline\\\",\\\"bid\\\":1,\\\"human\\\":true,\\\"streak\\\":0,\\\"totalScore\\\":6,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":1,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Alex\\\",\\\"bid\\\":1,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":-1,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":2,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Dora\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]},{\\\"streakPoints\\\":0,\\\"seat\\\":3,\\\"tricksWon\\\":0,\\\"name\\\":\\\"Teo\\\",\\\"bid\\\":0,\\\"human\\\":false,\\\"streak\\\":0,\\\"totalScore\\\":5,\\\"hand\\\":[]}],\\\"phase\\\":\\\"SCORE\\\",\\\"difficulty\\\":\\\"NORMAL\\\",\\\"dealerSeat\\\":1}\",\"rankings\":null}"
+        },
+        "assertions": [
+          {
+            "name": "The same score is restored",
+            "expected": [
+              "TeoOffline\t1\t1\t+6\t6",
+              "Alex\t1\t0\t-1\t-1",
+              "Dora\t0\t0\t+5\t5",
+              "Teo\t0\t0\t+5\t5"
+            ],
+            "observed": [
+              "TeoOffline\t1\t1\t+6\t6",
+              "Alex\t1\t0\t-1\t-1",
+              "Dora\t0\t0\t+5\t5",
+              "Teo\t0\t0\t+5\t5"
+            ],
+            "passed": true
+          },
+          {
+            "name": "Reopening does not credit the result twice",
+            "expected": "{\"pendingNotifications\":[],\"processedMatches\":[],\"processedHands\":[\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\"],\"version\":2,\"progress\":{\"first_exact\":1,\"twenty_exact\":1,\"three_exact_in_row\":1,\"exact_one_card\":1}}",
+            "observed": "{\"pendingNotifications\":[],\"processedMatches\":[],\"processedHands\":[\"f4257adc-0303-4e43-93c7-492fb5a532a9#hand:1\"],\"version\":2,\"progress\":{\"first_exact\":1,\"twenty_exact\":1,\"three_exact_in_row\":1,\"exact_one_card\":1}}",
+            "passed": true
+          }
+        ],
+        "status": "PASS"
+      }
+    ],
+    "images": [
+      {
+        "file": "01-bidding.png",
+        "title": "Online · one-card Romanian bidding table"
+      },
+      {
+        "file": "02-score.png",
+        "title": "Online · first hand scored"
+      },
+      {
+        "file": "03-offline-restored.png",
+        "title": "Offline · saved profile and score restored in a fresh document"
+      }
+    ]
+  }
+]

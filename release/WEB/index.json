@@ -4,9 +4,10 @@
   "state": "OPEN",
   "publication": {
     "url": "https://crististefanita.github.io/whist/",
-    "sourceCommit": "57fda70cae8f28a26a052f0bca0eca686d9e71e4",
+    "sourceCommit": "ac087ef495a856499261eef731115c36ac95d1c0",
     "cacheRevision": "0.13",
-    "receipt": "e2e/table-sanity/delivery.json"
+    "receipt": "e2e/offline/public-assets.json",
+    "offlineBuildId": "2542517fb5dde23073759c23a4f56b954860b08fe0d92d106223f76a0bc3f219"
   },
   "reports": [
     {
@@ -81,6 +82,35 @@
         "fractionalCombinations": 48,
         "captures": 0
       }
+    },
+    {
+      "id": "offline-delivery-components",
+      "category": "component",
+      "path": "component/offline/extent.html",
+      "role": "PRIMARY",
+      "result": "PASS",
+      "validatorCommit": "ac087ef495a856499261eef731115c36ac95d1c0",
+      "scope": "Real delivery worker and registration adapter with controlled cache/network/message ports; no browser rendering and no pictures.",
+      "counts": {
+        "cases": 14,
+        "assertions": 42
+      }
+    },
+    {
+      "id": "PWA-PUBLIC-OFFLINE-JOURNEY",
+      "category": "e2e",
+      "path": "e2e/offline/extent.html",
+      "role": "SUPPLEMENTAL",
+      "result": "PASS",
+      "validatorCommit": "d3e80a33b0a53ba74076998ed08e5108ed3e0874",
+      "scope": "Public HTTPS site in Chromium at 414×896: one scored Romanian hand, whole-cache eviction and online repair, then a fresh document offline with the same profile and score. This is page replacement, not a second browser process or iPhone standalone acceptance.",
+      "counts": {
+        "flows": 1,
+        "hands": 1,
+        "steps": 6,
+        "assertions": 17,
+        "captures": 3
+      }
     }
   ],
   "integrity": [
@@ -130,9 +160,39 @@
       "sha256": "86591a553871376fc3ca7867924e64043b6b9366ffe91170d8180aa94690682f"
     },
     {
+      "path": "component/offline/execution.json",
+      "bytes": 38746,
+      "sha256": "cd98fc4a19bb154750f481ac5044e93a4afb7b36f740069481e9f9e6588bd601"
+    },
+    {
+      "path": "component/offline/extent.html",
+      "bytes": 2585544,
+      "sha256": "b4d33295cbf1ec039d2a468427ed843d695721cd2083da8d3d6aea628656d1a1"
+    },
+    {
       "path": "diagnostics/mobile-height.json",
       "bytes": 1029,
       "sha256": "e99196aad0684aef971a14c894e07936860717c66e28074a7fec6880262c79af"
+    },
+    {
+      "path": "e2e/offline/android-download.json",
+      "bytes": 179,
+      "sha256": "77637a3e47d664e0a6073c73adfaf5f97a39c76695bdd698276e40a6639d7119"
+    },
+    {
+      "path": "e2e/offline/execution.json",
+      "bytes": 32438,
+      "sha256": "f683fc12eea853d76379137e3d1d9570f2a02260ea734761412e6b43b4aef30f"
+    },
+    {
+      "path": "e2e/offline/extent.html",
+      "bytes": 2567171,
+      "sha256": "897b89d59cb6a505a5e398ac91b3c1960a21ad42caeae4127b6d0e42332e3314"
+    },
+    {
+      "path": "e2e/offline/public-assets.json",
+      "bytes": 4510,
+      "sha256": "cda58f488c4e6a506063fffac40d7cb5ec57801c38cb6618e3b2dbf6e8590f2a"
     },
     {
       "path": "e2e/table-sanity/delivery.json",
