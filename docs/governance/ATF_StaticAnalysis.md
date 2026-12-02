@@ -45,7 +45,7 @@ flowchart LR
 - Adaptorul înregistrează căile originale și rolurile Maven main/test fără să schimbe proprietatea canonică a surselor; ArchUnit inspectează ieșirile de producție compilate.
 - Guvernatorul Java extins verifică fiecare rădăcină Maven și Gradle declarată.
 - Adaptorul Gradle admite seturile de surse JVM de producție, de test, de fixture-uri și personalizate. Inventariază variantele Android de producție și clasele testelor locale, instrumentate și de randare raster pe gazdă din sarcinile lor de compilare. Contractele Playwright pentru browser sunt compilate prin adaptorul Maven.
-- Variantele Android debug și release au domenii separate pentru bytecode unde compilează clase cu același nume. SpotBugs rezolvă dependențele prin classpath-ul compilatorului și clasele Android folosite la pornire.
+- Variantele Android debug și release au domenii separate pentru bytecode unde compilează clase cu același nume. SpotBugs păstrează întâi dependențele compilatorului Android, apoi adaugă runtime-ul JDK selectat și înregistrează amprentele furnizorului și ale imaginii de module.
 - Inventarul Gradle înregistrează sursele Java întreținute în proiect, intrările generate ale compilatorului și directoarele de clase împreună cu identitatea sarcinii. Punctele de intrare TeaVM independente își păstrează propriul perimetru de build.
 - Rapoartele lipsă sau expirate, fișierele străine, inventarele contradictorii, clasele lipsă și eșecurile producătorilor fac analiza incompletă.
 - Execuția completă poate păstra constatări. Un defect revizuit sau un tipar justificat păstrează regula nativă, poziția, raționamentul și responsabilul.
