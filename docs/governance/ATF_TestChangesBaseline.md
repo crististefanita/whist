@@ -5014,3 +5014,32 @@ testChanges:
 ```
 
 </details>
+
+## Controlul nivelului de testare pentru rapoartele native
+
+<details>
+<summary>Control întreținut pentru nivelul testelor de rapoarte native</summary>
+
+```yaml
+testChanges:
+  - id: GOV-NATIVE-QUALITY-SHIFT-LEFT-20261203
+    status: VERIFIED
+    base: 7e06c6a63a1000cceaebcf0b7be5246c751042ce
+    expires: 2027-01-03
+    reason: >-
+      Mută într-un test unitar dedicat diagnosticul direct pentru clasele lipsă și constatarea SpotBugs din raportul reparat. Păstrează în Extent cazurile de admitere a raportului nativ și de respingere la nivelul CLI. Compară acoperirea pe octeți identici ai claselor de producție cu selecția inițială combinată de teste unitare și de componentă.
+    proof: "mvn -o -Pcoverage-audit -pl atf-tests -am -Dtest=NativeQualityReportUnitTest,NativeQualityReportComponentTest -Dsurefire.failIfNoSpecifiedTests=false verify"
+    checks:
+      positive:
+        - atf.tests.governance.source.quality.NativeQualityReportComponentTest#nativeFindingsRemainObservationsWithOriginalLocations
+      negative:
+        - atf.tests.governance.source.quality.NativeQualityReportComponentTest#cliRejectsFailedProducersMissingMetadataAndStaleReports
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/QualityReportFixture.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>

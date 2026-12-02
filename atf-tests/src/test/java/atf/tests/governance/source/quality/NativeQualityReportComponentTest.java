@@ -8,7 +8,6 @@ import atf.tests.quality.cli.QualityAuditCli;
 import atf.tests.reporting.GameReportAudit;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -36,19 +35,6 @@ class NativeQualityReportComponentTest {
         AuditedAssertions.assertEquals(2, cpd.findings().size(), "CPD retains both occurrence locations");
         var bugs = NativeQualityReports.inspect("spotbugs", fixture.report("spotbugs", fixture.spotbugs()), fixture.sources, fixture.bytecode);
         AuditedAssertions.assertEquals("NP_NULL_ON_SOME_PATH", bugs.findings().getFirst().rule(), "SpotBugs retains its bytecode observation");
-    }
-
-    @Test
-    void partialCoverageAndMissingClassesAreRejected(@TempDir Path root, ComponentInputs inputs) throws Exception {
-        var fixture = new QualityReportFixture(root);
-        String invalid = fixture.spotbugs().replace("missingClasses=\"0\"", "missingClasses=\"1\"");
-        inputs.add("Injected native processing failure", invalid);
-        var file = fixture.report("spotbugs", invalid);
-        var error = AuditedAssertions.assertThrows(IOException.class,
-                () -> NativeQualityReports.inspect("spotbugs", file, fixture.sources, fixture.bytecode));
-        AuditedAssertions.assertTrue(error.getMessage().contains("QUALITY-PROCESSING"), "Incomplete class resolution cannot produce a complete audit");
-        AuditedAssertions.assertEquals(1, NativeQualityReports.inspect("spotbugs", fixture.report("spotbugs", fixture.spotbugs()),
-                fixture.sources, fixture.bytecode).findings().size(), "A corrected native report remains interpretable");
     }
 
     @Test

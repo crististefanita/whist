@@ -35,6 +35,7 @@ mvn -Pcoverage-audit -pl atf-tests -am "-Dtest=$testSelector" '-Dsurefire.failIf
 
 - Comparați candidatul unitar cu aceleași surse și cu testele de componentă originale, apoi verificați fiecare așteptare pozitivă și negativă păstrată.
 - Păstrați cazurile care demonstrează limita verificată, inclusiv cauzele originale ale erorilor și efectele secundare observabile. Paritatea acoperirii singură nu demonstrează paritatea funcțională.
+- Verificați la nivel unitar diagnosticul pentru clase lipsă și admiterea raportului nativ corectat. Păstrați codul de ieșire al producătorului, metadatele invocării și actualitatea raportului în componenta CLI auditată.
 - Păstrați [observațiile analizei statice](ATF_StaticAnalysis.md), măsurătorile de acoperire și comparațiile Extent în formatele lor de dovadă.
 - Înregistrați lacunele care cer intervenție în [feedback-ul de guvernanță](../feedback/ATF_Governance.md#analiza-statică-nativă).
 
