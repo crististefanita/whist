@@ -231,15 +231,27 @@ jobs:
           else
             extra=()
           fi
-          python3 ios/scripts/run-native-ui.py "$IOS_DEVICE" "$RUNNER_TEMP/whist-ios/Journey.log" \
+          run_journey() {
+          local selected="$1" suite="$2"
+          python3 ios/scripts/run-native-ui.py "$IOS_DEVICE" "$RUNNER_TEMP/whist-ios/$suite.log" \
             xcodebuild test-without-building \
             -project ios/WhistLab.xcodeproj -scheme WhistLab \
             -destination "platform=iOS Simulator,id=$IOS_DEVICE" \
-            -parallel-testing-enabled NO -only-testing:"$target" "${extra[@]}" \
+            -parallel-testing-enabled NO -only-testing:"$selected" "${extra[@]}" \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 180 \
             -derivedDataPath "$RUNNER_TEMP/whist-ios/DerivedData" \
-            -resultBundlePath "$RUNNER_TEMP/whist-ios/Journey.xcresult" \
+            -resultBundlePath "$RUNNER_TEMP/whist-ios/$suite.xcresult" \
             WHIST_SHARED_INPUT="$WHIST_SHARED_INPUT" CODE_SIGNING_ALLOWED=NO
+          }
+          if [ "$NATIVE_TEST_SCOPE" = safari-only ]; then
+            xcrun simctl openurl "$IOS_DEVICE" 'https://crististefanita.github.io/whist/'
+            run_journey WhistLabUITests/WhistSafariJourneyTests/testPublicWhistHandAndSavedProfile Journey
+            xcrun simctl terminate "$IOS_DEVICE" com.apple.mobilesafari
+            xcrun simctl openurl "$IOS_DEVICE" 'https://crististefanita.github.io/whist/'
+            run_journey WhistLabUITests/WhistSafariJourneyTests/testSavedProfileAndScoreAfterSafariRestart SafariRestart
+          else
+            run_journey "$target" Journey
+          fi
       - name: Compile the device application without distribution signing
         run: |
           xcodebuild build \
@@ -250,7 +262,7 @@ jobs:
       - name: Export native test screenshots
         if: always()
         run: |
-          for suite in Components Journey JourneyRetry; do
+          for suite in Components Journey JourneyRetry SafariRestart SafariRestartRetry; do
             if [ -d "$RUNNER_TEMP/whist-ios/$suite.xcresult" ]; then
               xcrun xcresulttool export attachments --path "$RUNNER_TEMP/whist-ios/$suite.xcresult" --output-path "$RUNNER_TEMP/whist-ios/attachments/$suite"
             fi
@@ -264,6 +276,8 @@ jobs:
             ${{ runner.temp }}/whist-ios/Components.xcresult
             ${{ runner.temp }}/whist-ios/Journey.xcresult
             ${{ runner.temp }}/whist-ios/JourneyRetry.xcresult
+            ${{ runner.temp }}/whist-ios/SafariRestart.xcresult
+            ${{ runner.temp }}/whist-ios/SafariRestartRetry.xcresult
             ${{ runner.temp }}/whist-ios/attachments
             ${{ runner.temp }}/whist-ios/*.log
             ios/build/java-source-provenance.json

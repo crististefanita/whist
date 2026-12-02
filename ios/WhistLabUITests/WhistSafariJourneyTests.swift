@@ -1,12 +1,12 @@
 import XCTest
-import UIKit
 
 /// A separate public-site acceptance: the bundled native journey retains its own evidence identity.
 @MainActor final class WhistSafariJourneyTests: XCTestCase {
     private var comparisons:[[String:Any]]=[]
     private var currentStep="Setup"
     override func tearDownWithError() throws {
-        let data=try JSONSerialization.data(withJSONObject:["id":"IOS-SAFARI-JOURNEY","checks":comparisons],options:[.prettyPrinted,.sortedKeys])
+        let id=name.contains("testSavedProfileAndScore") ? "IOS-SAFARI-RESTART":"IOS-SAFARI-JOURNEY"
+        let data=try JSONSerialization.data(withJSONObject:["id":id,"checks":comparisons],options:[.prettyPrinted,.sortedKeys])
         let attachment=XCTAttachment(data:data,uniformTypeIdentifier:"public.json")
         attachment.name="Safari journey expected and actual comparisons";attachment.lifetime = .keepAlways;add(attachment)
         try super.tearDownWithError()
@@ -24,12 +24,12 @@ import UIKit
     private func capture(_ name:String,_ app:XCUIApplication){
         let image=XCTAttachment(screenshot:app.screenshot());image.name=name;image.lifetime = .keepAlways;add(image)
     }
-    func testPublicWhistHandAndProfileAfterSafariRestart() async throws {
+    func testPublicWhistHandAndSavedProfile() async throws {
         continueAfterFailure=false
         let safari=XCUIApplication(bundleIdentifier:"com.apple.mobilesafari")
-        let url=URL(string:"https://crististefanita.github.io/whist/")!
         currentStep="GIVEN the public site in iPhone Safari"
-        check("The public URL opens",await UIApplication.shared.open(url));safari.activate()
+        // The workflow opens the public URL through simctl, outside the UI runner's restricted process.
+        safari.activate()
         tap(safari,"Numele tău:",prefix:true)
         let input=safari.webViews.textFields.firstMatch
         check("The local profile field exists",input.waitForExistence(timeout:10));input.tap()
@@ -59,9 +59,14 @@ import UIKit
         check("The scored hand is available",next.waitForExistence(timeout:10))
         capture("02 · Public Safari score",safari)
         tap(safari,"Meniu principal")
+        check("The local profile remains saved",element(safari,"Numele tău: TeoSafari").exists)
+    }
+    func testSavedProfileAndScoreAfterSafariRestart() throws {
+        continueAfterFailure=false
+        let safari=XCUIApplication(bundleIdentifier:"com.apple.mobilesafari")
+        // The workflow terminates Safari and opens a new document before this separate probe.
+        safari.activate()
         currentStep="THEN profile and score survive Safari process restart"
-        safari.terminate()
-        check("The public URL reopens",await UIApplication.shared.open(url));safari.activate()
         check("The local profile survives",element(safari,"Numele tău: TeoSafari").waitForExistence(timeout:30))
         tap(safari,"Reia partida")
         check("The saved score survives",element(safari,"Mâna următoare").waitForExistence(timeout:15))

@@ -64,6 +64,14 @@ try{
       await click('Meniu principal');saved=JSON.parse((await snapshot()).storage);
       equal('A checkpoint was persisted',typeof saved.checkpoint,'string');
     });
+    await step('RECOVER','Evict only this game cache and rebuild it on an online reload',async equal=>{
+      const deleted=await evaluate(`(async()=>{const keys=(await caches.keys()).filter(key=>key.startsWith('card-table-web:/whist/:'));for(const key of keys)await caches.delete(key);return keys.length;})()`);
+      equal('One verified game cache was deliberately evicted',deleted,1);
+      await send('Page.reload',{ignoreCache:true});
+      await until(()=>evaluate(`document.documentElement.dataset.offlineState==='ready'&&!!document.querySelector('.whist-home')`),30000);
+      equal('Online reopening prepares offline play again',(await snapshot()).offline,'ready');
+      equal('Asset-cache eviction preserves profile and checkpoint',JSON.parse((await snapshot()).storage),saved);
+    });
   });
   await exercise(true,async({send,evaluate,snapshot,click,step,capture})=>{
     await step('REOPEN','Restart the browser and reopen the same site with the network disabled',async equal=>{
