@@ -30,8 +30,6 @@ Selectorii nativi de accesibilitate trebuie să admită rolul semantic real al u
 
 Parcursul local limitat acoperă jocul manual și AutoGame, scorul/istoricul și restaurarea profilului după terminarea procesului. Păstrați aceste verificări de flux separat de criteriile rămase de randare pereche și animație intermediară; nu extindeți E2E într-o matrice de rezoluții.
 
-Ediția de browser HTTPS instalabilă are responsabilitate separată de livrare: resurse legate de surse, admiterea cache-ului complet și păstrarea locală a profilului/checkpoint-ului. Instalarea în browser nu închide niciun ID de paritate nativă și nu activează semnarea/distribuția Apple. Păstrați parcursul Safari public independent de dovezile WebKit incluse în aplicație.
-
 ## Închidere și responsabilitate
 
 - Păstrați ambele ID-uri părinte deschise cât lipsesc observații Android–iOS necesare sau există diferențe; eliminați numai subcriteriile demonstrate.

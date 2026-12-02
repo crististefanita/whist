@@ -5,8 +5,7 @@ import XCTest
     private var comparisons:[[String:Any]]=[]
     private var currentStep="Setup"
     override func tearDownWithError() throws {
-        let id=name.contains("testSavedProfileAndScore") ? "IOS-SAFARI-RESTART":"IOS-SAFARI-JOURNEY"
-        let data=try JSONSerialization.data(withJSONObject:["id":id,"checks":comparisons],options:[.prettyPrinted,.sortedKeys])
+        let data=try JSONSerialization.data(withJSONObject:["id":"IOS-SAFARI-JOURNEY","checks":comparisons],options:[.prettyPrinted,.sortedKeys])
         let attachment=XCTAttachment(data:data,uniformTypeIdentifier:"public.json")
         attachment.name="Safari journey expected and actual comparisons";attachment.lifetime = .keepAlways;add(attachment)
         try super.tearDownWithError()
@@ -24,7 +23,7 @@ import XCTest
     private func capture(_ name:String,_ app:XCUIApplication){
         let image=XCTAttachment(screenshot:app.screenshot());image.name=name;image.lifetime = .keepAlways;add(image)
     }
-    func testPublicWhistHandAndSavedProfile() async throws {
+    func testPublicWhistHandAndProfileAfterSafariRestart() async throws {
         continueAfterFailure=false
         let safari=XCUIApplication(bundleIdentifier:"com.apple.mobilesafari")
         currentStep="GIVEN the public site in iPhone Safari"
@@ -60,13 +59,8 @@ import XCTest
         capture("02 · Public Safari score",safari)
         tap(safari,"Meniu principal")
         check("The local profile remains saved",element(safari,"Numele tău: TeoSafari").exists)
-    }
-    func testSavedProfileAndScoreAfterSafariRestart() throws {
-        continueAfterFailure=false
-        let safari=XCUIApplication(bundleIdentifier:"com.apple.mobilesafari")
-        // The workflow terminates Safari and opens a new document before this separate probe.
-        safari.activate()
         currentStep="THEN profile and score survive Safari process restart"
+        safari.terminate();safari.launch()
         check("The local profile survives",element(safari,"Numele tău: TeoSafari").waitForExistence(timeout:30))
         tap(safari,"Reia partida")
         check("The saved score survives",element(safari,"Mâna următoare").waitForExistence(timeout:15))

@@ -43,7 +43,7 @@ Versiunile rezumă declarațiile curente din build; POM-urile, fișierele Gradle
 - **[Descarcă APK 0.26.0](https://github.com/crististefanita/whist/releases/download/v0.26.0/WhistLab-0.26.0.apk)**
 - **[Joacă pe iPhone, Android sau desktop](https://crististefanita.github.io/whist/)**
 
-Android instalează APK-ul de mai sus. Pe iPhone sau iPad, deschide legătura Web în Safari și folosește **Partajare → Adaugă pe ecranul principal → Deschide ca aplicație Web**. Prima încărcare online completă pregătește jocul offline; profilul și partida rămân în stocarea locală a site-ului. [Instalare și stocare](atf-ui-browser/README.md#instalare-pe-iphone-android-sau-desktop)
+Android instalează APK-ul de mai sus. Pe iPhone sau iPad, deschide legătura Web în Safari și folosește **Partajare → Adaugă pe ecranul principal** (activează **Deschide ca aplicație Web** dacă este disponibil). Deschide aplicația Web instalată o dată online pentru a pregăti jocul offline; profilul și partida rămân în stocarea locală a site-ului. [Instalare și stocare](atf-ui-browser/README.md#instalare-pe-iphone-android-sau-desktop)
 
 ## Harta modulelor
 

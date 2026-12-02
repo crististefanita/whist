@@ -140,7 +140,7 @@ Deschide [jocul public Whist](https://crististefanita.github.io/whist/) online �
 
 | Platformă | Instalare |
 |---|---|
-| iPhone / iPad | Safari: **Partajare → Adaugă pe ecranul principal → Deschide ca aplicație Web**. |
+| iPhone / iPad | Safari: **Partajare → Adaugă pe ecranul principal**; activează **Deschide ca aplicație Web** dacă este disponibil, apoi **Adaugă**. |
 | Android | Chrome: **Instalează aplicația** sau **Adaugă pe ecranul principal**. |
 | Desktop | Chrome sau Edge: folosește instalarea când site-ul este eligibil. |
 
@@ -148,6 +148,7 @@ Formularea depinde de browser. APK-ul Android rămâne un pachet nativ separat; 
 
 Ediția Web folosește același motor local, aceeași interfață și același depozit de checkpoint-uri în fiecare browser acceptat. Instalarea nu convertește un APK și nu adaugă un cont pe server.
 
+- Deschide aplicația instalată o dată online pentru a-i pregăti propriul cache offline complet.
 - Continuă în aplicația instalată pentru profilul ei salvat; o filă de browser și o aplicație instalată pot avea stocări separate pe iOS.
 - Ștergerea datelor site-ului/aplicației, navigarea privată sau evacuarea stocării de către browser pot elimina progresul salvat.
 - Instalarea nu este un backup în cloud.
