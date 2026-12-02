@@ -72,14 +72,17 @@ export async function withBrowser(executable, profile, exercise) {
   child.on("error", failure => startupFailure = failure);
   let socket, send;
   try {
-    const port = await until(async () => {
+    const {targets,version} = await until(async () => {
       if (startupFailure) throw startupFailure;
       if (child.exitCode !== null) throw new Error("Browser stopped: " + child.exitCode);
-      return (await readFile(join(profile, "DevToolsActivePort"), "utf-8")).split(/\r?\n/)[0];
+      const port = (await readFile(join(profile, "DevToolsActivePort"), "utf-8")).split(/\r?\n/)[0];
+      const endpoint = "http://127.0.0.1:" + port;
+      // Reopening a saved profile can leave the preceding process's port file briefly visible.
+      const options = {signal:AbortSignal.timeout(1000)};
+      const targets = await (await fetch(endpoint + "/json/list",options)).json();
+      const version = await (await fetch(endpoint + "/json/version",options)).json();
+      return targets.some(target=>target.type==='page') ? {targets,version} : null;
     }, 22000);
-    const endpoint = "http://127.0.0.1:" + port;
-    const targets = await (await fetch(endpoint + "/json/list")).json();
-    const version = await (await fetch(endpoint + "/json/version")).json();
     socket = new WebSocket(targets.find(target => target.type === "page").webSocketDebuggerUrl);
     await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error("DevTools open timeout")), 5000);
@@ -117,6 +120,12 @@ export async function withBrowser(executable, profile, exercise) {
       try { await send("Browser.close"); } catch { /* The browser may close its socket before acknowledging shutdown. */ }
     }
     socket?.close();
+    // Let Chromium flush the persistent profile before forcing an unresponsive owned process to exit.
+    await new Promise(resolve => {
+      const timer = setTimeout(resolve, 5000);
+      child.once("exit", () => { clearTimeout(timer); resolve(); });
+      if (child.exitCode !== null) { clearTimeout(timer); resolve(); }
+    });
     if (child.exitCode === null) {
       if (process.platform === "win32") {
         // A terminated Chromium parent can retain live extension descendants and profile handles.
@@ -125,10 +134,5 @@ export async function withBrowser(executable, profile, exercise) {
           {windowsHide: true, timeout: 5000}, () => resolve()));
       } else child.kill();
     }
-    await new Promise(resolve => {
-      const timer = setTimeout(resolve, 5000);
-      child.once("exit", () => { clearTimeout(timer); resolve(); });
-      if (child.exitCode !== null) { clearTimeout(timer); resolve(); }
-    });
   }
 }

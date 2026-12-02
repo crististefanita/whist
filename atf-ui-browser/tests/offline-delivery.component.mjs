@@ -9,8 +9,9 @@ export async function verifyOfflineDelivery() {
   const checks=[];
   async function check(id,name,preconditions,exercise){
     const assertions=[],started=performance.now();
+    const recorded=value=>value===undefined?'[undefined]':value===null?'[null]':value;
     const equal=(name,observed,expected)=>{let passed=true;try{assert.deepEqual(observed,expected);}catch{passed=false;}
-      assertions.push({name,expected,observed,passed});assert.deepEqual(observed,expected,name);};
+      assertions.push({name,expected:recorded(expected),observed:recorded(observed),passed});assert.deepEqual(observed,expected,name);};
     const rejects=async(name,action,pattern)=>{let message='No rejection';try{await action();}catch(error){message=error.message;}
       const passed=pattern.test(message);assertions.push({name,expected:String(pattern),observed:message,passed});assert.ok(passed,name);};
     let failure;

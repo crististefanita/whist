@@ -26,6 +26,7 @@ The local iOS app reuses the bundled browser interface; `ios-bridge` supports in
 | Android Gradle Plugin 9.5.0 · Android SDK 36 | Builds the native application and reusable Android table widgets. | [Gradle build](whist-lab-app/build.gradle) · [Android app](whist-lab-app/app/build.gradle) |
 | SwiftUI · WKWebView · Xcode | Hosts the complete shared interface locally; platform storage and rendering require native acceptance. | [Native project](ios/project.yml) · [iOS workflow](.github/workflows/ios.yml) |
 | TeaVM 0.15.0 | Compiles the Java game path for browser and bundled iOS execution. | [Browser dependencies](atf-ui-browser/pages/teavm-dependencies.xml) |
+| Web App Manifest · Service Worker | Installs the browser edition on the home screen and admits a complete, hash-verified offline runtime. | [Installable Web edition](atf-ui-browser/README.md#install-on-iphone-android-or-desktop) |
 | J2ObjC 3.1 | Translates the engine for reference conformance tests; it is not linked into the production iOS interface. | [Reference staging](ios/scripts/prepare-shared-core.sh) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Maven governance/scenario tests and Gradle unit/component tests. | [Maven versions](pom.xml) · [Gradle audit fixtures](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publishes auditable HTML for selected component and platform suites. Unit tests remain outside Extent. | [Reporting library contract](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
@@ -40,7 +41,9 @@ The versions above summarize the current build declarations; the linked POMs, Gr
 ## Game
 
 - **[Download APK 0.26.0](https://github.com/crististefanita/whist/releases/download/v0.26.0/WhistLab-0.26.0.apk)**
-- **[Play in browser](https://crististefanita.github.io/whist/)**
+- **[Play on iPhone, Android or desktop](https://crististefanita.github.io/whist/)**
+
+Android installs the APK above. On iPhone or iPad, open the Web link in Safari and use **Share → Add to Home Screen → Open as Web App**. The first complete online load prepares offline play; profile and match remain in local site storage. [Installation and storage](atf-ui-browser/README.md#install-on-iphone-android-or-desktop)
 
 ## Module map
 

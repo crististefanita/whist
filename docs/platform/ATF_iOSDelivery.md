@@ -8,9 +8,15 @@ WKWebView, with native asset admission, local delivery and persistent storage.
 Shared Java rules remain the source for AI, bidding, scoring and checkpoints;
 J2ObjC is confined to reference tests.
 
+## Browser installation on iPhone
+
+The public Web edition is the user-facing installation path on iPhone and iPad: open Whist in Safari and add it to the home screen as a Web app. Its complete local engine and verified asset cache support play after the first online load. Saved profiles and checkpoints belong to that browser/app storage, not to an Apple or GitHub account. [Installation, offline admission and storage limits](../../atf-ui-browser/README.md#install-on-iphone-android-or-desktop)
+
+This delivery path is separate from the native simulator application and its Apple distribution gates. An APK remains Android-only.
+
 ## Release status
 
-- iOS delivery is parked; the executable release policy records
+- Native iOS distribution is parked; the executable release policy records
   `platforms.ios.status = PARKED` and `activeReleaseGate = false`.
 - Current release plans qualify Android only. An Android APK is never evidence of
   iOS support.

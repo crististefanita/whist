@@ -5,7 +5,8 @@ import {resolve,join} from 'node:path';
 import {buildOfflineApp} from '../pages/build-offline-app.mjs';
 import {makeSite} from './offline-fixtures.mjs';
 
-const root=resolve(process.env.WHIST_TEST_WORK_ROOT ?? 'C:/work/whist_back/offline-tests');
+if(!process.env.WHIST_TEST_WORK_ROOT)throw Error('Declare an external WHIST_TEST_WORK_ROOT');
+const root=resolve(process.env.WHIST_TEST_WORK_ROOT);
 await (await import('node:fs/promises')).mkdir(root,{recursive:true});
 async function site(t){const directory=await mkdtemp(join(root,'unit-'));t.after(()=>rm(directory,{recursive:true,force:true}));
   await makeSite(directory);return directory;}

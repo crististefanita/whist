@@ -134,6 +134,60 @@ The workflow [.github/workflows/whist-pages.yml](https://github.com/crististefan
 
 The Pages workflow uploads the static-site artifact and deploys it through GitHub Pages; it does not require a separate publishing branch. The [TeaVM dependencies](pages/teavm-dependencies.xml) file serves the Pages building independently of the Maven ATF reactor.
 
+## Install on iPhone, Android or desktop
+
+Open the [public Whist game](https://crististefanita.github.io/whist/) online before installing it.
+
+| Platform | Installation |
+|---|---|
+| iPhone / iPad | Safari: **Share → Add to Home Screen → Open as Web App**. |
+| Android | Chrome: **Install app** or **Add to Home screen**. |
+| Desktop | Chrome or Edge: use installation when the site is eligible. |
+
+Browser wording varies. The Android APK remains a separate native package; it cannot be installed on iOS. [Apple installation guide](https://support.apple.com/guide/iphone/iphea86e5236/ios)
+
+The Web edition uses the same local game engine, interface and checkpoint store on every supported browser. Installation does not convert an APK or add a server account.
+
+- Keep using the installed app for its saved profile; a browser tab and an installed app may have separate storage on iOS.
+- Clearing site/app data, private browsing or browser storage eviction can remove saved progress.
+- Installation is not a cloud backup.
+
+### Offline admission and updates
+
+The [manifest](pages/web/manifest.webmanifest) fixes the application identity and scope to the project directory. [Packaging](pages/build-offline-app.mjs) records every static asset's size and SHA-256, binds the worker template to the build identity and rejects indirect paths or incomplete icons. Fonts, cards, menus and the engine are packaged locally.
+
+```mermaid
+flowchart LR
+    ONLINE[Complete online load] -->|downloads| VERIFY[Verify every asset]
+    VERIFY -->|admits| CACHE[Versioned project cache]
+    CACHE -->|supplies| PLAY[Local engine and saved match]
+    UPDATE[New deployment] -->|stages| WAIT[Wait for existing pages to close]
+    WAIT -->|resumes| VERIFY
+```
+
+<details>
+<summary>Legend: admission and activation</summary>
+
+The cache contains only verified bytes. Waiting updates preserve open documents; profiles and checkpoints have their own local store.
+
+</details>
+
+- The [delivery adapter](src/main/web/web-app.mjs) registers only on the matching HTTPS project origin. Native iOS loopback and JVM delivery retain their existing lifecycle.
+- The [worker](pages/offline-worker.template.js) verifies the complete download before installing. Failed downloads or cache writes cannot replace the previous complete installation. A new worker neither forces activation nor takes control of an open game.
+- Cached resources are verified again before use. Repair accepts only the expected build bytes; a mixed deployment or missing offline resource produces an explicit unavailable response. Unknown URLs and game commands never enter the static cache.
+- Profile, language, achievements, rankings and checkpoints remain in the existing local record, outside the asset cache. Close all game windows and reopen online to activate a waiting update. The first load, and recovery after complete browser-cache eviction, require network access.
+
+### Verification boundaries
+
+| Layer | Responsibility |
+|---|---|
+| Units | Deterministic identities and invalid manifests, without Extent. |
+| Components | Real worker and registration adapter with controlled network/cache/message ports; preconditions and original assertions in Extent, without pictures. |
+| Browser E2E | One hand, then close and reopen without network; check the same saved profile and score. |
+| Safari acceptance | iPhone simulator, separately from native APK/WebKit parity and Apple distribution. |
+
+[Test index](tests/README.md)
+
 ## Running locally
 
 Run the project command with PowerShell 7, JDK 21 and the environment Gradle Android configured for the catalog generation. `$WorkRoot` indicates the external directory for the build and profile data. Open the full terminal address in Edge or Chrome.
