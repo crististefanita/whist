@@ -4814,7 +4814,7 @@ testChanges:
 
 ## Control pentru extragerea guvernanței comune
 
-Această declarație pregătește fluxul standard de generare legată de sursă. Admiterea VERIFIED normală cere recipisa originală și raportul Extent; declarația singură nu dovedește o verificare reușită.
+Generatorul original leagă acest control de commit-ul revizuit, diferența Git și cazurile native. Admiterea normală verifică recipisa originală și raportul Extent; metadatele singure nu dovedesc o verificare reușită.
 
 <details>
 <summary>Control menținut pentru extragerea guvernanței comune — declarație tehnică</summary>
@@ -4878,3 +4878,7 @@ testChanges:
 ```
 
 </details>
+
+- Setați `ATF_TEST_CHANGE_PROOF_ROOT` la rădăcina externă a dovezii originale pentru această ediție.
+- Păstrați `proof.json` și `component-report.html` împreună sub ID-ul controlului; EN și RO păstrează execuții originale independente.
+
