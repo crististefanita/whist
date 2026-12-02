@@ -84,6 +84,7 @@ Configure the Android SDK for the declared platform, an external Gradle user hom
 - The [Gradle launcher](../../scripts/run-gradle-code-quality.ps1) freezes the same source inventory and compiles owned tasks with the pinned wrapper.
 - The task graph admits compilation and its prerequisites. It rejects test execution, APK packaging, installation and signing.
 - The compiler inventory, tool classpath, native XML and admission receipts remain beside the run metadata. Keep the report bytes with their source, bytecode and dependency identities.
+- Set the bounded per-process limit with `-PhaseTimeoutSeconds`. Allow extra time for a cold Gradle bootstrap and compile on constrained workers.
 - Use [test coverage](ATF_TestCoverage.md) to review which test layer executes a decision and which assertions protect it.
 
 ## Review and maintenance

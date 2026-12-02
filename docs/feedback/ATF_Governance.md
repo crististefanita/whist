@@ -16,7 +16,6 @@ The [implementation-language contract](../governance/ATF_SourceLanguage.md) owns
 
 | ID | Priority | Bounded gap | Closure criterion |
 |---|---|---|---|
-| CQA-01 | P1 | The Gradle adapter exports inputs and classes for all declared JVM and Android modules without device execution. Producer qualification across the full inventory remains open. | Run and admit a complete report for every producer and verify bytecode dependency resolution in each variant. Keep the compilation manifest, library hashes and original native output. |
 | CQA-02 | P2 | Native discovery includes broad style, design and duplication observations that require contextual review. | Prioritize confirmed correctness/resource defects, then review unused imports, braces and statement layout in small owned batches. Preserve independent algorithm/test oracles and intentional CLI output. Each accepted repair has a regression and a new source-bound native observation; justified patterns retain their rationale. |
 | CQA-03 | P2 | Quality report fixtures exercise missing class resolution at both unit and component level. The direct parser rejection does not need a component report. | Compare unit and component cohorts on identical main class bytes. Move the missing-class diagnostic, its repaired input and its exact expectations to the unit matrix. Keep one report admission contract and the CLI controls for producer exit, missing metadata and staleness in Extent. Reject the move if any old expectation or affected method branch disappears. |
 
