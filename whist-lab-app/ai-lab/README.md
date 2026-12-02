@@ -41,7 +41,9 @@ CERT -->|can replace| MOVE
 <details>
 <summary>Legend and limits</summary>
 
-Worlds are hypotheses compatible with public information. A certificate may replace the proposal only within a fully enumerated domain; budget exhaustion retains the fallback proposal. The independent player remains a verification tool separate from application policy.
+- Worlds are hypotheses compatible with public information.
+- A certificate may replace the proposal only within a fully enumerated domain; budget exhaustion retains the fallback proposal.
+- The independent player remains a verification tool separate from application policy.
 
 </details>
 

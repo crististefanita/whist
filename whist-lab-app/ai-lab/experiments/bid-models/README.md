@@ -28,7 +28,8 @@ flowchart LR
 <details>
 <summary>Legend: identity precedes execution</summary>
 
-[Launcher](../../../../scripts/run-whist-collection.ps1) checks the base, applies the sources only in temporary copy and confronts the files copied with the manifest. An incompatible basis produces refusal; changing hashes to pass control does not constitute qualified migration.
+- [Launcher](../../../../scripts/run-whist-collection.ps1) checks the base, applies the sources only in temporary copy and confronts the files copied with the manifest.
+- An incompatible basis produces refusal; changing hashes to pass control does not constitute qualified migration.
 
 </details>
 

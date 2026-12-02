@@ -19,9 +19,10 @@ flowchart LR
 <details>
 <summary>Legend: preparation and restoration</summary>
 
-Parameter validation precedes reservation, and preflight precedes Maven preparation. Runner shall maintain initial resolution and density for restoration, including after failure.
-
-Each profile checks the display; the optional game flow only runs on the first profile. The audit mapped the logical coordinates at the raster prior to the comparison of the card, frames and index indicator.
+- Parameter validation precedes reservation, and preflight precedes Maven preparation.
+- Runner shall maintain initial resolution and density for restoration, including after failure.
+- Each profile checks the display; the optional game flow only runs on the first profile.
+- The audit mapped the logical coordinates at the raster prior to the comparison of the card, frames and index indicator.
 
 </details>
 

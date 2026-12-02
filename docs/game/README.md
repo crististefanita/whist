@@ -29,7 +29,8 @@ flowchart LR
 <details>
 <summary>Legend: same variant in the game and verification</summary>
 
-Configuration selects the rules before dealing. Help and tests use the same variant identity; an independent implementation checks rules and scoring.
+- Configuration selects the rules before dealing.
+- Help and tests use the same variant identity; an independent implementation checks rules and scoring.
 
 </details>
 

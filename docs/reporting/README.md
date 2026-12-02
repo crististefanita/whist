@@ -19,7 +19,8 @@ LIB -->|produces| HTML["Standalone HTML"]
 <details>
 <summary>Legend and limits</summary>
 
-Application selection and comparisons belong to the consumer. The library preserves supplied verdicts, timing and attachments; the renderer does not infer a new result from text or images.
+- Application selection and comparisons belong to the consumer.
+- The library preserves supplied verdicts, timing and attachments; the renderer does not infer a new result from text or images.
 
 </details>
 

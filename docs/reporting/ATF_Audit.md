@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legend: same content, separate checks</summary>
 
-The data audit verifies ownership and published values. The interactive review checks access to those values, captures and status of the presentation; it does not execute the game again.
+- The data audit verifies ownership and published values.
+- The interactive review checks access to those values, captures and status of the presentation; it does not execute the game again.
 
 </details>
 
@@ -115,9 +116,11 @@ flowchart LR
 <details>
 <summary>Legend: New execution and original capture</summary>
 
-JUnit receipt is independent of the receipt published in HTML. [Comparison](../../atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java) refuses missing, additional or duplicate identities and different verdicts; equal totals are not sufficient.
-
-Each primary component owner has canonical HTML, its own receipt and the shared source inventory. The source-component receipt declares separately `apkQualification`; association with APK requires candidate qualification. [Active version index](../../release/README.md) keeps the reports and the identities concrete.
+- JUnit receipt is independent of the receipt published in HTML.
+- [Comparison](../../atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java) refuses missing, additional or duplicate identities and different verdicts; equal totals are not sufficient.
+- Each primary component owner has canonical HTML, its own receipt and the shared source inventory.
+- The source-component receipt declares separately `apkQualification`; association with APK requires candidate qualification.
+- [Active version index](../../release/README.md) keeps the reports and the identities concrete.
 
 </details>
 
@@ -222,7 +225,9 @@ flowchart LR
 <details>
 <summary>Legend: test outcome and publication outcome</summary>
 
-Publication never rewrites JUnit results or converts a failed comparison into PASS. The capture journal and original JUnit receipt remain independent of HTML promotion. A retained candidate is diagnostic evidence, not a qualified canonical report.
+- Publication never rewrites JUnit results or converts a failed comparison into PASS.
+- The capture journal and original JUnit receipt remain independent of HTML promotion.
+- A retained candidate is diagnostic evidence, not a qualified canonical report.
 
 </details>
 

@@ -25,7 +25,8 @@ flowchart LR
 <details>
 <summary>Legend: activity captured and subsequent presentation</summary>
 
-A range belongs to a flow, phase and position. Returning to a phase creates a separate interval; the time spent in another phase is not retroactively attributed to the first phase.
+- A range belongs to a flow, phase and position.
+- Returning to a phase creates a separate interval; the time spent in another phase is not retroactively attributed to the first phase.
 
 </details>
 

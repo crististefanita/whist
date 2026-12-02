@@ -40,7 +40,9 @@ sequenceDiagram
 <details>
 <summary>Legend — capture does not repeat the operation</summary>
 
-Record constructor, save and command arguments before evaluation. Capture expected and actual values once, preserving the original exception and verdict. A fixture or mock supplies declared conditions; it cannot invent a platform execution.
+- Record constructor, save and command arguments before evaluation.
+- Capture expected and actual values once, preserving the original exception and verdict.
+- A fixture or mock supplies declared conditions; it cannot invent a platform execution.
 
 </details>
 

@@ -42,7 +42,8 @@ flowchart LR
 <details>
 <summary>Legend: each crossing has a criterion</summary>
 
-The game provides the context and regression requires a justifiable independent expectation. The candidate is identified prior to the reserved evaluation; the revision may accept, reject or request a new experiment without retrospective change of thresholds.
+- The game provides the context and regression requires a justifiable independent expectation.
+- The candidate is identified prior to the reserved evaluation; the revision may accept, reject or request a new experiment without retrospective change of thresholds.
 
 </details>
 
@@ -104,7 +105,8 @@ flowchart LR
 <details>
 <summary>Legend: reserved evaluation does not adjust candidate</summary>
 
-[Shared registry](ATF_EvaluationRegistry.md) checks exposure prior to execution. If the result leads to a new change, the sources and the evaluation shall be identified again; the consignment seen shall remain exposed, including after failure or removal of the body.
+- [Shared registry](ATF_EvaluationRegistry.md) checks exposure prior to execution.
+- If the result leads to a new change, the sources and the evaluation shall be identified again; the consignment seen shall remain exposed, including after failure or removal of the body.
 
 </details>
 

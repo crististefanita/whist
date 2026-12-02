@@ -17,7 +17,8 @@ flowchart LR
 <details>
 <summary>Legend: description, measurement and activation</summary>
 
-[Extractor](../../whist-lab-app/ai-lab/tools/patterns/whist-hand-patterns.mjs) identifies ranks, covers and higher cards as yet unseen. [Calibrator](../../whist-lab-app/ai-lab/tools/patterns/whist-heuristic-calibrate.mjs) measures results of some already played policies; none of the operations activate a rule in Hard.
+- [Extractor](../../whist-lab-app/ai-lab/tools/patterns/whist-hand-patterns.mjs) identifies ranks, covers and higher cards as yet unseen.
+- [Calibrator](../../whist-lab-app/ai-lab/tools/patterns/whist-heuristic-calibrate.mjs) measures results of some already played policies; none of the operations activate a rule in Hard.
 
 </details>
 

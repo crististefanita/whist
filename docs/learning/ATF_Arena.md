@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legend: same distribution, independent decisions</summary>
 
-Each policy receives only the observation allowed to the actor. Distribution and place are kept between pairs, and public states may diverge after the first different choice.
+- Each policy receives only the observation allowed to the actor.
+- Distribution and place are kept between pairs, and public states may diverge after the first different choice.
 
 </details>
 

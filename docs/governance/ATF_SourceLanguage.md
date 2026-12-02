@@ -32,7 +32,8 @@ flowchart LR
 <details>
 <summary>Legend: implementation and localized data have distinct responsibilities</summary>
 
-Classification happens at lexical boundaries, not through whole-file exemptions. The same policy applies to the English and Romanian documentation editions.
+- Classification happens at lexical boundaries, not through whole-file exemptions.
+- The same policy applies to the English and Romanian documentation editions.
 
 </details>
 

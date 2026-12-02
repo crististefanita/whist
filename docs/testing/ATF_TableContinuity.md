@@ -18,7 +18,10 @@ flowchart LR
 <details>
 <summary>Legend: shared assertions and separate renderers</summary>
 
-The neutral [observation port](../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceObservation.java) and [continuity oracle](../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceContinuity.java) live in core test fixtures. The game-owned [shared contract](../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TablePhaseContract.java) owns the population and assertions. The APK test calls it directly; the Web fixture imports the same source and supplies both adapters. No Android widgets, font rasterization or emulator are simulated by this policy comparison.
+- The neutral [observation port](../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceObservation.java) and [continuity oracle](../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceContinuity.java) live in core test fixtures.
+- The game-owned [shared contract](../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TablePhaseContract.java) owns the population and assertions.
+- The APK test calls it directly; the Web fixture imports the same source and supplies both adapters.
+- No Android widgets, font rasterization or emulator are simulated by this policy comparison.
 
 </details>
 

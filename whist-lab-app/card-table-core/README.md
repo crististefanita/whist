@@ -18,7 +18,9 @@ flowchart LR
 <details>
 <summary>Legend — contracts and rendering</summary>
 
-The game owns legal actions, scoring and public projections. Core owns platform-neutral models and calculations. Adapters apply units, measurements, input and lifecycle to their own renderer; an equal plan does not establish equal painted pixels.
+- The game owns legal actions, scoring and public projections.
+- Core owns platform-neutral models and calculations.
+- Adapters apply units, measurements, input and lifecycle to their own renderer; an equal plan does not establish equal painted pixels.
 
 </details>
 

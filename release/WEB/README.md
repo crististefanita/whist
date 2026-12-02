@@ -24,7 +24,9 @@ flowchart LR
 <details>
 <summary>Legend: evidence boundaries</summary>
 
-Components own combinations and deliberate negative cases without photos. Unit prerequisites have no Extent. The short E2E illustrates real actions and observations; equal policy plans do not prove native painted fonts.
+- Components own combinations and deliberate negative cases without photos.
+- Unit prerequisites have no Extent.
+- The short E2E illustrates real actions and observations; equal policy plans do not prove native painted fonts.
 
 </details>
 

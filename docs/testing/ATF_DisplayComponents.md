@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legend: same verification path for simulated and captured data</summary>
 
-The fixture describes measured regions without calling the application layout algorithm. The decoder consumes one XML document; E2E owns capture, while components own interpretation.
+- The fixture describes measured regions without calling the application layout algorithm.
+- The decoder consumes one XML document; E2E owns capture, while components own interpretation.
 
 </details>
 
@@ -182,7 +183,9 @@ flowchart LR
 <details>
 <summary>Legend: observation and expectation remain independent</summary>
 
-The portable observation retains pixel frames, visible regions, text-line bounds and ellipsis. Density normalizes continuity once. The oracle rejects clipped content even when the expected and actual frame plans are equal.
+- The portable observation retains pixel frames, visible regions, text-line bounds and ellipsis.
+- Density normalizes continuity once.
+- The oracle rejects clipped content even when the expected and actual frame plans are equal.
 
 </details>
 

@@ -40,7 +40,8 @@ flowchart LR
 <details>
 <summary>Legend: expectations precede presentation</summary>
 
-The test derives expectations from a rule, invariant or independent implementation. Publication preserves captured results without rerunning the game or oracle.
+- The test derives expectations from a rule, invariant or independent implementation.
+- Publication preserves captured results without rerunning the game or oracle.
 
 </details>
 

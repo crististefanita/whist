@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legend: actual projection and test graph adapter</summary>
 
-The table and geometry come from the application. The font and drawing are the host's; the oracle compares values, limits and pixels, including after writing and rereading the checkpoint or PNG.
+- The table and geometry come from the application.
+- The font and drawing are the host's; the oracle compares values, limits and pixels, including after writing and rereading the checkpoint or PNG.
 
 </details>
 

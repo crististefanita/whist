@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legend: separation of responsibilities</summary>
 
-Policy sees its own hand and public prefix. The simulator can build hypothetical hands and a guard can list a finite field; these operations do not introduce actual adverse hands into the observation.
+- Policy sees its own hand and public prefix.
+- The simulator can build hypothetical hands and a guard can list a finite field; these operations do not introduce actual adverse hands into the observation.
 
 </details>
 
@@ -135,7 +136,8 @@ flowchart LR
 <details>
 <summary>Legend: limits of the guarantee</summary>
 
-The lack of a certificate keeps the fallback and does not prove that the alternative is wrong. An incomplete listing or an exhausted budget may not certify a decision.
+- The lack of a certificate keeps the fallback and does not prove that the alternative is wrong.
+- An incomplete listing or an exhausted budget may not certify a decision.
 
 </details>
 

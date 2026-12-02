@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legend: Analysis and promotion</summary>
 
-The validator shall verify the rules and the score before interpreting the results. The diagnosis motivates a rule or candidate; promotion requires independent components and reserved evaluation from protocol.
+- The validator shall verify the rules and the score before interpreting the results.
+- The diagnosis motivates a rule or candidate; promotion requires independent components and reserved evaluation from protocol.
 
 </details>
 

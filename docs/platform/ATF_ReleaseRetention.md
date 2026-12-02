@@ -94,7 +94,8 @@ flowchart LR
 <details>
 <summary>Legend: local preparation has an explicit boundary</summary>
 
-Qualify the snapshot and APK before handoff. Pin Git identity and verify publication afterward; retiring old editions requires a verified download of their replacement.
+- Qualify the snapshot and APK before handoff.
+- Pin Git identity and verify publication afterward; retiring old editions requires a verified download of their replacement.
 
 </details>
 

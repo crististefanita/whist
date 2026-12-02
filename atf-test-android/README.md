@@ -21,7 +21,8 @@ flowchart LR
 <details>
 <summary>Legend: infrastructure and domain</summary>
 
-The ADB adapter retains each bounded command’s result. The UI adapter interprets observed state, the oracle checks the scenario’s property, and Reporting receives typed publication data.
+- The ADB adapter retains each bounded command’s result.
+- The UI adapter interprets observed state, the oracle checks the scenario’s property, and Reporting receives typed publication data.
 
 </details>
 

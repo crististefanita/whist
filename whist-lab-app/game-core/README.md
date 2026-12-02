@@ -23,7 +23,9 @@ flowchart LR
 <details>
 <summary>Legend: session state and actor's observation</summary>
 
-The session retains the complete state needed for play and restoration. The [AiPolicy](src/main/java/ro/whistlab/core/ai/policy/AiPolicy.java) facade builds the policy observation through the observation adapters: own hand and public information. The full distribution used by the session and audit shall not become input into the decision algorithm.
+- The session retains the complete state needed for play and restoration.
+- The [AiPolicy](src/main/java/ro/whistlab/core/ai/policy/AiPolicy.java) facade builds the policy observation through the observation adapters: own hand and public information.
+- The full distribution used by the session and audit shall not become input into the decision algorithm.
 
 </details>
 

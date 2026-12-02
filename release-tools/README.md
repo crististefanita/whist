@@ -22,9 +22,12 @@ flowchart LR
 <summary>Legend — responsibility boundaries</summary>
 
 - The existing Node evaluator owns diff-based selection, evidence citations and aggregate read-only assessment.
-- The Java evidence gate verifies the declared manifest inventory before the RAG evaluator runs. The Java RAG gate checks candidate, source and plan bindings. It only admits `READY_FOR_HUMAN_REVIEW` or `BLOCKED`; it has no signing, promotion or publication authority.
+- The Java evidence gate verifies the declared manifest inventory before the RAG evaluator runs.
+- The Java RAG gate checks candidate, source and plan bindings.
+- It only admits `READY_FOR_HUMAN_REVIEW` or `BLOCKED`; it has no signing, promotion or publication authority.
 - The evidence gate verifies every declared path, byte count and SHA-256, and refuses traversal, links and private signing material.
-- PowerShell entry points invoke the Java admission gates and the separately owned build, publication, download and local-sync engines. They do not change a RAG verdict.
+- PowerShell entry points invoke the Java admission gates and the separately owned build, publication, download and local-sync engines.
+- They do not change a RAG verdict.
 - Game algorithms and Android scenarios stay in their owning game or device modules.
 
 </details>

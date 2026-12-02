@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legend: action depends on observation</summary>
 
-Two hidden worlds compatible with the same observation cannot authorize different public choices just because the simulator knows them. After a new public card observations may become different and policy may react differently; the invariant does not impose a single card in all future states.
+- Two hidden worlds compatible with the same observation cannot authorize different public choices just because the simulator knows them.
+- After a new public card observations may become different and policy may react differently; the invariant does not impose a single card in all future states.
 
 </details>
 

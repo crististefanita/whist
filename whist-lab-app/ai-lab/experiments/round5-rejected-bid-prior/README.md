@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legend: prediction precedes legal decision</summary>
 
-`predict` calculates the scalar product, applies `Math.round` and limits the result between zero and the number of cards. The filter of the last bid belongs to the future consumer; the prototype does not apply it and does not provide an exact contract probability.
+- `predict` calculates the scalar product, applies `Math.round` and limits the result between zero and the number of cards.
+- The filter of the last bid belongs to the future consumer; the prototype does not apply it and does not provide an exact contract probability.
 
 </details>
 

@@ -19,8 +19,10 @@ flowchart LR
 <summary>Legend — ownership before execution</summary>
 
 - A source change selects its consumers through the [dependency contract](ATF_Collections.md#executable-dependency-selection), rather than through a list inferred from filenames.
-- Reused evidence retains its original invocation identities and report bytes. A fresh execution has a new source-bound receipt.
-- A component result proves the exercised boundary. Fonts, touch behavior and system callbacks require separate rendered acceptance when their contracts change.
+- Reused evidence retains its original invocation identities and report bytes.
+- A fresh execution has a new source-bound receipt.
+- A component result proves the exercised boundary.
+- Fonts, touch behavior and system callbacks require separate rendered acceptance when their contracts change.
 
 </details>
 

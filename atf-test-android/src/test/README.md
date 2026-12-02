@@ -30,7 +30,8 @@ flowchart LR
 <details>
 <summary>Legend: single execution and two types of environment</summary>
 
-Components control processes, clocks and observations. E2E captures a new interaction on the device; republishing of an existing observation retains the original identity and does not execute Android again.
+- Components control processes, clocks and observations.
+- E2E captures a new interaction on the device; republishing of an existing observation retains the original identity and does not execute Android again.
 
 </details>
 

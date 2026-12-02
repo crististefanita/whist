@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legend — ownership and verification boundary</summary>
 
-This is a reading map, not a build graph. Choose the area that owns the contract, inspect its code and use the test and evidence layer that observes the change; governance and feedback maintain the resulting contract and remaining gaps.
+- This is a reading map, not a build graph.
+- Choose the area that owns the contract, inspect its code and use the test and evidence layer that observes the change; governance and feedback maintain the resulting contract and remaining gaps.
 
 </details>
 
@@ -47,6 +48,11 @@ This is a reading map, not a build graph. Choose the area that owns the contract
 
 ## Sources and boundaries
 
-The [project README](../README.md) introduces the product and modules. Guides point to the code, POM or test that owns the claim. Run data and editorial assessments live in the external archive.
+| Document | Owns | Reading path |
+|---|---|---|
+| [Project README](../README.md) | Product access, architecture and module responsibilities | Start here; follow the module or area link. |
+| Area README | The area boundary and its guide map | Choose the mechanism that owns the question. |
+| Mechanism guide | Contracts, configuration, verification and explicit limits | Follow links to current code and tests. |
+| [Feedback index](feedback/README.md) | Open gaps and observable closure criteria | Promote completed rules into the owning guide. |
 
-The [documentation practices](governance/ATF_Documentation.md) cover writing, organization and review. Each stable rule has one owning document. The feedback register tracks the remaining gaps.
+[Documentation practices](governance/ATF_Documentation.md) govern this hierarchy and schematic legends. Execution results and editorial scores belong to the audit, with delivered evidence indexed under `release/`.

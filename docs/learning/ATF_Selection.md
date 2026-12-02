@@ -25,7 +25,8 @@ flowchart LR
 <details>
 <summary>Legend: data variety and fairness of decision</summary>
 
-The curator produces the active corpus, and the casebook consumes separately declared claims and development games. Both preserve provenance; the categories and examples extracted are not code coverage and do not label an action as optimal.
+- The curator produces the active corpus, and the casebook consumes separately declared claims and development games.
+- Both preserve provenance; the categories and examples extracted are not code coverage and do not label an action as optimal.
 
 </details>
 

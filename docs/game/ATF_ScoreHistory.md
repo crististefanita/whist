@@ -24,7 +24,8 @@ flowchart LR
 <details>
 <summary>Legend: score and presentation</summary>
 
-The score is calculated once upon closing the hand. The register shall keep the totals and contracts in order of seats; the UI table shall follow the chronological order of the programme without changing the ownership of values.
+- The score is calculated once upon closing the hand.
+- The register shall keep the totals and contracts in order of seats; the UI table shall follow the chronological order of the programme without changing the ownership of values.
 
 </details>
 

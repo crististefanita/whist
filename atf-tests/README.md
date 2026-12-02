@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legend: identity of execution prior to presentation</summary>
 
-A record describes an original invocation: identity, parameters, intervals, comparisons and verdict. Selection keeps invocations whole and declares omissions; the adapter supplies data and Reporting renders it.
+- A record describes an original invocation: identity, parameters, intervals, comparisons and verdict.
+- Selection keeps invocations whole and declares omissions; the adapter supplies data and Reporting renders it.
 
 </details>
 

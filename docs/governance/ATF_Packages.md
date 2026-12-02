@@ -25,7 +25,8 @@ flowchart LR
 <details>
 <summary>Legend: the separation follows the contract</summary>
 
-The input class shall retain the API consumed and delegate the mechanisms with its own status or rules. The number of lines indicates where it is worth investigating; moving to a new file does not demonstrate cohesion or fairness on its own.
+- The input class shall retain the API consumed and delegate the mechanisms with its own status or rules.
+- The number of lines indicates where it is worth investigating; moving to a new file does not demonstrate cohesion or fairness on its own.
 
 </details>
 

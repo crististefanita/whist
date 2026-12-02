@@ -18,7 +18,9 @@ flowchart LR
 <details>
 <summary>Legend — runtime and verification ownership</summary>
 
-The production application contains the shared renderer, fonts, cards and engine. The earlier Java-to-native bridge and GameStore are confined to the reference test target; they are not a second production runtime. RAG remains parked for iOS while this local adapter is qualified.
+- The production application contains the shared renderer, fonts, cards and engine.
+- The earlier Java-to-native bridge and GameStore are confined to the reference test target; they are not a second production runtime.
+- RAG remains parked for iOS while this local adapter is qualified.
 
 </details>
 

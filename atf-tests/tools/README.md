@@ -17,7 +17,9 @@ flowchart LR
 <details>
 <summary>Legend — ownership and verification boundary</summary>
 
-The selector derives required checks from identified inputs; the evaluator reconciles the plan, source, candidate and collected evidence. It writes a decision for review, rather than executing a missing Android journey or granting publication authority. The commands below retain separate input and output locations.
+- The selector derives required checks from identified inputs; the evaluator reconciles the plan, source, candidate and collected evidence.
+- It writes a decision for review, rather than executing a missing Android journey or granting publication authority.
+- The commands below retain separate input and output locations.
 
 </details>
 

@@ -17,16 +17,17 @@ flowchart LR
 <details>
 <summary>Legend: source, contract and gap</summary>
 
-Each stable rule has one owning document. Feedback records the remaining gap and its closure criterion; execution results are archived separately and do not automatically become contracts.
+- Each stable rule has one owning document.
+- Feedback records the remaining gap and its closure criterion; execution results are archived separately and do not automatically become contracts.
 
 </details>
 
 ## Organisation of guidelines
 
-- The docs root keeps the area index, and each area has only one guidance Readme.
+- The docs root owns the area index; each area README explains its boundary and routes readers to the responsible guide.
 - The group follows the reader's questions and responsibilities: game, decision, learning, testing, publication, platform, governance and feedback.
 - The complementary guides of the same area stay together; a new subdirectory requires a distinct responsibility and several documents justifying it.
-- An indicative range of three to seven documents per area helps navigation. Volume, cohesion, and the reading path determine when an area is consolidated or separated.
+- Group documents by a distinct responsibility and reading path; split an area when its ownership becomes unclear, not to meet a file-count target.
 - A new file appears when it holds a contract or a process of its own; a title or an additional example may remain a section.
 - A guide covering two mechanisms states their boundaries and links to each owning contract.
 - The priority index `docs/feedback/README.md` separates offline work packages from acceptance/research gates. IDs are unique across tracks, scores from 1–100 descend within each table, and local owner links include valid fragments; the [governance test](../../atf-tests/src/test/java/atf/tests/governance/documentation/feedback/FeedbackIndexGovernanceTest.java) checks every table and negative cases.
@@ -104,10 +105,19 @@ Release guides use the branch language at their canonical paths. Translating pre
 
 - A diagram answers a question and uses short concepts with verbs on the edges.
 - New flows and dependencies prefer left-right reading; states and time order use the appropriate form of relationship.
-- A single foldable legend immediately follows the diagram and explains the meaning and limit of relationships.
-- Classes, long lists and dependency details remain in the legend or the responsible guide.
+- Every Mermaid diagram is immediately followed by one closed `<details>` block without `open`; its explicit summary starts with **Legend** and names the scope.
+- Explain relationships, ownership and proof limits with top-level `- ` bullets: one concise point per bullet, with indented continuation only for the same point.
+- Keep prose paragraphs, tables, code examples and nested sections outside the legend; link to the owning guide or use a separate reference block for a long inventory.
+- Apply this contract throughout the document inventory, including module READMEs and delivery indexes. Fenced Markdown examples remain examples, not rendered diagrams.
 - Tables compare parallel information; two main tables have an explanation or a section of another role.
 - A dependency map matches the POM files and distinguishes runtime, test, and optional dependencies.
+
+| Diagnostic | Required correction |
+|---|---|
+| `DOC-DIAG-LEGEND` | Restore the immediate collapsed block, explicit summary and closing delimiter. |
+| `DOC-DIAG-LEGEND-BULLETS` | Replace unstructured or empty legend content with concise responsibility and boundary bullets. |
+
+[Diagram governance](../../atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationDiagramGovernanceTest.java) scans the live inventory. [Parser regressions](../../atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationLegendRulesUnitTest.java) cover syntax combinations; [CLI components](../../atf-tests/src/test/java/atf/tests/governance/documentation/cli/DocumentationGovernanceCliComponentTest.java) compare full and file-selected diagnostics without changing the source.
 
 ## Stable content and variable data
 

@@ -11,14 +11,17 @@ final class DocumentationDiagramRules {
     private static final int ROOT_MODULE_MAP_MAX_EDGE_LABEL_CHARS = 12;
     private static final Pattern NODE_LABEL = Pattern.compile("^\\w+\\[(.+)]$");
     private static final Pattern EDGE_LABEL = Pattern.compile("(?:-->|-\\.->)\\|([^|]+)\\|");
+    private static final Pattern FENCE = Pattern.compile("^(`{3,}|~{3,})([^`~]*)$");
 
     static void validate(Path path, Path root,
                          List<String> lines, List<DocumentationGovernanceSupport.Violation> violations) {
         for (int index = 0; index < lines.size(); index++) {
-            if (!lines.get(index).trim().equals("```mermaid")) continue;
-
-            int closing = findClosingFence(lines, index + 1);
+            Matcher fence = FENCE.matcher(lines.get(index).trim());
+            if (!fence.matches()) continue;
+            boolean mermaid = fence.group(2).trim().equals("mermaid");
+            int closing = findClosingFence(lines, index + 1, fence.group(1));
             if (closing < 0) {
+                if (!mermaid) break;
                 violations.add(DocumentationGovernanceSupport.violation(
                         "DOC-DIAG-FENCE", root, path, index + 1,
                         "Mermaid fence is not closed",
@@ -27,15 +30,19 @@ final class DocumentationDiagramRules {
                 break;
             }
 
-            inspectDiagram(lines, index, closing, root, path, violations);
-            inspectImmediateLegend(lines, closing, root, path, violations);
+            if (mermaid) {
+                inspectDiagram(lines, index, closing, root, path, violations);
+                DocumentationLegendRules.validate(path, root, lines, closing, violations);
+            }
             index = closing;
         }
     }
 
-    private static int findClosingFence(List<String> lines, int start) {
+    private static int findClosingFence(List<String> lines, int start, String opening) {
         for (int index = start; index < lines.size(); index++) {
-            if (lines.get(index).trim().equals("```")) return index;
+            String line = lines.get(index).trim();
+            if (line.length() >= opening.length()
+                    && line.chars().allMatch(character -> character == opening.charAt(0))) return index;
         }
         return -1;
     }
@@ -129,36 +136,6 @@ final class DocumentationDiagramRules {
 
     private static boolean isRelationshipLine(String line) {
         return line.contains("-->") || line.matches(".*\\.->.*");
-    }
-
-    private static void inspectImmediateLegend(List<String> lines, int closing,
-                                               Path root, Path path,
-                                               List<DocumentationGovernanceSupport.Violation> violations) {
-        int next = closing + 1;
-        while (next < lines.size() && lines.get(next).isBlank()) next++;
-        if (next >= lines.size() || !lines.get(next).trim().equals("<details>")) {
-            violations.add(DocumentationGovernanceSupport.violation(
-                    "DOC-DIAG-LEGEND", root, path, closing + 1,
-                    "diagram is not followed by one collapsed legend",
-                    "the next non-empty block must be <details> with a Legendă summary",
-                    "move the diagram legend directly below the closing Mermaid fence"));
-            return;
-        }
-        int summaryEnd = Math.min(lines.size(), next + 4);
-        boolean hasLegendSummary = false;
-        for (int index = next; index < summaryEnd; index++) {
-            if (lines.get(index).toLowerCase().contains("legend")) {
-                hasLegendSummary = true;
-                break;
-            }
-        }
-        if (!hasLegendSummary) {
-            violations.add(DocumentationGovernanceSupport.violation(
-                    "DOC-DIAG-LEGEND", root, path, next + 1,
-                    "collapsed details does not identify a diagram legend",
-                    "the summary must say Legendă and explain the diagram boundary",
-                    "rename the summary and keep secondary tables inside the same details block"));
-        }
     }
 
     private static String firstExecutableStatement(List<String> lines, int start, int end) {

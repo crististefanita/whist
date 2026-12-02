@@ -25,7 +25,8 @@ flowchart LR
 <details>
 <summary>Legend: a result has a perimeter</summary>
 
-The inventory includes declared Maven roots and additional JVM roots from policy. Documentation validators inspect owner READMEs and Markdown guides, excluding generated directories.
+- The inventory includes declared Maven roots and additional JVM roots from policy.
+- Documentation validators inspect owner READMEs and Markdown guides, excluding generated directories.
 
 </details>
 

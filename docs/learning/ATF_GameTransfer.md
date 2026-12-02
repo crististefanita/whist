@@ -35,7 +35,8 @@ flowchart LR
 <details>
 <summary>Legend: each step has a verifiable output</summary>
 
-The adapter exposes the behavior of the domain and preserves the difference between actor and oracle. The offline game qualifies the model and policy collaboration; minimum confrontation with the real product verifies the adaptor's fidelity and has separate training purpose.
+- The adapter exposes the behavior of the domain and preserves the difference between actor and oracle.
+- The offline game qualifies the model and policy collaboration; minimum confrontation with the real product verifies the adaptor's fidelity and has separate training purpose.
 
 </details>
 

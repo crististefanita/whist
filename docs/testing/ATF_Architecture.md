@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legend: contract precedes instrument</summary>
 
-The level depends on the actual collaboration required for verification. An archived file, report or package name does not convert a test into an E2E execution.
+- The level depends on the actual collaboration required for verification.
+- An archived file, report or package name does not convert a test into an E2E execution.
 
 </details>
 

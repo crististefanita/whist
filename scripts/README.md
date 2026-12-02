@@ -37,7 +37,8 @@ flowchart LR
 <details>
 <summary>Legend: coordination and implementation</summary>
 
-A launcher selects modules, parameters and resources. The engine owns game rules, the laboratory owns offline evaluation, Android infrastructure owns device interaction, and the reporting consumer owns delivered evidence.
+- A launcher selects modules, parameters and resources.
+- The engine owns game rules, the laboratory owns offline evaluation, Android infrastructure owns device interaction, and the reporting consumer owns delivered evidence.
 
 </details>
 

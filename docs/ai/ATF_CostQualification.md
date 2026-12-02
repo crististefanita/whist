@@ -28,7 +28,10 @@ flowchart LR
 <details>
 <summary>Legend: coming into measurement</summary>
 
-The game preparation, heating and publication of files are outside the measured range. The range includes the projection of the observation, the call for the decision and the reading of the meters. The identity of the action shall be compared to the undocumented appeal; the legality shall be verified separately by the contract of rules. The result retains the permitted observation without the actual hands of the opponents.
+- The game preparation, heating and publication of files are outside the measured range.
+- The range includes the projection of the observation, the call for the decision and the reading of the meters.
+- The identity of the action shall be compared to the undocumented appeal; the legality shall be verified separately by the contract of rules.
+- The result retains the permitted observation without the actual hands of the opponents.
 
 </details>
 

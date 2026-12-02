@@ -17,7 +17,8 @@ flowchart LR
 <details>
 <summary>Legend: contract consumed</summary>
 
-The coordinates select delivery and the physical identity of the binary shall be checked separately. The consumer validates the contract on which it depends without introducing a copy of the generic implementation.
+- The coordinates select delivery and the physical identity of the binary shall be checked separately.
+- The consumer validates the contract on which it depends without introducing a copy of the generic implementation.
 
 </details>
 

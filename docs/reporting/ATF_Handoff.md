@@ -17,7 +17,8 @@ flowchart LR
 <details>
 <summary>Legend: publication and acceptance</summary>
 
-A record may describe success, failure or refusal of execution. Acceptance requires the controls required for the declared scope; the mere existence of an HTML or passing JUnit result does not by default update the acceptance.
+- A record may describe success, failure or refusal of execution.
+- Acceptance requires the controls required for the declared scope; the mere existence of an HTML or passing JUnit result does not by default update the acceptance.
 
 </details>
 

@@ -39,9 +39,12 @@ flowchart LR
 <details>
 <summary>Legend on rules, geometry and rendering</summary>
 
-- The engine validates the bids and the cards, settles the score and sets the actor. Adapters publish visible table state and available player actions.
-- The table model includes geometry, fan, card appearance and timing. Android applies it through Views, and Web through font measurements and DOM elements.
-- Typography and system insets shall be measured separately. Samples with the same inputs check the formulae, and the APK-browser comparison on the device measures the rendered result. [Display components](../docs/testing/ATF_DisplayComponents.md)
+- The engine validates the bids and the cards, settles the score and sets the actor.
+- Adapters publish visible table state and available player actions.
+- The table model includes geometry, fan, card appearance and timing.
+- Android applies it through Views, and Web through font measurements and DOM elements.
+- Typography and system insets shall be measured separately.
+- Samples with the same inputs check the formulae, and the APK-browser comparison on the device measures the rendered result. [Display components](../docs/testing/ATF_DisplayComponents.md)
 
 </details>
 
@@ -67,8 +70,11 @@ flowchart LR
 <details>
 <summary>Legend on the route of controls and local data</summary>
 
-- JVM server runs the game in local process and serves Web resources. The server owns each match session and associates it with its browser tab.
-- The static site loads the adapter and engine compiled into JavaScript. The messages to Web Worker remain on the device. Local transport keeps the profile and checkpoint through browser storage.
+- JVM server runs the game in local process and serves Web resources.
+- The server owns each match session and associates it with its browser tab.
+- The static site loads the adapter and engine compiled into JavaScript.
+- The messages to Web Worker remain on the device.
+- Local transport keeps the profile and checkpoint through browser storage.
 - The diagram follows a command; its response returns the revision, legal options and public state through the same transport. [Transport of the static edition](pages/web/local-transport.mjs)
 
 </details>
@@ -169,7 +175,8 @@ flowchart LR
 <details>
 <summary>Legend: admission and activation</summary>
 
-The cache contains only verified bytes. Waiting updates preserve open documents; profiles and checkpoints have their own local store.
+- The cache contains only verified bytes.
+- Waiting updates preserve open documents; profiles and checkpoints have their own local store.
 
 </details>
 
@@ -232,9 +239,14 @@ flowchart LR
 <summary>Legend on the content of the packages</summary>
 
 - [Android AAR](../whist-lab-app/atf-card-table-ui/README.md#packaging-and-consumption) contains native widgets, themes and resources and declares its [portable core](../whist-lab-app/card-table-core/README.md) JAR dependency.
-- [Web launcher](Start-CardTableBrowser.ps1) builds complete core and Web source roots into separate module JARs, then compiles the game adapter against them. It maintains no individual shared-source list. The compatibility JAR assembles the server, contracts and DOM resources; each game supplies its engine and projection.
-- The Web test archive is exported separately. It checks resources, revisions, menus, card lift, collection and browser frames. Exported JARs have adjacent SHA-256 files.
-- Whist site uses [alt build](Build-WhistPages.ps1), which produces static resources from the Whist adapter and engine. Pages test and JARs acceptance by Rentz or Hold'em have different inputs.
+- [Web launcher](Start-CardTableBrowser.ps1) builds complete core and Web source roots into separate module JARs, then compiles the game adapter against them.
+- It maintains no individual shared-source list.
+- The compatibility JAR assembles the server, contracts and DOM resources; each game supplies its engine and projection.
+- The Web test archive is exported separately.
+- It checks resources, revisions, menus, card lift, collection and browser frames.
+- Exported JARs have adjacent SHA-256 files.
+- Whist site uses [alt build](Build-WhistPages.ps1), which produces static resources from the Whist adapter and engine.
+- Pages test and JARs acceptance by Rentz or Hold'em have different inputs.
 
 </details>
 
@@ -283,6 +295,15 @@ flowchart LR
 <details>
 <summary>Legend — measured fit and independent native acceptance</summary>
 
+- Controlled components verify fitting, ownership and paint continuity with independent observations.
+- One illustrated real-game journey checks deposits and collection; components own resolution and player-count combinations.
+- Native glyph and same-device acceptance remain separate from browser measurements.
+
+</details>
+
+<details>
+<summary>Verification contracts by mechanism</summary>
+
 - [Controlled components](tests/responsive-surface.test.mjs) exercise the production shell, localized menus, paging, profile form, text enlargement and a panned keyboard viewport. Negative inputs and collection/lifecycle isolation remain component boundaries.
 - [Typography components](tests/score-typography.test.mjs) compare dropdown labels/options, score headings, values and dialog roles while preserving supplied cells and command bindings. [Lifecycle components](tests/surface-lifecycle.test.mjs) reject stale paging, observer and animation callbacks after disposal.
 - [Paint continuity components](tests/seat-paint.test.mjs) preserve mounted views, boards, rows, hand faces and deposited cards through changed facts and actors. They reject identical-looking replacement rows, detect unmounts and redundant style writes, and check changed hands and legacy callbacks. Supplied rectangles isolate the DOM contract; native geometry and real-game sampling remain separate checks.
@@ -317,7 +338,8 @@ sequenceDiagram
 <summary>Legend: retained display and replaceable command ownership</summary>
 
 - Display identity and input ownership have separate lifecycles: stable nodes do not retain old command callbacks.
-- `retainHand` is explicit because legacy cards may own direct listeners. A changed composition receives a fresh hand.
+- `retainHand` is explicit because legacy cards may own direct listeners.
+- A changed composition receives a fresh hand.
 - Font and transport continuations validate the same generation before applying any geometry.
 
 </details>
@@ -466,7 +488,9 @@ flowchart LR
 <summary>Legend: shared intent and platform rendering</summary>
 
 - Games supply localized entries, availability and confirmed history values; the shared library owns immutable presentation policies.
-- Adapters own navigation and lifecycle callbacks. Android density and browser CSS units normalize to logical dimensions.
-- Component contracts verify models, ordering, styles and callback isolation. Native raster, keyboard and gesture acceptance remains separate from DOM measurements.
+- Adapters own navigation and lifecycle callbacks.
+- Android density and browser CSS units normalize to logical dimensions.
+- Component contracts verify models, ordering, styles and callback isolation.
+- Native raster, keyboard and gesture acceptance remains separate from DOM measurements.
 
 </details>

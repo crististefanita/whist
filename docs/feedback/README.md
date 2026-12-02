@@ -30,7 +30,7 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 - Select explicit IDs before an iteration and name them in the final audit and reply.
 - A qualified subcriterion does not close its parent gate; remove only completed criteria and state the remaining boundary.
 - The index prioritizes work from the thematic registers; its row count is not a count of completed iterations.
-- This revision has two offline work packages and sixteen aggregate acceptance or research gates.
+- The tables define the active inventory; a passing structural check does not close a device acceptance or research gate.
 
 ### Offline work packages
 
@@ -38,6 +38,7 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 |---|---:|---:|---|
 | RAG-36 | P2 | 84 | Batch admission now compares every receipt's control ID, base, commit and protected-diff digest with the exact reviewed plan, then rechecks the complete plan before promotion. Negative coverage rejects an identity change even when control IDs stay unchanged. Mixed per-control proof-bundle reuse remains open until production, test, runtime and shared-dependency closures can be admitted independently. [Register](ATF_Governance.md#qualification-of-claims-and-launchers) |
 | LAB-02 | P2 | 82 | The production curator's generated-archive scale and hard-stop recovery remain qualified. A new composer component now stops the real paired-batch writer during staged invocation copy, refuses a concurrent writer, verifies the original claim and all 4 invocation/8 game hashes, then recovers 4 pairs. Qualification against a retained external historical archive remains open; fixtures are generated and temporary. [Register](ATF_Ai.md#autonomous-laboratory-verification) |
+| DOC-02 | P2 | 81 | Consolidate broad release, collection and browser guidance into single-owner mechanisms, preserving concise indexes, stable links and EN/RO parity. [Register](ATF_Governance.md#documentation-cohesion) |
 
 ### Acceptance and research gates
 
@@ -74,7 +75,8 @@ flowchart LR
 <details>
 <summary>Legend: Closure of criteria</summary>
 
-Each criterion states required behavior, its source and verification level. Stable rules belong in the owning document; concrete results and investigation material stay in the external audit.
+- Each criterion states required behavior, its source and verification level.
+- Stable rules belong in the owning document; concrete results and investigation material stay in the external audit.
 
 </details>
 

@@ -17,7 +17,9 @@ flowchart LR
 <details>
 <summary>Legend — ownership and verification boundary</summary>
 
-A passing negative control establishes the guard’s specified refusal; it does not convert an application failure into PASS. The original valid witness, changed condition, observed diagnostic and assertion remain attributable to the same test. Publication and rendered-report acceptance have their own checks.
+- A passing negative control establishes the guard’s specified refusal; it does not convert an application failure into PASS.
+- The original valid witness, changed condition, observed diagnostic and assertion remain attributable to the same test.
+- Publication and rendered-report acceptance have their own checks.
 
 </details>
 

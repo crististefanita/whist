@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legend: Different properties</summary>
 
-Components check local rule, simulation checks the transitions of a game, and evaluation compares policies. The Android flow checks integration between action and status; the result of one level does not replace the contract of another.
+- Components check local rule, simulation checks the transitions of a game, and evaluation compares policies.
+- The Android flow checks integration between action and status; the result of one level does not replace the contract of another.
 
 </details>
 

@@ -45,8 +45,10 @@ flowchart LR
 <summary>Legend: execution and evidence ownership</summary>
 
 - The session owns Playwright, the browser and each context; scenario callbacks own only application actions and observations.
-- The result writer retains the existing JSON schema and completed prefix. A failing case keeps its original cause and secondary cleanup errors; later cases cannot erase it.
-- Mocked lifecycle and selection components create no browser process or PNG. Rendered game acceptance remains a separate short journey.
+- The result writer retains the existing JSON schema and completed prefix.
+- A failing case keeps its original cause and secondary cleanup errors; later cases cannot erase it.
+- Mocked lifecycle and selection components create no browser process or PNG.
+- Rendered game acceptance remains a separate short journey.
 
 </details>
 

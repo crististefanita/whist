@@ -21,7 +21,8 @@ flowchart LR
 <details>
 <summary>Legend: one engine source</summary>
 
-The JVM entry uses neighboring projects. `game-core` consumes `ai-lab` through a test dependency; independent sources compile in their own module, and the collection launcher owns isolation and result archiving.
+- The JVM entry uses neighboring projects.
+- `game-core` consumes `ai-lab` through a test dependency; independent sources compile in their own module, and the collection launcher owns isolation and result archiving.
 
 </details>
 

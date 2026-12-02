@@ -45,7 +45,8 @@ flowchart LR
 <details>
 <summary>Legend: Common components and owner of the match</summary>
 
-Projections do not calculate game rules. The application validates commands, retains preferences and owns lifecycle; the library renders permitted data and emits the control’s callback.
+- Projections do not calculate game rules.
+- The application validates commands, retains preferences and owns lifecycle; the library renders permitted data and emits the control’s callback.
 
 </details>
 

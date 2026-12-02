@@ -21,7 +21,9 @@ flowchart LR
 <details>
 <summary>Legend: each stage keeps its own verdict</summary>
 
-The component report validates JVM inputs and comparisons. The sanity check validates interaction with the identified APK, and the browser verifies access to the evidence. An operator publishes the release on GitHub after qualification.
+- The component report validates JVM inputs and comparisons.
+- The sanity check validates interaction with the identified APK, and the browser verifies access to the evidence.
+- An operator publishes the release on GitHub after qualification.
 
 </details>
 
@@ -62,7 +64,8 @@ flowchart LR
 <details>
 <summary>Legend: qualification and delivery have separate observations</summary>
 
-A result describes the source and catalog observed during execution. Publication can add reports; earlier evidence is never relabeled as a current observation.
+- A result describes the source and catalog observed during execution.
+- Publication can add reports; earlier evidence is never relabeled as a current observation.
 
 </details>
 
@@ -185,7 +188,10 @@ flowchart LR
 <details>
 <summary>Legend — execution and decision ownership</summary>
 
-The selector chooses owners from source changes. The runner owns execution and checkpoint writes. RAG owns only the cited readiness calculation; human review owns promotion. A LangGraph pilot may coordinate existing commands, but it cannot create evidence, change the verdict, sign or publish.
+- The selector chooses owners from source changes.
+- The runner owns execution and checkpoint writes.
+- RAG owns only the cited readiness calculation; human review owns promotion.
+- A LangGraph pilot may coordinate existing commands, but it cannot create evidence, change the verdict, sign or publish.
 
 </details>
 
@@ -227,7 +233,9 @@ flowchart LR
 <details>
 <summary>Legend: candidate's stages and responsibilities</summary>
 
-The APK source snapshot is the reference for comparing suite inputs. RAG verifies receipts, hashes and provenance; the release owner compares the complete inventory and justifies risk-based selection. The verdict permits human review before promotion and publication.
+- The APK source snapshot is the reference for comparing suite inputs.
+- RAG verifies receipts, hashes and provenance; the release owner compares the complete inventory and justifies risk-based selection.
+- The verdict permits human review before promotion and publication.
 
 </details>
 
@@ -313,7 +321,9 @@ flowchart LR
 <details>
 <summary>Legend — suite ownership and evidence decisions</summary>
 
-Each arrow names the decision it represents. Reuse still requires matching input hashes and a valid original receipt.
+- Each arrow names the decision it represents.
+- Reuse still requires matching input hashes and a valid original receipt.
+
 </details>
 
 | Input boundary | Selection rule |
@@ -397,7 +407,9 @@ flowchart LR
 <details>
 <summary>Legend: selection and execution</summary>
 
-Each path is classified independently. Verified constants select their component owners and signed-APK sanity; other changed paths retain their own mandatory flows. The evaluator recomputes the selection and rejects omitted native evidence even when all components pass.
+- Each path is classified independently.
+- Verified constants select their component owners and signed-APK sanity; other changed paths retain their own mandatory flows.
+- The evaluator recomputes the selection and rejects omitted native evidence even when all components pass.
 
 </details>
 

@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legend: difficulty does not alter legality</summary>
 
-Both policies use the same variant and the permitted observation. The engine checks the action before changing the condition; no difficulty receives the actual hands of the opponents.
+- Both policies use the same variant and the permitted observation.
+- The engine checks the action before changing the condition; no difficulty receives the actual hands of the opponents.
 
 </details>
 

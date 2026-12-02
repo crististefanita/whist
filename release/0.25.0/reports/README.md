@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legend: qualification and delivery remain separate</summary>
 
-Source/catalog context identifies the original executions. Later catalog, link and download observations do not rewrite those executions.
+- Source/catalog context identifies the original executions.
+- Later catalog, link and download observations do not rewrite those executions.
 
 </details>
 

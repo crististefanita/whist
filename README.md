@@ -4,46 +4,10 @@
 
 Whist Lab is a local trick-taking game for 3–6 players and a laboratory for verifying its rules, interfaces and playing policies. Android and browser editions use the same Java engine; the project keeps game correctness, rendered behavior and release qualification as distinct verification responsibilities.
 
-### At a glance — modules and responsibilities
-
-| Area | Modules or source paths | Responsibility |
-|---|---|---|
-| Rules and policy | `game-core`, `whist-presentation`, `ai-lab`, `card-table-names` | Legal commands, scoring, Whist projections and offline policy evaluation. |
-| Shared presentation | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Portable table contracts with platform-specific Android and Web rendering adapters. |
-| Applications | `app`, `ios/` | Android client and a local iOS WebKit host; the browser renderer and bundled iOS interface come from `card-table-web`. |
-| Verification | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Rule validation, Android scenarios, component evidence and project governance. |
-| Release | `release-tools`, `scripts/`, `release/` | RAG qualification, build orchestration and the current delivery dossier. |
-
-The local iOS app reuses the bundled browser interface; `ios-bridge` supports independent translated-engine reference tests. iOS release qualification remains parked, and Android–iOS feature and display parity is not established. [iOS scope](docs/platform/ATF_iOSDelivery.md)
-
-<details>
-<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
-
-| Technology | Responsibility in Whist | Canonical declaration |
-|---|---|---|
-| Java 21 · Java 17 bytecode targets | Maven ATF, validation and release tooling run on Java 21; Android and shared Gradle modules target Java 17. | [Maven compiler](pom.xml) · [Android UI module](whist-lab-app/atf-card-table-ui/build.gradle) |
-| Maven · Gradle 9.6.1 | Maven owns the ATF reactor; the pinned Gradle wrapper builds the Android app, shared presentation and JVM policy modules. | [Maven reactor](pom.xml) · [Gradle wrapper](whist-lab-app/gradle/wrapper/gradle-wrapper.properties) |
-| Android Gradle Plugin 9.5.0 · Android SDK 36 | Builds the native application and reusable Android table widgets. | [Gradle build](whist-lab-app/build.gradle) · [Android app](whist-lab-app/app/build.gradle) |
-| SwiftUI · WKWebView · Xcode | Hosts the complete shared interface locally; platform storage and rendering require native acceptance. | [Native project](ios/project.yml) · [iOS workflow](.github/workflows/ios.yml) |
-| TeaVM 0.15.0 | Compiles the Java game path for browser and bundled iOS execution. | [Browser dependencies](atf-ui-browser/pages/teavm-dependencies.xml) |
-| Web App Manifest · Service Worker | Installs the browser edition on the home screen and admits a complete, hash-verified offline runtime. | [Installable Web edition](atf-ui-browser/README.md#install-on-iphone-android-or-desktop) |
-| J2ObjC 3.1 | Translates the engine for reference conformance tests; it is not linked into the production iOS interface. | [Reference staging](ios/scripts/prepare-shared-core.sh) |
-| JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Maven governance/scenario tests and Gradle unit/component tests. | [Maven versions](pom.xml) · [Gradle audit fixtures](whist-lab-app/test-audit/build.gradle) |
-| ATF Reporting · ExtentReports 5.1.2 | Publishes auditable HTML for selected component and platform suites. Unit tests remain outside Extent. | [Reporting library contract](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
-| Playwright for Java 1.49.0 · Node.js | Headless browser interaction, static-site checks and offline policy tooling. | [Playwright dependency](atf-tests/pom.xml) · [Browser checks](atf-ui-browser/README.md) · [AI laboratory](whist-lab-app/ai-lab/README.md) |
-| GitHub Actions | Builds and deploys the static browser edition from `main`; provides source-pinned component qualification and a separate native iOS engineering workflow. | [Pages workflow](.github/workflows/whist-pages.yml) · [Component qualification](.github/workflows/whist-components.yml) · [iOS engineering](.github/workflows/ios.yml) |
-| PowerShell 7 | Coordinates isolated verification, RAG and release preparation. | [Script entry points](scripts/README.md) · [Release tools](release-tools/README.md) |
-
-The versions above summarize the current build declarations; the linked POMs, Gradle files and dependency manifests remain authoritative.
-
-</details>
-
 ## Game
 
 - **[Download APK 0.26.0](https://github.com/crististefanita/whist/releases/download/v0.26.0/WhistLab-0.26.0.apk)**
 - **[Play on iPhone, Android or desktop](https://crististefanita.github.io/whist/)**
-
-Android installs the APK above. On iPhone or iPad, open the Web link in Safari and use **Share → Add to Home Screen** (enable **Open as Web App** if offered). Open the installed Web app online once to prepare offline play; profile and match remain in local site storage. [Installation and storage](atf-ui-browser/README.md#install-on-iphone-android-or-desktop)
 
 ## Module map
 
@@ -71,15 +35,38 @@ flowchart LR
 <details>
 <summary>Legend — commands, state and display</summary>
 
-- The flow describes runtime responsibilities, not build dependencies. The engine validates commands and exposes state; adapters own screen interaction and platform measurements.
-- Android uses the native table UI. The browser runs through a local JVM server or a TeaVM Web Worker; local iOS bundles the complete static interface and engine in WKWebView, without a game backend.
+- The flow describes runtime responsibilities, not build dependencies.
+- The engine validates commands and exposes state; adapters own screen interaction and platform measurements.
+- Android uses the native table UI.
+- The browser runs through a local JVM server or a TeaVM Web Worker; local iOS bundles the complete static interface and engine in WKWebView, without a game backend.
 - The portable geometry and typography contracts require separate rendered checks for fonts, insets and touch targets. [Android–Web contract](atf-ui-browser/README.md#what-android-and-web-share)
 
 </details>
 
+<details>
+<summary>Installation and local storage</summary>
+
+- Android installs the APK above.
+- On iPhone or iPad, open the Web link in Safari and use **Share → Add to Home Screen** (enable **Open as Web App** if offered).
+- Open the installed Web app online once to prepare offline play; profile and match remain in local site storage. [Installation and storage](atf-ui-browser/README.md#install-on-iphone-android-or-desktop)
+
+</details>
+
+### At a glance — modules and responsibilities
+
+| Area | Modules or source paths | Responsibility |
+|---|---|---|
+| Rules and policy | `game-core`, `whist-presentation`, `ai-lab`, `card-table-names` | Legal commands, scoring, Whist projections and offline policy evaluation. |
+| Shared presentation | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Portable table contracts with platform-specific Android and Web rendering adapters. |
+| Applications | `app`, `ios/` | Android client and a local iOS WebKit host; the browser renderer and bundled iOS interface come from `card-table-web`. |
+| Verification | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Rule validation, Android scenarios, component evidence and project governance. |
+| Release | `release-tools`, `scripts/`, `release/` | RAG qualification, build orchestration and the current delivery dossier. |
+
+The local iOS app reuses the bundled browser interface; `ios-bridge` supports independent translated-engine reference tests. iOS release qualification remains parked, and Android–iOS feature and display parity is not established. [iOS scope](docs/platform/ATF_iOSDelivery.md)
+
 ### Engine and platforms
 
-This map shows direct native application dependencies. The browser path is described above; the experimental iOS bridge remains visible because it is declared by the default Gradle build.
+This map highlights application-to-engine dependencies and the bundled iOS renderer. The browser path is described above; the experimental iOS bridge remains visible because it is declared by the default Gradle build.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
@@ -105,9 +92,12 @@ flowchart LR
 <details>
 <summary>Legend — dependency direction and release scope</summary>
 
-- Arrows point from consumer to dependency. The module inventory and dependency configurations below are checked against the POMs and Gradle files.
-- `game-core` owns rules, scoring and AI decisions. A playing policy receives its own hand and public table information; offline evaluation belongs to `ai-lab`.
-- Android owns screens, preferences and checkpoints. iOS packages the same complete shared interface and engine used by the static browser adapter. The Java bridge is reference-test support; native rendering, persistence and signed distribution keep separate acceptance criteria. [Platform scope](docs/platform/ATF_iOSDelivery.md)
+- Arrows point from consumer to dependency.
+- The module inventory and dependency configurations below are checked against the POMs and Gradle files.
+- `game-core` owns rules, scoring and AI decisions.
+- A playing policy receives its own hand and public table information; offline evaluation belongs to `ai-lab`.
+- Android owns screens, preferences and checkpoints. iOS packages the same complete shared interface and engine used by the static browser adapter.
+- The Java bridge is reference-test support; native rendering, persistence and signed distribution keep separate acceptance criteria. [Platform scope](docs/platform/ATF_iOSDelivery.md)
 
 </details>
 
@@ -187,9 +177,12 @@ flowchart LR
 <details>
 <summary>Legend — what qualification establishes</summary>
 
-- Gradle builds the Android application and runs JVM checks. Maven adds the ATF modules, Android scenarios and project governance; browser probes follow their own adapter guide.
-- Extent records assertions and diagnostics for the selected checks. A component result does not stand in for painted geometry or device behavior.
-- RAG qualification relates the selected checks to source and candidate identity. The dossier retains APK provenance, qualification and download verification; it is the release record rather than a general project overview. [Qualification contract](docs/testing/ATF_ReleaseQualification.md)
+- Gradle builds the Android application and runs JVM checks.
+- Maven adds the ATF modules, Android scenarios and project governance; browser probes follow their own adapter guide.
+- Extent records assertions and diagnostics for the selected checks.
+- A component result does not stand in for painted geometry or device behavior.
+- RAG qualification relates the selected checks to source and candidate identity.
+- The dossier retains APK provenance, qualification and download verification; it is the release record rather than a general project overview. [Qualification contract](docs/testing/ATF_ReleaseQualification.md)
 
 </details>
 
@@ -200,6 +193,28 @@ From the repository root, use Java 21, PowerShell 7 and Node.js. The quick colle
 ```powershell
 .\scripts\run-whist-collection.ps1 -Collection quick
 ```
+
+<details>
+<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
+
+| Technology | Responsibility in Whist | Canonical declaration |
+|---|---|---|
+| Java 21 · Java 17 bytecode targets | Maven ATF, validation and release tooling run on Java 21; Android and shared Gradle modules target Java 17. | [Maven compiler](pom.xml) · [Android UI module](whist-lab-app/atf-card-table-ui/build.gradle) |
+| Maven · Gradle 9.6.1 | Maven owns the ATF reactor; the pinned Gradle wrapper builds the Android app, shared presentation and JVM policy modules. | [Maven reactor](pom.xml) · [Gradle wrapper](whist-lab-app/gradle/wrapper/gradle-wrapper.properties) |
+| Android Gradle Plugin 9.5.0 · Android SDK 36 | Builds the native application and reusable Android table widgets. | [Gradle build](whist-lab-app/build.gradle) · [Android app](whist-lab-app/app/build.gradle) |
+| SwiftUI · WKWebView · Xcode | Hosts the complete shared interface locally; platform storage and rendering require native acceptance. | [Native project](ios/project.yml) · [iOS workflow](.github/workflows/ios.yml) |
+| TeaVM 0.15.0 | Compiles the Java game path for browser and bundled iOS execution. | [Browser dependencies](atf-ui-browser/pages/teavm-dependencies.xml) |
+| Web App Manifest · Service Worker | Installs the browser edition on the home screen and admits a complete, hash-verified offline runtime. | [Installable Web edition](atf-ui-browser/README.md#install-on-iphone-android-or-desktop) |
+| J2ObjC 3.1 | Translates the engine for reference conformance tests; it is not linked into the production iOS interface. | [Reference staging](ios/scripts/prepare-shared-core.sh) |
+| JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Maven governance/scenario tests and Gradle unit/component tests. | [Maven versions](pom.xml) · [Gradle audit fixtures](whist-lab-app/test-audit/build.gradle) |
+| ATF Reporting · ExtentReports 5.1.2 | Publishes auditable HTML for selected component and platform suites. Unit tests remain outside Extent. | [Reporting library contract](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
+| Playwright for Java 1.49.0 · Node.js | Headless browser interaction, static-site checks and offline policy tooling. | [Playwright dependency](atf-tests/pom.xml) · [Browser checks](atf-ui-browser/README.md) · [AI laboratory](whist-lab-app/ai-lab/README.md) |
+| GitHub Actions | Builds and deploys the static browser edition from `main`; provides source-pinned component qualification and a separate native iOS engineering workflow. | [Pages workflow](.github/workflows/whist-pages.yml) · [Component qualification](.github/workflows/whist-components.yml) · [iOS engineering](.github/workflows/ios.yml) |
+| PowerShell 7 | Coordinates isolated verification, RAG and release preparation. | [Script entry points](scripts/README.md) · [Release tools](release-tools/README.md) |
+
+The versions above summarize the current build declarations; the linked POMs, Gradle files and dependency manifests remain authoritative.
+
+</details>
 
 ### Change, proof and maintenance
 
@@ -223,9 +238,13 @@ flowchart LR
 <details>
 <summary>Legend — governance and lasting documentation</summary>
 
-- Governance checks module facts, source/test conventions, documentation structure, links and edition parity. Behavior and platform tests establish their own contracts.
-- Select research collections for policy evidence; compare controlled inputs and declared limits before interpreting strength. Release acceptance remains a separate decision.
-- Update the owner guide when a fix changes a lasting contract. Keep unresolved acceptance criteria in feedback and remove completed-result narration. EN/RO editions preserve paths, commands and diagram topology.
+- Governance checks module facts, source/test conventions, documentation structure, links and edition parity.
+- Behavior and platform tests establish their own contracts.
+- Select research collections for policy evidence; compare controlled inputs and declared limits before interpreting strength.
+- Release acceptance remains a separate decision.
+- Update the owner guide when a fix changes a lasting contract.
+- Keep unresolved acceptance criteria in feedback and remove completed-result narration.
+- EN/RO editions preserve paths, commands and diagram topology.
 
 </details>
 

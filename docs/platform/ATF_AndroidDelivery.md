@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legend: build and behavior</summary>
 
-The build produces the binary; static checks verify the package, SDK levels, signature and alignment. Device verification refers to the SHA-256 of the APK actually installed.
+- The build produces the binary; static checks verify the package, SDK levels, signature and alignment.
+- Device verification refers to the SHA-256 of the APK actually installed.
 
 </details>
 

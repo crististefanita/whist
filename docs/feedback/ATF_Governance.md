@@ -58,11 +58,15 @@ The RAG-37 `testChanges` control remains active as regression coverage. Candidat
 - The [journal failure contract](../testing/ATF_ReleaseQualification.md#qualification-journal-failures) preserves original command and publication causes separately.
 - Controlled writer failures and actual filesystem refusal remain component regression boundaries; they do not qualify every capability or host-resource condition.
 
-## Improving guidance guides
+<a id="documentation-cohesion"></a>
 
-The [documentation editorial grid](../governance/ATF_Documentation.md#editorial-verification-and-evaluation) evaluates documents and their stated limits separately from code maturity. Scores and reviewed inventories belong to the external audit; this register retains only work that can improve comprehension or reproducibility.
+## Documentation cohesion
 
-Operational terminology follows the [editorial contract](../governance/ATF_Documentation.md#operational-terminology). Review meaning against code and the Romanian edition; automated diagnostics enforce reviewed errors but do not replace semantic review.
+[The editorial contract](../governance/ATF_Documentation.md) owns hierarchy, schematic legends and review rules. This register retains the remaining work rather than restating completed governance.
+
+| ID | Priority | Remaining gap | Closure criterion |
+|---|---|---|---|
+| DOC-02 | P2 | Release qualification, collection execution and the browser module README still mix orientation with extensive mechanism details. | Route each mechanism to one owner, keep concise indexes and stable anchors, remove duplicated instructions, and verify source claims, selected/full diagnostics and EN/RO parity after consolidation. Keep existing acceptance limits explicit. |
 
 ## Download via browser
 

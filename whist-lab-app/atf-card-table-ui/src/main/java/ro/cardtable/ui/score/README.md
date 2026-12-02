@@ -21,7 +21,8 @@ flowchart LR
 <summary>Legend</summary>
 
 - The game adapter owns confirmed values and row identities; Android widgets and the browser consume the same neutral content.
-- A details callback returns the row identity to the adapter. The widgets do not mutate the game or calculate scores.
+- A details callback returns the row identity to the adapter.
+- The widgets do not mutate the game or calculate scores.
 
 </details>
 

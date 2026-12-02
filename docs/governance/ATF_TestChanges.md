@@ -89,8 +89,10 @@ flowchart LR
 <summary>Legend — retained execution and current documentation</summary>
 
 - Proof reuse authorizes the unchanged source-control contract; it does not qualify changed documentation or add executed test cases.
-- Keep `ATF_TEST_CHANGE_PROOF_ROOT` pointed at the original bundle and use the normal collection launcher with `-ReuseFrom`. Unchanged Maven outputs remain independently admissible; do not invoke `-AllTestChangeControls` when all required original proofs are admitted.
-- A new control, executable input, unsupported history or failed original outcome requires proof generation. [Component cases](../../atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeEditorialProofComponentTest.java) exercise real Git histories and explicitly mocked proof-boundary inputs.
+- Keep `ATF_TEST_CHANGE_PROOF_ROOT` pointed at the original bundle and use the normal collection launcher with `-ReuseFrom`.
+- Unchanged Maven outputs remain independently admissible; do not invoke `-AllTestChangeControls` when all required original proofs are admitted.
+- A new control, executable input, unsupported history or failed original outcome requires proof generation.
+- [Component cases](../../atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeEditorialProofComponentTest.java) exercise real Git histories and explicitly mocked proof-boundary inputs.
 
 </details>
 
@@ -124,7 +126,9 @@ flowchart LR
 <details>
 <summary>Legend: proof generation and normal authorization remain separate</summary>
 
-The bootstrap writes only temporary utility classes under the configured external temporary root and removes them after each check. `test-change-admission.json`, `test-change-admission-recheck.json` and `timing.json` describe admission; test execution and its canonical Extent reports keep their own receipts. Generation-plan admission does not authorize a normal run without the required verified proofs.
+- The bootstrap writes only temporary utility classes under the configured external temporary root and removes them after each check.
+- `test-change-admission.json`, `test-change-admission-recheck.json` and `timing.json` describe admission; test execution and its canonical Extent reports keep their own receipts.
+- Generation-plan admission does not authorize a normal run without the required verified proofs.
 
 </details>
 
@@ -187,7 +191,10 @@ flowchart LR
 <details>
 <summary>Legend: omission and reuse have different meanings</summary>
 
-An unchanged domain is absent from the execution plan; its original evidence keeps its original commit and scope. Exclusion does not turn that evidence into a proof for a new control or source. A mixed diff restores every affected owner, and a missing or ambiguous owner blocks qualification. Reusing a passing control while rerunning another control is not yet supported: separate production, test, runtime and shared-dependency closures must first be admitted per control.
+- An unchanged domain is absent from the execution plan; its original evidence keeps its original commit and scope.
+- Exclusion does not turn that evidence into a proof for a new control or source.
+- A mixed diff restores every affected owner, and a missing or ambiguous owner blocks qualification.
+- Reusing a passing control while rerunning another control is not yet supported: separate production, test, runtime and shared-dependency closures must first be admitted per control.
 
 </details>
 

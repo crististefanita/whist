@@ -34,7 +34,8 @@ public class DocumentationReadmeStructureGovernanceTest {
         var game = readme.stream().dropWhile(line -> !line.equals(romanian ? "## Jocul" : "## Game")).skip(1)
                 .takeWhile(line -> !line.startsWith("## ")).filter(line -> !line.isBlank()).toList();
         assertEquals(2, game.size(), "Game keeps the APK and browser routes together");
-        assertEquals("- **[" + (romanian ? "Joacă în browser" : "Play in browser") + "](https://crististefanita.github.io/whist/)**", game.getLast());
+        assertEquals("- **[" + (romanian ? "Joacă pe iPhone, Android sau desktop" : "Play on iPhone, Android or desktop")
+                + "](https://crististefanita.github.io/whist/)**", game.getLast());
         assertEquals(1L, readme.stream()
                 .filter(line -> line.contains("crististefanita.github.io/whist/")).count());
         assertFalse(String.join("\n", readme).contains("[Play Whist online]"));

@@ -23,7 +23,9 @@ flowchart LR
 <details>
 <summary>Legend — ownership and verification boundary</summary>
 
-The instrumentation uses actual Android layout and parent drawing for the production views. The controlled fixture distinguishes marking ink from numeric text; the PNG and pixel counts belong to that native case. It does not execute a full match or add a JVM JUnit invocation.
+- The instrumentation uses actual Android layout and parent drawing for the production views.
+- The controlled fixture distinguishes marking ink from numeric text; the PNG and pixel counts belong to that native case.
+- It does not execute a full match or add a JVM JUnit invocation.
 
 </details>
 

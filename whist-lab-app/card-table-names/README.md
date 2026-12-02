@@ -16,7 +16,9 @@ flowchart LR
 <details>
 <summary>Legend — ownership and verification boundary</summary>
 
-PlayerNames normalizes and validates the human name, excludes it from opponent candidates case-insensitively and returns seat order with the human at 0. Name randomness is separate from dealing and AI; the consumer owns preferences and rendered-name acceptance. The actual component check is in game-core rather than an empty test task in this library.
+- PlayerNames normalizes and validates the human name, excludes it from opponent candidates case-insensitively and returns seat order with the human at 0.
+- Name randomness is separate from dealing and AI; the consumer owns preferences and rendered-name acceptance.
+- The actual component check is in game-core rather than an empty test task in this library.
 
 </details>
 

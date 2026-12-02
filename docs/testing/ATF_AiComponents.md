@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legend: Witness and actor tested</summary>
 
-The witness may contain the full distribution to demonstrate that the situation is possible. The policy only receives the observable projection of the actor and the comparison keeps the result separately.
+- The witness may contain the full distribution to demonstrate that the situation is possible.
+- The policy only receives the observable projection of the actor and the comparison keeps the result separately.
 
 </details>
 

@@ -19,7 +19,8 @@ flowchart LR
 <details>
 <summary>Legend: data ownership</summary>
 
-The action, observation, comparison and capture are distinct facts associated with the same claim and status. The renderer presents the evaluated outcome without rerunning the oracle or inferring success from a picture.
+- The action, observation, comparison and capture are distinct facts associated with the same claim and status.
+- The renderer presents the evaluated outcome without rerunning the oracle or inferring success from a picture.
 
 </details>
 

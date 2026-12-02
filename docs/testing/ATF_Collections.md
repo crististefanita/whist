@@ -19,7 +19,8 @@ flowchart LR
 <details>
 <summary>Legend: Selections for different purposes</summary>
 
-The collection restricts cases to the changed property. The evaluation of a policy adds a protocol and reserved data, and the verification of Android adds a device; each keeps its own limits and result.
+- The collection restricts cases to the changed property.
+- The evaluation of a policy adds a protocol and reserved data, and the verification of Android adds a device; each keeps its own limits and result.
 
 </details>
 
@@ -172,7 +173,10 @@ flowchart LR
 <details>
 <summary>Legend: conservative dependency admission</summary>
 
-Edges describe executable dependencies at class or module granularity, not method-level runtime tracing. Mixed responsibilities may therefore select more consumers than one individual execution uses. Missing roots, changed policy, stale hashes, omitted sources, undeclared generated providers and unowned inputs select all ATF owners. A historical report without this policy cannot bootstrap selective dependency reuse.
+- Edges describe executable dependencies at class or module granularity, not method-level runtime tracing.
+- Mixed responsibilities may therefore select more consumers than one individual execution uses.
+- Missing roots, changed policy, stale hashes, omitted sources, undeclared generated providers and unowned inputs select all ATF owners.
+- A historical report without this policy cannot bootstrap selective dependency reuse.
 
 </details>
 
@@ -212,7 +216,10 @@ flowchart LR
 <details>
 <summary>Legend: compilation, execution and reuse remain separate</summary>
 
-One Maven compilation can serve several primary collections. A reused receipt retains its original invocation IDs and provenance; it is not a new execution. After partitioning, the suite-container prefix changes while the Jupiter leaf IDs and outcomes remain comparable. Measure preparation and collection execution separately, and disclose missing or newly added identities when checking parity.
+- One Maven compilation can serve several primary collections.
+- A reused receipt retains its original invocation IDs and provenance; it is not a new execution.
+- After partitioning, the suite-container prefix changes while the Jupiter leaf IDs and outcomes remain comparable.
+- Measure preparation and collection execution separately, and disclose missing or newly added identities when checking parity.
 
 </details>
 
@@ -255,11 +262,16 @@ flowchart LR
 <details>
 <summary>Legend: execution and republication remain distinct</summary>
 
-- Completed invocations store neutral inputs, evaluated comparisons, original phase timing and diagnostics in immutable capture files. An independent JUnit checkpoint seals those bytes after registration and outcome events.
-- Recovery executes only unresolved unique IDs. Current suite discovery admits the original population, including parameterized and nested identities; unknown dynamic populations, missing captures, source changes and owner failures reject recovery.
-- The [publisher](../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republishes admitted original values through Reporting alongside fresh retry outcomes. A failed retry remains FAIL; the original report is never edited.
-- Canonical Extent remains standalone with complete values and lineage hashes. Its companion index links immutable attempts through relative paths; a prefix rebuilt after process interruption is explicitly labeled as republication.
-- Reuse of a recovered passing owner verifies and retains its sealed attempt artifacts. Compiler, whole-owner and invocation reuse have separate admission rules; fresh testChanges proof generation executes every declared control; focused proof recovery follows the same neutral-capture contract with additional Git, selector and compiler identities.
+- Completed invocations store neutral inputs, evaluated comparisons, original phase timing and diagnostics in immutable capture files.
+- An independent JUnit checkpoint seals those bytes after registration and outcome events.
+- Recovery executes only unresolved unique IDs.
+- Current suite discovery admits the original population, including parameterized and nested identities; unknown dynamic populations, missing captures, source changes and owner failures reject recovery.
+- The [publisher](../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republishes admitted original values through Reporting alongside fresh retry outcomes.
+- A failed retry remains FAIL; the original report is never edited.
+- Canonical Extent remains standalone with complete values and lineage hashes.
+- Its companion index links immutable attempts through relative paths; a prefix rebuilt after process interruption is explicitly labeled as republication.
+- Reuse of a recovered passing owner verifies and retains its sealed attempt artifacts.
+- Compiler, whole-owner and invocation reuse have separate admission rules; fresh testChanges proof generation executes every declared control; focused proof recovery follows the same neutral-capture contract with additional Git, selector and compiler identities.
 
 </details>
 
@@ -301,7 +313,10 @@ flowchart LR
 <details>
 <summary>Legend: compiler reuse preserves independent execution evidence</summary>
 
-ReuseFrom can reuse compilation across different execution snapshots. ResumeFrom still requires the same complete snapshot and its retained workspace. Unsupported environment overrides never borrow cached output; interrupted classpath generation can resume locally from admitted compilation. Preparation timing and test execution timing are reported separately.
+- ReuseFrom can reuse compilation across different execution snapshots.
+- ResumeFrom still requires the same complete snapshot and its retained workspace.
+- Unsupported environment overrides never borrow cached output; interrupted classpath generation can resume locally from admitted compilation.
+- Preparation timing and test execution timing are reported separately.
 
 </details>
 
@@ -342,7 +357,9 @@ flowchart LR
 <details>
 <summary>Legend: readmission preserves the rejected execution</summary>
 
-The observation capture proves what changed at the original boundary. Owner selection then determines what the delivered source still needs. A new run must pass its own final snapshot check; readmission cannot hide another concurrent edit or qualify a failed collection.
+- The observation capture proves what changed at the original boundary.
+- Owner selection then determines what the delivered source still needs.
+- A new run must pass its own final snapshot check; readmission cannot hide another concurrent edit or qualify a failed collection.
 
 </details>
 
@@ -401,7 +418,9 @@ flowchart LR
 <details>
 <summary>Legend: measurements and authority</summary>
 
-Clock intervals explain observed cost; source-bound byte receipts authorize reuse. Remaining coordination includes root admission and measurement overhead. Component probes reconcile counts and partitions against independent hashes; they do not qualify machine-independent performance or renderer allocation.
+- Clock intervals explain observed cost; source-bound byte receipts authorize reuse.
+- Remaining coordination includes root admission and measurement overhead.
+- Component probes reconcile counts and partitions against independent hashes; they do not qualify machine-independent performance or renderer allocation.
 
 </details>
 

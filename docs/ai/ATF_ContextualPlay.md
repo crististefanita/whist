@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legend: priority of objectives</summary>
 
-Legality precedes any intention. Feasibility uses public and certified limits in their field; an estimate of rollout is not a demonstration that a contract is impossible or a move is universally safe.
+- Legality precedes any intention.
+- Feasibility uses public and certified limits in their field; an estimate of rollout is not a demonstration that a contract is impossible or a move is universally safe.
 
 </details>
 

@@ -28,7 +28,8 @@ flowchart LR
 <details>
 <summary>Legend: declaration and execution</summary>
 
-Current AI manifests do not form a general YAML rule interpreter. Each executable effect has an explicit consumption path and activation status; editing a declarative text does not change the application policy on its own.
+- Current AI manifests do not form a general YAML rule interpreter.
+- Each executable effect has an explicit consumption path and activation status; editing a declarative text does not change the application policy on its own.
 
 </details>
 
@@ -81,7 +82,8 @@ flowchart LR
 <details>
 <summary>Legend: Adaptation of the decision retains the identity of policy</summary>
 
-The need, public cards and opportunities change after action; the parameter and rule remain those of the identified implementation. The feasibility gate can change the priority objective without retraining coefficients during hand.
+- The need, public cards and opportunities change after action; the parameter and rule remain those of the identified implementation.
+- The feasibility gate can change the priority objective without retraining coefficients during hand.
 
 </details>
 

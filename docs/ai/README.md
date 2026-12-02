@@ -30,7 +30,8 @@ flowchart LR
 <details>
 <summary>Legend: the decision during the game</summary>
 
-The observation contains the actor's hand, known contracts, public cards, remaining need and scores. The engine checks legality before changing state; the policy does not receive opponents' actual hands.
+- The observation contains the actor's hand, known contracts, public cards, remaining need and scores.
+- The engine checks legality before changing state; the policy does not receive opponents' actual hands.
 
 </details>
 
@@ -76,7 +77,8 @@ flowchart LR
 <details>
 <summary>Legend: certainty and estimation</summary>
 
-Following suit or mandatory trumping can establish that a suit is absent. Bids and voluntary choices suggest intentions only under a declared model; a forced card does not prove an intention to win or avoid a trick.
+- Following suit or mandatory trumping can establish that a suit is absent.
+- Bids and voluntary choices suggest intentions only under a declared model; a forced card does not prove an intention to win or avoid a trick.
 
 </details>
 

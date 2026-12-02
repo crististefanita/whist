@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legend: local context and unique evaluation</summary>
 
-[ContractEvaluation](src/main/java/atf/validation/contract/ContractEvaluation.java) parses the JSON body lazily at the first rule that needs it and reuses that document only within the current evaluation. Header rules work independently; publication consumes the captured result without reevaluating shortened text.
+- [ContractEvaluation](src/main/java/atf/validation/contract/ContractEvaluation.java) parses the JSON body lazily at the first rule that needs it and reuses that document only within the current evaluation.
+- Header rules work independently; publication consumes the captured result without reevaluating shortened text.
 
 </details>
 

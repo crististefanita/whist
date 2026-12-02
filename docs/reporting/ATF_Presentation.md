@@ -27,7 +27,8 @@ flowchart LR
 <details>
 <summary>Legend: selection and completeness</summary>
 
-Selection determines which invocations are presented and declares omissions. Grouping retains all mandatory comparisons of selected invocations with their original identities and verdicts.
+- Selection determines which invocations are presented and declares omissions.
+- Grouping retains all mandatory comparisons of selected invocations with their original identities and verdicts.
 
 </details>
 
@@ -106,7 +107,8 @@ flowchart LR
 <details>
 <summary>Legend: Input and rendering have different owners</summary>
 
-The selection shall retain complete invocations and explicit omissions. The change of owner displayed, the opening of a group or capture shall keep access to the full content; generic implementation and optimization remain owned and qualified by the library producer.
+- The selection shall retain complete invocations and explicit omissions.
+- The change of owner displayed, the opening of a group or capture shall keep access to the full content; generic implementation and optimization remain owned and qualified by the library producer.
 
 </details>
 

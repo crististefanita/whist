@@ -28,9 +28,10 @@ flowchart LR
 <details>
 <summary>Legend: presentation consumes domain</summary>
 
-[MainActivity](MainActivity.java) links the session commands and restores the screens. [GameTablePanel](table/GameTablePanel.java) builds the table and geometry components delimit the regions; the change in the available space keeps the cards and the result calculated by the engine.
-
-The window excludes system bars and cutouts before layout. Native inset handling and usable-viewport measurement belong to [WindowContent](window/WindowContent.java).
+- [MainActivity](MainActivity.java) links the session commands and restores the screens.
+- [GameTablePanel](table/GameTablePanel.java) builds the table and geometry components delimit the regions; the change in the available space keeps the cards and the result calculated by the engine.
+- The window excludes system bars and cutouts before layout.
+- Native inset handling and usable-viewport measurement belong to [WindowContent](window/WindowContent.java).
 
 </details>
 
@@ -136,13 +137,13 @@ flowchart LR
 <details>
 <summary>Legend: presentation without the property of the match</summary>
 
-[AppNavigation](navigation/AppNavigation.java) identifies each dialogue through the owner and the generation of the route. Overlaid dialogues shall retain suspension until the last closure; repeated notification, foreign or delayed, shall not resume the game and shall not close the dialogue of any other route.
-
+- [AppNavigation](navigation/AppNavigation.java) identifies each dialogue through the owner and the generation of the route.
+- Overlaid dialogues shall retain suspension until the last closure; repeated notification, foreign or delayed, shall not resume the game and shall not close the dialogue of any other route.
 - **Suspension: ** the change of route and the opening of a dialogue calls for common port.
 - **Resume: ** closing the last current dialogue calls for presentation including on human watch.
 - **Overlaps: ** table menu uses the same contract, and the return from the background follows the dialogues still open.
-
-[ScreenViews](screens/ScreenViews.java) shall keep the texts, sizes, styles and labels of the checks. Storage, decisions and enforcement of cards shall remain in their coordinators.
+- [ScreenViews](screens/ScreenViews.java) shall keep the texts, sizes, styles and labels of the checks.
+- Storage, decisions and enforcement of cards shall remain in their coordinators.
 
 </details>
 
@@ -193,9 +194,10 @@ flowchart LR
 <details>
 <summary>Legend: order of effects and limit of refusal</summary>
 
-[GameCommandFlow](lifecycle/GameCommandFlow.java) treats `IllegalArgumentException` and `IllegalStateException` only in order call. The updating of the selection, rescue and continuation have distinct borders; their defects spread with the same cause without any refusal or implicit resumption of the mutation.
-
-[GamePersistence](persistence/GamePersistence.java) receives storage, rankings, watch and diagnosis through ports. All stages remain synchronized on the owner of the session; the model qualifies the order without moving I/O on an executor or certifying Android latency.
+- [GameCommandFlow](lifecycle/GameCommandFlow.java) treats `IllegalArgumentException` and `IllegalStateException` only in order call.
+- The updating of the selection, rescue and continuation have distinct borders; their defects spread with the same cause without any refusal or implicit resumption of the mutation.
+- [GamePersistence](persistence/GamePersistence.java) receives storage, rankings, watch and diagnosis through ports.
+- All stages remain synchronized on the owner of the session; the model qualifies the order without moving I/O on an executor or certifying Android latency.
 
 </details>
 
@@ -243,7 +245,9 @@ flowchart LR
 <details>
 <summary>Legend: separate calculation and conditional application</summary>
 
-[AiTurnCoordinator](lifecycle/AiTurnCoordinator.java) holds the executor and one active application. Cancellation interrupts work and invalidates including a handoff already in line; the resumption captures a new application. [SearchCancellation](../../../../../../../game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchCancellation.java) checks the interruption at the border of search, keeping the flow random when the calculation continues normally.
+- [AiTurnCoordinator](lifecycle/AiTurnCoordinator.java) holds the executor and one active application.
+- Cancellation interrupts work and invalidates including a handoff already in line; the resumption captures a new application.
+- [SearchCancellation](../../../../../../../game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchCancellation.java) checks the interruption at the border of search, keeping the flow random when the calculation continues normally.
 
 </details>
 

@@ -56,7 +56,8 @@ SESSION -->|translates for| REF["J2ObjC reference"]
 <details>
 <summary>Legend and limits</summary>
 
-GameSession validates commands before changing state; each renderer consumes its public projection. iOS hosts the same bundled local renderer as the static browser, while J2ObjC is used only by reference tests. Persistence restores only information available in the save schema.
+- GameSession validates commands before changing state; each renderer consumes its public projection. iOS hosts the same bundled local renderer as the static browser, while J2ObjC is used only by reference tests.
+- Persistence restores only information available in the save schema.
 
 </details>
 

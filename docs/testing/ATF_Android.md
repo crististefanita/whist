@@ -29,7 +29,8 @@ flowchart LR
 <details>
 <summary>Legend: device control and result</summary>
 
-The scenario identifies the application and initial status prior to the actions. Reservation and restoration protect the shared resource; post-action observation determines whether the application has accepted the operation.
+- The scenario identifies the application and initial status prior to the actions.
+- Reservation and restoration protect the shared resource; post-action observation determines whether the application has accepted the operation.
 
 </details>
 

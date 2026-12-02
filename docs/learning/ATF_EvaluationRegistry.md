@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legend: reservation and exposure</summary>
 
-The reservation shall be preceded by the execution and shall be maintained even after failure or interruption. The receipt shall identify the admission of the consignment; the result of the tests and the strategic progress shall be checked separately.
+- The reservation shall be preceded by the execution and shall be maintained even after failure or interruption.
+- The receipt shall identify the admission of the consignment; the result of the tests and the strategic progress shall be checked separately.
 
 </details>
 

@@ -61,7 +61,8 @@ flowchart LR
 <details>
 <summary>Legend: protocol precedes evaluation</summary>
 
-The roles, opponents, score, distributions, budgets and criteria are declared before the reserved lot. The result informs promotion without retrospectively changing the candidate or thresholds.
+- The roles, opponents, score, distributions, budgets and criteria are declared before the reserved lot.
+- The result informs promotion without retrospectively changing the candidate or thresholds.
 
 </details>
 
