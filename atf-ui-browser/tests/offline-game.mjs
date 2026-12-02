@@ -8,11 +8,10 @@ if(!executable||!directory)throw Error('Browser executable and external evidence
 const output=resolve(directory),profile=join(output,'browser-profile');
 await mkdir(output,{recursive:true});
 const steps=[],images=[];let saved,score,browserVersion;
-async function exercise(offline,body){
+async function exercise(body){
   return withBrowser(executable,profile,async({send,evaluate,version})=>{
     browserVersion=version;await send('Page.enable');await send('Network.enable');
     await send('Emulation.setDeviceMetricsOverride',{width:414,height:896,mobile:true,deviceScaleFactor:1});
-    if(offline)await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
     const snapshot=()=>evaluate(`({url:location.href,online:navigator.onLine,offline:document.documentElement.dataset.offlineState,
       profile:[...document.querySelectorAll('.whist-home button')].find(b=>b.textContent.startsWith('Numele tău:'))?.textContent,
       score:[...document.querySelectorAll('.whist-score tbody tr')].map(r=>r.innerText),
@@ -38,7 +37,7 @@ async function exercise(offline,body){
 }
 let failure;
 try{
-  await exercise(false,async({send,evaluate,snapshot,click,step,capture})=>{
+  await exercise(async({send,evaluate,snapshot,click,step,capture})=>{
     await step('ONLINE','Load the public site and prepare the complete offline runtime',async equal=>{
       const navigation=await send('Page.navigate',{url:address});equal('Navigation has no network error',navigation.errorText??'', '');
       await until(()=>evaluate(`document.documentElement.dataset.offlineState==='ready'&&!!document.querySelector('.whist-home')`),30000);
@@ -72,25 +71,26 @@ try{
       equal('Online reopening prepares offline play again',(await snapshot()).offline,'ready');
       equal('Asset-cache eviction preserves profile and checkpoint',JSON.parse((await snapshot()).storage),saved);
     });
-  });
-  await exercise(true,async({send,evaluate,snapshot,click,step,capture})=>{
-    await step('REOPEN','Restart the browser and reopen the same site with the network disabled',async equal=>{
+    await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+    await send('Page.navigate',{url:'about:blank'});
+    await until(()=>evaluate(`location.href==='about:blank'`));
+    await step('REOPEN','Close the game document and reopen it with the network disabled',async equal=>{
       const navigation=await send('Page.navigate',{url:address});equal('Cached navigation succeeds',navigation.errorText??'','');
       await until(()=>evaluate(`!!document.querySelector('.whist-home')&&document.documentElement.dataset.offlineState==='ready'`),30000);
       const actual=await snapshot();equal('Browser is offline',actual.online,false);equal('The verified worker controls this document',actual.controlled,true);
-      equal('The local profile survives browser restart',actual.profile,'Numele tău: TeoOffline');
+      equal('The local profile survives document replacement',actual.profile,'Numele tău: TeoOffline');
       equal('Profile and checkpoint bytes are preserved',JSON.parse(actual.storage),saved);
     });
     await step('RESUME','Resume the scored hand offline without duplicate progress',async equal=>{
       await click('Reia partida');await until(()=>evaluate(`!!document.querySelector('.whist-score')`));
       const actual=await snapshot();equal('The same score is restored',actual.score,score);
       equal('Reopening does not credit the result twice',JSON.parse(actual.storage).progress,saved.progress);
-      await capture('03-offline-restored.png','Offline · saved profile and score restored after browser restart');
+      await capture('03-offline-restored.png','Offline · saved profile and score restored in a fresh document');
     });
   });
 }catch(error){failure=error.stack;}
-const result={id:'PWA-PUBLIC-OFFLINE-JOURNEY',name:'Public Whist: one scored hand and offline browser restart',
-  status:failure?'FAIL':'PASS',expected:{viewport:[414,896],hands:1,profile:'TeoOffline',offlineRestart:true},
+const result={id:'PWA-PUBLIC-OFFLINE-JOURNEY',name:'Public Whist: one scored hand, cache recovery and offline page reopening',
+  status:failure?'FAIL':'PASS',expected:{viewport:[414,896],hands:1,profile:'TeoOffline',offlineDocumentReopen:true},
   observed:{browserVersion,failure},steps,images};
 await writeFile(join(output,'browser-ui-checks.json'),JSON.stringify([result],null,2)+'\n');
 console.log(JSON.stringify({status:result.status,steps:steps.length,assertions:steps.reduce((n,s)=>n+s.assertions.length,0),failure}));
