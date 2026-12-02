@@ -4811,3 +4811,70 @@ testChanges:
 ```
 
 </details>
+
+## Control pentru extragerea guvernanței comune
+
+Această declarație pregătește fluxul standard de generare legată de sursă. Admiterea VERIFIED normală cere recipisa originală și raportul Extent; declarația singură nu dovedește o verificare reușită.
+
+<details>
+<summary>Control menținut pentru extragerea guvernanței comune — declarație tehnică</summary>
+
+```yaml
+testChanges:
+  - id: GOV-SHARED-LIBRARY-EXTRACTION
+    status: VERIFIED
+    base: bbb33b55ac3a3b129f4aef90ee2eb6619b1785c6
+    expires: 2027-01-01
+    reason: >-
+      Extract portable documentation, syntax and publication algorithms into the pinned Governance Kit without removing native test identities or local Whist policy. The consumer keeps explicit inventories, the BULLET_ONLY legend profile, release/APK/content/ownership checks and existing negative fixtures. Qualification uses the real parent Git base, validates the loaded pair and source input digest, and exercises native discovery, rejection and repair.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest,DocumentationStyleGovernanceTest,DocumentationReadmeStructureGovernanceTest,DocumentationProseGovernanceTest,DocumentationDiagramGovernanceTest,DocumentationAnchorGovernanceTest,DocumentationLegendRulesUnitTest,DocumentationLinkTargetsUnitTest,DocumentationLinkGovernanceTest,DocumentationGovernanceCliComponentTest,DocumentationPolicyGovernanceTest,DocumentationOwnershipComponentTest,DocumentationTerminologyGovernanceTest,DocumentationTerminologyComponentTest,DocumentationLanguageComponentTest,FeedbackIndexGovernanceTest,FeedbackIndexUnitTest,ModuleBoundaryGovernanceTest,PackageCohesionGovernanceTest,SourceLanguageGovernanceTest,SourceLanguageUnitTest,SourceLanguageComponentTest,TestLayerGovernanceTest,TestLayerSyntaxTest,JvmInventoryCliComponentTest,TestChangeGovernanceTest,TestChangeReviewComponentTest,TestChangeSelectorComponentTest,TestChangeProofComponentTest,QualificationLauncherComponentTest -Datf.governance.testChanges.baseRef=bbb33b55ac3a3b129f4aef90ee2eb6619b1785c6 -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#standaloneCompilerUsesThePinnedBridgeAndRejectsAMissingJar
+      negative:
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair
+    paths:
+      - atf-tests/pom.xml
+      - atf-tests/README.md
+      - atf-tests/src/main/java/atf/tests/documentation/diagram/DocumentationDiagramRules.java
+      - atf-tests/src/main/java/atf/tests/documentation/diagram/DocumentationLegendRules.java
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationPathRules.java
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationProseRules.java
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationReadmeStructureRules.java
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationStyleRules.java
+      - atf-tests/src/main/java/atf/tests/documentation/links/DocumentationLinkTargets.java
+      - atf-tests/src/main/java/atf/tests/documentation/links/DocumentationLocalLinks.java
+      - atf-tests/src/main/java/atf/tests/documentation/links/MarkdownAnchorIndex.java
+      - atf-tests/src/main/java/atf/tests/documentation/ownership/DocumentationOwnershipRules.java
+      - atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java
+      - atf-tests/src/main/java/atf/tests/documentation/policy/FeedbackIndexRules.java
+      - atf-tests/src/main/java/atf/tests/jvm/JavaSourceParser.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationAnchorGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/links/DocumentationLinkTargetsUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/source/ModuleBoundaryGovernanceTest.java
+      - docs/ATF_Governance_Library.md
+      - docs/feedback/ATF_Governance.md
+      - docs/governance/ATF_Documentation.md
+      - lib/atf-governance-kit-1.0.0-g1.jar
+      - lib/atf-governance-kit-1.0.0-g1.pom
+      - lib/library-provenance.json
+      - lib/README.Governance.md
+      - lib/README.md
+      - pom.xml
+      - README.md
+      - scripts/AtfQualificationSnapshot.ps1
+      - scripts/AtfStandaloneJava.ps1
+      - scripts/AtfTestChangeAdmission.ps1
+      - scripts/README.md
+      - scripts/run-documentation-governance.ps1
+      - scripts/run-jvm-inventory.ps1
+    allowDelete: true
+```
+
+</details>
