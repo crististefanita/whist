@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legendă: acțiunea depinde de observație</summary>
 
-Două lumi ascunse compatibile cu aceeași observație nu pot autoriza alegeri publice diferite doar pentru că simulatorul le cunoaște. După o carte publică nouă observațiile pot deveni diferite, iar politica poate reacționa diferit; invarianta nu impune o singură carte în toate stările viitoare.
+- Două lumi ascunse compatibile cu aceeași observație nu pot autoriza alegeri publice diferite doar pentru că simulatorul le cunoaște.
+- După o carte publică nouă observațiile pot deveni diferite, iar politica poate reacționa diferit; invarianta nu impune o singură carte în toate stările viitoare.
 
 </details>
 

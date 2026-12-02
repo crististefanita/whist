@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legendă: identitatea execuției precede prezentarea</summary>
 
-O înregistrare descrie o invocare: identitate, parametri, intervale, comparații și verdict. Selecția păstrează invocări întregi și declară omisiunile; adaptorul pregătește datele, iar biblioteca comună construiește prezentarea.
+- O înregistrare descrie o invocare: identitate, parametri, intervale, comparații și verdict.
+- Selecția păstrează invocări întregi și declară omisiunile; adaptorul pregătește datele, iar biblioteca comună construiește prezentarea.
 
 </details>
 

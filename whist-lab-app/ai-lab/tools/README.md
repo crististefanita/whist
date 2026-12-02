@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legendă: analiză și promovare</summary>
 
-Validatorul verifică regulile și scorul înaintea interpretării rezultatelor. Diagnosticul motivează o regulă sau un candidat; promovarea cere componente independente și evaluarea rezervată din protocol.
+- Validatorul verifică regulile și scorul înaintea interpretării rezultatelor.
+- Diagnosticul motivează o regulă sau un candidat; promovarea cere componente independente și evaluarea rezervată din protocol.
 
 </details>
 

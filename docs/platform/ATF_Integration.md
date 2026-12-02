@@ -17,7 +17,8 @@ flowchart LR
 <details>
 <summary>Legendă: contractul consumat</summary>
 
-Coordonatele selectează livrarea, iar identitatea fizică a binarului se verifică separat. Consumerul validează contractul de care depinde fără a introduce o copie a implementării generice.
+- Coordonatele selectează livrarea, iar identitatea fizică a binarului se verifică separat.
+- Consumerul validează contractul de care depinde fără a introduce o copie a implementării generice.
 
 </details>
 

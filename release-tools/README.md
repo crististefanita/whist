@@ -22,9 +22,12 @@ flowchart LR
 <summary>Legendă — granițele din diagramă</summary>
 
 - Evaluatorul Node existent deține selecția după diff, citarea dovezilor și evaluarea agregată fără efecte laterale.
-- Poarta Java pentru dovezi verifică inventarul declarat în manifest înaintea rulării evaluatorului RAG. Poarta RAG Java verifică legarea candidatului, sursei și planului. Ea admite doar `READY_FOR_HUMAN_REVIEW` sau `BLOCKED`; nu poate semna, promova sau publica.
+- Poarta Java pentru dovezi verifică inventarul declarat în manifest înaintea rulării evaluatorului RAG.
+- Poarta RAG Java verifică legarea candidatului, sursei și planului.
+- Ea admite doar `READY_FOR_HUMAN_REVIEW` sau `BLOCKED`; nu poate semna, promova sau publica.
 - Poarta pentru dovezi verifică fiecare cale declarată, numărul de octeți și SHA-256 și refuză traversarea, linkurile și materialul privat de semnare.
-- Intrările PowerShell apelează porțile Java de admitere și motoarele deținute separat pentru construire, publicare, descărcare și sincronizare locală. Ele nu schimbă verdictul RAG.
+- Intrările PowerShell apelează porțile Java de admitere și motoarele deținute separat pentru construire, publicare, descărcare și sincronizare locală.
+- Ele nu schimbă verdictul RAG.
 - Algoritmii jocului și scenariile Android rămân în modulele jocului sau ale dispozitivului care le dețin.
 
 </details>

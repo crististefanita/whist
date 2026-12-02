@@ -89,8 +89,10 @@ flowchart LR
 <summary>Legendă — execuția păstrată și documentația curentă</summary>
 
 - Reutilizarea probei autorizează contractul neschimbat al controlului sursei; nu califică documentația modificată și nu adaugă cazuri executate.
-- Păstrează `ATF_TEST_CHANGE_PROOF_ROOT` către pachetul original și folosește lansatorul normal al colecțiilor cu `-ReuseFrom`. Ieșirile Maven neschimbate rămân admisibile independent; nu invoca `-AllTestChangeControls` când toate probele originale necesare sunt admise.
-- Un control nou, o intrare executabilă modificată, un istoric nesuportat sau un rezultat original eșuat cere generarea probelor. [Cazurile de componentă](../../atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeEditorialProofComponentTest.java) exercită istorii Git reale și intrări simulate explicit la granița verificării probelor.
+- Păstrează `ATF_TEST_CHANGE_PROOF_ROOT` către pachetul original și folosește lansatorul normal al colecțiilor cu `-ReuseFrom`.
+- Ieșirile Maven neschimbate rămân admisibile independent; nu invoca `-AllTestChangeControls` când toate probele originale necesare sunt admise.
+- Un control nou, o intrare executabilă modificată, un istoric nesuportat sau un rezultat original eșuat cere generarea probelor.
+- [Cazurile de componentă](../../atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeEditorialProofComponentTest.java) exercită istorii Git reale și intrări simulate explicit la granița verificării probelor.
 
 </details>
 
@@ -124,7 +126,9 @@ flowchart LR
 <details>
 <summary>Legendă: generarea probelor și autorizarea normală rămân distincte</summary>
 
-Inițializarea scrie numai clase temporare ale utilitarului în rădăcina temporară externă configurată și le elimină după fiecare verificare. `test-change-admission.json`, `test-change-admission-recheck.json` și `timing.json` descriu admiterea; execuția testelor și rapoartele sale Extent canonice păstrează propriile receipt-uri. Admiterea planului de generare nu autorizează o rulare normală fără probele verificate necesare.
+- Inițializarea scrie numai clase temporare ale utilitarului în rădăcina temporară externă configurată și le elimină după fiecare verificare.
+- `test-change-admission.json`, `test-change-admission-recheck.json` și `timing.json` descriu admiterea; execuția testelor și rapoartele sale Extent canonice păstrează propriile receipt-uri.
+- Admiterea planului de generare nu autorizează o rulare normală fără probele verificate necesare.
 
 </details>
 
@@ -187,7 +191,10 @@ flowchart LR
 <details>
 <summary>Legendă: omiterea și reutilizarea au semnificații diferite</summary>
 
-Un domeniu neschimbat lipsește din planul execuției; dovezile sale originale își păstrează commitul și perimetrul originale. Excluderea nu transformă acele dovezi într-o probă pentru un control sau o sursă nouă. Un diff mixt restabilește fiecare proprietar afectat, iar un proprietar lipsă sau ambiguu blochează calificarea. Reutilizarea unui control reușit în timp ce altul este rerulat nu este încă acceptată: mai întâi trebuie admise separat dependențele de producție, test, runtime și suport comun pentru fiecare control.
+- Un domeniu neschimbat lipsește din planul execuției; dovezile sale originale își păstrează commitul și perimetrul originale.
+- Excluderea nu transformă acele dovezi într-o probă pentru un control sau o sursă nouă.
+- Un diff mixt restabilește fiecare proprietar afectat, iar un proprietar lipsă sau ambiguu blochează calificarea.
+- Reutilizarea unui control reușit în timp ce altul este rerulat nu este încă acceptată: mai întâi trebuie admise separat dependențele de producție, test, runtime și suport comun pentru fiecare control.
 
 </details>
 

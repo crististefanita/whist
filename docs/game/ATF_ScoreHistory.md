@@ -24,7 +24,8 @@ flowchart LR
 <details>
 <summary>Legendă: scor și prezentare</summary>
 
-Scorul este calculat o singură dată la închiderea mâinii. Registrul păstrează totalurile și contractele în ordinea locurilor; tabelul UI urmează ordinea cronologică a programului, fără schimbarea proprietății valorilor.
+- Scorul este calculat o singură dată la închiderea mâinii.
+- Registrul păstrează totalurile și contractele în ordinea locurilor; tabelul UI urmează ordinea cronologică a programului, fără schimbarea proprietății valorilor.
 
 </details>
 

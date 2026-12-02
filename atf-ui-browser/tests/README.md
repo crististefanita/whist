@@ -45,8 +45,10 @@ flowchart LR
 <summary>Legendă: proprietatea execuției și a dovezilor</summary>
 
 - Sesiunea deține Playwright, browserul și fiecare context; callback-urile scenariilor dețin numai acțiunile și observațiile aplicației.
-- Scriitorul rezultatelor păstrează schema JSON și prefixul încheiat. Un caz eșuat păstrează cauza originală și erorile secundare de curățare; cazurile ulterioare nu le șterg.
-- Componentele cu mock pentru ciclu de viață și selecție nu creează proces de browser sau PNG. Acceptanța jocului randat rămâne un parcurs scurt separat.
+- Scriitorul rezultatelor păstrează schema JSON și prefixul încheiat.
+- Un caz eșuat păstrează cauza originală și erorile secundare de curățare; cazurile ulterioare nu le șterg.
+- Componentele cu mock pentru ciclu de viață și selecție nu creează proces de browser sau PNG.
+- Acceptanța jocului randat rămâne un parcurs scurt separat.
 
 </details>
 

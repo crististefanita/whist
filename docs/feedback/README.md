@@ -30,7 +30,7 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 - Selectați ID-uri explicite înaintea unei iterații și numiți-le în auditul și răspunsul final.
 - Un subcriteriu calificat nu închide pragul părinte; eliminați doar criteriile finalizate și precizați limita rămasă.
 - Indexul prioritizează lucrări din registrele tematice; numărul rândurilor sale nu numără iterațiile finalizate.
-- Această ediție are două pachete de lucru offline și șaisprezece praguri agregate de acceptanță sau cercetare.
+- Tabelele definesc inventarul activ; un control structural trecut nu închide un prag de acceptanță pe dispozitiv sau de cercetare.
 
 ### Pachete de lucru offline
 
@@ -38,6 +38,7 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 |---|---:|---:|---|
 | RAG-36 | P2 | 84 | Admiterea lotului compară acum ID-ul, baza, commit-ul și digestul diff-ului protejat din fiecare recipisă cu planul exact revizuit, apoi reverifică planul complet înainte de promovare. Cazurile negative resping schimbarea identității chiar dacă ID-urile controalelor rămân neschimbate. Reutilizarea mixtă a pachetelor de probe per control rămâne deschisă până când se admit independent închiderile de producție, test, runtime și dependențe comune. [Registru](ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor) |
 | LAB-02 | P2 | 82 | Calificările curatorului de producție pentru scalarea arhivei generate și recuperarea după oprire rămân active. O componentă nouă întrerupe writer-ul real al compozitorului de perechi în timpul copierii invocărilor în staging, refuză concurența, verifică revendicarea originală și hash-urile tuturor celor 4 invocări/8 jocuri, apoi recuperează cele 4 perechi. Calificarea pe o arhivă istorică externă păstrată rămâne deschisă; fixture-urile sunt generate temporar. [Registru](ATF_Ai.md#verificarea-autonomă-a-laboratorului) |
+| DOC-02 | P2 | 81 | Consolidează ghidurile ample de livrare, colecții și browser în mecanisme cu un singur document responsabil, păstrând indexuri concise, legături stabile și paritatea EN/RO. [Registru](ATF_Governance.md#documentation-cohesion) |
 
 ### Praguri de acceptanță și cercetare
 
@@ -74,7 +75,8 @@ flowchart LR
 <details>
 <summary>Legendă: închiderea unui criteriu</summary>
 
-Un criteriu numește comportamentul, sursa și nivelul de verificare necesar. Regula stabilă se documentează la responsabil, iar rezultatele concrete și materialele de investigație rămân externe.
+- Un criteriu numește comportamentul, sursa și nivelul de verificare necesar.
+- Regula stabilă se documentează la responsabil, iar rezultatele concrete și materialele de investigație rămân externe.
 
 </details>
 

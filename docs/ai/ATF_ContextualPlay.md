@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legendă: prioritatea obiectivelor</summary>
 
-Legalitatea precedă orice intenție. Fezabilitatea folosește limite publice și certificate în domeniul lor; o estimare de rollout nu este o demonstrație că un contract este imposibil sau o mutare este universal sigură.
+- Legalitatea precedă orice intenție.
+- Fezabilitatea folosește limite publice și certificate în domeniul lor; o estimare de rollout nu este o demonstrație că un contract este imposibil sau o mutare este universal sigură.
 
 </details>
 

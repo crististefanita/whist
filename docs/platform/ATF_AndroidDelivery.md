@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legendă: build și comportament</summary>
 
-Build-ul verifică producerea binarului, iar controalele statice verifică pachetul, SDK-urile, semnătura și alinierea. Verificarea dispozitivului se referă la hash-ul APK-ului instalat efectiv.
+- Build-ul verifică producerea binarului, iar controalele statice verifică pachetul, SDK-urile, semnătura și alinierea.
+- Verificarea dispozitivului se referă la hash-ul APK-ului instalat efectiv.
 
 </details>
 

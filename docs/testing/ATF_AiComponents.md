@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legendă: martorul și actorul testat</summary>
 
-Martorul poate conține distribuția completă pentru a demonstra că situația este posibilă. Politica primește numai proiecția observabilă a actorului, iar comparația păstrează separat rezultatul ulterior.
+- Martorul poate conține distribuția completă pentru a demonstra că situația este posibilă.
+- Politica primește numai proiecția observabilă a actorului, iar comparația păstrează separat rezultatul ulterior.
 
 </details>
 

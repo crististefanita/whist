@@ -19,9 +19,10 @@ flowchart LR
 <details>
 <summary>Legendă: pregătire și restaurare</summary>
 
-Validarea parametrilor precede rezervarea, iar preflight-ul precede pregătirea Maven. Runnerul păstrează rezoluția și densitatea inițiale pentru restaurare, inclusiv după eșec.
-
-Fiecare profil verifică afișarea; fluxul opțional de joc rulează numai pe primul profil. Auditul mapează coordonatele logice la raster înainte de comparația cărții, ramelor și indicatorului de atu.
+- Validarea parametrilor precede rezervarea, iar preflight-ul precede pregătirea Maven.
+- Runnerul păstrează rezoluția și densitatea inițiale pentru restaurare, inclusiv după eșec.
+- Fiecare profil verifică afișarea; fluxul opțional de joc rulează numai pe primul profil.
+- Auditul mapează coordonatele logice la raster înainte de comparația cărții, ramelor și indicatorului de atu.
 
 </details>
 

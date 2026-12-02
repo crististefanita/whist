@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și limita verificării</summary>
 
-Aceasta este o hartă de lectură, fără a reprezenta dependențe de build. Alege aria care deține contractul, inspectează codul său și folosește nivelul de test și dovezi care observă schimbarea; guvernanța și feedback-ul mențin contractul rezultat și lacunele rămase.
+- Aceasta este o hartă de lectură, fără a reprezenta dependențe de build.
+- Alege aria care deține contractul, inspectează codul său și folosește nivelul de test și dovezi care observă schimbarea; guvernanța și feedback-ul mențin contractul rezultat și lacunele rămase.
 
 </details>
 
@@ -47,6 +48,11 @@ Aceasta este o hartă de lectură, fără a reprezenta dependențe de build. Ale
 
 ## Surse și limite
 
-[Proiectul](../README.md) prezintă produsul și modulele. Ghidurile trimit la codul, POM-ul sau testul care deține afirmația; datele unei rulări și evaluările editoriale se păstrează în arhiva externă.
+| Document | Responsabilitate | Traseu de lectură |
+|---|---|---|
+| [README-ul proiectului](../README.md) | Acces la produs, arhitectură și responsabilitățile modulelor | Începe aici; urmează legătura spre modul sau zonă. |
+| README-ul zonei | Limita zonei și harta ghidurilor sale | Alege mecanismul care deține întrebarea. |
+| Ghidul mecanismului | Contracte, configurare, verificare și limite explicite | Urmează legăturile spre codul și testele curente. |
+| [Indexul de feedback](feedback/README.md) | Lacune deschise și criterii observabile de închidere | Mută regulile finalizate în ghidul responsabil. |
 
-[Bunele practici documentare](governance/ATF_Documentation.md) definesc redactarea, organizarea și revizia. O regulă stabilă are un singur document responsabil, iar feedback-ul păstrează lacuna rămasă.
+[Bunele practici documentare](governance/ATF_Documentation.md) guvernează această ierarhie și legendele schematice. Rezultatele rulărilor și notele editoriale aparțin auditului, cu dovezile livrate indexate în `release/`.

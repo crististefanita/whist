@@ -94,7 +94,8 @@ flowchart LR
 <details>
 <summary>Legendă: pregătirea locală are o limită explicită</summary>
 
-Snapshot-ul și APK-ul se califică înaintea predării. Operatorul fixează ulterior identitatea Git și publicarea; retragerea edițiilor vechi depinde de descărcarea verificată a înlocuitorului.
+- Snapshot-ul și APK-ul se califică înaintea predării.
+- Operatorul fixează ulterior identitatea Git și publicarea; retragerea edițiilor vechi depinde de descărcarea verificată a înlocuitorului.
 
 </details>
 

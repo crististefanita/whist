@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legendă: predicția precede decizia legală</summary>
 
-`predict` calculează produsul scalar, aplică `Math.round` și limitează rezultatul între zero și numărul cărților. Filtrul ultimei licitații aparține viitorului consumator; prototipul nu îl aplică și nu furnizează o probabilitate a contractului exact.
+- `predict` calculează produsul scalar, aplică `Math.round` și limitează rezultatul între zero și numărul cărților.
+- Filtrul ultimei licitații aparține viitorului consumator; prototipul nu îl aplică și nu furnizează o probabilitate a contractului exact.
 
 </details>
 

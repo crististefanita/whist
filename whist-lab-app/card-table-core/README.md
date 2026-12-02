@@ -18,7 +18,9 @@ flowchart LR
 <details>
 <summary>Legendă — contracte și randare</summary>
 
-Jocul deține acțiunile legale, punctajul și proiecțiile publice. Core deține modelele și calculele independente de platformă. Adaptoarele aplică unitățile, măsurătorile, intrarea și ciclul de viață rendererului propriu; planurile egale nu demonstrează egalitatea pixelilor desenați.
+- Jocul deține acțiunile legale, punctajul și proiecțiile publice.
+- Core deține modelele și calculele independente de platformă.
+- Adaptoarele aplică unitățile, măsurătorile, intrarea și ciclul de viață rendererului propriu; planurile egale nu demonstrează egalitatea pixelilor desenați.
 
 </details>
 

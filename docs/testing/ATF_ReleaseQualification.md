@@ -21,7 +21,9 @@ flowchart LR
 <details>
 <summary>Legendă: fiecare etapă păstrează propriul verdict</summary>
 
-Un raport de componentă califică intrările și comparațiile JVM. Sanity-ul califică interacțiunea pe APK-ul identificat; browserul verifică accesul la dovezi. Publicarea GitHub este un pas ulterior al operatorului.
+- Un raport de componentă califică intrările și comparațiile JVM.
+- Sanity-ul califică interacțiunea pe APK-ul identificat; browserul verifică accesul la dovezi.
+- Publicarea GitHub este un pas ulterior al operatorului.
 
 </details>
 
@@ -62,7 +64,8 @@ flowchart LR
 <details>
 <summary>Legendă: calificarea și livrarea au observații separate</summary>
 
-Un rezultat explică sursa și catalogul văzute la execuție. Publicarea poate adăuga rapoarte; probele anterioare nu sunt reetichetate drept observații curente.
+- Un rezultat explică sursa și catalogul văzute la execuție.
+- Publicarea poate adăuga rapoarte; probele anterioare nu sunt reetichetate drept observații curente.
 
 </details>
 
@@ -185,7 +188,10 @@ flowchart LR
 <details>
 <summary>Legendă — proprietatea execuției și a deciziei</summary>
 
-Selectorul alege responsabilii pe baza schimbărilor sursei. Lansatorul deține execuția și scrierea checkpoint-urilor. RAG doar calculează verdictul de readiness pe baza probelor citate; revizia umană deține promovarea. Pilotul LangGraph poate coordona comenzile existente, dar nu poate crea dovezi, schimba verdictul, semna sau publica.
+- Selectorul alege responsabilii pe baza schimbărilor sursei.
+- Lansatorul deține execuția și scrierea checkpoint-urilor.
+- RAG doar calculează verdictul de readiness pe baza probelor citate; revizia umană deține promovarea.
+- Pilotul LangGraph poate coordona comenzile existente, dar nu poate crea dovezi, schimba verdictul, semna sau publica.
 
 </details>
 
@@ -227,7 +233,9 @@ flowchart LR
 <details>
 <summary>Legendă: etapele și responsabilitățile candidatului</summary>
 
-Snapshot-ul APK este reperul pentru compararea intrărilor fiecărei suite. RAG verifică receipt-urile, hash-urile și proveniența. Responsabilul candidatului confruntă inventarul complet și motivează selecția în funcție de risc. Verdictul permite revizia umană înainte de promovare și publicare.
+- Snapshot-ul APK este reperul pentru compararea intrărilor fiecărei suite.
+- RAG verifică receipt-urile, hash-urile și proveniența. Responsabilul candidatului confruntă inventarul complet și motivează selecția în funcție de risc.
+- Verdictul permite revizia umană înainte de promovare și publicare.
 
 </details>
 
@@ -313,7 +321,9 @@ flowchart LR
 <details>
 <summary>Legendă — ownership-ul suitei și deciziile privind dovezile</summary>
 
-Fiecare săgeată numește decizia reprezentată. Reutilizarea cere în continuare hash-uri de intrări identice și un receipt original valid.
+- Fiecare săgeată numește decizia reprezentată.
+- Reutilizarea cere în continuare hash-uri de intrări identice și un receipt original valid.
+
 </details>
 
 | Limită de intrare | Regula de selecție |
@@ -397,7 +407,9 @@ flowchart LR
 <details>
 <summary>Legendă: selecție și execuție</summary>
 
-Fiecare cale este clasificată independent. Constantele verificate selectează responsabilii de componentă și verificarea APK-ului semnat; celelalte căi schimbate păstrează propriile fluxuri obligatorii. Evaluatorul recalculează selecția și respinge dovezile native omise chiar dacă toate componentele trec.
+- Fiecare cale este clasificată independent.
+- Constantele verificate selectează responsabilii de componentă și verificarea APK-ului semnat; celelalte căi schimbate păstrează propriile fluxuri obligatorii.
+- Evaluatorul recalculează selecția și respinge dovezile native omise chiar dacă toate componentele trec.
 
 </details>
 

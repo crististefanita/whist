@@ -45,7 +45,8 @@ flowchart LR
 <details>
 <summary>Legendă: componente comune și proprietarul partidei</summary>
 
-Proiecțiile nu calculează reguli. Aplicația validează comanda, păstrează preferințele și gestionează lifecycle-ul; biblioteca redă datele permise și trimite callback-ul asociat controlului.
+- Proiecțiile nu calculează reguli.
+- Aplicația validează comanda, păstrează preferințele și gestionează lifecycle-ul; biblioteca redă datele permise și trimite callback-ul asociat controlului.
 
 </details>
 

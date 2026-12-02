@@ -19,7 +19,8 @@ LIB -->|produce| HTML["HTML autonom"]
 <details>
 <summary>Legendă și limite</summary>
 
-Selecția și comparațiile aplicației aparțin consumatorului. Biblioteca păstrează verdictul, temporizarea și atașamentele primite; componenta de randare nu deduce un rezultat nou din text sau imagini.
+- Selecția și comparațiile aplicației aparțin consumatorului.
+- Biblioteca păstrează verdictul, temporizarea și atașamentele primite; componenta de randare nu deduce un rezultat nou din text sau imagini.
 
 </details>
 

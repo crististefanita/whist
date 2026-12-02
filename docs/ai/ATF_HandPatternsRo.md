@@ -17,7 +17,8 @@ flowchart LR
 <details>
 <summary>Legendă: descriere, măsurare și activare</summary>
 
-[Extractorul](../../whist-lab-app/ai-lab/tools/patterns/whist-hand-patterns.mjs) identifică ranguri, acoperiri și cărți superioare încă nevăzute. [Calibratorul](../../whist-lab-app/ai-lab/tools/patterns/whist-heuristic-calibrate.mjs) măsoară rezultate ale unor politici deja jucate; niciuna dintre operații nu activează o regulă în Hard.
+- [Extractorul](../../whist-lab-app/ai-lab/tools/patterns/whist-hand-patterns.mjs) identifică ranguri, acoperiri și cărți superioare încă nevăzute.
+- [Calibratorul](../../whist-lab-app/ai-lab/tools/patterns/whist-heuristic-calibrate.mjs) măsoară rezultate ale unor politici deja jucate; niciuna dintre operații nu activează o regulă în Hard.
 
 </details>
 

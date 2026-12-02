@@ -39,9 +39,12 @@ flowchart LR
 <details>
 <summary>Legendă privind regulile, geometria și randarea</summary>
 
-- Motorul validează licitațiile și cărțile, decontează scorul și stabilește actorul. Adaptoarele publică starea vizibilă a mesei și opțiunile jucătorului.
-- Modelul mesei cuprinde geometria, evantaiul, aspectul cărților și temporizarea. Android îl aplică prin View-uri, iar Web prin măsurători ale fonturilor și elemente DOM.
-- Tipografia și zonele de sistem se măsoară separat. Probele cu aceleași intrări verifică formulele, iar comparația APK–browser pe dispozitiv măsoară rezultatul randat. [Componentele de afișare](../docs/testing/ATF_DisplayComponents.md)
+- Motorul validează licitațiile și cărțile, decontează scorul și stabilește actorul.
+- Adaptoarele publică starea vizibilă a mesei și opțiunile jucătorului.
+- Modelul mesei cuprinde geometria, evantaiul, aspectul cărților și temporizarea.
+- Android îl aplică prin View-uri, iar Web prin măsurători ale fonturilor și elemente DOM.
+- Tipografia și zonele de sistem se măsoară separat.
+- Probele cu aceleași intrări verifică formulele, iar comparația APK–browser pe dispozitiv măsoară rezultatul randat. [Componentele de afișare](../docs/testing/ATF_DisplayComponents.md)
 
 </details>
 
@@ -67,8 +70,11 @@ flowchart LR
 <details>
 <summary>Legendă privind traseul comenzilor și datele locale</summary>
 
-- Serverul JVM rulează jocul în procesul local și servește resursele Web. Sesiunea partidei aparține serverului și rămâne asociată filei.
-- Site-ul static încarcă adaptorul și motorul transpuse în JavaScript. Mesajele către Web Worker rămân pe dispozitiv. Transportul local păstrează profilul și checkpointul prin stocarea browserului.
+- Serverul JVM rulează jocul în procesul local și servește resursele Web.
+- Sesiunea partidei aparține serverului și rămâne asociată filei.
+- Site-ul static încarcă adaptorul și motorul transpuse în JavaScript.
+- Mesajele către Web Worker rămân pe dispozitiv.
+- Transportul local păstrează profilul și checkpointul prin stocarea browserului.
 - Diagrama urmărește comanda. Răspunsul întoarce revizia, opțiunile legale și starea publică pe același traseu. [Transportul ediției statice](pages/web/local-transport.mjs)
 
 </details>
@@ -169,7 +175,8 @@ flowchart LR
 <details>
 <summary>Legendă: admitere și activare</summary>
 
-Cache-ul conține numai octeți verificați. Actualizările în așteptare păstrează documentele deschise; profilurile și checkpoint-urile au propriul depozit local.
+- Cache-ul conține numai octeți verificați.
+- Actualizările în așteptare păstrează documentele deschise; profilurile și checkpoint-urile au propriul depozit local.
 
 </details>
 
@@ -232,9 +239,14 @@ flowchart LR
 <summary>Legendă privind conținutul pachetelor</summary>
 
 - [AAR-ul Android](../whist-lab-app/atf-card-table-ui/README.md#împachetare-și-consum) conține widgeturi native, teme și resurse și declară dependența JAR către [core portabil](../whist-lab-app/card-table-core/README.md).
-- [Lansatorul Web](Start-CardTableBrowser.ps1) construiește rădăcinile complete de surse core și Web în JAR-uri de module separate, apoi compilează adaptorul jocului împotriva lor. Nu păstrează o listă individuală de surse comune. JAR-ul de compatibilitate asamblează serverul, contractele și resursele DOM; fiecare joc oferă motorul și proiecția.
-- Arhiva de teste Web se exportă separat. Probează resursele, reviziile, meniul, ridicarea, colectarea, încadrarea atuului și chenarele în browser. JAR-urile exportate au fișiere SHA-256 alăturate.
-- Site-ul Whist folosește [alt build](Build-WhistPages.ps1), care produce resurse statice din adaptorul și motorul Whist. Proba Pages și acceptanța JAR-ului de către Rentz sau Hold’em au intrări diferite.
+- [Lansatorul Web](Start-CardTableBrowser.ps1) construiește rădăcinile complete de surse core și Web în JAR-uri de module separate, apoi compilează adaptorul jocului împotriva lor.
+- Nu păstrează o listă individuală de surse comune.
+- JAR-ul de compatibilitate asamblează serverul, contractele și resursele DOM; fiecare joc oferă motorul și proiecția.
+- Arhiva de teste Web se exportă separat.
+- Probează resursele, reviziile, meniul, ridicarea, colectarea, încadrarea atuului și chenarele în browser.
+- JAR-urile exportate au fișiere SHA-256 alăturate.
+- Site-ul Whist folosește [alt build](Build-WhistPages.ps1), care produce resurse statice din adaptorul și motorul Whist.
+- Proba Pages și acceptanța JAR-ului de către Rentz sau Hold’em au intrări diferite.
 
 </details>
 
@@ -283,6 +295,15 @@ flowchart LR
 <details>
 <summary>Legendă — încadrare măsurată și acceptanță nativă independentă</summary>
 
+- Componentele controlate verifică încadrarea, proprietatea și continuitatea desenării prin observații independente.
+- Un traseu de joc ilustrat verifică depunerile și colectarea; componentele dețin combinațiile de rezoluții și număr de jucători.
+- Acceptanța glifelor native și verificarea pe același dispozitiv rămân separate de măsurătorile din browser.
+
+</details>
+
+<details>
+<summary>Contracte de verificare pe mecanisme</summary>
+
 - [Componentele controlate](tests/responsive-surface.test.mjs) exercită învelișul de producție, meniurile localizate, paginarea, formularul profilului, textul mărit și un viewport deplasat de tastatură. Intrările negative și izolarea colectării/ciclului de viață rămân granițe de componentă.
 - [Componentele tipografice](tests/score-typography.test.mjs) compară etichetele/opțiunile listelor, antetele scorului, valorile și rolurile dialogurilor, păstrând celulele furnizate și legăturile comenzilor. [Componentele ciclului de viață](tests/surface-lifecycle.test.mjs) resping callback-urile vechi de paginare, observare și animație după eliberare.
 - [Componentele continuității desenării](tests/seat-paint.test.mjs) păstrează montate vederile, tablele, rândurile, fețele mâinii și cărțile depuse la schimbarea valorilor și actorilor. Resping rândurile înlocuite cu unele aparent identice, detectează demontările și rescrierea inutilă a stilurilor și verifică mâinile schimbate și acțiunile vechi. Dreptunghiurile furnizate izolează contractul DOM; geometria nativă și probele cu joc real rămân verificări separate.
@@ -317,7 +338,8 @@ sequenceDiagram
 <summary>Legendă: afișaj păstrat și responsabilitate înlocuibilă a comenzilor</summary>
 
 - Identitatea afișajului și responsabilitatea intrării au cicluri de viață separate: nodurile stabile nu păstrează acțiuni vechi ale comenzilor.
-- `retainHand` este explicit deoarece cărțile anterioare pot deține ascultători direcți. O compoziție schimbată primește o mână nouă.
+- `retainHand` este explicit deoarece cărțile anterioare pot deține ascultători direcți.
+- O compoziție schimbată primește o mână nouă.
 - Continuările fonturilor și transportului validează aceeași generație înaintea aplicării geometriei.
 
 </details>
@@ -466,7 +488,9 @@ flowchart LR
 <summary>Legendă: intenție comună și afișare pe platformă</summary>
 
 - Jocurile furnizează intrările localizate, disponibilitatea și valorile confirmate ale istoricului; biblioteca comună deține politicile imuabile de prezentare.
-- Adaptoarele dețin navigarea și acțiunile ciclului de viață. Densitatea Android și unitățile CSS se normalizează la dimensiuni logice.
-- Contractele de componentă verifică modelele, ordinea, stilurile și izolarea acțiunilor. Acceptanța rasterului nativ, a tastaturii și a gesturilor rămâne separată de măsurătorile DOM.
+- Adaptoarele dețin navigarea și acțiunile ciclului de viață.
+- Densitatea Android și unitățile CSS se normalizează la dimensiuni logice.
+- Contractele de componentă verifică modelele, ordinea, stilurile și izolarea acțiunilor.
+- Acceptanța rasterului nativ, a tastaturii și a gesturilor rămâne separată de măsurătorile DOM.
 
 </details>

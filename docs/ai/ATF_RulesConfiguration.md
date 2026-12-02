@@ -28,7 +28,8 @@ flowchart LR
 <details>
 <summary>Legendă: declarație și execuție</summary>
 
-Manifestele AI curente nu formează un interpretor general de reguli YAML. Fiecare efect executabil are o cale de consum explicită și un statut de activare; editarea unui text declarativ nu modifică de la sine politica aplicației.
+- Manifestele AI curente nu formează un interpretor general de reguli YAML.
+- Fiecare efect executabil are o cale de consum explicită și un statut de activare; editarea unui text declarativ nu modifică de la sine politica aplicației.
 
 </details>
 
@@ -81,7 +82,8 @@ flowchart LR
 <details>
 <summary>Legendă: adaptarea deciziei păstrează identitatea politicii</summary>
 
-Necesarul, cărțile publice și oportunitățile se schimbă după acțiuni; parametrul și regula rămân cele ale implementării identificate. Poarta de fezabilitate poate schimba obiectivul prioritar, fără reantrenarea coeficienților în timpul mâinii.
+- Necesarul, cărțile publice și oportunitățile se schimbă după acțiuni; parametrul și regula rămân cele ale implementării identificate.
+- Poarta de fezabilitate poate schimba obiectivul prioritar, fără reantrenarea coeficienților în timpul mâinii.
 
 </details>
 

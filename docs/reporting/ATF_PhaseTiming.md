@@ -25,7 +25,8 @@ flowchart LR
 <details>
 <summary>Legendă: activitatea capturată și prezentarea ulterioară</summary>
 
-Un interval aparține unui flux, unei faze și unei poziții ordinale. Revenirea într-o fază creează un interval separat; timpul petrecut între timp în altă fază nu este atribuit retroactiv primei faze.
+- Un interval aparține unui flux, unei faze și unei poziții ordinale.
+- Revenirea într-o fază creează un interval separat; timpul petrecut între timp în altă fază nu este atribuit retroactiv primei faze.
 
 </details>
 

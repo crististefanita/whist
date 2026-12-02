@@ -54,11 +54,15 @@ Controlul `testChanges` RAG-37 rămâne activ ca protecție de regresie. Calific
 - [Contractul eșecurilor jurnalului](../testing/ATF_ReleaseQualification.md#qualification-journal-failures) păstrează separat cauzele originale ale comenzii și publicării.
 - Erorile controlate de scriere și refuzul real pe disc rămân granițe de regresie în componente; nu califică toate capabilitățile sau condițiile de resurse ale gazdei.
 
-## Îmbunătățirea ghidurilor de orientare
+<a id="documentation-cohesion"></a>
 
-Grila editorială din [contractul documentației](../governance/ATF_Documentation.md#verificare-și-evaluare-editorială) evaluează documentul și limita lui, separat de maturitatea codului. Notele și inventarul evaluat rămân în auditul extern; aici păstrăm numai lucrările care pot îmbunătăți lectura sau reproducerea.
+## Coeziunea documentației
 
-Terminologia operațională urmează [contractul editorial](../governance/ATF_Documentation.md#terminologia-operațională). Revizuiți sensul după cod și ediția română; diagnosticele automate impun erorile deja identificate, fără să înlocuiască revizia semantică.
+[Contractul editorial](../governance/ATF_Documentation.md) deține ierarhia, legendele schematice și regulile de revizie. Acest registru păstrează lucrările rămase, fără să repete guvernanța finalizată.
+
+| ID | Prioritate | Lacuna rămasă | Criteriu de închidere |
+|---|---|---|---|
+| DOC-02 | P2 | Calificarea livrării, executarea colecțiilor și README-ul modulului browser încă amestecă orientarea cu detalii extinse de mecanism. | Trimite fiecare mecanism la un singur document responsabil, păstrează indexuri concise și ancore stabile, elimină instrucțiunile duplicate și verifică afirmațiile față de sursă, diagnosticele selectate/complete și paritatea EN/RO după consolidare. Păstrează explicite limitele acceptanței existente. |
 
 ## Descărcarea prin browser
 

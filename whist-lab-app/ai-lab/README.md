@@ -41,7 +41,9 @@ CERT -->|poate înlocui| MOVE
 <details>
 <summary>Legendă și limite</summary>
 
-Lumile sunt ipoteze compatibile cu informația publică. Certificarea poate înlocui propunerea numai în domeniul complet enumerat; epuizarea bugetului păstrează varianta de rezervă. Jucătorul independent rămâne suport de test separat de politica aplicației.
+- Lumile sunt ipoteze compatibile cu informația publică.
+- Certificarea poate înlocui propunerea numai în domeniul complet enumerat; epuizarea bugetului păstrează varianta de rezervă.
+- Jucătorul independent rămâne suport de test separat de politica aplicației.
 
 </details>
 

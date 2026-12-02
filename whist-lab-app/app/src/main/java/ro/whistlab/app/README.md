@@ -28,9 +28,10 @@ flowchart LR
 <details>
 <summary>Legendă: prezentarea consumă domeniul</summary>
 
-[MainActivity](MainActivity.java) leagă comenzile de sesiune și recompune ecranele. [GameTablePanel](table/GameTablePanel.java) construiește masa, iar componentele de geometrie delimitează regiunile; modificarea spațiului disponibil păstrează cărțile și rezultatul calculate de motor.
-
-Fereastra exclude barele sistemului și decupajul înaintea aranjării. Această protecție și măsurarea viewport-ului util aparțin [WindowContent](window/WindowContent.java).
+- [MainActivity](MainActivity.java) leagă comenzile de sesiune și recompune ecranele.
+- [GameTablePanel](table/GameTablePanel.java) construiește masa, iar componentele de geometrie delimitează regiunile; modificarea spațiului disponibil păstrează cărțile și rezultatul calculate de motor.
+- Fereastra exclude barele sistemului și decupajul înaintea aranjării.
+- Această protecție și măsurarea viewport-ului util aparțin [WindowContent](window/WindowContent.java).
 
 </details>
 
@@ -136,13 +137,13 @@ flowchart LR
 <details>
 <summary>Legendă: prezentare fără proprietatea partidei</summary>
 
-[AppNavigation](navigation/AppNavigation.java) identifică fiecare dialog prin proprietar și generația rutei. Dialogurile suprapuse păstrează suspendarea până la ultima închidere; o notificare repetată, străină sau întârziată nu reia jocul și nu închide dialogul unei alte rute.
-
+- [AppNavigation](navigation/AppNavigation.java) identifică fiecare dialog prin proprietar și generația rutei.
+- Dialogurile suprapuse păstrează suspendarea până la ultima închidere; o notificare repetată, străină sau întârziată nu reia jocul și nu închide dialogul unei alte rute.
 - **Suspendare:** schimbarea rutei și deschiderea unui dialog invocă portul comun.
 - **Reluare:** închiderea ultimului dialog curent solicită prezentarea inclusiv la tura omului.
 - **Suprapuneri:** meniul mesei folosește același contract, iar revenirea din fundal respectă dialogurile încă deschise.
-
-[ScreenViews](screens/ScreenViews.java) păstrează textele, dimensiunile, stilurile și etichetele controalelor. Stocarea, deciziile și aplicarea cărților rămân în coordonatorii lor.
+- [ScreenViews](screens/ScreenViews.java) păstrează textele, dimensiunile, stilurile și etichetele controalelor.
+- Stocarea, deciziile și aplicarea cărților rămân în coordonatorii lor.
 
 </details>
 
@@ -193,9 +194,10 @@ flowchart LR
 <details>
 <summary>Legendă: ordinea efectelor și limita refuzului</summary>
 
-[GameCommandFlow](lifecycle/GameCommandFlow.java) tratează `IllegalArgumentException` și `IllegalStateException` numai în apelul comenzii. Actualizarea selecției, salvarea și continuarea au frontiere distincte; defectele lor se propagă cu aceeași cauză, fără refuz sau reluare implicită a mutației.
-
-[GamePersistence](persistence/GamePersistence.java) primește stocarea, clasamentul, ceasul și diagnosticul prin porturi. Toate etapele rămân sincrone pe proprietarul sesiunii; modelul califică ordinea, fără să mute I/O pe un executor ori să certifice latența Android.
+- [GameCommandFlow](lifecycle/GameCommandFlow.java) tratează `IllegalArgumentException` și `IllegalStateException` numai în apelul comenzii.
+- Actualizarea selecției, salvarea și continuarea au frontiere distincte; defectele lor se propagă cu aceeași cauză, fără refuz sau reluare implicită a mutației.
+- [GamePersistence](persistence/GamePersistence.java) primește stocarea, clasamentul, ceasul și diagnosticul prin porturi.
+- Toate etapele rămân sincrone pe proprietarul sesiunii; modelul califică ordinea, fără să mute I/O pe un executor ori să certifice latența Android.
 
 </details>
 
@@ -243,7 +245,9 @@ flowchart LR
 <details>
 <summary>Legendă: calcul separat și aplicare condiționată</summary>
 
-[AiTurnCoordinator](lifecycle/AiTurnCoordinator.java) deține executorul și o singură cerere activă. Anularea întrerupe lucrul și invalidează inclusiv o predare deja pusă în coadă; reluarea capturează o cerere nouă. [SearchCancellation](../../../../../../../game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchCancellation.java) verifică întreruperea la frontierele căutării, păstrând fluxul aleator când calculul continuă normal.
+- [AiTurnCoordinator](lifecycle/AiTurnCoordinator.java) deține executorul și o singură cerere activă.
+- Anularea întrerupe lucrul și invalidează inclusiv o predare deja pusă în coadă; reluarea capturează o cerere nouă.
+- [SearchCancellation](../../../../../../../game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchCancellation.java) verifică întreruperea la frontierele căutării, păstrând fluxul aleator când calculul continuă normal.
 
 </details>
 

@@ -16,7 +16,9 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și limita verificării</summary>
 
-PlayerNames normalizează și validează numele omului, îl exclude fără diferențiere de majuscule din candidații adversarilor și întoarce ordinea locurilor cu omul la 0. Aleatoriul numelor este separat de distribuire și AI; aplicația deține preferințele și acceptanța numelor randate. Verificarea efectivă de componentă este în game-core, fără a fi înlocuită de un task de test gol al bibliotecii.
+- PlayerNames normalizează și validează numele omului, îl exclude fără diferențiere de majuscule din candidații adversarilor și întoarce ordinea locurilor cu omul la 0.
+- Aleatoriul numelor este separat de distribuire și AI; aplicația deține preferințele și acceptanța numelor randate.
+- Verificarea efectivă de componentă este în game-core, fără a fi înlocuită de un task de test gol al bibliotecii.
 
 </details>
 

@@ -42,7 +42,8 @@ flowchart LR
 <details>
 <summary>Legendă: fiecare trecere are un criteriu</summary>
 
-Partida furnizează contextul, iar regresia cere o așteptare justificată independent. Candidatul este identificat înaintea evaluării rezervate; revizia poate accepta, respinge sau cere un experiment nou, fără schimbarea retrospectivă a pragurilor.
+- Partida furnizează contextul, iar regresia cere o așteptare justificată independent.
+- Candidatul este identificat înaintea evaluării rezervate; revizia poate accepta, respinge sau cere un experiment nou, fără schimbarea retrospectivă a pragurilor.
 
 </details>
 
@@ -104,7 +105,8 @@ flowchart LR
 <details>
 <summary>Legendă: evaluarea rezervată nu ajustează candidatul</summary>
 
-[Registrul comun](ATF_EvaluationRegistry.md) verifică expunerea înaintea execuției. Dacă rezultatul conduce la o nouă modificare, sursele și evaluarea se identifică din nou; lotul văzut rămâne expus, inclusiv după eșec sau mutarea corpusului.
+- [Registrul comun](ATF_EvaluationRegistry.md) verifică expunerea înaintea execuției.
+- Dacă rezultatul conduce la o nouă modificare, sursele și evaluarea se identifică din nou; lotul văzut rămâne expus, inclusiv după eșec sau mutarea corpusului.
 
 </details>
 

@@ -21,7 +21,8 @@ flowchart LR
 <details>
 <summary>Legendă: infrastructură și domeniu</summary>
 
-Adaptorul ADB păstrează rezultatul comenzii delimitate. Adaptorul UI interpretează starea observată, iar oracolul verifică proprietatea scenariului; biblioteca comună primește datele tipizate ale publicării.
+- Adaptorul ADB păstrează rezultatul comenzii delimitate.
+- Adaptorul UI interpretează starea observată, iar oracolul verifică proprietatea scenariului; biblioteca comună primește datele tipizate ale publicării.
 
 </details>
 

@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legendă: dificultatea nu modifică legalitatea</summary>
 
-Ambele politici folosesc aceeași variantă și observație permisă. Motorul verifică acțiunea înainte de a schimba starea; nicio dificultate nu primește mâinile reale ale adversarilor.
+- Ambele politici folosesc aceeași variantă și observație permisă.
+- Motorul verifică acțiunea înainte de a schimba starea; nicio dificultate nu primește mâinile reale ale adversarilor.
 
 </details>
 

@@ -40,7 +40,9 @@ sequenceDiagram
 <details>
 <summary>Legendă — captura nu repetă operația</summary>
 
-Înregistrați argumentele constructorului, salvării și comenzilor înainte de evaluare. Capturați valorile așteptate și observate o singură dată, păstrând excepția și verdictul original. Un fixture sau mock furnizează condiții declarate; nu poate inventa o execuție de platformă.
+- Înregistrați argumentele constructorului, salvării și comenzilor înainte de evaluare.
+- Capturați valorile așteptate și observate o singură dată, păstrând excepția și verdictul original.
+- Un fixture sau mock furnizează condiții declarate; nu poate inventa o execuție de platformă.
 
 </details>
 

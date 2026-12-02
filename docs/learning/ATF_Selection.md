@@ -25,7 +25,8 @@ flowchart LR
 <details>
 <summary>Legendă: varietatea datelor și corectitudinea deciziei</summary>
 
-Curatorul produce corpusul activ, iar casebook-ul consumă separat invocări și partide de dezvoltare declarate. Ambele păstrează proveniența; categoriile și exemplele extrase nu sunt acoperire de cod și nu etichetează o acțiune drept optimă.
+- Curatorul produce corpusul activ, iar casebook-ul consumă separat invocări și partide de dezvoltare declarate.
+- Ambele păstrează proveniența; categoriile și exemplele extrase nu sunt acoperire de cod și nu etichetează o acțiune drept optimă.
 
 </details>
 

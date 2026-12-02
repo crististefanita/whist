@@ -17,7 +17,8 @@ flowchart LR
 <details>
 <summary>Legendă: publicare și acceptare</summary>
 
-O înregistrare poate descrie succes, eșec sau refuzul execuției. Acceptarea cere controalele stabilite de scop; simpla existență a unui HTML sau trecerea JUnit nu actualizează implicit acceptanța.
+- O înregistrare poate descrie succes, eșec sau refuzul execuției.
+- Acceptarea cere controalele stabilite de scop; simpla existență a unui HTML sau trecerea JUnit nu actualizează implicit acceptanța.
 
 </details>
 

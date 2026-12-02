@@ -26,6 +26,34 @@ class DocumentationGovernanceCliComponentTest {
     private static final String BROKEN = "docs/Reguli și dovezi.md";
     @TempDir Path temporary;
 
+    @Test
+    @org.junit.jupiter.api.extension.ExtendWith(atf.tests.reporting.GameReportAudit.class)
+    void legendBodiesHaveTheSameActionableDiagnosticsInTheCliAndFullScan(
+            atf.android.evidence.component.ComponentInputs inputs) throws Exception {
+        Path root = project();
+        String file = "docs/Legend.md";
+        String text = "# Contract\n\n## Pe scurt\n\n```mermaid\nflowchart LR\nA -->|owns| B\n```\n\n"
+                + "<details>\n<summary>Legendă: contract</summary>\n\nUnstructured explanation.\n\n</details>\n";
+        inputs.add("Given: isolated Markdown document with an unstructured collapsed legend", text);
+        inputs.add("Expected: selected CLI, full CLI and diagram API agree", "DOC-DIAG-LEGEND-BULLETS; " + file);
+        write(root, file, text);
+        var selected = run(root, "--file", file);
+        var expected = DocumentationGovernance.scanFile(root, file, DocumentationGovernance.Rule.DIAGRAM).violations();
+        var findings = values(selected.json().path("diagnostics"));
+        inputs.add("Observed: selected CLI diagnostics", selected.out());
+        assertEquals(2, selected.code());
+        assertEquals(values(run(root).json().path("diagnostics")).stream()
+                .filter(row -> file.equals(row.path("file").asText())).toList(), findings);
+        var legend = findings.stream().filter(row -> row.path("code").asText()
+                .equals("DOC-DIAG-LEGEND-BULLETS")).findFirst().orElseThrow();
+        assertEquals(expected.getFirst().line(), legend.path("line").asInt());
+        assertEquals(file, legend.path("file").asText());
+        assertFalse(legend.path("fix").asText().isBlank());
+        assertEquals(text, Files.readString(root.resolve(file)));
+        write(root, file, text.replace("Unstructured explanation.", "- One responsibility per point."));
+        assertEquals(0, run(root, "--file", file).code());
+    }
+
     @Test void translationArtifactsHaveTheSameFullAndSelectedDiagnostics() throws Exception {
         Path root = project();
         write(root, "config/atf-governance-policy.json", "{\"documentationLanguage\":\"en\"}");

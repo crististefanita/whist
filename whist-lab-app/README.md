@@ -56,7 +56,8 @@ SESSION -->|traduce pentru| REF["Referință J2ObjC"]
 <details>
 <summary>Legendă și limite</summary>
 
-GameSession validează comenzile înaintea schimbării stării; fiecare renderer consumă proiecția publică. iOS găzduiește același renderer local inclus ca browserul static, iar J2ObjC este folosit numai de testele de referință. Persistența restaurează numai informația disponibilă în schema salvării.
+- GameSession validează comenzile înaintea schimbării stării; fiecare renderer consumă proiecția publică. iOS găzduiește același renderer local inclus ca browserul static, iar J2ObjC este folosit numai de testele de referință.
+- Persistența restaurează numai informația disponibilă în schema salvării.
 
 </details>
 

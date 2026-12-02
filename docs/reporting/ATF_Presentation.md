@@ -27,7 +27,8 @@ flowchart LR
 <details>
 <summary>Legendă: selecție și completitudine</summary>
 
-Selecția decide ce invocări sunt prezentate și declară omisiunile. Gruparea păstrează toate comparațiile obligatorii ale invocărilor selectate, cu identitatea și verdictul original.
+- Selecția decide ce invocări sunt prezentate și declară omisiunile.
+- Gruparea păstrează toate comparațiile obligatorii ale invocărilor selectate, cu identitatea și verdictul original.
 
 </details>
 
@@ -106,7 +107,8 @@ flowchart LR
 <details>
 <summary>Legendă: inputul și randarea au proprietari diferiți</summary>
 
-Selecția păstrează invocări întregi și omisiuni explicite. Schimbarea proprietarului afișat, deschiderea unui grup sau a unei capturi trebuie să păstreze accesul la conținutul complet; implementarea generică și optimizarea ei se califică la responsabilul bibliotecii.
+- Selecția păstrează invocări întregi și omisiuni explicite.
+- Schimbarea proprietarului afișat, deschiderea unui grup sau a unei capturi trebuie să păstreze accesul la conținutul complet; implementarea generică și optimizarea ei se califică la responsabilul bibliotecii.
 
 </details>
 

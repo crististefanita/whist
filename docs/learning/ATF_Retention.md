@@ -17,7 +17,8 @@ ANALYSIS -->|generalizează| RULE[Regulă verificabilă]
 <details>
 <summary>Legendă și limite</summary>
 
-Arhiva păstrează proveniența, partiția și integritatea datelor. O selecție pentru analiză nu schimbă sursele acceptate și nu resetează statutul unui lot rezervat deja consumat.
+- Arhiva păstrează proveniența, partiția și integritatea datelor.
+- O selecție pentru analiză nu schimbă sursele acceptate și nu resetează statutul unui lot rezervat deja consumat.
 
 </details>
 

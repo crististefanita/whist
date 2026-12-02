@@ -18,7 +18,9 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilități la execuție și verificare</summary>
 
-Aplicația de producție conține rendererul comun, fonturile, cărțile și motorul. Puntea Java–nativ anterioară și GameStore sunt limitate la ținta de teste de referință; nu sunt un al doilea runtime de producție. RAG rămâne suspendat pentru iOS cât timp se califică acest adaptor local.
+- Aplicația de producție conține rendererul comun, fonturile, cărțile și motorul.
+- Puntea Java–nativ anterioară și GameStore sunt limitate la ținta de teste de referință; nu sunt un al doilea runtime de producție.
+- RAG rămâne suspendat pentru iOS cât timp se califică acest adaptor local.
 
 </details>
 

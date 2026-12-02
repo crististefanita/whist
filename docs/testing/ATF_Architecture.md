@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legendă: contractul precede instrumentul</summary>
 
-Nivelul depinde de colaborarea reală necesară verificării. Un fișier arhivat, un raport sau numele pachetului nu transformă un test într-o execuție E2E.
+- Nivelul depinde de colaborarea reală necesară verificării.
+- Un fișier arhivat, un raport sau numele pachetului nu transformă un test într-o execuție E2E.
 
 </details>
 

@@ -19,7 +19,8 @@ flowchart LR
 <details>
 <summary>Legendă: selecții cu scop diferit</summary>
 
-Colecția restrânge cazurile la proprietatea schimbată. Evaluarea unei politici adaugă un protocol și date rezervate, iar verificarea Android adaugă un dispozitiv; fiecare păstrează propriile limite și rezultat.
+- Colecția restrânge cazurile la proprietatea schimbată.
+- Evaluarea unei politici adaugă un protocol și date rezervate, iar verificarea Android adaugă un dispozitiv; fiecare păstrează propriile limite și rezultat.
 
 </details>
 
@@ -172,7 +173,10 @@ flowchart LR
 <details>
 <summary>Legendă: admiterea conservatoare a dependențelor</summary>
 
-Muchiile descriu dependențe executabile la nivel de clasă sau modul, nu urmărirea metodelor la execuție. Responsabilitățile mixte pot selecta, așadar, mai mulți consumatori decât folosește o singură execuție. Rădăcinile lipsă, politica schimbată, hash-urile învechite, sursele omise, furnizorii generați nedeclarați și intrările fără responsabil selectează toți responsabilii ATF. Un raport istoric fără această politică nu poate inițializa reutilizarea selectivă după dependențe.
+- Muchiile descriu dependențe executabile la nivel de clasă sau modul, nu urmărirea metodelor la execuție.
+- Responsabilitățile mixte pot selecta, așadar, mai mulți consumatori decât folosește o singură execuție.
+- Rădăcinile lipsă, politica schimbată, hash-urile învechite, sursele omise, furnizorii generați nedeclarați și intrările fără responsabil selectează toți responsabilii ATF.
+- Un raport istoric fără această politică nu poate inițializa reutilizarea selectivă după dependențe.
 
 </details>
 
@@ -212,7 +216,10 @@ flowchart LR
 <details>
 <summary>Legendă: compilarea, execuția și reutilizarea rămân separate</summary>
 
-O singură compilare Maven poate servi mai multe colecții primare. Un receipt reutilizat își păstrează identificatorii invocărilor și proveniența originale; nu este o execuție nouă. După partiționare, prefixul containerului de suită se schimbă, iar identificatorii finali Jupiter și rezultatele rămân comparabile. Măsurați separat pregătirea și execuția colecțiilor și declarați identitățile lipsă sau nou adăugate la verificarea parității.
+- O singură compilare Maven poate servi mai multe colecții primare.
+- Un receipt reutilizat își păstrează identificatorii invocărilor și proveniența originale; nu este o execuție nouă.
+- După partiționare, prefixul containerului de suită se schimbă, iar identificatorii finali Jupiter și rezultatele rămân comparabile.
+- Măsurați separat pregătirea și execuția colecțiilor și declarați identitățile lipsă sau nou adăugate la verificarea parității.
 
 </details>
 
@@ -255,11 +262,16 @@ flowchart LR
 <details>
 <summary>Legendă: execuția și republicarea rămân distincte</summary>
 
-- Invocările finalizate păstrează intrările neutre, comparațiile evaluate, temporizarea originală a fazelor și diagnosticele în fișiere de captură imuabile. Un checkpoint JUnit independent sigilează acei octeți după evenimentele de înregistrare și rezultat.
-- Reluarea execută numai ID-urile unice nerezolvate. Descoperirea suitei curente admite populația originală, inclusiv identitățile parametrizate și imbricate; populațiile dinamice necunoscute, capturile lipsă, schimbările sursei și erorile responsabilului refuză reluarea.
-- [Publicatorul](../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republică valorile originale admise prin Reporting, alături de rezultatele proaspete ale reluării. O reluare eșuată rămâne FAIL; raportul original nu este editat niciodată.
-- Extent-ul canonic rămâne autonom, cu valori complete și hash-urile provenienței. Indexul însoțitor leagă încercările imuabile prin căi relative; un prefix reconstruit după întreruperea procesului este etichetat explicit ca republicare.
-- Reutilizarea unui responsabil recuperat și trecut verifică și păstrează artefactele sigilate ale încercărilor. Compilarea, responsabilul complet și invocările au reguli separate de reutilizare; generarea nouă a probelor testChanges execută fiecare control declarat; recuperarea focalizată a unei probe urmează același contract de capturi neutre, cu identități suplimentare pentru Git, selectori și compilator.
+- Invocările finalizate păstrează intrările neutre, comparațiile evaluate, temporizarea originală a fazelor și diagnosticele în fișiere de captură imuabile.
+- Un checkpoint JUnit independent sigilează acei octeți după evenimentele de înregistrare și rezultat.
+- Reluarea execută numai ID-urile unice nerezolvate.
+- Descoperirea suitei curente admite populația originală, inclusiv identitățile parametrizate și imbricate; populațiile dinamice necunoscute, capturile lipsă, schimbările sursei și erorile responsabilului refuză reluarea.
+- [Publicatorul](../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republică valorile originale admise prin Reporting, alături de rezultatele proaspete ale reluării.
+- O reluare eșuată rămâne FAIL; raportul original nu este editat niciodată.
+- Extent-ul canonic rămâne autonom, cu valori complete și hash-urile provenienței.
+- Indexul însoțitor leagă încercările imuabile prin căi relative; un prefix reconstruit după întreruperea procesului este etichetat explicit ca republicare.
+- Reutilizarea unui responsabil recuperat și trecut verifică și păstrează artefactele sigilate ale încercărilor.
+- Compilarea, responsabilul complet și invocările au reguli separate de reutilizare; generarea nouă a probelor testChanges execută fiecare control declarat; recuperarea focalizată a unei probe urmează același contract de capturi neutre, cu identități suplimentare pentru Git, selectori și compilator.
 
 </details>
 
@@ -301,7 +313,10 @@ flowchart LR
 <details>
 <summary>Legendă: reutilizarea compilatorului păstrează dovezile independente de execuție</summary>
 
-ReuseFrom poate reutiliza compilarea între snapshot-uri de execuție diferite. ResumeFrom cere în continuare același snapshot complet și spațiul său păstrat. Parametrii de mediu neacceptați nu împrumută ieșiri din cache; generarea întreruptă a classpath-ului se poate relua local din compilarea admisă. Timpul de pregătire și execuția testelor se raportează separat.
+- ReuseFrom poate reutiliza compilarea între snapshot-uri de execuție diferite.
+- ResumeFrom cere în continuare același snapshot complet și spațiul său păstrat.
+- Parametrii de mediu neacceptați nu împrumută ieșiri din cache; generarea întreruptă a classpath-ului se poate relua local din compilarea admisă.
+- Timpul de pregătire și execuția testelor se raportează separat.
 
 </details>
 
@@ -342,7 +357,9 @@ flowchart LR
 <details>
 <summary>Legendă: readmiterea păstrează execuția respinsă</summary>
 
-Captura observațiilor demonstrează ce s-a schimbat la limita originală. Selecția responsabililor determină apoi ce mai trebuie verificat pe sursa livrată. O rulare nouă trebuie să treacă propria verificare finală a snapshot-ului; readmiterea nu poate ascunde încă o editare concurentă sau califica o colecție eșuată.
+- Captura observațiilor demonstrează ce s-a schimbat la limita originală.
+- Selecția responsabililor determină apoi ce mai trebuie verificat pe sursa livrată.
+- O rulare nouă trebuie să treacă propria verificare finală a snapshot-ului; readmiterea nu poate ascunde încă o editare concurentă sau califica o colecție eșuată.
 
 </details>
 
@@ -401,7 +418,9 @@ flowchart LR
 <details>
 <summary>Legendă: măsurători și autoritate</summary>
 
-Intervalele ceasului explică un cost observat; recipisele octeților legate de sursă autorizează reutilizarea. Coordonarea rămasă include admiterea rădăcinilor și costul măsurării. Probele de componentă reconciliază numărul și intervalele cu hash-uri independente; nu califică performanța pe orice calculator sau alocările randării.
+- Intervalele ceasului explică un cost observat; recipisele octeților legate de sursă autorizează reutilizarea.
+- Coordonarea rămasă include admiterea rădăcinilor și costul măsurării.
+- Probele de componentă reconciliază numărul și intervalele cu hash-uri independente; nu califică performanța pe orice calculator sau alocările randării.
 
 </details>
 

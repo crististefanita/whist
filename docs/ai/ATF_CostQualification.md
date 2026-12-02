@@ -28,7 +28,10 @@ flowchart LR
 <details>
 <summary>Legendă: ce intră în măsurare</summary>
 
-Pregătirea jocului, încălzirea și publicarea fișierelor sunt în afara intervalului măsurat. Intervalul include proiecția observației, apelul deciziei și citirea contoarelor. Identitatea acțiunii se compară cu apelul fără instrumentare; legalitatea se verifică separat prin contractul regulilor. Rezultatul reține observația permisă, fără mâinile reale ale adversarilor.
+- Pregătirea jocului, încălzirea și publicarea fișierelor sunt în afara intervalului măsurat.
+- Intervalul include proiecția observației, apelul deciziei și citirea contoarelor.
+- Identitatea acțiunii se compară cu apelul fără instrumentare; legalitatea se verifică separat prin contractul regulilor.
+- Rezultatul reține observația permisă, fără mâinile reale ale adversarilor.
 
 </details>
 

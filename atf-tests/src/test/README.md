@@ -17,7 +17,9 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și limita verificării</summary>
 
-Un control negativ trecut demonstrează refuzul cerut al gărzii; nu transformă un eșec al aplicației în PASS. Martorul valid inițial, condiția schimbată, diagnosticul observat și aserțiunea rămân atribuibile aceluiași test. Publicarea și acceptanța raportului randat au verificări proprii.
+- Un control negativ trecut demonstrează refuzul cerut al gărzii; nu transformă un eșec al aplicației în PASS.
+- Martorul valid inițial, condiția schimbată, diagnosticul observat și aserțiunea rămân atribuibile aceluiași test.
+- Publicarea și acceptanța raportului randat au verificări proprii.
 
 </details>
 

@@ -19,8 +19,10 @@ flowchart LR
 <summary>Legendă — responsabilitate înainte de execuție</summary>
 
 - O modificare de sursă selectează consumatorii prin [contractul dependențelor](ATF_Collections.md#selecția-după-dependențe-executabile), nu printr-o listă dedusă din numele fișierelor.
-- Dovezile reutilizate își păstrează identitățile invocărilor și octeții raportului original. O execuție nouă are un certificat nou legat de surse.
-- Rezultatul unei componente dovedește granița exercitată. Fonturile, interacțiunea tactilă și callback-urile sistemului necesită acceptare randată separată când li se modifică contractele.
+- Dovezile reutilizate își păstrează identitățile invocărilor și octeții raportului original.
+- O execuție nouă are un certificat nou legat de surse.
+- Rezultatul unei componente dovedește granița exercitată.
+- Fonturile, interacțiunea tactilă și callback-urile sistemului necesită acceptare randată separată când li se modifică contractele.
 
 </details>
 

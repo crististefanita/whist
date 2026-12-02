@@ -17,16 +17,17 @@ flowchart LR
 <details>
 <summary>Legendă: sursă, contract și lacună</summary>
 
-O regulă stabilă are un singur document responsabil. Feedback-ul păstrează diferența rămasă și criteriul de închidere; rezultatul unei rulări se arhivează separat și nu devine automat contract.
+- O regulă stabilă are un singur document responsabil.
+- Feedback-ul păstrează diferența rămasă și criteriul de închidere; rezultatul unei rulări se arhivează separat și nu devine automat contract.
 
 </details>
 
 ## Organizarea ghidurilor
 
-- Rădăcina docs păstrează indexul ariilor, iar fiecare arie are un singur README de orientare.
+- Rădăcina docs deține indexul ariilor; README-ul fiecărei arii explică limita și trimite cititorul la ghidul responsabil.
 - Gruparea urmărește întrebările și responsabilitățile cititorului: joc, decizie, învățare, testare, publicare, platformă, guvernanță și feedback.
 - Ghidurile complementare ale aceleiași arii stau împreună; un subdirector nou cere o responsabilitate distinctă și mai multe documente care o justifică.
-- Un interval orientativ de trei până la șapte documente pe arie ajută scanarea. Volumul, coeziunea și traseul de lectură decid când se consolidează sau se separă o arie.
+- Grupează documentele după responsabilitate și traseu de lectură; separă o zonă când proprietatea devine neclară, nu pentru o țintă de număr de fișiere.
 - Un fișier nou apare când deține un contract sau un proces propriu; un titlu ori un exemplu suplimentar poate rămâne secțiune.
 - Un ghid care unește două mecanisme indică limitele lor și trimite la proprietarul fiecărui contract.
 - Indexul priorităților din `docs/feedback/README.md` separă pachetele de lucru offline de pragurile de acceptanță/cercetare. ID-urile sunt unice între categorii, scorurile 1–100 descresc în fiecare tabel, iar legăturile locale către proprietari includ fragmente valide; [testul de guvernanță](../../atf-tests/src/test/java/atf/tests/governance/documentation/feedback/FeedbackIndexGovernanceTest.java) verifică toate tabelele și cazurile negative.
@@ -104,10 +105,19 @@ Ghidurile edițiilor folosesc limba ramurii la căile canonice. Traducerea preze
 
 - O diagramă răspunde unei întrebări și folosește concepte scurte, cu verbe pe muchii.
 - Fluxurile și dependențele noi preferă lectura stânga–dreapta; stările și ordinea temporală folosesc forma potrivită relației.
-- O singură legendă pliabilă urmează imediat diagrama și explică sensul și limita relațiilor.
-- Clasele, listele lungi și detaliile de dependență rămân în legendă sau în ghidul responsabil.
+- Fiecare diagramă Mermaid este urmată imediat de un bloc `<details>` închis, fără `open`; rezumatul explicit începe cu **Legendă** și numește scopul.
+- Explică relațiile, proprietatea și limitele dovezii prin bullets `- ` la primul nivel: un punct concis per bullet, cu o continuare indentată numai pentru același punct.
+- Păstrează paragrafele, tabelele, exemplele de cod și secțiunile imbricate în afara legendei; trimite la ghidul responsabil sau folosește un bloc de referință separat pentru un inventar lung.
+- Aplică acest contract întregului inventar de documente, inclusiv README-urilor de module și indexurilor de livrare. Exemplele Markdown din blocuri de cod rămân exemple, nu diagrame randate.
 - Tabelele compară informații paralele; două tabele principale au între ele o explicație sau o secțiune cu alt rol.
 - O hartă de dependențe se confruntă cu POM-urile, distingând execuția, testarea și propagarea opțională.
+
+| Diagnostic | Corecția necesară |
+|---|---|
+| `DOC-DIAG-LEGEND` | Refă blocul colapsat imediat, rezumatul explicit și delimitatorul de închidere. |
+| `DOC-DIAG-LEGEND-BULLETS` | Înlocuiește conținutul nestructurat sau gol al legendei cu bullets concise despre responsabilitate și limită. |
+
+[Guvernanța diagramelor](../../atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationDiagramGovernanceTest.java) scanează inventarul live. [Regresiile parserului](../../atf-tests/src/test/java/atf/tests/governance/documentation/diagram/DocumentationLegendRulesUnitTest.java) acoperă combinațiile de sintaxă; [componentele CLI](../../atf-tests/src/test/java/atf/tests/governance/documentation/cli/DocumentationGovernanceCliComponentTest.java) compară diagnosticele scanării complete și ale selecției pe fișier, fără modificarea sursei.
 
 ## Conținut stabil și date variabile
 

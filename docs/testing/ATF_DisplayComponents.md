@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legendă: aceeași cale de verificare pentru date simulate și capturate</summary>
 
-Fixture-ul descrie regiuni măsurate, fără să apeleze algoritmul de layout al aplicației. Decodorul consumă un singur XML; E2E deține capturarea, iar componenta deține interpretarea acelei observații.
+- Fixture-ul descrie regiuni măsurate, fără să apeleze algoritmul de layout al aplicației.
+- Decodorul consumă un singur XML; E2E deține capturarea, iar componenta deține interpretarea acelei observații.
 
 </details>
 
@@ -182,7 +183,9 @@ flowchart LR
 <details>
 <summary>Legendă: observația și așteptarea rămân independente</summary>
 
-Observația portabilă păstrează cadrele în pixeli, regiunile vizibile, limitele liniilor și elidarea. Densitatea normalizează continuitatea o singură dată. Oracolul respinge conținutul tăiat chiar dacă planurile cadrelor așteptate și efective sunt egale.
+- Observația portabilă păstrează cadrele în pixeli, regiunile vizibile, limitele liniilor și elidarea.
+- Densitatea normalizează continuitatea o singură dată.
+- Oracolul respinge conținutul tăiat chiar dacă planurile cadrelor așteptate și efective sunt egale.
 
 </details>
 

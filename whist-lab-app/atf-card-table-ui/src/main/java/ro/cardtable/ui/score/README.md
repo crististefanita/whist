@@ -21,7 +21,8 @@ flowchart LR
 <summary>Legendă</summary>
 
 - Adaptorul jocului deține valorile confirmate și identitățile rândurilor; widgeturile Android și browserul consumă același conținut neutru.
-- Callback-ul detaliilor întoarce identitatea rândului către adaptor. Widgeturile nu modifică jocul și nu calculează puncte.
+- Callback-ul detaliilor întoarce identitatea rândului către adaptor.
+- Widgeturile nu modifică jocul și nu calculează puncte.
 
 </details>
 

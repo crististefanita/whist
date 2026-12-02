@@ -38,7 +38,8 @@ flowchart LR
 <details>
 <summary>Legendă: coordonare și implementare</summary>
 
-Un lansator alege modulele, parametrii și resursele. Motorul și laboratorul dețin jocul și evaluarea offline, infrastructura Android deține dispozitivul, iar consumatorul raportării deține datele publicate.
+- Un lansator alege modulele, parametrii și resursele.
+- Motorul și laboratorul dețin jocul și evaluarea offline, infrastructura Android deține dispozitivul, iar consumatorul raportării deține datele publicate.
 
 </details>
 

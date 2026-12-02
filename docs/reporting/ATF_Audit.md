@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legendă: același conținut, verificări distincte</summary>
 
-Auditul datelor verifică proprietatea și valorile publicate. Revizia interactivă verifică accesul la acele valori, capturi și stări ale prezentării; ea nu execută din nou jocul.
+- Auditul datelor verifică proprietatea și valorile publicate.
+- Revizia interactivă verifică accesul la acele valori, capturi și stări ale prezentării; ea nu execută din nou jocul.
 
 </details>
 
@@ -115,9 +116,11 @@ flowchart LR
 <details>
 <summary>Legendă: execuție nouă și captură originală</summary>
 
-Receipt-ul JUnit este independent de receipt-ul publicat în HTML. [Confruntarea](../../atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java) refuză identități lipsă, suplimentare ori duplicate și verdicte diferite; totalurile egale nu sunt suficiente.
-
-Fiecare responsabil primar de componente are un HTML canonic, propriul receipt și inventarul comun al surselor. Receipt-ul de componente pe sursă declară separat `apkQualification`; asocierea cu APK-ul cere calificarea candidatului. [Indexul versiunii active](../../release/README.md) păstrează rapoartele și identitățile concrete.
+- Receipt-ul JUnit este independent de receipt-ul publicat în HTML.
+- [Confruntarea](../../atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java) refuză identități lipsă, suplimentare ori duplicate și verdicte diferite; totalurile egale nu sunt suficiente.
+- Fiecare responsabil primar de componente are un HTML canonic, propriul receipt și inventarul comun al surselor.
+- Receipt-ul de componente pe sursă declară separat `apkQualification`; asocierea cu APK-ul cere calificarea candidatului.
+- [Indexul versiunii active](../../release/README.md) păstrează rapoartele și identitățile concrete.
 
 </details>
 
@@ -222,7 +225,9 @@ flowchart LR
 <details>
 <summary>Legendă: rezultatul testului și rezultatul publicării</summary>
 
-Publicarea nu rescrie rezultatele JUnit și nu transformă o comparație eșuată în PASS. Jurnalul capturilor și chitanța JUnit originală rămân independente de promovarea HTML. Un candidat păstrat este dovadă de diagnostic, nu raport canonic calificat.
+- Publicarea nu rescrie rezultatele JUnit și nu transformă o comparație eșuată în PASS.
+- Jurnalul capturilor și chitanța JUnit originală rămân independente de promovarea HTML.
+- Un candidat păstrat este dovadă de diagnostic, nu raport canonic calificat.
 
 </details>
 

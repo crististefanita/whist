@@ -19,7 +19,8 @@ flowchart LR
 <details>
 <summary>Legendă: proprietatea datelor</summary>
 
-Acțiunea, observația, comparația și captura sunt fapte distincte, asociate aceleiași invocări și stări. Rendererul proiectează rezultatul evaluat fără să execute din nou oracolul sau să deducă succesul dintr-o imagine.
+- Acțiunea, observația, comparația și captura sunt fapte distincte, asociate aceleiași invocări și stări.
+- Rendererul proiectează rezultatul evaluat fără să execute din nou oracolul sau să deducă succesul dintr-o imagine.
 
 </details>
 

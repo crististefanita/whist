@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legendă: proiecția reală și adaptorul grafic de test</summary>
 
-Tabelul și geometria provin din aplicație. Fontul și desenarea sunt ale gazdei; oracolul compară valorile, limitele și pixelii, inclusiv după scrierea și recitirea checkpoint-ului ori PNG-ului.
+- Tabelul și geometria provin din aplicație.
+- Fontul și desenarea sunt ale gazdei; oracolul compară valorile, limitele și pixelii, inclusiv după scrierea și recitirea checkpoint-ului ori PNG-ului.
 
 </details>
 

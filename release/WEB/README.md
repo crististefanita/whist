@@ -24,7 +24,9 @@ flowchart LR
 <details>
 <summary>Legendă: limitele dovezilor</summary>
 
-Componentele dețin combinațiile și cazurile negative deliberate, fără poze. Unitățile prealabile nu au Extent. E2E-ul scurt ilustrează acțiuni și observații reale; planurile logice egale nu dovedesc fonturile desenate nativ.
+- Componentele dețin combinațiile și cazurile negative deliberate, fără poze.
+- Unitățile prealabile nu au Extent.
+- E2E-ul scurt ilustrează acțiuni și observații reale; planurile logice egale nu dovedesc fonturile desenate nativ.
 
 </details>
 

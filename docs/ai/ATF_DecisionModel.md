@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legendă: separarea responsabilităților</summary>
 
-Politica vede mâna proprie și prefixul public. Simulatorul poate construi mâini ipotetice, iar o gardă poate enumera un domeniu finit; aceste operații nu introduc mâinile adverse reale în observație.
+- Politica vede mâna proprie și prefixul public.
+- Simulatorul poate construi mâini ipotetice, iar o gardă poate enumera un domeniu finit; aceste operații nu introduc mâinile adverse reale în observație.
 
 </details>
 
@@ -135,7 +136,8 @@ flowchart LR
 <details>
 <summary>Legendă: limitele garanției</summary>
 
-Lipsa unui certificat păstrează fallback-ul și nu dovedește că alternativa este greșită. O enumerare incompletă sau un buget epuizat nu poate certifica o decizie.
+- Lipsa unui certificat păstrează fallback-ul și nu dovedește că alternativa este greșită.
+- O enumerare incompletă sau un buget epuizat nu poate certifica o decizie.
 
 </details>
 

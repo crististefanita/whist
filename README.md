@@ -4,46 +4,10 @@
 
 Whist Lab este un joc local de levate pentru 3–6 jucători și un laborator pentru verificarea regulilor, interfețelor și politicilor sale de joc. Edițiile Android și browser folosesc același motor Java; proiectul păstrează corectitudinea jocului, comportamentul randat și calificarea livrării ca responsabilități de verificare distincte.
 
-### Module pe scurt — responsabilități
-
-| Zonă | Module sau căi sursă | Responsabilitate |
-|---|---|---|
-| Reguli și politici | `game-core`, `whist-presentation`, `ai-lab`, `card-table-names` | Comenzi legale, punctaj, proiecții Whist și evaluarea offline a politicilor. |
-| Prezentare comună | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Contracte portabile pentru masă, cu adaptoare de randare Android și Web. |
-| Aplicații | `app`, `ios/` | Clientul Android și o gazdă locală iOS WebKit; rendererul browserului și interfața inclusă în iOS provin din `card-table-web`. |
-| Verificare | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Validarea regulilor, scenarii Android, dovezi pentru componente și guvernanța proiectului. |
-| Livrare | `release-tools`, `scripts/`, `release/` | Calificare RAG, orchestrarea buildului și dosarul livrării curente. |
-
-Aplicația iOS locală reutilizează interfața de browser inclusă; `ios-bridge` susține teste independente de referință ale motorului tradus. Calificarea release-ului iOS rămâne suspendată, iar paritatea funcțională și vizuală Android–iOS nu este demonstrată. [Scopul iOS](docs/platform/ATF_iOSDelivery.md)
-
-<details>
-<summary><strong>Stack tehnologic — execuție, raportare și verificare</strong></summary>
-
-| Tehnologie | Responsabilitate în Whist | Declarație canonică |
-|---|---|---|
-| Java 21 · ținte de bytecode Java 17 | ATF-ul Maven, validarea și uneltele de livrare rulează pe Java 21; modulele Android și Gradle comune țintesc Java 17. | [Compilatorul Maven](pom.xml) · [Modulul UI Android](whist-lab-app/atf-card-table-ui/build.gradle) |
-| Maven · Gradle 9.6.1 | Maven deține reactorul ATF; wrapperul Gradle fixat construiește aplicația Android, prezentarea comună și modulele JVM pentru politici. | [Reactorul Maven](pom.xml) · [Wrapperul Gradle](whist-lab-app/gradle/wrapper/gradle-wrapper.properties) |
-| Android Gradle Plugin 9.5.0 · Android SDK 36 | Construiește aplicația nativă și componentele reutilizabile ale mesei Android. | [Buildul Gradle](whist-lab-app/build.gradle) · [Aplicația Android](whist-lab-app/app/build.gradle) |
-| SwiftUI · WKWebView · Xcode | Găzduiește local interfața comună completă; stocarea și randarea platformei cer acceptanță nativă. | [Proiectul nativ](ios/project.yml) · [Workflow iOS](.github/workflows/ios.yml) |
-| TeaVM 0.15.0 | Compilează traseul Java al jocului pentru execuția în browser și inclusă în iOS. | [Dependențele browserului](atf-ui-browser/pages/teavm-dependencies.xml) |
-| Web App Manifest · Service Worker | Instalează ediția de browser pe ecranul principal și admite un runtime offline complet, verificat prin hash. | [Ediția Web instalabilă](atf-ui-browser/README.md#instalare-pe-iphone-android-sau-desktop) |
-| J2ObjC 3.1 | Traduce motorul pentru teste de conformitate de referință; nu este legat în interfața iOS de producție. | [Pregătirea de referință](ios/scripts/prepare-shared-core.sh) |
-| JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Teste Maven de guvernanță/scenarii și teste Gradle unitare/de componente. | [Versiunile Maven](pom.xml) · [Fixture-uri de audit Gradle](whist-lab-app/test-audit/build.gradle) |
-| ATF Reporting · ExtentReports 5.1.2 | Publică HTML auditabil pentru suitele selectate de componente și platformă. Testele unitare rămân în afara Extent. | [Contractul bibliotecii de raportare](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
-| Playwright Java 1.49.0 · Node.js | Interacțiune headless cu browserul, verificări ale site-ului static și unelte offline pentru politici. | [Dependența Playwright](atf-tests/pom.xml) · [Verificări browser](atf-ui-browser/README.md) · [Laboratorul AI](whist-lab-app/ai-lab/README.md) |
-| GitHub Actions | Construiește și publică ediția statică din browser din `main`; oferă calificarea componentelor cu sursa fixată și un workflow nativ iOS separat de inginerie. | [Workflow Pages](.github/workflows/whist-pages.yml) · [Calificarea componentelor](.github/workflows/whist-components.yml) · [Inginerie iOS](.github/workflows/ios.yml) |
-| PowerShell 7 | Coordonează verificarea izolată, RAG și pregătirea livrării. | [Punctele de intrare ale scripturilor](scripts/README.md) · [Uneltele de release](release-tools/README.md) |
-
-Versiunile rezumă declarațiile curente din build; POM-urile, fișierele Gradle și manifestele legate rămân autoritative.
-
-</details>
-
 ## Jocul
 
 - **[Descarcă APK 0.26.0](https://github.com/crististefanita/whist/releases/download/v0.26.0/WhistLab-0.26.0.apk)**
 - **[Joacă pe iPhone, Android sau desktop](https://crististefanita.github.io/whist/)**
-
-Android instalează APK-ul de mai sus. Pe iPhone sau iPad, deschide legătura Web în Safari și folosește **Partajare → Adaugă pe ecranul principal** (activează **Deschide ca aplicație Web** dacă este disponibil). Deschide aplicația Web instalată o dată online pentru a pregăti jocul offline; profilul și partida rămân în stocarea locală a site-ului. [Instalare și stocare](atf-ui-browser/README.md#instalare-pe-iphone-android-sau-desktop)
 
 ## Harta modulelor
 
@@ -71,15 +35,38 @@ flowchart LR
 <details>
 <summary>Legendă — comenzi, stare și afișare</summary>
 
-- Fluxul descrie responsabilități la execuție, fără a reprezenta dependențe de build. Motorul validează comenzile și expune starea; adaptoarele dețin interacțiunea cu ecranul și măsurătorile de platformă.
-- Android folosește interfața nativă a mesei. Browserul rulează printr-un server JVM local sau un Web Worker TeaVM; iOS local include interfața statică și motorul complet în WKWebView, fără backend de joc.
+- Fluxul descrie responsabilități la execuție, fără a reprezenta dependențe de build.
+- Motorul validează comenzile și expune starea; adaptoarele dețin interacțiunea cu ecranul și măsurătorile de platformă.
+- Android folosește interfața nativă a mesei.
+- Browserul rulează printr-un server JVM local sau un Web Worker TeaVM; iOS local include interfața statică și motorul complet în WKWebView, fără backend de joc.
 - Contractele portabile de geometrie și tipografie cer verificări randate separate pentru fonturi, insets și ținte tactile. [Contractul Android–Web](atf-ui-browser/README.md#what-android-and-web-share)
 
 </details>
 
+<details>
+<summary>Instalare și stocare locală</summary>
+
+- Android instalează APK-ul de mai sus.
+- Pe iPhone sau iPad, deschide legătura Web în Safari și folosește **Partajare → Adaugă pe ecranul principal** (activează **Deschide ca aplicație Web** dacă este disponibil).
+- Deschide aplicația Web instalată o dată online pentru a pregăti jocul offline; profilul și partida rămân în stocarea locală a site-ului. [Instalare și stocare](atf-ui-browser/README.md#instalare-pe-iphone-android-sau-desktop)
+
+</details>
+
+### Module pe scurt — responsabilități
+
+| Zonă | Module sau căi sursă | Responsabilitate |
+|---|---|---|
+| Reguli și politici | `game-core`, `whist-presentation`, `ai-lab`, `card-table-names` | Comenzi legale, punctaj, proiecții Whist și evaluarea offline a politicilor. |
+| Prezentare comună | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Contracte portabile pentru masă, cu adaptoare de randare Android și Web. |
+| Aplicații | `app`, `ios/` | Clientul Android și o gazdă locală iOS WebKit; rendererul browserului și interfața inclusă în iOS provin din `card-table-web`. |
+| Verificare | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Validarea regulilor, scenarii Android, dovezi pentru componente și guvernanța proiectului. |
+| Livrare | `release-tools`, `scripts/`, `release/` | Calificare RAG, orchestrarea buildului și dosarul livrării curente. |
+
+Aplicația iOS locală reutilizează interfața de browser inclusă; `ios-bridge` susține teste independente de referință ale motorului tradus. Calificarea release-ului iOS rămâne suspendată, iar paritatea funcțională și vizuală Android–iOS nu este demonstrată. [Scopul iOS](docs/platform/ATF_iOSDelivery.md)
+
 ### Motorul și platformele
 
-Această hartă arată dependențele directe ale aplicațiilor native. Traseul browserului este descris mai sus; puntea iOS experimentală rămâne vizibilă deoarece este declarată în buildul Gradle implicit.
+Această hartă evidențiază dependențele aplicațiilor față de motor și rendererul inclus în iOS. Traseul browserului este descris mai sus; puntea iOS experimentală rămâne vizibilă deoarece este declarată în buildul Gradle implicit.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
@@ -105,9 +92,12 @@ flowchart LR
 <details>
 <summary>Legendă — direcția dependențelor și scopul release-ului</summary>
 
-- Săgețile pleacă de la consumator spre dependență. Inventarul modulelor și configurațiile dependențelor de mai jos sunt verificate față de POM-uri și fișierele Gradle.
-- `game-core` deține regulile, calculul scorului și deciziile AI. O politică de joc primește mâna proprie și informațiile publice ale mesei; evaluarea offline aparține `ai-lab`.
-- Android deține ecranele, preferințele și checkpointurile. iOS include aceeași interfață comună completă și același motor folosite de adaptorul static de browser. Puntea Java susține testele de referință; randarea nativă, persistența și distribuția semnată păstrează criterii separate de acceptanță. [Scopul platformei](docs/platform/ATF_iOSDelivery.md)
+- Săgețile pleacă de la consumator spre dependență.
+- Inventarul modulelor și configurațiile dependențelor de mai jos sunt verificate față de POM-uri și fișierele Gradle.
+- `game-core` deține regulile, calculul scorului și deciziile AI.
+- O politică de joc primește mâna proprie și informațiile publice ale mesei; evaluarea offline aparține `ai-lab`.
+- Android deține ecranele, preferințele și checkpointurile. iOS include aceeași interfață comună completă și același motor folosite de adaptorul static de browser.
+- Puntea Java susține testele de referință; randarea nativă, persistența și distribuția semnată păstrează criterii separate de acceptanță. [Scopul platformei](docs/platform/ATF_iOSDelivery.md)
 
 </details>
 
@@ -187,9 +177,12 @@ flowchart LR
 <details>
 <summary>Legendă — ce demonstrează calificarea</summary>
 
-- Gradle construiește aplicația Android și rulează verificări JVM. Maven adaugă modulele ATF, scenariile Android și guvernanța proiectului; probele de browser urmează ghidul adaptorului lor.
-- Extent înregistrează aserțiuni și diagnostice pentru verificările selectate. Un rezultat de componentă nu înlocuiește geometria pictată sau comportamentul pe dispozitiv.
-- Calificarea RAG asociază verificările selectate cu identitatea sursei și a candidatului. Dosarul păstrează proveniența APK, calificarea și verificarea descărcării; este evidența versiunii, fără a deveni o prezentare generală a proiectului. [Contract de calificare](docs/testing/ATF_ReleaseQualification.md)
+- Gradle construiește aplicația Android și rulează verificări JVM.
+- Maven adaugă modulele ATF, scenariile Android și guvernanța proiectului; probele de browser urmează ghidul adaptorului lor.
+- Extent înregistrează aserțiuni și diagnostice pentru verificările selectate.
+- Un rezultat de componentă nu înlocuiește geometria pictată sau comportamentul pe dispozitiv.
+- Calificarea RAG asociază verificările selectate cu identitatea sursei și a candidatului.
+- Dosarul păstrează proveniența APK, calificarea și verificarea descărcării; este evidența versiunii, fără a deveni o prezentare generală a proiectului. [Contract de calificare](docs/testing/ATF_ReleaseQualification.md)
 
 </details>
 
@@ -200,6 +193,28 @@ Din rădăcina repository-ului, folosește Java 21, PowerShell 7 și Node.js. Co
 ```powershell
 .\scripts\run-whist-collection.ps1 -Collection quick
 ```
+
+<details>
+<summary><strong>Stack tehnologic — execuție, raportare și verificare</strong></summary>
+
+| Tehnologie | Responsabilitate în Whist | Declarație canonică |
+|---|---|---|
+| Java 21 · ținte de bytecode Java 17 | ATF-ul Maven, validarea și uneltele de livrare rulează pe Java 21; modulele Android și Gradle comune țintesc Java 17. | [Compilatorul Maven](pom.xml) · [Modulul UI Android](whist-lab-app/atf-card-table-ui/build.gradle) |
+| Maven · Gradle 9.6.1 | Maven deține reactorul ATF; wrapperul Gradle fixat construiește aplicația Android, prezentarea comună și modulele JVM pentru politici. | [Reactorul Maven](pom.xml) · [Wrapperul Gradle](whist-lab-app/gradle/wrapper/gradle-wrapper.properties) |
+| Android Gradle Plugin 9.5.0 · Android SDK 36 | Construiește aplicația nativă și componentele reutilizabile ale mesei Android. | [Buildul Gradle](whist-lab-app/build.gradle) · [Aplicația Android](whist-lab-app/app/build.gradle) |
+| SwiftUI · WKWebView · Xcode | Găzduiește local interfața comună completă; stocarea și randarea platformei cer acceptanță nativă. | [Proiectul nativ](ios/project.yml) · [Workflow iOS](.github/workflows/ios.yml) |
+| TeaVM 0.15.0 | Compilează traseul Java al jocului pentru execuția în browser și inclusă în iOS. | [Dependențele browserului](atf-ui-browser/pages/teavm-dependencies.xml) |
+| Web App Manifest · Service Worker | Instalează ediția de browser pe ecranul principal și admite un runtime offline complet, verificat prin hash. | [Ediția Web instalabilă](atf-ui-browser/README.md#instalare-pe-iphone-android-sau-desktop) |
+| J2ObjC 3.1 | Traduce motorul pentru teste de conformitate de referință; nu este legat în interfața iOS de producție. | [Pregătirea de referință](ios/scripts/prepare-shared-core.sh) |
+| JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Teste Maven de guvernanță/scenarii și teste Gradle unitare/de componente. | [Versiunile Maven](pom.xml) · [Fixture-uri de audit Gradle](whist-lab-app/test-audit/build.gradle) |
+| ATF Reporting · ExtentReports 5.1.2 | Publică HTML auditabil pentru suitele selectate de componente și platformă. Testele unitare rămân în afara Extent. | [Contractul bibliotecii de raportare](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
+| Playwright Java 1.49.0 · Node.js | Interacțiune headless cu browserul, verificări ale site-ului static și unelte offline pentru politici. | [Dependența Playwright](atf-tests/pom.xml) · [Verificări browser](atf-ui-browser/README.md) · [Laboratorul AI](whist-lab-app/ai-lab/README.md) |
+| GitHub Actions | Construiește și publică ediția statică din browser din `main`; oferă calificarea componentelor cu sursa fixată și un workflow nativ iOS separat de inginerie. | [Workflow Pages](.github/workflows/whist-pages.yml) · [Calificarea componentelor](.github/workflows/whist-components.yml) · [Inginerie iOS](.github/workflows/ios.yml) |
+| PowerShell 7 | Coordonează verificarea izolată, RAG și pregătirea livrării. | [Punctele de intrare ale scripturilor](scripts/README.md) · [Uneltele de release](release-tools/README.md) |
+
+Versiunile rezumă declarațiile curente din build; POM-urile, fișierele Gradle și manifestele legate rămân autoritative.
+
+</details>
 
 ### Schimbare, dovezi și întreținere
 
@@ -223,9 +238,13 @@ flowchart LR
 <details>
 <summary>Legendă — guvernanță și documentație durabilă</summary>
 
-- Guvernanța verifică informațiile modulelor, convențiile de cod și teste, structura documentației, linkurile și paritatea edițiilor. Testele de comportament și de platformă își demonstrează propriile contracte.
-- Selectează colecțiile de cercetare pentru dovezi privind politicile; compară intrări controlate și limite declarate înainte de a interpreta forța de joc. Acceptanța livrării rămâne o decizie separată.
-- Actualizează ghidul responsabil când o corecție schimbă un contract durabil. Păstrează criteriile de acceptanță nerezolvate în feedback și elimină narațiunea rezultatelor încheiate. Edițiile EN/RO păstrează căile, comenzile și topologia diagramelor.
+- Guvernanța verifică informațiile modulelor, convențiile de cod și teste, structura documentației, linkurile și paritatea edițiilor.
+- Testele de comportament și de platformă își demonstrează propriile contracte.
+- Selectează colecțiile de cercetare pentru dovezi privind politicile; compară intrări controlate și limite declarate înainte de a interpreta forța de joc.
+- Acceptanța livrării rămâne o decizie separată.
+- Actualizează ghidul responsabil când o corecție schimbă un contract durabil.
+- Păstrează criteriile de acceptanță nerezolvate în feedback și elimină narațiunea rezultatelor încheiate.
+- Edițiile EN/RO păstrează căile, comenzile și topologia diagramelor.
 
 </details>
 

@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legendă: rezervare și expunere</summary>
 
-Rezervarea precede execuția și rămâne păstrată inclusiv după eșec sau întrerupere. Chitanța identifică admiterea lotului; rezultatul testelor și progresul strategic se verifică separat.
+- Rezervarea precede execuția și rămâne păstrată inclusiv după eșec sau întrerupere.
+- Chitanța identifică admiterea lotului; rezultatul testelor și progresul strategic se verifică separat.
 
 </details>
 

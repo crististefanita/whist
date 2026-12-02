@@ -32,7 +32,8 @@ flowchart LR
 <details>
 <summary>Legendă: implementarea și datele localizate au responsabilități distincte</summary>
 
-Clasificarea se face la limite lexicale, nu prin exceptarea unor fișiere întregi. Aceeași politică se aplică edițiilor documentare în engleză și în română.
+- Clasificarea se face la limite lexicale, nu prin exceptarea unor fișiere întregi.
+- Aceeași politică se aplică edițiilor documentare în engleză și în română.
 
 </details>
 

@@ -35,7 +35,8 @@ flowchart LR
 <details>
 <summary>Legendă: fiecare etapă are o ieșire verificabilă</summary>
 
-Adaptorul expune comportamentul domeniului și păstrează diferența dintre actor și oracol. Jocul offline califică modelul și colaborarea politicilor; confruntarea minimă cu produsul real verifică fidelitatea adaptorului și are scop separat de antrenare.
+- Adaptorul expune comportamentul domeniului și păstrează diferența dintre actor și oracol.
+- Jocul offline califică modelul și colaborarea politicilor; confruntarea minimă cu produsul real verifică fidelitatea adaptorului și are scop separat de antrenare.
 
 </details>
 

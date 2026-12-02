@@ -61,7 +61,8 @@ flowchart LR
 <details>
 <summary>Legendă: protocolul precede evaluarea</summary>
 
-Rolurile, adversarii, scorul, distribuțiile, bugetele și criteriile sunt declarate înaintea lotului rezervat. Rezultatul acestuia informează promovarea fără ajustarea retrospectivă a candidatului sau a pragurilor.
+- Rolurile, adversarii, scorul, distribuțiile, bugetele și criteriile sunt declarate înaintea lotului rezervat.
+- Rezultatul acestuia informează promovarea fără ajustarea retrospectivă a candidatului sau a pragurilor.
 
 </details>
 

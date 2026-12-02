@@ -25,7 +25,8 @@ flowchart LR
 <details>
 <summary>Legendă: un rezultat are un perimetru</summary>
 
-Inventarul include rădăcinile Maven declarate și rădăcinile JVM suplimentare din politică. Validatoarele documentare inspectează toate README-urile și fișierele Markdown din docs, excluzând directoarele generate.
+- Inventarul include rădăcinile Maven declarate și rădăcinile JVM suplimentare din politică.
+- Validatoarele documentare inspectează toate README-urile și fișierele Markdown din docs, excluzând directoarele generate.
 
 </details>
 

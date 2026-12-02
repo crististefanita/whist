@@ -29,7 +29,8 @@ flowchart LR
 <details>
 <summary>Legendă: controlul dispozitivului și rezultatul</summary>
 
-Scenariul identifică aplicația și starea inițială înaintea acțiunilor. Rezervarea și restaurarea protejează resursa partajată; observația de după acțiune stabilește dacă aplicația a acceptat operația.
+- Scenariul identifică aplicația și starea inițială înaintea acțiunilor.
+- Rezervarea și restaurarea protejează resursa partajată; observația de după acțiune stabilește dacă aplicația a acceptat operația.
 
 </details>
 

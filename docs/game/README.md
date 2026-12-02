@@ -29,7 +29,8 @@ flowchart LR
 <details>
 <summary>Legendă: aceeași variantă în joc și verificare</summary>
 
-Configurația stabilește regulile aplicabile înainte de distribuire. Ajutorul și testele folosesc identitatea variantei, iar oracolul verifică regulile și scorul prin implementare independentă.
+- Configurația stabilește regulile aplicabile înainte de distribuire.
+- Ajutorul și testele folosesc identitatea variantei, iar oracolul verifică regulile și scorul prin implementare independentă.
 
 </details>
 

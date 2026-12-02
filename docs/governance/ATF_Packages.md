@@ -25,7 +25,8 @@ flowchart LR
 <details>
 <summary>Legendă: separarea urmează contractul</summary>
 
-Clasa de intrare păstrează API-ul consumat și deleagă mecanismele cu stare ori reguli proprii. Numărul de linii indică unde merită investigat; mutarea într-un fișier nou nu demonstrează singură coeziunea sau corectitudinea.
+- Clasa de intrare păstrează API-ul consumat și deleagă mecanismele cu stare ori reguli proprii.
+- Numărul de linii indică unde merită investigat; mutarea într-un fișier nou nu demonstrează singură coeziunea sau corectitudinea.
 
 </details>
 

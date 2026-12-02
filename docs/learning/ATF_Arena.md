@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legendă: aceeași distribuție, decizii independente</summary>
 
-Fiecare politică primește numai observația permisă actorului. Distribuția și locul se păstrează între perechi, iar stările publice pot diverge după prima alegere diferită.
+- Fiecare politică primește numai observația permisă actorului.
+- Distribuția și locul se păstrează între perechi, iar stările publice pot diverge după prima alegere diferită.
 
 </details>
 

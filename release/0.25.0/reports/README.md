@@ -20,7 +20,8 @@ flowchart LR
 <details>
 <summary>Legendă: calificarea și livrarea rămân separate</summary>
 
-Contextul sursei/catalogului identifică execuțiile originale. Observațiile ulterioare ale catalogului, legăturilor și descărcării nu rescriu aceste execuții.
+- Contextul sursei/catalogului identifică execuțiile originale.
+- Observațiile ulterioare ale catalogului, legăturilor și descărcării nu rescriu aceste execuții.
 
 </details>
 

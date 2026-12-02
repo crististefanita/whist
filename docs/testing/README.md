@@ -40,7 +40,8 @@ flowchart LR
 <details>
 <summary>Legendă: așteptarea precede prezentarea</summary>
 
-Testul stabilește așteptarea din regulă, invariant sau implementare independentă. Publicarea păstrează rezultatul capturat și nu repetă jocul ori oracolul.
+- Testul stabilește așteptarea din regulă, invariant sau implementare independentă.
+- Publicarea păstrează rezultatul capturat și nu repetă jocul ori oracolul.
 
 </details>
 

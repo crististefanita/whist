@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legendă: proprietăți diferite</summary>
 
-Componentele verifică regula locală, simularea verifică tranzițiile unei partide, iar evaluarea compară politici. Fluxul Android verifică integrarea dintre acțiune și stare; rezultatul unui nivel nu înlocuiește contractul altuia.
+- Componentele verifică regula locală, simularea verifică tranzițiile unei partide, iar evaluarea compară politici.
+- Fluxul Android verifică integrarea dintre acțiune și stare; rezultatul unui nivel nu înlocuiește contractul altuia.
 
 </details>
 

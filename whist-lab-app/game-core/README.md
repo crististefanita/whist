@@ -23,7 +23,9 @@ flowchart LR
 <details>
 <summary>Legendă: starea sesiunii și observația actorului</summary>
 
-Sesiunea păstrează starea completă necesară jocului și restaurării. Fațada [AiPolicy](src/main/java/ro/whistlab/core/ai/policy/AiPolicy.java) construiește observația politicii prin adaptoarele de observare: mâna proprie și informația publică. Distribuția completă folosită de sesiune și audit nu devine intrare în algoritmul deciziei.
+- Sesiunea păstrează starea completă necesară jocului și restaurării.
+- Fațada [AiPolicy](src/main/java/ro/whistlab/core/ai/policy/AiPolicy.java) construiește observația politicii prin adaptoarele de observare: mâna proprie și informația publică.
+- Distribuția completă folosită de sesiune și audit nu devine intrare în algoritmul deciziei.
 
 </details>
 

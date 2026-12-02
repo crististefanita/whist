@@ -30,7 +30,8 @@ flowchart LR
 <details>
 <summary>Legendă: decizia din timpul jocului</summary>
 
-Observația conține mâna actorului, contractele cunoscute, cărțile publice, necesarul și scorurile. Motorul verifică legalitatea acțiunii înainte de schimbarea stării; mâinile reale ale adversarilor nu intră în politica de decizie.
+- Observația conține mâna actorului, contractele cunoscute, cărțile publice, necesarul și scorurile.
+- Motorul verifică legalitatea acțiunii înainte de schimbarea stării; mâinile reale ale adversarilor nu intră în politica de decizie.
 
 </details>
 
@@ -76,7 +77,8 @@ flowchart LR
 <details>
 <summary>Legendă: certitudine și estimare</summary>
 
-Obligația de culoare sau atu permite deducții despre lipsa unei culori. Licitația și o alegere voluntară sugerează intenții numai printr-un model declarat; o carte jucată forțat nu dovedește intenția de a câștiga sau de a evita levata.
+- Obligația de culoare sau atu permite deducții despre lipsa unei culori.
+- Licitația și o alegere voluntară sugerează intenții numai printr-un model declarat; o carte jucată forțat nu dovedește intenția de a câștiga sau de a evita levata.
 
 </details>
 

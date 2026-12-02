@@ -30,7 +30,8 @@ flowchart LR
 <details>
 <summary>Legendă: o singură execuție și două tipuri de mediu</summary>
 
-Componentele controlează procesele, ceasul și observațiile. E2E capturează o interacțiune nouă pe dispozitiv; republicarea unei observații existente păstrează identitatea originală și nu execută din nou Android.
+- Componentele controlează procesele, ceasul și observațiile.
+- E2E capturează o interacțiune nouă pe dispozitiv; republicarea unei observații existente păstrează identitatea originală și nu execută din nou Android.
 
 </details>
 

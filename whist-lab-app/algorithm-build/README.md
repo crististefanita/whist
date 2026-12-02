@@ -21,7 +21,8 @@ flowchart LR
 <details>
 <summary>Legendă: o singură sursă a motorului</summary>
 
-Intrarea JVM folosește proiectele vecine. `game-core` consumă `ai-lab` numai prin dependența de test; sursele independente se compilează în modulul lor, iar lansatorul colecțiilor pregătește izolarea și arhivarea rezultatelor.
+- Intrarea JVM folosește proiectele vecine.
+- `game-core` consumă `ai-lab` numai prin dependența de test; sursele independente se compilează în modulul lor, iar lansatorul colecțiilor pregătește izolarea și arhivarea rezultatelor.
 
 </details>
 

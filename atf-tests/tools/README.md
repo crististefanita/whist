@@ -17,7 +17,9 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și limita verificării</summary>
 
-Selectorul determină verificările necesare din intrări identificate; evaluatorul reconciliază planul, sursa, candidatul și dovezile colectate. Scrie o decizie pentru revizuire, fără a executa un scenariu Android lipsă sau a acorda autoritate de publicare. Comenzile de mai jos păstrează locații separate pentru intrări și ieșire.
+- Selectorul determină verificările necesare din intrări identificate; evaluatorul reconciliază planul, sursa, candidatul și dovezile colectate.
+- Scrie o decizie pentru revizuire, fără a executa un scenariu Android lipsă sau a acorda autoritate de publicare.
+- Comenzile de mai jos păstrează locații separate pentru intrări și ieșire.
 
 </details>
 
