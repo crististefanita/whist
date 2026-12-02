@@ -55,6 +55,6 @@ export async function workerFixture() {
   };
   const request=async(path,options={})=>event('fetch',{request:{url:new URL(path,scope).href,method:'GET',mode:'cors',...options}});
   return {bytes,storage,requests,controls,cacheName,caches,event,request,intercepted,
-    async status(){let result;await event('message',{data:{type:'CARD_TABLE_OFFLINE_STATUS'},
+    async status(type='CARD_TABLE_OFFLINE_STATUS'){let result;await event('message',{data:{type},
       ports:[{postMessage:value=>{result=JSON.parse(JSON.stringify(value));}}]});return result;}};
 }

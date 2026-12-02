@@ -15,16 +15,18 @@ async function verified(response, file) {
   return response;
 }
 
-self.addEventListener('install', event => event.waitUntil((async () => {
+async function prepare() {
   // Verify the complete download before changing any cache or activating a new interface.
   const responses = await Promise.all([...ASSETS].map(async ([url, file]) =>
     [url, await verified(await fetch(new Request(url, {cache: 'reload'})), file)]));
   const existed = await caches.has(CACHE), cache = await caches.open(CACHE);
   try { for (const [url, response] of responses) await cache.put(url, response); }
   catch (error) { if (!existed) await caches.delete(CACHE); throw error; }
-})()));
+}
+self.addEventListener('install', event => event.waitUntil(prepare()));
 
 self.addEventListener('activate', event => event.waitUntil((async () => {
+  if (!await ready()) throw new Error('Offline installation is incomplete before activation');
   for (const name of await caches.keys())
     if (name.startsWith(PREFIX) && name !== CACHE) await caches.delete(name);
   // No skipWaiting or clients.claim: open games keep the interface they started with.
@@ -38,9 +40,14 @@ async function ready() {
 }
 
 self.addEventListener('message', event => {
-  if (event.data?.type !== 'CARD_TABLE_OFFLINE_STATUS' || !event.ports?.[0]) return;
-  event.waitUntil(ready().then(complete => event.ports[0].postMessage(
-    {scope: SCOPE, buildId: MANIFEST.buildId, ready: complete})));
+  if (!['CARD_TABLE_OFFLINE_STATUS','CARD_TABLE_OFFLINE_PREPARE'].includes(event.data?.type) || !event.ports?.[0]) return;
+  event.waitUntil((async () => {
+    let complete = await ready();
+    if (!complete && event.data.type === 'CARD_TABLE_OFFLINE_PREPARE') {
+      try { await prepare(); complete = await ready(); } catch { /* Online play remains available without claiming offline readiness. */ }
+    }
+    event.ports[0].postMessage({scope: SCOPE, buildId: MANIFEST.buildId, ready: complete});
+  })());
 });
 
 self.addEventListener('fetch', event => {

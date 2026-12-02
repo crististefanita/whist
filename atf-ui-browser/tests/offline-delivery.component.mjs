@@ -103,6 +103,19 @@ export async function verifyOfflineDelivery() {
     await rejects('Redundant installation is rejected',()=>registerOfflineApp(f.options),/installation failed/);
     equal('Listener is released',removed,1);
   });
+  await check('OFFLINE-13','Online reopening rebuilds a wholly evicted cache',{worker:'already active',cache:'evicted',network:'online then offline'},async equal=>{
+    const f=await workerFixture();await f.event('install');f.storage.delete(f.cacheName);
+    equal('Read-only status does not invent readiness',(await f.status()).ready,false);
+    equal('Explicit preparation restores the complete cache',(await f.status('CARD_TABLE_OFFLINE_PREPARE')).ready,true);
+    f.controls.offline=true;
+    equal('Rebuilt cache serves the engine offline',await(await f.request('engine.mjs')).text(),f.bytes.get('engine.mjs'));
+  });
+  await check('OFFLINE-14','Eviction between install and activation cannot retire the previous build',{previous:'complete',current:'evicted before activation'},async(equal,rejects)=>{
+    const f=await workerFixture();f.storage.set('card-table-web:/whist/:previous',new Map());
+    await f.event('install');f.storage.delete(f.cacheName);
+    await rejects('Activation refuses an incomplete installation',()=>f.event('activate'),/incomplete before activation/);
+    equal('The previous cache remains intact',await f.caches.keys(),['card-table-web:/whist/:previous']);
+  });
   return checks;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

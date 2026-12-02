@@ -18,7 +18,7 @@ export async function registerOfflineApp({moduleUrl = import.meta.url, pageUrl =
     };
     ports.port1.onmessage = event => finish(null, event.data);
     ports.port1.onmessageerror = () => finish(new Error('Invalid offline readiness response'));
-    try { active.postMessage({type: 'CARD_TABLE_OFFLINE_STATUS'}, [ports.port2]); }
+    try { active.postMessage({type: 'CARD_TABLE_OFFLINE_PREPARE'}, [ports.port2]); }
     catch (error) { finish(error); }
   });
   if (observation?.scope !== scope.href || typeof observation.ready !== 'boolean')
