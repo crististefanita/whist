@@ -452,7 +452,8 @@ class QualificationLauncherComponentTest {
                 launcherScripts.resolve(runner).toString(),
                 "-SourceRoot", source.toString(), "-RunRoot", output.toString(), "-Maven", tool.toString(),
                 "-MavenCache", parserCache.toString(), "-TestChangeBaseRef", reviewBase));
-        if (runner.equals(COMPONENTS) && mutation.equals("component-boundary")) command.addAll(List.of("-Groups", "fixture-invalid-group"));
+        if (runner.equals(COMPONENTS)) command.addAll(List.of("-Groups",
+                mutation.equals("component-boundary") ? "fixture-invalid-group" : "atf-tests"));
         if (governanceSuite != null) command.addAll(List.of("-GovernanceSuite", governanceSuite));
         if (pinned != null) command.addAll(List.of("-PinnedSourceInputs", pinned.toString()));
         var builder = new ProcessBuilder(command);

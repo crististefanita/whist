@@ -5,7 +5,7 @@ function Invoke-AtfTestChangeAdmission {
     param([string]$SourceRoot, [string]$BaseRef, [string]$TempRoot, [string]$JavaHome,
           [string]$MavenCache, [string]$ReceiptFile, [switch]$GenerateProofs, [string]$Control = '')
     $toolRoot = Split-Path -Parent $PSScriptRoot
-    $classpath = Get-AtfJvmCompilerClasspath -ToolRoot $toolRoot -MavenCache $MavenCache -Yaml
+    $classpath = Get-AtfJvmCompilerClasspath -ToolRoot $toolRoot -MavenCache $MavenCache -Yaml -Governance
     $arguments = @()
     if ($BaseRef) { $arguments += @('--base', $BaseRef) }
     if ($GenerateProofs) { $arguments += '--generate' }

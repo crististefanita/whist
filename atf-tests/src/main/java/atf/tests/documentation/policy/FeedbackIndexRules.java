@@ -2,9 +2,11 @@ package atf.tests.documentation.policy;
 
 import atf.tests.documentation.DocumentationGovernanceSupport.Violation;
 import atf.governance.documentation.links.MarkdownAnchorIndex;
+import atf.governance.markdown.MarkdownSource;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 import static atf.tests.documentation.DocumentationGovernanceSupport.violation;
@@ -16,11 +18,11 @@ public final class FeedbackIndexRules {
     private FeedbackIndexRules() { }
 
     public static void inspectRows(List<String> lines, Path file, Path root, List<Violation> violations) {
-        validate(MarkdownAnchorIndex.withoutFences(lines), 0, file, root, violations);
+        validate(policyLines(lines), 0, file, root, violations);
     }
 
     public static void inspectPriorities(List<String> lines, Path file, Path root, List<Violation> violations) {
-        var visible = MarkdownAnchorIndex.withoutFences(lines);
+        var visible = policyLines(lines);
         int heading = visible.indexOf("## Prioritized ToDos");
         if (heading < 0) heading = visible.indexOf("## ToDo-uri prioritizate");
         if (heading < 0) {
@@ -30,6 +32,14 @@ public final class FeedbackIndexRules {
         int end = heading + 1;
         while (end < visible.size() && !visible.get(end).startsWith("## ")) end++;
         validate(visible.subList(heading + 1, end), heading + 1, file, root, violations);
+    }
+
+    /** The exact completion comment is a local technical declaration; fenced examples cannot declare it. */
+    private static List<String> policyLines(List<String> lines) {
+        var result = new ArrayList<>(lines);
+        for (var block : MarkdownSource.parse(String.join("\n", lines)).blocks())
+            for (int line = block.start() - 1; line < Math.min(block.end(), result.size()); line++) result.set(line, "");
+        return List.copyOf(result);
     }
 
     private static void validate(List<String> lines, int offset, Path file, Path root, List<Violation> violations) {

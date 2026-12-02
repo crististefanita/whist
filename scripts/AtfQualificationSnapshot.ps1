@@ -5,7 +5,7 @@ function Assert-AtfMetadataEditorial([string]$SourceRoot, [string]$TempRoot, [st
     [string]$MavenCache, [string]$Receipt) {
     . (Join-Path $PSScriptRoot 'AtfStandaloneJava.ps1')
     $tools = Split-Path -Parent $PSScriptRoot
-    $classpath = Get-AtfJvmCompilerClasspath -ToolRoot $tools -MavenCache $MavenCache -Yaml
+    $classpath = Get-AtfJvmCompilerClasspath -ToolRoot $tools -MavenCache $MavenCache -Yaml -Governance
     $exit = 1
     $diagnostics = @(Invoke-AtfJvmCli -ToolRoot $tools -ProjectRoot $SourceRoot -ScratchRoot $TempRoot `
         -JavaHome $JavaHome -ClassPath $classpath -MainClass 'atf.tests.documentation.cli.DocumentationGovernanceCli' `

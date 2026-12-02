@@ -110,11 +110,16 @@ Release guides use the branch language at their canonical paths. Translating pre
 
 ## Shared algorithms and local accountability
 
-[Governance Kit integration](../ATF_Governance_Library.md) defines the pinned common library. The [local facade](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java) owns required file selection, edition and release-evidence classification; it delegates portable rules and translates immutable findings without changing their identifiers or source positions.
+[Governance Kit integration](../ATF_Governance_Library.md) defines the pinned common library. The [local facade](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java) retains consumer policy and preserves diagnostic identifiers and source positions.
 
-This consumer selects the explicit `BULLET_ONLY` legend profile. Flat bullets remain mandatory here even when another consumer uses an approved composite or adjacency profile. Release integrity, ownership, terminology, feedback criteria and source-review admission remain local policy.
+| Owner | Contract |
+|---|---|
+| Shared library | Portable parsing, documentation rules, syntax facts and publication verification. |
+| Local facade | Required documents, edition, release classification and canonical deduplication of CLI selections. |
+| Local policy | The explicit `BULLET_ONLY` legend profile, release/APK/content checks, ownership and technical feedback completion markers. |
+| Native wrappers | Original identities, malformed/missing-input controls, repairs and actual suite discovery. |
 
-[Native adoption](../../atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) checks the loaded physical publication, source-free ownership and actual native suite discovery. The retained parser and CLI fixtures still reject malformed, empty and missing inputs and verify the corresponding repair.
+[Native adoption](../../atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) verifies the loaded pair, independent standalone compiler bridge and absence of copied shared implementation.
 ## Diagrams and tables
 
 - A diagram answers a question and uses short concepts with verbs on the edges.
@@ -168,7 +173,7 @@ Claim traceability follows `claim → live source → owning document → test o
 ```
 
 - The paths are relative to the project. The inventory includes every Markdown file outside generated directories. Explicit selection rejects external paths, indirect paths, and generated files.
-- The launcher requires JDK 21 and Jackson and SnakeYAML dependencies available in the Maven cache. `-MavenCache` selects the local repository, and `-ScratchRoot` indicates an existing external directory for compilation. The launch uses the cache for reading and compiles only the necessary CLI sources.
+- The launcher requires JDK 21, cached Jackson/SnakeYAML dependencies and the pinned Governance Kit/Core JARs in `lib/`. `-MavenCache` selects the local repository, and `-ScratchRoot` indicates an existing external directory for compilation. The launch uses the cache for reading and compiles only the necessary CLI sources.
 - Option `-Json` maintains the code, file, line, finding, rule and remedy. The verdict is the same on the file regardless of the selection. Local links shall be validated in the context of the entire project.
 - Exit code `0` means success, `2` means documentation violations, and `1` means invalid input or an execution error. [Fixture checks](../../atf-tests/src/test/java/atf/tests/governance/documentation/cli/DocumentationGovernanceCliComponentTest.java) cover diagnostic parity and rejected inputs.
 

@@ -1,7 +1,7 @@
 <a id="governance-kit"></a>
 # Governance Kit — shared rules, local policies
 
-## At a glance
+## Overview
 
 Governance Kit provides one implementation of portable documentation and source checks. The consuming project retains its inventory, explicit profile and JUnit tests that decide acceptance.
 

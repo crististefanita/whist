@@ -86,9 +86,10 @@ public final class DocumentationGovernance {
     }
 
     private static List<Path> select(Path root, List<String> selectedFiles) throws IOException {
-        for (String selection : selectedFiles) DocumentationInventory.selectedDocument(root, selection);
-        return atf.governance.ProjectScope.required(root,
-            selectedFiles.stream().map(selection -> selection.replace('\\', '/')).toList()).files().stream().sorted().toList();
+        var files = new ArrayList<Path>();
+        for (String selection : selectedFiles) files.add(DocumentationInventory.selectedDocument(root, selection));
+        var canonical = files.stream().distinct().map(file -> relative(root, file)).toList();
+        return atf.governance.ProjectScope.required(root, canonical).files().stream().sorted().toList();
     }
 
     private static String relative(Path root, Path file) {

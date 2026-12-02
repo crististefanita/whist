@@ -1,6 +1,6 @@
 # Governance library — distribution and acceptance
 
-## At a glance
+## Overview
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../lib/README.Governance.md) describes the coordinate and integration.
 
@@ -24,7 +24,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — responsibilities and result</strong></summary>
+<summary>Legend — responsibilities and result</summary>
 
 - Arrows follow data: inventory and profile enter the algorithm; findings reach the local test.
 - The library describes the violation and repair; the wrapper decides the verdict with local requirements.
@@ -33,7 +33,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><strong>References — contract sources</strong></summary>
+<summary>References — contract sources</summary>
 
 - The [project POM](../pom.xml) declares bootstrap and delivered versions.
 - The [integration guide](../lib/README.Governance.md) separates shared mechanisms from local ownership.
@@ -52,6 +52,8 @@ This project consumes the binary and retains native JUnit wrappers. Do not copy 
 
 Physical pairs in `lib/` and published POMs retain transitive dependencies. Bootstrap runs from the project root using relative paths; it requires no neighboring checkout or personal directory.
 
+For parallel consumer runs, use distinct owned Maven local repositories through `-Dmaven.repo.local`. With a shared cache, finish bootstrap before native JVMs start and serialize reinstalls; Windows can lock loaded JARs.
+
 | Control | Required evidence | Failure to detect |
 |---|---|---|
 | Identity | Coordinate and SHA-256 for JAR/POM | Altered pair or wrong version |
@@ -62,12 +64,15 @@ Physical pairs in `lib/` and published POMs retain transitive dependencies. Boot
 
 ## Verification and limits
 
+- The `JavaSourceFacts.references` projection contains identifiers and member selections; method-reference names require the exposed AST or `codeOnly`.
+- The wrapper retains its local rule and negative fixture for the syntax it governs.
+
 Run local wrappers after installing the distributed pair. A producer report does not count as this project executing its tests.
 
 Historical evidence retains its original inputs and limits. A POM or documentation change requires fresh verification of that scope; recalculating hashes is not reexecution.
 
 <details>
-<summary><strong>Commands — Maven preparation</strong></summary>
+<summary>Commands — Maven preparation</summary>
 
 ```powershell
 mvn -B -ntp validate

@@ -13,7 +13,7 @@ $ScratchRoot = Get-AtfEvidenceRoot $ScratchRoot
 $toolRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).ProviderPath
 $project = (Resolve-Path -LiteralPath $ProjectRoot).ProviderPath
 . (Join-Path $PSScriptRoot 'AtfStandaloneJava.ps1')
-$classPath = Get-AtfJvmCompilerClasspath -ToolRoot $toolRoot -MavenCache $MavenCache -Yaml
+$classPath = Get-AtfJvmCompilerClasspath -ToolRoot $toolRoot -MavenCache $MavenCache -Yaml -Governance
 $arguments = @()
 foreach ($path in $File) { $arguments += @('--file', $path) }
 if ($Json) { $arguments += '--json' }
