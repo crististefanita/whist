@@ -110,11 +110,16 @@ Ghidurile edițiilor folosesc limba ramurii la căile canonice. Traducerea preze
 
 ## Algoritmi comuni și răspundere locală
 
-[Integrarea Governance Kit](../ATF_Governance_Library.md) definește biblioteca comună fixată. [Fațada locală](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java) deține selecția obligatorie de fișiere, ediția și clasificarea dovezilor de livrare; deleagă regulile portabile și traduce constatările imuabile fără să schimbe identificatorii sau pozițiile sursă.
+[Integrarea Governance Kit](../ATF_Governance_Library.md) definește biblioteca comună fixată. [Fațada locală](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java) păstrează politica proiectului și identificatorii și pozițiile sursă ale diagnosticelor.
 
-Acest consumator selectează profilul explicit de legendă `BULLET_ONLY`. Punctele simple rămân obligatorii aici chiar dacă alt consumator folosește un profil compozit sau de adiacență aprobat. Integritatea livrării, responsabilitatea, terminologia, criteriile de feedback și admiterea reviziei sursei rămân politică locală.
+| Responsabil | Contract |
+|---|---|
+| Biblioteca comună | Parsare portabilă, reguli de documentație, fapte sintactice și verificarea publicației. |
+| Fațada locală | Documente obligatorii, ediție, clasificarea livrării și deduplicarea canonică a selecțiilor CLI. |
+| Politică locală | Profilul explicit de legendă `BULLET_ONLY`, verificări de livrare/APK/conținut, responsabilități și marcaje tehnice de închidere a feedback-ului. |
+| Adaptoare native | Identități originale, controale pentru intrări incorecte sau lipsă, remedieri și descoperirea reală a suitei. |
 
-[Adoptarea nativă](../../atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) verifică publicația fizică încărcată, responsabilitatea fără sursă copiată și descoperirea reală a suitei native. Exemplele păstrate de parsare și CLI continuă să respingă intrările incorecte, vide și lipsă și verifică remedierea corespunzătoare.
+[Adoptarea nativă](../../atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) verifică perechea încărcată, compilatorul independent de pregătire și absența implementării comune copiate.
 ## Diagrame și tabele
 
 - O diagramă răspunde unei întrebări și folosește concepte scurte, cu verbe pe muchii.
@@ -168,7 +173,7 @@ Trasabilitatea unei afirmații este `afirmație → sursă live → document res
 ```
 
 - Căile sunt relative la proiect. Inventarul include README-uri, ghidurile bibliotecilor din `lib` și fișierele Markdown din `docs`. Căile externe, cele necanonice și directoarele generate sunt refuzate la selecția explicită.
-- Lansatorul cere JDK 21 și dependențele Jackson și SnakeYAML disponibile în cache-ul Maven. `-MavenCache` indică depozitul local, iar `-ScratchRoot` indică un director extern existent pentru compilare. Lansarea folosește cache-ul pentru citire și compilează doar sursele necesare CLI-ului.
+- Lansatorul cere JDK 21, dependențele Jackson/SnakeYAML din cache și JAR-urile Governance Kit/Core fixate în `lib/`. `-MavenCache` indică depozitul local, iar `-ScratchRoot` indică un director extern existent pentru compilare. Lansarea folosește cache-ul pentru citire și compilează doar sursele necesare CLI-ului.
 - Opțiunea `-Json` păstrează codul, fișierul, linia, constatarea, regula și remedierea. Verdictul este același pe fișier indiferent de selecție. Legăturile locale se validează în contextul întregului proiect.
 - Codul de ieșire `0` indică succes, `2` indică abateri documentare și `1` indică o intrare invalidă sau o eroare de execuție. [Probele cu fixture-uri](../../atf-tests/src/test/java/atf/tests/governance/documentation/cli/DocumentationGovernanceCliComponentTest.java) acoperă paritatea și refuzurile.
 

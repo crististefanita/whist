@@ -11,7 +11,7 @@ $ScratchRoot = Get-AtfEvidenceRoot $ScratchRoot
 $toolRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).ProviderPath
 $project = (Resolve-Path -LiteralPath $ProjectRoot).ProviderPath
 . (Join-Path $PSScriptRoot 'AtfStandaloneJava.ps1')
-$classPath = Get-AtfJvmCompilerClasspath -ToolRoot $toolRoot -MavenCache $MavenCache -Core
+$classPath = Get-AtfJvmCompilerClasspath -ToolRoot $toolRoot -MavenCache $MavenCache -Core -Governance
 $arguments = @()
 $result = 1
 Invoke-AtfJvmCli -ToolRoot $toolRoot -ProjectRoot $project -ScratchRoot $ScratchRoot -JavaHome $JavaHome `

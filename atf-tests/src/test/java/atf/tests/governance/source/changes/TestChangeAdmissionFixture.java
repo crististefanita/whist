@@ -142,6 +142,12 @@ public final class TestChangeAdmissionFixture {
         Files.copy(real.resolve("scripts/AtfQualificationSnapshot.ps1"), scripts.resolve("AtfQualificationSnapshot.ps1"),
                 java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         Files.copy(real.resolve("pom.xml"), directory.resolve("pom.xml"));
+        Path libraries = Files.createDirectories(directory.resolve("lib"));
+        try (var files = Files.list(real.resolve("lib"))) {
+            for (Path file : files.filter(Files::isRegularFile).filter(path -> path.getFileName().toString()
+                    .matches("atf-(?:core|governance-kit)-[A-Za-z0-9.-]+\\.jar")).toList())
+                Files.copy(file, libraries.resolve(file.getFileName()));
+        }
         Files.writeString(scripts.resolve("AtfStandaloneJava.ps1"),
                 ". '" + real.resolve("scripts/AtfStandaloneJava.ps1").toString().replace("'", "''") + "'\n" + preparedValidatorPort());
         return scripts;

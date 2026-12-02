@@ -24,7 +24,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — responsabilități și rezultat</strong></summary>
+<summary>Legendă — responsabilități și rezultat</summary>
 
 - Săgețile urmăresc datele: inventarul și profilul intră în algoritm, iar constatările ajung la testul local.
 - Biblioteca descrie încălcarea și remedierea; wrapper-ul decide verdictul folosind și cerințele locale.
@@ -33,7 +33,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><strong>Referințe — surse ale contractului</strong></summary>
+<summary>Referințe — surse ale contractului</summary>
 
 - [POM-ul proiectului](../pom.xml) declară bootstrap-ul și versiunea livrată.
 - [Ghidul de integrare](../lib/README.Governance.md) separă mecanismele comune de responsabilitățile locale.
@@ -52,6 +52,8 @@ Acest proiect consumă binarul și păstrează wrapper-ele JUnit native. Sursele
 
 Perechile fizice din `lib/` și POM-urile publicate păstrează dependențele tranzitive. Bootstrap-ul rulează din rădăcina proiectului și folosește căi relative; nu cere checkout-uri vecine sau directoare personale.
 
+Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale distincte prin `-Dmaven.repo.local`. Într-un cache comun, terminați bootstrap-ul înaintea JVM-urilor native și serializați reinstalările; Windows poate bloca JAR-urile încărcate.
+
 | Control | Dovadă cerută | Eșec care trebuie detectat |
 |---|---|---|
 | Identitate | Coordonată și SHA-256 pentru JAR/POM | Pereche modificată sau versiune greșită |
@@ -62,12 +64,15 @@ Perechile fizice din `lib/` și POM-urile publicate păstrează dependențele tr
 
 ## Verificare și limite
 
+- Proiecția `JavaSourceFacts.references` conține identificatori și selecții de membri; numele referințelor de metodă cer AST-ul expus sau `codeOnly`.
+- Wrapper-ul păstrează regula locală și fixture-ul negativ pentru sintaxa pe care o guvernează.
+
 Rulați wrapper-ele locale după instalarea perechii distribuite. Un raport al producătorului nu reprezintă execuția testelor acestui proiect.
 
 Dovezile istorice își păstrează intrările și limitele. O modificare de POM sau documentație cere o verificare nouă pentru acel domeniu; recalcularea hash-urilor nu este reexecutare.
 
 <details>
-<summary><strong>Comenzi — pregătire Maven</strong></summary>
+<summary>Comenzi — pregătire Maven</summary>
 
 ```powershell
 mvn -B -ntp validate

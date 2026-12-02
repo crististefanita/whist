@@ -1,7 +1,7 @@
 . (Join-Path $PSScriptRoot 'AtfLauncherCapabilities.ps1')
 
 function Get-AtfJvmCompilerClasspath {
-    param([string]$ToolRoot, [string]$MavenCache, [switch]$Yaml, [switch]$Core)
+    param([string]$ToolRoot, [string]$MavenCache, [switch]$Yaml, [switch]$Core, [switch]$Governance)
     [xml]$pom = Get-Content -LiteralPath (Join-Path $ToolRoot 'pom.xml') -Raw
     $jackson = [string]$pom.project.properties.'jackson.version'
     if ($jackson -notmatch '^\d+\.\d+\.\d+$') { throw 'ATF-COMPILER-DEPS: missing pinned Jackson version.' }
@@ -19,10 +19,15 @@ function Get-AtfJvmCompilerClasspath {
         $jars += "org/yaml/snakeyaml/$snake/snakeyaml-$snake.jar"
     }
     $paths = @($jars | ForEach-Object { Join-Path $MavenCache $_ })
-    if ($Core) {
+    if ($Core -or $Governance) {
         $version = [string]$pom.project.properties.'atf.core.version'
         if ($version -notmatch '^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$') { throw 'ATF-COMPILER-DEPS: missing pinned Core version.' }
         $paths += Join-Path $ToolRoot "lib/atf-core-$version.jar"
+    }
+    if ($Governance) {
+        $version = [string]$pom.project.properties.'atf.governancekit.version'
+        if ($version -notmatch '^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$') { throw 'ATF-COMPILER-DEPS: missing pinned Governance Kit version.' }
+        $paths += Join-Path $ToolRoot "lib/atf-governance-kit-$version.jar"
     }
     $resolved = foreach ($path in $paths) {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "ATF-COMPILER-DEPS: missing $path" }
