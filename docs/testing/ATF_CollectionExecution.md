@@ -243,6 +243,8 @@ Folosiți `run-component-suites.ps1 -ReuseFrom <rejected-run> -RunRoot <new-exte
 
 [Profilul resurselor](../../config/launcher-fixture-profile.json) declară memoria suitei, execuția serială a proceselor copil, limitele fluxurilor și termenul implicit al fixture-urilor. Un termen existent specific fixture-ului rămâne explicit; nu este mărit pentru a ascunde concurența pe resurse. Opțiunile JVM aparțin suitei, niciodată unei variabile globale `JAVA_TOOL_OPTIONS`.
 
+- [Runnerul colecțiilor](../../scripts/run-component-suites.ps1) cere SDK-ul API 36 configurat înaintea Maven numai pentru grupul de fixture-uri `atf-tests-android`. Celelalte grupuri Maven nu moștenesc această cerință; selecțiile Gradle ale aplicației își păstrează propriul prag SDK, iar runnerul restaurează valorile mediului la închiderea scopului.
+
 - [Suportul de proces](../../atf-tests/tools/fixture-process.mjs) scrie un receipt de diagnostic cu nume unic înaintea curățării fixture-ului. Receipt-ul păstrează identitatea cauzei originale, finalurile limitate ale fluxurilor stdout/stderr și durata măsurată.
 
 - Un proces copil eșuat emite acele observații limitate și către părinte, astfel încât auditul să nu depindă de o cale temporară. Configurați `WHIST_FIXTURE_DIAGNOSTICS`, `WHIST_EVIDENCE_ROOT` sau `WHIST_QUALIFICATION_TEMP_ROOT` în afara checkout-ului; ieșirile nu pot ajunge în directoarele surselor.

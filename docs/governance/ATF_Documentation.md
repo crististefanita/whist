@@ -34,7 +34,9 @@ flowchart LR
 
 
 - [Responsabilitatea mecanismelor](../../config/documentation-ownership.json) atribuie fiecărui mecanism extras un singur ghid responsabil; ghidurile de intrare trimit direct la responsabili, iar aceștia trimit înapoi.
-- `DOC-OWNER-CONFIG` respinge intrările lipsă sau ambigue din registru; `DOC-OWNER-ROUTE` identifică o rută directă lipsă. Exemplele din blocuri de cod sau din cod inline nu pot îndeplini navigarea.
+- `DOC-OWNER-CONFIG` respinge declarațiile lipsă pentru registre existente, cheile JSON duplicate, versiunile de schemă neîntregi și identitățile netextuale; niciun plan parțial nu este admis. Diagnosticele păstrează calea politicii/registrului revizuit și linia parserului.
+- `DOC-OWNER-ROUTE` identifică o rută directă lipsă. Validarea responsabilității și a legăturilor locale reutilizează decodarea URI și limitele checkout-ului; referințele externe nu pot conta drept responsabilitate sau opri inspecția, iar căile codificate ori fragmentele valide își păstrează sensul.
+- Exemplele din blocuri de cod sau din cod inline nu pot îndeplini navigarea.
 - [Componentele responsabilității](../../atf-tests/src/test/java/atf/tests/governance/documentation/ownership/DocumentationOwnershipComponentTest.java) compară diagnosticele CLI selectate/complete și elimină deliberat rute sau corup registrul.
 
 Numele de orientare este `README.md`. Ghidurile descriptive folosesc `ATF_<PascalCase>.md`, cu nume scurt în contextul ariei; limba ori profilul se indică numai când disting contracte reale.

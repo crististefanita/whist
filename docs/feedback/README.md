@@ -23,14 +23,10 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 
 ## ToDo-uri prioritizate
 
-- Scorul 1–100 exprimă prioritatea în fiecare categorie, nu calitatea ori procentul de finalizare.
-- Pachetele offline au criterii delimitate de componentă/guvernanță; pragurile de acceptanță și cercetare păstrează cerințele de dispozitiv, consumator, bibliotecă ori date noi.
-- Fiecare ID este unic între categorii și indică registrul proprietar.
-
-- Selectați ID-uri explicite înaintea unei iterații și numiți-le în auditul și răspunsul final.
-- Un subcriteriu calificat nu închide pragul părinte; eliminați doar criteriile finalizate și precizați limita rămasă.
-- Indexul prioritizează lucrări din registrele tematice; numărul rândurilor sale nu numără iterațiile finalizate.
-- Tabelele definesc inventarul activ; un control structural trecut nu închide un prag de acceptanță pe dispozitiv sau de cercetare.
+- Scorurile 1–100 exprimă prioritatea, nu calitatea sau procentul de finalizare.
+- Pachetele de lucru offline și pragurile de acceptanță/cercetare își păstrează responsabilul, nivelul de verificare și criteriul de închidere.
+- Selectează ID-uri înainte de lucru; elimină numai criteriile demonstrate la nivelul cerut, păstrând dovezile originale.
+- ID-urile sunt unice între categorii. Registrele legate păstrează lacunele; tabelele le prioritizează, fără să numere iterațiile.
 
 ### Pachete de lucru offline
 

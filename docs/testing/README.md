@@ -9,6 +9,8 @@ Nivelul exprimă limita verificată, iar colecția selectează cazurile și cost
 
 ## Alegerea verificării
 
+### Contracte și niveluri de testare
+
 | Întrebare | Ghid |
 |---|---|
 | Ce modul deține testul și ce nivel este declarat? | [Ghid de testare și matrice detaliată](ATF_TestingGuide.md) |
@@ -17,17 +19,27 @@ Nivelul exprimă limita verificată, iar colecția selectează cazurile și cost
 | Cum justific o decizie AI fără mâinile adverse reale? | [Componente și oracole](ATF_AiComponents.md) |
 | Cum transfer lecțiile către alt joc sau un produs nou? | [Lecții, mock-uri și adaptoare](../learning/ATF_PolicyEvolution.md#lecții-transferabile-către-alte-jocuri-și-produse) |
 | Cum verific regulile și scorul unei partide? | [Verificarea jocului](ATF_Gameplay.md) |
+
+### Execuție și calificare
+
+| Întrebare | Ghid |
+|---|---|
 | Cum pregătesc și controlez dispozitivul? | [Testarea Android](ATF_Android.md) |
-| Cum verific geometria, derularea și capturile? | [Profiluri de ecran](ATF_Display.md) |
 | În ce ordine pregătesc testele și dovezile unui release? | [Calificare pas cu pas](ATF_ReleaseQualification.md) |
+| Cum pregătesc, compilez, reiau și reutilizez o colecție? | [Executarea colecțiilor](ATF_CollectionExecution.md) |
+| Ce dovezi rămân valabile pentru o livrare modificată? | [Selectarea și admiterea dovezilor](ATF_ReleaseEvidence.md) |
+| Cine deține checkpointurile și recuperarea calificării? | [Executarea calificării](ATF_QualificationExecution.md) |
+
+### Prezentare și dovezi
+
+| Întrebare | Ghid |
+|---|---|
+| Cum verific geometria, derularea și capturile? | [Profiluri de ecran](ATF_Display.md) |
 | Unde aparțin testele prezentării comune și ale adaptoarelor? | [Core și matrice detaliată modul × nivel](ATF_TestingGuide.md#granițe-gradle-și-browser) |
 | Ce pot verifica despre display fără emulator? | [Componente display](ATF_DisplayComponents.md) |
 | Cum verific jocul, geometria și gesturile în browser? | [Componentele adaptorului și Playwright](../platform/ATF_BrowserPresentation.md#verificare) |
 | Cum refolosesc APK și Web aserțiunile fazelor pentru fiecare loc? | [Continuitatea comună a mesei](ATF_TableContinuity.md) |
 | Cum auditez componentele Gradle fără raportări paralele? | [Captură și colecții Gradle](ATF_GradleComponents.md) |
-| Cum pregătesc, compilez, reiau și reutilizez o colecție? | [Executarea colecțiilor](ATF_CollectionExecution.md) |
-| Ce dovezi rămân valabile pentru o livrare modificată? | [Selectarea și admiterea dovezilor](ATF_ReleaseEvidence.md) |
-| Cine deține checkpointurile și recuperarea calificării? | [Executarea calificării](ATF_QualificationExecution.md) |
 
 ## De la proprietate la rezultat
 

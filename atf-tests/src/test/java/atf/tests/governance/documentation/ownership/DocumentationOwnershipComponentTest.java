@@ -114,6 +114,86 @@ class DocumentationOwnershipComponentTest {
         Files.writeString(temporary.resolve(OWNER), "# Mechanism\n\n## Overview\n\n[Entry](Index.md)\n");
     }
 
+    @Test void anExistingRegistryCannotBeSilentlyDisabledByRemovingItsDeclaration(ComponentInputs inputs) throws Exception {
+        prepare();
+        Files.writeString(temporary.resolve("config/atf-governance-policy.json"), "{\"documentationLanguage\":\"en\"}");
+        inputs.add("Given: a registry remains after its declaration is removed", DocumentationOwnershipRules.CONFIG);
+        var context = DocumentationOwnershipRules.load(temporary);
+        assertEquals(1, context.diagnostics().size());
+        assertEquals("DOC-OWNER-CONFIG", context.diagnostics().getFirst().code());
+        assertEquals(List.of(), context.mechanisms());
+        assertEquals("BLOCKED", cli(ENTRY).path("status").asText());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"policy", "registry"})
+    void duplicateKeysCannotReplaceARejectedIdentity(String source, ComponentInputs inputs) throws Exception {
+        prepare();
+        Path file = temporary.resolve(source.equals("policy") ? "config/atf-governance-policy.json" : DocumentationOwnershipRules.CONFIG);
+        String invalid = source.equals("policy")
+                ? "{\n\"documentationLanguage\":\"en\",\n\"documentationOwnership\":\"other.json\",\n\"documentationOwnership\":\"config/documentation-ownership.json\"\n}"
+                : REGISTRY.replace("\"schemaVersion\":1", "\"schemaVersion\":9,\"schemaVersion\":1");
+        Files.writeString(file, invalid);
+        inputs.add("Given: duplicate JSON keys", invalid);
+        var context = DocumentationOwnershipRules.load(temporary);
+        assertEquals(1, context.diagnostics().size());
+        assertEquals("DOC-OWNER-CONFIG", context.diagnostics().getFirst().code());
+        assertEquals(temporary.relativize(file), context.diagnostics().getFirst().file());
+        assertEquals(source.equals("policy") ? 4 : 1, context.diagnostics().getFirst().line());
+        assertEquals(List.of(), context.mechanisms());
+        assertEquals(invalid, Files.readString(file));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"1.5", "\"1\"", "true"})
+    void schemaVersionMustBeAnIntegerRatherThanACoercibleValue(String value, ComponentInputs inputs) throws Exception {
+        prepare(); inputs.add("Given: non-integer schemaVersion", value);
+        Files.writeString(temporary.resolve(DocumentationOwnershipRules.CONFIG), REGISTRY.replace("\"schemaVersion\":1", "\"schemaVersion\":" + value));
+        assertEquals("DOC-OWNER-CONFIG", DocumentationOwnershipRules.load(temporary).diagnostics().getFirst().code());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"true", "null"})
+    void aMechanismIdentityMustBeText(String value, ComponentInputs inputs) throws Exception {
+        prepare(); inputs.add("Given: non-text mechanism identity", value);
+        Files.writeString(temporary.resolve(DocumentationOwnershipRules.CONFIG), REGISTRY.replace("\"id\":\"mechanism\"", "\"id\":" + value));
+        assertEquals("DOC-OWNER-CONFIG", DocumentationOwnershipRules.load(temporary).diagnostics().getFirst().code());
+    }
+
+    @Test void externalReferencesBeforeTheOwnerRouteAreValidMarkdown(ComponentInputs inputs) throws Exception {
+        prepare();
+        String text = "# Index\n\n## Overview\n\n[Reference](https://example.com/reference)\n\n[Owner](Mechanism.md)\n";
+        Files.writeString(temporary.resolve(ENTRY), text);
+        inputs.add("Given: an external reference precedes the local route", text);
+        assertEquals(List.of(), DocumentationGovernance.scanFile(temporary, ENTRY, DocumentationGovernance.Rule.OWNERSHIP).violations());
+        assertEquals("PASS", cli(ENTRY).path("status").asText());
+    }
+
+    @Test void anExternalReferenceAloneDoesNotSatisfyOwnershipOrCrashTheCli(ComponentInputs inputs) throws Exception {
+        prepare();
+        Files.writeString(temporary.resolve(ENTRY), "# Index\n\n## Overview\n\n[Reference](https://example.com/reference)\n");
+        inputs.add("Given: only an external reference", "https://example.com/reference");
+        assertEquals("DOC-OWNER-ROUTE", DocumentationGovernance.scanFile(temporary, ENTRY,
+                DocumentationGovernance.Rule.OWNERSHIP).violations().getFirst().code());
+        assertEquals("BLOCKED", cli(ENTRY).path("status").asText());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"encoded", "anchor"})
+    void localNavigationUsesTheSameUriRulesAsTheLinkValidator(String kind, ComponentInputs inputs) throws Exception {
+        prepare();
+        String link;
+        if (kind.equals("encoded")) {
+            Files.move(temporary.resolve(OWNER), temporary.resolve("docs/Mechanism guide.md"));
+            Files.writeString(temporary.resolve(DocumentationOwnershipRules.CONFIG), REGISTRY.replace(OWNER, "docs/Mechanism guide.md"));
+            link = "Mechanism%20guide.md";
+        } else link = "Mechanism.md#overview";
+        Files.writeString(temporary.resolve(ENTRY), "# Index\n\n## Overview\n\n[Owner](" + link + ")\n");
+        inputs.add("Given: a valid local URI", link);
+        assertEquals(List.of(), DocumentationGovernance.scanFile(temporary, ENTRY, DocumentationGovernance.Rule.OWNERSHIP).violations());
+        assertEquals("PASS", cli(ENTRY).path("status").asText());
+    }
+
     private com.fasterxml.jackson.databind.JsonNode cli(String file) throws Exception {
         var output = new ByteArrayOutputStream(); var errors = new ByteArrayOutputStream();
         var args = new java.util.ArrayList<>(List.of("--root", temporary.toString(), "--json"));

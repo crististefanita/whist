@@ -1,8 +1,8 @@
-# Reutilizarea guvernanței și coeziunea codului
+# Feedback pentru guvernanță
 
 ## Pe scurt
 
-Proiectul deține perimetrul Android și adaptarea verificatoarelor. Contractul comun reutilizabil se solicită prin [responsabilitățile bibliotecilor](README.md), fără introducerea în consumator a implementărilor acestora.
+Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanismele stabile aparțin ghidurilor responsabile; controalele test-change păstrate rămân intrări tehnice explicite.
 
 <a id="source-language-governance"></a>
 
@@ -12,47 +12,23 @@ Proiectul deține perimetrul Android și adaptarea verificatoarelor. Contractul 
 
 ## Coeziunea și evoluția pachetelor
 
-[Politica executabilă](../../config/atf-governance-policy.json) aplică limita fără derogări pentru structura curentă. [Responsabilitățile pachetelor](../governance/ATF_Packages.md) delimitează API-urile, suportul comun și selecțiile testelor.
-
-[Guvernanța calității](../governance/README.md) · [Bune practici documentare](../governance/ATF_Documentation.md)
-
-[Indexul testelor browser](../../atf-ui-browser/tests/README.md#granițele-runnerului-de-diagnostic) deține granițele selecției, ciclului de viață, scenariilor și rezultatelor. Componentele cu mock păstrează identitățile cazurilor, proprietatea resurselor și cauzele erorilor; parcursul scurt randat rămâne separat.
+[Responsabilitățile pachetelor](../governance/ATF_Packages.md), [guvernanța calității](../governance/README.md) și [practicile documentare](../governance/ATF_Documentation.md) dețin contractele implementate. [Limitele testelor de browser](../../atf-ui-browser/tests/README.md#granițele-runnerului-de-diagnostic) separă componentele controlate de traseele randate.
 
 ## Calificarea afirmațiilor și lansatoarelor
 
-Legarea dovezilor de sursa calificată este verificată de [regresiile evaluatorului RAG](../testing/ATF_ReleaseQualification.md#regresiile-evaluatorului). Integritatea APK-ului și a payload-ului din dosarele înregistrate rămâne verificată de [guvernanța integrității release-ului](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java).
+[Admiterea probelor](../governance/ATF_TestChanges.md#domenii-independente-ale-probelor), [executarea colecțiilor](../testing/ATF_CollectionExecution.md) și [selectarea dovezilor](../testing/ATF_ReleaseEvidence.md) dețin regulile stabile.
 
-| Prioritate | Responsabil și lacună | Nivel și criteriu de închidere |
-|---|---|---|
-| P2 | Recuperarea probelor: controalele statice încă împart identitatea întregului diff Git protejat. | Reutilizarea selectivă a controalelor reușite rămâne condiționată de închiderea dependențelor de producție, teste, runtime și suport comun per control. Păstrați identitățile originale ale sursei/raportului; refuzați intrările comune sau necunoscute schimbate și selectorii modificați. Lotul compară acum baza, commit-ul și digestul diff-ului protejat din fiecare recipisă cu rândul exact din plan, pe lângă ID-ul controlului, selectorii distincți cu verdict PASS și digestul Extent exact. Verifică din nou identitatea planului complet după execuție și respinge deriva chiar dacă ID-urile controalelor nu se schimbă. Regresia de componentă califică încă fallback-ul conservator: după eșecul unui driver, încercarea corectată execută întregul lot selectat într-o rulare nouă; identitățile rapoartelor originale rămân nemodificate, iar deriva intrărilor comune blochează promovarea. Reutilizarea selectivă nu este încă activată. |
+| ID | Prioritate | Lacuna rămasă | Criteriu de închidere |
+|---|---|---|---|
+| RAG-36 | P2 | Reutilizarea selectivă a controalelor trecute dintr-un pachet de probe nu este activată. | Admite independent închiderile de producție, test, runtime și dependențe comune; păstrează identitățile Git/raport originale, respinge schimbările selectorilor/intrărilor comune și compară recuperarea după eșec și corecție cu fallback-ul conservator al întregului pachet. |
 
-- Componenta delimitată [pentru loturi](../../atf-tests/src/test/java/atf/tests/execution/components/TestChangeBatchComponentTest.java) compară rularea completă după corectarea driverului cu refuzurile pentru sursa comună, deriva identității și ieșirea controlului. `ComponentInputs` consemnează în Extent precondiția, ordinea invocărilor, identitățile încercărilor eșuate/corectate, hash-urile recipiselor și diagnosticele derivei; fiecare recipisă este comparată cu baza, commit-ul, diff-ul și octeții de raport așteptați. Acestea sunt înregistrări de componentă fără capturi de ecran.
-- Populația JUnit per control și hash-urile rapoartelor sunt fixture-uri simulate; raportul generat al componentei înregistrează execuția reală. Controlul schimbării sursei și selectorii pozitivi/negativi exacți apar în [baseline-ul `testChanges` verificat](../governance/ATF_TestChangesBaseline.md#rag-36-and-lab-02-receipt-admission-and-curator-recovery).
-
-
-- Selecția componentelor verifică aceste cataloage înainte de crearea dosarului de rulare, staging-ului sursei sau pregătirii Maven; grupurile necunoscute și duplicate sunt refuzate.
-- Grupurile fără proprietate asupra snapshot-ului release omit octeții payload-ului, dar păstrează inventarul complet, identitatea sursă/catalog, controalele live înainte și după, precum și preflight-ul artefactelor.
-- Hash-ul selectorilor leagă planul de cataloagele din staging. Reluarea refuză un mod fără payload dacă proprietarul selectat are nevoie de acel conținut.
-- Sigiliul compilatorului rămâne complet. Sigilarea rece și admiterea caldă a recipisei se măsoară separat; admiterea caldă păstrează verificările pentru clase lipsă, alterări, recipise străine și căi indirecte.
-- Preflight-ul comun al lansatoarelor rezolvă toate executabilele necesare înaintea probelor de versiune, înregistrează hash-ul sursei și verifică Java 17+, versiunile Maven și Node și intrările wrapper-ului Gradle fixate prin HTTPS/SHA-256 înaintea pregătirii workspace-ului ori Maven.
-- Preflight-ul Android rămâne specific transportului. Cazurile ADB cu mock separă refuzul comenzii, timeout-ul, oprirea limitată și eșecul curățării de disponibilitatea dispozitivului și interpretarea ecranului.
-- Generarea probelor testChanges face o singură revizie a surselor protejate și partajează un singur digest exact al diff-ului protejat între controalele eligibile, apoi verifică starea curată și HEAD.
-- Dovada de componentă înregistrează numărul real de faze și timpul scurs. Măsurătorile calificării separă inventarul, octeții copiați și sigilarea rezultatelor compilării.
-- Aceste măsurători arată reducerea muncii de revizie; nu pretind o accelerare generală a Maven ori a procesului complet de release. Sigiliile integrale ale octeților, refuzul cititorilor necunoscuți și proveniența originală a probei rămân intacte.
-- [Domeniile independente ale probelor](../governance/ATF_TestChanges.md#domenii-independente-ale-probelor) dețin selecția după căi, reuniunea diff-urilor mixte și dovezile separate. Excluderea domeniilor neschimbate nu închide criteriile rămase pentru costul snapshot-ului, compilării sau admiterii.
-- [Retenția imaginilor inline](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java) verifică duplicarea PNG-urilor lângă HTML; nu dovedește autonomia datelor, lizibilitatea imaginilor sau integritatea APK-ului. [Criteriul adaptorului](../reporting/ATF_Audit.md) rămâne distinct.
+[Componentele lotului](../../atf-tests/src/test/java/atf/tests/execution/components/TestChangeBatchComponentTest.java) păstrează limita de regresie existentă. Trecerea acelei limite nu închide reutilizarea selectivă per control.
 
 ## Proprietatea uneltelor de release și semnarea locală
 
-Controlul `testChanges` RAG-37 rămâne activ ca protecție de regresie. Calificarea fiecărui candidat aparține dosarului său de release; închiderea unui candidat nu creează un ToDo permanent și nu dezactivează controlul.
+[Uneltele de livrare](../../release-tools/README.md) dețin politica de livrare, semnarea și adaptoarele de publicare. [Executarea calificării](../testing/ATF_QualificationExecution.md) deține pregătirea izolată, preflight-ul și erorile jurnalului; acestea sunt contracte implementate, nu lucrări deschise.
 
-- `release-tools` deține porțile Java, politica, metadatele de semnare și adaptoarele de operare specifice release-ului. Suita sa de componente este obligatorie începând cu 0.26.0; manifestele edițiilor mai vechi își păstrează porțile originale.
-- `scripts/` și `config/` din rădăcină păstrează lansatoarele Android comune, cataloagele de selecție a testelor și regulile de guvernanță. Preflight-ul Android și evaluatorul citesc aceeași politică din `release-tools/config/`.
-- Compilarea Maven, rezolvarea classpath-ului și suitele Java folosesc directoare temporare în spațiul extern de calificare. Lansatorul transmite rădăcina rulării către fixture-uri și restaurează valorile de mediu modificate.
-- Fixture-urile componentei Android primesc SDK-ul API 36 configurat numai când este selectată colecția de fixture-uri Android. Lansatorul respinge un SDK lipsă înainte de Maven.
-- Cheia de test rămâne locală în `release-tools/.atf-signing/`. Certificatul public și amprenta intră în inventar; APK-ul trebuie să păstreze amprenta fixată. RAG poate evalua și bloca, dar nu poate semna, promova sau publica.
-- [Contractul eșecurilor jurnalului](../testing/ATF_QualificationExecution.md#qualification-journal-failures) păstrează separat cauzele originale ale comenzii și publicării.
-- Erorile controlate de scriere și refuzul real pe disc rămân granițe de regresie în componente; nu califică toate capabilitățile sau condițiile de resurse ale gazdei.
+Declarația RAG-37 de mai jos rămâne acoperire de regresie întreținută; rezultatele specifice candidatului aparțin dosarului livrării.
 
 ## Descărcarea prin browser
 
@@ -76,9 +52,7 @@ Separarea sursei native de validator aparține [contractului de calificare](../t
 
 ## Bugetul de execuție al componentelor de browser
 
-Matricea responsive completă rămâne un test de componentă, cu viewport-ul, limba, dimensiunea textului și aserțiunile de layout neschimbate. Durata măsurată pe Windows a depășit limita Java anterioară de două minute; comanda DevTools are nevoie și ea de rezervă sub încărcarea suitei. Ambele limite trebuie să depășească durata măsurată, astfel încât concurența pentru resurse să nu fie confundată cu eșecul operației de browser.
-
-Controlul testChanges verificat rămâne o singură dată în registrul de guvernanță: [RAG-39-BROWSER-BUDGETS](../governance/ATF_TestChangesBaseline.md). Matricea responsive Chromium completă și controlul negativ pentru stil invalid sunt acoperite acolo; această intrare de feedback consemnează corecția măsurată a timeout-urilor fără să dubleze metadatele executabile ale controlului.
+[Runnerul de diagnostic](../../atf-ui-browser/tests/README.md#granițele-runnerului-de-diagnostic) deține bugetele de execuție și diagnosticele resurselor. Controlul RAG-39 rămâne în [baza test-change](../governance/ATF_TestChangesBaseline.md); investigațiile de timp finalizate nu sunt feedback deschis.
 
 ## Pilot LangGraph în umbră
 
@@ -98,44 +72,24 @@ LangGraph oferă noduri explicite, stare partajată și limite de checkpoint, da
 
 ## Admiterea testChanges înainte de pregătirea colecției
 
-[Contractul admiterii timpurii](../governance/ATF_TestChanges.md#admiterea-timpurie-a-controlului-sursei) deține validarea canonică a probelor, admiterea planului de generare și reverificarea după pregătire. Rapoartele originale ale probelor, identitățile Git exacte și guvernanța finală rămân obligatorii; selecția sau reutilizarea compilării nu ocolesc admiterea.
-
-[Contractul metadatelor preliminare](../testing/ATF_QualificationExecution.md#early-release-metadata) verifică declarațiile E2E active, destinațiile catalogului și regulile editoriale ale indexului release-ului înainte de inventar, copiere sau Maven. Reverificarea snapshot-ului rămâne legată de sursă și separată de octeții artefactelor, rezultatele suitelor primare și calificarea completă a publicării.
-
+[Admiterea timpurie a probelor](../governance/ATF_TestChanges.md#admiterea-timpurie-a-controlului-sursei) și [metadatele timpurii ale livrării](../testing/ATF_QualificationExecution.md#early-release-metadata) dețin verificările legate de sursă înainte de pregătire sau Maven. Reutilizarea nu ocolește acele verificări.
 
 <a id="framework-selection-boundaries"></a>
 
 ## Limitele selecției ATF
 
-[Responsabilii ATF independenți](../testing/ATF_CollectionExecution.md#responsabili-independenți-pentru-componentele-atf) separă verificările editoriale și ale payload-ului de proveniență, Android simulat, GitHub simulat, orchestrare și raportare. Fiecare colecție primară are un inventar pozitiv de clase, un singur Extent canonic și propriul receipt legat de surse.
-
-- Clasele de componente Maven au un singur proprietar primar declarat pozitiv, iar inventarul corespunde exact descriptorului suitei. Suita de guvernanță respinge proprietarii omiși sau duplicați și clasele de suită nelistate.
-- Clasele de test Gradle au un singur strat declarat în `config/gradle-audit-collections.properties`. `unit` este limitat la setul de surse izolat pentru unități și nu poate depinde de raportarea componentelor; poarta inventarului respinge proprietarii lipsă ori învechiți și straturile necunoscute.
-
-[Contractul selecției după dependențe](../testing/ATF_CollectionExecution.md#selecția-după-dependențe-executabile) determină consumatorii din referințele executabile actuale și domeniile explicite de observare a repository-ului. Corpurile revizuite ale cititorilor și furnizorii generați delimitează ce poate admite analiza. Intrările necunoscute, populațiile lipsă și modificările neadmise ale cititorilor păstrează calificarea ATF completă.
-
-- Schimbările numai în Markdown selectează responsabilul documentației fără reluarea fixture-urilor independente ale lansatoarelor. Helper-ele comune, dependențele și intrările necunoscute invalidează în continuare consumatorii în mod conservator.
-- Reutilizarea păstrează identitățile și rezultatele JUnit originale, comparațiile și hash-urile rapoartelor. Rapoartele monolitice istorice rămân imuabile și nu pot califica noile identități ale partițiilor.
-- O actualizare revizuită a sigiliilor cititorilor este validată față de inventarul complet actual și topologia neschimbată a dependențelor. Sunt selectați doar consumatorii corpurilor de cititor schimbate; observatorii metadatelor nu lărgesc selecția. Mai mulți cititori schimbați selectează reuniunea consumatorilor lor, iar sigiliile neexplicate sau domeniile necunoscute ale cititorilor păstrează calificarea completă.
-
-[Contractul fixture-urilor de lansare](../testing/ATF_CollectionExecution.md#launcher-fixtures) deține profilul resurselor, păstrarea diagnosticelor înaintea curățării, duratele independente ale invocărilor și separarea matricilor pure de componentele reale de admitere.
-
-Măsurați separat pregătirea snapshot-ului, compilarea și execuția. Diagnosticul focalizat rămâne distinct de calificarea unei colecții primare complete; recuperarea Maven/Jupiter în interiorul unui responsabil urmează [contractul reluării invocărilor](../testing/ATF_CollectionExecution.md#reluarea-în-interiorul-unei-selecții-maven).
+[Responsabilii independenți](../testing/ATF_CollectionExecution.md#responsabili-independenți-pentru-componentele-atf) dețin populațiile suitelor și identitățile dovezilor. [Selecția dependențelor](../testing/ATF_CollectionExecution.md#selecția-după-dependențe-executabile) deține invalidarea, iar [fixture-urile lansatoarelor](../testing/ATF_CollectionExecution.md#launcher-fixtures) dețin izolarea diagnosticului și costul; aceste contracte nu stabilesc o accelerare nemăsurată a livrării.
 
 ## Admiterea schemei de raportare
 
-Evaluatorul aplică acum aceeași regulă de admitere a raportării înainte de verdict și păstrează manifestele istorice neschimbate. Combinațiile de scheme și rapoarte acceptate sunt:
-
-- Versiunile 1 și 2 pot omite `qualification.reportSchema` numai dacă toate rapoartele declarate pentru componente și E2E sunt HTML.
-- Versiunea 3 și cele ulterioare declară `ATF_EXTENT_HTML_INLINE_BASE64_V1`.
-- Modul XML-only, valorile necunoscute, declarația modernă absentă sau formatele amestecate blochează verdictul. JUnit XML rămâne o dovadă temporară, nu raportul canonic.
-
-Politica se află în `release-tools/config/release-platform-rag-policy.json`, admiterea este aplicată de `atf-tests/tools/evaluate-release-rag.mjs`, iar testele de componentă aparțin claselor `ReleaseRagProvenanceComponentTest` și `ReleaseRagPlatformGovernanceTest`.
-
+[Admiterea schemei de raportare](../testing/ATF_ReleaseQualification.md#admiterea-schemei-de-raportare) deține combinațiile acceptate de schemă/raport și păstrarea manifestelor istorice. Registrul nu repetă această politică implementată.
 
 ## Control activ: RAG-37 release-tools
 
 Controlul de revizie acoperă granița modulului, mutarea metadatelor publice de semnare, clasificarea căilor protejate, proprietatea spațiului temporar extern și intrările executabile de calificare. Octeții keystore-ului local sunt excluși și protejați separat de filtrarea sursei și verificarea continuității certificatului.
+
+<details>
+<summary>Controlul RAG-37 întreținut — declarație tehnică</summary>
 
 ```yaml
 testChanges:
@@ -273,3 +227,5 @@ testChanges:
       - 'whist-lab-app/app/build.gradle'
     allowDelete: true
 ```
+
+</details>
