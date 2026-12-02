@@ -73,6 +73,9 @@ Exemplul verifică folosirea API-ului și propagarea verdictului. Autonomia HTML
 
 Durata HTTP provine din `ReportResponse.duration()`; `detail(...)` păstrează textul callerului, fără să îl transforme într-o măsurătoare de transport.
 
+
+AtfReportConfigurationLoader descoperă și `config/atf.yaml/yml`. Ieșirea rămâne relativă la YAML în mod implicit; `reporting.extent.outputDirectoryBase: project` selectează părintele directorului config și respinge căile care ies din această bază.
+
 ---
 
 Perechea Reporting este un binar extern fixat în POM și în registrul de proveniență. Acest ghid verifică API-ul consumat și rezultatul raportului în aplicație; o limitare observată se atașează versiunii, hash-ului și unui exemplu reproductibil. [Procedura locală](README.md#mentenanță-și-feedback)

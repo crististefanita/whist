@@ -10,10 +10,10 @@ Acest modul JVM reunește jucătorul independent, uneltele offline și experimen
 
 | Zonă | Responsabilitate |
 |---|---|
-| [src/main/java](src/main/java/) | Modelul independent și observația permisă actorului. |
-| [src/test/java](src/test/java/) | Contractele Java locale, cu poziții legale construite fără motor sau arhivă. |
+| [src/main/java](src/main/java) | Modelul independent și observația permisă actorului. |
+| [src/test/java](src/test/java) | Contractele Java locale, cu poziții legale construite fără motor sau arhivă. |
 | [tools](tools/README.md) | Corpus, modele, diagnostic și calificare, cu teste Node.js alăturate. |
-| [experiments](experiments/) | Prototipuri și [surse alternative de licitare](experiments/bid-models/README.md), excluse din compilarea implicită. |
+| [experiments](experiments) | Prototipuri și [surse alternative de licitare](experiments/bid-models/README.md), excluse din compilarea implicită. |
 | [build.gradle](build.gradle) | `check` combină testele Java și Node; replay-ul extern are activare separată. |
 
 ## Intrare și informație disponibilă

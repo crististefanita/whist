@@ -38,7 +38,7 @@ class ReleaseRagPlatformGovernanceTest {
         assertTrue(helper.contains("function Ensure-AtfEvidenceRoot"));
         for (String runner : List.of("scripts/run-atf-governance.ps1", "scripts/run-component-suites.ps1"))
             assertTrue(Files.readString(root.resolve(runner)).contains("Ensure-AtfEvidenceRoot $sourceRoot"), runner);
-        String qualification = Files.readString(root.resolve("docs/testing/ATF_ReleaseQualification.md"));
+        String qualification = Files.readString(root.resolve("docs/testing/ATF_QualificationExecution.md"));
         assertTrue(qualification.contains("Both qualification launchers prepare the configured `WHIST_EVIDENCE_ROOT`"));
     }
 
@@ -327,6 +327,8 @@ class ReleaseRagPlatformGovernanceTest {
         Path root = GovernanceProject.locateProjectRoot();
         String feedback = Files.readString(root.resolve("docs/feedback/README.md"));
         String qualificationGuide = Files.readString(root.resolve("docs/testing/ATF_ReleaseQualification.md"));
+        String evidenceGuide = Files.readString(root.resolve("docs/testing/ATF_ReleaseEvidence.md"));
+        String executionGuide = Files.readString(root.resolve("docs/testing/ATF_QualificationExecution.md"));
         String deliveryGuide = Files.readString(root.resolve("docs/platform/ATF_AndroidDelivery.md"));
         String evaluator = Files.readString(root.resolve("atf-tests/tools/evaluate-release-rag.mjs"));
         assertTrue(evaluator.contains("MAIN_README_SURFACE"));
@@ -344,8 +346,8 @@ class ReleaseRagPlatformGovernanceTest {
         assertTrue(qualificationGuide.contains("source fingerprint"));
         assertTrue(qualificationGuide.contains("inline PNG image count"));
         assertTrue(qualificationGuide.contains("-PlanFile $QualificationPlan"));
-        assertTrue(qualificationGuide.contains("`NOT_RUN`"));
-        assertTrue(qualificationGuide.contains("never counts as a passing result"));
+        assertTrue(evidenceGuide.contains("`NOT_RUN`"));
+        assertTrue(evidenceGuide.contains("never counts as a passing result"));
         assertTrue(qualificationGuide.contains("`whist-lab-app-bidding`"));
         assertTrue(qualificationGuide.contains("### Promotion, push and public download link"));
         assertTrue(qualificationGuide.contains("Commit the sources and push the commit"));
@@ -357,12 +359,12 @@ class ReleaseRagPlatformGovernanceTest {
         assertTrue(deliveryGuide.contains("## Source and evidence commits"));
         assertTrue(deliveryGuide.contains("read the README on GitHub again"));
         assertTrue(deliveryGuide.contains("download from that exact link again"));
-        assertTrue(qualificationGuide.contains("### Snapshot and preflight before Maven"));
-        assertTrue(qualificationGuide.contains("check-release-artifacts.mjs"));
-        assertTrue(qualificationGuide.contains("-PinnedSourceInputs"));
-        assertTrue(qualificationGuide.contains("release-inputs.json"));
-        assertTrue(qualificationGuide.contains("### Preflight Android"));
-        assertTrue(qualificationGuide.contains("check-android-release-device.ps1"));
+        assertTrue(executionGuide.contains("## Snapshot and preflight before Maven"));
+        assertTrue(executionGuide.contains("check-release-artifacts.mjs"));
+        assertTrue(evidenceGuide.contains("-PinnedSourceInputs"));
+        assertTrue(evidenceGuide.contains("release-inputs.json"));
+        assertTrue(executionGuide.contains("## Preflight Android"));
+        assertTrue(executionGuide.contains("check-android-release-device.ps1"));
         String nativeRunner = Files.readString(root.resolve("scripts/run-whist-responsive-sanity.ps1")).replace("\r\n", "\n");
         int lease = nativeRunner.indexOf("        $leaseId = New-AtfDeviceLease");
         int preflightCall = nativeRunner.indexOf("check-android-release-device.ps1");
@@ -376,20 +378,20 @@ class ReleaseRagPlatformGovernanceTest {
         int execute = signedRunner.indexOf("'surefire:test'");
         assertTrue(decide >= 0 && decide < compile && compile < reserve && reserve < execute,
                 "Signed acceptance must decide reuse and compile before accessing the device");
-        assertTrue(qualificationGuide.contains("android-preflight.json"));
-        assertTrue(qualificationGuide.contains("plan-release-tests.mjs"));
-        assertTrue(qualificationGuide.contains("requiredE2eGroups"));
+        assertTrue(executionGuide.contains("android-preflight.json"));
+        assertTrue(evidenceGuide.contains("plan-release-tests.mjs"));
+        assertTrue(evidenceGuide.contains("requiredE2eGroups"));
         assertTrue(qualificationGuide.contains("--github-retention-file"));
         assertTrue(evaluator.contains("GITHUB_RETENTION"));
-        assertTrue(qualificationGuide.contains("schemaVersion: 2"));
+        assertTrue(evidenceGuide.contains("schemaVersion: 2"));
         assertTrue(evaluator.contains("DIFF_SCOPE"));
-        assertTrue(qualificationGuide.contains("assemble-release-timeline.mjs"));
+        assertTrue(executionGuide.contains("assemble-release-timeline.mjs"));
         var freshness = policy().path("ragEvaluator").path("evidenceFreshness");
         assertEquals(300, freshness.path("androidPreflightMaxAgeSeconds").asInt());
         assertEquals(900, freshness.path("githubRetentionMaxAgeSeconds").asInt());
         assertEquals(300, freshness.path("githubRotationMaxAgeSeconds").asInt());
-        assertTrue(qualificationGuide.contains("### Evidence freshness"));
-        assertTrue(qualificationGuide.contains("android-preflight-execution.json"));
+        assertTrue(evidenceGuide.contains("## Evidence freshness"));
+        assertTrue(executionGuide.contains("android-preflight-execution.json"));
         int executionPreflight = nativeRunner.indexOf("    Assert-AtfAndroidPreflight");
         assertTrue(executionPreflight > staging && executionPreflight < nativeRunner.indexOf("shell pm path"));
         assertFalse(feedback.contains("RAG-03"));
@@ -408,7 +410,7 @@ class ReleaseRagPlatformGovernanceTest {
         assertTrue(proof.required("requiresPostpublicationVerdict").asBoolean());
         assertTrue(proof.required("requiresPublishedGitPayload").asBoolean());
 
-        String guide = Files.readString(root.resolve("docs/testing/ATF_ReleaseQualification.md"));
+        String guide = Files.readString(root.resolve("docs/testing/ATF_QualificationExecution.md"));
         String retention = Files.readString(root.resolve("docs/platform/ATF_ReleaseRetention.md"));
         assertTrue(guide.contains(timing.required("entrypoint").asText()));
         assertTrue(retention.contains(proof.required("entrypoint").asText()));

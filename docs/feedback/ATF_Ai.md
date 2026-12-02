@@ -24,11 +24,11 @@ Contractele implementate sunt explicate în [modelul deciziei](../ai/ATF_Decisio
 
 ## Verificarea autonomă a laboratorului
 
-Responsabilul modulului AI deține intrările și verificarea proprie. Testele de integrare din motor rămân utile, fără să înlocuiască această responsabilitate.
+[Contractul corpusului](../learning/ATF_Corpus.md) deține fixture-urile legale generate, publicarea atomică și recuperarea după oprire forțată.
 
-| Prioritate | Lacună și sursă | Nivel și criteriu de închidere |
+| Prioritate | Lacuna rămasă | Criteriu de închidere |
 |---|---|---|
-| P2 | Costul complet al uneltelor de corpus și recuperarea pe o arhivă externă păstrată rămân necalificate. O componentă exercită curatorul de producție pe o arhivă de 256 de înregistrări legale generate (patru urme semantice), incluzând parcurgerea fișierelor, validarea completă, inventarul, selecția limitată, copierea fără alterarea octeților și publicarea, cu heap Node de 256 MiB. O componentă separată de întrerupere folosește 64 de partide legale pentru a ajunge rapid la limita copierii etapizate reale, refuză un concurent, verifică revendicarea exactă și fiecare hash sursă, apoi demonstrează recuperarea explicită printr-o nouă curare. Compozitorul de perechi din producție are acum propria componentă de oprire forțată: întrerupe scrierea reală a invocărilor în staging, refuză un concurent activ, păstrează hash-urile exacte ale celor patru invocări și opt jocuri legale și recuperează patru perechi. Profilul separat acoperă 100, 1.000 și 5.000 de urme unice. | Calificați validarea completă, copierea și publicarea pe un corpus extern păstrat, la dimensiunea și bugetul său declarat. Arhivele și perechile generate califică comportamentul și recuperarea producției, dar nu stabilesc proveniența sau costul unei arhive istorice externe. |
+| P2 | Costul complet al uneltelor corpusului nu este calificat pentru orice volum de lucru ales independent. | Declară dimensiunea arhivei, diversitatea semantică, costul traversării/validării/copierii/publicării și limitele de resurse înaintea măsurării; verifică recuperarea pe acel volum. O arhivă istorică păstrată este opțională, nu o precondiție pentru componentele locale. |
 
 ## Reutilizarea mecanismelor
 
@@ -47,9 +47,8 @@ Responsabilul modulului AI deține intrările și verificarea proprie. Testele d
 | P2 | Ponderile abstracte pot favoriza o cale aritmetică greu de jucat. Un exemplu de componentă nu stabilește frecvența conversiei la 500 ori costul căutării. | Comparați partide noi pereche, cu ambele programe, 3–6 locuri și serii pornite/oprite. Măsurați conversiile la 500, schimbările de țintă, locurile în clasament și latența căutării per loc înainte de a declara progres strategic. Echilibrați ordinea brațelor și încălziți JVM-ul în afara lotului măsurat înainte de a trage concluzii comparative despre latență. |
 | P2 | Ratele dintr-un prefix advers controlat supraestimează cât de frecvent apare ocazia în jocul liber. Eșantionarea poate lăsa fără sprijin o cale aritmetic posibilă. | Raportați lotul natural separat de lotul controlat, cu numitor, faza primei alegeri și conversii pentru fiecare nivel. Păstrați loturi mai mari cu rotații de dificultate și măsurați costul pentru mâinile în care se evaluează mai multe ținte. |
 
-- Componenta de partide pereche înregistrează separat timpul cumulat de căutare al fiecărui loc pentru brațul clasic și cel cu Joc la 0. Paritatea seed-ului alternează brațul executat primul în fiecare scenariu repetat.
-- Măsurarea se oprește înainte ca motorul să aplice licitația sau cartea aleasă; timpii sunt metadate de diagnostic și nu intră în digestul determinist al brațului.
-- Un lot natural nou de 16 partide verifică ordinea și măsurarea pentru ambele programe, 3–6 locuri și serii pornite/oprite. A observat zero conversii din scor exact zero în 72 de rezultate de jucător; eșantionul nu stabilește frecvența conversiilor, efectul asupra clasamentului sau o distribuție reprezentativă a latenței. Încălzirea dedicată și loturile naturale/controlate mai mari rămân deschise. [Componenta de partide pereche](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java) · [Activarea](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPolicyComponentTest.java) · [Limitele și seriile](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchBoundsComponentTest.java) · [Contractul deciziei](../ai/ATF_DecisionModel.md#când-ai-ul-joacă-la-0)
+- Folosește [componenta de partide pereche](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java), [activarea](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPolicyComponentTest.java) și [controalele de limite/serii](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchBoundsComponentTest.java) ca regresii locale; ele nu stabilesc ratele naturale de conversie.
+- [Contractul deciziei](../ai/ATF_DecisionModel.md#când-ai-ul-joacă-la-0) deține comportamentul politicii. Păstrează observațiile și timpii specifici lotului în auditul extern.
 
 ## Evoluția motorului
 

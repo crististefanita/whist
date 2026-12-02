@@ -49,6 +49,9 @@ var total = body.path("total").decimalValue();
 
 Exemplul construiește date locale; nu execută un apel HTTP. Verificarea transportului se face separat, prin adaptorul real ori mock selectat explicit.
 
+
+Descoperirea Core/API/module verifică directorul cel mai apropiat și subdirectorul său config înainte de a urca; fișierele din rădăcină și suprascrierile explicite își păstrează prioritatea.
+
 ---
 
 Perechea Core este un binar extern fixat în POM și în registrul de proveniență. Acest ghid deține numai contractul consumat aici; raportați o incompatibilitate cu versiunea, hash-ul, fragmentul minim și rezultatul observat. [Procedura locală](README.md#mentenanță-și-feedback)

@@ -39,7 +39,7 @@ flowchart LR
 
 | Zonă | Responsabilitate și sursă |
 |---|---|
-| Rute și ecrane | [AppNavigation](navigation/AppNavigation.java) gestionează ruta și dialogurile curente; [screens](screens/) compune paginile, iar [ScreenViews](screens/ScreenViews.java) construiește widgeturile comune. |
+| Rute și ecrane | [AppNavigation](navigation/AppNavigation.java) gestionează ruta și dialogurile curente; [screens](screens) compune paginile, iar [ScreenViews](screens/ScreenViews.java) construiește widgeturile comune. |
 | Schimbarea ferestrei | [PresentationRefresh](presentation/PresentationRefresh.java) grupează cererile de refacere și invalidează callback-urile unei prezentări înlocuite; coordonatorul citește geometria curentă la livrare. |
 | Fereastră Android | [WindowContent](window/WindowContent.java) aplică protecția nativă și măsoară spațiul util; [WindowPadding](window/WindowPadding.java) păstrează baza imuabilă. |
 | Masă și licitare | [GameBoardLayout](table/GameBoardLayout.java), [TableGeometry](table/TableGeometry.java) și [BidGridMetrics](../../../../../../../whist-presentation/src/main/java/ro/whistlab/app/bidding/BidGridMetrics.java) măsoară locurile și regiunea centrală. |

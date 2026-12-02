@@ -117,7 +117,7 @@ Din rădăcina proiectului:
 .\scripts\run-atf-governance.ps1
 ```
 
-Lansatorul compilează și verifică aceeași copie temporară. [Preflight-ul de calificare](../testing/ATF_ReleaseQualification.md#snapshot-și-preflight-înainte-de-maven) confruntă artefactele și fixează separat sursele și dosarul de release. Schimbările din checkout sau copie invalidează rezultatul.
+Lansatorul compilează și verifică aceeași copie temporară. [Preflight-ul de calificare](../testing/ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven) confruntă artefactele și fixează separat sursele și dosarul de release. Schimbările din checkout sau copie invalidează rezultatul.
 
 Depozitul Maven al rulării este propriu copiei temporare. Cache-ul existent poate inițializa dependențele prin `-MavenCache`; instalarea bibliotecilor din `lib` nu înlocuiește fișierele folosite de alte procese.
 

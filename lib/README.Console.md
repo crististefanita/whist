@@ -50,6 +50,9 @@ Console depinde de Core; Kit este opțional pentru legătura JUnit. Proiecția r
 
 Compilarea fragmentului califică semnătura API pe JAR-ul ales. Verificarea stream-ului califică proiecția mesajului; consola nu schimbă rezultatul testului sau regulile aplicației.
 
+
+Console reutilizează descoperirea Core pentru `atf.yaml/yml`, inclusiv `config/atf.yaml/yml`, iar căile explicite din proprietăți/mediu își păstrează prioritatea.
+
 ---
 
 Perechea Console este un binar extern fixat în POM și în registrul de proveniență. Acest ghid verifică numai contractul de ieșire consumat de proiect; atașați versiunea, hash-ul și reproducerea la [feedback-ul local](../docs/feedback/README.md).

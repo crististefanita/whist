@@ -1,0 +1,313 @@
+# Execuția și recuperarea calificării
+
+## Pe scurt
+
+Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilor și recuperarea. Evaluatorul RAG consumă dovezile rezultate; nu execută și nu publică versiunea candidată.
+
+- [Ghid de intrare](ATF_ReleaseQualification.md)
+
+## Orchestrare și poarta de adoptare LangGraph
+
+Calea de producție RAG este deterministă: inventarul Git selectează proprietarii, lansatorul PowerShell pregătește copiile și execută numai suitele lipsă sau invalidate, receipt-urile salvează checkpoint-uri pentru lucrul acceptat, iar evaluatorul Node citește dosarul complet. LangGraph nu este o dependență de producție sau un motor de verdict. Modelul lui oficial adaugă noduri explicite și limite de checkpoint; nu accelerează compilarea Maven sau Gradle, iar un nod reluat poate executa din nou lucrul de la început.
+
+Controale operaționale:
+
+- Ambele lansatoare de calificare pregătesc rădăcina configurată `WHIST_EVIDENCE_ROOT` înainte de staging și resping o rădăcină aflată în checkout-ul sursă. Fixture-urile Node își creează și singure părintele configurat dacă lipsește, astfel testele directe și cele lansate prin RAG au aceeași precondiție de fișiere.
+- `AtfRagGovernanceSuite` are un contract de selecție închis pentru admiterea schemei, proveniență, preflight Android/GitHub, selecția din diff, izolarea lansatorului, integritatea raportului și sigilarea publicării. Testul contractului respinge porțile lipsă și verificările fără legătură sau de distribuire live.
+- Lansatorul cere un singur raport Extent HTML, îl copiază în `component-extent.html` și-i înregistrează numărul de octeți și SHA-256 în `governance-report-manifest.json`. Fișierele JUnit rămân disponibile pentru diagnosticul invocărilor.
+- Reutilizarea componentelor funcționează momentan la limita selecției declarate. Dacă o selecție eșuează, o reluare izolată trecută nu înlocuiește receipt-ul de grup eșuat; reluați întreaga selecție sau păstrați calificarea blocată. Recuperarea selectivă JUnit cere un receipt de reconciliere legat de sursă și un raport Extent nou care leagă eșecul inițial de rezultatele reluării, fără să rescrie niciun raport.
+- Înaintea reluării unui graf persistent, citește și validează ID-ul rulării și amprenta sursei. Respinge nepotrivirea fără să consume checkpoint-ul în așteptare și fără să intre într-un nod cu efecte secundare.
+
+```mermaid
+flowchart LR
+    DIFF[Diff Git și intrări fixate] -->|fixează| SELECT[Proprietate pe diff]
+    SELECT -->|verifică| REUSE[Verifică receipt-ul anterior]
+    SELECT -->|selectează| RUN[Lansatorul PowerShell]
+    REUSE -->|validează| IMPORT[Reutilizează dovezile originale]
+    REUSE -->|respinge| RUN
+    RUN -->|salvează| CHECKPOINT[Checkpoint al invocării legat de hash]
+    IMPORT -->|păstrează| DOSSIER[Dosarul cu dovezile release-ului]
+    CHECKPOINT -->|leagă| DOSSIER
+    DOSSIER -->|evaluează| RAG[Evaluator Node read-only]
+    RAG -->|prezintă| REVIEW[Revizie umană]
+    PILOT[Shadow LangGraph opțional] -.->|coordonează| RUN
+```
+
+<details>
+<summary>Legendă — proprietatea execuției și a deciziei</summary>
+
+- Selectorul alege responsabilii pe baza schimbărilor sursei.
+- Lansatorul deține execuția și scrierea checkpoint-urilor.
+- RAG doar calculează verdictul de readiness pe baza probelor citate; revizia umană deține promovarea.
+- Pilotul LangGraph poate coordona comenzile existente, dar nu poate crea dovezi, schimba verdictul, semna sau publica.
+
+</details>
+
+- Întrerupeți fluxul în fiecare etapă și demonstrați selecții identice, aceleași identități de raport/JUnit și absența efectelor secundare repetate.
+- Verificați că graful nu poate modifica un verdict read-only, semna APK-ul sau publica un release.
+- Comparați aceleași cazuri de recuperare cu lansatorul existent; cereți o reducere de cel puțin 20% a timpului median de recuperare și un cost de cel mult 5% pentru rulările neîntrerupte.
+
+Până la demonstrarea acestor praguri, LangGraph rămâne o evaluare opțională. [Îndrumarul LangGraph pentru fluxuri](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-langgraph).
+
+
+## Limitele pregătirii Maven
+
+[Recuperarea snapshotului](../../scripts/AtfComponentResume.ps1) deține identitatea sursei și persistența checkpointurilor; [admiterea Maven](../../scripts/AtfComponentMaven.ps1) deține verificarea claselor compilate, a dependențelor și a classpathului.
+
+Lansatorul componentelor compune aceste verificări. Compilarea validă supraviețuiește unui classpath întrerupt sau alterat, dar clasele schimbate ori chitanțele străine, lipsă sau invalide cer o nouă pregătire. Testele verifică ambele decizii fără Maven sau dispozitiv.
+
+
+## Snapshot și preflight înainte de Maven
+
+<a id="early-release-metadata"></a>
+
+### Metadatele preliminare ale release-ului
+
+După admiterea controlului sursei, ambele lansatoare verifică metadatele înainte de inventarul surselor, copiere sau Maven. [Inspecția metadatelor](../../atf-tests/tools/release-metadata-preflight.mjs) verifică identitățile catalogului și destinațiile ghidurilor, decizia E2E activă, inventarul canonic al fluxurilor, căile, contoarele și forma profilului, fără a deschide APK-uri sau rapoarte HTML.
+
+- CLI-ul existent al documentației aplică aceleași reguli editoriale ca guvernanța pentru `release/README.md`; diagnosticele originale rămân în `release-editorial.json`. Guvernanța tuturor documentelor și a notelor publicării rămâne obligatorie ulterior.
+- `release-metadata.json` leagă intrările JSON și octeții indexului release-ului. Reverificarea copiei respinge metadatele schimbate înainte de Maven, inclusiv un index valid, dar diferit.
+- `PASS` pentru metadate nu reprezintă calificare. Rezultatele originale ale componentelor, hash-urile rapoartelor, octeții livrării și admiterea RAG finală rămân autoritare; diagnosticul focalizat nu poate înlocui un grup primar eșuat.
+
+[Lansatorul de componente](../../scripts/run-component-suites.ps1) și [lansatorul de guvernanță](../../scripts/run-atf-governance.ps1) folosesc [aceeași pregătire](../../scripts/AtfQualificationSnapshot.ps1). Maven compilează și verifică fișierele din aceeași copie temporară. Verificarea probelor publicate citește obiecte Git istorice din checkout-ul indicat, prin commit, fără a citi fișierele live din acesta.
+
+[Preflight-ul directorului temporar](../../atf-tests/tools/qualification-temp-root.mjs) rulează înaintea probelor de capabilitate/versiune, creării dosarului de rulare, copierii surselor sau apelării Maven. Aceeași ordine se aplică lansatoarelor comune pentru componente și guvernanță și porții Java din `release-tools`; un `TMP`/`TEMP` invalid nu trebuie să lase date de performanță JVM sau alte fișiere în calea de checkout respinsă.
+
+- `TMP`, `TEMP` și directorul ales de sistem trebuie să indice directoare externe existente.
+- Controlul verifică atât calea declarată, cât și destinația fizică după rezolvarea linkurilor. Un checkout detectat la oricare dintre strămoși, inclusiv un worktree cu fișier `.git`, produce `QUALIFICATION-TEMP-IN-CHECKOUT`.
+- O cale inexistentă, relativă ori inaccesibilă produce `QUALIFICATION-TEMP-INVALID`.
+- Lansatorul de guvernanță plasează fișierele temporare Maven și Surefire în spațiul izolat (`maven-temp`) și restaurează `TEMP`/`TMP` ale apelantului. Lansatorul de componente delimitează compilarea Maven, rezolvarea classpath-ului și fiecare suită în directoare din spațiul extern al rulării, restaurând `TEMP`/`TMP` după fiecare proces. Setați `WHIST_QUALIFICATION_TEMP_ROOT` pentru a păstra ambele spații pe discul dorit.
+- În Windows, păstrați rădăcina externă configurată scurtă și puțin adâncă pentru a lăsa loc segmentelor imbricate JVM, JUnit și PowerShell. Tratează aceasta doar ca igienă a căilor: nu repară un fixture fără intrări de modul sau un mock executabil care nu respectă contractul lansatorului. Calea rămâne locală mașinii, iar lansatorul îi verifică în continuare destinația fizică.
+
+| Moment | Control și dovadă |
+| --- | --- |
+| Fixarea | `source-inputs.json` descrie sursele de build. `release-inputs.json` fixează separat toate fișierele din `release/`, inclusiv catalogul și dosarele păstrate. |
+| Înainte de Maven | [Preflight-ul](../../atf-tests/tools/check-release-artifacts.mjs) confruntă numele, octeții și SHA-256 pentru APK-urile din catalog și fișierele lor `.sha256`. `release-preflight.log` păstrează identitățile observate sau cauza refuzului. |
+| Închiderea | Inventarul copiei și al checkout-ului se confruntă din nou. Orice fișier adăugat, modificat sau șters invalidează rezultatul, iar receipt-ul indică locul și calea. |
+
+Dosarele release-urilor înregistrate sunt intrări imuabile: nu modificați indexul rapoartelor unei versiuni publicate pentru a adăuga navigare curentă. Adăugați legăturile în catalogul rădăcină sau în dosarul noului candidat, apoi calificați octeții exacți ai candidatului.
+
+`-PinnedSourceInputs` leagă lansarea de lista folosită la selecție. O modificare între plan și execuție oprește procesul înainte de Maven. Amprenta `release/` se păstrează separat, astfel încât dosarul de dovezi să nu intre în amprenta sursei APK.
+
+- [Limita surselor de semnare](../../release-tools/.atf-signing/README.md) exclude materialul privat local din identitatea surselor și din staging. Aceeași revizie Git trebuie reconstruită cu intrări identice cu sau fără cheie locală.
+- Identitatea certificatului public rămâne intrare sursă. Adăugările fără legătură rămân vizibile și invalidează o listă sursă fixată.
+- [Controalele de componentă](../../atf-tests/src/test/java/atf/tests/governance/support/SigningSourceIsolationComponentTest.java) verifică reconstrucția, rotația cheii private, manifestele falsificate și căile indirecte.
+
+
+## Cronologia calificării
+
+| Intrare | Intervale măsurate |
+|---|---|
+| `timing.json` din lansatoare | Snapshot și preflight, cache, compilare Maven, suite sau lansarea Gradle comună, verificarea rapoartelor, pregătirea și restaurarea Android. |
+| Chitanța de lângă HTML | Generarea Extent și auditul HTML în JVM și Android. Gradle măsoară finalizarea și auditul sesiunii. |
+| Verdictul RAG și observația GitHub | Durata fiecărei porți RAG, inventarul, descărcarea, hash-urile și confruntarea publicării. |
+| [Comandă măsurată](../../scripts/Measure-AtfReleaseCommand.ps1) | Build APK, semnare, push, publicare sau audit executat separat. Blocul de comandă întoarce un singur cod de ieșire numeric. |
+
+Fiecare etapă are început și sfârșit UTC observate, durată monotonă și rezultat. `REUSED` și `NOT_RUN` au motiv și zero timp de execuție. Pentru procesele care lucrează în paralel, [cronologia](../../atf-tests/tools/assemble-release-timeline.mjs) calculează reuniunea intervalelor observate și arată separat pauzele.
+
+Cronologia păstrează diferența dintre durata monotonă și intervalul UTC al aceleiași etape.
+
+```powershell
+.\scripts\Measure-AtfReleaseCommand.ps1 -Stage apk.build -TimingFile $BuildTiming -Command {
+  & $GradleLauncher --offline :app:assembleRelease | Out-Host
+  $LASTEXITCODE
+}
+node .\atf-tests\tools\assemble-release-timeline.mjs $ProjectRoot $TimelineFile @TimingReceipts
+```
+
+Alegeți receipt-urile aceleiași calificări, inclusiv verdictul RAG. Cronologia nu deduce durate pentru faze lipsă. [Verificarea înaintea curățării](../platform/ATF_ReleaseRetention.md#curățarea-locală-după-livrare)
+
+
+## Preflight Android
+
+Termenul comenzii ADB începe după lansarea procesului; pornirea shell-ului are o limită separată a lansatorului. Componentele controlate folosesc portul privat al procesului pentru a verifica ordinea așteptării, opririi, golirii fluxurilor și eliberării, păstrând diagnosticele originale. Fixture-ul real de timeout publică un semnal de pregătire cu termen propriu, astfel încât eșecul pornirii sale să nu pară un refuz al transportului.
+
+[Lansatorul responsive](../../scripts/run-whist-responsive-sanity.ps1) rezervă dispozitivul și rulează [preflight-ul comun](../../scripts/check-android-release-device.ps1) înainte să copieze sursele sau cache-ul Maven. Pentru o selecție pe APK semnat, apelați aceeași comandă imediat după obținerea rezervării, înainte de instalare, backup sau interacțiuni cu aplicația.
+
+```powershell
+$device = @{
+    AdbExecutable=$AdbExecutable; Serial=$Serial; AdbServerSocket=$AdbServerSocket
+    LeasePath=$LeasePath; LeaseId=$LeaseId; Receipt=(Join-Path $CandidateRun 'android-preflight.json')
+    ExpectedApi=$ExpectedApi; ExpectedDisplayProfile=$ExpectedDisplayProfile
+}
+.\scripts\check-android-release-device.ps1 @device
+```
+
+| Control | Criteriu de acceptare |
+| --- | --- |
+| Rezervare și ADB | Rezervarea activă corespunde serialului și ID-ului. ADB răspunde `device` pe ruta cerută în limita de timp a fiecărei comenzi. |
+| Boot | `sys.boot_completed` este exact `1`. |
+| Profil | API-ul este numeric și corespunde valorii așteptate dacă este specificată. Pentru rezoluție și DPI se compară valorile efective în format `LĂȚIMExÎNĂLȚIME@DPI`, cu `Override` înainte de `Physical`. |
+
+- Pentru un E2E semnat care schimbă starea jocului, folosiți backup cu restaurare verificată sau un utilizator Android secundar temporar. [Scriptul de izolare](../../scripts/Invoke-AtfAndroidDisposableUser.ps1) cere pachetul absent înainte de instalare și chitanța de eliminare după test, folosind rezervarea existentă și păstrând utilizatorul original.
+- APK-ul candidat și rădăcinile `whist.records.runRoot`, `atf.android.artifacts` și `atf.match.evidenceDir` trebuie să fie în afara checkout-ului. Testele refuză directoarele din proiect; instalarea temporară, exporturile de profil și joc, capturile și chitanțele rămân în dosarul extern al rulării. Copia APK-ului trimisă temporar pe Android se șterge după instalare, iar salvările private rămân în utilizatorul temporar până la eliminarea lui.
+
+- Valorile așteptate vin din planul selecției; `ExpectedApi=0` și profilul gol cer observarea unor valori valide. În modul responsive, profilul descrie starea inițială, iar `Profiles` descrie matricea aplicată în scenariu.
+
+- `android-preflight.json` păstrează rezultatul, observația UTC și cauza refuzului. Lansatorul responsive verifică din nou dispozitivul după Maven și păstrează a doua dovadă în `android-preflight-execution.json`.
+- Pregătirea utilizatorului Android secundar colectează aceeași dovadă înainte de interacțiune și verifică valabilitatea ei înainte să creeze utilizatorul. Curățarea folosește în continuare identitatea lease-ului și a utilizatorului creat.
+- Inventarele utilizatorilor Android acceptă terminatori LF și CRLF ai transportului. ID-urile duplicate, rândurile incomplete și serviciile indisponibile rămân refuzuri; normalizarea nu autorizează niciodată curățarea unui profil neidentificat.
+
+
+## Recuperarea utilizatorului temporar
+
+[Modulul de deținere](../../scripts/AtfAndroidUserOwnership.ps1) persistă intenția înainte de `pm create-user` și ID-ul primit înaintea înregistrării pachetului. Implicit, jurnalul persistent este `.imp/local/android-ownership/<creationLeaseId>.json`, sub `WHIST_EVIDENCE_ROOT` sau rădăcina externă implicită a dovezilor. Păstrați jurnalul când eliminați staging-ul regenerabil.
+
+| Stare | Acțiune sigură de recuperare |
+|---|---|
+| `CREATING` | Comparați numele generat cu lista observată a utilizatorilor; refuzați deținerea absentă sau ambiguă. |
+| `CREATED` / `READY` | Cereți ID-ul și numele exacte, excludeți utilizatorii originali sau preexistenți, verificați starea pachetului original, apoi reveniți la acesta. |
+| `REMOVING` / `REMOVED` | Confirmați eliminarea fără a repeta ștergerea încheiată; refuzați un ID reutilizat de alt utilizator. |
+
+Obțineți o rezervare activă pentru același serial și calea originală a rulării înaintea recuperării. Indicați explicit jurnalul original dacă rezervarea diferă; recreați mai întâi directorul șters la aceeași cale externă. Lista utilizatorilor sau pachetelor imposibil de citit oprește curățarea fără a deduce absența.
+
+`Invoke-AtfAndroidDisposableUser.ps1 -Phase Recover` cere `RunRoot`, `Serial`, `AdbExecutable`, `LeasePath`, `LeaseId` și `OwnershipJournal`. Consemnează ID-urile rezervărilor de creare și recuperare cu `applicationVerdict: NOT_RUN`; nu generează chitanțe de pregătire reușită sau curățare E2E reușită. Jurnalul păstrează erorile de pregătire și curățare; reluați pregătirea doar după confirmarea recuperării deținerii.
+
+
+## Reluarea unei calificări
+
+| Dovadă | Când se reutilizează | Când se repetă |
+|---|---|---|
+| Build și semnare | APK-ul și manifestul de intrări sunt identice, iar verificările de pachet și certificat corespund. | Schimbarea unei intrări de build cere un binar nou și verificarea impactului. |
+| Componente | Folosiți dosarul publicat `reports/component` cu receipt-urile și originea lor, prin `-ReuseFrom`. Verificați deciziile pe grup. | Reexecutați grupurile afectate sau invalide. Guvernanța verifică și inventarul release-ului citit. |
+| E2E semnat | Păstrați HTML-ul, verdictul, capturile, APK-ul, profilul și dovada de izolare din execuția originală. Confruntați și diferența scenariului înainte de reutilizare. | Rerulați fluxul afectat dacă s-au schimbat binarul, contractul, profilul ori scenariul relevant sau dacă lipsește o dovadă obligatorie. |
+
+Pregătiți un staging propriu și cache-ul Maven înainte să rezervați dispozitivul. Verificați proveniența claselor compilate și validați captura și raportul la închiderea fiecărui flux. Păstrați referințele la loguri în dosarul extern și chitanțele originale de teardown.
+
+
+## Rularea și reluarea unui flux pe APK semnat
+
+- Alegeți grupurile din selecția calculată de RAG. Pregătiți un JSON extern cu `releaseVersion`, `groups` și `executionProfile`. Profilul conține `api` (număr), `displayProfile` și `responsiveProfiles` (matricea portrait, separată prin virgule).
+- Folosiți aceeași valoare la `e2e.executionProfile` în planul RAG. Din 0.21.5, execuțiile E2E incluse în RAG cer acest profil și chitanțe v2. Dovezile v1 păstrează contractul ediției publicate.
+
+```powershell
+.\scripts\run-whist-signed-e2e.ps1 -CandidateDir $CandidateDir `
+  -SourceRoot $SourceSnapshotDir -SelectionFile $AndroidSelectionJson `
+  -RunRoot $FreshRunRoot -Group $SelectedGroup -ApkPath $ExternalApk
+
+node .\atf-tests\tools\apply-android-e2e.mjs $CandidateDir $FreshRunRoot
+```
+
+- Lansatorul scrie `e2e-reuse.json` înainte de Maven și rezervare. O dovadă compatibilă produce `REUSE` și încheie comanda.
+- Pentru `RUN`, Maven compilează în staging cu depozit privat. Launcherul confruntă perechile JAR/POM și metoda selectată din clasele compilate, apoi folosește direct Surefire pentru o singură metodă.
+- Opțiunea `-PrepareOnly` se oprește după verificarea compilării, fără Android.
+
+- Execuția verifică exact cazul JUnit, trace-ul încheiat cu PASS și fiecare captură originală, inclusiv octeții din Extent. Verifică și chitanța de restaurare.
+- Importul verifică din nou dosarul acceptat și actualizează manifestul candidatului `PREPARED`. Reluați doar grupurile cu `RUN`; importul le lasă celorlalte raportul și chitanța originale. După import rulați evaluatorul pentru dosarul întreg.
+
+
+## Acceptanța APK-ului semnat
+
+- Smoke-ul [WhistReleaseSmokeE2eTest](../../atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistReleaseSmokeE2eTest.java) verifică pachetul instalat, pagina inițială și configurarea fără pornirea altei partide. [Acceptanța licitației](../../atf-test-android/src/test/java/atf/android/e2e/release/README.md) are un domeniu separat: un prefix real de Whist românesc, recomandare, alegere manuală, dialog și contract restaurat.
+
+| Selecție | Precondiție suplimentară | Criteriu de închidere |
+|---|---|---|
+| Home și configurare | APK-ul semnat instalat și hash confruntat | Controale vizibile, configurare accesibilă și revenire la pagina inițială. |
+| Interfață comună | Utilizator secundar temporar sau backup verificat, cu același APK identificat | Limbă RO/EN, anulare fără salvare, nume păstrat între limbi și preferințe restabilite după relansare. |
+| Licitație și restaurare | Rezervare exclusivă și chitanță de izolare, cu teardown verificat | Recomandarea legală rămâne neconfirmată; alegerea manuală supraviețuiește dialogului, iar contractul confirmat și scorurile publice se păstrează după oprirea procesului. |
+| Istoric și afișaj | Profil și intrări explicite, cu aceeași identitate a binarului verificat | Coloane, marcaje și accesul la conținut conform diferenței de cod; fixture-urile Debug se disting de execuția APK-ului Release. |
+
+Verificați identitatea APK-ului și limita de izolare a datelor înaintea primei schimbări a aplicației. Un E2E neexecutat rămâne `PENDING`. Auditul static verifică fișierul HTML, iar revizia interactivă verifică accesul și randarea lui.
+
+Din rădăcina proiectului, lansatorul existent pregătește TMP și un cache Maven privat:
+
+```powershell
+.\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly -ComponentSuite History
+.\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly -ComponentSuite History -ComponentRenderer fallback
+.\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly -ComponentSuite Display
+```
+
+- **Istoric:** raportul suitei selectate conține toate comparațiile capturate; `WORKING_STATE.json` păstrează calea HTML-ului și selecția.
+- **Display:** În lansatorul responsive, HTML-ul subsetului de istoric are populație proprie. Pentru raportul complet de componente și proveniență folosiți lansatorul de agregare.
+- **Guvernanță:** folosiți [lansatorul izolat](../governance/README.md#rulare-izolată) și controalele documentelor, frontierelor și livrării afectate. O modificare concurentă invalidează certificarea acelei copii.
+- **Promovare:** un rezultat trecut aparține surselor executate. Sursele schimbate ulterior cer evaluarea diferenței și reverificarea relevantă, înaintea build-ului final.
+
+[Strategia comună](README.md) · [Selecțiile de display](ATF_Display.md) · [Procesul livrării](../platform/ATF_AndroidDelivery.md#procesul-unei-versiuni)
+
+
+## Profiluri de lucru pentru reluare
+
+Setați `$EvidenceRoot` la un director extern existent și `$Version` la versiunea candidatului. Din checkout-ul calificat, rezervați un subdirector pentru fișiere de lucru și directoare distincte pentru rapoarte, probe și încercările Android.
+
+```powershell
+$shortCommit = git rev-parse --short=12 HEAD
+$run = Join-Path $EvidenceRoot "$Version-$shortCommit"
+$scratch = Join-Path $run 'workspace'
+New-Item -ItemType Directory -Path $scratch -Force | Out-Null
+$env:TMP = $scratch
+$env:TEMP = $scratch
+```
+
+Folosiți același director la reluarea aceleiași identități. Alegeți un director nou când se schimbă commitul, APK-ul sau setul de intrări. Salvați verdictul și chitanța fiecărei etape lângă raportul ei.
+
+| Profil de lucru | Pregătire | Condiție de reluare |
+|---|---|---|
+| Componente | Fixați manifestul surselor și inventarul dosarului activ. Păstrați cache-ul Maven izolat, clasele, classpath-ul și chitanțele de etapă până la finalul livrării. | Refolosiți rapoartele prin planul selecției și hash-urile acceptate. Reutilizarea compilării cere verificarea sursei, claselor și bibliotecilor. |
+| Android headless | Păstrați APK-ul semnat, profilul API și display cerut, selecția și calea de rezervare. Dați fiecărei încercări director propriu și profil Android temporar. | Reluați doar fluxurile fără dovadă validă pentru APK, snapshot, selecție și profil. Verificați boot-ul, fereastra activă și curățarea profilului. După repornirea gazdei, confruntați rezervarea și profilul înainte de orice curățare. |
+| Publicare | Păstrați verdictul, ID-ul draftului, jurnalul încărcării și hash-urile APK-ului și checksum-ului. | Reluați publicarea din același jurnal după ce reconciliați ID-ul și octeții încărcați. Verificați linkul de pe `main` și reînnoiți observația GitHub când expiră. |
+
+Păstrați profilurile de lucru și cache-urile pe durata reluărilor. După publicare și reconstrucția verificată din Git, păstrați rapoartele finale, chitanțele, rețeta EOL aplicabilă și datele de învățare. Directoarele de build și cache-urile izolate se pot elimina. [Retenția după livrare](../platform/ATF_ReleaseRetention.md#curățarea-locală-după-livrare)
+
+### Limitele reutilizării și curățării
+
+| Resursă | În timpul calificării | După livrarea verificată |
+|---|---|---|
+| Dovezi de componentă | Reutilizează numai grupurile admise prin hash-urile surselor, dependențelor și rapoartelor. Păstrează chitanțele și snapshot-urile originale, inclusiv starea sinceră a unei încercări parțial eșuate. | Păstrează rapoartele Extent canonice și toată proveniența necesară verificării lor; clasele compilate și cache-urile private de dependențe sunt regenerabile. |
+| Profil de execuție | Lansatorul componentelor transmite `atf.test.run.scope=suite` și proprietățile raportării direct către JVM-ul responsabil. Preflight-ul refuză `JAVA_TOOL_OPTIONS`, `_JAVA_OPTIONS` și `JDK_JAVA_OPTIONS` moștenite, inclusiv valori doar cu spații, înainte de staging sau Maven. | Păstrează profilul aplicat și diagnosticul său alături de auditul final; elimină lansatoarele temporare după documentarea mecanismului. |
+| Dovezi native | Folosește o singură pregătire verificată prin `-PrepareOnly` și `-PreparedFrom`. Reutilizează un flux acceptat numai când APK-ul, sursele relevante, scenariul, profilul și capturile originale satisfac admiterea. | Păstrează identitatea APK-ului semnat, capturile inline și chitanțele de execuție și izolare. Cache-ul pregătirii nu este un rezultat de calificare. |
+| Observații ale publicării | Finalizează schimbările payload-ului și publică commitul dovezilor înaintea colectării retenției. Reîmprospătează observațiile expirate sau invalidate fără reconstruirea APK-ului sau reluarea suitelor acceptate. | Păstrează jurnalul publicării, descărcarea verificată și verdictul final. O observație istorică demonstrează starea consemnată, nu disponibilitatea curentă pe GitHub. |
+| Reconstrucție Git | Rezolvă local tagul calificat și verifică-i commitul înaintea testării reconstrucției surselor și payload-ului. | Păstrează proba Git și rețeta EOL. Șterge staging-ul numai după `cleanupEligible: true` și verificarea proiecției locale. |
+
+Folosește chitanțele etapelor pentru duratele scurse și precizează dacă măsurătorile se suprapun. Când marcajele UTC și duratele monotone diferă, păstrează-le pe ambele și folosește `elapsedMs` pentru costul măsurat al etapei. Nu afirma o durată integrală sau un câștig de viteză pe baza unor măsurători incomplete ori suprapuse. [Limitele lansatoarelor](../feedback/ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor)
+
+- Păstrează starea locală reținută de responsabil în `.imp`, sub rădăcina externă a dovezilor: materialul de semnare, configurația locală a dispozitivului, datele valoroase de învățare și chitanțele finale absente din Git. Curățarea trebuie să excludă acel director și fiecare descendent, inclusiv căile accesate prin linkuri.
+
+- Sursele canonice și depozitul lor Git aparțin checkout-ului proiectului, nu unui director de build dispensabil. Păstrează munca necomisă înaintea refacerii unui checkout; un worktree vechi nu este cache până la inventarierea acelei munci.
+
+### Snapshot Git și proiecția locală
+
+Snapshot-ul surselor înregistrează commitul documentației române revizuite și ambele inventare de documente.
+
+- Verificați că acel commit rămâne publicat în ascendența ramurii române.
+- Editările ulterioare ale ramurii nu rescriu perechea imuabilă a release-ului; perechea engleză/română curentă are propria revizie.
+- Respingeți textul sursă nerevizuit și traducerile nepublicate, păstrând reproductibilitatea livrării separată de întreținerea documentației.
+
+Controlul Maven rulează separat probele de reconstrucție a surselor și probele de proiecție a ediției publicate. Fiecare proces Node păstrează același termen. Fixture-urile folosesc Git real și directoare izolate, inclusiv pentru octeți cu EOL mixt, payload modificat, editări locale și rotația ediției. [Reconstrucție](../../atf-tests/tools/release-git-snapshot.test.mjs) · [Proiecție](../../atf-tests/tools/local-release-sync.test.mjs)
+
+### Reluarea etapelor validate
+
+După întrerupere păstrați directorul încercării și zona de lucru. Lansați din același checkout fixat, cu aceleași `TMP` și `TEMP` ca la pregătire. Folosiți un director nou pentru următoarea încercare.
+
+```powershell
+& .\scripts\run-component-suites.ps1 -SourceRoot $ProjectRoot -RunRoot $NextAttempt `
+  -ResumeFrom $InterruptedAttempt -PinnedSourceInputs $SourceInputs -Groups $RequiredGroups
+```
+
+| Etapă | Ce se validează și ce se reia |
+|---|---|
+| Identitatea reluării | Lansatorul confruntă amprentele sursei și ale dosarului de release, în copia de lucru și în checkout. Refuză schimbările de inventar și folosirea simultană a aceleiași copii. |
+| Maven | Fiecare selecție are o chitanță după execuție. Verificați chitanța compilării pentru clase, resurse și JAR-uri și reluați classpath-ul dacă rezolvarea a fost întreruptă. O copie fără manifest valid cere o nouă încercare. |
+| Gradle | Fiecare task publică atomic checkpoint-ul după paritatea JUnit și Extent. Un HTML fără checkpoint valid poate explica o întrerupere. Taskul respectiv se rulează din nou. |
+| Rapoarte | Rapoartele acceptate își păstrează octeții și proveniența. Selecțiile lipsă, incomplete, corupte sau eșuate rulează în directorul nou. |
+| Pregătirea APK-ului semnat | Pregătiți clasele cu `-PrepareOnly` și transmiteți directorul prin `-PreparedFrom`. Verificați SHA‑256 al APK-ului și amprenta sursei înainte să refolosiți clasele și bibliotecile. Fiecare execuție folosește un director JUnit nou. |
+| Fluxuri native | Dacă proba a fost produsă integral, importați-o cu `apply-android-e2e.mjs`. Planul refolosește rapoartele acceptate înaintea pregătirii Maven sau a accesului la dispozitiv. |
+
+| Nivel | Verificare a licitației |
+|---|---|
+| Componentă de joc | Primele patru mâini cu o carte, rotația dealerului, trecerea la două cărți și checkpoint-ul scorului. Alegerea alternativă, prioritatea față de recomandare și persistența contractului se verifică și cu mai multe mărimi de mână. |
+| Componentă de driver | Ierarhia XML și o notificare de realizări apărută după începerea derulării. Mock-ul ADB măsoară ordinea observațiilor și numărul de gesturi. |
+| E2E pe APK | Recomandarea vizibilă, opțiunea alternativă, dialogul de scor și contractul păstrat după repornirea procesului. Se joacă o singură mână pregătitoare dacă licitația din deschidere este forțată. |
+
+
+<a id="qualification-journal-failures"></a>
+
+## Eșecurile jurnalului de calificare
+
+[Responsabilul temporizării](../../scripts/AtfQualificationTiming.ps1) înregistrează separat rezultatul comenzii și publicarea jurnalului. Un eșec de stocare nu poate înlocui excepția originală a comenzii sau transforma un jurnal incomplet în dovadă calificată.
+
+- Eșecurile originale ale comenzii se propagă neschimbate. Atașamentele `ATF_QUALIFICATION_TIMING_FAILURES` păstrează fiecare excepție secundară și faza sa, inclusiv fazele imbricate.
+- Eșecul publicării după acceptarea comenzii întrerupe în continuare operația. Codurile native rămân atașate în `ATF_NATIVE_EXIT_CODE`; acceptarea comenzii nu dovedește publicarea jurnalului.
+- Înlocuirea atomică păstrează jurnalul anterior până la confirmarea documentului nou. Un fișier `.writing` rămas conține o observație nepromovată și necesită recuperare explicită, legată de sursă.
+- Scriitorul injectabil aparține probelor controlate de componentă. Lansatoarele de producție folosesc scriitorul real pe disc; portul nu acordă autoritate de execuție sau calificare.
+
+[Acoperirea de componentă](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/metrics/QualificationCostComponentTest.java) combină refuzul real pe disc cu erori de stocare controlate. Păstrează identitatea cauzelor, fazele și rezultatul existent; nu implică dispozitive sau praguri de timp.

@@ -51,18 +51,8 @@ Controlul `testChanges` RAG-37 rămâne activ ca protecție de regresie. Calific
 - Compilarea Maven, rezolvarea classpath-ului și suitele Java folosesc directoare temporare în spațiul extern de calificare. Lansatorul transmite rădăcina rulării către fixture-uri și restaurează valorile de mediu modificate.
 - Fixture-urile componentei Android primesc SDK-ul API 36 configurat numai când este selectată colecția de fixture-uri Android. Lansatorul respinge un SDK lipsă înainte de Maven.
 - Cheia de test rămâne locală în `release-tools/.atf-signing/`. Certificatul public și amprenta intră în inventar; APK-ul trebuie să păstreze amprenta fixată. RAG poate evalua și bloca, dar nu poate semna, promova sau publica.
-- [Contractul eșecurilor jurnalului](../testing/ATF_ReleaseQualification.md#qualification-journal-failures) păstrează separat cauzele originale ale comenzii și publicării.
+- [Contractul eșecurilor jurnalului](../testing/ATF_QualificationExecution.md#qualification-journal-failures) păstrează separat cauzele originale ale comenzii și publicării.
 - Erorile controlate de scriere și refuzul real pe disc rămân granițe de regresie în componente; nu califică toate capabilitățile sau condițiile de resurse ale gazdei.
-
-<a id="documentation-cohesion"></a>
-
-## Coeziunea documentației
-
-[Contractul editorial](../governance/ATF_Documentation.md) deține ierarhia, legendele schematice și regulile de revizie. Acest registru păstrează lucrările rămase, fără să repete guvernanța finalizată.
-
-| ID | Prioritate | Lacuna rămasă | Criteriu de închidere |
-|---|---|---|---|
-| DOC-02 | P2 | Calificarea livrării, executarea colecțiilor și README-ul modulului browser încă amestecă orientarea cu detalii extinse de mecanism. | Trimite fiecare mecanism la un singur document responsabil, păstrează indexuri concise și ancore stabile, elimină instrucțiunile duplicate și verifică afirmațiile față de sursă, diagnosticele selectate/complete și paritatea EN/RO după consolidare. Păstrează explicite limitele acceptanței existente. |
 
 ## Descărcarea prin browser
 
@@ -82,7 +72,7 @@ Proba de transfer prin Android DownloadManager și verificarea certificatului ap
 
 ## Limitele calificării release-ului
 
-Separarea sursei native de validator aparține [contractului de calificare](../testing/ATF_ReleaseQualification.md#proveniența-execuției-native-și-a-validatorului). Reutilizarea cere în continuare motor, scenariu, APK și dovezi originale neschimbate.
+Separarea sursei native de validator aparține [contractului de calificare](../testing/ATF_ReleaseEvidence.md#proveniența-execuției-native-și-a-validatorului). Reutilizarea cere în continuare motor, scenariu, APK și dovezi originale neschimbate.
 
 ## Bugetul de execuție al componentelor de browser
 
@@ -96,7 +86,7 @@ Calea de producție rămâne un lansator PowerShell determinist, cu checkpoint-u
 
 [Recuperarea probelor statice](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) și [recuperarea invocărilor](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) verifică întreruperea, reluarea legată de sursă, populațiile exacte ale invocărilor și paritatea raport/JUnit pentru acest lansator. Aceste rezultate nu dovedesc un pilot LangGraph: acest checkout nu conține un coordonator executabil bazat pe grafuri sau o rulare măsurată a grafului.
 
-[Calificarea release-ului](../testing/ATF_ReleaseQualification.md#orchestrare-și-poarta-de-adoptare-langgraph) definește contractele stabile de reluare și selecție pe platformă.
+[Calificarea release-ului](../testing/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph) definește contractele stabile de reluare și selecție pe platformă.
 
 LangGraph oferă noduri explicite, stare partajată și limite de checkpoint, dar nu scurtează compilarea. Un nod eșuat poate fi reluat de la început, așadar pilotul trebuie să demonstreze idempotența efectelor secundare și să lege fiecare reluare de sursă, comandă și receipt-urile inițiale. Vezi [îndrumarul oficial LangGraph pentru fluxuri](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-langgraph).
 
@@ -110,27 +100,27 @@ LangGraph oferă noduri explicite, stare partajată și limite de checkpoint, da
 
 [Contractul admiterii timpurii](../governance/ATF_TestChanges.md#admiterea-timpurie-a-controlului-sursei) deține validarea canonică a probelor, admiterea planului de generare și reverificarea după pregătire. Rapoartele originale ale probelor, identitățile Git exacte și guvernanța finală rămân obligatorii; selecția sau reutilizarea compilării nu ocolesc admiterea.
 
-[Contractul metadatelor preliminare](../testing/ATF_ReleaseQualification.md#early-release-metadata) verifică declarațiile E2E active, destinațiile catalogului și regulile editoriale ale indexului release-ului înainte de inventar, copiere sau Maven. Reverificarea snapshot-ului rămâne legată de sursă și separată de octeții artefactelor, rezultatele suitelor primare și calificarea completă a publicării.
+[Contractul metadatelor preliminare](../testing/ATF_QualificationExecution.md#early-release-metadata) verifică declarațiile E2E active, destinațiile catalogului și regulile editoriale ale indexului release-ului înainte de inventar, copiere sau Maven. Reverificarea snapshot-ului rămâne legată de sursă și separată de octeții artefactelor, rezultatele suitelor primare și calificarea completă a publicării.
 
 
 <a id="framework-selection-boundaries"></a>
 
 ## Limitele selecției ATF
 
-[Responsabilii ATF independenți](../testing/ATF_Collections.md#responsabili-independenți-pentru-componentele-atf) separă verificările editoriale și ale payload-ului de proveniență, Android simulat, GitHub simulat, orchestrare și raportare. Fiecare colecție primară are un inventar pozitiv de clase, un singur Extent canonic și propriul receipt legat de surse.
+[Responsabilii ATF independenți](../testing/ATF_CollectionExecution.md#responsabili-independenți-pentru-componentele-atf) separă verificările editoriale și ale payload-ului de proveniență, Android simulat, GitHub simulat, orchestrare și raportare. Fiecare colecție primară are un inventar pozitiv de clase, un singur Extent canonic și propriul receipt legat de surse.
 
 - Clasele de componente Maven au un singur proprietar primar declarat pozitiv, iar inventarul corespunde exact descriptorului suitei. Suita de guvernanță respinge proprietarii omiși sau duplicați și clasele de suită nelistate.
 - Clasele de test Gradle au un singur strat declarat în `config/gradle-audit-collections.properties`. `unit` este limitat la setul de surse izolat pentru unități și nu poate depinde de raportarea componentelor; poarta inventarului respinge proprietarii lipsă ori învechiți și straturile necunoscute.
 
-[Contractul selecției după dependențe](../testing/ATF_Collections.md#selecția-după-dependențe-executabile) determină consumatorii din referințele executabile actuale și domeniile explicite de observare a repository-ului. Corpurile revizuite ale cititorilor și furnizorii generați delimitează ce poate admite analiza. Intrările necunoscute, populațiile lipsă și modificările neadmise ale cititorilor păstrează calificarea ATF completă.
+[Contractul selecției după dependențe](../testing/ATF_CollectionExecution.md#selecția-după-dependențe-executabile) determină consumatorii din referințele executabile actuale și domeniile explicite de observare a repository-ului. Corpurile revizuite ale cititorilor și furnizorii generați delimitează ce poate admite analiza. Intrările necunoscute, populațiile lipsă și modificările neadmise ale cititorilor păstrează calificarea ATF completă.
 
 - Schimbările numai în Markdown selectează responsabilul documentației fără reluarea fixture-urilor independente ale lansatoarelor. Helper-ele comune, dependențele și intrările necunoscute invalidează în continuare consumatorii în mod conservator.
 - Reutilizarea păstrează identitățile și rezultatele JUnit originale, comparațiile și hash-urile rapoartelor. Rapoartele monolitice istorice rămân imuabile și nu pot califica noile identități ale partițiilor.
 - O actualizare revizuită a sigiliilor cititorilor este validată față de inventarul complet actual și topologia neschimbată a dependențelor. Sunt selectați doar consumatorii corpurilor de cititor schimbate; observatorii metadatelor nu lărgesc selecția. Mai mulți cititori schimbați selectează reuniunea consumatorilor lor, iar sigiliile neexplicate sau domeniile necunoscute ale cititorilor păstrează calificarea completă.
 
-[Contractul fixture-urilor de lansare](../testing/ATF_Collections.md#launcher-fixtures) deține profilul resurselor, păstrarea diagnosticelor înaintea curățării, duratele independente ale invocărilor și separarea matricilor pure de componentele reale de admitere.
+[Contractul fixture-urilor de lansare](../testing/ATF_CollectionExecution.md#launcher-fixtures) deține profilul resurselor, păstrarea diagnosticelor înaintea curățării, duratele independente ale invocărilor și separarea matricilor pure de componentele reale de admitere.
 
-Măsurați separat pregătirea snapshot-ului, compilarea și execuția. Diagnosticul focalizat rămâne distinct de calificarea unei colecții primare complete; recuperarea Maven/Jupiter în interiorul unui responsabil urmează [contractul reluării invocărilor](../testing/ATF_Collections.md#reluarea-în-interiorul-unei-selecții-maven).
+Măsurați separat pregătirea snapshot-ului, compilarea și execuția. Diagnosticul focalizat rămâne distinct de calificarea unei colecții primare complete; recuperarea Maven/Jupiter în interiorul unui responsabil urmează [contractul reluării invocărilor](../testing/ATF_CollectionExecution.md#reluarea-în-interiorul-unei-selecții-maven).
 
 ## Admiterea schemei de raportare
 

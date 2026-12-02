@@ -9,7 +9,7 @@ O politică imutabilă controlează selecția AUTO, SUMMARY și FULL și limitel
 | Configurație | Responsabilitate |
 |---|---|
 | `config/game-evidence.yml` | Selecția și limitele specifice consumatorului; cale explicită prin `atf.evidence.policy`. |
-| `atf.yaml` sau `atf.yml` | Previzualizarea comparațiilor și bugetul conținutului; cale explicită prin `atf.report.config`. |
+| [`config/atf.yaml`](../../config/atf.yaml) | Previzualizarea comparațiilor și bugetul conținutului; cale explicită prin `atf.report.config`. |
 | `EvidencePolicy` și `GameReportConfiguration` | Rezolvarea configurației o singură dată pentru publicare. |
 
 Schimbarea ulterioară a configurației nu modifică obiectul deja capturat. [GameReportConfiguration](../../atf-tests/src/main/java/atf/tests/reporting/GameReportConfiguration.java) cere previzualizarea comparațiilor de 240 de caractere și un buget pozitiv al corpurilor; o altă valoare a previzualizării este refuzată de adaptorul curent.

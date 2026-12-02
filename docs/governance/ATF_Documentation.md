@@ -32,6 +32,11 @@ flowchart LR
 - Un ghid care unește două mecanisme indică limitele lor și trimite la proprietarul fiecărui contract.
 - Indexul priorităților din `docs/feedback/README.md` separă pachetele de lucru offline de pragurile de acceptanță/cercetare. ID-urile sunt unice între categorii, scorurile 1–100 descresc în fiecare tabel, iar legăturile locale către proprietari includ fragmente valide; [testul de guvernanță](../../atf-tests/src/test/java/atf/tests/governance/documentation/feedback/FeedbackIndexGovernanceTest.java) verifică toate tabelele și cazurile negative.
 
+
+- [Responsabilitatea mecanismelor](../../config/documentation-ownership.json) atribuie fiecărui mecanism extras un singur ghid responsabil; ghidurile de intrare trimit direct la responsabili, iar aceștia trimit înapoi.
+- `DOC-OWNER-CONFIG` respinge intrările lipsă sau ambigue din registru; `DOC-OWNER-ROUTE` identifică o rută directă lipsă. Exemplele din blocuri de cod sau din cod inline nu pot îndeplini navigarea.
+- [Componentele responsabilității](../../atf-tests/src/test/java/atf/tests/governance/documentation/ownership/DocumentationOwnershipComponentTest.java) compară diagnosticele CLI selectate/complete și elimină deliberat rute sau corup registrul.
+
 Numele de orientare este `README.md`. Ghidurile descriptive folosesc `ATF_<PascalCase>.md`, cu nume scurt în contextul ariei; limba ori profilul se indică numai când disting contracte reale.
 
 Un backlog finalizat nu are un număr minim obligatoriu de rânduri. Declarați un registru complet gol prin `<!-- feedback:empty -->`; marcajul nu poate coexista cu rânduri active și nu poate proveni dintr-un exemplu delimitat. Selectați ID-urile înainte de lucru, păstrați extern dovezile exacte ale închiderii și eliminați un prag părinte numai după atingerea nivelului său de verificare.

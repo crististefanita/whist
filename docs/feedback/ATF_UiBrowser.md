@@ -22,7 +22,7 @@ Folosiți același profil util și documentați densitatea, scara textului, limb
 Deciziile AI, seriile și Jocul la 0 se extind prin componente cu oracol de domeniu. Oracolul de continuitate fără capturi verifică mâini consecutive de 8, 5 și 1 carte pentru trei până la șase locuri, respinge deplasarea de un pixel într-o mână ulterioară și nu acceptă depunerea AI drept dovadă pentru eliminarea unei cărți din mâna jucătorului. Capturile și interacțiunile fizice rămân în selecția vizuală. [Strategia de testare](../testing/README.md)
 
 - Atașați capturile native și Web inline în Extent, împreună cu distribuirea, comenzile și comparațiile.
-- Selectați tranzițiile pentru proba pe dispozitiv pe baza verificărilor deja disponibile. Componenta de continuitate rulează sub responsabilul de raportare și capturează transcriptul Node TAP original în Extent, fără capturi de ecran. [Componente și Playwright](../../atf-ui-browser/README.md#verificare)
+- Selectați tranzițiile pentru proba pe dispozitiv pe baza verificărilor deja disponibile. Componenta de continuitate rulează sub responsabilul de raportare și capturează transcriptul Node TAP original în Extent, fără capturi de ecran. [Componente și Playwright](../platform/ATF_BrowserPresentation.md#verificare)
 
 ## Adoptarea pachetului comun
 

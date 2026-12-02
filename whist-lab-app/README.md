@@ -71,7 +71,7 @@ SESSION -->|traduce pentru| REF["Referință J2ObjC"]
 | [card-table-web](../atf-ui-browser/README.md) | Renderer browser și adaptor JVM/pagină compilată; consumă aceleași contracte core. |
 | [whist-presentation](whist-presentation/README.md) | Configurare portabilă a jocului, etichete, conținut public, realizări, rânduri de punctaj și codec-uri de checkpoint pentru ambele renderere. |
 | [card-table-names](card-table-names/README.md) | Politica Java comună pentru repartizarea numelor pe locuri și validarea numelui uman. |
-| [app](app/src/main/java/ro/whistlab/app/) | Activitatea Android, configurarea mesei, prezentarea jocului și persistența locală. |
+| [app](app/src/main/java/ro/whistlab/app) | Activitatea Android, configurarea mesei, prezentarea jocului și persistența locală. |
 | [ai-lab](ai-lab/README.md) | Modul JVM al jucătorului independent, uneltelor și experimentelor offline; consumat numai la testare. |
 | [test-audit](test-audit/README.md) | Fixture-uri JVM pentru captura și verificarea componentelor; exclus din runtime-ul aplicației. |
 | [algorithm-build](algorithm-build/README.md) | Intrare Gradle exclusiv JVM, fără configurarea aplicației Android. |
@@ -116,7 +116,7 @@ distincte. Candidații experimentali externi nu schimbă aplicația activă prin
 simpla lor existență. Accesul la un dispozitiv și instalarea unui APK sunt pași
 separați, activați explicit.
 
-Contractele și mecanismele curente sunt în [documentație](../docs/).
+Contractele și mecanismele curente sunt în [documentație](../docs).
 
 ## Contracte de integrare
 

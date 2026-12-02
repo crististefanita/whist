@@ -25,13 +25,13 @@ flowchart LR
 
 ## Colecții și responsabilități
 
-[Catalogul](../../../config/atf-test-suites.json) declară intrările unitare și de integrare, plus responsabili primari distincți pentru componente. [Harta responsabililor componentelor](../../../docs/testing/ATF_Collections.md#responsabili-independenți-pentru-componentele-atf) separă structura sursei, documentația, proveniența, Android, GitHub, orchestrarea și raportarea; suitele focalizate declară părinții lor primari.
+[Catalogul](../../../config/atf-test-suites.json) declară intrările unitare și de integrare, plus responsabili primari distincți pentru componente. [Harta responsabililor componentelor](../../../docs/testing/ATF_CollectionExecution.md#responsabili-independenți-pentru-componentele-atf) separă structura sursei, documentația, proveniența, Android, GitHub, orchestrarea și raportarea; suitele focalizate declară părinții lor primari.
 
 | Familie | Intrare și limită |
 |---|---|
 | Publicare Whist | [GameReportComponentSuite](java/atf/tests/reporting/GameReportComponentSuite.java) este selecție focalizată pentru politica și datele capturate pe JAR-ul fizic. |
 | Guvernanță | [AtfQualityGovernanceSuite](java/atf/tests/governance/AtfQualityGovernanceSuite.java) citește codul, documentele și contractele binarelor; nu rulează Android. |
-| Integritate release | [ReleaseIntegrityGovernanceTest](java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java) verifică dosarul real; [probele mici](java/atf/tests/governance/documentation/release/integrity/) injectează defecte în fixture-uri temporare. |
+| Integritate release | [ReleaseIntegrityGovernanceTest](java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java) verifică dosarul real; [probele mici](java/atf/tests/governance/documentation/release/integrity) injectează defecte în fixture-uri temporare. |
 | Igiena workspace-ului | [WorkspaceHygieneGovernanceTest](java/atf/tests/governance/source/workspace/WorkspaceHygieneGovernanceTest.java) detectează directoare temporare și fișiere generate în rădăcină, fără a șterge nimic. |
 
 ## Cum se aleg probele

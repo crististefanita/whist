@@ -79,7 +79,7 @@ Ieșirea JUnit este un oracol temporar independent al populației. Verificatorul
 | Colaborare | Componentele Whist combină politica de viewport, geometria locurilor, țintele licitării și spațiul mâinii. |
 | Migrare | Păstrați axele și aserțiunile originale; validați contractele comune și controalele negative înainte să retrageți duplicate. Nu repetați matricile pure de politici în APK și Web. |
 
-RAG înregistrează independent fiecare task validat înainte să înceapă următorul. Refolosirea cere intrări de producție relevante, dependențe tranzitive, teste, resurse, unelte și selecție neschimbate. Un caz eșuat se rerulează după corecție; colecțiile valide neafectate rămân reutilizabile. [Checkpoint și reutilizare](ATF_ReleaseQualification.md#reluarea-etapelor-validate)
+RAG înregistrează independent fiecare task validat înainte să înceapă următorul. Refolosirea cere intrări de producție relevante, dependențe tranzitive, teste, resurse, unelte și selecție neschimbate. Un caz eșuat se rerulează după corecție; colecțiile valide neafectate rămân reutilizabile. [Checkpoint și reutilizare](ATF_QualificationExecution.md#reluarea-etapelor-validate)
 
 ## Reguli, politici și memorie
 

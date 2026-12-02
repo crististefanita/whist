@@ -68,7 +68,7 @@ $scratch = Join-Path $RunRoot 'tmp'
 function Initialize-SanityStage {
     New-Item -ItemType Directory -Path $stage,$artifacts | Out-Null
 
-    Copy-Item -LiteralPath (Join-Path $root 'pom.xml'),(Join-Path $root 'atf.yaml') -Destination $stage
+    Copy-Item -LiteralPath (Join-Path $root 'pom.xml') -Destination $stage
     Copy-Item -LiteralPath (Join-Path $root 'lib'),(Join-Path $root 'config') -Destination $stage -Recurse
     [xml]$rootPom = [IO.File]::ReadAllText((Join-Path $root 'pom.xml'))
     $modules = @($rootPom.project.modules.module | ForEach-Object { $_.Trim() })

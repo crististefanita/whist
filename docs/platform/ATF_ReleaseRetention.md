@@ -179,7 +179,7 @@ node .\atf-tests\tools\verify-release-git-snapshot.mjs --repo $ProjectRoot --can
 - Dacă eșuează pregătirea sau mutarea, dosarul existent rămâne disponibil. Instrumentul refuză un dosar cu modificări locale ori date nerecunoscute.
 - Catalogul canonic și GitHub păstrează două ediții pentru audit, rotație și calculul diff-ului.
 
-Copia locală are rol de distribuție. Într-un checkout istoric, Git afișează diferențele din `release/` față de ramura activă. Păstrați această copie în afara commiturilor de sursă. [Profilurile de reluare](../testing/ATF_ReleaseQualification.md#profiluri-de-lucru-pentru-reluare)
+Copia locală are rol de distribuție. Într-un checkout istoric, Git afișează diferențele din `release/` față de ramura activă. Păstrați această copie în afara commiturilor de sursă. [Profilurile de reluare](../testing/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
 
 ## Verificarea descărcării înaintea rotației
 
@@ -195,7 +195,7 @@ node .\atf-tests\tools\publish-github-release.mjs verify-rotation $ProjectRoot $
 - Pe un repository public verifică linkurile directe, fără credențiale. Pe unul privat confruntă URL-urile canonice cu asset-urile descărcate prin API autentificat.
 - Comanda recitește `main` înainte să scrie chitanța în jurnal.
 
-Folosiți o chitanță obținută imediat înainte de rotație, până la `expiresAtUtc`. Verificați că `main` și ultima ediție publicată corespund în continuare. [Ferestrele de valabilitate](../testing/ATF_ReleaseQualification.md#valabilitatea-dovezilor)
+Folosiți o chitanță obținută imediat înainte de rotație, până la `expiresAtUtc`. Verificați că `main` și ultima ediție publicată corespund în continuare. [Ferestrele de valabilitate](../testing/ATF_ReleaseEvidence.md#valabilitatea-dovezilor)
 
 Retrageți manual doar edițiile autorizate din afara perechii din chitanță, apoi verificați inventarul rezultat. Un refuz la reluarea verificării golește starea rotației din jurnal.
 

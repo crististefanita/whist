@@ -50,7 +50,7 @@ Sursele din `experiments` sunt excluse din compilarea implicită a [laboratorulu
 
 | Sursă | Formă păstrată | Ce trebuie rezolvat înaintea integrării |
 |---|---|---|
-| [Varianta motorului](engine/EstimatedBidPrior.java) | Clasă și metodă cu acces de pachet în `ro.whistlab.core`; referințe simple la `Card` și `Trump`. | Tipurile curente sunt în [core.model](../../../game-core/src/main/java/ro/whistlab/core/model/). Stabiliți pachetul, importurile și accesul din consumator; forma păstrată nu este gata de copiat în politica activă. |
+| [Varianta motorului](engine/EstimatedBidPrior.java) | Clasă și metodă cu acces de pachet în `ro.whistlab.core`; referințe simple la `Card` și `Trump`. | Tipurile curente sunt în [core.model](../../../game-core/src/main/java/ro/whistlab/core/model). Stabiliți pachetul, importurile și accesul din consumator; forma păstrată nu este gata de copiat în politica activă. |
 | [Varianta independentă](independent/EstimatedBidPrior.java) | `ro.whistlab.coach`, cărți `13 × suit + rank − 2`, fără importuri din motor. | Păstrați ordinea pică–cupă–treflă–caro și codul fără atu; verificați echivalența extragerii fără a uni cele două modele. |
 
 Metadatele identifică vocabularul, coeficienții și proveniența modelului. Metricile calibrării sunt date ale acelui artefact; nu certifică integrarea ori forța politicii curente și nu se copiază în ghid.

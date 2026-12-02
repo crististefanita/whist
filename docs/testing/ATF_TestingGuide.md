@@ -18,7 +18,7 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate înainte de execuție</summary>
 
-- O modificare de sursă selectează consumatorii prin [contractul dependențelor](ATF_Collections.md#selecția-după-dependențe-executabile), nu printr-o listă dedusă din numele fișierelor.
+- O modificare de sursă selectează consumatorii prin [contractul dependențelor](ATF_CollectionExecution.md#selecția-după-dependențe-executabile), nu printr-o listă dedusă din numele fișierelor.
 - Dovezile reutilizate își păstrează identitățile invocărilor și octeții raportului original.
 - O execuție nouă are un certificat nou legat de surse.
 - Rezultatul unei componente dovedește granița exercitată.
@@ -66,7 +66,7 @@ Rândurile descriu granițe executabile, nu adnotări Maven. Proprietatea setulu
 |---|---|---|---|---|---|
 | `whist-lab-app/card-table-core` | ✅ | ✅ | — | — | `unitTest` verifică pragurile de viewport, potrivirea glifelor, normalizarea și proprietatea snapshoturilor; `test` deține modelele portabile, geometria combinată, rolurile de text și controalele negative. [Core](../../whist-lab-app/card-table-core/README.md) |
 | `whist-lab-app/atf-card-table-ui` | — | ✅ | ✅ | — | `testDebugUnitTest` verifică contractele adaptorului nativ. Instrumentarea focalizată califică separat widgeturile reale; fără matrice E2E completă de rezoluții. [Renderer Android](../../whist-lab-app/atf-card-table-ui/README.md) |
-| `atf-ui-browser` | ✅ | ✅ | ✅ | ✅ | Unitare izolate pentru cadre, roluri de simboluri și viewport; proiecție Java comună și componente cu DOM/ceas controlat; un parcurs browser scurt, explicit, verifică legăturile. [Renderer Web](../../atf-ui-browser/README.md#verificare) |
+| `atf-ui-browser` | ✅ | ✅ | ✅ | ✅ | Unitare izolate pentru cadre, roluri de simboluri și viewport; proiecție Java comună și componente cu DOM/ceas controlat; un parcurs browser scurt, explicit, verifică legăturile. [Renderer Web](../platform/ATF_BrowserPresentation.md#verificare) |
 | `whist-lab-app/whist-presentation` | — | ✅ | — | — | Proiecție portabilă specifică jocului; furnizorii existenți de componente APK/Web păstrează identitățile cazurilor de catalog, checkpoint și prezentare. |
 | `whist-lab-app/app` | — | ✅ | — | — | Taskurile primare de comenzi, licitare, afișare, istoric și realizări verifică proiecțiile Whist și ciclul de viață fără dispozitiv. Parcursurile aplicației instalate aparțin modulului E2E Android din Maven. |
 | `whist-lab-app/game-core` | — | ✅ | — | — | Reguli, punctaj și checkpointuri; colecțiile de reguli pentru release exclud experimentele de învățare AI. |

@@ -6,6 +6,7 @@ import atf.tests.documentation.links.DocumentationLocalLinks;
 import atf.tests.documentation.policy.DocumentationContentPolicy;
 import atf.tests.documentation.policy.DocumentationTerminologyRules;
 import atf.tests.documentation.policy.FeedbackIndexRules;
+import atf.tests.documentation.ownership.DocumentationOwnershipRules;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -18,7 +19,7 @@ import static atf.tests.documentation.DocumentationGovernanceSupport.violation;
 /** Executes the same editorial rules for a project inventory or an explicit list of files. */
 public final class DocumentationGovernance {
     public enum Rule { STRUCTURE, LINKS, DIAGRAM, STYLE, PROSE, PATHS, ARTIFACT_NAMES, CONTENT,
-        TERMINOLOGY, FEEDBACK_ROWS, FEEDBACK_PRIORITIES }
+        TERMINOLOGY, FEEDBACK_ROWS, FEEDBACK_PRIORITIES, OWNERSHIP }
 
     public record Result(List<String> files, List<Violation> violations) {
         public Result {
@@ -49,6 +50,8 @@ public final class DocumentationGovernance {
         String language = rules.contains(Rule.STRUCTURE) || rules.contains(Rule.TERMINOLOGY)
                 ? (context == null ? DocumentationContentPolicy.documentationLanguage(root) : context.language()) : null;
         List<Violation> violations = new ArrayList<>();
+        var ownership = rules.contains(Rule.OWNERSHIP) ? DocumentationOwnershipRules.load(root) : null;
+        if (ownership != null) violations.addAll(ownership.diagnostics());
         for (Path file : documents) {
             List<String> lines;
             try { lines = Files.readAllLines(file); }
@@ -72,6 +75,7 @@ public final class DocumentationGovernance {
                 case TERMINOLOGY -> DocumentationTerminologyRules.validate(file, root, lines, language, violations);
                 case FEEDBACK_ROWS -> { if (isFeedbackIndex(root, file)) FeedbackIndexRules.inspectRows(lines, file, root, violations); }
                 case FEEDBACK_PRIORITIES -> { if (isFeedbackIndex(root, file)) FeedbackIndexRules.inspectPriorities(lines, file, root, violations); }
+                case OWNERSHIP -> DocumentationOwnershipRules.validate(root, file, lines, ownership, violations);
             }
         }
         return new Result(documents.stream().map(file -> relative(root, file)).toList(), violations);

@@ -29,13 +29,13 @@ flowchart LR
 
 | Director | Responsabilitate |
 |---|---|
-| [corpus](corpus/) | Schema partidelor, curatorul, analiza corpusului activ și extragerea exemplelor. |
-| [patterns](patterns/) | Descrierea onorurilor și calibrări descriptive pe date de dezvoltare. |
-| [bidding](bidding/) | Caracteristici, modele de licitare, generare controlată și șablonul Java identificat. |
-| [learning](learning/) | Compoziția loturilor și evaluarea protocoalelor ori arenei. |
-| [diagnostics](diagnostics/) | Divergențe, presiune contextuală și răspunsuri finite. |
-| [qualification](qualification/) | Criterii explicite pentru corecții locale și caracteristici candidate. |
-| [testing](testing/) | Constructor determinist de partide legale pentru componente, fără citirea arhivei. |
+| [corpus](corpus) | Schema partidelor, curatorul, analiza corpusului activ și extragerea exemplelor. |
+| [patterns](patterns) | Descrierea onorurilor și calibrări descriptive pe date de dezvoltare. |
+| [bidding](bidding) | Caracteristici, modele de licitare, generare controlată și șablonul Java identificat. |
+| [learning](learning) | Compoziția loturilor și evaluarea protocoalelor ori arenei. |
+| [diagnostics](diagnostics) | Divergențe, presiune contextuală și răspunsuri finite. |
+| [qualification](qualification) | Criterii explicite pentru corecții locale și caracteristici candidate. |
+| [testing](testing) | Constructor determinist de partide legale pentru componente, fără citirea arhivei. |
 
 [Validatorul bazei candidatului](qualification/WhistCandidateSource.psm1) păstrează inventarul complet al surselor și verificarea copiei finale. [Contractul manifestului](../../../docs/testing/ATF_Collections.md#identitatea-completă-a-bazei-candidatului) deține migrarea, hash-ul canonic și delimitarea dintre bază și candidat; componentele sale folosesc directoare temporare construite, fără partide arhivate.
 

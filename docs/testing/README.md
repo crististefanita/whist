@@ -22,9 +22,12 @@ Nivelul exprimă limita verificată, iar colecția selectează cazurile și cost
 | În ce ordine pregătesc testele și dovezile unui release? | [Calificare pas cu pas](ATF_ReleaseQualification.md) |
 | Unde aparțin testele prezentării comune și ale adaptoarelor? | [Core și matrice detaliată modul × nivel](ATF_TestingGuide.md#granițe-gradle-și-browser) |
 | Ce pot verifica despre display fără emulator? | [Componente display](ATF_DisplayComponents.md) |
-| Cum verific jocul, geometria și gesturile în browser? | [Componentele adaptorului și Playwright](../../atf-ui-browser/README.md#verificare) |
+| Cum verific jocul, geometria și gesturile în browser? | [Componentele adaptorului și Playwright](../platform/ATF_BrowserPresentation.md#verificare) |
 | Cum refolosesc APK și Web aserțiunile fazelor pentru fiecare loc? | [Continuitatea comună a mesei](ATF_TableContinuity.md) |
 | Cum auditez componentele Gradle fără raportări paralele? | [Captură și colecții Gradle](ATF_GradleComponents.md) |
+| Cum pregătesc, compilez, reiau și reutilizez o colecție? | [Executarea colecțiilor](ATF_CollectionExecution.md) |
+| Ce dovezi rămân valabile pentru o livrare modificată? | [Selectarea și admiterea dovezilor](ATF_ReleaseEvidence.md) |
+| Cine deține checkpointurile și recuperarea calificării? | [Executarea calificării](ATF_QualificationExecution.md) |
 
 ## De la proprietate la rezultat
 

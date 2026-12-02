@@ -33,6 +33,9 @@ public static void verifyState(RecordedAssertions audit, String actual) {
 - Sanitizer-ul se injectează prin `AssertionValueDisplay` înainte de preview. Comparația rulează o dată; valorile stocate sunt limitate și nu constituie arhivă integrală. Unitățile pure își păstrează politica proprie.
 - Scope-urile și resursele sunt per invocare; închideți-le și păstrați cauza inițială. Politicile globale nu devin izolate între cititori externi printr-un lock local.
 
+
+AtfTestKitConfigurationLoader verifică directorul config pentru YAML comun sau dedicat. Căile rămân relative la YAML în mod implicit; `testKit.baseDirectory: project` selectează părintele directorului config pentru rezolvarea limitată a surselor/resurselor.
+
 ---
 
 Testele acestui proiect fixează integrarea folosită, lifecycle-ul și cauzele de eșec observabile. Păstrați pentru orice incompatibilitate versiunea și hash-ul JAR/POM, configurația minimă și rezultatul; procesul local este descris în [ghidul bibliotecilor](README.md#mentenanță-și-feedback).
