@@ -769,4 +769,16 @@ testChanges:
 
 Implementarea portabilă aparține Governance Kit fixat. [Contractul de integrare](../ATF_Governance_Library.md) definește algoritmii comuni și politica locală documentată; adaptoarele native și exemplele de regresie păstrate mențin acceptanța Whist în proiect.
 
-Integrarea păstrează regula locală `GOV-METHOD-SPACING`, selecția explicită în suita nativă și cele nouă exemple de regresie ale acesteia. Adaptorul `ParsedSource` reutilizează pozițiile sintactice din publicația fixată; acceptanța finală cere o execuție originală nouă, legată de sursa integrată.
+Integrarea păstrează regula locală `GOV-METHOD-SPACING`, selecția explicită în suita nativă și cele nouă exemple de regresie ale acesteia. Adaptorul `ParsedSource` reutilizează pozițiile sintactice din publicația fixată; cele 21 de verificări native și toate cele trei cazuri ale acceptanței originale au trecut pe sursa integrată.
+
+<details>
+<summary>Autoritatea originală a acceptanței</summary>
+
+- Sursa generației: `798a12172fdaca9412894ef5fae1fd8e1c758d25`.
+- Baza reviziei: `d3f4df3ea1877cd3121869b8e8caaa2fbe0204fa`.
+- SHA-256 al raportului HTML original: `70a8ae1cd200fdb9f8a84b39a64cbe7bc0e71f116a0a0a7247c6b8f5f238ea6a`.
+- Autoritate portabilă: `ATF_TEST_CHANGE_PROOF_ROOT/GOV-SHARED-LIBRARY-EXTRACTION/proof.json`.
+
+Păstrează raportul `component-report.html` lângă chitanța originală. Nu mai există acțiuni deschise pentru adoptarea bibliotecii; acceptanța produsului și controalele istorice păstrează propriul domeniu.
+
+</details>
