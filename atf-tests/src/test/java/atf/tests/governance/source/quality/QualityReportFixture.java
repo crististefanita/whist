@@ -1,5 +1,6 @@
 package atf.tests.governance.source.quality;
 
+import atf.tests.quality.NativeQualityReports;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -26,6 +27,10 @@ final class QualityReportFixture {
         return file;
     }
 
+    NativeQualityReports.Report inspect(String tool, Path report) throws IOException {
+        return NativeQualityReports.inspect(tool, report, sources, bytecode);
+    }
+
     String checkstyle() {
         return "<checkstyle version=\"14.5.0\"><file name=\"" + path(main) + "\">"
                 + "<error line=\"7\" severity=\"error\" message=\"Empty statement\" source=\"EmptyStatementCheck\"/>"
@@ -45,11 +50,16 @@ final class QualityReportFixture {
     }
 
     String spotbugs() {
+        return spotbugs(0);
+    }
+
+    String spotbugs(int missingClasses) {
         return "<BugCollection version=\"4.10.5\"><Project><Jar>" + path(root.resolve("target/classes"))
                 + "</Jar><Jar>" + path(root.resolve("target/test-classes")) + "</Jar></Project>"
                 + "<BugInstance type=\"NP_NULL_ON_SOME_PATH\"><Class classname=\"example.Card\"/>"
                 + "<LongMessage>Possible null dereference</LongMessage></BugInstance>"
-                + "<Errors errors=\"0\" missingClasses=\"0\"/><FindBugsSummary total_bugs=\"1\"/></BugCollection>";
+                + "<Errors errors=\"0\" missingClasses=\"" + missingClasses + "\"/>"
+                + "<FindBugsSummary total_bugs=\"1\"/></BugCollection>";
     }
 
     private static String path(Path path) {

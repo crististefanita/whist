@@ -5013,3 +5013,32 @@ testChanges:
 ```
 
 </details>
+
+## Native report test layer control
+
+<details>
+<summary>Maintained native report test layer control</summary>
+
+```yaml
+testChanges:
+  - id: GOV-NATIVE-QUALITY-SHIFT-LEFT-20261203
+    status: VERIFIED
+    base: 7e06c6a63a1000cceaebcf0b7be5246c751042ce
+    expires: 2027-01-03
+    reason: >-
+      Move the direct missing-class diagnostic and repaired SpotBugs finding to a named unit test. Preserve the native report admission and CLI rejection cases in Extent. Compare coverage on identical production class bytes with the original union of unit and component cases.
+    proof: "mvn -o -Pcoverage-audit -pl atf-tests -am -Dtest=NativeQualityReportUnitTest,NativeQualityReportComponentTest -Dsurefire.failIfNoSpecifiedTests=false verify"
+    checks:
+      positive:
+        - atf.tests.governance.source.quality.NativeQualityReportComponentTest#nativeFindingsRemainObservationsWithOriginalLocations
+      negative:
+        - atf.tests.governance.source.quality.NativeQualityReportComponentTest#cliRejectsFailedProducersMissingMetadataAndStaleReports
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/QualityReportFixture.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>

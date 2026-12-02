@@ -310,7 +310,7 @@
     "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java": "27b7ee67777375b87e99bcd7a7a164259ba45eeba7eb224487a53b852ac6b7fc",
     "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageUnitTest.java": "1fd6969122a9c2c1e7c3d78c5db709dcd90adf0941e9308eb8c57d9a8a4fdbc1",
     "atf-tests/src/test/java/atf/tests/governance/source/quality/ArchitectureBytecodeGovernanceTest.java": "4df68bc29925cb9fa895cb7b18f3f3f7760528048f9458e7acbb8ab40cee83a3",
-    "atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportComponentTest.java": "44633e7c5a96f4fc5fc70af8f542623a99f2fd2affc2a4749b59d3ad4de3a6a5",
+    "atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportComponentTest.java": "001fc122dd12c0a54e2c182b8cd8094bdca11cd79e3cedf61e67c9e0a323b8db",
     "atf-tests/src/test/java/atf/tests/governance/source/quality/StaticQualityGovernanceTest.java": "f8c4cf31c6a5c5304ac0ed11435d39961740a8fe3926061b2561d10ff1666a5f",
     "atf-tests/src/test/java/atf/tests/governance/source/quality/StaticQualityPolicyUnitTest.java": "abf5d19a2a275dbd71177d9e03914f5658ba84811e4831f330d1405b2c8c1dd6",
     "atf-tests/src/test/java/atf/tests/governance/source/quality/coverage/MavenCoverageProfileComponentTest.java": "2b2830d99eb5913e053d9b2a0b6418ee1cab72927a5d42c4b1e0e39e777303a0",

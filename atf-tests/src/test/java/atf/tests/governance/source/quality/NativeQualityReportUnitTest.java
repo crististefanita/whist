@@ -1,16 +1,30 @@
 package atf.tests.governance.source.quality;
 
 import atf.testkit.AtfUnitTest;
-import atf.tests.quality.NativeQualityReports;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @AtfUnitTest
 class NativeQualityReportUnitTest {
+    @Test
+    void missingClassesRejectTheSpotBugsReportAndRepairPreservesItsFinding(@TempDir Path root) throws IOException {
+        var fixture = new QualityReportFixture(root);
+
+        var incomplete = fixture.report("spotbugs", fixture.spotbugs(1));
+        var error = assertThrows(IOException.class, () -> fixture.inspect("spotbugs", incomplete));
+        assertEquals("QUALITY-PROCESSING: incomplete class resolution; owner: docs/governance/ATF_StaticAnalysis.md",
+                error.getMessage());
+
+        var repaired = fixture.inspect("spotbugs", fixture.report("spotbugs", fixture.spotbugs()));
+        assertEquals(1, repaired.findings().size());
+        assertEquals("NP_NULL_ON_SOME_PATH", repaired.findings().getFirst().rule());
+    }
+
     @Test
     void nativeErrorsAndInventoriesCannotTurnIntoACompleteAnalysis(@TempDir Path root) throws Exception {
         var fixture = new QualityReportFixture(root);
@@ -21,23 +35,25 @@ class NativeQualityReportUnitTest {
                 fixture.checkstyle().replace("<checkstyle version", "<checkstyle xmlns=\"foreign\" version"),
                 "<!DOCTYPE checkstyle [<!ENTITY x SYSTEM 'file:///unreadable'>]><checkstyle version=\"14.5.0\">&x;</checkstyle>",
                 "<checkstyle")) {
-            var file = fixture.report("checkstyle", invalid);
-            assertThrows(IOException.class, () -> NativeQualityReports.inspect("checkstyle", file, fixture.sources, fixture.bytecode));
+            assertRejected(fixture, "checkstyle", invalid);
         }
         for (String invalid : List.of(
                 fixture.pmd().replace("</pmd>", "<error filename=\"Card.java\" msg=\"parse failed\"/></pmd>"),
                 fixture.pmd().replace(" timestamp=\"2026-12-02T00:00:00Z\"", ""),
                 fixture.pmd().replace("beginline=\"4\"", "beginline=\"99999999999999999\""))) {
-            var file = fixture.report("pmd", invalid);
-            assertThrows(IOException.class, () -> NativeQualityReports.inspect("pmd", file, fixture.sources, fixture.bytecode));
+            assertRejected(fixture, "pmd", invalid);
         }
-        for (String invalid : List.of(fixture.spotbugs().replace("missingClasses=\"0\"", "missingClasses=\"1\""),
+        for (String invalid : List.of(
                 fixture.spotbugs().replace("total_bugs=\"1\"", "total_bugs=\"0\""),
                 fixture.spotbugs().replace("<Jar>" + root.resolve("target/test-classes") + "</Jar>", ""))) {
-            var file = fixture.report("spotbugs", invalid);
-            assertThrows(IOException.class, () -> NativeQualityReports.inspect("spotbugs", file, fixture.sources, fixture.bytecode));
+            assertRejected(fixture, "spotbugs", invalid);
         }
-        var cpd = fixture.report("cpd", fixture.cpd().replace("tokens=\"100\"", "tokens=\"99\""));
-        assertThrows(IOException.class, () -> NativeQualityReports.inspect("cpd", cpd, fixture.sources, fixture.bytecode));
+        var cpd = fixture.cpd().replace("tokens=\"100\"", "tokens=\"99\"");
+        assertRejected(fixture, "cpd", cpd);
+    }
+
+    private static void assertRejected(QualityReportFixture fixture, String tool, String content) throws IOException {
+        var report = fixture.report(tool, content);
+        assertThrows(IOException.class, () -> fixture.inspect(tool, report));
     }
 }
