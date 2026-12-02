@@ -1,4 +1,5 @@
 package ro.whistlab.core.ai.policy;
+import java.io.IOException;
 import ro.whistlab.core.testing.match.PlayerObservations;
 
 import ro.whistlab.core.ai.engine.MonteCarloAi;
@@ -17,7 +18,16 @@ public class LostGameContractRegressionTest extends atf.gradle.audit.GradleAudit
  }
 
  @Test public void knownLostGameDecisionRespectsTheIndependentGuaranteedContractCertificate()throws Exception {
-  var json=new ObjectMapper();byte[] bytes=getClass().getResourceAsStream("/regressions/forced-contract/"+id+".json").readAllBytes();var fixture=json.readTree(bytes);var view=ro.whistlab.core.testing.codec.ObservedPositionJson.view(json,fixture.path("before"));var literal=new ArrayList<String>();for(var c:fixture.path("guaranteed"))literal.add(c.asText());Collections.sort(literal);
+  var json = new ObjectMapper();
+  String resource = "/regressions/forced-contract/" + id + ".json";
+  byte[] bytes;
+  try (var stream = getClass().getResourceAsStream(resource)) {
+   if (stream == null) {
+    throw new IOException("Missing forced-contract regression fixture: " + resource);
+   }
+   bytes = stream.readAllBytes();
+  }
+  var fixture=json.readTree(bytes);var view=ro.whistlab.core.testing.codec.ObservedPositionJson.view(json,fixture.path("before"));var literal=new ArrayList<String>();for(var c:fixture.path("guaranteed"))literal.add(c.asText());Collections.sort(literal);
   var context=new LinkedHashMap<String,Object>();context.put("purpose","Replace a risky late discard with a contract-preserving rank choice");context.put("rule","With two same-suit cards and a fixed current-trick result, retain the high card only if another trick is needed. A low retained card weakly reduces the risk of an unwanted final trick.");context.put("profile","Romanian four players; series +10/-5. Component public-position replay, no UI and no real hidden opponent cards supplied to either player.");context.put("origin",fixture.path("gameId"));context.put("sourceLimit",fixture.path("explanation"));context.put("before",fixture.path("before"));context.put("oldChoice",fixture.path("oldChoice"));context.put("fixtureSha256",java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes)));
   CapturedRegression.run(id,getClass().getName(),"knownLostGameDecisionRespectsTheIndependentGuaranteedContractCertificate",context,c->{
    c.equal("Frozen V4 original-role choice is reproduced",fixture.path("oldChoice").asText(),frozenChoice(view,fixture.path("role").asText()));

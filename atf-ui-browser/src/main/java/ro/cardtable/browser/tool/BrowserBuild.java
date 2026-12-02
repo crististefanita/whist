@@ -18,7 +18,12 @@ public final class BrowserBuild {
         Path checkout = Path.of(args[1]).toRealPath();
         Path work = Path.of(args[0]).toAbsolutePath().normalize();
         Path existing = work;
-        while (!Files.exists(existing)) existing = existing.getParent();
+        while (existing != null && !Files.exists(existing)) {
+            existing = existing.getParent();
+        }
+        if (existing == null) {
+            throw new IOException("No accessible ancestor for browser work directory: " + work);
+        }
         if (existing.toRealPath().resolve(existing.relativize(work)).startsWith(checkout)) {
             throw new IllegalArgumentException("Use an external browser work directory");
         }

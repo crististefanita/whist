@@ -6,7 +6,12 @@ import java.util.Map;
 /** Opt-in per-thread work accounting. It neither changes random streams nor exposes hidden deals. */
 public final class SearchWork {
     public enum Event { SAMPLE, WORLD, MATCHING, ENUMERATION, ROLLOUT, PROOF, ENDGAME, ZERO_ELIGIBLE, ZERO_SELECTED, ZERO_RESERVED }
-    public record Metrics(long workUnits, Map<Event, Long> events, String stopReason, long elapsedNanos) { }
+    public record Metrics(long workUnits, Map<Event, Long> events, String stopReason, long elapsedNanos) {
+        public Metrics {
+            events = Map.copyOf(events);
+        }
+    }
+
     public static final class LimitExceeded extends RuntimeException {
         private LimitExceeded() { super("AI work limit exceeded; no complete decision"); }
     }
@@ -54,7 +59,7 @@ public final class SearchWork {
             if (Thread.currentThread() != owner) throw new IllegalStateException("Measurement owner mismatch");
             Map<Event, Long> counts = new EnumMap<>(Event.class);
             for (Event event : Event.values()) counts.put(event, events[event.ordinal()]);
-            return new Metrics(units, Map.copyOf(counts), reason, closed ? elapsed : System.nanoTime()-started);
+            return new Metrics(units, counts, reason, closed ? elapsed : System.nanoTime()-started);
         }
 
         @Override public void close() {

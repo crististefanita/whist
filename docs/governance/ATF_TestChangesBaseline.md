@@ -5042,3 +5042,41 @@ testChanges:
 ```
 
 </details>
+
+## Native quality repair control
+
+<details>
+<summary>Maintained native quality repair control</summary>
+
+```yaml
+testChanges:
+  - id: GOV-NATIVE-QUALITY-REPAIRS-20261203
+    status: VERIFIED
+    base: 07254615a28e9c79315b2eff0f12b964d4467370
+    expires: 2027-01-03
+    reason: >-
+      Verify JSON evidence ownership and reconstruction, with isolated unit assertions and audited component oracles. Keep the cross-thread AI and legal game replays in Gradle components, and exercise rejected browser work paths without starting a browser.
+    proof: "mvn -o -pl atf-tests -am -Dtest=GameEvidenceBodiesUnitTest,GameEvidenceBodiesContractTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.reporting.GameEvidenceBodiesContractTest#jsonFragmentsRemainWholeTypedDocumentsWithEveryOrderedArrayValue
+      negative:
+        - atf.tests.reporting.GameEvidenceBodiesContractTest#ambiguousJsonAndConflictingFragmentsAreRejected
+    paths:
+      - .github/workflows/whist-pages.yml
+      - atf-tests/src/main/java/atf/tests/reporting/GameEvidenceBodies.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesUnitTest.java
+      - atf-ui-browser/src/main/java/ro/cardtable/browser/tool/BrowserBuild.java
+      - atf-ui-browser/tests/browser-build-path.unit.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - whist-lab-app/game-core/build.gradle
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchWork.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/LostGameContractRegressionTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/simulation/SearchWorkComponentTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/simulation/SearchWorkUnitTest.java
+```
+
+</details>

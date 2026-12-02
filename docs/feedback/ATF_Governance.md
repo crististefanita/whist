@@ -14,10 +14,6 @@ The [implementation-language contract](../governance/ATF_SourceLanguage.md) owns
 
 [The static-analysis guide](../governance/ATF_StaticAnalysis.md) owns Checkstyle, PMD/CPD, SpotBugs, ArchUnit and the distinction between complete producer execution and reviewed code quality. Pinned policy, negative controls and original native output remain separate evidence roles.
 
-| ID | Priority | Bounded gap | Closure criterion |
-|---|---|---|---|
-| CQA-02 | P2 | Native discovery includes broad style, design and duplication observations that require contextual review. | Prioritize confirmed correctness/resource defects, then review unused imports, braces and statement layout in small owned batches. Preserve independent algorithm/test oracles and intentional CLI output. Each accepted repair has a regression and a new source-bound native observation; justified patterns retain their rationale. |
-
 ## Cohesion and package development
 
 [Package responsibilities](../governance/ATF_Packages.md), [quality governance](../governance/README.md) and [documentation practices](../governance/ATF_Documentation.md) own the implemented contracts. [Declaration spacing](../governance/ATF_Packages.md#declaration-spacing) is enforced through the shared JVM inventory and CLI; it is a maintained rule, not an open TODO. [Browser test boundaries](../../atf-ui-browser/tests/README.md#diagnostic-runner-boundaries) separate controlled components from rendered journeys.

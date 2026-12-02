@@ -47,7 +47,19 @@ tasks.named("jacocoTestReport") {
     reports { xml.required = true; html.required = true }
 }
 
+def unitTestClasses = "**/SearchWorkUnitTest.class"
+tasks.register("unitTest", Test) {
+    group = "verification"
+    description = "Checks isolated game model contracts."
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include unitTestClasses
+}
+
+tasks.named("check") { dependsOn tasks.named("unitTest") }
+
 tasks.named("test", Test) {
+    exclude unitTestClasses
     exclude "**/ZeroMatchPairedMatchTest.class"
     exclude "**/AiCostQualificationTest.class"
     exclude "**/ObservedOriginalReplayTest.class"

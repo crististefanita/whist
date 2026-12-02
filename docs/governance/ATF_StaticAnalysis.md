@@ -92,8 +92,9 @@ Configure the Android SDK for the declared platform, an external Gradle user hom
 1. Establish native execution and its exact source/input scope.
 2. Prioritize correctness, resource ownership and concurrency before broad style changes.
 3. Keep independent algorithm implementations and test expectations distinct when reviewing duplication.
-4. Repair the smallest confirmed defect; preserve behavior with an independent component or unit oracle.
-5. Rerun only affected tests and producers when their source, configuration and dependencies remain unchanged.
-6. Promote stable rules to this guide and remove demonstrated completed feedback criteria.
+4. Repair the smallest confirmed defect. Test immutable snapshots and caller ownership at unit level. Keep cross-thread isolation, fixture replays and fragment reconstruction in components.
+5. Compare the original and repaired native XML using the same tool version and equivalent source and compilation scopes. Record the cases that justify retained observations.
+6. Reuse earlier checks for unaffected source, configuration and dependencies.
+7. Promote stable rules to this guide and remove demonstrated completed feedback criteria.
 
 [Governance index](README.md) · [Package responsibilities](ATF_Packages.md) · [Testing strategy](../testing/ATF_TestingGuide.md)

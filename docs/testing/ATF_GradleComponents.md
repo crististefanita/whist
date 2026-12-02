@@ -13,6 +13,7 @@ Gradle separates isolated units, audited components and optional platform observ
 | Android renderer | `:card-table-android:testDebugUnitTest` | Native adapter contracts and source ownership; real widgets require separate instrumentation. |
 | Whist projections | Application component collections and browser contracts | Shared game content, setup, achievements and checkpoint codecs from `whist-presentation`. |
 | Game engine | Release rule collections | Legal commands, scoring, checkpoints and game schedules; AI measurements remain separate. |
+| Engine units | `:game-core:unitTest` | Immutable work metrics and snapshot ownership; JUnit without Extent. Concurrent scope isolation stays in `:game-core:test`. |
 | Independent player | `:ai-lab:test` | Public observations, legal decisions and policy isolation. |
 | Audit support | `:test-audit:test` | Capture lifecycle, original verdicts, parameter identities and publication. |
 

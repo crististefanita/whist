@@ -18,6 +18,8 @@ Shared contract for components and E2E. The adapter owns the platform protocol; 
 
 [Bid-viewport units](bid-viewport.test.mjs) cover post-commit centering, proportional zoom, detached controls and retained manual scrolling. Native mounted components check the real selected bid against the independent Android advice owner; the short native probe checks its initial visibility.
 
+[Browser build path checks](browser-build-path.unit.test.mjs) exercise the JVM launcher with checkout and external paths. Windows also checks the diagnostic for an unavailable volume. The checks start no browser and stop before adapter compilation.
+
 ## Components
 
 - [Offline delivery components](offline-delivery.component.mjs) exercise real Service Worker handlers and the HTTPS registration adapter with controlled network, cache and message ports. Preconditions and expected/observed comparisons are retained without pictures.
