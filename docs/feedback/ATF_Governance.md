@@ -800,7 +800,7 @@ Păstrează raportul `component-report.html` lângă chitanța originală. Nu ma
 ```yaml
 testChanges:
   - id: GOV-NATIVE-QUALITY-20261202
-    status: ACTIVE
+    status: VERIFIED
     reason: >-
       Adaugă Checkstyle, PMD/CPD, SpotBugs și ArchUnit limitat la teste, cu versiuni fixate și proiecții explicite ale surselor Maven main/test și build-helper. Păstrează observațiile native originale, respinge politica restrânsă, ieșirile expirate sau incomplete și clasele lipsă și păstrează controalele reale de bytecode invalid/reparat. Reparațiile elimină importurile neutilizate confirmate și simplifică o buclă redundantă de spațiere a metodelor fără să schimbe comportamentul jocului sau așteptările testelor. Domeniul producătorilor nativi și calificarea Gradle neconectată rămasă sunt explicite.
     base: 65806db5de1c166f2c592a7c8894b4979c367100
