@@ -8,7 +8,7 @@ The corpus is an external entry for the replay, selection and offline analysis. 
 
 | entity | Contract |
 |---|---|
-| Party | Identity, partition, rule profile, policies and order of hands. |
+| Match | Identity, partition, rule profile, policies and order of hands. |
 | Hand | Dealer, distribution, trump card, orderly bids, tricks and closing score. |
 | Observation | The actor's hand and the public prefix available at the decision. |
 | Manifest | Selected files, hashes, parent identity and purpose of selection. |
@@ -36,12 +36,12 @@ flowchart LR
 - Heldout is reserved for the assessment of the frozen candidate and is registered as exposed to the opening.
 - Reference keeps compatibility inputs; they do not justify a statement about the current power of a policy.
 - Repeats of the same distribution or trace shall not be counted as independent observations.
-- In the match scheme, the seedum is exactly decimal; the parser does not convert it by a JavaScript number that would lose the accuracy of the type Java long.
+- In the match scheme, the seed is exactly decimal; the parser does not convert it by a JavaScript number that would lose the accuracy of the type Java long.
 - The identity, partition, paths and SHA-256 shall be checked prior to use.
 
 ## Usage
 
-[Body configuration](../../config/learning-corpus.json) indicates the archive and active pointer.[Validator](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus.mjs) checks the rules and the score, and [selector active](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) controls the selection.
+[Corpus configuration](../../config/learning-corpus.json) indicates the archive and active pointer.[Validator](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus.mjs) checks the rules and the score, and [selector active](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) controls the selection.
 
 ```powershell
 $gamePath = Read-Host 'External replay JSON file'
@@ -97,3 +97,14 @@ A focused component measures deterministic set-cover selection on synthetic inpu
 - **Population:** 100, 1,000 and 5,000 unique traces after a 128-entry warm-up; every row requires 64/64 lesson coverage and respects the 100-game cap.
 - **Observations:** serialized input bytes, selected count, forward/reverse selection hashes, selector elapsed time, and retained JavaScript heap after explicit garbage collection.
 - **Limits:** the child process declares a 128 MiB heap and 60-second timeout. Retained heap is not peak memory; this probe does not exercise archive parsing, full validation/copy/publication, or hard-stop recovery.
+
+## Declared-workload qualification
+
+The [versioned workload profile](../../whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json) declares archive population, distinct seeds, seat counts, series rules, active cap and byte/heap/RSS/time budgets before execution. [Workload components](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) use independent legal fixture construction and the production validator and curator.
+
+- Require a distinct semantic trace for every declared record; renaming repeated games cannot establish workload diversity.
+- Exercise traversal, full rule/score validation, selection, copying and atomic publication, then interrupt the same operation on the same immutable archive and recover only the exact stopped writer's claim.
+- Reconcile the complete inventory, source and copied hashes, heldout sentinel, original publication and recovered selection.
+- Measure total curation and recovery separately. File write/sync and promotion are observed through the filesystem port; the remaining curation time includes reads, validation, selection and other overhead and is not reported as a separately isolated parser measurement.
+- Enforce the child heap at launch and compare the conservative process-lifetime peak RSS, including fixture preparation, with the declared process budget. A lifetime RSS peak is not a sampled heap peak or combined simultaneous parent/child memory.
+- Keep observations, profile SHA-256, actual bytes and elapsed times in the auditable component report. Qualifying this profile does not qualify every archive size, historical provenance, learned policy or playing strength.

@@ -28,13 +28,6 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 - Select named IDs before work; remove only criteria demonstrated at their required level, preserving original evidence.
 - IDs are unique across tracks. The linked registers hold the gaps; these tables prioritize them rather than counting iterations.
 
-### Offline work packages
-
-| ID | Priority | Score | ToDo remaining and short closing criterion |
-|---|---:|---:|---|
-| RAG-36 | P2 | 84 | Admit mixed per-control proof bundles independently by production, test, runtime and shared-dependency closure. [Register](ATF_Governance.md#qualification-of-claims-and-launchers) |
-| LAB-02 | P2 | 82 | Qualify complete corpus validation, copy, publication and recovery on an independently chosen archive at a declared size and resource budget. [Register](ATF_Ai.md#autonomous-laboratory-verification) |
-
 ### Acceptance and research gates
 
 | ID | Priority | Score | ToDo remaining and short closing criterion |

@@ -135,6 +135,31 @@ class CorpusPublicationComponentTest {
         inputs.add("Generated archive scale comparison", observation.toPrettyString());
     }
 
+    @Test void declaredDistinctWorkloadQualifiesPublicationAndRecoveryWithinOneBudget(ComponentInputs inputs) throws Exception {
+        var root = GovernanceProject.locateProjectRoot();
+        Path profileFile = root.resolve("whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json");
+        var profile = JSON.readTree(profileFile.toFile());
+        inputs.add("Precondition", "One versioned workload declares distinct legal traces, 3–6 seats, both series bonuses, the active cap and heap/RSS/time/byte budgets before execution. The same immutable archive is used for full publication and a forced-stop recovery. The review does not infer strategic AI strength or extrapolate cost to other archive sizes.");
+        String output = runNode(List.of("node", "--max-old-space-size=" + profile.required("heapMiB").asInt(),
+                        "--test", "--test-concurrency=1", root.resolve("whist-lab-app/ai-lab/tools/testing/corpus-workload.test.mjs").toString()),
+                root, Duration.ofMinutes(4), text -> inputs.add("Original workload observations", text));
+        var result = observation(output, "Declared corpus workload observations:");
+        AuditedAssertions.assertEquals(profile.required("id").asText(), result.required("profile").asText());
+        AuditedAssertions.assertEquals(sha256(profileFile), result.required("profileSha256").asText());
+        AuditedAssertions.assertEquals(profile.required("games").asInt(), result.required("sourceGames").asInt());
+        AuditedAssertions.assertEquals(result.required("sourceGames"), result.required("uniqueTraces"), "No aliases inflate semantic diversity");
+        AuditedAssertions.assertEquals(profile.required("seats"), result.required("seats"));
+        AuditedAssertions.assertEquals(profile.required("seriesBonuses"), result.required("seriesBonuses"));
+        AuditedAssertions.assertTrue(result.required("sourceBytes").asLong() <= profile.required("maxArchiveBytes").asLong());
+        AuditedAssertions.assertTrue(result.required("processPeakRssBytes").asLong() <= result.required("maxProcessRssBytes").asLong());
+        for (String phase : List.of("curation", "recovery"))
+            AuditedAssertions.assertTrue(result.required(phase + "Ms").asDouble() <= result.required(phase + "BudgetMs").asDouble(), phase);
+        for (String field : List.of("sourceHashesPreserved", "heldoutUntouched", "originalPublicationPreserved",
+                "exactClaimRecovery", "recoveredSelectionIdentical"))
+            AuditedAssertions.assertTrue(result.required(field).asBoolean(), field);
+        inputs.add("Declared budget and complete observations", result.toPrettyString());
+    }
+
     @Test void hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         inputs.add("Precondition", "A real child Node process owns the production atomic directory publisher. Its fixture copies an immutable byte source into a private sibling stage, then is force-stopped. A live competitor must be refused; recovery is attempted only after the parent observes child termination and rechecks the exact claim, stage path and source hash. No external corpus, APK, emulator or screenshot is used.");

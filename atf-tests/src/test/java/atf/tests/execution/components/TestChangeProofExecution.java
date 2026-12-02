@@ -65,7 +65,8 @@ public final class TestChangeProofExecution {
         }
         identity.put("javaRuntime", System.getProperty("java.runtime.version"));
         identity.put("javaVendor", System.getProperty("java.vendor"));
-        identity.set("jvmArguments", mapper.valueToTree(java.lang.management.ManagementFactory.getRuntimeMXBean().getInputArguments()));
+        identity.set("jvmArguments", mapper.valueToTree(atf.tests.execution.proofs.ProofRuntimeIdentity.arguments(
+                java.lang.management.ManagementFactory.getRuntimeMXBean().getInputArguments(), stage)));
         context.set("testChangeReview", mapper.valueToTree(plan.identity()));
         context.set("testChangeChecks", mapper.valueToTree(plan.checks()));
         context.set("testChangeCompiler", identity);

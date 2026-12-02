@@ -194,18 +194,18 @@ flowchart LR
 - An unchanged domain is absent from the execution plan; its original evidence keeps its original commit and scope.
 - Exclusion does not turn that evidence into a proof for a new control or source.
 - A mixed diff restores every affected owner, and a missing or ambiguous owner blocks qualification.
-- Reusing a passing control while rerunning another control is not yet supported: separate production, test, runtime and shared-dependency closures must first be admitted per control.
+- A batch may resume controls independently on the same qualified snapshot. Each control still admits production/test sources, its selectors, runtime and shared compiled dependencies before carrying a passing observation forward.
 
 </details>
 
 - Use cohesive `RAG-DOMAIN-` controls and a new reviewed ID/base for a new review; keep qualified historical declarations immutable. Expired controls and an incorrect Git base remain refusals.
 - Shared selection metadata has its own independent suite-ownership checks. A change to UI source additionally selects the native domain; catalog ownership cannot hide it.
 - [Domain components](../../atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java) read the live declarations, retain the original checks, reject overlapping ownership and resolve actual committed fixture diffs through the production reviewer. Their component symbols are nonexecuted stubs, not UI acceptance.
-- One batch still shares compilation and classpath. A failed control, changed source or changed plan prevents final proof publication; domain separation does not relax those boundaries. After an isolated driver correction, rerun the complete selected bundle in a fresh attempt until selective per-control dependency closure admission exists. Preserve original JUnit/report identities and reject shared-input drift. The [batch component](../../atf-tests/src/test/java/atf/tests/execution/components/TestChangeBatchComponentTest.java) qualifies this conservative fallback with mocked population/report hashes; it does not enable partial proof reuse.
+- One batch still shares compilation and classpath. A failed control, changed source or changed plan prevents final proof publication. The [batch boundary components](../../atf-tests/src/test/java/atf/tests/execution/components/TestChangeBatchComponentTest.java) retain atomic promotion; [recovery components](../../atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java) compare counted JUnit bodies and immutable evidence with the conservative full-bundle fallback. A source correction, including a changed driver, requires fresh evidence; a corrected transient condition can reuse the unchanged observations.
 
 ### Resume one static proof control
 
-Use a new external run directory and the original run as `-ResumeFrom`, together with the same `-TestChangeControl` and Git base. The launcher first admits the complete source/release snapshot and verified compilation. Fresh batch generation remains separate; `-AllTestChangeControls` does not accept resume.
+Use a new external run directory and the original run as `-ResumeFrom`, together with the same `-TestChangeControl` and Git base. The launcher first admits the complete source/release snapshot and verified compilation.
 
 ```powershell
 .\scripts\run-component-suites.ps1 -TestChangeControl $control -TestChangeBaseRef $reviewBase -ResumeFrom $previousRun -RunRoot $newRun
@@ -222,6 +222,26 @@ Use a new external run directory and the original run as `-ResumeFrom`, together
 | Publication | Require complete Extent reconciliation, source/diff rechecking and the launcher's pending-proof promotion. |
 
 [Controlled recovery components](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) count actual child-JVM body executions, inject process interruption and tamper with evidence. These are offline components without screenshots; their fixtures are not application E2E acceptance.
+
+### Resume a proof batch
+
+- Use `-AllTestChangeControls -ResumeFrom` with the original Git base and a fresh external run directory; the original run must contain exactly one `proofs` or `proofs.pending` directory.
+- Missing control output starts fresh; existing control evidence goes through the same invocation admission used by a single control.
+- A passing control executes no bodies; a partially failed control retries only its failed or missing bodies.
+
+```powershell
+.\scripts\run-component-suites.ps1 -AllTestChangeControls -TestChangeBaseRef $reviewBase -ResumeFrom $previousRun -RunRoot $newRun
+```
+
+| Input domain | Per-control admission |
+|---|---|
+| Production and test inputs | Same complete source/release snapshot, Git ID/base/commit/diff and exact declared selectors. The closure is conservative; source edits do not borrow proof from a different revision. |
+| Shared dependencies | Same sealed compiler inputs, compiled output, classpath and tool identity; compiler reuse independently verifies the leased bytes. |
+| Runtime | Same JDK/vendor and JVM options. Only the direct `component-jvm-temp` directory owned by the new external attempt is represented by a stable role instead of its changing address. |
+| Original observations | Validate checkpoint, captures, original Extent hash and invocation population independently for every control; retain their identities in the recovery receipt. |
+| Final promotion | Recheck the complete plan and source snapshot after all controls. A refused or failed control leaves the new bundle pending; it does not erase the original attempt. |
+
+The runtime adapter rejects missing, duplicate, relative or foreign temporary-directory options. A changed heap, other JVM property, selector or shared input remains significant. If a source or dependency changed, start a fresh bundle without `-ResumeFrom`; this explicit fallback never relabels old evidence as a new execution.
 
 ## Transferring ownership of a check
 

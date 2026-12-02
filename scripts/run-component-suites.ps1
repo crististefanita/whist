@@ -33,11 +33,11 @@ Assert-AtfComponentJavaEnvironment
 $sourceRoot = [IO.Path]::GetFullPath($SourceRoot)
 $tempRoot = Get-AtfQualificationTempRoot $sourceRoot
 if ($ResumeFrom) {
-    if ($ReuseFrom -or $AllTestChangeControls) {
-        throw 'ResumeFrom requires a normal component run or one static proof control and its own validated evidence source.'
+    if ($ReuseFrom) {
+        throw 'ResumeFrom requires its own validated evidence source, without ReuseFrom.'
     }
     $ResumeFrom = (Resolve-Path -LiteralPath $ResumeFrom).ProviderPath
-    if (-not $TestChangeControl) { $ReuseFrom = $ResumeFrom }
+    if (-not $TestChangeControl -and -not $AllTestChangeControls) { $ReuseFrom = $ResumeFrom }
     elseif (-not $CompilerReuseFrom) { $CompilerReuseFrom = $ResumeFrom }
 }
 $proofCommit = ''
@@ -199,16 +199,18 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
                 $planRows = ($planOutput -join [Environment]::NewLine) | ConvertFrom-Json -AsHashtable
                 foreach ($planRow in @($planRows)) { $planRow }
             } -RunControl {
-                param($id, $output)
+                param($id, $output, $previous)
                 Invoke-AtfQualificationPhase $timing "components.test-change.$id" {
-                    & $java @proofJvm $sourceRoot $stage $output $provenanceFile $TestChangeBaseRef $id $proofCommit *> (Join-Path $RunRoot "test-change-$id.log")
+                    $controlArguments = @($sourceRoot, $stage, $output, $provenanceFile, $TestChangeBaseRef, $id, $proofCommit)
+                    if ($previous) { $controlArguments += $previous }
+                    & $java @proofJvm @controlArguments *> (Join-Path $RunRoot "test-change-$id.log")
                     $LASTEXITCODE
                 } -ExitCode
             } -CheckSnapshot {
                 Invoke-AtfQualificationPhase $timing 'components.snapshot-recheck' {
                     Assert-AtfQualificationSnapshot $snapshot $stage $sourceRoot
                 }
-            }
+            } -PreviousRoot $ResumeFrom
             return
         }
         foreach ($gate in $selections) {

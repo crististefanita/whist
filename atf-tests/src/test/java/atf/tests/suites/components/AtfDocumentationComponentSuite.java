@@ -7,6 +7,7 @@ import org.junit.platform.suite.api.*;
 @Suite
 @SelectPackages({"atf.tests", "atf.libraries"})
 @IncludeClassNamePatterns({
+    "^atf\\.tests\\.governance\\.configuration\\.ConfigurationLocationComponentTest$",
     "^atf\\.tests\\.governance\\.documentation\\.DocumentationAnchorGovernanceTest$",
     "^atf\\.tests\\.governance\\.documentation\\.DocumentationArchiveGovernanceTest$",
     "^atf\\.tests\\.governance\\.documentation\\.DocumentationDiagramGovernanceTest$",
@@ -21,6 +22,7 @@ import org.junit.platform.suite.api.*;
     "^atf\\.tests\\.governance\\.documentation\\.language\\.DocumentationTerminologyComponentTest$",
     "^atf\\.tests\\.governance\\.documentation\\.language\\.DocumentationTerminologyGovernanceTest$",
     "^atf\\.tests\\.governance\\.documentation\\.links\\.DocumentationLinkGovernanceTest$",
+    "^atf\\.tests\\.governance\\.documentation\\.ownership\\.DocumentationOwnershipComponentTest$",
     "^atf\\.tests\\.governance\\.documentation\\.release\\.ReleaseArtifactLayoutGovernanceTest$",
     "^atf\\.tests\\.governance\\.documentation\\.release\\.ReleaseEvidenceRetentionGovernanceTest$",
     "^atf\\.tests\\.governance\\.documentation\\.release\\.ReleaseIntegrityGovernanceTest$",

@@ -100,11 +100,20 @@ class ComponentEvidenceScopeComponentTest {
         proofCompilerContract("single static proof resume", inputs);
     }
 
+    @Test @ExtendWith(GameReportAudit.class)
+    void batchProofResumeKeepsOriginalPendingControlsAndVerifiedCompilation(ComponentInputs inputs) throws Exception {
+        proofCompilerContract("batch static proof resume", inputs);
+    }
+
     private static void proofCompilerContract(String scenario, ComponentInputs inputs) throws Exception {
         var root = atf.tests.governance.support.GovernanceProject.locateProjectRoot();
+        var fixtureProfile = new com.fasterxml.jackson.databind.ObjectMapper().readTree(root.resolve("config/launcher-fixture-profile.json").toFile());
+        long processBudget = fixtureProfile.required("timeoutMs").asLong();
+        inputs.add("Fixture budget", "One preparation process and at most two launcher attempts, sequential; each child retains the declared " + processBudget + " ms limit. The enclosing Node budget includes those three stages and 15 seconds of harness overhead.");
         String output = runNode(List.of("node", "--test", "--test-name-pattern", scenario,
                 root.resolve("atf-tests/tools/component-proof-compiler-reuse.test.mjs").toString()),
-                root, Duration.ofSeconds(105), value -> inputs.add("Controlled compiler and proof observations", value));
+                root, Duration.ofMillis(Math.addExact(Math.multiplyExact(3, processBudget), 15000)),
+                value -> inputs.add("Controlled compiler and proof observations", value));
         AuditedAssertions.assertTrue(output.contains(scenario), "The named compiler/proof boundary executed: " + scenario);
     }
 

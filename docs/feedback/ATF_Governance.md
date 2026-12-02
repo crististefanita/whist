@@ -18,11 +18,7 @@ The [implementation-language contract](../governance/ATF_SourceLanguage.md) owns
 
 [Proof admission](../governance/ATF_TestChanges.md#independent-proof-domains), [collection execution](../testing/ATF_CollectionExecution.md) and [evidence selection](../testing/ATF_ReleaseEvidence.md) own the stable rules.
 
-| ID | Priority | Remaining gap | Closure criterion |
-|---|---|---|---|
-| RAG-36 | P2 | Selective passing-control reuse within a proof bundle is not enabled. | Admit production, test, runtime and shared-dependency closures independently; retain original Git/report identities, reject selector/shared-input drift, and compare failed-then-corrected recovery with the conservative full-bundle fallback. |
-
-[Batch components](../../atf-tests/src/test/java/atf/tests/execution/components/TestChangeBatchComponentTest.java) retain the existing regression boundary. Passing that boundary does not close selective per-control reuse.
+[Batch recovery](../governance/ATF_TestChanges.md#resume-a-proof-batch) owns per-control reuse on a qualified snapshot, original evidence and conservative fallback after source changes. The register does not restate that implemented contract.
 
 ## Release-tool ownership and local signing
 
@@ -226,6 +222,43 @@ testChanges:
       - 'scripts/run-component-suites.ps1'
       - 'whist-lab-app/app/build.gradle'
     allowDelete: true
+```
+
+</details>
+
+## Maintained batch recovery control
+
+<details>
+<summary>Source-bound regression control — technical declaration</summary>
+
+```yaml
+testChanges:
+  - id: RAG-36-BATCH-RECOVERY
+    status: ACTIVE
+    base: 3a2e79a0b7ffce267c5d36cc3d200322192a9645
+    expires: 2026-12-27
+    reason: >-
+      The launcher resumes each static proof control through the existing invocation admission port. Complete source and compiled dependencies remain conservative identity boundaries; only the validated attempt-owned JVM temporary address is represented by a stable role. Batch promotion still requires every control, the exact review plan and the final snapshot. Recovery components count real JUnit bodies and preserve original reports; units reject foreign, duplicate or missing temporary options. Adjacent governance keeps native source ownership and existing configuration/documentation components in their primary suite; Unicode fixture names remain localized data.
+    proof: "mvn -o -pl atf-tests -am -Dtest=TestChangeBatchRecoveryComponentTest,TestChangeBatchComponentTest,StaticProofRecoveryComponentTest,ProofRuntimeIdentityUnitTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.execution.proofs.TestChangeBatchRecoveryComponentTest#mixedBatchRecoveryExecutesOnlyTheFailedBodyAndPreservesOriginalReports
+      negative:
+        - atf.tests.execution.proofs.TestChangeBatchRecoveryComponentTest#sharedContextDriftAndAmbiguousBundlesCannotPromoteRecoveredProofs
+    paths:
+      - 'scripts/AtfTestChangeBatch.ps1'
+      - 'scripts/run-component-suites.ps1'
+      - 'atf-tests/src/test/java/atf/tests/execution/components/TestChangeProofExecution.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/BatchProofRecoveryFixture.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/ProofRuntimeIdentity.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/ProofRuntimeIdentityUnitTest.java'
+      - 'atf-tests/src/test/java/atf/tests/suites/components/AtfOrchestrationComponentSuite.java'
+      - 'atf-tests/src/test/java/atf/tests/suites/components/AtfDocumentationComponentSuite.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/source/TestLayerGovernanceTest.java'
+      - 'atf-ui-browser/tests/local-game-conformance.mjs'
+      - 'atf-tests/tools/component-proof-compiler-reuse.test.mjs'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java'
 ```
 
 </details>

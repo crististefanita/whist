@@ -26,9 +26,7 @@ The contracts implemented are explained in [decision model](../ai/ATF_DecisionMo
 
 [The corpus contract](../learning/ATF_Corpus.md) owns generated legal fixtures, atomic publication and hard-stop recovery.
 
-| Priority | Remaining gap | Closure criterion |
-|---|---|---|
-| P2 | End-to-end corpus-tool cost is not qualified for every independently selected workload. | Declare archive size, semantic diversity, traversal/validation/copy/publication cost and resource limits before measurement; verify recovery on that workload. A retained historical archive is optional, not a prerequisite for local component tests. |
+The [declared-workload qualification](../learning/ATF_Corpus.md#declared-workload-qualification) binds complete validation, selection, copy, publication and hard-stop recovery to one versioned workload and its resource limits. A different archive size or semantic profile requires its own qualification; this contract does not extrapolate cost or strategic strength.
 
 ## Re-use of mechanisms
 
@@ -70,3 +68,31 @@ The above open works are verified by responsible contracts; a change of document
 Catalogue of honors and descriptive calibration have [units and preconditions](../ai/ATF_HandPatternsRo.md). Their documentary consistency and group mediation do not close the criteria of calibrated probabilities or strategic progress.
 
 [Rules and weightings](../ai/ATF_RulesConfiguration.md) · [Test of AI components](../testing/ATF_AiComponents.md) · [Rerouting of responsibilities](README.md)
+
+## Maintained corpus workload control
+
+<details>
+<summary>Source-bound regression control — technical declaration</summary>
+
+```yaml
+testChanges:
+  - id: LAB-02-CORPUS-WORKLOAD
+    status: ACTIVE
+    base: 3a2e79a0b7ffce267c5d36cc3d200322192a9645
+    expires: 2026-12-27
+    reason: >-
+      The versioned workload fixes distinct legal traces, seat and series diversity, selection cap and resource limits before execution. The same immutable archive qualifies complete curation and exact-claim recovery; original source and publication hashes, inventory and recovered selection remain independent comparisons. Timings and peak RSS are bounded observations for that workload, without claims about other archive sizes or playing strength.
+    proof: "mvn -o -pl atf-tests -am -Dtest=CorpusPublicationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.learning.publication.CorpusPublicationComponentTest#declaredDistinctWorkloadQualifiesPublicationAndRecoveryWithinOneBudget
+      negative:
+        - atf.tests.learning.publication.CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals
+    paths:
+      - 'atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java'
+      - 'whist-lab-app/ai-lab/tools/qualification/active-corpus-hard-stop-child.mjs'
+      - 'whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json'
+      - 'whist-lab-app/ai-lab/tools/testing/corpus-workload.test.mjs'
+```
+
+</details>

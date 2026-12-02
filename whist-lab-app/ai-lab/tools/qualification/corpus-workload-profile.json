@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "distinct-romanian-corpus-v1",
+  "games": 96,
+  "firstSeed": 630001,
+  "seats": [3, 4, 5, 6],
+  "seriesBonuses": [5, 10],
+  "maxActiveGames": 16,
+  "heapMiB": 256,
+  "maxProcessRssMiB": 512,
+  "maxCurationMilliseconds": 90000,
+  "maxRecoveryMilliseconds": 90000,
+  "maxArchiveBytes": 33554432
+}
