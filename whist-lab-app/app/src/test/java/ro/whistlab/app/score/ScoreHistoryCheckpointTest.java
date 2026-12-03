@@ -6,6 +6,7 @@ import atf.gradle.audit.matrix.ExhaustiveMatrixChecks;
 
 import ro.whistlab.app.localization.WhistUiText;
 import ro.whistlab.app.persistence.GameSessionStore;
+import ro.whistlab.app.score.series.ScoredHandFixture;
 
 import ro.whistlab.core.config.AiDifficulty;
 import ro.whistlab.core.config.GameConfig;
@@ -31,6 +32,33 @@ public class ScoreHistoryCheckpointTest extends atf.gradle.audit.GradleAuditedTe
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "payload", payload);
         assertThrows("The operation rejects its input with GameSessionStore.UnsupportedSavedMode.class", GameSessionStore.UnsupportedSavedMode.class, () -> GameSessionStore.fromJson(payload.toString()));
+    }
+
+    @Test public void aNamedFirstHandKeepsItsBidAndTotalAcrossJsonAndLanguageChange() throws Exception {
+        var config = new GameConfig(4, GameMode.ROMANIAN_WHIST, AiDifficulty.NORMAL, 866);
+        var game = GameSession.newGame(config, "Cristi");
+        var settled = ScoredHandFixture.finish(game, 0, (stage, source) -> source);
+        var restored = restore(settled.game());
+        var english = ScoreHistoryTable.forMatch(settled.game().snapshot(), settled.game().scoreHistory(),
+                new WhistUiText(HowToPlay.Language.EN));
+        var romanian = ScoreHistoryTable.forMatch(restored.snapshot(), restored.scoreHistory(),
+                new WhistUiText(HowToPlay.Language.RO));
+        String bid = settled.bids().get(0).toString();
+        atf.gradle.audit.GradleInputs.fixture("Controlled one-card hand with a missed human contract",
+                "config", config, "player", "Cristi", "bid", bid, "tricks", settled.tricks().get(0),
+                "expected total", -1, "languages", List.of("EN", "RO"));
+
+        assertEquals("The player remains in the same column after decoding the checkpoint",
+                english.players(), romanian.players());
+        assertEquals("The restored column is the named human seat", "Cristi", romanian.players().getFirst());
+        var firstEnglish = english.rows().getFirst().cells().getFirst();
+        var firstRomanian = romanian.rows().getFirst().cells().getFirst();
+        assertEquals("English identifies the first hand, chosen bid and exact points",
+                "Cristi, Hand 1, Bid " + bid + ", Missed contract, Points -1, Total -1", firstEnglish.description());
+        assertEquals("Romanian preserves the same named result from stored data",
+                "Cristi, Mână 1, Licitat " + bid + ", Contract ratat, Puncte -1, Total -1", firstRomanian.description());
+        assertEquals("The numeric points cell shows the running total", "-1", firstRomanian.displayPoints());
+        assertEquals("The next row cannot display the previous total", "—", romanian.rows().get(1).cells().getFirst().displayPoints());
     }
 
     @Test public void legacyMidHandCarriesOnlyKnownBalanceAndKeepsSubsequentRows() throws Exception {

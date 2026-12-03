@@ -13,7 +13,7 @@ Gradle separă unitarele izolate, componentele auditate și observațiile opțio
 | Renderer Android | `:card-table-android:testDebugUnitTest` | Contractele adaptorului nativ și proprietatea surselor; widgeturile reale cer instrumentare separată. |
 | Proiecții Whist | Colecțiile de componentă ale aplicației și contractele browserului | Conținutul comun al jocului, configurarea, realizările și codec-urile checkpointurilor din `whist-presentation`. |
 | Motorul jocului | Colecțiile de reguli ale release-ului | Comenzi legale, punctaj, checkpointuri și programe de joc; măsurătorile AI rămân separate. |
-| Unitarele motorului | `:game-core:unitTest` | Imutabilitatea metricilor de lucru și proprietatea snapshoturilor. Folosește JUnit fără Extent. Izolarea concurentă a sesiunilor rămâne în `:game-core:test`. |
+| Unitarele motorului | `:game-core:unitTest` | Imutabilitatea metricilor de lucru, proprietatea snapshoturilor și aritmetica scorului. Folosește JUnit fără Extent. Izolarea concurentă a sesiunilor rămâne în `:game-core:test`. |
 | Jucător independent | `:ai-lab:test` | Observații publice, decizii legale și izolarea politicilor. |
 | Suport de audit | `:test-audit:test` | Ciclul capturii, verdictele originale, identitățile parametrilor și publicarea. |
 
@@ -74,7 +74,7 @@ Ieșirea JUnit este un oracol temporar independent al populației. Verificatorul
 
 | Graniță | Responsabilitate impusă |
 |---|---|
-| Surse unitare | O intrare `unit` folosește `src/unitTest`; inspecția arborelui sintactic respinge importurile sau apelurile de audit/raportare fără potriviri în comentarii. |
+| Surse unitare | O intrare `unit` folosește `src/unitTest` sau taskul unitar explicit care exclude clasele respective din execuția de componentă. Inspecția arborelui sintactic respinge importurile și apelurile de audit sau raportare. |
 | Surse componente | O clasă auditată din `src/test` rămâne componentă chiar dacă verifică un model mic. |
 | Politici pure | Pragurile de viewport și potrivirea glifelor din atu aparțin unitarelor core. |
 | Colaborare | Componentele Whist combină politica de viewport, geometria locurilor, țintele licitării și spațiul mâinii. |

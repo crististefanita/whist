@@ -18,7 +18,7 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 | [Browser](ATF_UiBrowser.md) | Viewport responsiv, tipografia meniurilor și paritatea cu APK-urile pentru adaptorul comun Edge și Chrome. |
 | [Raportare](ATF_Reporting.md) | Autonomie, comparații originale, alocarea rendererului și costul în afara profilurilor de intrări admise ale consumatorului. |
 | [Guvernanță](ATF_Governance.md) | API reutilizabil, perimetru explicit și coeziunea codului. |
-| [Infrastructură locală](ATF_TestInfrastructure.md) | Concurența Kitului, izolarea configurației și costul validării API. |
+| [Infrastructură locală](ATF_TestInfrastructure.md) | Concurența Kitului, costul validării API și documentația executabilă a produsului. |
 | [Realizări Whist](ATF_Achievements.md) | Restaurarea stării ecranului Android și calibrarea cu jucători umani. |
 
 ## ToDo-uri prioritizate
@@ -41,7 +41,10 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 | RPT-03 | P1 | 90 | Califică vârfurile izolate de randare/navigare ale bibliotecii, reducerea generică a copierilor și recuperarea procesului consumator dincolo de profilul de intrare limitat. [Registru](ATF_Reporting.md#rpt-bounded-report-heap--finalizare-sigură-pentru-suite-mari) |
 | WEB-16 | P1 | 90 | Califică dimensionarea calibrată nativ și continuitatea APK/browser pe același dispozitiv; istoricul scorului rămâne singura excepție cu derulare verticală. [Registru](ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](ATF_Android.md) |
+| SPEC-04 | P1 | 89 | Leagă calificarea Web de înregistrarea originală, mediul de execuție și publicare. Păstrează dovada pasului eșuat. [Registru](ATF_TestInfrastructure.md#spec-04) |
+| SPEC-01 | P2 | 88 | Leagă fiecare funcție de testul și dovada sa. Verifică matricea nivelurilor de testare Gradle. [Registru](ATF_TestInfrastructure.md#spec-01) |
 | UI-01 | P1 | 86 | Califică anteturile, chenarele jucătorilor, notificările și numele Unicode în APK-urile consumatoare. [Registru](ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
+| SPEC-03 | P2 | 85 | Califică regulile publicate în română și demonstrează că editarea sursei publicate poate face testul să eșueze. [Registru](ATF_TestInfrastructure.md#spec-03) |
 | UI-02 | P2 | 84 | Califică rolurile comune ale acțiunilor de rezultat și derularea în APK-urile consumatoare, în ambele limbi și cu text mărit. [Registru](ATF_CardUi_Extraction.md#acceptanța-acțiunilor-de-rezultat) |
 | RAG-21 | P2 | 84 | Implementează un pilot opțional LangGraph în umbră și compară paritatea grafului, recuperarea idempotentă și costul coordonării cu runnerul determinist. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |
 | AI-02 | P2 | 82 | Măsoară ocaziile de țintire a zeroului, conversiile la 500, impactul în clasament și latența pe loc după încălzire, pe loturi naturale și controlate independente. [Registru](ATF_Ai.md#joc-la-0) |

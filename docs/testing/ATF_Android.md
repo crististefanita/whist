@@ -38,7 +38,7 @@ flowchart LR
 
 [Colecțiile](ATF_Collections.md) dețin comenzile și precondițiile JVM. Verificarea adaptorului fără dispozitiv este descrisă în [modulul Android](../../atf-test-android/README.md#verificare-fără-dispozitiv).
 
-[run-whist-ai-validation.ps1](../../scripts/run-whist-ai-validation.ps1) este un orchestrator separat de construire, componente și integrare, cu opțiuni proprii de dispozitiv. Folosirea lui se decide după selecția efectivă din script; acceptanța UI și promovarea strategică păstrează criterii distincte.
+[Validarea AI](../../scripts/run-whist-ai-validation.ps1) rulează experimente de strategie offline. Verificarea Android opțională acoperă meniul și reluarea. Evaluarea strategică și tranziția nativă observată au verdicte proprii.
 
 ## Recuperarea stocării
 
@@ -65,8 +65,9 @@ Construiți APK-ul de instrumentare cu `-Patf.nativeRunner=ro.whistlab.app.persi
 | Runner | Mecanism |
 |---|---|
 | [Sanity responsive](../../scripts/run-whist-responsive-sanity.ps1) | Verifică afișarea pe fiecare profil; fluxul de joc este opțional și rulează numai pe primul profil. |
-| [Joc românesc](../../scripts/run-romanian-expert.ps1) | Mâini normale, cu decizii și scor verificate independent. |
-| [Replay complet](../../scripts/run-complete-match.ps1) | Reia intrări externe în Whist Lab și verifică regulile, mutările și scorul. |
+| [Sanity APK semnat](../../release/README.md) | Tranziții esențiale pe platformă, inclusiv o mână manuală și una AutoGame când este selectat acel flux. |
+
+Folosește un checkpoint legal existent pentru a ajunge la scorul final sau la clasament. Păstrează matricile de reguli, scor și recuperare în testele unitare și de componentă offline. Partidele înregistrate anterior pot fi auditate offline cu proveniența originală.
 
 Pe Windows, dați lansatorului un `RunRoot` în directorul extern de dovezi Whist. Acesta conține dosarele de lucru și fișierele temporare, APK-urile de test, chitanțele de instalare și exporturile de profil sau partidă. Fixture-urile versionate fac parte din intrările testelor.
 

@@ -47,7 +47,7 @@ tasks.named("jacocoTestReport") {
     reports { xml.required = true; html.required = true }
 }
 
-def unitTestClasses = "**/SearchWorkUnitTest.class"
+def unitTestClasses = ["ro/whistlab/core/ai/simulation/SearchWorkUnitTest.class", "ro/whistlab/core/scoring/RomanianScoringUnitTest.class"]
 tasks.register("unitTest", Test) {
     group = "verification"
     description = "Checks isolated game model contracts."

@@ -62,10 +62,11 @@ async function exercise(url){
     }
    };
    let before,face;
-   const flowState=()=>evaluate('({at:performance.now(),bid:!!document.querySelector(".bid-submit"),score:!!document.querySelector(".whist-score"),cards:document.querySelectorAll(".fan .card").length,legal:document.querySelectorAll(".fan .legal-card").length,automatic:document.querySelector(".whist-auto input")?.checked??false,text:document.querySelector("#table").innerText})');
+   const flowState=()=>evaluate('({at:performance.now(),bid:!!document.querySelector(".bid-submit"),score:!!document.querySelector(".whist-score"),cards:document.querySelectorAll(".fan .card").length,legal:document.querySelectorAll(".fan .legal-card").length,automatic:document.querySelector(".whist-auto input")?.checked??false})');
    const expectedStates={bidding:{bid:true,cards:1,automatic:false},'before-human':{legal:1},'after-human':{score:true},'manual-score':{score:true},'auto-bidding':{bid:true,cards:1,automatic:false},'auto-score':{score:true},'return-control':{bid:true,automatic:false}};
    await executeSanityPlan(profile.scenario,async step=>{
     const stateBefore=await flowState();
+    let scoreComparison;
     switch(step){
      case 'bidding': await bidding();assert.equal(await evaluate('document.querySelectorAll(".fan .card").length'),profile.deals[0]);break;
      case 'before-human':
@@ -77,14 +78,26 @@ async function exercise(url){
       await until(()=>evaluate('[...document.querySelectorAll(\'.played-card[data-seat="0"] .card\')].some(n=>n.dataset.face==='+JSON.stringify(face)+')||!!document.querySelector(".whist-score")'),30000);
       {const after=await evaluate('window.snapshotAnchors()');if(after)manual.push({hand:before.hand,key:'0/'+face,before,after,images:[]});}
       await score();break;
-     case 'manual-score': rounds.push({hand:1,cards:profile.deals[0],control:'manual',score:await evaluate('document.querySelector(".whist-score-grid").textContent')});break;
+     case 'manual-score': {
+      const human=before.seats.find(seat=>seat.seat==='0');
+      const name=human.facts[0].text.trim();
+      const settled=await evaluate(`(()=>{
+       const row=[...document.querySelectorAll('.whist-score-grid tbody tr')].find(row=>row.cells[0].textContent.trim()===${JSON.stringify(name)});
+       return row?{points:row.cells[3].textContent.trim(),total:row.cells[4].textContent.trim()}:null;
+      })()`);
+      assert.ok(settled,'The score shows a row for '+name);
+      const expected=settled.points.replace(/^\+/,'');
+      scoreComparison={name:name+' · first hand Total',expected,observed:settled.total,passed:expected!==''&&expected===settled.total};
+      rounds.push({hand:1,cards:profile.deals[0],control:'manual',total:settled.total});
+      break;
+     }
      case 'auto-bidding':
       await evaluate("document.querySelector('.whist-score button.primary').click()");await bidding();
       assert.equal(await evaluate('document.querySelectorAll(".fan .card").length'),profile.deals[1]);
       assert.equal(await evaluate('document.querySelector(".whist-auto input").checked'),false);break;
      case 'auto-score':
       await evaluate("document.querySelector('.whist-auto input').click()");await score();
-      rounds.push({hand:2,cards:profile.deals[1],control:'AutoGame',score:await evaluate('document.querySelector(".whist-score-grid").textContent')});break;
+      rounds.push({hand:2,cards:profile.deals[1],control:'AutoGame'});break;
      case 'return-control':
       await evaluate("document.querySelector('.whist-score button.primary').click()");await bidding();
       assert.equal(await evaluate('document.querySelector(".whist-auto input").checked'),false);break;
@@ -94,6 +107,7 @@ async function exercise(url){
     flowFrames.push({id:step,capture:image?.file??null});
     const after=await flowState();
     const assertions=Object.entries(expectedStates[step]).map(([name,expected])=>({name:step+' '+name,expected,observed:after[name],passed:Object.is(expected,after[name])}));
+    if(scoreComparison)assertions.push(scoreComparison);
     const observedStep={id:'FLOW-'+step,name:step,keyword:'THEN',action:'Execute '+step,url:url.origin+url.pathname,source:'ACTION',durationMillis:Math.max(0,Math.round(after.at-stateBefore.at)),before:stateBefore,after,assertions,images:image?[image]:[],status:assertions.every(a=>a.passed)?'PASS':'FAIL'};
     flowSteps.push(observedStep);assert.ok(observedStep.status==='PASS','Shared flow step '+step+' preserves its expected state');
    });

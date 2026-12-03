@@ -34,3 +34,35 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 | Rapoarte | Calificați costul colectării și predării separat de execuție, la același inventar de invocări. [Registrul raportării](ATF_Reporting.md) |
 
 Contractul de [reluare RAG](../testing/ATF_QualificationExecution.md#reluarea-etapelor-validate) deține checkpoint-urile și reutilizarea snapshot-ului. Cronologiile concrete aparțin dosarului extern al execuției.
+
+## Documentația executabilă a produsului
+
+<a id="spec-01"></a>
+
+### SPEC-01 Trasabilitatea funcțiilor produsului
+
+Ghidul de testare prezintă acoperirea pe module. Cititorul care pornește de la o funcție a jocului trebuie să găsească scenariul și dovada în mai multe suite. [Ghidul de testare](../testing/ATF_TestingGuide.md)
+
+- Adaugă o hartă a funcțiilor în ghidul de testare. Acoperă setările și variantele, licitarea, jocul și AutoGame, scorul și istoricul, reluarea, realizările și clasamentul final. Leagă fiecare criteriu de cel mai jos nivel care îl poate demonstra, de un selector stabil și de indexul dovezii.
+- Verifică prin guvernanță concordanța matricei EN și RO cu taskul Gradle și catalogul de colecții. Respinge selectorii fără responsabil și nivelurile declarate care lipsesc din matrice.
+
+<a id="spec-03"></a>
+
+### SPEC-03 Executarea regulilor publicate în română
+
+Testul de ajutor citește ghidul englezesc din checkout și textul românesc din datele de test. O modificare viitoare a ediției românești poate trece calificarea dacă lasă neschimbat fișierul de test. [Componenta de ajutor](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java)
+
+- Compară ediția RO publicată de la revizia Git admisă cu același contract al regulilor și al ajutorului în aplicație. Păstrează ediția și selectorul în dovadă.
+- Modifică într-un caz controlat regula publicată a atuului sau criteriul celor 500 de puncte și verifică eșecul cu fișierul de test neschimbat. Când selecția de release atinge codul responsabil de reguli, înregistrează în selecția calificată cazul independent afectat pentru reguli sau modelul sesiunii.
+
+<a id="spec-04"></a>
+
+### SPEC-04 Legarea verdictelor de execuțiile observate
+
+Dosarul Web verifică integritatea fișierelor. Validatorul acceptă și o înregistrare de publicare absentă, o identitate a mediului de execuție absentă sau înlocuirea commitului publicat. Poate accepta `BROWSER_QUALIFIED` după eliminarea identității mediului de execuție. [Validatorul dosarului](../../atf-tests/tools/web-release-dossier.mjs) · [Indexul Web](../../release/WEB/README.md)
+
+Raportul opțional de reguli marchează individual drept PASS cazurile XML omise și folosește o descriere fixă a politicii seriilor. [Generatorul opțional al raportului de reguli](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java)
+
+- Cere înregistrarea originală a execuției, identitatea sursei, mediul și rezultatul pentru fiecare rol calificat. Leagă-le de octeții raportului și de publicarea calificată. Distinge în index sursa curentă, publicarea verificată și dovada reutilizată.
+- Adaugă controale de componentă pentru înregistrare absentă, commit înlocuit și calificare fără identitatea mediului de execuție. La depășirea timpului unei acțiuni, păstrează în audit pasul eșuat, ultima stare observată și cauza originală.
+- Păstrează verdictul original al invocării, inclusiv SKIP, în raportul opțional de reguli. Descrie profilul de reguli din rulare și demonstrează că rezultatele mixte PASS și SKIP se reconciliază cu totalurile suitei.

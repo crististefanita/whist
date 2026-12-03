@@ -3,8 +3,11 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const [site, output, fixturesPath] = process.argv.slice(2);
-if (!site || !output || !fixturesPath) throw new Error("Expected site, external evidence directory and native fixtures");
+const [site, output, fixturesPath, selection, ...extra] = process.argv.slice(2);
+const scoreResume = "WEB-05-SCORE-RESUME";
+if (!site || !output || !fixturesPath || extra.length || (selection && selection !== scoreResume)) {
+  throw new Error("Expected site, external evidence directory, native fixtures and optional " + scoreResume);
+}
 const asset = file => pathToFileURL(join(resolve(site), file)).href;
 const { localTransport } = await import(asset("local-transport.mjs"));
 const fixtures = JSON.parse(await readFile(fixturesPath, "utf8"));
@@ -37,6 +40,7 @@ globalThis.Worker = class {
 
 const checks = [];
 async function check(id, name, expected, exercise) {
+  if (selection && selection !== id) return;
   values.clear();
   rejectWrite = false;
   try {
@@ -51,6 +55,45 @@ function stored() { return JSON.parse(values.get(key)); }
 const stateOf = browser => browser.request("/api/state");
 const start = (browser, state, options = {}) => browser.request("/api/start", { revision: state.revision, mode: "ROMANIAN_WHIST", ...options });
 const step = (browser, state, action) => browser.request("/api/action", { revision: state.revision, action });
+
+function scoreFromCheckpoint(save) {
+  const { handIndex, players, scores } = save;
+  const totals = scores.hands[handIndex];
+  const previous = scores.hands[handIndex - 1];
+  assert.equal(save.phase, "SCORE", "The native fixture contains a scored hand");
+  assert.equal(scores.priorHands, 0, "The native fixture retains the full score history");
+  return {
+    hand: handIndex + 1,
+    rows: players.map((player, seat) => {
+      assert.equal(player.seat, seat, "The checkpoint owns a distinct ordered seat");
+      const points = totals[seat] - previous[seat];
+      return [player.name, String(player.bid), String(player.tricksWon), points > 0 ? "+" + points : String(points), String(totals[seat])];
+    }),
+    historyPlayers: players.map(player => player.name),
+    history: players.map((player, seat) => [String(player.bid), String(totals[seat])]),
+  };
+}
+
+function actualScore(view) {
+  const history = view.history.rows.at(-1);
+  const hand = Number(history[0]);
+  const record = view.history.grid.rows[hand - 1];
+  assert.equal(record.status, "RECORDED", "The observed row belongs to a completed hand");
+  return {
+    hand,
+    rows: view.score.table.rows,
+    historyPlayers: view.history.grid.players,
+    history: record.cells.map(({ bid, total }) => [bid, total]),
+  };
+}
+
+function verifyScore(expected, actual) {
+  assert.equal(actual.hand, expected.hand, "Resumed score hand");
+  assert.deepEqual(actual.rows.map(row => row[0]), expected.rows.map(row => row[0]), "Resumed score seat order");
+  assert.deepEqual(actual.rows, expected.rows, "Resumed score bids, tricks, points and totals");
+  assert.deepEqual(actual.historyPlayers, expected.historyPlayers, "Resumed history seat order");
+  assert.deepEqual(actual.history, expected.history, "Resumed history bids and totals");
+}
 
 await check("WEB-04", "Checkpoint after bidding, during play and at score",
   "Aceleași cărți, scor, istoric și identitate după un worker nou; profilul vechi se păstrează", async () => {
@@ -113,14 +156,19 @@ await check("WEB-04", "Write refusal preserves the game in the current tab",
     return { warning: settled.storageIssue, score: settled.view.score.table.rows[0] };
   });
 
-await check("WEB-05", "Streaks and missed contracts in APK and Web history",
-  "Ambele sensuri ale ajustării, bid tăiat și total cumulativ la 3–6 jucători, în română și engleză", async () => {
+await check(scoreResume, "Named score rows after reopening the native checkpoint",
+  "Exact bid, tricks, hand points and cumulative total per seat, with series markers and history preserved in RO and EN", async () => {
+    assert.deepEqual(fixtures.map(fixture => fixture.seats), [3, 4, 5, 6], "One native checkpoint per supported seat count");
     const verified = [];
     for (const fixture of fixtures) {
-      values.set(key, JSON.stringify({ checkpoint: fixture.checkpoint }));
+      const save = JSON.parse(fixture.checkpoint);
+      values.set(key, JSON.stringify({ name: save.players[0].name, checkpoint: fixture.checkpoint }));
       const browser = localTransport();
       const state = await stateOf(browser);
-      const save = JSON.parse(fixture.checkpoint);
+      const savedRecord = stored();
+      const expected = scoreFromCheckpoint(save);
+      const original = actualScore(state.view);
+      verifyScore(expected, original);
       const row = state.view.history.grid.rows[save.handIndex];
       assert.equal(row.status, "RECORDED");
       assert.equal(row.cells.length, fixture.seats);
@@ -128,13 +176,32 @@ await check("WEB-05", "Streaks and missed contracts in APK and Web history",
       assert.equal(row.cells[0].missed, true);
       assert.equal(row.cells[1].series, 10);
       assert.equal(row.cells[1].missed, false);
-      assert.ok(row.cells.every((cell, seat) => cell.total === String(save.scores.hands.at(-1)[seat])));
       assert.equal(state.view.history.grid.rows[save.handIndex + 1].cells[0].total, "—");
-      const translated = await browser.request("/api/language", { revision: state.revision, language: "en" });
+      const reopened = localTransport();
+      assert.equal(reopened.resumeOnHome, true, "The saved game enables reopening");
+      const resumed = await stateOf(reopened);
+      const restored = actualScore(resumed.view);
+      verifyScore(expected, restored);
+      assert.deepEqual(resumed.playback, [], "The settled hand is not played again on reopen");
+      assert.deepEqual(stored(), savedRecord, "Reading the settled hand preserves checkpoint and progress");
+      const translated = await reopened.request("/api/language", { revision: resumed.revision, language: "en" });
       assert.equal(translated.view.history.grid.cardsLabel, "Cards");
       assert.notEqual(translated.view.history.grid.legend, state.view.history.grid.legend);
       assert.equal(translated.view.history.grid.rows[save.handIndex].cells[0].series, -5);
-      verified.push({ players: fixture.seats, hand: save.handIndex + 1, penalty: -5, bonus: 10 });
+      const english = actualScore(translated.view);
+      verifyScore(expected, english);
+
+      const swapped = structuredClone(restored);
+      [swapped.rows[0], swapped.rows[1]] = [swapped.rows[1], swapped.rows[0]];
+      assert.throws(() => verifyScore(expected, swapped), /Resumed score seat order/);
+      const wrongTotal = structuredClone(restored);
+      wrongTotal.rows[0][4] = String(Number(wrongTotal.rows[0][4]) + 1);
+      assert.throws(() => verifyScore(expected, wrongTotal), /Resumed score bids, tricks, points and totals/);
+      const stale = { ...restored, hand: restored.hand - 1 };
+      assert.throws(() => verifyScore(expected, stale), /Resumed score hand/);
+      verified.push({ players: fixture.seats, expected, original, restored, english,
+        series: { penalty: row.cells[0].series, bonus: row.cells[1].series },
+        refused: ["wrong seat", "wrong total", "stale hand"] });
     }
     return verified;
   });

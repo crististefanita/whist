@@ -69,7 +69,7 @@ Rândurile descriu granițe executabile, nu adnotări Maven. Proprietatea setulu
 | `atf-ui-browser` | ✅ | ✅ | ✅ | ✅ | Unitare izolate pentru cadre, roluri de simboluri și viewport; proiecție Java comună și componente cu DOM/ceas controlat; un parcurs browser scurt, explicit, verifică legăturile. [Renderer Web](../platform/ATF_BrowserPresentation.md#verificare) |
 | `whist-lab-app/whist-presentation` | — | ✅ | — | — | Proiecție portabilă specifică jocului; furnizorii existenți de componente APK/Web păstrează identitățile cazurilor de catalog, checkpoint și prezentare. |
 | `whist-lab-app/app` | — | ✅ | — | — | Taskurile primare de comenzi, licitare, afișare, istoric și realizări verifică proiecțiile Whist și ciclul de viață fără dispozitiv. Parcursurile aplicației instalate aparțin modulului E2E Android din Maven. |
-| `whist-lab-app/game-core` | — | ✅ | — | — | Reguli, punctaj și checkpointuri; colecțiile de reguli pentru release exclud experimentele de învățare AI. |
+| `whist-lab-app/game-core` | ✅ | ✅ | — | — | Contorizarea efortului de căutare și aritmetica scorului la nivel unitar. Interacțiunea regulilor cu checkpointurile la nivel de componentă. Învățarea AI are colecții separate, activate explicit. |
 | `whist-lab-app/ai-lab` | — | ✅ | — | — | Jucător independent și comparații offline ale politicilor pe fixture-uri legale și distribuiri rezervate. |
 | `whist-lab-app/test-audit` | — | ✅ | — | — | Captură, aserțiuni evaluate și reconciliere raport/JUnit; dependență folosită numai la testare. |
 | `atf-ui-browser/pages` | — | ✅ | — | — | Motorul pentru găzduire statică și stocarea în browser, prin colecția Maven a adaptorului; nu califică iOS nativ. |
@@ -88,6 +88,14 @@ Rândurile descriu granițe executabile, nu adnotări Maven. Proprietatea setulu
 | Selecția E2E | Un parcurs scurt explicit și un viewport lizibil, cel mult două mâini și patru capturi normale; păstrează separat primul eșec. |
 | Admitere și publicare | Respinge matricele sau planurile lungi înainte de pornire, apoi reconciliază rundele reale și referințele imaginilor înaintea publicării HTML. |
 | Limita randării | Planurile egale ale politicii nu califică desenarea nativă a fonturilor. [Continuitate și contractul adaptoarelor](ATF_TableContinuity.md) |
+
+### Scor, istoric și reluare
+
+| Nivel | Ce verifică |
+|---|---|
+| Unitar | `:game-core:unitTest` verifică aritmetica scorului cu așteptări independente și rezultate JUnit. |
+| Componentă | Restaurează un checkpoint legal controlat și compară licitația, levatele, punctele mâinii și totalul cumulativ ale jucătorului identificat cu valorile așteptate. Verifică jucătorul greșit, totalul greșit și mâna veche. Extent păstrează intrarea, comparațiile și verdictul fără capturi. |
+| E2E | Observă fluxul real de scor sau reluare și o valoare vizibilă reprezentativă. Refolosește o mână existentă sau un checkpoint legal de final, cu cel mult două mâini jucate. |
 
 ### Biblioteci binare consumate
 

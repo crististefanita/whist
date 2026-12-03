@@ -5257,3 +5257,90 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary>SPEC-02: punctaj unitar și reluare din checkpoint</summary>
+
+```yaml
+testChanges:
+  - id: SPEC-02-SHIFTLEFT
+    status: VERIFIED
+    base: c23a7d6e4507a2064460e5a8d48374059c99572a
+    expires: 2027-01-03
+    reason: >-
+      Mută calculul determinist al scorului în teste unitare, verifică istoricul și reluarea cu checkpointuri controlate și retrage lansatoarele E2E Android de partidă completă.
+    proof: "mvn -o -pl atf-tests,atf-test-android -am -Dtest=GradleAuditGovernanceTest,RecordsFixturesComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    allowDelete: true
+    checks:
+      positive:
+        - atf.tests.governance.source.gradle.GradleAuditGovernanceTest#everyGradleTestClassHasOneExplicitLayerAndAnAuditedBase
+        - atf.android.e2e.records.RecordsFixturesComponentTest#firstHandHistoryReadsOneNamedCellInBothLocales
+      negative:
+        - atf.tests.governance.source.gradle.GradleAuditGovernanceTest#rawUnitTaskRejectsIncompleteDynamicOrAmbiguousSelectors
+        - atf.android.e2e.records.RecordsFixturesComponentTest#firstHandHistoryRejectsWrongSeatWrongTotalAndStaleHand
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/CompleteRomanianExpertE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/CompleteWhistLabMatchE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/RomanianMenuOptionsE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabContinuationTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/HistoryCellObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java
+      - atf-tests/src/test/java/atf/tests/governance/configuration/ConfigurationLocationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/gradle/GradleAuditGovernanceTest.java
+      - atf-ui-browser/pages/WhistRecordsFixture.java
+      - atf-ui-browser/pages/verify-records.mjs
+      - atf-ui-browser/tests/match-continuity.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - config/test-collections.json
+      - scripts/run-complete-match.ps1
+      - scripts/run-romanian-expert.ps1
+      - scripts/run-whist-ai-validation.ps1
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryCheckpointTest.java
+      - whist-lab-app/game-core/build.gradle
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/scoring/RomanianScoringUnitTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/scoring/SymmetricSeriesComponentTest.java
+  - id: SPEC-02-SHIFTLEFT-RO
+    status: VERIFIED
+    base: 8b2e2bedf60a9f1b7d0081eb18834978b1b70dd2
+    expires: 2027-01-03
+    reason: >-
+      Mută calculul determinist al scorului în teste unitare, verifică istoricul și reluarea cu checkpointuri controlate și retrage lansatoarele E2E Android de partidă completă.
+    proof: "mvn -o -pl atf-tests,atf-test-android -am -Dtest=GradleAuditGovernanceTest,RecordsFixturesComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    allowDelete: true
+    checks:
+      positive:
+        - atf.tests.governance.source.gradle.GradleAuditGovernanceTest#everyGradleTestClassHasOneExplicitLayerAndAnAuditedBase
+        - atf.android.e2e.records.RecordsFixturesComponentTest#firstHandHistoryReadsOneNamedCellInBothLocales
+      negative:
+        - atf.tests.governance.source.gradle.GradleAuditGovernanceTest#rawUnitTaskRejectsIncompleteDynamicOrAmbiguousSelectors
+        - atf.android.e2e.records.RecordsFixturesComponentTest#firstHandHistoryRejectsWrongSeatWrongTotalAndStaleHand
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/CompleteRomanianExpertE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/CompleteWhistLabMatchE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/RomanianMenuOptionsE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabContinuationTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/HistoryCellObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java
+      - atf-tests/src/test/java/atf/tests/governance/configuration/ConfigurationLocationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/gradle/GradleAuditGovernanceTest.java
+      - atf-ui-browser/pages/WhistRecordsFixture.java
+      - atf-ui-browser/pages/verify-records.mjs
+      - atf-ui-browser/tests/match-continuity.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - config/test-collections.json
+      - scripts/run-complete-match.ps1
+      - scripts/run-romanian-expert.ps1
+      - scripts/run-whist-ai-validation.ps1
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryCheckpointTest.java
+      - whist-lab-app/game-core/build.gradle
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/scoring/RomanianScoringUnitTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/scoring/SymmetricSeriesComponentTest.java
+```
+
+</details>

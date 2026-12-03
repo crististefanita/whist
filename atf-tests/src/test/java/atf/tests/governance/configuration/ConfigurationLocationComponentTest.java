@@ -77,14 +77,12 @@ class ConfigurationLocationComponentTest {
         assertThrows(IllegalStateException.class, () -> AtfReportConfigurationLoader.load(canonical));
     }
 
-    @Test void stagingLaunchersCopyTheCanonicalDirectoryWithoutReintroducingARootYaml(ComponentInputs inputs) throws Exception {
-        Path root = GovernanceProject.locateProjectRoot();
-        inputs.add("Given: existing Android staging launchers", "responsive sanity and complete match; source inspection only");
-        for (String file : List.of("scripts/run-whist-responsive-sanity.ps1", "scripts/run-complete-match.ps1")) {
-            String source = Files.readString(root.resolve(file));
-            assertTrue(source.contains("(Join-Path $root 'config')"), file);
-            assertFalse(source.contains("(Join-Path $root 'atf.yaml')"), file);
-        }
+    @Test void responsiveStagingCopiesTheCanonicalDirectory(ComponentInputs inputs) throws Exception {
+        String launcher = "scripts/run-whist-responsive-sanity.ps1";
+        inputs.add("Given: the active Android staging launcher", launcher);
+        String source = Files.readString(GovernanceProject.locateProjectRoot().resolve(launcher));
+        assertTrue(source.contains("(Join-Path $root 'config')"), launcher);
+        assertFalse(source.contains("(Join-Path $root 'atf.yaml')"), launcher);
     }
 
     private Path prepare() throws Exception {

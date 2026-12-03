@@ -70,9 +70,9 @@ Acesta este documentul normativ unic al strategiei de testare. Ghidurile tematic
 
 | Schimbare | Verificare principală | Completare necesară |
 |---|---|---|
-| Regulă, scor sau salvare | Unitare și componente cu intrări controlate, inclusiv cazuri negative. | Replay al unei partide înregistrate dacă se schimbă interpretarea istoricului. |
+| Regulă, scor sau salvare | Teste unitare pentru reguli și calcule deterministe. Componente pentru interacțiuni și cazuri negative. | Folosește cea mai mică poziție reproductibilă sau un checkpoint, inclusiv înaintea scorului final. |
 | Geometrie și display | Componente pentru limite, intersecții, centrare și populația extremă. | Sanity nativ pe profilurile care disting riscul: mână minimă/maximă, locuri la masă și licitare. |
-| Navigare sau interacțiune | Un parcurs reprezentativ prin elementele afișate. | Matricea suplimentară verifică display-ul; repetarea partidei complete cere un risc nou. |
+| Navigare sau interacțiune | Componente cu date controlate și adaptoare comune pentru matricile de stare și afișaj. | Un E2E scurt existent când contează tranziția reală de platformă. |
 | Serializare și publicare | Contracte de format, probe negative și replay offline. | Identitatea rezultatului, randarea Extent și disponibilitatea fallback-ului se califică separat. |
 | Documentație și arhivare | Guvernanță, linkuri locale și integritatea dovezilor mutate. | Publicarea confruntă separat adresa versiunii și snapshot-ul notelor. |
 
@@ -89,7 +89,7 @@ Selecția urmează riscul observabil. [Matricea de afișaj](ATF_Display.md#matri
 
 - Identifică proprietatea și intrările care o pot infirma.
 - Rulează matricea pe implementarea reală a componentei. Adaugă un control negativ pentru fiecare refuz pe care îl transferi.
-- Păstrează un parcurs Android pentru fiecare legătură distinctă dintre controlul vizibil, efectul din motor și stocarea platformei. [Matricea transferului](ATF_Architecture.md#mutarea-verificărilor-din-e2e-în-componente)
+- Păstrează tranziția reprezentativă minimă care trece efectiv prin platformă. Joacă cel mult două mâini și pornește dintr-un checkpoint legal pentru închiderea scorului, clasamentul final și Joacă din nou. [Matricea transferului](ATF_Architecture.md#mutarea-verificărilor-din-e2e-în-componente)
 
 ## Ce înseamnă verificat
 

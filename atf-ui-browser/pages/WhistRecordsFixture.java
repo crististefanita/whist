@@ -13,7 +13,7 @@ class WhistRecordsFixture {
         var fixtures = new JSONArray();
         for (int seats = 3; seats <= 6; seats++) {
             var game = GameSession.newGame(new GameConfig(seats, GameMode.ROMANIAN_WHIST,
-                    AiDifficulty.NORMAL, 941 + seats, true, 10, 5));
+                    AiDifficulty.NORMAL, 941 + seats, true, 10, 5), "WebProbe");
             for (int hand = 1; hand <= seats + 5; hand++) {
                 game = ScoredHandFixture.finish(game, 0, (stage, current) -> {
                     var saved = current.saveState();
