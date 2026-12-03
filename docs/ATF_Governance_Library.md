@@ -48,6 +48,8 @@ This project consumes the binary and retains native JUnit wrappers. Do not copy 
 - Modules, releases, thresholds and approved exceptions belong to the project. Application rules and evidence authority remain with the consumer.
 - A wrapper may add documented checks. It must not drop required rules, hide violations or treat an empty inventory as success.
 
+<a id="source-analysis-and-native-policy"></a>
+
 ## Source analysis and native policy
 
 One canonical required inventory enters one syntax-only compiler task. The context captures source text once and preserves physical paths, UTF-16 positions and diagnostics; it closes after the check.
