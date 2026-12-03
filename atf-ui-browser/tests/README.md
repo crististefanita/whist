@@ -14,11 +14,9 @@ Contract comun pentru componente și E2E. Adaptorul deține protocolul platforme
 
 ## Unitare
 
-[Unitarele pentru cadre și simboluri](display-frame.test.mjs) folosesc un ceas controlat pentru cadre normale, cadre native suspendate, callback-uri întârziate și bugete invalide. Verificarea prezentării text păstrează identitatea cărților și numele accesibile. Aceste teste nu pornesc browser și nu produc Extent sau poze; interacțiunea montată și acceptanța redată rămân separate.
-
-[Unitarele benzii de licitații](bid-viewport.test.mjs) acoperă centrarea după montare, zoomul proporțional, controalele detașate și păstrarea derulării manuale. Componentele native montate compară selecția reală cu responsabilul independent al recomandării Android; proba nativă scurtă verifică vizibilitatea inițială.
-
-[Verificarea căilor de build Web](browser-build-path.unit.test.mjs) exercită lansatorul JVM cu căi din checkout și căi externe. Pe Windows verifică și diagnosticul unui volum indisponibil. Verificările se opresc înaintea compilării adaptorului, fără pornirea unui browser.
+- [Unitarele pentru cadre și simboluri](display-frame.test.mjs) folosesc un ceas controlat pentru cadre normale, cadre native suspendate, callback-uri întârziate și bugete invalide. Verificarea prezentării text păstrează identitatea cărților și numele accesibile. Aceste teste nu pornesc browser și nu produc Extent sau poze; interacțiunea montată și acceptanța redată rămân separate.
+- [Unitarele benzii de licitații](bid-viewport.test.mjs) acoperă centrarea după montare, zoomul proporțional, controalele detașate și păstrarea derulării manuale. Componentele native montate compară selecția reală cu responsabilul independent al recomandării Android; proba nativă scurtă verifică vizibilitatea inițială.
+- [Verificarea căilor de build Web](browser-build-path.unit.test.mjs) exercită lansatorul JVM cu căi din checkout și căi externe. Pe Windows verifică și diagnosticul unui volum indisponibil. Verificările se opresc înaintea compilării adaptorului, fără pornirea unui browser.
 
 ## Componente
 
