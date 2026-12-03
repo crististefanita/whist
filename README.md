@@ -127,7 +127,7 @@ Dependențele directe folosesc configurația din modulul consumator.
 | Maven | atf-test-android | compile | atf-core, atf-reporting, atf-test-kit |
 | Maven | atf-test-android | test | atf-console |
 | Maven | release-tools | test | atf-test-kit |
-| Maven | atf-tests | compile | atf-test-kit, atf-core, atf-test-android, atf-reporting |
+| Maven | atf-tests | compile | atf-test-kit, atf-core, atf-test-android, atf-reporting, atf-governance-kit |
 | Maven | atf-tests | test | atf-validation, release-tools |
 | Maven | atf-tests | test | atf-console, atf-mock |
 | Gradle | app | implementation | game-core, card-table-android, whist-presentation |

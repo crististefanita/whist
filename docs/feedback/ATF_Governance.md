@@ -794,7 +794,13 @@ Păstrează raportul `component-report.html` lângă chitanța originală. Nu ma
 
 Implementarea mută inventarul, regulile Java, spațierea, coeziunea și faptele adnotărilor în biblioteca comună. Whist păstrează profilul, oracolele native și protocolul probelor originale. Schimbarea revizuită este calificată prin propriile dovezi legate de surse; rezultatele istorice de mai sus își păstrează domeniul original.
 
-Controlul revizuit este în [registrul verificat](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). La calificarea anterioară integrării, ambele ediții au trecut 138 de cazuri native de guvernanță din selecția delimitată și cele trei verificări originale controlate. Toate cele 693 de fișiere de test din amonte și toate declarațiile native originale din fișierele modificate sunt păstrate. Inventarul Java de la acea revizie conținea 1.067 de fișiere.
+Controlul revizuit este în [registrul verificat](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). Calificarea anterioară integrării a acoperit ambele ediții.
+
+| Dovadă | Domeniu original |
+|---|---|
+| Guvernanță nativă | 138 de cazuri delimitate și 3 verificări originale controlate pentru fiecare ediție |
+| Păstrarea testelor | Toate cele 693 de fișiere de test din amonte și toate declarațiile native originale din fișierele modificate |
+| Inventar Java | 1.067 de fișiere la acea revizie |
 
 <details>
 <summary>Acceptanța originală legată de surse</summary>
@@ -808,4 +814,15 @@ Păstrează raportul original lângă chitanța sa. Schimbările protejate ulter
 
 </details>
 
-Verificarea integrării a constatat că mutarea cititorilor în biblioteca comună a invalidat topologia înregistrată. Cele 1.711 intrări prezente în ambele inventare au păstrat aceiași consumatori. Pentru topologia nouă, registrul cere probe distincte pentru selecția exactă și pentru respingerea dependențelor neverificate. [Procedura de calificare](../testing/ATF_CollectionExecution.md).
+Verificarea integrării a constatat că mutarea cititorilor în biblioteca comună a invalidat topologia înregistrată.
+
+- Cele 1.711 intrări prezente în ambele inventare au păstrat aceiași consumatori.
+- Pentru topologia nouă, registrul cere probe distincte pentru selecția exactă și pentru respingerea dependențelor neverificate. [Procedura de calificare](../testing/ATF_CollectionExecution.md).
+- Harta modulelor include dependența de compilare a modulului de teste față de biblioteca de guvernanță.
+- Controlul web admite clasa responsabilă de continuitatea mesei de joc și respinge un selector din alt domeniu de raportare.
+- Decizia de release necesită dovezi originale pentru toate colecțiile cerute de politica sursei.
+
+Prima rulare a componentelor pe Windows a evidențiat și două limite ale mediului de verificare.
+
+- Git nu a putut indexa unele fișiere de test aflate pe căi lungi. Activarea căilor lungi pentru procesul Git a permis indexarea aceluiași fișier în izolare.
+- Unele verificări ale prezentării Android au depășit limita de așteptare a browserului sau a procesului. Calificarea pentru release rămâne deschisă pentru aceste rapoarte originale.

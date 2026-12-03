@@ -30,4 +30,10 @@ Consultați [contractul de distribuire și acceptanță](../docs/ATF_Governance_
 
 ## Limita curentă a analizei surselor
 
-Core deține Unicode, comentariile și literalii. Governance Kit deține loturile admise de surse, faptele sintactice, regulile reutilizabile și diagnosticele. Whist selectează pragurile, identitățile adnotărilor și protocolul dovezilor. [Ghidul integrării](../docs/ATF_Governance_Library.md#source-analysis-and-native-policy) consemnează aceste granițe și acceptanța nativă controlată.
+| Proprietar | Responsabilitate pentru analiza surselor |
+|---|---|
+| Core | Unicode, comentarii și literali |
+| Governance Kit | Loturi admise de surse, fapte sintactice, reguli reutilizabile și diagnostice |
+| Whist | Praguri, identități ale adnotărilor și protocolul dovezilor |
+
+[Ghidul integrării](../docs/ATF_Governance_Library.md#source-analysis-and-native-policy) consemnează aceste granițe și acceptanța nativă controlată.

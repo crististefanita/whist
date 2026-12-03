@@ -291,7 +291,7 @@
     "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeSelectorComponentTest.java": "17b28b354dac6251a78e90bb9a15a164772324c246dd6025bec540e4c2deaaaf",
     "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java": "941da146b0c868c1f2e126fc305b157f54844d4e2c71f8b5cb9ad0a2b5d33e05",
     "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/ReviewedDomains.java": "182391cbac28d0f260d83d944ebb57c2336774f05384a7ce6d93f98404576029",
-    "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java": "b0c199605ce65ee5dad55d4d372268ff797d45faa22bf4cf9b7f2e147073c540",
+    "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java": "aa27ba4a5efecd4ba9ddb672ff2beb6905b1df953c74ec31404effaa5d16a56f",
     "atf-tests/src/test/java/atf/tests/governance/source/game/GameSessionBoundaryComponentTest.java": "40b11b6c82d0968fca655180b214dd7ef5b7715006042080029374e592ec78e8",
     "atf-tests/src/test/java/atf/tests/governance/source/gradle/GradleAuditGovernanceTest.java": "cf73559ad342aaa8b8829b900f26d8e6a2ea3627bae3ec804a613b38251b15db",
     "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageComponentTest.java": "c411841c8c1e3b1fc1c8de63db843bccefac9ba25dff9897749e46763c6f7747",
