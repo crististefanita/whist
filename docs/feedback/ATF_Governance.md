@@ -794,7 +794,7 @@ Păstrează raportul `component-report.html` lângă chitanța originală. Nu ma
 
 Implementarea mută inventarul, regulile Java, spațierea, coeziunea și faptele adnotărilor în biblioteca comună. Whist păstrează profilul, oracolele native și protocolul probelor originale. Schimbarea revizuită este calificată prin propriile dovezi legate de surse; rezultatele istorice de mai sus își păstrează domeniul original.
 
-Controlul revizuit este în [registrul verificat](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). Ambele ediții au trecut 138 de cazuri native de guvernanță din selecția delimitată și cele trei verificări originale controlate. Toate cele 693 de fișiere de test din amonte și toate declarațiile native originale din fișierele modificate sunt păstrate. Inventarul Java admis conține 1,067 de fișiere.
+Controlul revizuit este în [registrul verificat](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). La calificarea anterioară integrării, ambele ediții au trecut 138 de cazuri native de guvernanță din selecția delimitată și cele trei verificări originale controlate. Toate cele 693 de fișiere de test din amonte și toate declarațiile native originale din fișierele modificate sunt păstrate. Inventarul Java de la acea revizie conținea 1.067 de fișiere.
 
 <details>
 <summary>Acceptanța originală legată de surse</summary>
@@ -807,3 +807,5 @@ Controlul revizuit este în [registrul verificat](../governance/ATF_TestChangesB
 Păstrează raportul original lângă chitanța sa. Schimbările protejate ulterioare cer în continuare admiterea normală legată de surse; aceste dovezi nu califică fluxuri de produs sau randarea nativă.
 
 </details>
+
+Verificarea integrării a constatat că mutarea cititorilor în biblioteca comună a invalidat topologia înregistrată. Cele 1.711 intrări prezente în ambele inventare au păstrat aceiași consumatori. Pentru topologia nouă, registrul cere probe distincte pentru selecția exactă și pentru respingerea dependențelor neverificate. [Procedura de calificare](../testing/ATF_CollectionExecution.md).
