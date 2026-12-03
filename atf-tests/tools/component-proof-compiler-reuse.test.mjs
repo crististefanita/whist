@@ -110,9 +110,21 @@ class MockJava {
    return 7;
   }
   if(mode=="failure")return 7;
-  if(mode=="resume") {
-   if(args.Length!=at+9)return 7;
-   File.AppendAllText(Environment.GetEnvironmentVariable("PROOF_RUN_MARKER"),"resumed-control:"+args[at+8]+"\n");
+  if(mode.StartsWith("resume", StringComparison.Ordinal)) {
+   if(Environment.GetEnvironmentVariable("PROOF_RUN_ATTEMPT")=="0") {
+    string original=args[at+3];
+    if(mode=="resume") {
+     Directory.CreateDirectory(original);
+     File.WriteAllText(Path.Combine(original,"invocation-checkpoint.json"),"{\"kind\":\"CONTROLLED_TRANSPORT_FIXTURE\"}");
+    } else if(mode=="resume-invalid-control") {
+     File.WriteAllText(original,"Expected an original directory at this path");
+    }
+    return 7;
+   }
+   if(mode=="resume") {
+    if(args.Length!=at+9||!File.Exists(Path.Combine(args[at+8],"invocation-checkpoint.json")))return 7;
+    File.AppendAllText(Environment.GetEnvironmentVariable("PROOF_RUN_MARKER"),"resumed-control:"+args[at+8]+"\n");
+   } else if(args.Length!=at+8)return 7;
   }
   if(mode=="partial")return 0;
   Directory.CreateDirectory(args[at+3]);
@@ -159,7 +171,7 @@ $base=([IO.File]::ReadAllText((Join-Path $Root 'review-base.txt'))).Trim()
 $env:PROOF_RUN_MARKER=Join-Path $Root 'controls.marker';$env:MAVEN_RUN_MARKER=Join-Path $Root 'maven.marker';$env:PROOF_RUN_MODE=$Mode
 $env:WHIST_QUALIFICATION_TEMP_ROOT=$Root;$env:TEMP=$Root;$env:TMP=$Root
 $env:PROOF_REVIEW_BASE=$base
-$runs=@();$n=$Run
+$runs=@();$n=$Run;$env:PROOF_RUN_ATTEMPT=[string]$n
  if($Mode -eq 'gradle') {
   Put (Join-Path $source 'gradle/src/test/java/OnlyTest.java') "changed Gradle test $n"
   $null=& git -C $source -c user.name=Fixture -c user.email=fixture@example.invalid add .
@@ -171,13 +183,15 @@ $runs=@();$n=$Run
   $null=& git -C $source -c user.name=Fixture -c user.email=fixture@example.invalid commit -q -m "Changed catalog observation $n"
  }
  $clock=[Diagnostics.Stopwatch]::StartNew();$output=Join-Path $Root "run-$n";$log=Join-Path $Root "run-$n.log"
- $resume=@(if($Mode -in @('resume','batch-resume') -and $n -eq 1){'-ResumeFrom';(Join-Path $Root 'run-0')})
+ $resume=@(if(($Mode -like 'resume*' -or $Mode -eq 'batch-resume') -and $n -eq 1){'-ResumeFrom';(Join-Path $Root 'run-0')})
  $controlSelection=@(if($Mode -eq 'batch-resume'){'-AllTestChangeControls'}else{'-TestChangeControl';'FIXTURE-COMPILER'})
  Mark-FixturePhase "run-$n-start"
  & pwsh -NoProfile -NonInteractive -File (Join-Path $scripts 'run-component-suites.ps1') -SourceRoot $source -RunRoot $output @controlSelection -TestChangeBaseRef $base -CompilerReuseFrom $previous @resume -JavaHome $javaHome -Maven $maven -MavenCache $cache *> $log
  Mark-FixturePhase "run-$n-complete"
+ $controlEntry=Get-Item -LiteralPath (Join-Path $output 'FIXTURE-COMPILER') -ErrorAction SilentlyContinue
+ $controlEntryType=if(!$controlEntry){'absent'}elseif($controlEntry.PSIsContainer){'directory'}else{'file'}
  $proofPath=if($Mode -eq 'batch-resume'){'proofs/FIXTURE-COMPILER/proof.json'}else{'FIXTURE-COMPILER/proof.json'}
- $runs+=@{elapsedMs=$clock.Elapsed.TotalMilliseconds;exit=$LASTEXITCODE;proof=(Test-Path (Join-Path $output $proofPath));sourceFingerprint=if(Test-Path (Join-Path $output 'source-provenance.json')){(Get-Content (Join-Path $output 'source-provenance.json') -Raw|ConvertFrom-Json).sourceFingerprint}else{''};releaseFingerprint=if(Test-Path (Join-Path $output 'source-provenance.json')){(Get-Content (Join-Path $output 'source-provenance.json') -Raw|ConvertFrom-Json).releaseFingerprint}else{''};phases=if(Test-Path (Join-Path $output 'timing.json')){(Get-Content (Join-Path $output 'timing.json') -Raw|ConvertFrom-Json).stages}else{@()};log=(Get-Content $log -Raw)}
+ $runs+=@{elapsedMs=$clock.Elapsed.TotalMilliseconds;exit=$LASTEXITCODE;controlEntry=$controlEntryType;proof=(Test-Path (Join-Path $output $proofPath));sourceFingerprint=if(Test-Path (Join-Path $output 'source-provenance.json')){(Get-Content (Join-Path $output 'source-provenance.json') -Raw|ConvertFrom-Json).sourceFingerprint}else{''};releaseFingerprint=if(Test-Path (Join-Path $output 'source-provenance.json')){(Get-Content (Join-Path $output 'source-provenance.json') -Raw|ConvertFrom-Json).releaseFingerprint}else{''};phases=if(Test-Path (Join-Path $output 'timing.json')){(Get-Content (Join-Path $output 'timing.json') -Raw|ConvertFrom-Json).stages}else{@()};log=(Get-Content $log -Raw)}
 @{runs=$runs;maven=(Test-Path $env:MAVEN_RUN_MARKER);controls=if(Test-Path $env:PROOF_RUN_MARKER){@(Get-Content $env:PROOF_RUN_MARKER).Count}else{0};controlLines=@(if(Test-Path $env:PROOF_RUN_MARKER){Get-Content $env:PROOF_RUN_MARKER})}|ConvertTo-Json -Depth 8
 `);
   const diagnosticsRoot=process.env.WHIST_FIXTURE_DIAGNOSTICS||root;
@@ -189,7 +203,7 @@ $runs=@();$n=$Run
       ['-NoProfile','-NonInteractive','-File',driver,root,host,mode,phase,String(run)],
       {fixture:'proof-compiler-'+mode+'-'+phase+'-'+run,env:environment,diagnosticsRoot});
     invoke('prepare');
-    const count=['success','gradle','catalog','resume','batch-resume'].includes(mode)?2:1,runs=[];
+    const count=mode.startsWith('resume')||['success','gradle','catalog','batch-resume'].includes(mode)?2:1,runs=[];
     let result;
     for(let run=0;run<count;run++){
       result=JSON.parse(invoke('run',run));runs.push(...result.runs);
@@ -231,6 +245,7 @@ test('single static proof resume forwards only its original control and reuses a
  const result=await exercise(t,'resume');
  assert.notEqual(result.runs[0].exit,0);
  assert.equal(result.runs[0].proof,false);
+ assert.equal(result.runs[0].controlEntry,'directory');
  assert.equal(result.runs[1].exit,0,result.runs[1].log);
  assert.equal(result.runs[1].proof,true);
  assert.equal(result.maven,false);
@@ -238,6 +253,34 @@ test('single static proof resume forwards only its original control and reuses a
  assert.match(result.controlLines.at(-1),/resumed-control:.*[/\\]run-0[/\\]FIXTURE-COMPILER$/);
  assert.equal(result.runs[1].phases.find(row=>row.stage==='components.maven-compile').status,'REUSED');
  observe('resume',result);
+});
+
+test('single static proof resume starts a missing control with the admitted compilation', async t => {
+  const result = await exercise(t, 'resume-before-control');
+  const [original, retry] = result.runs;
+  assert.notEqual(original.exit, 0, original.log);
+  assert.equal(original.controlEntry, 'absent');
+  assert.equal(original.proof, false);
+  assert.equal(retry.exit, 0, retry.log);
+  assert.equal(retry.proof, true);
+  assert.deepEqual(result.controlLines, ['fresh-control', 'fresh-control']);
+  assert.equal(result.maven, false);
+  assert.equal(retry.phases.find(row => row.stage === 'components.maven-compile').status, 'REUSED');
+  observe('resume-before-control', result);
+});
+
+test('single static proof resume rejects a file present at the original control path', async t => {
+  const result = await exercise(t, 'resume-invalid-control');
+  const [original, retry] = result.runs;
+  assert.notEqual(original.exit, 0, original.log);
+  assert.equal(original.controlEntry, 'file');
+  assert.equal(original.proof, false);
+  assert.notEqual(retry.exit, 0, retry.log);
+  assert.match(retry.log, /TEST-CHANGE-RESUME-ORIGINAL/);
+  assert.equal(retry.proof, false);
+  assert.deepEqual(result.controlLines, ['fresh-control']);
+  assert.equal(result.maven, false);
+  observe('resume-invalid-control', result);
 });
 
 test('batch static proof resume forwards its original pending control and reuses admitted compilation',async t=>{

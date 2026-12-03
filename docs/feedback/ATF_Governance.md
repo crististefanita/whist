@@ -22,7 +22,8 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 [Admiterea probelor](../governance/ATF_TestChanges.md#domenii-independente-ale-probelor), [executarea colecțiilor](../testing/ATF_CollectionExecution.md) și [selectarea dovezilor](../testing/ATF_ReleaseEvidence.md) dețin regulile stabile.
 
-[Recuperarea lotului](../governance/ATF_TestChanges.md#reluarea-unui-lot-de-probe) deține reutilizarea per control pe un snapshot calificat, dovezile originale și fallback-ul conservator după schimbarea sursei. Registrul nu repetă acel contract implementat.
+- [Reluarea unui control](../governance/ATF_TestChanges.md#reluarea-unui-control-static-al-probei) acoperă întreruperea înaintea creării directorului controlului, reutilizarea compilării calificate și admiterea dovezilor originale.
+- [Recuperarea lotului](../governance/ATF_TestChanges.md#reluarea-unui-lot-de-probe) acoperă reutilizarea pe control, dovezile originale și reluarea conservatoare după schimbarea sursei.
 
 ## Proprietatea uneltelor de release și semnarea locală
 

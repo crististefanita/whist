@@ -216,9 +216,9 @@ Folosiți un director extern nou al rulării și rularea originală ca `-ResumeF
 | Checkpoint | [Executorul probelor statice](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRun.java) înregistrează invocările și rezultatele prin porturile comune de capturi neutre. |
 | Identitate | Cereți același ID de control, bază Git, commit, diff brut, selectori pozitivi/negativi, ieșire compilată sigilată, classpath și identitate JVM/toolchain. |
 | Descoperire | Descoperirea compilată curentă trebuie să coincidă exact cu populația statică originală de invocări. |
-| Selecție | Executați numai corpurile eșuate sau lipsă. |
+| Selecție | Dacă rularea originală s-a oprit înainte să creeze directorul controlului, executați controlul selectat folosind compilarea admisă. Cu un checkpoint existent, executați doar cazurile eșuate ori lipsă. |
 | Dovezi originale | Republicați comparațiile originale trecute și timpii fazelor cu hash-urile checkpoint-ului/raportului originale; o reluare eșuată rămâne eșuată. |
-| Refuz | Capturile alterate, identitățile străine ori lipsă și containerele eșuate ale responsabilului nu pot autoriza o probă. |
+| Refuz | Căile prezente pentru controale trebuie să fie directoare directe. Capturile alterate, identitățile străine ori lipsă și containerele eșuate ale responsabilului nu pot autoriza o probă. |
 | Publicare | Cereți reconcilierea completă Extent, reverificarea sursei/diff-ului și promovarea probei în așteptare de către lansator. |
 
 [Componentele controlate de recuperare](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) numără corpurile executate efectiv în JVM-uri copil, injectează întreruperea procesului și alterează dovezile. Acestea sunt componente offline fără poze; fixture-urile lor nu reprezintă acceptanță E2E a aplicației.

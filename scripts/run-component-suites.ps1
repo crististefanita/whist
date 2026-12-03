@@ -223,7 +223,18 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
                 @('atf.tests.execution.components.ComponentSuiteExecution', $gate.suite, $destination, $provenanceFile, $stage)
             }
             if ($TestChangeControl -and $ResumeFrom) {
-                $arguments += (Join-Path $ResumeFrom $TestChangeControl)
+                $previousControlPath = Join-Path $ResumeFrom $TestChangeControl
+                try {
+                    $previousControl = Get-Item -LiteralPath $previousControlPath -Force -ErrorAction Stop
+                } catch [System.Management.Automation.ItemNotFoundException] {
+                    $previousControl = $null
+                }
+                if ($previousControl) {
+                    if (!$previousControl.PSIsContainer -or ($previousControl.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                        throw 'TEST-CHANGE-RESUME-ORIGINAL: the original control must be a direct directory'
+                    }
+                    $arguments += $previousControl.FullName
+                }
             }
             if (!$TestChangeControl -and $ResumeFrom) {
                 $previousSelection = Join-Path $ResumeFrom $gate.group

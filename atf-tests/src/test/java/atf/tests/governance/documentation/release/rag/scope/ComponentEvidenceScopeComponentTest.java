@@ -97,7 +97,17 @@ class ComponentEvidenceScopeComponentTest {
 
     @Test @ExtendWith(GameReportAudit.class)
     void staticProofResumeKeepsItsOriginalControlAndVerifiedCompilation(ComponentInputs inputs) throws Exception {
-        proofCompilerContract("single static proof resume", inputs);
+        proofCompilerContract("single static proof resume forwards", inputs);
+    }
+
+    @Test @ExtendWith(GameReportAudit.class)
+    void staticProofResumeRunsMissingControlWithVerifiedCompilation(ComponentInputs inputs) throws Exception {
+        proofCompilerContract("single static proof resume starts a missing control", inputs);
+    }
+
+    @Test @ExtendWith(GameReportAudit.class)
+    void staticProofResumeRejectsMalformedOriginalControlPath(ComponentInputs inputs) throws Exception {
+        proofCompilerContract("single static proof resume rejects a file", inputs);
     }
 
     @Test @ExtendWith(GameReportAudit.class)

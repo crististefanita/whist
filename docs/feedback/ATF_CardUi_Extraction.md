@@ -71,6 +71,5 @@ Modelele portabile, geometria, rolurile textului și efectele deterministe apar�
 
 | ID | Prioritate | Graniță rămasă | Criteriu de închidere |
 |---|---|---|---|
-| UI-04 | P1 | Acceptanța nativă a glifelor și redesenării | Calificați legăturile Whist montate pentru tăierea fonturilor, text mărit și redesenarea unui proprietar vechi pe un renderer nativ identificat. Răspunsurile View/Layout controlate și verificările compoziției ecranului verifică proprietarul legăturilor și refuzurile, dar nu certifică glifele desenate. |
-
+| UI-04 | P1 | Acceptanța nativă a glifelor și redesenării | Calificați legăturile Whist montate pentru tăierea fonturilor, text mărit și redesenarea unui proprietar vechi pe un renderer nativ identificat. Refolosiți ca dovezi la nivelurile inferioare unitarele portabile pentru lățimea antetului și componentele cu profiluri măsurate. |
 [Observațiile măsurate ale rendererului](../testing/ATF_DisplayComponents.md#observații-măsurate-ale-rendererului) definesc API-ul nativ, legăturile Whist montate, protecția epocii și oracolul independent al conținutului. Observațiile fonturilor native rămân o graniță separată de acceptanță.
