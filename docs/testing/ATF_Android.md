@@ -38,7 +38,7 @@ flowchart LR
 
 [Collections](ATF_Collections.md) hold the JVM controls and preconditions. The check of the adapter without device is described in [Module Android](../../atf-test-android/README.md#verification-without-device).
 
-[run-whist-ai-validation.ps1](../../scripts/run-whist-ai-validation.ps1) is a separate orchestrator of construction, components and integration, with its own device options. Its use is determined after the actual selection in the script; the UI acceptance and the strategic promotion shall retain separate criteria.
+[AI validation](../../scripts/run-whist-ai-validation.ps1) runs offline policy experiments. Its optional Android check covers the menu and resume. Strategic evaluation and the observed native transition retain their own verdicts.
 
 ## Storage recovery
 
@@ -65,8 +65,9 @@ Build the instrumentation APK with `-Patf.nativeRunner=ro.whistlab.app.persisten
 | Runner | Mechanism |
 |---|---|
 | [Sanity responsive](../../scripts/run-whist-responsive-sanity.ps1) | Check display on each profile; game flow is optional and only runs on the first profile. |
-| [Romanian game](../../scripts/run-romanian-expert.ps1) | Normal hands with decisions and independently checked score. |
-| [Replay complete](../../scripts/run-complete-match.ps1) | Resume external entries to the Whist Lab and check the rules, moves and score. |
+| [Signed APK sanity](../../release/README.md) | Essential platform transitions, including a manual hand and an AutoGame hand when that flow is selected. |
+
+Use an existing legal checkpoint to reach closing scores or final standings. Keep rules, scoring and recovery matrices in offline units and components. Previously recorded full matches can be audited offline with their original provenance.
 
 On Windows, give the launcher a `RunRoot` in the external evidence directory of Whist. It contains the work files and temporary files, test APKs, installation receipts and profile or match exports. Versioned fixtures are part of the test inputs.
 

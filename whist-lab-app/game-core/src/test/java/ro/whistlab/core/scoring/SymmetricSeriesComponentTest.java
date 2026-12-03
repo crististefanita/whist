@@ -15,27 +15,6 @@ import ro.whistlab.core.model.Suit;
 import ro.whistlab.core.model.Trump;
 
 public class SymmetricSeriesComponentTest extends atf.gradle.audit.GradleAuditedTest {
-    @Test public void everyLegalOutcomePaysTheSelectedMagnitudeInBothDirections() {
-        var checks = new atf.gradle.audit.matrix.ExhaustiveMatrixChecks();
-        for (int magnitude : List.of(5, 10)) for (int size = 1; size <= 8; size++)
-            for (int won = 0; won <= size; won++) for (int bid = 0; bid <= size; bid++)
-                for (int prior = -4; prior <= 4; prior++) {
-                    int wins = Math.max(prior, 0), misses = Math.max(-prior, 0);
-                    if (won == bid) { misses = 0; if (size > 1) wins++; }
-                    else { wins = 0; if (size > 1) misses++; }
-                    int award = wins == 5 ? magnitude : misses == 5 ? -magnitude : 0;
-                    int next = award == 0 ? wins - misses : 0;
-                    var actual = RomanianScoring.score(won, bid, size, prior, magnitude, magnitude);
-
-                    checks.at("size " + size + " / bid " + bid + " / won " + won
-                            + " / prior " + prior + " / magnitude " + magnitude);
-                    checks.equal("base points", won == bid ? 5 + won : -Math.abs(won - bid), actual.basePoints());
-                    checks.equal("series points", award, actual.streakPoints());
-                    checks.equal("next streak", next, actual.nextStreak());
-                }
-        checks.publish();
-    }
-
     @Test public void newConfigurationIsSymmetricWhileAnExplicitLegacyProfileIsRetained() {
         for (int points : List.of(5, 10)) {
             var config = GameConfig.newMatch(4, GameMode.ROMANIAN_WHIST, AiDifficulty.HARD, 1, true, points);

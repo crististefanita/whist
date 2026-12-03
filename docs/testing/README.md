@@ -70,9 +70,9 @@ This guide owns the common test strategy. Area guides explain its application an
 
 | Change | Main verification | Required completion |
 |---|---|---|
-| Rule, score or persistence | Unit and component checks with controlled inputs and negative cases. | Replay of a registered game if the historical interpretation changes. |
+| Rule, score or persistence | Unit checks for deterministic rules and calculations. Component checks for interactions and negative cases. | Use the smallest reproducible position or checkpoint, including one just before final scoring. |
 | Geometry and display | Components for boundaries, intersections, centers and extreme populations. | Native sanity on distinct risk profiles: minimum/maximum hand, table seats and bidding. |
-| Navigation or interaction | A representative path through the displayed items. | The additional matrix checks the display; repeating the full game requires a new risk. |
+| Navigation or interaction | Component checks with fixtures and shared adapters for state and screen matrices. | One existing short E2E where the real platform transition matters. |
 | Serialization and publication | Format contracts, negative evidence and offline replica. | The result identity, the Extent rendering and the availability of fallback shall be qualified separately. |
 | Documentation and archiving | Governance, local links and integrity of the evidence moved. | Separately check the published version address and presentation snapshots. |
 
@@ -89,7 +89,7 @@ The selection follows the observable risk. [Display matrix](ATF_Display.md#minim
 
 - Identify the property and inputs that can falsify it.
 - Run the matrix on the actual component implementation. Add a negative check for every refusal you transfer.
-- Keep an Android route for each distinct link between visible control, engine effect and platform storage. [Transfer matrix](ATF_Architecture.md#moving-the-checks-from-e2e-to-components)
+- Keep the minimal representative transition that genuinely crosses the platform boundary. Play up to two hands and use a legal prepared checkpoint for closing scores, final standings and Play again. [Transfer matrix](ATF_Architecture.md#moving-the-checks-from-e2e-to-components)
 
 ## What does it mean checked
 

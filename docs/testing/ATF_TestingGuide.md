@@ -69,7 +69,7 @@ These rows describe executable boundaries, not Maven annotations. Source-set own
 | `atf-ui-browser` | ✅ | ✅ | ✅ | ✅ | Isolated frame, suit-role and viewport units; shared Java projection and controlled DOM/clock components; one explicit short browser sanity flow checks wiring. [Web renderer](../platform/ATF_BrowserPresentation.md#verification) |
 | `whist-lab-app/whist-presentation` | — | ✅ | — | — | Game-specific portable projection; existing APK/Web component providers preserve catalog, checkpoint and presentation case identities. |
 | `whist-lab-app/app` | — | ✅ | — | — | Commands, bidding, display, history and achievement primary tasks test Whist projections and lifecycle without a device. Installed-app journeys are owned by Maven's Android E2E module. |
-| `whist-lab-app/game-core` | — | ✅ | — | — | Rules, score and checkpoints; release rule collections exclude AI learning experiments. |
+| `whist-lab-app/game-core` | ✅ | ✅ | — | — | Search work accounting and score arithmetic at unit level. Rule and checkpoint collaboration at component level. AI learning has separate opt-in collections. |
 | `whist-lab-app/ai-lab` | — | ✅ | — | — | Independent player and offline policy comparisons on legal fixtures and reserved deals. |
 | `whist-lab-app/test-audit` | — | ✅ | — | — | Capture, evaluated assertions and report/JUnit reconciliation; test-only dependency. |
 | `atf-ui-browser/pages` | — | ✅ | — | — | Static-host engine and browser storage boundary through the owning Maven adapter collection; no native iOS acceptance. |
@@ -88,6 +88,14 @@ These rows describe executable boundaries, not Maven annotations. Source-set own
 | E2E selection | One explicit sanity flow and one readable viewport, at most two hands and four normal captures; preserve the first failure separately. |
 | Admission and publication | Reject matrices or long plans before startup, then reconcile actual rounds and image references before HTML publication. |
 | Rendering limit | Equal policy plans do not qualify native font painting. [Continuity and adapter contract](ATF_TableContinuity.md) |
+
+### Score, history and resume
+
+| Level | Verification boundary |
+|---|---|
+| Unit | `:game-core:unitTest` verifies score arithmetic with an independent expectation and JUnit output. |
+| Component | Restore a controlled legal checkpoint and compare the named player's bid, tricks, hand points and cumulative total with explicit expected values. Check wrong-seat, wrong-total and stale-hand inputs. Extent retains the input, comparisons and verdict without screenshots. |
+| E2E | Observe the real score or resume route and one representative visible value. Reuse an existing hand or a legal late-game checkpoint, with at most two played hands. |
 
 ### Consumed binary libraries
 

@@ -13,7 +13,7 @@ Gradle separates isolated units, audited components and optional platform observ
 | Android renderer | `:card-table-android:testDebugUnitTest` | Native adapter contracts and source ownership; real widgets require separate instrumentation. |
 | Whist projections | Application component collections and browser contracts | Shared game content, setup, achievements and checkpoint codecs from `whist-presentation`. |
 | Game engine | Release rule collections | Legal commands, scoring, checkpoints and game schedules; AI measurements remain separate. |
-| Engine units | `:game-core:unitTest` | Immutable work metrics and snapshot ownership. Uses JUnit without Extent. Concurrent scope isolation stays in `:game-core:test`. |
+| Engine units | `:game-core:unitTest` | Immutable work metrics, snapshot ownership and score arithmetic. Uses JUnit without Extent. Concurrent scope isolation stays in `:game-core:test`. |
 | Independent player | `:ai-lab:test` | Public observations, legal decisions and policy isolation. |
 | Audit support | `:test-audit:test` | Capture lifecycle, original verdicts, parameter identities and publication. |
 
@@ -74,7 +74,7 @@ The [layer catalog](../../config/gradle-audit-collections.properties) declares e
 
 | Boundary | Enforced responsibility |
 |---|---|
-| Unit source | A `unit` entry uses `src/unitTest`; syntax-tree inspection rejects audit/reporting imports or calls without matching comments. |
+| Unit source | A `unit` entry uses `src/unitTest` or the explicit unit task that excludes its classes from component execution. Syntax-tree inspection rejects audit/reporting imports or calls. |
 | Component source | An audited class in `src/test` remains a component even when it checks a small model. |
 | Pure policies | Viewport boundaries and trump glyph fitting belong to core units. |
 | Collaboration | Whist components combine viewport policy, seat layout, bidding targets and hand reservation. |

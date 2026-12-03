@@ -73,14 +73,14 @@
     },
     {
       "id": "e2e",
-      "task": "Existing opt-in Android suites and serialized run-complete-match/run-romanian-expert scripts",
+      "task": "Focused native and browser sanity owned by the active delivery catalog",
       "targetMinutes": 45,
-      "trigger": "Explicit device acceptance under exclusive lease",
-      "evidence": "New measured actions, independent state/score oracle and full-display PNG inline Base64.",
+      "trigger": "A changed journey needs a real platform transition",
+      "evidence": "One representative journey with at most two played hands, a representative viewport and inline captures of the observed transitions.",
       "requires": [
-        "Exclusive device lease",
-        "Known APK/app version",
-        "Full-match final score for complete-game claims"
+        "Exclusive lease for shared native devices",
+        "Known runtime or APK identity",
+        "Prepared legal checkpoint for late-game transitions"
       ]
     },
     {

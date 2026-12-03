@@ -36,6 +36,42 @@ class RecordsFixturesComponentTest {
         assertFalse(state.path("rankingEligible").asBoolean());
     }
 
+    @Test void firstHandHistoryReadsOneNamedCellInBothLocales() throws Exception {
+        var seat = HistoryCellObservation.firstHand(hierarchy(
+                "Ana | Bid: 0 | Tricks won: 0 | Hand: +5 | Total: 5",
+                "You | Bid: 1 | Tricks won: 0 | Hand: -1 | Total: -1"), "You");
+        assertEquals(new HistoryCellObservation.FirstHand("You", 1, 0, -1, -1), seat);
+        assertEquals("You, Hand 1, Bid 1, Missed contract, Points -1, Total -1", seat.expectedCell(false));
+        assertEquals("Tu, Mână 1, Licitat 1, Contract ratat, Puncte -1, Total -1", seat.expectedCell(true));
+        assertEquals(List.of(seat.expectedCell(false)), seat.observedCells(hierarchy(
+                "Ana, Hand 1, Bid 0, Contract made, Points +5, Total 5", seat.expectedCell(false)), false));
+        assertEquals(List.of(seat.expectedCell(true)), seat.observedCells(hierarchy(seat.expectedCell(true)), true));
+    }
+
+    @Test void firstHandHistoryRejectsWrongSeatWrongTotalAndStaleHand() throws Exception {
+        var seat = HistoryCellObservation.firstHand(hierarchy(
+                "Cristi | Bid: 1 | Tricks won: 1 | Hand: +6 | Total: 6"), "Cristi");
+        String expected = "Cristi, Mână 1, Licitat 1, Contract realizat, Puncte +6, Total 6";
+        assertEquals(expected, seat.expectedCell(true));
+        assertTrue(seat.observedCells(hierarchy(expected.replace("Cristi", "Ana")), true).isEmpty());
+        assertTrue(seat.observedCells(hierarchy(expected.replace("Mână 1", "Mână 2")), true).isEmpty());
+        assertTrue(seat.observedCells(hierarchy("1"), true).isEmpty());
+
+        String wrongTotal = expected.replace("Total 6", "Total 5");
+        var observed = seat.observedCells(hierarchy(wrongTotal), true);
+        assertEquals(List.of(wrongTotal), observed);
+        assertFalse(List.of(expected).equals(observed));
+    }
+
+    private static String hierarchy(String... descriptions) {
+        var xml = new StringBuilder("<hierarchy><node class=\"android.widget.TextView\" text=\"1\"/>");
+        for (String description : descriptions) {
+            xml.append("<node class=\"android.widget.LinearLayout\" content-desc=\"")
+                    .append(description).append("\"/>");
+        }
+        return xml.append("</hierarchy>").toString();
+    }
+
     @Test void finalRankingFixtureStillRequiresExactlyOneActualHumanCard() {
         var fixture=RecordsFixtures.finalHumanCard();var state=fixture.json();
         assertEquals(GamePhase.PLAYING,fixture.game().snapshot().phase());

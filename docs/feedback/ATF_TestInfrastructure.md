@@ -34,3 +34,35 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 | Reports | Measure evidence collection and handoff separately from execution on the same invocation inventory. [Reporting register](ATF_Reporting.md) |
 
 The [RAG resume contract](../testing/ATF_QualificationExecution.md#resume-validated-steps) defines checkpoints and snapshot reuse. Concrete execution timelines belong to the external run dossier.
+
+## Executable product documentation
+
+<a id="spec-01"></a>
+
+### SPEC-01 Product capability traceability
+
+The testing guide maps coverage by module. A reader starting with a product capability still has to find the qualifying case and its evidence across several suites. [Testing guide](../testing/ATF_TestingGuide.md)
+
+- Add one capability map to the testing guide. Cover setup and variants, bids, play and AutoGame, scoring and history, resume, achievements and final standings. Link each criterion to the lowest test level that can prove it, a stable selector and its evidence index.
+- Guard the EN and RO matrix against drift from the Gradle task and collection catalog. Fail when a named selector has no owner or a declared test level is missing from the matrix.
+
+<a id="spec-03"></a>
+
+### SPEC-03 Execute the published Romanian rules
+
+The help test loads the English guide from the checkout and the Romanian text from a test fixture. A future edit to the Romanian edition can pass qualification while leaving the fixture unchanged. [Help component](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java)
+
+- Compare the published RO edition from the admitted Git revision with the same rule and app-help contract. Preserve the recorded edition and selector in the evidence.
+- Change the published trump rule or the 500-point criterion in a controlled input and assert failure with the fixture unchanged. When release selection touches rule owners, record the affected independent rule or session-model case in the qualified selection.
+
+<a id="spec-04"></a>
+
+### SPEC-04 Bind report verdicts to observed executions
+
+The Web dossier verifies payload integrity. Its verifier also accepts a missing publication receipt, a missing runtime identity or a substituted publication commit. It can accept `BROWSER_QUALIFIED` with the runtime identity removed. [Dossier verifier](../../atf-tests/tools/web-release-dossier.mjs) · [Web evidence index](../../release/WEB/README.md)
+
+The optional rules report maps skipped XML cases to individual PASS verdicts and still uses a fixed description of the series policy. [Optional rules publisher](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java)
+
+- Require the original execution receipt, source identity, environment and outcome for each qualifying role. Bind those to the report bytes and to the publication being qualified. Distinguish current source, verified publication and reused evidence in the index.
+- Add component controls for a missing receipt, a substituted commit and qualification without runtime identity. Preserve the failed in-flight step, its last observed state and the original cause in the audit when an action times out.
+- Preserve the original invocation verdict, including SKIP, in the optional rules report. Describe the rules profile taken from the run and prove that mixed PASS and SKIP results reconcile with the suite totals.

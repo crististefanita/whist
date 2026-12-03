@@ -2,6 +2,7 @@ package atf.android.e2e.release;
 
 import atf.android.e2e.activation.AndroidE2eTest;
 import atf.android.e2e.driver.hierarchy.HierarchyDocument;
+import atf.android.e2e.records.HistoryCellObservation;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
@@ -36,6 +37,7 @@ class WhistReleaseHomeE2eTest {
         c.ui.restartToActivity(ReleaseBidContext.PACKAGE, ".MainActivity");
         c.ui.selectNamedSpinnerOption("Language", "English");
         c.ui.awaitText("New game", Duration.ofSeconds(15));
+        String player = profileButton(c.ui.dump(), "Your name: ").substring("Your name: ".length());
         c.ui.tapText("New game");
         c.ui.selectNamedSpinnerOption("Players", "4");
         c.ui.selectNamedSpinnerOption("Game type", "Romanian (1–8–1)");
@@ -44,6 +46,7 @@ class WhistReleaseHomeE2eTest {
         c.awaitRecommendation("Place bid");
         c.ui.tapText("Auto play");
         c.awaitTextAndDismissAchievementNotice("Hand complete", Duration.ofSeconds(45));
+        var settled = HistoryCellObservation.firstHand(c.ui.dump(), player);
         c.ui.tapText("Score history");
         c.ui.awaitText("CLOSE", Duration.ofSeconds(25));
         c.checkpoint("Completed one-card hand exposes English score history", xml -> List.of(
@@ -51,7 +54,8 @@ class WhistReleaseHomeE2eTest {
                 ReleaseBidContext.equal("Card-count heading is visible", true, c.ui.hasText(xml, "Cards")),
                 ReleaseBidContext.equal("Bid heading is visible", true, c.ui.hasText(xml, "B")),
                 ReleaseBidContext.equal("Total-points heading is visible", true, c.ui.hasText(xml, "P")),
-                ReleaseBidContext.equal("A complete first-hand row is present", true, c.ui.hasText(xml, "1"))));
+                ReleaseBidContext.equal("The named first-hand cell exposes the settlement's bid and total",
+                        List.of(settled.expectedCell(false)), settled.observedCells(xml, false))));
         c.ui.tapText("CLOSE");
         c.ui.tapText("Main menu");
         c.ui.awaitText("New game", Duration.ofSeconds(15));
@@ -66,6 +70,8 @@ class WhistReleaseHomeE2eTest {
                 ReleaseBidContext.equal("Card-count heading is localized", true, c.ui.hasText(xml, "Cărți")),
                 ReleaseBidContext.equal("Romanian bid heading is visible", true, c.ui.hasText(xml, "L")),
                 ReleaseBidContext.equal("Total-points heading is visible", true, c.ui.hasText(xml, "P")),
+                ReleaseBidContext.equal("The same first-hand bid and total survive resumption in Romanian",
+                        List.of(settled.expectedCell(true)), settled.observedCells(xml, true)),
                 ReleaseBidContext.equal("Close action is localized", true, c.ui.hasText(xml, "ÎNCHIDE"))));
     }
 

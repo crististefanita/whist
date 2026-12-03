@@ -41,7 +41,7 @@ flowchart LR
 | 3. Reporting | Reconcile exact JUnit and HTML identities and outcomes per selection. Check original causes, aborts, missing captures and inline Base64 images. Keep XML as a temporary independent oracle; controlled failures qualify reporting and remain separate from product verdicts. |
 | 4. HTML | Apply [minimum interactive revision](../reporting/ATF_Audit.md#minimum-interactive-revision) to the HTML identified by hash; keep owners, controls and sample limits. |
 | 5. APK | Build the pinned external snapshot; verify version, SDKs, bytes, SHA-256, CRC, signature and alignment. Debug and Release have distinct identities. |
-| 6. Android | Acquire the device lease; run focused changed-flow scenarios and risk-relevant profiles. Restore data and configuration. Do not repeat a full match at every resolution. |
+| 6. Android | Acquire the device lease. Run focused changed-flow scenarios with at most two played hands and restore data and configuration. Reach late-game screens from a legal checkpoint. |
 | 7. Handoff | Verify the relevant live sources, reports, executed tests, links and governance. Record the previously qualified release before replacing the active dossier and APK. |
 
 <a id="qualified-catalog-context"></a>

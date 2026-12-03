@@ -97,18 +97,38 @@ public final class GradleAuditGovernanceTest {
                 "// atf.reporting is absent\nclass Case { String message = \"GradleAuditedTest and atf.gradle.audit are unavailable\"; }", "unit"));
         assertEquals(List.of(), unitBoundaryViolations(false, "class Case extends GradleAuditedTest {}", "component"));
         assertEquals(List.of(), unitBoundaryViolations(false, "class Case extends GradleAuditedTest {}", "governance"));
-        String task = "def unitTestClasses = \"**/CaseTest.class\"\n"
+        var catalog = List.of("example.CaseTest=unit", "example.ExtraTest=unit");
+        for (String owner : List.of("example.CaseTest", "example.ExtraTest")) {
+            assertTrue(unitTaskOwnsClass(owner, catalog, unitBuild()),
+                    "The raw task includes both approved class paths and the audited task excludes both");
+        }
+    }
+
+    @Test void rawUnitTaskRejectsIncompleteDynamicOrAmbiguousSelectors() {
+        String task = unitBuild();
+        var catalog = List.of("example.CaseTest=unit", "example.ExtraTest=unit");
+        for (String invalid : List.of(
+                task.replace("exclude unitTestClasses", ""),
+                task.replace("include unitTestClasses", ""),
+                task.replace("include unitTestClasses", "include otherClasses"),
+                task.replace("example/CaseTest.class", "different/CaseTest.class"),
+                task.replace("example/ExtraTest.class", "example/CaseTest.class"),
+                task.replace("example/CaseTest.class", "**/CaseTest.class"),
+                task.replace("example/ExtraTest.class", "example/UnownedTest.class"),
+                task.replace("include unitTestClasses", "include unitTestClasses.findAll { true }"),
+                task + "\nunitTestClasses += [\"example/UnownedTest.class\"]\n")) {
+            assertFalse(unitTaskOwnsClass("example.CaseTest", catalog, invalid),
+                    "Catalog membership cannot repair an incomplete, dynamic or ambiguous selector");
+        }
+        assertFalse(unitTaskOwnsClass("example.CaseTest", List.of("example.CaseTest=unit", "example.ExtraTest=component"), task),
+                "The raw task cannot admit a component through a neighbouring selector");
+    }
+
+    private static String unitBuild() {
+        return "def unitTestClasses = [\"example/CaseTest.class\", \"example/ExtraTest.class\"]\n"
                 + "tasks.register(\"unitTest\", Test) {\n testClassesDirs = sourceSets.test.output.classesDirs\n"
                 + " classpath = sourceSets.test.runtimeClasspath\n include unitTestClasses\n}\n"
                 + "tasks.named(\"test\", Test) {\n exclude unitTestClasses\n}\n";
-        assertTrue(unitTaskOwnsClass("example.CaseTest", List.of("example.CaseTest=unit"), task),
-                "A declared unit task isolates its exact admitted class from the audited component task");
-        for (String invalid : List.of(task.replace("exclude unitTestClasses", ""), task.replace("include unitTestClasses", ""),
-                task.replace("CaseTest.class", "OtherTest.class")))
-            assertFalse(unitTaskOwnsClass("example.CaseTest", List.of("example.CaseTest=unit"), invalid),
-                    "Catalog membership alone cannot repair missing or overlapping task selection");
-        assertFalse(unitTaskOwnsClass("example.CaseTest", List.of("example.CaseTest=component"), task),
-                "The actual isolated task also needs the explicit unit ownership declaration");
     }
 
     private static List<String> unitBoundaryViolations(boolean isolated, String source, String declared) {
@@ -141,15 +161,30 @@ public final class GradleAuditGovernanceTest {
 
     /** The local game-core contract has a separately selected unit task over its standard test source set. */
     private static boolean unitTaskOwnsClass(String owner, List<String> catalog, String build) {
-        String simple = owner.substring(owner.lastIndexOf('.') + 1);
-        return catalog.contains(owner + "=unit")
-                && build.contains("def unitTestClasses = \"**/" + simple + ".class\"")
-                && build.contains("tasks.register(\"unitTest\", Test) {")
-                && build.contains("testClassesDirs = sourceSets.test.output.classesDirs")
-                && build.contains("classpath = sourceSets.test.runtimeClasspath")
-                && build.contains("include unitTestClasses")
-                && build.contains("tasks.named(\"test\", Test) {")
-                && build.contains("exclude unitTestClasses");
+        var uses = build.lines().map(String::strip).filter(line -> line.contains("unitTestClasses")).toList();
+        if (uses.size() != 3 || !uses.get(1).equals("include unitTestClasses")
+                || !uses.get(2).equals("exclude unitTestClasses")) return false;
+        var declaration = java.util.regex.Pattern.compile("def unitTestClasses = \\[(.*)]").matcher(uses.getFirst());
+        if (!declaration.matches()) return false;
+        var owners = new java.util.HashSet<String>();
+        for (String entry : declaration.group(1).split(", ", -1)) {
+            if (!entry.matches("\"\\w+(?:/\\w+)+\\.class\"")) return false;
+            String selected = entry.substring(1, entry.length() - 7).replace('/', '.');
+            if (!owners.add(selected) || !catalog.contains(selected + "=unit")) return false;
+        }
+        return owners.contains(owner)
+                && hasTaskLines(build, "tasks.register(\"unitTest\", Test) {", "testClassesDirs = sourceSets.test.output.classesDirs",
+                        "classpath = sourceSets.test.runtimeClasspath", "include unitTestClasses")
+                && hasTaskLines(build, "tasks.named(\"test\", Test) {", "exclude unitTestClasses");
+    }
+
+    private static boolean hasTaskLines(String build, String declaration, String... required) {
+        var lines = build.lines().toList();
+        int start = lines.indexOf(declaration);
+        if (start < 0) return false;
+        var body = lines.subList(start + 1, lines.size()).stream().takeWhile(line -> !line.equals("}"))
+                .map(String::strip).toList();
+        return body.containsAll(List.of(required));
     }
 
     @Test void inventoryRecognizesExplicitAndWildcardJUnit4ImportsWithoutTreatingJupiterAsJUnit4() {

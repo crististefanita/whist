@@ -9,12 +9,16 @@ import atf.android.e2e.support.AndroidUiFlowTrace;
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfReportStatus;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.StringReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import javax.xml.parsers.DocumentBuilderFactory;
 import org.junit.jupiter.api.Test;
+import org.xml.sax.InputSource;
 
 @AndroidE2eTest
 class RomanianMenuOptionsE2eTest {
@@ -92,7 +96,7 @@ class RomanianMenuOptionsE2eTest {
 
         trace.beginPhase("TEST BODY");
         ui.tapText("Start game");
-        JsonNode state = CompleteRomanianExpertE2eTest.stable(adb);
+        JsonNode state = awaitHumanCheckpoint(adb);
         checks = new ArrayList<>();
         RomanianMatchOracle.equal(checks, "The enabled series rule reaches the engine", true,
                 state.get("streakBonuses"));
@@ -109,9 +113,9 @@ class RomanianMenuOptionsE2eTest {
             Path out, JsonNode before) throws Exception {
         restartApp(adb);
         ui.tapText("Resume game");
-        JsonNode resumed = CompleteRomanianExpertE2eTest.stable(adb);
+        JsonNode resumed = awaitHumanCheckpoint(adb);
         var checks = new ArrayList<AtfAssertion>();
-        RomanianMatchOracle.equal(checks, "Process restart preserves the complete match state",
+        RomanianMatchOracle.equal(checks, "Process restart preserves the saved state",
                 before, resumed);
         ui.capture("menu-series-5-resume");
         WhistTestEvidence.checkpoint(trace, out, "TEST BODY", "Resume the same five-point match",
@@ -121,5 +125,36 @@ class RomanianMenuOptionsE2eTest {
     private static void restartApp(AdbClient adb) throws Exception {
         adb.run("shell", "am", "force-stop", APP).requireSuccess();
         adb.run("shell", "am", "start", "-W", "-n", APP + "/.MainActivity").requireSuccess();
+    }
+
+    private static JsonNode awaitHumanCheckpoint(AdbClient adb) throws Exception {
+        long deadline = System.nanoTime() + Duration.ofSeconds(35).toNanos();
+        JsonNode checkpoint;
+        do {
+            Thread.sleep(350);
+            checkpoint = readCheckpoint(adb);
+            boolean humanCanBid = "BIDDING".equals(checkpoint.path("phase").asText())
+                    && checkpoint.path("biddingSeat").asInt(-1) == 0;
+            if (humanCanBid) {
+                return checkpoint;
+            }
+        } while (System.nanoTime() < deadline);
+        throw new IllegalStateException("Human bidding checkpoint was not ready: " + checkpoint);
+    }
+
+    private static JsonNode readCheckpoint(AdbClient adb) throws Exception {
+        var result = adb.run("exec-out", "run-as", APP, "cat", "shared_prefs/whist_lab_game.xml");
+        result.requireSuccess();
+        var factory = DocumentBuilderFactory.newInstance();
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        var entries = factory.newDocumentBuilder().parse(new InputSource(new StringReader(result.output())))
+                .getElementsByTagName("string");
+        for (int index = 0; index < entries.getLength(); index++) {
+            var entry = (org.w3c.dom.Element) entries.item(index);
+            if ("current_session_v1".equals(entry.getAttribute("name"))) {
+                return new ObjectMapper().readTree(entry.getTextContent());
+            }
+        }
+        throw new IllegalStateException("Saved game checkpoint is missing");
     }
 }
