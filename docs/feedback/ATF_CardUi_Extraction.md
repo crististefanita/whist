@@ -71,6 +71,6 @@ Portable models, geometry, text roles and deterministic effects belong to `card-
 
 | ID | Priority | Remaining boundary | Closure criterion |
 |---|---|---|---|
-| UI-04 | P1 | Native glyph and repaint acceptance | Qualify the mounted Whist bindings for font clipping, enlarged text and late-owner repaint on an identified native renderer. Controlled View/Layout responses and screen-composition guards verify binding ownership and rejection, but cannot certify painted glyphs. |
+| UI-04 | P1 | Native glyph and repaint acceptance | Qualify the mounted Whist bindings for font clipping, enlarged text and late-owner repaint on an identified native renderer. Reuse the portable header width units and measured-profile components as lower-layer evidence. |
 
 [Measured renderer observations](../testing/ATF_DisplayComponents.md#measured-renderer-observations) owns the native API, mounted Whist bindings, epoch guard and independent content oracle. Native font observations remain a separate acceptance boundary.

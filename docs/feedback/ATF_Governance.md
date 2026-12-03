@@ -22,7 +22,8 @@ The [implementation-language contract](../governance/ATF_SourceLanguage.md) owns
 
 [Proof admission](../governance/ATF_TestChanges.md#independent-proof-domains), [collection execution](../testing/ATF_CollectionExecution.md) and [evidence selection](../testing/ATF_ReleaseEvidence.md) own the stable rules.
 
-[Batch recovery](../governance/ATF_TestChanges.md#resume-a-proof-batch) owns per-control reuse on a qualified snapshot, original evidence and conservative fallback after source changes. The register does not restate that implemented contract.
+- [Single-control recovery](../governance/ATF_TestChanges.md#resume-one-static-proof-control) covers interruption before the control directory exists, qualified compilation reuse and admission of original evidence.
+- [Batch recovery](../governance/ATF_TestChanges.md#resume-a-proof-batch) covers per-control reuse, original evidence and conservative fallback after source changes.
 
 ## Release-tool ownership and local signing
 

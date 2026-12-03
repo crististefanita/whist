@@ -5080,3 +5080,37 @@ testChanges:
 ```
 
 </details>
+
+## Single-proof recovery and header thresholds
+
+<details>
+<summary>Maintained recovery and test-layer control</summary>
+
+```yaml
+testChanges:
+  - id: GOV-SINGLE-PROOF-RECOVERY-20261203
+    status: VERIFIED
+    base: 2157d057095326bc3c60b8a4ebf862dd1afc17d2
+    expires: 2027-01-03
+    reason: >-
+      Resume a selected control from the verified compilation when interruption precedes control creation. Preserve rejection of malformed original paths and admission of existing evidence. Move isolated layout thresholds to JUnit and retain measured component observations.
+    proof: "mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#staticProofResumeRunsMissingControlWithVerifiedCompilation+staticProofResumeRejectsMalformedOriginalControlPath -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#staticProofResumeRunsMissingControlWithVerifiedCompilation
+      negative:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#staticProofResumeRejectsMalformedOriginalControlPath
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - atf-tests/tools/component-proof-compiler-reuse.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - config/gradle-audit-collections.properties
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/screens/GameTitleLayoutComponentTest.java
+      - whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/seat/SeatFactLayoutComponentTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/screens/GameTitleLayoutTest.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/seat/SeatFactLayoutTest.java
+```
+
+</details>

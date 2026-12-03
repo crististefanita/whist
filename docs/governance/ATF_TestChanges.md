@@ -216,9 +216,9 @@ Use a new external run directory and the original run as `-ResumeFrom`, together
 | Checkpoint | The [static proof executor](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRun.java) records registration and outcomes through the shared neutral-capture ports. |
 | Identity | Require the same control ID, Git base, commit, raw diff, positive/negative selectors, sealed compiled output, classpath and JVM/tool identity. |
 | Discovery | Current compiled discovery must match the original static invocation population exactly. |
-| Selection | Execute only failed or missing bodies. |
+| Selection | If the original run stopped before creating the control directory, run the selected control from the admitted compilation. With an existing checkpoint, execute only failed or missing bodies. |
 | Original evidence | Republish original passing comparisons and phase timing with their original checkpoint/report hashes; a failed retry remains failed. |
-| Rejection | Altered captures, foreign or missing identities and failed owner containers cannot authorize a proof. |
+| Rejection | Present control paths must be direct directories. Altered captures, foreign or missing identities and failed owner containers cannot authorize a proof. |
 | Publication | Require complete Extent reconciliation, source/diff rechecking and the launcher's pending-proof promotion. |
 
 [Controlled recovery components](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) count actual child-JVM body executions, inject process interruption and tamper with evidence. These are offline components without screenshots; their fixtures are not application E2E acceptance.

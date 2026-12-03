@@ -2,10 +2,12 @@
 
 ## Overview
 
-This source set verifies immutable snapshot ownership and normalization in the portable presentation fixtures. Cases run through `:card-table-core:unitTest` without Android or a browser.
+Run `:card-table-core:unitTest` to check isolated portable presentation decisions without starting Android or a browser.
 
 ## Verification boundary
 
-Unit cases retain JUnit diagnostics without Extent. Geometry matrices and game adapter behavior belong to component collections; rendered acceptance remains a platform boundary.
+- Units cover snapshot normalization, immutable ownership and exact width thresholds for headers and seat labels. JUnit retains their verdicts.
+- Components compare measured layout profiles and verify game adapter behavior in Extent.
+- Platform acceptance observes the rendered interface.
 
 Follow the [shared testing strategy](../../../../docs/testing/README.md) for selection and reporting.
