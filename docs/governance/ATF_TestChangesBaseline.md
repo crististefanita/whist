@@ -5127,14 +5127,18 @@ testChanges:
     expires: 2027-01-03
     reason: >-
       Qualify shared Java algorithms and one AST batch while retaining Whist markers, thresholds, native diagnostics, inventory and proof authority.
-    proof: "mvn -o -Datf.test.heap.max=512m -pl atf-tests -am -Dtest=DocumentationGovernanceCliComponentTest,DocumentationPolicyGovernanceTest,DocumentationOwnershipComponentTest,FeedbackIndexGovernanceTest,FeedbackIndexUnitTest,DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLanguageComponentTest,GovernanceLibraryAdoptionTest,AtfSourceQualityGovernanceTest,JvmInventoryCliComponentTest,PlatformLibraryIntegrityTest,GradleAuditGovernanceTest,ModuleBoundaryGovernanceTest,PackageCohesionGovernanceTest,JavaMethodSpacingUnitTest,JavaMethodSpacingComponentTest,TestLayerGovernanceTest,TestLayerSyntaxTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    proof: "mvn -o -Datf.test.heap.max=512m -pl atf-tests -am -Dtest=DocumentationGovernanceCliComponentTest,DocumentationPolicyGovernanceTest,DocumentationOwnershipComponentTest,FeedbackIndexGovernanceTest,FeedbackIndexUnitTest,DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLanguageComponentTest,GovernanceLibraryAdoptionTest,AtfSourceQualityGovernanceTest,JvmInventoryCliComponentTest,PlatformLibraryIntegrityTest,GradleAuditGovernanceTest,ModuleBoundaryGovernanceTest,PackageCohesionGovernanceTest,JavaMethodSpacingUnitTest,JavaMethodSpacingComponentTest,TestLayerGovernanceTest,TestLayerSyntaxTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
     checks:
       positive:
         - atf.tests.governance.library.GovernanceLibraryAdoptionTest#loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance
         - atf.tests.governance.library.GovernanceLibraryAdoptionTest#standaloneCompilerUsesThePinnedBridgeAndRejectsAMissingJar
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
       negative:
         - atf.tests.governance.library.GovernanceLibraryAdoptionTest#renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#missingOrUnreviewedDependenciesCannotAuthorizeReuse
     paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
       - pom.xml
       - atf-tests/pom.xml
       - lib/library-provenance.json
@@ -5188,14 +5192,18 @@ testChanges:
     expires: 2027-01-03
     reason: >-
       Qualify shared Java algorithms and one AST batch while retaining Whist markers, thresholds, native diagnostics, inventory and proof authority.
-    proof: "mvn -o -Datf.test.heap.max=512m -pl atf-tests -am -Dtest=DocumentationGovernanceCliComponentTest,DocumentationPolicyGovernanceTest,DocumentationOwnershipComponentTest,FeedbackIndexGovernanceTest,FeedbackIndexUnitTest,DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLanguageComponentTest,GovernanceLibraryAdoptionTest,AtfSourceQualityGovernanceTest,JvmInventoryCliComponentTest,PlatformLibraryIntegrityTest,GradleAuditGovernanceTest,ModuleBoundaryGovernanceTest,PackageCohesionGovernanceTest,JavaMethodSpacingUnitTest,JavaMethodSpacingComponentTest,TestLayerGovernanceTest,TestLayerSyntaxTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    proof: "mvn -o -Datf.test.heap.max=512m -pl atf-tests -am -Dtest=DocumentationGovernanceCliComponentTest,DocumentationPolicyGovernanceTest,DocumentationOwnershipComponentTest,FeedbackIndexGovernanceTest,FeedbackIndexUnitTest,DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLanguageComponentTest,GovernanceLibraryAdoptionTest,AtfSourceQualityGovernanceTest,JvmInventoryCliComponentTest,PlatformLibraryIntegrityTest,GradleAuditGovernanceTest,ModuleBoundaryGovernanceTest,PackageCohesionGovernanceTest,JavaMethodSpacingUnitTest,JavaMethodSpacingComponentTest,TestLayerGovernanceTest,TestLayerSyntaxTest,AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
     checks:
       positive:
         - atf.tests.governance.library.GovernanceLibraryAdoptionTest#loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance
         - atf.tests.governance.library.GovernanceLibraryAdoptionTest#standaloneCompilerUsesThePinnedBridgeAndRejectsAMissingJar
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
       negative:
         - atf.tests.governance.library.GovernanceLibraryAdoptionTest#renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#missingOrUnreviewedDependenciesCannotAuthorizeReuse
     paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
       - pom.xml
       - atf-tests/pom.xml
       - lib/library-provenance.json

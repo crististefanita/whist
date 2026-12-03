@@ -793,7 +793,7 @@ Keep `component-report.html` beside the original receipt. No library-adoption ac
 
 The implementation moves inventory, Java rules, spacing, cohesion and annotation facts into the shared library. Whist retains its profile, native oracles and original proof protocol. This reviewed change is qualified against its own source-bound evidence; the historical results above retain their original scope.
 
-The reviewed control is in the [verified register](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). Both editions passed 138 bounded native governance cases and their three original controlled checks. All 693 upstream test files and all original native declarations in the changed files are retained. The admitted Java inventory contains 1,067 files.
+The reviewed control is in the [verified register](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). At the pre-integration qualification, both editions passed 138 bounded native governance cases and their three original controlled checks. All 693 upstream test files and all original native declarations in the changed files are retained. The Java inventory at that revision contained 1,067 files.
 
 <details>
 <summary>Original source-bound acceptance</summary>
@@ -806,3 +806,5 @@ The reviewed control is in the [verified register](../governance/ATF_TestChanges
 Keep the original report beside its receipt. Further protected changes still require normal source-bound admission; this evidence does not qualify product journeys or native rendering.
 
 </details>
+
+The integration review found that moving readers into the library invalidated the recorded topology. All 1,711 inputs present in both inventories kept the same consumers. For the new topology, the register requires separate checks for exact selection and for rejection of unreviewed dependencies. [Qualification procedure](../testing/ATF_CollectionExecution.md).
