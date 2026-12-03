@@ -30,4 +30,10 @@ See the [distribution and acceptance contract](../docs/ATF_Governance_Library.md
 
 ## Current source-analysis boundary
 
-Core owns Unicode, comments and literals. Governance Kit owns admitted source batches, syntax facts, reusable rules and diagnostics. Whist selects its thresholds, annotation identities and evidence protocol. [The integration guide](../docs/ATF_Governance_Library.md#source-analysis-and-native-policy) records these boundaries and the controlled native acceptance.
+| Owner | Source-analysis responsibility |
+|---|---|
+| Core | Unicode, comments and literals |
+| Governance Kit | Admitted source batches, syntax facts, reusable rules and diagnostics |
+| Whist | Thresholds, annotation identities and evidence protocol |
+
+[The integration guide](../docs/ATF_Governance_Library.md#source-analysis-and-native-policy) records these boundaries and the controlled native acceptance.

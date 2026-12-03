@@ -793,7 +793,13 @@ Keep `component-report.html` beside the original receipt. No library-adoption ac
 
 The implementation moves inventory, Java rules, spacing, cohesion and annotation facts into the shared library. Whist retains its profile, native oracles and original proof protocol. This reviewed change is qualified against its own source-bound evidence; the historical results above retain their original scope.
 
-The reviewed control is in the [verified register](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). At the pre-integration qualification, both editions passed 138 bounded native governance cases and their three original controlled checks. All 693 upstream test files and all original native declarations in the changed files are retained. The Java inventory at that revision contained 1,067 files.
+The reviewed control is in the [verified register](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). Pre-integration qualification covered both editions.
+
+| Evidence | Original scope |
+|---|---|
+| Native governance | 138 bounded cases and 3 original controlled checks per edition |
+| Test preservation | All 693 upstream test files and all original native declarations in the changed files |
+| Java inventory | 1,067 files at that revision |
 
 <details>
 <summary>Original source-bound acceptance</summary>
@@ -807,4 +813,15 @@ Keep the original report beside its receipt. Further protected changes still req
 
 </details>
 
-The integration review found that moving readers into the library invalidated the recorded topology. All 1,711 inputs present in both inventories kept the same consumers. For the new topology, the register requires separate checks for exact selection and for rejection of unreviewed dependencies. [Qualification procedure](../testing/ATF_CollectionExecution.md).
+The integration review found that moving readers into the library invalidated the recorded topology.
+
+- All 1,711 inputs present in both inventories kept the same consumers.
+- For the new topology, the register requires separate checks for exact selection and for rejection of unreviewed dependencies. [Qualification procedure](../testing/ATF_CollectionExecution.md).
+- The module map includes the test module’s compile dependency on the Governance Kit.
+- The web control admits the class that owns table continuity and rejects a reporting selector from another domain.
+- Release qualification requires original evidence for every collection selected by the source policy.
+
+The initial component run on Windows also exposed two fixture limits.
+
+- Git could not index deeply nested fixture files. A process-local long-path setting admitted the same file in isolation.
+- Some Android presentation checks reached their browser or process deadline. Their original reports remain open for release qualification.

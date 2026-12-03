@@ -38,10 +38,14 @@ class TestChangeDomainComponentTest {
         assertTrue(domains.checks(ReviewedDomains.VALIDATOR).stream().allMatch(value -> value.contains(".source.language.")), "Validator controls contain no native UI, heap or publication bodies");
         assertTrue(domains.checks(ReviewedDomains.UI).stream().allMatch(value -> value.contains(".nativeproof.")), "Native surface acceptance has its own domain");
         assertFalse(domains.checks(ReviewedDomains.CATALOG).stream().anyMatch(value -> value.contains(".nativeproof.")), "Shared metadata selects ownership governance rather than UI bodies");
+        assertFalse(belongs("RAG-DOMAIN-WEB-20261129", domains.checks(ReviewedDomains.REPORTING).getFirst()),
+                "The web continuity domain cannot absorb an unrelated reporting selector");
     }
 
     private static boolean belongs(String id, String check) {
         if (id.startsWith("RAG-DOMAIN-AI")) return check.contains(".governance.source.ai.");
+        if (id.startsWith("RAG-DOMAIN-WEB-"))
+            return check.startsWith("atf.tests.reporting.browser.WebTableContinuityComponentTest#");
         if (id.startsWith(ReviewedDomains.VALIDATOR)) return check.contains(".source.language.");
         if (id.startsWith(ReviewedDomains.UI)) return check.contains(".nativeproof.");
         if (id.startsWith(ReviewedDomains.REPORTING)) return check.contains(".reporting.") || check.startsWith("atf.android.component.");
