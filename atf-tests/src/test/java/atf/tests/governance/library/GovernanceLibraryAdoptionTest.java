@@ -88,7 +88,9 @@ class GovernanceLibraryAdoptionTest {
         Path root = GovernanceProject.locateProjectRoot();
         JsonNode record = new ObjectMapper().readTree(root.resolve("lib/library-provenance.json").toFile()).required("governanceLibrary");
         assertEquals(1, record.required("policySchema").asInt());
-        assertEquals("atf.api:atf-governance-kit:1.0.0-g1", record.required("coordinate").asText());
+        String version = atf.governance.maven.MavenProject.read(root.resolve("pom.xml")).properties().get("atf.governancekit.version");
+        assertNotNull(version, "The project declares its exact shared-library version");
+        assertEquals("atf.api:atf-governance-kit:" + version, record.required("coordinate").asText());
         var inputs = new ArrayList<PublishedLibrary.SourceInput>();
         record.required("producerInputFiles").forEach(input -> inputs.add(new PublishedLibrary.SourceInput(
             input.required("path").asText(), input.required("sha256").asText())));
@@ -102,7 +104,9 @@ class GovernanceLibraryAdoptionTest {
         assertEquals(descriptor.coordinate(), verified.coordinate(), "The loaded publication matches the selected coordinate");
         assertEquals(descriptor.producerSourceInputsSha256(), verified.producerInputsSha256(), "The producer manifest remains source-bound");
         JsonNode core = record.required("dependencies").get(0);
-        assertEquals("atf.api:atf-core:1.0.0-c5", core.required("coordinate").asText());
+        String coreVersion = atf.governance.maven.MavenProject.read(root.resolve("pom.xml")).properties().get("atf.core.version");
+        assertNotNull(coreVersion, "The project declares its exact Core dependency");
+        assertEquals("atf.api:atf-core:" + coreVersion, core.required("coordinate").asText());
         PublishedLibrary.verifyPair(root, new PublishedLibrary.Pair(core.required("coordinate").asText(), core.required("jar").asText(),
             core.required("pom").asText(), core.required("jarSha256").asText(), core.required("pomSha256").asText()),
             LibraryIdentity.loaded(atf.core.files.AtfJavaSourceReferences.class));
@@ -127,15 +131,75 @@ class GovernanceLibraryAdoptionTest {
             .getMessage().contains(GovernanceLibraryAdoptionTest.class.getName()));
     }
 
-    @Test void consumerSourcesCannotShadowTheSharedImplementation() throws Exception {
+    @Test @ExtendWith(GameReportAudit.class)
+    void consumerSourcesCannotShadowTheSharedImplementation() throws Exception {
         Path root = GovernanceProject.locateProjectRoot();
-        try (var parser = new atf.governance.jvm.JavaSourceParser()) {
-            for (var input : GovernanceProject.sources(root)) {
-                Path file = input.file();
-                var name = parser.parse(Files.readString(file)).getPackageName();
-                assertFalse(name != null && (name.toString().equals("atf.governance") || name.toString().startsWith("atf.governance.")),
-                    () -> "GOV-SHADOW: remove the copied shared implementation from consumer source: " + file);
-            }
+        var files = GovernanceProject.sources(root).stream().map(input -> input.file()).toList();
+        long started = System.nanoTime();
+        long heapBefore = java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed();
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, files)) {
+            assertEquals(1, context.taskCount(), "The admitted source population uses one compiler task. Files=" + files.size() + "; compilerTasks=" + context.taskCount()
+                    + "; elapsedNanos=" + (System.nanoTime() - started) + "; heapUsedBefore=" + heapBefore
+                    + "; heapUsedAfter=" + java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed()
+                    + "; same authored inventory; observations carry no speed or memory threshold");
+            var findings = atf.governance.ownership.LegacyImplementationRules.inspect(context, sourceOwnershipProfile());
+            assertTrue(findings.isEmpty(), () -> findings.toString());
         }
     }
+
+    @Test @ExtendWith(GameReportAudit.class)
+    void renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership(@TempDir Path root,
+            atf.android.evidence.component.ComponentInputs inputs) throws Exception {
+        Path file = Files.createDirectories(root.resolve("src/main/java/relocated")).resolve("DocumentationStyleRules.java");
+        Files.writeString(file, "package relocated; class DocumentationStyleRules {}");
+        var broken = ownershipFindings(root, List.of(file));
+        inputs.add("Injected ownership defect", "The former shared engine was copied into a different package");
+        assertTrue(broken.stream().anyMatch(finding -> finding.code().equals("GOV-LEGACY-TYPE")), broken.toString());
+        Files.writeString(file, "package relocated; class ProjectPolicy { String localOwner() { return \"Whist\"; } }");
+        assertTrue(ownershipFindings(root, List.of(file)).isEmpty(), "Removing the copied engine restores project policy ownership");
+        inputs.add("Repaired ownership", "Only a targeted local policy remains; the shared rule implementation is not copied");
+        Path facadeFile = root.resolve("atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java");
+        Files.createDirectories(facadeFile.getParent());
+        Files.writeString(facadeFile, "package atf.tests.documentation; class DocumentationInventory {}");
+        var undelegated = ownershipFindings(root, List.of(facadeFile));
+        assertTrue(undelegated.stream().anyMatch(finding -> finding.code().equals("GOV-LEGACY-FACADE")), undelegated.toString());
+        Files.writeString(facadeFile, "package atf.tests.documentation; class DocumentationInventory { "
+                + "Object admit(java.nio.file.Path root) throws java.io.IOException { "
+                + "return atf.governance.ProjectScope.required(root, java.util.List.of(\"README.md\")); } }");
+        assertTrue(ownershipFindings(root, List.of(facadeFile)).isEmpty(),
+                "A declared facade must invoke its actual shared admission target");
+        inputs.add("Facade rejection and repair", "The declared document facade without delegation fails; a real shared API call repairs it");
+    }
+
+    private static List<atf.governance.ownership.LegacyImplementationRules.Finding> ownershipFindings(Path root, List<Path> files) throws Exception {
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, files)) {
+            return atf.governance.ownership.LegacyImplementationRules.inspect(context, sourceOwnershipProfile());
+        }
+    }
+
+    private static atf.governance.ownership.LegacyImplementationRules.Profile sourceOwnershipProfile() {
+        return atf.governance.ownership.LegacyImplementationRules.Profile.consumer(List.of(
+            facade("atf-tests/src/main/java/atf/tests/jvm/JavaSourceParser.java", "atf.tests.jvm.JavaSourceParser", "atf.governance.jvm.JavaSourceParser"),
+            facade("atf-tests/src/main/java/atf/tests/jvm/JavaMethodSpacing.java", "atf.tests.jvm.JavaMethodSpacing", "atf.governance.jvm.JavaDeclarationSpacing"),
+            facade("atf-tests/src/main/java/atf/tests/jvm/SourceQualityRules.java", "atf.tests.jvm.SourceQualityRules", "atf.governance.jvm.JavaSourceRules"),
+            facade("atf-tests/src/main/java/atf/tests/jvm/PackageCohesionRules.java", "atf.tests.jvm.PackageCohesionRules", "atf.governance.packages.PackageCohesionRules"),
+            facade("atf-tests/src/main/java/atf/tests/jvm/AtfJavaSourceInventory.java", "atf.tests.jvm.AtfJavaSourceInventory", "atf.governance.sources.SourceInventory"),
+            facade("atf-tests/src/main/java/atf/tests/jvm/JvmSourceInventory.java", "atf.tests.jvm.JvmSourceInventory", "atf.governance.sources.SourceInventory"),
+            facade("atf-tests/src/test/java/atf/tests/governance/source/JavaTestDeclarations.java", "atf.tests.governance.source.JavaTestDeclarations", "atf.governance.jvm.JavaTestDeclarations"),
+            facade("atf-tests/src/test/java/atf/tests/governance/source/TestLayerRules.java", "atf.tests.governance.source.TestLayerRules", "atf.governance.jvm.JavaTestDeclarations"),
+            facade("atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java", "atf.tests.documentation.DocumentationGovernance", "atf.governance.documentation.DocumentationGovernance"),
+            facade("atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java", "atf.tests.documentation.DocumentationInventory", "atf.governance.ProjectScope"),
+            facade("atf-tests/src/main/java/atf/tests/documentation/links/DocumentationLocalLinks.java", "atf.tests.documentation.links.DocumentationLocalLinks", "atf.governance.documentation.links.DocumentationLocalLinks"),
+            facade("atf-tests/src/main/java/atf/tests/documentation/ownership/DocumentationOwnershipRules.java", "atf.tests.documentation.ownership.DocumentationOwnershipRules", "atf.governance.documentation.profiled.DocumentationOwnerRegistry"),
+            facade("atf-tests/src/main/java/atf/tests/documentation/policy/FeedbackIndexRules.java", "atf.tests.documentation.policy.FeedbackIndexRules", "atf.governance.documentation.profiled.FeedbackTableRules"),
+            new atf.governance.ownership.LegacyImplementationRules.Facade(
+                    Path.of("atf-tests/src/main/java/atf/tests/quality/QualityXml.java"), "atf.tests.quality.QualityXml",
+                    Set.of("atf.governance.xml.XmlDocuments", "atf.governance.reports.NativeXmlReports"))
+        ));
+    }
+
+    private static atf.governance.ownership.LegacyImplementationRules.Facade facade(String file, String name, String target) {
+        return new atf.governance.ownership.LegacyImplementationRules.Facade(Path.of(file), name, Set.of(target));
+    }
+
 }

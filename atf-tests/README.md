@@ -77,13 +77,24 @@ Choose the check after the changed contract:
 
 | Owner | Contract |
 |---|---|
-| Shared library | Markdown parsing, style, structure, prose, links, paths, diagrams, secure XML and syntax-only Java facts. |
-| Local facade | Required documents, edition, release-evidence classification and the `BULLET_ONLY` legend profile. |
+| Shared library | Markdown parsing, style, structure, prose, links, paths, diagrams, secure XML, batch Java contexts, source rules and annotation graphs. |
+| Local facade | Required inventories, edition, source policy, release classification and the `BULLET_ONLY` legend profile. |
 | Native wrappers | Original test identities, negative fixtures, actionable hints and real suite discovery. |
 | Application policy | Whist release identity, source review, Android evidence and publication eligibility. |
 
-[Adoption checks](src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) compare the loaded binary with pinned provenance, refuse shared-package shadow copies and require actual discovery of the retained native gates. [Integration guide](../docs/ATF_Governance_Library.md) explains the binary dependency and upgrade process.
+[Adoption checks](src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) compare the loaded binary with pinned provenance, refuse old local engines and renamed copies, verify facade delegation and use one AST batch and require actual discovery of the retained native gates. [Integration guide](../docs/ATF_Governance_Library.md) explains the binary dependency and upgrade process.
 ## Levels and governance
+
+<details>
+<summary>Source analysis and declared unit tasks</summary>
+
+- Native identities retain their method parameters. Extra audit observations belong in the existing assertion record.
+- The [parser comparison](src/test/java/atf/tests/governance/source/ParserCostProbe.java) freezes source text once and compares whole-inventory batches. Each mode uses one compiler task per trial.
+- Two warm-ups and six measured trials retain independent configured/default-path modes, source and AST hashes, and the original three-minute process budget. Timing observations establish no speed threshold.
+- Gradle units use an isolated unit source set or a separately selected unit task with an explicit unit catalog owner. The component task must exclude the same exact class.
+- [Ownership controls](src/test/java/atf/tests/governance/source/gradle/GradleAuditGovernanceTest.java) reject missing, overlapping or differently owned selection. Static declaration checks do not replace execution of the actual Gradle task.
+
+</details>
 
 Components check selection, adapters and publication; integration checks physical binaries, configuration and composition of modules. [Test layer matrix](../docs/testing/ATF_Architecture.md) is confronted with test statements.
 

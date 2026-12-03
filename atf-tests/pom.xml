@@ -7,7 +7,7 @@
     <dependencies>
         <dependency><groupId>com.tngtech.archunit</groupId><artifactId>archunit</artifactId><version>1.5.1</version><scope>test</scope></dependency>
         <dependency><groupId>atf.api</groupId><artifactId>release-tools</artifactId><version>${project.version}</version><scope>test</scope></dependency>
-        <dependency><groupId>atf.api</groupId><artifactId>atf-governance-kit</artifactId><version>1.0.0-g1</version></dependency>
+        <dependency><groupId>atf.api</groupId><artifactId>atf-governance-kit</artifactId><version>${atf.governancekit.version}</version></dependency>
         <dependency><groupId>atf.api</groupId><artifactId>atf-validation</artifactId><version>${project.version}</version><scope>test</scope></dependency>
         <dependency><groupId>com.fasterxml.jackson.dataformat</groupId><artifactId>jackson-dataformat-yaml</artifactId></dependency>
         <dependency><groupId>org.jsoup</groupId><artifactId>jsoup</artifactId><version>1.23.2</version></dependency>

@@ -6,3 +6,9 @@ release/** -linguist-detectable
 
 # Published POM bytes must match their producer hash and the copy inside the JAR.
 lib/*.pom -text
+
+lib/*.jar -text
+
+lib/*.zip -text
+
+lib/*-tools-loader.mjs -text

@@ -4,10 +4,8 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.TreeSet;
 
@@ -18,9 +16,9 @@ public final class JvmSourceInventory {
     private JvmSourceInventory() { }
 
     public static JsonNode readPolicy(Path root) throws IOException {
-        Path path = root.resolve(POLICY_PATH);
-        if (!Files.isRegularFile(path) || !path.toRealPath().equals(path))
-            throw new IOException("GOV-SOURCE-CONFIG: missing or unsafe " + POLICY_PATH);
+        final Path path;
+        try { path = atf.governance.ProjectScope.required(root, List.of(POLICY_PATH)).files().getFirst(); }
+        catch (IOException invalid) { throw new IOException("GOV-SOURCE-CONFIG: missing or unsafe " + POLICY_PATH, invalid); }
         var policy = new ObjectMapper().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION).readTree(path.toFile());
         if (policy == null || !policy.isObject())
             throw new IOException("GOV-SOURCE-CONFIG: expected a policy object");
@@ -29,12 +27,14 @@ public final class JvmSourceInventory {
 
     public static Inventory scan(Path project, JsonNode policy) throws IOException {
         Path root = project.toRealPath();
-        var poms = AtfJavaSourceInventory.poms(root);
+        var maven = AtfJavaSourceInventory.maven(root);
+        var poms = maven.poms();
         var modules = new TreeSet<String>();
         for (Path pom : poms) if (!pom.getParent().equals(root)) modules.add(relative(root, pom.getParent()));
         if (policy.has("mavenModules")) validateMavenModules(root, policy, poms, modules);
 
-        var roots = new ArrayList<AtfJavaSourceInventory.SourceRoot>(AtfJavaSourceInventory.roots(root, poms));
+        var roots = new ArrayList<AtfJavaSourceInventory.SourceRoot>(maven.roots().stream()
+                .map(source -> new AtfJavaSourceInventory.SourceRoot(source.module(), source.directory(), source.test())).toList());
         JsonNode additional = policy.path("additionalSourceRoots");
         if (!additional.isMissingNode() && !additional.isArray())
             throw new IOException("GOV-SOURCE-CONFIG: additionalSourceRoots must be an array");
@@ -51,14 +51,11 @@ public final class JvmSourceInventory {
         roots.sort(java.util.Comparator.comparing(AtfJavaSourceInventory.SourceRoot::directory));
         var files = new ArrayList<SourceFile>();
         var sets = new ArrayList<SourceSet>();
-        var ownedRoots = new HashSet<Path>();
+        atf.governance.sources.SourceInventory.requireDistinctRoots(root, roots.stream().map(source ->
+                new atf.governance.sources.SourceRoot(source.module(), source.directory(), source.test())).toList());
         for (var source : roots) {
             Path directory = source.directory();
-            for (Path parent = directory; !parent.equals(root); parent = parent.getParent()) {
-                if (ownedRoots.contains(parent))
-                    throw new IOException("GOV-SOURCE-OVERLAP: " + relative(root, parent) + " and " + relative(root, directory));
-            }
-            ownedRoots.add(directory);
+
             String module = moduleName(root, source.module());
             modules.add(module);
             var members = AtfJavaSourceInventory.files(directory);
@@ -78,33 +75,16 @@ public final class JvmSourceInventory {
             if (!entry.isTextual() || entry.textValue().isBlank() || !expected.add(entry.textValue()))
                 throw new IOException("GOV-SOURCE-CONFIG: invalid or repeated Maven module: " + entry);
         }
-        var reactor = new TreeSet<String>();
-        var pomsInCheckout = new HashSet<>(poms);
-        collectMavenModules(root, root, pomsInCheckout, reactor);
+        final TreeSet<String> reactor;
+        try { reactor = new TreeSet<>(atf.governance.sources.SourceInventory.reactorModules(root, poms)); }
+        catch (Exception invalid) { throw new IOException("GOV-SOURCE-MODULES: " + invalid.getMessage(), invalid); }
         if (!expected.equals(discovered) || !expected.equals(reactor))
             throw new IOException("GOV-SOURCE-MODULES: policy=" + expected + ", reactor=" + reactor + ", POMs=" + discovered);
     }
 
-    private static void collectMavenModules(Path root, Path parent, HashSet<Path> poms, TreeSet<String> reactor)
-            throws IOException {
-        Path pom = parent.resolve("pom.xml");
-        if (!poms.contains(pom)) throw new IOException("GOV-SOURCE-MODULES: missing " + relative(root, pom));
-        for (String entry : AtfJavaSourceInventory.declaredModules(pom)) {
-            if (entry.isBlank() || Path.of(entry).isAbsolute() || entry.contains("${"))
-                throw new IOException("GOV-SOURCE-MODULES: invalid module " + entry);
-            Path module = safeDirectory(root, relative(root, parent.resolve(entry).normalize()));
-            if (!module.startsWith(parent) || module.equals(parent) || !reactor.add(relative(root, module)))
-                throw new IOException("GOV-SOURCE-MODULES: invalid or repeated module " + entry);
-            collectMavenModules(root, module, poms, reactor);
-        }
-    }
-
     public static Path safeDirectory(Path root, String name) throws IOException {
-        Path path = root.resolve(name).normalize();
-        if (name.isBlank() || Path.of(name).isAbsolute() || !path.startsWith(root) || path.equals(root)
-                || !relative(root, path).equals(name) || !Files.isDirectory(path) || !path.toRealPath().equals(path))
-            throw new IOException("GOV-SOURCE-ROOT: missing, unsafe or noncanonical directory " + name);
-        return path;
+        try { return atf.governance.sources.SourceRoot.resolveDirectory(root, name); }
+        catch (IOException invalid) { throw new IOException("GOV-SOURCE-ROOT: " + invalid.getMessage(), invalid); }
     }
 
     public static String relative(Path root, Path file) {

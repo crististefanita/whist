@@ -52,6 +52,16 @@ The example constructs local data; it sends no HTTP request. Verify transport se
 
 Core/API/module discovery checks the nearest directory and its config child before walking upward; root files and explicit overrides retain priority.
 
+## Selected publication
+
+| Evidence | Current selection | Scope |
+|---|---|---|
+| Physical pair | [Core c6 JAR](atf-core-1.0.0-c6.jar) and [standalone POM](atf-core-1.0.0-c6.pom) | Exact bytes recorded in [provenance](library-provenance.json) |
+| Producer qualification | 313 native checks, source-free consumer and repeatable binary build | Selected Core publication |
+| API signatures | c5: 883; c6: 898; removed: 0 | Existing binary surface retained |
+
+Signature comparison establishes the retained API surface; it does not prove every behavior. Console c3 and Mock m3 retain their immutable Core c5 POM declarations. The consumer permits their exact reviewed c5-to-c6 substitutions, documented in the [governance contract](../docs/ATF_Governance_Library.md#enrolled-quality-report-policy).
+
 ---
 
 The Core pair is an external binary pinned in the POM and provenance register. This guide owns the locally consumed contract; report an incompatibility with the version, hash, minimal snippet and observed result. [Local procedure](README.md#maintenance-and-feedback)

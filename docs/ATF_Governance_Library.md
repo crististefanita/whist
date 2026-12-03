@@ -48,6 +48,19 @@ This project consumes the binary and retains native JUnit wrappers. Do not copy 
 - Modules, releases, thresholds and approved exceptions belong to the project. Application rules and evidence authority remain with the consumer.
 - A wrapper may add documented checks. It must not drop required rules, hide violations or treat an empty inventory as success.
 
+## Source analysis and native policy
+
+One canonical required inventory enters one syntax-only compiler task. The context captures source text once and preserves physical paths, UTF-16 positions and diagnostics; it closes after the check.
+
+| Shared mechanism | Verified contract | Local profile |
+|---|---|---|
+| Inventory and Java facts | Literal Maven roots, canonical files and AST facts from the same batch | Declared modules, Gradle roots and explicit exclusions |
+| Source rules | Imports, package–path, namespaces, spacing and exact package membership reviews | Limit eight, documented exceptions and a blank before the next declaration's leading comments |
+| Test facts | Declarations, composed annotations and literal selectors without loading classes | TestKit markers, JUnit identities and suite ownership |
+| Implementation ownership | Detection of old local engines and renamed copies | Exact compatibility facades with actual common API delegation |
+
+Native checks retain the same oracles. Elapsed time and memory are separate observations; a faster result cannot justify a smaller inventory. [Package governance](governance/ATF_Packages.md) owns local thresholds, while the [test module](../atf-tests/README.md) retains native selections.
+
 ## Distribution and portability
 
 Physical pairs in `lib/` and published POMs retain transitive dependencies. Bootstrap runs from the project root using relative paths; it requires no neighboring checkout or personal directory.
@@ -81,3 +94,11 @@ mvn -B -ntp validate
 Then use the governance selection documented in the local module README. Use component checks for component properties rather than E2E execution.
 
 </details>
+
+<a id="enrolled-quality-report-policy"></a>
+
+## Enrolled quality-report policy
+
+The committed quality tools reuse shared secure XML, namespace and counter facts. NativeQualityReports retains Whist’s exact bytecode enrollment, class-level SpotBugs locations and flattened CPD observations; these differ from the shared line-bound audit report profile. MavenQualitySources keeps the reviewed build-helper phases and enrolled bridge roots while reusing shared inventory and path admission. Original negative/repair fixtures remain the acceptance oracle.
+
+The immutable Console c3 and Mock m3 publications retain their original Core c5 POM declarations. The consumer permits only the explicitly reviewed c5-to-c6 substitutions for these exact owner coordinates; unknown owners, later versions and reverse substitutions fail. Physical pair and native provenance checks remain mandatory.

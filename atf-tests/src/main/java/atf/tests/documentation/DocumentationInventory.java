@@ -39,22 +39,24 @@ public final class DocumentationInventory {
 
     static Path selectedDocument(Path root, String input) throws IOException {
         String relative = input.replace('\\', '/');
-        if (relative.isBlank() || relative.startsWith("/") || relative.matches(".*[\\p{Cntrl}:].*"))
-            throw new IllegalArgumentException("DOC-TARGET-PATH: expected a project-relative file: " + input);
+        if (!atf.governance.evidence.CanonicalFiles.validRelative(relative))
+            throw new IllegalArgumentException("DOC-TARGET-PATH: expected a canonical project-relative file: " + input);
         Path file = root;
         for (String part : relative.split("/", -1)) {
-            if (part.isEmpty() || part.equals(".") || part.equals(".."))
-                throw new IllegalArgumentException("DOC-TARGET-PATH: non-canonical project-relative path: " + input);
             file = file.resolve(part);
             if (excluded(part) || Files.isSymbolicLink(file))
                 throw new IllegalArgumentException("DOC-TARGET-SCOPE: outside the document inventory: " + input);
         }
         if (!Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS))
             throw new IllegalArgumentException("DOC-TARGET-PATH: document does not exist or is not a file: " + input);
-        Path canonical = file.toRealPath();
-        if (!file.equals(canonical) || !canonical.startsWith(root) || !governed(root, canonical))
+        final Path admitted;
+        try { admitted = atf.governance.ProjectScope.required(root, List.of(relative)).files().getFirst(); }
+        catch (IOException invalid) {
+            throw new IllegalArgumentException("DOC-TARGET-SCOPE: outside the document inventory: " + input, invalid);
+        }
+        if (!governed(root, admitted))
             throw new IllegalArgumentException("DOC-TARGET-SCOPE: outside the document inventory: " + input);
-        return canonical;
+        return admitted;
     }
 
     public static boolean isReadme(Path file) {

@@ -2,7 +2,6 @@ package atf.tests.jvm;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -42,31 +41,33 @@ public final class JvmArchitecture {
             if (sourceSet.set().equals("main") && !moduleBoundaries.containsKey(sourceSet.module()))
                 moduleBoundaries.put(sourceSet.module(), namespaces(boundaries.path(sourceSet.module()), sourceSet.module()));
         }
-        for (var source : inventory.files()) {
-            String path = JvmSourceInventory.relative(root, source.file());
-            List<String> forbidden = source.test() ? List.of() : moduleBoundaries.get(source.module());
-            var observation = SourceQualityRules.inspect(source, Files.readString(source.file()), forbidden);
-            if (!observation.packageName().isEmpty()) {
-                packages.computeIfAbsent(source.scope() + ":" + observation.packageName(), ignored -> new ArrayList<>())
-                        .add(source.file().getFileName().toString());
-            }
-            observation.findings().forEach(finding -> diagnostics.add(path + ": " + finding));
-            Set<String> allowed = Set.of();
-            if (!source.test() && adapters.has(path)) {
-                observedAdapters.add(path);
-                allowed = readAdapter(adapters.get(path), path, observation.forbiddenReferences(), diagnostics);
-            }
-            for (String namespace : observation.forbiddenReferences()) {
-                if (!allowed.contains(namespace)) diagnostics.add(path + ": GOV-BOUNDARY: forbidden " + namespace);
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, inventory.files().stream().map(JvmSourceInventory.SourceFile::file).toList())) {
+            for (var source : inventory.files()) {
+                String path = JvmSourceInventory.relative(root, source.file());
+                List<String> forbidden = source.test() ? List.of() : moduleBoundaries.get(source.module());
+                var captured = context.source(source.file());
+                var observation = SourceQualityRules.inspect(source, captured.facts(), forbidden);
+                if (!observation.packageName().isEmpty()) {
+                    packages.computeIfAbsent(source.scope() + ":" + observation.packageName(), ignored -> new ArrayList<>())
+                            .add(source.file().getFileName().toString());
+                }
+                observation.findings().forEach(finding -> diagnostics.add(path + ": " + finding));
+                Set<String> allowed = Set.of();
+                if (!source.test() && adapters.has(path)) {
+                    observedAdapters.add(path);
+                    allowed = readAdapter(adapters.get(path), path, observation.forbiddenReferences(), diagnostics);
+                }
+                for (var finding : JavaMethodSpacing.inspect(captured.facts(), captured.text())) diagnostics.add(
+                        path + ":" + finding.line() + ": GOV-METHOD-SPACING: insert a blank line before " + finding.method()
+                                + " and its comments or annotations");
+                for (String namespace : observation.forbiddenReferences()) {
+                    if (!allowed.contains(namespace)) diagnostics.add(path + ": GOV-BOUNDARY: forbidden " + namespace);
+                }
             }
         }
         adapters.properties().stream().map(Map.Entry::getKey).filter(path -> !observedAdapters.contains(path))
                 .forEach(path -> diagnostics.add(path + ": GOV-BOUNDARY-STALE: missing production source"));
-        JavaMethodSpacing.inspectFiles(inventory.files().stream().map(JvmSourceInventory.SourceFile::file).toList())
-                .forEach((file, findings) -> findings.forEach(finding -> diagnostics.add(
-                        JvmSourceInventory.relative(root, file) + ":" + finding.line()
-                                + ": GOV-METHOD-SPACING: insert a blank line before " + finding.method()
-                                + " and its comments or annotations")));
+
         packages.values().forEach(files -> files.sort(String::compareTo));
         diagnostics.addAll(PackageCohesionRules.check(packages, policy.get("packageLimit").intValue(), reviews));
         return new Report(inventory.modules(), inventory.sourceSets(), inventory.files().size(), packages.size(),
