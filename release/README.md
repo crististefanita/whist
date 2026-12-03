@@ -4,7 +4,7 @@
 
 The catalog tracks the current Android edition and its immediate predecessor. A release is published only after its APK, source-bound evidence and diff-selected qualification pass the RAG process.
 
-[Current Web test dossier](WEB/README.md) separately indexes component contracts without screenshots and the focused illustrated browser flow. Its manifest preserves report identity and publication state; Web evidence is not an Android edition.
+The [Web test dossier](WEB/README.md) has its own reports, publication snapshot and qualification scope.
 
 ## Current version
 
@@ -27,8 +27,11 @@ Preparation, qualification and publication follow the [RAG process](../docs/test
 
 ## Reading the audit
 
-1. Open the current dossier for scope and download state.
-2. Follow its Extent index for selections, provenance and limits.
-3. Read the manifest for APK identity, qualification and payload inventory.
+| What to verify | Evidence for the current Android release |
+|---|---|
+| Download and identity | [Signed APK and release notes](0.26.0/README.md) · [SHA-256](0.26.0/WhistLab-0.26.0.apk.sha256) · [Download receipt](0.26.0/reports/distribution-verification.json) · [Release manifest](0.26.0/release-validation.json) |
+| Component behavior | [Component suite index](0.26.0/reports/component/README.md) links each Extent to its execution receipt. |
+| Actual Android interaction | [Android E2E index](0.26.0/reports/e2e/README.md) links flows, inline captures and original source provenance. Admitted reused runs identify the identical signed APK. |
+| What qualified the release | [Full audit index](0.26.0/reports/README.md) · [RAG plan](0.26.0/reports/qualification-plan.json) · [Source input manifest](0.26.0/reports/apk-inputs.json) |
 
-The [test strategy](../docs/testing/README.md) applies to every edition; its dossier holds the release-specific results.
+The [test strategy](../docs/testing/README.md) applies to every edition. This dossier records the signed build and its admitted evidence. Later source checks have their own execution receipts.

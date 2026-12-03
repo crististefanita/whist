@@ -90,10 +90,10 @@ Do not duplicate PNG, XML or JSON already fully included in HTML after verifying
 
 ## Contract of reports by suite
 
-Each executed primary selection owns a canonical Extent report and an execution receipt.
+Each executed primary component or E2E selection owns a canonical Extent report and an execution receipt. Unit selections retain JUnit results.
 
 - The paths are unique: the component uses `reports/component/{group}/component-report.html`; E2E uses `reports/e2e/{suite}/report.html` and `execution.json` side by side.
-- Embed PNG captures as Base64 in the suite report.
+- Short E2E reports embed PNG captures as Base64. Component reports keep their input and expected/observed comparisons without screenshots.
 - Component and E2E reports have separate owners and invocation populations.
 - Count unique unit/component invocations separately from signed-APK flow invocations. E2E totals do not belong in the component invocation census.
 

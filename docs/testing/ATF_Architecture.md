@@ -34,7 +34,7 @@ An auxiliary function, a data producer, a loader or an oracle is a support. A cl
 
 ## Module and level inventory
 
-The [detailed module × test level matrix](ATF_TestingGuide.md#detailed-module--test-level-matrix) maps Maven declarations, Gradle boundaries, browser adapters and binary consumers. It is the single module-level test inventory. Each executable Maven class declares exactly one of `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest` or `@AtfE2eTest`, directly or through a composed annotation; the source-based governance checks that matrix.
+The [detailed module × test level matrix](ATF_TestingGuide.md#detailed-module--test-level-matrix) maps Maven declarations, Gradle boundaries, browser adapters and binary consumers. Source governance checks the exact Maven levels and the presence of the native module entries. Each executable Maven class declares one of `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest` or `@AtfE2eTest` directly or through a composed annotation.
 
 Declarations are extracted through the JDK parser, independent of indentation and annotation position towards modifiers. Methods belong to the type declaring them, `@Nested` containers remain explicit and modules retain the identity of the Maven roots; [syntax contract](../governance/README.md#test-declarations) separates this inspection from JUnit execution.
 

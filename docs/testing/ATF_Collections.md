@@ -4,7 +4,7 @@
 
 [Catalogue of collections](../../config/test-collections.json), [runner](../../scripts/run-whist-collection.ps1) and [tasks Gradle](../../whist-lab-app/game-core/build.gradle) The number of cases is read from the native results of each run, not from an inventory fixed in the documentation.
 
-[Test architecture](ATF_Architecture.md) defines the levels and executable matrix. The collection chooses the purpose and cost; its name does not change the level of verification.
+[Test architecture](ATF_Architecture.md) defines the levels. Use the [module × test level matrix](ATF_TestingGuide.md#detailed-module--test-level-matrix) to find the owner and the collection to select its cases and execution cost.
 
 ## Mechanism map
 

@@ -54,6 +54,7 @@ The help test loads the English guide from the checkout and the Romanian text fr
 
 - Compare the published RO edition from the admitted Git revision with the same rule and app-help contract. Preserve the recorded edition and selector in the evidence.
 - Change the published trump rule or the 500-point criterion in a controlled input and assert failure with the fixture unchanged. When release selection touches rule owners, record the affected independent rule or session-model case in the qualified selection.
+- Declare the [scoring document](../game/README.md) as an input of the release rules task. Demonstrate that changing its scoring table invalidates a prior Gradle up-to-date result.
 
 <a id="spec-04"></a>
 

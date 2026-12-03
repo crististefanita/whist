@@ -2,12 +2,13 @@
 
 ## Overview
 
-Source-bound components, one primary table journey and focused offline/Safari probes. Physical APK/Chrome comparison on the same Android remains open.
+Source-bound components, one primary table journey and focused offline/Safari probes. The dossier is `OPEN` for the APK/Chrome comparison on the same Android device.
 
 ## Reading path
 
 Components own the combinations; the primary E2E verifies two real hands and keeps four inline captures. Reused HTML retains its original source, verdict and bytes.
 
+- The [dossier manifest](index.json) records the publication snapshot, report roles and original outcomes. Use the [public asset receipt](e2e/offline/public-assets.json) for the recorded publication and the [table sanity receipt](e2e/table-sanity/execution.json) for the observed browser run.
 - The offline delivery probe uses one hand to verify local profile/checkpoint retention after cache recovery and document replacement without network.
 - The Safari probe uses one hand and a full Safari restart on an iPhone simulator. Neither probe qualifies installed Home Screen lifecycle or complete Android/iOS pixel parity.
 
