@@ -69,6 +69,23 @@ class GradleQualityInventoryComponentTest {
         assertRejected(fixture, duplicate, "QUALITY-GRADLE-DUPLICATE");
     }
 
+    @Test
+    void rejectsMissingAndEmptyRequiredAuthoredRootsThenAcceptsRepair(@TempDir Path temp, ComponentInputs inputs) throws Exception {
+        var fixture = prepare(temp);
+        inputs.add("Required source roots", "Remove the only release source, then its directory, and restore the exact source bytes");
+        byte[] source = Files.readAllBytes(fixture.release);
+        Files.delete(fixture.release);
+        assertRejected(fixture, fixture.rows, "QUALITY-GRADLE-COVERAGE");
+        Files.delete(fixture.release.getParent());
+        AuditedAssertions.assertThrows(IOException.class,
+                () -> GradleQualityInventory.read(fixture.checkout, fixture.build, fixture.write(fixture.rows)),
+                "A missing mandatory authored directory cannot become an optional empty inventory");
+        Files.createDirectories(fixture.release.getParent());
+        Files.write(fixture.release, source);
+        AuditedAssertions.assertEquals(2, GradleQualityInventory.read(fixture.checkout, fixture.build, fixture.write(fixture.rows)).size(),
+                "Restoring the original authored source repairs both compiler inventories");
+    }
+
     private static Fixture prepare(Path temp) throws IOException {
         Path checkout = Files.createDirectory(temp.resolve("snapshot"));
         Path build = Files.createDirectory(temp.resolve("gradle-output"));

@@ -786,3 +786,23 @@ The integration preserves local `GOV-METHOD-SPACING`, its explicit native suite 
 Keep `component-report.html` beside the original receipt. No library-adoption action remains open; product acceptance and historical controls retain their own scope.
 
 </details>
+
+<a id="shared-source-analysis-qualification"></a>
+
+## Shared source analysis qualification
+
+The implementation moves inventory, Java rules, spacing, cohesion and annotation facts into the shared library. Whist retains its profile, native oracles and original proof protocol. This reviewed change is qualified against its own source-bound evidence; the historical results above retain their original scope.
+
+The reviewed control is in the [verified register](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). Both editions passed 138 bounded native governance cases and their three original controlled checks. All 693 upstream test files and all original native declarations in the changed files are retained. The admitted Java inventory contains 1,067 files.
+
+<details>
+<summary>Original source-bound acceptance</summary>
+
+- Generation source: `c1d024f174cce6cfe80f3a7b0efab8e0553b4339`.
+- Review base: `2157d057095326bc3c60b8a4ebf862dd1afc17d2`.
+- Original Extent HTML SHA-256: `f80534b47e88f459c872007e7eaf59ca26fae5b22797d08f30d03d4b33abd4c6`.
+- Portable authority: `ATF_TEST_CHANGE_PROOF_ROOT/GOV-SHARED-SOURCE-HARDENING/proof.json`.
+
+Keep the original report beside its receipt. Further protected changes still require normal source-bound admission; this evidence does not qualify product journeys or native rendering.
+
+</details>

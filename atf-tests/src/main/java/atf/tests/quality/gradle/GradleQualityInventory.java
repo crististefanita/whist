@@ -1,6 +1,8 @@
 package atf.tests.quality.gradle;
 
 import atf.tests.jvm.JvmSourceInventory;
+import atf.governance.sources.SourceInventory;
+import atf.governance.sources.SourceRoot;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -117,11 +119,17 @@ public final class GradleQualityInventory {
             String scope = source.required("test").asBoolean() ? "test" : "production";
             Path directory = JvmSourceInventory.safeDirectory(root, sourceRoot);
             var compilations = compilationTasks(owner, module, sourceRoot);
-            try (var files = Files.walk(directory)) {
-                for (Path file : files.filter(GradleQualityInventory::javaFile).toList()) {
-                    require(expected.put(direct(file), new Owner(scope, compilations)) == null,
-                            "QUALITY-GRADLE-OWNER: overlapping authored roots at " + file);
-                }
+            List<Path> authored;
+            try {
+                authored = SourceInventory.requireFiles(root, List.of(
+                        new SourceRoot(root.resolve(owner), directory, scope.equals("test"))));
+            } catch (IOException invalid) {
+                throw new IOException("QUALITY-GRADLE-COVERAGE: required authored root is missing, empty or indirect: "
+                        + sourceRoot + "; owner: docs/governance/ATF_StaticAnalysis.md", invalid);
+            }
+            for (Path file : authored) {
+                require(expected.put(direct(file), new Owner(scope, compilations)) == null,
+                        "QUALITY-GRADLE-OWNER: overlapping authored roots at " + file);
             }
         }
         require(!expected.isEmpty(), "QUALITY-GRADLE-COVERAGE: no governed Gradle Java sources");

@@ -2,10 +2,6 @@ package atf.tests.governance.source.gradle;
 
 import atf.testkit.AtfComponentTest;
 import atf.tests.governance.support.GovernanceProject;
-import atf.tests.jvm.JavaSourceParser;
-import com.sun.source.tree.IdentifierTree;
-import com.sun.source.tree.MemberSelectTree;
-import com.sun.source.util.TreeScanner;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.TreeMap;
@@ -16,7 +12,6 @@ import static atf.testkit.assertions.AuditedAssertions.*;
 /** Source ownership and coverage gates for the JUnit 4 fixture variant; no reporting-library exception. */
 @AtfComponentTest
 public final class GradleAuditGovernanceTest {
-    private static final Pattern JUNIT4_TEST_IMPORT = Pattern.compile("\\bimport\\s+org\\.junit\\.(?:Test|\\*)\\s*;");
     private static final Pattern QUALITY_GRAPH_FENCE = Pattern.compile(
             "(?ms)^\\s*current\\.taskGraph\\.whenReady\\s*\\{.*?instanceof\\s+Test\\s*\\|\\|\\s*task\\.name\\s*==~\\s*/([^/]+)/"
                     + ".*?if\\s*\\(\\s*!forbidden\\.isEmpty\\(\\)\\s*\\)\\s*\\{\\s*throw\\s+new\\s+GradleException\\b");
@@ -55,32 +50,33 @@ public final class GradleAuditGovernanceTest {
 
     @Test void everyGradleTestClassHasOneExplicitLayerAndAnAuditedBase() throws Exception {
         var root = GovernanceProject.locateProjectRoot(); var found = new TreeMap<String, String>();
-        var sources = new TreeMap<String, String>();
-        for (var file : GovernanceProject.sources(root)) {
-            if (!file.test() || !file.module().startsWith("whist-lab-app/")) continue;
-            String name = file.file().getFileName().toString();
-            if (!name.endsWith("Test.java")) continue;
-            String source = Files.readString(file.file());
-            if (!usesJUnit4Test(source)) continue;
-            var declaration = java.util.regex.Pattern.compile("(?m)^\\s*package\\s+([\\w.]+)\\s*;").matcher(source);
-            assertTrue(declaration.find(), "Each test has an explicit package: " + file.file());
-            String owner = declaration.group(1) + "." + name.substring(0, name.length() - 5);
-            boolean isolatedUnit = root.relativize(file.file()).toString().replace('\\', '/').contains("/src/unitTest/");
-            assertTrue(isolatedUnit || source.matches("(?s).*\\bextends\\s+(?:atf\\.gradle\\.audit\\.)?GradleAuditedTest\\b.*"),
-                    "Every component must capture inputs and assertions; isolated unit tests use the declared unit source set: " + owner);
-            found.put(owner, isolatedUnit ? "unit" : "audited");
-            sources.put(owner, source);
+        var sources = new TreeMap<String, atf.governance.jvm.JavaSourceFacts>();
+        var files = GovernanceProject.sources(root).stream().filter(file -> file.test() && file.module().startsWith("whist-lab-app/")
+                && file.file().getFileName().toString().endsWith("Test.java")).map(file -> file.file()).toList();
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, files)) {
+            for (var input : context.sources()) {
+                var source = input.facts();
+                if (!usesJUnit4Test(source)) continue;
+                String name = input.path().getFileName().toString();
+                assertFalse(source.packageName().isBlank(), "Each test has an explicit package: " + input.path());
+                String owner = source.packageName() + "." + name.substring(0, name.length() - 5);
+                boolean isolatedUnit = isolatedUnit(root, input.path());
+                assertTrue(isolatedUnit || source.codeOnly().matches("(?s).*\\bextends\\s+(?:atf\\.gradle\\.audit\\.)?GradleAuditedTest\\b.*"),
+                        "Every component must capture inputs and assertions; isolated unit tests use the declared unit source set or verified unit task: " + owner);
+                found.put(owner, isolatedUnit ? "unit" : "audited");
+                sources.put(owner, source);
+            }
+            assertFalse(found.isEmpty(), "The Gradle source perimeter cannot be empty");
+            var catalogRows = Files.readAllLines(root.resolve("config/gradle-audit-collections.properties"));
+            assertEquals(List.of(), gradleOwnershipViolations(found.keySet(), catalogRows),
+                    "Every class has one known layer, without missing, duplicate or obsolete owners");
+            found.forEach((owner, layer) -> {
+                String declaredLayer = catalogRows.stream().filter(row -> row.startsWith(owner + "="))
+                        .map(row -> row.substring(row.indexOf('=') + 1)).findFirst().orElse(null);
+                assertEquals(List.of(), unitBoundaryViolations(layer.equals("unit"), sources.get(owner), declaredLayer),
+                        "Source-set and reporting boundaries for " + owner);
+            });
         }
-        assertFalse(found.isEmpty(), "The Gradle source perimeter cannot be empty");
-        var catalogRows = Files.readAllLines(root.resolve("config/gradle-audit-collections.properties"));
-        assertEquals(List.of(), gradleOwnershipViolations(found.keySet(), catalogRows),
-                "Every class has one known layer, without missing, duplicate or obsolete owners");
-        found.forEach((owner, layer) -> {
-            String declaredLayer = catalogRows.stream().filter(row -> row.startsWith(owner + "="))
-                    .map(row -> row.substring(row.indexOf('=') + 1)).findFirst().orElse(null);
-            assertEquals(List.of(), unitBoundaryViolations(layer.equals("unit"), sources.get(owner), declaredLayer),
-                    "Source-set and reporting boundaries for " + owner);
-        });
     }
 
     @Test void unitDeclarationsCannotHideAnAuditedComponentOrReportingDependency() {
@@ -101,9 +97,25 @@ public final class GradleAuditGovernanceTest {
                 "// atf.reporting is absent\nclass Case { String message = \"GradleAuditedTest and atf.gradle.audit are unavailable\"; }", "unit"));
         assertEquals(List.of(), unitBoundaryViolations(false, "class Case extends GradleAuditedTest {}", "component"));
         assertEquals(List.of(), unitBoundaryViolations(false, "class Case extends GradleAuditedTest {}", "governance"));
+        String task = "def unitTestClasses = \"**/CaseTest.class\"\n"
+                + "tasks.register(\"unitTest\", Test) {\n testClassesDirs = sourceSets.test.output.classesDirs\n"
+                + " classpath = sourceSets.test.runtimeClasspath\n include unitTestClasses\n}\n"
+                + "tasks.named(\"test\", Test) {\n exclude unitTestClasses\n}\n";
+        assertTrue(unitTaskOwnsClass("example.CaseTest", List.of("example.CaseTest=unit"), task),
+                "A declared unit task isolates its exact admitted class from the audited component task");
+        for (String invalid : List.of(task.replace("exclude unitTestClasses", ""), task.replace("include unitTestClasses", ""),
+                task.replace("CaseTest.class", "OtherTest.class")))
+            assertFalse(unitTaskOwnsClass("example.CaseTest", List.of("example.CaseTest=unit"), invalid),
+                    "Catalog membership alone cannot repair missing or overlapping task selection");
+        assertFalse(unitTaskOwnsClass("example.CaseTest", List.of("example.CaseTest=component"), task),
+                "The actual isolated task also needs the explicit unit ownership declaration");
     }
 
     private static List<String> unitBoundaryViolations(boolean isolated, String source, String declared) {
+        return unitBoundaryViolations(isolated, atf.governance.jvm.JavaSourceFacts.parse(source), declared);
+    }
+
+    private static List<String> unitBoundaryViolations(boolean isolated, atf.governance.jvm.JavaSourceFacts source, String declared) {
         var violations = new java.util.ArrayList<String>();
         if (!isolated && "unit".equals(declared)) violations.add("unit outside isolated source set");
         if (isolated && !"unit".equals(declared)) violations.add("isolated source must declare unit");
@@ -112,29 +124,40 @@ public final class GradleAuditGovernanceTest {
         return violations;
     }
 
-    private static boolean usesComponentReporting(String source) {
-        boolean[] found = {false};
-        try (var parser = new JavaSourceParser()) {
-            new TreeScanner<Void, Void>() {
-                @Override public Void visitMemberSelect(MemberSelectTree node, Void ignored) {
-                    String name = node.toString();
-                    if (name.startsWith("atf.gradle.audit.") || name.startsWith("atf.reporting.")) found[0] = true;
-                    return super.visitMemberSelect(node, ignored);
-                }
+    private static boolean usesComponentReporting(atf.governance.jvm.JavaSourceFacts source) {
+        return source.references().stream().map(reference -> reference.name())
+                .anyMatch(name -> name.equals("GradleAuditedTest") || name.startsWith("atf.gradle.audit.") || name.startsWith("atf.reporting."));
+    }
 
-                @Override public Void visitIdentifier(IdentifierTree node, Void ignored) {
-                    if (node.getName().contentEquals("GradleAuditedTest")) found[0] = true;
-                    return super.visitIdentifier(node, ignored);
-                }
-            }.scan(parser.parse(source), null);
-        }
-        return found[0];
+    private static boolean isolatedUnit(java.nio.file.Path root, java.nio.file.Path file) throws Exception {
+        String relative = root.relativize(file).toString().replace('\\', '/');
+        if (relative.contains("/src/unitTest/")) return true;
+        String authoredRoot = "whist-lab-app/game-core/src/test/java/";
+        if (!relative.startsWith(authoredRoot) || !relative.endsWith(".java")) return false;
+        String owner = relative.substring(authoredRoot.length(), relative.length() - 5).replace('/', '.');
+        return unitTaskOwnsClass(owner, Files.readAllLines(root.resolve("config/gradle-audit-collections.properties")),
+                Files.readString(root.resolve("whist-lab-app/game-core/build.gradle")));
+    }
+
+    /** The local game-core contract has a separately selected unit task over its standard test source set. */
+    private static boolean unitTaskOwnsClass(String owner, List<String> catalog, String build) {
+        String simple = owner.substring(owner.lastIndexOf('.') + 1);
+        return catalog.contains(owner + "=unit")
+                && build.contains("def unitTestClasses = \"**/" + simple + ".class\"")
+                && build.contains("tasks.register(\"unitTest\", Test) {")
+                && build.contains("testClassesDirs = sourceSets.test.output.classesDirs")
+                && build.contains("classpath = sourceSets.test.runtimeClasspath")
+                && build.contains("include unitTestClasses")
+                && build.contains("tasks.named(\"test\", Test) {")
+                && build.contains("exclude unitTestClasses");
     }
 
     @Test void inventoryRecognizesExplicitAndWildcardJUnit4ImportsWithoutTreatingJupiterAsJUnit4() {
         assertTrue(usesJUnit4Test("import org.junit.Test; class Explicit {}"));
         assertTrue(usesJUnit4Test("import org.junit.*; class Wildcard {}"));
         assertFalse(usesJUnit4Test("import org.junit.jupiter.api.Test; class Jupiter {}"));
+        assertFalse(usesJUnit4Test("// import org.junit.Test;\nclass Comment {}"));
+        assertFalse(usesJUnit4Test("class Literal { String example = \"import org.junit.Test;\"; }"));
     }
 
     @Test void gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners() {
@@ -174,16 +197,23 @@ public final class GradleAuditGovernanceTest {
     }
 
     private static boolean usesJUnit4Test(String source) {
-        return JUNIT4_TEST_IMPORT.matcher(source).find();
+        return usesJUnit4Test(atf.governance.jvm.JavaSourceFacts.parse(source));
+    }
+
+    private static boolean usesJUnit4Test(atf.governance.jvm.JavaSourceFacts source) {
+        return source.importFacts().stream().anyMatch(imported -> !imported.isStatic()
+                && List.of("org.junit.Test", "org.junit.*").contains(imported.qualifiedName()));
     }
 
     @Test void productTestsDoNotKeepRawJUnitAssertionsBesideTheAuditFacade() throws Exception {
         var root = GovernanceProject.locateProjectRoot(); var violations = new java.util.ArrayList<String>();
-        for (var file : GovernanceProject.sources(root)) {
-            if (!file.test() || !file.module().startsWith("whist-lab-app/") || file.module().endsWith("/test-audit")) continue;
-            String source = Files.readString(file.file());
-            String relative = root.relativize(file.file()).toString().replace('\\', '/');
-            if (!relative.contains("/src/unitTest/") && source.contains("org.junit.Assert")) violations.add(relative);
+        var files = GovernanceProject.sources(root).stream().filter(file -> file.test() && file.module().startsWith("whist-lab-app/")
+                && !file.module().endsWith("/test-audit")).map(file -> file.file()).toList();
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, files)) {
+            for (var source : context.sources()) {
+                String relative = root.relativize(source.path()).toString().replace('\\', '/');
+                if (!isolatedUnit(root, source.path()) && source.facts().containsNamespace("org.junit.Assert")) violations.add(relative);
+            }
         }
         assertEquals(List.of(), violations, "Helpers and parametrized cases use the same evaluated-assertion capture");
     }

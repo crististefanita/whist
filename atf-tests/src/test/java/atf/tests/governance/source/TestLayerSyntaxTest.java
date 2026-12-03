@@ -25,7 +25,7 @@ class TestLayerSyntaxTest {
         var outcome = atf.android.process.CommandProcess.execute(command, Map.of(), java.time.Duration.ofMinutes(3), false);
         AuditedAssertions.assertEquals(0, outcome.exitCode(), outcome.stderr());
         var report = new com.fasterxml.jackson.databind.ObjectMapper().readValue(outcome.stdout(), ParserCostProbe.Report.class);
-        inputs.add("Paired parser experiment", "Declared Maven Java source roots; UTF-8 sources frozen once; configured=-proc:none with empty class/processor paths; reference=-proc:none with JDK default paths; one warm-up per mode; three alternating measured pairs; no type analysis or speed threshold");
+        inputs.add("Paired parser experiment", "Declared Maven Java source roots; UTF-8 sources frozen once; one compiler task per whole-inventory batch; configured=-proc:none with empty class/processor paths; independent reference=-proc:none with JDK default paths; one warm-up per mode; three alternating measured pairs; no type analysis or speed threshold");
         inputs.add("Original parser observations", new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(report));
         inputs.add("Measurement isolation", "Disposable child JVM: -Xmx384m, -XX:ActiveProcessorCount=2, 3 minute process budget; functional owner does not retain benchmark compiler resources");
         AuditedAssertions.assertFalse(inventory.isEmpty(), "The comparison must inspect actual source files");
@@ -36,6 +36,7 @@ class TestLayerSyntaxTest {
         String expected = report.trials().getFirst().astSha256();
         for (var trial : report.trials()) {
             AuditedAssertions.assertEquals(inventory.size(), trial.units(), "Every trial inspects the same population");
+            AuditedAssertions.assertEquals(1, trial.compilerTasks(), "Each mode parses the frozen population in one compiler task");
             AuditedAssertions.assertEquals(expected, trial.astSha256(), "Compiler paths and processing options do not alter the parsed trees");
             AuditedAssertions.assertTrue(trial.parseNanos() >= 0 && trial.totalNanos() >= trial.parseNanos(),
                     "Parse cost is distinguished from ownership, normalization and hashing");
@@ -51,6 +52,12 @@ class TestLayerSyntaxTest {
         for (String mode : List.of("configured", "jdk-default-paths"))
             AuditedAssertions.assertThrows(IllegalArgumentException.class, () -> ParserCostProbe.trial(
                     List.of(new ParserCostProbe.Input("broken.java", "class Incomplete {")), mode, 0));
+        for (String mode : List.of("configured", "jdk-default-paths")) {
+            var trial = ParserCostProbe.trial(List.of(new ParserCostProbe.Input("First.java", "class First {}"),
+                    new ParserCostProbe.Input("Second.java", "class Second {}")), mode, 0);
+            AuditedAssertions.assertEquals(2, trial.units(), "Both original inputs belong to the same trial");
+            AuditedAssertions.assertEquals(1, trial.compilerTasks(), "Adding the second source does not add another compiler task");
+        }
     }
 
     @Test void parserOwnershipSurvivesASyntaxErrorAndEndsAtClose() {

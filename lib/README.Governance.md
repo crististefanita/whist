@@ -13,8 +13,8 @@ Governance Kit provides one implementation of portable documentation and source 
 
 ## Integration
 
-- Coordinate: `atf.api:atf-governance-kit:1.0.0-g1`; Java 21, with no JUnit runtime dependency.
-- Neutral dependency `atf.api:atf-core:1.0.0-c5` supplies the existing lexical analysis. It is separate from any consumer-defined Core module.
+- Coordinate: `atf.api:atf-governance-kit:1.0.0-g3`; Java 21, with no JUnit runtime dependency.
+- Neutral dependency `atf.api:atf-core:1.0.0-c6` supplies the existing lexical analysis. It is separate from any consumer-defined Core module.
 - Declare the library in `test` scope. Use `compile` only for `src/main` adapters in a test-support module; do not ship it with the application.
 - Keep the JAR/POM pair in `lib/`. Maven `validate` installs the actual POM with its dependencies; do not generate an empty POM.
 
@@ -27,3 +27,7 @@ Local tests invoke shared rules and retain their negative fixtures. Add a projec
 ## Maintenance
 
 See the [distribution and acceptance contract](../docs/ATF_Governance_Library.md) for ownership, loaded-binary verification and evidence limits. Maintain algorithm changes and their regressions at the producer; product policies remain local.
+
+## Current source-analysis boundary
+
+Core owns Unicode, comments and literals. Governance Kit owns admitted source batches, syntax facts, reusable rules and diagnostics. Whist selects its thresholds, annotation identities and evidence protocol. [The integration guide](../docs/ATF_Governance_Library.md#source-analysis-and-native-policy) records these boundaries and the controlled native acceptance.
