@@ -52,6 +52,16 @@ Exemplul construiește date locale; nu execută un apel HTTP. Verificarea transp
 
 Descoperirea Core/API/module verifică directorul cel mai apropiat și subdirectorul său config înainte de a urca; fișierele din rădăcină și suprascrierile explicite își păstrează prioritatea.
 
+## Publicarea selectată
+
+| Dovadă | Selecția curentă | Domeniu |
+|---|---|---|
+| Pereche fizică | [JAR Core c6](atf-core-1.0.0-c6.jar) și [POM independent](atf-core-1.0.0-c6.pom) | Octeți exacți consemnați în [proveniență](library-provenance.json) |
+| Calificarea producătorului | 313 verificări native, consumator fără surse și compilare binară repetabilă | Publicarea Core selectată |
+| Semnături API | c5: 883; c6: 898; eliminate: 0 | Suprafața binară existentă păstrată |
+
+Comparația semnăturilor stabilește păstrarea suprafeței API; nu dovedește fiecare comportament. Console c3 și Mock m3 păstrează declarațiile Core c5 din POM-urile imuabile. Consumatorul permite substituțiile exacte c5-la-c6 revizuite, documentate în [contractul guvernanței](../docs/ATF_Governance_Library.md#enrolled-quality-report-policy).
+
 ---
 
 Perechea Core este un binar extern fixat în POM și în registrul de proveniență. Acest ghid deține numai contractul consumat aici; raportați o incompatibilitate cu versiunea, hash-ul, fragmentul minim și rezultatul observat. [Procedura locală](README.md#mentenanță-și-feedback)

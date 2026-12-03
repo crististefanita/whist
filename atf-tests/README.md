@@ -77,13 +77,24 @@ Alegeți verificarea după contractul schimbat:
 
 | Responsabil | Contract |
 |---|---|
-| Biblioteca comună | Parsare Markdown, stil, structură, proză, legături, căi, diagrame, XML securizat și fapte sintactice Java. |
-| Fațada locală | Documente obligatorii, ediție, clasificarea dovezilor de livrare și profilul de legendă `BULLET_ONLY`. |
+| Biblioteca comună | Parsare Markdown, stil, structură, proză, legături, căi, diagrame, XML securizat, loturi Java, reguli pentru surse și grafuri de adnotări. |
+| Fațada locală | Inventare obligatorii, ediție, politica surselor, clasificarea dovezilor și profilul de legendă `BULLET_ONLY`. |
 | Adaptoare native | Identități originale de teste, exemple negative, indicații utile și descoperirea reală a suitei. |
 | Politica aplicației | Identitatea livrării Whist, revizia sursei, dovezile Android și eligibilitatea publicării. |
 
-[Verificările de adoptare](src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) compară binarul încărcat cu proveniența fixată, refuză copiile pachetelor comune și cer descoperirea efectivă a porților native păstrate. [Ghidul de integrare](../docs/ATF_Governance_Library.md) explică dependența binară și actualizarea.
+[Verificările de adoptare](src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) compară binarul încărcat cu proveniența fixată, refuză motoarele locale vechi și copiile redenumite, verifică delegarea fațadelor și folosesc un singur lot AST și cer descoperirea efectivă a porților native păstrate. [Ghidul de integrare](../docs/ATF_Governance_Library.md) explică dependența binară și actualizarea.
 ## Niveluri și guvernanță
+
+<details>
+<summary>Analiza surselor și task-urile unitare declarate</summary>
+
+- Identitățile native păstrează parametrii metodelor. Observațiile suplimentare de audit aparțin înregistrării aserțiunii existente.
+- [Comparația parserului](src/test/java/atf/tests/governance/source/ParserCostProbe.java) capturează textul surselor o singură dată și compară loturi cu întregul inventar. Fiecare mod folosește un singur task de compilare per încercare.
+- Două încălziri și șase încercări măsurate păstrează modurile independente cu căi configurate/implicite, hash-urile surselor și AST și bugetul original de trei minute. Timpii observați nu stabilesc un prag de viteză.
+- Unitățile Gradle folosesc un set de surse izolat sau un task unitar selectat separat, cu responsabil unitar explicit în catalog. Task-ul de componentă trebuie să excludă aceeași clasă exactă.
+- [Controalele responsabilității](src/test/java/atf/tests/governance/source/gradle/GradleAuditGovernanceTest.java) refuză selecția lipsă, suprapusă sau cu alt responsabil. Verificarea declarațiilor nu înlocuiește execuția task-ului Gradle real.
+
+</details>
 
 Componentele verifică selecția, adaptoarele și publicarea; integrarea verifică binarele fizice, configurația și compoziția modulelor. [Matricea nivelurilor](../docs/testing/ATF_Architecture.md) este confruntată cu declarațiile testelor.
 
