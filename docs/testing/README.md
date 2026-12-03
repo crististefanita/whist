@@ -4,8 +4,7 @@
 
 ## Pe scurt
 
-Testarea separă corectitudinea unei reguli, colaborarea componentelor, calitatea politicii și interacțiunile randate pe Android și Web.
-Nivelul exprimă limita verificată, iar colecția selectează cazurile și costul execuției.
+Pornește de la comportamentul care poate eșua. [Matricea modul × nivel de testare](ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) identifică modulul responsabil și nivelul cel mai jos care îl poate demonstra. Folosește [ghidul colecțiilor](ATF_Collections.md) pentru a alege cazurile și precondițiile.
 
 ## Alegerea verificării
 
@@ -110,19 +109,21 @@ Selecția urmează riscul observabil. [Matricea de afișaj](ATF_Display.md#matri
 
 | Intrare | Responsabilitate |
 |---|---|
-| Strategia și matricea | Nivelul minim, selecția după risc, proprietarul și condițiile de acceptare; fără rezultate ale unei execuții. |
-| README-ul testelor | Clasele sau suitele selectate, precondițiile, comenzile și interpretarea rezultatului. |
-| Dosarul release-ului | Identitățile efectiv verificate, rapoartele agregate și starea acoperirii fiecărei selecții. |
+| Strategia și matricea | Nivelul minim, selecția după risc, modulul responsabil și condițiile de acceptare. |
+| README-ul testelor | Clasele sau suitele selectate, precondițiile, controalele și interpretarea rezultatului. |
+| [Release Android publicat](../../release/README.md#parcurgerea-auditului) | APK-ul candidat, selecțiile de componentă calificate, fluxurile Android reale și recipisele de execuție originale sau reutilizate. |
+| [Dosarul Web](../../release/WEB/README.md) | Componentele browserului, observațiile scurte de livrare și starea separată a parității între platforme. |
+| Rulare pe sursa curentă | Rezultatele pentru commitul, datele de test și adaptorul verificate. Recipisa rulării îi identifică perimetrul independent de release-ul publicat. |
 
 Un raport canonic reprezintă o selecție identificată. Suitele focalizate sunt submulțimi declarate ale selecției primare; aceeași invocare executată prin mai multe intrări se numără o singură dată în populația unică.
 
 - **Navigare:** componenta și E2E au intrări distincte către HTML-urile canonice ale selecțiilor.
-- **Conținut:** PNG-ul rămâne inline Base64; XML-ul sau JSON-ul necesar auditului este încorporat cu identitate și proveniență.
+- **Conținut:** unitarele au rezultate JUnit. Extent la componente păstrează intrările și valorile așteptate și observate, fără poze. E2E-ul scurt include capturi inline Base64 la punctele de observație selectate. Datele de audit își păstrează identitatea și proveniența.
 - **Retenție:** copia separată se elimină după confruntarea datelor și verificarea HTML-ului detașat. Datele unice încă nemigrate blochează acceptarea formei finale și rămân explicit identificate.
 
 - **Versiune:** [catalogul livrărilor](../../release/README.md) trimite la rezultate, capturi și limite; acest ghid păstrează strategia generică. Istoricul urmează [politica de retenție](../platform/ATF_ReleaseRetention.md).
 
-- **Proces:** [indexul livrărilor](../../release/index.json) selectează dosarul activ. [Contractul livrării](../platform/ATF_AndroidDelivery.md#dosarul-unei-versiuni) deține structura și publicarea; matricea de mai sus deține selecțiile executabile.
+- **Proces:** [indexul livrărilor](../../release/index.json) selectează dosarul activ. [Contractul livrării](../platform/ATF_AndroidDelivery.md#dosarul-unei-versiuni) definește structura și publicarea lui.
 
 ## Prezentarea comună și proprietatea testelor
 
@@ -130,4 +131,4 @@ Un raport canonic reprezintă o selecție identificată. Suitele focalizate sunt
 
 `unitTest` folosește JUnit fără Extent. Componentele capturează precondiții, fixture-uri, controale negative și aserțiuni evaluate așteptat/observat în Extent, fără poze de continuitate. E2E păstrează doar navigarea și interacțiunea esențiale la un viewport lizibil, cel mult două mâini, cu puține capturi inline.
 
-[Harta modulelor](../../README.md#harta-modulelor) · [Matricea executabilă modul × nivel](ATF_TestingGuide.md) · [Suite canonice curente](../../release/WEB/README.md)
+[Harta modulelor](../../README.md#harta-modulelor) · [Matricea executabilă modul × nivel](ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare)

@@ -4,7 +4,7 @@
 
 Catalogul urmărește ediția Android curentă și predecesoarea imediată. Un release se publică numai după ce APK-ul, dovezile legate de sursă și calificarea selectată prin diff trec procesul RAG.
 
-[Dosarul curent de teste Web](WEB/README.md) indexează separat contractele componentelor fără poze și parcursul browser focalizat ilustrat. Manifestul păstrează identitatea rapoartelor și starea publicării; dovezile Web nu reprezintă o ediție Android.
+[Dosarul de teste Web](WEB/README.md) are propriile rapoarte, propriul snapshot de publicare și propriul perimetru de calificare.
 
 ## Versiunea curentă
 
@@ -27,8 +27,11 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 
 ## Parcurgerea auditului
 
-1. Deschideți dosarul curent pentru domeniu și starea descărcării.
-2. Urmați indexul Extent pentru selecții, proveniență și limite.
-3. Citiți manifestul pentru identitatea APK-ului, calificare și inventarul payload-ului.
+| Ce verifici | Dovezi pentru release-ul Android curent |
+|---|---|
+| Descărcare și identitate | [APK semnat și note de release](0.26.0/README.md) · [SHA-256](0.26.0/WhistLab-0.26.0.apk.sha256) · [Recipisa descărcării](0.26.0/reports/distribution-verification.json) · [Manifestul release-ului](0.26.0/release-validation.json) |
+| Comportamentul componentelor | [Indexul suitelor de componentă](0.26.0/reports/component/README.md) leagă fiecare Extent de recipisa sa de execuție. |
+| Interacțiunea reală pe Android | [Indexul E2E Android](0.26.0/reports/e2e/README.md) leagă fluxurile, capturile inline și proveniența sursei originale. Rulările reutilizate și admise identifică același APK semnat. |
+| Ce a calificat release-ul | [Indexul complet al auditului](0.26.0/reports/README.md) · [Planul RAG](0.26.0/reports/qualification-plan.json) · [Manifestul intrărilor sursă](0.26.0/reports/apk-inputs.json) |
 
-[Strategia de testare](../docs/testing/README.md) se aplică fiecărei ediții; dosarul ei păstrează rezultatele specifice release-ului.
+[Strategia de testare](../docs/testing/README.md) se aplică fiecărei ediții. Acest dosar păstrează build-ul semnat și dovezile admise pentru el. Verificările ulterioare pe sursă au propriile recipise de execuție.

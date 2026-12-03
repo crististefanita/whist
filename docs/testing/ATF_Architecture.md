@@ -34,7 +34,7 @@ O funcție auxiliară, un constructor de date, un încărcător sau un oracol es
 
 ## Inventarul modulelor și nivelurilor
 
-[Matricea detaliată modul × nivel de testare](ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) mapează declarațiile Maven, granițele Gradle, adaptoarele browser și consumatorii binarelor. Este unicul inventar al testelor pe module. Fiecare clasă Maven executabilă declară exact una dintre `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest` sau `@AtfE2eTest`, direct sau printr-o adnotare compusă; guvernanța bazată pe surse verifică matricea.
+[Matricea detaliată modul × nivel de testare](ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) leagă declarațiile Maven, granițele Gradle, adaptoarele browser și consumatorii binarelor. Guvernanța din surse verifică nivelurile exacte pentru Maven și prezența rândurilor modulelor native. Fiecare clasă Maven executabilă declară una dintre adnotările `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest` sau `@AtfE2eTest`, direct sau printr-o adnotare compusă.
 
 Declarațiile sunt extrase prin parserul JDK, independent de indentare și de poziția adnotării față de modificatori. Metodele aparțin tipului care le declară, containerele `@Nested` au rol explicit, iar modulele păstrează identitatea rădăcinilor Maven; [contractul sintactic](../governance/README.md#declarațiile-testelor) delimitează această inspecție de execuția JUnit.
 

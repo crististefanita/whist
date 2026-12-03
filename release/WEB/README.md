@@ -2,12 +2,13 @@
 
 ## Pe scurt
 
-Componente legate de sursă, un parcurs primar la masă și probe focalizate offline/Safari. Comparația fizică APK/Chrome pe același Android rămâne deschisă.
+Componente legate de sursă, un parcurs primar la masă și probe focalizate offline/Safari. Dosarul rămâne `OPEN` pentru comparația APK/Chrome pe același dispozitiv Android.
 
 ## Parcurs de lectură
 
 Componentele dețin combinațiile; E2E-ul primar verifică două mâini reale și păstrează patru capturi inline. HTML-ul reutilizat își păstrează sursa, verdictul și octeții originali.
 
+- [Manifestul dosarului](index.json) înregistrează snapshotul publicării, rolurile rapoartelor și rezultatele originale. Folosește [recipisa fișierelor publice](e2e/offline/public-assets.json) pentru publicarea înregistrată și [recipisa testului mesei](e2e/table-sanity/execution.json) pentru execuția observată în browser.
 - Proba de livrare offline folosește o mână pentru a verifica păstrarea profilului/checkpoint-ului local după recuperarea cache-ului și înlocuirea documentului fără rețea.
 - Proba Safari folosește o mână și repornirea completă a Safari pe un simulator iPhone. Niciuna nu califică ciclul de viață al aplicației instalate pe ecranul principal sau paritatea completă a pixelilor Android/iOS.
 

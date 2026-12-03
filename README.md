@@ -253,6 +253,7 @@ flowchart LR
 | Întrebare | Ghid |
 |---|---|
 | Ce verificări trebuie rulate? | [Strategia de testare](docs/testing/README.md) · [Matrice modul × nivel](docs/testing/ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) · [Colecții](docs/testing/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
+| Unde sunt dovezile ultimei livrări? | [Auditul release-ului Android](release/README.md#parcurgerea-auditului) · [Dosarul testelor Web](release/WEB/README.md) |
 | Ce protejează codul și documentația? | [Guvernanța calității](docs/governance/README.md) · [Standardul documentației](docs/governance/ATF_Documentation.md) |
 | Unde aparțin configurația și căile generate? | [Configurarea proiectului](config/README.md) · [Execuție și reutilizare](docs/testing/ATF_CollectionExecution.md) |
 | Cum sunt definite jocul și evaluarea politicilor? | [Reguli](docs/game/README.md) · [Arhitectura AI](docs/ai/README.md) |

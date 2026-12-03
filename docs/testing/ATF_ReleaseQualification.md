@@ -90,10 +90,10 @@ Nu copiați PNG/XML/JSON deja incluse integral în HTML după confruntarea octe�
 
 ## Contractul rapoartelor pe suite
 
-Fiecare selecție primară executată deține un raport Extent canonic și un receipt al execuției.
+Fiecare selecție primară de componentă sau E2E executată deține un raport Extent canonic și o recipisă de execuție. Selecțiile unitare păstrează rezultatele JUnit.
 
 - Căile sunt unice: componenta folosește `reports/component/{group}/component-report.html`; E2E folosește `reports/e2e/{suite}/report.html` și `execution.json` alături.
-- Capturile PNG sunt încorporate Base64 în raportul suitei.
+- Rapoartele E2E scurte încorporează capturile PNG în Base64. Rapoartele de componentă păstrează intrările și comparațiile așteptat/observat fără poze.
 - Rapoartele de componentă și E2E au proprietari diferiți și nu se reunesc într-o populație comună.
 - Numărați separat invocările unice unitare/de componentă și fluxurile pe APK-ul semnat. Totalurile E2E nu intră în recensământul invocărilor de componentă.
 

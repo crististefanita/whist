@@ -54,6 +54,7 @@ Testul de ajutor citește ghidul englezesc din checkout și textul românesc din
 
 - Compară ediția RO publicată de la revizia Git admisă cu același contract al regulilor și al ajutorului în aplicație. Păstrează ediția și selectorul în dovadă.
 - Modifică într-un caz controlat regula publicată a atuului sau criteriul celor 500 de puncte și verifică eșecul cu fișierul de test neschimbat. Când selecția de release atinge codul responsabil de reguli, înregistrează în selecția calificată cazul independent afectat pentru reguli sau modelul sesiunii.
+- Declară [documentul de punctaj](../game/README.md) ca intrare a taskului de reguli pentru release. Demonstrează că editarea tabelului său de punctaj invalidează un rezultat Gradle anterior marcat la zi.
 
 <a id="spec-04"></a>
 
