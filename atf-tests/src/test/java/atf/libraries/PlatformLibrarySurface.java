@@ -4,17 +4,20 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.util.HexFormat;
 import java.util.List;
+import java.util.Set;
 import java.util.jar.JarFile;
 import java.util.stream.Collectors;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Element;
 
 /** Consumer acceptance inspects the declared physical library; it never reconstructs its source. */
 public record PlatformLibrarySurface(Path root, String artifact) {
+    private static final Set<atf.governance.maven.MavenDependencyRules.VersionSubstitution> CORE_SUBSTITUTIONS = Set.of(
+            new atf.governance.maven.MavenDependencyRules.VersionSubstitution("atf.api:atf-console:1.0.0-c3",
+                    "atf.api:atf-core:1.0.0-c5", "atf.api:atf-core:1.0.0-c6"),
+            new atf.governance.maven.MavenDependencyRules.VersionSubstitution("atf.api:atf-mock:1.0.0-m3",
+                    "atf.api:atf-core:1.0.0-c5", "atf.api:atf-core:1.0.0-c6"));
+
     public PlatformLibrarySurface {
         root = root.toAbsolutePath().normalize();
         require(List.of("console", "mock", "test-kit").contains(artifact), "LIB-ARTIFACT");
@@ -69,7 +72,15 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         }
         require(!Files.exists(root.resolve("atf-" + artifact)), "LIB-SOURCE-SHADOW");
         require(text(project, "version").equals(version(root, artifact)), "LIB-COORDINATE");
-        if (!artifact.equals("test-kit")) require(text(project, "atf.core.version").equals(version(root, "core")), "LIB-CORE-VERSION");
+        if (!artifact.equals("test-kit")) {
+            var facts = atf.governance.maven.MavenProject.parse(pom());
+            var core = facts.dependencies().stream().filter(dependency -> dependency.groupId().equals("atf.api")
+                    && dependency.artifactId().equals("atf-core")).toList();
+            require(core.size() == 1, "LIB-CORE-VERSION");
+            String declared = atf.governance.maven.MavenDependencyRules.selectedVersion(facts,
+                    atf.governance.maven.MavenProject.DependencyRegion.DIRECT, "atf.api", "atf-core");
+            require(coreVersionAccepted(artifact, version(root, artifact), declared, version(root, "core")), "LIB-CORE-VERSION");
+        }
         var ownership = provenanceDocument(root).path("platformLibraryOwnership");
         require(ownership.path("sourceOwner").asText().equals("atf_j0")
                 && ownership.path("feedbackOwner").asText().equals("atf_j0")
@@ -103,8 +114,9 @@ public record PlatformLibrarySurface(Path root, String artifact) {
 
     public void assertLoaded(Class<?> entry) throws Exception {
         if (source()) return;
-        Path loaded = Path.of(entry.getProtectionDomain().getCodeSource().getLocation().toURI());
-        require(Files.isRegularFile(loaded) && loaded.getFileName().equals(jar().getFileName()) && hash(loaded).equals(hash(jar())), "LIB-CODESOURCE");
+        var loaded = atf.governance.LibraryIdentity.loaded(entry);
+        require(loaded.archive() && loaded.location().getFileName().equals(jar().getFileName())
+                && loaded.sha256().equals(hash(jar())), "LIB-CODESOURCE");
     }
 
     public boolean owns(Path logical) throws Exception {
@@ -130,12 +142,25 @@ public record PlatformLibrarySurface(Path root, String artifact) {
                 .anyMatch(namespace -> line.matches(".*->\\s+" + java.util.regex.Pattern.quote(namespace) + "[.$].*"))).toList();
     }
 
+    static boolean coreVersionAccepted(String artifact, String ownerVersion, String declaredCore, String selectedCore) {
+        try {
+            return atf.governance.maven.MavenDependencyRules.acceptsVersion("atf.api:atf-" + artifact + ':' + ownerVersion,
+                    "atf.api:atf-core:" + declaredCore, "atf.api:atf-core:" + selectedCore, CORE_SUBSTITUTIONS);
+        } catch (IllegalArgumentException invalid) { return false; }
+    }
+
     public static void assertFlatLayout(Path root) throws Exception {
         var expected = new java.util.HashSet<String>();
         expected.addAll(List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "library-provenance.json"));
         for (String artifact : List.of("core", "reporting", "console", "mock", "test-kit")) {
             String version = version(root, artifact);
             if (!version.isBlank()) for (String extension : List.of("jar", "pom")) expected.add("atf-" + artifact + "-" + version + "." + extension);
+        }
+        String governance = version(root, "governancekit");
+        if (!governance.isBlank()) {
+            expected.add("README.Governance.md");
+            expected.add("atf-governance-kit-" + governance + ".jar");
+            expected.add("atf-governance-kit-" + governance + ".pom");
         }
         try (var files = Files.list(root.resolve("lib"))) {
             var actual = files.toList();
@@ -162,16 +187,12 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         return new ObjectMapper().readTree(file.toFile());
     }
 
-    public static String hash(Path path) throws Exception { return digest(Files.readAllBytes(path)); }
+    public static String hash(Path path) throws Exception { return atf.governance.evidence.CanonicalFiles.digest(path); }
 
-    private static String digest(byte[] bytes) throws Exception { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)); }
+    private static String digest(byte[] bytes) throws Exception { return atf.governance.publication.PublishedLibrary.sha256(bytes); }
 
     private static Element xml(String source) throws Exception {
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, ""); factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        return factory.newDocumentBuilder().parse(new java.io.ByteArrayInputStream(source.getBytes(java.nio.charset.StandardCharsets.UTF_8))).getDocumentElement();
+        return atf.governance.xml.XmlDocuments.parse(source, atf.governance.xml.XmlDocuments.DtdPolicy.REJECT).getDocumentElement();
     }
 
     private static String text(Element parent, String tag) {

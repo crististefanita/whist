@@ -4,19 +4,11 @@ import atf.testkit.assertions.AuditedAssertions;
 
 import atf.testkit.AtfComponentTest;
 import atf.tests.governance.support.GovernanceProject;
-import com.sun.source.tree.MemberSelectTree;
-import com.sun.source.tree.MethodInvocationTree;
-import com.sun.source.util.JavacTask;
-import com.sun.source.util.TreeScanner;
-import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
-import javax.tools.JavaFileObject;
-import javax.tools.SimpleJavaFileObject;
-import javax.tools.ToolProvider;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -30,12 +22,14 @@ class AndroidJavaApiGovernanceTest {
     @Test void androidProductionAvoidsTheJava16StreamTerminal() throws Exception {
         Path root = GovernanceProject.locateProjectRoot().resolve("whist-lab-app");
         List<String> failures = new ArrayList<>();
+        List<Path> inventory = new ArrayList<>();
         for (String module : ANDROID_RUNTIME_MODULES) {
-            try (var files = Files.walk(root.resolve(module + "/src/main/java"))) {
-                for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {
-                    for (String call : unsupportedCalls(Files.readString(file))) failures.add(root.relativize(file) + ": " + call);
-                }
-            }
+            var source = atf.governance.sources.SourceRoot.admit(root, root.resolve(module), "src/main/java", false);
+            inventory.addAll(atf.tests.jvm.AtfJavaSourceInventory.files(source.directory()));
+        }
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, inventory)) {
+            for (var source : context.sources()) for (String call : unsupportedCalls(source.facts()))
+                failures.add(source.relativePath() + ": " + call);
         }
         AuditedAssertions.assertEquals(List.of(), failures, "Use Android-supported collectors or explicit iteration; JVM success does not qualify Android APIs");
     }
@@ -84,25 +78,13 @@ class AndroidJavaApiGovernanceTest {
     }
 
     private static List<String> unsupportedCalls(String source) throws Exception {
-        JavaFileObject input = new SimpleJavaFileObject(URI.create("string:///Example.java"), JavaFileObject.Kind.SOURCE) {
-            @Override public CharSequence getCharContent(boolean ignoreEncodingErrors) { return source; }
-        };
-        var compiler = ToolProvider.getSystemJavaCompiler();
-        AuditedAssertions.assertNotNull(compiler, "Governance requires the documented JDK");
-        List<String> calls = new ArrayList<>();
-        try (var manager = compiler.getStandardFileManager(null, null, null)) {
-            JavacTask task = (JavacTask) compiler.getTask(null, manager, null, List.of("-proc:none"), null, List.of(input));
-            for (var unit : task.parse()) new TreeScanner<Void, Void>() {
-                @Override public Void visitMethodInvocation(MethodInvocationTree invocation, Void unused) {
-                    if (invocation.getArguments().isEmpty() && invocation.getMethodSelect() instanceof MemberSelectTree member
-                            && member.getIdentifier().contentEquals("toList")) {
-                        String receiver = member.getExpression().toString();
-                        if (!receiver.equals("Collectors") && !receiver.equals("java.util.stream.Collectors")) calls.add(invocation.toString());
-                    }
-                    return super.visitMethodInvocation(invocation, unused);
-                }
-            }.scan(unit, null);
-        }
-        return calls;
+        return unsupportedCalls(atf.governance.jvm.JavaSourceFacts.parse(source));
+    }
+
+    private static List<String> unsupportedCalls(atf.governance.jvm.JavaSourceFacts facts) {
+        return atf.governance.jvm.JavaSourceRules.methodInvocations(facts).stream()
+                .filter(call -> call.arguments() == 0 && call.name().equals("toList"))
+                .filter(call -> !call.receiver().equals("Collectors") && !call.receiver().equals("java.util.stream.Collectors"))
+                .map(atf.governance.jvm.JavaSourceRules.MethodCall::expression).toList();
     }
 }

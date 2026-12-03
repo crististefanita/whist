@@ -48,6 +48,21 @@ Acest proiect consumă binarul și păstrează wrapper-ele JUnit native. Sursele
 - Modulele, release-urile, pragurile și excepțiile aprobate aparțin proiectului. Regulile aplicației și autoritatea dovezilor rămân la consumator.
 - Un wrapper poate adăuga verificări documentate. Nu poate elimina reguli obligatorii, ascunde încălcări sau transforma un inventar gol în succes.
 
+<a id="source-analysis-and-native-policy"></a>
+
+## Analiza surselor și politica nativă
+
+Un inventar canonic obligatoriu intră într-un singur task sintactic de compilator. Contextul capturează textul o dată și păstrează căile fizice, pozițiile UTF-16 și diagnosticele; se închide după verificare.
+
+| Mecanism comun | Contract verificat | Profil local |
+|---|---|---|
+| Inventar și fapte Java | Rădăcini Maven literale, fișiere canonice și fapte AST din același lot | Module declarate, rădăcini Gradle și excluderi explicite |
+| Reguli pentru surse | Importuri, package–path, namespace-uri, spațiere și inventare exacte de pachete | Pragul opt, excepții documentate și o linie goală înaintea comentariilor declarației următoare |
+| Fapte despre teste | Declarații, adnotări compuse și selectori literali fără încărcarea claselor | Markerii TestKit, identitățile JUnit și responsabilitatea suitelor |
+| Responsabilitatea implementării | Detectarea motoarelor locale vechi și a copiilor redenumite | Adaptoare de compatibilitate exacte, cu apeluri reale către API-ul comun |
+
+Verificările native păstrează aceleași oracole. Durata și memoria sunt observații separate; un rezultat mai rapid nu justifică un inventar mai mic. [Guvernanța pachetelor](governance/ATF_Packages.md) deține pragurile locale, iar [modulul de teste](../atf-tests/README.md) păstrează selecțiile native.
+
 ## Distribuire și portabilitate
 
 Perechile fizice din `lib/` și POM-urile publicate păstrează dependențele tranzitive. Bootstrap-ul rulează din rădăcina proiectului și folosește căi relative; nu cere checkout-uri vecine sau directoare personale.
@@ -81,3 +96,11 @@ mvn -B -ntp validate
 Folosiți apoi selecția de guvernanță documentată în README-ul modulului local. Nu folosiți execuții E2E pentru a demonstra proprietăți care se verifică prin teste de componentă.
 
 </details>
+
+<a id="enrolled-quality-report-policy"></a>
+
+## Politica rapoartelor de calitate înscrise
+
+Uneltele de calitate comise reutilizează faptele comune pentru XML securizat, spații de nume și contoare. NativeQualityReports păstrează populația exactă de bytecode, localizările SpotBugs la nivel de clasă și observațiile CPD aplatizate din Whist; acestea diferă de profilul comun de audit legat de linii. MavenQualitySources păstrează fazele build-helper revizuite și rădăcinile punților înscrise, reutilizând inventarul comun și admiterea căilor. Cazurile originale negative/cu remediere rămân oracolul acceptanței.
+
+Publicările imuabile Console c3 și Mock m3 păstrează declarațiile Core c5 originale din POM. Consumatorul permite numai substituțiile c5-la-c6 revizuite explicit pentru aceste coordonate exacte; responsabilii necunoscuți, versiunile ulterioare și substituțiile inverse eșuează. Verificarea perechilor fizice și a provenienței native rămâne obligatorie.

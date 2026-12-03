@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Set;
 import org.w3c.dom.Element;
 
-/** Observations remain native findings, never synthesized JUnit passes or failures. */
+/** Whist report policy keeps class-level SpotBugs locations, exact bytecode enrollment and flattened CPD observations. */
 public final class NativeQualityReports {
     private static final Map<String, String> ROOTS = Map.of("checkstyle", "checkstyle", "pmd", "pmd",
             "cpd", "pmd-cpd", "spotbugs", "BugCollection");
@@ -24,11 +24,7 @@ public final class NativeQualityReports {
         String namespace = Map.of("checkstyle", "", "spotbugs", "", "pmd", "http://pmd.sourceforge.net/report/2.0.0",
                 "cpd", "https://pmd-code.org/schema/cpd-report").get(tool);
         require(namespace.equals(root.getNamespaceURI() == null ? "" : root.getNamespaceURI()), "QUALITY-XML: unexpected report namespace");
-        var elements = root.getElementsByTagName("*");
-        for (int index = 0; index < elements.getLength(); index++) {
-            require(java.util.Objects.equals(root.getNamespaceURI(), elements.item(index).getNamespaceURI()),
-                    "QUALITY-XML: foreign observation namespace");
-        }
+        QualityXml.descendants(root, "*");
         String version = root.getAttribute(tool.equals("cpd") ? "pmdVersion" : "version");
         require(version.matches("[0-9]+(?:\\.[0-9]+)+"), "QUALITY-ENGINE: missing native engine identity");
         for (String error : List.of("configerror", "processingerror", "fileerror", "Error", "MissingClass")) {
@@ -107,13 +103,8 @@ public final class NativeQualityReports {
     }
 
     private static int integer(Element element, String attribute) throws IOException {
-        String value = element.getAttribute(attribute);
-        require(value.matches("[0-9]+"), "QUALITY-XML: invalid count or line " + attribute);
-        try {
-            return Integer.parseInt(value);
-        } catch (NumberFormatException overflow) {
-            throw new IOException("QUALITY-XML: overflowing native count", overflow);
-        }
+        try { return atf.governance.reports.NativeXmlReports.nonnegativeInteger(element, attribute); }
+        catch (IOException invalid) { throw new IOException("QUALITY-XML: invalid count or line " + attribute + "; owner: docs/governance/ATF_StaticAnalysis.md", invalid); }
     }
 
     private static void require(boolean valid, String message) throws IOException {

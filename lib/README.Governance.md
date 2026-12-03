@@ -13,8 +13,8 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 
 ## Integrare
 
-- Coordonată: `atf.api:atf-governance-kit:1.0.0-g1`; Java 21, fără dependență runtime de JUnit.
-- Dependența neutră `atf.api:atf-core:1.0.0-c5` furnizează analiza lexicală existentă. Ea este distinctă de orice modul Core definit de consumator.
+- Coordonată: `atf.api:atf-governance-kit:1.0.0-g3`; Java 21, fără dependență runtime de JUnit.
+- Dependența neutră `atf.api:atf-core:1.0.0-c6` furnizează analiza lexicală existentă. Ea este distinctă de orice modul Core definit de consumator.
 - Declarați biblioteca în scope `test`. Scope `compile` este justificat doar pentru adaptoare din `src/main` ale unui modul de suport pentru teste; nu o distribuiți cu aplicația.
 - Păstrați perechea JAR/POM în `lib/`. Faza Maven `validate` instalează POM-ul real, cu dependențele sale; nu generați un POM gol.
 
@@ -27,3 +27,7 @@ Testele locale invocă regulile comune și își păstrează fixture-urile negat
 ## Mentenanță
 
 Consultați [contractul de distribuire și acceptanță](../docs/ATF_Governance_Library.md) pentru responsabilități, verificarea binarului încărcat și limitele dovezilor. Modificările algoritmilor și regresiile lor se întrețin la producător; politicile de produs rămân locale.
+
+## Limita curentă a analizei surselor
+
+Core deține Unicode, comentariile și literalii. Governance Kit deține loturile admise de surse, faptele sintactice, regulile reutilizabile și diagnosticele. Whist selectează pragurile, identitățile adnotărilor și protocolul dovezilor. [Ghidul integrării](../docs/ATF_Governance_Library.md#source-analysis-and-native-policy) consemnează aceste granițe și acceptanța nativă controlată.

@@ -106,6 +106,28 @@ class PlatformLibraryIntegrityTest {
         AuditedAssertions.assertFalse(build.contains("atf-test-kit-1.0.0-k1.jar"), "An old release must not remain pinned");
     }
 
+    @Test void onlyExactReviewedCoreSubstitutionsPreserveImmutableLibraryPoms() throws Exception {
+        AuditedAssertions.assertTrue(PlatformLibrarySurface.coreVersionAccepted("console", "1.0.0-c3", "1.0.0-c5", "1.0.0-c6"));
+        AuditedAssertions.assertTrue(PlatformLibrarySurface.coreVersionAccepted("mock", "1.0.0-m3", "1.0.0-c5", "1.0.0-c6"));
+        AuditedAssertions.assertFalse(PlatformLibrarySurface.coreVersionAccepted("console", "1.0.0-c4", "1.0.0-c5", "1.0.0-c6"));
+        AuditedAssertions.assertFalse(PlatformLibrarySurface.coreVersionAccepted("console", "1.0.0-c3", "1.0.0-c6", "1.0.0-c5"));
+        AuditedAssertions.assertFalse(PlatformLibrarySurface.coreVersionAccepted("mock", "1.0.0-m3", "1.0.0-c5", "1.0.0-c7"));
+        AuditedAssertions.assertTrue(PlatformLibrarySurface.coreVersionAccepted("console", "1.0.0-c3", "1.0.0-c6", "1.0.0-c6"));
+        prepare("console");
+        var surface = new PlatformLibrarySurface(root, "console");
+        surface.inspect();
+        Path published = root.resolve("lib/atf-console-fixture.pom");
+        String original = Files.readString(published);
+        int start = original.indexOf("<dependencies>");
+        int end = original.indexOf("</dependencies>") + "</dependencies>".length();
+        AuditedAssertions.assertTrue(start >= 0 && end > start, "The positive fixture declares a real direct Core edge");
+        Files.writeString(published, original.substring(0, start) + original.substring(end));
+        AuditedAssertions.assertEquals("LIB-CORE-VERSION", AuditedAssertions.assertThrows(IllegalStateException.class, surface::inspect).getMessage(),
+                "A matching version property alone cannot replace the required direct Core dependency");
+        Files.writeString(published, original);
+        surface.inspect();
+    }
+
     private void prepare(String artifact) throws Exception {
         Files.createDirectories(root.resolve("lib"));
         Files.writeString(root.resolve("pom.xml"), "<project><properties><atf.core.version>fixture</atf.core.version><atf."
@@ -116,7 +138,9 @@ class PlatformLibraryIntegrityTest {
             Files.writeString(root.resolve("lib").resolve(guide), "# Library usage\n");
         for (String extension : List.of("jar", "pom")) Files.writeString(root.resolve("lib/atf-core-fixture." + extension), "fixture");
         String pom = "<project><groupId>atf.api</groupId><artifactId>atf-" + artifact
-                + "</artifactId><version>fixture</version><properties><atf.core.version>fixture</atf.core.version></properties></project>";
+                + "</artifactId><version>fixture</version><properties><atf.core.version>fixture</atf.core.version></properties>"
+                + (artifact.equals("test-kit") ? "" : "<dependencies><dependency><groupId>atf.api</groupId><artifactId>atf-core</artifactId><version>fixture</version></dependency></dependencies>")
+                + "</project>";
         Path publishedPom = root.resolve("lib/atf-" + artifact + "-fixture.pom"); Files.writeString(publishedPom, pom); pack(artifact, pom);
         var mapper = new ObjectMapper(); var metadata = mapper.createObjectNode(); var library = metadata.putObject("platformLibraries").putObject(artifact);
         metadata.putObject("platformLibraryOwnership").put("sourceOwner", "atf_j0").put("feedbackOwner", "atf_j0")

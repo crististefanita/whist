@@ -1,69 +1,38 @@
 package atf.tests.jvm;
 
-import com.sun.source.tree.ClassTree;
-import com.sun.source.tree.MethodTree;
-import com.sun.source.tree.Tree;
-import com.sun.source.util.TreeScanner;
+import atf.governance.jvm.JavaDeclarationSpacing;
+import atf.governance.jvm.JavaSourceFacts;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Syntax-only spacing checks share the governed inventory and never resolve application dependencies. */
+/** Whist selects a blank before leading comments; the shared library owns declaration and gap analysis. */
 public final class JavaMethodSpacing {
     private JavaMethodSpacing() { }
 
-    public static List<Finding> inspect(String source) {
-        try (var parser = new JavaSourceParser()) {
-            return inspect(parser.parseSource(source), source);
-        }
+    public static List<Finding> inspect(String source) { return inspect(JavaSourceFacts.parse(source), source); }
+
+    public static List<Finding> inspect(JavaSourceFacts facts, String source) {
+        return JavaDeclarationSpacing.inspect(facts, source, JavaDeclarationSpacing.GapPolicy.BEFORE_LEADING_COMMENTS).stream()
+                .map(item -> new Finding(item.line(), item.insertionOffset(), item.method())).toList();
     }
 
     public static Map<Path, List<Finding>> inspectFiles(List<Path> files) throws IOException {
         var result = new LinkedHashMap<Path, List<Finding>>();
-        try (var parser = new JavaSourceParser()) {
-            for (var parsed : parser.parseSources(files)) {
-                var input = parsed.unit().getSourceFile();
-                var findings = inspect(parsed, input.getCharContent(true).toString());
-                if (!findings.isEmpty()) result.put(Path.of(input.toUri()), findings);
+        try (var parser = new atf.governance.jvm.JavaSourceParser()) {
+            var trees = parser.parseFiles(files);
+            if (trees.isEmpty()) return Map.of();
+            var positions = parser.positions();
+            for (var tree : trees) {
+                String text = tree.getSourceFile().getCharContent(true).toString();
+                var findings = inspect(JavaSourceFacts.fromParsed(text, tree, positions), text);
+                if (!findings.isEmpty()) result.put(Path.of(tree.getSourceFile().toUri()), findings);
             }
         }
         return Collections.unmodifiableMap(result);
-    }
-
-    private static List<Finding> inspect(JavaSourceParser.ParsedSource parsed, String source) {
-        var result = new ArrayList<Finding>();
-        new TreeScanner<Void, Void>() {
-            @Override
-            public Void visitClass(ClassTree type, Void unused) {
-                Tree previous = null;
-                for (Tree member : type.getMembers()) {
-                    if (previous instanceof MethodTree && member instanceof MethodTree method) {
-                        int end = Math.toIntExact(parsed.positions().getEndPosition(parsed.unit(), previous));
-                        int start = Math.toIntExact(parsed.positions().getStartPosition(parsed.unit(), member));
-                        if (end < 0 || start < end)
-                            throw new IllegalStateException("GOV-METHOD-SPACING: missing declaration positions");
-                        if (!hasBlankLine(source.substring(end, start))) {
-                            result.add(new Finding(Math.toIntExact(parsed.unit().getLineMap().getLineNumber(start)),
-                                    end, method.getName().toString()));
-                        }
-                    }
-                    previous = member;
-                }
-                return super.visitClass(type, unused);
-            }
-        }.scan(parsed.unit(), null);
-        return List.copyOf(result);
-    }
-
-    private static boolean hasBlankLine(String gap) {
-        String normalized = gap.replaceAll("(?s)/\\*.*?\\*/", "x").replaceAll("//[^\\r\\n]*", "x")
-                .replace("\r\n", "\n").replace('\r', '\n');
-        String[] lines = normalized.split("\n", -1);
-        return lines.length > 2 && lines[1].isBlank();
     }
 
     /** Zero-based UTF-16 offset follows the preceding declaration, before the next comments or annotations. */

@@ -68,9 +68,12 @@ public final class MavenQualitySources {
                     String relative = literal.startsWith("${project.basedir}/") ? literal.substring("${project.basedir}/".length()) : literal;
                     Path path = owner.resolve(relative).normalize();
                     if (relative.isBlank() || relative.contains("${") || Path.of(relative).isAbsolute()
-                            || !path.startsWith(root) || !allowed.contains(path) || !path.toRealPath().equals(path)) {
+                            || !path.startsWith(root) || !allowed.contains(path)) {
                         throw new IOException("QUALITY-SOURCE-ROOT: undeclared, indirect or escaping source bridge " + literal);
                     }
+                    try {
+                        path = atf.governance.sources.SourceRoot.resolveDirectory(root, root.relativize(path).toString().replace('\\', '/'));
+                    } catch (IOException invalid) { throw new IOException("QUALITY-SOURCE-ROOT: undeclared, indirect or escaping source bridge " + literal, invalid); }
                     result.add(new Root(path, role.getFirst().equals("add-test-source") ? "test" : "main", "DECLARED_BUILD_HELPER_BRIDGE"));
                 }
             }
