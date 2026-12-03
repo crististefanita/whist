@@ -5118,11 +5118,72 @@ testChanges:
 
 <a id="gov-shared-source-hardening"></a>
 <details>
-<summary>Calificarea algoritmilor comuni și a lotului de surse</summary>
+<summary>Ramura engleză: calificarea algoritmilor comuni și a lotului de surse</summary>
 
 ```yaml
 testChanges:
   - id: GOV-SHARED-SOURCE-HARDENING
+    status: VERIFIED
+    base: 0f4f588dbc18aec6cc74a10fa84128aae7b08324
+    expires: 2027-01-03
+    reason: >-
+      Califică delegarea algoritmilor Java comuni și lotul AST unic, păstrând markerii, pragurile, mesajele native, inventarul și autoritatea probelor Whist.
+    proof: "mvn -o -Datf.test.heap.max=512m -pl atf-tests -am -Dtest=DocumentationGovernanceCliComponentTest,DocumentationPolicyGovernanceTest,DocumentationOwnershipComponentTest,FeedbackIndexGovernanceTest,FeedbackIndexUnitTest,DocumentationAnchorGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLanguageComponentTest,GovernanceLibraryAdoptionTest,AtfSourceQualityGovernanceTest,JvmInventoryCliComponentTest,PlatformLibraryIntegrityTest,GradleAuditGovernanceTest,ModuleBoundaryGovernanceTest,PackageCohesionGovernanceTest,JavaMethodSpacingUnitTest,JavaMethodSpacingComponentTest,TestLayerGovernanceTest,TestLayerSyntaxTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#standaloneCompilerUsesThePinnedBridgeAndRejectsAMissingJar
+      negative:
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership
+    paths:
+      - pom.xml
+      - atf-tests/pom.xml
+      - lib/library-provenance.json
+      - lib/atf-core-1.0.0-c6.jar
+      - lib/atf-core-1.0.0-c6.pom
+      - lib/atf-governance-kit-1.0.0-g3.jar
+      - lib/atf-governance-kit-1.0.0-g3.pom
+      - lib/README.Governance.md
+      - lib/README.Core.md
+      - atf-tests/src/main/java/atf/tests/quality/QualityXml.java
+      - atf-tests/src/main/java/atf/tests/quality/NativeQualityReports.java
+      - atf-tests/src/main/java/atf/tests/quality/MavenQualitySources.java
+      - atf-tests/src/main/java/atf/tests/quality/gradle/GradleQualityInventory.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/gradle/GradleQualityInventoryComponentTest.java
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationInventory.java
+      - atf-tests/src/main/java/atf/tests/documentation/ownership/DocumentationOwnershipRules.java
+      - atf-tests/src/main/java/atf/tests/documentation/policy/FeedbackIndexRules.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/main/java/atf/tests/jvm/AtfJavaSourceInventory.java
+      - atf-tests/src/main/java/atf/tests/jvm/JavaMethodSpacing.java
+      - atf-tests/src/main/java/atf/tests/jvm/JvmArchitecture.java
+      - atf-tests/src/main/java/atf/tests/jvm/JvmSourceInventory.java
+      - atf-tests/src/main/java/atf/tests/jvm/PackageCohesionRules.java
+      - atf-tests/src/main/java/atf/tests/jvm/SourceQualityRules.java
+      - atf-tests/src/test/java/atf/tests/governance/source/JavaTestDeclarations.java
+      - atf-tests/src/test/java/atf/tests/governance/source/TestLayerRules.java
+      - atf-tests/src/test/java/atf/tests/governance/source/ParserCostProbe.java
+      - atf-tests/src/test/java/atf/tests/governance/source/TestLayerSyntaxTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/gradle/GradleAuditGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/android/AndroidJavaApiGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java
+      - docs/ATF_Governance_Library.md
+      - docs/governance/ATF_TestChangesBaseline.md
+      - docs/feedback/ATF_Governance.md
+      - docs/feedback/README.md
+      - atf-tests/README.md
+```
+
+</details>
+
+<a id="gov-shared-source-hardening-ro"></a>
+<details>
+<summary>Ramura română: calificarea algoritmilor comuni și a lotului de surse</summary>
+
+```yaml
+testChanges:
+  - id: GOV-SHARED-SOURCE-HARDENING-RO
     status: VERIFIED
     base: a00af25f6b00e86f8b5ad683df7713c46a445487
     expires: 2027-01-03
