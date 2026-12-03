@@ -791,7 +791,18 @@ Păstrează raportul `component-report.html` lângă chitanța originală. Nu ma
 
 ## Calificarea analizei comune a surselor
 
-Implementarea mută inventarul, regulile Java, spațierea, coeziunea și faptele adnotărilor în biblioteca comună. Whist păstrează profilul, oracolele native și protocolul probelor originale. Calificarea acestui pas este deschisă; rezultatele istorice de mai sus nu sunt refolosite pentru sursa nouă.
+Implementarea mută inventarul, regulile Java, spațierea, coeziunea și faptele adnotărilor în biblioteca comună. Whist păstrează profilul, oracolele native și protocolul probelor originale. Schimbarea revizuită este calificată prin propriile dovezi legate de surse; rezultatele istorice de mai sus își păstrează domeniul original.
 
-Controlul revizuit este în [registrul verificat](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). Probele originale pentru aceste surse rămân necesare.
+Controlul revizuit este în [registrul verificat](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). Ambele ediții au trecut 138 de cazuri native de guvernanță din selecția delimitată și cele trei verificări originale controlate. Toate cele 693 de fișiere de test din amonte și toate declarațiile native originale din fișierele modificate sunt păstrate. Inventarul Java admis conține 1,067 de fișiere.
 
+<details>
+<summary>Acceptanța originală legată de surse</summary>
+
+- Sursa generației: `d84b841fb87f8c300ff982d86a31f4a7e4956cee`.
+- Baza reviziei: `3ff470d1a89370dbb6ed977ffcc291d1db360123`.
+- SHA-256 al raportului HTML Extent original: `3766430de6ef9e7347d0422038e0d86366de16c4739c55a424a45aed61558111`.
+- Autoritate portabilă: `ATF_TEST_CHANGE_PROOF_ROOT/GOV-SHARED-SOURCE-HARDENING/proof.json`.
+
+Păstrează raportul original lângă chitanța sa. Schimbările protejate ulterioare cer în continuare admiterea normală legată de surse; aceste dovezi nu califică fluxuri de produs sau randarea nativă.
+
+</details>
