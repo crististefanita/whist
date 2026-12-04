@@ -61,11 +61,11 @@ Calea de producție rămâne un lansator PowerShell determinist, cu checkpoint-u
 
 [Recuperarea probelor statice](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) și [recuperarea invocărilor](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) acoperă lansatorul determinist. [Pilotul LangGraph](../../release-tools/src/test/resources/langgraph-shadow/) poate salva checkpointul rutelor și relua comparația într-un proces nou, cu aceiași octeți ai dovezilor.
 
-[Calificarea release-ului](../testing/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph) definește contractele stabile de reluare și selecție pe platformă.
+[Pilotul opțional de recuperare a verdictului](../testing/ATF_QualificationExecution.md#rag-verdict-recovery) rulează comenzile reale de verificare a dovezilor, evaluare și admitere a verdictului. Reia rularea de după o etapă admisă, cu intrările originale și octeții exacți ai verdictului legați de recipise. [Controlul recuperării etapelor](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) acoperă ambele limite controlate și respinge înregistrările invalide ale etapelor înainte de executarea comenzii.
 
 | Prioritate | Lacună delimitată | Criteriu de închidere |
 |---|---|---|
-| P2 | Pilotul reia o comparație legată de încercare. Recuperarea comenzilor reale și paritatea verdictelor fac parte din adoptare. | Întrerupeți aceleași etape reale în rulări pereche. Comparați selecțiile, identitățile rapoartelor și ale invocărilor JUnit, precum și verdictele, verificați păstrarea lucrului acceptat și aplicați pragurile de adoptare din ghid. |
+| P2 | Dovezile pentru verdictul cu acces doar la citire acoperă un pilot delimitat. Recuperarea mai largă a release-ului și decizia de performanță rămân deschise. | Comparați calea deterministă și graful la limitele de etapă cerute, cu dovezi neschimbate și cazuri reprezentative gata de revizie și blocate. Verificați reutilizarea etapelor admise, paritatea verdictului și a identităților raport/JUnit, precum și pragurile de timp din ghid. |
 
 Lansatorul fixează fiecare plan nou de reutilizare pe încercarea sa și verifică octeții planului înaintea deciziilor de reutilizare. [Controlul verificat](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) acoperă producătorul determinist, admiterea în RAG și contractul fișierului checkpoint.
 

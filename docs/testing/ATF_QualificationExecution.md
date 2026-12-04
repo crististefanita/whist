@@ -34,6 +34,7 @@ flowchart LR
     RAG -->|transmite| VERIFY[Java verify-rag]
     VERIFY -->|informează| REVIEW[Revizie umană]
     RUN -.->|plan de reutilizare și recipisă| PILOT[Pilot LangGraph opțional]
+    RECOVER[Recuperare opțională a verdictului cu LangGraph] -.->|lansează etapele existente| ADMIT
 ```
 
 <details>
@@ -43,6 +44,7 @@ flowchart LR
 - Lansatorul deține execuția și scrierea checkpoint-urilor.
 - RAG calculează verdictul consultativ pe baza dovezilor citate. Revizia umană decide promovarea.
 - Pilotul LangGraph citește înregistrările componentelor și afișează comparația rutelor la ieșirea standard.
+- Pilotul de recuperare a verdictului rulează comenzile existente cu acces doar la citire și păstrează recipisele etapelor admise.
 
 </details>
 
@@ -83,7 +85,35 @@ node $Shadow --resume $Checkpoint @Inputs
 - `--resume` verifică hash-urile celor trei intrări, codul pilotului, fișierul cu dependențe fixate și legarea la încercarea lansatorului. Restaurează același fir, execută doar comparația și păstrează checkpointul pentru reluări ulterioare.
 - Pilotul compară rutele salvate cu intrările originale și verifică nodul executat pe fluxul de actualizări LangGraph. Intrările schimbate, proveniența străină, starea alterată sau o limită de execuție neașteptată opresc observația.
 
-Checkpointul salvat acoperă această etapă de observație. Execuția persistentă a comenzilor reale și paritatea recipiselor de release fac parte din adoptare. [Checkpointuri LangGraph](https://docs.langchain.com/oss/javascript/langgraph/checkpointers)
+Checkpointul salvat acoperă observația rutelor. [Checkpointuri LangGraph](https://docs.langchain.com/oss/javascript/langgraph/checkpointers)
+
+<a id="rag-verdict-recovery"></a>
+
+### Verificarea recuperării verdictului RAG cu acces doar la citire
+
+Graful lansează aceleași comenzi Java, Node și Java ca lansatorul determinist. Pregătiți fiecare probă cu aceste intrări.
+
+- O instalare externă a pilotului cu versiunea SDK fixată și un checkout curat la un commit fixat.
+- Candidatul original, copia fixată a sursei și planul de calificare.
+- Un director extern gol pentru fiecare probă neîntreruptă sau întreruptă.
+
+```powershell
+$Recovery = Join-Path $PilotRoot 'release-recovery.mjs'
+$RagInputs = @('--run-root', $VerdictRun, '--project-root', $ProjectRoot,
+  '--candidate-dir', $CandidateDir, '--source-root', $SourceSnapshotDir,
+  '--plan-file', $QualificationPlan)
+node $Recovery @RagInputs --stop-after admit-evidence
+node $Recovery @RagInputs --resume --stop-after evaluate
+node $Recovery @RagInputs --resume
+```
+
+- Adăugați `--github-retention-file` cu calea observației când verificați un dosar publicat. Adăugați `--maven` cu calea executabilului Maven când cel implicit este nepotrivit. Păstrați argumentele de intrare la fiecare reluare.
+- `admit-evidence` verifică fișierele declarate ale candidatului. `evaluate` scrie verdictul cu acces doar la citire. Ultima etapă admite exact acel verdict prin `verify-rag` în Java.
+- Codul `75` indică o oprire cerută după salvarea etapei. Rularea încheiată returnează `0` pentru `READY_FOR_HUMAN_REVIEW` sau `2` pentru `BLOCKED`, după admiterea în Java.
+- Reluarea verifică identitatea rulării, amprentele candidatului și sursei, recipisele etapelor în ordine și SHA-256 exact al verdictului dacă evaluarea s-a încheiat. Se execută doar etapele fără dovezi admise. O întrerupere înainte de salvarea recipisei unei etape poate impune repetarea acelei etape.
+- Oprirea controlată eliberează blocarea exclusivă a execuției. O închidere forțată poate lăsa blocarea și o comandă copil activă. Recuperarea unei comenzi în curs rămâne un criteriu de adoptare.
+- Pilotul lasă execuția suitelor, semnarea, promovarea și publicarea în responsabilitatea fluxului de release. Evaluatorul determinist deține verdictul, iar procesul de release păstrează revizia umană.
+- Pentru un release arhivat, păstrați datele originale ale dovezilor. O evaluare nouă poate bloca justificat dosarul când dovezile GitHub sau Android au expirat. Păstrați blocajele curente în comparație și consemnați separat verdictul istoric original. Reluarea unui verdict publicat gata de revizie cere ca observația GitHub să rămână în intervalul de prospețime.
 
 ### Criterii de adoptare
 
@@ -179,8 +209,9 @@ Fixați baza, commitul candidat și inventarul sursei pentru fiecare comparație
 | Planificarea pe diff-ul real | Folosiți un `source-inputs.json` fixat și o cale nouă pentru rezultatul selecției. Păstrați baza, candidatul și grupurile selectate alături de recipisa de timp. |
 | Calificarea componentelor selectate | Transmiteți grupurile de componente din selecție și `-PinnedSourceInputs` lansatorului. Folosiți `-ReuseFrom` cu directorul recipiselor admise. Comparați fazele de pregătire, reutilizare și execuție din `timing.json`, alături de plan și de recipisa finală. |
 | Observația pilotului cu reluare | Măsurați comparația directă, `--pause` și `--resume` în procese separate, cu aceleași intrări v3. Folosiți căi externe noi pentru checkpoint la repetarea probei. Comparați observațiile directe și reluate și înregistrați durata fiecărui proces. |
+| Recuperarea verdictului cu acces doar la citire | Pentru același candidat, aceeași sursă și același plan, comparați lansatorul determinist, graful neîntrerupt și ambele puncte de oprire. Înregistrați fiecare invocare, hash-ul recipisei și durata. Comparați verdictul, trimiterile la dovezi, grupurile selectate și identitățile probelor originale. Păstrați identitățile Extent și JUnit din dosarul de intrare. |
 
-O probă a pilotului măsoară doar observația rutelor. Recuperarea completă și promovarea urmează criteriile de adoptare și procesul determinist de calificare.
+Raportați timpii verdictului cu acces doar la citire separat de calificare. Adoptarea recuperării pentru un set mai larg de comenzi cere aplicarea criteriilor pereche de mai sus pe întregul lor domeniu de execuție.
 
 
 ## Preflight Android

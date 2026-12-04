@@ -1,0 +1,147 @@
+import { randomUUID } from 'node:crypto';
+import { lstat, open, readFile, realpath, unlink } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { publishCheckpoint, readCheckpoint, sha256Of } from './checkpoint.mjs';
+import { assertExternalRunRoot, releaseRecoveryInputs, runReleaseStage, verifyReleaseStageReceipt } from './release-recovery-inputs.mjs';
+
+const stages = ['admit-evidence', 'evaluate', 'verify-verdict'];
+const verdicts = new Map([[0, 'READY_FOR_HUMAN_REVIEW'], [2, 'BLOCKED']]);
+const stageFilename = (index, stage) => `0${index + 1}-${stage}.json`;
+
+async function exists(file) {
+  return lstat(file).then(() => true, error => {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  });
+}
+
+function validateStage(stage, outcome, evaluation) {
+  if (stage === 'admit-evidence') {
+    if (outcome?.exitCode !== 0) throw new Error('RELEASE_RECOVERY_EVIDENCE_REJECTED');
+    return;
+  }
+  if (!outcome || verdicts.get(outcome.exitCode) !== outcome.verdict
+      || !verdicts.has(outcome.exitCode) || !/^[a-f0-9]{64}$/.test(outcome.verdictSha256 ?? '')) {
+    throw new Error('RELEASE_RECOVERY_VERDICT_RECEIPT');
+  }
+  if (stage === 'verify-verdict' && (outcome.exitCode !== evaluation?.exitCode
+      || outcome.verdict !== evaluation.verdict || outcome.verdictSha256 !== evaluation.verdictSha256)) {
+    throw new Error('RELEASE_RECOVERY_VERDICT_CHANGED');
+  }
+}
+
+async function runLangGraph({ pending, dispatch }) {
+  if (!pending.length) return;
+  const { Annotation, END, START, StateGraph } = await import('@langchain/langgraph');
+  const graph = new StateGraph(Annotation.Root({ completed: Annotation() }));
+  for (const stage of pending) {
+    graph.addNode(stage, async ({ completed }) => {
+      await dispatch(stage);
+      return { completed: completed + 1 };
+    });
+  }
+  graph.addEdge(START, pending[0]);
+  pending.forEach((stage, index) => graph.addEdge(stage, pending[index + 1] ?? END));
+  const state = await graph.compile().invoke({ completed: 0 });
+  if (state.completed !== pending.length) throw new Error('RELEASE_RECOVERY_GRAPH_INCOMPLETE');
+}
+
+export async function executeReleaseFlow({ root, binding, resume = false, stopAfter, execute,
+  verifyReceipt = async () => {}, graphRunner = runLangGraph }) {
+  root = await realpath(root);
+  await assertExternalRunRoot(root);
+  if (stopAfter !== undefined && !stages.slice(0, -1).includes(stopAfter)) throw new Error('RELEASE_RECOVERY_STOP_BOUNDARY');
+  const runFile = join(root, 'run.json');
+  const runBinding = { kind: 'WHIST_LANGGRAPH_RELEASE_FLOW', root, binding };
+  const leasePath = join(root, 'execution.lock');
+  const lease = await open(leasePath, 'wx', 0o600);
+  try {
+    if (!resume) {
+      if (await exists(join(root, 'verdict.json'))) throw new Error('RELEASE_RECOVERY_PREEXISTING_VERDICT');
+      for (const [index, stage] of stages.entries()) {
+        if (await exists(join(root, stageFilename(index, stage)))) throw new Error('RELEASE_RECOVERY_PREEXISTING_RECEIPT');
+      }
+      await publishCheckpoint(runFile, runBinding, { runId: randomUUID() });
+    }
+    const { runId } = await readCheckpoint(runFile, runBinding);
+    const receipts = [];
+    let previousSha256 = sha256Of(await readFile(runFile));
+    const receiptBinding = stage => ({ runId, stage, previousSha256 });
+    const readAccepted = async (stage, file) => {
+      const { outcome, elapsedMs } = await readCheckpoint(file, receiptBinding(stage));
+      validateStage(stage, outcome, receipts[1]?.outcome);
+      if (!Number.isFinite(elapsedMs) || elapsedMs < 0) throw new Error('RELEASE_RECOVERY_STAGE_TIME');
+      await verifyReceipt(stage, outcome);
+      const sha256 = sha256Of(await readFile(file));
+      receipts.push({ stage, outcome, elapsedMs, sha256 });
+      previousSha256 = sha256;
+    };
+    for (const [index, stage] of stages.entries()) {
+      const file = join(root, stageFilename(index, stage));
+      if (!await exists(file)) continue;
+      if (receipts.length !== index) throw new Error('RELEASE_RECOVERY_RECEIPT_GAP');
+      await readAccepted(stage, file);
+    }
+    const reused = receipts.map(row => row.stage);
+    const end = stopAfter === undefined ? stages.length : stages.indexOf(stopAfter) + 1;
+    if (stopAfter && end <= reused.length) throw new Error('RELEASE_RECOVERY_STOP_ALREADY_ACCEPTED');
+    const pending = stages.slice(reused.length, end);
+    await graphRunner({ pending, dispatch: async stage => {
+      const index = receipts.length;
+      if (stage !== stages[index] || index >= end) throw new Error('RELEASE_RECOVERY_STAGE_ORDER');
+      const started = performance.now();
+      const outcome = await execute(stage);
+      validateStage(stage, outcome, receipts[1]?.outcome);
+      await verifyReceipt(stage, outcome);
+      const file = join(root, stageFilename(index, stage));
+      await publishCheckpoint(file, receiptBinding(stage), { outcome, elapsedMs: performance.now() - started });
+      await readAccepted(stage, file);
+    } });
+    if (receipts.length !== end) throw new Error('RELEASE_RECOVERY_INCOMPLETE');
+    return { status: end === stages.length ? 'COMPLETE' : 'PAUSED', runId,
+      reused, executed: receipts.slice(reused.length).map(row => row.stage), receipts,
+      verdict: receipts[1]?.outcome.verdict ?? null };
+  } finally {
+    await lease.close();
+    await unlink(leasePath);
+  }
+}
+
+function parseArgs(args) {
+  const optionNames = new Map([
+    ['--run-root', 'root'], ['--project-root', 'project'], ['--candidate-dir', 'candidate'],
+    ['--source-root', 'source'], ['--plan-file', 'plan'], ['--github-retention-file', 'retention'],
+    ['--maven', 'maven'], ['--stop-after', 'stopAfter'], ['--resume', 'resume']
+  ]);
+  const options = {};
+  for (let index = 0; index < args.length; index += 1) {
+    const option = optionNames.get(args[index]);
+    if (!option || Object.hasOwn(options, option)) throw new Error('RELEASE_RECOVERY_ARGUMENTS');
+    const value = option === 'resume' ? true : args[++index];
+    if (!value || value.startsWith?.('--')) throw new Error('RELEASE_RECOVERY_ARGUMENTS');
+    options[option] = value;
+  }
+  if (['root', 'project', 'candidate', 'source', 'plan'].some(name => !options[name])) {
+    throw new Error('RELEASE_RECOVERY_ARGUMENTS');
+  }
+  return options;
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  try {
+    const started = performance.now();
+    const options = parseArgs(process.argv.slice(2));
+    const inputs = await releaseRecoveryInputs(options);
+    const inputAdmissionMs = performance.now() - started;
+    const result = await executeReleaseFlow({ ...options, root: inputs.root, binding: inputs.binding,
+      execute: stage => runReleaseStage(inputs, stage),
+      verifyReceipt: (stage, outcome) => verifyReleaseStageReceipt(inputs, stage, outcome)
+    });
+    console.log(JSON.stringify({ ...result, inputAdmissionMs, elapsedMs: performance.now() - started }));
+    process.exitCode = result.status === 'PAUSED' ? 75 : result.receipts.at(-1).outcome.exitCode;
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}
