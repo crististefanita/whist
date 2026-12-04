@@ -829,12 +829,19 @@ Prima rulare a componentelor pe Windows a evidențiat și două limite ale mediu
 
 ## GOV-QUALITY-DECODER-20261203 — decodarea rapoartelor native
 
-Whist folosește modelul Governance Kit G6 pentru schemele rapoartelor native. Inventarul claselor, pragul CPD și asocierea constatărilor cu fișierele rămân reguli ale proiectului.
+Whist folosește modelul Governance Kit G6 pentru rapoartele native. Inventarul claselor, pragul CPD și asocierea constatărilor cu fișierele aparțin proiectului.
 
-- Cele șase cazuri pozitive și cele trei controale negative au trecut în lansatorul de componente, inclusiv refuzul dovezilor nevalide ale producătorului, al cititorilor necunoscuți și al unui JAR lipsă.
-- Cele 1710 intrări comune și-au păstrat consumatorii. Modificările simulate ale celor cinci intrări comune de publicare au selectat toate cele șapte colecții de guvernanță.
-- Sursa executată a fost `001f30ac07b11cf2e3b704b972decb77e17cb71b`. Raportul Extent are SHA-256 `79b9d769c34c80586a42fc4032bc48be9536769d56dc6312b909d5732344179f`.
+- Cele șase probe pozitive și cele trei controale negative au trecut în lansatorul de componente.
+- Cele 1709 căi comune și-au păstrat consumatorii. Modificările simulate ale celor cinci intrări de publicare au selectat toate cele șapte colecții.
+- Sursa verificată este `e0b6ed8ef924ebceb5bfdaf11555e571cb041c37`. Raportul Extent are SHA-256 `3282412249a746dbd2a364f28b16d26fd1a688224fb3854394fd92fabc812485`.
 
-În ediția EN, prima încercare pe sursa revizuită a depășit limita de 45 s a probei de reutilizare a rapoartelor. Lansatorul a verificat opt capturi originale și a reexecutat cazul rămas pe aceeași sursă. Păstrați și raportul încercării eșuate pentru diagnostic.
+În revizia EN anterioară, proba de reutilizare a depășit limita de 45 s. Lansatorul a verificat opt capturi originale și a reexecutat cazul rămas pe aceeași sursă.
 
-Arhiva păstrează `GOV-QUALITY-DECODER-20261203-RO/proof.json` și raportul HTML original. [Registrul tehnic](../governance/ATF_TestChangesBaseline.md) identifică selecția executată.
+## GOV-RECORDS-HISTORY-20261204 — observarea istoricului scorului
+
+Verificările de componente și scenariul de lansare folosesc același cititor din `records.history`. Pachetul `records` are opt fișiere directe și respectă limita proiectului.
+
+- Trei probe pozitive și două controale negative verifică citirea în ambele limbi, scorurile nevalide și limita pachetului.
+- Cele șase metode din `RecordsFixturesComponentTest` au trecut și în modulul Android. Ghidul de analiză statică separă acum pachetul PMD de pașii de verificare.
+
+Raportul Extent al controlului are SHA-256 `f673831f2a7b3d0670053602aa7d62e97667a30b2ed503e324b94676131eb0ac`. [Registrul tehnic](../governance/ATF_TestChangesBaseline.md) identifică selecțiile și sursele protejate.
