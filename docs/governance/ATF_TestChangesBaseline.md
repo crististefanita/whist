@@ -5343,3 +5343,77 @@ testChanges:
 ```
 
 </details>
+
+## GOV-QUALITY-DECODER-20261203 — shared native-report decoding
+
+Bounded plan for original proof generation. Register status does not replace execution, evidence verification or qualification of all collections required for release.
+
+<details>
+<summary>Technical control — main</summary>
+
+```yaml
+testChanges:
+  - id: GOV-QUALITY-DECODER-20261203
+    status: VERIFIED
+    base: 9d5327cbcbd8f02a4e1992e88a543d7cbb7fee8a
+    expires: 2026-12-17
+    reason: >-
+      Delegate native schemas and report facts to the common decoder while retaining exact source and bytecode enrollment, class-level SpotBugs locations, CPD occurrences, original diagnostics and negative/repair evidence.
+    proof: "mvn -o -Datf.test.heap.max=512m -pl atf-tests -am -Dtest=NativeQualityReportUnitTest,NativeQualityReportComponentTest,GovernanceLibraryAdoptionTest,AtfCollectionOwnershipComponentTest,DocumentationProseGovernanceTest,DocumentedModuleMapGovernanceTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.governance.source.quality.NativeQualityReportComponentTest#nativeFindingsRemainObservationsWithOriginalLocations
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#consumerSourcesCannotShadowTheSharedImplementation
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#standaloneCompilerUsesThePinnedBridgeAndRejectsAMissingJar
+      negative:
+        - atf.tests.governance.source.quality.NativeQualityReportComponentTest#cliRejectsFailedProducersMissingMetadataAndStaleReports
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership
+    paths:
+      - pom.xml
+      - atf-tests/src/main/java/atf/tests/quality/NativeQualityReports.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>
+
+<details>
+<summary>Technical control — main_RO</summary>
+
+```yaml
+testChanges:
+  - id: GOV-QUALITY-DECODER-20261203-RO
+    status: VERIFIED
+    base: 4d843200c9fd0f74d7cd44d7990b1546fc49c881
+    expires: 2026-12-17
+    reason: >-
+      Delegate native schemas and report facts to the common decoder while retaining exact source and bytecode enrollment, class-level SpotBugs locations, CPD occurrences, original diagnostics and negative/repair evidence.
+    proof: "mvn -o -Datf.test.heap.max=512m -pl atf-tests -am -Dtest=NativeQualityReportUnitTest,NativeQualityReportComponentTest,GovernanceLibraryAdoptionTest,AtfCollectionOwnershipComponentTest,DocumentationProseGovernanceTest,DocumentedModuleMapGovernanceTest,AtfSourceQualityGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.governance.source.quality.NativeQualityReportComponentTest#nativeFindingsRemainObservationsWithOriginalLocations
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#consumerSourcesCannotShadowTheSharedImplementation
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#standaloneCompilerUsesThePinnedBridgeAndRejectsAMissingJar
+      negative:
+        - atf.tests.governance.source.quality.NativeQualityReportComponentTest#cliRejectsFailedProducersMissingMetadataAndStaleReports
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+        - atf.tests.governance.library.GovernanceLibraryAdoptionTest#renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership
+    paths:
+      - pom.xml
+      - atf-tests/src/main/java/atf/tests/quality/NativeQualityReports.java
+      - atf-tests/src/test/java/atf/tests/governance/source/quality/NativeQualityReportUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>

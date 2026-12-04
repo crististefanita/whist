@@ -270,7 +270,7 @@
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java": "24d8c43dd9c9797acc08d684000d0671f86631c460397aecff3c21a85f1f3096",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/web/WebReleaseDossierComponentTest.java": "068bf3da875eda4707dcf80b56ac511a1f5873beb5a0dac2b72ac6da9e5590a1",
     "atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyGovernanceTest.java": "649fc49efe09e8c9778dae1fa2d80bb88abb9c80eeb75e35726c8cc47f3f595a",
-    "atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java": "91a2d14085021d3fdf849a2ac7773732b709289a44276f3e47cf52774335da18",
+    "atf-tests/src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java": "6e1cc25fe7d9b4cc2a51f23b0ab640309986d6423c16493e4e3163b1f52b7e92",
     "atf-tests/src/test/java/atf/tests/governance/source/AtfSourceQualityGovernanceTest.java": "c9995912963792c80af78b8bdbefca7e6c0a0d48e41f1b0cd9da2fcb30d2ed86",
     "atf-tests/src/test/java/atf/tests/governance/source/ModuleBoundaryGovernanceTest.java": "e8452876d3ebec8feeebfd3421637f6c4fdcca7b751a9461f533bfd0efabfeee",
     "atf-tests/src/test/java/atf/tests/governance/source/PackageCohesionGovernanceTest.java": "05ca549380948e4a7ac679a0daa4ffc012e56aea01ecac0b99297f01992dbdf3",

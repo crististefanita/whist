@@ -16,6 +16,16 @@ Native analyzers supply source-level and bytecode observations. Governance prote
 
 The [parent profile](../../pom.xml) declares the native producers. [Policy admission](../../atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java) rejects changed versions, missing test scope, suppressed processing errors and unreviewed exclusions. Ordinary governance checks this contract; report generation is explicitly selected.
 
+## Shared decoder and Whist policy
+
+The selected Governance Kit decodes native analyzer schemas, versions, producer errors, finding locations and duplicate occurrences. Whist retains its reviewed enrollment and presentation rules.
+
+- Checkstyle and CPD must include exactly the admitted source inventory; SpotBugs must include exactly the declared bytecode roots.
+- SpotBugs keeps its class-level location with line zero. CPD retains each original occurrence and the 100-token minimum.
+- Local diagnostics retain the `QUALITY-*` identity and owner guide. Findings remain observations; incomplete producers cannot qualify analysis.
+
+Local implementations still validate Maven build-helper eligibility and decode the Gradle compiler inventory. They reuse shared secure XML, source inventory and canonical path admission; project source-set mappings remain Whist policy.
+
 ## From source to repair
 
 ```mermaid

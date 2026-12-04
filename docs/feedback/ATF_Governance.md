@@ -825,3 +825,11 @@ The initial component run on Windows also exposed two fixture limits.
 
 - Git could not index deeply nested fixture files. A process-local long-path setting admitted the same file in isolation.
 - Some Android presentation checks reached their browser or process deadline. Their original reports remain open for release qualification.
+
+## GOV-QUALITY-DECODER-20261203 — adoption in progress
+
+The review identified duplicate native-schema decoding. The proposed adapter retains Whist policy and calls the common model in the selected library.
+
+- Preserve every original native declaration and extend negative/repair evidence inside existing methods.
+- Review actual topology, consumers and reader seals before generating new evidence.
+- Native qualification and original proof verification remain required; historical reports do not qualify the change.
