@@ -24,6 +24,7 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 - [Reluarea unui control](../governance/ATF_TestChanges.md#reluarea-unui-control-static-al-probei) acoperă întreruperea înaintea creării directorului controlului, reutilizarea compilării calificate și admiterea dovezilor originale.
 - [Recuperarea lotului](../governance/ATF_TestChanges.md#reluarea-unui-lot-de-probe) acoperă reutilizarea pe control, dovezile originale și reluarea conservatoare după schimbarea sursei.
+- [Controlul bazei cititorilor](../governance/ATF_TestChangesBaseline.md#rag-reader-baseline-proof) acoperă admiterea topologiei curente, reutilizarea limitată la consumatori și selecția conservatoare la schimbarea politicii.
 
 ## Proprietatea uneltelor de release și semnarea locală
 

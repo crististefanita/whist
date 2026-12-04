@@ -60,6 +60,10 @@ Politica topologiei fixează populațiile furnizorilor, muchiile executabile, ti
 | Sigiliu lipsă, învechit sau străin; consumator necunoscut; inventar schimbat fără explicație | Calificare ATF completă. |
 | Origine istorică fără inventarul separat al sigiliilor | Admitere conservatoare; rapoartele vechi nu se reetichetează. |
 
+Actualizarea topologiei stabilește o nouă bază de admitere. Dovezile dintr-o altă politică impun în continuare o selecție conservatoare. Reutilizarea selectivă se reia pentru modificările revizuite ale corpurilor cititorilor când ambele copii ale sursei folosesc aceeași politică de topologie admisă.
+
+Testele de dependențe reutilizează manifestul de sursă verificat când acesta este legat de copia de execuție. Rulările independente capturează inventarul direct.
+
 Comanda de propunere, numai pentru citire, folosește un inventar proaspăt al sursei și scrie două fișiere noi în afara checkout-ului:
 
 ```powershell

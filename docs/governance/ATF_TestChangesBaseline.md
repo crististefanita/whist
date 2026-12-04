@@ -41,6 +41,35 @@ flowchart LR
 
 ## Controale verificate
 
+<a id="rag-reader-baseline-proof"></a>
+
+<details>
+<summary><strong>RAG — admiterea topologiei cititorilor și a sigiliilor</strong></summary>
+
+```yaml
+testChanges:
+  - id: RAG-READER-BASELINE
+    status: VERIFIED
+    base: c0db442ea2829dd738d00a0c3c981bf533a382a3
+    expires: 2027-01-03
+    reason: Recalifică topologia curentă a dependențelor și corpurile cititorilor. Demonstrează reutilizarea selectivă pentru admiterea comună și revenirea la selecția conservatoare între revizii ale topologiei. Leagă intrările testelor de dependențe de recipisa copiei de execuție și respinge modificarea manifestului.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers,AtfCollectionOwnershipComponentTest#reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports,AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports
+      negative:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - atf-tests/tools/atf-dependency-fixture.mjs
+```
+
+</details>
+
 <a id="rag-21-hard-stop-proof"></a>
 
 <details>
