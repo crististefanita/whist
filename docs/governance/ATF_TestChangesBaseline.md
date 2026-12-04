@@ -39,6 +39,35 @@ flowchart LR
 
 ## Verified controls
 
+<a id="rag-21-verdict-recovery-proof"></a>
+
+<details>
+<summary>RAG-21 — release verdict recovery</summary>
+
+```yaml
+testChanges:
+  - id: RAG-21-VERDICT-RECOVERY
+    status: VERIFIED
+    base: aa4f9560bc4cd8cad89623eb24a58cce0e0c5cea
+    expires: 2027-01-03
+    reason: Qualify the read-only verdict pilot at both accepted command boundaries. Reject foreign or altered stage receipts before running another command.
+    proof: 'mvn -o -pl release-tools -am "-Dtest=LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses,LangGraphReleaseRecoveryComponentTest#rejectsTamperedOrForeignRecoveryBeforeCommands" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.release.tools.LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses
+      negative:
+        - atf.release.tools.LangGraphReleaseRecoveryComponentTest#rejectsTamperedOrForeignRecoveryBeforeCommands
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/scripts/Invoke-ReleaseRag.ps1
+      - release-tools/src/test/java/atf/release/tools/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+```
+
+</details>
+
 <a id="rag-21-attempt-proof"></a>
 
 <details>

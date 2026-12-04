@@ -61,11 +61,11 @@ The production path remains a deterministic PowerShell stage runner with source-
 
 [Static proof recovery](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) and [invocation recovery](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) cover the deterministic runner. The [LangGraph shadow](../../release-tools/src/test/resources/langgraph-shadow/) can save the routing checkpoint, then resume comparison in a new process using the same evidence bytes.
 
-[Release qualification](../testing/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) owns the stable contracts for resume and platform-aware selection.
+The [opt-in verdict recovery pilot](../testing/ATF_QualificationExecution.md#rag-verdict-recovery) executes the real evidence, evaluator and verdict-admission commands. It resumes after an admitted stage, with the original staged inputs and exact verdict bytes bound to its receipts. The [stage recovery control](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) covers both controlled boundaries and rejects invalid stage records before command execution.
 
 | Priority | Bounded gap | Closure criterion |
 |---|---|---|
-| P2 | The shadow resumes a bound comparison. Recovery of real commands and verdict parity remain adoption work. | Interrupt the same real stages in paired runs. Compare selections, report and JUnit identities and verdicts, verify that accepted work is retained, and apply the adoption thresholds in the execution guide. |
+| P2 | Evidence for the read-only verdict path covers a bounded pilot. Broader release recovery and the performance decision remain open. | Compare the deterministic and graph paths on the required stage boundaries, with unchanged evidence and representative ready and blocked cases. Verify accepted-stage reuse, parity of verdict and report/JUnit identities, and the timing thresholds in the execution guide. |
 
 The runner pins each new reuse plan to its attempt and verifies the plan bytes before taking reuse decisions. The [verified control](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) covers the deterministic producer, RAG admission and checkpoint file contract.
 

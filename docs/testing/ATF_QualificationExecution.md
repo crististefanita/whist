@@ -34,6 +34,7 @@ flowchart LR
     RAG -->|submits| VERIFY[Java verify-rag]
     VERIFY -->|informs| REVIEW[Human review]
     RUN -.->|reuse plan and run receipt| PILOT[Optional LangGraph shadow]
+    RECOVER[Opt-in LangGraph verdict recovery] -.->|dispatches the existing stages| ADMIT
 ```
 
 <details>
@@ -43,6 +44,7 @@ flowchart LR
 - The runner owns execution and checkpoint writes.
 - RAG owns only the cited readiness calculation; human review owns promotion.
 - The LangGraph shadow reads component records and emits a routing comparison to standard output.
+- The verdict recovery pilot runs the existing read-only commands and preserves admitted stage receipts.
 
 </details>
 
@@ -83,7 +85,35 @@ node $Shadow --resume $Checkpoint @Inputs
 - `--resume` checks the three original byte hashes, the pilot and lockfile, and the runner's attempt binding. It restores the same thread, runs only comparison, and leaves the checkpoint available for replay.
 - The pilot checks saved routes against the original inputs and verifies the executed node from LangGraph's update stream. Changed inputs, foreign provenance, altered state or an unexpected boundary stop the observation.
 
-The saved checkpoint covers this observation boundary. Durable execution of real commands and release receipt parity are adoption work. [LangGraph checkpointers](https://docs.langchain.com/oss/javascript/langgraph/checkpointers)
+The saved checkpoint covers the routing observation. [LangGraph checkpointers](https://docs.langchain.com/oss/javascript/langgraph/checkpointers)
+
+<a id="rag-verdict-recovery"></a>
+
+### Exercise recovery on the read-only RAG verdict
+
+The graph dispatches the same Java, Node and Java commands as the deterministic launcher. Prepare each sample with these inputs.
+
+- An external pilot installation with its pinned SDK and a clean checkout at a fixed commit.
+- The original candidate, pinned source snapshot and qualification plan.
+- An empty external run directory for either the uninterrupted or interrupted sample.
+
+```powershell
+$Recovery = Join-Path $PilotRoot 'release-recovery.mjs'
+$RagInputs = @('--run-root', $VerdictRun, '--project-root', $ProjectRoot,
+  '--candidate-dir', $CandidateDir, '--source-root', $SourceSnapshotDir,
+  '--plan-file', $QualificationPlan)
+node $Recovery @RagInputs --stop-after admit-evidence
+node $Recovery @RagInputs --resume --stop-after evaluate
+node $Recovery @RagInputs --resume
+```
+
+- Append `--github-retention-file` with the observation path when checking a published dossier. Append `--maven` with the Maven executable path when the default is unsuitable. Keep the input arguments stable across restarts.
+- `admit-evidence` verifies the declared candidate files. `evaluate` writes the read-only verdict. The last stage admits that exact verdict through Java `verify-rag`.
+- Exit `75` means a requested stop after persisting the stage. Completion returns `0` for `READY_FOR_HUMAN_REVIEW` or `2` for `BLOCKED` after Java admission.
+- Resume verifies the run identity, candidate and source fingerprints, ordered stage receipts and the exact verdict SHA-256 if evaluation already completed. Only stages without accepted evidence can run. An interruption before a stage receipt is saved can require that stage again.
+- The controlled stop releases its exclusive execution lock. A forced exit can leave the lock and an active child command. In-flight recovery remains an adoption criterion.
+- The pilot performs no suite execution, signing, release promotion or publication. The deterministic evaluator owns the verdict and the release process retains human review.
+- For an archived release, preserve original evidence timestamps. A fresh evaluation can legitimately block on stale GitHub or Android evidence. Keep the current blockers in the comparison and keep the original historical verdict separately. Resuming a ready published verdict requires its GitHub observation to remain within the freshness window.
 
 ### Adoption criteria
 
@@ -179,8 +209,9 @@ Pin the baseline, candidate commit and source inventory for each comparison. Kee
 | Actual diff planning | Use a pinned `source-inputs.json` and a new scope output. Keep the scope's baseline, candidate and selected groups beside the timing receipt. |
 | Scoped component qualification | Pass the scope's component groups and `-PinnedSourceInputs` to the component launcher. Use `-ReuseFrom` with the admitted receipt directory. Compare `timing.json` phases for preparation, reuse and execution alongside the plan and final run receipt. |
 | Paired pilot replay | Measure direct comparison, `--pause` and `--resume` in separate processes with the same v3 inputs. Use new external checkpoint paths for repeated samples. Compare the direct and resumed observations and record the time of each process. |
+| Read-only verdict recovery | For the same candidate, source and plan, compare the deterministic launcher, uninterrupted graph and both stop boundaries. Record each invocation, receipt digest and elapsed duration. Compare verdict, citations, selected groups and the original evidence identities. Keep Extent and JUnit identities from the input dossier. |
 
-A pilot sample measures only the routing observation. End-to-end recovery and promotion remain subject to the adoption criteria and the deterministic qualification process.
+Report read-only verdict timings separately from qualification. Adoption of broader command recovery requires the paired criteria above for its full execution scope.
 
 
 ## Preflight Android
