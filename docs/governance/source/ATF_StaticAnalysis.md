@@ -28,7 +28,7 @@ Implementările locale validează încă eligibilitatea Maven build-helper și d
 
 ### Verificarea configurației comune
 
-[Responsabilul Governance Kit](../../../lib/README.md#shared-library-source) publică regulile Checkstyle și PMD în pachetul de unelte.
+Responsabilul Governance Kit publică regulile Checkstyle și PMD în pachetul de unelte.
 
 - Whist folosește `atf.tests.quality` drept pachet PMD.
 - Verificarea indică fișierul și prima linie diferită din `config/quality`. Revizuiți diferența înainte să rulați analizoarele.
