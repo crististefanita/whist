@@ -1,4 +1,3 @@
-import {runFixtureProcess} from './fixture-process.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -9,7 +8,7 @@ import os from 'node:os';
 import {buildAtfDependencyModel, dependencyDecision, atfDependencyPolicyPath, dependencyPattern} from './atf-component-dependencies.mjs';
 import {atfCollections} from './atf-component-ownership.mjs';
 
-import {dependencyFixture as fixture, dependencyDigest as digest} from './atf-dependency-fixture.mjs';
+import {dependencyFixture as fixture, dependencyDigest as digest, liveDependencyInputs} from './atf-dependency-fixture.mjs';
 
 test('dependency graph selects actual Java, Node and PowerShell consumers through transitive edges and cycles', () => {
   const {model} = fixture();
@@ -101,12 +100,34 @@ test('generated module providers retain their producer inputs while undeclared i
   assert.throws(() => model(), /DEPENDENCY_GENERATED_MODULE/);
 });
 
+test('live dependency inventory rejects a one-byte change in the bound source manifest', t => {
+  const runRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'whist-dependency-inventory-'));
+  t.after(() => fs.rmSync(runRoot, {recursive: true, force: true}));
+  const work = path.join(runRoot, 'work'), root = path.join(work, 'project');
+  fs.mkdirSync(root, {recursive: true});
+  const rows = [{path: 'README.md', sha256: digest('readme')}];
+  const manifest = JSON.stringify(rows), sourceFingerprint = digest(manifest);
+  const qualificationContext = {sourceSha256: sourceFingerprint};
+  fs.writeFileSync(path.join(runRoot, 'component-workspace.json'),
+    JSON.stringify({schemaVersion: 2, path: work, sourceFingerprint, qualificationContext}));
+  const receipt = JSON.stringify({schemaVersion: 2, kind: 'live-source-components',
+    inputManifest: 'source-inputs.json', inputCount: rows.length, sourceFingerprint, qualificationContext});
+  const stagedReceipt = path.join(work, 'execution-provenance.json');
+  fs.writeFileSync(path.join(runRoot, 'source-provenance.json'), receipt);
+  fs.writeFileSync(stagedReceipt, receipt);
+  const inputPath = path.join(runRoot, 'source-inputs.json');
+  fs.writeFileSync(inputPath, manifest);
+  assert.deepEqual(liveDependencyInputs(root, runRoot), new Map([['README.md', rows[0].sha256]]));
+  fs.appendFileSync(inputPath, ' ');
+  assert.throws(() => liveDependencyInputs(root, runRoot), /LIVE_DEPENDENCY_INVENTORY_IDENTITY/);
+  fs.writeFileSync(inputPath, manifest);
+  fs.appendFileSync(stagedReceipt, ' ');
+  assert.throws(() => liveDependencyInputs(root, runRoot), /LIVE_DEPENDENCY_INVENTORY_PROVENANCE/);
+});
+
 test('live dependency graph admits the complete catalog and keeps unrelated documentation-rule owners reusable', t => {
   const root = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
-  const rows = JSON.parse(runFixtureProcess('pwsh', ['-NoProfile', '-NonInteractive', '-File',
-    path.join(root, 'scripts/Get-AtfSourceInputs.ps1'), '-SourceRoot', root, '-AsJson'],
-  {encoding: 'utf8', timeout: 30000, maxBuffer: 4 * 1024 * 1024}));
-  const inputs = new Map(rows.map(row => [row.path, row.sha256]));
+  const inputs = liveDependencyInputs(root);
   const policy = JSON.parse(fs.readFileSync(path.join(root, atfDependencyPolicyPath)));
   const model = buildAtfDependencyModel(inputs, file => fs.readFileSync(path.join(root, file)), policy, atfCollections);
   assert.equal(model.closures.size, atfCollections.length);
@@ -119,7 +140,7 @@ test('live dependency graph admits the complete catalog and keeps unrelated docu
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'whist-dependency-proposal-'));
   t.after(() => fs.rmSync(scratch, {recursive: true, force: true}));
   const manifest = path.join(scratch, 'inputs.json'), proposal = path.join(scratch, 'proposal.json');
-  fs.writeFileSync(manifest, JSON.stringify(rows));
+  fs.writeFileSync(manifest, JSON.stringify([...inputs].map(([path, sha256]) => ({path, sha256}))));
   const cli = path.join(root, 'atf-tests/tools/atf-dependency-cli.mjs');
   const result = execFileSync(process.execPath, [cli, manifest, proposal], {encoding: 'utf8', timeout: 30000});
   assert.equal(JSON.parse(result).kind, 'ATF_DEPENDENCY_POLICY_PROPOSAL');

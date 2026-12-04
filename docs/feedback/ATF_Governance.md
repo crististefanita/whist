@@ -24,6 +24,7 @@ The [implementation-language contract](../governance/source/ATF_SourceLanguage.m
 
 - [Single-control recovery](../governance/ATF_TestChanges.md#resume-one-static-proof-control) covers interruption before the control directory exists, qualified compilation reuse and admission of original evidence.
 - [Batch recovery](../governance/ATF_TestChanges.md#resume-a-proof-batch) covers per-control reuse, original evidence and conservative fallback after source changes.
+- The [reader baseline control](../governance/ATF_TestChangesBaseline.md#rag-reader-baseline-proof) covers live topology admission, reuse scoped to consumers, and conservative selection across policy changes.
 
 ## Release-tool ownership and local signing
 

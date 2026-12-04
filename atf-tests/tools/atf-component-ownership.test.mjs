@@ -1,4 +1,3 @@
-import {runFixtureProcess} from './fixture-process.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -12,6 +11,7 @@ import {digest, verifyComponentExecution, verifyComponentOrigin, strictJson} fro
 import {prepareComponentReuse} from './prepare-component-reuse.mjs';
 import {sourceCheckFiles, sourceCheckObservations, sourceCheckReceipt} from './component-source-check.mjs';
 import {atfReaderSealsPath} from './atf-component-dependencies.mjs';
+import {liveDependencyInputs} from './atf-dependency-fixture.mjs';
 
 const ownership = digest(await fs.readFile(new URL('../../config/atf-component-collections.json', import.meta.url)));
 const baseline = new Map([[atfOwnershipPath, ownership], ['README.md', 'a'.repeat(64)]]);
@@ -135,11 +135,7 @@ test('unchanged receipts preserve original JUnit identities, Extent bytes and ha
 });
 
 test('reviewed reader updates reuse unrelated original receipts through the live graph and release planner', async t => {
-  const rows = JSON.parse(runFixtureProcess('pwsh', ['-NoProfile', '-NonInteractive', '-File',
-    fileURLToPath(new URL('../../scripts/Get-AtfSourceInputs.ps1', import.meta.url)),
-    '-SourceRoot', path.resolve(fileURLToPath(new URL('../../', import.meta.url))), '-AsJson'],
-  {encoding: 'utf8', timeout: 30000, maxBuffer: 4 * 1024 * 1024}));
-  const targetInputs = new Map(rows.map(row => [row.path, row.sha256]));
+  const targetInputs = liveDependencyInputs(path.resolve(fileURLToPath(new URL('../../', import.meta.url))));
   const sourceInputs = new Map(targetInputs);
   // Controlled prior body on the same admitted graph, with a distinct reviewed seal.
   const reader = 'atf-test-android/src/main/java/atf/android/AdbClient.java';

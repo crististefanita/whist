@@ -60,6 +60,10 @@ The topology policy pins provider populations, executable edges, observer patter
 | Missing, stale or foreign seal; unknown consumer; unexplained inventory change | Complete ATF qualification. |
 | Historical origin without the separate seal inventory | Conservative admission; never relabel old reports. |
 
+A topology refresh establishes a new admission baseline. Evidence from a different policy remains conservative. Selective reuse resumes for reviewed reader-body changes once both source snapshots share the admitted topology policy.
+
+Dependency fixtures reuse the verified source manifest when it belongs to the staged execution. Standalone runs capture the source inputs directly.
+
 The read-only proposal command uses a freshly captured source inventory and writes two new files outside the checkout:
 
 ```powershell
