@@ -4,6 +4,8 @@
 
 O modificare a testelor păstrează sensul contractului și motivul pentru care o intrare este admisă sau refuzată. Schimbarea implementării nu justifică ajustarea rezultatului așteptat doar pentru a obține succes.
 
+[Registrul controalelor revizuite](ATF_TestChangesBaseline.md#test-change-proof-flow) indică responsabilul pentru diff, proba originală și calificarea release-ului.
+
 ## Criterii
 
 | Suprafață | Contract |

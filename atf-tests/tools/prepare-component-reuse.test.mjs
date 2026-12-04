@@ -12,6 +12,7 @@ const groups = ['atf-tests', 'whist-lab-app-display'];
 const inputManifest = 'source-inputs.json';
 const runReceipt = 'source-component-run.json';
 const provenanceReceipt = 'source-provenance.json';
+const reusePlan = 'component-reuse.json';
 const extent = '<html><img src="data:image/png;base64,AA=="></html>';
 
 test('the identified qualification workflow affects framework governance but not product compilation', () => {
@@ -93,6 +94,50 @@ async function fixture(t, options = {}) {
     status: options.failed ? 'FAIL' : 'PASS', results});
   return {root, previous, target, provenanceSha256};
 }
+
+const fixtureAttempt = 'e1790d60-210c-4c3b-a595-b2e17d3afe42';
+const nextAttempt = '847f3a5a-b27b-4e31-b68d-5c096d2d6106';
+
+async function boundOrigin(t) {
+  const group = 'whist-lab-app-display';
+  const {previous, target} = await fixture(t, {groups: [group]});
+  const provenance = JSON.parse(await read(previous, provenanceReceipt));
+  await writeJson(previous, provenanceReceipt, {...provenance, componentReuseAttempt: fixtureAttempt});
+  const provenanceSha256 = digest(await read(previous, provenanceReceipt));
+  const plan = {schemaVersion: 3, attempt: {id: fixtureAttempt, provenanceSha256}, decisions: [{group, decision: 'RUN'}]};
+  await writeJson(previous, reusePlan, plan);
+  const run = JSON.parse(await read(previous, runReceipt));
+  run.provenanceReceiptSha256 = provenanceSha256;
+  run.componentReusePlanSha256 = digest(await read(previous, reusePlan));
+  run.reusedGroups = [];
+  run.results[0].receipt.provenanceSha256 = provenanceSha256;
+  await writeJson(previous, group + '/execution.json', run.results[0].receipt);
+  await writeJson(previous, runReceipt, run);
+  await writeJson(target, provenanceReceipt, {...provenance, componentReuseAttempt: nextAttempt});
+  return {previous, target, group, provenanceSha256, run, plan};
+}
+
+test('bound component reuse publishes the new attempt and preserves the original plan bytes', async t => {
+  const {previous, target, group, provenanceSha256} = await boundOrigin(t);
+  const [decision] = await prepareComponentReuse(target, previous, [group]);
+  assert.equal(decision.decision, 'MATCH');
+  const produced = JSON.parse(await read(target, reusePlan));
+  assert.equal(produced.schemaVersion, 3);
+  assert.deepEqual(produced.attempt, {id: nextAttempt, provenanceSha256: digest(await read(target, provenanceReceipt))});
+  assert.deepEqual(await read(target, `snapshots/${provenanceSha256}/${reusePlan}`), await read(previous, reusePlan));
+  process.stdout.write('Bound reuse retained the original plan bytes and emitted a new attempt.\n');
+});
+
+test('bound component reuse refuses changed or foreign plans before copying any reports', async t => {
+  const {previous, target, group, run, plan} = await boundOrigin(t);
+  await fs.appendFile(path.join(previous, reusePlan), '\n');
+  await assert.rejects(prepareComponentReuse(target, previous, [group]), /COMPONENT_REUSE_PLAN_CHECKSUM/);
+  await writeJson(previous, reusePlan, {...plan, attempt: {...plan.attempt, id: nextAttempt}});
+  await writeJson(previous, runReceipt, {...run, componentReusePlanSha256: digest(await read(previous, reusePlan))});
+  await assert.rejects(prepareComponentReuse(target, previous, [group]), /COMPONENT_REUSE_ATTEMPT_BINDING/);
+  assert.deepEqual((await fs.readdir(target)).sort(), [inputManifest, provenanceReceipt]);
+  process.stdout.write('Changed plan bytes and a newly hashed foreign attempt were rejected before report copying.\n');
+});
 
 test('recovery preserves sealed attempt reports and rejects missing, altered or foreign lineage', async t => {
   const group='whist-lab-app-display', observations=[];

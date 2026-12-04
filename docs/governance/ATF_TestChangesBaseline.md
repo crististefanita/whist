@@ -2,9 +2,85 @@
 
 ## Pe scurt
 
-Acest registru definește controalele revizuite, baza Git și căile lor exacte. [Ghidul modificărilor testelor](ATF_TestChanges.md) explică eligibilitatea și separă controalele înregistrate de probele executate pentru diff-ul curent.
+Registrul consemnează motivul revizuirii unei schimbări de test protejate, baza Git și căile vizate, precum și selectorii de componentă care demonstrează contractul. Declarațiile originale își păstrează bazele de revizie și datele de expirare. Aplicarea la diff-ul curent cere o [verificare separată a eligibilității și proba originală](ATF_TestChanges.md#dovada-controlului-verificat).
+
+<a id="test-change-proof-flow"></a>
+
+## De la diff-ul revizuit la dovezile de release
+
+| Etapă | Ce se verifică | Contractul responsabil |
+|---|---|---|
+| Revizuirea diff-ului | Identifică baza Git și căile protejate exacte. Fiecare cale afectată cere un control `VERIFIED` eligibil și neexpirat. | [Diff și eligibilitate](ATF_TestChanges.md#verificarea-diff-ului-git) |
+| Admiterea generării probei | Rezolvă selectorii literali pozitivi și negativi înainte de copierea surselor sau pornirea Maven. Reverifică sursa după pregătirea copiei. | [Admiterea timpurie](ATF_TestChanges.md#admiterea-timpurie-a-controlului-sursei) |
+| Verificarea probei originale | Confruntă ID-ul controlului, baza, commitul, hash-ul diff-ului brut și identitățile invocărilor. Păstrează raportul Extent alături de recipisa legată prin hash. | [Generarea și verificarea](ATF_TestChanges.md#generarea-și-folosirea-probei) |
+| Calificarea release-ului | Folosește sursele admise, dovezile de componentă acceptate și verificările selectate pentru platformă. RAG evaluează dosarul candidat și furnizează verdictul pentru revizia umană. | [Verdictul RAG](../testing/ATF_ReleaseQualification.md#verdictul-rag-read-only) |
+| Observarea rutelor componentelor | Compară rutele de reutilizare înregistrate în `component-reuse.json` și `source-component-run.json`. Diagnosticul este independent de proba schimbării testelor și de verdictul release-ului. | [Pilotul LangGraph](../testing/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph) |
+
+```mermaid
+flowchart LR
+    DIFF["Bază Git și diff protejat"] -->|selectează| REGISTER["Control revizuit"]
+    REGISTER -->|verifică selectorii| PREFLIGHT["Admitere timpurie a sursei"]
+    PREFLIGHT -->|admite generarea| PROOF["JUnit și Extent original"]
+    PROOF -->|leagă| COMPONENTS["Calificarea componentelor"]
+    COMPONENTS -->|produce| RECEIPTS["Recipise de componentă"]
+    RECEIPTS -->|alimentează dosarul| RAG["RAG de release"]
+    RECEIPTS -.->|furnizează rutele| SHADOW["LangGraph opțional"]
+```
+
+<details>
+<summary>Legendă — declarație, probă și observație</summary>
+
+- Registrul identifică un control și perimetrul revizuirii sale.
+- Rezultatele JUnit și raportul Extent original demonstrează selectorii declarați pentru diff-ul revizuit.
+- Lansatoarele admit dovezile, iar RAG evaluează dosarul de release. Revizia umană decide promovarea.
+- Pilotul LangGraph compară rutele înregistrate ale componentelor. Verifică `source-provenance.json` la salvarea comparației și înainte de reluarea ei într-un proces nou. Intrările lui sunt separate de probele schimbării testelor și de verdictul RAG.
+
+</details>
 
 ## Controale verificate
+
+<a id="rag-21-attempt-proof"></a>
+
+<details>
+<summary>RAG-21 — legarea încercării componentelor și checkpointul LangGraph</summary>
+
+```yaml
+testChanges:
+  - id: RAG-21-SHADOW-CHECKPOINT
+    status: VERIFIED
+    base: ec9e128e6327ae1758bb8cb38f1651d70dbe0914
+    expires: 2027-01-03
+    reason: Leagă planul de reutilizare de încercarea sursă și păstrează octeții originali ai planului la import. Admite planul și checkpointul exact și respinge dovezile alterate sau străine înainte de reutilizare.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#boundReusePublishesTheAttemptAndPreservesOriginalPlanBytes,ReleaseRagProvenanceComponentTest#modernComponentReusePlanMustMatchAttemptBeforeOriginEvidenceIsAccepted,LangGraphShadowCheckpointComponentTest#checkpointPublicationPreservesBoundBytes,ComponentEvidenceScopeComponentTest#boundReuseRejectsChangedAndForeignPlansBeforeCopying,LangGraphShadowCheckpointComponentTest#checkpointAdmissionRejectsForeignAndAlteredPayloads" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#boundReusePublishesTheAttemptAndPreservesOriginalPlanBytes
+        - atf.tests.governance.documentation.release.rag.ReleaseRagProvenanceComponentTest#modernComponentReusePlanMustMatchAttemptBeforeOriginEvidenceIsAccepted
+        - atf.release.tools.LangGraphShadowCheckpointComponentTest#checkpointPublicationPreservesBoundBytes
+      negative:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#boundReuseRejectsChangedAndForeignPlansBeforeCopying
+        - atf.release.tools.LangGraphShadowCheckpointComponentTest#checkpointAdmissionRejectsForeignAndAlteredPayloads
+    paths:
+      - atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - atf-tests/tools/component-reuse-binding.mjs
+      - atf-tests/tools/component-reuse-binding.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/src/test/java/atf/release/tools/LangGraphShadowCheckpointComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs
+      - release-tools/src/test/resources/langgraph-shadow/package-lock.json
+      - release-tools/src/test/resources/langgraph-shadow/package.json
+      - release-tools/src/test/resources/langgraph-shadow/shadow.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+      - scripts/run-component-suites.ps1
+```
+
+</details>
 
 <details>
 <summary>RAG-36 și LAB-02: identitatea exactă a controlului și recuperarea compozitorului</summary>

@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {componentEvidenceScope} from './component-evidence-scope.mjs';
 import {sourceCheckFiles} from './component-source-check.mjs';
 import {readRecoveryArtifacts} from './component-recovery-artifacts.mjs';
+import {verifyComponentReuseBinding} from './component-reuse-binding.mjs';
 import {
   componentInputMap, digest, inlinePngCount, regularFile, strictJson, verifyComponentExecution, verifyComponentOrigin, verifyReleaseInputs
 } from './evaluate-release-rag.mjs';
@@ -19,7 +20,11 @@ const reusePlan = 'component-reuse.json';
 const groupPattern = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const shaPattern = /^[0-9a-f]{64}$/;
 
-export async function prepareComponentReuse(runRoot, previousRoot, groups, {resume = false, sourceRoot = null} = {}) {
+export async function prepareComponentReuse(runRoot, previousRoot, groups, options) {
+  return (await publishComponentReusePlan(runRoot, previousRoot, groups, options)).decisions;
+}
+
+async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume = false, sourceRoot = null} = {}) {
   if (!groups.length || new Set(groups).size !== groups.length || groups.some(group => !groupPattern.test(group))) {
     throw Error('INVALID_COMPONENT_GROUPS');
   }
@@ -31,6 +36,8 @@ export async function prepareComponentReuse(runRoot, previousRoot, groups, {resu
   const previousInputs = await strictJson(await regularFile(previous, inputManifest));
   const previousSource = componentInputMap(previousInputs.value);
   const currentRelease = await readReleaseInputs(target, '');
+  const targetProvenance = await optionalEvidence(target, provenanceReceipt);
+  const attempt = targetProvenance?.value?.componentReuseAttempt;
   if (resume) {
     const previousRelease = await readReleaseInputs(previous, '');
     if (previousInputs.sha256 !== currentInputs.sha256 || !currentRelease || previousRelease?.sha256 !== currentRelease.sha256) {
@@ -38,7 +45,7 @@ export async function prepareComponentReuse(runRoot, previousRoot, groups, {resu
     }
   }
   const androidVersionMetadataOnly = await verifyAndroidVersionMetadataOnly(previous, sourceRoot, previousSource, current);
-  const previousPlan = await readPreviousPlan(previous);
+  const previousPlan = await readPreviousPlan(previous, resume);
   const origins = new Map();
   const published = new Set();
   const decisions = [];
@@ -102,10 +109,13 @@ export async function prepareComponentReuse(runRoot, previousRoot, groups, {resu
   }
   const planFile = path.join(target, reusePlan);
   const pending = planFile + '.writing';
-  await fs.writeFile(pending, JSON.stringify({schemaVersion: 2,
-    comparison: {baselineRelease: await findBaselineVersion(previous), androidVersionMetadataOnly}, decisions}, null, 2) + '\n', {flag: 'wx'});
+  const receipt = attempt === undefined ? {schemaVersion: 2}
+    : {schemaVersion: 3, attempt: {id: attempt, provenanceSha256: targetProvenance.sha256}};
+  const planBytes = Buffer.from(JSON.stringify({...receipt,
+    comparison: {baselineRelease: await findBaselineVersion(previous), androidVersionMetadataOnly}, decisions}, null, 2) + '\n');
+  await fs.writeFile(pending, planBytes, {flag: 'wx'});
   await fs.rename(pending, planFile);
-  return decisions;
+  return {decisions, planSha256: digest(planBytes)};
 }
 
 async function findBaselineManifest(previousRoot) {
@@ -144,16 +154,13 @@ async function verifyAndroidVersionMetadataOnly(previousRoot, sourceRoot, previo
   } catch { return false; }
 }
 
-async function readPreviousPlan(root) {
-  let plan;
-  try {
-    plan = (await strictJson(await regularFile(root, reusePlan))).value;
-  } catch (error) {
-    if (error.code === 'ENOENT') return new Map();
-    throw error;
-  }
+async function readPreviousPlan(root, resume) {
+  const [plan, provenance, run] = await Promise.all([
+    optionalEvidence(root, reusePlan), optionalEvidence(root, provenanceReceipt), readRun(root, '', resume)
+  ]);
+  verifyComponentReuseBinding(plan, run?.value, provenance);
   const origins = new Map();
-  for (const row of plan.decisions) {
+  for (const row of plan?.value.decisions ?? []) {
     if (row.componentEvidenceOrigin === undefined) continue;
     if (!groupPattern.test(row.group ?? '') || !shaPattern.test(row.componentEvidenceOrigin ?? '') || origins.has(row.group)) {
       throw Error('INVALID_PREVIOUS_REUSE_PLAN');
@@ -163,17 +170,26 @@ async function readPreviousPlan(root) {
   return origins;
 }
 
+async function optionalEvidence(root, relative) {
+  try { return await strictJson(await regularFile(root, relative)); }
+  catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+}
+
+async function readRun(root, prefix, resume) {
+  const receipt = await optionalEvidence(root, prefix + runReceipt);
+  return receipt ?? (resume && prefix === '' ? optionalEvidence(root, 'component-checkpoint.json') : null);
+}
+
 async function readOrigin(root, id, resume) {
   const prefix = id === undefined ? '' : 'snapshots/' + id + '/';
-  const files = await Promise.all(originFiles.map(async name => {
-    try { return await strictJson(await regularFile(root, prefix + name)); }
-    catch (error) {
-      if (!resume || id !== undefined || name !== runReceipt || error.code !== 'ENOENT') throw error;
-      return strictJson(await regularFile(root, 'component-checkpoint.json'));
-    }
-  }));
+  const files = await Promise.all([
+    strictJsonAt(root, prefix + inputManifest), strictJsonAt(root, prefix + provenanceReceipt), readRun(root, prefix, resume)
+  ]);
   const [inputs, provenance, run] = files;
+  if (!run) throw Error('COMPONENT_ORIGIN_RUN_REQUIRED');
   if (id !== undefined && id !== provenance.sha256) throw Error('INVALID_PREVIOUS_ORIGIN_HASH');
+  const plan = await optionalEvidence(root, prefix + reusePlan);
+  verifyComponentReuseBinding(plan, run.value, provenance);
   const sourceCheck = run.value.sourceStable === false
     ? await Promise.all(sourceCheckFiles.map(file => strictJsonAt(root, prefix + file))) : undefined;
   const origin = verifyComponentOrigin(inputs, run.value, provenance, inputManifest, sourceCheck);
@@ -181,8 +197,9 @@ async function readOrigin(root, id, resume) {
   if (release || provenance.value.releaseInputManifest !== undefined || run.value.releaseInputManifest !== undefined) {
     verifyReleaseInputs(origin, release);
   }
-  return {...origin, files: [...files, ...(sourceCheck ?? [])],
-    fileNames: [...originFiles, ...(sourceCheck ? sourceCheckFiles : [])], releaseInputs: release};
+  const boundPlan = plan?.value.schemaVersion === 3 ? [plan] : [];
+  return {...origin, files: [...files, ...boundPlan, ...(sourceCheck ?? [])],
+    fileNames: [...originFiles, ...(boundPlan.length ? [reusePlan] : []), ...(sourceCheck ? sourceCheckFiles : [])], releaseInputs: release};
 }
 
 async function strictJsonAt(root, relative) {
@@ -204,7 +221,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         sourceRoot = arguments_[index + 1]; arguments_.splice(index, 2);
       } else index++;
     }
-    await prepareComponentReuse(runRoot, previousRoot, arguments_, {resume, sourceRoot});
+    const {planSha256} = await publishComponentReusePlan(runRoot, previousRoot, arguments_, {resume, sourceRoot});
+    console.log(planSha256);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

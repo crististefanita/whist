@@ -28,7 +28,7 @@ Implementările locale validează încă eligibilitatea Maven build-helper și d
 
 ### Verificarea configurației comune
 
-J0 publică regulile Checkstyle și PMD în pachetul de unelte Governance Kit.
+Pachetul de unelte Governance Kit furnizează regulile Checkstyle și PMD.
 
 - Whist folosește `atf.tests.quality` drept pachet PMD.
 - Verificarea indică fișierul și prima linie diferită din `config/quality`. Revizuiți diferența înainte să rulați analizoarele.

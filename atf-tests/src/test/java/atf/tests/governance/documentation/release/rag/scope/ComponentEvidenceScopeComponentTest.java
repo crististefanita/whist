@@ -19,6 +19,27 @@ class ComponentEvidenceScopeComponentTest {
     private static final Duration PUBLICATION_TIMEOUT = Duration.ofMinutes(2);
 
     @Test @ExtendWith(GameReportAudit.class)
+    void boundReusePublishesTheAttemptAndPreservesOriginalPlanBytes(ComponentInputs inputs) throws Exception {
+        String output = boundReuseContract("bound component reuse publishes", inputs);
+        AuditedAssertions.assertTrue(output.contains("Bound reuse retained the original plan bytes and emitted a new attempt."),
+                "A fresh attempt pins its provenance and copies the original plan byte for byte");
+    }
+
+    @Test @ExtendWith(GameReportAudit.class)
+    void boundReuseRejectsChangedAndForeignPlansBeforeCopying(ComponentInputs inputs) throws Exception {
+        String output = boundReuseContract("bound component reuse refuses", inputs);
+        AuditedAssertions.assertTrue(output.contains("Changed plan bytes and a newly hashed foreign attempt were rejected before report copying."),
+                "A changed checksum and a foreign attempt with a matching checksum both prevent report reuse");
+    }
+
+    private static String boundReuseContract(String scenario, ComponentInputs inputs) throws Exception {
+        Path root = GovernanceProject.locateProjectRoot();
+        return runNode(List.of("node", "--test", "--test-name-pattern", scenario,
+                        root.resolve("atf-tests/tools/prepare-component-reuse.test.mjs").toString()),
+                root, PROCESS_TIMEOUT, value -> inputs.add("Attempt binding and report-copy observations", value));
+    }
+
+    @Test @ExtendWith(GameReportAudit.class)
     void modernCompilerPointersAndLegacyInputsPreserveSealsAndExplicitRefusals(ComponentInputs inputs) throws Exception {
         String output=runContracts(PUBLICATION_TIMEOUT,value->inputs.add("Original compiler admission observations",value),"component-maven-reuse.test.mjs");
         AuditedAssertions.assertTrue(output.contains("modern emitted pointer and qualified context"),"The actual pointer writer and reader agree on the current schema");

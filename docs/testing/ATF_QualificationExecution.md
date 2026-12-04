@@ -8,15 +8,16 @@ Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilo
 
 ## Orchestrare și poarta de adoptare LangGraph
 
-Calea de producție RAG este deterministă: inventarul Git selectează proprietarii, lansatorul PowerShell pregătește copiile și execută numai suitele lipsă sau invalidate, receipt-urile salvează checkpoint-uri pentru lucrul acceptat, iar evaluatorul Node citește dosarul complet. LangGraph nu este o dependență de producție sau un motor de verdict. Modelul lui oficial adaugă noduri explicite și limite de checkpoint; nu accelerează compilarea Maven sau Gradle, iar un nod reluat poate executa din nou lucrul de la început.
+Inventarul Git selectează colecțiile responsabile. Lansatorul PowerShell pregătește copia, execută suitele lipsă sau invalidate și salvează checkpoint-uri pentru lucrul acceptat.
+
+[Lansatorul RAG](../../release-tools/scripts/Invoke-ReleaseRag.ps1) rulează `verify-evidence` în Java, evaluatorul Node și apoi `verify-rag` în Java. Node scrie verdictul în spațiul extern pentru dovezi.
 
 Controale operaționale:
 
 - Ambele lansatoare de calificare pregătesc rădăcina configurată `WHIST_EVIDENCE_ROOT` înainte de staging și resping o rădăcină aflată în checkout-ul sursă. Fixture-urile Node își creează și singure părintele configurat dacă lipsește, astfel testele directe și cele lansate prin RAG au aceeași precondiție de fișiere.
 - `AtfRagGovernanceSuite` are un contract de selecție închis pentru admiterea schemei, proveniență, preflight Android/GitHub, selecția din diff, izolarea lansatorului, integritatea raportului și sigilarea publicării. Testul contractului respinge porțile lipsă și verificările fără legătură sau de distribuire live.
-- Lansatorul cere un singur raport Extent HTML, îl copiază în `component-extent.html` și-i înregistrează numărul de octeți și SHA-256 în `governance-report-manifest.json`. Fișierele JUnit rămân disponibile pentru diagnosticul invocărilor.
-- Reutilizarea componentelor funcționează momentan la limita selecției declarate. Dacă o selecție eșuează, o reluare izolată trecută nu înlocuiește receipt-ul de grup eșuat; reluați întreaga selecție sau păstrați calificarea blocată. Recuperarea selectivă JUnit cere un receipt de reconciliere legat de sursă și un raport Extent nou care leagă eșecul inițial de rezultatele reluării, fără să rescrie niciun raport.
-- Înaintea reluării unui graf persistent, citește și validează ID-ul rulării și amprenta sursei. Respinge nepotrivirea fără să consume checkpoint-ul în așteptare și fără să intre într-un nod cu efecte secundare.
+- Pentru `AtfRagGovernanceSuite`, lansatorul cere un singur raport Extent HTML, îl copiază în `component-extent.html` și înregistrează numărul de octeți și SHA-256 în `governance-report-manifest.json`. Suita implicită `AtfQualityGovernanceSuite` înregistrează `NOT_REQUIRED` pentru acest contract de raportare.
+- Reutilizarea admite selecții complete de componente. [Reluarea în interiorul unei selecții Maven](ATF_CollectionExecution.md#reluarea-în-interiorul-unei-selecții-maven) reconciliază ID-urile exacte ale invocărilor inițiale și reluate, pe baza unui checkpoint sigilat și legat de sursă. Produce un raport Extent nou și le păstrează pe ambele originale.
 
 ```mermaid
 flowchart LR
@@ -28,9 +29,11 @@ flowchart LR
     RUN -->|salvează| CHECKPOINT[Checkpoint al invocării legat de hash]
     IMPORT -->|păstrează| DOSSIER[Dosarul cu dovezile release-ului]
     CHECKPOINT -->|leagă| DOSSIER
-    DOSSIER -->|evaluează| RAG[Evaluator Node read-only]
-    RAG -->|prezintă| REVIEW[Revizie umană]
-    PILOT[Shadow LangGraph opțional] -.->|coordonează| RUN
+    DOSSIER -->|alimentează| ADMIT[Java verify-evidence]
+    ADMIT -->|admite| RAG[Evaluator Node]
+    RAG -->|transmite| VERIFY[Java verify-rag]
+    VERIFY -->|informează| REVIEW[Revizie umană]
+    RUN -.->|plan de reutilizare și recipisă| PILOT[Pilot LangGraph opțional]
 ```
 
 <details>
@@ -38,16 +41,58 @@ flowchart LR
 
 - Selectorul alege responsabilii pe baza schimbărilor sursei.
 - Lansatorul deține execuția și scrierea checkpoint-urilor.
-- RAG doar calculează verdictul de readiness pe baza probelor citate; revizia umană deține promovarea.
-- Pilotul LangGraph poate coordona comenzile existente, dar nu poate crea dovezi, schimba verdictul, semna sau publica.
+- RAG calculează verdictul consultativ pe baza dovezilor citate. Revizia umană decide promovarea.
+- Pilotul LangGraph citește înregistrările componentelor și afișează comparația rutelor la ieșirea standard.
 
 </details>
 
+### Legarea reutilizării componentelor de o încercare
+
+- Cu `-ReuseFrom`, lansatorul înregistrează un GUID aleator drept `componentReuseAttempt` în `source-provenance.json`. Producătorul planului scrie `component-reuse.json` după schema v3, cu `attempt.id` și `attempt.provenanceSha256`.
+- Producătorul returnează SHA-256 al planului original. Lansatorul îl compară cu octeții citiți, apoi verifică identitatea încercării și proveniența înainte de a folosi deciziile. Înregistrează `componentReusePlanSha256` în recipisa finală și în checkpointul unei rulări întrerupte.
+- La admiterea dovezilor anterioare, reluarea verifică încercarea, proveniența, hash-ul planului și ordinea grupurilor reutilizate. Deciziile de reutilizare pot fi folosite, iar dovezile copiate, după trecerea acestor verificări.
+
+### Rularea pilotului opțional pentru rutele componentelor
+
+Folosiți cele trei înregistrări din aceeași încercare încheiată, rulată cu `-ReuseFrom`. Copiați [pilotul și fișierul cu dependențe fixate](../../release-tools/src/test/resources/langgraph-shadow/) într-un director temporar în afara checkout-ului. Instalați dependențele o singură dată, apoi rulați local testele și observația.
+
+```powershell
+npm ci --prefix $PilotRoot --ignore-scripts --no-audit --no-fund
+npm test --prefix $PilotRoot
+$Shadow = Join-Path $PilotRoot 'shadow.mjs'
+$Inputs = @('component-reuse.json', 'source-component-run.json', 'source-provenance.json') |
+  ForEach-Object { Join-Path $RunRoot $_ }
+node $Shadow @Inputs
+```
+
+- Graful consideră `MATCH` și `REUSE` decizii de reutilizare, apoi compară grupurile așteptate și ordinea lor cu lista `reusedGroups` înregistrată de lansator. `RUN` și `INVALID` sunt listate pentru execuție.
+- Pentru v3, pilotul cere proveniența și verifică legarea încercării înainte de comparație. Observația înregistrează valorile SHA-256 ale intrărilor, amprenta sursei și ID-ul încercării.
+- Un plan v2 permite comparația istorică. Folosiți planul și recipisa rulării din încercarea originală. Comparația istorică nu poate salva sau relua un checkpoint legat de încercare.
+- Pentru o comparație încheiată, codul `0` indică acordul rutelor, `2` o diferență, iar `1` imposibilitatea de a observa intrarea. Calificarea folosește lansatorul determinist și evaluatorul.
+
+### Oprirea și reluarea pilotului
+
+Folosiți intrările v3 de mai sus. Alegeți o cale nouă pentru checkpoint într-un director extern existent, pe un sistem de fișiere care acceptă legături directe între fișiere. Pilotul publică prin acea legătură fișierul complet și păstrează orice checkpoint anterior.
+
+```powershell
+node $Shadow --pause $Checkpoint @Inputs
+node $Shadow --resume $Checkpoint @Inputs
+```
+
+- `--pause` execută planificarea, se oprește la limita nodului de comparație din LangGraph și scrie checkpointul nativ. Codul `0` confirmă aici salvarea checkpointului.
+- `--resume` verifică hash-urile celor trei intrări, codul pilotului, fișierul cu dependențe fixate și legarea la încercarea lansatorului. Restaurează același fir, execută doar comparația și păstrează checkpointul pentru reluări ulterioare.
+- Pilotul compară rutele salvate cu intrările originale și verifică nodul executat pe fluxul de actualizări LangGraph. Intrările schimbate, proveniența străină, starea alterată sau o limită de execuție neașteptată opresc observația.
+
+Checkpointul salvat acoperă această etapă de observație. Execuția persistentă a comenzilor reale și paritatea recipiselor de release fac parte din adoptare. [Checkpointuri LangGraph](https://docs.langchain.com/oss/javascript/langgraph/checkpointers)
+
+### Criterii de adoptare
+
+- Înainte de reluarea unui graf persistent, verificați ID-ul rulării, amprenta sursei și recipisele dovezilor. Testați respingerea înainte de intrarea în orice nod cu efecte secundare.
 - Întrerupeți fluxul în fiecare etapă și demonstrați selecții identice, aceleași identități de raport/JUnit și absența efectelor secundare repetate.
 - Verificați că graful nu poate modifica un verdict read-only, semna APK-ul sau publica un release.
 - Comparați aceleași cazuri de recuperare cu lansatorul existent; cereți o reducere de cel puțin 20% a timpului median de recuperare și un cost de cel mult 5% pentru rulările neîntrerupte.
 
-Până la demonstrarea acestor praguri, LangGraph rămâne o evaluare opțională. [Îndrumarul LangGraph pentru fluxuri](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-langgraph).
+LangGraph poate reintra într-un nod reluat de la început. Aceste praguri decid adoptarea oricărui coordonator al comenzilor reale. [Îndrumarul LangGraph pentru fluxuri](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 
 
 ## Limitele pregătirii Maven
@@ -116,6 +161,26 @@ node .\atf-tests\tools\assemble-release-timeline.mjs $ProjectRoot $TimelineFile 
 ```
 
 Alegeți receipt-urile aceleiași calificări, inclusiv verdictul RAG. Cronologia nu deduce durate pentru faze lipsă. [Verificarea înaintea curățării](../platform/ATF_ReleaseRetention.md#curățarea-locală-după-livrare)
+
+### Măsurarea separată a planificării, componentelor și reluării pilotului
+
+Fixați baza, commitul candidat și inventarul sursei pentru fiecare comparație. Păstrați ieșirile într-un director extern nou. Înregistrați care rulări folosesc un cache încălzit și care pregătesc mediul de la început.
+
+```powershell
+.\scripts\Measure-AtfReleaseCommand.ps1 -Stage rag.diff-plan -TimingFile $PlanTiming -Command {
+  node .\atf-tests\tools\plan-release-tests.mjs $ProjectRoot $SourceSnapshotDir `
+    $SourceInputs $Version $ScopeFile | Out-Host
+  $LASTEXITCODE
+}
+```
+
+| Măsurare | Procedură |
+|---|---|
+| Planificarea pe diff-ul real | Folosiți un `source-inputs.json` fixat și o cale nouă pentru rezultatul selecției. Păstrați baza, candidatul și grupurile selectate alături de recipisa de timp. |
+| Calificarea componentelor selectate | Transmiteți grupurile de componente din selecție și `-PinnedSourceInputs` lansatorului. Folosiți `-ReuseFrom` cu directorul recipiselor admise. Comparați fazele de pregătire, reutilizare și execuție din `timing.json`, alături de plan și de recipisa finală. |
+| Observația pilotului cu reluare | Măsurați comparația directă, `--pause` și `--resume` în procese separate, cu aceleași intrări v3. Folosiți căi externe noi pentru checkpoint la repetarea probei. Comparați observațiile directe și reluate și înregistrați durata fiecărui proces. |
+
+O probă a pilotului măsoară doar observația rutelor. Recuperarea completă și promovarea urmează criteriile de adoptare și procesul determinist de calificare.
 
 
 ## Preflight Android
@@ -203,7 +268,7 @@ node .\atf-tests\tools\apply-android-e2e.mjs $CandidateDir $FreshRunRoot
 | Selecție | Precondiție suplimentară | Criteriu de închidere |
 |---|---|---|
 | Home și configurare | APK-ul semnat instalat și hash confruntat | Controale vizibile, configurare accesibilă și revenire la pagina inițială. |
-| Interfață comună | Utilizator secundar temporar sau backup verificat, cu același APK identificat | Limbă RO/EN, anulare fără salvare, nume păstrat între limbi și preferințe restabilite după relansare. |
+| Interfață comună | Utilizator secundar temporar sau backup verificat, cu același APK identificat | Schimbare RO/EN, numele profilului salvat și păstrat la schimbarea limbii și preferințe restabilite după relansare. Anularea profilului este acoperită de selecția de componente. |
 | Licitație și restaurare | Rezervare exclusivă și chitanță de izolare, cu teardown verificat | Recomandarea legală rămâne neconfirmată; alegerea manuală supraviețuiește dialogului, iar contractul confirmat și scorurile publice se păstrează după oprirea procesului. |
 | Istoric și afișaj | Profil și intrări explicite, cu aceeași identitate a binarului verificat | Coloane, marcaje și accesul la conținut conform diferenței de cod; fixture-urile Debug se disting de execuția APK-ului Release. |
 
@@ -238,7 +303,7 @@ $env:TMP = $scratch
 $env:TEMP = $scratch
 ```
 
-Folosiți același director la reluarea aceleiași identități. Alegeți un director nou când se schimbă commitul, APK-ul sau setul de intrări. Salvați verdictul și chitanța fiecărei etape lângă raportul ei.
+Reluați aceeași identitate fixată și același spațiu de lucru verificat, într-un director de rezultate nou. Când se schimbă commitul, APK-ul sau inventarul de intrări, calificați noua identitate și reutilizați numai dovezile eligibile. Salvați verdictul și chitanța fiecărei etape lângă raportul ei.
 
 | Profil de lucru | Pregătire | Condiție de reluare |
 |---|---|---|
@@ -286,6 +351,7 @@ După întrerupere păstrați directorul încercării și zona de lucru. Lansaț
 | Etapă | Ce se validează și ce se reia |
 |---|---|
 | Identitatea reluării | Lansatorul confruntă amprentele sursei și ale dosarului de release, în copia de lucru și în checkout. Refuză schimbările de inventar și folosirea simultană a aceleiași copii. |
+| Încercarea de reutilizare | Verifică ID-ul din proveniență, hash-ul planului original v3 și grupurile reutilizate înregistrate înainte de restaurarea dovezilor. |
 | Maven | Fiecare selecție are o chitanță după execuție. Verificați chitanța compilării pentru clase, resurse și JAR-uri și reluați classpath-ul dacă rezolvarea a fost întreruptă. O copie fără manifest valid cere o nouă încercare. |
 | Gradle | Fiecare task publică atomic checkpoint-ul după paritatea JUnit și Extent. Un HTML fără checkpoint valid poate explica o întrerupere. Taskul respectiv se rulează din nou. |
 | Rapoarte | Rapoartele acceptate își păstrează octeții și proveniența. Selecțiile lipsă, incomplete, corupte sau eșuate rulează în directorul nou. |
