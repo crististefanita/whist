@@ -60,7 +60,7 @@ Descoperirea Core/API/module verifică directorul cel mai apropiat și subdirect
 | Calificarea producătorului | 313 verificări native, consumator fără surse și compilare binară repetabilă | Publicarea Core selectată |
 | Semnături API | c5: 883; c6: 898; eliminate: 0 | Suprafața binară existentă păstrată |
 
-Comparația semnăturilor stabilește păstrarea suprafeței API; nu dovedește fiecare comportament. Console c3 și Mock m3 păstrează declarațiile Core c5 din POM-urile imuabile. Consumatorul permite substituțiile exacte c5-la-c6 revizuite, documentate în [contractul guvernanței](../docs/ATF_Governance_Library.md#enrolled-quality-report-policy).
+Comparația semnăturilor stabilește păstrarea suprafeței API; nu dovedește fiecare comportament. Console c3 și Mock m3 păstrează declarațiile Core c5 din POM-urile imuabile. Consumatorul permite substituțiile exacte c5-la-c6 revizuite, documentate în [contractul guvernanței](../docs/governance/ATF_Governance_Library.md#enrolled-quality-report-policy).
 
 ---
 

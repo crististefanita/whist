@@ -57,10 +57,10 @@ public final class NativeQualityReports {
         catch (NativeXmlReports.InvalidReport invalid) {
             String message = invalid.getMessage();
             if (message.equals("REPORT-PROCESSING: incomplete class resolution"))
-                throw new IOException("QUALITY-PROCESSING: incomplete class resolution; owner: docs/governance/ATF_StaticAnalysis.md", invalid);
+                throw new IOException("QUALITY-PROCESSING: incomplete class resolution; owner: docs/governance/source/ATF_StaticAnalysis.md", invalid);
             String code = invalid.code().replace("REPORT-", "QUALITY-");
             throw new IOException(code + message.substring(invalid.code().length())
-                    + "; owner: docs/governance/ATF_StaticAnalysis.md", invalid);
+                    + "; owner: docs/governance/source/ATF_StaticAnalysis.md", invalid);
         } catch (IOException invalid) {
             throw new IOException("QUALITY-XML: restore well-formed local XML: " + file.getFileName(), invalid);
         }
@@ -75,7 +75,7 @@ public final class NativeQualityReports {
 
     private static void require(boolean valid, String message) throws IOException {
         if (!valid) {
-            throw new IOException(message + "; owner: docs/governance/ATF_StaticAnalysis.md");
+            throw new IOException(message + "; owner: docs/governance/source/ATF_StaticAnalysis.md");
         }
     }
 

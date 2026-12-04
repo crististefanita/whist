@@ -1,5 +1,7 @@
 # Registrul controalelor verificate ale testelor
 
+Schimbările testelor pentru Whist, Android, Web, iOS, joc și calificarea release-urilor rămân la ownerul acestui proiect. [Proiectul care publică bibliotecile comune](../../lib/README.md#shared-library-source) întreține registrul lor de teste în propriul depozit.
+
 ## Pe scurt
 
 Registrul consemnează motivul revizuirii unei schimbări de test protejate, baza Git și căile vizate, precum și selectorii de componentă care demonstrează contractul. Declarațiile originale își păstrează bazele de revizie și datele de expirare. Aplicarea la diff-ul curent cere o [verificare separată a eligibilității și proba originală](ATF_TestChanges.md#dovada-controlului-verificat).
@@ -14,7 +16,7 @@ Registrul consemnează motivul revizuirii unei schimbări de test protejate, baz
 | Admiterea generării probei | Rezolvă selectorii literali pozitivi și negativi înainte de copierea surselor sau pornirea Maven. Reverifică sursa după pregătirea copiei. | [Admiterea timpurie](ATF_TestChanges.md#admiterea-timpurie-a-controlului-sursei) |
 | Verificarea probei originale | Confruntă ID-ul controlului, baza, commitul, hash-ul diff-ului brut și identitățile invocărilor. Păstrează raportul Extent alături de recipisa legată prin hash. | [Generarea și verificarea](ATF_TestChanges.md#generarea-și-folosirea-probei) |
 | Calificarea release-ului | Folosește sursele admise, dovezile de componentă acceptate și verificările selectate pentru platformă. RAG evaluează dosarul candidat și furnizează verdictul pentru revizia umană. | [Verdictul RAG](../testing/ATF_ReleaseQualification.md#verdictul-rag-read-only) |
-| Observarea rutelor componentelor | Compară rutele de reutilizare înregistrate în `component-reuse.json` și `source-component-run.json`. Diagnosticul este independent de proba schimbării testelor și de verdictul release-ului. | [Pilotul LangGraph](../testing/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph) |
+| Observarea rutelor componentelor | Compară rutele de reutilizare înregistrate în `component-reuse.json` și `source-component-run.json`. Diagnosticul este independent de proba schimbării testelor și de verdictul release-ului. | [Pilotul LangGraph](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph) |
 
 ```mermaid
 flowchart LR
@@ -28,7 +30,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — declarație, probă și observație</summary>
+<summary><strong>Legendă — declarație, probă și observație</strong></summary>
 
 - Registrul identifică un control și perimetrul revizuirii sale.
 - Rezultatele JUnit și raportul Extent original demonstrează selectorii declarați pentru diff-ul revizuit.
@@ -42,7 +44,7 @@ flowchart LR
 <a id="rag-21-verdict-recovery-proof"></a>
 
 <details>
-<summary>RAG-21 — recuperarea verdictului de release</summary>
+<summary><strong>RAG-21 — recuperarea verdictului de release</strong></summary>
 
 ```yaml
 testChanges:
@@ -71,7 +73,7 @@ testChanges:
 <a id="rag-21-attempt-proof"></a>
 
 <details>
-<summary>RAG-21 — legarea încercării componentelor și checkpointul LangGraph</summary>
+<summary><strong>RAG-21 — legarea încercării componentelor și checkpointul LangGraph</strong></summary>
 
 ```yaml
 testChanges:
@@ -112,7 +114,7 @@ testChanges:
 </details>
 
 <details>
-<summary>RAG-36 și LAB-02: identitatea exactă a controlului și recuperarea compozitorului</summary>
+<summary><strong>RAG-36 și LAB-02: identitatea exactă a controlului și recuperarea compozitorului</strong></summary>
 
 ```yaml
 testChanges:
@@ -149,7 +151,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Preflight-ul lansatoarelor și măsurarea generării probelor</summary>
+<summary><strong>Preflight-ul lansatoarelor și măsurarea generării probelor</strong></summary>
 
 ```yaml
 testChanges:
@@ -199,7 +201,7 @@ testChanges:
 </details>
 
 <details>
-<summary>RPT-03 și WEB-16: profiluri de raport independente și continuitatea mâinilor succesive</summary>
+<summary><strong>RPT-03 și WEB-16: profiluri de raport independente și continuitatea mâinilor succesive</strong></summary>
 
 ```yaml
 testChanges:
@@ -239,7 +241,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Navigarea rapoartelor release fără rescrierea dovezilor istorice</summary>
+<summary><strong>Navigarea rapoartelor release fără rescrierea dovezilor istorice</strong></summary>
 
 ```yaml
 testChanges:
@@ -270,7 +272,7 @@ testChanges:
 <a id="rag-36-and-lab-02-receipt-admission-and-curator-recovery"></a>
 
 <details>
-<summary>RAG-36 and LAB-02 receipt admission and curator recovery</summary>
+<summary><strong>RAG-36 and LAB-02 receipt admission and curator recovery</strong></summary>
 
 ```yaml
 testChanges:
@@ -316,7 +318,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Semantica etapelor din recipisa raportului cu limită de resurse</summary>
+<summary><strong>Semantica etapelor din recipisa raportului cu limită de resurse</strong></summary>
 
 ```yaml
 testChanges:
@@ -340,7 +342,7 @@ testChanges:
 
 
 <details>
-<summary>Calificarea selectorilor înainte de staging și măsurarea compilatorului</summary>
+<summary><strong>Calificarea selectorilor înainte de staging și măsurarea compilatorului</strong></summary>
 
 ```yaml
 testChanges:
@@ -376,7 +378,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Cititor comun legat de sursă și sigilii integrale neschimbate</summary>
+<summary><strong>Cititor comun legat de sursă și sigilii integrale neschimbate</strong></summary>
 
 ```yaml
 testChanges:
@@ -424,7 +426,7 @@ testChanges:
 
 
 <details>
-<summary>Eșecuri originale ale calificării și sigilarea măsurată a compilării</summary>
+<summary><strong>Eșecuri originale ale calificării și sigilarea măsurată a compilării</strong></summary>
 
 ```yaml
 testChanges:
@@ -474,7 +476,7 @@ testChanges:
 
 
 <details>
-<summary>Execuția independentă a comenzilor Android și admiterea preliminară a metadatelor</summary>
+<summary><strong>Execuția independentă a comenzilor Android și admiterea preliminară a metadatelor</strong></summary>
 
 ```yaml
 testChanges:
@@ -543,7 +545,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Evaluarea limitată a schemei și pregătirea independentă a procesului ADB</summary>
+<summary><strong>Evaluarea limitată a schemei și pregătirea independentă a procesului ADB</strong></summary>
 
 ```yaml
 testChanges:
@@ -607,7 +609,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Proprietatea checkpoint-ului și jurnalul separat</summary>
+<summary><strong>Proprietatea checkpoint-ului și jurnalul separat</strong></summary>
 
 ```yaml
 testChanges:
@@ -645,7 +647,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Dovezi AI tranzacționale și oracole independente pe populații finite</summary>
+<summary><strong>Dovezi AI tranzacționale și oracole independente pe populații finite</strong></summary>
 
 ```yaml
 testChanges:
@@ -669,7 +671,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Navigarea realizărilor deținută de activitate și restaurarea stării comune</summary>
+<summary><strong>Navigarea realizărilor deținută de activitate și restaurarea stării comune</strong></summary>
 
 ```yaml
 testChanges:
@@ -694,7 +696,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Clasificarea domeniului AI și selecția exactă a controalelor din Git</summary>
+<summary><strong>Clasificarea domeniului AI și selecția exactă a controalelor din Git</strong></summary>
 
 ```yaml
 testChanges:
@@ -718,7 +720,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Proprietari primari și granițe de sursă pentru componentele realizărilor și AI</summary>
+<summary><strong>Proprietari primari și granițe de sursă pentru componentele realizărilor și AI</strong></summary>
 
 ```yaml
 testChanges:
@@ -746,7 +748,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Legarea consumatorului Whist montat și refuzul proprietarului</summary>
+<summary><strong>Legarea consumatorului Whist montat și refuzul proprietarului</strong></summary>
 
 ```yaml
 testChanges:
@@ -772,7 +774,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Eșecuri reale ale procesului de publicare și recuperare printr-o nouă încercare</summary>
+<summary><strong>Eșecuri reale ale procesului de publicare și recuperare printr-o nouă încercare</strong></summary>
 
 ```yaml
 testChanges:
@@ -795,7 +797,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Proprietarii componentelor adăugate pentru consumator și proces</summary>
+<summary><strong>Proprietarii componentelor adăugate pentru consumator și proces</strong></summary>
 
 ```yaml
 testChanges:
@@ -823,7 +825,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Sigilii independente și contextul sursei și catalogului calificat</summary>
+<summary><strong>Sigilii independente și contextul sursei și catalogului calificat</strong></summary>
 
 ```yaml
 testChanges:
@@ -878,7 +880,7 @@ testChanges:
 </details>
 
 <details>
-<summary>I/O pentru snapshot și compilator fără scurtături prin metadate</summary>
+<summary><strong>I/O pentru snapshot și compilator fără scurtături prin metadate</strong></summary>
 
 ```yaml
 testChanges:
@@ -924,7 +926,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Responsabilitatea compilării Maven și execuție nouă</summary>
+<summary><strong>Responsabilitatea compilării Maven și execuție nouă</strong></summary>
 
 ```yaml
 testChanges:
@@ -958,7 +960,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Unitare de politici comune și admiterea gazdei statice</summary>
+<summary><strong>Unitare de politici comune și admiterea gazdei statice</strong></summary>
 
 ```yaml
 testChanges:
@@ -994,7 +996,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Readmiterea pe responsabil după deriva editorială concurentă</summary>
+<summary><strong>Readmiterea pe responsabil după deriva editorială concurentă</strong></summary>
 
 ```yaml
 testChanges:
@@ -1030,7 +1032,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Admiterea canonică a modificărilor testelor înaintea pregătirii sursei și Maven</summary>
+<summary><strong>Admiterea canonică a modificărilor testelor înaintea pregătirii sursei și Maven</strong></summary>
 
 ```yaml
 testChanges:
@@ -1072,7 +1074,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Responsabilitate după dependențe executabile și admiterea conservatoare a cititorilor</summary>
+<summary><strong>Responsabilitate după dependențe executabile și admiterea conservatoare a cititorilor</strong></summary>
 
 ```yaml
 testChanges:
@@ -1105,7 +1107,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Guvernanța adresei de joc pe GitHub Pages</summary>
+<summary><strong>Guvernanța adresei de joc pe GitHub Pages</strong></summary>
 
 ```yaml
 testChanges:
@@ -1129,7 +1131,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Pregătirea offline și recuperarea după curățarea fișierelor temporare</summary>
+<summary><strong>Pregătirea offline și recuperarea după curățarea fișierelor temporare</strong></summary>
 
 ```yaml
 testChanges:
@@ -1155,7 +1157,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Reutilizarea componentelor după ownership, versificarea patch și căi portabile de calificare</summary>
+<summary><strong>Reutilizarea componentelor după ownership, versificarea patch și căi portabile de calificare</strong></summary>
 
 ```yaml
 testChanges:
@@ -1212,7 +1214,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Control verificat: acceptanța nativă a acțiunilor și a istoricului</summary>
+<summary><strong>Control verificat: acceptanța nativă a acțiunilor și a istoricului</strong></summary>
 
 ```yaml
 testChanges:
@@ -1244,7 +1246,7 @@ Un reper simulat arată cum acțiunea ignoră comparația distanțelor pe acelea
 </details>
 
 <details>
-<summary>Control verificat: proporțiile mesei și acțiunea deasupra numelui</summary>
+<summary><strong>Control verificat: proporțiile mesei și acțiunea deasupra numelui</strong></summary>
 
 ```yaml
 testChanges:
@@ -1275,7 +1277,7 @@ Oracolul dimensiunilor respectă cerința de prezentare, iar controalele negativ
 </details>
 
 <details>
-<summary>Control verificat: măsurarea istoricului și invariantele registrului</summary>
+<summary><strong>Control verificat: măsurarea istoricului și invariantele registrului</strong></summary>
 
 ```yaml
 testChanges:
@@ -1296,7 +1298,7 @@ Regresia se verifică pe sursa anterioară corecției. Furnizorii de fonturi sun
 </details>
 
 <details>
-<summary>Control verificat: istoric compact și rezultatul explicit al contractului</summary>
+<summary><strong>Control verificat: istoric compact și rezultatul explicit al contractului</strong></summary>
 
 ```yaml
 testChanges:
@@ -1321,7 +1323,7 @@ Zero, eșecul cu puncte pozitive, datele necunoscute și mâna neîncheiată au 
 </details>
 
 <details>
-<summary>Control verificat: indicator de atu comun și depunere discretă</summary>
+<summary><strong>Control verificat: indicator de atu comun și depunere discretă</strong></summary>
 
 ```yaml
 testChanges:
@@ -1385,7 +1387,7 @@ Exemplele sunt extrase din README-uri și verificate pe JAR-urile fizice. Schimb
 </details>
 
 <details>
-<summary>Control verificat: adresa tehnică a descărcării publice</summary>
+<summary><strong>Control verificat: adresa tehnică a descărcării publice</strong></summary>
 
 ```yaml
 testChanges:
@@ -1405,7 +1407,7 @@ Reproducerea constă în acceptarea linkului public ca referință editorială; 
 </details>
 
 <details>
-<summary>Control verificat: pagina versiunii declarate</summary>
+<summary><strong>Control verificat: pagina versiunii declarate</strong></summary>
 
 ```yaml
 testChanges:
@@ -1425,7 +1427,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Control verificat: proprietatea și documentația bibliotecilor</summary>
+<summary><strong>Control verificat: proprietatea și documentația bibliotecilor</strong></summary>
 
 ```yaml
 testChanges:
@@ -1448,7 +1450,7 @@ Inventarul declarat la baza Git este cel al incrementului verificat. Perechile �
 </details>
 
 <details>
-<summary>Control verificat: autorizarea testelor pe diff-ul Git</summary>
+<summary><strong>Control verificat: autorizarea testelor pe diff-ul Git</strong></summary>
 
 ```yaml
 testChanges:
@@ -1474,7 +1476,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Control verificat pentru trasabilitatea probei de schimbare</summary>
+<summary><strong>Control verificat pentru trasabilitatea probei de schimbare</strong></summary>
 
 ```yaml
 testChanges:
@@ -1507,7 +1509,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Control verificat pentru fațada sesiunii și restaurare</summary>
+<summary><strong>Control verificat pentru fațada sesiunii și restaurare</strong></summary>
 
 ```yaml
 testChanges:
@@ -1532,7 +1534,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Control verificat pentru bugetul loturilor Gradle</summary>
+<summary><strong>Control verificat pentru bugetul loturilor Gradle</strong></summary>
 
 ```yaml
 testChanges:
@@ -1570,7 +1572,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Control verificat pentru execuția probelor și mutarea verificării dialogurilor</summary>
+<summary><strong>Control verificat pentru execuția probelor și mutarea verificării dialogurilor</strong></summary>
 
 ```yaml
 testChanges:
@@ -1595,7 +1597,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Control verificat pentru rădăcina temporară a calificării</summary>
+<summary><strong>Control verificat pentru rădăcina temporară a calificării</strong></summary>
 
 ```yaml
 testChanges:
@@ -1621,7 +1623,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Controale verificate pentru selecția și publicarea lotului</summary>
+<summary><strong>Controale verificate pentru selecția și publicarea lotului</strong></summary>
 
 ```yaml
 testChanges:
@@ -1664,7 +1666,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Controale verificate pentru orientarea documentelor în ambele ediții</summary>
+<summary><strong>Controale verificate pentru orientarea documentelor în ambele ediții</strong></summary>
 
 ```yaml
 testChanges:
@@ -1709,7 +1711,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Limba ramurii și proveniența publicării originale</summary>
+<summary><strong>Limba ramurii și proveniența publicării originale</strong></summary>
 
 ```yaml
 testChanges:
@@ -1769,7 +1771,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Profil JVM al raportării limitat la suită</summary>
+<summary><strong>Profil JVM al raportării limitat la suită</strong></summary>
 
 ```yaml
 testChanges:
@@ -1824,7 +1826,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Limita semnării private pentru calificarea surselor</summary>
+<summary><strong>Limita semnării private pentru calificarea surselor</strong></summary>
 
 ```yaml
 testChanges:
@@ -1879,7 +1881,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Sigilarea intrărilor publicării înaintea observării GitHub</summary>
+<summary><strong>Sigilarea intrărilor publicării înaintea observării GitHub</strong></summary>
 
 ```yaml
 testChanges:
@@ -1938,7 +1940,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Proba contractelor vizuale și reuniunea fluxurilor native obligatorii</summary>
+<summary><strong>Proba contractelor vizuale și reuniunea fluxurilor native obligatorii</strong></summary>
 
 ```yaml
 testChanges:
@@ -1995,7 +1997,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Terminologie operațională engleză și deținerea persistentă a utilizatorului temporar</summary>
+<summary><strong>Terminologie operațională engleză și deținerea persistentă a utilizatorului temporar</strong></summary>
 
 ```yaml
 testChanges:
@@ -2062,7 +2064,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Proveniența motorului nativ și contractele portabile Web/Android</summary>
+<summary><strong>Proveniența motorului nativ și contractele portabile Web/Android</strong></summary>
 
 ```yaml
 testChanges:
@@ -2135,7 +2137,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Lizibilitatea scorului comun și continuitatea AI/jucător</summary>
+<summary><strong>Lizibilitatea scorului comun și continuitatea AI/jucător</strong></summary>
 
 ```yaml
 testChanges:
@@ -2200,7 +2202,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Tipografia nativă a scorului și verificarea notelor de release</summary>
+<summary><strong>Tipografia nativă a scorului și verificarea notelor de release</strong></summary>
 
 ```yaml
 testChanges:
@@ -2279,7 +2281,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Rezumatele notelor de release</summary>
+<summary><strong>Rezumatele notelor de release</strong></summary>
 
 ```yaml
 testChanges:
@@ -2314,7 +2316,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Tipografia acțiunilor de rezultat</summary>
+<summary><strong>Tipografia acțiunilor de rezultat</strong></summary>
 
 ```yaml
 testChanges:
@@ -2359,7 +2361,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Interfața standard a raportului</summary>
+<summary><strong>Interfața standard a raportului</strong></summary>
 
 ```yaml
 testChanges:
@@ -2404,7 +2406,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Adaptoare comune pentru meniu și istoric</summary>
+<summary><strong>Adaptoare comune pentru meniu și istoric</strong></summary>
 
 ```yaml
 testChanges:
@@ -2487,7 +2489,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Identitatea livrării Android</summary>
+<summary><strong>Identitatea livrării Android</strong></summary>
 
 ```yaml
 testChanges:
@@ -2522,7 +2524,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Admiterea probelor native după schimbări exclusiv Web</summary>
+<summary><strong>Admiterea probelor native după schimbări exclusiv Web</strong></summary>
 
 ```yaml
 testChanges:
@@ -2579,7 +2581,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Meniuri comune și audit pe baza revizuită a colectorului</summary>
+<summary><strong>Meniuri comune și audit pe baza revizuită a colectorului</strong></summary>
 
 ```yaml
 testChanges:
@@ -2636,7 +2638,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Identitatea cu două componente și admiterea auditului legat de sursă</summary>
+<summary><strong>Identitatea cu două componente și admiterea auditului legat de sursă</strong></summary>
 
 ```yaml
 testChanges:
@@ -2689,7 +2691,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Linkuri de produs adaptate limbii</summary>
+<summary><strong>Linkuri de produs adaptate limbii</strong></summary>
 
 ```yaml
 testChanges:
@@ -2712,7 +2714,7 @@ testChanges:
 
 
 <details>
-<summary>Responsabilitatea pregătirii Maven și admiterea reluării</summary>
+<summary><strong>Responsabilitatea pregătirii Maven și admiterea reluării</strong></summary>
 
 ```yaml
 testChanges:
@@ -2741,7 +2743,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Responsabilitate independentă a colecțiilor ATF și reutilizarea dovezilor imuabile</summary>
+<summary><strong>Responsabilitate independentă a colecțiilor ATF și reutilizarea dovezilor imuabile</strong></summary>
 
 ```yaml
 testChanges:
@@ -2781,7 +2783,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Catalogul actual și contractele de publicare în fixture-urile de guvernanță</summary>
+<summary><strong>Catalogul actual și contractele de publicare în fixture-urile de guvernanță</strong></summary>
 
 ```yaml
 testChanges:
@@ -2808,7 +2810,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Ghiduri editoriale în surse și payload-uri de fixture protejate</summary>
+<summary><strong>Ghiduri editoriale în surse și payload-uri de fixture protejate</strong></summary>
 
 ```yaml
 testChanges:
@@ -2831,7 +2833,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Identitatea compilatorului și admiterea ieșirii Maven între rulări</summary>
+<summary><strong>Identitatea compilatorului și admiterea ieșirii Maven între rulări</strong></summary>
 
 ```yaml
 testChanges:
@@ -2862,7 +2864,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Navigare către sursa canonică a bibliotecilor</summary>
+<summary><strong>Navigare către sursa canonică a bibliotecilor</strong></summary>
 
 ```yaml
 testChanges:
@@ -2899,7 +2901,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Selectori statici de probă și matrice de testare legată de surse</summary>
+<summary><strong>Selectori statici de probă și matrice de testare legată de surse</strong></summary>
 
 ```yaml
 testChanges:
@@ -2935,7 +2937,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Limba documentației — metadatele ancorelor și proza vizibilă</summary>
+<summary><strong>Limba documentației — metadatele ancorelor și proza vizibilă</strong></summary>
 
 ```yaml
 testChanges:
@@ -2972,7 +2974,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Continuarea editorială a probelor și admiterea browserului adaptiv</summary>
+<summary><strong>Continuarea editorială a probelor și admiterea browserului adaptiv</strong></summary>
 
 ```yaml
 testChanges:
@@ -3017,7 +3019,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Paginare lizibilă și desenarea stabilă a chenarelor</summary>
+<summary><strong>Paginare lizibilă și desenarea stabilă a chenarelor</strong></summary>
 
 ```yaml
 testChanges:
@@ -3044,7 +3046,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Continuitatea tablei montate și calificarea browserului comun</summary>
+<summary><strong>Continuitatea tablei montate și calificarea browserului comun</strong></summary>
 
 ```yaml
 testChanges:
@@ -3076,7 +3078,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Tranziții stabile ale mesei și închiderea clară a cititorului</summary>
+<summary><strong>Tranziții stabile ale mesei și închiderea clară a cititorului</strong></summary>
 
 ```yaml
 testChanges:
@@ -3108,7 +3110,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Cărți montate și responsabilitatea intrării la schimbarea fazelor</summary>
+<summary><strong>Cărți montate și responsabilitatea intrării la schimbarea fazelor</strong></summary>
 
 ```yaml
 testChanges:
@@ -3139,7 +3141,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Rezervarea intrinsecă a mesei și mâini consecutive stabile</summary>
+<summary><strong>Rezervarea intrinsecă a mesei și mâini consecutive stabile</strong></summary>
 
 ```yaml
 testChanges:
@@ -3175,7 +3177,7 @@ testChanges:
 
 
 <details>
-<summary>Depuneri ordonate în navigator și aserțiuni evaluate în raport</summary>
+<summary><strong>Depuneri ordonate în navigator și aserțiuni evaluate în raport</strong></summary>
 
 ```yaml
 testChanges:
@@ -3211,7 +3213,7 @@ testChanges:
 
 
 <details>
-<summary>Ancore intrinseci și dosar Web portabil</summary>
+<summary><strong>Ancore intrinseci și dosar Web portabil</strong></summary>
 
 ```yaml
 testChanges:
@@ -3253,7 +3255,7 @@ testChanges:
 
 
 <details>
-<summary>Contractul comun al distribuirilor legale și fazelor fiecărui loc</summary>
+<summary><strong>Contractul comun al distribuirilor legale și fazelor fiecărui loc</strong></summary>
 
 ```yaml
 testChanges:
@@ -3288,7 +3290,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Proprietatea prezentării portabile și admiterea parcursurilor minimale</summary>
+<summary><strong>Proprietatea prezentării portabile și admiterea parcursurilor minimale</strong></summary>
 
 ```yaml
 testChanges:
@@ -3553,7 +3555,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Versiunea Android pentru prezentarea comună</summary>
+<summary><strong>Versiunea Android pentru prezentarea comună</strong></summary>
 
 ```yaml
 testChanges:
@@ -3574,7 +3576,7 @@ testChanges:
 
 </details>
 <details>
-<summary>Geometrie mobilă fracționară și admiterea proprietarilor extrași</summary>
+<summary><strong>Geometrie mobilă fracționară și admiterea proprietarilor extrași</strong></summary>
 
 ```yaml
 testChanges:
@@ -3610,7 +3612,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Inputuri limitate pentru auditul proiecțiilor Whist</summary>
+<summary><strong>Inputuri limitate pentru auditul proiecțiilor Whist</strong></summary>
 
 ```yaml
 testChanges:
@@ -3638,7 +3640,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Inputurile matricilor de geometrie și istoric</summary>
+<summary><strong>Inputurile matricilor de geometrie și istoric</strong></summary>
 
 ```yaml
 testChanges:
@@ -3669,7 +3671,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Matrice limitate și controale noi pentru probe</summary>
+<summary><strong>Matrice limitate și controale noi pentru probe</strong></summary>
 
 ```yaml
 testChanges:
@@ -3726,7 +3728,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Sanity pereche și producători de rapoarte calificați</summary>
+<summary><strong>Sanity pereche și producători de rapoarte calificați</strong></summary>
 
 ```yaml
 testChanges:
@@ -3793,7 +3795,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Rapoarte detașate și recuperarea stocării native</summary>
+<summary><strong>Rapoarte detașate și recuperarea stocării native</strong></summary>
 
 ```yaml
 testChanges:
@@ -3855,7 +3857,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Împrumut calificat al compilării și diagnostic Browser separat</summary>
+<summary><strong>Împrumut calificat al compilării și diagnostic Browser separat</strong></summary>
 
 ```yaml
 testChanges:
@@ -3929,7 +3931,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Reluarea invocărilor legată de sursă și terminologia engleză revizuită</summary>
+<summary><strong>Reluarea invocărilor legată de sursă și terminologia engleză revizuită</strong></summary>
 
 ```yaml
 testChanges:
@@ -3985,7 +3987,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Responsabilitatea probelor de licitație și domeniul executabil de o carte</summary>
+<summary><strong>Responsabilitatea probelor de licitație și domeniul executabil de o carte</strong></summary>
 
 ```yaml
 testChanges:
@@ -4031,7 +4033,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Acțiuni semantice de meniu și politica timpurie a checkpoint-urilor</summary>
+<summary><strong>Acțiuni semantice de meniu și politica timpurie a checkpoint-urilor</strong></summary>
 
 ```yaml
 testChanges:
@@ -4089,7 +4091,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Stabilitatea termenelor proceselor și costul pereche al inspecției sintactice</summary>
+<summary><strong>Stabilitatea termenelor proceselor și costul pereche al inspecției sintactice</strong></summary>
 
 ```yaml
 testChanges:
@@ -4144,7 +4146,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Recuperarea invocărilor unei probe statice pe aceeași revizie calificată</summary>
+<summary><strong>Recuperarea invocărilor unei probe statice pe aceeași revizie calificată</strong></summary>
 
 ```yaml
 testChanges:
@@ -4193,7 +4195,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Identitatea release-ului pentru îmbunătățirea calificată a procesului</summary>
+<summary><strong>Identitatea release-ului pentru îmbunătățirea calificată a procesului</strong></summary>
 
 ```yaml
 testChanges:
@@ -4215,7 +4217,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Implementare în engleză și calificare limitată a lansatoarelor</summary>
+<summary><strong>Implementare în engleză și calificare limitată a lansatoarelor</strong></summary>
 
 ```yaml
 testChanges:
@@ -4361,7 +4363,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Diagnostice pentru timeout-ul lansatorului Java</summary>
+<summary><strong>Diagnostice pentru timeout-ul lansatorului Java</strong></summary>
 
 ```yaml
 testChanges:
@@ -4390,7 +4392,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Conținut nativ măsurat și promovarea verificată a raportului</summary>
+<summary><strong>Conținut nativ măsurat și promovarea verificată a raportului</strong></summary>
 
 ```yaml
 testChanges:
@@ -4451,7 +4453,7 @@ testChanges:
 Aceste declarații separă proprietarii independenți ai schimbărilor. Un control revizuit nu este un rezultat al execuției; numai controalele atinse de diff-ul Git real cer probă. Declarațiile istorice compuse își păstrează identitatea și nu se republică drept dovezi ale domeniilor.
 
 <details>
-<summary>Inventarul complet al surselor și regulile limbii implementării</summary>
+<summary><strong>Inventarul complet al surselor și regulile limbii implementării</strong></summary>
 
 ```yaml
 testChanges:
@@ -4481,7 +4483,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Observațiile măsurate ale suprafeței native și Web</summary>
+<summary><strong>Observațiile măsurate ale suprafeței native și Web</strong></summary>
 
 ```yaml
 testChanges:
@@ -4512,7 +4514,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Publicarea, dovezile originale și resursele limitate ale raportului</summary>
+<summary><strong>Publicarea, dovezile originale și resursele limitate ale raportului</strong></summary>
 
 ```yaml
 testChanges:
@@ -4548,7 +4550,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Responsabilitățile independente ale surselor, pachetelor și suitelor primare</summary>
+<summary><strong>Responsabilitățile independente ale surselor, pachetelor și suitelor primare</strong></summary>
 
 ```yaml
 testChanges:
@@ -4580,7 +4582,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Rutarea pe domenii din Git și gruparea tranzacțională a probelor</summary>
+<summary><strong>Rutarea pe domenii din Git și gruparea tranzacțională a probelor</strong></summary>
 
 ```yaml
 testChanges:
@@ -4612,7 +4614,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Publicarea atomică a corpusului și a loturilor pereche</summary>
+<summary><strong>Publicarea atomică a corpusului și a loturilor pereche</strong></summary>
 
 ```yaml
 testChanges:
@@ -4640,7 +4642,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Proprietatea componentelor de publicare și inventarul cititorilor</summary>
+<summary><strong>Proprietatea componentelor de publicare și inventarul cititorilor</strong></summary>
 
 ```yaml
 testChanges:
@@ -4667,7 +4669,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Selecție cu resurse delimitate și compoziție integrală</summary>
+<summary><strong>Selecție cu resurse delimitate și compoziție integrală</strong></summary>
 
 ```yaml
 testChanges:
@@ -4703,7 +4705,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Proprietatea selecției raportării și granițele surselor</summary>
+<summary><strong>Proprietatea selecției raportării și granițele surselor</strong></summary>
 
 ```yaml
 testChanges:
@@ -4732,7 +4734,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Categorii explicite de feedback și închidere corectă</summary>
+<summary><strong>Categorii explicite de feedback și închidere corectă</strong></summary>
 
 ```yaml
 testChanges:
@@ -4763,7 +4765,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Preflight al uneltelor browserului legat de sursă</summary>
+<summary><strong>Preflight al uneltelor browserului legat de sursă</strong></summary>
 
 ```yaml
 testChanges:
@@ -4790,7 +4792,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Proprietatea colecțiilor pentru feedback și unelte</summary>
+<summary><strong>Proprietatea colecțiilor pentru feedback și unelte</strong></summary>
 
 ```yaml
 testChanges:
@@ -4817,7 +4819,7 @@ testChanges:
 </details>
 
 <details>
-<summary>RAG-38: checkpointuri serializate și selecția exactă după cititori și consumatori</summary>
+<summary><strong>RAG-38: checkpointuri serializate și selecția exactă după cititori și consumatori</strong></summary>
 
 ```yaml
 testChanges:
@@ -4851,7 +4853,7 @@ testChanges:
 </details>
 
 <details>
-<summary>RAG-39: bugetele testelor responsive din browser</summary>
+<summary><strong>RAG-39: bugetele testelor responsive din browser</strong></summary>
 
 ```yaml
 testChanges:
@@ -4879,7 +4881,7 @@ testChanges:
 </details>
 
 <details>
-<summary>RAG-40 și RAG-41: volumul capturilor din raport și continuitatea la predarea AI</summary>
+<summary><strong>RAG-40 și RAG-41: volumul capturilor din raport și continuitatea la predarea AI</strong></summary>
 
 ```yaml
 testChanges:
@@ -4922,7 +4924,7 @@ testChanges:
 Generatorul original leagă acest control de commit-ul revizuit, diferența Git și cazurile native. Admiterea normală verifică recipisa originală și raportul Extent; metadatele singure nu dovedesc o verificare reușită.
 
 <details>
-<summary>Control menținut pentru extragerea guvernanței comune — declarație tehnică</summary>
+<summary><strong>Control menținut pentru extragerea guvernanței comune — declarație tehnică</strong></summary>
 
 ```yaml
 testChanges:
@@ -4989,7 +4991,7 @@ testChanges:
 
 
 <details>
-<summary>Declarații canonice și execuții originale specifice ediției</summary>
+<summary><strong>Declarații canonice și execuții originale specifice ediției</strong></summary>
 
 - Declarațiile arhivate traduse păstrează baza tehnică și comanda canonice engleze; proza explicativă este localizată.
 - [Declarația română originală](https://github.com/crististefanita/whist/blob/d5ab6714c37e3dc4a5a14ae3c4d09e237a1c1a52/docs/governance/ATF_TestChangesBaseline.md#control-pentru-extragerea-guvernanței-comune) își păstrează baza revizuită separată și istoricul generației.
@@ -5000,7 +5002,7 @@ testChanges:
 ## Controlul integrării calității native
 
 <details>
-<summary>Control nativ de calitate întreținut</summary>
+<summary><strong>Control nativ de calitate întreținut</strong></summary>
 
 ```yaml
 testChanges:
@@ -5074,7 +5076,7 @@ testChanges:
 ## Controlul calității Gradle și al acoperirii
 
 <details>
-<summary>Control întreținut pentru calitatea Gradle și acoperire</summary>
+<summary><strong>Control întreținut pentru calitatea Gradle și acoperire</strong></summary>
 
 ```yaml
 testChanges:
@@ -5123,7 +5125,7 @@ testChanges:
 ## Controlul nivelului de testare pentru rapoartele native
 
 <details>
-<summary>Control întreținut pentru nivelul testelor de rapoarte native</summary>
+<summary><strong>Control întreținut pentru nivelul testelor de rapoarte native</strong></summary>
 
 ```yaml
 testChanges:
@@ -5152,7 +5154,7 @@ testChanges:
 ## Controlul reparațiilor de calitate nativă
 
 <details>
-<summary>Control menținut pentru reparațiile de calitate nativă</summary>
+<summary><strong>Control menținut pentru reparațiile de calitate nativă</strong></summary>
 
 ```yaml
 testChanges:
@@ -5190,7 +5192,7 @@ testChanges:
 ## Reluarea unei probe și pragurile antetului
 
 <details>
-<summary>Control menținut pentru reluare și nivelul testelor</summary>
+<summary><strong>Control menținut pentru reluare și nivelul testelor</strong></summary>
 
 ```yaml
 testChanges:
@@ -5223,7 +5225,7 @@ testChanges:
 
 <a id="gov-shared-source-hardening"></a>
 <details>
-<summary>Ramura engleză: calificarea algoritmilor comuni și a lotului de surse</summary>
+<summary><strong>Ramura engleză: calificarea algoritmilor comuni și a lotului de surse</strong></summary>
 
 ```yaml
 testChanges:
@@ -5294,7 +5296,7 @@ testChanges:
 
 <a id="gov-shared-source-hardening-ro"></a>
 <details>
-<summary>Ramura română: calificarea algoritmilor comuni și a lotului de surse</summary>
+<summary><strong>Ramura română: calificarea algoritmilor comuni și a lotului de surse</strong></summary>
 
 ```yaml
 testChanges:
@@ -5364,7 +5366,7 @@ testChanges:
 </details>
 
 <details>
-<summary>SPEC-02: punctaj unitar și reluare din checkpoint</summary>
+<summary><strong>SPEC-02: punctaj unitar și reluare din checkpoint</strong></summary>
 
 ```yaml
 testChanges:
@@ -5455,7 +5457,7 @@ testChanges:
 Proba originală a executat selecția declarată. [Feedbackul proiectului](../feedback/ATF_Governance.md) păstrează identitatea sursei și a raportului.
 
 <details>
-<summary>Control tehnic — main</summary>
+<summary><strong>Control tehnic — main</strong></summary>
 
 ```yaml
 testChanges:
@@ -5490,7 +5492,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Control tehnic — main_RO</summary>
+<summary><strong>Control tehnic — main_RO</strong></summary>
 
 ```yaml
 testChanges:
@@ -5529,7 +5531,7 @@ testChanges:
 Componenta de observație citește celulele istoricului pentru verificările Android. Controlul păstrează regula de opt fișiere pe pachet și verifică interpretarea scorului în ambele limbi.
 
 <details>
-<summary>Control tehnic — main</summary>
+<summary><strong>Control tehnic — main</strong></summary>
 
 ```yaml
 testChanges:
@@ -5559,7 +5561,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Control tehnic — main_RO</summary>
+<summary><strong>Control tehnic — main_RO</strong></summary>
 
 ```yaml
 testChanges:

@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: pregătire și restaurare</summary>
+<summary><strong>Legendă: pregătire și restaurare</strong></summary>
 
 - Validarea parametrilor precede rezervarea, iar preflight-ul precede pregătirea Maven.
 - Runnerul păstrează rezoluția și densitatea inițiale pentru restaurare, inclusiv după eșec.
@@ -28,7 +28,7 @@ flowchart LR
 
 ## Intrări
 
-[Colecția de componente display](ATF_DisplayComponents.md) verifică offline politicile aplicației, decodarea XML și oracolele pe observații controlate. E2E reutilizează același decodor; capturarea și interacțiunea rămân în scenariul nativ.
+[Colecția de componente display](../components/ATF_DisplayComponents.md) verifică offline politicile aplicației, decodarea XML și oracolele pe observații controlate. E2E reutilizează același decodor; capturarea și interacțiunea rămân în scenariul nativ.
 
 | Parametru | Contract |
 |---|---|
@@ -44,7 +44,7 @@ flowchart LR
 | Director de rezultate | Destinație externă pentru trace-ul și rezultatele execuției. |
 | ComponentsOnly | Selectează exclusiv matricea JVM; exclude opțiunile de profil și flux, rezervarea și comenzile dispozitivului. |
 
-[Runnerul](../../scripts/run-whist-responsive-sanity.ps1) și componentele sale definesc valorile implicite și limitele efective.
+[Runnerul](../../../scripts/run-whist-responsive-sanity.ps1) și componentele sale definesc valorile implicite și limitele efective.
 
 - Matricea normală parcurge meniul, configurarea și situațiile controlate de afișare pe fiecare profil.
 - `-IncludeGameFlow` activează un singur flux normal pe primul profil.
@@ -72,7 +72,7 @@ Cerința folosește geometria și setările Android, separat de configurația co
 | Text | Scale 1,0/1,15/1,3/1,5 în componente; sanity-ul nativ selectează normal și mărit după risc. |
 | Identitate | Numele scenariilor și cerințele folosesc geometria; observațiile brute păstrează dispozitivul și setările efectiv capturate. |
 
-Acțiunea integrală, mâna și toate locurile se confruntă în aceeași stare. [Istoricul](../game/ATF_ScoreHistory.md) deține semantica coloanelor; [feedback-ul Android](../feedback/ATF_Android.md) păstrează numai calificările încă necesare.
+Acțiunea integrală, mâna și toate locurile se confruntă în aceeași stare. [Istoricul](../../game/ATF_ScoreHistory.md) deține semantica coloanelor; [feedback-ul Android](../../feedback/platform/ATF_Android.md) păstrează numai calificările încă necesare.
 
 ## Matricea minimă după risc
 
@@ -94,19 +94,19 @@ Selecția acoperă diferențele care pot produce altă geometrie sau altă inter
 
 - Meniul păstrează configurarea accesibilă în viewport.
 - Masa de joc folosește înălțimea măsurată a ferestrei. Mâna, levata și chenarele încap simultan când există spațiu; pe ferestre joase, pagina se derulează fără să micșoreze cărțile sau țintele tactile.
-- [Tipografia antetului](../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/theme/GameHeaderTypography.java) păstrează titlul la 14 sp și progresul la 11 sp; cele două rânduri ale licitației folosesc 11,7 sp, exact +30% față de 9 sp. Dimensiunea fracționară rămâne în SP pentru scalarea Android, iar câmpul multilinie își măsoară înălțimea. [Componenta de contract](../../whist-lab-app/app/src/test/java/ro/whistlab/app/theme/GameHeaderTypographyComponentTest.java) protejează proporția și rolurile celorlalte texte; fontul Android are calificare nativă separată.
+- [Tipografia antetului](../../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/theme/GameHeaderTypography.java) păstrează titlul la 14 sp și progresul la 11 sp; cele două rânduri ale licitației folosesc 11,7 sp, exact +30% față de 9 sp. Dimensiunea fracționară rămâne în SP pentru scalarea Android, iar câmpul multilinie își măsoară înălțimea. [Componenta de contract](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/theme/GameHeaderTypographyComponentTest.java) protejează proporția și rolurile celorlalte texte; fontul Android are calificare nativă separată.
 - Licitarea nu acoperă locurile jucătorilor; selecția semantică distinge etichetele duplicate.
 - Fiecare acțiune este confruntată cu starea observată după ea.
 - Reluarea păstrează registrul scorului și informația cunoscută.
 - Captura păstrează PNG-ul nativ nemodificat. În funcție de dispozitiv, rasterul coincide exact cu dimensiunile fizice sau cu dimensiunile logice active din `wm size`; profilul logic este verificat separat.
-- [Oracolul rasterului](../../atf-test-android/src/main/java/atf/android/evidence/DisplayRaster.java) identifică explicit modul fizic sau logic. O axă mixtă, o tăiere de un pixel ori o scalare arbitrară sunt respinse; coordonatele sunt mapate la rasterul observat.
+- [Oracolul rasterului](../../../atf-test-android/src/main/java/atf/android/evidence/DisplayRaster.java) identifică explicit modul fizic sau logic. O axă mixtă, o tăiere de un pixel ori o scalare arbitrară sunt respinse; coordonatele sunt mapate la rasterul observat.
 - Fețele folosesc proporția comună 5:7: mâna are 63×88 dp, iar cărțile jucate au 46×64 sau 50×70 dp, după înălțimea ferestrei. Numărul cărților schimbă suprapunerea mâinii; numărul jucătorilor schimbă pozițiile, fără subțierea fețelor.
 - La patru jucători, adversarii ocupă un arc superior și eliberează banda levatei; cărțile păstrează crucea cu omul la sud. La 3–6 locuri, numele și cărțile urmează circular indicii motorului, inclusiv reluarea de la jucătorul care începe levata.
 - Banda dintre chenare rezervă înălțimea maximă dintre grila de licitație și levată pe întregul program al partidei, nu doar pentru mâna curentă. La trei jucători rezervarea acceptă mâna maximă de 17 cărți; licitația și jocul păstrează aceleași ancore în toate rundele. Masa cere un spațiu de 28 dp deasupra mâinii, dar folosește numai surplusul disponibil; ferestrele joase pot derula pagina. Țintele tactile ale licitației rămân de minimum 48 dp.
 - Regiunea ocupată a unui loc include și acțiunea deasupra chenarului. Distanțele și intersecțiile licitației folosesc această regiune completă; comparația chenarelor după selectare păstrează separat conturul propriu al fiecărui jucător.
 - Rama atuului folosește aceeași fabrică de fundal și contur ca locul activ. E2E compară umplerea raster și verifică lizibilitatea titlului și valorii; identitatea completă rămâne în descrierea accesibilă.
 - Auditul umplerii compară culoarea dominantă din interiorul ramelor, după maparea coordonatelor la raster. Componentele verifică textul suprapus punctului de eșantionare, culori diferite și schimbarea scării capturii.
-- [TableViewportAudit](../../atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java) deține comparațiile geometrice reutilizate de E2E și componente. Probele simulate introduc cadre lipsă, fețe tăiate, scroll, suprapuneri și o singură carte deplasată.
+- [TableViewportAudit](../../../atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java) deține comparațiile geometrice reutilizate de E2E și componente. Probele simulate introduc cadre lipsă, fețe tăiate, scroll, suprapuneri și o singură carte deplasată.
 - Componentele validează oracolul pe observații controlate; verificarea rasterului și acceptanța nativă rămân niveluri separate. Rezumatele sunt confruntate cu limita efectivă de preview, iar geometria completă rămâne în XML-urile capturii.
 - Fixture-ul maxim verifică 13 fețe întregi de 88 dp și toate chenarele în aceeași stare. Un al doilea fixture joacă legal o levată: cele patru cărți sunt afișate împreună cu cele 12 rămase în mână.
 - Profilul compact decalează vertical crucea levatei în trei coloane distincte. Numele redundante de sub cărți rămân în descrierile accesibile și în chenare; acțiunea are o regiune proprie deasupra chenarului, centrată pe nume și măsurată integral.
@@ -117,15 +117,15 @@ Selecția acoperă diferențele care pot produce altă geometrie sau altă inter
 - Indicatorul atuului are lățimea de 57 dp și două regiuni măsurate: titlu și valoare. Înălțimea comună tuturor modurilor este de minimum 48 dp și crește după aceleași măsurători de font; cartea, culoarea și lipsa atuului nu schimbă dimensiunile la aceeași configurare.
 - Valoarea atuului arată cartea întoarsă, simbolul culorii sau textul localizat pentru lipsa atuului. Nu există un rând suplimentar despre absența cărții întoarse; textul se adaptează lățimii utile.
 - Butonul de depunere păstrează textul de 13 sp și ținta tactilă de 119 × 48 dp. La scara standard, conturul este cu 15% mai mic pe ambele axe, cu rotunjire în pixeli. La text mărit, conturul face loc etichetei măsurate.
-- `Automat` apare în dreapta sus. Titlul se poate împărți pe cel mult două rânduri; bifa rămâne lângă el cât timp rămâne o lățime utilă pentru text și trece pe rândul următor la ecrane înguste sau cu text mărit. Descrierea accesibilă păstrează titlul integral. Atuul și progresul rămân dedesubt. Rezumatul separă licitațiile depuse de total printr-un rând nou. [Antetul comun](../../whist-lab-app/atf-card-table-ui/README.md#antetul-mesei)
+- `Automat` apare în dreapta sus. Titlul se poate împărți pe cel mult două rânduri; bifa rămâne lângă el cât timp rămâne o lățime utilă pentru text și trece pe rândul următor la ecrane înguste sau cu text mărit. Descrierea accesibilă păstrează titlul integral. Atuul și progresul rămân dedesubt. Rezumatul separă licitațiile depuse de total printr-un rând nou. [Antetul comun](../../../whist-lab-app/atf-card-table-ui/README.md#antetul-mesei)
 - La jocul normal, indicatorul turei și o carte legală trebuie să fie vizibile înaintea acțiunii. Sanity-ul compact nu acceptă derularea ca remediu pentru o regiune lipsă.
 - Simularea unei rezoluții logice nu dovedește proprietățile unui panou fizic de aceeași dimensiune.
-- Istoricul folosește antete scurte și legendă. Lățimile compacte preferate sunt 29,7 dp pentru cărți și 18,9/23,4 dp pentru licitat și totalul afișat; separatoarele sunt de 2,1 dp, cu 30% sub grosimea de 3 dp, rotunjite o singură dată în pixeli. Textul măsurat poate extinde cele două coloane înaintea derulării, fără elipsă pe cifre; [modelul istoricului](../game/ATF_ScoreHistory.md) deține semantica și diferența față de punctele mâinii.
+- Istoricul folosește antete scurte și legendă. Lățimile compacte preferate sunt 29,7 dp pentru cărți și 18,9/23,4 dp pentru licitat și totalul afișat; separatoarele sunt de 2,1 dp, cu 30% sub grosimea de 3 dp, rotunjite o singură dată în pixeli. Textul măsurat poate extinde cele două coloane înaintea derulării, fără elipsă pe cifre; [modelul istoricului](../../game/ATF_ScoreHistory.md) deține semantica și diferența față de punctele mâinii.
 - Tăietura oblică traversează doar cifra licitației ratate, inclusiv zero. Componentele verifică încadrarea în coloană; sanity-ul verifică rezultatul accesibil, cifrele, legenda și captura nativă în RO/EN cu text normal și mărit.
 
 ## Guvernanța execuției
 
-Comparațiile aceleiași stări folosesc un snapshot XML comun. [Scenariul istoricului](../../atf-test-android/src/test/java/atf/android/e2e/records/NameHistoryScenarios.java) reînnoiește observația după navigare și derulare; snapshot-ul nu se reutilizează după o mutație. Captura și verdictul checkpoint-ului rămân în urma originală, fără recitiri ADB pentru fiecare câmp al aceleiași stări stabile.
+Comparațiile aceleiași stări folosesc un snapshot XML comun. [Scenariul istoricului](../../../atf-test-android/src/test/java/atf/android/e2e/records/NameHistoryScenarios.java) reînnoiește observația după navigare și derulare; snapshot-ul nu se reutilizează după o mutație. Captura și verdictul checkpoint-ului rămân în urma originală, fără recitiri ADB pentru fiecare câmp al aceleiași stări stabile.
 
 1. Verificați parametrii, binarele configurate și contractele profilului, driverului și publicatorului.
 2. Rezervați dispozitivul și consemnați starea inițială.
@@ -134,4 +134,4 @@ Comparațiile aceleiași stări folosesc un snapshot XML comun. [Scenariul istor
 5. Restaurați setările de afișaj și eliberați rezervarea.
 6. Păstrați rezultatul extern, cu limitele sale explicite.
 
-[Contractul Android](../reporting/ATF_Android.md) · [Pregătirea dispozitivului](ATF_Android.md) · [Handoff](../reporting/ATF_Handoff.md)
+[Contractul Android](ATF_Android.md) · [Pregătirea dispozitivului](../ATF_Android.md) · [Handoff](ATF_Handoff.md)

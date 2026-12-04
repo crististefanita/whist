@@ -9,12 +9,12 @@ O politică imutabilă controlează selecția AUTO, SUMMARY și FULL și limitel
 | Configurație | Responsabilitate |
 |---|---|
 | `config/game-evidence.yml` | Selecția și limitele specifice consumatorului; cale explicită prin `atf.evidence.policy`. |
-| [`config/atf.yaml`](../../config/atf.yaml) | Previzualizarea comparațiilor și bugetul conținutului; cale explicită prin `atf.report.config`. |
+| [`config/atf.yaml`](../../../config/atf.yaml) | Previzualizarea comparațiilor și bugetul conținutului; cale explicită prin `atf.report.config`. |
 | `EvidencePolicy` și `GameReportConfiguration` | Rezolvarea configurației o singură dată pentru publicare. |
 
-Schimbarea ulterioară a configurației nu modifică obiectul deja capturat. [GameReportConfiguration](../../atf-tests/src/main/java/atf/tests/reporting/GameReportConfiguration.java) cere previzualizarea comparațiilor de 240 de caractere și un buget pozitiv al corpurilor; o altă valoare a previzualizării este refuzată de adaptorul curent.
+Schimbarea ulterioară a configurației nu modifică obiectul deja capturat. [GameReportConfiguration](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportConfiguration.java) cere previzualizarea comparațiilor de 240 de caractere și un buget pozitiv al corpurilor; o altă valoare a previzualizării este refuzată de adaptorul curent.
 
-Cheile necunoscute ori duplicate, documentele multiple, tipurile invalide, depășirile numerice și limitele nepozitive sunt refuzate la încărcare. Valorile implicite se consultă în [configurația efectivă](../../config/game-evidence.yml).
+Cheile necunoscute ori duplicate, documentele multiple, tipurile invalide, depășirile numerice și limitele nepozitive sunt refuzate la încărcare. Valorile implicite se consultă în [configurația efectivă](../../../config/game-evidence.yml).
 
 ```mermaid
 flowchart LR
@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: selecție și completitudine</summary>
+<summary><strong>Legendă: selecție și completitudine</strong></summary>
 
 - Selecția decide ce invocări sunt prezentate și declară omisiunile.
 - Gruparea păstrează toate comparațiile obligatorii ale invocărilor selectate, cu identitatea și verdictul original.
@@ -63,14 +63,14 @@ Caracterul opțional este declarat de apelant. Numele fișierului sau eticheta n
 
 | Etapă | Comportament implementat |
 |---|---|
-| [EvidenceSelection](../../atf-tests/src/main/java/atf/tests/learning/EvidenceSelection.java) | Deduplică amprentele diagnostice, păstrează înregistrări întregi în buget și declară omisiunile inclusiv în FULL; SUMMARY le omite. |
-| [GameReportPresentation](../../atf-tests/src/main/java/atf/tests/reporting/GameReportPresentation.java) | Pentru observații opționale solicitate sesiunii: AUTO omite ce nu încape, SUMMARY omite contextul, iar FULL refuză depășirea bugetului. |
-| [GameReportSession](../../atf-tests/src/main/java/atf/tests/reporting/GameReportSession.java) | Rezervă contextul deja selectat înaintea scenariilor și verifică limita cumulativă; rezervarea nu reface selecția. |
-| [GameReportPhase](../../atf-tests/src/main/java/atf/tests/reporting/GameReportPhase.java) | Păstrează INCOMPLETE la refuz, inclusiv când apelantul interceptează eroarea înaintea închiderii. |
+| [EvidenceSelection](../../../atf-tests/src/main/java/atf/tests/learning/EvidenceSelection.java) | Deduplică amprentele diagnostice, păstrează înregistrări întregi în buget și declară omisiunile inclusiv în FULL; SUMMARY le omite. |
+| [GameReportPresentation](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportPresentation.java) | Pentru observații opționale solicitate sesiunii: AUTO omite ce nu încape, SUMMARY omite contextul, iar FULL refuză depășirea bugetului. |
+| [GameReportSession](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportSession.java) | Rezervă contextul deja selectat înaintea scenariilor și verifică limita cumulativă; rezervarea nu reface selecția. |
+| [GameReportPhase](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportPhase.java) | Păstrează INCOMPLETE la refuz, inclusiv când apelantul interceptează eroarea înaintea închiderii. |
 
 Referințele diagnostice externe sunt inventariate și omise din HTML; informația obligatorie rămâne încorporată. Conținutul se măsoară în unități UTF-16, iar marcajele HTML adaugă volum: bugetul textului nu este o limită totală de fișier sau de memorie.
 
-[EvidenceSelectionContractTest](../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java) verifică selecția înaintea sesiunii. [GameReportPublicationContractTest](../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) verifică publicarea și refuzul ei; cele două contracte nu se confundă.
+[EvidenceSelectionContractTest](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java) verifică selecția înaintea sesiunii. [GameReportPublicationContractTest](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) verifică publicarea și refuzul ei; cele două contracte nu se confundă.
 
 ## Selecție și compoziție cu resurse delimitate
 
@@ -83,13 +83,13 @@ Selecția citește o singură copie defensivă a fiecărei invocări și o valid
 | Diagnostic opțional | Serializează amprentele numai pentru intrările selectate, deduplică înregistrările identice în ordinea primei apariții și aplică bugetele de elemente/caractere înregistrărilor întregi. Valorile obligatorii ale comparațiilor, cauzele eșecurilor și contextul rămân independente. |
 | Compoziție | Verifică din nou hash-urile fișierelor capturate la încărcare; rendererul real și oracolul HTML păstrează proprietarii, valorile, rezultatele, duratele și inventarul complet al omisiunilor. |
 
-[Profilul de resurse](../../config/report-selection-profile.json) declară populațiile selectorului, amestecurile, heap-ul procesului copil și limita de timp. [Componentele auditabile](../../atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java) compară populații literale independente și inspectează o compoziție reală mică, inclusiv refuzul surselor și contextelor schimbate; nu cer capturi de ecran.
+[Profilul de resurse](../../../config/report-selection-profile.json) declară populațiile selectorului, amestecurile, heap-ul procesului copil și limita de timp. [Componentele auditabile](../../../atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java) compară populații literale independente și inspectează o compoziție reală mică, inclusiv refuzul surselor și contextelor schimbate; nu cer capturi de ecran.
 
-[Matricile unitare](../../atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionUnitTest.java) acoperă combinațiile și limitele exacte fără Extent. Contorul copiilor măsoară copiile defensive ale înregistrărilor, nu octeții alocați; măsurătorile selectorului izolat nu stabilesc vârfurile de memorie ale rendererului, costul navigării în browser ori performanța în afara profilului declarat.
+[Matricile unitare](../../../atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionUnitTest.java) acoperă combinațiile și limitele exacte fără Extent. Contorul copiilor măsoară copiile defensive ale înregistrărilor, nu octeții alocați; măsurătorile selectorului izolat nu stabilesc vârfurile de memorie ale rendererului, costul navigării în browser ori performanța în afara profilului declarat.
 
 ## Implementare și verificare
 
-Compoziția datelor se află în sursele principale ale [modulului de integrare](../../atf-tests/README.md). Întreținerea componentei generice de randare se direcționează prin [responsabilitățile comune](../feedback/README.md).
+Compoziția datelor se află în sursele principale ale [modulului de integrare](../../../atf-tests/README.md). Întreținerea componentei generice de randare se direcționează prin [responsabilitățile comune](../../feedback/README.md).
 
 [Verificarea publicării](ATF_Audit.md) confruntă identitatea, valorile, ordinea și accesul la conținut. [Contractele Android](ATF_Android.md) disting publicarea unui jurnal de o interacțiune nouă pe dispozitiv.
 
@@ -105,7 +105,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: inputul și randarea au proprietari diferiți</summary>
+<summary><strong>Legendă: inputul și randarea au proprietari diferiți</strong></summary>
 
 - Selecția păstrează invocări întregi și omisiuni explicite.
 - Schimbarea proprietarului afișat, deschiderea unui grup sau a unei capturi trebuie să păstreze accesul la conținutul complet; implementarea generică și optimizarea ei se califică la responsabilul bibliotecii.
@@ -121,4 +121,4 @@ flowchart LR
 
 ### Guvernanța performanței
 
-[Auditul publicării](ATF_Audit.md) deține controalele de date și revizia interactivă. Un audit structural reușit nu certifică timpul sau lizibilitatea în browser; problema generică de randare se direcționează prin [feedback](../feedback/README.md).
+[Auditul publicării](ATF_Audit.md) deține controalele de date și revizia interactivă. Un audit structural reușit nu certifică timpul sau lizibilitatea în browser; problema generică de randare se direcționează prin [feedback](../../feedback/README.md).

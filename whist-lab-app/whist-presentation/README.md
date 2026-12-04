@@ -14,4 +14,4 @@ API-ul JSON este disponibil numai la compilare: Android oferă API-ul sistemului
 
 Cazurile de componentă Whist existente își păstrează identitățile și exercită modulul prin adaptoarele aplicației și browserului. Matricea UI comună aparține core; programele jocului, eligibilitatea și punctajul rămân la joc.
 
-[Matrice modul × nivel](../../docs/testing/ATF_TestingGuide.md) · [Componente Whist](../../docs/testing/ATF_DisplayComponents.md) · [Adaptor browser](../../atf-ui-browser/README.md)
+[Matrice modul × nivel](../../docs/testing/ATF_TestingGuide.md) · [Componente Whist](../../docs/testing/components/ATF_DisplayComponents.md) · [Adaptor browser](../../atf-ui-browser/README.md)

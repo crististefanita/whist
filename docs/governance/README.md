@@ -8,9 +8,9 @@ Guvernanța transformă principiile de structură în verificări executabile lo
 
 - [Bune practici documentare](ATF_Documentation.md): organizare, redactare, legende, navigare și revizie live.
 - [Schimbarea testelor](ATF_TestChanges.md): așteptări independente, control negativ și transferul responsabilității.
-- [Responsabilitățile pachetelor](ATF_Packages.md): structura motorului, aplicației și testelor, coeziune și limite de dependență.
+- [Responsabilitățile pachetelor](source/ATF_Packages.md): structura motorului, aplicației și testelor, coeziune și limite de dependență.
 
-- [Analiză statică nativă](ATF_StaticAnalysis.md): unelte fixate, domeniul main/test, limitele bytecode-ului și revizia observațiilor originale.
+- [Analiză statică nativă](source/ATF_StaticAnalysis.md): unelte fixate, domeniul main/test, limitele bytecode-ului și revizia observațiilor originale.
 - [Acoperirea testelor Java](ATF_TestCoverage.md) explică selecția cohortelor JaCoCo, comparația contoarelor și păstrarea comportamentului testat la schimbarea nivelului.
 
 ## Perimetru și responsabilități
@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: un rezultat are un perimetru</summary>
+<summary><strong>Legendă: un rezultat are un perimetru</strong></summary>
 
 - Inventarul include rădăcinile Maven declarate și rădăcinile JVM suplimentare din politică.
 - Validatoarele documentare inspectează toate README-urile și fișierele Markdown din docs, excluzând directoarele generate.
@@ -121,7 +121,7 @@ Din rădăcina proiectului:
 .\scripts\run-atf-governance.ps1
 ```
 
-Lansatorul compilează și verifică aceeași copie temporară. [Preflight-ul de calificare](../testing/ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven) confruntă artefactele și fixează separat sursele și dosarul de release. Schimbările din checkout sau copie invalidează rezultatul.
+Lansatorul compilează și verifică aceeași copie temporară. [Preflight-ul de calificare](../testing/execution/ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven) confruntă artefactele și fixează separat sursele și dosarul de release. Schimbările din checkout sau copie invalidează rezultatul.
 
 Depozitul Maven al rulării este propriu copiei temporare. Cache-ul existent poate inițializa dependențele prin `-MavenCache`; instalarea bibliotecilor din `lib` nu înlocuiește fișierele folosite de alte procese.
 
@@ -152,8 +152,10 @@ mvn -B '-Dmaven.repo.local=<depozit-Maven-propriu>' -pl atf-tests -am '-Dtest=At
 
 Verificările structurale trebuie completate prin controale ale afirmațiilor factuale care au proprietar executabil. Revizia semantică rămâne obligatorie pentru reguli, compatibilitate și limitele descrise în mai multe rezumate.
 
-- [Responsabilitățile pachetelor](ATF_Packages.md) cer starea, dependențele și invarianta fiecărui mecanism; mutarea unui fișier nu demonstrează singură coeziunea.
+- [Responsabilitățile pachetelor](source/ATF_Packages.md) cer starea, dependențele și invarianta fiecărui mecanism; mutarea unui fișier nu demonstrează singură coeziunea.
 - [Bunele practici documentare](ATF_Documentation.md) dețin grila editorială și separarea rezultatului extern de contract.
 - [Feedback-ul de guvernanță](../feedback/ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor) păstrează controlul factual încă necesar și nivelul cerut înaintea închiderii.
 
-[Limba implementării](ATF_SourceLanguage.md) guvernează explicațiile din surse în engleză, independent de datele localizate ale jocului și edițiile documentare.
+[Limba implementării](source/ATF_SourceLanguage.md) guvernează explicațiile din surse în engleză, independent de datele localizate ale jocului și edițiile documentare.
+
+[Registrul local al schimbărilor de teste](ATF_TestChangesBaseline.md).

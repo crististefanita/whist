@@ -16,9 +16,9 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate înainte de execuție</summary>
+<summary><strong>Legendă — responsabilitate înainte de execuție</strong></summary>
 
-- O modificare de sursă selectează consumatorii prin [contractul dependențelor](ATF_CollectionExecution.md#selecția-după-dependențe-executabile), nu printr-o listă dedusă din numele fișierelor.
+- O modificare de sursă selectează consumatorii prin [contractul dependențelor](execution/ATF_CollectionExecution.md#selecția-după-dependențe-executabile), nu printr-o listă dedusă din numele fișierelor.
 - Dovezile reutilizate își păstrează identitățile invocărilor și octeții raportului original.
 - O execuție nouă are un certificat nou legat de surse.
 - Rezultatul unei componente dovedește granița exercitată.
@@ -87,7 +87,7 @@ Rândurile descriu granițe executabile, nu adnotări Maven. Proprietatea setulu
 | Matricea componentelor | Rezoluție, densitate, scară de text, limbă, mărimi legale ale mâinii, actori și câștigători. |
 | Selecția E2E | Un parcurs scurt explicit și un viewport lizibil, cel mult două mâini și patru capturi normale; păstrează separat primul eșec. |
 | Admitere și publicare | Respinge matricele sau planurile lungi înainte de pornire, apoi reconciliază rundele reale și referințele imaginilor înaintea publicării HTML. |
-| Limita randării | Planurile egale ale politicii nu califică desenarea nativă a fonturilor. [Continuitate și contractul adaptoarelor](ATF_TableContinuity.md) |
+| Limita randării | Planurile egale ale politicii nu califică desenarea nativă a fonturilor. [Continuitate și contractul adaptoarelor](components/ATF_TableContinuity.md) |
 
 ### Scor, istoric și reluare
 
@@ -118,7 +118,7 @@ Rândurile descriu granițe executabile, nu adnotări Maven. Proprietatea setulu
 | Profilul și partida reluată | Codec real, checkpoint-uri legale ale motorului, anulare, intrări invalide și restaurare idempotentă. | Redeschiderea stocării și callback-uri de ciclu de viață prin controale vizibile. |
 | Licitarea și istoricul scorului | Intrări comune ale regulilor, selecție manuală, totaluri, marcaje de serie și modele localizate. | Confirmarea vizibilă, ultimele rânduri lizibile și controale accesibile. |
 
-Folosește [contractul adaptorului](ATF_DisplayComponents.md) pentru a identifica aceleași cazuri pe ambele platforme. Valorile așteptate comune fără exercitarea fiecărui adaptor sunt insuficiente; compararea unei capturi simulate cu alta nu stabilește paritatea randării.
+Folosește [contractul adaptorului](components/ATF_DisplayComponents.md) pentru a identifica aceleași cazuri pe ambele platforme. Valorile așteptate comune fără exercitarea fiecărui adaptor sunt insuficiente; compararea unei capturi simulate cu alta nu stabilește paritatea randării.
 
 ## Selecții, reutilizare și admiterea schimbărilor de teste
 
@@ -135,11 +135,11 @@ Suitele primare dețin populații disjuncte. Selecțiile focalizate își păstr
 
 ## Execuție și audit
 
-Configurează [rădăcinile externe pentru dovezi și fișiere temporare](../../scripts/README.md) înainte de lansare. Rezultatele build-ului, profilurile de test și snapshot-urile intermediare rămân în afara checkout-ului; folosește setări locale mașinii în locul căilor fixe. [Colecțiile și comenzile](ATF_Collections.md) enumeră lansatoarele acceptate și selecția pe responsabil.
+Configurează [rădăcinile externe pentru dovezi și fișiere temporare](../../scripts/README.md) înainte de lansare. Rezultatele build-ului, profilurile de test și snapshot-urile intermediare rămân în afara checkout-ului; folosește setări locale mașinii în locul căilor fixe. [Colecțiile și comenzile](execution/ATF_Collections.md) enumeră lansatoarele acceptate și selecția pe responsabil.
 
 - Porțile de componentă și E2E publică rapoarte Extent canonice separate, în engleză, prin biblioteca de raportare. Capturează intrările, comparațiile așteptat/obținut, cauzele originale și identitățile invocărilor în timpul execuției.
 - Imaginile Base64 inline aparțin observațiilor E2E focalizate. Oracolele de geometrie și raster JVM publică precondițiile și comparațiile fără imagini; unitarele izolate nu au raport Extent.
 - Rezultatele JUnit reconciliază populația executată. Republicarea sau reluarea unui jurnal arhivat nu califică o interacțiune nouă.
 - Păstrează numerele concrete, hash-urile, timpii, eșecurile și deciziile de reutilizare în auditul extern. Ghidurile generice descriu mecanisme și rămân valabile pentru release-uri viitoare.
 
-[Arhitectura testelor](ATF_Architecture.md) · [Contractul auditului](../reporting/ATF_Audit.md) · [Calificarea release-ului](ATF_ReleaseQualification.md) · [Guvernanța calității](../governance/README.md)
+[Arhitectura testelor](ATF_Architecture.md) · [Contractul auditului](reporting/ATF_Audit.md) · [Calificarea release-ului](ATF_ReleaseQualification.md) · [Guvernanța calității](../governance/README.md)

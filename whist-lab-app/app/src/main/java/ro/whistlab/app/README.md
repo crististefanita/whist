@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: prezentarea consumă domeniul</summary>
+<summary><strong>Legendă: prezentarea consumă domeniul</strong></summary>
 
 - [MainActivity](MainActivity.java) leagă comenzile de sesiune și recompune ecranele.
 - [GameTablePanel](table/GameTablePanel.java) construiește masa, iar componentele de geometrie delimitează regiunile; modificarea spațiului disponibil păstrează cărțile și rezultatul calculate de motor.
@@ -60,7 +60,7 @@ Dimensiunile, pragurile și coeficienții de aranjare au sursa în componentele 
 Geometria păstrează separat locurile, țintele tactile, cărțile și textul. Criteriile detaliate și sursele lor sunt grupate mai jos; [componentele și acceptanța nativă](#cum-verificăm) califică niveluri diferite.
 
 <details>
-<summary>Invariantele mesei, mâinii, atuului și istoricului</summary>
+<summary><strong>Invariantele mesei, mâinii, atuului și istoricului</strong></summary>
 
 - Locul omului rămâne sud; poziția cărții jucate depinde de locul actorului și de ordinea levatei.
 - [CardFaceMetrics](../../../../../../../whist-presentation/src/main/java/ro/whistlab/app/cards/CardFaceMetrics.java) păstrează proporția comună 5:7, scalată după rol; mâna schimbă suprapunerea, iar numărul jucătorilor schimbă pozițiile. [TableSeatLayout](table/TableSeatLayout.java) urmează ordinea circulară a motorului; la patru locuri adversarii ocupă un arc superior, fără îngustarea cărților jucate.
@@ -103,7 +103,7 @@ Punctele mâinii sunt derivate de domeniu din soldurile istoricului. Levatele ș
 | Componente JVM | [Aranjarea mesei](../../../../../test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java), [ancorele levatei](../../../../../test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java) și [ferestrele compacte](../../../../../test/java/ro/whistlab/app/table/TableViewportPolicyTest.java) verifică modelele geometrice. |
 | Acțiune și nume | [PlayerSeatMetricsComponentTest](../../../../../test/java/ro/whistlab/app/seat/PlayerSeatMetricsComponentTest.java) injectează măsurători pentru RO/EN, rezoluții uzuale și text mărit; verifică spațiul integral deasupra chenarului și egalizarea locurilor. |
 | Componente ale scorului | [ScoreHistoryCheckpointTest](../../../../../test/java/ro/whistlab/app/score/ScoreHistoryCheckpointTest.java) verifică valorile și proiecția istoricului. |
-| Android E2E | [Matricea vizuală](../../../../../../../../docs/testing/ATF_Display.md) verifică nodurile, interacțiunile și rasterul PNG pe profiluri explicite. |
+| Android E2E | [Matricea vizuală](../../../../../../../../docs/testing/reporting/ATF_Display.md) verifică nodurile, interacțiunile și rasterul PNG pe profiluri explicite. |
 
 Dintr-o copie temporară proprie a `whist-lab-app`, cu JDK, SDK Android și dependențele disponibile local:
 
@@ -113,7 +113,7 @@ Dintr-o copie temporară proprie a `whist-lab-app`, cu JDK, SDK Android și depe
 
 Componentele geometrice verifică relații calculate. Captura fizică și interacțiunea cer acceptanța separată pe dispozitiv; oracolul raster are propriul domeniu și nu certifică singur calitatea estetică.
 
-- Fixture-urile verifică separat mâna maximă de 13 cărți și o levată completă cu 12 cărți rămase. Fiecare verificare cere toate chenarele în același viewport; [matricea de ecrane](../../../../../../../../docs/testing/ATF_Display.md) deține criteriile.
+- Fixture-urile verifică separat mâna maximă de 13 cărți și o levată completă cu 12 cărți rămase. Fiecare verificare cere toate chenarele în același viewport; [matricea de ecrane](../../../../../../../../docs/testing/reporting/ATF_Display.md) deține criteriile.
 - [DebugFixtureFactory](../../../../../debug/java/ro/whistlab/app/fixtures/DebugFixtureFactory.java) deține intent-urile și scenariile deterministe numai în src/debug; [DisplayFixtureDeals](../../../../../debug/java/ro/whistlab/app/fixtures/DisplayFixtureDeals.java) generează stările de afișare, iar [OriginalMatchReplay](../../../../../debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) redă partida înregistrată. Varianta src/release ignoră intent-urile de debug, iar MainActivity primește doar planul rezultat.
 - `debug_hold_ai_bids` oprește calculul licitației după randare; `debug_hold_ai_turns` oprește avansarea cărților AI. Ambele controale sunt disponibile numai în build-ul debug și păstrează fazele distincte ale acceptanței.
 
@@ -135,7 +135,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: prezentare fără proprietatea partidei</summary>
+<summary><strong>Legendă: prezentare fără proprietatea partidei</strong></summary>
 
 - [AppNavigation](navigation/AppNavigation.java) identifică fiecare dialog prin proprietar și generația rutei.
 - Dialogurile suprapuse păstrează suspendarea până la ultima închidere; o notificare repetată, străină sau întârziată nu reia jocul și nu închide dialogul unei alte rute.
@@ -192,7 +192,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: ordinea efectelor și limita refuzului</summary>
+<summary><strong>Legendă: ordinea efectelor și limita refuzului</strong></summary>
 
 - [GameCommandFlow](lifecycle/GameCommandFlow.java) tratează `IllegalArgumentException` și `IllegalStateException` numai în apelul comenzii.
 - Actualizarea selecției, salvarea și continuarea au frontiere distincte; defectele lor se propagă cu aceeași cauză, fără refuz sau reluare implicită a mutației.
@@ -215,7 +215,7 @@ flowchart LR
 - [Componentele persistenței](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceComponentTest.java) verifică ordinea și oprirea etapelor prin porturi controlate; blocarea folosește handshake, fără prag de performanță.
 - [Componentele codec-ului numeric](../../../../../test/java/ro/whistlab/app/persistence/GameSessionNumbersComponentTest.java) confruntă salvarea reală, vecinul valid, limitele seed-ului și refuzul pierderii de precizie, cu aceeași cauză localizată pe câmp.
 - [Componentele clasamentului](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceRankingComponentTest.java) confruntă reîncercarea cu repository-ul real și o sesiune restaurată, fără puncte sau locuri duplicate.
-- Recuperarea stocării Android și latența I/O pe dispozitiv păstrează [calificarea proprie](../../../../../../../../docs/feedback/ATF_Android.md#persistență-și-coordonare).
+- Recuperarea stocării Android și latența I/O pe dispozitiv păstrează [calificarea proprie](../../../../../../../../docs/feedback/platform/ATF_Android.md#persistență-și-coordonare).
 
 ## Coordonarea turelor automate
 
@@ -243,7 +243,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: calcul separat și aplicare condiționată</summary>
+<summary><strong>Legendă: calcul separat și aplicare condiționată</strong></summary>
 
 - [AiTurnCoordinator](lifecycle/AiTurnCoordinator.java) deține executorul și o singură cerere activă.
 - Anularea întrerupe lucrul și invalidează inclusiv o predare deja pusă în coadă; reluarea capturează o cerere nouă.
@@ -269,7 +269,7 @@ Oprirea, revenirea la meniu și deschiderea dialogurilor suspendă automatizarea
 
 Reactivitatea pe dispozitiv și costul politicii au calificare distinctă de corectitudinea predării între executori. Randarea efectului de colectare și recuperarea stocării native cer calificarea binarului efectiv instalat.
 
-Calificările rămase sunt centralizate în [feedback-ul Android](../../../../../../../../docs/feedback/ATF_Android.md). Reactivitatea și costul deciziei se măsoară separat pe mărimea mâinii și profilul dispozitivului, fără a deduce acceptanța APK-ului din componentele executorului.
+Calificările rămase sunt centralizate în [feedback-ul Android](../../../../../../../../docs/feedback/platform/ATF_Android.md). Reactivitatea și costul deciziei se măsoară separat pe mărimea mâinii și profilul dispozitivului, fără a deduce acceptanța APK-ului din componentele executorului.
 
 ## Catalogul testelor
 

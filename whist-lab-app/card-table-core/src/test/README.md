@@ -16,4 +16,4 @@ Setul separat `unitTest` verifică normalizarea izolată și proprietatea imuabi
 - Măsurătorile Android elimină densitatea și insets; măsurătorile browser elimină originea și scara scenei.
 - Programele și cazurile legale specifice jocului rămân la furnizorul jocului.
 
-[Strategia de testare](../../../../docs/testing/README.md) · [Matrice detaliată](../../../../docs/testing/ATF_TestingGuide.md) · [Contractul comun al fazelor](../../../../docs/testing/ATF_TableContinuity.md)
+[Strategia de testare](../../../../docs/testing/README.md) · [Matrice detaliată](../../../../docs/testing/ATF_TestingGuide.md) · [Contractul comun al fazelor](../../../../docs/testing/components/ATF_TableContinuity.md)

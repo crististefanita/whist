@@ -1,6 +1,7 @@
 package atf.tests.governance.documentation.release;
 
 import atf.testkit.AtfComponentTest;
+import atf.tests.documentation.policy.DocumentationContentPolicy;
 import atf.tests.governance.support.GovernanceProject;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -34,12 +35,15 @@ class ReleaseRagPlatformGovernanceTest {
 
     @Test void bothQualificationLaunchersPrepareOnlyExternalEvidenceRoots() throws Exception {
         Path root = GovernanceProject.locateProjectRoot();
+        boolean romanian = DocumentationContentPolicy.documentationLanguage(root).equals("ro");
         String helper = Files.readString(root.resolve("scripts/AtfLocalPaths.ps1"));
         assertTrue(helper.contains("function Ensure-AtfEvidenceRoot"));
         for (String runner : List.of("scripts/run-atf-governance.ps1", "scripts/run-component-suites.ps1"))
             assertTrue(Files.readString(root.resolve(runner)).contains("Ensure-AtfEvidenceRoot $sourceRoot"), runner);
-        String qualification = Files.readString(root.resolve("docs/testing/ATF_QualificationExecution.md"));
-        assertTrue(qualification.contains("Both qualification launchers prepare the configured `WHIST_EVIDENCE_ROOT`"));
+        String qualification = Files.readString(root.resolve("docs/testing/execution/ATF_QualificationExecution.md"));
+        assertDocumentText(qualification, romanian,
+                "Both qualification launchers prepare the configured `WHIST_EVIDENCE_ROOT`",
+                "Ambele lansatoare de calificare pregătesc rădăcina configurată `WHIST_EVIDENCE_ROOT`");
     }
 
     @Test void candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot() throws Exception {
@@ -283,10 +287,10 @@ class ReleaseRagPlatformGovernanceTest {
                 .anyMatch(rule -> rule.path("group").asText().equals("whist-lab-app-card-table-core")
                         && rule.path("sinceReleaseVersion").asText().equals("0.23.3")),
                 "Portable core qualification starts at its declared source extraction boundary");
-        assertTrue(Files.readString(root.resolve("docs/testing/ATF_GradleComponents.md"))
+        assertTrue(Files.readString(root.resolve("docs/testing/components/ATF_GradleComponents.md"))
                 .contains("testDebugAchievementsComponents"),
                 "The achievements suite must be documented as a primary collection");
-        assertTrue(Files.readString(root.resolve("docs/testing/ATF_GradleComponents.md"))
+        assertTrue(Files.readString(root.resolve("docs/testing/components/ATF_GradleComponents.md"))
                 .contains(":card-table-android:testDebugUnitTest"),
                 "The shared UI suite must be documented as its own primary selection");
     }
@@ -325,41 +329,82 @@ class ReleaseRagPlatformGovernanceTest {
 
     @Test void releaseGuideExplainsTempQualificationBeforePromotionAndCanonicalReporting() throws Exception {
         Path root = GovernanceProject.locateProjectRoot();
+        boolean romanian = DocumentationContentPolicy.documentationLanguage(root).equals("ro");
         String feedback = Files.readString(root.resolve("docs/feedback/README.md"));
         String qualificationGuide = Files.readString(root.resolve("docs/testing/ATF_ReleaseQualification.md"));
-        String evidenceGuide = Files.readString(root.resolve("docs/testing/ATF_ReleaseEvidence.md"));
-        String executionGuide = Files.readString(root.resolve("docs/testing/ATF_QualificationExecution.md"));
+        String evidenceGuide = Files.readString(root.resolve("docs/testing/execution/ATF_ReleaseEvidence.md"));
+        String executionGuide = Files.readString(root.resolve("docs/testing/execution/ATF_QualificationExecution.md"));
         String deliveryGuide = Files.readString(root.resolve("docs/platform/ATF_AndroidDelivery.md"));
         String evaluator = Files.readString(root.resolve("atf-tests/tools/evaluate-release-rag.mjs"));
         assertTrue(evaluator.contains("MAIN_README_SURFACE"));
-        assertTrue(qualificationGuide.contains("## Candidate lifecycle"));
+        assertDocumentText(qualificationGuide, romanian,
+                "## Candidate lifecycle",
+                "## Ciclul candidatului");
         assertTrue(qualificationGuide.contains("READY_FOR_HUMAN_REVIEW"));
-        assertTrue(qualificationGuide.contains("Each Gradle selection has its own Extent HTML report"));
-        assertTrue(qualificationGuide.contains("The evaluator does not inspect the Git index"));
-        assertTrue(qualificationGuide.contains("### Evaluator regression tests"));
+        assertDocumentText(qualificationGuide, romanian,
+                "Each Gradle selection has its own Extent HTML report",
+                "Fiecare selecție Gradle are HTML Extent și receipt proprii");
+        assertDocumentText(qualificationGuide, romanian,
+                "The evaluator does not inspect the Git index",
+                "Evaluatorul nu inspectează indexul Git");
+        assertDocumentText(qualificationGuide, romanian,
+                "### Evaluator regression tests",
+                "### Regresiile evaluatorului");
         assertTrue(qualificationGuide.contains("ReleaseRagProvenanceComponentTest.java"));
         assertTrue(qualificationGuide.contains("ReleaseRagAndroidComponentTest.java"));
         assertTrue(qualificationGuide.contains("ReleaseRagGithubComponentTest.java"));
-        assertTrue(qualificationGuide.contains("Temporary JUnit results"));
-        assertTrue(qualificationGuide.contains("Each executed primary selection owns a canonical Extent report"));
+        assertDocumentText(qualificationGuide, romanian,
+                "Temporary JUnit results",
+                "JUnit-ul temporar se confruntă cu HTML-ul");
+        assertDocumentText(qualificationGuide, romanian,
+                "Each executed primary component or E2E selection owns a canonical Extent report and an execution receipt",
+                "Fiecare selecție primară de componentă sau E2E executată deține un raport Extent canonic și o recipisă de execuție");
         assertTrue(qualificationGuide.contains("executionReceipt"));
-        assertTrue(qualificationGuide.contains("source fingerprint"));
-        assertTrue(qualificationGuide.contains("inline PNG image count"));
+        assertDocumentText(qualificationGuide, romanian,
+                "source fingerprint",
+                "amprenta sursei");
+        assertDocumentText(qualificationGuide, romanian,
+                "inline PNG image count",
+                "numărul imaginilor PNG inline");
         assertTrue(qualificationGuide.contains("-PlanFile $QualificationPlan"));
         assertTrue(evidenceGuide.contains("`NOT_RUN`"));
-        assertTrue(evidenceGuide.contains("never counts as a passing result"));
+        assertDocumentText(evidenceGuide, romanian,
+                "never counts as a passing result",
+                "`NOT_RUN` nu devine rezultat pozitiv");
         assertTrue(qualificationGuide.contains("`whist-lab-app-bidding`"));
-        assertTrue(qualificationGuide.contains("### Promotion, push and public download link"));
-        assertTrue(qualificationGuide.contains("Commit the sources and push the commit"));
-        assertTrue(qualificationGuide.contains("read the README from the repository"));
-        assertTrue(qualificationGuide.contains("For `AUTHENTICATED`"));
-        assertTrue(qualificationGuide.contains("Do not retain the token or headers"));
-        assertTrue(qualificationGuide.contains("read the README again and download from that exact link"));
-        assertTrue(qualificationGuide.contains("a GitHub account with access"));
-        assertTrue(deliveryGuide.contains("## Source and evidence commits"));
-        assertTrue(deliveryGuide.contains("read the README on GitHub again"));
-        assertTrue(deliveryGuide.contains("download from that exact link again"));
-        assertTrue(executionGuide.contains("## Snapshot and preflight before Maven"));
+        assertDocumentText(qualificationGuide, romanian,
+                "### Promotion, push and public download link",
+                "### Promovarea, push-ul și linkul public");
+        assertDocumentText(qualificationGuide, romanian,
+                "Commit the sources and push the commit",
+                "Comite sursele, împinge commit-ul pe `main`");
+        assertDocumentText(qualificationGuide, romanian,
+                "read the README from the repository",
+                "citește README-ul din repository");
+        assertDocumentText(qualificationGuide, romanian,
+                "For `AUTHENTICATED`",
+                "Pentru `AUTHENTICATED`");
+        assertDocumentText(qualificationGuide, romanian,
+                "Do not retain the token or headers",
+                "tokenul și antetele nu se salvează");
+        assertDocumentText(qualificationGuide, romanian,
+                "read the README again and download from that exact link",
+                "repetă citirea README-ului și descărcarea folosind exact acel link");
+        assertDocumentText(qualificationGuide, romanian,
+                "a GitHub account with access",
+                "contul GitHub care are acces");
+        assertDocumentText(deliveryGuide, romanian,
+                "## Source and evidence commits",
+                "## Commit-ul surselor și commit-ul dovezilor");
+        assertDocumentText(deliveryGuide, romanian,
+                "read the README on GitHub again",
+                "recitiți README-ul din GitHub");
+        assertDocumentText(deliveryGuide, romanian,
+                "download from that exact link again",
+                "repetați descărcarea folosind exact acel link");
+        assertDocumentText(executionGuide, romanian,
+                "## Snapshot and preflight before Maven",
+                "## Snapshot și preflight înainte de Maven");
         assertTrue(executionGuide.contains("check-release-artifacts.mjs"));
         assertTrue(evidenceGuide.contains("-PinnedSourceInputs"));
         assertTrue(evidenceGuide.contains("release-inputs.json"));
@@ -390,7 +435,9 @@ class ReleaseRagPlatformGovernanceTest {
         assertEquals(300, freshness.path("androidPreflightMaxAgeSeconds").asInt());
         assertEquals(900, freshness.path("githubRetentionMaxAgeSeconds").asInt());
         assertEquals(300, freshness.path("githubRotationMaxAgeSeconds").asInt());
-        assertTrue(evidenceGuide.contains("## Evidence freshness"));
+        assertDocumentText(evidenceGuide, romanian,
+                "## Evidence freshness",
+                "## Valabilitatea dovezilor");
         assertTrue(executionGuide.contains("android-preflight-execution.json"));
         int executionPreflight = nativeRunner.indexOf("    Assert-AtfAndroidPreflight");
         assertTrue(executionPreflight > staging && executionPreflight < nativeRunner.indexOf("shell pm path"));
@@ -410,7 +457,7 @@ class ReleaseRagPlatformGovernanceTest {
         assertTrue(proof.required("requiresPostpublicationVerdict").asBoolean());
         assertTrue(proof.required("requiresPublishedGitPayload").asBoolean());
 
-        String guide = Files.readString(root.resolve("docs/testing/ATF_QualificationExecution.md"));
+        String guide = Files.readString(root.resolve("docs/testing/execution/ATF_QualificationExecution.md"));
         String retention = Files.readString(root.resolve("docs/platform/ATF_ReleaseRetention.md"));
         assertTrue(guide.contains(timing.required("entrypoint").asText()));
         assertTrue(retention.contains(proof.required("entrypoint").asText()));
@@ -555,4 +602,9 @@ class ReleaseRagPlatformGovernanceTest {
             if (!platformStatus(candidate, policy, platform).equals("PASS")) return "BLOCKED";
         return "READY_FOR_HUMAN_REVIEW";
     }
+    private static void assertDocumentText(String document, boolean romanian, String english, String translated) {
+        String expected = romanian ? translated : english;
+        assertTrue(document.contains(expected), "Missing documented contract: " + expected);
+    }
+
 }

@@ -37,7 +37,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — încadrare măsurată și acceptanță nativă independentă</summary>
+<summary><strong>Legendă — încadrare măsurată și acceptanță nativă independentă</strong></summary>
 
 - Componentele controlate verifică încadrarea, proprietatea și continuitatea desenării prin observații independente.
 - Un traseu de joc ilustrat verifică depunerile și colectarea; componentele dețin combinațiile de rezoluții și număr de jucători.
@@ -46,7 +46,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Contracte de verificare pe mecanisme</summary>
+<summary><strong>Contracte de verificare pe mecanisme</strong></summary>
 
 - [Componentele controlate](../../atf-ui-browser/tests/responsive-surface.test.mjs) exercită învelișul de producție, meniurile localizate, paginarea, formularul profilului, textul mărit și un viewport deplasat de tastatură. Intrările negative și izolarea colectării/ciclului de viață rămân granițe de componentă.
 - [Componentele tipografice](../../atf-ui-browser/tests/score-typography.test.mjs) compară etichetele/opțiunile listelor, antetele scorului, valorile și rolurile dialogurilor, păstrând celulele furnizate și legăturile comenzilor. [Componentele ciclului de viață](../../atf-ui-browser/tests/surface-lifecycle.test.mjs) resping callback-urile vechi de paginare, observare și animație după eliberare.
@@ -60,7 +60,7 @@ flowchart LR
 - Folosiți un singur profil desktop lizibil pentru un parcurs E2E ilustrat; profilul `four-desktop` folosește 1920 × 1080. Argumentul opțional cu numărul final de cărți extinde aceeași partidă până la mâini de opt cărți. Alternați mâinile manuale cu AutoGame în locul multiplicării combinațiilor E2E de viewport; componentele dețin matricea geometrică.
 - [Punctele de control ordonate](../../atf-ui-browser/tests/table-checkpoints.mjs) compară fiecare depunere observată cu starea anterioară: limitele fiecărui chenar, rândurile numelui/licitației/levatelor, regiunile rezervate, fețele deja depuse și cărțile private neschimbate. O comandă umană reală păstrează propriile stări și capturi înainte/după. Recentrarea intenționată a evantaiului se distinge de deplasarea nepermisă; depunerile individuale omise nu pot primi calificare.
 - [Publicarea pentru navigator](../../atf-ui-browser/tests/BrowserExtent.java) emite pași Given/When/Then ordonați și aserțiuni individuale evaluate prin API-ul public Reporting. Fiecare pas păstrează datele originale înainte/după, intervalul observat măsurat și capturile inline proprii. Comenzile executate folosesc `ACTION`; observarea jocului AI sau a colectării folosește `OBSERVE`. Aserțiunile lipsă, ID-urile duplicate și verdictele contradictorii eșuează înaintea creării HTML-ului. Intrările agregate vechi rămân etichetate explicit ca rezumate; pașii istorici absenți nu sunt reconstruiți.
-- Concordanța logică și capturile browserului nu stabilesc identitatea fonturilor native. [Acceptanța rămasă](../feedback/ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) compară un APK identificat și Chrome pe același Android; iOS este în afara acestei calificări.
+- Concordanța logică și capturile browserului nu stabilesc identitatea fonturilor native. [Acceptanța rămasă](../feedback/platform/ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) compară un APK identificat și Chrome pe același Android; iOS este în afara acestei calificări.
 
 </details>
 
@@ -79,7 +79,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary>Legendă: afișaj păstrat și responsabilitate înlocuibilă a comenzilor</summary>
+<summary><strong>Legendă: afișaj păstrat și responsabilitate înlocuibilă a comenzilor</strong></summary>
 
 - Identitatea afișajului și responsabilitatea intrării au cicluri de viață separate: nodurile stabile nu păstrează acțiuni vechi ale comenzilor.
 - `retainHand` este explicit deoarece cărțile anterioare pot deține ascultători direcți.
@@ -161,7 +161,7 @@ node .\atf-ui-browser\pages\verify-card-adapter.mjs $Site $AdapterEvidence
 - Proba așteaptă conținutul paginii și evenimentul de redimensionare, apoi verifică cadrul logic, transformarea CSS și centrarea.
 - JAR-ul comun include contractul Node independent pentru telefon, desktop, redimensionare monotonă, dimensiuni nevalide și depășirea ambelor axe.
 
-`$MavenClasspath` este lista de dependențe produsă de poarta Maven de [componente](../testing/README.md). Raportul leagă comparațiile și imaginile inline de rularea browserului. [Criteriile de paritate încă deschise](../feedback/ATF_UiBrowser.md)
+`$MavenClasspath` este lista de dependențe produsă de poarta Maven de [componente](../testing/README.md). Raportul leagă comparațiile și imaginile inline de rularea browserului. [Criteriile de paritate încă deschise](../feedback/platform/ATF_UiBrowser.md)
 
 | Nivel | Responsabilitate |
 |---|---|
@@ -232,7 +232,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: intenție comună și afișare pe platformă</summary>
+<summary><strong>Legendă: intenție comună și afișare pe platformă</strong></summary>
 
 - Jocurile furnizează intrările localizate, disponibilitatea și valorile confirmate ale istoricului; biblioteca comună deține politicile imuabile de prezentare.
 - Adaptoarele dețin navigarea și acțiunile ciclului de viață.

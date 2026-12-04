@@ -39,7 +39,7 @@ CERT -->|poate înlocui| MOVE
 ```
 
 <details>
-<summary>Legendă și limite</summary>
+<summary><strong>Legendă și limite</strong></summary>
 
 - Lumile sunt ipoteze compatibile cu informația publică.
 - Certificarea poate înlocui propunerea numai în domeniul complet enumerat; epuizarea bugetului păstrează varianta de rezervă.

@@ -21,7 +21,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și limita verificării</summary>
+<summary><strong>Legendă — responsabilitate și limita verificării</strong></summary>
 
 - Instrumentarea folosește layout Android real și desenarea prin părinte a view-urilor de producție.
 - Fixture-ul controlat distinge cerneala marcajului de textul numeric; PNG-ul și numărul pixelilor aparțin acelui caz nativ.

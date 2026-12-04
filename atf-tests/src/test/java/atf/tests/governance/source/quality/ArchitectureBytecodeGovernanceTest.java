@@ -73,7 +73,7 @@ class ArchitectureBytecodeGovernanceTest {
 
     private static ArchRule boundary(String owner, List<String> forbidden) {
         return noClasses().should().dependOnClassesThat().resideInAnyPackage(forbidden.toArray(String[]::new))
-                .because("BYTECODE-BOUNDARY " + owner + ": keep runtime dependencies in their owners; see docs/governance/ATF_StaticAnalysis.md");
+                .because("BYTECODE-BOUNDARY " + owner + ": keep runtime dependencies in their owners; see docs/governance/source/ATF_StaticAnalysis.md");
     }
 
     private interface TestDependencyLeak {

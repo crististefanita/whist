@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: fapte, stare și notificări</summary>
+<summary><strong>Legendă: fapte, stare și notificări</strong></summary>
 
 - Mâinile și partidele furnizează fapte distincte.
 - Evaluarea actualizează starea locală cu identificatori idempotenti, iar notificarea rămâne în așteptare până la confirmarea utilizatorului.

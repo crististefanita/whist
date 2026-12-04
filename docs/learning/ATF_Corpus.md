@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: accesul la date</summary>
+<summary><strong>Legendă: accesul la date</strong></summary>
 
 - Validatorul poate verifica proprietatea tuturor cărților după încheierea jocului.
 - Politica primește proiecția permisă la decizie, iar analiza nu transformă mâinile adverse reale în intrări ale acelei politici.
@@ -70,7 +70,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: vizibilitate și proprietate</summary>
+<summary><strong>Legendă: vizibilitate și proprietate</strong></summary>
 
 - Scriitorii cooperanți rezervă exclusiv aceeași destinație.
 - Consumatorii văd fie absența directorului final, fie un rezultat complet; fișierele private și rezervarea nu sunt acceptate drept date publicate.

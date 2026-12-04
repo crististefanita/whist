@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: proprietatea datelor</summary>
+<summary><strong>Legendă: proprietatea datelor</strong></summary>
 
 - Acțiunea, observația, comparația și captura sunt fapte distincte, asociate aceleiași invocări și stări.
 - Rendererul proiectează rezultatul evaluat fără să execute din nou oracolul sau să deducă succesul dintr-o imagine.
@@ -61,7 +61,7 @@ Tabelul de acțiuni păstrează operația expediată, ținta semantică, aștept
 
 ### Tranzacția checkpoint-ului
 
-[Coordonatorul](../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) validează integral checkpoint-ul înaintea schimbării proprietății acțiunilor. [Jurnalul](../../atf-test-android/src/test/java/atf/android/e2e/support/journal/AndroidUiFlowJournal.java) deține codificarea pură și înlocuirea fișierului; serializarea nu reconstruiește rezultatele.
+[Coordonatorul](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) validează integral checkpoint-ul înaintea schimbării proprietății acțiunilor. [Jurnalul](../../../atf-test-android/src/test/java/atf/android/e2e/support/journal/AndroidUiFlowJournal.java) deține codificarea pură și înlocuirea fișierului; serializarea nu reconstruiește rezultatele.
 
 | Limită | Date păstrate |
 |---|---|
@@ -79,7 +79,7 @@ Unitarele verifică formatul, stările și câmpurile Unicode fără Extent. Com
 
 ### Corpuri integrale și bugetul de afișare
 
-Previzualizarea aserțiunilor și plafonul corpurilor sunt setări independente. [EvidenceTextParts](../../atf-test-android/src/main/java/atf/android/evidence/text/EvidenceTextParts.java) împarte textul deja redactat în părți consecutive care respectă bugetul efectiv, fără să separe o pereche Unicode.
+Previzualizarea aserțiunilor și plafonul corpurilor sunt setări independente. [EvidenceTextParts](../../../atf-test-android/src/main/java/atf/android/evidence/text/EvidenceTextParts.java) împarte textul deja redactat în părți consecutive care respectă bugetul efectiv, fără să separe o pereche Unicode.
 
 - Fiecare corp păstrează ownerul, hash-ul sursei și ordinea `part i/N`; concatenarea părților reconstruiește integral proiecția permisă.
 - Împărțirea nu mărește plafonul și nu reevaluează comparațiile. Un caracter care nu încape în buget produce refuz explicit, fără trunchiere ascunsă.
@@ -87,7 +87,7 @@ Previzualizarea aserțiunilor și plafonul corpurilor sunt setări independente.
 
 ### Republicare fără interacțiuni Android
 
-[CapturedAndroidFlow](../../atf-test-android/src/test/java/atf/android/e2e/support/replay/CapturedAndroidFlow.java) citește manifestul existent prin contractul read-only al publicării. Păstrează comparațiile, verdicturile, checkpoint-urile și intervalele originale; refuză verdicturi necunoscute, artefacte care părăsesc ownerul și timpi atribuiți altui flux.
+[CapturedAndroidFlow](../../../atf-test-android/src/test/java/atf/android/e2e/support/replay/CapturedAndroidFlow.java) citește manifestul existent prin contractul read-only al publicării. Păstrează comparațiile, verdicturile, checkpoint-urile și intervalele originale; refuză verdicturi necunoscute, artefacte care părăsesc ownerul și timpi atribuiți altui flux.
 
 Republicarea are eticheta `offline-republication` și proveniență explicită. HTML-ul nou nu devine execuție Android nouă; manifestul original rămâne neschimbat, iar browserul verifică separat noua prezentare.
 - O atribuire falsă a driverului este refuzată chiar când celelalte valori coincid.
@@ -113,7 +113,7 @@ Un hash dovedește identitatea octeților, fără a substitui oracolul de domeni
 
 ### Captura anexelor
 
-- [Captura text](../../atf-test-android/src/main/java/atf/android/evidence/text/CapturedTextEvidence.java) citește o singură dată octeții și decodează strict UTF-8; fingerprint-ul identifică originalul, iar corpul publicat trece prin redactarea bibliotecii.
+- [Captura text](../../../atf-test-android/src/main/java/atf/android/evidence/text/CapturedTextEvidence.java) citește o singură dată octeții și decodează strict UTF-8; fingerprint-ul identifică originalul, iar corpul publicat trece prin redactarea bibliotecii.
 - Publicatorul încorporează manifestul, anexele declarate de checkpoint-uri și intrările suplimentare, deduplicând corpurile identice; datele necitibile sunt refuzate înaintea sesiunii.
 - Încorporarea la publicare este etichetată ca atare și nu reconstruiește timpul capturii Android.
 
@@ -131,9 +131,9 @@ Datele capturate, publicarea și auditul au contracte separate:
 
 | Responsabil | Contract |
 |---|---|
-| [AndroidUiFlowTrace](../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) | Păstrează ordinea și proprietatea datelor înaintea publicării. |
-| [AndroidUiFlowReportPublisher](../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisher.java) | Proiectează checkpoint-urile prin API-ul UI al bibliotecii și gestionează sesiunea de publicare. |
-| [AndroidUiFlowReportAudit](../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportAudit.java) | Confruntă raportul rezultat cu checkpoint-urile, acțiunile, comparațiile, intervalele și PNG-urile capturate; refuză asocierile incomplete sau divergente. |
+| [AndroidUiFlowTrace](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) | Păstrează ordinea și proprietatea datelor înaintea publicării. |
+| [AndroidUiFlowReportPublisher](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisher.java) | Proiectează checkpoint-urile prin API-ul UI al bibliotecii și gestionează sesiunea de publicare. |
+| [AndroidUiFlowReportAudit](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportAudit.java) | Confruntă raportul rezultat cu checkpoint-urile, acțiunile, comparațiile, intervalele și PNG-urile capturate; refuză asocierile incomplete sau divergente. |
 
 Controalele urmăresc proprietarul exact, multiplicitatea, ultima comparație, ordinea fragmentelor și bytes-ii PNG. Căutarea globală a unei valori sau a unui hash nu demonstrează asocierea ei cu scenariul corect.
 
@@ -141,4 +141,4 @@ Controalele urmăresc proprietarul exact, multiplicitatea, ultima comparație, o
 - Controlul negativ schimbă legătura imaginii din checkpoint-ul ales, folosind poziția exactă a nodului în sursă. Restul documentului rămâne intact, astfel încât refuzul să demonstreze defectul de asociere vizat.
 - Limita de previzualizare se citește din configurația activă și se confruntă cu metadatele comparațiilor publicate. Testele temporizării verifică efectul configurării, fără a fixa valoarea implicită a bibliotecii.
 
-[Politica de prezentare](ATF_Presentation.md) · [Timing original](ATF_PhaseTiming.md) · [Auditul publicării](ATF_Audit.md) · [Responsabilități](../feedback/README.md)
+[Politica de prezentare](ATF_Presentation.md) · [Timing original](ATF_PhaseTiming.md) · [Auditul publicării](ATF_Audit.md) · [Responsabilități](../../feedback/README.md)

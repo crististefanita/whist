@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: contractul consumat</summary>
+<summary><strong>Legendă: contractul consumat</strong></summary>
 
 - Coordonatele selectează livrarea, iar identitatea fizică a binarului se verifică separat.
 - Consumerul validează contractul de care depinde fără a introduce o copie a implementării generice.
@@ -32,7 +32,7 @@ flowchart LR
 4. Reconciliați schimbarea API-ului cu configurația, binarul încărcat și adaptoarele afectate.
 5. Direcționați schimbarea generică prin [feedback](../feedback/README.md), păstrând local acceptanța contractului folosit.
 
-[CoreReportingConsumerContractTest](../../atf-tests/src/test/java/atf/tests/publishing/CoreReportingConsumerContractTest.java) verifică integrarea comună. Contractele de domeniu și [auditul publicării](../reporting/ATF_Audit.md) adaugă propriile oracole.
+[CoreReportingConsumerContractTest](../../atf-tests/src/test/java/atf/tests/publishing/CoreReportingConsumerContractTest.java) verifică integrarea comună. Contractele de domeniu și [auditul publicării](../testing/reporting/ATF_Audit.md) adaugă propriile oracole.
 
 ## Verificarea exemplelor din ghiduri
 
@@ -52,4 +52,4 @@ O execuție folosește o copie de build cu surse și biblioteci identificate la 
 
 Configurația, binarul și sursele se verifică împreună. O versiune textuală egală nu justifică folosirea unor octeți diferiți sub aceeași identitate.
 
-[Modulul de integrare](../../atf-tests/README.md) · [Publicarea rezultatelor](../reporting/README.md)
+[Modulul de integrare](../../atf-tests/README.md) · [Publicarea rezultatelor](../testing/reporting/README.md)

@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: identitatea execuției precede prezentarea</summary>
+<summary><strong>Legendă: identitatea execuției precede prezentarea</strong></summary>
 
 - O înregistrare descrie o invocare: identitate, parametri, intervale, comparații și verdict.
 - Selecția păstrează invocări întregi și declară omisiunile; adaptorul pregătește datele, iar biblioteca comună construiește prezentarea.
@@ -35,7 +35,7 @@ flowchart LR
 | [Auditul HTML](src/main/java/atf/tests/learning/LearningReportHtmlAudit.java) | Confruntă identitățile, rândurile, valorile și scopul publicat cu datele sursă. |
 | [Descărcarea APK](src/main/java/atf/tests/distribution/GitHubApkDownload.java) | Verifică metadatele GitHub, fluxul complet, SHA-256 și CRC; suport în main, probe HTTP locale și acceptanță live în test. |
 
-[Politica prezentării](../docs/reporting/ATF_Presentation.md) deține regulile de volum și navigare. Codul reutilizabil este în `src/main/java`; intrările JUnit și probele negative sunt în `src/test/java`.
+[Politica prezentării](../docs/testing/reporting/ATF_Presentation.md) deține regulile de volum și navigare. Codul reutilizabil este în `src/main/java`; intrările JUnit și probele negative sunt în `src/test/java`.
 
 ## Contracte importante
 
@@ -69,7 +69,7 @@ Alegeți verificarea după contractul schimbat:
 
 ## Intervalele Android la republicare
 
-[Contractul măsurării timpilor](../docs/reporting/ATF_PhaseTiming.md) păstrează intervalele originale și asocierea lor cu acțiunile. Verificarea acestui contract pe jurnale capturate are un scop distinct de executarea unor interacțiuni Android noi.
+[Contractul măsurării timpilor](../docs/testing/reporting/ATF_PhaseTiming.md) păstrează intervalele originale și asocierea lor cu acțiunile. Verificarea acestui contract pe jurnale capturate are un scop distinct de executarea unor interacțiuni Android noi.
 
 ## Guvernanță comună și politică locală
 
@@ -82,11 +82,11 @@ Alegeți verificarea după contractul schimbat:
 | Adaptoare native | Identități originale de teste, exemple negative, indicații utile și descoperirea reală a suitei. |
 | Politica aplicației | Identitatea livrării Whist, revizia sursei, dovezile Android și eligibilitatea publicării. |
 
-[Verificările de adoptare](src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) compară binarul încărcat cu proveniența fixată, refuză motoarele locale vechi și copiile redenumite, verifică delegarea fațadelor și folosesc un singur lot AST și cer descoperirea efectivă a porților native păstrate. [Ghidul de integrare](../docs/ATF_Governance_Library.md) explică dependența binară și actualizarea.
+[Verificările de adoptare](src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) compară binarul încărcat cu proveniența fixată, refuză motoarele locale vechi și copiile redenumite, verifică delegarea fațadelor și folosesc un singur lot AST și cer descoperirea efectivă a porților native păstrate. [Ghidul de integrare](../docs/governance/ATF_Governance_Library.md) explică dependența binară și actualizarea.
 ## Niveluri și guvernanță
 
 <details>
-<summary>Analiza surselor și task-urile unitare declarate</summary>
+<summary><strong>Analiza surselor și task-urile unitare declarate</strong></summary>
 
 - Identitățile native păstrează parametrii metodelor. Observațiile suplimentare de audit aparțin înregistrării aserțiunii existente.
 - [Comparația parserului](src/test/java/atf/tests/governance/source/ParserCostProbe.java) capturează textul surselor o singură dată și compară loturi cu întregul inventar. Fiecare mod folosește un singur task de compilare per încercare.
@@ -100,13 +100,13 @@ Componentele verifică selecția, adaptoarele și publicarea; integrarea verific
 
 [Suita de calitate](src/test/java/atf/tests/governance/AtfQualityGovernanceSuite.java) verifică sursele, documentația și contractele bibliotecilor. [Lansatorul guvernanței](../scripts/run-atf-governance.ps1) pregătește copia temporară și depozitul Maven propriu, păstrează rezultatele extern și detectează schimbările sursei pe durata verificării.
 
-[Guvernanță](../docs/governance/README.md) · [Arhitectura publicării](../docs/reporting/README.md) · [Indexul documentației](../docs/README.md)
+[Guvernanță](../docs/governance/README.md) · [Arhitectura publicării](../docs/testing/reporting/README.md) · [Indexul documentației](../docs/README.md)
 
-[Analiza statică](../docs/governance/ATF_StaticAnalysis.md) separă observațiile Checkstyle, PMD/CPD și SpotBugs de testele executate. ArchUnit verifică limitele dependențelor Maven compilate; componentele politicii de calitate și rapoartelor native aparțin colecției primare foundation.
+[Analiza statică](../docs/governance/source/ATF_StaticAnalysis.md) separă observațiile Checkstyle, PMD/CPD și SpotBugs de testele executate. ArchUnit verifică limitele dependențelor Maven compilate; componentele politicii de calitate și rapoartelor native aparțin colecției primare foundation.
 
 ## Limite și calificare
 
-Responsabilul consumatorului păstrează auditabilitatea și la intrări mari sau predominant cu eșec. [Feedback-ul de volum](../docs/feedback/ATF_Reporting.md#costul-intrărilor-consumatorului) deține calificarea costului, iar [predarea rezultatelor](../docs/reporting/ATF_Handoff.md) deține identitatea și refuzul provenienței contradictorii.
+Responsabilul consumatorului păstrează auditabilitatea și la intrări mari sau predominant cu eșec. [Feedback-ul de volum](../docs/feedback/ATF_Reporting.md#costul-intrărilor-consumatorului) deține calificarea costului, iar [predarea rezultatelor](../docs/testing/reporting/ATF_Handoff.md) deține identitatea și refuzul provenienței contradictorii.
 
 Pentru alt joc, [contractul transferului](../docs/learning/ATF_GameTransfer.md) separă semantica înregistrărilor de API-ul bibliotecii. Adaptorul nou păstrează comparațiile și proveniența; cerințele generice ale JAR-ului urmează [rutarea responsabilităților](../docs/feedback/README.md).
 

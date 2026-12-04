@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: infrastructură și domeniu</summary>
+<summary><strong>Legendă: infrastructură și domeniu</strong></summary>
 
 - Adaptorul ADB păstrează rezultatul comenzii delimitate.
 - Adaptorul UI interpretează starea observată, iar oracolul verifică proprietatea scenariului; biblioteca comună primește datele tipizate ale publicării.
@@ -48,7 +48,7 @@ flowchart LR
 - Dreptunghiurile logice UIAutomator sunt mapate la rasterul PNG observat înaintea comparațiilor de pixeli. [DisplayRaster](src/main/java/atf/android/evidence/DisplayRaster.java) cere dimensiuni fizice sau logice active exacte, fără toleranță pentru tăiere ori scalare arbitrară.
 - Ceasul fazei pornește înaintea primei acțiuni și păstrează intervalele parțiale la eșec.
 - Execuția, captura, jurnalul și publicarea păstrează axe temporale distincte.
-- Indexurile și rezultatele se scriu extern; [contractul publicării](../docs/reporting/ATF_Handoff.md) definește identitatea și acceptarea lor.
+- Indexurile și rezultatele se scriu extern; [contractul publicării](../docs/testing/reporting/ATF_Handoff.md) definește identitatea și acceptarea lor.
 
 ## Verificare fără dispozitiv
 
@@ -64,13 +64,13 @@ mvn -B -pl atf-test-android -am '-Dtest=AndroidUnitSuite,AndroidComponentSuite' 
 | [AndroidUiFlowTimingComponentSuite](src/test/java/atf/android/e2e/support/AndroidUiFlowTimingComponentSuite.java) | Temporizarea fluxului prin componente. |
 | [AndroidDisplayComponentSuite](src/test/java/atf/android/suites/AndroidDisplayComponentSuite.java) | Profile, parsare, geometrie și raster sintetic; profilul Maven `display-components` exclude compilarea algoritmilor AI. |
 
-Opțiunea `-ComponentsOnly` a lansatorului selectează colecția display fără dispozitiv. [Ghidul componentelor display](../docs/testing/ATF_DisplayComponents.md) definește intrările simulate, defectele controlate și limitele verificării.
+Opțiunea `-ComponentsOnly` a lansatorului selectează colecția display fără dispozitiv. [Ghidul componentelor display](../docs/testing/components/ATF_DisplayComponents.md) definește intrările simulate, defectele controlate și limitele verificării.
 
-[Tranzacția checkpoint-ului](../docs/reporting/ATF_Android.md#checkpoint-transaction) separă coordonarea, codificarea și confirmarea jurnalului. Formatul și câmpurile se verifică în unitare fără Extent; refuzurile, reluarea și HTML-ul autonom se verifică în componente fără dispozitiv.
+[Tranzacția checkpoint-ului](../docs/testing/reporting/ATF_Android.md#checkpoint-transaction) separă coordonarea, codificarea și confirmarea jurnalului. Formatul și câmpurile se verifică în unitare fără Extent; refuzurile, reluarea și HTML-ul autonom se verifică în componente fără dispozitiv.
 
 ## Fluxuri Android
 
-[Ghidul Android](../docs/testing/ATF_Android.md) definește dispozitivul, rezervarea exclusivă, activarea și starea inițială. [Matricea de ecrane](../docs/testing/ATF_Display.md) deține profilurile, distribuțiile controlate și fluxul de joc opțional; [verificarea jocului](../docs/testing/ATF_Gameplay.md) deține regulile și scorul.
+[Ghidul Android](../docs/testing/ATF_Android.md) definește dispozitivul, rezervarea exclusivă, activarea și starea inițială. [Matricea de ecrane](../docs/testing/reporting/ATF_Display.md) deține profilurile, distribuțiile controlate și fluxul de joc opțional; [verificarea jocului](../docs/testing/components/ATF_Gameplay.md) deține regulile și scorul.
 
 Pentru o verificare vizuală scurtă, `-TableViewportOnly` selectează mâna maximă,
 levata completă și licitarea cu selecție. `-Profiles` limitează matricea;
@@ -96,7 +96,7 @@ Oracolul geometric și existența nodurilor au limite diferite de vizibilitatea 
 
 ## Componente cu raport auditabil
 
-[Suita istoricului](src/test/java/atf/android/suites/AndroidHistoryComponentSuite.java) este o intrare JVM fără SDK sau dispozitiv. [Ghidul componentelor](../docs/testing/ATF_DisplayComponents.md#raportarea-componentelor-istoricului) deține selecția, output-ul în TMP și modurile Extent/fallback.
+[Suita istoricului](src/test/java/atf/android/suites/AndroidHistoryComponentSuite.java) este o intrare JVM fără SDK sau dispozitiv. [Ghidul componentelor](../docs/testing/components/ATF_DisplayComponents.md#raportarea-componentelor-istoricului) deține selecția, output-ul în TMP și modurile Extent/fallback.
 
 - Suportul reutilizabil al capturii și publicării este în [evidence.component](src/main/java/atf/android/evidence/component); Kit deține protocolul JUnit și comparațiile, iar Reporting deține randarea.
 - Legătura cu metadatele JUnit rămâne în [AndroidComponentAudit](src/test/java/atf/android/component/AndroidComponentAudit.java), fără parsare de XML JUnit pentru reconstruirea aserțiunilor.
@@ -122,7 +122,7 @@ Driverul compune aceste mecanisme și înregistrează acțiunile. Componentele c
 Transportul, intervalele și datele capturii pot susține altă aplicație. Selectorii cărților, interpretarea mesei și verificarea scorului păstrează semantica Whist; [transferul către alt joc](../docs/learning/ATF_GameTransfer.md) cere adaptor și oracol proprii.
 
 <details>
-<summary>Contractul așteptării pasive și diagnosticul expirării</summary>
+<summary><strong>Contractul așteptării pasive și diagnosticul expirării</strong></summary>
 
 ## Așteptarea unei stări
 
@@ -138,13 +138,13 @@ intervalul de interogare și diagnosticul; citirea produce o ierarhie proaspăt�
 | Navigare | Buclele care închid meniuri sau activează controale rămân distincte; așteptarea pasivă nu introduce acțiuni. |
 
 Componentele folosesc ceas și pauze controlate, fără emulator sau praguri de
-performanță ale gazdei. [Guvernanța pachetelor](../docs/governance/ATF_Packages.md)
+performanță ale gazdei. [Guvernanța pachetelor](../docs/governance/source/ATF_Packages.md)
 delimitează mecanismul de interacțiuni și de capturarea dovezilor.
 
 </details>
 
 <details>
-<summary>Contractul transportului, capturii și curățării proceselor</summary>
+<summary><strong>Contractul transportului, capturii și curățării proceselor</strong></summary>
 
 ## Execuția delimitată a transportului
 
@@ -169,7 +169,7 @@ Componentele transportului folosesc procese locale controlate. [Acceptanța Andr
 - Închiderea fluxurilor nu blochează apelantul; un proces creat după expirarea pornirii este curățat când devine disponibil.
 - Erorile curățării se adaugă cauzei inițiale; un descendent desprins înainte să poată fi observat nu are identitate garantată de API-ul Java.
 
-Bugetele de memorie pentru text și binar rămân [criteriu deschis al adaptorului](../docs/feedback/ATF_Android.md). [Responsabilitățile pachetelor](../docs/governance/ATF_Packages.md) dețin regulile extragerii mecanismelor fără schimbarea identității și ordinii scenariilor.
+Bugetele de memorie pentru text și binar rămân [criteriu deschis al adaptorului](../docs/feedback/platform/ATF_Android.md). [Responsabilitățile pachetelor](../docs/governance/source/ATF_Packages.md) dețin regulile extragerii mecanismelor fără schimbarea identității și ordinii scenariilor.
 
 </details>
 

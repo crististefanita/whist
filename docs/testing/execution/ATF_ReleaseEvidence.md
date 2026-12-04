@@ -4,7 +4,7 @@
 
 Selectează responsabilii necesari din diff-ul protejat, apoi admite dovezile originale față de intrări, runtime și limitele de valabilitate. Calificarea și publicarea rămân în ghidul de intrare al livrării.
 
-- [Ghid de intrare](ATF_ReleaseQualification.md)
+- [Ghid de intrare](../ATF_ReleaseQualification.md)
 
 ## Selecția testelor din diff
 
@@ -36,7 +36,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — ownership-ul suitei și deciziile privind dovezile</summary>
+<summary><strong>Legendă — ownership-ul suitei și deciziile privind dovezile</strong></summary>
 
 - Fiecare săgeată numește decizia reprezentată.
 - Reutilizarea cere în continuare hash-uri de intrări identice și un receipt original valid.
@@ -71,7 +71,7 @@ Configurați căile specifice mașinii pentru fiecare stație de lucru și păst
 - Dacă variabilele nu sunt setate, dovezile folosesc datele locale ale utilizatorului curent, iar calificarea folosește directorul temporar al sistemului de operare.
 - Lansatoarele refuză rădăcini temporare din interiorul unui checkout.
 
-`$SourceInputsFile` este lista ordinală JSON produsă de [Get-AtfSourceInputs.ps1](../../scripts/Get-AtfSourceInputs.ps1), în afara snapshot-ului și a checkout-ului. `$SelectionFile` este un fișier nou în directorul de lucru extern. Rezultatul arată căile adăugate, modificate și șterse, regula aplicată, suitele obligatorii și selecțiile E2E cerute. [Regulile selectorului](../../atf-tests/tools/release-test-scope.mjs)
+`$SourceInputsFile` este lista ordinală JSON produsă de [Get-AtfSourceInputs.ps1](../../../scripts/Get-AtfSourceInputs.ps1), în afara snapshot-ului și a checkout-ului. `$SelectionFile` este un fișier nou în directorul de lucru extern. Rezultatul arată căile adăugate, modificate și șterse, regula aplicată, suitele obligatorii și selecțiile E2E cerute. [Regulile selectorului](../../../atf-tests/tools/release-test-scope.mjs)
 
 | Rezultat | Acțiune |
 | --- | --- |
@@ -100,14 +100,14 @@ $Selection = Get-Content -LiteralPath $SelectionFile -Raw | ConvertFrom-Json
 
 ## Contracte vizuale și fluxuri obligatorii
 
-[Registrul contractelor vizuale](../../atf-tests/tools/visual-change-contracts.mjs) restrânge selecția nativă numai după verificarea octeților sursă înainte și după modificare. Fiecare cale schimbată contribuie cu propriile fluxuri obligatorii; selecția finală este reuniunea lor.
+[Registrul contractelor vizuale](../../../atf-tests/tools/visual-change-contracts.mjs) restrânge selecția nativă numai după verificarea octeților sursă înainte și după modificare. Fiecare cale schimbată contribuie cu propriile fluxuri obligatorii; selecția finală este reuniunea lor.
 
 | Contract | Modificare permisă | Responsabili de componentă obligatorii | Verificare nativă obligatorie |
 |---|---|---|---|
 | Tipografia antetului de joc | Inițializatori numerici pentru `TITLE_SP`, `PROGRESS_SP`, `BID_SUMMARY_SP` | `whist-lab-app-display` | `signed-release-smoke`, `responsive-ui-sanity` |
 | Tipografia rangurilor cărților | Inițializatori numerici pentru `INDEX_SIZE_SP`, `RANK_SCALE`, `INVERTED_SIZE_DP` | `whist-lab-app-display`, `whist-lab-app-atf-card-table-ui`, `whist-lab-app-card-table-core` | `signed-release-smoke`, `responsive-ui-sanity`, `signed-release-auto-game` |
 
-- [Admiterea surselor](../../atf-tests/tools/visual-contract-sources.mjs) reconstruiește baza din commitul Git fixat și verifică ambele valori SHA-256. Conversia uniformă EOL din checkout este admisă numai dacă reproduce hash-ul înregistrat al bazei.
+- [Admiterea surselor](../../../atf-tests/tools/visual-contract-sources.mjs) reconstruiește baza din commitul Git fixat și verifică ambele valori SHA-256. Conversia uniformă EOL din checkout este admisă numai dacă reproduce hash-ul înregistrat al bazei.
 - Tot textul sursă din afara literalilor trebuie să rămână egal. Metodele adăugate, expresiile, numele schimbate, responsabilii lipsă, contractele adăugate sau șterse, textul invalid și octeții sursă indisponibili păstrează toate porțile native.
 - Modificările mixte de licitare, persistență, scor, profil și realizări adaugă fluxurile existente. Fișierele runtime necunoscute și binarele schimbate, inclusiv un AAR sau JAR reîmpachetat, păstrează selecția conservatoare.
 - Selecția componentelor și reutilizarea dovezilor păstrează limitele existente ale dependențelor. Clasificarea vizuală `PROVEN` dovedește eligibilitatea modificării de literali; nu marchează un test nativ ca trecut.
@@ -123,7 +123,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: selecție și execuție</summary>
+<summary><strong>Legendă: selecție și execuție</strong></summary>
 
 - Fiecare cale este clasificată independent.
 - Constantele verificate selectează responsabilii de componentă și verificarea APK-ului semnat; celelalte căi schimbate păstrează propriile fluxuri obligatorii.
@@ -131,12 +131,12 @@ flowchart LR
 
 </details>
 
-[Contractele de componentă](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/VisualContractScopeComponentTest.java) acoperă proba literalilor, modificările mixte, deciziile conservatoare și planificatorul real cu repository-uri simulate. Timpii nativi rămân separați: `e2e.prepare-device`, `e2e.run.<group>` și `e2e.extent-evidence` înregistrează pregătirea profilului, execuția scenariului și validarea dovezilor; numai selecția nu dovedește economii de timp.
+[Contractele de componentă](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/VisualContractScopeComponentTest.java) acoperă proba literalilor, modificările mixte, deciziile conservatoare și planificatorul real cu repository-uri simulate. Timpii nativi rămân separați: `e2e.prepare-device`, `e2e.run.<group>` și `e2e.extent-evidence` înregistrează pregătirea profilului, execuția scenariului și validarea dovezilor; numai selecția nu dovedește economii de timp.
 
 
 ## Reutilizarea dovezilor de componentă
 
-Evaluatorul compară fișierele adăugate, șterse și modificate. [Perimetrul suitei](../../atf-tests/tools/component-evidence-scope.mjs) stabilește ce diferențe pot afecta rezultatul.
+Evaluatorul compară fișierele adăugate, șterse și modificate. [Perimetrul suitei](../../../atf-tests/tools/component-evidence-scope.mjs) stabilește ce diferențe pot afecta rezultatul.
 
 - Guvernanța verifică inventarul complet.
 - Componentele bibliotecii grafice au perimetru propriu. Modificările în consumatorii de joc permit reutilizarea raportului bibliotecii. Sursele, testele, resursele, configurația de compilare și puntea auditului fac parte din perimetrul acestei suite.
@@ -155,12 +155,12 @@ Evaluatorul compară fișierele adăugate, șterse și modificate. [Perimetrul s
 - Extent și `execution.json` păstrează calea canonică a suitei și intră în inventarul cu hash-uri al candidatului.
 - O rulare agregată cu eșecuri poate furniza dovezi pentru grupurile trecute dacă sursa a rămas stabilă. Fiecare grup obligatoriu trebuie să aibă propria dovadă validată.
 - Lansatorul acceptă numai grupuri din catalog. Parametrul -ReuseFrom primește o rulare anterioară de componente sau dosarul reports/component cu receipt-urile originale.
-- Planul component-reuse.json indică motivul deciziei și ID-ul snapshot-ului. Păstrați planul, Extent, receipt-ul de execuție și snapshot-ul original la asamblarea candidatului. În manifest, setați componentEvidenceOrigin pentru fiecare grup refolosit și folosiți calea androidComponentsReceipt, relativă la reports/component, pentru poarta Android de componente. [Componente](../../scripts/README.md)
+- Planul component-reuse.json indică motivul deciziei și ID-ul snapshot-ului. Păstrați planul, Extent, receipt-ul de execuție și snapshot-ul original la asamblarea candidatului. În manifest, setați componentEvidenceOrigin pentru fiecare grup refolosit și folosiți calea androidComponentsReceipt, relativă la reports/component, pentru poarta Android de componente. [Componente](../../../scripts/README.md)
 
 
 ## Proveniența execuției native și a validatorului
 
-Rapoartele native păstrează APK-ul, commitul execuției, amprenta sursei, scenariul și capturile originale. [Admiterea sursei](../../atf-tests/tools/android-e2e-provenance.mjs) separă aceste fapte de revizia identificată prin conținut a validatorului Node curent. Validarea nu atribuie chitanței vechi commitul curent.
+Rapoartele native păstrează APK-ul, commitul execuției, amprenta sursei, scenariul și capturile originale. [Admiterea sursei](../../../atf-tests/tools/android-e2e-provenance.mjs) separă aceste fapte de revizia identificată prin conținut a validatorului Node curent. Validarea nu atribuie chitanței vechi commitul curent.
 
 | Familie de intrări | Frontiera reutilizării |
 |---|---|
@@ -172,7 +172,7 @@ Rapoartele native păstrează APK-ul, commitul execuției, amprenta sursei, scen
 | Intrări exclusiv de verificare | Sursele Maven `atf-tests/src/test/` și `atf-validation/src/test/`, plus politica exactă `config/atf-component-dependencies.json`, se pot schimba cu aceiași octeți APK, intrări de build nativ și scenarii neschimbate. Validatorul înregistrează separat admiterea și păstrează octeții și commitul execuției originale. Alte configurații, biblioteci, surse runtime și căi necunoscute rămân conservative. |
 | Dovezi originale | Păstrați octeții chitanței, raportului și izolării. Fiecare grup deține `source-provenance.json`; grupurile împart documentul original al intrărilor sursei sub amprenta lui. |
 
-[Contractele de componentă](../../atf-tests/tools/android-e2e-runtime-scope.test.mjs) verifică separarea browserului de build-ul Android, adăugarea, modificarea și eliminarea intrărilor și resping schimbările native sau necunoscute combinate. Câmpurile originale de amprentă rămân intacte; validatorul curent înregistrează separat `runtimeAdmission`, cu căile schimbate și amprenta Android neschimbată. Selecția fluxurilor obligatorii calculată din diff rămâne neschimbată.
+[Contractele de componentă](../../../atf-tests/tools/android-e2e-runtime-scope.test.mjs) verifică separarea browserului de build-ul Android, adăugarea, modificarea și eliminarea intrărilor și resping schimbările native sau necunoscute combinate. Câmpurile originale de amprentă rămân intacte; validatorul curent înregistrează separat `runtimeAdmission`, cu căile schimbate și amprenta Android neschimbată. Selecția fluxurilor obligatorii calculată din diff rămâne neschimbată.
 
 Execuțiile noi înregistrează automat această proveniență. Pentru dovezile mai vechi cu schema 2, exportați din directorul calificat original într-o rulare externă nouă ce conține `e2e-request.json`, apoi importați în candidat. Exportul păstrează octeții originali și reduce reutilizările succesive la snapshot-ul primei execuții.
 
@@ -203,4 +203,4 @@ Politica de calificare citește ora UTC a observației, cu milisecunde și sufix
 | Preflight GitHub de rotație | 5 minute de la confirmarea descărcărilor și recitirea ramurii și a ultimei ediții | Imediat înaintea retragerii. Respectați `expiresAtUtc` și reluați verificarea dacă starea s-a schimbat. |
 | Artefacte și probe fixate prin hash | Fără termen cronologic | Când se schimbă octeții, sursa, scenariul sau identitatea cerută. APK-ul, semnătura, rapoartele, capturile și chitanța unei descărcări istorice păstrează valoarea de audit. |
 
-Verificați ferestrele în [politica executabilă](../../release-tools/config/release-platform-rag-policy.json). RAG verifică din nou prospețimea inventarului GitHub la finalul evaluării curente și păstrează revalidarea istorică prin verdictul original și dovezile fixate.
+Verificați ferestrele în [politica executabilă](../../../release-tools/config/release-platform-rag-policy.json). RAG verifică din nou prospețimea inventarului GitHub la finalul evaluării curente și păstrează revalidarea istorică prin verdictul original și dovezile fixate.

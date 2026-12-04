@@ -10,7 +10,7 @@ Contract comun pentru componente și E2E. Protocolul platformei aparține adapto
 
 ## Contract
 
-[Matricea și responsabilitățile](../../../../../../../../docs/testing/ATF_TableContinuity.md)
+[Matricea și responsabilitățile](../../../../../../../../docs/testing/components/ATF_TableContinuity.md)
 
 ## Componente
 

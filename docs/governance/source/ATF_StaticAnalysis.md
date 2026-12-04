@@ -14,7 +14,7 @@ Analizoarele native furnizează observații asupra surselor și bytecode-ului. G
 | SpotBugs | Plugin 4.10.5.0; efort Max, prag Low, bytecode de producție și test | Erorile de rezolvare a claselor și de procesare fac analiza incompletă. |
 | ArchUnit | 1.5.1 | Clasele de producție compilate respectă aceleași limite între spații de nume ca guvernanța surselor. O regresie executată pe clase compilate protejează regula. |
 
-[Profilul părinte](../../pom.xml) declară producătorii nativi. [Admiterea politicii](../../atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java) respinge versiunile schimbate, lipsa domeniului testelor, erorile de procesare ascunse și excluderile nerevizuite. Guvernanța obișnuită verifică acest contract; generarea rapoartelor este selectată explicit.
+[Profilul părinte](../../../pom.xml) declară producătorii nativi. [Admiterea politicii](../../../atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java) respinge versiunile schimbate, lipsa domeniului testelor, erorile de procesare ascunse și excluderile nerevizuite. Guvernanța obișnuită verifică acest contract; generarea rapoartelor este selectată explicit.
 
 ## Decodor comun și politica Whist
 
@@ -28,13 +28,13 @@ Implementările locale validează încă eligibilitatea Maven build-helper și d
 
 ### Verificarea configurației comune
 
-Pachetul de unelte Governance Kit furnizează regulile Checkstyle și PMD.
+[Responsabilul Governance Kit](../../../lib/README.md#shared-library-source) publică regulile Checkstyle și PMD în pachetul de unelte.
 
 - Whist folosește `atf.tests.quality` drept pachet PMD.
 - Verificarea indică fișierul și prima linie diferită din `config/quality`. Revizuiți diferența înainte să rulați analizoarele.
 
 <details>
-<summary>Verifică profilul din rădăcina Whist</summary>
+<summary><strong>Verifică profilul din rădăcina Whist</strong></summary>
 
 Verificați arhiva `atf-governance-kit-1.0.0-g2-t4-tools.zip` cu SHA-256 `1d5bd6d084ecccc89728392f58061c895123a89d5ea63be3b8b9cc1d5839bb25`. Extrageți-o într-un director extern și indicați acel director prin `ATF_GOVERNANCE_TOOLKIT`.
 
@@ -60,7 +60,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — observații și teste executate</summary>
+<summary><strong>Legendă — observații și teste executate</strong></summary>
 
 - XML-ul nativ rămâne dovada originală a analizorului, cu invocarea, identitatea intrărilor și diagnosticele de procesare.
 - Componentele exercită contractele invalide și reparate în Extent fără poze; matricile unitare rămân în afara Extent.
@@ -89,8 +89,8 @@ Folosiți PowerShell 7, JDK 21, Maven și Git. Alegeți un dosar extern nou pent
 .\scripts\run-code-quality.ps1 -RunRoot $auditRun -MavenRepository $qualityCache
 ```
 
-- [Lansatorul](../../scripts/run-code-quality.ps1) capturează intrările sursă fără material privat de semnare, compilează o dată, rulează componentele focalizate de calitate și generează rapoarte native.
-- [Adaptorul de proces](../../scripts/AtfCodeQualityProcess.ps1) deține fiecare JVM Maven, transportul argumentelor UTF-8, fișierele temporare externe, jurnalele, bugetul heap și termenul-limită; nu setează variabile globale de injectare JVM.
+- [Lansatorul](../../../scripts/run-code-quality.ps1) capturează intrările sursă fără material privat de semnare, compilează o dată, rulează componentele focalizate de calitate și generează rapoarte native.
+- [Adaptorul de proces](../../../scripts/AtfCodeQualityProcess.ps1) deține fiecare JVM Maven, transportul argumentelor UTF-8, fișierele temporare externe, jurnalele, bugetul heap și termenul-limită; nu setează variabile globale de injectare JVM.
 - Un blocaj cooperant al cache-ului împiedică producătorii de calitate concurenți să înlocuiască dependențele aceluiași snapshot.
 
 | Artefact | Interpretare |
@@ -111,11 +111,11 @@ Configurați Android SDK pentru platforma declarată, un director extern de util
 .\scripts\run-gradle-code-quality.ps1 -RunRoot $auditRun -GradleUserHome $gradleCache -MavenRepository $qualityCache -AndroidSdk $androidSdk
 ```
 
-- [Lansatorul Gradle](../../scripts/run-gradle-code-quality.ps1) fixează același inventar de surse și rulează sarcinile de compilare ale modulelor prin wrapperul cu versiune fixată.
+- [Lansatorul Gradle](../../../scripts/run-gradle-code-quality.ps1) fixează același inventar de surse și rulează sarcinile de compilare ale modulelor prin wrapperul cu versiune fixată.
 - Graful de sarcini admite compilarea și cerințele ei. Respinge execuția testelor, împachetarea APK, instalarea și semnarea.
 - Inventarul compilatorului, classpath-ul uneltelor, XML-ul nativ și confirmările de admitere rămân lângă metadatele rulării. Păstrați octeții rapoartelor împreună cu identitățile surselor, bytecode-ului și dependențelor.
 - Configurează limita per proces cu `-PhaseTimeoutSeconds`. Alocă timp suplimentar pentru pornirea fără cache a Gradle și compilarea pe mașini cu resurse reduse.
-- Folosiți [acoperirea testelor](ATF_TestCoverage.md) pentru a verifica nivelul de testare care execută o decizie și aserțiunile care o protejează.
+- Folosiți [acoperirea testelor](../ATF_TestCoverage.md) pentru a verifica nivelul de testare care execută o decizie și aserțiunile care o protejează.
 
 ## Revizie și întreținere
 
@@ -127,4 +127,4 @@ Configurați Android SDK pentru platforma declarată, un director extern de util
 6. Refolosiți verificările anterioare pentru sursele, configurația și dependențele neafectate.
 7. Promovați regulile stabile în acest ghid și eliminați criteriile de feedback demonstrate ca încheiate.
 
-[Indexul guvernanței](README.md) · [Responsabilitățile pachetelor](ATF_Packages.md) · [Strategia de testare](../testing/ATF_TestingGuide.md)
+[Indexul guvernanței](../README.md) · [Responsabilitățile pachetelor](ATF_Packages.md) · [Strategia de testare](../../testing/ATF_TestingGuide.md)

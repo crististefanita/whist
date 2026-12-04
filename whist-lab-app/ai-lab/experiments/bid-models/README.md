@@ -48,7 +48,7 @@ Lansatorul aplică numai fișierele candidatului ales. O selecție Gradle care n
 | Intrare | Utilizare |
 |---|---|
 | `-ResearchCandidate` | Identitate unică din catalog, în colecția permisă acelui candidat. |
-| `-CandidateOverlay` | Manifest extern înghețat, cu contractul [inventarului complet al bazei](../../../../docs/testing/ATF_Collections.md#identitatea-completă-a-bazei-candidatului). |
+| `-CandidateOverlay` | Manifest extern înghețat, cu contractul [inventarului complet al bazei](../../../../docs/testing/execution/ATF_Collections.md#identitatea-completă-a-bazei-candidatului). |
 | `-Collection research` | Componentele de cercetare declarate în Gradle; nu aplică automat sursele din acest director. |
 
 Cele două moduri de suprapunere sunt mutual exclusive. Din rădăcina proiectului, pentru un identificator ales din catalog:
@@ -57,7 +57,7 @@ Cele două moduri de suprapunere sunt mutual exclusive. Din rădăcina proiectul
 .\scripts\run-whist-collection.ps1 -Collection regression -ResearchCandidate '<identificator-din-catalog>'
 ```
 
-Colecția `learning` cere și candidatul, corpusul extern, protocolul compatibil și faza din [ghidul colecțiilor](../../../../docs/testing/ATF_Collections.md). Sursele se îngheață înaintea evaluării rezervate; o verificare de dezvoltare nu reface statutul unui lot deja expus.
+Colecția `learning` cere și candidatul, corpusul extern, protocolul compatibil și faza din [ghidul colecțiilor](../../../../docs/testing/execution/ATF_Collections.md). Sursele se îngheață înaintea evaluării rezervate; o verificare de dezvoltare nu reface statutul unui lot deja expus.
 
 ## Cum se citește rezultatul
 
@@ -67,4 +67,4 @@ Colecția `learning` cere și candidatul, corpusul extern, protocolul compatibil
 - **Progres:** regresia, costul și comparația pe partide noi au criterii distincte; statutul de cercetare al manifestului rămâne explicit până la promovare.
 - **Retenție:** jocurile, calibrările produse și rezultatele rămân externe. Parametrii versionați identifică implementarea, fără a deveni scoruri istorice în ghid.
 
-[Protocolul promovării](../../../../docs/learning/README.md) · [Componente și oracole](../../../../docs/testing/ATF_AiComponents.md) · [Modelul deciziei](../../../../docs/ai/ATF_DecisionModel.md)
+[Protocolul promovării](../../../../docs/learning/README.md) · [Componente și oracole](../../../../docs/testing/components/ATF_AiComponents.md) · [Modelul deciziei](../../../../docs/ai/ATF_DecisionModel.md)

@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: varietatea datelor și corectitudinea deciziei</summary>
+<summary><strong>Legendă: varietatea datelor și corectitudinea deciziei</strong></summary>
 
 - Curatorul produce corpusul activ, iar casebook-ul consumă separat invocări și partide de dezvoltare declarate.
 - Ambele păstrează proveniența; categoriile și exemplele extrase nu sunt acoperire de cod și nu etichetează o acțiune drept optimă.
@@ -42,7 +42,7 @@ flowchart LR
 
 - [Corpusul](ATF_Corpus.md) deține partiția, identitatea, hash-urile și replay-ul independent înaintea analizei.
 - [Publicarea atomică a uneltelor](ATF_Corpus.md#publicarea-atomică-a-uneltelor) păstrează private selecțiile parțiale și refuză destinațiile existente fără a schimba criteriile selecției.
-- [Componentele AI](../testing/ATF_AiComponents.md) dețin martorul legal, proiecția actorului și așteptarea justificată.
+- [Componentele AI](../testing/components/ATF_AiComponents.md) dețin martorul legal, proiecția actorului și așteptarea justificată.
 - [Protocolul offline](README.md#ciclul-de-îmbunătățire) deține înghețarea, lotul rezervat și promovarea.
 
-Selecția pentru învățare și [selecția pentru prezentare](../reporting/ATF_Presentation.md) au scopuri diferite. Alegerea unor exemple într-un HTML nu modifică populația executată, corpusul activ sau statutul datelor rezervate.
+Selecția pentru învățare și [selecția pentru prezentare](../testing/reporting/ATF_Presentation.md) au scopuri diferite. Alegerea unor exemple într-un HTML nu modifică populația executată, corpusul activ sau statutul datelor rezervate.

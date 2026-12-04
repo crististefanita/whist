@@ -43,7 +43,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: componente comune și proprietarul partidei</summary>
+<summary><strong>Legendă: componente comune și proprietarul partidei</strong></summary>
 
 - Proiecțiile nu calculează reguli.
 - Aplicația validează comanda, păstrează preferințele și gestionează lifecycle-ul; biblioteca redă datele permise și trimite callback-ul asociat controlului.
@@ -110,7 +110,7 @@ Componentele existente de masă și mână rămân verificări de integrare, cu 
 
 Contractele portabile sunt compilate și de adaptorul web. Guvernanța verifică importurile în sursele comune, iar efectele cu o stare de joc reală se verifică în proiectul consumator.
 
-[Testele Android ale modulului](src/androidTest/README.md) și [catalogul componentelor display](../../docs/testing/ATF_DisplayComponents.md) descriu selecțiile și limitele de acceptanță.
+[Testele Android ale modulului](src/androidTest/README.md) și [catalogul componentelor display](../../docs/testing/components/ATF_DisplayComponents.md) descriu selecțiile și limitele de acceptanță.
 
 ## Rânduri adaptive în chenar
 
@@ -169,7 +169,7 @@ Jocul transmite cărțile legale și activează indiciul când jucătorul poate 
 - POM-ul păstrează runtime-ul Kotlin adăugat automat de toolchain, deja prezent în aplicația reper. [Kotlin integrat în AGP](https://developer.android.com/build/migrate-to-built-in-kotlin) și [dependența standard](https://kotlinlang.org/docs/gradle-configure-project.html) explică această contribuție.
 - Admiterea confruntă SHA-256, conținutul AAR, manifestul și dependențele înaintea build-ului consumatorului. Publicarea locală nu închide acceptanța UI a consumatorului.
 
-[Aplicația Whist](../app/src/main/java/ro/whistlab/app/README.md) · [Strategia componentelor](../../docs/testing/ATF_DisplayComponents.md) · [Extragerea rămasă](../../docs/feedback/ATF_CardUi_Extraction.md)
+[Aplicația Whist](../app/src/main/java/ro/whistlab/app/README.md) · [Strategia componentelor](../../docs/testing/components/ATF_DisplayComponents.md) · [Extragerea rămasă](../../docs/feedback/platform/ATF_CardUi_Extraction.md)
 
 ## Adaptoare comune pentru meniu și istoric
 

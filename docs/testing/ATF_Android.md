@@ -27,7 +27,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: controlul dispozitivului și rezultatul</summary>
+<summary><strong>Legendă: controlul dispozitivului și rezultatul</strong></summary>
 
 - Scenariul identifică aplicația și starea inițială înaintea acțiunilor.
 - Rezervarea și restaurarea protejează resursa partajată; observația de după acțiune stabilește dacă aplicația a acceptat operația.
@@ -36,7 +36,7 @@ flowchart LR
 
 ## Verificări offline
 
-[Colecțiile](ATF_Collections.md) dețin comenzile și precondițiile JVM. Verificarea adaptorului fără dispozitiv este descrisă în [modulul Android](../../atf-test-android/README.md#verificare-fără-dispozitiv).
+[Colecțiile](execution/ATF_Collections.md) dețin comenzile și precondițiile JVM. Verificarea adaptorului fără dispozitiv este descrisă în [modulul Android](../../atf-test-android/README.md#verificare-fără-dispozitiv).
 
 [Validarea AI](../../scripts/run-whist-ai-validation.ps1) rulează experimente de strategie offline. Verificarea Android opțională acoperă meniul și reluarea. Evaluarea strategică și tranziția nativă observată au verdicte proprii.
 
@@ -71,7 +71,7 @@ Folosește un checkpoint legal existent pentru a ajunge la scorul final sau la c
 
 Pe Windows, dați lansatorului un `RunRoot` în directorul extern de dovezi Whist. Acesta conține dosarele de lucru și fișierele temporare, APK-urile de test, chitanțele de instalare și exporturile de profil sau partidă. Fixture-urile versionate fac parte din intrările testelor.
 
-[Contractul responsive](ATF_Display.md) definește limitele profilului și configurarea execuției.
+[Contractul responsive](reporting/ATF_Display.md) definește limitele profilului și configurarea execuției.
 
 E2E-urile de produs selectează semantic elementele afișate, verifică după
 acțiune tranziția observată și păstrează captura aceleiași stări. Un tap ADB

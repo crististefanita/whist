@@ -17,7 +17,7 @@ Testele verifică regulile, sesiunile și politicile din observația permisă ac
 
 ## Alegerea execuției
 
-[Colecțiile proiectului](../../../../docs/testing/ATF_Collections.md) aleg sarcinile din [Gradle](../../build.gradle). [Intrarea JVM](../../../algorithm-build/README.md) permite verificări fără SDK Android; folosiți copii temporare și output extern.
+[Colecțiile proiectului](../../../../docs/testing/execution/ATF_Collections.md) aleg sarcinile din [Gradle](../../build.gradle). [Intrarea JVM](../../../algorithm-build/README.md) permite verificări fără SDK Android; folosiți copii temporare și output extern.
 
 O regresie mică fixează regula și defectul distinct, fără a rula din nou întregul corpus de antrenare. Cercetarea, arena și evaluarea rezervată se selectează explicit și nu se adună la regresie ca teste unice noi.
 
@@ -39,4 +39,4 @@ Sarcina `:game-core:zeroMatchPairedTest` rulează explicit partide complete pe J
 
 JSON-ul reține mutările publice, scorurile, alegerile către zero și amprentele distribuțiilor. Compararea finală separă intervalele de dezvoltare de cele rezervate.
 
-[Motorul](../../README.md) · [Strategia comună](../../../../docs/testing/README.md) · [Proiectarea componentelor AI](../../../../docs/testing/ATF_AiComponents.md)
+[Motorul](../../README.md) · [Strategia comună](../../../../docs/testing/README.md) · [Proiectarea componentelor AI](../../../../docs/testing/components/ATF_AiComponents.md)

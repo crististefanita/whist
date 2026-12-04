@@ -8,7 +8,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 
 ## Responsabili independenți pentru componentele ATF
 
-[Catalogul suitelor Maven](../../config/atf-test-suites.json) leagă fiecare selector primar de un grup; [inventarul responsabililor ATF](../../config/atf-component-collections.json) enumeră clasele sale finale exacte. Un modul este o unitate de compilare, iar un grup deține un receipt de execuție independent și un raport Extent canonic. Toate grupurile Maven selectate împart aceeași pregătire și compilare.
+[Catalogul suitelor Maven](../../../config/atf-test-suites.json) leagă fiecare selector primar de un grup; [inventarul responsabililor ATF](../../../config/atf-component-collections.json) enumeră clasele sale finale exacte. Un modul este o unitate de compilare, iar un grup deține un receipt de execuție independent și un raport Extent canonic. Toate grupurile Maven selectate împart aceeași pregătire și compilare.
 
 | Grup | Responsabilitate |
 |---|---|
@@ -27,7 +27,7 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 
 ### Selecția după dependențe executabile
 
-[Politica dependențelor](../../config/atf-component-dependencies.json) și [constructorul grafului](../../atf-tests/tools/atf-component-dependencies.mjs) rafinează responsabilitatea ATF folosind inventarul actual al sursei. Referințele de tip și import Java, importurile executabile Node și intrările proceselor, precum și referințele la module și funcții PowerShell formează muchii tranzitive. Un responsabil este selectat când una dintre clasele sale finale ajunge la intrarea schimbată; ciclurile păstrează fiecare consumator accesibil.
+[Politica dependențelor](../../../config/atf-component-dependencies.json) și [constructorul grafului](../../../atf-tests/tools/atf-component-dependencies.mjs) rafinează responsabilitatea ATF folosind inventarul actual al sursei. Referințele de tip și import Java, importurile executabile Node și intrările proceselor, precum și referințele la module și funcții PowerShell formează muchii tranzitive. Un responsabil este selectat când una dintre clasele sale finale ajunge la intrarea schimbată; ciclurile păstrează fiecare consumator accesibil.
 
 Controalele întregului repository au domenii explicite de observare, iar importurile generate identifică intrările producătorului lor. Aceste declarații deosebesc un fixture care citește repository-ul live de un ajutor care citește un director injectat. Șirurile cu exemple de căi nu stabilesc, singure, dependențe executabile Node.
 
@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: admiterea conservatoare a dependențelor</summary>
+<summary><strong>Legendă: admiterea conservatoare a dependențelor</strong></summary>
 
 - Muchiile descriu dependențe executabile la nivel de clasă sau modul, nu urmărirea metodelor la execuție.
 - Responsabilitățile mixte pot selecta, așadar, mai mulți consumatori decât folosește o singură execuție.
@@ -50,7 +50,7 @@ flowchart LR
 
 </details>
 
-Politica topologiei fixează populațiile furnizorilor, muchiile executabile, tiparele observatorilor și rolurile cititorilor. [Inventarul separat al sigiliilor](../../config/atf-component-reader-seals.json) fixează corpurile revizuite; hash-ul său nu devine o dependență globală. Sfârșiturile de linie se normalizează numai pentru sigiliile corpurilor; manifestele sursei și probele originale păstrează hash-urile octeților exacți.
+Politica topologiei fixează populațiile furnizorilor, muchiile executabile, tiparele observatorilor și rolurile cititorilor. [Inventarul separat al sigiliilor](../../../config/atf-component-reader-seals.json) fixează corpurile revizuite; hash-ul său nu devine o dependență globală. Sfârșiturile de linie se normalizează numai pentru sigiliile corpurilor; manifestele sursei și probele originale păstrează hash-urile octeților exacți.
 
 | Schimbare sau limită de admitere | Selecție |
 |---|---|
@@ -84,7 +84,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: compilarea, execuția și reutilizarea rămân separate</summary>
+<summary><strong>Legendă: compilarea, execuția și reutilizarea rămân separate</strong></summary>
 
 - O singură compilare Maven poate servi mai multe colecții primare.
 - Un receipt reutilizat își păstrează identificatorii invocărilor și proveniența originale; nu este o execuție nouă.
@@ -98,16 +98,16 @@ Fixture-urile de guvernanță determină release-ul activ prin `release/index.js
 
 ## Reutilizarea compilării Maven
 
-Compilarea și execuția au identități separate. [Inventarul compilatorului](../../atf-tests/tools/component-compiler-inputs.mjs) omite Markdown-ul editorial, revizia bilingvă și sursele Java admise numai pentru teste din afara rădăcinilor Maven. Inventarul execuției rămâne complet.
+Compilarea și execuția au identități separate. [Inventarul compilatorului](../../../atf-tests/tools/component-compiler-inputs.mjs) omite Markdown-ul editorial, revizia bilingvă și sursele Java admise numai pentru teste din afara rădăcinilor Maven. Inventarul execuției rămâne complet.
 
 | Limită | Admitere și rezultat |
 |---|---|
 | Cheia compilării | Inventarul sursei needitoriale, binarele JDK, instalarea Maven, setările utilizatorului și opțiunile de mediu acceptate trebuie să corespundă. Parametrii externi necunoscuți dezactivează reutilizarea. |
-| Perimetru Maven | [Admiterea rețetei](../../scripts/AtfCompilerIdentity.ps1) leagă octeții politicii și POM-urilor, inclusiv rădăcinile literale, adăugirile build-helper și resursele profilurilor. Numai Java dintr-o rădăcină suplimentară declarată de test, în afara tuturor rădăcinilor Maven de compilare/resurse, poate ieși din cheia compilării. |
+| Perimetru Maven | [Admiterea rețetei](../../../scripts/AtfCompilerIdentity.ps1) leagă octeții politicii și POM-urilor, inclusiv rădăcinile literale, adăugirile build-helper și resursele profilurilor. Numai Java dintr-o rădăcină suplimentară declarată de test, în afara tuturor rădăcinilor Maven de compilare/resurse, poate ieși din cheia compilării. |
 | Graniță conservatoare | Furnizorii comuni, resursele, POM-urile, binarele, lansatoarele și fișierele necunoscute rămân incluse. Pluginurile, extensiile, reactoarele imbricate sau rădăcinile nerezolvate nesuportate păstrează cheia needitorială completă; rețetele nelegate de inventar sau indirecte sunt respinse. |
-| Ieșirea compilată | [Admiterea ieșirii](../../scripts/AtfComponentMaven.ps1) verifică clasele, resursele, octeții dependențelor JAR/POM, inventarul înghețat al intrărilor și destinațiile classpath-ului. Datele lipsă sau alterate selectează pregătirea nouă. |
-| Pointerul spațiului | [Contractul comun](../../scripts/AtfComponentWorkspace.ps1) leagă schema 2 de manifestele originale ale sursei/release-ului și contextul catalogului. Pointerele vechi schema 1 rămân explicite și nu pot primi context modern ori califica rezultate de teste reutilizate. |
-| Altă rulare | [Împrumutul](../../scripts/AtfComponentMavenReuse.ps1) determină spațiul original al compilatorului în rădăcina temporară externă configurată și păstrează rezervarea exclusivă pe toată execuția. Nu se copiază depozitul sau arborele claselor. |
+| Ieșirea compilată | [Admiterea ieșirii](../../../scripts/AtfComponentMaven.ps1) verifică clasele, resursele, octeții dependențelor JAR/POM, inventarul înghețat al intrărilor și destinațiile classpath-ului. Datele lipsă sau alterate selectează pregătirea nouă. |
+| Pointerul spațiului | [Contractul comun](../../../scripts/AtfComponentWorkspace.ps1) leagă schema 2 de manifestele originale ale sursei/release-ului și contextul catalogului. Pointerele vechi schema 1 rămân explicite și nu pot primi context modern ori califica rezultate de teste reutilizate. |
+| Altă rulare | [Împrumutul](../../../scripts/AtfComponentMavenReuse.ps1) determină spațiul original al compilatorului în rădăcina temporară externă configurată și păstrează rezervarea exclusivă pe toată execuția. Nu se copiază depozitul sau arborele claselor. |
 | Generarea probelor | `-CompilerReuseFrom <compiler-run>` poate împrumuta compilarea admisă la generarea unui control sau a lotului. Generarea nouă execută fiecare control selectat. Un `-TestChangeControl` focalizat poate relua propriul checkpoint admis prin `-ResumeFrom`, pe revizia și compilarea identice; invocările nerezolvate rulează din nou, iar comparațiile originale trecute rămân sigilate. Execuția eșuată ori incompletă nu promovează o probă. `-ReuseFrom` rămâne interzis la generarea probelor. |
 | Snapshot-ul execuției | Snapshot-urile actuale ale sursei și release-ului rămân obligatorii. Reutilizarea compilării nu creditează un test; selecția responsabililor și validarea rapoartelor originale rămân independente. |
 | Durata de viață | Referințele funcționează numai cât supraviețuiește spațiul verificat al compilatorului. Spațiile ocupate, lipsă, indirecte ori străine și recipisele nesigilate declanșează compilarea nouă; rapoartele păstrate se pot reutiliza independent. |
@@ -118,7 +118,7 @@ Runnerul înregistrează identitatea compilatorului, admiterea cache-ului și si
 
 ### Reluarea în interiorul unei selecții Maven
 
-[Lansatorul componentelor](../../scripts/run-component-suites.ps1) admite același snapshot de sursă/release prin `-ResumeFrom` înaintea citirii checkpoint-urilor invocărilor. Responsabilii complet trecuți își păstrează rapoartele originale. Într-un responsabil Maven eșuat, [contractul reluării](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java) admite exact ID-urile JUnit, observațiile neutre și sigiliile originale ale octeților înaintea păstrării invocărilor trecute.
+[Lansatorul componentelor](../../../scripts/run-component-suites.ps1) admite același snapshot de sursă/release prin `-ResumeFrom` înaintea citirii checkpoint-urilor invocărilor. Responsabilii complet trecuți își păstrează rapoartele originale. Într-un responsabil Maven eșuat, [contractul reluării](../../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java) admite exact ID-urile JUnit, observațiile neutre și sigiliile originale ale octeților înaintea păstrării invocărilor trecute.
 
 ```mermaid
 flowchart LR
@@ -131,13 +131,13 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: execuția și republicarea rămân distincte</summary>
+<summary><strong>Legendă: execuția și republicarea rămân distincte</strong></summary>
 
 - Invocările finalizate păstrează intrările neutre, comparațiile evaluate, temporizarea originală a fazelor și diagnosticele în fișiere de captură imuabile.
 - Un checkpoint JUnit independent sigilează acei octeți după evenimentele de înregistrare și rezultat.
 - Reluarea execută numai ID-urile unice nerezolvate.
 - Descoperirea suitei curente admite populația originală, inclusiv identitățile parametrizate și imbricate; populațiile dinamice necunoscute, capturile lipsă, schimbările sursei și erorile responsabilului refuză reluarea.
-- [Publicatorul](../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republică valorile originale admise prin Reporting, alături de rezultatele proaspete ale reluării.
+- [Publicatorul](../../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republică valorile originale admise prin Reporting, alături de rezultatele proaspete ale reluării.
 - O reluare eșuată rămâne FAIL; raportul original nu este editat niciodată.
 - Extent-ul canonic rămâne autonom, cu valori complete și hash-urile provenienței.
 - Indexul însoțitor leagă încercările imuabile prin căi relative; un prefix reconstruit după întreruperea procesului este etichetat explicit ca republicare.
@@ -146,20 +146,20 @@ flowchart LR
 
 </details>
 
-[Componentele controlate](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) folosesc JVM-uri copil, contoare independente ale corpurilor, întrerupere reală de proces și fișiere corupte. Califică reluarea fără interacțiune Android sau poze.
+[Componentele controlate](../../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) folosesc JVM-uri copil, contoare independente ale corpurilor, întrerupere reală de proces și fișiere corupte. Califică reluarea fără interacțiune Android sau poze.
 
 Rulările istorice fără checkpoint-uri de invocare păstrează reluarea selecției întregi. Gradle păstrează protocolul checkpoint-urilor pe task; acest contract se aplică invocărilor Maven/Jupiter.
 
 ### I/O pentru snapshot și compilator
 
-[Suportul pentru fișiere](../../scripts/AtfFileDigest.ps1) citește octeții SHA-256 din nou și folosește enumerarea nativă a directoarelor; data și mărimea fișierelor nu autorizează reutilizarea.
+[Suportul pentru fișiere](../../../scripts/AtfFileDigest.ps1) citește octeții SHA-256 din nou și folosește enumerarea nativă a directoarelor; data și mărimea fișierelor nu autorizează reutilizarea.
 
 | Graniță | Contract |
 |---|---|
 | Admiterea copierii | Validați manifestul complet, granița semnării publice și căile directe înainte de directoare sau copiere; respingeți destinațiile duplicate. |
 | Lot limitat | Cel mult patru lucrători reverifică sursa/destinația la utilizare și calculează independent hash-ul octeților scriși. Windows folosește fluxuri cu buffer, păstrând data modificării și atributele; celelalte platforme păstrează copierea nativă. |
 | Validare nouă | Reinventariați sursele/release-urile din staging și live după copiere și după compilare; adăugările, ștergerile, schimbările cu metadate identice și căile indirecte rămân refuzuri. |
-| Selecție și copiere release | [`AtfComponentSelection.ps1`](../../scripts/AtfComponentSelection.ps1) validează grupurile cerute și calculează hash-urile cataloagelor de suite, Gradle și ownership înainte de crearea dosarului de rulare sau a staging-ului. Selecțiile implicite/toate și grupul legacy `atf-tests` rămân conservatoare. Un grup cu `releaseSnapshot: true` primește întregul arbore release; celelalte grupuri explicite omit copierea payload-ului, păstrând inventarul complet `release-inputs.json` și contextul sursă/catalog. |
+| Selecție și copiere release | [`AtfComponentSelection.ps1`](../../../scripts/AtfComponentSelection.ps1) validează grupurile cerute și calculează hash-urile cataloagelor de suite, Gradle și ownership înainte de crearea dosarului de rulare sau a staging-ului. Selecțiile implicite/toate și grupul legacy `atf-tests` rămân conservatoare. Un grup cu `releaseSnapshot: true` primește întregul arbore release; celelalte grupuri explicite omit copierea payload-ului, păstrând inventarul complet `release-inputs.json` și contextul sursă/catalog. |
 | Payload release omis | Staging-ul sursei nu trebuie să conțină directorul `release/`. Runnerul calculează hash-ul inventarului live complet înainte și după rulare și execută preflight-ul artefactelor asupra lui. Neconcordanța hash-ului selector/catalog, deriva release-ului sau reluarea unui grup proprietar al release-ului dintr-un staging fără payload sunt refuzate. Recipisele vechi de workspace fără indicatorul payload-ului păstrează interpretarea de copiere completă. |
 | Sigiliul compilării | Sortați ordinal aceleași înregistrări de clase, resurse și dependențe și calculați hash-ul conținutului exact; un cache de metadate nu înlocuiește citirea. |
 | Observabilitate | Înregistrați separat admiterea selectorilor, `snapshot.inventory`, `snapshot.copy`, `snapshot.verify`, `snapshot.artifact-preflight` și `components.post-compile-snapshot`. Etapele copil ale snapshotului se suprapun cu durata părintelui și nu se adună de două ori. |
@@ -167,7 +167,7 @@ Rulările istorice fără checkpoint-uri de invocare păstrează reluarea selec�
 
 Inventarierea și sigilarea nu inițializează compilatorul copierii. Inițializarea lotului aparține etapei măsurate de copiere; un eșec de copiere sau preflight păstrează cauza originală și blochează calificarea.
 
-[Componenta de selecție](../../atf-tests/tools/component-selection.test.mjs) respinge grupurile necunoscute, duplicate sau schimbate înainte de staging. [Componenta snapshotului](../../atf-tests/tools/snapshot-io.test.mjs) verifică omiterea unui arbore release fără legătură, păstrând inventarul complet de hash-uri și refuzul la derivă. Doar colecția de documentație declară proprietatea payload-ului release; controalele RAG generice nu moștenesc copierea voluminoasă.
+[Componenta de selecție](../../../atf-tests/tools/component-selection.test.mjs) respinge grupurile necunoscute, duplicate sau schimbate înainte de staging. [Componenta snapshotului](../../../atf-tests/tools/snapshot-io.test.mjs) verifică omiterea unui arbore release fără legătură, păstrând inventarul complet de hash-uri și refuzul la derivă. Doar colecția de documentație declară proprietatea payload-ului release; controalele RAG generice nu moștenesc copierea voluminoasă.
 
 ```mermaid
 flowchart LR
@@ -182,7 +182,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: reutilizarea compilatorului păstrează dovezile independente de execuție</summary>
+<summary><strong>Legendă: reutilizarea compilatorului păstrează dovezile independente de execuție</strong></summary>
 
 - ReuseFrom poate reutiliza compilarea între snapshot-uri de execuție diferite.
 - ResumeFrom cere în continuare același snapshot complet și spațiul său păstrat.
@@ -200,7 +200,7 @@ flowchart LR
 | Cache-ul dependențelor | Accelerează pregătirea nouă, dar nu poate furniza verdictul unui test sau califica ieșirea compilată. Păstrați-l separat de snapshot-urile temporare. |
 | Niciun spațiu temporar | Porniți o rulare nouă din checkout și intrările explicite ale release-ului. Căile lipsă selectează pregătirea nouă; un pointer vechi către spațiu nu autorizează reutilizarea. |
 
-CLI-ul și adaptorul de componentă folosesc aceeași [politică a rădăcinilor temporare](../../atf-tests/tools/qualification-temp-root.mjs). O rădăcină explicită de lucru verifică în continuare fiecare director temporar configurat al sistemului și limita fizică a checkout-ului. Setările locale, identitatea de semnare și datele de învățare sunt intrări durabile, nu ieșiri ale compilării.
+CLI-ul și adaptorul de componentă folosesc aceeași [politică a rădăcinilor temporare](../../../atf-tests/tools/qualification-temp-root.mjs). O rădăcină explicită de lucru verifică în continuare fiecare director temporar configurat al sistemului și limita fizică a checkout-ului. Setările locale, identitatea de semnare și datele de învățare sunt intrări durabile, nu ieșiri ale compilării.
 
 
 ## Readmiterea după editări concurente ale documentației
@@ -227,7 +227,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: readmiterea păstrează execuția respinsă</summary>
+<summary><strong>Legendă: readmiterea păstrează execuția respinsă</strong></summary>
 
 - Captura observațiilor demonstrează ce s-a schimbat la limita originală.
 - Selecția responsabililor determină apoi ce mai trebuie verificat pe sursa livrată.
@@ -241,12 +241,12 @@ Folosiți `run-component-suites.ps1 -ReuseFrom <rejected-run> -RunRoot <new-exte
 
 ## Costul și diagnosticele fixture-urilor de lansare
 
-[Profilul resurselor](../../config/launcher-fixture-profile.json) declară memoria suitei, execuția serială a proceselor copil, limitele fluxurilor și termenul implicit al fixture-urilor. Un termen existent specific fixture-ului rămâne explicit; nu este mărit pentru a ascunde concurența pe resurse. Opțiunile JVM aparțin suitei, niciodată unei variabile globale `JAVA_TOOL_OPTIONS`.
+[Profilul resurselor](../../../config/launcher-fixture-profile.json) declară memoria suitei, execuția serială a proceselor copil, limitele fluxurilor și termenul implicit al fixture-urilor. Un termen existent specific fixture-ului rămâne explicit; nu este mărit pentru a ascunde concurența pe resurse. Opțiunile JVM aparțin suitei, niciodată unei variabile globale `JAVA_TOOL_OPTIONS`.
 
-- [Runnerul colecțiilor](../../scripts/run-component-suites.ps1) cere SDK-ul API 36 configurat înaintea Maven numai pentru grupul de fixture-uri `atf-tests-android`. Celelalte grupuri Maven nu moștenesc această cerință; selecțiile Gradle ale aplicației își păstrează propriul prag SDK, iar runnerul restaurează valorile mediului la închiderea scopului.
+- [Runnerul colecțiilor](../../../scripts/run-component-suites.ps1) cere SDK-ul API 36 configurat înaintea Maven numai pentru grupul de fixture-uri `atf-tests-android`. Celelalte grupuri Maven nu moștenesc această cerință; selecțiile Gradle ale aplicației își păstrează propriul prag SDK, iar runnerul restaurează valorile mediului la închiderea scopului.
 
 - Un fixture cu mai multe încercări pregătește o singură dată compilarea imuabilă, apoi rulează fiecare încercare într-un copil delimitat separat. Limita profilului se aplică fiecărui copil; bugetul scenariului include acele etape și costul explicit al harness-ului. Timpii pregătirii și încercărilor rămân separați, cu recipisele eșecurilor în afara rădăcinii temporare a fixture-ului.
-- [Suportul de proces](../../atf-tests/tools/fixture-process.mjs) scrie un receipt de diagnostic cu nume unic înaintea curățării fixture-ului. Receipt-ul păstrează identitatea cauzei originale, finalurile limitate ale fluxurilor stdout/stderr și durata măsurată.
+- [Suportul de proces](../../../atf-tests/tools/fixture-process.mjs) scrie un receipt de diagnostic cu nume unic înaintea curățării fixture-ului. Receipt-ul păstrează identitatea cauzei originale, finalurile limitate ale fluxurilor stdout/stderr și durata măsurată.
 
 - Un proces copil eșuat emite acele observații limitate și către părinte, astfel încât auditul să nu depindă de o cale temporară. Configurați `WHIST_FIXTURE_DIAGNOSTICS`, `WHIST_EVIDENCE_ROOT` sau `WHIST_QUALIFICATION_TEMP_ROOT` în afara checkout-ului; ieșirile nu pot ajunge în directoarele surselor.
 
@@ -293,7 +293,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: măsurători și autoritate</summary>
+<summary><strong>Legendă: măsurători și autoritate</strong></summary>
 
 - Intervalele ceasului explică un cost observat; recipisele octeților legate de sursă autorizează reutilizarea.
 - Coordonarea rămasă include admiterea rădăcinilor și costul măsurării.

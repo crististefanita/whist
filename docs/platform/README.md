@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: implementare și acceptanță separate</summary>
+<summary><strong>Legendă: implementare și acceptanță separate</strong></summary>
 
 - Producătorul califică implementarea și testele native.
 - Consumatorul verifică livrarea fizică și contractele folosite de adaptoarele sale; rezultatul offline nu certifică interacțiunea pe dispozitiv.

@@ -15,11 +15,11 @@ Consumatorul deține înregistrările jocului, selecția, oracolul și indexarea
 
 ## Costul intrărilor consumatorului
 
-[Ghidul componentelor Gradle](../testing/ATF_GradleComponents.md#bounded-matrix-inputs) definește agregarea intrărilor matricilor, populațiile independente și contextul primei abateri. Optimizările ulterioare păstrează aceleași oracole și măsoară separat corpurile cazurilor, resursele comune și imaginile observațiilor E2E.
+[Ghidul componentelor Gradle](../testing/components/ATF_GradleComponents.md#bounded-matrix-inputs) definește agregarea intrărilor matricilor, populațiile independente și contextul primei abateri. Optimizările ulterioare păstrează aceleași oracole și măsoară separat corpurile cazurilor, resursele comune și imaginile observațiilor E2E.
 
 | Prioritate | Responsabil și calificare rămasă | Nivel și criteriu de închidere |
 |---|---|---|
-| P2 | Costul consumatorului raportării în afara [profilului delimitat al selectorului](../reporting/ATF_Presentation.md#selecție-și-compoziție-cu-resurse-delimitate), în special populații mari cu eșecuri randate și corpuri obligatorii lungi. | Variați independent comparațiile randate, mărimea corpurilor și densitatea eșecurilor; măsurați alocarea reală și etapele compoziției, păstrând fiecare eșec selectat, valoare obligatorie și omisiune. Componentele cu o singură copie per înregistrare și o compoziție HTML reală mică nu califică acest domeniu mai larg al randării. |
+| P2 | Costul consumatorului raportării în afara [profilului delimitat al selectorului](../testing/reporting/ATF_Presentation.md#selecție-și-compoziție-cu-resurse-delimitate), în special populații mari cu eșecuri randate și corpuri obligatorii lungi. | Variați independent comparațiile randate, mărimea corpurilor și densitatea eșecurilor; măsurați alocarea reală și etapele compoziției, păstrând fiecare eșec selectat, valoare obligatorie și omisiune. Componentele cu o singură copie per înregistrare și o compoziție HTML reală mică nu califică acest domeniu mai larg al randării. |
 
 ## RPT-BOUNDED-REPORT-HEAP — finalizare sigură pentru suite mari
 
@@ -31,7 +31,7 @@ Consumatorul deține înregistrările jocului, selecția, oracolul și indexarea
 
 Componenta consumatorului leagă șase profiluri izolate de recipisa bibliotecii de raportare fixate și verifică etapele denumite de randare/finalizare, verificare și promovare, duratele lor și limitele cumulative ale pool-urilor. Randarea/navigarea sunt raportate intenționat ca o singură etapă opacă a bibliotecii; acest contract al consumatorului nu satisface criteriile pentru vârfuri independente sau reducerea copiilor.
 
-[Publicarea verificată a componentelor](../reporting/ATF_Audit.md#publicarea-verificată-a-componentelor) deține pregătirea privată, inspecția înainte de promovare, înlocuirea atomică și diagnosticele cu cauza originală. Păstrați aceste granițe de regresie active; criteriile rămase țin de resursele native și alocările bibliotecii.
+[Publicarea verificată a componentelor](../testing/reporting/ATF_Audit.md#publicarea-verificată-a-componentelor) deține pregătirea privată, inspecția înainte de promovare, înlocuirea atomică și diagnosticele cu cauza originală. Păstrați aceste granițe de regresie active; criteriile rămase țin de resursele native și alocările bibliotecii.
 
 - Protocolul de eșec al consumatorului folosește JVM-uri izolate și limitate pentru a verifica epuizarea reală a heap-ului și terminarea abruptă în timpul randării sau verificării. Jurnalul persistent păstrează ultima etapă începută; HTML-ul canonic și JUnit original rămân neschimbate.
 - O nouă încercare trebuie calificată înainte de promovare. Operațiile controlate verifică această graniță de proces; nu măsoară alocările interne ale rendererului generic și nu dovedesc recuperarea după orice eșec al sistemului de operare.
@@ -52,8 +52,8 @@ Măsurarea justifică investigarea reducerii redundanței; nu dovedește că toa
 
 ## Contractele responsabile
 
-- [Predarea rezultatelor](../reporting/ATF_Handoff.md) deține proveniența republicării, idempotența înregistrării și pointerele distincte pentru încercare și acceptanță.
-- [Auditul publicării](../reporting/ATF_Audit.md#calificarea-unui-producător) deține calificarea fiecărui producător, comparațiile originale, ultima valoare, capturile și controalele negative.
-- [Contractul Android](../reporting/ATF_Android.md) deține asocierea acțiune–observație–comparație și distincția dintre rezultatul funcțional și publicare.
+- [Predarea rezultatelor](../testing/reporting/ATF_Handoff.md) deține proveniența republicării, idempotența înregistrării și pointerele distincte pentru încercare și acceptanță.
+- [Auditul publicării](../testing/reporting/ATF_Audit.md#calificarea-unui-producător) deține calificarea fiecărui producător, comparațiile originale, ultima valoare, capturile și controalele negative.
+- [Contractul Android](../testing/reporting/ATF_Android.md) deține asocierea acțiune–observație–comparație și distincția dintre rezultatul funcțional și publicare.
 
-[Contractul Android](../reporting/ATF_Android.md) · [Auditul publicării](../reporting/ATF_Audit.md) · [Retenție](../learning/ATF_Retention.md)
+[Contractul Android](../testing/reporting/ATF_Android.md) · [Auditul publicării](../testing/reporting/ATF_Audit.md) · [Retenție](../learning/ATF_Retention.md)

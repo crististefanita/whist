@@ -4,7 +4,7 @@
 
 ## Pe scurt
 
-Pornește de la comportamentul care poate eșua. [Matricea modul × nivel de testare](ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) identifică modulul responsabil și nivelul cel mai jos care îl poate demonstra. Folosește [ghidul colecțiilor](ATF_Collections.md) pentru a alege cazurile și precondițiile.
+Pornește de la comportamentul care poate eșua. [Matricea modul × nivel de testare](ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) identifică modulul responsabil și nivelul cel mai jos care îl poate demonstra. Folosește [ghidul colecțiilor](execution/ATF_Collections.md) pentru a alege cazurile și precondițiile.
 
 ## Alegerea verificării
 
@@ -14,10 +14,10 @@ Pornește de la comportamentul care poate eșua. [Matricea modul × nivel de tes
 |---|---|
 | Ce modul deține testul și ce nivel este declarat? | [Ghid de testare și matrice detaliată](ATF_TestingGuide.md) |
 | Ce graniță aparține nivelului unitar, de componentă, de integrare sau E2E? | [Arhitectura testelor](ATF_Architecture.md) |
-| Ce selecție rulez pentru schimbarea mea? | [Colecții și comenzi](ATF_Collections.md) |
-| Cum justific o decizie AI fără mâinile adverse reale? | [Componente și oracole](ATF_AiComponents.md) |
+| Ce selecție rulez pentru schimbarea mea? | [Colecții și comenzi](execution/ATF_Collections.md) |
+| Cum justific o decizie AI fără mâinile adverse reale? | [Componente și oracole](components/ATF_AiComponents.md) |
 | Cum transfer lecțiile către alt joc sau un produs nou? | [Lecții, mock-uri și adaptoare](../learning/ATF_PolicyEvolution.md#lecții-transferabile-către-alte-jocuri-și-produse) |
-| Cum verific regulile și scorul unei partide? | [Verificarea jocului](ATF_Gameplay.md) |
+| Cum verific regulile și scorul unei partide? | [Verificarea jocului](components/ATF_Gameplay.md) |
 
 ### Execuție și calificare
 
@@ -25,20 +25,20 @@ Pornește de la comportamentul care poate eșua. [Matricea modul × nivel de tes
 |---|---|
 | Cum pregătesc și controlez dispozitivul? | [Testarea Android](ATF_Android.md) |
 | În ce ordine pregătesc testele și dovezile unui release? | [Calificare pas cu pas](ATF_ReleaseQualification.md) |
-| Cum pregătesc, compilez, reiau și reutilizez o colecție? | [Executarea colecțiilor](ATF_CollectionExecution.md) |
-| Ce dovezi rămân valabile pentru o livrare modificată? | [Selectarea și admiterea dovezilor](ATF_ReleaseEvidence.md) |
-| Cine deține checkpointurile și recuperarea calificării? | [Executarea calificării](ATF_QualificationExecution.md) |
+| Cum pregătesc, compilez, reiau și reutilizez o colecție? | [Executarea colecțiilor](execution/ATF_CollectionExecution.md) |
+| Ce dovezi rămân valabile pentru o livrare modificată? | [Selectarea și admiterea dovezilor](execution/ATF_ReleaseEvidence.md) |
+| Cine deține checkpointurile și recuperarea calificării? | [Executarea calificării](execution/ATF_QualificationExecution.md) |
 
 ### Prezentare și dovezi
 
 | Întrebare | Ghid |
 |---|---|
-| Cum verific geometria, derularea și capturile? | [Profiluri de ecran](ATF_Display.md) |
+| Cum verific geometria, derularea și capturile? | [Profiluri de ecran](reporting/ATF_Display.md) |
 | Unde aparțin testele prezentării comune și ale adaptoarelor? | [Core și matrice detaliată modul × nivel](ATF_TestingGuide.md#granițe-gradle-și-browser) |
-| Ce pot verifica despre display fără emulator? | [Componente display](ATF_DisplayComponents.md) |
+| Ce pot verifica despre display fără emulator? | [Componente display](components/ATF_DisplayComponents.md) |
 | Cum verific jocul, geometria și gesturile în browser? | [Componentele adaptorului și Playwright](../platform/ATF_BrowserPresentation.md#verificare) |
-| Cum refolosesc APK și Web aserțiunile fazelor pentru fiecare loc? | [Continuitatea comună a mesei](ATF_TableContinuity.md) |
-| Cum auditez componentele Gradle fără raportări paralele? | [Captură și colecții Gradle](ATF_GradleComponents.md) |
+| Cum refolosesc APK și Web aserțiunile fazelor pentru fiecare loc? | [Continuitatea comună a mesei](components/ATF_TableContinuity.md) |
+| Cum auditez componentele Gradle fără raportări paralele? | [Captură și colecții Gradle](components/ATF_GradleComponents.md) |
 
 ## De la proprietate la rezultat
 
@@ -52,14 +52,14 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: așteptarea precede prezentarea</summary>
+<summary><strong>Legendă: așteptarea precede prezentarea</strong></summary>
 
 - Testul stabilește așteptarea din regulă, invariant sau implementare independentă.
 - Publicarea păstrează rezultatul capturat și nu repetă jocul ori oracolul.
 
 </details>
 
-O modificare de politică adaugă [evaluarea rezervată](../learning/README.md) după regresiile de domeniu. O modificare de publicare cere [auditul rezultatului](../reporting/ATF_Audit.md), iar reorganizarea se verifică prin [guvernanță](../governance/README.md).
+O modificare de politică adaugă [evaluarea rezervată](../learning/README.md) după regresiile de domeniu. O modificare de publicare cere [auditul rezultatului](reporting/ATF_Audit.md), iar reorganizarea se verifică prin [guvernanță](../governance/README.md).
 
 Pentru un alt joc, [admiterea domeniului](../learning/ATF_GameTransfer.md) cere reguli confirmate, observație permisă și oracol înaintea primelor componente. Colecțiile Whist și un mock al lor păstrează domeniul pentru care au fost construite; adaptorul nou își califică propriile stări și tranziții.
 
@@ -77,7 +77,7 @@ Acesta este documentul normativ unic al strategiei de testare. Ghidurile tematic
 
 Componentele folosesc un oracol independent de calculul verificat. Replay-ul citește trace-ul existent și păstrează identitatea lui; o republicare nu devine o nouă execuție Android.
 
-Selecția urmează riscul observabil. [Matricea de afișaj](ATF_Display.md#matricea-minimă-după-risc) păstrează variațiile geometrice în componente și adaugă Android pentru font, gesturi și compoziția reală; o combinație nouă se adaugă când poate distinge un defect.
+Selecția urmează riscul observabil. [Matricea de afișaj](reporting/ATF_Display.md#matricea-minimă-după-risc) păstrează variațiile geometrice în componente și adaugă Android pentru font, gesturi și compoziția reală; o combinație nouă se adaugă când poate distinge un defect.
 
 - **Izolare:** construiți în TMP și păstrați rulările intermediare în depozitul extern configurat; scenariile native cer rezervare exclusivă, stare inițială explicită și restaurarea datelor.
 - **Audit:** fiecare verdict se leagă de surse, dependențe și binarul executat; checkpoint-ul păstrează acțiuni, așteptat/observat, aserții și captură, după nivelul verificării.
@@ -98,7 +98,7 @@ Selecția urmează riscul observabil. [Matricea de afișaj](ATF_Display.md#matri
 | Date publicate | Invocările și comparațiile capturate se regăsesc la proprietarul corect, cu inputul și observația necesare înțelegerii. | Prezența în HTML nu dovedește că datele sunt accesibile în interfața raportului. |
 | Randare | HTML-ul identificat prin hash este verificat detașat: secțiuni pliabile, ultimul rând, navigare și imagine integrală când există. | Revizia raportului nu execută din nou aplicația sau oracolul. |
 
-[Contractul auditului](../reporting/ATF_Audit.md) deține aceste verificări. În dosarul unei rulări, fiecare verdict își declară scopul; un control static sau o probă pe un singur proprietar nu califică implicit întregul arbore interactiv.
+[Contractul auditului](reporting/ATF_Audit.md) deține aceste verificări. În dosarul unei rulări, fiecare verdict își declară scopul; un control static sau o probă pe un singur proprietar nu califică implicit întregul arbore interactiv.
 
 - **Populație:** clasa, metoda și invocarea parametrizată identifică un caz; aserțiunile, checkpoint-urile și mâinile jucate sunt unități distincte.
 - **Suprapunere:** o clasă rulată individual, apoi prin suită, ori aceeași selecție în Extent și fallback nu adaugă automat alte cazuri unice.

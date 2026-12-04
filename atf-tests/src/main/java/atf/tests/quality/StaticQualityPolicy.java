@@ -99,6 +99,6 @@ public final class StaticQualityPolicy {
     }
 
     static String problem(String code, String repair) {
-        return code + ": " + repair + "; owner: docs/governance/ATF_StaticAnalysis.md";
+        return code + ": " + repair + "; owner: docs/governance/source/ATF_StaticAnalysis.md";
     }
 }

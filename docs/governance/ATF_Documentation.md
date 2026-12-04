@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: sursă, contract și lacună</summary>
+<summary><strong>Legendă: sursă, contract și lacună</strong></summary>
 
 - O regulă stabilă are un singur document responsabil.
 - Feedback-ul păstrează diferența rămasă și criteriul de închidere; rezultatul unei rulări se arhivează separat și nu devine automat contract.
@@ -110,7 +110,7 @@ Ghidurile edițiilor folosesc limba ramurii la căile canonice. Traducerea preze
 
 ## Algoritmi comuni și răspundere locală
 
-[Integrarea Governance Kit](../ATF_Governance_Library.md) definește biblioteca comună fixată. [Fațada locală](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java) păstrează politica proiectului și identificatorii și pozițiile sursă ale diagnosticelor.
+[Integrarea Governance Kit](ATF_Governance_Library.md) definește biblioteca comună fixată. [Fațada locală](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java) păstrează politica proiectului și identificatorii și pozițiile sursă ale diagnosticelor.
 
 | Responsabil | Contract |
 |---|---|
@@ -183,7 +183,7 @@ Verificarea documentară include structura, linkurile, fragmentele, proza, stilu
 
 [Suita locală](README.md) verifică structura, proza, stilul, diagramele, linkurile și perimetrul surselor. Linkurile locale trebuie să se rezolve în checkout, inclusiv după rezolvarea unei căi simbolice. Referințele către alte proiecte folosesc URL-uri stabile.
 
-Pentru afirmații verificabile, folosiți un tabel în ghidul responsabil și confruntați valorile cu implementarea directă. Păstrați un caz corect și mutații controlate pentru valori, rânduri lipsă sau duplicate. [Colecția de documentație](../testing/ATF_Collections.md) confruntă [tabelul de scor Whist](../game/README.md#scor-și-serii) cu motorul.
+Pentru afirmații verificabile, folosiți un tabel în ghidul responsabil și confruntați valorile cu implementarea directă. Păstrați un caz corect și mutații controlate pentru valori, rânduri lipsă sau duplicate. [Colecția de documentație](../testing/execution/ATF_Collections.md) confruntă [tabelul de scor Whist](../game/README.md#scor-și-serii) cu motorul.
 
 - Comparați fiecare ghid tradus cu ajutorul din aplicație în limba sa.
 - Confruntați regulile motorului cu date și așteptări independente de text.

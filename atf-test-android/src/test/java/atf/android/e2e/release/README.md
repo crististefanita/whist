@@ -35,7 +35,7 @@ Dialogul de realizări poate reînnoi o singură dată termenul așteptării sco
 - Selecția neconfirmată trebuie păstrată după închiderea dialogului în aceeași sesiune. Contractul confirmat și starea publică trebuie păstrate după oprirea procesului și reluare.
 - Lipsa emulatorului ori a limitei de izolare nu devine succes sau dovadă E2E. Un preflight neexecutat rămâne `PENDING` în dosarul candidatului.
 
-Apelați preflight-ul comun cu rezervarea activă și profilul selectat, înainte de instalare sau backup. [Comanda și criteriile](../../../../../../../../docs/testing/ATF_QualificationExecution.md#preflight-android)
+Apelați preflight-ul comun cu rezervarea activă și profilul selectat, înainte de instalare sau backup. [Comanda și criteriile](../../../../../../../../docs/testing/execution/ATF_QualificationExecution.md#preflight-android)
 
 ## Execuție
 

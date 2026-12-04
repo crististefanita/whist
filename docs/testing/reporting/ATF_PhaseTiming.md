@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: activitatea capturată și prezentarea ulterioară</summary>
+<summary><strong>Legendă: activitatea capturată și prezentarea ulterioară</strong></summary>
 
 - Un interval aparține unui flux, unei faze și unei poziții ordinale.
 - Revenirea într-o fază creează un interval separat; timpul petrecut între timp în altă fază nu este atribuit retroactiv primei faze.
@@ -32,9 +32,9 @@ flowchart LR
 
 ## Captură și asociere
 
-[AndroidPhaseClock](../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseClock.java) măsoară timpul monoton. [AndroidPhaseTiming](../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseTiming.java) validează intervalele și axele; aceste componente nu execută comenzi ADB sau verificări ale jocului.
+[AndroidPhaseClock](../../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseClock.java) măsoară timpul monoton. [AndroidPhaseTiming](../../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseTiming.java) validează intervalele și axele; aceste componente nu execută comenzi ADB sau verificări ale jocului.
 
-- [AndroidUiFlowTrace](../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) deschide faza înaintea primei acțiuni.
+- [AndroidUiFlowTrace](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) deschide faza înaintea primei acțiuni.
 - Captura măsoară întreaga obținere a imaginii și ierarhiei; un punct de control ulterior nu reconstruiește un început lipsă.
 - Schema `phase.<ordinal>.timing` păstrează identitatea fluxului, fazei și ordinii, intervalele, duratele capturii și persistenței, plus starea COMPLETE/PARTIAL.
 - Schema aditivă păstrează compatibilitatea formatului de jurnal cu cititoarele vechi.
@@ -52,7 +52,7 @@ flowchart LR
 
 ## Publicare individuală și agregată
 
-[AndroidPhaseReportTiming](../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseReportTiming.java) proiectează intervalele capturate în API-ul public. Publicatorul Android și adaptorul jurnalului agregat folosesc aceeași proiecție.
+[AndroidPhaseReportTiming](../../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseReportTiming.java) proiectează intervalele capturate în API-ul public. Publicatorul Android și adaptorul jurnalului agregat folosesc aceeași proiecție.
 
 Înregistrarea explică axele originale, iar salvarea finală a HTML-ului rămâne în afara duratei proiectării unui punct de control. Politica previzualizării se configurează separat; capturile originale își păstrează asocierea.
 

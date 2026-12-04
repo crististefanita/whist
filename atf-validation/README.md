@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: context local și evaluare unică</summary>
+<summary><strong>Legendă: context local și evaluare unică</strong></summary>
 
 - [ContractEvaluation](src/main/java/atf/validation/contract/ContractEvaluation.java) parsează corpul JSON la prima regulă care îl cere și reutilizează documentul numai în evaluarea curentă.
 - Regulile de antet pot funcționa separat; publicarea consumă rezultatul capturat, fără a repeta evaluarea după scurtarea textului.
@@ -34,7 +34,7 @@ flowchart LR
 - Politica strictă produce eșec, iar politica de avertizare păstrează comparațiile negative și statutul `WARNING`.
 
 <details>
-<summary>Subsetul schemei și sursele contractului</summary>
+<summary><strong>Subsetul schemei și sursele contractului</strong></summary>
 
 | Suprafață | Semnificație |
 |---|---|

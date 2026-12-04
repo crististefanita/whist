@@ -65,4 +65,4 @@ Din directorul `whist-lab-app` al unei copii temporare complete, cu Java și dep
 
 Pentru a modifica o politică, identificați separat observația, generatorul, continuarea și agregarea schimbate. [Protocolul offline](../../../../docs/learning/README.md) cere componente independente, candidat înghețat și evaluare rezervată înaintea promovării; datele și rezultatele concrete rămân externe.
 
-[Modelul deciziei](../../../../docs/ai/ATF_DecisionModel.md) · [Proiectarea componentelor](../../../../docs/testing/ATF_AiComponents.md)
+[Modelul deciziei](../../../../docs/ai/ATF_DecisionModel.md) · [Proiectarea componentelor](../../../../docs/testing/components/ATF_AiComponents.md)

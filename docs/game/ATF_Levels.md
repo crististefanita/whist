@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: dificultatea nu modifică legalitatea</summary>
+<summary><strong>Legendă: dificultatea nu modifică legalitatea</strong></summary>
 
 - Ambele politici folosesc aceeași variantă și observație permisă.
 - Motorul verifică acțiunea înainte de a schimba starea; nicio dificultate nu primește mâinile reale ale adversarilor.
@@ -49,6 +49,6 @@ flowchart LR
 
 Parserul de dificultate convertește numele vechi EXPERT în HARD fără o a treia opțiune de meniu. Numele necunoscute și checkpoint-urile invalide sunt tratate prin validările explicite ale persistenței.
 
-[Testele de contract](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/DifficultyContractTest.java) verifică enum-ul, dispatch-ul și migrarea. [Colecțiile](../testing/ATF_Collections.md) disting regresiile de domeniu de compararea politicilor și integrarea Android.
+[Testele de contract](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/DifficultyContractTest.java) verifică enum-ul, dispatch-ul și migrarea. [Colecțiile](../testing/execution/ATF_Collections.md) disting regresiile de domeniu de compararea politicilor și integrarea Android.
 
 [Modelul deciziei](../ai/ATF_DecisionModel.md) formalizează observația, estimarea și ordinea obiectivelor.

@@ -4,17 +4,17 @@
     {
       "id": "release-evidence",
       "entry": "docs/testing/ATF_ReleaseQualification.md",
-      "owner": "docs/testing/ATF_ReleaseEvidence.md"
+      "owner": "docs/testing/execution/ATF_ReleaseEvidence.md"
     },
     {
       "id": "qualification-execution",
       "entry": "docs/testing/ATF_ReleaseQualification.md",
-      "owner": "docs/testing/ATF_QualificationExecution.md"
+      "owner": "docs/testing/execution/ATF_QualificationExecution.md"
     },
     {
       "id": "collection-execution",
-      "entry": "docs/testing/ATF_Collections.md",
-      "owner": "docs/testing/ATF_CollectionExecution.md"
+      "entry": "docs/testing/execution/ATF_Collections.md",
+      "owner": "docs/testing/execution/ATF_CollectionExecution.md"
     },
     {
       "id": "browser-presentation",

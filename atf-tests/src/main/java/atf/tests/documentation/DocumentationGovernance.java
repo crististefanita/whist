@@ -12,11 +12,15 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.regex.Pattern;
 
 import static atf.tests.documentation.DocumentationGovernanceSupport.violation;
 
 /** Executes the same editorial rules for a project inventory or an explicit list of files. */
 public final class DocumentationGovernance {
+    private static final Pattern EMPHASIZED_SUMMARY = Pattern.compile(
+            "^([ \\t]*)<summary><strong>([^<]*)</strong></summary>([ \\t]*)$");
+
     public enum Rule { STRUCTURE, LINKS, DIAGRAM, STYLE, PROSE, PATHS, ARTIFACT_NAMES, CONTENT,
         TERMINOLOGY, FEEDBACK_ROWS, FEEDBACK_PRIORITIES, OWNERSHIP }
 
@@ -79,10 +83,17 @@ public final class DocumentationGovernance {
         String edition = language == null ? "ro" : language;
         var profile = new DocumentationProfile(edition, List.of(edition.equals("en") ? "Overview" : "Pe scurt"),
             rule != Rule.STRUCTURE || !DocumentationInventory.isReleaseEvidence(root, file), true);
-        atf.governance.documentation.DocumentationGovernance.validate(root, file, lines, profile,
+        var input = rule == Rule.DIAGRAM ? diagramLegendInput(lines) : lines;
+        atf.governance.documentation.DocumentationGovernance.validate(root, file, input, profile,
             atf.governance.documentation.DocumentationGovernance.Rule.valueOf(rule.name())).stream()
             .map(item -> new Violation(item.code(), item.file(), item.line(), item.finding(), item.rule(), item.fix()))
             .forEach(violations::add);
+    }
+
+    // The pinned Governance Kit reads plain summary labels. Keep validation on semantic legend text.
+    private static List<String> diagramLegendInput(List<String> lines) {
+        return lines.stream().map(line -> EMPHASIZED_SUMMARY.matcher(line)
+                .replaceFirst("$1<summary>$2</summary>$3")).toList();
     }
 
     private static List<Path> select(Path root, List<String> selectedFiles) throws IOException {

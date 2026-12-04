@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și limita verificării</summary>
+<summary><strong>Legendă — responsabilitate și limita verificării</strong></summary>
 
 - Un control negativ trecut demonstrează refuzul cerut al gărzii; nu transformă un eșec al aplicației în PASS.
 - Martorul valid inițial, condiția schimbată, diagnosticul observat și aserțiunea rămân atribuibile aceluiași test.
@@ -25,7 +25,7 @@ flowchart LR
 
 ## Colecții și responsabilități
 
-[Catalogul](../../../config/atf-test-suites.json) declară intrările unitare și de integrare, plus responsabili primari distincți pentru componente. [Harta responsabililor componentelor](../../../docs/testing/ATF_CollectionExecution.md#responsabili-independenți-pentru-componentele-atf) separă structura sursei, documentația, proveniența, Android, GitHub, orchestrarea și raportarea; suitele focalizate declară părinții lor primari.
+[Catalogul](../../../config/atf-test-suites.json) declară intrările unitare și de integrare, plus responsabili primari distincți pentru componente. [Harta responsabililor componentelor](../../../docs/testing/execution/ATF_CollectionExecution.md#responsabili-independenți-pentru-componentele-atf) separă structura sursei, documentația, proveniența, Android, GitHub, orchestrarea și raportarea; suitele focalizate declară părinții lor primari.
 
 | Familie | Intrare și limită |
 |---|---|

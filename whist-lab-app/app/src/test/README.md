@@ -37,7 +37,7 @@ Aceste teste verifică politicile și modelele aplicației fără instalare sau 
 
 - **Dovezi:** artefactele și rezultatele aparțin execuției externe. [Calificarea unui release](../../../../docs/testing/ATF_ReleaseQualification.md) decide selecția nativă necesară după verificările locale.
 
-[Aplicația](../main/java/ro/whistlab/app/README.md) · [Strategia comună](../../../../docs/testing/README.md) · [Componente display](../../../../docs/testing/ATF_DisplayComponents.md)
+[Aplicația](../main/java/ro/whistlab/app/README.md) · [Strategia comună](../../../../docs/testing/README.md) · [Componente display](../../../../docs/testing/components/ATF_DisplayComponents.md)
 
 ## Proiecția Whist a mesei comune
 

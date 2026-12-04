@@ -28,7 +28,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: decizia din timpul jocului</summary>
+<summary><strong>Legendă: decizia din timpul jocului</strong></summary>
 
 - Observația conține mâna actorului, contractele cunoscute, cărțile publice, necesarul și scorurile.
 - Motorul verifică legalitatea acțiunii înainte de schimbarea stării; mâinile reale ale adversarilor nu intră în politica de decizie.
@@ -75,7 +75,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: certitudine și estimare</summary>
+<summary><strong>Legendă: certitudine și estimare</strong></summary>
 
 - Obligația de culoare sau atu permite deducții despre lipsa unei culori.
 - Licitația și o alegere voluntară sugerează intenții numai printr-un model declarat; o carte jucată forțat nu dovedește intenția de a câștiga sau de a evita levata.
@@ -86,7 +86,7 @@ La 2–8 cărți, Hard folosește contractele cunoscute ca ținte și constrâng
 
 ## Condiții pentru progres
 
-[Protocolul offline](../learning/README.md) deține ciclul diagnostic–componentă–candidat–evaluare rezervată–promovare. [Arena](../learning/ATF_Arena.md) deține comparațiile pe aceleași distribuții și locuri, iar [proiectarea componentelor](../testing/ATF_AiComponents.md) deține justificarea independentă a cazului mic.
+[Protocolul offline](../learning/README.md) deține ciclul diagnostic–componentă–candidat–evaluare rezervată–promovare. [Arena](../learning/ATF_Arena.md) deține comparațiile pe aceleași distribuții și locuri, iar [proiectarea componentelor](../testing/components/ATF_AiComponents.md) deține justificarea independentă a cazului mic.
 
 Schimbarea arhitecturii păstrează observația permisă și identitatea politicii evaluate. O modificare concurentă cere reconcilierea sursei înaintea calificării.
 
@@ -101,4 +101,4 @@ Schimbarea arhitecturii păstrează observația permisă și identitatea politic
 | Utilitatea și prioritățile | Contractul, scorul, seria și obiectivul politicii. |
 | Verificarea și promovarea | Proprietăți independente, comparații controlate și criterii fixate. |
 
-[Modelul deciziei](ATF_DecisionModel.md), [regulile și ponderile](ATF_RulesConfiguration.md) și [proiectarea testelor](../testing/ATF_AiComponents.md) detaliază aceste limite fără a depinde de o partidă concretă.
+[Modelul deciziei](ATF_DecisionModel.md), [regulile și ponderile](ATF_RulesConfiguration.md) și [proiectarea testelor](../testing/components/ATF_AiComponents.md) detaliază aceste limite fără a depinde de o partidă concretă.

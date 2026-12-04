@@ -10,8 +10,8 @@ Ramura oficială a repository-ului este `main`. Codul calificat se împinge pe `
 
 | Ghid responsabil | Responsabilitate |
 |---|---|
-| [Selectarea și admiterea dovezilor de livrare](ATF_ReleaseEvidence.md) | Selectează responsabilii necesari din diff-ul protejat, apoi admite dovezile originale față de intrări, runtime și limitele de valabilitate. |
-| [Execuția și recuperarea calificării](ATF_QualificationExecution.md) | Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilor și recuperarea. |
+| [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEvidence.md) | Selectează responsabilii necesari din diff-ul protejat, apoi admite dovezile originale față de intrări, runtime și limitele de valabilitate. |
+| [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md) | Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilor și recuperarea. |
 
 ## Ordinea verificărilor
 
@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: fiecare etapă păstrează propriul verdict</summary>
+<summary><strong>Legendă: fiecare etapă păstrează propriul verdict</strong></summary>
 
 - Un raport de componentă califică intrările și comparațiile JVM.
 - Sanity-ul califică interacțiunea pe APK-ul identificat; browserul verifică accesul la dovezi.
@@ -36,10 +36,10 @@ flowchart LR
 
 | Pas | Selecție și rezultat necesar |
 |---|---|
-| 1. Diferență | Fixați în TMP inventarul complet al surselor și bibliotecilor copiate. [Selectorul](ATF_ReleaseEvidence.md#selecția-testelor-din-diff) identifică baza, căile schimbate și probele cerute de fluxurile afectate. |
-| 2. Componente | Executați oracolele schimbate și refuzurile relevante. [Componentele Gradle](ATF_GradleComponents.md) și [suita istoricului](ATF_DisplayComponents.md#raportarea-componentelor-istoricului) capturează contextul și comparațiile. Fiecare selecție Gradle are HTML Extent și receipt proprii, publicate prin `atf-reporting`; JUnit-ul temporar se confruntă cu HTML-ul înaintea eliminării copiilor finale. |
+| 1. Diferență | Fixați în TMP inventarul complet al surselor și bibliotecilor copiate. [Selectorul](execution/ATF_ReleaseEvidence.md#selecția-testelor-din-diff) identifică baza, căile schimbate și probele cerute de fluxurile afectate. |
+| 2. Componente | Executați oracolele schimbate și refuzurile relevante. [Componentele Gradle](components/ATF_GradleComponents.md) și [suita istoricului](components/ATF_DisplayComponents.md#raportarea-componentelor-istoricului) capturează contextul și comparațiile. Fiecare selecție Gradle are HTML Extent și receipt proprii, publicate prin `atf-reporting`; JUnit-ul temporar se confruntă cu HTML-ul înaintea eliminării copiilor finale. |
 | 3. Publicare | Confruntați exact identitățile și rezultatele JUnit–HTML pe fiecare selecție; inspectați fallback-ul numai dacă a fost selectat și calificat. Verificați cauza originală, abort-ul, lipsa capturii și imaginile inline Base64. XML-ul rămâne oracol temporar, nu raport duplicat în dosarul final. FAIL-urile controlate califică publicatorul și sunt delimitate de testele produsului. |
-| 4. HTML | Aplicați [revizia interactivă minimă](../reporting/ATF_Audit.md#revizia-interactivă-minimă) pe HTML-ul identificat prin hash; păstrați proprietarii, controalele și limitele probei. |
+| 4. HTML | Aplicați [revizia interactivă minimă](reporting/ATF_Audit.md#revizia-interactivă-minimă) pe HTML-ul identificat prin hash; păstrați proprietarii, controalele și limitele probei. |
 | 5. APK | Construiți din snapshot în TMP; verificați versiunea, SDK-urile, bytes, SHA-256, CRC, semnătura și alinierea. Debug și Release au identități distincte. |
 | 6. Android | Rezervă dispozitivul. Rulează scenariile focalizate cu cel mult două mâini jucate și restaurează datele și configurația. Accesează ecranele de final pornind dintr-un checkpoint legal. |
 | 7. Predare | Confruntați sursele live, rapoartele, populația testelor, linkurile și guvernanța relevantă. Arhivați precedentul verificat înaintea înlocuirii dosarului activ și APK-ului. |
@@ -69,7 +69,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: calificarea și livrarea au observații separate</summary>
+<summary><strong>Legendă: calificarea și livrarea au observații separate</strong></summary>
 
 - Un rezultat explică sursa și catalogul văzute la execuție.
 - Publicarea poate adăuga rapoarte; probele anterioare nu sunt reetichetate drept observații curente.
@@ -86,7 +86,7 @@ flowchart LR
 | `e2e/` | HTML-ul execuției Android identificată; republicarea istorică își păstrează proveniența. |
 | `diagnostics/` | Numai dovezi distincte justificate: rezultat JUnit nemigrat, semnătură, crash ori control al randării. |
 
-Nu copiați PNG/XML/JSON deja incluse integral în HTML după confruntarea octeților și a accesului offline. Păstrați încă dovezile unice necesare și declarați excepția; [predarea compactă](../reporting/ATF_Handoff.md#livrabil-compact-și-excepții) deține criteriul complet.
+Nu copiați PNG/XML/JSON deja incluse integral în HTML după confruntarea octeților și a accesului offline. Păstrați încă dovezile unice necesare și declarați excepția; [predarea compactă](reporting/ATF_Handoff.md#livrabil-compact-și-excepții) deține criteriul complet.
 
 ## Contractul rapoartelor pe suite
 
@@ -167,7 +167,7 @@ Contractul de componentă este în [ReleaseRagProvenanceComponentTest](../../atf
 
 ### Orchestrare și poarta de adoptare LangGraph
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph).
+Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph).
 
 ### Regresiile evaluatorului
 
@@ -199,7 +199,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: etapele și responsabilitățile candidatului</summary>
+<summary><strong>Legendă: etapele și responsabilitățile candidatului</strong></summary>
 
 - Snapshot-ul APK este reperul pentru compararea intrărilor fiecărei suite.
 - RAG verifică receipt-urile, hash-urile și proveniența. Responsabilul candidatului confruntă inventarul complet și motivează selecția în funcție de risc.
@@ -209,7 +209,7 @@ flowchart LR
 
 | Grup Android | Dovadă necesară |
 | --- | --- |
-| `atf-validation`, `atf-test-android` și [colecțiile ATF responsabile](ATF_CollectionExecution.md#responsabili-independenți-pentru-componentele-atf) | Fiecare suită Maven primară are HTML Extent canonic și rezultate fără FAIL/ERROR/SKIP. |
+| `atf-validation`, `atf-test-android` și [colecțiile ATF responsabile](execution/ATF_CollectionExecution.md#responsabili-independenți-pentru-componentele-atf) | Fiecare suită Maven primară are HTML Extent canonic și rezultate fără FAIL/ERROR/SKIP. |
 | `whist-lab-app-commands`, `whist-lab-app-bidding`, `whist-lab-app-history`, `whist-lab-app-display` | Colecțiile Android de bază au fiecare HTML Extent și receipt proprii. Modificările în sursele compilate împreună cer o rulare nouă. |
 | `whist-lab-app-achievements` | Colecție introdusă prin `introducedComponentGroupsByPlatform`; `sinceReleaseVersion` o face obligatorie de la pragul declarat. Raportul este separat, iar JUnit XML singur nu satisface poarta. |
 | `whist-lab-app-atf-card-table-ui` | Suită JVM distinctă pentru contractele bibliotecii grafice comune; introdusă la `0.20.2`, cu Extent și receipt separat. |
@@ -217,45 +217,45 @@ flowchart LR
 
 ### Limitele pregătirii Maven
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](ATF_QualificationExecution.md#limitele-pregătirii-maven).
+Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#limitele-pregătirii-maven).
 
 ### Snapshot și preflight înainte de Maven
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven).
+Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven).
 
 <a id="early-release-metadata"></a>
 
 #### Metadatele preliminare ale release-ului
 
-Vezi [Execuția și recuperarea calificării](ATF_QualificationExecution.md#metadatele-preliminare-ale-release-ului).
+Vezi [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#metadatele-preliminare-ale-release-ului).
 
 ### Selecția testelor din diff
 
-Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](ATF_ReleaseEvidence.md#selecția-testelor-din-diff).
+Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEvidence.md#selecția-testelor-din-diff).
 
 #### Ownership-ul componentelor și reutilizarea dovezilor
 
-Vezi [Selectarea și admiterea dovezilor de livrare](ATF_ReleaseEvidence.md#ownership-ul-componentelor-și-reutilizarea-dovezilor).
+Vezi [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEvidence.md#ownership-ul-componentelor-și-reutilizarea-dovezilor).
 
 ### Contracte vizuale și fluxuri obligatorii
 
-Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](ATF_ReleaseEvidence.md#contracte-vizuale-și-fluxuri-obligatorii).
+Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEvidence.md#contracte-vizuale-și-fluxuri-obligatorii).
 
 ### Reutilizarea dovezilor de componentă
 
-Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă).
+Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă).
 
 ### Proveniența execuției native și a validatorului
 
-Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](ATF_ReleaseEvidence.md#proveniența-execuției-native-și-a-validatorului).
+Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEvidence.md#proveniența-execuției-native-și-a-validatorului).
 
 ### Probe native și porți Android
 
-Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](ATF_ReleaseEvidence.md#probe-native-și-porți-android).
+Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEvidence.md#probe-native-și-porți-android).
 
 ### Cronologia calificării
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](ATF_QualificationExecution.md#cronologia-calificării).
+Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#cronologia-calificării).
 
 ### Promovarea, push-ul și linkul public
 
@@ -319,46 +319,46 @@ node atf-tests/tools/documentation-editions.mjs verify . HEAD
 
 ### Valabilitatea dovezilor
 
-Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](ATF_ReleaseEvidence.md#valabilitatea-dovezilor).
+Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEvidence.md#valabilitatea-dovezilor).
 
 ### Preflight Android
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](ATF_QualificationExecution.md#preflight-android).
+Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#preflight-android).
 
 ### Recuperarea utilizatorului temporar
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](ATF_QualificationExecution.md#recuperarea-utilizatorului-temporar).
+Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#recuperarea-utilizatorului-temporar).
 
 ### Reluarea unei calificări
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](ATF_QualificationExecution.md#reluarea-unei-calificări).
+Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#reluarea-unei-calificări).
 
 ### Rularea și reluarea unui flux pe APK semnat
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](ATF_QualificationExecution.md#rularea-și-reluarea-unui-flux-pe-apk-semnat).
+Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#rularea-și-reluarea-unui-flux-pe-apk-semnat).
 
 ### Acceptanța APK-ului semnat
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](ATF_QualificationExecution.md#acceptanța-apk-ului-semnat).
+Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#acceptanța-apk-ului-semnat).
 
 ## Profiluri de lucru pentru reluare
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare).
+Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare).
 
 ### Limitele reutilizării și curățării
 
-Vezi [Execuția și recuperarea calificării](ATF_QualificationExecution.md#limitele-reutilizării-și-curățării).
+Vezi [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#limitele-reutilizării-și-curățării).
 
 ### Snapshot Git și proiecția locală
 
-Vezi [Execuția și recuperarea calificării](ATF_QualificationExecution.md#snapshot-git-și-proiecția-locală).
+Vezi [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#snapshot-git-și-proiecția-locală).
 
 ### Reluarea etapelor validate
 
-Vezi [Execuția și recuperarea calificării](ATF_QualificationExecution.md#reluarea-etapelor-validate).
+Vezi [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#reluarea-etapelor-validate).
 
 <a id="qualification-journal-failures"></a>
 
 ## Eșecurile jurnalului de calificare
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](ATF_QualificationExecution.md#eșecurile-jurnalului-de-calificare).
+Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#eșecurile-jurnalului-de-calificare).

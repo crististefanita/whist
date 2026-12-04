@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: aceeași distribuție, decizii independente</summary>
+<summary><strong>Legendă: aceeași distribuție, decizii independente</strong></summary>
 
 - Fiecare politică primește numai observația permisă actorului.
 - Distribuția și locul se păstrează între perechi, iar stările publice pot diverge după prima alegere diferită.
@@ -41,7 +41,7 @@ O partidă câștigată sau o rată agregată nu dovedește singură superiorita
 
 ## Din observație într-o regulă verificabilă
 
-[Protocolul offline](README.md#ciclul-de-îmbunătățire) deține etapele diagnosticării și promovării. Arena furnizează perechea comparabilă și prima divergență; [componenta AI](../testing/ATF_AiComponents.md) justifică proprietatea locală prin observație permisă și oracol independent.
+[Protocolul offline](README.md#ciclul-de-îmbunătățire) deține etapele diagnosticării și promovării. Arena furnizează perechea comparabilă și prima divergență; [componenta AI](../testing/components/ATF_AiComponents.md) justifică proprietatea locală prin observație permisă și oracol independent.
 
 Efectul unei singure decizii se investighează separat de efectul întregii politici. După prima licitație sau carte diferită, comparația partidei măsoară și reacțiile ulterioare ale celorlalți actori.
 
@@ -64,4 +64,4 @@ $seed = [long](Read-Host 'Seed-ul declarat pentru diagnosticul de dezvoltare')
 
 Alegerea unui seed din ceas nu dovedește că distribuția este nefolosită. Comparația de dezvoltare și evaluarea rezervată au registre și criterii distincte.
 
-[Comenzi și precondiții](../testing/ATF_Collections.md) · [Protocolul offline](README.md)
+[Comenzi și precondiții](../testing/execution/ATF_Collections.md) · [Protocolul offline](README.md)

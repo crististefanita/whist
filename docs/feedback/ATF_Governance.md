@@ -8,26 +8,26 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 ## Guvernanța limbii surselor
 
-[Contractul limbii implementării](../governance/ATF_SourceLanguage.md) deține inventarul surselor, controalele lexicale revizuite, limitele datelor localizate și revizia semantică obligatorie.
+[Contractul limbii implementării](../governance/source/ATF_SourceLanguage.md) deține inventarul surselor, controalele lexicale revizuite, limitele datelor localizate și revizia semantică obligatorie.
 
 ## Analiza statică nativă
 
-[Ghidul analizei statice](../governance/ATF_StaticAnalysis.md) deține Checkstyle, PMD/CPD, SpotBugs, ArchUnit și distincția dintre execuția completă a producătorului și calitatea revizuită a codului. Politica fixată, controalele negative și ieșirea nativă originală rămân roluri distincte ale dovezilor.
+[Ghidul analizei statice](../governance/source/ATF_StaticAnalysis.md) deține Checkstyle, PMD/CPD, SpotBugs, ArchUnit și distincția dintre execuția completă a producătorului și calitatea revizuită a codului. Politica fixată, controalele negative și ieșirea nativă originală rămân roluri distincte ale dovezilor.
 
 ## Coeziunea și evoluția pachetelor
 
-[Responsabilitățile pachetelor](../governance/ATF_Packages.md), [guvernanța calității](../governance/README.md) și [practicile documentare](../governance/ATF_Documentation.md) dețin contractele implementate. [Spațierea declarațiilor](../governance/ATF_Packages.md#spațierea-declarațiilor) este impusă prin inventarul JVM și CLI-ul comune; este o regulă menținută, nu un TODO deschis. [Limitele testelor de browser](../../atf-ui-browser/tests/README.md#granițele-runnerului-de-diagnostic) separă componentele controlate de traseele randate.
+[Responsabilitățile pachetelor](../governance/source/ATF_Packages.md), [guvernanța calității](../governance/README.md) și [practicile documentare](../governance/ATF_Documentation.md) dețin contractele implementate. [Spațierea declarațiilor](../governance/source/ATF_Packages.md#spațierea-declarațiilor) este impusă prin inventarul JVM și CLI-ul comune; este o regulă menținută, nu un TODO deschis. [Limitele testelor de browser](../../atf-ui-browser/tests/README.md#granițele-runnerului-de-diagnostic) separă componentele controlate de traseele randate.
 
 ## Calificarea afirmațiilor și lansatoarelor
 
-[Admiterea probelor](../governance/ATF_TestChanges.md#domenii-independente-ale-probelor), [executarea colecțiilor](../testing/ATF_CollectionExecution.md) și [selectarea dovezilor](../testing/ATF_ReleaseEvidence.md) dețin regulile stabile.
+[Admiterea probelor](../governance/ATF_TestChanges.md#domenii-independente-ale-probelor), [executarea colecțiilor](../testing/execution/ATF_CollectionExecution.md) și [selectarea dovezilor](../testing/execution/ATF_ReleaseEvidence.md) dețin regulile stabile.
 
 - [Reluarea unui control](../governance/ATF_TestChanges.md#reluarea-unui-control-static-al-probei) acoperă întreruperea înaintea creării directorului controlului, reutilizarea compilării calificate și admiterea dovezilor originale.
 - [Recuperarea lotului](../governance/ATF_TestChanges.md#reluarea-unui-lot-de-probe) acoperă reutilizarea pe control, dovezile originale și reluarea conservatoare după schimbarea sursei.
 
 ## Proprietatea uneltelor de release și semnarea locală
 
-[Uneltele de livrare](../../release-tools/README.md) dețin politica de livrare, semnarea și adaptoarele de publicare. [Executarea calificării](../testing/ATF_QualificationExecution.md) deține pregătirea izolată, preflight-ul și erorile jurnalului; acestea sunt contracte implementate, nu lucrări deschise.
+[Uneltele de livrare](../../release-tools/README.md) dețin politica de livrare, semnarea și adaptoarele de publicare. [Executarea calificării](../testing/execution/ATF_QualificationExecution.md) deține pregătirea izolată, preflight-ul și erorile jurnalului; acestea sunt contracte implementate, nu lucrări deschise.
 
 Declarația RAG-37 de mai jos rămâne acoperire de regresie întreținută; rezultatele specifice candidatului aparțin dosarului livrării.
 
@@ -49,7 +49,7 @@ Proba de transfer prin Android DownloadManager și verificarea certificatului ap
 
 ## Limitele calificării release-ului
 
-Separarea sursei native de validator aparține [contractului de calificare](../testing/ATF_ReleaseEvidence.md#proveniența-execuției-native-și-a-validatorului). Reutilizarea cere în continuare motor, scenariu, APK și dovezi originale neschimbate.
+Separarea sursei native de validator aparține [contractului de calificare](../testing/execution/ATF_ReleaseEvidence.md#proveniența-execuției-native-și-a-validatorului). Reutilizarea cere în continuare motor, scenariu, APK și dovezi originale neschimbate.
 
 ## Bugetul de execuție al componentelor de browser
 
@@ -61,7 +61,7 @@ Calea de producție rămâne un lansator PowerShell determinist, cu checkpoint-u
 
 [Recuperarea probelor statice](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) și [recuperarea invocărilor](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) acoperă lansatorul determinist. [Pilotul LangGraph](../../release-tools/src/test/resources/langgraph-shadow/) poate salva checkpointul rutelor și relua comparația într-un proces nou, cu aceiași octeți ai dovezilor.
 
-[Pilotul opțional de recuperare a verdictului](../testing/ATF_QualificationExecution.md#rag-verdict-recovery) rulează comenzile reale de verificare a dovezilor, evaluare și admitere a verdictului. Reia rularea de după o etapă admisă, cu intrările originale și octeții exacți ai verdictului legați de recipise. [Controlul recuperării etapelor](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) acoperă ambele limite controlate și respinge înregistrările invalide ale etapelor înainte de executarea comenzii.
+[Pilotul opțional de recuperare a verdictului](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) rulează comenzile reale de verificare a dovezilor, evaluare și admitere a verdictului. Reia rularea de după o etapă admisă, cu intrările originale și octeții exacți ai verdictului legați de recipise. [Controlul recuperării etapelor](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) acoperă ambele limite controlate și respinge înregistrările invalide ale etapelor înainte de executarea comenzii.
 
 | Prioritate | Lacună delimitată | Criteriu de închidere |
 |---|---|---|
@@ -73,13 +73,13 @@ Lansatorul fixează fiecare plan nou de reutilizare pe încercarea sa și verifi
 
 ## Admiterea testChanges înainte de pregătirea colecției
 
-[Admiterea timpurie a probelor](../governance/ATF_TestChanges.md#admiterea-timpurie-a-controlului-sursei) și [metadatele timpurii ale livrării](../testing/ATF_QualificationExecution.md#early-release-metadata) dețin verificările legate de sursă înainte de pregătire sau Maven. Reutilizarea nu ocolește acele verificări.
+[Admiterea timpurie a probelor](../governance/ATF_TestChanges.md#admiterea-timpurie-a-controlului-sursei) și [metadatele timpurii ale livrării](../testing/execution/ATF_QualificationExecution.md#early-release-metadata) dețin verificările legate de sursă înainte de pregătire sau Maven. Reutilizarea nu ocolește acele verificări.
 
 <a id="framework-selection-boundaries"></a>
 
 ## Limitele selecției ATF
 
-[Responsabilii independenți](../testing/ATF_CollectionExecution.md#responsabili-independenți-pentru-componentele-atf) dețin populațiile suitelor și identitățile dovezilor. [Selecția dependențelor](../testing/ATF_CollectionExecution.md#selecția-după-dependențe-executabile) deține invalidarea, iar [fixture-urile lansatoarelor](../testing/ATF_CollectionExecution.md#launcher-fixtures) dețin izolarea diagnosticului și costul; aceste contracte nu stabilesc o accelerare nemăsurată a livrării.
+[Responsabilii independenți](../testing/execution/ATF_CollectionExecution.md#responsabili-independenți-pentru-componentele-atf) dețin populațiile suitelor și identitățile dovezilor. [Selecția dependențelor](../testing/execution/ATF_CollectionExecution.md#selecția-după-dependențe-executabile) deține invalidarea, iar [fixture-urile lansatoarelor](../testing/execution/ATF_CollectionExecution.md#launcher-fixtures) dețin izolarea diagnosticului și costul; aceste contracte nu stabilesc o accelerare nemăsurată a livrării.
 
 ## Admiterea schemei de raportare
 
@@ -90,7 +90,7 @@ Lansatorul fixează fiecare plan nou de reutilizare pe încercarea sa și verifi
 Controlul de revizie acoperă granița modulului, mutarea metadatelor publice de semnare, clasificarea căilor protejate, proprietatea spațiului temporar extern și intrările executabile de calificare. Octeții keystore-ului local sunt excluși și protejați separat de filtrarea sursei și verificarea continuității certificatului.
 
 <details>
-<summary>Controlul RAG-37 întreținut — declarație tehnică</summary>
+<summary><strong>Controlul RAG-37 întreținut — declarație tehnică</strong></summary>
 
 ```yaml
 testChanges:
@@ -234,7 +234,7 @@ testChanges:
 ## Control menținut pentru recuperarea lotului
 
 <details>
-<summary>Control de regresie legat de sursă — declarație tehnică</summary>
+<summary><strong>Control de regresie legat de sursă — declarație tehnică</strong></summary>
 
 ```yaml
 testChanges:
@@ -271,7 +271,7 @@ testChanges:
 ## Controlul reviziei spațierii metodelor
 
 <details>
-<summary>Control menținut pentru spațierea declarațiilor</summary>
+<summary><strong>Control menținut pentru spațierea declarațiilor</strong></summary>
 
 ```yaml
 testChanges:
@@ -772,12 +772,12 @@ testChanges:
 
 ## Guvernanță comună și responsabilitate nativă
 
-Implementarea portabilă aparține Governance Kit fixat. [Contractul de integrare](../ATF_Governance_Library.md) definește algoritmii comuni și politica locală documentată; adaptoarele native și exemplele de regresie păstrate mențin acceptanța Whist în proiect.
+Implementarea portabilă aparține Governance Kit fixat. [Contractul de integrare](../governance/ATF_Governance_Library.md) definește algoritmii comuni și politica locală documentată; adaptoarele native și exemplele de regresie păstrate mențin acceptanța Whist în proiect.
 
 Integrarea păstrează regula locală `GOV-METHOD-SPACING`, selecția explicită în suita nativă și cele nouă exemple de regresie ale acesteia. Adaptorul `ParsedSource` reutilizează pozițiile sintactice din publicația fixată; cele 21 de verificări native și toate cele trei cazuri ale acceptanței originale au trecut pe sursa integrată.
 
 <details>
-<summary>Autoritatea originală a acceptanței</summary>
+<summary><strong>Autoritatea originală a acceptanței</strong></summary>
 
 - Sursa generației: `798a12172fdaca9412894ef5fae1fd8e1c758d25`.
 - Baza reviziei: `d3f4df3ea1877cd3121869b8e8caaa2fbe0204fa`.
@@ -803,7 +803,7 @@ Controlul revizuit este în [registrul verificat](../governance/ATF_TestChangesB
 | Inventar Java | 1.067 de fișiere la acea revizie |
 
 <details>
-<summary>Acceptanța originală legată de surse</summary>
+<summary><strong>Acceptanța originală legată de surse</strong></summary>
 
 - Sursa generației: `d84b841fb87f8c300ff982d86a31f4a7e4956cee`.
 - Baza reviziei: `3ff470d1a89370dbb6ed977ffcc291d1db360123`.
@@ -817,7 +817,7 @@ Păstrează raportul original lângă chitanța sa. Schimbările protejate ulter
 Verificarea integrării a constatat că mutarea cititorilor în biblioteca comună a invalidat topologia înregistrată.
 
 - Cele 1.711 intrări prezente în ambele inventare au păstrat aceiași consumatori.
-- Pentru topologia nouă, registrul cere probe distincte pentru selecția exactă și pentru respingerea dependențelor neverificate. [Procedura de calificare](../testing/ATF_CollectionExecution.md).
+- Pentru topologia nouă, registrul cere probe distincte pentru selecția exactă și pentru respingerea dependențelor neverificate. [Procedura de calificare](../testing/execution/ATF_CollectionExecution.md).
 - Harta modulelor include dependența de compilare a modulului de teste față de biblioteca de guvernanță.
 - Controlul web admite clasa responsabilă de continuitatea mesei de joc și respinge un selector din alt domeniu de raportare.
 - Decizia de release necesită dovezi originale pentru toate colecțiile cerute de politica sursei.

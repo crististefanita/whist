@@ -25,7 +25,7 @@ O modificare a testelor păstrează sensul contractului și motivul pentru care 
 4. Reconciliați sursele concurente înaintea calificării.
 5. Actualizați colecția, contractul și documentația mecanismului în aceeași revizie.
 
-[Guvernanța documentației](ATF_Documentation.md) · [Colecții](../testing/ATF_Collections.md)
+[Guvernanța documentației](ATF_Documentation.md) · [Colecții](../testing/execution/ATF_Collections.md)
 
 ## Verificarea diff-ului Git
 
@@ -88,7 +88,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — execuția păstrată și documentația curentă</summary>
+<summary><strong>Legendă — execuția păstrată și documentația curentă</strong></summary>
 
 - Reutilizarea probei autorizează contractul neschimbat al controlului sursei; nu califică documentația modificată și nu adaugă cazuri executate.
 - Păstrează `ATF_TEST_CHANGE_PROOF_ROOT` către pachetul original și folosește lansatorul normal al colecțiilor cu `-ReuseFrom`.
@@ -126,7 +126,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: generarea probelor și autorizarea normală rămân distincte</summary>
+<summary><strong>Legendă: generarea probelor și autorizarea normală rămân distincte</strong></summary>
 
 - Inițializarea scrie numai clase temporare ale utilitarului în rădăcina temporară externă configurată și le elimină după fiecare verificare.
 - `test-change-admission.json`, `test-change-admission-recheck.json` și `timing.json` descriu admiterea; execuția testelor și rapoartele sale Extent canonice păstrează propriile receipt-uri.
@@ -191,7 +191,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: omiterea și reutilizarea au semnificații diferite</summary>
+<summary><strong>Legendă: omiterea și reutilizarea au semnificații diferite</strong></summary>
 
 - Un domeniu neschimbat lipsește din planul execuției; dovezile sale originale își păstrează commitul și perimetrul originale.
 - Excluderea nu transformă acele dovezi într-o probă pentru un control sau o sursă nouă.

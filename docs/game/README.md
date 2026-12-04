@@ -27,7 +27,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: aceeași variantă în joc și verificare</summary>
+<summary><strong>Legendă: aceeași variantă în joc și verificare</strong></summary>
 
 - Configurația stabilește regulile aplicabile înainte de distribuire.
 - Ajutorul și testele folosesc identitatea variantei, iar oracolul verifică regulile și scorul prin implementare independentă.
@@ -78,4 +78,4 @@ La o carte, un rezultat de același tip păstrează seria. Rezultatul opus într
 4. Actualizați ajutorul RO/EN și manifestele afectate.
 5. Verificați separat integrarea Android prin scenarii activate explicit.
 
-[Motorul de reguli](../../whist-lab-app/game-core/README.md) · [Reguli RO](ATF_RulesRo.md) · [Rules EN](ATF_RulesEn.md) · [Colecții](../testing/ATF_Collections.md)
+[Motorul de reguli](../../whist-lab-app/game-core/README.md) · [Reguli RO](ATF_RulesRo.md) · [Rules EN](ATF_RulesEn.md) · [Colecții](../testing/execution/ATF_Collections.md)

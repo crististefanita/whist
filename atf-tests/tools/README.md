@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și limita verificării</summary>
+<summary><strong>Legendă — responsabilitate și limita verificării</strong></summary>
 
 - Selectorul determină verificările necesare din intrări identificate; evaluatorul reconciliază planul, sursa, candidatul și dovezile colectate.
 - Scrie o decizie pentru revizuire, fără a executa un scenariu Android lipsă sau a acorda autoritate de publicare.
@@ -33,7 +33,7 @@ Din rădăcina proiectului:
 node --test atf-tests/tools/whist-report-input.test.mjs
 ```
 
-Datele selectate rămân aceleași obiecte evaluate, în ordinea declarată. [Politica prezentării](../../docs/reporting/ATF_Presentation.md) și [auditul publicării](../../docs/reporting/ATF_Audit.md) definesc etapele ulterioare.
+Datele selectate rămân aceleași obiecte evaluate, în ordinea declarată. [Politica prezentării](../../docs/testing/reporting/ATF_Presentation.md) și [auditul publicării](../../docs/testing/reporting/ATF_Audit.md) definesc etapele ulterioare.
 
 ## Înregistrarea integrității livrării
 
@@ -47,7 +47,7 @@ node atf-tests/tools/record-release-integrity.mjs
 
 ## Evaluarea RAG a candidatului
 
-[Selectorul](plan-release-tests.mjs) compară inventarul fixat cu ultima sursă publicată relevantă din catalog. Generează planul de selecție și grupurile E2E cerute înainte de build. [Evaluatorul](evaluate-release-rag.mjs) recalculează selecția și confruntă planul, manifestul, payload-ul și snapshot-ul APK. [Comanda de selecție](../../docs/testing/ATF_ReleaseEvidence.md#selecția-testelor-din-diff)
+[Selectorul](plan-release-tests.mjs) compară inventarul fixat cu ultima sursă publicată relevantă din catalog. Generează planul de selecție și grupurile E2E cerute înainte de build. [Evaluatorul](evaluate-release-rag.mjs) recalculează selecția și confruntă planul, manifestul, payload-ul și snapshot-ul APK. [Comanda de selecție](../../docs/testing/execution/ATF_ReleaseEvidence.md#selecția-testelor-din-diff)
 
 - [Perimetrul suitei](component-evidence-scope.mjs) stabilește când se poate reutiliza o execuție. Pentru colecțiile Gradle, documentația și intrările exclusiv Maven ori Android E2E nu invalidează dovada aplicației; sursele, configurația de compilare, dependențele și căile necunoscute cer selecție nouă. [Pregătirea dovezilor](prepare-component-reuse.mjs) și evaluatorul folosesc aceleași verificări pentru receipt-uri și hash-uri. Lansatorul componentelor folosește această pregătire la cerere.
 - Dovezile E2E native pot fi readmise după schimbări exclusiv de verificare numai dacă octeții APK-ului, intrările runtime Android și intrările scenariilor rămân identice. Lista permisă include surse de teste de guvernanță și cataloagele dependențelor componentelor și ale sigiliilor cititorilor; sursele aplicației și scenariile Android necesită E2E nou. Receipt-ul de execuție original, identitatea sursei și raportul rămân neschimbate.
@@ -68,7 +68,7 @@ Verdictul este JSON cu citări prin cale, SHA-256 și JSON Pointer/linie. Includ
 - Codul `0` înseamnă `READY_FOR_HUMAN_REVIEW`; `2` înseamnă `BLOCKED`; `1` indică intrare sau invocare invalidă.
 - Înaintea reviziei umane se cer receipt-uri legate prin hash pentru componente, build APK, identitate și semnare.
 - Starea publicată cere și receipt pentru descărcarea în modul de acces declarat. Pentru GitHub se verifică și retenția celor două ediții, inclusiv tagurile și asset-urile. [Comanda de colectare](../../docs/testing/ATF_ReleaseQualification.md#retenția-pe-github-după-publicare)
-- [Planul per flux](prepare-android-e2e.mjs) și evaluatorul folosesc aceleași verificări pentru HTML, PNG și chitanțe. [Importul](apply-android-e2e.mjs) aduce dovada nouă în candidatul fixat. [Contractul lansatorului](../../docs/testing/ATF_QualificationExecution.md#rularea-și-reluarea-unui-flux-pe-apk-semnat)
+- [Planul per flux](prepare-android-e2e.mjs) și evaluatorul folosesc aceleași verificări pentru HTML, PNG și chitanțe. [Importul](apply-android-e2e.mjs) aduce dovada nouă în candidatul fixat. [Contractul lansatorului](../../docs/testing/execution/ATF_QualificationExecution.md#rularea-și-reluarea-unui-flux-pe-apk-semnat)
 - E2E neexecutat rămâne `NOT_RUN`; schimbarea unui flux utilizator cere grupuri E2E Extent trecute.
 
 Evaluatorul confruntă inventarul complet al snapshot-ului cu manifestul. Revizia operatorului verifică indexul Git, arborele de promovare și publicarea. Contractul și oracolele sunt descrise în [calificarea release-ului](../../docs/testing/ATF_ReleaseQualification.md) și la [regresiile evaluatorului](../../docs/testing/ATF_ReleaseQualification.md#regresiile-evaluatorului).
@@ -77,7 +77,7 @@ Evaluatorul confruntă inventarul complet al snapshot-ului cu manifestul. Revizi
 
 ## Măsurare și reproducere
 
-- [Cronologia](assemble-release-timeline.mjs) combină chitanțele proceselor și păstrează intervalele suprapuse. [Procedura de calificare](../../docs/testing/ATF_QualificationExecution.md#cronologia-calificării)
+- [Cronologia](assemble-release-timeline.mjs) combină chitanțele proceselor și păstrează intervalele suprapuse. [Procedura de calificare](../../docs/testing/execution/ATF_QualificationExecution.md#cronologia-calificării)
 - [Verificatorul Git](verify-release-git-snapshot.mjs) confruntă inventarul și octeții, inclusiv EOL, și verifică payload-ul publicat înainte de curățare. [Contractul de retenție](../../docs/platform/ATF_ReleaseRetention.md#curățarea-locală-după-livrare)
 
 - Pentru un checkout separat, opțiunea `--local-release` sincronizează numai ediția curentă, după verificarea verdictului, tagului și payload-ului din Git. [Procedura de sincronizare](../../docs/platform/ATF_ReleaseRetention.md#sincronizarea-dosarului-local-cu-versiunea-curentă)

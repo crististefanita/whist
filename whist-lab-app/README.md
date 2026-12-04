@@ -54,7 +54,7 @@ SESSION -->|traduce pentru| REF["Referință J2ObjC"]
 ```
 
 <details>
-<summary>Legendă și limite</summary>
+<summary><strong>Legendă și limite</strong></summary>
 
 - GameSession validează comenzile înaintea schimbării stării; fiecare renderer consumă proiecția publică. iOS găzduiește același renderer local inclus ca browserul static, iar J2ObjC este folosit numai de testele de referință.
 - Persistența restaurează numai informația disponibilă în schema salvării.
@@ -89,7 +89,7 @@ ce binar rulează pe dispozitiv. [Contractul acceptanței Android](../docs/testi
 |---|---|---|
 | Regresie JVM rapidă | `:game-core:quickRegressionTest` prin `algorithm-build` | JDK și cache Gradle/JVM; fără dispozitiv Android. |
 | APK de dezvoltare | `:app:assembleDebug` | JDK, SDK Android și dependențele construirii. |
-| Colecție cu identitate și rezultat extern | [run-whist-collection.ps1](../scripts/run-whist-collection.ps1) | Configurația și precondițiile [colecției](../docs/testing/ATF_Collections.md). |
+| Colecție cu identitate și rezultat extern | [run-whist-collection.ps1](../scripts/run-whist-collection.ps1) | Configurația și precondițiile [colecției](../docs/testing/execution/ATF_Collections.md). |
 
 Executați compilările într-o copie externă folosind rădăcina configurată pentru dovezi,
 nu în checkout-ul surselor. Din directorul `whist-lab-app` al acelei copii:
@@ -127,4 +127,4 @@ Contractele și mecanismele curente sunt în [documentație](../docs).
 | Profil nou și salvări compatibile | Configurarea, scorul, restaurarea, proiecțiile AI și ajutorul RO/EN folosesc aceeași identitate a regulilor; profilul istoric își păstrează explicit valorile. |
 | Ghid și interfață | Etichetele și accesul la istoricul tuturor locurilor urmează textele și comenzile curente; procedurile complete aparțin ghidurilor responsabile. |
 
-[Regulile și scorul](../docs/game/README.md) dețin contractul produsului, iar [calificările Android](../docs/feedback/ATF_Android.md) păstrează criteriile încă deschise.
+[Regulile și scorul](../docs/game/README.md) dețin contractul produsului, iar [calificările Android](../docs/feedback/platform/ATF_Android.md) păstrează criteriile încă deschise.

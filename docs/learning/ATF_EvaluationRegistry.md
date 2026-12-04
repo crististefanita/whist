@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: rezervare și expunere</summary>
+<summary><strong>Legendă: rezervare și expunere</strong></summary>
 
 - Rezervarea precede execuția și rămâne păstrată inclusiv după eșec sau întrerupere.
 - Chitanța identifică admiterea lotului; rezultatul testelor și progresul strategic se verifică separat.
@@ -75,4 +75,4 @@ Inițializarea repetată este refuzată. Manifestele vechi, rezervările de sub 
 | Componentă de integrare | Lansatorul real cu surse construite și Gradle controlat: rezervarea precede execuția, refuzul nu pornește jocul, iar chitanța locală păstrează identitatea canonică. |
 | Evaluare de domeniu | Protocolul confruntă separat regulile, scorul și progresul pe lotul admis; registrul nu emite verdict de forță de joc. |
 
-[Protocolul offline](README.md) · [Colecții](../testing/ATF_Collections.md) · [Componentele registrului](../../whist-lab-app/ai-lab/tools/qualification/whist-evaluation-registry.test.mjs)
+[Protocolul offline](README.md) · [Colecții](../testing/execution/ATF_Collections.md) · [Componentele registrului](../../whist-lab-app/ai-lab/tools/qualification/whist-evaluation-registry.test.mjs)

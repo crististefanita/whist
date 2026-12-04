@@ -86,7 +86,7 @@ public final class GradleQualityInventory {
         if (!absent.isEmpty()) {
             throw new IOException("QUALITY-GRADLE-COVERAGE: " + absent.size() + " authored inputs absent from compilation: "
                     + absent.stream().map(AuthoredInput::toString).sorted().limit(12).toList()
-                    + "; owner: docs/governance/ATF_StaticAnalysis.md");
+                    + "; owner: docs/governance/source/ATF_StaticAnalysis.md");
         }
         var compilations = new ArrayList<Compilation>();
         for (var entry : groups.entrySet()) {
@@ -125,7 +125,7 @@ public final class GradleQualityInventory {
                         new SourceRoot(root.resolve(owner), directory, scope.equals("test"))));
             } catch (IOException invalid) {
                 throw new IOException("QUALITY-GRADLE-COVERAGE: required authored root is missing, empty or indirect: "
-                        + sourceRoot + "; owner: docs/governance/ATF_StaticAnalysis.md", invalid);
+                        + sourceRoot + "; owner: docs/governance/source/ATF_StaticAnalysis.md", invalid);
             }
             for (Path file : authored) {
                 require(expected.put(direct(file), new Owner(scope, compilations)) == null,
@@ -182,7 +182,7 @@ public final class GradleQualityInventory {
 
     private static void require(boolean valid, String message) throws IOException {
         if (!valid) {
-            throw new IOException(message + "; owner: docs/governance/ATF_StaticAnalysis.md");
+            throw new IOException(message + "; owner: docs/governance/source/ATF_StaticAnalysis.md");
         }
     }
 

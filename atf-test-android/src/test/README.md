@@ -28,7 +28,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: o singură execuție și două tipuri de mediu</summary>
+<summary><strong>Legendă: o singură execuție și două tipuri de mediu</strong></summary>
 
 - Componentele controlează procesele, ceasul și observațiile.
 - E2E capturează o interacțiune nouă pe dispozitiv; republicarea unei observații existente păstrează identitatea originală și nu execută din nou Android.
@@ -49,10 +49,10 @@ flowchart LR
 
 [Componentele controlate](java/atf/android/e2e/driver/actions/AndroidUiActionsComponentTest.java) folosesc porturi de proces și ceas fără dispozitiv, pauze reale sau poze. Componentele existente pentru ierarhie și derulare păstrează acoperirea selecției și reîncercărilor; E2E nativ califică separat aplicația.
 
-Folosiți [intrările izolate ale modulului](../../README.md#verificare-fără-dispozitiv) și [ghidul componentelor](../../../docs/testing/ATF_DisplayComponents.md). Selectați suita sau clasele sale, cu suprapunerea declarată; directoarele temporare și rapoartele aparțin rulării externe.
+Folosiți [intrările izolate ale modulului](../../README.md#verificare-fără-dispozitiv) și [ghidul componentelor](../../../docs/testing/components/ATF_DisplayComponents.md). Selectați suita sau clasele sale, cu suprapunerea declarată; directoarele temporare și rapoartele aparțin rulării externe.
 
 - **Audit:** [AndroidComponentAudit](java/atf/android/component/AndroidComponentAudit.java) leagă invocarea de Kit. [Contractele adaptorului](java/atf/android/component/AndroidComponentReportContractTest.java) verifică publicarea și refuzurile; eșecurile intenționate sunt delimitate de rezultatul produsului.
 
-- **Rezultat:** JUnit identifică execuția, iar HTML-ul auditat păstrează inputul, expected/actual și verdictul. [Calificarea producătorilor](../../../docs/reporting/ATF_Audit.md#inventarul-guvernat-al-producătorilor) rămâne distinct de trecerea JUnit.
+- **Rezultat:** JUnit identifică execuția, iar HTML-ul auditat păstrează inputul, expected/actual și verdictul. [Calificarea producătorilor](../../../docs/testing/reporting/ATF_Audit.md#inventarul-guvernat-al-producătorilor) rămâne distinct de trecerea JUnit.
 
-[Modulul Android](../../README.md) · [Strategia comună](../../../docs/testing/README.md) · [Auditul rapoartelor](../../../docs/reporting/ATF_Audit.md)
+[Modulul Android](../../README.md) · [Strategia comună](../../../docs/testing/README.md) · [Auditul rapoartelor](../../../docs/testing/reporting/ATF_Audit.md)

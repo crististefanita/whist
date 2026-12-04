@@ -32,7 +32,7 @@ Fiecare candidat reprezintă o modificare identificată a licitării sau a alege
 
 ## Reproducere
 
-[Lansatorul colecțiilor](../../scripts/run-whist-collection.ps1) selectează turneul după schema protocolului și verifică sursele înghețate. [Ghidul comenzilor](../testing/ATF_Collections.md#experimente-și-surse-înghețate) deține parametrii, modurile de suprapunere și precondițiile efective.
+[Lansatorul colecțiilor](../../scripts/run-whist-collection.ps1) selectează turneul după schema protocolului și verifică sursele înghețate. [Ghidul comenzilor](../testing/execution/ATF_Collections.md#experimente-și-surse-înghețate) deține parametrii, modurile de suprapunere și precondițiile efective.
 
 - O copie executată este identificată prin sursele și configurația capturate; o modificare live nu o recalifică retrospectiv.
 - Reproducerea unei evaluări vechi folosește sursele ei păstrate și nu deschide o nouă evaluare neatinsă.
@@ -59,7 +59,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: protocolul precede evaluarea</summary>
+<summary><strong>Legendă: protocolul precede evaluarea</strong></summary>
 
 - Rolurile, adversarii, scorul, distribuțiile, bugetele și criteriile sunt declarate înaintea lotului rezervat.
 - Rezultatul acestuia informează promovarea fără ajustarea retrospectivă a candidatului sau a pragurilor.
@@ -70,4 +70,4 @@ Pentru prima îmbunătățire, urmați [diagnosticul și regresia mică](ATF_Pol
 
 O înfrângere localizează analiza, fără a demonstra singură o eroare. Mâinile complete sunt admise în auditul de după joc, în timp ce politica rămâne limitată la [observația permisă](../ai/ATF_DecisionModel.md#contractul-unei-decizii).
 
-[Arena](ATF_Arena.md) · [Componente AI](../testing/ATF_AiComponents.md) · [Comenzi](../testing/ATF_Collections.md)
+[Arena](ATF_Arena.md) · [Componente AI](../testing/components/ATF_AiComponents.md) · [Comenzi](../testing/execution/ATF_Collections.md)

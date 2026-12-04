@@ -6,14 +6,14 @@ Motorul deține datele partidei, iar aplicația Android deține persistența și
 
 ## Acceptanța nativă a proporțiilor și ordinii
 
-Ghidul profilurilor de afișaj deține geometria și textul. Registrul interfeței comune deține extragerea componentelor reutilizabile. [Profiluri](../testing/ATF_Display.md#profil-și-domeniu-de-calificare) · [Interfață comună](ATF_CardUi_Extraction.md)
+Ghidul profilurilor de afișaj deține geometria și textul. Registrul interfeței comune deține extragerea componentelor reutilizabile. [Profiluri](../../testing/reporting/ATF_Display.md#profil-și-domeniu-de-calificare) · [Interfață comună](ATF_CardUi_Extraction.md)
 
 | Prioritate | Calificare rămasă | Criteriu de închidere |
 |---|---|---|
 | P1 | Extinderea calificării native dincolo de profilul compact; componentele nu substituie fonturile și interacțiunea Android. | Profil înalt și text mărit: 13 cărți, levată completă la 5 locuri și succesiunea actorilor la 3/5/6 locuri, cu nume și indici lizibili. Păstrați capturile, XML-ul și hash-ul APK-ului, fără repetarea unei partide complete pe fiecare profil. |
 | P1 | Extinderea probei compacte de AutoGame către matricea nativă a actorului și a pozițiilor. | Pe APK-ul identificat, verificați licitarea și jocul la 3–6 locuri, în RO/EN și pe profil compact plus text mărit: numai actorul curent are badge, badge-ul rămâne vizibil când AutoGame joacă locul omului, comenzile manuale rămân blocate, iar colectarea levatei și ecranul scorului nu marchează un actor. Locurile nu se deplasează la schimbarea fazei, iar fața și ridicarea cărții rămân vizibile. Componentele verifică proiecția și geometria; numai observația Android cu APK/hash și captură poate închide criteriul. |
 
-Dosarele de livrare păstrează proba compactă cu 13 cărți și auditul indicilor, precum și proba AutoGame la patru locuri cu o carte, marcajul la joc manual și ecranul de scor. Acceptanța pe mâna de 17 cărți verifică derularea orizontală și stabilitatea chenarelor. Rămân deschise marcajul în timpul mutării automate rapide și matricea cu text mărit. [Catalogul livrărilor](../../release/README.md)
+Dosarele de livrare păstrează proba compactă cu 13 cărți și auditul indicilor, precum și proba AutoGame la patru locuri cu o carte, marcajul la joc manual și ecranul de scor. Acceptanța pe mâna de 17 cărți verifică derularea orizontală și stabilitatea chenarelor. Rămân deschise marcajul în timpul mutării automate rapide și matricea cu text mărit. [Catalogul livrărilor](../../../release/README.md)
 
 ## Compatibilitatea istoricului
 
@@ -30,23 +30,23 @@ Prefixul nativ confirmă un rând complet și reluarea în română și engleză
 | Integritate | Explorarea și reluarea păstrează totalurile și toate rândurile; marcajul rămâne asociat mâinii și locului corect. |
 | Separatoare | Țintă de 2,1 dp, rotunjită în pixeli o singură dată; toate granițele jucătorilor rămân aliniate între antete și corp. PNG-ul de componentă califică geometria și culoarea în randarea JVM; fontul și pixelii Android cer APK identificat. |
 
-[ScoreHistory](../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) păstrează sufixele cunoscute ale licitațiilor și levatelor. Punctele se derivă din solduri, iar ratarea compară licitatul cu levatele; nu se deduce din culoare sau semnul punctajului.
+[ScoreHistory](../../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) păstrează sufixele cunoscute ale licitațiilor și levatelor. Punctele se derivă din solduri, iar ratarea compară licitatul cu levatele; nu se deduce din culoare sau semnul punctajului.
 
 | Prioritate | Cerință rămasă | Criteriu de închidere |
 |---|---|---|
 | P2 | Acceptanța nativă a importului unui registru vechi rămâne distinctă de componentele migrării. | Reluarea păstrează soldurile și prefixul necunoscut; numai rezultatul demonstrabil primește marcaj. Verificați asocierea loc–mână–licitat–levate–puncte–total. |
 
-Un sold sau o diferență de puncte nu justifică reconstruirea unor levate lipsă. Contractul implementat și limita migrării rămân în [modelul istoricului](../game/ATF_ScoreHistory.md).
+Un sold sau o diferență de puncte nu justifică reconstruirea unor levate lipsă. Contractul implementat și limita migrării rămân în [modelul istoricului](../../game/ATF_ScoreHistory.md).
 
 ## Meniu, ajutor și configurare
 
-[Componentele regulilor](../testing/ATF_GradleComponents.md) leagă ajutorul RO/EN de motor. Componentele checkpoint-ului verifică setările de serie active și dezactivate pentru ambele variante românești și ambele valori. Scenariul Android păstrează deschiderea și derularea ajutorului, selectarea bonusului și reluarea aceleiași partide după repornire.
+[Componentele regulilor](../../testing/components/ATF_GradleComponents.md) leagă ajutorul RO/EN de motor. Componentele checkpoint-ului verifică setările de serie active și dezactivate pentru ambele variante românești și ambele valori. Scenariul Android păstrează deschiderea și derularea ajutorului, selectarea bonusului și reluarea aceleiași partide după repornire.
 
 Pentru Realizări, componenta prezentării redeschide progresul din stocare simulată și verifică primul capitol și condiția localizată a obiectivului. Sesiunea nativă demonstrează traseul meniu, catalog, detaliu și revenire.
 
 ## Persistență și coordonare
 
-[Comenzile și salvarea](../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#comenzi-salvare-și-erori) au porturi de componentă pentru refuz, checkpoint, clasament și continuare. Randarea nu înregistrează rezultate; recuperarea stocării native și costul pe dispozitiv păstrează calificare distinctă.
+[Comenzile și salvarea](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#comenzi-salvare-și-erori) au porturi de componentă pentru refuz, checkpoint, clasament și continuare. Randarea nu înregistrează rezultate; recuperarea stocării native și costul pe dispozitiv păstrează calificare distinctă.
 
 | Prioritate | Lacună și sursă | Nivel și criteriu de închidere |
 |---|---|---|
@@ -71,7 +71,7 @@ Pentru Realizări, componenta prezentării redeschide progresul din stocare simu
 O schimbare de geometrie sau stil se leagă de sursele și APK-ul inspectate. Calificarea pe dispozitiv și auditul componentelor sunt înregistrări distincte, păstrate extern.
 
 - **Atu comun:** sanity-ul compară dimensiunile ramei la aceeași densitate și scară de text, în toate modurile, cu o carte întoarsă, o culoare și lipsa atuului. Verifică cele două regiuni complete și identitatea accesibilă, fără un rând suplimentar despre absența cărții.
-- **Depunere:** verificați butonul cu textul RO/EN complet, la font normal și mărit; conturul retras rămâne separat de ținta tactilă. [Contractul display](../testing/ATF_Display.md) deține dimensiunile și criteriile comune.
+- **Depunere:** verificați butonul cu textul RO/EN complet, la font normal și mărit; conturul retras rămâne separat de ținta tactilă. [Contractul display](../../testing/reporting/ATF_Display.md) deține dimensiunile și criteriile comune.
 
 ## Acceptanță nativă Android 17
 
@@ -83,7 +83,7 @@ Protecția ferestrei și calculul spațiului util sunt implementate; acceptanța
 |---|---|---|
 | P1 | API 37: fereastră, reluare și memorie | Pe un dispozitiv identificat: navigare prin gesturi și trei butoane, decupaj, tastatură, reluare și câteva mâini; înregistrați memoria, motivul ieșirii și hash-ul APK-ului, fără modificarea limitelor sistemului. |
 
-[Contractul livrării](../platform/ATF_AndroidDelivery.md) distinge padding-ul cu IME de măsurarea ferestrei fără IME și definește restaurarea și diagnosticul de memorie. Componentele verifică modelul, iar criteriul nativ rămâne deschis până la execuția callback-urilor și a scenariului pe sistemul țintă.
+[Contractul livrării](../../platform/ATF_AndroidDelivery.md) distinge padding-ul cu IME de măsurarea ferestrei fără IME și definește restaurarea și diagnosticul de memorie. Componentele verifică modelul, iar criteriul nativ rămâne deschis până la execuția callback-urilor și a scenariului pe sistemul țintă.
 
 ## Memoria adaptorului
 
@@ -91,25 +91,25 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 
 | Prioritate | Lacună și sursă | Nivel și criteriu de închidere |
 |---|---|---|
-| P2 | [CommandProcess](../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) citește fluxurile integral, fără bugete separate pentru text și binar. | Componente cu ieșire controlată: depășire explicită a fiecărui buget, memorie delimitată și PNG incomplet refuzat înaintea publicării; termenul și cauza inițială se păstrează. |
+| P2 | [CommandProcess](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) citește fluxurile integral, fără bugete separate pentru text și binar. | Componente cu ieșire controlată: depășire explicită a fiecărui buget, memorie delimitată și PNG incomplet refuzat înaintea publicării; termenul și cauza inițială se păstrează. |
 
 ## Contractele responsabile
 
-- [Scenariile de profil, istoric, clasamente și serii](../testing/ATF_Android.md#profil-istoric-clasamente-și-serii) dețin mecanismele automatizate și precondițiile; existența scenariului nu califică o versiune.
-- [Componentele display](../testing/ATF_DisplayComponents.md) dețin mock-urile și izolarea cache-ului; fonturile și interacțiunea nativă au verificare distinctă.
-- [Calificarea publicării](ATF_Reporting.md) păstrează lacuna validării timpurii a checkpoint-ului; [predarea rezultatelor](../reporting/ATF_Handoff.md) deține distincția dintre verdictul funcțional și publicare.
-- [Guvernanța publicării](../testing/ATF_ReleaseEvidence.md#valabilitatea-dovezilor) urmărește lansatorul și reluarea după un răspuns GitHub incomplet. [Ghidul RAG](../testing/ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven) definește identitatea dosarului și legarea auditului publicat.
+- [Scenariile de profil, istoric, clasamente și serii](../../testing/ATF_Android.md#profil-istoric-clasamente-și-serii) dețin mecanismele automatizate și precondițiile; existența scenariului nu califică o versiune.
+- [Componentele display](../../testing/components/ATF_DisplayComponents.md) dețin mock-urile și izolarea cache-ului; fonturile și interacțiunea nativă au verificare distinctă.
+- [Calificarea publicării](../ATF_Reporting.md) păstrează lacuna validării timpurii a checkpoint-ului; [predarea rezultatelor](../../testing/reporting/ATF_Handoff.md) deține distincția dintre verdictul funcțional și publicare.
+- [Guvernanța publicării](../../testing/execution/ATF_ReleaseEvidence.md#valabilitatea-dovezilor) urmărește lansatorul și reluarea după un răspuns GitHub incomplet. [Ghidul RAG](../../testing/execution/ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven) definește identitatea dosarului și legarea auditului publicat.
 
-[Testarea Android](../testing/ATF_Android.md) · [Profiluri de ecran](../testing/ATF_Display.md) · [Atlasul interfeței](../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)
+[Testarea Android](../../testing/ATF_Android.md) · [Profiluri de ecran](../../testing/reporting/ATF_Display.md) · [Atlasul interfeței](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)
 
 ## Costul acceptanței pe dispozitiv
 
 - Măsurați separat rezervarea, pregătirea profilului, comenzile ADB, execuția și restaurarea. Confruntați fereastra activă pentru a atribui corect o întrerupere.
-- Validați fiecare referință Extent la captura originală. Reluați fluxurile fără dovadă acceptată pentru același APK, snapshot și profil. [Calificarea livrării](../testing/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
+- Validați fiecare referință Extent la captura originală. Reluați fluxurile fără dovadă acceptată pentru același APK, snapshot și profil. [Calificarea livrării](../../testing/execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
 
 ## AND-02 · Mâna de 17 cărți pe ecran compact
 
-- Extinde [probele responsive ale APK-ului](../../release/README.md) la combinațiile rămase din matricea 3–6 locuri, RO/EN, text mărit și AutoGame. Urmărește accesul la cărțile din zona derulabilă, semnalizarea actorului și pozițiile fixe între licitație, joc și colectare. [Strategia de afișaj](../testing/ATF_Display.md)
+- Extinde [probele responsive ale APK-ului](../../../release/README.md) la combinațiile rămase din matricea 3–6 locuri, RO/EN, text mărit și AutoGame. Urmărește accesul la cărțile din zona derulabilă, semnalizarea actorului și pozițiile fixe între licitație, joc și colectare. [Strategia de afișaj](../../testing/reporting/ATF_Display.md)
 
 ## Stabilitatea scenariilor Android
 

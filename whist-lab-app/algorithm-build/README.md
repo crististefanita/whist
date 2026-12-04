@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: o singură sursă a motorului</summary>
+<summary><strong>Legendă: o singură sursă a motorului</strong></summary>
 
 - Intrarea JVM folosește proiectele vecine.
 - `game-core` consumă `ai-lab` numai prin dependența de test; sursele independente se compilează în modulul lor, iar lansatorul colecțiilor pregătește izolarea și arhivarea rezultatelor.
@@ -34,7 +34,7 @@ Din rădăcina proiectului, [lansatorul colecțiilor](../../scripts/run-whist-co
 .\scripts\run-whist-collection.ps1 -Collection quick
 ```
 
-[Catalogul colecțiilor](../../config/test-collections.json) leagă intenția de sarcina Gradle. [Ghidul selecțiilor](../../docs/testing/ATF_Collections.md) explică precondițiile cercetării, turneelor și evaluării rezervate.
+[Catalogul colecțiilor](../../config/test-collections.json) leagă intenția de sarcina Gradle. [Ghidul selecțiilor](../../docs/testing/execution/ATF_Collections.md) explică precondițiile cercetării, turneelor și evaluării rezervate.
 
 ## Folosirea directă a Gradle
 
@@ -59,7 +59,7 @@ Sarcina aleasă determină limita verificării:
 ## Ieșiri și concurență
 
 - XML-ul nativ și fișierele de construire apar în `game-core/build` al copiei temporare.
-- [Auditul componentelor](../../docs/testing/ATF_GradleComponents.md) produce un HTML canonic per selecție și confruntă temporar invocările cu XML-ul, fără a le număra de două ori.
+- [Auditul componentelor](../../docs/testing/components/ATF_GradleComponents.md) produce un HTML canonic per selecție și confruntă temporar invocările cu XML-ul, fără a le număra de două ori.
 - `whist.componentEvidence` poate selecta un director extern pentru capturi de componentă; identitățile capturilor se păstrează fără suprascriere.
 - Cele două intrări Gradle ale aplicației folosesc aceleași directoare ale proiectului inclus; execuțiile concurente au nevoie de copii distincte.
 - Rezultatul identifică sursele și selecția executată; acceptanța Android și calificarea forței de joc au criterii separate.

@@ -33,7 +33,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — comenzi, stare și afișare</summary>
+<summary><strong>Legendă — comenzi, stare și afișare</strong></summary>
 
 - Fluxul descrie responsabilități la execuție, fără a reprezenta dependențe de build.
 - Motorul validează comenzile și expune starea; adaptoarele dețin interacțiunea cu ecranul și măsurătorile de platformă.
@@ -44,7 +44,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Instalare și stocare locală</summary>
+<summary><strong>Instalare și stocare locală</strong></summary>
 
 - Android instalează APK-ul de mai sus.
 - Pe iPhone sau iPad, deschide legătura Web în Safari și folosește **Partajare → Adaugă pe ecranul principal** (activează **Deschide ca aplicație Web** dacă este disponibil).
@@ -90,7 +90,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — direcția dependențelor și scopul release-ului</summary>
+<summary><strong>Legendă — direcția dependențelor și scopul release-ului</strong></summary>
 
 - Săgețile pleacă de la consumator spre dependență.
 - Inventarul modulelor și configurațiile dependențelor de mai jos sunt verificate față de POM-uri și fișierele Gradle.
@@ -110,7 +110,7 @@ flowchart LR
 | Execuție și livrare | [Scripturi comune](scripts/README.md) · [Unelte de release](release-tools/README.md) · [Catalogul livrărilor](release/README.md) |
 
 <details>
-<summary>Declarațiile verificate din Maven și Gradle</summary>
+<summary><strong>Declarațiile verificate din Maven și Gradle</strong></summary>
 
 | Build | Module declarate |
 |---|---|
@@ -175,7 +175,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — ce demonstrează calificarea</summary>
+<summary><strong>Legendă — ce demonstrează calificarea</strong></summary>
 
 - Gradle construiește aplicația Android și rulează verificări JVM.
 - Maven adaugă modulele ATF, scenariile Android și guvernanța proiectului; probele de browser urmează ghidul adaptorului lor.
@@ -206,7 +206,7 @@ Din rădăcina repository-ului, folosește Java 21, PowerShell 7 și Node.js. Co
 | TeaVM 0.15.0 | Compilează traseul Java al jocului pentru execuția în browser și inclusă în iOS. | [Dependențele browserului](atf-ui-browser/pages/teavm-dependencies.xml) |
 | Web App Manifest · Service Worker | Instalează ediția de browser pe ecranul principal și admite un runtime offline complet, verificat prin hash. | [Ediția Web instalabilă](atf-ui-browser/README.md#instalare-pe-iphone-android-sau-desktop) |
 | J2ObjC 3.1 | Traduce motorul pentru teste de conformitate de referință; nu este legat în interfața iOS de producție. | [Pregătirea de referință](ios/scripts/prepare-shared-core.sh) |
-| Checkstyle · PMD/CPD · SpotBugs · ArchUnit | Analiză statică nativă și guvernanța dependențelor compilate; constatările necesită revizia sursei. | [Contractul calității](docs/governance/ATF_StaticAnalysis.md) · [Profil Maven](pom.xml) |
+| Checkstyle · PMD/CPD · SpotBugs · ArchUnit | Analiză statică nativă și guvernanța dependențelor compilate; constatările necesită revizia sursei. | [Contractul calității](docs/governance/source/ATF_StaticAnalysis.md) · [Profil Maven](pom.xml) |
 | JaCoCo | Măsoară execuția instrucțiunilor, liniilor și ramurilor pentru o cohortă selectată de teste. | [Ghidul de acoperire](docs/governance/ATF_TestCoverage.md) · [Profil Maven](pom.xml) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Teste Maven de guvernanță/scenarii și teste Gradle unitare/de componente. | [Versiunile Maven](pom.xml) · [Fixture-uri de audit Gradle](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publică HTML auditabil pentru suitele selectate de componente și platformă. Testele unitare rămân în afara Extent. | [Contractul bibliotecii de raportare](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
@@ -238,7 +238,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — guvernanță și documentație durabilă</summary>
+<summary><strong>Legendă — guvernanță și documentație durabilă</strong></summary>
 
 - Guvernanța verifică informațiile modulelor, convențiile de cod și teste, structura documentației, linkurile și paritatea edițiilor.
 - Testele de comportament și de platformă își demonstrează propriile contracte.
@@ -252,10 +252,10 @@ flowchart LR
 
 | Întrebare | Ghid |
 |---|---|
-| Ce verificări trebuie rulate? | [Strategia de testare](docs/testing/README.md) · [Matrice modul × nivel](docs/testing/ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) · [Colecții](docs/testing/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
+| Ce verificări trebuie rulate? | [Strategia de testare](docs/testing/README.md) · [Matrice modul × nivel](docs/testing/ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) · [Colecții](docs/testing/execution/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
 | Unde sunt dovezile ultimei livrări? | [Auditul release-ului Android](release/README.md#parcurgerea-auditului) · [Dosarul testelor Web](release/WEB/README.md) |
 | Ce protejează codul și documentația? | [Guvernanța calității](docs/governance/README.md) · [Standardul documentației](docs/governance/ATF_Documentation.md) |
-| Unde aparțin configurația și căile generate? | [Configurarea proiectului](config/README.md) · [Execuție și reutilizare](docs/testing/ATF_CollectionExecution.md) |
+| Unde aparțin configurația și căile generate? | [Configurarea proiectului](config/README.md) · [Execuție și reutilizare](docs/testing/execution/ATF_CollectionExecution.md) |
 | Cum sunt definite jocul și evaluarea politicilor? | [Reguli](docs/game/README.md) · [Arhitectura AI](docs/ai/README.md) |
 | Unde sunt contractele detaliate și lacunele deschise? | [Indexul documentației](docs/README.md) · [Feedback activ](docs/feedback/README.md) |
 
@@ -263,4 +263,4 @@ Contractele dependențelor și proveniența sunt reunite în [indexul local al b
 
 ## Guvernanță reutilizabilă
 
-[Contractul bibliotecii](docs/ATF_Governance_Library.md) și [ghidul de integrare](lib/README.Governance.md) separă regulile comune de politicile locale. Wrapper-ele JUnit ale proiectului păstrează selecția, fixture-urile negative și cerințele suplimentare.
+[Contractul bibliotecii](docs/governance/ATF_Governance_Library.md) și [ghidul de integrare](lib/README.Governance.md) separă regulile comune de politicile locale. Wrapper-ele JUnit ale proiectului păstrează selecția, fixture-urile negative și cerințele suplimentare.

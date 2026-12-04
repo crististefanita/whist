@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Gradle separă unitarele izolate, componentele auditate și observațiile opționale de platformă. Testele dețin oracolele; [puntea de audit](../../whist-lab-app/test-audit/README.md), folosită numai la testare, capturează comparațiile evaluate, iar biblioteca de raportare produce rapoarte Extent canonice în engleză.
+Gradle separă unitarele izolate, componentele auditate și observațiile opționale de platformă. Testele dețin oracolele; [puntea de audit](../../../whist-lab-app/test-audit/README.md), folosită numai la testare, capturează comparațiile evaluate, iar biblioteca de raportare produce rapoarte Extent canonice în engleză.
 
 ## Responsabilități și niveluri
 
@@ -19,7 +19,7 @@ Gradle separă unitarele izolate, componentele auditate și observațiile opțio
 
 Directorul fizic al proiectului Android rămâne `atf-card-table-ui`; identitatea Gradle este `card-table-android`. Core deține clasele portabile și fixture-urile neutre de testare. Web depinde de core; launcherul construiește JAR-uri de module din rădăcini complete de surse, fără liste individuale de surse comune.
 
-- [Catalogul aplicației](../../config/gradle-app-collections.properties) atribuie fiecare pachet unei singure colecții primare: `testDebugCommandsComponents`, `testDebugBiddingComponents`, `testDebugHistoryComponents`, `testDebugDisplayComponents` sau `testDebugAchievementsComponents`. Taskul original `testDebugUnitTest` deleagă către acestea fără să execute o populație duplicată.
+- [Catalogul aplicației](../../../config/gradle-app-collections.properties) atribuie fiecare pachet unei singure colecții primare: `testDebugCommandsComponents`, `testDebugBiddingComponents`, `testDebugHistoryComponents`, `testDebugDisplayComponents` sau `testDebugAchievementsComponents`. Taskul original `testDebugUnitTest` deleagă către acestea fără să execute o populație duplicată.
 
 - Responsabilul istoricului include atât testele modelului, cât și întreaga populație `src/rasterTest`; `historyRasterTest` deleagă către el. O singură recipisă Extent acoperă contractele stării și desenării JVM fără o a doua execuție raster.
 
@@ -39,7 +39,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary>Legendă — captura nu repetă operația</summary>
+<summary><strong>Legendă — captura nu repetă operația</strong></summary>
 
 - Înregistrați argumentele constructorului, salvării și comenzilor înainte de evaluare.
 - Capturați valorile așteptate și observate o singură dată, păstrând excepția și verdictul original.
@@ -59,7 +59,7 @@ Ieșirea JUnit este un oracol temporar independent al populației. Verificatorul
 
 ### Matrice exhaustive cu inputuri de audit limitate
 
-[Registrul matricii](../../whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/matrix/ExhaustiveMatrixChecks.java) evaluează fiecare pereche așteptat/observat și agregă comparațiile reușite după invariantul denumit.
+[Registrul matricii](../../../whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/matrix/ExhaustiveMatrixChecks.java) evaluează fiecare pereche așteptat/observat și agregă comparațiile reușite după invariantul denumit.
 
 | Graniță | Contract obligatoriu |
 |---|---|
@@ -70,7 +70,7 @@ Ieșirea JUnit este un oracol temporar independent al populației. Verificatorul
 | Dimensiune | Măsoară corpurile decodificate și numărul comparațiilor separat de resursele HTML comune încorporate. |
 | Niveluri | Unitarele verifică izolat calcule, fără Extent; componentele păstrează contractele auditate, oracolele independente, acoperirea și cazurile negative. |
 
-[Catalogul nivelurilor](../../config/gradle-audit-collections.properties) declară fiecare responsabil executabil.
+[Catalogul nivelurilor](../../../config/gradle-audit-collections.properties) declară fiecare responsabil executabil.
 
 | Graniță | Responsabilitate impusă |
 |---|---|
@@ -80,7 +80,7 @@ Ieșirea JUnit este un oracol temporar independent al populației. Verificatorul
 | Colaborare | Componentele Whist combină politica de viewport, geometria locurilor, țintele licitării și spațiul mâinii. |
 | Migrare | Păstrați axele și aserțiunile originale; validați contractele comune și controalele negative înainte să retrageți duplicate. Nu repetați matricile pure de politici în APK și Web. |
 
-RAG înregistrează independent fiecare task validat înainte să înceapă următorul. Refolosirea cere intrări de producție relevante, dependențe tranzitive, teste, resurse, unelte și selecție neschimbate. Un caz eșuat se rerulează după corecție; colecțiile valide neafectate rămân reutilizabile. [Checkpoint și reutilizare](ATF_QualificationExecution.md#reluarea-etapelor-validate)
+RAG înregistrează independent fiecare task validat înainte să înceapă următorul. Refolosirea cere intrări de producție relevante, dependențe tranzitive, teste, resurse, unelte și selecție neschimbate. Un caz eșuat se rerulează după corecție; colecțiile valide neafectate rămân reutilizabile. [Checkpoint și reutilizare](../execution/ATF_QualificationExecution.md#reluarea-etapelor-validate)
 
 ## Reguli, politici și memorie
 
@@ -96,7 +96,7 @@ Partidele offline complete și verificările combinatorii ale regulilor aparțin
 
 Folosiți un director extern pentru build și cache. `whist.auditOutput` selectează locul dovezilor, iar `whist.auditSource` identifică contextul sursei. Grupați taskurile afectate într-o singură invocare Gradle și păstrați checkpointuri la nivel de task.
 
-[Strategia de testare](README.md) · [Matrice modul × nivel](ATF_TestingGuide.md) · [Continuitatea comună a mesei](ATF_TableContinuity.md) · [Suite Web curente](../../release/WEB/README.md)
+[Strategia de testare](../README.md) · [Matrice modul × nivel](../ATF_TestingGuide.md) · [Continuitatea comună a mesei](ATF_TableContinuity.md) · [Suite Web curente](../../../release/WEB/README.md)
 
 <a id="bounded-matrix-inputs"></a>
 

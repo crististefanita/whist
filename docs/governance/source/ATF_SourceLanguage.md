@@ -6,9 +6,9 @@ Implementarea folosește engleza pe ambele ramuri documentare. Identificatorii, 
 
 ## Perimetru și clasificare
 
-[Verificatorul](../../atf-tests/tools/source-language.mjs) inventariază intrările de implementare versionate și neignorate, precum și sursele ignorate din responsabilitățile declarate din checkout-ul Git configurat. Verifică Java, JavaScript, PowerShell, Python, shell și scripturile de construire, plus comentariile din configurare, marcaj, CSS și `.gitignore`.
+[Verificatorul](../../../atf-tests/tools/source-language.mjs) inventariază intrările de implementare versionate și neignorate, precum și sursele ignorate din responsabilitățile declarate din checkout-ul Git configurat. Verifică Java, JavaScript, PowerShell, Python, shell și scripturile de construire, plus comentariile din configurare, marcaj, CSS și `.gitignore`.
 
-Livrabilele de release rămân observații imuabile, nu implementarea curentă. Distribuția iOS rămâne în afara calificării active a release-ului; ingineria nativă locală urmează [contractul iOS](../platform/ATF_iOSDelivery.md) separat.
+Livrabilele de release rămân observații imuabile, nu implementarea curentă. Distribuția iOS rămâne în afara calificării active a release-ului; ingineria nativă locală urmează [contractul iOS](../../platform/ATF_iOSDelivery.md) separat.
 
 | Intrare | Tratare obligatorie |
 |---|---|
@@ -30,7 +30,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: implementarea și datele localizate au responsabilități distincte</summary>
+<summary><strong>Legendă: implementarea și datele localizate au responsabilități distincte</strong></summary>
 
 - Clasificarea se face la limite lexicale, nu prin exceptarea unor fișiere întregi.
 - Aceeași politică se aplică edițiilor documentare în engleză și în română.
@@ -41,15 +41,15 @@ flowchart LR
 
 Rulați `node atf-tests/tools/source-language.mjs <checkout>` într-un mediu cu Node și Git. Codul de ieșire zero înseamnă lipsa abaterilor revizuite; doi înseamnă abateri în surse; unu înseamnă intrare invalidă sau eroare de execuție. JSON-ul conține inventarul real al fișierelor, diagnosticele și limita reviziei semantice.
 
-[Politica](../../config/source-language-policy.json) conține vocabular românesc revizuit, inclusiv forme ASCII. Câmpurile necunoscute ale politicii, vocabularele goale, intrările indirecte și fișierele lipsă nu pot autoriza o scanare goală cu succes. Schimbările politicii lingvistice și ale implementării participă la revizia protejată a modificărilor de teste.
+[Politica](../../../config/source-language-policy.json) conține vocabular românesc revizuit, inclusiv forme ASCII. Câmpurile necunoscute ale politicii, vocabularele goale, intrările indirecte și fișierele lipsă nu pot autoriza o scanare goală cu succes. Schimbările politicii lingvistice și ale implementării participă la revizia protejată a modificărilor de teste.
 
-- [Profilul execuției inventarului](../../config/source-language-inventory-profile.json) declară termenul inventarului complet separat de fixture-urile mici de lansare. Expirarea rămâne eșec de execuție; bugetul configurat nu elimină fișiere și nu relaxează politica limbii.
+- [Profilul execuției inventarului](../../../config/source-language-inventory-profile.json) declară termenul inventarului complet separat de fixture-urile mici de lansare. Expirarea rămâne eșec de execuție; bugetul configurat nu elimină fișiere și nu relaxează politica limbii.
 
 | Nivel | Responsabil și verificare independentă |
 |---|---|
-| Unitar | [Matricile lexicale](../../atf-tests/tools/source-language.test.mjs) acoperă comentarii, literali, interpolare, cuvinte din identificatori, argumente de diagnostic și respingerea politicilor fără Extent. |
-| Componentă | [Admiterea checkout-ului](../../atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageComponentTest.java) verifică inventare reale, acceptarea datelor localizate și respingerea textului de implementare în ambele ediții documentare. Extent păstrează intrările și comparațiile originale fără poze. |
-| Guvernanță | [Controlul sursei curente](../../atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java) inspectează checkout-ul Git configurat explicit. Execuția din copia intermediară verifică separat identitatea sursei și modificările concurente. |
+| Unitar | [Matricile lexicale](../../../atf-tests/tools/source-language.test.mjs) acoperă comentarii, literali, interpolare, cuvinte din identificatori, argumente de diagnostic și respingerea politicilor fără Extent. |
+| Componentă | [Admiterea checkout-ului](../../../atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageComponentTest.java) verifică inventare reale, acceptarea datelor localizate și respingerea textului de implementare în ambele ediții documentare. Extent păstrează intrările și comparațiile originale fără poze. |
+| Guvernanță | [Controlul sursei curente](../../../atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java) inspectează checkout-ul Git configurat explicit. Execuția din copia intermediară verifică separat identitatea sursei și modificările concurente. |
 
 ## Limitele reviziei
 

@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Costul deciziei se califică separat de forța strategică și de latența aplicației Android. [Colecția `cost`](../testing/ATF_Collections.md) exercită Normal, Hard și jucătorul independent pe observații publice rezultate din joc legal generat, la 2–8 cărți și patru jucători. Pregătirea folosește sesiunea reală și comenzi legale; distribuția completă rămâne în suportul testului, iar algoritmul primește mâna proprie și faptele publice.
+Costul deciziei se califică separat de forța strategică și de latența aplicației Android. [Colecția `cost`](../testing/execution/ATF_Collections.md) exercită Normal, Hard și jucătorul independent pe observații publice rezultate din joc legal generat, la 2–8 cărți și patru jucători. Pregătirea folosește sesiunea reală și comenzi legale; distribuția completă rămâne în suportul testului, iar algoritmul primește mâna proprie și faptele publice.
 
 [Profilul](../../config/whist-ai-cost-profile.json) declară înaintea execuției inițializările, repetările, încălzirea JVM și limitele de lucru, CPU și timp total. [CostProfile](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostProfile.java) îl validează o singură dată și păstrează identitatea octeților; refuză domenii incomplete, conversii implicite, depășiri numerice și limite nepozitive. Colecția este explicită și nu se adaugă regresiei implicite sau turneelor de învățare.
 
@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: ce intră în măsurare</summary>
+<summary><strong>Legendă: ce intră în măsurare</strong></summary>
 
 - Pregătirea jocului, încălzirea și publicarea fișierelor sunt în afara intervalului măsurat.
 - Intervalul include proiecția observației, apelul deciziei și citirea contoarelor.
@@ -73,4 +73,4 @@ Rezultatele păstrează profilul, versiunea Java, VM-ul, sistemul, arhitectura, 
 - **Dispozitiv:** distribuția latenței, consumul bateriei și acceptanța firului Android cer profil și măsurare pe mediul țintă.
 - **Strategie:** progresul cere separat [evaluarea rezervată](../learning/README.md), cu surse înghețate și criterii pe rol, adversar și loc; viteza și numărul lumilor nu demonstrează superioritate.
 
-[Componente AI](../testing/ATF_AiComponents.md) · [Colecții](../testing/ATF_Collections.md) · [Criterii deschise](../feedback/ATF_Ai.md)
+[Componente AI](../testing/components/ATF_AiComponents.md) · [Colecții](../testing/execution/ATF_Collections.md) · [Criterii deschise](../feedback/ATF_Ai.md)

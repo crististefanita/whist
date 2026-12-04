@@ -40,7 +40,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: fiecare trecere are un criteriu</summary>
+<summary><strong>Legendă: fiecare trecere are un criteriu</strong></summary>
 
 - Partida furnizează contextul, iar regresia cere o așteptare justificată independent.
 - Candidatul este identificat înaintea evaluării rezervate; revizia poate accepta, respinge sau cere un experiment nou, fără schimbarea retrospectivă a pragurilor.
@@ -58,7 +58,7 @@ O înfrângere motivează analiza, dar nu etichetează fiecare acțiune drept gr
 
 ### Din întrebare într-o regresie mică
 
-[Componentele AI](../testing/ATF_AiComponents.md) dețin construcția martorului legal și separarea actorului de oracol. Cazul păstrează condiția, frontiera unde regula încetează să se aplice și așteptarea demonstrabilă.
+[Componentele AI](../testing/components/ATF_AiComponents.md) dețin construcția martorului legal și separarea actorului de oracol. Cazul păstrează condiția, frontiera unde regula încetează să se aplice și așteptarea demonstrabilă.
 
 | Așteptare justificată | Ce poate demonstra |
 |---|---|
@@ -76,7 +76,7 @@ Acțiunea observată într-o partidă câștigată nu devine automat rezultatul 
 - Pentru un model ajustat pe date, păstrați ordinea caracteristicilor, normalizarea, coeficienții, domeniul și identitatea generării.
 - Verificați legalitatea, fallback-ul, anularea și costul; fixarea unui parametru nu dovedește singură progres strategic.
 
-Lansatorul verifică [inventarul complet al bazei](../testing/ATF_Collections.md#identitatea-completă-a-bazei-candidatului) și sursele alternative. O modificare live după captură aparține unui candidat nou; nu schimbă identitatea copiei deja executate.
+Lansatorul verifică [inventarul complet al bazei](../testing/execution/ATF_Collections.md#identitatea-completă-a-bazei-candidatului) și sursele alternative. O modificare live după captură aparține unui candidat nou; nu schimbă identitatea copiei deja executate.
 
 ## Cum comparăm jocurile
 
@@ -103,7 +103,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: evaluarea rezervată nu ajustează candidatul</summary>
+<summary><strong>Legendă: evaluarea rezervată nu ajustează candidatul</strong></summary>
 
 - [Registrul comun](ATF_EvaluationRegistry.md) verifică expunerea înaintea execuției.
 - Dacă rezultatul conduce la o nouă modificare, sursele și evaluarea se identifică din nou; lotul văzut rămâne expus, inclusiv după eșec sau mutarea corpusului.
@@ -139,7 +139,7 @@ Din rădăcina proiectului, pentru verificarea mică a regulilor și a contextul
 .\scripts\run-whist-collection.ps1 -Collection strategy
 ```
 
-[Catalogul colecțiilor](../testing/ATF_Collections.md) deține parametrii efectivi pentru regresie, arenă și evaluarea candidatului. Analiza și ajustarea citesc numai intrările de dezvoltare declarate; evaluarea rezervată are admitere proprie.
+[Catalogul colecțiilor](../testing/execution/ATF_Collections.md) deține parametrii efectivi pentru regresie, arenă și evaluarea candidatului. Analiza și ajustarea citesc numai intrările de dezvoltare declarate; evaluarea rezervată are admitere proprie.
 
 - În proiect: cod, reguli, scheme, componente și protocoale reutilizabile.
 - În arhiva configurată: partide JSON, selecții, calibrări, surse înghețate și decizii de promovare.

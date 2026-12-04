@@ -16,10 +16,10 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: aserțiuni comune și renderere separate</summary>
+<summary><strong>Legendă: aserțiuni comune și renderere separate</strong></summary>
 
-- [Portul neutru de observații](../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceObservation.java) și [oracolul de continuitate](../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceContinuity.java) sunt în fixture-urile core.
-- [Contractul comun al jocului](../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TablePhaseContract.java) deține populația și aserțiunile.
+- [Portul neutru de observații](../../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceObservation.java) și [oracolul de continuitate](../../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceContinuity.java) sunt în fixture-urile core.
+- [Contractul comun al jocului](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TablePhaseContract.java) deține populația și aserțiunile.
 - Testul APK îl apelează direct; fixture-ul Web importă aceeași sursă și furnizează ambele adaptoare.
 - Această comparație de politici nu simulează widgeturile Android, rasterizarea fonturilor sau emulatorul.
 
@@ -46,12 +46,12 @@ Adaptorul Web trece prin oracol și o trasare de faze limitată: licitare, acți
 
 | Nivel | Organizare APK și Web |
 |---|---|
-| Indexul surselor | [Afișaj Android](../../atf-test-android/src/test/java/atf/android/e2e/display/README.md) și [teste browser](../../atf-ui-browser/tests/README.md) folosesc același marcaj al contractului, niveluri și roluri de audit Given/When/Then. |
+| Indexul surselor | [Afișaj Android](../../../atf-test-android/src/test/java/atf/android/e2e/display/README.md) și [teste browser](../../../atf-ui-browser/tests/README.md) folosesc același marcaj al contractului, niveluri și roluri de audit Given/When/Then. |
 | Componente | Un Extent pentru fiecare colecție selectată, cu intrarea originală și comparații așteptat/observat; fără imagini ale produsului în componentele de continuitate. |
 | E2E | Puține parcursuri la un singur viewport lizibil; păstrați depunerile înainte/după, trecerile AI–om, colectarea, aserțiunile individuale și imaginile inline. |
 | Livrare | Indexul README folosește legături relative spre HTML-ul canonic. Dovezile refolosite păstrează identitatea, domeniul și verdictul original; nu redenumiți un rezultat de politică drept acceptanță a APK-ului instalat. |
 
-[Dosarul Web curent](../../release/WEB/README.md) separă artefactele componentelor de E2E. [Catalogul Android](../../release/README.md) păstrează dovezile imuabile ale release-urilor; un parcurs nativ neexecutat rămâne explicit neexecutat. Paritatea runtime și identitatea artefactelor sunt separate de revizia validatorului.
+[Dosarul Web curent](../../../release/WEB/README.md) separă artefactele componentelor de E2E. [Catalogul Android](../../../release/README.md) păstrează dovezile imuabile ale release-urilor; un parcurs nativ neexecutat rămâne explicit neexecutat. Paritatea runtime și identitatea artefactelor sunt separate de revizia validatorului.
 
 ## Bugetul E2E și proprietatea suitei
 
@@ -66,7 +66,7 @@ Politica de livrare cere una sau două mâini per joc E2E, la un singur viewport
 | Livrarea suitei | Indexul curent din `release/` leagă prin căi relative rapoartele canonice ale componentelor, rendererelor, guvernanței și E2E, cu selecție și proveniență explicite. |
 | Referințe istorice | Păstrați verdictele și octeții originali; un parcurs vechi peste buget nu devine o calificare primară curentă. |
 | Selecția imaginilor | Ambele adaptoare și publicatoare impun cel mult patru capturi normale și o imagine terminală de eșec. Checkpoint-urile semantice păstrează acțiunile, observațiile și aserțiunile originale fără o imagine suplimentară. |
-| Intenție executabilă comună | [Planul sanity](../../config/table-sanity-plan.json) furnizează ID-ul scenariului, rolurile ordonate, două mâini de câte o carte și proprietatea imaginilor pentru driverele Java și Web. Admiterea precedă interacțiunea cu dispozitivul sau browserul. |
+| Intenție executabilă comună | [Planul sanity](../../../config/table-sanity-plan.json) furnizează ID-ul scenariului, rolurile ordonate, două mâini de câte o carte și proprietatea imaginilor pentru driverele Java și Web. Admiterea precedă interacțiunea cu dispozitivul sau browserul. |
 
 ### Rolurile sanity pereche
 
@@ -86,4 +86,4 @@ Politica de livrare cere una sau două mâini per joc E2E, la un singur viewport
 
 Jurnalul nativ păstrează planul original la reluare. Cadrele lipsă, suplimentare, reordonate sau atribuite greșit sunt refuzate înaintea următoarei modificări a jurnalului ori publicării HTML finale. Componentele verifică aceste controale fără dispozitiv; un parcurs ilustrat califică numai platforma și viewport-ul executate efectiv.
 
-[Implementare și acceptanță rămasă](../feedback/ATF_CardUi_Extraction.md#ui-three-module-plan) separă core portabil, adaptorul Android și adaptorul Web. Cazurile specifice jocului rămân la joc; suportul neutru pentru fixture-uri și oracle-uri aparține testelor core.
+[Implementare și acceptanță rămasă](../../feedback/platform/ATF_CardUi_Extraction.md#ui-three-module-plan) separă core portabil, adaptorul Android și adaptorul Web. Cazurile specifice jocului rămân la joc; suportul neutru pentru fixture-uri și oracle-uri aparține testelor core.

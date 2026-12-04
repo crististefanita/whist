@@ -10,9 +10,9 @@
 
 - [Izolare E2E Android](Invoke-AtfAndroidDisposableUser.ps1) creează, deblochează și elimină un utilizator secundar temporar sub rezervarea activă a dispozitivului. Jurnalul persistent de deținere permite recuperarea pregătirii întrerupte; starea pachetului utilizatorului original este verificată înainte și după curățare. [Acceptanța APK-ului semnat](../atf-test-android/src/test/java/atf/android/e2e/release/README.md) definește frontiera datelor și raportarea.
 
-- [Agregarea componentelor Maven și Gradle](run-component-suites.ps1) compilează într-un staging propriu și execută suitele Maven primare, colecțiile aplicației și selecția JVM distinctă a bibliotecii UI comune. Taskurile Gradle selectate împart o singură lansare. Fiecare selecție păstrează un HTML Extent și receipt proprii. [Contractul auditului](../docs/reporting/ATF_Audit.md#agregarea-componentelor-pe-sursa-live) explică inventarul, refuzurile și separarea de calificarea APK-ului.
+- [Agregarea componentelor Maven și Gradle](run-component-suites.ps1) compilează într-un staging propriu și execută suitele Maven primare, colecțiile aplicației și selecția JVM distinctă a bibliotecii UI comune. Taskurile Gradle selectate împart o singură lansare. Fiecare selecție păstrează un HTML Extent și receipt proprii. [Contractul auditului](../docs/testing/reporting/ATF_Audit.md#agregarea-componentelor-pe-sursa-live) explică inventarul, refuzurile și separarea de calificarea APK-ului.
 
-- Pentru calificare incrementală, `-SourceRoot` indică snapshot-ul fixat și `-Groups` primește identificatorii selecțiilor care trebuie rulate. Lista omisă selectează toate grupurile. Parametrul -ReuseFrom indică dosarul anterior de componente. Lansatorul rulează grupurile cu intrări afectate sau dovezi invalide. [Regula de reutilizare](../docs/testing/ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă)
+- Pentru calificare incrementală, `-SourceRoot` indică snapshot-ul fixat și `-Groups` primește identificatorii selecțiilor care trebuie rulate. Lista omisă selectează toate grupurile. Parametrul -ReuseFrom indică dosarul anterior de componente. Lansatorul rulează grupurile cu intrări afectate sau dovezi invalide. [Regula de reutilizare](../docs/testing/execution/ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă)
 
 - [Uneltele de release](../release-tools/README.md) dețin RAG-ul consultativ, continuitatea identității de semnare și adaptoarele de publicare, descărcare și sincronizare locală. Lansatoarele comune de joc, Android și componente rămân aici.
 
@@ -36,7 +36,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: coordonare și implementare</summary>
+<summary><strong>Legendă: coordonare și implementare</strong></summary>
 
 - Un lansator alege modulele, parametrii și resursele.
 - Motorul și laboratorul dețin jocul și evaluarea offline, infrastructura Android deține dispozitivul, iar consumatorul raportării deține datele publicate.
@@ -47,11 +47,11 @@ flowchart LR
 
 | Operație | Intrare și contract |
 |---|---|
-| Reguli și evaluare offline | [run-whist-collection.ps1](run-whist-collection.ps1), cu [colecții și precondiții](../docs/testing/ATF_Collections.md). |
+| Reguli și evaluare offline | [run-whist-collection.ps1](run-whist-collection.ps1), cu [colecții și precondiții](../docs/testing/execution/ATF_Collections.md). |
 | Partide și perspective controlate | [Laboratorul AI](../whist-lab-app/ai-lab/README.md), cu lansatoarele `run-offline-*`. |
 | Calitatea proiectului | [run-atf-governance.ps1](run-atf-governance.ps1), cu [perimetru explicit](../docs/governance/README.md). |
-| Calificare Android semnată | [run-whist-signed-e2e.ps1](run-whist-signed-e2e.ps1) verifică dovada per grup și pregătește Maven înaintea rezervării. [Reluare și import](../docs/testing/ATF_QualificationExecution.md#rularea-și-reluarea-unui-flux-pe-apk-semnat) |
-| Scenarii pe dispozitiv | [Ghidul Android](../docs/testing/ATF_Android.md) și [matricea de ecrane](../docs/testing/ATF_Display.md). |
+| Calificare Android semnată | [run-whist-signed-e2e.ps1](run-whist-signed-e2e.ps1) verifică dovada per grup și pregătește Maven înaintea rezervării. [Reluare și import](../docs/testing/execution/ATF_QualificationExecution.md#rularea-și-reluarea-unui-flux-pe-apk-semnat) |
+| Scenarii pe dispozitiv | [Ghidul Android](../docs/testing/ATF_Android.md) și [matricea de ecrane](../docs/testing/reporting/ATF_Display.md). |
 
 ## Unde se află uneltele
 
@@ -74,7 +74,7 @@ Lansatorul componentelor folosește [opțiuni JVM limitate la suită](AtfCompone
 |---|---|---|
 | `run-whist-collection.ps1` | JDK selectat prin `JavaHome`, wrapper Gradle și cache JVM; protocol, candidat și corpus când colecția le cere. | Validează colecția și identitățile, pregătește copia și apelează Gradle cu `--offline`; raportează separat codul de ieșire. |
 | `run-documentation-governance.ps1` | JDK 21, dependențe Jackson în cache și JAR-urile Governance Kit/Core fixate în `lib/`. | [Verificare editorială](../docs/governance/ATF_Documentation.md#cli-pentru-guvernanța-documentației) pentru fișiere selectate sau inventarul complet. |
-| `run-atf-governance.ps1` | JDK, `mvn` disponibil, POM-uri și perechi JAR/POM; cache Maven pentru depozitul copiei. | Verifică APK-urile înainte de Maven și confruntă inventarele surselor și ale dosarului de release. În mod implicit rulează `AtfQualityGovernanceSuite`; `-GovernanceSuite AtfRagGovernanceSuite` lansează colecția offline, limitată, pentru RAG, lansator, integritatea rapoartelor și publicare. Fișierele temporare Maven și Surefire rămân în spațiul extern de calificare. În Windows, configurați un `WHIST_QUALIFICATION_TEMP_ROOT` extern, scurt și puțin adânc ca igienă pentru căile fixture-urilor JVM/JUnit/PowerShell imbricate; aceasta nu înlocuiește intrările complete ale fixture-ului sau un wrapper Maven executabil. Rularea RAG exportă un singur Extent HTML canonic, manifestul SHA-256 și fișierele JUnit auxiliare. Sunt acceptați doar acești doi selectori. [Contractul snapshot-ului](../docs/testing/ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven) · [Colecția RAG](../docs/testing/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph) |
+| `run-atf-governance.ps1` | JDK, `mvn` disponibil, POM-uri și perechi JAR/POM; cache Maven pentru depozitul copiei. | Verifică APK-urile înainte de Maven și confruntă inventarele surselor și ale dosarului de release. În mod implicit rulează `AtfQualityGovernanceSuite`; `-GovernanceSuite AtfRagGovernanceSuite` lansează colecția offline, limitată, pentru RAG, lansator, integritatea rapoartelor și publicare. Fișierele temporare Maven și Surefire rămân în spațiul extern de calificare. În Windows, configurați un `WHIST_QUALIFICATION_TEMP_ROOT` extern, scurt și puțin adânc ca igienă pentru căile fixture-urilor JVM/JUnit/PowerShell imbricate; aceasta nu înlocuiește intrările complete ale fixture-ului sau un wrapper Maven executabil. Rularea RAG exportă un singur Extent HTML canonic, manifestul SHA-256 și fișierele JUnit auxiliare. Sunt acceptați doar acești doi selectori. [Contractul snapshot-ului](../docs/testing/execution/ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven) · [Colecția RAG](../docs/testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph) |
 | `run-offline-*` | Uneltele și parametrii declarați de fiecare fișier; unele intrări folosesc căi locale explicite. | Execută protocolul acelei intrări; disponibilitatea uneltei nu se deduce din parsarea scriptului. |
 | Flux Android | Configurația ADB, binarul aplicației, rezervare și backup verificat. | [Contractul infrastructurii](../atf-test-android/README.md) delimitează transportul, comanda și observația. |
 
@@ -88,7 +88,7 @@ Lansatorul componentelor folosește [opțiuni JVM limitate la suită](AtfCompone
 
 [Lansatorul colecțiilor](run-whist-collection.ps1) deține validarea bazei și rezervarea evaluării. Uniformizarea precondițiilor și diagnosticului rămâne în [feedback-ul coordonării](../docs/feedback/ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor).
 
-- [Contractul bazei candidatului](../docs/testing/ATF_Collections.md#identitatea-completă-a-bazei-candidatului) validează inventarul complet, hash-urile și copia finală, cu migrare explicită a identității. Criteriile și rezultatele rămân distincte, iar configurația generală nu se umple cu identitățile unor experimente încheiate.
+- [Contractul bazei candidatului](../docs/testing/execution/ATF_Collections.md#identitatea-completă-a-bazei-candidatului) validează inventarul complet, hash-urile și copia finală, cu migrare explicită a identității. Criteriile și rezultatele rămân distincte, iar configurația generală nu se umple cu identitățile unor experimente încheiate.
 
 - [Registrul comun](../docs/learning/ATF_EvaluationRegistry.md) serializează rezervările și refuză suprapunerile evaluării între corpusuri. Lansatoarele de diagnostic înregistrează reutilizarea pentru învățare; o rulare întreruptă nu eliberează automat distribuțiile.
 

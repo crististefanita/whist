@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — granițele din diagramă</summary>
+<summary><strong>Legendă — granițele din diagramă</strong></summary>
 
 - Evaluatorul Node existent deține selecția după diff, citarea dovezilor și evaluarea agregată fără efecte laterale.
 - Poarta Java pentru dovezi verifică inventarul declarat în manifest înaintea rulării evaluatorului RAG.

@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și limita verificării</summary>
+<summary><strong>Legendă — responsabilitate și limita verificării</strong></summary>
 
 - Aceasta este o hartă de lectură, fără a reprezenta dependențe de build.
 - Alege aria care deține contractul, inspectează codul său și folosește nivelul de test și dovezi care observă schimbarea; guvernanța și feedback-ul mențin contractul rezultat și lacunele rămase.
@@ -33,7 +33,7 @@ flowchart LR
 | [Jucători AI](ai/README.md) | Cum se transformă informația permisă într-o decizie? |
 | [Învățare offline](learning/README.md) | Cum folosim corpusul, comparațiile și evaluarea rezervată? |
 | [Testare](testing/README.md) | Ce nivel, colecție și oracol verifică schimbarea? [Matrice modul × nivel](testing/ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare). |
-| [Raportare](reporting/README.md) | Cum păstrăm rezultatele și verificăm publicarea lor? |
+| [Raportare](testing/reporting/README.md) | Cum păstrăm rezultatele și verificăm publicarea lor? |
 | [Platformă](platform/README.md) | Cum integrăm bibliotecile binare, livrăm Android și verificăm adaptorul iOS local? |
 | [Guvernanță](governance/README.md) | Cum menținem calitatea codului, documentelor și schimbărilor? |
 | [Feedback](feedback/README.md) | Ce lacune sau calificări rămân deschise și cine le deține? |

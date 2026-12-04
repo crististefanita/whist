@@ -67,6 +67,6 @@ Scalările sunt fixe în prototip, inclusiv `size/8` și `position/3`. Extindere
 4. Verificați separat oferta interzisă a ultimului jucător și observația permisă a API-ului complet; testul predictorului nu califică singur decizia publică.
 5. Introduceți integrarea în manifestul candidatului și aplicați [protocolul offline](../../../../docs/learning/README.md) înaintea promovării.
 
-Acest director nu declară o suită proprie de integrare. [Colecția research](../../../../docs/testing/ATF_Collections.md) execută numai cazurile declarate în catalog și Gradle; ea nu adaptează sau include automat acest prototip.
+Acest director nu declară o suită proprie de integrare. [Colecția research](../../../../docs/testing/execution/ATF_Collections.md) execută numai cazurile declarate în catalog și Gradle; ea nu adaptează sau include automat acest prototip.
 
 [Alternative izolate de sursă](../bid-models/README.md) · [Semantica modelelor și YAML-urilor](../../../../docs/ai/ATF_RulesConfiguration.md)

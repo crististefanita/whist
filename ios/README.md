@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilități la execuție și verificare</summary>
+<summary><strong>Legendă — responsabilități la execuție și verificare</strong></summary>
 
 - Aplicația de producție conține rendererul comun, fonturile, cărțile și motorul.
 - Puntea Java–nativ anterioară și GameStore sunt limitate la ținta de teste de referință; nu sunt un al doilea runtime de producție.
@@ -92,6 +92,6 @@ Pentru ținta completă de teste de referință, pregătiți distribuția J2ObjC
 | E2E nativ | Un parcurs lizibil la patru jucători pentru profil, joc manual/AutoGame, scor/istoric și redeschidere; un caz de acceptanță cu checkpoint comun pentru randare RO/EN normală și mărită, inclusiv acces orizontal la o mână lungă. Fiecare caz păstrează cel mult patru capturi normale. |
 | Componente de referință | Motorul tradus și formatul checkpoint-ului prototipului rămân verificate independent, fără a înlocui rendererul de producție. |
 
-Implementarea și calificarea sunt distincte. [IOS-01 și IOS-02](../docs/feedback/ATF_iOS.md) rămân deschise pentru acceptanța Android–iOS lipsă sau nemăsurată; bundle-ul comun singur nu demonstrează geometrie desenată egal pe orice dispozitiv.
+Implementarea și calificarea sunt distincte. [IOS-01 și IOS-02](../docs/feedback/platform/ATF_iOS.md) rămân deschise pentru acceptanța Android–iOS lipsă sau nemăsurată; bundle-ul comun singur nu demonstrează geometrie desenată egal pe orice dispozitiv.
 
 [Scopul platformei](../docs/platform/ATF_iOSDelivery.md) · [Strategia comună de testare](../docs/testing/ATF_TestingGuide.md) · [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)

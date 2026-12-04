@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: publicare și acceptare</summary>
+<summary><strong>Legendă: publicare și acceptare</strong></summary>
 
 - O înregistrare poate descrie succes, eșec sau refuzul execuției.
 - Acceptarea cere controalele stabilite de scop; simpla existență a unui HTML sau trecerea JUnit nu actualizează implicit acceptanța.
@@ -36,7 +36,7 @@ Datele lipsă rămân marcate explicit. Un timp estimat, o identitate citită ul
 
 ## Identitate și momentul măsurării
 
-Descriptorul separă datele capturate la execuție de cele verificate la revizia offline. În [whist_ui_handoff.py](../../atf-test-android/tools/whist_ui_handoff.py), un JAR identificat din classpath-ul nativ poate avea hash disponibil numai la revizie; acel hash nu devine retrospectiv o măsurătoare de la execuție.
+Descriptorul separă datele capturate la execuție de cele verificate la revizia offline. În [whist_ui_handoff.py](../../../atf-test-android/tools/whist_ui_handoff.py), un JAR identificat din classpath-ul nativ poate avea hash disponibil numai la revizie; acel hash nu devine retrospectiv o măsurătoare de la execuție.
 
 - Păstrați momentul și sursa fiecărei identități, inclusiv când informația originală lipsește.
 - Corelați revizia interactivă cu hash-ul exact al HTML-ului verificat.
@@ -74,7 +74,7 @@ Descriptorul separă datele capturate la execuție de cele verificate la revizia
 | Metadate ale distribuției | Indexul și manifestul integrității rămân compacte, cu rol verificabil pentru navigare ori guvernanță; nu substituie inputul, comparațiile sau observațiile accesibile în HTML. |
 | Dovadă unică încă externă | Păstrată până la publicarea completă; dependența rămâne explicită în feedback. |
 
-[Publicatorul Android](../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisher.java) include PNG-urile, manifestul și corpurile text furnizate ori declarate de checkpoint-uri. [Suitele de componentă migrate](../testing/ATF_DisplayComponents.md#familii-care-folosesc-același-audit) includ inputurile și comparațiile capturate; selecțiile fără adaptor păstrează calificarea distinctă a auditului.
+[Publicatorul Android](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisher.java) include PNG-urile, manifestul și corpurile text furnizate ori declarate de checkpoint-uri. [Suitele de componentă migrate](../components/ATF_DisplayComponents.md#familii-care-folosesc-același-audit) includ inputurile și comparațiile capturate; selecțiile fără adaptor păstrează calificarea distinctă a auditului.
 
 - **Istoric:** rapoartele native produse înaintea acestei încorporări păstrează anexele unice; schimbarea publicatorului nu le actualizează retrospectiv.
 - **Moment:** hash-ul și corpul text provin din aceeași citire la publicare; acest moment rămâne distinct de execuția Android și de revizia ulterioară.
@@ -84,8 +84,8 @@ Descriptorul separă datele capturate la execuție de cele verificate la revizia
 
 | Implementare | Contract și limită |
 |---|---|
-| [whist_ui_handoff.py](../../atf-test-android/tools/whist_ui_handoff.py) | Implementează republicarea offline, cu descriptor și rădăcină externă. Tipul său de înregistrare nu trebuie folosit pentru a pretinde o nouă execuție Android. |
-| [WhistExtentFeedback](../../atf-test-android/src/main/java/atf/android/whist/evidence/WhistExtentFeedback.java) | Publică indexul unei rulări auditate în spațiul extern indexes. Rădăcina de handoff și directorul indexului sunt configurabile; directorul sursă nu este o destinație validă. |
-| [Componentele predării](../../atf-test-android/tools/test_whist_ui_handoff.py) | Verifică refuzul datelor corupte și păstrarea acceptanței la eșec ori republicare veche. Indexul Java indică ultima publicare auditată; descriptorul și pointerul pe scop stabilesc acceptanța, inclusiv când ultima încercare a eșuat. |
+| [whist_ui_handoff.py](../../../atf-test-android/tools/whist_ui_handoff.py) | Implementează republicarea offline, cu descriptor și rădăcină externă. Tipul său de înregistrare nu trebuie folosit pentru a pretinde o nouă execuție Android. |
+| [WhistExtentFeedback](../../../atf-test-android/src/main/java/atf/android/whist/evidence/WhistExtentFeedback.java) | Publică indexul unei rulări auditate în spațiul extern indexes. Rădăcina de handoff și directorul indexului sunt configurabile; directorul sursă nu este o destinație validă. |
+| [Componentele predării](../../../atf-test-android/tools/test_whist_ui_handoff.py) | Verifică refuzul datelor corupte și păstrarea acceptanței la eșec ori republicare veche. Indexul Java indică ultima publicare auditată; descriptorul și pointerul pe scop stabilesc acceptanța, inclusiv când ultima încercare a eșuat. |
 
-[Arhitectura publicării](README.md) · [Contractul Android](ATF_Android.md) · [Criterii pentru handoff](../feedback/ATF_Reporting.md)
+[Arhitectura publicării](README.md) · [Contractul Android](ATF_Android.md) · [Criterii pentru handoff](../../feedback/ATF_Reporting.md)

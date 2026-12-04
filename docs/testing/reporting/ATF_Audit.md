@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: același conținut, verificări distincte</summary>
+<summary><strong>Legendă: același conținut, verificări distincte</strong></summary>
 
 - Auditul datelor verifică proprietatea și valorile publicate.
 - Revizia interactivă verifică accesul la acele valori, capturi și stări ale prezentării; ea nu execută din nou jocul.
@@ -50,9 +50,9 @@ Pentru fiecare proprietate, oracolul auditului citește sursa originală și loc
 
 Implementarea verificării este legată de contractul exercitat:
 
-- [LearningReportHtmlAudit](../../atf-tests/src/main/java/atf/tests/learning/LearningReportHtmlAudit.java) confruntă datele și scopul HTML-ului cu înregistrările selectate.
-- [LearningRunReportContractTest](../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) verifică publicarea și mutațiile deliberate ale datelor.
-- [AndroidInlineScreenshotReportContractTest](../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) verifică încorporarea PNG prin contractul public.
+- [LearningReportHtmlAudit](../../../atf-tests/src/main/java/atf/tests/learning/LearningReportHtmlAudit.java) confruntă datele și scopul HTML-ului cu înregistrările selectate.
+- [LearningRunReportContractTest](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) verifică publicarea și mutațiile deliberate ale datelor.
+- [AndroidInlineScreenshotReportContractTest](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) verifică încorporarea PNG prin contractul public.
 
 ## Calificarea unui producător
 
@@ -66,7 +66,7 @@ Un E2E ilustrat în navigator urmărește un singur viewport lizibil și un flux
 | Timp | Păstrează intervalul original observat separat de timpul execuției publicării. |
 | Capturi | Păstrează dimensiunile originale în pixeli și pasul producător, inclusiv referințele la PNG-uri identice stocate o singură dată în același HTML; `Overview` rămâne standard. |
 
-[Componentele publicării](../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) exercită pașii ordonați, proprietatea stărilor înainte/după, imaginile inline, rândurile explicite de aserțiuni și refuzul anterior publicării. Aserțiunile goale sau lipsă, stările originale absente, ID-urile duplicate și rezultatele contradictorii ale pasului/cazului nu pot produce un raport HTML acceptat. Intrările istorice agregate sunt etichetate drept rezumate în locul prezentării retroactive ca parcursuri înregistrate.
+[Componentele publicării](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) exercită pașii ordonați, proprietatea stărilor înainte/după, imaginile inline, rândurile explicite de aserțiuni și refuzul anterior publicării. Aserțiunile goale sau lipsă, stările originale absente, ID-urile duplicate și rezultatele contradictorii ale pasului/cazului nu pot produce un raport HTML acceptat. Intrările istorice agregate sunt etichetate drept rezumate în locul prezentării retroactive ca parcursuri înregistrate.
 
 Fiecare producător se califică pe suprafața API efectiv folosită. Trecerea unui publicator nu califică implicit alt adaptor sau revizia sa interactivă.
 
@@ -78,15 +78,15 @@ Fiecare producător se califică pe suprafața API efectiv folosită. Trecerea u
 
 ### Inventarul guvernat al producătorilor
 
-[Inventarul producătorilor](../../config/report-producers.json) identifică fiecare constructor direct al rendererului Extent sau de rezervă din sursele Java guvernate. [Componentele inventarului](../../atf-tests/src/test/java/atf/tests/governance/source/reporting/ReportProducerInventoryComponentTest.java) parsează sintaxa, reconciliază populația exactă și verifică metodele de calificare declarate. Emitenții noi, duplicați, expirați sau necalificați opresc controlul; rendererii sintetici ai testelor sunt clasificați explicit drept fixture-uri.
+[Inventarul producătorilor](../../../config/report-producers.json) identifică fiecare constructor direct al rendererului Extent sau de rezervă din sursele Java guvernate. [Componentele inventarului](../../../atf-tests/src/test/java/atf/tests/governance/source/reporting/ReportProducerInventoryComponentTest.java) parsează sintaxa, reconciliază populația exactă și verifică metodele de calificare declarate. Emitenții noi, duplicați, expirați sau necalificați opresc controlul; rendererii sintetici ai testelor sunt clasificați explicit drept fixture-uri.
 
 | Graniță | Contract de calificare și refuz |
 |---|---|
-| Producătorul comun Jupiter | [Controalele de execuție reală](../../atf-test-android/src/test/java/atf/android/component/AndroidComponentReportContractTest.java) acoperă PASS, aserțiune eșuată, eroare de execuție, execuție abandonată, lipsa aserțiunilor din corp și invocări parametrice distincte prin Extent și rendererul de rezervă. Valorile și cauzele originale integrale rămân în HTML. |
-| Puntea Gradle | [Componentele punții](../../whist-lab-app/test-audit/src/test/java/atf/gradle/audit/GradleAuditBridgeComponentTest.java) reconciliază identitățile JUnit independente cu HTML și refuză adaptoarele lipsă, invocările pierdute, comparațiile șterse și chitanțele duplicate. |
-| Decoratorul raportului de joc | [Componentele publicării](../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) păstrează comparațiile integrale ale fiecărui proprietar, eșecul final și corpul obligatoriu pentru fiecare politică de detaliu și renderer declarate. |
-| Publicatorul traseului Android | [Componentele traseului](../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java) păstrează acțiunile, observațiile, comparațiile și cauzele de eșec originale; imaginile și intrările obligatorii lipsă sunt refuzate. |
-| Publicatorul browserului | [Componentele browserului](../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) păstrează stările înainte/după ordonate, comparațiile și proprietarii imaginilor; intrările incorecte sau contradictorii sunt refuzate înainte de crearea HTML. |
+| Producătorul comun Jupiter | [Controalele de execuție reală](../../../atf-test-android/src/test/java/atf/android/component/AndroidComponentReportContractTest.java) acoperă PASS, aserțiune eșuată, eroare de execuție, execuție abandonată, lipsa aserțiunilor din corp și invocări parametrice distincte prin Extent și rendererul de rezervă. Valorile și cauzele originale integrale rămân în HTML. |
+| Puntea Gradle | [Componentele punții](../../../whist-lab-app/test-audit/src/test/java/atf/gradle/audit/GradleAuditBridgeComponentTest.java) reconciliază identitățile JUnit independente cu HTML și refuză adaptoarele lipsă, invocările pierdute, comparațiile șterse și chitanțele duplicate. |
+| Decoratorul raportului de joc | [Componentele publicării](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) păstrează comparațiile integrale ale fiecărui proprietar, eșecul final și corpul obligatoriu pentru fiecare politică de detaliu și renderer declarate. |
+| Publicatorul traseului Android | [Componentele traseului](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java) păstrează acțiunile, observațiile, comparațiile și cauzele de eșec originale; imaginile și intrările obligatorii lipsă sunt refuzate. |
+| Publicatorul browserului | [Componentele browserului](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) păstrează stările înainte/după ordonate, comparațiile și proprietarii imaginilor; intrările incorecte sau contradictorii sunt refuzate înainte de crearea HTML. |
 | Agregatul XML vechi | Intrarea de compatibilitate refuză calificarea: totalurile nu pot reconstitui comparațiile originale ale componentelor. Folosiți HTML-ul canonic al suitelor și traseele capturate. |
 
 | Rezultat sau identitate | Regula de păstrare |
@@ -102,7 +102,7 @@ Calificarea inventarului nu certifică interactivitatea browserului, pixelii nat
 
 ## Agregarea componentelor pe sursa live
 
-[Lansatorul componentelor](../../scripts/run-component-suites.ps1) execută intrările primare de componentă din [catalogul Maven](../../config/atf-test-suites.json), colecțiile Gradle declarate ale aplicației și selecția distinctă a bibliotecii UI comune. Compilarea și cache-ul Maven aparțin unei copii TMP; fiecare modul și selecție Gradle produce propriul HTML Extent cu invocări distincte, comparațiile evaluate și proveniența surselor. Rapoartele Gradle nu se concatenează într-un raport sintetic.
+[Lansatorul componentelor](../../../scripts/run-component-suites.ps1) execută intrările primare de componentă din [catalogul Maven](../../../config/atf-test-suites.json), colecțiile Gradle declarate ale aplicației și selecția distinctă a bibliotecii UI comune. Compilarea și cache-ul Maven aparțin unei copii TMP; fiecare modul și selecție Gradle produce propriul HTML Extent cu invocări distincte, comparațiile evaluate și proveniența surselor. Rapoartele Gradle nu se concatenează într-un raport sintetic.
 
 ```mermaid
 flowchart LR
@@ -114,13 +114,13 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: execuție nouă și captură originală</summary>
+<summary><strong>Legendă: execuție nouă și captură originală</strong></summary>
 
 - Receipt-ul JUnit este independent de receipt-ul publicat în HTML.
-- [Confruntarea](../../atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java) refuză identități lipsă, suplimentare ori duplicate și verdicte diferite; totalurile egale nu sunt suficiente.
+- [Confruntarea](../../../atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java) refuză identități lipsă, suplimentare ori duplicate și verdicte diferite; totalurile egale nu sunt suficiente.
 - Fiecare responsabil primar de componente are un HTML canonic, propriul receipt și inventarul comun al surselor.
 - Receipt-ul de componente pe sursă declară separat `apkQualification`; asocierea cu APK-ul cere calificarea candidatului.
-- [Indexul versiunii active](../../release/README.md) păstrează rapoartele și identitățile concrete.
+- [Indexul versiunii active](../../../release/README.md) păstrează rapoartele și identitățile concrete.
 
 </details>
 
@@ -144,17 +144,17 @@ Rezultatele rămân externe. Copierea selectivă în dosarul unei livrări păst
 
 ### Integritatea inventarului
 
-[Inventarul comun](../../scripts/Get-AtfSourceInputs.ps1) alimentează lansatoarele de componente și guvernanță. Directoarele generate se exclud la granițele proiectului și modulelor declarate; dosarul de livrare se exclude numai la rădăcina proiectului. Numele unui pachet nu justifică omiterea sursei: segmente precum `release`, `target` și `build` rămân inventariate în arborii sursă, inclusiv rădăcinile Maven configurate și cele suplimentare din politică.
+[Inventarul comun](../../../scripts/Get-AtfSourceInputs.ps1) alimentează lansatoarele de componente și guvernanță. Directoarele generate se exclud la granițele proiectului și modulelor declarate; dosarul de livrare se exclude numai la rădăcina proiectului. Numele unui pachet nu justifică omiterea sursei: segmente precum `release`, `target` și `build` rămân inventariate în arborii sursă, inclusiv rădăcinile Maven configurate și cele suplimentare din politică.
 
-Manifestul include și fișierele fără extensie, precum înregistrările extensiilor. Căile indirecte neinventariate sunt refuzate. [Controalele inventarului](../../atf-tests/src/test/java/atf/tests/governance/support/LauncherSourceInventoryComponentTest.java) confruntă populația Java declarată și detectează adăugări, ștergeri și modificări.
+Manifestul include și fișierele fără extensie, precum înregistrările extensiilor. Căile indirecte neinventariate sunt refuzate. [Controalele inventarului](../../../atf-tests/src/test/java/atf/tests/governance/support/LauncherSourceInventoryComponentTest.java) confruntă populația Java declarată și detectează adăugări, ștergeri și modificări.
 
 O corecție ulterioară a inventarului produce o identitate nouă; nu rescrie amprenta unei execuții istorice.
 
-[Copierea în staging](../../scripts/Copy-AtfSourceInputs.ps1) folosește chiar manifestul capturat, fără o a doua listă de excluderi după numele directorului. Hash-ul fiecărei copii trebuie să coincidă cu intrarea; o modificare intervenită înaintea compilării este refuzată.
+[Copierea în staging](../../../scripts/Copy-AtfSourceInputs.ps1) folosește chiar manifestul capturat, fără o a doua listă de excluderi după numele directorului. Hash-ul fiecărei copii trebuie să coincidă cu intrarea; o modificare intervenită înaintea compilării este refuzată.
 
 ## Citirea unui raport
 
-[Puntea Gradle](../testing/ATF_GradleComponents.md) aplică aceleași contracte pentru JUnit 4, cu identitatea originală a parametrizării și context capturat înaintea comparației. Intenția publicării este metadată provenită din execuție și se verifică separat de HTML; un profil fără HTTP nu inventează transport. XML-ul rămâne numai oracol temporar pentru selecțiile migrate.
+[Puntea Gradle](../components/ATF_GradleComponents.md) aplică aceleași contracte pentru JUnit 4, cu identitatea originală a parametrizării și context capturat înaintea comparației. Intenția publicării este metadată provenită din execuție și se verifică separat de HTML; un profil fără HTTP nu inventează transport. XML-ul rămâne numai oracol temporar pentru selecțiile migrate.
 
 README-ul dosarului indică întâi raportul canonic, scopul și identitatea verificată. HTML-ul păstrează datele necesare verdictului; README-ul orientează cititorul și explică selecția, suprapunerile și dovezile auxiliare justificate.
 
@@ -184,9 +184,9 @@ Revizia acoperă ramurile declarate. Reducerea la o probă reprezentativă cere 
 
 ## Admiterea livrabilului detașat
 
-[StandaloneReportContract](../../atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java) verifică fișierul detașat față de SHA-256 original calificat și refuză resurse de audit externe, anexe XML și capturi încorporate fără destinație. Recalcularea hash-ului unui raport modificat nu autorizează o dependență externă. Valorile modificate sau proprietarii reasociați invalidează sigiliul original.
+[StandaloneReportContract](../../../atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java) verifică fișierul detașat față de SHA-256 original calificat și refuză resurse de audit externe, anexe XML și capturi încorporate fără destinație. Recalcularea hash-ului unui raport modificat nu autorizează o dependență externă. Valorile modificate sau proprietarii reasociați invalidează sigiliul original.
 
-[Cititorul offline](../../atf-ui-browser/tests/review-detached-reports.mjs) consumă un manifest care acoperă fiecare producător primar din [inventar](../../config/report-producers.json). Copiază numai HTML, blochează rețeaua și verifică fila `Overview` standard, proprietarul original, ultima comparație, ultimul corp integral, imaginea încorporată și revenirea la același proprietar. Cititorul înregistrează propriul verdict al reviziei fără să schimbe PASS, FAIL, eroarea sau abandonul producătorului.
+[Cititorul offline](../../../atf-ui-browser/tests/review-detached-reports.mjs) consumă un manifest care acoperă fiecare producător primar din [inventar](../../../config/report-producers.json). Copiază numai HTML, blochează rețeaua și verifică fila `Overview` standard, proprietarul original, ultima comparație, ultimul corp integral, imaginea încorporată și revenirea la același proprietar. Cititorul înregistrează propriul verdict al reviziei fără să schimbe PASS, FAIL, eroarea sau abandonul producătorului.
 
 - **Execuție:** director extern nou, browser explicit, executabil Java și classpath calificat; UTF-8 la granița Java/Node.
 - **Dovezi separate:** jurnalele auxiliare ori recipisele semnăturii cer scop declarat și nu substituie valori necesare auditului HTML.
@@ -223,7 +223,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: rezultatul testului și rezultatul publicării</summary>
+<summary><strong>Legendă: rezultatul testului și rezultatul publicării</strong></summary>
 
 - Publicarea nu rescrie rezultatele JUnit și nu transformă o comparație eșuată în PASS.
 - Jurnalul capturilor și chitanța JUnit originală rămân independente de promovarea HTML.
@@ -237,7 +237,7 @@ flowchart LR
 | `VERIFY` | Verifică dimensiunea artefactului, inventarul declarat și octeții neschimbați. Sigiliile consumatorului citesc incremental fișierul; nu materializează încă un șir HTML complet. |
 | `PROMOTE` | Folosește coordonatorul comun de publicare atomică după verificare. |
 
-- [Profilul de memorie](../../config/report-heap-profile.json) declară profilul de bază și variante independente pentru volumul comparațiilor, volumul corpurilor și densitatea eșecurilor, sub același heap al procesului copil, timeout și limită de artefact. Procese izolate verifică fiecare comparație eșuată, valorile complete între părțile corpurilor și payload-uri PNG inline repetate. Fixture-urile nu se numără ca invocări JUnit suplimentare sau poze ale produsului.
+- [Profilul de memorie](../../../config/report-heap-profile.json) declară profilul de bază și variante independente pentru volumul comparațiilor, volumul corpurilor și densitatea eșecurilor, sub același heap al procesului copil, timeout și limită de artefact. Procese izolate verifică fiecare comparație eșuată, valorile complete între părțile corpurilor și payload-uri PNG inline repetate. Fixture-urile nu se numără ca invocări JUnit suplimentare sau poze ale produsului.
 
 - Producătorul împarte textul obligatoriu folosind aceeași limită transmisă rendererului. Etichetele fragmentelor nu dovedesc valorile complete: un oracol incremental independent verifică fiecare proprietar și sufix original între fragmente și respinge trunchierea la preview chiar dacă inventarul încă se potrivește.
 

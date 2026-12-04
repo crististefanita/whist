@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: contractul precede instrumentul</summary>
+<summary><strong>Legendă: contractul precede instrumentul</strong></summary>
 
 - Nivelul depinde de colaborarea reală necesară verificării.
 - Un fișier arhivat, un raport sau numele pachetului nu transformă un test într-o execuție E2E.
@@ -73,7 +73,7 @@ Motorul folosește JUnit JVM prin [configurația proprie](../../whist-lab-app/ga
 |---|---|---|---|
 | Reguli și scor | Unitar sau componentă, după API-ul exercitat | Legalitate, levate, puncte, serii și limite | JVM, fără Android. |
 | Sesiune și restaurare | Componentă | Comenzi, tranziții și respingerea unei stări inconsistente | Situații legale controlate. |
-| Politici AI | Componentă | Observația permisă, decizia și proprietățile justificate independent | [Proiectarea testelor AI](ATF_AiComponents.md). |
+| Politici AI | Componentă | Observația permisă, decizia și proprietățile justificate independent | [Proiectarea testelor AI](components/ATF_AiComponents.md). |
 | Costul deciziei | Componentă și integrare între observație și cele două API-uri AI | Lucru, CPU, legalitate și determinism pe poziții generate | [Profil JVM explicit](../ai/ATF_CostQualification.md); fără latență Android sau verdict strategic. |
 | Partidă simulată | Integrare de domeniu | Colaborarea politicilor cu motorul și oracolul până la scorul final | Distribuții și locuri declarate. |
 | Geometrie și texte Android | Unitar sau componentă JVM | Dimensiuni, regiuni, localizare și modele de prezentare | [Testele aplicației](../../whist-lab-app/app/src/test/java/ro/whistlab/app). |
@@ -86,10 +86,10 @@ Un turneu este o evaluare de politică, cu populație și criterii proprii. Num�
 | Axă | Întrebarea la care răspunde | Sursa contractului |
 |---|---|---|
 | Nivel | Ce limită este verificată? | Acest ghid și declarațiile executabile. |
-| Colecție | De ce și când rulăm selecția? | [Catalogul colecțiilor](ATF_Collections.md). |
+| Colecție | De ce și când rulăm selecția? | [Catalogul colecțiilor](execution/ATF_Collections.md). |
 | Mediu | Ce resurse reale sunt necesare? | JVM, copie temporară sau dispozitiv rezervat explicit. |
 | Canal | Ce observație verificăm? | Interfață, API ori combinația declarată. |
-| Publicare | Ce invocări și date prezentăm? | [Contractul datelor publicate](../reporting/ATF_Audit.md). |
+| Publicare | Ce invocări și date prezentăm? | [Contractul datelor publicate](reporting/ATF_Audit.md). |
 
 `quick`, `regression`, `strategy` și `learning` sunt scopuri de selecție. Republicarea unui jurnal Android este o verificare a adaptorului de publicare; nu execută din nou interacțiunile istorice.
 
@@ -120,8 +120,8 @@ Rezultatele se păstrează în afara surselor. Testele unitare nu sunt obligate 
 - **Echivalență:** mapați cazul vechi la cazurile noi prin proprietate și identitate; păstrați situația nominală, refuzul și vecinul sănătos.
 - **Izolare:** fixture-ul schimbă intrarea ori observația controlată, iar așteptarea provine din regulă sau oracol independent. Nu folosiți rezultatul implementării ca expected.
 - **Ordine:** temporizarea injectată verifică succesiunea evenimentelor; un somn real sau un retry nu înlocuiește dovada opririi la eșec.
-- **Selecție:** rulați punctul de intrare real al suitei și confruntați [inventarul execuției](ATF_Collections.md#inventarul-unei-selecții); fișierul mutat trebuie compilat și selectat efectiv.
+- **Selecție:** rulați punctul de intrare real al suitei și confruntați [inventarul execuției](execution/ATF_Collections.md#inventarul-unei-selecții); fișierul mutat trebuie compilat și selectat efectiv.
 
-Componentele oracolului și sanity-ul nativ califică frontiere diferite. [Ghidul afișajului](ATF_Display.md) deține selecția nativă rămasă, iar [guvernanța schimbării testelor](../governance/ATF_TestChanges.md) deține retragerea cazurilor fără pierderea contractului.
+Componentele oracolului și sanity-ul nativ califică frontiere diferite. [Ghidul afișajului](reporting/ATF_Display.md) deține selecția nativă rămasă, iar [guvernanța schimbării testelor](../governance/ATF_TestChanges.md) deține retragerea cazurilor fără pierderea contractului.
 
-[Colecții și comenzi](ATF_Collections.md) · [Verificarea partidei](ATF_Gameplay.md) · [Guvernanța calității](../governance/README.md)
+[Colecții și comenzi](execution/ATF_Collections.md) · [Verificarea partidei](components/ATF_Gameplay.md) · [Guvernanța calității](../governance/README.md)

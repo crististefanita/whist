@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: prioritatea obiectivelor</summary>
+<summary><strong>Legendă: prioritatea obiectivelor</strong></summary>
 
 - Legalitatea precedă orice intenție.
 - Fezabilitatea folosește limite publice și certificate în domeniul lor; o estimare de rollout nu este o demonstrație că un contract este imposibil sau o mutare este universal sigură.
@@ -50,7 +50,7 @@ Ordinea runtime și cuantificatorii certificatelor sunt definiți în [modelul d
 - [ContextualHonorDiscardTest](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/ContextualHonorDiscardTest.java) verifică frontierele regulilor prin martori legali și schimbări controlate ale necesarului.
 - [BidConditioningTest](https://github.com/crististefanita/whist/blob/main/whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/BidConditioningTest.java) verifică acoperirea onorurilor, flexibilitatea oferită de atu la culori scurte, dovezile din licitații legale, excluderea licitației finale ilegale, reconstruirea din cărți jucate în levata curentă și în cele încheiate, oprirea după eșantionul efectiv și comportamentul neutru în afara domeniului calibrat: Whist românesc 1–8–1, patru locuri.
 - [ContractEndgameTest](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/ContractEndgameTest.java) verifică faptul că atuul întors și cărțile jucate nu reapar în distribuțiile ascunse și că lipsurile publice restrâng lumile generate.
-- [Proiectarea componentelor](../testing/ATF_AiComponents.md) delimitează observația actorului și oracolul.
+- [Proiectarea componentelor](../testing/components/ATF_AiComponents.md) delimitează observația actorului și oracolul.
 - [Jucătorul independent](../../whist-lab-app/ai-lab/README.md) are implementare și utilitate separate.
 
 O recomandare contextuală devine garanție numai dacă este demonstrată în domeniul declarat. Bugetul epuizat, o enumerare incompletă sau o simplă medie favorabilă păstrează statutul de estimare.

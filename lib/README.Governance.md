@@ -26,7 +26,7 @@ Testele locale invocă regulile comune și își păstrează fixture-urile negat
 
 ## Mentenanță
 
-Consultați [contractul de distribuire și acceptanță](../docs/ATF_Governance_Library.md) pentru responsabilități, verificarea binarului încărcat și limitele dovezilor. Modificările algoritmilor și regresiile lor se întrețin la producător; politicile de produs rămân locale.
+Consultați [contractul de distribuire și acceptanță](../docs/governance/ATF_Governance_Library.md) pentru responsabilități, verificarea binarului încărcat și limitele dovezilor. Modificările algoritmilor și regresiile lor se întrețin la producător; politicile de produs rămân locale.
 
 ## Limita curentă a analizei surselor
 
@@ -36,4 +36,4 @@ Consultați [contractul de distribuire și acceptanță](../docs/ATF_Governance_
 | Governance Kit | Loturi admise de surse, fapte sintactice, reguli reutilizabile și diagnostice |
 | Whist | Praguri, identități ale adnotărilor și protocolul dovezilor |
 
-[Ghidul integrării](../docs/ATF_Governance_Library.md#source-analysis-and-native-policy) consemnează aceste granițe și acceptanța nativă controlată.
+[Ghidul integrării](../docs/governance/ATF_Governance_Library.md#source-analysis-and-native-policy) consemnează aceste granițe și acceptanța nativă controlată.

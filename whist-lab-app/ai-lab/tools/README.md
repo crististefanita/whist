@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: analiză și promovare</summary>
+<summary><strong>Legendă: analiză și promovare</strong></summary>
 
 - Validatorul verifică regulile și scorul înaintea interpretării rezultatelor.
 - Diagnosticul motivează o regulă sau un candidat; promovarea cere componente independente și evaluarea rezervată din protocol.
@@ -37,7 +37,7 @@ flowchart LR
 | [qualification](qualification) | Criterii explicite pentru corecții locale și caracteristici candidate. |
 | [testing](testing) | Constructor determinist de partide legale pentru componente, fără citirea arhivei. |
 
-[Validatorul bazei candidatului](qualification/WhistCandidateSource.psm1) păstrează inventarul complet al surselor și verificarea copiei finale. [Contractul manifestului](../../../docs/testing/ATF_Collections.md#identitatea-completă-a-bazei-candidatului) deține migrarea, hash-ul canonic și delimitarea dintre bază și candidat; componentele sale folosesc directoare temporare construite, fără partide arhivate.
+[Validatorul bazei candidatului](qualification/WhistCandidateSource.psm1) păstrează inventarul complet al surselor și verificarea copiei finale. [Contractul manifestului](../../../docs/testing/execution/ATF_Collections.md#identitatea-completă-a-bazei-candidatului) deține migrarea, hash-ul canonic și delimitarea dintre bază și candidat; componentele sale folosesc directoare temporare construite, fără partide arhivate.
 
 [Registrul expunerii](qualification/whist-evaluation-registry.mjs) coordonează loturile între corpusuri și păstrează reluarea ca expunere cunoscută. [Contractul registrului](../../../docs/learning/ATF_EvaluationRegistry.md) definește identitatea, importul istoricului, blocarea și recuperarea după întrerupere.
 
@@ -60,7 +60,7 @@ Din directorul `whist-lab-app` al unei copii temporare complete a proiectului, c
 
 - **Straturile publicării:** [Testele unitare pure ale publicatorului](qualification/atomic-directory.test.mjs) verifică granițele sistemului de fișiere fără Extent. Componentele normale [pentru corpus și perechi](testing/corpus-publication.test.mjs) folosesc partide legale construite, comparații de octeți și eșecuri controlate cu o limită de heap Node de 128 MiB. O componentă separată cu 256 de înregistrări de arhivă generate rulează curatorul de producție sub limita de 256 MiB pentru old-space și înregistrează RSS-ul procesului, heap-ul eșantionat, parcurgerea, octeții copiați și publicarea. Suita primară de orchestrare publică aserțiunile și intrările adaptorului Java fără imagini.
 
-[Modulul AI](../README.md) · [Protocolul](../../../docs/learning/README.md) · [Colecții](../../../docs/testing/ATF_Collections.md)
+[Modulul AI](../README.md) · [Protocolul](../../../docs/learning/README.md) · [Colecții](../../../docs/testing/execution/ATF_Collections.md)
 
 ## Limite și calificare
 

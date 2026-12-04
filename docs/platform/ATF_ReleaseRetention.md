@@ -41,7 +41,7 @@ release/
 - APK-ul și checksum-ul aparțin aceluiași dosar cu manifestul versiunii; nu se păstrează o a doua copie activă într-un director de distribuție. README-ul principal trimite la catalogul `release`.
 - `release` conține catalogul, indexul, cel mult două directoare de versiune Android și dosarul Web înregistrat explicit. Numele fiecărui director Android corespunde manifestului, iar `currentVersion` este prima intrare.
 - README-ul versiunii prezintă livrarea și trimite la `reports/README.md`, care explică selecțiile, rezultatele și limitele. Manifestul și metadatele prezentării aparțin versiunii; raportul canonic și diagnosticele aparțin subdirectorului `reports`.
-- Dosarul păstrează raportul canonic și numai dovezile ori diagnosticele auxiliare justificate pentru APK. [Contractul predării](../reporting/ATF_Handoff.md#livrabil-compact-și-excepții) cere eliminarea copiilor deja încorporate și păstrarea dovezii unice până la publicarea completă. Un rezultat omis sau blocat rămâne explicit; nu se preia automat verdictul altei versiuni.
+- Dosarul păstrează raportul canonic și numai dovezile ori diagnosticele auxiliare justificate pentru APK. [Contractul predării](../testing/reporting/ATF_Handoff.md#livrabil-compact-și-excepții) cere eliminarea copiilor deja încorporate și păstrarea dovezii unice până la publicarea completă. Un rezultat omis sau blocat rămâne explicit; nu se preia automat verdictul altei versiuni.
 - Build-urile, candidații intermediari și diagnosticele istorice rămân în TMP sau în arhiva externă. [Strategia comună](../testing/README.md) rămâne independentă de versiune.
 
 ## Înlocuire și recuperare
@@ -92,7 +92,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: pregătirea locală are o limită explicită</summary>
+<summary><strong>Legendă: pregătirea locală are o limită explicită</strong></summary>
 
 - Snapshot-ul și APK-ul se califică înaintea predării.
 - Operatorul fixează ulterior identitatea Git și publicarea; retragerea edițiilor vechi depinde de descărcarea verificată a înlocuitorului.
@@ -152,7 +152,7 @@ Reluați verificarea cu `--recipe $GitProof` și o ieșire nouă dacă a fost fo
 
 - Păstrați rețeta și probele finale. Verificați că nicio rulare ori rezervare activă nu folosește directoarele inventariate.
 - Curățați staging-ul, cache-urile și copiile regenerate din Git sau deja incluse cu același hash. Păstrați datele de învățare și diagnosticul unic pentru o problemă deschisă.
-- Păstrați sursele capturate cât timp o reluare mai are nevoie de ele. [Predarea dovezilor](../reporting/ATF_Handoff.md)
+- Păstrați sursele capturate cât timp o reluare mai are nevoie de ele. [Predarea dovezilor](../testing/reporting/ATF_Handoff.md)
 
 ## Sincronizarea dosarului local cu versiunea curentă
 
@@ -179,7 +179,7 @@ node .\atf-tests\tools\verify-release-git-snapshot.mjs --repo $ProjectRoot --can
 - Dacă eșuează pregătirea sau mutarea, dosarul existent rămâne disponibil. Instrumentul refuză un dosar cu modificări locale ori date nerecunoscute.
 - Catalogul canonic și GitHub păstrează două ediții pentru audit, rotație și calculul diff-ului.
 
-Copia locală are rol de distribuție. Într-un checkout istoric, Git afișează diferențele din `release/` față de ramura activă. Păstrați această copie în afara commiturilor de sursă. [Profilurile de reluare](../testing/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
+Copia locală are rol de distribuție. Într-un checkout istoric, Git afișează diferențele din `release/` față de ramura activă. Păstrați această copie în afara commiturilor de sursă. [Profilurile de reluare](../testing/execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
 
 ## Verificarea descărcării înaintea rotației
 
@@ -195,7 +195,7 @@ node .\atf-tests\tools\publish-github-release.mjs verify-rotation $ProjectRoot $
 - Pe un repository public verifică linkurile directe, fără credențiale. Pe unul privat confruntă URL-urile canonice cu asset-urile descărcate prin API autentificat.
 - Comanda recitește `main` înainte să scrie chitanța în jurnal.
 
-Folosiți o chitanță obținută imediat înainte de rotație, până la `expiresAtUtc`. Verificați că `main` și ultima ediție publicată corespund în continuare. [Ferestrele de valabilitate](../testing/ATF_ReleaseEvidence.md#valabilitatea-dovezilor)
+Folosiți o chitanță obținută imediat înainte de rotație, până la `expiresAtUtc`. Verificați că `main` și ultima ediție publicată corespund în continuare. [Ferestrele de valabilitate](../testing/execution/ATF_ReleaseEvidence.md#valabilitatea-dovezilor)
 
 Retrageți manual doar edițiile autorizate din afara perechii din chitanță, apoi verificați inventarul rezultat. Un refuz la reluarea verificării golește starea rotației din jurnal.
 

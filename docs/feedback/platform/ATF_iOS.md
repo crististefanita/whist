@@ -37,4 +37,4 @@ Parcursul local limitat acoperă jocul manual și AutoGame, scorul/istoricul și
 - Actualizați ghidul responsabil cu mecanisme durabile; păstrați rulările, capturile și istoricul investigației în dosarul extern.
 - Calificarea în simulator nu demonstrează instalarea pe dispozitiv fizic, semnarea sau distribuția.
 
-[Implementare nativă și selecția testelor](../../ios/README.md) · [Politica platformei](../platform/ATF_iOSDelivery.md) · [Strategia comună de testare](../testing/ATF_TestingGuide.md)
+[Implementare nativă și selecția testelor](../../../ios/README.md) · [Politica platformei](../../platform/ATF_iOSDelivery.md) · [Strategia comună de testare](../../testing/ATF_TestingGuide.md)

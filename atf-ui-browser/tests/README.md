@@ -10,7 +10,7 @@ Contract comun pentru componente și E2E. Adaptorul deține protocolul platforme
 
 ## Contract
 
-[Matrice și proprietate](../../docs/testing/ATF_TableContinuity.md)
+[Matrice și proprietate](../../docs/testing/components/ATF_TableContinuity.md)
 
 ## Unitare
 
@@ -42,7 +42,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: proprietatea execuției și a dovezilor</summary>
+<summary><strong>Legendă: proprietatea execuției și a dovezilor</strong></summary>
 
 - Sesiunea deține Playwright, browserul și fiecare context; callback-urile scenariilor dețin numai acțiunile și observațiile aplicației.
 - Scriitorul rezultatelor păstrează schema JSON și prefixul încheiat.

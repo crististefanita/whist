@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: separarea responsabilităților</summary>
+<summary><strong>Legendă: separarea responsabilităților</strong></summary>
 
 - Politica vede mâna proprie și prefixul public.
 - Simulatorul poate construi mâini ipotetice, iar o gardă poate enumera un domeniu finit; aceste operații nu introduc mâinile adverse reale în observație.
@@ -134,7 +134,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: limitele garanției</summary>
+<summary><strong>Legendă: limitele garanției</strong></summary>
 
 - Lipsa unui certificat păstrează fallback-ul și nu dovedește că alternativa este greșită.
 - O enumerare incompletă sau un buget epuizat nu poate certifica o decizie.
@@ -157,4 +157,4 @@ flowchart LR
 - O carte forțată de legalitate nu dovedește intenția actorului.
 - Bugetul de simulare controlează costul și incertitudinea estimatorului; mărirea lui nu demonstrează singură progres strategic.
 
-[Configurarea regulilor și ponderilor](ATF_RulesConfiguration.md) · [Proiectarea testelor](../testing/ATF_AiComponents.md) · [Arhitectura învățării](README.md)
+[Configurarea regulilor și ponderilor](ATF_RulesConfiguration.md) · [Proiectarea testelor](../testing/components/ATF_AiComponents.md) · [Arhitectura învățării](README.md)

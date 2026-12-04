@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: proiecția reală și adaptorul grafic de test</summary>
+<summary><strong>Legendă: proiecția reală și adaptorul grafic de test</strong></summary>
 
 - Tabelul și geometria provin din aplicație.
 - Fontul și desenarea sunt ale gazdei; oracolul compară valorile, limitele și pixelii, inclusiv după scrierea și recitirea checkpoint-ului ori PNG-ului.
@@ -34,7 +34,7 @@ flowchart LR
 
 ## Execuție și limite
 
-[Gradle](../../build.gradle) compilează separat sursele gazdei și execută `historyRasterTest`. [Ghidul display](../../../../docs/testing/ATF_DisplayComponents.md) explică exportul opțional într-un director extern; testele pot folosi numai temporarele proprii.
+[Gradle](../../build.gradle) compilează separat sursele gazdei și execută `historyRasterTest`. [Ghidul display](../../../../docs/testing/components/ATF_DisplayComponents.md) explică exportul opțional într-un director extern; testele pot folosi numai temporarele proprii.
 
 Eticheta probei identifică randarea controlată JVM. Acceptarea APK-ului identificat verifică separat măsurarea fontului, clipping-ul și interacțiunea sistemului Android.
 

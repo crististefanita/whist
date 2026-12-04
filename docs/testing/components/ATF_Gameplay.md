@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: proprietăți diferite</summary>
+<summary><strong>Legendă: proprietăți diferite</strong></summary>
 
 - Componentele verifică regula locală, simularea verifică tranzițiile unei partide, iar evaluarea compară politici.
 - Fluxul Android verifică integrarea dintre acțiune și stare; rezultatul unui nivel nu înlocuiește contractul altuia.
@@ -31,7 +31,7 @@ flowchart LR
 | Replay | Trace extern identificat | Compatibilitatea și asocierea acțiunilor cu starea. |
 | Android | Aplicație instalată și scenariu explicit | Semantica interacțiunii, geometrie, accesibilitate și reluare. |
 
-Nivelurile unitar, componentă, integrare și E2E sunt definite în [arhitectura testării](ATF_Architecture.md). Modelul complet, evaluarea statistică și reluarea unui jurnal sunt mecanisme distincte; ele nu formează niveluri suplimentare.
+Nivelurile unitar, componentă, integrare și E2E sunt definite în [arhitectura testării](../ATF_Architecture.md). Modelul complet, evaluarea statistică și reluarea unui jurnal sunt mecanisme distincte; ele nu formează niveluri suplimentare.
 
 ## Contractul unei partide complete
 
@@ -49,4 +49,4 @@ Motorul aplică regulile, iar oracolul calculează așteptarea printr-o implemen
 
 Pentru politici, observația este proiectată înaintea apelului și exclude mâinile adverse reale. Pentru interfață, succesul dispatch-ului este confruntat cu tranziția semantică observată după acțiune.
 
-[Proiectarea componentelor](ATF_AiComponents.md) · [Colecții](ATF_Collections.md) · [Android](ATF_Android.md) · [Reguli](../game/README.md)
+[Proiectarea componentelor](ATF_AiComponents.md) · [Colecții](../execution/ATF_Collections.md) · [Android](../ATF_Android.md) · [Reguli](../../game/README.md)

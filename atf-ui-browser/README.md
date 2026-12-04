@@ -43,14 +43,14 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă privind regulile, geometria și randarea</summary>
+<summary><strong>Legendă privind regulile, geometria și randarea</strong></summary>
 
 - Motorul validează licitațiile și cărțile, decontează scorul și stabilește actorul.
 - Adaptoarele publică starea vizibilă a mesei și opțiunile jucătorului.
 - Modelul mesei cuprinde geometria, evantaiul, aspectul cărților și temporizarea.
 - Android îl aplică prin View-uri, iar Web prin măsurători ale fonturilor și elemente DOM.
 - Tipografia și zonele de sistem se măsoară separat.
-- Probele cu aceleași intrări verifică formulele, iar comparația APK–browser pe dispozitiv măsoară rezultatul randat. [Componentele de afișare](../docs/testing/ATF_DisplayComponents.md)
+- Probele cu aceleași intrări verifică formulele, iar comparația APK–browser pe dispozitiv măsoară rezultatul randat. [Componentele de afișare](../docs/testing/components/ATF_DisplayComponents.md)
 
 </details>
 
@@ -74,7 +74,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă privind traseul comenzilor și datele locale</summary>
+<summary><strong>Legendă privind traseul comenzilor și datele locale</strong></summary>
 
 - Serverul JVM rulează jocul în procesul local și servește resursele Web.
 - Sesiunea partidei aparține serverului și rămâne asociată filei.
@@ -179,7 +179,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: admitere și activare</summary>
+<summary><strong>Legendă: admitere și activare</strong></summary>
 
 - Cache-ul conține numai octeți verificați.
 - Actualizările în așteptare păstrează documentele deschise; profilurile și checkpoint-urile au propriul depozit local.
@@ -242,7 +242,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă privind conținutul pachetelor</summary>
+<summary><strong>Legendă privind conținutul pachetelor</strong></summary>
 
 - [AAR-ul Android](../whist-lab-app/atf-card-table-ui/README.md#împachetare-și-consum) conține widgeturi native, teme și resurse și declară dependența JAR către [core portabil](../whist-lab-app/card-table-core/README.md).
 - [Lansatorul Web](Start-CardTableBrowser.ps1) construiește rădăcinile complete de surse core și Web în JAR-uri de module separate, apoi compilează adaptorul jocului împotriva lor.

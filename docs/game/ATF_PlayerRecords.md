@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: identitate, rezultat și salvare</summary>
+<summary><strong>Legendă: identitate, rezultat și salvare</strong></summary>
 
 - Numai faza de scor a ultimei mâini poate alimenta topul.
 - Identitatea unică a partidei, păstrată în checkpoint, previne reînregistrarea la reluare; un eșec de scriere lasă operația disponibilă pentru reîncercare.

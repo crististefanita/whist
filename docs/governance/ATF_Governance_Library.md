@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../lib/README.Governance.md) descrie coordonata și integrarea.
+Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../../lib/README.Governance.md) descrie coordonata și integrarea.
 
 | Nivel | Comun | Local |
 |---|---|---|
@@ -24,7 +24,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilități și rezultat</summary>
+<summary><strong>Legendă — responsabilități și rezultat</strong></summary>
 
 - Săgețile urmăresc datele: inventarul și profilul intră în algoritm, iar constatările ajung la testul local.
 - Biblioteca descrie încălcarea și remedierea; wrapper-ul decide verdictul folosind și cerințele locale.
@@ -33,10 +33,10 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — surse ale contractului</summary>
+<summary><strong>Referințe — surse ale contractului</strong></summary>
 
-- [POM-ul proiectului](../pom.xml) declară bootstrap-ul și versiunea livrată.
-- [Ghidul de integrare](../lib/README.Governance.md) separă mecanismele comune de responsabilitățile locale.
+- [POM-ul proiectului](../../pom.xml) declară bootstrap-ul și versiunea livrată.
+- [Ghidul de integrare](../../lib/README.Governance.md) separă mecanismele comune de responsabilitățile locale.
 
 </details>
 
@@ -61,7 +61,7 @@ Un inventar canonic obligatoriu intră într-un singur task sintactic de compila
 | Fapte despre teste | Declarații, adnotări compuse și selectori literali fără încărcarea claselor | Markerii TestKit, identitățile JUnit și responsabilitatea suitelor |
 | Responsabilitatea implementării | Detectarea motoarelor locale vechi și a copiilor redenumite | Adaptoare de compatibilitate exacte, cu apeluri reale către API-ul comun |
 
-Verificările native păstrează aceleași oracole. Durata și memoria sunt observații separate; un rezultat mai rapid nu justifică un inventar mai mic. [Guvernanța pachetelor](governance/ATF_Packages.md) deține pragurile locale, iar [modulul de teste](../atf-tests/README.md) păstrează selecțiile native.
+Verificările native păstrează aceleași oracole. Durata și memoria sunt observații separate; un rezultat mai rapid nu justifică un inventar mai mic. [Guvernanța pachetelor](source/ATF_Packages.md) deține pragurile locale, iar [modulul de teste](../../atf-tests/README.md) păstrează selecțiile native.
 
 ## Distribuire și portabilitate
 
@@ -87,7 +87,7 @@ Rulați wrapper-ele locale după instalarea perechii distribuite. Un raport al p
 Dovezile istorice își păstrează intrările și limitele. O modificare de POM sau documentație cere o verificare nouă pentru acel domeniu; recalcularea hash-urilor nu este reexecutare.
 
 <details>
-<summary>Comenzi — pregătire Maven</summary>
+<summary><strong>Comenzi — pregătire Maven</strong></summary>
 
 ```powershell
 mvn -B -ntp validate
@@ -113,4 +113,4 @@ Publicările imuabile Console c3 și Mock m3 păstrează declarațiile Core c5 o
 Whist decide ce colecții trebuie rulate când se schimbă o sursă.
 
 - După mutarea unui cititor în bibliotecă, verifică ce fișiere folosește fiecare colecție și actualizează împreună topologia dependențelor și sigiliile cititorilor.
-- O topologie schimbată cere rularea tuturor celor șapte colecții de componentă. [Regulile de selecție și probele necesare](testing/ATF_CollectionExecution.md).
+- O topologie schimbată cere rularea tuturor celor șapte colecții de componentă. [Regulile de selecție și probele necesare](../testing/execution/ATF_CollectionExecution.md).

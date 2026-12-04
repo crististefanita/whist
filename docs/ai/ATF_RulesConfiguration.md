@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: declarație și execuție</summary>
+<summary><strong>Legendă: declarație și execuție</strong></summary>
 
 - Manifestele AI curente nu formează un interpretor general de reguli YAML.
 - Fiecare efect executabil are o cale de consum explicită și un statut de activare; editarea unui text declarativ nu modifică de la sine politica aplicației.
@@ -80,7 +80,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: adaptarea deciziei păstrează identitatea politicii</summary>
+<summary><strong>Legendă: adaptarea deciziei păstrează identitatea politicii</strong></summary>
 
 - Necesarul, cărțile publice și oportunitățile se schimbă după acțiuni; parametrul și regula rămân cele ale implementării identificate.
 - Poarta de fezabilitate poate schimba obiectivul prioritar, fără reantrenarea coeficienților în timpul mâinii.
@@ -88,7 +88,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Forma aditivă și corecția experimentală de presiune</summary>
+<summary><strong>Forma aditivă și corecția experimentală de presiune</strong></summary>
 
 ```text
 context_score(action, state) =
@@ -141,7 +141,7 @@ Modelele de mai jos sunt alternative de cercetare; ele nu furnizează plauzibili
 [Modelul experimental de licitații](../../whist-lab-app/ai-lab/experiments/bid-models/shared/game-core/src/main/java/ro/whistlab/core/LearnedBidEvidence.java) folosește coeficienți fixați și caracteristici ale mâinii ipotetice originale și prefixului disponibil atunci. Cărțile rămase și cele jucate de același loc se reunesc fără dublarea mesei curente.
 
 <details>
-<summary>Calibrarea modelului alternativ de caracteristici și mărimea eșantionului</summary>
+<summary><strong>Calibrarea modelului alternativ de caracteristici și mărimea eșantionului</strong></summary>
 
 ```text
 μ = clamp(scale × θ · φ(initial_hand, prefix), 0, hand_size)

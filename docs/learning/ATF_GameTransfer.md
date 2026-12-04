@@ -33,7 +33,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: fiecare etapă are o ieșire verificabilă</summary>
+<summary><strong>Legendă: fiecare etapă are o ieșire verificabilă</strong></summary>
 
 - Adaptorul expune comportamentul domeniului și păstrează diferența dintre actor și oracol.
 - Jocul offline califică modelul și colaborarea politicilor; confruntarea minimă cu produsul real verifică fidelitatea adaptorului și are scop separat de antrenare.
@@ -90,7 +90,7 @@ Transferați semantica unei caracteristici, nu valoarea numerică. Fiecare regul
 - Păstrați datele de ajustare distincte de evaluarea rezervată și includeți o bază simplă, explicabilă.
 
 <details>
-<summary>Fișa unei lecții pentru alt joc sau produs</summary>
+<summary><strong>Fișa unei lecții pentru alt joc sau produs</strong></summary>
 
 Aceasta este o structură de redactare; lansatoarele curente nu interpretează schema:
 
