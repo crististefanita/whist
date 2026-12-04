@@ -9,7 +9,8 @@ import { sha256Of } from './checkpoint.mjs';
 const stageScript = 'release-tools/scripts/Invoke-ReleaseRag.ps1';
 const manifestName = 'release-validation.json';
 const pilotDirectory = 'release-tools/src/test/resources/langgraph-shadow';
-const pilotFiles = ['release-recovery.mjs', 'release-recovery-inputs.mjs', 'checkpoint.mjs', 'package-lock.json'];
+const pilotFiles = ['release-recovery.mjs', 'release-recovery-inputs.mjs', 'release-recovery-supervision.mjs',
+  'release-recovery-supervisor.ps1', 'release-recovery-job.cs', 'checkpoint.mjs', 'package-lock.json'];
 
 function command(executable, args, cwd) {
   return new Promise((resolve, reject) => {

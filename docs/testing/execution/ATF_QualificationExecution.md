@@ -93,7 +93,7 @@ Checkpointul salvat acoperă observația rutelor. [Checkpointuri LangGraph](http
 
 Graful lansează aceleași comenzi Java, Node și Java ca lansatorul determinist. Pregătiți fiecare probă cu aceste intrări.
 
-- O instalare externă a pilotului cu versiunea SDK fixată și un checkout curat la un commit fixat.
+- O gazdă Windows cu instalarea externă a pilotului, versiunea SDK fixată și un checkout curat la un commit fixat.
 - Candidatul original, copia fixată a sursei și planul de calificare.
 - Un director extern gol pentru fiecare probă neîntreruptă sau întreruptă.
 
@@ -111,16 +111,18 @@ node $Recovery @RagInputs --resume
 - `admit-evidence` verifică fișierele declarate ale candidatului. `evaluate` scrie verdictul cu acces doar la citire. Ultima etapă admite exact acel verdict prin `verify-rag` în Java.
 - Codul `75` indică o oprire cerută după salvarea etapei. Rularea încheiată returnează `0` pentru `READY_FOR_HUMAN_REVIEW` sau `2` pentru `BLOCKED`, după admiterea în Java.
 - Reluarea verifică identitatea rulării, amprentele candidatului și sursei, recipisele etapelor în ordine și SHA-256 exact al verdictului dacă evaluarea s-a încheiat. Se execută doar etapele fără dovezi admise. O întrerupere înainte de salvarea recipisei unei etape poate impune repetarea acelei etape.
-- Oprirea controlată eliberează blocarea exclusivă a execuției. O închidere forțată poate lăsa blocarea și o comandă copil activă. Recuperarea unei comenzi în curs rămâne un criteriu de adoptare.
+- Supervizorul deține o blocare exclusivă `FileShare.None` pe `execution.lock` și se alătură unui obiect Job Windows cu nume înainte să lanseze procesul de lucru sau comenzile etapelor. Fișierul gol rămâne în directorul rulării, iar sistemul de operare eliberează blocarea când proprietarul iese.
+- După oprirea forțată a lansatorului, a procesului de lucru sau a supervizorului, apelați `--resume` pe aceeași rulare, cu intrările fixate. Supervizorul așteaptă închiderea proceselor din obiectul Job anterior înainte să reia o etapă incompletă. O lansare concurentă așteaptă puțin și eșuează dacă blocarea rămâne ocupată.
 - Pilotul lasă execuția suitelor, semnarea, promovarea și publicarea în responsabilitatea fluxului de release. Evaluatorul determinist deține verdictul, iar procesul de release păstrează revizia umană.
 - Pentru un release arhivat, păstrați datele originale ale dovezilor. O evaluare nouă poate bloca justificat dosarul când dovezile GitHub sau Android au expirat. Păstrați blocajele curente în comparație și consemnați separat verdictul istoric original. Reluarea unui verdict publicat gata de revizie cere ca observația GitHub să rămână în intervalul de prospețime.
+- Pentru a verifica paritatea unui verdict gata de revizie, evaluați același dosar proaspăt cu lansatorul determinist și cu graful reluat, cât timp observațiile sunt valabile. Comparați verdictul și dovezile de calificare și înregistrați durata fiecărei căi.
 
 ### Criterii de adoptare
 
 - Înainte de reluarea unui graf persistent, verificați ID-ul rulării, amprenta sursei și recipisele dovezilor. Testați respingerea înainte de intrarea în orice nod cu efecte secundare.
 - Întrerupeți fluxul în fiecare etapă și demonstrați selecții identice, aceleași identități de raport/JUnit și absența efectelor secundare repetate.
 - Verificați că graful nu poate modifica un verdict read-only, semna APK-ul sau publica un release.
-- Comparați aceleași cazuri de recuperare cu lansatorul existent; cereți o reducere de cel puțin 20% a timpului median de recuperare și un cost de cel mult 5% pentru rulările neîntrerupte.
+- Comparați aceleași cazuri de recuperare cu lansatorul existent. Adoptarea cere o reducere de cel puțin 20% a timpului median de recuperare și un cost de cel mult 5% pentru rulările neîntrerupte.
 
 LangGraph poate reintra într-un nod reluat de la început. Aceste praguri decid adoptarea oricărui coordonator al comenzilor reale. [Îndrumarul LangGraph pentru fluxuri](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 

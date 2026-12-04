@@ -41,6 +41,37 @@ flowchart LR
 
 ## Controale verificate
 
+<a id="rag-21-hard-stop-proof"></a>
+
+<details>
+<summary><strong>RAG-21 — recuperarea verdictului de release după oprire forțată</strong></summary>
+
+```yaml
+testChanges:
+  - id: RAG-21-HARD-STOP
+    status: VERIFIED
+    base: f039a1aedea9315b6e1c620f23ef83ffddd11ac2
+    expires: 2027-01-03
+    reason: Califică recuperarea automată a spațiului de lucru Windows după opriri forțate, fără reluarea etapelor admise. Respinge comenzile suprapuse cât timp procesul original deține blocarea sistemului de operare.
+    proof: 'mvn -o -pl release-tools -am "-Dtest=LangGraphReleaseHardStopComponentTest#recoversSealedStagesAfterForcedTermination,LangGraphReleaseHardStopComponentTest#excludesLiveCommandsBeforeRetryingUnacceptedStage" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.release.tools.LangGraphReleaseHardStopComponentTest#recoversSealedStagesAfterForcedTermination
+      negative:
+        - atf.release.tools.LangGraphReleaseHardStopComponentTest#excludesLiveCommandsBeforeRetryingUnacceptedStage
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/src/test/java/atf/release/tools/LangGraphReleaseHardStopComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-job.cs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-supervision.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-supervisor.ps1
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+```
+
+</details>
+
 <a id="rag-21-verdict-recovery-proof"></a>
 
 <details>
