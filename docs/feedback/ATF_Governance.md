@@ -828,12 +828,19 @@ The initial component run on Windows also exposed two fixture limits.
 
 ## GOV-QUALITY-DECODER-20261203 — native report decoding
 
-Whist uses the Governance Kit G6 model for native report schemas. The project owns the class inventory, CPD threshold and mapping of findings to files.
+Whist uses the Governance Kit G6 model for native reports. The project owns the class inventory, CPD threshold and mapping of findings to files.
 
-- The six positive cases and three negative controls passed in the component launcher, including rejected producer evidence, unknown reader scopes and a missing JAR.
-- All 1710 common inputs kept their consumers. Simulated changes to each of five shared publication inputs selected all seven governance collections.
-- The executed source was `38b89a148d1d73af5ab990a7c2ff76aacce1cd00`. The original Extent report SHA-256 is `dec019052bf922f10d55e80474bdbcdc6a46fb36d7dbb651eef61572ed012aad`.
+- Six positive cases and three negative controls passed in the component launcher.
+- All 1709 shared paths kept their consumers. Simulating changes to five publication inputs selected all seven collections.
+- The qualified source is `57cbff14665482053102d15ad43a51dc918ac9bb`. The Extent report SHA-256 is `6ec9b75ac203be44502e1211c96c4eaa649714bb10abd6b6c0ef193a3438bbec`.
 
-In EN, the first attempt on the reviewed source exceeded the 45-second bound for report reuse. The launcher verified eight original captures and reran the remaining case on the same source. Keep the failed report with the accepted proof for diagnosis.
+In the earlier EN review, report reuse exceeded its 45-second bound. The launcher verified eight original captures and reran the remaining case on the same source.
 
-The archive retains `GOV-QUALITY-DECODER-20261203/proof.json` and the original HTML. The [technical register](../governance/ATF_TestChangesBaseline.md) identifies the executed selection.
+## GOV-RECORDS-HISTORY-20261204 — reading score history cells
+
+The component checks and release scenario share the reader in `records.history`. The `records` package has eight direct files and meets the project limit.
+
+- Three positive cases and two negative controls check both locales, invalid scores and the package limit.
+- All six `RecordsFixturesComponentTest` methods also passed in the Android module. The static analysis guide now separates the PMD package choice from the verification steps.
+
+The control’s Extent report SHA-256 is `c12e5f23c60697f6f3131d1c776fbae25fc46b13fc92b412c285ea8b5c0542ee`. The [technical register](../governance/ATF_TestChangesBaseline.md) identifies the selected checks and protected sources.
