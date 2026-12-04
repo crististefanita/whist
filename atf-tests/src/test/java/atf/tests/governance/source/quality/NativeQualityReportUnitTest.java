@@ -39,17 +39,21 @@ class NativeQualityReportUnitTest {
         }
         for (String invalid : List.of(
                 fixture.pmd().replace("</pmd>", "<error filename=\"Card.java\" msg=\"parse failed\"/></pmd>"),
+                fixture.pmd().replace("</pmd>", "<wrapper><violation rule=\"Unassigned\" beginline=\"1\">Finding without its file</violation></wrapper></pmd>"),
                 fixture.pmd().replace(" timestamp=\"2026-12-02T00:00:00Z\"", ""),
                 fixture.pmd().replace("beginline=\"4\"", "beginline=\"99999999999999999\""))) {
             assertRejected(fixture, "pmd", invalid);
         }
         for (String invalid : List.of(
                 fixture.spotbugs().replace("total_bugs=\"1\"", "total_bugs=\"0\""),
-                fixture.spotbugs().replace("<Jar>" + root.resolve("target/test-classes") + "</Jar>", ""))) {
+                fixture.spotbugs().replace("<Jar>" + root.resolve("target/test-classes") + "</Jar>", ""),
+                fixture.spotbugs().replace("</Project>", "<Jar>" + root.resolve("foreign-classes") + "</Jar></Project>"))) {
             assertRejected(fixture, "spotbugs", invalid);
         }
+        assertEquals(0, fixture.inspect("spotbugs", fixture.report("spotbugs", fixture.spotbugs())).findings().getFirst().line());
         var cpd = fixture.cpd().replace("tokens=\"100\"", "tokens=\"99\"");
         assertRejected(fixture, "cpd", cpd);
+        assertEquals(2, fixture.inspect("cpd", fixture.report("cpd", fixture.cpd())).findings().size());
     }
 
     private static void assertRejected(QualityReportFixture fixture, String tool, String content) throws IOException {

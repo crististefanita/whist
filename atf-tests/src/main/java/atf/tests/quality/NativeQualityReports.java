@@ -5,94 +5,65 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import org.w3c.dom.Element;
+import atf.governance.reports.NativeAnalyzerDocument;
+import atf.governance.reports.NativeXmlReports;
 
-/** Whist report policy keeps class-level SpotBugs locations, exact bytecode enrollment and flattened CPD observations. */
+/** Local enrollment and presentation policy over the shared native analyzer decoder. */
 public final class NativeQualityReports {
-    private static final Map<String, String> ROOTS = Map.of("checkstyle", "checkstyle", "pmd", "pmd",
-            "cpd", "pmd-cpd", "spotbugs", "BugCollection");
+    private static final Set<String> TOOLS = Set.of("checkstyle", "pmd", "cpd", "spotbugs");
 
     private NativeQualityReports() { }
 
     public static Report inspect(String tool, Path file, Set<Path> expectedSources, Set<Path> expectedBytecode)
             throws IOException {
-        require(ROOTS.containsKey(tool), "QUALITY-TOOL: unknown producer");
-        var root = QualityXml.read(file, false);
-        require(ROOTS.get(tool).equals(root.getLocalName()), "QUALITY-XML: unexpected native root");
-        String namespace = Map.of("checkstyle", "", "spotbugs", "", "pmd", "http://pmd.sourceforge.net/report/2.0.0",
-                "cpd", "https://pmd-code.org/schema/cpd-report").get(tool);
-        require(namespace.equals(root.getNamespaceURI() == null ? "" : root.getNamespaceURI()), "QUALITY-XML: unexpected report namespace");
-        QualityXml.descendants(root, "*");
-        String version = root.getAttribute(tool.equals("cpd") ? "pmdVersion" : "version");
-        require(version.matches("[0-9]+(?:\\.[0-9]+)+"), "QUALITY-ENGINE: missing native engine identity");
-        for (String error : List.of("configerror", "processingerror", "fileerror", "Error", "MissingClass")) {
-            require(QualityXml.descendants(root, error).isEmpty(), "QUALITY-PROCESSING: " + error);
-        }
-        if (!tool.equals("checkstyle")) {
-            require(QualityXml.descendants(root, "error").isEmpty(), "QUALITY-PROCESSING: producer error");
-        }
+        require(TOOLS.contains(tool), "QUALITY-TOOL: unknown producer");
+        var document = document(tool, file);
         var observed = new LinkedHashSet<Path>();
         var findings = new ArrayList<Finding>();
         if (tool.equals("spotbugs")) {
-            inspectBytecode(root, expectedBytecode, findings);
-        } else if (tool.equals("cpd")) {
-            for (var input : QualityXml.children(root, "file")) {
-                require(observed.add(source(input.getAttribute("path"), expectedSources)), "QUALITY-COVERAGE: duplicate source");
-            }
-            for (var duplicate : QualityXml.descendants(root, "duplication")) {
-                require(integer(duplicate, "tokens") >= 100, "QUALITY-COVERAGE: CPD token threshold narrowed");
-                var occurrences = QualityXml.children(duplicate, "file");
-                require(occurrences.size() >= 2, "QUALITY-XML: duplication needs at least two occurrences");
-                for (var occurrence : occurrences) {
-                    findings.add(new Finding("CPD_DUPLICATION", source(occurrence.getAttribute("path"), expectedSources).toString(),
-                            integer(occurrence, "line"), duplicate.getAttribute("tokens") + " duplicated tokens"));
-                }
-            }
+            var actual = new LinkedHashSet<Path>();
+            for (String jar : document.bytecodeFiles()) actual.add(Path.of(jar).toAbsolutePath().normalize());
+            require(!expectedBytecode.isEmpty() && actual.equals(expectedBytecode), "QUALITY-COVERAGE: main/test bytecode population differs");
+            for (var finding : document.observations())
+                findings.add(new Finding(finding.rule(), finding.type(), 0, finding.message().strip()));
         } else {
-            for (var input : QualityXml.children(root, "file")) {
-                var path = source(input.getAttribute("name"), expectedSources);
-                require(observed.add(path), "QUALITY-COVERAGE: duplicate source");
-                for (var finding : QualityXml.children(input, tool.equals("checkstyle") ? "error" : "violation")) {
-                    String rule = finding.getAttribute(tool.equals("checkstyle") ? "source" : "rule");
-                    String message = tool.equals("checkstyle") ? finding.getAttribute("message") : finding.getTextContent().strip();
-                    require(!rule.isBlank() && !message.isBlank(), "QUALITY-XML: missing rule or explanation");
-                    require(!rule.endsWith("TreeWalker") && !rule.endsWith("Checker"), "QUALITY-PROCESSING: source parse failure");
-                    findings.add(new Finding(rule, path.toString(), integer(finding, tool.equals("checkstyle") ? "line" : "beginline"), message));
-                }
+            for (String input : document.sourceFiles()) {
+                require(observed.add(source(input, expectedSources)), "QUALITY-COVERAGE: duplicate source");
             }
-            if (tool.equals("pmd")) {
-                require(!root.getAttribute("timestamp").isBlank(), "QUALITY-XML: PMD timestamp is missing");
+            if (tool.equals("cpd")) {
+                for (var duplicate : document.duplications()) {
+                    require(duplicate.tokens() >= 100, "QUALITY-COVERAGE: CPD token threshold narrowed");
+                    for (var occurrence : duplicate.occurrences()) {
+                        findings.add(new Finding("CPD_DUPLICATION", source(occurrence.file(), expectedSources).toString(),
+                                occurrence.line(), duplicate.tokens() + " duplicated tokens"));
+                    }
+                }
+            } else {
+                for (var finding : document.observations()) {
+                    findings.add(new Finding(finding.rule(), source(finding.file(), expectedSources).toString(),
+                            Integer.parseInt(finding.line()), finding.message()));
+                }
             }
         }
         if (tool.equals("checkstyle") || tool.equals("cpd")) {
             require(observed.equals(expectedSources), "QUALITY-COVERAGE: frozen main/test input population differs");
         }
-        return new Report(tool, version, expectedSources.size(), findings,
-                QualityXml.descendants(root, "suppressedviolation").size());
+        return new Report(tool, document.engineVersion(), expectedSources.size(), findings, document.suppressedObservations());
     }
 
-    private static void inspectBytecode(Element root, Set<Path> expected, List<Finding> findings) throws IOException {
-        var actual = new LinkedHashSet<Path>();
-        for (var jar : QualityXml.descendants(root, "Jar")) {
-            actual.add(Path.of(jar.getTextContent()).toAbsolutePath().normalize());
+    private static NativeAnalyzerDocument document(String tool, Path file) throws IOException {
+        try { return NativeAnalyzerDocument.read(tool, file); }
+        catch (NativeXmlReports.InvalidReport invalid) {
+            String message = invalid.getMessage();
+            if (message.equals("REPORT-PROCESSING: incomplete class resolution"))
+                throw new IOException("QUALITY-PROCESSING: incomplete class resolution; owner: docs/governance/ATF_StaticAnalysis.md", invalid);
+            String code = invalid.code().replace("REPORT-", "QUALITY-");
+            throw new IOException(code + message.substring(invalid.code().length())
+                    + "; owner: docs/governance/ATF_StaticAnalysis.md", invalid);
+        } catch (IOException invalid) {
+            throw new IOException("QUALITY-XML: restore well-formed local XML: " + file.getFileName(), invalid);
         }
-        require(!expected.isEmpty() && actual.equals(expected), "QUALITY-COVERAGE: main/test bytecode population differs");
-        var errors = QualityXml.descendants(root, "Errors");
-        require(errors.size() == 1 && integer(errors.getFirst(), "errors") == 0
-                && integer(errors.getFirst(), "missingClasses") == 0, "QUALITY-PROCESSING: incomplete class resolution");
-        for (var bug : QualityXml.descendants(root, "BugInstance")) {
-            var types = QualityXml.descendants(bug, "Class");
-            var messages = QualityXml.descendants(bug, "LongMessage");
-            require(!types.isEmpty() && !messages.isEmpty() && !bug.getAttribute("type").isBlank(),
-                    "QUALITY-XML: missing native bug context");
-            findings.add(new Finding(bug.getAttribute("type"), types.getFirst().getAttribute("classname"), 0,
-                    messages.getFirst().getTextContent().strip()));
-        }
-        var summaries = QualityXml.descendants(root, "FindBugsSummary");
-        require(summaries.size() == 1 && integer(summaries.getFirst(), "total_bugs") == findings.size(),
-                "QUALITY-XML: SpotBugs summary differs from observations");
     }
 
     private static Path source(String name, Set<Path> expected) throws IOException {
@@ -100,11 +71,6 @@ public final class NativeQualityReports {
         Path path = Path.of(name).toAbsolutePath().normalize();
         require(expected.contains(path), "QUALITY-COVERAGE: foreign source " + path);
         return path;
-    }
-
-    private static int integer(Element element, String attribute) throws IOException {
-        try { return atf.governance.reports.NativeXmlReports.nonnegativeInteger(element, attribute); }
-        catch (IOException invalid) { throw new IOException("QUALITY-XML: invalid count or line " + attribute + "; owner: docs/governance/ATF_StaticAnalysis.md", invalid); }
     }
 
     private static void require(boolean valid, String message) throws IOException {

@@ -826,3 +826,11 @@ Prima rulare a componentelor pe Windows a evidențiat și două limite ale mediu
 
 - Git nu a putut indexa unele fișiere de test aflate pe căi lungi. Activarea căilor lungi pentru procesul Git a permis indexarea aceluiași fișier în izolare.
 - Unele verificări ale prezentării Android au depășit limita de așteptare a browserului sau a procesului. Calificarea pentru release rămâne deschisă pentru aceste rapoarte originale.
+
+## GOV-QUALITY-DECODER-20261203 — adopție în curs
+
+Revizia a identificat decodarea duplicată a schemelor native. Adaptorul propus păstrează politica Whist și apelează modelul comun din biblioteca selectată.
+
+- Păstrează toate declarațiile native originale și adaugă probe negative/cu remediere în metodele existente.
+- Verifică topologia reală, consumatorii și sigiliile cititorilor înaintea generării noilor dovezi.
+- Calificarea nativă și verificarea probelor originale rămân necesare; rapoartele istorice nu califică modificarea.

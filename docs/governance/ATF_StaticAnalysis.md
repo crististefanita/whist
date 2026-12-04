@@ -16,6 +16,16 @@ Analizoarele native furnizează observații asupra surselor și bytecode-ului. G
 
 [Profilul părinte](../../pom.xml) declară producătorii nativi. [Admiterea politicii](../../atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java) respinge versiunile schimbate, lipsa domeniului testelor, erorile de procesare ascunse și excluderile nerevizuite. Guvernanța obișnuită verifică acest contract; generarea rapoartelor este selectată explicit.
 
+## Decodor comun și politica Whist
+
+Biblioteca de guvernanță selectată decodează schemele analizatoarelor native, versiunile, erorile producătorilor, localizările constatărilor și aparițiile duplicate. Whist păstrează regulile revizuite pentru inventarul înscris și prezentare.
+
+- Checkstyle și CPD trebuie să includă exact inventarul de surse admis; SpotBugs trebuie să includă exact rădăcinile de bytecode declarate.
+- SpotBugs păstrează localizarea la nivel de clasă cu linia zero. CPD păstrează fiecare apariție originală și pragul minim de 100 de tokeni.
+- Diagnosticele locale păstrează identitatea `QUALITY-*` și ghidul responsabil. Constatările rămân observații; producătorii incompleți nu pot califica analiza.
+
+Implementările locale validează încă eligibilitatea Maven build-helper și decodează inventarul compilatorului Gradle. Acestea reutilizează XML-ul securizat comun, inventarul surselor și admiterea căilor canonice; mapările specifice ale seturilor de surse rămân politica Whist.
+
 ## De la sursă la reparație
 
 ```mermaid

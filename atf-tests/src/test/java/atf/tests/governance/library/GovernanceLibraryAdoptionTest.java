@@ -179,6 +179,7 @@ class GovernanceLibraryAdoptionTest {
 
     private static atf.governance.ownership.LegacyImplementationRules.Profile sourceOwnershipProfile() {
         return atf.governance.ownership.LegacyImplementationRules.Profile.consumer(List.of(
+            facade("atf-tests/src/main/java/atf/tests/quality/NativeQualityReports.java", "atf.tests.quality.NativeQualityReports", "atf.governance.reports.NativeAnalyzerDocument"),
             facade("atf-tests/src/main/java/atf/tests/jvm/JavaSourceParser.java", "atf.tests.jvm.JavaSourceParser", "atf.governance.jvm.JavaSourceParser"),
             facade("atf-tests/src/main/java/atf/tests/jvm/JavaMethodSpacing.java", "atf.tests.jvm.JavaMethodSpacing", "atf.governance.jvm.JavaDeclarationSpacing"),
             facade("atf-tests/src/main/java/atf/tests/jvm/SourceQualityRules.java", "atf.tests.jvm.SourceQualityRules", "atf.governance.jvm.JavaSourceRules"),
