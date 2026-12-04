@@ -1,4 +1,4 @@
-package atf.android.e2e.records;
+package atf.android.e2e.records.history;
 
 import atf.android.e2e.driver.hierarchy.HierarchyDocument;
 import java.util.List;

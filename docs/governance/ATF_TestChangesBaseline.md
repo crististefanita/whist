@@ -5417,3 +5417,67 @@ testChanges:
 ```
 
 </details>
+
+## GOV-RECORDS-HISTORY-20261204 — Reading score history cells
+
+The observation helper reads score history cells for the Android checks. This control keeps the eight-file package limit and verifies score interpretation in both languages.
+
+<details>
+<summary>Technical control — main</summary>
+
+```yaml
+testChanges:
+  - id: GOV-RECORDS-HISTORY-20261204
+    status: VERIFIED
+    allowDelete: true
+    base: 9d5327cbcbd8f02a4e1992e88a543d7cbb7fee8a
+    expires: 2026-12-17
+    reason: >-
+      Move the existing Android score history reader into its own package and update both imports. Retain every test identity, the original observation contract and the eight-file cohesion limit.
+    proof: "mvn -o -pl atf-tests,atf-test-android -am -Dtest=RecordsFixturesComponentTest,AtfSourceQualityGovernanceTest,PackageCohesionGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.android.e2e.records.RecordsFixturesComponentTest#firstHandHistoryReadsOneNamedCellInBothLocales
+        - atf.tests.governance.source.AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries
+        - atf.tests.governance.source.PackageCohesionGovernanceTest#currentProjectUsesNoCohesionExceptions
+      negative:
+        - atf.android.e2e.records.RecordsFixturesComponentTest#firstHandHistoryRejectsWrongSeatWrongTotalAndStaleHand
+        - atf.tests.governance.source.PackageCohesionGovernanceTest#unreviewedPackagePassesAtEightFilesAndRejectsTheNinth
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/records/HistoryCellObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/history/HistoryCellObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java
+```
+
+</details>
+
+<details>
+<summary>Technical control — main_RO</summary>
+
+```yaml
+testChanges:
+  - id: GOV-RECORDS-HISTORY-20261204-RO
+    status: VERIFIED
+    allowDelete: true
+    base: 4d843200c9fd0f74d7cd44d7990b1546fc49c881
+    expires: 2026-12-17
+    reason: >-
+      Move the existing Android score history reader into its own package and update both imports. Retain every test identity, the original observation contract and the eight-file cohesion limit.
+    proof: "mvn -o -pl atf-tests,atf-test-android -am -Dtest=RecordsFixturesComponentTest,AtfSourceQualityGovernanceTest,PackageCohesionGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.android.e2e.records.RecordsFixturesComponentTest#firstHandHistoryReadsOneNamedCellInBothLocales
+        - atf.tests.governance.source.AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries
+        - atf.tests.governance.source.PackageCohesionGovernanceTest#currentProjectUsesNoCohesionExceptions
+      negative:
+        - atf.android.e2e.records.RecordsFixturesComponentTest#firstHandHistoryRejectsWrongSeatWrongTotalAndStaleHand
+        - atf.tests.governance.source.PackageCohesionGovernanceTest#unreviewedPackagePassesAtEightFilesAndRejectsTheNinth
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/records/HistoryCellObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/history/HistoryCellObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java
+```
+
+</details>

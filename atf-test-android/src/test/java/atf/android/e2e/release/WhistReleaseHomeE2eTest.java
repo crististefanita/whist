@@ -2,7 +2,7 @@ package atf.android.e2e.release;
 
 import atf.android.e2e.activation.AndroidE2eTest;
 import atf.android.e2e.driver.hierarchy.HierarchyDocument;
-import atf.android.e2e.records.HistoryCellObservation;
+import atf.android.e2e.records.history.HistoryCellObservation;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;

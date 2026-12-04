@@ -1,6 +1,7 @@
 package atf.android.e2e.records;
 
 import atf.android.component.AndroidComponentAudit;
+import atf.android.e2e.records.history.HistoryCellObservation;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import atf.testkit.AtfComponentTest;
