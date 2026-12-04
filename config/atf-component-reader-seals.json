@@ -529,6 +529,7 @@
     "release-tools/src/main/java/atf/release/tools/ReleaseEvidenceGate.java": "c805198b21c4e506d34e5749d5b2d37faca4449879005d378aa2dc9ed7a88952",
     "release-tools/src/main/java/atf/release/tools/ReleaseToolsCli.java": "364f99ffc72accbdaf78126ea802ba92a81cd5529e764cddb49945ef5299eef3",
     "release-tools/src/main/java/atf/release/tools/SigningIdentityGate.java": "8693939471e97e69f19760f3d786c511e150f10e7d8f44881df99030ed143721",
+    "release-tools/src/test/java/atf/release/tools/LangGraphReleaseHardStopComponentTest.java": "72a8ac04e863dc12d0f838ee276fd1ed68dad9ad9c7a0bdb010d97b7dcc7cc09",
     "release-tools/src/test/java/atf/release/tools/LangGraphReleaseRecoveryComponentTest.java": "fecedf3c560f7dd9eac987f831dc42441087f310373593a18cc886423215f8f7",
     "release-tools/src/test/java/atf/release/tools/LangGraphShadowCheckpointComponentTest.java": "d50c324eb9c1438dbe77c250d63e0580699d214640c1772bd0a386b35b0282a9",
     "release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java": "fd457e994189f63b2be836d3ab50802871c2a2821b76a7b8ae213d1610ef583c",

@@ -61,11 +61,13 @@ The production path remains a deterministic PowerShell stage runner with source-
 
 [Static proof recovery](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) and [invocation recovery](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) cover the deterministic runner. The [LangGraph shadow](../../release-tools/src/test/resources/langgraph-shadow/) can save the routing checkpoint, then resume comparison in a new process using the same evidence bytes.
 
-The [opt-in verdict recovery pilot](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) executes the real evidence, evaluator and verdict-admission commands. It resumes after an admitted stage, with the original staged inputs and exact verdict bytes bound to its receipts. The [stage recovery control](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) covers both controlled boundaries and rejects invalid stage records before command execution.
+The [opt-in verdict recovery pilot](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) executes the real evidence, evaluator and verdict-admission commands. On Windows, supervision preserves the accepted receipts across forced termination and drains any previous job before an incomplete stage is retried. The [stage recovery control](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) covers the earlier controlled boundaries and invalid stage records.
+
+The [forced-stop control](../governance/ATF_TestChangesBaseline.md#rag-21-hard-stop-proof) covers the Windows process tree, automatic workspace recovery and rejection of an overlapping command.
 
 | Priority | Bounded gap | Closure criterion |
 |---|---|---|
-| P2 | Evidence for the read-only verdict path covers a bounded pilot. Broader release recovery and the performance decision remain open. | Compare the deterministic and graph paths on the required stage boundaries, with unchanged evidence and representative ready and blocked cases. Verify accepted-stage reuse, parity of verdict and report/JUnit identities, and the timing thresholds in the execution guide. |
+| P2 | The read-only Windows verdict path is a bounded pilot. Production host coverage, broader release-stage recovery and the performance decision remain open. | Run paired deterministic and graph comparisons across representative hosts and interruption points. Use unchanged evidence from ready and blocked dossiers, and verify accepted-stage reuse, verdict parity, original report and JUnit identities, and the adoption thresholds. |
 
 The runner pins each new reuse plan to its attempt and verifies the plan bytes before taking reuse decisions. The [verified control](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) covers the deterministic producer, RAG admission and checkpoint file contract.
 

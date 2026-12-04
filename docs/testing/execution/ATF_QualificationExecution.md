@@ -93,7 +93,7 @@ The saved checkpoint covers the routing observation. [LangGraph checkpointers](h
 
 The graph dispatches the same Java, Node and Java commands as the deterministic launcher. Prepare each sample with these inputs.
 
-- An external pilot installation with its pinned SDK and a clean checkout at a fixed commit.
+- A Windows host with an external pilot installation, its pinned SDK and a clean checkout at a fixed commit.
 - The original candidate, pinned source snapshot and qualification plan.
 - An empty external run directory for either the uninterrupted or interrupted sample.
 
@@ -111,16 +111,18 @@ node $Recovery @RagInputs --resume
 - `admit-evidence` verifies the declared candidate files. `evaluate` writes the read-only verdict. The last stage admits that exact verdict through Java `verify-rag`.
 - Exit `75` means a requested stop after persisting the stage. Completion returns `0` for `READY_FOR_HUMAN_REVIEW` or `2` for `BLOCKED` after Java admission.
 - Resume verifies the run identity, candidate and source fingerprints, ordered stage receipts and the exact verdict SHA-256 if evaluation already completed. Only stages without accepted evidence can run. An interruption before a stage receipt is saved can require that stage again.
-- The controlled stop releases its exclusive execution lock. A forced exit can leave the lock and an active child command. In-flight recovery remains an adoption criterion.
+- The supervisor holds an exclusive `FileShare.None` lease on `execution.lock` and joins a named Windows Job Object before launching the worker or any stage commands. The empty lease file stays in the run directory and the operating system releases the handle when its owner exits.
+- After a forced stop of the launcher, worker or supervisor, invoke `--resume` on the same run with the pinned inputs. The supervisor drains the previous job before retrying an incomplete stage. A competing launch waits briefly and fails if the lease remains busy.
 - The pilot performs no suite execution, signing, release promotion or publication. The deterministic evaluator owns the verdict and the release process retains human review.
 - For an archived release, preserve original evidence timestamps. A fresh evaluation can legitimately block on stale GitHub or Android evidence. Keep the current blockers in the comparison and keep the original historical verdict separately. Resuming a ready published verdict requires its GitHub observation to remain within the freshness window.
+- To qualify ready-verdict parity, evaluate the same fresh dossier through the deterministic launcher and the resumed graph while its observations remain valid. Compare the verdict and qualification evidence and record elapsed time for each path.
 
 ### Adoption criteria
 
 - Before resuming a persisted graph, verify the run ID, source fingerprint and evidence receipts. Test rejection before entering any node that can perform a side effect.
 - Inject an interruption at each stage and prove identical test selection, original report and JUnit identities, and no repeated side effects.
 - Verify the graph cannot change a read-only verdict, sign an APK or publish a release.
-- Compare the same recovery cases with the existing runner; require at least 20% lower median recovery time and no more than 5% overhead on uninterrupted runs.
+- Compare the same recovery cases with the existing runner. Adoption requires at least 20% lower median recovery time and no more than 5% overhead on uninterrupted runs.
 
 LangGraph can re-enter a resumed node from its beginning. Treat those thresholds as the adoption gate for any coordinator of real commands. [LangGraph workflow reference](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 

@@ -41,6 +41,37 @@ flowchart LR
 
 ## Verified controls
 
+<a id="rag-21-hard-stop-proof"></a>
+
+<details>
+<summary><strong>RAG-21 — forced-stop recovery of the release verdict</strong></summary>
+
+```yaml
+testChanges:
+  - id: RAG-21-HARD-STOP
+    status: VERIFIED
+    base: f039a1aedea9315b6e1c620f23ef83ffddd11ac2
+    expires: 2027-01-03
+    reason: Qualify automatic Windows workspace recovery after forced stops without replaying admitted stages. Reject overlapping commands while the original worker owns the operating-system lease.
+    proof: 'mvn -o -pl release-tools -am "-Dtest=LangGraphReleaseHardStopComponentTest#recoversSealedStagesAfterForcedTermination,LangGraphReleaseHardStopComponentTest#excludesLiveCommandsBeforeRetryingUnacceptedStage" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.release.tools.LangGraphReleaseHardStopComponentTest#recoversSealedStagesAfterForcedTermination
+      negative:
+        - atf.release.tools.LangGraphReleaseHardStopComponentTest#excludesLiveCommandsBeforeRetryingUnacceptedStage
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/src/test/java/atf/release/tools/LangGraphReleaseHardStopComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-job.cs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-supervision.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-supervisor.ps1
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+```
+
+</details>
+
 <a id="rag-21-verdict-recovery-proof"></a>
 
 <details>
