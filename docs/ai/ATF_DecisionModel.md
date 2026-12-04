@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: separation of responsibilities</summary>
+<summary><strong>Legend: separation of responsibilities</strong></summary>
 
 - Policy sees its own hand and public prefix.
 - The simulator can build hypothetical hands and a guard can list a finite field; these operations do not introduce actual adverse hands into the observation.
@@ -134,7 +134,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: limits of the guarantee</summary>
+<summary><strong>Legend: limits of the guarantee</strong></summary>
 
 - The lack of a certificate keeps the fallback and does not prove that the alternative is wrong.
 - An incomplete listing or an exhausted budget may not certify a decision.
@@ -156,4 +156,4 @@ flowchart LR
 - A card forced by legality does not prove the actor's intention.
 - The simulation budget controls the cost and uncertainty of the estimate; its increase does not demonstrate only strategic progress.
 
-[Configuration of rules and weights](ATF_RulesConfiguration.md) · [Projection of tests](../testing/ATF_AiComponents.md) · [Learning architecture](README.md)
+[Configuration of rules and weights](ATF_RulesConfiguration.md) · [Projection of tests](../testing/components/ATF_AiComponents.md) · [Learning architecture](README.md)

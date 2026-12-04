@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: execution and publication</summary>
+<summary><strong>Legend: execution and publication</strong></summary>
 
 - A JUnit rule owns the invocation, including before/after fixtures, and measures duration before publication.
 - Gradle temporarily retains XML for independent counting; delivery retains one HTML per selection after reconciliation.

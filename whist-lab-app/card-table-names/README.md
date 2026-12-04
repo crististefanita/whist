@@ -14,7 +14,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and verification boundary</summary>
+<summary><strong>Legend — ownership and verification boundary</strong></summary>
 
 - PlayerNames normalizes and validates the human name, excludes it from opponent candidates case-insensitively and returns seat order with the human at 0.
 - Name randomness is separate from dealing and AI; the consumer owns preferences and rendered-name acceptance.

@@ -10,7 +10,7 @@ Shared contract for components and E2E. The adapter owns the platform protocol; 
 
 ## Contract
 
-[Matrix and ownership](../../docs/testing/ATF_TableContinuity.md)
+[Matrix and ownership](../../docs/testing/components/ATF_TableContinuity.md)
 
 ## Units
 
@@ -42,7 +42,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: execution and evidence ownership</summary>
+<summary><strong>Legend: execution and evidence ownership</strong></summary>
 
 - The session owns Playwright, the browser and each context; scenario callbacks own only application actions and observations.
 - The result writer retains the existing JSON schema and completed prefix.

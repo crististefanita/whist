@@ -41,7 +41,7 @@ release/
 - The APK, checksum and version manifest belong in the same version directory. Do not keep a competing active copy in a distribution directory; the main README links to the `release` catalog.
 - `release` contains the catalog, index, at most two Android version directories and the explicitly registered Web dossier. Each Android directory name must match its manifest, and `currentVersion` must be the first entry.
 - The version README presents delivery and links to `reports/README.md`, which describes selections, results and limits. The manifest and presentation metadata belong at version level; canonical reports and diagnostics belong under `reports`.
-- Keep canonical reports and only evidence or diagnostics justified for that APK. [Handoff contract](../reporting/ATF_Handoff.md#compact-handoff-and-exceptions) removes incorporated duplicates and preserves unique evidence until publication completes. Keep omitted or blocked results explicit; never inherit another version's verdict automatically.
+- Keep canonical reports and only evidence or diagnostics justified for that APK. [Handoff contract](../testing/reporting/ATF_Handoff.md#compact-handoff-and-exceptions) removes incorporated duplicates and preserves unique evidence until publication completes. Keep omitted or blocked results explicit; never inherit another version's verdict automatically.
 - Builds, intermediate candidates and historical diagnostics stay in external staging or an explicitly retained archive. [Shared test strategy](../testing/README.md) remains version-independent.
 
 ## Replacement and recovery
@@ -92,7 +92,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: local preparation has an explicit boundary</summary>
+<summary><strong>Legend: local preparation has an explicit boundary</strong></summary>
 
 - Qualify the snapshot and APK before handoff.
 - Pin Git identity and verify publication afterward; retiring old editions requires a verified download of their replacement.
@@ -152,7 +152,7 @@ Resume with `--recipe $GitProof` and a new output file when a recipe was require
 
 - Keep the recipe and final evidence. Confirm that no active run or lease uses the directories selected for deletion.
 - Remove staging, caches and copies reconstructible from Git or already retained with identical hashes. Preserve learning data and unique diagnostics for open issues.
-- Keep captured sources while a resumable stage still requires them. [Evidence handoff](../reporting/ATF_Handoff.md)
+- Keep captured sources while a resumable stage still requires them. [Evidence handoff](../testing/reporting/ATF_Handoff.md)
 
 ## Synchronisation of local file with current version
 
@@ -179,7 +179,7 @@ node .\atf-tests\tools\verify-release-git-snapshot.mjs --repo $ProjectRoot --can
 - If preparation or replacement fails, the existing directory remains available. The tool refuses local changes and unknown data.
 - The canonical catalog and GitHub retain two editions for audit, rotation and diff calculation.
 
-The local projection serves delivery. Git can show its `release/` differences in an older checkout; keep projection-only changes out of source commits. [Resume profiles](../testing/ATF_QualificationExecution.md#work-profiles-for-resumption)
+The local projection serves delivery. Git can show its `release/` differences in an older checkout; keep projection-only changes out of source commits. [Resume profiles](../testing/execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
 
 ## Download verification before rotation
 
@@ -195,7 +195,7 @@ node .\atf-tests\tools\publish-github-release.mjs verify-rotation $ProjectRoot $
 - For a public repository, verify the direct anonymous links. For a private repository, compare canonical URLs with assets downloaded through the authenticated API.
 - The command rereads `main` before saving the verification receipt in the journal.
 
-Use a receipt obtained immediately before rotation and still within `expiresAtUtc`. Verify that `main` and the latest published edition still match. [Freshness windows](../testing/ATF_ReleaseEvidence.md#evidence-freshness)
+Use a receipt obtained immediately before rotation and still within `expiresAtUtc`. Verify that `main` and the latest published edition still match. [Freshness windows](../testing/execution/ATF_ReleaseEvidence.md#evidence-freshness)
 
 Retire only authorized editions outside the verified pair, then check the resulting inventory. A failed recheck clears rotation readiness in the journal.
 

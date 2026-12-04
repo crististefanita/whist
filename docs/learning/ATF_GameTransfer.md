@@ -33,7 +33,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: each step has a verifiable output</summary>
+<summary><strong>Legend: each step has a verifiable output</strong></summary>
 
 - The adapter exposes the behavior of the domain and preserves the difference between actor and oracle.
 - The offline game qualifies the model and policy collaboration; minimum confrontation with the real product verifies the adaptor's fidelity and has separate training purpose.
@@ -90,7 +90,7 @@ Transfer semantics of a feature, not numerical value. Each rule declares the con
 - Keep the adjustment data distinct from the reserved valuation and include a simple, explainable basis.
 
 <details>
-<summary>Lecture sheet for any game or product</summary>
+<summary><strong>Lecture sheet for any game or product</strong></summary>
 
 This is a drafting structure; current launchers do not interpret the scheme:
 

@@ -14,4 +14,4 @@ The JSON API is compile-only: Android supplies its system API and the browser la
 
 Existing Whist component cases keep their identities and exercise this module through the application and browser adapters. The common UI matrix belongs to core; game schedules, eligibility and scoring remain game-owned.
 
-[Module × level matrix](../../docs/testing/ATF_TestingGuide.md) · [Whist components](../../docs/testing/ATF_DisplayComponents.md) · [Browser adapter](../../atf-ui-browser/README.md)
+[Module × level matrix](../../docs/testing/ATF_TestingGuide.md) · [Whist components](../../docs/testing/components/ATF_DisplayComponents.md) · [Browser adapter](../../atf-ui-browser/README.md)

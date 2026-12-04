@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: access to data</summary>
+<summary><strong>Legend: access to data</strong></summary>
 
 - The validator can check the property of all cards after the game is finished.
 - The policy receives the projection allowed to the decision, and the analysis does not turn actual adverse hands into inputs of that policy.
@@ -70,7 +70,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: visibility and ownership</summary>
+<summary><strong>Legend: visibility and ownership</strong></summary>
 
 - Cooperating writers claim the same destination exclusively.
 - Consumers see either no final directory or a complete result; private files and the claim are never accepted as published data.

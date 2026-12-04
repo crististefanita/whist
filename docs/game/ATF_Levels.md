@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: difficulty does not alter legality</summary>
+<summary><strong>Legend: difficulty does not alter legality</strong></summary>
 
 - Both policies use the same variant and the permitted observation.
 - The engine checks the action before changing the condition; no difficulty receives the actual hands of the opponents.
@@ -49,6 +49,6 @@ flowchart LR
 
 The difficulty parser converts the old name EXPERT into HARD without a third menu option. Unknown names and invalid checkpoints are treated by explicit validations of persistence.
 
-[Contract tests](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/DifficultyContractTest.java) checks the enumeration, the display and migration. [Collections](../testing/ATF_Collections.md) distinguish the domain regressions from the comparison of policies and the integration of Android.
+[Contract tests](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/DifficultyContractTest.java) checks the enumeration, the display and migration. [Collections](../testing/execution/ATF_Collections.md) distinguish the domain regressions from the comparison of policies and the integration of Android.
 
 [Decision model](../ai/ATF_DecisionModel.md) formalises the observation, estimation and order of objectives.

@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: priority of objectives</summary>
+<summary><strong>Legend: priority of objectives</strong></summary>
 
 - Legality precedes any intention.
 - Feasibility uses public and certified limits in their field; an estimate of rollout is not a demonstration that a contract is impossible or a move is universally safe.
@@ -50,7 +50,7 @@ The runtime order and the certificate quantifiers are defined in [decision model
 - [ContextualHonorDiscardTest](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/ContextualHonorDiscardTest.java) checks the borders of the rules through legal witnesses and controlled changes of the need.
 - [BidConditioningTest](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/BidConditioningTest.java) checks honor cover, trump-backed short-suit flexibility, legal-bid evidence, exclusion of an illegal final bid, reconstruction from current/completed plays, effective-sample stopping, and neutral behavior outside the calibrated four-seat Romanian 1–8–1 scope.
 - [ContractEndgameTest](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/ContractEndgameTest.java) checks that exposed and played cards cannot return to hidden deals and that public voids constrain generated worlds.
-- [Design of components](../testing/ATF_AiComponents.md) delimits the actor's observation and oracle.
+- [Design of components](../testing/components/ATF_AiComponents.md) delimits the actor's observation and oracle.
 - [Independent Player](../../whist-lab-app/ai-lab/README.md) has separate implementation and utility.
 
 A contextual recommendation becomes a guarantee only if it is demonstrated in the stated field. The budget exhausted, incomplete listing or simple favourable average shall retain the estimation status.

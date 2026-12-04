@@ -17,7 +17,7 @@ LIB -->|produces| HTML["Standalone HTML"]
 ```
 
 <details>
-<summary>Legend and limits</summary>
+<summary><strong>Legend and limits</strong></summary>
 
 - Application selection and comparisons belong to the consumer.
 - The library preserves supplied verdicts, timing and attachments; the renderer does not infer a new result from text or images.
@@ -45,15 +45,17 @@ LIB -->|produces| HTML["Standalone HTML"]
 
 [Presentation policy](ATF_Presentation.md) defines the volume and selection of input data. [Android contract](ATF_Android.md) defines action–observation–comparison relationships, and [result handoff](ATF_Handoff.md) defines atomic publication.
 
-Input defects are corrected by the consumer; generic library requirements go through [feedback](../feedback/README.md). Read binary identity from configured delivery provenance rather than copying versions or run results into this guide.
+Input defects are corrected by the consumer; generic library requirements go through [feedback](../../feedback/README.md). Read binary identity from configured delivery provenance rather than copying versions or run results into this guide.
 
 ## Verification of contracts
 
 | Question | Responsible verification |
 |---|---|
-| Are the failures and omissions declared? | [EvidenceSelectionContractTest](../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java) checks selected, bounded and configured evidence capture. |
-| Do the published values correspond to the entry? | [LearningRunReportContractTest](../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) checks deliberately distinct values and mutations. |
-| Does each capture retain its checkpoint? | [AndroidInlineScreenshotReportContractTest](../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) checks inline PNG, including observations without invented assertions. |
-| Can it be published for another game? | [Admission of domain](../learning/ATF_GameTransfer.md) requires a semantic adapter; a generic API does not define a new event’s domain meaning. |
+| Are the failures and omissions declared? | [EvidenceSelectionContractTest](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java) checks selected, bounded and configured evidence capture. |
+| Do the published values correspond to the entry? | [LearningRunReportContractTest](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) checks deliberately distinct values and mutations. |
+| Does each capture retain its checkpoint? | [AndroidInlineScreenshotReportContractTest](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) checks inline PNG, including observations without invented assertions. |
+| Can it be published for another game? | [Admission of domain](../../learning/ATF_GameTransfer.md) requires a semantic adapter; a generic API does not define a new event’s domain meaning. |
 
-[Focused verification](../../atf-tests/README.md#focused-verification) provides the starting command. Data contracts, HTML structure and browser interaction have distinct qualifications; a static result does not certify interactive navigation.
+[Focused verification](../../../atf-tests/README.md#focused-verification) provides the starting command. Data contracts, HTML structure and browser interaction have distinct qualifications; a static result does not certify interactive navigation.
+
+- [Display contracts](ATF_Display.md)

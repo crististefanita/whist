@@ -2,7 +2,7 @@
 
 ## Overview
 
-The cost of the decision qualifies separately from the strategic force and latency of the Android application. [Collection `cost`](../testing/ATF_Collections.md) exercises Normal, Hard and independent player on public observations resulting from the legally generated game, at 2–8 cards and four players. The preparation uses actual session and legal orders; full distribution remains in the test support, and the algorithm receives its own hand and public deeds.
+The cost of the decision qualifies separately from the strategic force and latency of the Android application. [Collection `cost`](../testing/execution/ATF_Collections.md) exercises Normal, Hard and independent player on public observations resulting from the legally generated game, at 2–8 cards and four players. The preparation uses actual session and legal orders; full distribution remains in the test support, and the algorithm receives its own hand and public deeds.
 
 [Profile](../../config/whist-ai-cost-profile.json) declares before execution the initializations, repetitions, heating JVM and working limits, CPU and total time. [CostProfile](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostProfile.java) validates it once and retains the identity of bytes; refuses incomplete domains, default conversions, numerical overruns and negative limits. The collection is explicit and does not add to the implicit regression or learning tournaments.
 
@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: coming into measurement</summary>
+<summary><strong>Legend: coming into measurement</strong></summary>
 
 - The game preparation, heating and publication of files are outside the measured range.
 - The range includes the projection of the observation, the call for the decision and the reading of the meters.
@@ -73,4 +73,4 @@ The results keep profile, Java version, VM, system, architecture, available proc
 - **Device: ** distribution of latency, battery consumption and acceptance of Android wire require profile and measurement on target environment.
 - **Strategy:** progress requires separate [reserved assessment](../learning/README.md), with frozen sources and criteria on the role, opponent and place; the speed and number of worlds do not demonstrate superiority.
 
-[Components AI](../testing/ATF_AiComponents.md) · [Collections](../testing/ATF_Collections.md) · [Criteria open](../feedback/ATF_Ai.md)
+[Components AI](../testing/components/ATF_AiComponents.md) · [Collections](../testing/execution/ATF_Collections.md) · [Criteria open](../feedback/ATF_Ai.md)

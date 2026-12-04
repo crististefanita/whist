@@ -39,7 +39,7 @@ CERT -->|can replace| MOVE
 ```
 
 <details>
-<summary>Legend and limits</summary>
+<summary><strong>Legend and limits</strong></summary>
 
 - Worlds are hypotheses compatible with public information.
 - A certificate may replace the proposal only within a fully enumerated domain; budget exhaustion retains the fallback proposal.

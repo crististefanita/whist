@@ -14,7 +14,7 @@ Native analyzers supply source-level and bytecode observations. Governance prote
 | SpotBugs | Plugin 4.10.5.0; Max effort, Low threshold, production and test bytecode | Class-resolution and processing failures make the analysis incomplete. |
 | ArchUnit | 1.5.1 | Compiled production classes follow the same namespace boundaries as source governance. A real compiled regression protects the rule. |
 
-The [parent profile](../../pom.xml) declares the native producers. [Policy admission](../../atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java) rejects changed versions, missing test scope, suppressed processing errors and unreviewed exclusions. Ordinary governance checks this contract; report generation is explicitly selected.
+The [parent profile](../../../pom.xml) declares the native producers. [Policy admission](../../../atf-tests/src/main/java/atf/tests/quality/StaticQualityPolicy.java) rejects changed versions, missing test scope, suppressed processing errors and unreviewed exclusions. Ordinary governance checks this contract; report generation is explicitly selected.
 
 ## Shared decoder and Whist policy
 
@@ -34,7 +34,7 @@ The Governance Kit tools bundle supplies the Checkstyle and PMD rules.
 - The check reports the file and first differing line in `config/quality`. Review the difference before running either analyzer.
 
 <details>
-<summary>Check the profile from the Whist project root</summary>
+<summary><strong>Check the profile from the Whist project root</strong></summary>
 
 Verify `atf-governance-kit-1.0.0-g2-t4-tools.zip` against SHA-256 `1d5bd6d084ecccc89728392f58061c895123a89d5ea63be3b8b9cc1d5839bb25`. Extract it to an external directory and set `ATF_GOVERNANCE_TOOLKIT` to that directory.
 
@@ -60,7 +60,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — observations and executed tests</summary>
+<summary><strong>Legend — observations and executed tests</strong></summary>
 
 - Native XML remains the original analyzer evidence, with invocation, input identities and processing diagnostics.
 - Components exercise invalid and repaired contracts in Extent without screenshots; unit matrices remain outside Extent.
@@ -89,8 +89,8 @@ Use PowerShell 7, JDK 21, Maven and Git. Choose a new external run directory and
 .\scripts\run-code-quality.ps1 -RunRoot $auditRun -MavenRepository $qualityCache
 ```
 
-- The [launcher](../../scripts/run-code-quality.ps1) snapshots source inputs without private signing material, compiles once, runs focused quality components and generates native reports.
-- The [process adapter](../../scripts/AtfCodeQualityProcess.ps1) owns each Maven JVM, UTF-8 argument transport, external temporary files, logs, heap budget and deadline; it does not set global JVM injection variables.
+- The [launcher](../../../scripts/run-code-quality.ps1) snapshots source inputs without private signing material, compiles once, runs focused quality components and generates native reports.
+- The [process adapter](../../../scripts/AtfCodeQualityProcess.ps1) owns each Maven JVM, UTF-8 argument transport, external temporary files, logs, heap budget and deadline; it does not set global JVM injection variables.
 - A cooperating cache lock prevents concurrent quality producers from replacing the same snapshot dependencies.
 
 | Artifact | Interpretation |
@@ -111,11 +111,11 @@ Configure the Android SDK for the declared platform, an external Gradle user hom
 .\scripts\run-gradle-code-quality.ps1 -RunRoot $auditRun -GradleUserHome $gradleCache -MavenRepository $qualityCache -AndroidSdk $androidSdk
 ```
 
-- The [Gradle launcher](../../scripts/run-gradle-code-quality.ps1) freezes the same source inventory and compiles owned tasks with the pinned wrapper.
+- The [Gradle launcher](../../../scripts/run-gradle-code-quality.ps1) freezes the same source inventory and compiles owned tasks with the pinned wrapper.
 - The task graph admits compilation and its prerequisites. It rejects test execution, APK packaging, installation and signing.
 - The compiler inventory, tool classpath, native XML and admission receipts remain beside the run metadata. Keep the report bytes with their source, bytecode and dependency identities.
 - Set the bounded per-process limit with `-PhaseTimeoutSeconds`. Allow extra time for a cold Gradle bootstrap and compile on constrained workers.
-- Use [test coverage](ATF_TestCoverage.md) to review which test layer executes a decision and which assertions protect it.
+- Use [test coverage](../ATF_TestCoverage.md) to review which test layer executes a decision and which assertions protect it.
 
 ## Review and maintenance
 
@@ -127,4 +127,4 @@ Configure the Android SDK for the declared platform, an external Gradle user hom
 6. Reuse earlier checks for unaffected source, configuration and dependencies.
 7. Promote stable rules to this guide and remove demonstrated completed feedback criteria.
 
-[Governance index](README.md) · [Package responsibilities](ATF_Packages.md) · [Testing strategy](../testing/ATF_TestingGuide.md)
+[Governance index](../README.md) · [Package responsibilities](ATF_Packages.md) · [Testing strategy](../../testing/ATF_TestingGuide.md)

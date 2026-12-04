@@ -27,7 +27,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: same variant in the game and verification</summary>
+<summary><strong>Legend: same variant in the game and verification</strong></summary>
 
 - Configuration selects the rules before dealing.
 - Help and tests use the same variant identity; an independent implementation checks rules and scoring.
@@ -78,4 +78,4 @@ At one card, a result of the same kind preserves the streak. The opposite result
 4. Update RO/EN help and affected manifests.
 5. Check Android integration separately through explicitly activated scenarios.
 
-[Rule engine](../../whist-lab-app/game-core/README.md) · [RO rules](https://github.com/crististefanita/whist/blob/main_RO/docs/game/ATF_RulesRo.md) · [Rules EN](ATF_RulesEn.md) · [Collections](../testing/ATF_Collections.md)
+[Rule engine](../../whist-lab-app/game-core/README.md) · [RO rules](https://github.com/crististefanita/whist/blob/main_RO/docs/game/ATF_RulesRo.md) · [Rules EN](ATF_RulesEn.md) · [Collections](../testing/execution/ATF_Collections.md)

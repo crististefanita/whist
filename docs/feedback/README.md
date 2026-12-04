@@ -12,10 +12,10 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 | Area | Ownership and criteria |
 |---|---|
 | [AI players](ATF_Ai.md) | Inference, estimates, policy qualification on new data, and remaining laboratory volume/recovery limits. |
-| [iOS](ATF_iOS.md) | Local native adapter, Android feature/display parity and shared conformance acceptance. |
-| [Android](ATF_Android.md) | Full history, persistence, geometry, location and accessibility. |
-| [Shared interface](ATF_CardUi_Extraction.md) | Boundaries between reusable presentation and the Whist adapter: menu, profile, table, history and animation. |
-| [Browser](ATF_UiBrowser.md) | Responsive viewport, menu typography and parity with APKs for the shared Edge and Chrome adapter. |
+| [iOS](platform/ATF_iOS.md) | Local native adapter, Android feature/display parity and shared conformance acceptance. |
+| [Android](platform/ATF_Android.md) | Full history, persistence, geometry, location and accessibility. |
+| [Shared interface](platform/ATF_CardUi_Extraction.md) | Boundaries between reusable presentation and the Whist adapter: menu, profile, table, history and animation. |
+| [Browser](platform/ATF_UiBrowser.md) | Responsive viewport, menu typography and parity with APKs for the shared Edge and Chrome adapter. |
 | [Reporting](ATF_Reporting.md) | Autonomy, original comparisons, renderer allocation and cost beyond the admitted consumer-input profiles. |
 | [Governance](ATF_Governance.md) | Reusable API, explicit perimeter and code cohesion. |
 | [Local infrastructure](ATF_TestInfrastructure.md) | Kit concurrency, API-validation cost and executable product documentation. |
@@ -32,25 +32,25 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 
 | ID | Priority | Score | ToDo remaining and short closing criterion |
 |---|---:|---:|---|
-| IOS-01 | P1 | 96 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](ATF_iOS.md#ios-presentation-parity) |
-| IOS-02 | P1 | 95 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](ATF_iOS.md#ios-conformance-parity) |
-| AND-02 | P1 | 92 | Qualify active-actor visibility, fixed geometry and accessible hands through bidding, play and AutoGame for 3–6 players, both languages and enlarged text. [Register](ATF_Android.md) |
+| IOS-01 | P1 | 96 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](platform/ATF_iOS.md#ios-presentation-parity) |
+| IOS-02 | P1 | 95 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](platform/ATF_iOS.md#ios-conformance-parity) |
+| AND-02 | P1 | 92 | Qualify active-actor visibility, fixed geometry and accessible hands through bidding, play and AutoGame for 3–6 players, both languages and enlarged text. [Register](platform/ATF_Android.md) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on independent fresh lots; qualify posterior interpretation and playing-strength gains separately. [Register](ATF_Ai.md) |
-| UI-04 | P1 | 90 | Qualify mounted Whist bindings, native font visibility and late-owner repaint on an identified renderer. [Register](ATF_CardUi_Extraction.md#ui-three-module-plan) |
+| UI-04 | P1 | 90 | Qualify mounted Whist bindings, native font visibility and late-owner repaint on an identified renderer. [Register](platform/ATF_CardUi_Extraction.md#ui-three-module-plan) |
 | ACH-01 | P1 | 90 | Qualify APK recreation, scroll restoration and notification resumption before and after acknowledgement. [Register](ATF_Achievements.md) |
 | RPT-03 | P1 | 90 | Qualify isolated library render/navigation peaks, generic copy reduction and consumer-process recovery beyond the bounded consumer-input profile. [Register](ATF_Reporting.md#rpt-bounded-report-heap---safe-completion-for-large-suites) |
-| WEB-16 | P1 | 90 | Qualify native-calibrated sizing and same-device APK/browser continuity; score history remains the sole vertical-scroll exception. [Register](ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
-| AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](ATF_Android.md) |
+| WEB-16 | P1 | 90 | Qualify native-calibrated sizing and same-device APK/browser continuity; score history remains the sole vertical-scroll exception. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
+| AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md) |
 | SPEC-04 | P1 | 89 | Bind Web qualification to the original receipt, runtime and publication. Preserve failed-step evidence. [Register](ATF_TestInfrastructure.md#spec-04) |
 | SPEC-01 | P2 | 88 | Map each product capability to its test and evidence. Govern the Gradle test-level matrix. [Register](ATF_TestInfrastructure.md#spec-01) |
-| UI-01 | P1 | 86 | Qualify consumer APK headers, player boxes, notifications and Unicode name entry. [Register](ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
+| UI-01 | P1 | 86 | Qualify consumer APK headers, player boxes, notifications and Unicode name entry. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
 | SPEC-03 | P2 | 85 | Qualify the published Romanian rules and prove that an edit to the published source can fail the test. [Register](ATF_TestInfrastructure.md#spec-03) |
-| UI-02 | P2 | 84 | Qualify shared result-action roles and consumer APK scrolling in both languages with enlarged text. [Register](ATF_CardUi_Extraction.md#result-action-acceptance) |
+| UI-02 | P2 | 84 | Qualify shared result-action roles and consumer APK scrolling in both languages with enlarged text. [Register](platform/ATF_CardUi_Extraction.md#result-action-acceptance) |
 | RAG-21 | P2 | 84 | Qualify the LangGraph verdict pilot on a fresh ready dossier, cover interruptions during commands, and apply the paired recovery thresholds for production adoption. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
 | AI-02 | P2 | 82 | Measure zero-target opportunities, conversions to 500, ranking impact and warmed-up per-seat latency on independent natural and controlled batches. [Register](ATF_Ai.md#playing-for-zero) |
-| WEB-07 | P2 | 79 | Qualify settings, resume, Play again and history in APK and Chrome on the same Android, both languages and enlarged text. [Register](ATF_UiBrowser.md#qualification-on-the-same-device) |
-| WEB-11 | P2 | 78 | Qualify all rank/suit glyphs and access to all 17 cards in Android Chrome with enlarged text. [Register](ATF_UiBrowser.md#qualification-on-the-same-device) |
-| WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](ATF_UiBrowser.md#shared-package-adoption) |
+| WEB-07 | P2 | 79 | Qualify settings, resume, Play again and history in APK and Chrome on the same Android, both languages and enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
+| WEB-11 | P2 | 78 | Qualify all rank/suit glyphs and access to all 17 cards in Android Chrome with enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
+| WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 
 ## Change ownership
 
@@ -64,7 +64,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: Closure of criteria</summary>
+<summary><strong>Legend: Closure of criteria</strong></summary>
 
 - Each criterion states required behavior, its source and verification level.
 - Stable rules belong in the owning document; concrete results and investigation material stay in the external audit.

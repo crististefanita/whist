@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: separate implementation and acceptance</summary>
+<summary><strong>Legend: separate implementation and acceptance</strong></summary>
 
 - The producer qualifies implementation and native tests.
 - The consumer verifies delivered bytes and contracts used by its adapters; an offline result does not establish on-device interaction.

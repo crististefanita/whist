@@ -10,8 +10,8 @@ The official repository branch is `main`. Push qualified code to `main` and tag 
 
 | Owner guide | Responsibility |
 |---|---|
-| [Release evidence selection and admission](ATF_ReleaseEvidence.md) | Select the required owners from the protected diff, then admit original evidence against its inputs, runtime and freshness boundaries. |
-| [Qualification execution and recovery](ATF_QualificationExecution.md) | The runner owns staging, preflight, invocation checkpoints and recovery. |
+| [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md) | Select the required owners from the protected diff, then admit original evidence against its inputs, runtime and freshness boundaries. |
+| [Qualification execution and recovery](execution/ATF_QualificationExecution.md) | The runner owns staging, preflight, invocation checkpoints and recovery. |
 
 ## Order of checks
 
@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: each stage keeps its own verdict</summary>
+<summary><strong>Legend: each stage keeps its own verdict</strong></summary>
 
 - The component report validates JVM inputs and comparisons.
 - The sanity check validates interaction with the identified APK, and the browser verifies access to the evidence.
@@ -36,10 +36,10 @@ flowchart LR
 
 | Step | Selection and required result |
 |---|---|
-| 1. Diff | Pin the complete copied-source and library inventory in external staging. The [selector](ATF_ReleaseEvidence.md#selection-of-diff-tests) identifies the baseline, changed paths and evidence required by affected flows. |
-| 2. Components | Run the affected oracles and rejection checks. [Gradle components](ATF_GradleComponents.md) and the [history suite](ATF_DisplayComponents.md#reporting-of-historical-components) capture the context and comparisons. Each Gradle selection has its own Extent HTML report and receipt, published through `atf-reporting`. Temporary JUnit results are checked against the HTML before the temporary copies are removed. |
+| 1. Diff | Pin the complete copied-source and library inventory in external staging. The [selector](execution/ATF_ReleaseEvidence.md#selection-of-diff-tests) identifies the baseline, changed paths and evidence required by affected flows. |
+| 2. Components | Run the affected oracles and rejection checks. [Gradle components](components/ATF_GradleComponents.md) and the [history suite](components/ATF_DisplayComponents.md#reporting-of-historical-components) capture the context and comparisons. Each Gradle selection has its own Extent HTML report and receipt, published through `atf-reporting`. Temporary JUnit results are checked against the HTML before the temporary copies are removed. |
 | 3. Reporting | Reconcile exact JUnit and HTML identities and outcomes per selection. Check original causes, aborts, missing captures and inline Base64 images. Keep XML as a temporary independent oracle; controlled failures qualify reporting and remain separate from product verdicts. |
-| 4. HTML | Apply [minimum interactive revision](../reporting/ATF_Audit.md#minimum-interactive-revision) to the HTML identified by hash; keep owners, controls and sample limits. |
+| 4. HTML | Apply [minimum interactive revision](reporting/ATF_Audit.md#minimum-interactive-revision) to the HTML identified by hash; keep owners, controls and sample limits. |
 | 5. APK | Build the pinned external snapshot; verify version, SDKs, bytes, SHA-256, CRC, signature and alignment. Debug and Release have distinct identities. |
 | 6. Android | Acquire the device lease. Run focused changed-flow scenarios with at most two played hands and restore data and configuration. Reach late-game screens from a legal checkpoint. |
 | 7. Handoff | Verify the relevant live sources, reports, executed tests, links and governance. Record the previously qualified release before replacing the active dossier and APK. |
@@ -69,7 +69,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: qualification and delivery have separate observations</summary>
+<summary><strong>Legend: qualification and delivery have separate observations</strong></summary>
 
 - A result describes the source and catalog observed during execution.
 - Publication can add reports; earlier evidence is never relabeled as a current observation.
@@ -86,7 +86,7 @@ flowchart LR
 | `e2e/` | Identified Android execution HTML; republished historical evidence preserves its original provenance. |
 | `diagnostics/` | Only justified separate evidence: unmigrated JUnit results, signing, crash or rendering diagnostics. |
 
-Do not duplicate PNG, XML or JSON already fully included in HTML after verifying bytes and offline access. Preserve required unique evidence and declare its reason; the [compact-handoff contract](../reporting/ATF_Handoff.md#compact-handoff-and-exceptions) defines the boundary.
+Do not duplicate PNG, XML or JSON already fully included in HTML after verifying bytes and offline access. Preserve required unique evidence and declare its reason; the [compact-handoff contract](reporting/ATF_Handoff.md#compact-handoff-and-exceptions) defines the boundary.
 
 ## Contract of reports by suite
 
@@ -167,7 +167,7 @@ The component contract is in [ReleaseRagProvenanceComponentTest](../../atf-tests
 
 ### Orchestration and the LangGraph adoption gate
 
-See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate).
+See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate).
 
 ### Evaluator regression tests
 
@@ -199,7 +199,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: candidate's stages and responsibilities</summary>
+<summary><strong>Legend: candidate's stages and responsibilities</strong></summary>
 
 - The APK source snapshot is the reference for comparing suite inputs.
 - RAG verifies receipts, hashes and provenance; the release owner compares the complete inventory and justifies risk-based selection.
@@ -209,7 +209,7 @@ flowchart LR
 
 | Android group | Required evidence |
 | --- | --- |
-| `atf-validation`, `atf-test-android` and [ATF owner collections](ATF_CollectionExecution.md#independent-atf-component-owners) | Each primary Maven suite has canonical Extent HTML and no FAIL, ERROR or SKIP. |
+| `atf-validation`, `atf-test-android` and [ATF owner collections](execution/ATF_CollectionExecution.md#independent-atf-component-owners) | Each primary Maven suite has canonical Extent HTML and no FAIL, ERROR or SKIP. |
 | `whist-lab-app-commands`, `whist-lab-app-bidding`, `whist-lab-app-history`, `whist-lab-app-display` | Each base Android collection has its own Extent HTML and receipt. Changes to jointly compiled inputs require reevaluation. |
 | `whist-lab-app-achievements` | The collection introduced by `introducedComponentGroupsByPlatform`; `sinceReleaseVersion` makes it mandatory from the stated threshold. The report is separate, and JUnit XML alone does not satisfy the gate. |
 | `whist-lab-app-atf-card-table-ui` | JVM suite for shared-UI contracts, introduced at `0.20.2`, with a separate Extent report and receipt. |
@@ -217,45 +217,45 @@ flowchart LR
 
 ### Maven preparation boundaries
 
-See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#maven-preparation-boundaries).
+See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#maven-preparation-boundaries).
 
 ### Snapshot and preflight before Maven
 
-See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#snapshot-and-preflight-before-maven).
+See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven).
 
 <a id="early-release-metadata"></a>
 
 #### Early release metadata
 
-See [Qualification execution and recovery](ATF_QualificationExecution.md#early-release-metadata).
+See [Qualification execution and recovery](execution/ATF_QualificationExecution.md#early-release-metadata).
 
 ### Selection of diff tests
 
-See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#selection-of-diff-tests).
+See the owning contract: [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md#selection-of-diff-tests).
 
 #### Component ownership and evidence reuse
 
-See [Release evidence selection and admission](ATF_ReleaseEvidence.md#component-ownership-and-evidence-reuse).
+See [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md#component-ownership-and-evidence-reuse).
 
 ### Visual contracts and mandatory flows
 
-See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#visual-contracts-and-mandatory-flows).
+See the owning contract: [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md#visual-contracts-and-mandatory-flows).
 
 ### Re-use of component evidence
 
-See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#re-use-of-component-evidence).
+See the owning contract: [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence).
 
 ### Native execution and validator provenance
 
-See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#native-execution-and-validator-provenance).
+See the owning contract: [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md#native-execution-and-validator-provenance).
 
 ### Native samples and Android gates
 
-See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#native-samples-and-android-gates).
+See the owning contract: [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md#native-samples-and-android-gates).
 
 ### Qualification timeline
 
-See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#qualification-timeline).
+See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#qualification-timeline).
 
 ### Promotion, push and public download link
 
@@ -320,46 +320,46 @@ node atf-tests/tools/documentation-editions.mjs verify . HEAD
 
 ### Evidence freshness
 
-See the owning contract: [Release evidence selection and admission](ATF_ReleaseEvidence.md#evidence-freshness).
+See the owning contract: [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md#evidence-freshness).
 
 ### Preflight Android
 
-See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#preflight-android).
+See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#preflight-android).
 
 ### Disposable-user recovery
 
-See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#disposable-user-recovery).
+See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#disposable-user-recovery).
 
 ### Resume a qualification
 
-See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#resume-a-qualification).
+See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#resume-a-qualification).
 
 ### Starting and resuming a game on the signed APK
 
-See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#starting-and-resuming-a-game-on-the-signed-apk).
+See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#starting-and-resuming-a-game-on-the-signed-apk).
 
 ### Acceptance of signed APK
 
-See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#acceptance-of-signed-apk).
+See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#acceptance-of-signed-apk).
 
 ## Work profiles for resumption
 
-See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#work-profiles-for-resumption).
+See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#work-profiles-for-resumption).
 
 ### Reuse and cleanup boundaries
 
-See [Qualification execution and recovery](ATF_QualificationExecution.md#reuse-and-cleanup-boundaries).
+See [Qualification execution and recovery](execution/ATF_QualificationExecution.md#reuse-and-cleanup-boundaries).
 
 ### Snapshot Git and local projection
 
-See [Qualification execution and recovery](ATF_QualificationExecution.md#snapshot-git-and-local-projection).
+See [Qualification execution and recovery](execution/ATF_QualificationExecution.md#snapshot-git-and-local-projection).
 
 ### Resume validated steps
 
-See [Qualification execution and recovery](ATF_QualificationExecution.md#resume-validated-steps).
+See [Qualification execution and recovery](execution/ATF_QualificationExecution.md#resume-validated-steps).
 
 <a id="qualification-journal-failures"></a>
 
 ## Qualification journal failures
 
-See the owning contract: [Qualification execution and recovery](ATF_QualificationExecution.md#qualification-journal-failures).
+See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#qualification-journal-failures).

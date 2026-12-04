@@ -54,7 +54,7 @@ SESSION -->|translates for| REF["J2ObjC reference"]
 ```
 
 <details>
-<summary>Legend and limits</summary>
+<summary><strong>Legend and limits</strong></summary>
 
 - GameSession validates commands before changing state; each renderer consumes its public projection. iOS hosts the same bundled local renderer as the static browser, while J2ObjC is used only by reference tests.
 - Persistence restores only information available in the save schema.
@@ -89,7 +89,7 @@ APK previously installed have distinct origins; source version does not prove
 |---|---|---|
 | Rapid JVM Regression | `:game-core:quickRegressionTest` through `algorithm-build` | JDK and cache Gradle/JVM; without Android device. |
 | APK Development | `:app:assembleDebug` | JDK, SDK Android and building dependencies. |
-| Collection with identity and external result | [run-whist-collection.ps1](../scripts/run-whist-collection.ps1) | Configuration and preconditions [collection](../docs/testing/ATF_Collections.md). |
+| Collection with identity and external result | [run-whist-collection.ps1](../scripts/run-whist-collection.ps1) | Configuration and preconditions [collection](../docs/testing/execution/ATF_Collections.md). |
 
 Execute compilers in an external work copy using the configured evidence root,
 not in the source checkout. From its `whist-lab-app` directory:
@@ -127,4 +127,4 @@ Current contracts and mechanisms are in [Documentation](../docs).
 | New profile and compatible restoration | The configuration, score, restoration, AI projections and aid RO/EN use the same rules identity; the historical profile explicitly retains its values. |
 | Guide and interface | Labels and access to the history of all places follow the current texts and commands; the complete procedures belong to the responsible guides. |
 
-[Rules and score](../docs/game/README.md) owns the product contract and [Android qualifications](../docs/feedback/ATF_Android.md) keeps the criteria still open.
+[Rules and score](../docs/game/README.md) owns the product contract and [Android qualifications](../docs/feedback/platform/ATF_Android.md) keeps the criteria still open.

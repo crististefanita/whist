@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: same distribution, independent decisions</summary>
+<summary><strong>Legend: same distribution, independent decisions</strong></summary>
 
 - Each policy receives only the observation allowed to the actor.
 - Distribution and place are kept between pairs, and public states may diverge after the first different choice.
@@ -41,7 +41,7 @@ A winning game or an aggregate rate does not alone prove the superiority of a ru
 
 ## From observation to verifiable rule
 
-[Protocol offline](README.md#the-improvement-cycle) has the stages of diagnosis and promotion. The arena provides the comparable pair and the first divergence; [component AI](../testing/ATF_AiComponents.md) justifies local ownership through permitted observation and independent oracle.
+[Protocol offline](README.md#the-improvement-cycle) has the stages of diagnosis and promotion. The arena provides the comparable pair and the first divergence; [component AI](../testing/components/ATF_AiComponents.md) justifies local ownership through permitted observation and independent oracle.
 
 The effect of a single decision shall be investigated separately from the effect of the whole policy. After the first different bid or card, the comparison of the match also measures the subsequent reactions of the other actors.
 
@@ -64,4 +64,4 @@ $seed = [long](Read-Host 'Seed-ul declarat pentru diagnosticul de dezvoltare')
 
 The choice of a seed from the clock does not prove that the distribution is unused. The development comparison and the reserved assessment have separate registers and criteria.
 
-[Orders and preconditions](../testing/ATF_Collections.md) · [Protocol offline](README.md)
+[Orders and preconditions](../testing/execution/ATF_Collections.md) · [Protocol offline](README.md)

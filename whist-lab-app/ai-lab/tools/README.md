@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: Analysis and promotion</summary>
+<summary><strong>Legend: Analysis and promotion</strong></summary>
 
 - The validator shall verify the rules and the score before interpreting the results.
 - The diagnosis motivates a rule or candidate; promotion requires independent components and reserved evaluation from protocol.
@@ -37,7 +37,7 @@ flowchart LR
 | [qualification](qualification) | Explicit criteria for local corrections and candidate characteristics. |
 | [testing](testing) | A deterministic builder of legal games for components, without reading the archive. |
 
-[Validator of candidate base](qualification/WhistCandidateSource.psm1) retains the complete inventory of sources and the final copy verification. [The contract of the manifest](../../../docs/testing/ATF_Collections.md#full-identity-of-candidate-base) holds migration, canonical hash and the boundary between base and candidate; its components use temporary directories built without archived games.
+[Validator of candidate base](qualification/WhistCandidateSource.psm1) retains the complete inventory of sources and the final copy verification. [The contract of the manifest](../../../docs/testing/execution/ATF_Collections.md#full-identity-of-candidate-base) holds migration, canonical hash and the boundary between base and candidate; its components use temporary directories built without archived games.
 
 The [exposure registry](qualification/whist-evaluation-registry.mjs) coordinates evaluation ranges across corpora and treats resumption as known exposure. [Register contract](../../../docs/learning/ATF_EvaluationRegistry.md) defines identity, import of history, blocking and recovery after interruption.
 
@@ -59,7 +59,7 @@ From the `whist-lab-app` directory of a full temporary copy of the project, with
 - **Reproduction:** Semantic identities of the records shall be kept when physically moving the source. The old captures shall be reproduced from their identified copy and the external directories shall not be rewritten by this organization.
 - **Publication layers:** Pure [publisher unit tests](qualification/atomic-directory.test.mjs) exercise filesystem boundaries without Extent. The normal [corpus and pair components](testing/corpus-publication.test.mjs) use constructed legal games, byte comparisons and controlled failures under a 128 MiB Node heap. A separate 256-record generated-archive component runs the production curator under a 256 MiB old-space limit and records process RSS, sampled heap, traversal, copied bytes and publication. The primary orchestration suite publishes the Java adapter's assertions and inputs without images.
 
-[Module AI](../README.md) · [Protocol](../../../docs/learning/README.md) · [Collections](../../../docs/testing/ATF_Collections.md)
+[Module AI](../README.md) · [Protocol](../../../docs/learning/README.md) · [Collections](../../../docs/testing/execution/ATF_Collections.md)
 
 ## Limits and qualification
 

@@ -16,4 +16,4 @@ The separate `unitTest` source set checks isolated normalization and immutable o
 - Android measurements remove density and insets; browser measurements remove scene origin and scale.
 - Game-specific schedules and legal cases remain in the game provider.
 
-[Testing strategy](../../../../docs/testing/README.md) · [Detailed matrix](../../../../docs/testing/ATF_TestingGuide.md) · [Shared phase contract](../../../../docs/testing/ATF_TableContinuity.md)
+[Testing strategy](../../../../docs/testing/README.md) · [Detailed matrix](../../../../docs/testing/ATF_TestingGuide.md) · [Shared phase contract](../../../../docs/testing/components/ATF_TableContinuity.md)

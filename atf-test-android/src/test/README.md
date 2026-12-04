@@ -28,7 +28,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: single execution and two types of environment</summary>
+<summary><strong>Legend: single execution and two types of environment</strong></summary>
 
 - Components control processes, clocks and observations.
 - E2E captures a new interaction on the device; republishing of an existing observation retains the original identity and does not execute Android again.
@@ -49,10 +49,10 @@ flowchart LR
 
 [Controlled action components](java/atf/android/e2e/driver/actions/AndroidUiActionsComponentTest.java) use process and clock ports without a device, sleeps or screenshots. Existing hierarchy and scroll components retain target selection and retry coverage; native E2E qualifies the application separately.
 
-Use [Isolated input of the module](../../README.md#verification-without-device) and [Component Guide](../../../docs/testing/ATF_DisplayComponents.md). Select the suite or its classes with the declared overlap; temporary directories and reports belong to the external run workspace.
+Use [Isolated input of the module](../../README.md#verification-without-device) and [Component Guide](../../../docs/testing/components/ATF_DisplayComponents.md). Select the suite or its classes with the declared overlap; temporary directories and reports belong to the external run workspace.
 
 - **Audit:** [AndroidComponentAudit](java/atf/android/component/AndroidComponentAudit.java) binds the invocation to Test Kit. [Adapter contracts](java/atf/android/component/AndroidComponentReportContractTest.java) verify the publication and refusals; expected fixture failures remain distinct from application results.
 
-- **Result:** JUnit identifies execution, and audited HTML keeps the input, expected/actual and the verdict. [Producer qualification](../../../docs/reporting/ATF_Audit.md#governed-producer-inventory) remains distinct from JUnit passing.
+- **Result:** JUnit identifies execution, and audited HTML keeps the input, expected/actual and the verdict. [Producer qualification](../../../docs/testing/reporting/ATF_Audit.md#governed-producer-inventory) remains distinct from JUnit passing.
 
-[Module Android](../../README.md) · [Common strategy](../../../docs/testing/README.md) · [Audit of reports](../../../docs/reporting/ATF_Audit.md)
+[Module Android](../../README.md) · [Common strategy](../../../docs/testing/README.md) · [Audit of reports](../../../docs/testing/reporting/ATF_Audit.md)

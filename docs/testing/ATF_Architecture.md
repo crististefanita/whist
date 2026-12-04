@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: contract precedes instrument</summary>
+<summary><strong>Legend: contract precedes instrument</strong></summary>
 
 - The level depends on the actual collaboration required for verification.
 - An archived file, report or package name does not convert a test into an E2E execution.
@@ -73,7 +73,7 @@ Engine uses JUnit JVM via [configuration](../../whist-lab-app/game-core/build.gr
 |---|---|---|---|
 | Rules and score | Unit or component, according to the exercised API | Legality, tricks, points, series and limits | JVM, no Android. |
 | Session and restoration | Component | Commands, transitions and rejection of an inconsistent state | Legal situations controlled. |
-| AI policies | Component | Allowed observations, decisions and independently justified properties | [AI test design](ATF_AiComponents.md). |
+| AI policies | Component | Allowed observations, decisions and independently justified properties | [AI test design](components/ATF_AiComponents.md). |
 | Decision cost | Component and integration between observation and the two decision APIs | Work, CPU time, legality and determinism on generated positions | [Explicit JVM profile](../ai/ATF_CostQualification.md). Android latency and strategic quality are evaluated separately. |
 | Simulated match | Domain integration | Policy collaboration with engine and oracle up to final score | Declared deals and seats. |
 | Android geometry and text | Unit or JVM component | Dimensions, regions, localization and presentation models | [App tests](../../whist-lab-app/app/src/test/java/ro/whistlab/app). |
@@ -86,10 +86,10 @@ A tournament is a policy assessment with its own population and criteria. The nu
 | Axis | Question answered | Source of contract |
 |---|---|---|
 | Test layer | Which boundary is checked? | This guide and the executable assertions. |
-| Collection | Why and when do we run this selection? | [Collection catalog](ATF_Collections.md). |
+| Collection | Why and when do we run this selection? | [Collection catalog](execution/ATF_Collections.md). |
 | Environment | What real resources are needed? | JVM, temporary copy or explicitly reserved device. |
 | Channel | What observation is checked? | The user interface, the API or the declared combination. |
-| Publication | Which invocations and data do we present? | [Published data contract](../reporting/ATF_Audit.md). |
+| Publication | Which invocations and data do we present? | [Published data contract](reporting/ATF_Audit.md). |
 
 `quick`, `regression`, `strategy` and `learning` are selection purposes. The publication adapter is a check of the Android journal; it does not execute historical interactions again.
 
@@ -120,8 +120,8 @@ The results shall be kept out of the source. Unit tests shall not be required to
 - **Equivalence:** Map the old case to new cases by property and identity; keep the nominal situation, refusal and healthy neighbor.
 - **Isolation:** the fixture changes the input or controlled observation; expected values come from a rule or independent oracle. Do not use the result of implementation as expected.
 - **Order:** the injected timer checks the sequence of events; actual sleep or a retry does not replace proof of failure.
-- **Selection:** Execute the real suite entry point and compare [the inventory of the execution](ATF_Collections.md#summary-of-selection); the file moved must be compiled and effectively selected.
+- **Selection:** Execute the real suite entry point and compare [the inventory of the execution](execution/ATF_Collections.md#summary-of-selection); the file moved must be compiled and effectively selected.
 
-The components of the oracle and the native sanity check qualify different boundaries. [Display Guide](ATF_Display.md) holds the remaining native selection and [governance of test change](../governance/ATF_TestChanges.md) holds the withdrawal of cases without losing the contract.
+The components of the oracle and the native sanity check qualify different boundaries. [Display Guide](reporting/ATF_Display.md) holds the remaining native selection and [governance of test change](../governance/ATF_TestChanges.md) holds the withdrawal of cases without losing the contract.
 
-[Collections and commands](ATF_Collections.md) · [Verification of the match](ATF_Gameplay.md) · [Quality governance](../governance/README.md)
+[Collections and commands](execution/ATF_Collections.md) · [Verification of the match](components/ATF_Gameplay.md) · [Quality governance](../governance/README.md)

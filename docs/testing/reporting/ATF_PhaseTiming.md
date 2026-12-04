@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: activity captured and subsequent presentation</summary>
+<summary><strong>Legend: activity captured and subsequent presentation</strong></summary>
 
 - A range belongs to a flow, phase and position.
 - Returning to a phase creates a separate interval; the time spent in another phase is not retroactively attributed to the first phase.
@@ -32,9 +32,9 @@ flowchart LR
 
 ## Capture and association
 
-[AndroidPhaseClock](../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseClock.java) measures monotonic time. [AndroidPhaseTiming](../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseTiming.java) validates ranges and axes; these components do not perform ADB commands or game checks.
+[AndroidPhaseClock](../../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseClock.java) measures monotonic time. [AndroidPhaseTiming](../../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseTiming.java) validates ranges and axes; these components do not perform ADB commands or game checks.
 
-- [AndroidUiFlowTrace](../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) opens the phase before the first action.
+- [AndroidUiFlowTrace](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) opens the phase before the first action.
 - Capture timing covers acquisition of the whole image and hierarchy; a subsequent checkpoint does not rebuild a missing beginning.
 - Schema `phase.<ordinal>.timing` retains the identity of the flow, phase and order, ranges, length of capture and persistence, plus the COMPLETE/PARTIAL state.
 - The additive schema keeps the journal format compatible with older readers.
@@ -52,7 +52,7 @@ flowchart LR
 
 ## Individual and aggregated disclosure
 
-[AndroidPhaseReportTiming](../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseReportTiming.java) projects the ranges captured in the public API. The Android publisher and aggregate journal adapter use the same projection.
+[AndroidPhaseReportTiming](../../../atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseReportTiming.java) projects the ranges captured in the public API. The Android publisher and aggregate journal adapter use the same projection.
 
 The record explains the original time axes; final HTML saving stays outside checkpoint projection time. The policy of preview shall be set up separately; the original captures shall retain their association.
 

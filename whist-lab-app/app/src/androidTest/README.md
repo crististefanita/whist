@@ -21,7 +21,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and verification boundary</summary>
+<summary><strong>Legend — ownership and verification boundary</strong></summary>
 
 - The instrumentation uses actual Android layout and parent drawing for the production views.
 - The controlled fixture distinguishes marking ink from numeric text; the PNG and pixel counts belong to that native case.

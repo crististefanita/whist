@@ -48,7 +48,7 @@ The launcher shall apply only the files of the candidate-elect. A Gradle selecti
 | Entry point | Usage |
 |---|---|
 | `-ResearchCandidate` | Unique identity in the catalogue, in the collection allowed for that candidate. |
-| `-CandidateOverlay` | Frozen external manifest with contract [full base inventory](../../../../docs/testing/ATF_Collections.md#full-identity-of-candidate-base). |
+| `-CandidateOverlay` | Frozen external manifest with contract [full base inventory](../../../../docs/testing/execution/ATF_Collections.md#full-identity-of-candidate-base). |
 | `-Collection research` | Research components declared in Gradle; do not automatically apply the sources in this directory. |
 
 The two ways of overlapping are mutually exclusive. From the project root, for an identifier chosen from the catalogue:
@@ -57,7 +57,7 @@ The two ways of overlapping are mutually exclusive. From the project root, for a
 .\scripts\run-whist-collection.ps1 -Collection regression -ResearchCandidate '<identificator-din-catalog>'
 ```
 
-Collection `learning` ask also candidate, external corpus, compatible protocol and phase of [Collections Guide](../../../../docs/testing/ATF_Collections.md). Sources shall be frozen prior to the reserved assessment; a development check shall not restore the status of an already exposed batch.
+Collection `learning` ask also candidate, external corpus, compatible protocol and phase of [Collections Guide](../../../../docs/testing/execution/ATF_Collections.md). Sources shall be frozen prior to the reserved assessment; a development check shall not restore the status of an already exposed batch.
 
 ## How to read the result
 
@@ -67,4 +67,4 @@ Collection `learning` ask also candidate, external corpus, compatible protocol a
 - **Progress: ** regression, cost and comparison on new games have distinct criteria; the research status of the manifest remains explicit until promotion.
 - **Retention: ** games, product calibrations and results remain external. Versified parameters identify implementation without becoming historical scores in the guide.
 
-[Promotion protocol](../../../../docs/learning/README.md) · [Parts and oracles](../../../../docs/testing/ATF_AiComponents.md) · [Decision model](../../../../docs/ai/ATF_DecisionModel.md)
+[Promotion protocol](../../../../docs/learning/README.md) · [Parts and oracles](../../../../docs/testing/components/ATF_AiComponents.md) · [Decision model](../../../../docs/ai/ATF_DecisionModel.md)

@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: source, contract and gap</summary>
+<summary><strong>Legend: source, contract and gap</strong></summary>
 
 - Each stable rule has one owning document.
 - Feedback records the remaining gap and its closure criterion; execution results are archived separately and do not automatically become contracts.
@@ -110,7 +110,7 @@ Release guides use the branch language at their canonical paths. Translating pre
 
 ## Shared algorithms and local accountability
 
-[Governance Kit integration](../ATF_Governance_Library.md) defines the pinned common library. The [local facade](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java) retains consumer policy and preserves diagnostic identifiers and source positions.
+[Governance Kit integration](ATF_Governance_Library.md) defines the pinned common library. The [local facade](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java) retains consumer policy and preserves diagnostic identifiers and source positions.
 
 | Owner | Contract |
 |---|---|
@@ -183,7 +183,7 @@ Documentary verification includes structure, links, fragments, prose, style, dia
 
 [Local Suite](README.md) checks the structure, prose, style, diagrams, links and source perimeter. Local links should be resolved in checkout, including after a symbolic path is resolved. References to other projects shall use stable URLs.
 
-For verifiable statements, use a table in the responsible guide and compare its values against the implementation. Keep one valid case and controlled mutations for incorrect values and missing or duplicated rows. [Documentation collection](../testing/ATF_Collections.md) compares the [Whist score table](../game/README.md#score-and-series) with the engine.
+For verifiable statements, use a table in the responsible guide and compare its values against the implementation. Keep one valid case and controlled mutations for incorrect values and missing or duplicated rows. [Documentation collection](../testing/execution/ATF_Collections.md) compares the [Whist score table](../game/README.md#score-and-series) with the engine.
 
 - Compare the published English rules with English in-app help. The Romanian app help is verified against the Romanian test fixture and documented on `main_RO`.
 - Check engine rules against independent data and expectations.

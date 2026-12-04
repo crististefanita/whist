@@ -40,7 +40,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: each crossing has a criterion</summary>
+<summary><strong>Legend: each crossing has a criterion</strong></summary>
 
 - The game provides the context and regression requires a justifiable independent expectation.
 - The candidate is identified prior to the reserved evaluation; the revision may accept, reject or request a new experiment without retrospective change of thresholds.
@@ -58,7 +58,7 @@ A defeat motivates analysis, but does not label every action as wrong. [Selectio
 
 ### From question to small regression
 
-[AI components](../testing/ATF_AiComponents.md) holds the construction of the legal witness and the separation of the actor from the oracle. The case shall be kept in condition, the border to which the rule ceases to apply and the demonstrable expectation.
+[AI components](../testing/components/ATF_AiComponents.md) holds the construction of the legal witness and the separation of the actor from the oracle. The case shall be kept in condition, the border to which the rule ceases to apply and the demonstrable expectation.
 
 | Justified expectation | What can prove |
 |---|---|
@@ -76,7 +76,7 @@ The action observed in a winning game does not automatically become the expected
 - For a data-adjusted model, keep the order of characteristics, normalisation, coefficients, domain and identity of generation.
 - Check legality, fallback, cancellation and cost; fixing a parameter does not prove the only strategic progress.
 
-The launcher checks [Full inventory of base](../testing/ATF_Collections.md#full-identity-of-candidate-base) and alternative sources. A live change after capture belongs to a new candidate; does not change the identity of the copy already executed.
+The launcher checks [Full inventory of base](../testing/execution/ATF_Collections.md#full-identity-of-candidate-base) and alternative sources. A live change after capture belongs to a new candidate; does not change the identity of the copy already executed.
 
 ## How do we compare games?
 
@@ -103,7 +103,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: reserved evaluation does not adjust candidate</summary>
+<summary><strong>Legend: reserved evaluation does not adjust candidate</strong></summary>
 
 - [Shared registry](ATF_EvaluationRegistry.md) checks exposure prior to execution.
 - If the result leads to a new change, the sources and the evaluation shall be identified again; the consignment seen shall remain exposed, including after failure or removal of the body.
@@ -139,7 +139,7 @@ From the root of the project, for small checking of the rules and context:
 .\scripts\run-whist-collection.ps1 -Collection strategy
 ```
 
-[Catalogue of collections](../testing/ATF_Collections.md) has effective parameters for regression, arena and candidate evaluation. The analysis and adjustment shall read only the declared development inputs; the reserved assessment shall have its own admission.
+[Catalogue of collections](../testing/execution/ATF_Collections.md) has effective parameters for regression, arena and candidate evaluation. The analysis and adjustment shall read only the declared development inputs; the reserved assessment shall have its own admission.
 
 - In the project: code, rules, schemes, components and reusable protocols.
 - In the configured archive: JSON games, selections, calibrations, frozen sources and promotion decisions.

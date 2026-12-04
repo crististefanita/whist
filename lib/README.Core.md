@@ -60,7 +60,7 @@ Core/API/module discovery checks the nearest directory and its config child befo
 | Producer qualification | 313 native checks, source-free consumer and repeatable binary build | Selected Core publication |
 | API signatures | c5: 883; c6: 898; removed: 0 | Existing binary surface retained |
 
-Signature comparison establishes the retained API surface; it does not prove every behavior. Console c3 and Mock m3 retain their immutable Core c5 POM declarations. The consumer permits their exact reviewed c5-to-c6 substitutions, documented in the [governance contract](../docs/ATF_Governance_Library.md#enrolled-quality-report-policy).
+Signature comparison establishes the retained API surface; it does not prove every behavior. Console c3 and Mock m3 retain their immutable Core c5 POM declarations. The consumer permits their exact reviewed c5-to-c6 substitutions, documented in the [governance contract](../docs/governance/ATF_Governance_Library.md#enrolled-quality-report-policy).
 
 ---
 

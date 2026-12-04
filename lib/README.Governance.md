@@ -26,7 +26,7 @@ Local tests invoke shared rules and retain their negative fixtures. Add a projec
 
 ## Maintenance
 
-See the [distribution and acceptance contract](../docs/ATF_Governance_Library.md) for ownership, loaded-binary verification and evidence limits. Maintain algorithm changes and their regressions at the producer; product policies remain local.
+See the [distribution and acceptance contract](../docs/governance/ATF_Governance_Library.md) for ownership, loaded-binary verification and evidence limits. Maintain algorithm changes and their regressions at the producer; product policies remain local.
 
 ## Current source-analysis boundary
 
@@ -36,4 +36,4 @@ See the [distribution and acceptance contract](../docs/ATF_Governance_Library.md
 | Governance Kit | Admitted source batches, syntax facts, reusable rules and diagnostics |
 | Whist | Thresholds, annotation identities and evidence protocol |
 
-[The integration guide](../docs/ATF_Governance_Library.md#source-analysis-and-native-policy) records these boundaries and the controlled native acceptance.
+[The integration guide](../docs/governance/ATF_Governance_Library.md#source-analysis-and-native-policy) records these boundaries and the controlled native acceptance.

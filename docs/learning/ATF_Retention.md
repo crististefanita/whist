@@ -15,7 +15,7 @@ ANALYSIS -->|generalize| RULE[Verifiable rule]
 ```
 
 <details>
-<summary>Legend and limits</summary>
+<summary><strong>Legend and limits</strong></summary>
 
 - The archive shall maintain the provenance, partition and integrity of the data.
 - A selection for analysis shall not change the sources accepted or reset the status of a lot already reserved consumed.

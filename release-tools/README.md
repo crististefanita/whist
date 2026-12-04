@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — responsibility boundaries</summary>
+<summary><strong>Legend — responsibility boundaries</strong></summary>
 
 - The existing Node evaluator owns diff-based selection, evidence citations and aggregate read-only assessment.
 - The Java evidence gate verifies the declared manifest inventory before the RAG evaluator runs.

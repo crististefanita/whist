@@ -16,10 +16,10 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: shared assertions and separate renderers</summary>
+<summary><strong>Legend: shared assertions and separate renderers</strong></summary>
 
-- The neutral [observation port](../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceObservation.java) and [continuity oracle](../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceContinuity.java) live in core test fixtures.
-- The game-owned [shared contract](../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TablePhaseContract.java) owns the population and assertions.
+- The neutral [observation port](../../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceObservation.java) and [continuity oracle](../../../whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceContinuity.java) live in core test fixtures.
+- The game-owned [shared contract](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TablePhaseContract.java) owns the population and assertions.
 - The APK test calls it directly; the Web fixture imports the same source and supplies both adapters.
 - No Android widgets, font rasterization or emulator are simulated by this policy comparison.
 
@@ -46,12 +46,12 @@ The Web adapter also feeds a bounded phase trace through this oracle: bidding, A
 
 | Layer | APK and Web organization |
 |---|---|
-| Source index | [Android display](../../atf-test-android/src/test/java/atf/android/e2e/display/README.md) and [browser tests](../../atf-ui-browser/tests/README.md) use the same contract marker, levels and Given/When/Then audit roles. |
+| Source index | [Android display](../../../atf-test-android/src/test/java/atf/android/e2e/display/README.md) and [browser tests](../../../atf-ui-browser/tests/README.md) use the same contract marker, levels and Given/When/Then audit roles. |
 | Components | One Extent per selected collection, with original input and expected/observed comparisons; no product images in continuity components. |
 | E2E | Few journeys at one readable viewport; preserve before/after deposits, AI-to-human transitions, collection, individual assertions and inline images. |
 | Delivery | A README index uses relative links to canonical HTML. Reused evidence keeps its identity, scope and original verdict; never relabel a policy result as installed-APK acceptance. |
 
-The [current Web dossier](../../release/WEB/README.md) separates component and E2E artifacts. The [Android catalog](../../release/README.md) retains immutable release evidence; an unexecuted native flow remains explicitly unexecuted. Runtime parity and artifact identity are separate from the validator revision.
+The [current Web dossier](../../../release/WEB/README.md) separates component and E2E artifacts. The [Android catalog](../../../release/README.md) retains immutable release evidence; an unexecuted native flow remains explicitly unexecuted. Runtime parity and artifact identity are separate from the validator revision.
 
 ## E2E budget and suite ownership
 
@@ -66,7 +66,7 @@ Delivery policy requires one or two hands per E2E game at one readable viewport.
 | Suite delivery | The current `release/` index links canonical component, renderer, governance and E2E reports by relative path, with explicit selection and provenance. |
 | Historical references | Preserve original outcomes and bytes; an older over-budget journey does not become current primary qualification. |
 | Image selection | Both adapters and publishers enforce at most four normal captures and one terminal failure image. Semantic checkpoints retain original actions, observations and assertions without adding an image. |
-| Shared executable intent | [Sanity plan](../../config/table-sanity-plan.json) supplies the scenario ID, ordered roles, two one-card hands and image ownership to the Java and Web drivers. Admission precedes device or browser interaction. |
+| Shared executable intent | [Sanity plan](../../../config/table-sanity-plan.json) supplies the scenario ID, ordered roles, two one-card hands and image ownership to the Java and Web drivers. Admission precedes device or browser interaction. |
 
 ### Paired sanity roles
 
@@ -86,4 +86,4 @@ Delivery policy requires one or two hands per E2E game at one readable viewport.
 
 The native journal carries its original plan through replay. Missing, extra, reordered or misassigned frames are refused before the next journal mutation or final HTML publication. Components test these controls without a device; an illustrated journey qualifies only its actual platform and viewport.
 
-[Implementation and remaining acceptance](../feedback/ATF_CardUi_Extraction.md#ui-three-module-plan) separate portable core, Android adapter and Web adapter. Game-specific cases remain with the game; neutral fixture/oracle support belongs to core tests.
+[Implementation and remaining acceptance](../../feedback/platform/ATF_CardUi_Extraction.md#ui-three-module-plan) separate portable core, Android adapter and Web adapter. Game-specific cases remain with the game; neutral fixture/oracle support belongs to core tests.

@@ -18,7 +18,7 @@ Whist policy manager holds these research and qualification criteria. The rules 
 |---|---|---|
 | P2 | Generic choice of focus by category does not have a qualified consumer in current sources. | Selector with parent manifest, subset and checked hashes, coverage criteria and refusal of reserved lots; until then, the proposal remains. |
 
-The contracts implemented are explained in [decision model](../ai/ATF_DecisionModel.md), [collections](../testing/ATF_Collections.md) and [selection for learning](../learning/ATF_Selection.md). These criteria remain open until the mechanism required is verified.
+The contracts implemented are explained in [decision model](../ai/ATF_DecisionModel.md), [collections](../testing/execution/ATF_Collections.md) and [selection for learning](../learning/ATF_Selection.md). These criteria remain open until the mechanism required is verified.
 
 [Common exposure register](../learning/ATF_EvaluationRegistry.md) holds the reservation and refusal of overlaps between corpora. The implementation of the register and the strategic progress criterion are separate contracts; the availability of a lot does not demonstrate the superiority of policy.
 
@@ -62,17 +62,17 @@ The above open works are verified by responsible contracts; a change of document
 |---|---|
 | Information and model | [Behavior inference](../ai/ATF_RulesConfiguration.md#behavior-inference): reconstruction without duplication, without future information, with potentially undealt cards and missing, neutral or concentrated observation support. Individual factors do not certify the common distribution of opponents. |
 | Independence of mechanisms | [Decision model](../ai/ATF_DecisionModel.md): separate legal restriction, voluntary plausible, continuation and utility; a sample of the helper remains limited to that API. |
-| Guarantee and reserve | [AI components](../testing/ATF_AiComponents.md): allowed observation, independent quantifiers and explicit behaviour outside the area or budget exhausted. |
+| Guarantee and reserve | [AI components](../testing/components/ATF_AiComponents.md): allowed observation, independent quantifiers and explicit behaviour outside the area or budget exhausted. |
 | Promotion and data | [Protocol offline](../learning/README.md#the-improvement-cycle): freezing, separation of the valuation adjustment and all the criteria declared; results and decision kept externally. |
 
 Catalogue of honors and descriptive calibration have [units and preconditions](../ai/ATF_HandPatternsRo.md). Their documentary consistency and group mediation do not close the criteria of calibrated probabilities or strategic progress.
 
-[Rules and weightings](../ai/ATF_RulesConfiguration.md) · [Test of AI components](../testing/ATF_AiComponents.md) · [Rerouting of responsibilities](README.md)
+[Rules and weightings](../ai/ATF_RulesConfiguration.md) · [Test of AI components](../testing/components/ATF_AiComponents.md) · [Rerouting of responsibilities](README.md)
 
 ## Maintained corpus workload control
 
 <details>
-<summary>Source-bound regression control — technical declaration</summary>
+<summary><strong>Source-bound regression control — technical declaration</strong></summary>
 
 ```yaml
 testChanges:

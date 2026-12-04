@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: actual projection and test graph adapter</summary>
+<summary><strong>Legend: actual projection and test graph adapter</strong></summary>
 
 - The table and geometry come from the application.
 - The font and drawing are the host's; the oracle compares values, limits and pixels, including after writing and rereading the checkpoint or PNG.
@@ -34,7 +34,7 @@ flowchart LR
 
 ## Execution and limits
 
-[Gradle](../../build.gradle) compile the host's sources separately and execute `historyRasterTest`. [Guide display](../../../../docs/testing/ATF_DisplayComponents.md) explains the optional export to an external director; tests may only use their own time frames.
+[Gradle](../../build.gradle) compile the host's sources separately and execute `historyRasterTest`. [Guide display](../../../../docs/testing/components/ATF_DisplayComponents.md) explains the optional export to an external director; tests may only use their own time frames.
 
 The sample label identifies the controlled rendering JVM. Acceptance of the identified APK checks separately the font measurement, clipping and interaction of the Android system.
 

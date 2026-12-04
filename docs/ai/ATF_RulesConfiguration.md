@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: declaration and execution</summary>
+<summary><strong>Legend: declaration and execution</strong></summary>
 
 - Current AI manifests do not form a general YAML rule interpreter.
 - Each executable effect has an explicit consumption path and activation status; editing a declarative text does not change the application policy on its own.
@@ -80,7 +80,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: Adaptation of the decision retains the identity of policy</summary>
+<summary><strong>Legend: Adaptation of the decision retains the identity of policy</strong></summary>
 
 - The need, public cards and opportunities change after action; the parameter and rule remain those of the identified implementation.
 - The feasibility gate can change the priority objective without retraining coefficients during hand.
@@ -88,7 +88,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Additive form and experimental pressure correction</summary>
+<summary><strong>Additive form and experimental pressure correction</strong></summary>
 
 ```text
 context_score(action, state) =
@@ -141,7 +141,7 @@ The models below are research alternatives; they do not supply the accepted runt
 [Experimental bid model](../../whist-lab-app/ai-lab/experiments/bid-models/shared/game-core/src/main/java/ro/whistlab/core/LearnedBidEvidence.java) uses fixed coefficients and features of the original hypothetical hand and prefix available then. The remaining and the cards played by the same place meet without doubling the current table.
 
 <details>
-<summary>Alternative feature-model calibration and sample size</summary>
+<summary><strong>Alternative feature-model calibration and sample size</strong></summary>
 
 ```text
 μ = clamp(scale × θ · φ(initial_hand, prefix), 0, hand_size)

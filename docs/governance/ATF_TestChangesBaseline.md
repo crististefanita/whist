@@ -1,5 +1,7 @@
 # Register of verified test controls
 
+Test changes for Whist, Android, web, iOS and release qualification stay with this project. The [shared library publisher](../../lib/README.md#shared-library-source) maintains the library test register in its own repository.
+
 ## Overview
 
 This register records why a protected test change was reviewed, which Git base and paths it covers, and which component selectors demonstrate the contract. The original declarations retain their review bases and expiry dates. Applying an entry to today's diff requires a separate [eligibility check and original proof](ATF_TestChanges.md#proof-of-verified-control).
@@ -14,7 +16,7 @@ This register records why a protected test change was reviewed, which Git base a
 | Admit proof generation | Resolve literal positive and negative selectors before copying sources or running Maven. Recheck the source contract after staging. | [Early admission](ATF_TestChanges.md#early-source-control-admission) |
 | Verify the original proof | Match the control ID, base, commit, raw diff hash and invocation identities. Keep the Extent report with its hash-bound receipt. | [Generation and verification](ATF_TestChanges.md#generate-and-consume-proof) |
 | Qualify the release | Use admitted sources, accepted component evidence and the selected platform checks. RAG evaluates the candidate dossier and produces a verdict for human review. | [RAG verdict](../testing/ATF_ReleaseQualification.md#read-only-rag-verdict) |
-| Observe component routing | Compare recorded reuse routes using `component-reuse.json` and `source-component-run.json`. The diagnostic is independent of test-change proof and the release verdict. | [LangGraph pilot](../testing/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) |
+| Observe component routing | Compare recorded reuse routes using `component-reuse.json` and `source-component-run.json`. The diagnostic is independent of test-change proof and the release verdict. | [LangGraph pilot](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) |
 
 ```mermaid
 flowchart LR
@@ -28,7 +30,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — declaration, proof and observation</summary>
+<summary><strong>Legend — declaration, proof and observation</strong></summary>
 
 - The register identifies the control and its review scope.
 - JUnit outcomes and the original Extent report prove the declared selectors for the reviewed diff.
@@ -42,7 +44,7 @@ flowchart LR
 <a id="rag-21-verdict-recovery-proof"></a>
 
 <details>
-<summary>RAG-21 — release verdict recovery</summary>
+<summary><strong>RAG-21 — release verdict recovery</strong></summary>
 
 ```yaml
 testChanges:
@@ -71,7 +73,7 @@ testChanges:
 <a id="rag-21-attempt-proof"></a>
 
 <details>
-<summary>RAG-21 — component attempt binding and LangGraph checkpoint</summary>
+<summary><strong>RAG-21 — component attempt binding and LangGraph checkpoint</strong></summary>
 
 ```yaml
 testChanges:
@@ -112,7 +114,7 @@ testChanges:
 </details>
 
 <details>
-<summary>RAG-36 and LAB-02: exact control identity and composer recovery</summary>
+<summary><strong>RAG-36 and LAB-02: exact control identity and composer recovery</strong></summary>
 
 ```yaml
 testChanges:
@@ -149,7 +151,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Launcher preflight and measured proof generation</summary>
+<summary><strong>Launcher preflight and measured proof generation</strong></summary>
 
 ```yaml
 testChanges:
@@ -199,7 +201,7 @@ testChanges:
 </details>
 
 <details>
-<summary>RPT-03 and WEB-16: orthogonal report profiles and successive-deal continuity</summary>
+<summary><strong>RPT-03 and WEB-16: orthogonal report profiles and successive-deal continuity</strong></summary>
 
 ```yaml
 testChanges:
@@ -240,7 +242,7 @@ testChanges:
 
 
 <details>
-<summary>Release report navigation without rewriting historical evidence</summary>
+<summary><strong>Release report navigation without rewriting historical evidence</strong></summary>
 
 ```yaml
 testChanges:
@@ -271,7 +273,7 @@ testChanges:
 <a id="rag-36-and-lab-02-receipt-admission-and-curator-recovery"></a>
 
 <details>
-<summary>RAG-36 and LAB-02 receipt admission and curator recovery</summary>
+<summary><strong>RAG-36 and LAB-02 receipt admission and curator recovery</strong></summary>
 
 ```yaml
 testChanges:
@@ -317,7 +319,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Bounded report receipt stage semantics</summary>
+<summary><strong>Bounded report receipt stage semantics</strong></summary>
 
 ```yaml
 testChanges:
@@ -340,7 +342,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Selector-first component qualification and compiler cost evidence</summary>
+<summary><strong>Selector-first component qualification and compiler cost evidence</strong></summary>
 
 ```yaml
 testChanges:
@@ -376,7 +378,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Source-bound shared reader and unchanged complete byte seals</summary>
+<summary><strong>Source-bound shared reader and unchanged complete byte seals</strong></summary>
 
 ```yaml
 testChanges:
@@ -423,7 +425,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Original qualification failures and measured compiler sealing</summary>
+<summary><strong>Original qualification failures and measured compiler sealing</strong></summary>
 
 ```yaml
 testChanges:
@@ -472,7 +474,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Independent Android command dispatch and early release metadata admission</summary>
+<summary><strong>Independent Android command dispatch and early release metadata admission</strong></summary>
 
 ```yaml
 testChanges:
@@ -541,7 +543,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Bounded schema evaluation and independent ADB process readiness</summary>
+<summary><strong>Bounded schema evaluation and independent ADB process readiness</strong></summary>
 
 ```yaml
 testChanges:
@@ -605,7 +607,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Checkpoint ownership and separated journal</summary>
+<summary><strong>Checkpoint ownership and separated journal</strong></summary>
 
 ```yaml
 testChanges:
@@ -643,7 +645,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Transactional AI evidence and independent finite-population oracles</summary>
+<summary><strong>Transactional AI evidence and independent finite-population oracles</strong></summary>
 
 ```yaml
 testChanges:
@@ -667,7 +669,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Activity-owned achievement navigation and shared-state restoration</summary>
+<summary><strong>Activity-owned achievement navigation and shared-state restoration</strong></summary>
 
 ```yaml
 testChanges:
@@ -692,7 +694,7 @@ testChanges:
 </details>
 
 <details>
-<summary>AI domain classification and exact Git-derived control selection</summary>
+<summary><strong>AI domain classification and exact Git-derived control selection</strong></summary>
 
 ```yaml
 testChanges:
@@ -716,7 +718,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Primary owners and source boundaries for achievement and AI components</summary>
+<summary><strong>Primary owners and source boundaries for achievement and AI components</strong></summary>
 
 ```yaml
 testChanges:
@@ -744,7 +746,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Mounted Whist consumer binding and owner rejection</summary>
+<summary><strong>Mounted Whist consumer binding and owner rejection</strong></summary>
 
 ```yaml
 testChanges:
@@ -770,7 +772,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Real publication-process failures and fresh-attempt recovery</summary>
+<summary><strong>Real publication-process failures and fresh-attempt recovery</strong></summary>
 
 ```yaml
 testChanges:
@@ -793,7 +795,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Ownership of the added consumer and process components</summary>
+<summary><strong>Ownership of the added consumer and process components</strong></summary>
 
 ```yaml
 testChanges:
@@ -821,7 +823,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Independent reader seals and qualified source/catalog context</summary>
+<summary><strong>Independent reader seals and qualified source/catalog context</strong></summary>
 
 ```yaml
 testChanges:
@@ -876,7 +878,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Snapshot and compiler I/O without metadata shortcuts</summary>
+<summary><strong>Snapshot and compiler I/O without metadata shortcuts</strong></summary>
 
 ```yaml
 testChanges:
@@ -922,7 +924,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Maven compilation ownership and fresh execution</summary>
+<summary><strong>Maven compilation ownership and fresh execution</strong></summary>
 
 ```yaml
 testChanges:
@@ -956,7 +958,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Shared policy units and static browser admission</summary>
+<summary><strong>Shared policy units and static browser admission</strong></summary>
 
 ```yaml
 testChanges:
@@ -992,7 +994,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Per-owner readmission after concurrent editorial drift</summary>
+<summary><strong>Per-owner readmission after concurrent editorial drift</strong></summary>
 
 ```yaml
 testChanges:
@@ -1028,7 +1030,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Canonical test-change admission before source and Maven preparation</summary>
+<summary><strong>Canonical test-change admission before source and Maven preparation</strong></summary>
 
 ```yaml
 testChanges:
@@ -1070,7 +1072,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Executable dependency ownership and conservative reader admission</summary>
+<summary><strong>Executable dependency ownership and conservative reader admission</strong></summary>
 
 ```yaml
 testChanges:
@@ -1103,7 +1105,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Governance of the game address on GitHub Pages</summary>
+<summary><strong>Governance of the game address on GitHub Pages</strong></summary>
 
 ```yaml
 testChanges:
@@ -1127,7 +1129,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Offline preparation and recovery after scratch cleanup</summary>
+<summary><strong>Offline preparation and recovery after scratch cleanup</strong></summary>
 
 ```yaml
 testChanges:
@@ -1153,7 +1155,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Owned component reuse, patch versioning and portable qualification roots</summary>
+<summary><strong>Owned component reuse, patch versioning and portable qualification roots</strong></summary>
 
 ```yaml
 testChanges:
@@ -1210,7 +1212,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Check: Native acceptance of actions and history</summary>
+<summary><strong>Check: Native acceptance of actions and history</strong></summary>
 
 ```yaml
 testChanges:
@@ -1242,7 +1244,7 @@ A simulated landmark shows how the action ignore the comparison of distances on 
 </details>
 
 <details>
-<summary>Check: table proportions and action above the name</summary>
+<summary><strong>Check: table proportions and action above the name</strong></summary>
 
 ```yaml
 testChanges:
@@ -1273,7 +1275,7 @@ The oracle of dimensions follows the requirement for presentation and negative c
 </details>
 
 <details>
-<summary>Check control: historical measurement and log invariants</summary>
+<summary><strong>Check control: historical measurement and log invariants</strong></summary>
 
 ```yaml
 testChanges:
@@ -1294,7 +1296,7 @@ Regression is faced with the previous source prior to the correction. Font provi
 </details>
 
 <details>
-<summary>Checked control: compact history and explicit outcome of contract</summary>
+<summary><strong>Checked control: compact history and explicit outcome of contract</strong></summary>
 
 ```yaml
 testChanges:
@@ -1319,7 +1321,7 @@ Zero, failure with positive points, unknown data and an unfinished hand have dis
 </details>
 
 <details>
-<summary>Check control: common asset indicator and discrete deposit</summary>
+<summary><strong>Check control: common asset indicator and discrete deposit</strong></summary>
 
 ```yaml
 testChanges:
@@ -1383,7 +1385,7 @@ Examples are extracted from READMEs and checked on physical JARs. Change keeps p
 </details>
 
 <details>
-<summary>Check: technical address of public discharge</summary>
+<summary><strong>Check: technical address of public discharge</strong></summary>
 
 ```yaml
 testChanges:
@@ -1403,7 +1405,7 @@ Reproduction is refusal of the public link valid as editorial reference; negativ
 </details>
 
 <details>
-<summary>Check: page of the declared version</summary>
+<summary><strong>Check: page of the declared version</strong></summary>
 
 ```yaml
 testChanges:
@@ -1423,7 +1425,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Check: library ownership and documentation</summary>
+<summary><strong>Check: library ownership and documentation</strong></summary>
 
 ```yaml
 testChanges:
@@ -1446,7 +1448,7 @@ The inventory at Git base declared is that of the checked increment. The current
 </details>
 
 <details>
-<summary>Control check: test authorization on the Git diff</summary>
+<summary><strong>Control check: test authorization on the Git diff</strong></summary>
 
 ```yaml
 testChanges:
@@ -1472,7 +1474,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Checked for traceability of the change sample</summary>
+<summary><strong>Checked for traceability of the change sample</strong></summary>
 
 ```yaml
 testChanges:
@@ -1505,7 +1507,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Checked control for session facade and restoration</summary>
+<summary><strong>Checked control for session facade and restoration</strong></summary>
 
 ```yaml
 testChanges:
@@ -1530,7 +1532,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Checked control for Gradle lots budget</summary>
+<summary><strong>Checked control for Gradle lots budget</strong></summary>
 
 ```yaml
 testChanges:
@@ -1568,7 +1570,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Checked control for the execution of the evidence and movement of the verification of the dialogues</summary>
+<summary><strong>Checked control for the execution of the evidence and movement of the verification of the dialogues</strong></summary>
 
 ```yaml
 testChanges:
@@ -1593,7 +1595,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Checked control for temporary root of qualification</summary>
+<summary><strong>Checked control for temporary root of qualification</strong></summary>
 
 ```yaml
 testChanges:
@@ -1619,7 +1621,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Checks verified for selection and publication of the consignment</summary>
+<summary><strong>Checks verified for selection and publication of the consignment</strong></summary>
 
 ```yaml
 testChanges:
@@ -1662,7 +1664,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Verified controls for document orientation in both editions</summary>
+<summary><strong>Verified controls for document orientation in both editions</strong></summary>
 
 ```yaml
 testChanges:
@@ -1707,7 +1709,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Branch language and original publication provenance</summary>
+<summary><strong>Branch language and original publication provenance</strong></summary>
 
 ```yaml
 testChanges:
@@ -1767,7 +1769,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Suite-local JVM reporting profile</summary>
+<summary><strong>Suite-local JVM reporting profile</strong></summary>
 
 ```yaml
 testChanges:
@@ -1822,7 +1824,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Private signing boundary for source qualification</summary>
+<summary><strong>Private signing boundary for source qualification</strong></summary>
 
 ```yaml
 testChanges:
@@ -1877,7 +1879,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Seal publication inputs before observing GitHub</summary>
+<summary><strong>Seal publication inputs before observing GitHub</strong></summary>
 
 ```yaml
 testChanges:
@@ -1936,7 +1938,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Visual contract proof and mandatory native flow union</summary>
+<summary><strong>Visual contract proof and mandatory native flow union</strong></summary>
 
 ```yaml
 testChanges:
@@ -1993,7 +1995,7 @@ testChanges:
 </details>
 
 <details>
-<summary>English operational terminology and durable temporary-user ownership</summary>
+<summary><strong>English operational terminology and durable temporary-user ownership</strong></summary>
 
 ```yaml
 testChanges:
@@ -2060,7 +2062,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Native runtime provenance and portable Web/native adapter contracts</summary>
+<summary><strong>Native runtime provenance and portable Web/native adapter contracts</strong></summary>
 
 ```yaml
 testChanges:
@@ -2133,7 +2135,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Shared score readability and AI/human trick continuity</summary>
+<summary><strong>Shared score readability and AI/human trick continuity</strong></summary>
 
 ```yaml
 testChanges:
@@ -2198,7 +2200,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Native score typography and release-note preflight</summary>
+<summary><strong>Native score typography and release-note preflight</strong></summary>
 
 ```yaml
 testChanges:
@@ -2277,7 +2279,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Release note summaries</summary>
+<summary><strong>Release note summaries</strong></summary>
 
 ```yaml
 testChanges:
@@ -2312,7 +2314,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Result action typography</summary>
+<summary><strong>Result action typography</strong></summary>
 
 ```yaml
 testChanges:
@@ -2357,7 +2359,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Standard report interface</summary>
+<summary><strong>Standard report interface</strong></summary>
 
 ```yaml
 testChanges:
@@ -2402,7 +2404,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Shared menu and history adapters</summary>
+<summary><strong>Shared menu and history adapters</strong></summary>
 
 ```yaml
 testChanges:
@@ -2485,7 +2487,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Android delivery identity</summary>
+<summary><strong>Android delivery identity</strong></summary>
 
 ```yaml
 testChanges:
@@ -2520,7 +2522,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Native evidence admission after Web-only changes</summary>
+<summary><strong>Native evidence admission after Web-only changes</strong></summary>
 
 ```yaml
 testChanges:
@@ -2577,7 +2579,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Shared menus and audit on the collector review base</summary>
+<summary><strong>Shared menus and audit on the collector review base</strong></summary>
 
 ```yaml
 testChanges:
@@ -2634,7 +2636,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Two-part release identity and source-bound audit admission</summary>
+<summary><strong>Two-part release identity and source-bound audit admission</strong></summary>
 
 ```yaml
 testChanges:
@@ -2687,7 +2689,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Language-aware product links</summary>
+<summary><strong>Language-aware product links</strong></summary>
 
 ```yaml
 testChanges:
@@ -2710,7 +2712,7 @@ testChanges:
 
 
 <details>
-<summary>Maven preparation responsibility and recovery admission</summary>
+<summary><strong>Maven preparation responsibility and recovery admission</strong></summary>
 
 ```yaml
 testChanges:
@@ -2739,7 +2741,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Independent ATF collection ownership and immutable evidence reuse</summary>
+<summary><strong>Independent ATF collection ownership and immutable evidence reuse</strong></summary>
 
 ```yaml
 testChanges:
@@ -2779,7 +2781,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Current catalog and publication contracts in governance fixtures</summary>
+<summary><strong>Current catalog and publication contracts in governance fixtures</strong></summary>
 
 ```yaml
 testChanges:
@@ -2806,7 +2808,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Editorial source guides and protected fixture payloads</summary>
+<summary><strong>Editorial source guides and protected fixture payloads</strong></summary>
 
 ```yaml
 testChanges:
@@ -2829,7 +2831,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Compiler identity and cross-run Maven output admission</summary>
+<summary><strong>Compiler identity and cross-run Maven output admission</strong></summary>
 
 ```yaml
 testChanges:
@@ -2860,7 +2862,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Canonical library-source navigation</summary>
+<summary><strong>Canonical library-source navigation</strong></summary>
 
 ```yaml
 testChanges:
@@ -2897,7 +2899,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Static proof selectors and source-owned testing matrix</summary>
+<summary><strong>Static proof selectors and source-owned testing matrix</strong></summary>
 
 ```yaml
 testChanges:
@@ -2933,7 +2935,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Documentation language — anchor metadata and visible prose</summary>
+<summary><strong>Documentation language — anchor metadata and visible prose</strong></summary>
 
 ```yaml
 testChanges:
@@ -2970,7 +2972,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Editorial proof continuation and adaptive browser admission</summary>
+<summary><strong>Editorial proof continuation and adaptive browser admission</strong></summary>
 
 ```yaml
 testChanges:
@@ -3015,7 +3017,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Readable paging and stable seat painting</summary>
+<summary><strong>Readable paging and stable seat painting</strong></summary>
 
 ```yaml
 testChanges:
@@ -3042,7 +3044,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Mounted table continuity and shared browser qualification</summary>
+<summary><strong>Mounted table continuity and shared browser qualification</strong></summary>
 
 ```yaml
 testChanges:
@@ -3074,7 +3076,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Stable table transitions and unambiguous reader dismissal</summary>
+<summary><strong>Stable table transitions and unambiguous reader dismissal</strong></summary>
 
 ```yaml
 testChanges:
@@ -3106,7 +3108,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Mounted cards and input ownership across phase changes</summary>
+<summary><strong>Mounted cards and input ownership across phase changes</strong></summary>
 
 ```yaml
 testChanges:
@@ -3137,7 +3139,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Intrinsic table reservation and stable successive hands</summary>
+<summary><strong>Intrinsic table reservation and stable successive hands</strong></summary>
 
 ```yaml
 testChanges:
@@ -3173,7 +3175,7 @@ testChanges:
 
 
 <details>
-<summary>Ordered browser deposits and evaluated report assertions</summary>
+<summary><strong>Ordered browser deposits and evaluated report assertions</strong></summary>
 
 ```yaml
 testChanges:
@@ -3209,7 +3211,7 @@ testChanges:
 
 
 <details>
-<summary>Intrinsic handoff anchors and portable Web dossier</summary>
+<summary><strong>Intrinsic handoff anchors and portable Web dossier</strong></summary>
 
 ```yaml
 testChanges:
@@ -3251,7 +3253,7 @@ testChanges:
 
 
 <details>
-<summary>Shared legal-deal and every-seat phase contract</summary>
+<summary><strong>Shared legal-deal and every-seat phase contract</strong></summary>
 
 ```yaml
 testChanges:
@@ -3286,7 +3288,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Portable presentation ownership and minimal flow admission</summary>
+<summary><strong>Portable presentation ownership and minimal flow admission</strong></summary>
 
 ```yaml
 testChanges:
@@ -3551,7 +3553,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Android shared-presentation release version</summary>
+<summary><strong>Android shared-presentation release version</strong></summary>
 
 ```yaml
 testChanges:
@@ -3572,7 +3574,7 @@ testChanges:
 
 </details>
 <details>
-<summary>Fractional mobile geometry and extracted-owner admission</summary>
+<summary><strong>Fractional mobile geometry and extracted-owner admission</strong></summary>
 
 ```yaml
 testChanges:
@@ -3608,7 +3610,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Bounded Whist projection audit inputs</summary>
+<summary><strong>Bounded Whist projection audit inputs</strong></summary>
 
 ```yaml
 testChanges:
@@ -3636,7 +3638,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Geometry and score-history matrix audit inputs</summary>
+<summary><strong>Geometry and score-history matrix audit inputs</strong></summary>
 
 ```yaml
 testChanges:
@@ -3667,7 +3669,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Bounded matrices and fresh proof controls</summary>
+<summary><strong>Bounded matrices and fresh proof controls</strong></summary>
 
 ```yaml
 testChanges:
@@ -3724,7 +3726,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Paired sanity and qualified report producers</summary>
+<summary><strong>Paired sanity and qualified report producers</strong></summary>
 
 ```yaml
 testChanges:
@@ -3791,7 +3793,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Detached reporting and native storage recovery</summary>
+<summary><strong>Detached reporting and native storage recovery</strong></summary>
 
 ```yaml
 testChanges:
@@ -3853,7 +3855,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Qualified compiler borrowing and separated browser diagnostics</summary>
+<summary><strong>Qualified compiler borrowing and separated browser diagnostics</strong></summary>
 
 ```yaml
 testChanges:
@@ -3927,7 +3929,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Source-bound invocation recovery and reviewed English terminology</summary>
+<summary><strong>Source-bound invocation recovery and reviewed English terminology</strong></summary>
 
 ```yaml
 testChanges:
@@ -3983,7 +3985,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Bidding evidence ownership and executable one-card domain</summary>
+<summary><strong>Bidding evidence ownership and executable one-card domain</strong></summary>
 
 ```yaml
 testChanges:
@@ -4029,7 +4031,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Semantic menu actions and early checkpoint policy</summary>
+<summary><strong>Semantic menu actions and early checkpoint policy</strong></summary>
 
 ```yaml
 testChanges:
@@ -4087,7 +4089,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Process deadline stability and paired syntax inspection cost</summary>
+<summary><strong>Process deadline stability and paired syntax inspection cost</strong></summary>
 
 ```yaml
 testChanges:
@@ -4142,7 +4144,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Static proof invocation recovery on the identical qualified review</summary>
+<summary><strong>Static proof invocation recovery on the identical qualified review</strong></summary>
 
 ```yaml
 testChanges:
@@ -4191,7 +4193,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Release identity for the qualified release-process improvement</summary>
+<summary><strong>Release identity for the qualified release-process improvement</strong></summary>
 
 ```yaml
 testChanges:
@@ -4213,7 +4215,7 @@ testChanges:
 </details>
 
 <details>
-<summary>English implementation and bounded launcher qualification</summary>
+<summary><strong>English implementation and bounded launcher qualification</strong></summary>
 
 ```yaml
 testChanges:
@@ -4359,7 +4361,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Java launcher timeout diagnostics</summary>
+<summary><strong>Java launcher timeout diagnostics</strong></summary>
 
 ```yaml
 testChanges:
@@ -4388,7 +4390,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Measured native content and verified report promotion</summary>
+<summary><strong>Measured native content and verified report promotion</strong></summary>
 
 ```yaml
 testChanges:
@@ -4449,7 +4451,7 @@ testChanges:
 These declarations keep independent change owners separate. A reviewed control is not an execution result; only controls touched by the actual Git diff need proof. Historical compound declarations retain their original identity and are not republished as domain evidence.
 
 <details>
-<summary>Complete source inventory and implementation-language rules</summary>
+<summary><strong>Complete source inventory and implementation-language rules</strong></summary>
 
 ```yaml
 testChanges:
@@ -4479,7 +4481,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Measured native and Web surface observations</summary>
+<summary><strong>Measured native and Web surface observations</strong></summary>
 
 ```yaml
 testChanges:
@@ -4510,7 +4512,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Publication, original evidence and bounded report resources</summary>
+<summary><strong>Publication, original evidence and bounded report resources</strong></summary>
 
 ```yaml
 testChanges:
@@ -4546,7 +4548,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Independent source, package and primary-suite ownership</summary>
+<summary><strong>Independent source, package and primary-suite ownership</strong></summary>
 
 ```yaml
 testChanges:
@@ -4578,7 +4580,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Git-derived domain routing and transactional proof batching</summary>
+<summary><strong>Git-derived domain routing and transactional proof batching</strong></summary>
 
 ```yaml
 testChanges:
@@ -4610,7 +4612,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Atomic corpus and paired-batch publication</summary>
+<summary><strong>Atomic corpus and paired-batch publication</strong></summary>
 
 ```yaml
 testChanges:
@@ -4638,7 +4640,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Publication component ownership and reader inventory</summary>
+<summary><strong>Publication component ownership and reader inventory</strong></summary>
 
 ```yaml
 testChanges:
@@ -4665,7 +4667,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Bounded selection and complete composition</summary>
+<summary><strong>Bounded selection and complete composition</strong></summary>
 
 ```yaml
 testChanges:
@@ -4701,7 +4703,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Reporting selection ownership and source boundaries</summary>
+<summary><strong>Reporting selection ownership and source boundaries</strong></summary>
 
 ```yaml
 testChanges:
@@ -4730,7 +4732,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Explicit feedback tracks and truthful closure</summary>
+<summary><strong>Explicit feedback tracks and truthful closure</strong></summary>
 
 ```yaml
 testChanges:
@@ -4761,7 +4763,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Source-bound browser toolchain preflight</summary>
+<summary><strong>Source-bound browser toolchain preflight</strong></summary>
 
 ```yaml
 testChanges:
@@ -4788,7 +4790,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Feedback and toolchain collection ownership</summary>
+<summary><strong>Feedback and toolchain collection ownership</strong></summary>
 
 ```yaml
 testChanges:
@@ -4816,7 +4818,7 @@ testChanges:
 
 
 <details>
-<summary>RAG-38: serialized checkpoints and exact reader-consumer selection</summary>
+<summary><strong>RAG-38: serialized checkpoints and exact reader-consumer selection</strong></summary>
 
 ```yaml
 testChanges:
@@ -4850,7 +4852,7 @@ testChanges:
 </details>
 
 <details>
-<summary>RAG-39: responsive browser test budgets</summary>
+<summary><strong>RAG-39: responsive browser test budgets</strong></summary>
 
 ```yaml
 testChanges:
@@ -4878,7 +4880,7 @@ testChanges:
 </details>
 
 <details>
-<summary>RAG-40 and RAG-41: report capture envelope and AI handoff continuity</summary>
+<summary><strong>RAG-40 and RAG-41: report capture envelope and AI handoff continuity</strong></summary>
 
 ```yaml
 testChanges:
@@ -4921,7 +4923,7 @@ testChanges:
 The original generator binds this control to its reviewed commit, Git difference and native cases. Normal admission verifies the original receipt and Extent report; metadata alone never establishes a pass.
 
 <details>
-<summary>Maintained shared-governance extraction control — technical declaration</summary>
+<summary><strong>Maintained shared-governance extraction control — technical declaration</strong></summary>
 
 ```yaml
 testChanges:
@@ -4988,7 +4990,7 @@ testChanges:
 
 
 <details>
-<summary>Canonical declarations and original edition-specific executions</summary>
+<summary><strong>Canonical declarations and original edition-specific executions</strong></summary>
 
 - Translated archived declarations retain the canonical English technical base and command; their explanatory prose is localized.
 - The [original Romanian declaration](https://github.com/crististefanita/whist/blob/d5ab6714c37e3dc4a5a14ae3c4d09e237a1c1a52/docs/governance/ATF_TestChangesBaseline.md#control-pentru-extragerea-guvernanței-comune) retains its separate reviewed base and generation history.
@@ -4999,7 +5001,7 @@ testChanges:
 ## Native quality integration control
 
 <details>
-<summary>Maintained native quality control</summary>
+<summary><strong>Maintained native quality control</strong></summary>
 
 ```yaml
 testChanges:
@@ -5073,7 +5075,7 @@ testChanges:
 ## Gradle quality and coverage control
 
 <details>
-<summary>Maintained Gradle quality and coverage control</summary>
+<summary><strong>Maintained Gradle quality and coverage control</strong></summary>
 
 ```yaml
 testChanges:
@@ -5122,7 +5124,7 @@ testChanges:
 ## Native report test layer control
 
 <details>
-<summary>Maintained native report test layer control</summary>
+<summary><strong>Maintained native report test layer control</strong></summary>
 
 ```yaml
 testChanges:
@@ -5151,7 +5153,7 @@ testChanges:
 ## Native quality repair control
 
 <details>
-<summary>Maintained native quality repair control</summary>
+<summary><strong>Maintained native quality repair control</strong></summary>
 
 ```yaml
 testChanges:
@@ -5189,7 +5191,7 @@ testChanges:
 ## Single-proof recovery and header thresholds
 
 <details>
-<summary>Maintained recovery and test-layer control</summary>
+<summary><strong>Maintained recovery and test-layer control</strong></summary>
 
 ```yaml
 testChanges:
@@ -5222,7 +5224,7 @@ testChanges:
 
 <a id="gov-shared-source-hardening"></a>
 <details>
-<summary>English branch: shared algorithms and source-batch qualification</summary>
+<summary><strong>English branch: shared algorithms and source-batch qualification</strong></summary>
 
 ```yaml
 testChanges:
@@ -5293,7 +5295,7 @@ testChanges:
 
 <a id="gov-shared-source-hardening-ro"></a>
 <details>
-<summary>Romanian branch: shared algorithms and source-batch qualification</summary>
+<summary><strong>Romanian branch: shared algorithms and source-batch qualification</strong></summary>
 
 ```yaml
 testChanges:
@@ -5363,7 +5365,7 @@ testChanges:
 </details>
 
 <details>
-<summary>SPEC-02: scoring units and checkpoint resumption</summary>
+<summary><strong>SPEC-02: scoring units and checkpoint resumption</strong></summary>
 
 ```yaml
 testChanges:
@@ -5454,7 +5456,7 @@ testChanges:
 The original proof executed the declared selection. The [project feedback](../feedback/ATF_Governance.md) records the source and report identities.
 
 <details>
-<summary>Technical control — main</summary>
+<summary><strong>Technical control — main</strong></summary>
 
 ```yaml
 testChanges:
@@ -5489,7 +5491,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Technical control — main_RO</summary>
+<summary><strong>Technical control — main_RO</strong></summary>
 
 ```yaml
 testChanges:
@@ -5528,7 +5530,7 @@ testChanges:
 The observation helper reads score history cells for the Android checks. This control keeps the eight-file package limit and verifies score interpretation in both languages.
 
 <details>
-<summary>Technical control — main</summary>
+<summary><strong>Technical control — main</strong></summary>
 
 ```yaml
 testChanges:
@@ -5558,7 +5560,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Technical control — main_RO</summary>
+<summary><strong>Technical control — main_RO</strong></summary>
 
 ```yaml
 testChanges:

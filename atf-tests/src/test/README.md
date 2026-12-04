@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and verification boundary</summary>
+<summary><strong>Legend — ownership and verification boundary</strong></summary>
 
 - A passing negative control establishes the guard’s specified refusal; it does not convert an application failure into PASS.
 - The original valid witness, changed condition, observed diagnostic and assertion remain attributable to the same test.
@@ -25,7 +25,7 @@ flowchart LR
 
 ## Collections and responsibilities
 
-[Catalog](../../../config/atf-test-suites.json) declares unit and integration entries plus distinct primary component owners. The [component owner map](../../../docs/testing/ATF_CollectionExecution.md#independent-atf-component-owners) separates source structure, documentation, provenance, Android, GitHub, orchestration and reporting; focused suites declare their primary parents.
+[Catalog](../../../config/atf-test-suites.json) declares unit and integration entries plus distinct primary component owners. The [component owner map](../../../docs/testing/execution/ATF_CollectionExecution.md#independent-atf-component-owners) separates source structure, documentation, provenance, Android, GitHub, orchestration and reporting; focused suites declare their primary parents.
 
 | Family | Entry and limit |
 |---|---|

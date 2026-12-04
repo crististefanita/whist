@@ -8,26 +8,26 @@ Open governance and release-integration gaps are listed here. Stable mechanisms 
 
 ## Source language governance
 
-The [implementation-language contract](../governance/ATF_SourceLanguage.md) owns the source inventory, reviewed lexical checks, localized-data boundaries and mandatory semantic review.
+The [implementation-language contract](../governance/source/ATF_SourceLanguage.md) owns the source inventory, reviewed lexical checks, localized-data boundaries and mandatory semantic review.
 
 ## Native static analysis
 
-[The static-analysis guide](../governance/ATF_StaticAnalysis.md) owns Checkstyle, PMD/CPD, SpotBugs, ArchUnit and the distinction between complete producer execution and reviewed code quality. Pinned policy, negative controls and original native output remain separate evidence roles.
+[The static-analysis guide](../governance/source/ATF_StaticAnalysis.md) owns Checkstyle, PMD/CPD, SpotBugs, ArchUnit and the distinction between complete producer execution and reviewed code quality. Pinned policy, negative controls and original native output remain separate evidence roles.
 
 ## Cohesion and package development
 
-[Package responsibilities](../governance/ATF_Packages.md), [quality governance](../governance/README.md) and [documentation practices](../governance/ATF_Documentation.md) own the implemented contracts. [Declaration spacing](../governance/ATF_Packages.md#declaration-spacing) is enforced through the shared JVM inventory and CLI; it is a maintained rule, not an open TODO. [Browser test boundaries](../../atf-ui-browser/tests/README.md#diagnostic-runner-boundaries) separate controlled components from rendered journeys.
+[Package responsibilities](../governance/source/ATF_Packages.md), [quality governance](../governance/README.md) and [documentation practices](../governance/ATF_Documentation.md) own the implemented contracts. [Declaration spacing](../governance/source/ATF_Packages.md#declaration-spacing) is enforced through the shared JVM inventory and CLI; it is a maintained rule, not an open TODO. [Browser test boundaries](../../atf-ui-browser/tests/README.md#diagnostic-runner-boundaries) separate controlled components from rendered journeys.
 
 ## Qualification of claims and launchers
 
-[Proof admission](../governance/ATF_TestChanges.md#independent-proof-domains), [collection execution](../testing/ATF_CollectionExecution.md) and [evidence selection](../testing/ATF_ReleaseEvidence.md) own the stable rules.
+[Proof admission](../governance/ATF_TestChanges.md#independent-proof-domains), [collection execution](../testing/execution/ATF_CollectionExecution.md) and [evidence selection](../testing/execution/ATF_ReleaseEvidence.md) own the stable rules.
 
 - [Single-control recovery](../governance/ATF_TestChanges.md#resume-one-static-proof-control) covers interruption before the control directory exists, qualified compilation reuse and admission of original evidence.
 - [Batch recovery](../governance/ATF_TestChanges.md#resume-a-proof-batch) covers per-control reuse, original evidence and conservative fallback after source changes.
 
 ## Release-tool ownership and local signing
 
-[Release tools](../../release-tools/README.md) own release-only policy, signing and publication adapters. [Qualification execution](../testing/ATF_QualificationExecution.md) owns staging, preflight and journal failures; these are implemented contracts rather than open work.
+[Release tools](../../release-tools/README.md) own release-only policy, signing and publication adapters. [Qualification execution](../testing/execution/ATF_QualificationExecution.md) owns staging, preflight and journal failures; these are implemented contracts rather than open work.
 
 The RAG-37 declaration below remains maintained regression coverage; candidate-specific results belong to the release dossier.
 
@@ -49,7 +49,7 @@ Android Download Manager transfer and certificate checks belong to the tested re
 
 ## Release qualification boundaries
 
-Native source and validator separation belongs to the [qualification contract](../testing/ATF_ReleaseEvidence.md#native-execution-and-validator-provenance). Reuse remains conditional on unchanged runtime, scenario, APK and original evidence.
+Native source and validator separation belongs to the [qualification contract](../testing/execution/ATF_ReleaseEvidence.md#native-execution-and-validator-provenance). Reuse remains conditional on unchanged runtime, scenario, APK and original evidence.
 
 ## Browser component execution budget
 
@@ -61,7 +61,7 @@ The production path remains a deterministic PowerShell stage runner with source-
 
 [Static proof recovery](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) and [invocation recovery](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) cover the deterministic runner. The [LangGraph shadow](../../release-tools/src/test/resources/langgraph-shadow/) can save the routing checkpoint, then resume comparison in a new process using the same evidence bytes.
 
-The [opt-in verdict recovery pilot](../testing/ATF_QualificationExecution.md#rag-verdict-recovery) executes the real evidence, evaluator and verdict-admission commands. It resumes after an admitted stage, with the original staged inputs and exact verdict bytes bound to its receipts. The [stage recovery control](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) covers both controlled boundaries and rejects invalid stage records before command execution.
+The [opt-in verdict recovery pilot](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) executes the real evidence, evaluator and verdict-admission commands. It resumes after an admitted stage, with the original staged inputs and exact verdict bytes bound to its receipts. The [stage recovery control](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) covers both controlled boundaries and rejects invalid stage records before command execution.
 
 | Priority | Bounded gap | Closure criterion |
 |---|---|---|
@@ -73,13 +73,13 @@ The runner pins each new reuse plan to its attempt and verifies the plan bytes b
 
 ## testChanges admission before collection preparation
 
-[Early proof admission](../governance/ATF_TestChanges.md#early-source-control-admission) and [early release metadata](../testing/ATF_QualificationExecution.md#early-release-metadata) own the source-bound checks before staging or Maven. Reuse does not bypass those checks.
+[Early proof admission](../governance/ATF_TestChanges.md#early-source-control-admission) and [early release metadata](../testing/execution/ATF_QualificationExecution.md#early-release-metadata) own the source-bound checks before staging or Maven. Reuse does not bypass those checks.
 
 <a id="framework-selection-boundaries"></a>
 
 ## Framework selection boundaries
 
-[Independent owners](../testing/ATF_CollectionExecution.md#independent-atf-component-owners) own suite populations and evidence identities. [Dependency selection](../testing/ATF_CollectionExecution.md#executable-dependency-selection) owns invalidation, and [launcher fixtures](../testing/ATF_CollectionExecution.md#launcher-fixtures) own diagnostic isolation and cost; these contracts do not establish an unmeasured release speedup.
+[Independent owners](../testing/execution/ATF_CollectionExecution.md#independent-atf-component-owners) own suite populations and evidence identities. [Dependency selection](../testing/execution/ATF_CollectionExecution.md#executable-dependency-selection) owns invalidation, and [launcher fixtures](../testing/execution/ATF_CollectionExecution.md#launcher-fixtures) own diagnostic isolation and cost; these contracts do not establish an unmeasured release speedup.
 
 ## Reporting schema admission
 
@@ -90,7 +90,7 @@ The runner pins each new reuse plan to its attempt and verifies the plan bytes b
 The active review control covers the module boundary, public signing metadata move, protected-path classification, external suite temp ownership and executable qualification inputs. It excludes the local keystore bytes; those are protected by source filtering and certificate-continuity checks.
 
 <details>
-<summary>Maintained RAG-37 control — technical declaration</summary>
+<summary><strong>Maintained RAG-37 control — technical declaration</strong></summary>
 
 ```yaml
 testChanges:
@@ -234,7 +234,7 @@ testChanges:
 ## Maintained batch recovery control
 
 <details>
-<summary>Source-bound regression control — technical declaration</summary>
+<summary><strong>Source-bound regression control — technical declaration</strong></summary>
 
 ```yaml
 testChanges:
@@ -271,7 +271,7 @@ testChanges:
 ## Method-spacing review control
 
 <details>
-<summary>Maintained declaration-spacing control</summary>
+<summary><strong>Maintained declaration-spacing control</strong></summary>
 
 ```yaml
 testChanges:
@@ -771,12 +771,12 @@ testChanges:
 
 ## Shared governance and native ownership
 
-The portable implementation is owned by the pinned Governance Kit. [The integration contract](../ATF_Governance_Library.md) defines shared algorithms and documented local policy; retained native wrappers and regression fixtures keep Whist acceptance local.
+The portable implementation is owned by the pinned Governance Kit. [The integration contract](../governance/ATF_Governance_Library.md) defines shared algorithms and documented local policy; retained native wrappers and regression fixtures keep Whist acceptance local.
 
 The integration preserves local `GOV-METHOD-SPACING`, its explicit native suite admission and all nine regression cases. The `ParsedSource` adapter reuses syntax positions from the pinned publication; all 21 native checks and the three original acceptance cases passed on the integrated source.
 
 <details>
-<summary>Original acceptance authority</summary>
+<summary><strong>Original acceptance authority</strong></summary>
 
 - Generation source: `2e13927a71ad272d97909fbb65754fee827498e0`.
 - Review base: `1234d98078bacc0d64f202c8e4d6b852efd3d9d2`.
@@ -802,7 +802,7 @@ The reviewed control is in the [verified register](../governance/ATF_TestChanges
 | Java inventory | 1,067 files at that revision |
 
 <details>
-<summary>Original source-bound acceptance</summary>
+<summary><strong>Original source-bound acceptance</strong></summary>
 
 - Generation source: `c1d024f174cce6cfe80f3a7b0efab8e0553b4339`.
 - Review base: `2157d057095326bc3c60b8a4ebf862dd1afc17d2`.
@@ -816,7 +816,7 @@ Keep the original report beside its receipt. Further protected changes still req
 The integration review found that moving readers into the library invalidated the recorded topology.
 
 - All 1,711 inputs present in both inventories kept the same consumers.
-- For the new topology, the register requires separate checks for exact selection and for rejection of unreviewed dependencies. [Qualification procedure](../testing/ATF_CollectionExecution.md).
+- For the new topology, the register requires separate checks for exact selection and for rejection of unreviewed dependencies. [Qualification procedure](../testing/execution/ATF_CollectionExecution.md).
 - The module map includes the test module’s compile dependency on the Governance Kit.
 - The web control admits the class that owns table continuity and rejects a reporting selector from another domain.
 - Release qualification requires original evidence for every collection selected by the source policy.

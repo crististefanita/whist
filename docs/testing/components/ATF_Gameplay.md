@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: Different properties</summary>
+<summary><strong>Legend: Different properties</strong></summary>
 
 - Components check local rule, simulation checks the transitions of a game, and evaluation compares policies.
 - The Android flow checks integration between action and status; the result of one level does not replace the contract of another.
@@ -31,7 +31,7 @@ flowchart LR
 | Replay | External Trace Identified | Compatibility and association of actions with status. |
 | Android | Installed application and explicit scenario | The semantics of interaction, geometry, accessibility and resumption. |
 
-Unit, component, integration and E2E levels are defined in [the architecture of testing](ATF_Architecture.md). The complete model, statistical evaluation and resumption of a journal are distinct mechanisms; they do not form additional levels.
+Unit, component, integration and E2E levels are defined in [the architecture of testing](../ATF_Architecture.md). The complete model, statistical evaluation and resumption of a journal are distinct mechanisms; they do not form additional levels.
 
 ## Complete game contract
 
@@ -49,4 +49,4 @@ The engine applies the rules and the oracle calculates the expectation of separa
 
 For policies, the observation is designed before the call and excludes real side-hands. For the interface, the success of the display is confronted with the semantic transition observed after action.
 
-[Design of components](ATF_AiComponents.md) · [Collections](ATF_Collections.md) · [Android](ATF_Android.md) · [Rules](../game/README.md)
+[Design of components](ATF_AiComponents.md) · [Collections](../execution/ATF_Collections.md) · [Android](../ATF_Android.md) · [Rules](../../game/README.md)

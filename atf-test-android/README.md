@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: infrastructure and domain</summary>
+<summary><strong>Legend: infrastructure and domain</strong></summary>
 
 - The ADB adapter retains each bounded command’s result.
 - The UI adapter interprets observed state, the oracle checks the scenario’s property, and Reporting receives typed publication data.
@@ -48,7 +48,7 @@ flowchart LR
 - UIAutomator logical coordinates are mapped at the PNG raster observed prior to pixel comparisons. [DisplayRaster](src/main/java/atf/android/evidence/DisplayRaster.java) requires exact active physical or logical dimensions, without tolerance for cropping or arbitrary scaling.
 - The phase clock starts before the first action and keeps the partial intervals at failure.
 - The execution, capture, log and publication shall keep separate time axes.
-- The index and results shall be written externally; [contract of publication](../docs/reporting/ATF_Handoff.md) defines their identity and acceptance.
+- The index and results shall be written externally; [contract of publication](../docs/testing/reporting/ATF_Handoff.md) defines their identity and acceptance.
 
 ## Verification without device
 
@@ -64,13 +64,13 @@ mvn -B -pl atf-test-android -am '-Dtest=AndroidUnitSuite,AndroidComponentSuite' 
 | [AndroidUiFlowTimingComponentSuite](src/test/java/atf/android/e2e/support/AndroidUiFlowTimingComponentSuite.java) | Flow timing through component checks. |
 | [AndroidDisplayComponentSuite](src/test/java/atf/android/suites/AndroidDisplayComponentSuite.java) | Profiles, parsing, geometry and synthetic raster; Maven profile `display-components` excludes the compilation of AI algorithms. |
 
-The launcher’s `-ComponentsOnly` option selects the display collection without the device. The [display-component guide](../docs/testing/ATF_DisplayComponents.md) defines simulated inputs, controlled defects and verification limits.
+The launcher’s `-ComponentsOnly` option selects the display collection without the device. The [display-component guide](../docs/testing/components/ATF_DisplayComponents.md) defines simulated inputs, controlled defects and verification limits.
 
-The [checkpoint transaction](../docs/reporting/ATF_Android.md#checkpoint-transaction) separates coordination, encoding and journal commit. Units verify format and fields without Extent; components verify refusal, retry and standalone HTML without a device.
+The [checkpoint transaction](../docs/testing/reporting/ATF_Android.md#checkpoint-transaction) separates coordination, encoding and journal commit. Units verify format and fields without Extent; components verify refusal, retry and standalone HTML without a device.
 
 ## Android flows
 
-[Android guide](../docs/testing/ATF_Android.md) defines the device, exclusive booking, activation and initial status. [Screen matrix](../docs/testing/ATF_Display.md) holds the profiles, controlled distributions and optional game flow; [game verification](../docs/testing/ATF_Gameplay.md) holds the rules and score.
+[Android guide](../docs/testing/ATF_Android.md) defines the device, exclusive booking, activation and initial status. [Screen matrix](../docs/testing/reporting/ATF_Display.md) holds the profiles, controlled distributions and optional game flow; [game verification](../docs/testing/components/ATF_Gameplay.md) holds the rules and score.
 
 For a short visual check, `-TableViewportOnly` selects the maximum hand,
 complete trick and bidding with selection. `-Profiles` limits the matrix;
@@ -96,7 +96,7 @@ Geometric oracle and nodes have different limits to visibility in the PNG and ob
 
 ## Auditable component reports
 
-[The suite of history](src/test/java/atf/android/suites/AndroidHistoryComponentSuite.java) is a JVM entry without SDK or device. [Component Guide](../docs/testing/ATF_DisplayComponents.md#reporting-of-historical-components) holds the selection, output in TMP and modes Extent/fallback.
+[The suite of history](src/test/java/atf/android/suites/AndroidHistoryComponentSuite.java) is a JVM entry without SDK or device. [Component Guide](../docs/testing/components/ATF_DisplayComponents.md#reporting-of-historical-components) holds the selection, output in TMP and modes Extent/fallback.
 
 - The reusable capture and publication support is in [evidence.component](src/main/java/atf/android/evidence/component); Kit holds JUnit protocol and comparisons and Reporting holds rendering.
 - Liaison with JUnit metadata remains in [AndroidComponentAudit](src/test/java/atf/android/component/AndroidComponentAudit.java), without XML JUnit parsing for rebuilding assertions.
@@ -122,7 +122,7 @@ The driver composes these mechanisms and records the actions. Components control
 Transport, intervals and capture data may support another application. The card selectors, table interpretation and score check keep the Whist semantics; [Transfer to another game](../docs/learning/ATF_GameTransfer.md) requires adaptor and own oracle.
 
 <details>
-<summary>Contract of passive waiting and diagnosis of expiry</summary>
+<summary><strong>Contract of passive waiting and diagnosis of expiry</strong></summary>
 
 ## Waiting for state
 
@@ -138,13 +138,13 @@ polling interval and diagnostic; reading produces a fresh hierarchy.
 | Navigation | Loops closing menus or activating controls remain distinct; passive waiting does not introduce actions. |
 
 Components use a controlled clock and pauses without an emulator or
-host-performance thresholds. [Package governance](../docs/governance/ATF_Packages.md)
+host-performance thresholds. [Package governance](../docs/governance/source/ATF_Packages.md)
 delimit the mechanism for interaction and capture of evidence.
 
 </details>
 
 <details>
-<summary>Contract of transport, capture and process cleaning</summary>
+<summary><strong>Contract of transport, capture and process cleaning</strong></summary>
 
 ## Isolated transport execution
 
@@ -169,7 +169,7 @@ Transport components use controlled local processes. [Acceptance of Android](../
 - Flow closure does not block the caller; a process created after the start-up is cleaned when it becomes available.
 - The errors in cleaning are added to the original cause; a descendant removed before it can be observed has no identity guaranteed by API Java.
 
-Memory budgets for text and binary stay [Open adapter criterion](../docs/feedback/ATF_Android.md). [Package responsibilities](../docs/governance/ATF_Packages.md) hold the rules for extracting mechanisms without changing the identity and order of scenarios.
+Memory budgets for text and binary stay [Open adapter criterion](../docs/feedback/platform/ATF_Android.md). [Package responsibilities](../docs/governance/source/ATF_Packages.md) hold the rules for extracting mechanisms without changing the identity and order of scenarios.
 
 </details>
 

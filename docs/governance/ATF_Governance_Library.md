@@ -2,7 +2,7 @@
 
 ## Overview
 
-The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../lib/README.Governance.md) describes the coordinate and integration.
+The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../../lib/README.Governance.md) describes the coordinate and integration.
 
 | Layer | Shared | Local |
 |---|---|---|
@@ -24,7 +24,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — responsibilities and result</summary>
+<summary><strong>Legend — responsibilities and result</strong></summary>
 
 - Arrows follow data: inventory and profile enter the algorithm; findings reach the local test.
 - The library describes the violation and repair; the wrapper decides the verdict with local requirements.
@@ -33,10 +33,10 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — contract sources</summary>
+<summary><strong>References — contract sources</strong></summary>
 
-- The [project POM](../pom.xml) declares bootstrap and delivered versions.
-- The [integration guide](../lib/README.Governance.md) separates shared mechanisms from local ownership.
+- The [project POM](../../pom.xml) declares bootstrap and delivered versions.
+- The [integration guide](../../lib/README.Governance.md) separates shared mechanisms from local ownership.
 
 </details>
 
@@ -61,7 +61,7 @@ One canonical required inventory enters one syntax-only compiler task. The conte
 | Test facts | Declarations, composed annotations and literal selectors without loading classes | TestKit markers, JUnit identities and suite ownership |
 | Implementation ownership | Detection of old local engines and renamed copies | Exact compatibility facades with actual common API delegation |
 
-Native checks retain the same oracles. Elapsed time and memory are separate observations; a faster result cannot justify a smaller inventory. [Package governance](governance/ATF_Packages.md) owns local thresholds, while the [test module](../atf-tests/README.md) retains native selections.
+Native checks retain the same oracles. Elapsed time and memory are separate observations; a faster result cannot justify a smaller inventory. [Package governance](source/ATF_Packages.md) owns local thresholds, while the [test module](../../atf-tests/README.md) retains native selections.
 
 ## Distribution and portability
 
@@ -87,7 +87,7 @@ Run local wrappers after installing the distributed pair. A producer report does
 Historical evidence retains its original inputs and limits. A POM or documentation change requires fresh verification of that scope; recalculating hashes is not reexecution.
 
 <details>
-<summary>Commands — Maven preparation</summary>
+<summary><strong>Commands — Maven preparation</strong></summary>
 
 ```powershell
 mvn -B -ntp validate
@@ -113,4 +113,4 @@ The immutable Console c3 and Mock m3 publications retain their original Core c5 
 Whist decides which collections must run when a source changes.
 
 - After moving a reader into the library, check which files each collection uses and update the dependency topology and reader seals together.
-- A topology change requires all seven component collections to run. [Selection rules and required evidence](testing/ATF_CollectionExecution.md).
+- A topology change requires all seven component collections to run. [Selection rules and required evidence](../testing/execution/ATF_CollectionExecution.md).

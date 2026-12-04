@@ -8,7 +8,7 @@ Tools belong to Android infrastructure. PowerShell module checks ADB transport, 
 
 | Source | Contract |
 |---|---|
-| [AndroidDeviceSetup.psm1](AndroidDeviceSetup.psm1) | Running ADB commands, connecting the transport and observing the boot, API and actual display. [Preflight Android](../../docs/testing/ATF_QualificationExecution.md#preflight-android) |
+| [AndroidDeviceSetup.psm1](AndroidDeviceSetup.psm1) | Running ADB commands, connecting the transport and observing the boot, API and actual display. [Preflight Android](../../docs/testing/execution/ATF_QualificationExecution.md#preflight-android) |
 | [whist_ui_replay.py](whist_ui_replay.py) | Projections of public observation and independent verification of rules and score. |
 | [whist_ui_handoff.py](whist_ui_handoff.py) | The overflow republishment, the integrity of the descriptor and acceptance on purpose. |
 | [test_whist_ui_handoff.py](test_whist_ui_handoff.py) | Refusing corruption and keeping acceptance to failures or old republics. |
@@ -31,4 +31,4 @@ Python imports resolve between files of the same directory. Results and pointers
 
 The ADB connection can change the transport; it runs within the Android workflow that owns device reservation and configuration. [Qualification of launchers](../../docs/feedback/ATF_Governance.md#qualification-of-claims-and-launchers) keeps the conditions of the prior check and diagnosis separate from the Python samples.
 
-[Result handoff](../../docs/reporting/ATF_Handoff.md) · [Publication audit](../../docs/reporting/ATF_Audit.md) · [Module Android](../README.md)
+[Result handoff](../../docs/testing/reporting/ATF_Handoff.md) · [Publication audit](../../docs/testing/reporting/ATF_Audit.md) · [Module Android](../README.md)

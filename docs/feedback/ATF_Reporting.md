@@ -15,11 +15,11 @@ The consumer holds the game records, selection, oracle and external indexation. 
 
 ## Cost of consumer inputs
 
-The [Gradle component guide](../testing/ATF_GradleComponents.md#bounded-matrix-inputs) defines matrix input aggregation, independent populations and first-mismatch context. Further optimizations preserve the same oracles and measure case bodies, shared resources and E2E observation images separately.
+The [Gradle component guide](../testing/components/ATF_GradleComponents.md#bounded-matrix-inputs) defines matrix input aggregation, independent populations and first-mismatch context. Further optimizations preserve the same oracles and measure case bodies, shared resources and E2E observation images separately.
 
 | Priority | Owner and remaining qualification | Level and criterion of closure |
 |---|---|---|
-| P2 | Reporting-consumer cost beyond the [bounded selector profile](../reporting/ATF_Presentation.md#bounded-selection-and-composition), especially large rendered failure populations and long mandatory bodies. | Vary rendered comparisons, body size and failure density independently; measure actual allocation and composition phases while retaining every selected failure, mandatory value and omission. One-snapshot selection components and a small real HTML composition do not qualify this broader rendering envelope. |
+| P2 | Reporting-consumer cost beyond the [bounded selector profile](../testing/reporting/ATF_Presentation.md#bounded-selection-and-composition), especially large rendered failure populations and long mandatory bodies. | Vary rendered comparisons, body size and failure density independently; measure actual allocation and composition phases while retaining every selected failure, mandatory value and omission. One-snapshot selection components and a small real HTML composition do not qualify this broader rendering envelope. |
 
 ## RPT-BOUNDED-REPORT-HEAP - Safe completion for large suites
 
@@ -31,7 +31,7 @@ The [Gradle component guide](../testing/ATF_GradleComponents.md#bounded-matrix-i
 
 The consumer component binds six isolated profiles to the pinned reporting-library receipt and verifies the named render/finalize, verify and promote stages, their durations and cumulative pool bounds. It deliberately reports rendering/navigation as one combined library phase; this consumer contract does not satisfy the independent peak or copy-reduction criteria above.
 
-[Verified component publication](../reporting/ATF_Audit.md#verified-component-publication) owns private staging, pre-promotion inspection, atomic replacement and original-cause diagnostics. Keep those regression boundaries active; the remaining criteria concern native resource behavior and library allocation.
+[Verified component publication](../testing/reporting/ATF_Audit.md#verified-component-publication) owns private staging, pre-promotion inspection, atomic replacement and original-cause diagnostics. Keep those regression boundaries active; the remaining criteria concern native resource behavior and library allocation.
 
 - The consumer failure protocol uses isolated bounded JVMs to verify actual heap exhaustion and abrupt termination during rendering or verification. The durable journal retains the last started stage; canonical HTML and original JUnit remain unchanged.
 - A fresh attempt must qualify before promotion. Controlled operations exercise this process boundary; they do not measure allocation inside the generic renderer or prove recovery from every operating-system failure.
@@ -52,8 +52,8 @@ Measurement justifies investigating the reduction of redundancy; it does not pro
 
 ## Owning contracts
 
-- [Results handoff](../reporting/ATF_Handoff.md) owns republication provenance, idempotent registration and distinct attempt and acceptance pointers.
-- [Publication audit](../reporting/ATF_Audit.md#qualification-of-a-producer) holds the qualification of each producer, the original comparisons, the last value, captures and negative controls.
-- [Android contract](../reporting/ATF_Android.md) holds the association of action-observation-comparison and the distinction between the functional result and publication.
+- [Results handoff](../testing/reporting/ATF_Handoff.md) owns republication provenance, idempotent registration and distinct attempt and acceptance pointers.
+- [Publication audit](../testing/reporting/ATF_Audit.md#qualification-of-a-producer) holds the qualification of each producer, the original comparisons, the last value, captures and negative controls.
+- [Android contract](../testing/reporting/ATF_Android.md) holds the association of action-observation-comparison and the distinction between the functional result and publication.
 
-[Android contract](../reporting/ATF_Android.md) · [Publication audit](../reporting/ATF_Audit.md) · [Retention](../learning/ATF_Retention.md)
+[Android contract](../testing/reporting/ATF_Android.md) · [Publication audit](../testing/reporting/ATF_Audit.md) · [Retention](../learning/ATF_Retention.md)

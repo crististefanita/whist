@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: presentation consumes domain</summary>
+<summary><strong>Legend: presentation consumes domain</strong></summary>
 
 - [MainActivity](MainActivity.java) links the session commands and restores the screens.
 - [GameTablePanel](table/GameTablePanel.java) builds the table and geometry components delimit the regions; the change in the available space keeps the cards and the result calculated by the engine.
@@ -60,7 +60,7 @@ The dimensions, thresholds and fixing coefficients shall be the source in the co
 Geometry keeps separate places, tactile targets, cards and text. The detailed criteria and their sources are grouped below; [native components and acceptance](#how-do-we-check) qualifies for different levels.
 
 <details>
-<summary>Table, hand, trump and historical variants</summary>
+<summary><strong>Table, hand, trump and historical variants</strong></summary>
 
 - The human player's seat remains south; the position of the card played depends on the place of the actor and the order of the trick.
 - [CardFaceMetrics](../../../../../../../whist-presentation/src/main/java/ro/whistlab/app/cards/CardFaceMetrics.java) keep the proportion common 5:7, scaled after role; the hand changes the overlap, and the number of players changes positions. [TableSeatLayout](table/TableSeatLayout.java) follow the circular order of the engine; four places the opponents occupy a higher arc without narrowing the cards played.
@@ -103,7 +103,7 @@ The points of the hand are derived from the domain of the historical hips. The k
 | JVM components | [Table setting](../../../../../test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java), [anchors trick](../../../../../test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java) and [windows compact](../../../../../test/java/ro/whistlab/app/table/TableViewportPolicyTest.java) check the geometric patterns. |
 | Action and names | [PlayerSeatMetricsComponentTest](../../../../../test/java/ro/whistlab/app/seat/PlayerSeatMetricsComponentTest.java) injects measurements for RO/EN, usual resolutions and increased text; checks the full space above the box and equalization of the seats. |
 | Components of the score | [ScoreHistoryCheckpointTest](../../../../../test/java/ro/whistlab/app/score/ScoreHistoryCheckpointTest.java) checks the values and projection of the history. |
-| Android E2E | [Visual matrix](../../../../../../../../docs/testing/ATF_Display.md) checks the nodes, interactions and PNG raster on explicit profiles. |
+| Android E2E | [Visual matrix](../../../../../../../../docs/testing/reporting/ATF_Display.md) checks the nodes, interactions and PNG raster on explicit profiles. |
 
 With his own temporary copy of `whist-lab-app`, with JDK, SDK Android and locally available dependencies:
 
@@ -113,7 +113,7 @@ With his own temporary copy of `whist-lab-app`, with JDK, SDK Android and locall
 
 Geometric components check calculated relationships. Physical capture and interaction require separate acceptance on the device; the raster oracle has its own domain and does not certify aesthetic quality on its own.
 
-- The fixtures check the maximum hand separately 13 cards and a complete trick with 12 remaining cards. Every check requires all the boxes in the same view; [Screen matrix](../../../../../../../../docs/testing/ATF_Display.md) be in possession of the criteria.
+- The fixtures check the maximum hand separately 13 cards and a complete trick with 12 remaining cards. Every check requires all the boxes in the same view; [Screen matrix](../../../../../../../../docs/testing/reporting/ATF_Display.md) be in possession of the criteria.
 - [DebugFixtureFactory](../../../../../debug/java/ro/whistlab/app/fixtures/DebugFixtureFactory.java) holds the deterministic intents and scenarios only in src/debug; [DisplayFixtureDeals](../../../../../debug/java/ro/whistlab/app/fixtures/DisplayFixtureDeals.java) generate display status, and [OriginalMatchReplay](../../../../../debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) Play the recorded game. src/release Ignore debuke intents, and MainActivity only gets the resulting plan.
 - `debug_hold_ai_bids` stops the bid after the rendering; `debug_hold_ai_turns` stops the AI cards from moving forward. Both controls are only available in the debuke building and keep the distinct phases of acceptance.
 
@@ -135,7 +135,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: presentation without the property of the match</summary>
+<summary><strong>Legend: presentation without the property of the match</strong></summary>
 
 - [AppNavigation](navigation/AppNavigation.java) identifies each dialogue through the owner and the generation of the route.
 - Overlaid dialogues shall retain suspension until the last closure; repeated notification, foreign or delayed, shall not resume the game and shall not close the dialogue of any other route.
@@ -192,7 +192,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: order of effects and limit of refusal</summary>
+<summary><strong>Legend: order of effects and limit of refusal</strong></summary>
 
 - [GameCommandFlow](lifecycle/GameCommandFlow.java) treats `IllegalArgumentException` and `IllegalStateException` only in order call.
 - The updating of the selection, rescue and continuation have distinct borders; their defects spread with the same cause without any refusal or implicit resumption of the mutation.
@@ -215,7 +215,7 @@ flowchart LR
 - [The components of persistence](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceComponentTest.java) checks order and stop steps through controlled ports; blocking uses handshake without performance threshold.
 - [Components of the numerical codecon](../../../../../test/java/ro/whistlab/app/persistence/GameSessionNumbersComponentTest.java) faces actual rescue, valid neighbor, seedbed limits and loss of precision, with the same cause located in the field.
 - [Rating components](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceRankingComponentTest.java) faces the retrial with the actual repository and a restored session, without duplicate points or places.
-- Recovery of Android storage and latency I/O keep on device [qualification](../../../../../../../../docs/feedback/ATF_Android.md#persistence-and-coordination).
+- Recovery of Android storage and latency I/O keep on device [qualification](../../../../../../../../docs/feedback/platform/ATF_Android.md#persistence-and-coordination).
 
 ## Automatic turn coordination
 
@@ -243,7 +243,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: separate calculation and conditional application</summary>
+<summary><strong>Legend: separate calculation and conditional application</strong></summary>
 
 - [AiTurnCoordinator](lifecycle/AiTurnCoordinator.java) holds the executor and one active application.
 - Cancellation interrupts work and invalidates including a handoff already in line; the resumption captures a new application.
@@ -269,7 +269,7 @@ Stopping, returning to the menu and opening of dialogues suspend automation. The
 
 Reactivity on the device and the cost of policy have a distinct qualification from the correctness of the handoff between executors. The yield of the collection effect and the recovery of native storage require the qualification of the actual installed binary.
 
-The remaining qualifications are centralised in [Feedback Android](../../../../../../../../docs/feedback/ATF_Android.md). The reactivity and cost of the decision shall be measured separately on the size of the hand and the profile of the device, without deducting the acceptance of the APK from the executor's components.
+The remaining qualifications are centralised in [Feedback Android](../../../../../../../../docs/feedback/platform/ATF_Android.md). The reactivity and cost of the decision shall be measured separately on the size of the hand and the profile of the device, without deducting the acceptance of the APK from the executor's components.
 
 ## Test catalogue
 

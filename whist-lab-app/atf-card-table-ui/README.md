@@ -43,7 +43,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: Common components and owner of the match</summary>
+<summary><strong>Legend: Common components and owner of the match</strong></summary>
 
 - Projections do not calculate game rules.
 - The application validates commands, retains preferences and owns lifecycle; the library renders permitted data and emits the control’s callback.
@@ -110,7 +110,7 @@ Existing table and hand components remain integration checks with their retained
 
 Portable contracts are compiled by the web adapter as well. Governance verifies imports into common sources and effects with a real playing field are checked in the consumer project.
 
-[Android module tests](src/androidTest/README.md) and [catalogue of display components](../../docs/testing/ATF_DisplayComponents.md) describe the selections and acceptance limits.
+[Android module tests](src/androidTest/README.md) and [catalogue of display components](../../docs/testing/components/ATF_DisplayComponents.md) describe the selections and acceptance limits.
 
 ## Adaptive seat rows
 
@@ -169,7 +169,7 @@ The game transmits the legal cards and activates the clue when the player can mo
 - The POM keeps the Kotlin runtime automatically added by the toolchain, already present in the application reference [Kotlin integrated into AGP](https://developer.android.com/build/migrate-to-built-in-kotlin) and [standard dependence](https://kotlinlang.org/docs/gradle-configure-project.html) explains this contribution.
 - Admission Face SHA-256, the content of the AAR, manifest and dependencies before the consumer's building. Local publication does not close the consumer's acceptance of the IU.
 
-[Whist app](../app/src/main/java/ro/whistlab/app/README.md) · [Component strategy](../../docs/testing/ATF_DisplayComponents.md) · [Withdrawal remaining](../../docs/feedback/ATF_CardUi_Extraction.md)
+[Whist app](../app/src/main/java/ro/whistlab/app/README.md) · [Component strategy](../../docs/testing/components/ATF_DisplayComponents.md) · [Withdrawal remaining](../../docs/feedback/platform/ATF_CardUi_Extraction.md)
 
 ## Shared menu and history adapters
 

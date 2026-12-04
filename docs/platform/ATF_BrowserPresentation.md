@@ -37,7 +37,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — measured fit and independent native acceptance</summary>
+<summary><strong>Legend — measured fit and independent native acceptance</strong></summary>
 
 - Controlled components verify fitting, ownership and paint continuity with independent observations.
 - One illustrated real-game journey checks deposits and collection; components own resolution and player-count combinations.
@@ -46,7 +46,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Verification contracts by mechanism</summary>
+<summary><strong>Verification contracts by mechanism</strong></summary>
 
 - [Controlled components](../../atf-ui-browser/tests/responsive-surface.test.mjs) exercise the production shell, localized menus, paging, profile form, text enlargement and a panned keyboard viewport. Negative inputs and collection/lifecycle isolation remain component boundaries.
 - [Typography components](../../atf-ui-browser/tests/score-typography.test.mjs) compare dropdown labels/options, score headings, values and dialog roles while preserving supplied cells and command bindings. [Lifecycle components](../../atf-ui-browser/tests/surface-lifecycle.test.mjs) reject stale paging, observer and animation callbacks after disposal.
@@ -60,7 +60,7 @@ flowchart LR
 - Use one readable desktop profile for an illustrated E2E journey; the `four-desktop` profile uses 1920 × 1080. Its optional final-card-count argument extends the same game through hands of up to eight cards. Alternate manual hands and AutoGame rather than multiplying E2E viewport combinations; components own the geometry matrix.
 - [Ordered checkpoints](../../atf-ui-browser/tests/table-checkpoints.mjs) compare each observed deposit with its preceding state: individual frame bounds, name/bid/trick rows, reserved regions, already deposited faces and unchanged private cards. A real human command retains its own before/after snapshots and captures. Intentional fan recentering is distinguished from unrelated drift; skipped individual deposits cannot qualify.
 - [Browser publication](../../atf-ui-browser/tests/BrowserExtent.java) emits ordered Given/When/Then steps and individual evaluated assertions using the public Reporting API. Each step keeps original before/after data, the measured observation interval and its own inline captures. Driver actions use `ACTION`; observing AI play or collection uses `OBSERVE`. Missing assertions, duplicate IDs and contradictory verdicts fail before HTML creation. Older aggregate inputs remain explicitly labelled as summaries; no absent historical steps are reconstructed.
-- Logical agreement and browser captures do not establish native font identity. The [remaining acceptance](../feedback/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) compares an identified APK and Chrome on the same Android; iOS is outside this qualification.
+- Logical agreement and browser captures do not establish native font identity. The [remaining acceptance](../feedback/platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) compares an identified APK and Chrome on the same Android; iOS is outside this qualification.
 
 </details>
 
@@ -79,7 +79,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary>Legend: retained display and replaceable command ownership</summary>
+<summary><strong>Legend: retained display and replaceable command ownership</strong></summary>
 
 - Display identity and input ownership have separate lifecycles: stable nodes do not retain old command callbacks.
 - `retainHand` is explicit because legacy cards may own direct listeners.
@@ -161,7 +161,7 @@ node .\atf-ui-browser\pages\verify-card-adapter.mjs $Site $AdapterEvidence
 - The browser check waits for page content and the resize event, then verifies the logical frame, CSS transform and centering.
 - The shared JAR includes the independent Node component contract for phone, desktop, monotonic resize, invalid dimensions and overflow on both axes.
 
-`$MavenClasspath` is the dependency list produced by the Maven [component gate](../testing/README.md). The report links comparisons and inline images to the browser run. [Open parity criteria](../feedback/ATF_UiBrowser.md)
+`$MavenClasspath` is the dependency list produced by the Maven [component gate](../testing/README.md). The report links comparisons and inline images to the browser run. [Open parity criteria](../feedback/platform/ATF_UiBrowser.md)
 
 | Test layer | Responsibility |
 |---|---|
@@ -232,7 +232,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: shared intent and platform rendering</summary>
+<summary><strong>Legend: shared intent and platform rendering</strong></summary>
 
 - Games supply localized entries, availability and confirmed history values; the shared library owns immutable presentation policies.
 - Adapters own navigation and lifecycle callbacks.

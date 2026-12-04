@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: reservation and exposure</summary>
+<summary><strong>Legend: reservation and exposure</strong></summary>
 
 - The reservation shall be preceded by the execution and shall be maintained even after failure or interruption.
 - The receipt shall identify the admission of the consignment; the result of the tests and the strategic progress shall be checked separately.
@@ -75,4 +75,4 @@ Repeated initialization is denied. Old manifests, reservations under the corpus 
 | Integration component | Real launcher with built sources and Gradle controlled: booking precedes execution, refusal does not start the game, and local receipt keeps canonical identity. |
 | Field evaluation | The protocol faces the rules, score and progress on the accepted lot separately; the registry does not issue a verdict of force playing. |
 
-[Protocol offline](README.md) · [Collections](../testing/ATF_Collections.md) · [Register components](../../whist-lab-app/ai-lab/tools/qualification/whist-evaluation-registry.test.mjs)
+[Protocol offline](README.md) · [Collections](../testing/execution/ATF_Collections.md) · [Register components](../../whist-lab-app/ai-lab/tools/qualification/whist-evaluation-registry.test.mjs)

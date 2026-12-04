@@ -2,7 +2,7 @@
 
 ## Overview
 
-Gradle separates isolated units, audited components and optional platform observations. Tests own their oracles; the test-only [audit bridge](../../whist-lab-app/test-audit/README.md) captures evaluated comparisons and the reporting library produces canonical English Extent reports.
+Gradle separates isolated units, audited components and optional platform observations. Tests own their oracles; the test-only [audit bridge](../../../whist-lab-app/test-audit/README.md) captures evaluated comparisons and the reporting library produces canonical English Extent reports.
 
 ## Responsibilities and levels
 
@@ -19,7 +19,7 @@ Gradle separates isolated units, audited components and optional platform observ
 
 The Android project's physical directory remains `atf-card-table-ui`; its Gradle identity is `card-table-android`. Core owns portable classes and neutral test fixtures. Web depends on core; the launcher builds module JARs from complete source roots rather than maintaining individual shared-source lists.
 
-- The [application catalog](../../config/gradle-app-collections.properties) assigns each package to one primary collection: `testDebugCommandsComponents`, `testDebugBiddingComponents`, `testDebugHistoryComponents`, `testDebugDisplayComponents` or `testDebugAchievementsComponents`. The original `testDebugUnitTest` delegates to these tasks without executing a duplicate population.
+- The [application catalog](../../../config/gradle-app-collections.properties) assigns each package to one primary collection: `testDebugCommandsComponents`, `testDebugBiddingComponents`, `testDebugHistoryComponents`, `testDebugDisplayComponents` or `testDebugAchievementsComponents`. The original `testDebugUnitTest` delegates to these tasks without executing a duplicate population.
 
 - The history owner includes both model tests and the complete `src/rasterTest` population; `historyRasterTest` delegates to that owner. One Extent receipt therefore covers the state and rendered JVM contracts without a second raster execution.
 
@@ -39,7 +39,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary>Legend — capture does not repeat the operation</summary>
+<summary><strong>Legend — capture does not repeat the operation</strong></summary>
 
 - Record constructor, save and command arguments before evaluation.
 - Capture expected and actual values once, preserving the original exception and verdict.
@@ -59,7 +59,7 @@ JUnit output is a temporary independent population oracle. The verifier reconcil
 
 ### Exhaustive matrices with bounded audit inputs
 
-The [matrix ledger](../../whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/matrix/ExhaustiveMatrixChecks.java) evaluates every expected/actual pair and aggregates passing comparisons by named invariant.
+The [matrix ledger](../../../whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/matrix/ExhaustiveMatrixChecks.java) evaluates every expected/actual pair and aggregates passing comparisons by named invariant.
 
 | Boundary | Required contract |
 |---|---|
@@ -70,7 +70,7 @@ The [matrix ledger](../../whist-lab-app/test-audit/src/testFixtures/java/atf/gra
 | Size | Measure decoded input bodies and comparison counts separately from shared embedded HTML resources. |
 | Levels | Units verify isolated calculations without Extent; components retain audited adapter contracts, independent oracles, coverage and negative cases. |
 
-The [layer catalog](../../config/gradle-audit-collections.properties) declares every executable owner.
+The [layer catalog](../../../config/gradle-audit-collections.properties) declares every executable owner.
 
 | Boundary | Enforced responsibility |
 |---|---|
@@ -80,7 +80,7 @@ The [layer catalog](../../config/gradle-audit-collections.properties) declares e
 | Collaboration | Whist components combine viewport policy, seat layout, bidding targets and hand reservation. |
 | Migration | Preserve original axes and assertions; pass shared contracts and negative controls before retiring duplicates. Do not repeat pure policy matrices in APK and Web. |
 
-RAG records each validated task independently before starting the next task. Reuse requires unchanged relevant production inputs, transitive dependencies, tests, resources, toolchain and selection. A failed case is rerun after correction; unrelated valid collections remain reusable. [Checkpoint and reuse](ATF_QualificationExecution.md#resume-validated-steps)
+RAG records each validated task independently before starting the next task. Reuse requires unchanged relevant production inputs, transitive dependencies, tests, resources, toolchain and selection. A failed case is rerun after correction; unrelated valid collections remain reusable. [Checkpoint and reuse](../execution/ATF_QualificationExecution.md#resume-validated-steps)
 
 ## Rules, policies and memory
 
@@ -96,7 +96,7 @@ Full offline games and combinatorial rule checks belong to component collections
 
 Use an external build/cache directory. `whist.auditOutput` selects the evidence location and `whist.auditSource` identifies the source context. Group affected tasks in one Gradle invocation and retain task-level checkpoints.
 
-[Testing strategy](README.md) · [Module × level matrix](ATF_TestingGuide.md) · [Shared table continuity](ATF_TableContinuity.md) · [Current Web suites](../../release/WEB/README.md)
+[Testing strategy](../README.md) · [Module × level matrix](../ATF_TestingGuide.md) · [Shared table continuity](ATF_TableContinuity.md) · [Current Web suites](../../../release/WEB/README.md)
 
 <a id="bounded-matrix-inputs"></a>
 

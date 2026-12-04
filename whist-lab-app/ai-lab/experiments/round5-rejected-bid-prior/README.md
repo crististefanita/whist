@@ -67,6 +67,6 @@ The scaling is fixed in the prototype, including `size/8` and `position/3`. Expa
 4. Check separately the last player's bid and the full API's permitted observation; the predictor's test does not qualify the public decision alone.
 5. Enter integration into the candidate manifest and apply [protocol offline](../../../../docs/learning/README.md) prior to promotion.
 
-This director does not declare his own integration suite. [Research Collection](../../../../docs/testing/ATF_Collections.md) performs only the cases declared in the catalogue and Gradle; it does not automatically adapt or include this prototype.
+This director does not declare his own integration suite. [Research Collection](../../../../docs/testing/execution/ATF_Collections.md) performs only the cases declared in the catalogue and Gradle; it does not automatically adapt or include this prototype.
 
 [Source-isolated alternatives](../bid-models/README.md) · [Model semantics and YAMLs](../../../../docs/ai/ATF_RulesConfiguration.md)

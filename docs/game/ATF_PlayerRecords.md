@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: identity, result and rescue</summary>
+<summary><strong>Legend: identity, result and rescue</strong></summary>
 
 - Only the last hand score phase can power the top.
 - The unique identity of the match, kept in checkpoint, prevents re-registration at restart; a writing failure leaves the operation available for retest.

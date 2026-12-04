@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: contract consumed</summary>
+<summary><strong>Legend: contract consumed</strong></summary>
 
 - The coordinates select delivery and the physical identity of the binary shall be checked separately.
 - The consumer validates the contract on which it depends without introducing a copy of the generic implementation.
@@ -32,7 +32,7 @@ flowchart LR
 4. Reconcile the change of API with configuration, charged binary and affected adapters.
 5. Direct generic change by [feedback](../feedback/README.md), keeping the acceptance of the contract used locally.
 
-[CoreReportingConsumerContractTest](../../atf-tests/src/test/java/atf/tests/publishing/CoreReportingConsumerContractTest.java) checks for joint integration. The domain contracts and [publication audit](../reporting/ATF_Audit.md) add their own oracles.
+[CoreReportingConsumerContractTest](../../atf-tests/src/test/java/atf/tests/publishing/CoreReportingConsumerContractTest.java) checks for joint integration. The domain contracts and [publication audit](../testing/reporting/ATF_Audit.md) add their own oracles.
 
 ## Verification of examples in guides
 
@@ -52,4 +52,4 @@ An execution uses a copy of the build with sources and libraries identified at f
 
 The configuration, binary and sources shall be checked together. An equal textual version does not justify the use of different bytes under the same identity.
 
-[Integration module](../../atf-tests/README.md) · [Publication of results](../reporting/README.md)
+[Integration module](../../atf-tests/README.md) · [Publication of results](../testing/reporting/README.md)

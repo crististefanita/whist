@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: one engine source</summary>
+<summary><strong>Legend: one engine source</strong></summary>
 
 - The JVM entry uses neighboring projects.
 - `game-core` consumes `ai-lab` through a test dependency; independent sources compile in their own module, and the collection launcher owns isolation and result archiving.
@@ -34,7 +34,7 @@ From the project root, [Collections launcher](../../scripts/run-whist-collection
 .\scripts\run-whist-collection.ps1 -Collection quick
 ```
 
-[Catalogue of collections](../../config/test-collections.json) links the intention to task Gradle [Select guide](../../docs/testing/ATF_Collections.md) explains the preconditions of the research, tournaments and evaluation reserved.
+[Catalogue of collections](../../config/test-collections.json) links the intention to task Gradle [Select guide](../../docs/testing/execution/ATF_Collections.md) explains the preconditions of the research, tournaments and evaluation reserved.
 
 ## Direct use of Gradle
 
@@ -59,7 +59,7 @@ The chosen task shall determine the limit of verification:
 ## Outputs and concurrency
 
 - JUnit XML and build outputs appear in `game-core/build` of the temporary copy.
-- [Component audit](../../docs/testing/ATF_GradleComponents.md) produces a canonical HTML per selection and temporarily confronts the claims with XMLs without counting them twice.
+- [Component audit](../../docs/testing/components/ATF_GradleComponents.md) produces a canonical HTML per selection and temporarily confronts the claims with XMLs without counting them twice.
 - `whist.componentEvidence` may select an external directory for captures of component; the identity of the captures shall be kept without overwriting.
 - The two Gradle entries of the application use the same project directories included; competing executions require separate copies.
 - The result identifies the sources and the execution selection; Android acceptance and playing-strength measurement have separate criteria.

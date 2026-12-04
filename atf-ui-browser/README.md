@@ -43,14 +43,14 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend on rules, geometry and rendering</summary>
+<summary><strong>Legend on rules, geometry and rendering</strong></summary>
 
 - The engine validates the bids and the cards, settles the score and sets the actor.
 - Adapters publish visible table state and available player actions.
 - The table model includes geometry, fan, card appearance and timing.
 - Android applies it through Views, and Web through font measurements and DOM elements.
 - Typography and system insets shall be measured separately.
-- Samples with the same inputs check the formulae, and the APK-browser comparison on the device measures the rendered result. [Display components](../docs/testing/ATF_DisplayComponents.md)
+- Samples with the same inputs check the formulae, and the APK-browser comparison on the device measures the rendered result. [Display components](../docs/testing/components/ATF_DisplayComponents.md)
 
 </details>
 
@@ -74,7 +74,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend on the route of controls and local data</summary>
+<summary><strong>Legend on the route of controls and local data</strong></summary>
 
 - JVM server runs the game in local process and serves Web resources.
 - The server owns each match session and associates it with its browser tab.
@@ -179,7 +179,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: admission and activation</summary>
+<summary><strong>Legend: admission and activation</strong></summary>
 
 - The cache contains only verified bytes.
 - Waiting updates preserve open documents; profiles and checkpoints have their own local store.
@@ -242,7 +242,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend on the content of the packages</summary>
+<summary><strong>Legend on the content of the packages</strong></summary>
 
 - [Android AAR](../whist-lab-app/atf-card-table-ui/README.md#packaging-and-consumption) contains native widgets, themes and resources and declares its [portable core](../whist-lab-app/card-table-core/README.md) JAR dependency.
 - [Web launcher](Start-CardTableBrowser.ps1) builds complete core and Web source roots into separate module JARs, then compiles the game adapter against them.

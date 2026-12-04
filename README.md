@@ -33,7 +33,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — commands, state and display</summary>
+<summary><strong>Legend — commands, state and display</strong></summary>
 
 - The flow describes runtime responsibilities, not build dependencies.
 - The engine validates commands and exposes state; adapters own screen interaction and platform measurements.
@@ -44,7 +44,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Installation and local storage</summary>
+<summary><strong>Installation and local storage</strong></summary>
 
 - Android installs the APK above.
 - On iPhone or iPad, open the Web link in Safari and use **Share → Add to Home Screen** (enable **Open as Web App** if offered).
@@ -90,7 +90,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — dependency direction and release scope</summary>
+<summary><strong>Legend — dependency direction and release scope</strong></summary>
 
 - Arrows point from consumer to dependency.
 - The module inventory and dependency configurations below are checked against the POMs and Gradle files.
@@ -110,7 +110,7 @@ flowchart LR
 | Execution and delivery | [Scripts](scripts/README.md) · [Release tools](release-tools/README.md) · [Release catalog](release/README.md) |
 
 <details>
-<summary>Verified Maven and Gradle declarations</summary>
+<summary><strong>Verified Maven and Gradle declarations</strong></summary>
 
 | Build | Declared modules |
 |---|---|
@@ -175,7 +175,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — what qualification establishes</summary>
+<summary><strong>Legend — what qualification establishes</strong></summary>
 
 - Gradle builds the Android application and runs JVM checks.
 - Maven adds the ATF modules, Android scenarios and project governance; browser probes follow their own adapter guide.
@@ -206,7 +206,7 @@ From the repository root, use Java 21, PowerShell 7 and Node.js. The quick colle
 | TeaVM 0.15.0 | Compiles the Java game path for browser and bundled iOS execution. | [Browser dependencies](atf-ui-browser/pages/teavm-dependencies.xml) |
 | Web App Manifest · Service Worker | Installs the browser edition on the home screen and admits a complete, hash-verified offline runtime. | [Installable Web edition](atf-ui-browser/README.md#install-on-iphone-android-or-desktop) |
 | J2ObjC 3.1 | Translates the engine for reference conformance tests; it is not linked into the production iOS interface. | [Reference staging](ios/scripts/prepare-shared-core.sh) |
-| Checkstyle · PMD/CPD · SpotBugs · ArchUnit | Native static analysis and compiled dependency governance; findings require source review. | [Quality contract](docs/governance/ATF_StaticAnalysis.md) · [Maven profile](pom.xml) |
+| Checkstyle · PMD/CPD · SpotBugs · ArchUnit | Native static analysis and compiled dependency governance; findings require source review. | [Quality contract](docs/governance/source/ATF_StaticAnalysis.md) · [Maven profile](pom.xml) |
 | JaCoCo | Measures instruction, line and branch execution for a selected test cohort. | [Coverage guide](docs/governance/ATF_TestCoverage.md) · [Maven profile](pom.xml) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Maven governance/scenario tests and Gradle unit/component tests. | [Maven versions](pom.xml) · [Gradle audit fixtures](whist-lab-app/test-audit/build.gradle) |
 | ATF Reporting · ExtentReports 5.1.2 | Publishes auditable HTML for selected component and platform suites. Unit tests remain outside Extent. | [Reporting library contract](lib/README.Reporting.md) · [test-audit](whist-lab-app/test-audit/README.md) |
@@ -238,7 +238,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — governance and lasting documentation</summary>
+<summary><strong>Legend — governance and lasting documentation</strong></summary>
 
 - Governance checks module facts, source/test conventions, documentation structure, links and edition parity.
 - Behavior and platform tests establish their own contracts.
@@ -252,10 +252,10 @@ flowchart LR
 
 | Question | Guide |
 |---|---|
-| Which checks should run? | [Test strategy](docs/testing/README.md) · [Module × level matrix](docs/testing/ATF_TestingGuide.md#detailed-module--test-level-matrix) · [Collections](docs/testing/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
+| Which checks should run? | [Test strategy](docs/testing/README.md) · [Module × level matrix](docs/testing/ATF_TestingGuide.md#detailed-module--test-level-matrix) · [Collections](docs/testing/execution/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
 | Where is the evidence for the latest delivery? | [Android release audit](release/README.md#reading-the-audit) · [Web test dossier](release/WEB/README.md) |
 | What protects code and documentation? | [Quality governance](docs/governance/README.md) · [Documentation standard](docs/governance/ATF_Documentation.md) |
-| Where do configuration and generated paths belong? | [Project configuration](config/README.md) · [Execution and reuse](docs/testing/ATF_CollectionExecution.md) |
+| Where do configuration and generated paths belong? | [Project configuration](config/README.md) · [Execution and reuse](docs/testing/execution/ATF_CollectionExecution.md) |
 | How are play and policy evaluation defined? | [Rules](docs/game/README.md) · [AI architecture](docs/ai/README.md) |
 | Where are deeper contracts and open gaps? | [Documentation index](docs/README.md) · [Active feedback](docs/feedback/README.md) |
 
@@ -263,4 +263,4 @@ Dependency contracts and provenance are collected in the [local library index](l
 
 ## Reusable governance
 
-The [library contract](docs/ATF_Governance_Library.md) and [integration guide](lib/README.Governance.md) separate shared rules from local policies. Project JUnit wrappers retain selection, negative fixtures and additional requirements.
+The [library contract](docs/governance/ATF_Governance_Library.md) and [integration guide](lib/README.Governance.md) separate shared rules from local policies. Project JUnit wrappers retain selection, negative fixtures and additional requirements.

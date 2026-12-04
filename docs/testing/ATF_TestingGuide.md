@@ -16,9 +16,9 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership before execution</summary>
+<summary><strong>Legend — ownership before execution</strong></summary>
 
-- A source change selects its consumers through the [dependency contract](ATF_CollectionExecution.md#executable-dependency-selection), rather than through a list inferred from filenames.
+- A source change selects its consumers through the [dependency contract](execution/ATF_CollectionExecution.md#executable-dependency-selection), rather than through a list inferred from filenames.
 - Reused evidence retains its original invocation identities and report bytes.
 - A fresh execution has a new source-bound receipt.
 - A component result proves the exercised boundary.
@@ -87,7 +87,7 @@ These rows describe executable boundaries, not Maven annotations. Source-set own
 | Component matrix | Resolution, density, text scale, language, legal hand sizes, actors and winners. |
 | E2E selection | One explicit sanity flow and one readable viewport, at most two hands and four normal captures; preserve the first failure separately. |
 | Admission and publication | Reject matrices or long plans before startup, then reconcile actual rounds and image references before HTML publication. |
-| Rendering limit | Equal policy plans do not qualify native font painting. [Continuity and adapter contract](ATF_TableContinuity.md) |
+| Rendering limit | Equal policy plans do not qualify native font painting. [Continuity and adapter contract](components/ATF_TableContinuity.md) |
 
 ### Score, history and resume
 
@@ -118,7 +118,7 @@ The [binary library index](../../lib/README.md) owns versions and provenance. Sh
 | Profile and resumed game | Real codec, legal engine checkpoints, cancellation, invalid inputs and idempotent restoration. | Storage reopening and platform lifecycle callbacks through visible controls. |
 | Bidding and score history | Shared rule inputs, manual selection, total score, series markers and localized models. | The visible confirmation, readable final rows and accessible controls. |
 
-Use the [adapter contract](ATF_DisplayComponents.md) to identify the same cases on both platforms. Sharing expected values without exercising each adapter is insufficient; comparing a mock screenshot with another mock does not establish rendered parity.
+Use the [adapter contract](components/ATF_DisplayComponents.md) to identify the same cases on both platforms. Sharing expected values without exercising each adapter is insufficient; comparing a mock screenshot with another mock does not establish rendered parity.
 
 ## Selections, reuse and test-change admission
 
@@ -134,11 +134,11 @@ Primary suites own disjoint populations. Focused selections retain their primary
 
 ## Execution and audit
 
-Configure the [external evidence and temporary roots](../../scripts/README.md) before invoking a launcher. Build output, test profiles and intermediate snapshots stay outside the checkout; use machine-local settings rather than hard-coded paths. [Collections and commands](ATF_Collections.md) lists the supported launchers and per-owner selection.
+Configure the [external evidence and temporary roots](../../scripts/README.md) before invoking a launcher. Build output, test profiles and intermediate snapshots stay outside the checkout; use machine-local settings rather than hard-coded paths. [Collections and commands](execution/ATF_Collections.md) lists the supported launchers and per-owner selection.
 
 - Component and E2E gates publish separate canonical English Extent reports through the reporting library. Capture inputs, expected/actual comparisons, original causes and invocation identities during execution.
 - Inline Base64 images belong to focused E2E observations. Component geometry and JVM raster oracles publish their preconditions and comparisons without images; isolated units have no Extent report.
 - JUnit output reconciles the executed population. Republishing or replaying an archived journal does not qualify a new interaction.
 - Record concrete counts, hashes, timings, failures and reuse decisions in the external audit. Generic guides describe mechanisms and remain valid for future releases.
 
-[Test architecture](ATF_Architecture.md) · [Reporting contract](../reporting/ATF_Audit.md) · [Release qualification](ATF_ReleaseQualification.md) · [Quality governance](../governance/README.md)
+[Test architecture](ATF_Architecture.md) · [Reporting contract](reporting/ATF_Audit.md) · [Release qualification](ATF_ReleaseQualification.md) · [Quality governance](../governance/README.md)

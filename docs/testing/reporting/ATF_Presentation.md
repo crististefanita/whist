@@ -9,12 +9,12 @@ An immutable policy controls AUTO, SUMMARY and FULL selection and the limits of 
 | Configuration | Responsibility |
 |---|---|
 | `config/game-evidence.yml` | Consumer specific selection and limits; explicit path through `atf.evidence.policy`. |
-| [`config/atf.yaml`](../../config/atf.yaml) | Preview of comparisons and content budget; explicit path through `atf.report.config`. |
+| [`config/atf.yaml`](../../../config/atf.yaml) | Preview of comparisons and content budget; explicit path through `atf.report.config`. |
 | `EvidencePolicy` and `GameReportConfiguration` | Resolve configuration once for publication. |
 
-The subsequent change of configuration does not alter the object already captured. [GameReportConfiguration](../../atf-tests/src/main/java/atf/tests/reporting/GameReportConfiguration.java) requires assertion previews of 240 characters and a positive body budget; another preview value is denied by the current adapter.
+The subsequent change of configuration does not alter the object already captured. [GameReportConfiguration](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportConfiguration.java) requires assertion previews of 240 characters and a positive body budget; another preview value is denied by the current adapter.
 
-Unknown or duplicate keys, multiple documents, invalid types, numeric overflow and negative limits are rejected at loading. Default values shall be consulted in the [actual configuration](../../config/game-evidence.yml).
+Unknown or duplicate keys, multiple documents, invalid types, numeric overflow and negative limits are rejected at loading. Default values shall be consulted in the [actual configuration](../../../config/game-evidence.yml).
 
 ```mermaid
 flowchart LR
@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: selection and completeness</summary>
+<summary><strong>Legend: selection and completeness</strong></summary>
 
 - Selection determines which invocations are presented and declares omissions.
 - Grouping retains all mandatory comparisons of selected invocations with their original identities and verdicts.
@@ -63,14 +63,14 @@ The caller declares whether data is optional. The file name or label shall not c
 
 | Step | Implemented behaviour |
 |---|---|
-| [EvidenceSelection](../../atf-tests/src/main/java/atf/tests/learning/EvidenceSelection.java) | Deduplicates diagnostic fingerprints, keeps entire records in the budget and declares omissions including in FULL; SUMMARY omits them. |
-| [GameReportPresentation](../../atf-tests/src/main/java/atf/tests/reporting/GameReportPresentation.java) | For optional observations requested by the session: AUTO omits those that do not fit, SUMMARY omits the context and FULL refuses to exceed the budget. |
-| [GameReportSession](../../atf-tests/src/main/java/atf/tests/reporting/GameReportSession.java) | Reserve the selected context before the scenarios and check the cumulative limit; reservation does not recompute the selection. |
-| [GameReportPhase](../../atf-tests/src/main/java/atf/tests/reporting/GameReportPhase.java) | Preserve INCOMPLETE, including when the caller intercepts the error before closing. |
+| [EvidenceSelection](../../../atf-tests/src/main/java/atf/tests/learning/EvidenceSelection.java) | Deduplicates diagnostic fingerprints, keeps entire records in the budget and declares omissions including in FULL; SUMMARY omits them. |
+| [GameReportPresentation](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportPresentation.java) | For optional observations requested by the session: AUTO omits those that do not fit, SUMMARY omits the context and FULL refuses to exceed the budget. |
+| [GameReportSession](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportSession.java) | Reserve the selected context before the scenarios and check the cumulative limit; reservation does not recompute the selection. |
+| [GameReportPhase](../../../atf-tests/src/main/java/atf/tests/reporting/GameReportPhase.java) | Preserve INCOMPLETE, including when the caller intercepts the error before closing. |
 
 External diagnostic references are inventoried and omitted from HTML; mandatory information remains incorporated. The content is measured in UTF-16 units and HTML markup adds volume: the text budget is not a total file or memory limit.
 
-[EvidenceSelectionContractTest](../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java) checks selection before the session. [GameReportPublicationContractTest](../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) checks its publication and refusal; the two contracts are not confused.
+[EvidenceSelectionContractTest](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java) checks selection before the session. [GameReportPublicationContractTest](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) checks its publication and refusal; the two contracts are not confused.
 
 ## Bounded selection and composition
 
@@ -83,13 +83,13 @@ Selection reads one defensive snapshot of each invocation and validates it befor
 | Optional diagnostics | Serialize fingerprints only for selected entries, deduplicate identical records in first-seen order and apply item/character budgets to whole records. Mandatory comparison values, failure causes and context remain independent. |
 | Composition | Recheck captured file hashes on load; the real renderer and HTML oracle preserve original owners, values, outcomes, timing and the complete omission inventory. |
 
-The [resource profile](../../config/report-selection-profile.json) declares selector populations, mixtures, child heap and timeout. [Auditable components](../../atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java) compare independent literal populations and inspect a small real composition, including changed-source and changed-context refusals; no screenshots are required.
+The [resource profile](../../../config/report-selection-profile.json) declares selector populations, mixtures, child heap and timeout. [Auditable components](../../../atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java) compare independent literal populations and inspect a small real composition, including changed-source and changed-context refusals; no screenshots are required.
 
-[Unit matrices](../../atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionUnitTest.java) cover combinations and exact boundaries without Extent. The snapshot counter measures defensive receipt copies, not bytes allocated; isolated selector measurements do not establish renderer memory peaks, browser navigation cost or performance beyond the declared profile.
+[Unit matrices](../../../atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionUnitTest.java) cover combinations and exact boundaries without Extent. The snapshot counter measures defensive receipt copies, not bytes allocated; isolated selector measurements do not establish renderer memory peaks, browser navigation cost or performance beyond the declared profile.
 
 ## Execution and verification
 
-The composition of the data is in the main sources of [integration module](../../atf-tests/README.md). Maintenance of the generic rendering component shall be directed by [joint responsibilities](../feedback/README.md).
+The composition of the data is in the main sources of [integration module](../../../atf-tests/README.md). Maintenance of the generic rendering component shall be directed by [joint responsibilities](../../feedback/README.md).
 
 [The audit](ATF_Audit.md) verifies identity, values, order and content access. [Android contracts](ATF_Android.md) distinguish republishing a recorded journal from a new interaction with the device.
 
@@ -105,7 +105,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: Input and rendering have different owners</summary>
+<summary><strong>Legend: Input and rendering have different owners</strong></summary>
 
 - The selection shall retain complete invocations and explicit omissions.
 - The change of owner displayed, the opening of a group or capture shall keep access to the full content; generic implementation and optimization remain owned and qualified by the library producer.
@@ -121,4 +121,4 @@ flowchart LR
 
 ### Performance governance
 
-[Publication audit](ATF_Audit.md) owns data checks and interactive review. A successful structural audit does not certify time or legibility in the browser; the generic rendering problem is directed by [feedback](../feedback/README.md).
+[Publication audit](ATF_Audit.md) owns data checks and interactive review. A successful structural audit does not certify time or legibility in the browser; the generic rendering problem is directed by [feedback](../../feedback/README.md).

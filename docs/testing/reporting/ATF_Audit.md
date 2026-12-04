@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: same content, separate checks</summary>
+<summary><strong>Legend: same content, separate checks</strong></summary>
 
 - The data audit verifies ownership and published values.
 - The interactive review checks access to those values, captures and status of the presentation; it does not execute the game again.
@@ -50,9 +50,9 @@ For each property, the audit oracle reads the original source and locates the ow
 
 The implementation of the verification shall be linked to the contract exercised:
 
-- [LearningReportHtmlAudit](../../atf-tests/src/main/java/atf/tests/learning/LearningReportHtmlAudit.java) confronts the data and purpose of HTML with selected records.
-- [LearningRunReportContractTest](../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) checks the publication and deliberate data mutations.
-- [AndroidInlineScreenshotReportContractTest](../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) verifies the incorporation of PNG through the public contract.
+- [LearningReportHtmlAudit](../../../atf-tests/src/main/java/atf/tests/learning/LearningReportHtmlAudit.java) confronts the data and purpose of HTML with selected records.
+- [LearningRunReportContractTest](../../../atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java) checks the publication and deliberate data mutations.
+- [AndroidInlineScreenshotReportContractTest](../../../atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java) verifies the incorporation of PNG through the public contract.
 
 ## Qualification of a producer
 
@@ -66,7 +66,7 @@ An illustrated browser E2E follows one readable viewport and a coherent game flo
 | Time | Keep the original observation interval separately from the publisher's execution time. |
 | Captures | Retain original pixel dimensions and producing step, including references to byte-identical PNGs interned inside the same HTML; Overview stays standard. |
 
-The [publisher components](../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) exercise ordered steps, before/after ownership, inline images, explicit assertion rows and rejection before publication. Empty or missing assertions, absent original states, duplicate IDs and contradictory step/case outcomes cannot produce an accepted HTML report. Aggregate historical inputs are labelled as summaries rather than being retroactively presented as recorded journeys.
+The [publisher components](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) exercise ordered steps, before/after ownership, inline images, explicit assertion rows and rejection before publication. Empty or missing assertions, absent original states, duplicate IDs and contradictory step/case outcomes cannot produce an accepted HTML report. Aggregate historical inputs are labelled as summaries rather than being retroactively presented as recorded journeys.
 
 Each producer shall qualify for API area actually used. Qualification of one publisher does not qualify another adapter or its interactive review.
 
@@ -78,15 +78,15 @@ Each producer shall qualify for API area actually used. Qualification of one pub
 
 ### Governed producer inventory
 
-[Producer inventory](../../config/report-producers.json) identifies every direct Extent or fallback renderer constructor in governed Java sources. [Inventory components](../../atf-tests/src/test/java/atf/tests/governance/source/reporting/ReportProducerInventoryComponentTest.java) parse syntax, reconcile the exact population and verify declared qualification methods. New, duplicate, stale or unqualified emitters fail the gate; synthetic test renderers are explicitly classified as fixtures.
+[Producer inventory](../../../config/report-producers.json) identifies every direct Extent or fallback renderer constructor in governed Java sources. [Inventory components](../../../atf-tests/src/test/java/atf/tests/governance/source/reporting/ReportProducerInventoryComponentTest.java) parse syntax, reconcile the exact population and verify declared qualification methods. New, duplicate, stale or unqualified emitters fail the gate; synthetic test renderers are explicitly classified as fixtures.
 
 | Boundary | Qualification and rejection contract |
 |---|---|
-| Shared Jupiter producer | [Real execution controls](../../atf-test-android/src/test/java/atf/android/component/AndroidComponentReportContractTest.java) cover PASS, assertion failure, execution error, aborted execution, missing body assertions and distinct parameter invocations through Extent and fallback. Full original values and causes remain in HTML. |
-| Gradle bridge | [Bridge components](../../whist-lab-app/test-audit/src/test/java/atf/gradle/audit/GradleAuditBridgeComponentTest.java) reconcile independent JUnit identities with HTML and reject missing adapters, lost invocations, removed comparisons and duplicate receipts. |
-| Game report decorator | [Publication components](../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) retain each owner's full comparisons, final failure and mandatory body under every declared detail policy and renderer. |
-| Android trace publisher | [Trace components](../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java) retain original actions, observations, comparisons and failure causes; required image and input omissions are refused. |
-| Browser publisher | [Browser components](../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) retain ordered before/after states, comparisons and image owners; malformed or contradictory input is rejected before creating HTML. |
+| Shared Jupiter producer | [Real execution controls](../../../atf-test-android/src/test/java/atf/android/component/AndroidComponentReportContractTest.java) cover PASS, assertion failure, execution error, aborted execution, missing body assertions and distinct parameter invocations through Extent and fallback. Full original values and causes remain in HTML. |
+| Gradle bridge | [Bridge components](../../../whist-lab-app/test-audit/src/test/java/atf/gradle/audit/GradleAuditBridgeComponentTest.java) reconcile independent JUnit identities with HTML and reject missing adapters, lost invocations, removed comparisons and duplicate receipts. |
+| Game report decorator | [Publication components](../../../atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java) retain each owner's full comparisons, final failure and mandatory body under every declared detail policy and renderer. |
+| Android trace publisher | [Trace components](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java) retain original actions, observations, comparisons and failure causes; required image and input omissions are refused. |
+| Browser publisher | [Browser components](../../../atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java) retain ordered before/after states, comparisons and image owners; malformed or contradictory input is rejected before creating HTML. |
 | Legacy XML aggregate | The compatibility entry refuses qualification: counts cannot reconstruct original component comparisons. Use canonical suite HTML and captured traces. |
 
 | Outcome or identity | Preservation rule |
@@ -102,7 +102,7 @@ Inventory qualification does not certify browser interactivity, native pixels, l
 
 ## Aggregation of components on live source
 
-[Component launcher](../../scripts/run-component-suites.ps1) runs primary component selections from the [Maven catalog](../../config/atf-test-suites.json), the declared Gradle collections of the application and the distinct selection of the common UI library. Maven compilation and its isolated cache belong to external staging; each Gradle module and selection produces its own HTML Extent with distinct invocations, assessed comparisons and source provenance. Gradle reports are not concatenated into a synthetic report.
+[Component launcher](../../../scripts/run-component-suites.ps1) runs primary component selections from the [Maven catalog](../../../config/atf-test-suites.json), the declared Gradle collections of the application and the distinct selection of the common UI library. Maven compilation and its isolated cache belong to external staging; each Gradle module and selection produces its own HTML Extent with distinct invocations, assessed comparisons and source provenance. Gradle reports are not concatenated into a synthetic report.
 
 ```mermaid
 flowchart LR
@@ -114,13 +114,13 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: New execution and original capture</summary>
+<summary><strong>Legend: New execution and original capture</strong></summary>
 
 - JUnit receipt is independent of the receipt published in HTML.
-- [Comparison](../../atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java) refuses missing, additional or duplicate identities and different verdicts; equal totals are not sufficient.
+- [Comparison](../../../atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java) refuses missing, additional or duplicate identities and different verdicts; equal totals are not sufficient.
 - Each primary component owner has canonical HTML, its own receipt and the shared source inventory.
 - The source-component receipt declares separately `apkQualification`; association with APK requires candidate qualification.
-- [Active version index](../../release/README.md) keeps the reports and the identities concrete.
+- [Active version index](../../../release/README.md) keeps the reports and the identities concrete.
 
 </details>
 
@@ -144,17 +144,17 @@ The results remain external. Selective copying in the delivery dossier explicitl
 
 ### Inventory integrity
 
-[Shared inventory](../../scripts/Get-AtfSourceInputs.ps1) feeds component launchers and governance. The generated directories shall be excluded at project boundaries and the modules declared; the delivery dossier shall be excluded only at the root of the project. The name of a package does not justify the omission of the source: segments such as `release`, `target` and `build` remain inventoried in source trees, including the configured and additional roots of the Maven policy.
+[Shared inventory](../../../scripts/Get-AtfSourceInputs.ps1) feeds component launchers and governance. The generated directories shall be excluded at project boundaries and the modules declared; the delivery dossier shall be excluded only at the root of the project. The name of a package does not justify the omission of the source: segments such as `release`, `target` and `build` remain inventoried in source trees, including the configured and additional roots of the Maven policy.
 
-The manifest also includes files without extension, such as extension records. Uninventoried indirect paths are denied. [Inventory controls](../../atf-tests/src/test/java/atf/tests/governance/support/LauncherSourceInventoryComponentTest.java) confronts the declared Java population and detect additions, deletions and changes.
+The manifest also includes files without extension, such as extension records. Uninventoried indirect paths are denied. [Inventory controls](../../../atf-tests/src/test/java/atf/tests/governance/support/LauncherSourceInventoryComponentTest.java) confronts the declared Java population and detect additions, deletions and changes.
 
 Correcting the inventory produces a new identity; it does not rewrite the fingerprint of a historical execution.
 
-[Staging copy](../../scripts/Copy-AtfSourceInputs.ps1) uses the captured manifest itself without a second list of exclusions after the directory name. The hash of each copy must coincide with the entry; a change before compilation shall be refused.
+[Staging copy](../../../scripts/Copy-AtfSourceInputs.ps1) uses the captured manifest itself without a second list of exclusions after the directory name. The hash of each copy must coincide with the entry; a change before compilation shall be refused.
 
 ## Reading a report
 
-[Bridge Gradle](../testing/ATF_GradleComponents.md) applies the same contracts to JUnit 4, with the original parameterized invocation identity and context captured prior to comparison. The publication intent is metadata from execution and is checked separately from HTML; a profile without HTTP does not invent transport. The XMLs remain only temporary oracle for migrated selections.
+[Bridge Gradle](../components/ATF_GradleComponents.md) applies the same contracts to JUnit 4, with the original parameterized invocation identity and context captured prior to comparison. The publication intent is metadata from execution and is checked separately from HTML; a profile without HTTP does not invent transport. The XMLs remain only temporary oracle for migrated selections.
 
 The dossier's README shall first indicate the canonical report, the purpose and the identity verified. HTML maintains the data required for the verdict; the README guides the reader and explains the selection, overlaps and supporting evidence justified.
 
@@ -184,9 +184,9 @@ The review shall cover the branches declared. The reduction to a representative 
 
 ## Detached handoff admission
 
-[StandaloneReportContract](../../atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java) verifies the detached file against the original qualified SHA-256 and rejects external audit resources, XML attachments and unresolved inline captures. Recomputing the hash of a modified report cannot authorize an external dependency. Altered values or reassigned owners invalidate the original seal.
+[StandaloneReportContract](../../../atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java) verifies the detached file against the original qualified SHA-256 and rejects external audit resources, XML attachments and unresolved inline captures. Recomputing the hash of a modified report cannot authorize an external dependency. Altered values or reassigned owners invalidate the original seal.
 
-[The offline reader](../../atf-ui-browser/tests/review-detached-reports.mjs) consumes a manifest covering every primary producer in [the inventory](../../config/report-producers.json). It copies only HTML, blocks network access and checks the standard `Overview`, original owner, last comparison, full final body, inline image and return to the same owner. The reader records its own review outcome without changing the producer's PASS, FAIL, error or abort.
+[The offline reader](../../../atf-ui-browser/tests/review-detached-reports.mjs) consumes a manifest covering every primary producer in [the inventory](../../../config/report-producers.json). It copies only HTML, blocks network access and checks the standard `Overview`, original owner, last comparison, full final body, inline image and return to the same owner. The reader records its own review outcome without changing the producer's PASS, FAIL, error or abort.
 
 - **Execution:** a new external directory, explicit browser, Java executable and qualified classpath; UTF-8 at the Java/Node boundary.
 - **Separate evidence:** supporting logs or signature receipts require a declared purpose and cannot substitute values required for the HTML audit.
@@ -223,7 +223,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: test outcome and publication outcome</summary>
+<summary><strong>Legend: test outcome and publication outcome</strong></summary>
 
 - Publication never rewrites JUnit results or converts a failed comparison into PASS.
 - The capture journal and original JUnit receipt remain independent of HTML promotion.
@@ -237,7 +237,7 @@ flowchart LR
 | `VERIFY` | Check artifact size, authored inventory and unchanged bytes. Consumer seals stream the file; they do not materialize another full HTML string. |
 | `PROMOTE` | Use the shared atomic publication coordinator after verification. |
 
-- The [heap profile](../../config/report-heap-profile.json) declares a baseline and independent comparison-volume, body-volume and failure-density variants under the same child heap, timeout and artifact guard. Isolated children verify every failed comparison, complete values across body parts and repeated inline PNG payloads. These fixtures do not count as additional JUnit invocations or product screenshots.
+- The [heap profile](../../../config/report-heap-profile.json) declares a baseline and independent comparison-volume, body-volume and failure-density variants under the same child heap, timeout and artifact guard. Isolated children verify every failed comparison, complete values across body parts and repeated inline PNG payloads. These fixtures do not count as additional JUnit invocations or product screenshots.
 
 - The producer splits required text using the same body limit passed to the renderer. Fragment labels alone cannot prove complete values: an independent streaming oracle checks every original owner and suffix across fragments, and rejects preview truncation even when the inventory still matches.
 

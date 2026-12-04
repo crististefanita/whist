@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: facts, status and notifications</summary>
+<summary><strong>Legend: facts, status and notifications</strong></summary>
 
 - Hands and matches provide distinct facts.
 - Evaluation updates local progress using idempotency keys; a notification remains pending until the user acknowledges it.

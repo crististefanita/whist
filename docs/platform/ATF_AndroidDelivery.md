@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: build and behavior</summary>
+<summary><strong>Legend: build and behavior</strong></summary>
 
 - The build produces the binary; static checks verify the package, SDK levels, signature and alignment.
 - Device verification refers to the SHA-256 of the APK actually installed.
@@ -316,7 +316,7 @@ The release page addresses users. Keep three bullet-based sections and link to t
 | `widthDp` / `heightDp`, API 30+ | Measures the current window excluding bars and cutouts regardless of visibility. IME is not subtracted here; root protection has its own path. |
 | Previous systems | Measurement uses platform configuration; the protection listener is not installed by this class before API 35. |
 
-[Window components](../../whist-lab-app/app/src/test/java/ro/whistlab/app/window/WindowPaddingComponentTest.java) verify arithmetic and layout budgets. [Native acceptance](../feedback/ATF_Android.md#native-acceptance-on-android-17) checks the actual viewport, gestures, three-button navigation, clipping and keyboard; the JVM model cannot establish those results.
+[Window components](../../whist-lab-app/app/src/test/java/ro/whistlab/app/window/WindowPaddingComponentTest.java) verify arithmetic and layout budgets. [Native acceptance](../feedback/platform/ATF_Android.md#native-acceptance-on-android-17) checks the actual viewport, gestures, three-button navigation, clipping and keyboard; the JVM model cannot establish those results.
 
 ## Memory and Diagnosis on Android 17
 

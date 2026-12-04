@@ -17,7 +17,7 @@ class NativeQualityReportUnitTest {
 
         var incomplete = fixture.report("spotbugs", fixture.spotbugs(1));
         var error = assertThrows(IOException.class, () -> fixture.inspect("spotbugs", incomplete));
-        assertEquals("QUALITY-PROCESSING: incomplete class resolution; owner: docs/governance/ATF_StaticAnalysis.md",
+        assertEquals("QUALITY-PROCESSING: incomplete class resolution; owner: docs/governance/source/ATF_StaticAnalysis.md",
                 error.getMessage());
 
         var repaired = fixture.inspect("spotbugs", fixture.report("spotbugs", fixture.spotbugs()));

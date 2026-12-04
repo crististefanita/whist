@@ -32,7 +32,7 @@ Each candidate is an identified change to bidding or card selection. Before exec
 
 ## Reproduction
 
-[Collections Launcher](../../scripts/run-whist-collection.ps1) selects the tournament from the protocol schema and verifies frozen sources. [Command guide](../testing/ATF_Collections.md#frozen-experiments-and-sources) holds the parameters, overlapping modes and actual preconditions.
+[Collections Launcher](../../scripts/run-whist-collection.ps1) selects the tournament from the protocol schema and verifies frozen sources. [Command guide](../testing/execution/ATF_Collections.md#frozen-experiments-and-sources) holds the parameters, overlapping modes and actual preconditions.
 
 - Identify an executed copy by its captured source and configuration; a live change does not requalify it retrospectively.
 - Reproduction of an old evaluation uses its retained sources and does not create a fresh held-out evaluation.
@@ -59,7 +59,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: protocol precedes evaluation</summary>
+<summary><strong>Legend: protocol precedes evaluation</strong></summary>
 
 - The roles, opponents, score, distributions, budgets and criteria are declared before the reserved lot.
 - The result informs promotion without retrospectively changing the candidate or thresholds.
@@ -70,4 +70,4 @@ For first improvement, follow [focused diagnosis and regression](ATF_PolicyEvolu
 
 A defeat locates analysis without demonstrating a mistake on its own. Full hands are admitted to post-game audit, while policy remains limited to [permitted observation](../ai/ATF_DecisionModel.md#contract-of-a-decision).
 
-[Arena](ATF_Arena.md) · [Components AI](../testing/ATF_AiComponents.md) · [Commands](../testing/ATF_Collections.md)
+[Arena](ATF_Arena.md) · [Components AI](../testing/components/ATF_AiComponents.md) · [Commands](../testing/execution/ATF_Collections.md)

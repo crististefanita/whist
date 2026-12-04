@@ -28,7 +28,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: the decision during the game</summary>
+<summary><strong>Legend: the decision during the game</strong></summary>
 
 - The observation contains the actor's hand, known contracts, public cards, remaining need and scores.
 - The engine checks legality before changing state; the policy does not receive opponents' actual hands.
@@ -75,7 +75,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: certainty and estimation</summary>
+<summary><strong>Legend: certainty and estimation</strong></summary>
 
 - Following suit or mandatory trumping can establish that a suit is absent.
 - Bids and voluntary choices suggest intentions only under a declared model; a forced card does not prove an intention to win or avoid a trick.
@@ -86,7 +86,7 @@ For 2–8 cards, Hard uses known contracts as targets and constrains worlds thro
 
 ## Conditions for progress
 
-The [offline protocol](../learning/README.md) owns diagnosis, components, candidate selection, held-out evaluation and promotion. The [arena](../learning/ATF_Arena.md) owns comparisons on identical deals and seats; [component design](../testing/ATF_AiComponents.md) owns independent justification of the small case.
+The [offline protocol](../learning/README.md) owns diagnosis, components, candidate selection, held-out evaluation and promotion. The [arena](../learning/ATF_Arena.md) owns comparisons on identical deals and seats; [component design](../testing/components/ATF_AiComponents.md) owns independent justification of the small case.
 
 An architecture change preserves permitted observations and the evaluated policy’s identity. Concurrent changes require source reconciliation before qualification.
 
@@ -101,4 +101,4 @@ An architecture change preserves permitted observations and the evaluated policy
 | Utility and priorities | The contract, the score, the series and the policy objective. |
 | Verification and promotion | Independent properties, controlled comparisons and criteria. |
 
-[Decision model](ATF_DecisionModel.md), [rules and weights](ATF_RulesConfiguration.md) and [test design](../testing/ATF_AiComponents.md) explain these boundaries independently of a particular match.
+[Decision model](ATF_DecisionModel.md), [rules and weights](ATF_RulesConfiguration.md) and [test design](../testing/components/ATF_AiComponents.md) explain these boundaries independently of a particular match.

@@ -4,13 +4,13 @@
 
 The runner owns staging, preflight, invocation checkpoints and recovery. The RAG evaluator consumes the resulting evidence; it does not execute or publish the candidate.
 
-- [Entry guide](ATF_ReleaseQualification.md)
+- [Entry guide](../ATF_ReleaseQualification.md)
 
 ## Orchestration and the LangGraph adoption gate
 
 Git inventory selects owners. The PowerShell runner stages and executes missing or invalidated suites and checkpoints accepted work.
 
-The [RAG launcher](../../release-tools/scripts/Invoke-ReleaseRag.ps1) runs Java `verify-evidence`, the Node evaluator, then Java `verify-rag`. Node writes its verdict to external evidence storage.
+The [RAG launcher](../../../release-tools/scripts/Invoke-ReleaseRag.ps1) runs Java `verify-evidence`, the Node evaluator, then Java `verify-rag`. Node writes its verdict to external evidence storage.
 
 Operational controls:
 
@@ -38,7 +38,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — execution and decision ownership</summary>
+<summary><strong>Legend — execution and decision ownership</strong></summary>
 
 - The selector chooses owners from source changes.
 - The runner owns execution and checkpoint writes.
@@ -56,7 +56,7 @@ flowchart LR
 
 ### Run the optional component-routing shadow
 
-Use the three records from one completed attempt run with `-ReuseFrom`. Copy the [pilot and lockfile](../../release-tools/src/test/resources/langgraph-shadow/) to a disposable directory outside the checkout. Install its pinned dependencies once, then run the tests and observation locally.
+Use the three records from one completed attempt run with `-ReuseFrom`. Copy the [pilot and lockfile](../../../release-tools/src/test/resources/langgraph-shadow/) to a disposable directory outside the checkout. Install its pinned dependencies once, then run the tests and observation locally.
 
 ```powershell
 npm ci --prefix $PilotRoot --ignore-scripts --no-audit --no-fund
@@ -127,7 +127,7 @@ LangGraph can re-enter a resumed node from its beginning. Treat those thresholds
 
 ## Maven preparation boundaries
 
-[Snapshot recovery](../../scripts/AtfComponentResume.ps1) owns source identity and checkpoint persistence; [Maven admission](../../scripts/AtfComponentMaven.ps1) owns compiled outputs, dependencies and classpath verification.
+[Snapshot recovery](../../../scripts/AtfComponentResume.ps1) owns source identity and checkpoint persistence; [Maven admission](../../../scripts/AtfComponentMaven.ps1) owns compiled outputs, dependencies and classpath verification.
 
 The component launcher composes these checks. A valid compilation survives an interrupted or altered classpath, but changed classes or a foreign, missing or malformed receipt require a new preparation. Tests exercise both decisions without Maven or a device.
 
@@ -138,15 +138,15 @@ The component launcher composes these checks. A valid compilation survives an in
 
 ### Early release metadata
 
-After source-control admission, both qualification entry points check metadata before source inventory, copying or Maven. [Metadata inspection](../../atf-tests/tools/release-metadata-preflight.mjs) verifies catalog identities and guide destinations, the active E2E decision, canonical flow inventory, paths, counts and execution-profile shape without opening APKs or report HTML.
+After source-control admission, both qualification entry points check metadata before source inventory, copying or Maven. [Metadata inspection](../../../atf-tests/tools/release-metadata-preflight.mjs) verifies catalog identities and guide destinations, the active E2E decision, canonical flow inventory, paths, counts and execution-profile shape without opening APKs or report HTML.
 
 - The existing documentation CLI applies the same editorial rules as governance to `release/README.md`; original diagnostics are retained in `release-editorial.json`. Full document and publication-note governance remains mandatory later.
 - `release-metadata.json` binds JSON inputs and release-index bytes. A staged recheck rejects changed metadata before Maven, including a valid but different release index.
 - Metadata `PASS` is explicitly not qualification. Original component results, report hashes, payload bytes and final RAG admission remain authoritative; a focused diagnostic cannot replace a failed primary group.
 
-The [component launcher](../../scripts/run-component-suites.ps1) and [governance launcher](../../scripts/run-atf-governance.ps1) use the [same snapshot preparation](../../scripts/AtfQualificationSnapshot.ps1). Maven compiles and checks the same temporary copy. Published-evidence checks read historical Git objects at the specified commit rather than that checkout's live files.
+The [component launcher](../../../scripts/run-component-suites.ps1) and [governance launcher](../../../scripts/run-atf-governance.ps1) use the [same snapshot preparation](../../../scripts/AtfQualificationSnapshot.ps1). Maven compiles and checks the same temporary copy. Published-evidence checks read historical Git objects at the specified commit rather than that checkout's live files.
 
-[Temporary-directory preflight](../../atf-tests/tools/qualification-temp-root.mjs) runs before capability/version probes, creating the run directory, copying sources or invoking Maven. The same order applies to the shared component and governance launchers and to the `release-tools` Java gate; an invalid `TMP`/`TEMP` must not leave JVM performance data or other files in the rejected checkout path.
+[Temporary-directory preflight](../../../atf-tests/tools/qualification-temp-root.mjs) runs before capability/version probes, creating the run directory, copying sources or invoking Maven. The same order applies to the shared component and governance launchers and to the `release-tools` Java gate; an invalid `TMP`/`TEMP` must not leave JVM performance data or other files in the rejected checkout path.
 
 - `TMP`, `TEMP` and the system-selected temporary directory must resolve to existing external directories.
 - Check both declared paths and physical destinations after resolving links. A checkout in any ancestor, including a worktree `.git` file, produces `QUALIFICATION-TEMP-IN-CHECKOUT`.
@@ -157,16 +157,16 @@ The [component launcher](../../scripts/run-component-suites.ps1) and [governance
 | Moment | Control and proof |
 | --- | --- |
 | Pinning | `source-inputs.json` identifies build sources. `release-inputs.json` separately inventories every retained `release/` file, including catalog and dossiers. |
-| Before Maven | [Artifact preflight](../../atf-tests/tools/check-release-artifacts.mjs) compares APK names, bytes and SHA-256 with catalog and `.sha256` files. `release-preflight.log` records observed identities or rejection causes. |
+| Before Maven | [Artifact preflight](../../../atf-tests/tools/check-release-artifacts.mjs) compares APK names, bytes and SHA-256 with catalog and `.sha256` files. `release-preflight.log` records observed identities or rejection causes. |
 | Closure | Compare copy and checkout inventories again. Any added, changed or deleted input invalidates the result; the receipt names its location and path. |
 
 Registered release dossiers are immutable inputs: do not edit a published version's report index to add current navigation. Add links to the root release catalog or the new candidate dossier, then qualify that candidate's exact bytes.
 
 `-PinnedSourceInputs` links the launch to the list used for selection. A change between plan and execution stops the process before Maven. The `release/` fingerprint shall be kept separately so that the evidence file does not fall into the APK source's fingerprint.
 
-- The [signing source boundary](../../release-tools/.atf-signing/README.md) excludes local private material from source identity and staging. The same Git revision must reconstruct with identical inputs with or without a local key.
+- The [signing source boundary](../../../release-tools/.atf-signing/README.md) excludes local private material from source identity and staging. The same Git revision must reconstruct with identical inputs with or without a local key.
 - Public certificate identity remains source input. Unrelated additions stay visible and invalidate a pinned source list.
-- [Component controls](../../atf-tests/src/test/java/atf/tests/governance/support/SigningSourceIsolationComponentTest.java) verify reconstruction, private-key rotation, forged manifests and indirect paths.
+- [Component controls](../../../atf-tests/src/test/java/atf/tests/governance/support/SigningSourceIsolationComponentTest.java) verify reconstruction, private-key rotation, forged manifests and indirect paths.
 
 
 ## Qualification timeline
@@ -176,9 +176,9 @@ Registered release dossiers are immutable inputs: do not edit a published versio
 | Launcher `timing.json` | Snapshot and preflight, cache preparation, Maven compilation, suites or shared Gradle launch, report checks, Android preparation and restoration. |
 | Receipt beside HTML | Extent generation and HTML audit in JVM and Android; Gradle includes session completion and audit. |
 | RAG verdict and GitHub observation | Each gate, inventory, download, hashing and publication comparison. |
-| [Measured command](../../scripts/Measure-AtfReleaseCommand.ps1) | Build APK, signing, push, publication or audit executed separately. The control block returns a single numerical output code. |
+| [Measured command](../../../scripts/Measure-AtfReleaseCommand.ps1) | Build APK, signing, push, publication or audit executed separately. The control block returns a single numerical output code. |
 
-Each stage records UTC start and end, monotonic duration and outcome. `REUSED` and `NOT_RUN` carry reasons and zero execution time. For parallel processes, the [timeline assembler](../../atf-tests/tools/assemble-release-timeline.mjs) computes the union of observed intervals and reports gaps separately.
+Each stage records UTC start and end, monotonic duration and outcome. `REUSED` and `NOT_RUN` carry reasons and zero execution time. For parallel processes, the [timeline assembler](../../../atf-tests/tools/assemble-release-timeline.mjs) computes the union of observed intervals and reports gaps separately.
 
 The timeline shall keep the difference between the monotone duration and the UTC interval of the same stage.
 
@@ -190,7 +190,7 @@ The timeline shall keep the difference between the monotone duration and the UTC
 node .\atf-tests\tools\assemble-release-timeline.mjs $ProjectRoot $TimelineFile @TimingReceipts
 ```
 
-Choose the receipts of the same qualification, including the RAG verdict. The timeline does not deduce durations for missing phases. [Verification before cleaning](../platform/ATF_ReleaseRetention.md#local-cleaning-after-delivery)
+Choose the receipts of the same qualification, including the RAG verdict. The timeline does not deduce durations for missing phases. [Verification before cleaning](../../platform/ATF_ReleaseRetention.md#local-cleaning-after-delivery)
 
 ### Measure planning, components and pilot replay separately
 
@@ -218,7 +218,7 @@ Report read-only verdict timings separately from qualification. Adoption of broa
 
 The ADB command deadline starts after its process is launched; shell startup is a separate launcher boundary. Controlled components use the private process port to verify wait, termination, drain and disposal order, preserving original exit diagnostics. The actual-launcher timeout fixture publishes a readiness signal under its own deadline, so fixture startup failure cannot masquerade as a transport refusal.
 
-The [responsive launcher](../../scripts/run-whist-responsive-sanity.ps1) acquires the lease and runs [shared preflight](../../scripts/check-android-release-device.ps1) before copying Maven sources or cache. Signed-APK selections use the same check immediately after leasing, before installation, backup or interaction.
+The [responsive launcher](../../../scripts/run-whist-responsive-sanity.ps1) acquires the lease and runs [shared preflight](../../../scripts/check-android-release-device.ps1) before copying Maven sources or cache. Signed-APK selections use the same check immediately after leasing, before installation, backup or interaction.
 
 ```powershell
 $device = @{
@@ -235,7 +235,7 @@ $device = @{
 | Boot | `sys.boot_completed` is exactly `1`. |
 | Profile | API is numeric and matches the requested value when specified. Compare effective resolution and density as `WIDTHxHEIGHT@DPI`, preferring `Override` over `Physical`. |
 
-- Signed E2E that changes game state requires verified backup/restore or a temporary secondary Android user. The [isolation script](../../scripts/Invoke-AtfAndroidDisposableUser.ps1) requires Whist absent in the fresh user and verified removal afterward, under the same active lease; it preserves the original user.
+- Signed E2E that changes game state requires verified backup/restore or a temporary secondary Android user. The [isolation script](../../../scripts/Invoke-AtfAndroidDisposableUser.ps1) requires Whist absent in the fresh user and verified removal afterward, under the same active lease; it preserves the original user.
 - APK and `whist.records.runRoot`, `atf.android.artifacts` and `atf.match.evidenceDir` must stay outside the checkout. Installation files, profile/game exports, captures and receipts belong to the external run directory. Remove the device's temporary APK after installation; private saves stay in the disposable user until removal.
 
 - The expected values come from the selection plan; `ExpectedApi=0` and the empty profile require the observation of valid values. In responsive mode, the profile describes the initial state and `Profiles` describes the matrix applied in the scenario.
@@ -247,7 +247,7 @@ $device = @{
 
 ## Disposable-user recovery
 
-The [ownership helper](../../scripts/AtfAndroidUserOwnership.ps1) stores creation intent before `pm create-user` and the returned ID before package registration. By default, the durable journal is `.imp/local/android-ownership/<creationLeaseId>.json` under `WHIST_EVIDENCE_ROOT` or the default external evidence root. Keep that journal when removing regenerable staging.
+The [ownership helper](../../../scripts/AtfAndroidUserOwnership.ps1) stores creation intent before `pm create-user` and the returned ID before package registration. By default, the durable journal is `.imp/local/android-ownership/<creationLeaseId>.json` under `WHIST_EVIDENCE_ROOT` or the default external evidence root. Keep that journal when removing regenerable staging.
 
 | State | Safe recovery action |
 |---|---|
@@ -294,7 +294,7 @@ node .\atf-tests\tools\apply-android-e2e.mjs $CandidateDir $FreshRunRoot
 
 ## Acceptance of signed APK
 
-- [WhistReleaseSmokeE2eTest](../../atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistReleaseSmokeE2eTest.java) verifies the installed package, home and configuration without starting a match. [Bidding acceptance](../../atf-test-android/src/test/java/atf/android/e2e/release/README.md) separately checks a real Romanian-Whist prefix, recommendation, manual choice, dialog and restored contract.
+- [WhistReleaseSmokeE2eTest](../../../atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistReleaseSmokeE2eTest.java) verifies the installed package, home and configuration without starting a match. [Bidding acceptance](../../../atf-test-android/src/test/java/atf/android/e2e/release/README.md) separately checks a real Romanian-Whist prefix, recommendation, manual choice, dialog and restored contract.
 
 | Selection | Additional precondition | Closure criterion |
 |---|---|---|
@@ -315,10 +315,10 @@ From the project root, the launcher prepares external staging and a private Mave
 
 - **History:** the selected suite report captures every comparison; `WORKING_STATE.json` records HTML path and selection.
 - **Display:** responsive-launcher HTML covers only its historical subset. Use aggregation for complete component coverage and provenance.
-- **Governance:** use the [isolated launcher](../governance/README.md#isolated-execution). Concurrent changes invalidate that copy's attestation.
+- **Governance:** use the [isolated launcher](../../governance/README.md#isolated-execution). Concurrent changes invalidate that copy's attestation.
 - **Promotion:** past results belong to executed sources. Later source changes require diff evaluation and relevant rechecks before the final build.
 
-[Common strategy](README.md) · [Display selections](ATF_Display.md) · [Delivery process](../platform/ATF_AndroidDelivery.md#process-of-a-version)
+[Common strategy](../README.md) · [Display selections](../reporting/ATF_Display.md) · [Delivery process](../../platform/ATF_AndroidDelivery.md#process-of-a-version)
 
 
 ## Work profiles for resumption
@@ -342,7 +342,7 @@ Resume the same pinned identity and verified workspace in a new attempt output d
 | Headless Android | Retain signed APK, requested API/display profile, selection and lease path. Give each test its own run directory and temporary user. | Run only flows lacking valid APK, snapshot, selection and profile evidence. Recheck boot, active window and clean profile; after host restart, verify lease and profile before cleanup. |
 | Publication | Retain verdict, draft ID, upload journal and APK/checksum hashes. | Resume the same journal after reconciling IDs and uploaded bytes. Check the `main` link and refresh expired GitHub observations. |
 
-Retain work profiles and caches during reruns. After verified publication and Git reconstruction, preserve final reports, receipts, required EOL recipe and learning data. Regenerable build directories and isolated caches can then be removed. [Post-delivery retention](../platform/ATF_ReleaseRetention.md#local-cleaning-after-delivery)
+Retain work profiles and caches during reruns. After verified publication and Git reconstruction, preserve final reports, receipts, required EOL recipe and learning data. Regenerable build directories and isolated caches can then be removed. [Post-delivery retention](../../platform/ATF_ReleaseRetention.md#local-cleaning-after-delivery)
 
 ### Reuse and cleanup boundaries
 
@@ -354,7 +354,7 @@ Retain work profiles and caches during reruns. After verified publication and Gi
 | Publication observations | Finish payload edits and push the evidence commit before collecting retention. Refresh expired or invalidated observations without rebuilding the APK or rerunning accepted suites. | Keep the publication journal, verified download and final verdict. A historical observation proves its recorded state, not current GitHub availability. |
 | Git reconstruction | Resolve the qualified tag locally and verify its commit before testing source and payload reconstruction. | Preserve the Git proof and EOL recipe. Delete staging only after `cleanupEligible: true` and verified local projection. |
 
-Use stage receipts for elapsed durations and state whether measurements overlap. When UTC timestamps and monotonic durations diverge, preserve both and use `elapsedMs` for measured stage cost. Do not claim an end-to-end duration or a speedup from incomplete or overlapping measurements. [Launcher boundaries](../feedback/ATF_Governance.md#qualification-of-claims-and-launchers)
+Use stage receipts for elapsed durations and state whether measurements overlap. When UTC timestamps and monotonic durations diverge, preserve both and use `elapsedMs` for measured stage cost. Do not claim an end-to-end duration or a speedup from incomplete or overlapping measurements. [Launcher boundaries](../../feedback/ATF_Governance.md#qualification-of-claims-and-launchers)
 
 - Keep owner-retained local state in `.imp` under the external evidence root: signing material, local device configuration, valuable learning data and final receipts absent from Git. Cleanup must exclude that directory and every descendant, including paths reached through links.
 
@@ -368,7 +368,7 @@ The source snapshot records its reviewed Romanian documentation commit as well a
 - Later branch edits do not rewrite the immutable release pair; the current English/Romanian pair has its own review.
 - Reject unreviewed source prose and unpublished translation commits while keeping release reproducibility separate from ongoing documentation maintenance.
 
-Maven checks source reconstruction and the published release projection separately. Each Node test uses the same bounded executor; fixtures use real Git and isolated directories for mixed EOL, changed payload, local edits and release rotation. [Reconstruction](../../atf-tests/tools/release-git-snapshot.test.mjs) · [Projection](../../atf-tests/tools/local-release-sync.test.mjs)
+Maven checks source reconstruction and the published release projection separately. Each Node test uses the same bounded executor; fixtures use real Git and isolated directories for mixed EOL, changed payload, local edits and release rotation. [Reconstruction](../../../atf-tests/tools/release-git-snapshot.test.mjs) · [Projection](../../../atf-tests/tools/local-release-sync.test.mjs)
 
 ### Resume validated steps
 
@@ -400,11 +400,11 @@ After interruption, retain the run directory and workspace. Resume from the same
 
 ## Qualification journal failures
 
-The [timing owner](../../scripts/AtfQualificationTiming.ps1) records command outcome separately from journal publication. A storage failure cannot replace the original command exception or turn an incomplete journal into qualified evidence.
+The [timing owner](../../../scripts/AtfQualificationTiming.ps1) records command outcome separately from journal publication. A storage failure cannot replace the original command exception or turn an incomplete journal into qualified evidence.
 
 - Original command failures propagate unchanged. Attached `ATF_QUALIFICATION_TIMING_FAILURES` retain each secondary exception and its phase, including nested phases.
 - A publication failure after an accepted command still fails the operation. Native exit codes remain attached as `ATF_NATIVE_EXIT_CODE`; command acceptance does not prove journal publication.
 - Atomic replacement preserves the previous journal until the new document is committed. A remaining `.writing` file records an unpromoted observation and requires explicit, source-bound recovery.
 - The injectable writer belongs to controlled component probes. Production launchers use the real filesystem writer; the port grants no execution or qualification authority.
 
-[Component coverage](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/metrics/QualificationCostComponentTest.java) combines actual filesystem refusal with controlled storage errors. It preserves cause identity, phase ownership and existing output; no device or timing threshold is involved.
+[Component coverage](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/metrics/QualificationCostComponentTest.java) combines actual filesystem refusal with controlled storage errors. It preserves cause identity, phase ownership and existing output; no device or timing threshold is involved.

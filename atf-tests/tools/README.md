@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and verification boundary</summary>
+<summary><strong>Legend — ownership and verification boundary</strong></summary>
 
 - The selector derives required checks from identified inputs; the evaluator reconciles the plan, source, candidate and collected evidence.
 - It writes a decision for review, rather than executing a missing Android journey or granting publication authority.
@@ -33,7 +33,7 @@ From the root of the project:
 node --test atf-tests/tools/whist-report-input.test.mjs
 ```
 
-The selected data remains the same objects evaluated in the declared order. [Presentation policy](../../docs/reporting/ATF_Presentation.md) and [publication audit](../../docs/reporting/ATF_Audit.md) define the subsequent stages.
+The selected data remains the same objects evaluated in the declared order. [Presentation policy](../../docs/testing/reporting/ATF_Presentation.md) and [publication audit](../../docs/testing/reporting/ATF_Audit.md) define the subsequent stages.
 
 ## Registration of delivery integrity
 
@@ -47,7 +47,7 @@ node atf-tests/tools/record-release-integrity.mjs
 
 ## Candidate RAG evaluation
 
-The [selector](plan-release-tests.mjs) compares the pinned inventory with the last relevant published source in the catalog. It generates the selection plan and required E2E groups before the build; the [evaluator](evaluate-release-rag.mjs) recomputes selection and reconciles the plan, manifest, payload and APK snapshot. [Selection command](../../docs/testing/ATF_ReleaseEvidence.md#selection-of-diff-tests)
+The [selector](plan-release-tests.mjs) compares the pinned inventory with the last relevant published source in the catalog. It generates the selection plan and required E2E groups before the build; the [evaluator](evaluate-release-rag.mjs) recomputes selection and reconciles the plan, manifest, payload and APK snapshot. [Selection command](../../docs/testing/execution/ATF_ReleaseEvidence.md#selection-of-diff-tests)
 
 - [Scope suite](component-evidence-scope.mjs) determines when an execution can be reused. For Gradle collections, the documentation and entries exclusively of Maven or Android E2E do not invalidate the proof of the application; sources, compilation configuration, dependencies and unknown pathways require new selection. [Preparation of evidence](prepare-component-reuse.mjs) and the evaluator use the same checks for receipts and hashes. The component launcher uses this preparation when requested.
 - Native E2E receipts may be readmitted after verification-only changes only when the APK bytes, Android runtime inputs and scenario inputs remain identical. This allowlist includes test-only governance sources plus the component dependency and reader-seal catalogs; application sources and Android scenarios still require fresh E2E. The original execution receipt, source identity and report remain unchanged.
@@ -68,7 +68,7 @@ The JSON verdict cites paths, SHA-256 and JSON Pointer/line. It embeds UTF-8 pla
 - Code `0` means `READY_FOR_HUMAN_REVIEW`; `2` means `BLOCKED`; `1` indicates invalid entry or invocation.
 - Human review requires hash-bound receipts for components, APK build, identity and signing.
 - The published status also requires a download receipt in the declared access mode. For GitHub, the retention of the two editions, including tags and assets. [Collection command](../../docs/testing/ATF_ReleaseQualification.md#retention-on-github-after-publication)
-- [Per-flow plan](prepare-android-e2e.mjs) and the evaluator use the same checks for HTML, PNG and receipts. [Import](apply-android-e2e.mjs) imports new evidence into the pinned candidate. [The contract of the launcher](../../docs/testing/ATF_QualificationExecution.md#starting-and-resuming-a-game-on-the-signed-apk)
+- [Per-flow plan](prepare-android-e2e.mjs) and the evaluator use the same checks for HTML, PNG and receipts. [Import](apply-android-e2e.mjs) imports new evidence into the pinned candidate. [The contract of the launcher](../../docs/testing/execution/ATF_QualificationExecution.md#starting-and-resuming-a-game-on-the-signed-apk)
 - Unexecuted E2E remains `NOT_RUN`; changing a user flow requires passing E2E Extent groups.
 
 The evaluator reconciles the complete snapshot inventory with the manifest. Operator review checks the Git index, promotion tree and publication; the contract and oracles are in [release qualification](../../docs/testing/ATF_ReleaseQualification.md) and [evaluator's regression](../../docs/testing/ATF_ReleaseQualification.md#evaluator-regression-tests).
@@ -77,7 +77,7 @@ The evaluator reconciles the complete snapshot inventory with the manifest. Oper
 
 ## Measurement and reproduction
 
-- [Chronology](assemble-release-timeline.mjs) combines process receipts and keeps the overlapping intervals. [Qualification procedure](../../docs/testing/ATF_QualificationExecution.md#qualification-timeline)
+- [Chronology](assemble-release-timeline.mjs) combines process receipts and keeps the overlapping intervals. [Qualification procedure](../../docs/testing/execution/ATF_QualificationExecution.md#qualification-timeline)
 - [Git verifier](verify-release-git-snapshot.mjs) compares inventory and bytes, including EOL, and checks the payload published prior to cleaning. [Retention contract](../../docs/platform/ATF_ReleaseRetention.md#local-cleaning-after-delivery)
 
 - For a separate checkout, option `--local-release` synchronizes only the current edition after the check of the verdict, tag and payload in Git. [Synchronisation procedure](../../docs/platform/ATF_ReleaseRetention.md#synchronisation-of-local-file-with-current-version)

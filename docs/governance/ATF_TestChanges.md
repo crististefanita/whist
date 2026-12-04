@@ -25,7 +25,7 @@ The [reviewed control register](ATF_TestChangesBaseline.md#test-change-proof-flo
 4. Reconcile competing sources prior to qualification.
 5. Update the collection, contract and documentation of the mechanism in the same revision.
 
-[Governance of documentation](ATF_Documentation.md) · [Collections](../testing/ATF_Collections.md)
+[Governance of documentation](ATF_Documentation.md) · [Collections](../testing/execution/ATF_Collections.md)
 
 ## Checking the Git diff
 
@@ -88,7 +88,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — retained execution and current documentation</summary>
+<summary><strong>Legend — retained execution and current documentation</strong></summary>
 
 - Proof reuse authorizes the unchanged source-control contract; it does not qualify changed documentation or add executed test cases.
 - Keep `ATF_TEST_CHANGE_PROOF_ROOT` pointed at the original bundle and use the normal collection launcher with `-ReuseFrom`.
@@ -126,7 +126,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: proof generation and normal authorization remain separate</summary>
+<summary><strong>Legend: proof generation and normal authorization remain separate</strong></summary>
 
 - The bootstrap writes only temporary utility classes under the configured external temporary root and removes them after each check.
 - `test-change-admission.json`, `test-change-admission-recheck.json` and `timing.json` describe admission; test execution and its canonical Extent reports keep their own receipts.
@@ -191,7 +191,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: omission and reuse have different meanings</summary>
+<summary><strong>Legend: omission and reuse have different meanings</strong></summary>
 
 - An unchanged domain is absent from the execution plan; its original evidence keeps its original commit and scope.
 - Exclusion does not turn that evidence into a proof for a new control or source.

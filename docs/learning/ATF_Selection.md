@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: data variety and fairness of decision</summary>
+<summary><strong>Legend: data variety and fairness of decision</strong></summary>
 
 - The curator produces the active corpus, and the casebook consumes separately declared claims and development games.
 - Both preserve provenance; the categories and examples extracted are not code coverage and do not label an action as optimal.
@@ -42,7 +42,7 @@ flowchart LR
 
 - [Corpus](ATF_Corpus.md) holds the partition, identity, hashes and independent replay before analysis.
 - [Atomic tool publication](ATF_Corpus.md#atomic-tool-publication) keeps partial selections private and refuses existing destinations without changing selection criteria.
-- [AI components](../testing/ATF_AiComponents.md) holds the legal witness, the actor's projection and the justified expectation.
+- [AI components](../testing/components/ATF_AiComponents.md) holds the legal witness, the actor's projection and the justified expectation.
 - [Protocol offline](README.md#the-improvement-cycle) holds the freezing, reserved lot and promotion.
 
-The selection for learning and [selection for presentation](../reporting/ATF_Presentation.md) have different purposes. The choice of examples in an HTML does not alter the executed population, active corpus or status of the reserved data.
+The selection for learning and [selection for presentation](../testing/reporting/ATF_Presentation.md) have different purposes. The choice of examples in an HTML does not alter the executed population, active corpus or status of the reserved data.

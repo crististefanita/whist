@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: preparation and restoration</summary>
+<summary><strong>Legend: preparation and restoration</strong></summary>
 
 - Parameter validation precedes reservation, and preflight precedes Maven preparation.
 - Runner shall maintain initial resolution and density for restoration, including after failure.
@@ -28,7 +28,7 @@ flowchart LR
 
 ## Inputs
 
-[Collection of display components](ATF_DisplayComponents.md) checks the application policies, XML decoding and oracles on controlled observations offline. E2E reuses the same decoder; capture and interaction remain in the native scenario.
+[Collection of display components](../components/ATF_DisplayComponents.md) checks the application policies, XML decoding and oracles on controlled observations offline. E2E reuses the same decoder; capture and interaction remain in the native scenario.
 
 | Parameter | Contract |
 |---|---|
@@ -44,7 +44,7 @@ flowchart LR
 | Results directory | External destination for traces and execution results. |
 | ComponentsOnly | Select only the JVM matrix; exclude profile and flow options, reservation and device controls. |
 
-[Runner](../../scripts/run-whist-responsive-sanity.ps1) and its components define default values and actual limits.
+[Runner](../../../scripts/run-whist-responsive-sanity.ps1) and its components define default values and actual limits.
 
 - Normal matrix crosses the menu, configuration and controlled display situations on each profile.
 - `-IncludeGameFlow` activates a single normal flow on the first profile.
@@ -72,7 +72,7 @@ The requirement uses the geometry and Android settings, separated from the comme
 | Text | Scale 1,0/1,15/1,3/1,5 in components; native sanity check selects normally and increases after risk. |
 | Identity | Scenario names and requirements describe geometry; original observations retain the device and settings actually captured. |
 
-Full action, hand and all places face in the same state. [History](../game/ATF_ScoreHistory.md) holds the semantics of columns; [Feedback Android](../feedback/ATF_Android.md) only keeps the qualifications still required.
+Full action, hand and all places face in the same state. [History](../../game/ATF_ScoreHistory.md) holds the semantics of columns; [Feedback Android](../../feedback/platform/ATF_Android.md) only keeps the qualifications still required.
 
 ## Minimum matrix by risk
 
@@ -94,19 +94,19 @@ The selection shall cover differences that may produce another geometry or inter
 
 - The menu keeps the configuration accessible in the view port.
 - The table uses the measured window height. Hand, trick and boxes fit simultaneously when there is space; on the low windows, the page scrolls without shrinking the cards or tactile targets.
-- [Header typography](../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/theme/GameHeaderTypography.java) keep the title at 14 sp and progress to 11 sp; the two rows of the bid use 11,7 sp, exact +30% vs 9 sp. Fractional size remains in SP for the scaling of Android, and the multiline field measures its height. [Contract component](../../whist-lab-app/app/src/test/java/ro/whistlab/app/theme/GameHeaderTypographyComponentTest.java) protects the proportion and roles of other texts; the Android font has a separate native qualification.
+- [Header typography](../../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/theme/GameHeaderTypography.java) keep the title at 14 sp and progress to 11 sp; the two rows of the bid use 11,7 sp, exact +30% vs 9 sp. Fractional size remains in SP for the scaling of Android, and the multiline field measures its height. [Contract component](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/theme/GameHeaderTypographyComponentTest.java) protects the proportion and roles of other texts; the Android font has a separate native qualification.
 - Bidding does not cover players' seats; semantic selection distinguishes duplicate labels.
 - Each action is confronted with the state observed after it.
 - The resume shall keep the score register and the known information.
 - The capture keeps the native PNG unchanged. Depending on the device, the raster coincides exactly with the physical dimensions or the logically active dimensions of `wm size`; the logic profile is checked separately.
-- [RasterOracle](../../atf-test-android/src/main/java/atf/android/evidence/DisplayRaster.java) explicitly identifies the physical or logical way. A mixed axis, a pixel cut or arbitrary scaling are rejected; the coordinates are mapped at the observed raster.
+- [RasterOracle](../../../atf-test-android/src/main/java/atf/android/evidence/DisplayRaster.java) explicitly identifies the physical or logical way. A mixed axis, a pixel cut or arbitrary scaling are rejected; the coordinates are mapped at the observed raster.
 - The faces use the common ratio 5: 7: the hand has 63×88 dp, and the cards played have 46×64 or 50×70 dp, by the height of the window. The number of cards changes the hand overlap; the number of players changes positions without thinning the faces.
 - In four players, the opponents occupy a upper arc and release the trick band; the cards keep the cross with the human to the south. At 3–6 seats, the names and cards follow circular engine indices, including the resumption from the player who starts trick.
 - The band between the boxes reserves the maximum height between the bid grid and trick across the entire match schedule, not just for the current hand. Three players have space reserved for the maximum hand of 17 cards; the bid and game keep the same anchors in all rounds. The table requires a space of 28 dp above the hand, but uses only the available surplus; the low windows can run the page. Bidding touch targets shall remain at least 48 dp.
 - The occupied region of a place also includes action above the box. The distance and intersections of the bid use this complete region; the comparison of the boxes after selection keeps the contour of each player separately.
 - The trump frame uses the same background and contour factory as the active place. E2E compares raster filling and verifies the legibility of the title and value; the full identity remains in the accessible description.
 - The audit of filling compares the dominant color inside the frames after mapping the coordinates to the raster. The components shall check the text superimposed on the sampling point, different colours and change in the capture scale.
-- [TableViewportAudit](../../atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java) has the geometric comparisons reused by E2E and components. The simulated samples shall introduce missing frames, cut faces, scroll, overlaps and a single card that is not in use.
+- [TableViewportAudit](../../../atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java) has the geometric comparisons reused by E2E and components. The simulated samples shall introduce missing frames, cut faces, scroll, overlaps and a single card that is not in use.
 - The components validate the oracle on controlled observations; the raster verification and native acceptance remain separate levels. Abstracts are confronted with the actual limit of preview, and complete geometry remains in the capture XMLs.
 - The maximum fixed is 13 whole faces of 88 dp and all boxes in the same condition. A second fixture plays a trick legally: the four cards are displayed together with the 12 left in the hand.
 - The compact profile vertically staggers the trick cross in three distinct columns. The redundant names under the cards remain in accessible descriptions and in boxes; the action has its own region above the box, centred on the name and fully measured.
@@ -117,15 +117,15 @@ The selection shall cover differences that may produce another geometry or inter
 - The trump indicator has a width of 57 dp and two measured regions: title and value. The height common to all modes is at least 48 dp and increases after the same font measurements; card, suit and no-trump content does not change the dimensions at the same configuration.
 - The trump value shows the exposed card, suit symbol or localized no-trump text. There is no additional line about the absence of the card turned; the text is adapted to the useful width.
 - The deposit button shall keep the text of 13 sp and the tactile target of 119 × 48 dp. On the standard scale, the contour is 15% lower on both axes, rounded in pixels. With the text enlarged, the outline gives way to the measured label.
-- `Automat` appears at the top right. The title may be divided into two rows at most; the tick remains with it as long as it remains a useful width for text and passes to the next row at narrow screens or with increased text. The accessible description retains the full title. Trump and progress remain below. The summary separates the bids submitted by the total by a new row. [Shared header](../../whist-lab-app/atf-card-table-ui/README.md#table-header)
+- `Automat` appears at the top right. The title may be divided into two rows at most; the tick remains with it as long as it remains a useful width for text and passes to the next row at narrow screens or with increased text. The accessible description retains the full title. Trump and progress remain below. The summary separates the bids submitted by the total by a new row. [Shared header](../../../whist-lab-app/atf-card-table-ui/README.md#table-header)
 - In normal game, the turn indicator and a legal card must be visible before action. The compact sanity check rejects scrolling as a workaround for a missing region.
 - Simulation of a logical resolution does not prove the properties of a physical panel of the same size.
-- History uses short headers and legend. Its preferred compact widths are 29,7 dp for cards; and 18,9/23,4 dp for bidding and the total displayed; separators are 2,1 dp, with 30% less than the thickness of 3 dp, rounded once in pixels. The measured text may extend the two columns before scrolling, without ellipsis over digits; [model of history](../game/ATF_ScoreHistory.md) holds semantics and the difference from points of hand.
+- History uses short headers and legend. Its preferred compact widths are 29,7 dp for cards; and 18,9/23,4 dp for bidding and the total displayed; separators are 2,1 dp, with 30% less than the thickness of 3 dp, rounded once in pixels. The measured text may extend the two columns before scrolling, without ellipsis over digits; [model of history](../../game/ATF_ScoreHistory.md) holds semantics and the difference from points of hand.
 - The oblique cut only crosses the missed bid figure, including zero. Components check column classification; the sanity check verifies the accessible result, figures, legend and native capture in RO/EN with normal text and enlarged text.
 
 ## Governance of enforcement
 
-Comparison of the same state uses a common XML snapshot. [History scenario](../../atf-test-android/src/test/java/atf/android/e2e/records/NameHistoryScenarios.java) renews the observation after navigation and scrolling; the snapshots are not reused after a mutation. The capture and verdict of the checkpoint remain in the original trace, without repeated ADB reads for each field of the same stable state.
+Comparison of the same state uses a common XML snapshot. [History scenario](../../../atf-test-android/src/test/java/atf/android/e2e/records/NameHistoryScenarios.java) renews the observation after navigation and scrolling; the snapshots are not reused after a mutation. The capture and verdict of the checkpoint remain in the original trace, without repeated ADB reads for each field of the same stable state.
 
 1. Check parameters, configured binaries and profile, driver and publisher contracts.
 2. Book the device and record the initial status.
@@ -134,4 +134,4 @@ Comparison of the same state uses a common XML snapshot. [History scenario](../.
 5. Restore display settings and free the reservation.
 6. Keep the external result with its explicit limits.
 
-[Android contract](../reporting/ATF_Android.md) · [Preparing the device](ATF_Android.md) · [Handoff](../reporting/ATF_Handoff.md)
+[Android contract](ATF_Android.md) · [Preparing the device](../ATF_Android.md) · [Handoff](ATF_Handoff.md)

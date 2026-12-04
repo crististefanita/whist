@@ -65,4 +65,4 @@ From the `whist-lab-app` directory of a full temporary copy, with Java and local
 
 To modify a policy, identify separately the observation, generator, continuation and aggregation exchanged. [Protocol offline](../../../../docs/learning/README.md) requires independent components, frozen candidate and reserved evaluation prior to promotion; concrete data and results remain external.
 
-[Decision model](../../../../docs/ai/ATF_DecisionModel.md) · [Design of components](../../../../docs/testing/ATF_AiComponents.md)
+[Decision model](../../../../docs/ai/ATF_DecisionModel.md) · [Design of components](../../../../docs/testing/components/ATF_AiComponents.md)

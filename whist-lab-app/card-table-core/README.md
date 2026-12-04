@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — contracts and rendering</summary>
+<summary><strong>Legend — contracts and rendering</strong></summary>
 
 - The game owns legal actions, scoring and public projections.
 - Core owns platform-neutral models and calculations.
@@ -45,4 +45,4 @@ Run `:card-table-core:test` for components and `:card-table-core:unitTest` for u
 - Adapters reuse these public contracts rather than duplicating their pure calculations.
 - Platform E2E retains only short navigation and interaction sanity flows.
 
-[Module × level matrix](../../docs/testing/ATF_TestingGuide.md) · [Shared table contract](../../docs/testing/ATF_TableContinuity.md) · [Current Web evidence](../../release/WEB/README.md)
+[Module × level matrix](../../docs/testing/ATF_TestingGuide.md) · [Shared table contract](../../docs/testing/components/ATF_TableContinuity.md) · [Current Web evidence](../../release/WEB/README.md)

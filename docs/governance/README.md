@@ -8,8 +8,8 @@ Governance converts the principles of structure into local executable checks. Th
 
 - [Good documentation practices](ATF_Documentation.md): organization, drafting, legends, navigation and live revision.
 - [Change of tests](ATF_TestChanges.md): independent expectations, negative control and responsibility transfer.
-- [Package responsibilities](ATF_Packages.md): engine structure, application and tests, cohesion and dependency limits.
-- [Native static analysis](ATF_StaticAnalysis.md): pinned tools, main/test scope, bytecode boundaries and review of original observations.
+- [Package responsibilities](source/ATF_Packages.md): engine structure, application and tests, cohesion and dependency limits.
+- [Native static analysis](source/ATF_StaticAnalysis.md): pinned tools, main/test scope, bytecode boundaries and review of original observations.
 - [Java test coverage](ATF_TestCoverage.md): selected JaCoCo cohorts, comparable counters and preservation of test behavior when changing layers.
 
 ## Perimeter and responsibilities
@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: a result has a perimeter</summary>
+<summary><strong>Legend: a result has a perimeter</strong></summary>
 
 - The inventory includes declared Maven roots and additional JVM roots from policy.
 - Documentation validators inspect owner READMEs and Markdown guides, excluding generated directories.
@@ -120,7 +120,7 @@ From the root of the project:
 .\scripts\run-atf-governance.ps1
 ```
 
-The launcher compiles and checks the same temporary copy. [Qualification preflight](../testing/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven) confronts the artifacts and locks the sources and release folder separately. The changes in checkout or copy invalidate the result.
+The launcher compiles and checks the same temporary copy. [Qualification preflight](../testing/execution/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven) confronts the artifacts and locks the sources and release folder separately. The changes in checkout or copy invalidate the result.
 
 The run uses a Maven cache owned by its temporary workspace. The existing cache can initialize dependencies through `-MavenCache`; installing libraries in `lib` does not replace files used by other processes.
 
@@ -151,8 +151,10 @@ mvn -B '-Dmaven.repo.local=<depozit-Maven-propriu>' -pl atf-tests -am '-Dtest=At
 
 Structural checks must be completed by checks on factual claims that have been enforceable. Semantic revision remains mandatory for rules, compatibility and limits described in several summaries.
 
-- [Package responsibilities](ATF_Packages.md) calls for the status, dependencies and invariance of each mechanism; moving a file alone does not demonstrate cohesion.
+- [Package responsibilities](source/ATF_Packages.md) calls for the status, dependencies and invariance of each mechanism; moving a file alone does not demonstrate cohesion.
 - [Good documentation practices](ATF_Documentation.md) holds the editorial grid and the separation of the external result from the contract.
 - [Governance feedback](../feedback/ATF_Governance.md#qualification-of-claims-and-launchers) keeps the still necessary factual control and required level prior to closure.
 
-[Implementation language](ATF_SourceLanguage.md) governs English source explanations independently of localized game data and documentation editions.
+[Implementation language](source/ATF_SourceLanguage.md) governs English source explanations independently of localized game data and documentation editions.
+
+[Local test change register](ATF_TestChangesBaseline.md).

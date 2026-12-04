@@ -4,7 +4,7 @@
 
 ## Overview
 
-Start with the behavior that can fail. The [module × test level matrix](ATF_TestingGuide.md#detailed-module--test-level-matrix) identifies its owner and the lowest level that can prove it. Use the [collection guide](ATF_Collections.md) to select the cases and prerequisites.
+Start with the behavior that can fail. The [module × test level matrix](ATF_TestingGuide.md#detailed-module--test-level-matrix) identifies its owner and the lowest level that can prove it. Use the [collection guide](execution/ATF_Collections.md) to select the cases and prerequisites.
 
 ## Choice of verification
 
@@ -14,10 +14,10 @@ Start with the behavior that can fail. The [module × test level matrix](ATF_Tes
 |---|---|
 | Which module owns the test, and which level is declared? | [Testing guide and detailed matrix](ATF_TestingGuide.md) |
 | Which boundary belongs at unit, component, integration or E2E level? | [Test architecture](ATF_Architecture.md) |
-| What selection do I run for my change? | [Collections and commands](ATF_Collections.md) |
-| How do I justify an AI decision without opponents’ actual hands? | [Components and oracles](ATF_AiComponents.md) |
+| What selection do I run for my change? | [Collections and commands](execution/ATF_Collections.md) |
+| How do I justify an AI decision without opponents’ actual hands? | [Components and oracles](components/ATF_AiComponents.md) |
 | How do I transfer lessons to another game or a new product? | [Lessons, mocks and adapters](../learning/ATF_PolicyEvolution.md#lessons-to-other-games-and-products) |
-| How do I check the rules and score of a game? | [Game verification](ATF_Gameplay.md) |
+| How do I check the rules and score of a game? | [Game verification](components/ATF_Gameplay.md) |
 
 ### Execution and qualification
 
@@ -25,20 +25,20 @@ Start with the behavior that can fail. The [module × test level matrix](ATF_Tes
 |---|---|
 | How do I prepare and control the device? | [Android testing](ATF_Android.md) |
 | In what order are release checks and evidence prepared? | [Qualification workflow](ATF_ReleaseQualification.md) |
-| How do I stage, compile, resume and reuse a collection? | [Collection execution](ATF_CollectionExecution.md) |
-| Which evidence remains valid for a changed release? | [Evidence selection and admission](ATF_ReleaseEvidence.md) |
-| Who owns qualification checkpoints and recovery? | [Qualification execution](ATF_QualificationExecution.md) |
+| How do I stage, compile, resume and reuse a collection? | [Collection execution](execution/ATF_CollectionExecution.md) |
+| Which evidence remains valid for a changed release? | [Evidence selection and admission](execution/ATF_ReleaseEvidence.md) |
+| Who owns qualification checkpoints and recovery? | [Qualification execution](execution/ATF_QualificationExecution.md) |
 
 ### Presentation and evidence
 
 | Question | Guide |
 |---|---|
-| How do I check geometry, scrolling and captures? | [Screen profiles](ATF_Display.md) |
+| How do I check geometry, scrolling and captures? | [Screen profiles](reporting/ATF_Display.md) |
 | Where do shared presentation and adapter tests belong? | [Core and detailed module × level matrix](ATF_TestingGuide.md#gradle-and-browser-boundaries) |
-| What can I check about the display without the emulator? | [Display components](ATF_DisplayComponents.md) |
+| What can I check about the display without the emulator? | [Display components](components/ATF_DisplayComponents.md) |
 | How do I check the game, geometry and gestures in the browser? | [Adapter and Playwright Components](../platform/ATF_BrowserPresentation.md#verification) |
-| How do APK and Web reuse every-seat phase assertions? | [Shared table continuity](ATF_TableContinuity.md) |
-| How do I audit Gradle components without parallel reports? | [Gradle capture and collections](ATF_GradleComponents.md) |
+| How do APK and Web reuse every-seat phase assertions? | [Shared table continuity](components/ATF_TableContinuity.md) |
+| How do I audit Gradle components without parallel reports? | [Gradle capture and collections](components/ATF_GradleComponents.md) |
 
 ## From property to result
 
@@ -52,14 +52,14 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: expectations precede presentation</summary>
+<summary><strong>Legend: expectations precede presentation</strong></summary>
 
 - The test derives expectations from a rule, invariant or independent implementation.
 - Publication preserves captured results without rerunning the game or oracle.
 
 </details>
 
-A policy change adds [reserved assessment](../learning/README.md) after domain regressions. A change of publication requires [results audit](../reporting/ATF_Audit.md), and reorganisation shall be verified by [Governance](../governance/README.md).
+A policy change adds [reserved assessment](../learning/README.md) after domain regressions. A change of publication requires [results audit](reporting/ATF_Audit.md), and reorganisation shall be verified by [Governance](../governance/README.md).
 
 For another game, [admission of domain](../learning/ATF_GameTransfer.md) requires confirmed rules, permitted observation and oracle before the first components. The Whist collections and their mock retain the domain for which they were built; the new adapter qualifies for its own states and transitions.
 
@@ -77,7 +77,7 @@ This guide owns the common test strategy. Area guides explain its application an
 
 Components use an oracle independent of the calculation under test. Replay reads an existing trace and preserves its identity; republishing is not a new Android execution.
 
-The selection follows the observable risk. [Display matrix](ATF_Display.md#minimum-matrix-by-risk) keeps geometric variations in the components and adds Android for font, gestures and actual composition; a new combination is added when it can distinguish a defect.
+The selection follows the observable risk. [Display matrix](reporting/ATF_Display.md#minimum-matrix-by-risk) keeps geometric variations in the components and adds Android for font, gestures and actual composition; a new combination is added when it can distinguish a defect.
 
 - **Isolation:** build in TMP and keep intermediate runs in the configured external store; native scenarios require exclusive reservation, an explicit initial state and data restoration.
 - **Audit:** bind each verdict to sources, dependencies and executed binaries; checkpoints retain actions, expected/observed values, assertions and captures appropriate to the test level.
@@ -98,7 +98,7 @@ The selection follows the observable risk. [Display matrix](ATF_Display.md#minim
 | Published data | Captured invocations and comparisons remain with their correct owner, including the inputs and observations needed to understand them. | The presence in HTML does not prove that the data are accessible in the report interface. |
 | Rendering | HTML identified by hash is checked detached: folding sections, last row, navigation and full image when there is. | The report review does not reexecute the application or the oracle. |
 
-The [audit contract](../reporting/ATF_Audit.md) owns these checks. Each run verdict declares its scope; static inspection or a probe of one owner does not qualify the entire interactive tree.
+The [audit contract](reporting/ATF_Audit.md) owns these checks. Each run verdict declares its scope; static inspection or a probe of one owner does not qualify the entire interactive tree.
 
 - **Population:** class, method and parameterized invocation identify a case; assertions, checkpoints and played hands are distinct units.
 - **Overlap:** running a class individually and through a suite, or publishing the same selection in Extent and fallback, does not add unique cases.

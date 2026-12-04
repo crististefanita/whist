@@ -10,7 +10,7 @@ Shared contract for components and E2E. The adapter owns the platform protocol; 
 
 ## Contract
 
-[Matrix and ownership](../../../../../../../../docs/testing/ATF_TableContinuity.md)
+[Matrix and ownership](../../../../../../../../docs/testing/components/ATF_TableContinuity.md)
 
 ## Components
 

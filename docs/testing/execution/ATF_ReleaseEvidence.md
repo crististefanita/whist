@@ -4,7 +4,7 @@
 
 Select the required owners from the protected diff, then admit original evidence against its inputs, runtime and freshness boundaries. Qualification and publication remain with the release entry guide.
 
-- [Entry guide](ATF_ReleaseQualification.md)
+- [Entry guide](../ATF_ReleaseQualification.md)
 
 ## Selection of diff tests
 
@@ -36,7 +36,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — suite ownership and evidence decisions</summary>
+<summary><strong>Legend — suite ownership and evidence decisions</strong></summary>
 
 - Each arrow names the decision it represents.
 - Reuse still requires matching input hashes and a valid original receipt.
@@ -71,7 +71,7 @@ Configure machine-specific paths per workstation and keep generated files outsid
 - If unset, evidence uses the current user's local application data and qualification uses the operating system's temporary root.
 - Launchers reject a temporary root inside any checkout.
 
-`$SourceInputsFile` is the JSON list from [Get-AtfSourceInputs.ps1](../../scripts/Get-AtfSourceInputs.ps1), outside snapshot and checkout. `$SelectionFile` is a new external output file. The result lists added, modified and deleted paths, applied rules, mandatory suites and required E2E groups. [Selector rules](../../atf-tests/tools/release-test-scope.mjs)
+`$SourceInputsFile` is the JSON list from [Get-AtfSourceInputs.ps1](../../../scripts/Get-AtfSourceInputs.ps1), outside snapshot and checkout. `$SelectionFile` is a new external output file. The result lists added, modified and deleted paths, applied rules, mandatory suites and required E2E groups. [Selector rules](../../../atf-tests/tools/release-test-scope.mjs)
 
 | Result | Action |
 | --- | --- |
@@ -100,14 +100,14 @@ $Selection = Get-Content -LiteralPath $SelectionFile -Raw | ConvertFrom-Json
 
 ## Visual contracts and mandatory flows
 
-The [visual contract registry](../../atf-tests/tools/visual-change-contracts.mjs) narrows native selection only after verifying the source bytes before and after a change. Every changed path contributes its own required flows; the final selection is their union.
+The [visual contract registry](../../../atf-tests/tools/visual-change-contracts.mjs) narrows native selection only after verifying the source bytes before and after a change. Every changed path contributes its own required flows; the final selection is their union.
 
 | Contract | Allowed change | Required component owners | Required native sanity |
 |---|---|---|---|
 | Game header typography | Numeric initializers of `TITLE_SP`, `PROGRESS_SP`, `BID_SUMMARY_SP` | `whist-lab-app-display` | `signed-release-smoke`, `responsive-ui-sanity` |
 | Card rank typography | Numeric initializers of `INDEX_SIZE_SP`, `RANK_SCALE`, `INVERTED_SIZE_DP` | `whist-lab-app-display`, `whist-lab-app-atf-card-table-ui`, `whist-lab-app-card-table-core` | `signed-release-smoke`, `responsive-ui-sanity`, `signed-release-auto-game` |
 
-- [Source admission](../../atf-tests/tools/visual-contract-sources.mjs) reconstructs the baseline from its pinned Git commit and verifies both SHA-256 values. Uniform checkout EOL conversion is admitted only when it reproduces the recorded baseline hash.
+- [Source admission](../../../atf-tests/tools/visual-contract-sources.mjs) reconstructs the baseline from its pinned Git commit and verifies both SHA-256 values. Uniform checkout EOL conversion is admitted only when it reproduces the recorded baseline hash.
 - All non-literal source text must remain equal. Added methods, expressions, changed names, missing owners, added or deleted contracts, invalid text and unavailable source bytes retain all native flow gates.
 - Mixed bidding, persistence, scoring, profile and achievement changes add their existing flows. Unknown runtime files and changed binaries, including a repackaged AAR or JAR, retain the conservative selection.
 - Component selection and evidence reuse keep their existing dependency boundaries. A `PROVEN` visual classification proves literal-change eligibility; it does not mark a native test as passed.
@@ -123,7 +123,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: selection and execution</summary>
+<summary><strong>Legend: selection and execution</strong></summary>
 
 - Each path is classified independently.
 - Verified constants select their component owners and signed-APK sanity; other changed paths retain their own mandatory flows.
@@ -131,12 +131,12 @@ flowchart LR
 
 </details>
 
-[Component contracts](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/VisualContractScopeComponentTest.java) cover the literal proof, mixed changes, fallback decisions and the real planner with mock repositories. Native timing remains separate: `e2e.prepare-device`, `e2e.run.<group>` and `e2e.extent-evidence` record profile preparation, scenario execution and evidence validation; selection alone does not prove elapsed-time savings.
+[Component contracts](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/VisualContractScopeComponentTest.java) cover the literal proof, mixed changes, fallback decisions and the real planner with mock repositories. Native timing remains separate: `e2e.prepare-device`, `e2e.run.<group>` and `e2e.extent-evidence` record profile preparation, scenario execution and evidence validation; selection alone does not prove elapsed-time savings.
 
 
 ## Re-use of component evidence
 
-The evaluator compares the added, deleted and modified files. [Scope suite](../../atf-tests/tools/component-evidence-scope.mjs) determines what differences can affect the result.
+The evaluator compares the added, deleted and modified files. [Scope suite](../../../atf-tests/tools/component-evidence-scope.mjs) determines what differences can affect the result.
 
 - Governance checks the complete inventory.
 - Shared-UI components have their own scope. Consumer-only changes can reuse the library report; library sources, tests, resources, compile configuration and audit bridge remain in scope.
@@ -155,12 +155,12 @@ The evaluator compares the added, deleted and modified files. [Scope suite](../.
 - Extent HTML and `execution.json` retain canonical suite paths and belong to the candidate's integrity inventory.
 - A partially failed aggregate run can supply passing groups when sources remain stable. Every mandatory group still needs its own valid evidence.
 - The launcher accepts only catalog groups. `-ReuseFrom` takes a prior component run or `reports/component` directory with original receipts.
-- `component-reuse.json` records decisions and snapshot IDs. Retain it with Extent, execution receipts and original snapshots. Set `componentEvidenceOrigin` per reused group and `androidComponentsReceipt` relative to `reports/component` for the Android-component gate. [Launcher contract](../../scripts/README.md)
+- `component-reuse.json` records decisions and snapshot IDs. Retain it with Extent, execution receipts and original snapshots. Set `componentEvidenceOrigin` per reused group and `androidComponentsReceipt` relative to `reports/component` for the Android-component gate. [Launcher contract](../../../scripts/README.md)
 
 
 ## Native execution and validator provenance
 
-Native reports retain their original APK, execution commit, source fingerprint, scenario and captures. The [source admission](../../atf-tests/tools/android-e2e-provenance.mjs) separates those execution facts from the content-addressed revision of the running Node validator. Validation never relabels an old receipt with the current commit.
+Native reports retain their original APK, execution commit, source fingerprint, scenario and captures. The [source admission](../../../atf-tests/tools/android-e2e-provenance.mjs) separates those execution facts from the content-addressed revision of the running Node validator. Validation never relabels an old receipt with the current commit.
 
 | Input family | Reuse boundary |
 |---|---|
@@ -172,7 +172,7 @@ Native reports retain their original APK, execution commit, source fingerprint, 
 | Verification-only inputs | Maven `atf-tests/src/test/` and `atf-validation/src/test/`, plus the exact `config/atf-component-dependencies.json` reader policy, may change with identical APK bytes, unchanged native build inputs and unchanged scenarios. The validator records a separate admission and preserves original execution bytes and commit. Other configuration, binaries, runtime and unknown paths remain conservative. |
 | Original evidence | Preserve receipt, report and isolation bytes. Each group owns `source-provenance.json`; groups share the original source-input document under its fingerprint. |
 
-[Component contracts](../../atf-tests/tools/android-e2e-runtime-scope.test.mjs) check the browser build boundary, input addition, modification and removal, and reject mixed native or unknown changes. Original fingerprint fields remain intact; the current validator records a separate `runtimeAdmission` with changed paths and the unchanged Android fingerprint. Diff-derived mandatory flow selection remains unchanged.
+[Component contracts](../../../atf-tests/tools/android-e2e-runtime-scope.test.mjs) check the browser build boundary, input addition, modification and removal, and reject mixed native or unknown changes. Original fingerprint fields remain intact; the current validator records a separate `runtimeAdmission` with changed paths and the unchanged Android fingerprint. Diff-derived mandatory flow selection remains unchanged.
 
 New executions record that provenance automatically. For older schema-2 evidence, export from the original qualified directory into a fresh external run containing `e2e-request.json`, then import into the prepared candidate. The export preserves original bytes and flattens prior reuse to the first execution snapshot.
 
@@ -203,4 +203,4 @@ Freshness policy reads UTC timestamps with milliseconds and a `Z` suffix. Expiry
 | GitHub rotation preflight | 5 minutes after download confirmation and branch/latest reread | Immediately before retirement; honor `expiresAtUtc` and repeat verification after state changes. |
 | Hash-pinned artifacts and evidence | No time-only expiry | Reverify when bytes, sources, scenario or required identity changes. APKs, signatures, reports, captures and historical download receipts retain their audit value. |
 
-The [executable policy](../../release-tools/config/release-platform-rag-policy.json) defines these windows. RAG rechecks GitHub inventory freshness at the end of current evaluation; historical revalidation uses the original verdict and pinned evidence.
+The [executable policy](../../../release-tools/config/release-platform-rag-policy.json) defines these windows. RAG rechecks GitHub inventory freshness at the end of current evaluation; historical revalidation uses the original verdict and pinned evidence.

@@ -6,14 +6,14 @@ The engine owns match data; the Android app owns their persistence and presentat
 
 ## Native acceptance of proportions and order
 
-The display profiles guide holds geometry and text. The common interface registry holds the extraction of reusable components. [Profiles](../testing/ATF_Display.md#profiles-and-field-of-qualification) · [Common interface](ATF_CardUi_Extraction.md)
+The display profiles guide holds geometry and text. The common interface registry holds the extraction of reusable components. [Profiles](../../testing/reporting/ATF_Display.md#profiles-and-field-of-qualification) · [Common interface](ATF_CardUi_Extraction.md)
 
 | Priority | Remaining qualification | Closure criterion |
 |---|---|---|
 | P1 | Extension of native qualification beyond the compact profile; components do not substitute the fonts and Android interaction. | High profile and increased text: 13 cards, a complete trick at five seats and the actors' succession to 3/5/6 places, with legible names and indices. Keep the captures, XMLs and APK hashes without repeating a full game on each profile. |
 | P1 | Extend AutoGame's compact sample to the native matrix of the actor and positions. | On the identified APK, check the bidding and the game at 3–6 places, in RO/EN and on compact profile plus increased text: only the current actor has badge, the badge remains visible when AutoGame plays the human player's seat, the manual controls remain locked, and the collection of the trick and the score screen does not mark an actor. The places do not move when the phase changes, and the face and the lifting of the card remain visible. Components check projection and geometry; only Android observation with APK/hash and capture can close the criterion. |
 
-Delivery files keep the sample compact with 13 cards and audit of the indices, as well as the AutoGame test at four places with a card, the hand-game marking and the score screen. Acceptance on hand 17 cards check horizontal scrolling and box stability. The marking remains open during the fast automatic move and the matrix with increased text. [Release catalog](../../release/README.md)
+Delivery files keep the sample compact with 13 cards and audit of the indices, as well as the AutoGame test at four places with a card, the hand-game marking and the score screen. Acceptance on hand 17 cards check horizontal scrolling and box stability. The marking remains open during the fast automatic move and the matrix with increased text. [Release catalog](../../../release/README.md)
 
 ## The compatibility of history
 
@@ -30,23 +30,23 @@ The native prefix confirms a complete row and the resumption in Romanian and Eng
 | Integrity | Exploration and resumption shall retain the totals and all rows; the marking shall remain in the right hand and place. |
 | separators | Target of 2,1 dp, rounded in pixels once only; all player boundaries remain aligned between headers and body. The component PNG qualifies geometry and color in JVM rendering; Android font and pixels require APK identified. |
 
-[ScoreHistory](../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) keeps known suffixes of bids and tricks. The points derive from the hips and the failure compares the bid with the tricks; they do not deduce from the color or mark of the score.
+[ScoreHistory](../../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) keeps known suffixes of bids and tricks. The points derive from the hips and the failure compares the bid with the tricks; they do not deduce from the color or mark of the score.
 
 | Priority | Remaining requirement | Closure criterion |
 |---|---|---|
 | P2 | The native acceptance of the import of an old register remains distinct from the components of migration. | The resumption shall retain the outstanding and the unfamiliar prefix; only the demonstrable result shall be marked. Check the hand-auctioned-point-total combination. |
 
-A balance or a difference of points does not justify rebuilding some missing levatates. The contract implemented and the migration limit remain in [model of history](../game/ATF_ScoreHistory.md).
+A balance or a difference of points does not justify rebuilding some missing levatates. The contract implemented and the migration limit remain in [model of history](../../game/ATF_ScoreHistory.md).
 
 ## Menu, Help and Configuration
 
-[Rule components](../testing/ATF_GradleComponents.md) connect RO/EN help to the engine. Checkpoint components verify enabled and disabled streak settings for both Romanian variants and both bonus values. The Android scenario keeps opening and reading help, the selection of the bonus and the resumption of the same game after restart.
+[Rule components](../../testing/components/ATF_GradleComponents.md) connect RO/EN help to the engine. Checkpoint components verify enabled and disabled streak settings for both Romanian variants and both bonus values. The Android scenario keeps opening and reading help, the selection of the bonus and the resumption of the same game after restart.
 
 For Achievements, the presentation component reopens the progress in simulated storage and verifies the first chapter and the localized condition of the target. The native session demonstrates the menu route, catalogue, detail and return.
 
 ## Persistence and coordination
 
-[Commands and persistence](../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#commands-persistence-and-errors) have component ports for rejection, checkpoints, rankings and continuation. Rendering does not record results; native storage recovery and device cost require separate qualification.
+[Commands and persistence](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#commands-persistence-and-errors) have component ports for rejection, checkpoints, rankings and continuation. Rendering does not record results; native storage recovery and device cost require separate qualification.
 
 | Priority | Gap and source | Verification level and closure criterion |
 |---|---|---|
@@ -71,7 +71,7 @@ For Achievements, the presentation component reopens the progress in simulated s
 A change of geometry or style is linked to the sources and APK inspected. The device qualification and component audit are separate records, kept externally.
 
 - **Shared trump:** compare the complete frame at the same density and text scale across modes, using a turned card, a suit and no trump. Verify both complete regions and accessible identity, without an extra absence row.
-- **Bidding:** check the complete RO/EN button label with normal and enlarged text; the inset outline remains separate from the touch target. [Display contract](../testing/ATF_Display.md) owns the shared sizes and criteria.
+- **Bidding:** check the complete RO/EN button label with normal and enlarged text; the inset outline remains separate from the touch target. [Display contract](../../testing/reporting/ATF_Display.md) owns the shared sizes and criteria.
 
 ## Native acceptance on Android 17
 
@@ -83,7 +83,7 @@ Window protection and calculation of useful space are implemented; the acceptanc
 |---|---|---|
 | P1 | API 37: window, resume and memory | On an identified device: navigation through gestures and three buttons, clipping, keyboard, restart and some hands; record memory, exit reason and APK hash without changing system boundaries. |
 
-[Delivery contract](../platform/ATF_AndroidDelivery.md) distinguishes insets with the IME from the measurement of the window without the IME and defines the restoration and diagnosis of memory. Components shall verify the model and the native criterion shall remain open until the callbacks and scenario are executed on the target system.
+[Delivery contract](../../platform/ATF_AndroidDelivery.md) distinguishes insets with the IME from the measurement of the window without the IME and defines the restoration and diagnosis of memory. Components shall verify the model and the native criterion shall remain open until the callbacks and scenario are executed on the target system.
 
 ## Adapter memory
 
@@ -91,25 +91,25 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 
 | Priority | Gap and source | Verification level and closure criterion |
 |---|---|---|
-| P2 | [CommandProcess](../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) reads the flows in full, without separate budgets for text and binary. | Components with controlled output: explicit outflow of each budget, demarcated memory and incomplete PNG refused prior to publication; the term and initial cause shall be maintained. |
+| P2 | [CommandProcess](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) reads the flows in full, without separate budgets for text and binary. | Components with controlled output: explicit outflow of each budget, demarcated memory and incomplete PNG refused prior to publication; the term and initial cause shall be maintained. |
 
 ## Owning contracts
 
-- [Profiling, history, leaderboards and series scenarios](../testing/ATF_Android.md#profile-history-leaderboards-and-series) has automated mechanisms and preconditions; the existence of the scenario does not qualify for a version.
-- [Display components](../testing/ATF_DisplayComponents.md) cover mocked rendering and cache isolation; fonts and native interaction require separate verification.
-- [Qualification of publication](ATF_Reporting.md) keeps the gap in the early validation of checkpoint; [handing over results](../reporting/ATF_Handoff.md) holds the distinction between functional verdict and publication.
-- [Governance of publication](../testing/ATF_ReleaseEvidence.md#evidence-freshness) follows the launcher and resumes after an incomplete GitHub response. [Guide RAG](../testing/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven) defines the identity of the file and the connection of the published audit.
+- [Profiling, history, leaderboards and series scenarios](../../testing/ATF_Android.md#profile-history-leaderboards-and-series) has automated mechanisms and preconditions; the existence of the scenario does not qualify for a version.
+- [Display components](../../testing/components/ATF_DisplayComponents.md) cover mocked rendering and cache isolation; fonts and native interaction require separate verification.
+- [Qualification of publication](../ATF_Reporting.md) keeps the gap in the early validation of checkpoint; [handing over results](../../testing/reporting/ATF_Handoff.md) holds the distinction between functional verdict and publication.
+- [Governance of publication](../../testing/execution/ATF_ReleaseEvidence.md#evidence-freshness) follows the launcher and resumes after an incomplete GitHub response. [Guide RAG](../../testing/execution/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven) defines the identity of the file and the connection of the published audit.
 
-[Testarea Android](../testing/ATF_Android.md) · [Screen profiles](../testing/ATF_Display.md) · [Interface Atlas](../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)
+[Testarea Android](../../testing/ATF_Android.md) · [Screen profiles](../../testing/reporting/ATF_Display.md) · [Interface Atlas](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)
 
 ## Cost of acceptance on device
 
 - Measure the reservation, profile preparation, ADB commands, execution and restoration separately. Check the active window to correctly assign an interruption.
-- Validate each Extent reference to the original capture. Resume the flows without accepted proof for the same APK, snapshot and profile. [Qualification of delivery](../testing/ATF_QualificationExecution.md#work-profiles-for-resumption)
+- Validate each Extent reference to the original capture. Resume the flows without accepted proof for the same APK, snapshot and profile. [Qualification of delivery](../../testing/execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
 
 ## ANI-02 · Hand of 17 cards on compact screen
 
-- Extend [APK's responsive evidence](../../release/README.md) at the remaining combinations of the matrix 3–6 places, RO/EN, text enlarged and AutoGame. Watch for access to the cards in the scrollable area, the actor's signaling and fixed positions between bid, game and collection. [Display strategy](../testing/ATF_Display.md)
+- Extend [APK's responsive evidence](../../../release/README.md) at the remaining combinations of the matrix 3–6 places, RO/EN, text enlarged and AutoGame. Watch for access to the cards in the scrollable area, the actor's signaling and fixed positions between bid, game and collection. [Display strategy](../../testing/reporting/ATF_Display.md)
 
 ## Android scenario stability
 

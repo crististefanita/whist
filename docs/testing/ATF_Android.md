@@ -27,7 +27,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: device control and result</summary>
+<summary><strong>Legend: device control and result</strong></summary>
 
 - The scenario identifies the application and initial status prior to the actions.
 - Reservation and restoration protect the shared resource; post-action observation determines whether the application has accepted the operation.
@@ -36,7 +36,7 @@ flowchart LR
 
 ## Offline checks
 
-[Collections](ATF_Collections.md) hold the JVM controls and preconditions. The check of the adapter without device is described in [Module Android](../../atf-test-android/README.md#verification-without-device).
+[Collections](execution/ATF_Collections.md) hold the JVM controls and preconditions. The check of the adapter without device is described in [Module Android](../../atf-test-android/README.md#verification-without-device).
 
 [AI validation](../../scripts/run-whist-ai-validation.ps1) runs offline policy experiments. Its optional Android check covers the menu and resume. Strategic evaluation and the observed native transition retain their own verdicts.
 
@@ -71,7 +71,7 @@ Use an existing legal checkpoint to reach closing scores or final standings. Kee
 
 On Windows, give the launcher a `RunRoot` in the external evidence directory of Whist. It contains the work files and temporary files, test APKs, installation receipts and profile or match exports. Versioned fixtures are part of the test inputs.
 
-[Responsive display contract](ATF_Display.md) defines the profile boundaries and execution configuration.
+[Responsive display contract](reporting/ATF_Display.md) defines the profile boundaries and execution configuration.
 
 Product E2Es selects the displayed items semantically, checks after
 action the transition observed and keeps the capture of the same state. An ADB tap

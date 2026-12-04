@@ -35,7 +35,7 @@ The dialogue on achievements may renew the time limit for waiting for the score 
 - Unconfirmed selection shall be maintained after the dialogue has been closed at the same session. The confirmed contract and the public status must be maintained after the process has stopped and resumed.
 - The lack of emulator or isolation limit does not become success or E2E evidence. An unexecuted preflight remains `PENDING` in the candidate's file.
 
-Call the shared preflight with the selected active booking and profile before installation or backup. [Command and criteria](../../../../../../../../docs/testing/ATF_QualificationExecution.md#preflight-android)
+Call the shared preflight with the selected active booking and profile before installation or backup. [Command and criteria](../../../../../../../../docs/testing/execution/ATF_QualificationExecution.md#preflight-android)
 
 ## Execution
 

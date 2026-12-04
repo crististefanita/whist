@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: publication and acceptance</summary>
+<summary><strong>Legend: publication and acceptance</strong></summary>
 
 - A record may describe success, failure or refusal of execution.
 - Acceptance requires the controls required for the declared scope; the mere existence of an HTML or passing JUnit result does not by default update the acceptance.
@@ -36,7 +36,7 @@ Missing data remains explicitly marked. An estimated time, later reading identit
 
 ## Identity and time of measurement
 
-The descriptor separates the data captured on execution from data checked during offline review. In [whist_ui_handoff.py](../../atf-test-android/tools/whist_ui_handoff.py), a JAR identified in the native classpath may receive its hash only during review; that hash does not retrospectively become an execution-time observation.
+The descriptor separates the data captured on execution from data checked during offline review. In [whist_ui_handoff.py](../../../atf-test-android/tools/whist_ui_handoff.py), a JAR identified in the native classpath may receive its hash only during review; that hash does not retrospectively become an execution-time observation.
 
 - Keep the moment and source of each identity, including when the original information is missing.
 - Correlate the interactive revision with the exact hash of the verified HTML.
@@ -74,7 +74,7 @@ The target of handoff is an auditable HTML that includes mandatory information, 
 | Distribution metadata | The index and integrity manifest remain compact, with verifiable role for navigation or governance; do not substitute the input, comparison or comments accessible in HTML. |
 | Evidence unit still external | Preserved until full publication; dependency remains explicit in feedback. |
 
-[Android publisher](../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisher.java) includes PNGs, manifests and text bodies provided or declared by checkpoints. [Migrated component suites](../testing/ATF_DisplayComponents.md#families-using-the-same-audit) includes inputs and comparisons captured; selections without adaptor keep the audit qualification distinct.
+[Android publisher](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisher.java) includes PNGs, manifests and text bodies provided or declared by checkpoints. [Migrated component suites](../components/ATF_DisplayComponents.md#families-using-the-same-audit) includes inputs and comparisons captured; selections without adaptor keep the audit qualification distinct.
 
 - **History:** older native reports retain unique annexes not yet qualified for removal; changing the publisher does not update historical reports.
 - **Observation time:** the hash and body come from the same publication-time read, separately from Android execution and later review.
@@ -84,8 +84,8 @@ The target of handoff is an auditable HTML that includes mandatory information, 
 
 | Implementation | Contract and limit |
 |---|---|
-| [whist_ui_handoff.py](../../atf-test-android/tools/whist_ui_handoff.py) | Implement offline republishing with external descriptor and root. Its record type cannot claim a new Android execution. |
-| [WhistExtentFeedback](../../atf-test-android/src/main/java/atf/android/whist/evidence/WhistExtentFeedback.java) | Publish the index of an audited run in the external index directory. The Handoff root and index directory are configurable; the source directory is not a valid destination. |
-| [Handoff components](../../atf-test-android/tools/test_whist_ui_handoff.py) | Check the refusal of corrupt data and the preservation of accepted pointers after failure or republication of an older run. The Java index identifies the last published audit; acceptance comes from the scope descriptor and pointer, even when the latest attempt failed. |
+| [whist_ui_handoff.py](../../../atf-test-android/tools/whist_ui_handoff.py) | Implement offline republishing with external descriptor and root. Its record type cannot claim a new Android execution. |
+| [WhistExtentFeedback](../../../atf-test-android/src/main/java/atf/android/whist/evidence/WhistExtentFeedback.java) | Publish the index of an audited run in the external index directory. The Handoff root and index directory are configurable; the source directory is not a valid destination. |
+| [Handoff components](../../../atf-test-android/tools/test_whist_ui_handoff.py) | Check the refusal of corrupt data and the preservation of accepted pointers after failure or republication of an older run. The Java index identifies the last published audit; acceptance comes from the scope descriptor and pointer, even when the latest attempt failed. |
 
-[Publication architecture](README.md) · [Android contract](ATF_Android.md) · [criteria for handoff](../feedback/ATF_Reporting.md)
+[Publication architecture](README.md) · [Android contract](ATF_Android.md) · [criteria for handoff](../../feedback/ATF_Reporting.md)

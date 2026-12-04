@@ -19,7 +19,7 @@ Java 21 and Maven; five thin JARs, with transitive dependencies declared in thei
 3. IntelliJ uses the same JDK and Maven repository; reload the root POM.
 
 <details>
-<summary>New consumer without the ATF reactor</summary>
+<summary><strong>New consumer without the ATF reactor</strong></summary>
 
 Copy the JAR/POM pairs into lib; from the new project in TMP:
 
@@ -63,4 +63,4 @@ Libraries are consumed as versioned JAR/POM pairs; their source code belongs out
 
 ## Shared governance
 
-[Governance Kit](README.Governance.md) supplies portable algorithms; the [contract](../docs/ATF_Governance_Library.md) describes distribution and local acceptance.
+[Governance Kit](README.Governance.md) supplies portable algorithms; the [contract](../docs/governance/ATF_Governance_Library.md) describes distribution and local acceptance.

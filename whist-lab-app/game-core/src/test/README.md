@@ -17,7 +17,7 @@ The tests check the rules, sessions and policies of the observation allowed to t
 
 ## Choice of execution
 
-[Project collections](../../../../docs/testing/ATF_Collections.md) choose the tasks of [Gradle](../../build.gradle). [JVM entry point](../../../algorithm-build/README.md) allows checks without Android SDK; use temporary copies and external output.
+[Project collections](../../../../docs/testing/execution/ATF_Collections.md) choose the tasks of [Gradle](../../build.gradle). [JVM entry point](../../../algorithm-build/README.md) allows checks without Android SDK; use temporary copies and external output.
 
 A small regression fixes the rule and the distinct defect without running the entire training corpus again. Research, arena and reserved evaluation shall be explicitly selected and shall not be gathered at regression as unique new tests.
 
@@ -39,4 +39,4 @@ The `:game-core:zeroMatchPairedTest` task explicitly runs complete games on the 
 
 The JSON retains public moves, scores, zero choices and deal fingerprints. The final comparison separates the development and reserved intervals.
 
-[Engine](../../README.md) · [Common strategy](../../../../docs/testing/README.md) · [Design of AI components](../../../../docs/testing/ATF_AiComponents.md)
+[Engine](../../README.md) · [Common strategy](../../../../docs/testing/README.md) · [Design of AI components](../../../../docs/testing/components/ATF_AiComponents.md)

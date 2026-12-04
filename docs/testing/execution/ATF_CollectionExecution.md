@@ -8,7 +8,7 @@ The collection runner owns isolated source preparation, dependency admission, co
 
 ## Independent ATF component owners
 
-The [Maven suite catalog](../../config/atf-test-suites.json) binds each primary selector to a group; the [ATF owner inventory](../../config/atf-component-collections.json) lists its exact leaf classes. A module is a compilation unit, whereas a group owns an independent execution receipt and canonical Extent report. All selected Maven groups share one preparation and compilation.
+The [Maven suite catalog](../../../config/atf-test-suites.json) binds each primary selector to a group; the [ATF owner inventory](../../../config/atf-component-collections.json) lists its exact leaf classes. A module is a compilation unit, whereas a group owns an independent execution receipt and canonical Extent report. All selected Maven groups share one preparation and compilation.
 
 | Group | Responsibility |
 |---|---|
@@ -27,7 +27,7 @@ The [Maven suite catalog](../../config/atf-test-suites.json) binds each primary 
 
 ### Executable dependency selection
 
-The [dependency policy](../../config/atf-component-dependencies.json) and [graph builder](../../atf-tests/tools/atf-component-dependencies.mjs) refine ATF ownership using the current source inventory. Java type and import references, executable Node imports and process inputs, and PowerShell module and function references form transitive edges. An owner is selected when one of its leaf classes reaches the changed input; cycles preserve every reachable consumer.
+The [dependency policy](../../../config/atf-component-dependencies.json) and [graph builder](../../../atf-tests/tools/atf-component-dependencies.mjs) refine ATF ownership using the current source inventory. Java type and import references, executable Node imports and process inputs, and PowerShell module and function references form transitive edges. An owner is selected when one of its leaf classes reaches the changed input; cycles preserve every reachable consumer.
 
 Repository-wide checks have explicit observer scopes, and generated imports name their producer inputs. These declarations distinguish a fixture that reads the live repository from a helper that reads an injected directory. Strings containing example paths do not, by themselves, establish executable Node dependencies.
 
@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: conservative dependency admission</summary>
+<summary><strong>Legend: conservative dependency admission</strong></summary>
 
 - Edges describe executable dependencies at class or module granularity, not method-level runtime tracing.
 - Mixed responsibilities may therefore select more consumers than one individual execution uses.
@@ -50,7 +50,7 @@ flowchart LR
 
 </details>
 
-The topology policy pins provider populations, executable edges, observer patterns and reader roles. The separate [reader-seal inventory](../../config/atf-component-reader-seals.json) pins reviewed bodies; its hash does not become a global dependency. Line endings are normalized only for body seals; source manifests and original evidence retain exact byte hashes.
+The topology policy pins provider populations, executable edges, observer patterns and reader roles. The separate [reader-seal inventory](../../../config/atf-component-reader-seals.json) pins reviewed bodies; its hash does not become a global dependency. Line endings are normalized only for body seals; source manifests and original evidence retain exact byte hashes.
 
 | Change or admission boundary | Selection |
 |---|---|
@@ -84,7 +84,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: compilation, execution and reuse remain separate</summary>
+<summary><strong>Legend: compilation, execution and reuse remain separate</strong></summary>
 
 - One Maven compilation can serve several primary collections.
 - A reused receipt retains its original invocation IDs and provenance; it is not a new execution.
@@ -98,16 +98,16 @@ Governance fixtures resolve the active release through `release/index.json` and 
 
 ## Maven compiler reuse
 
-Compilation and execution have separate identities. The [compiler inventory](../../atf-tests/tools/component-compiler-inputs.mjs) omits editorial Markdown, the bilingual review record and admitted test-only Java outside Maven roots. The execution inventory remains complete.
+Compilation and execution have separate identities. The [compiler inventory](../../../atf-tests/tools/component-compiler-inputs.mjs) omits editorial Markdown, the bilingual review record and admitted test-only Java outside Maven roots. The execution inventory remains complete.
 
 | Boundary | Admission and outcome |
 |---|---|
 | Compiler key | Non-editorial source inventory, JDK binaries, Maven installation, user settings and supported environment options must match. Unknown external argument overrides disable reuse. |
-| Maven scope | [Recipe admission](../../scripts/AtfCompilerIdentity.ps1) binds the policy and POM bytes, including literal source roots, build-helper additions and profile resources. Only Java inside a declared extra test root, outside every Maven compilation/resource root, may leave the compiler key. |
+| Maven scope | [Recipe admission](../../../scripts/AtfCompilerIdentity.ps1) binds the policy and POM bytes, including literal source roots, build-helper additions and profile resources. Only Java inside a declared extra test root, outside every Maven compilation/resource root, may leave the compiler key. |
 | Conservative boundary | Shared providers, resources, POMs, binaries, launchers and unknown files remain included. Unsupported plugins, extensions, nested reactors or unresolved roots retain the complete non-editorial key; unbound or indirect recipe files reject admission. |
-| Compiled output | [Output admission](../../scripts/AtfComponentMaven.ps1) verifies classes, resources, dependency JAR/POM bytes, frozen input inventory and classpath destinations. Missing or altered data selects fresh preparation. |
-| Workspace pointer | [The shared contract](../../scripts/AtfComponentWorkspace.ps1) binds schema 2 to the original source/release manifests and catalog context. Legacy schema-1 pointers remain explicit and cannot acquire a modern context or qualify reused test results. |
-| Another run | [Borrowing](../../scripts/AtfComponentMavenReuse.ps1) resolves the original compiler workspace inside the configured external temp root and holds its exclusive lease throughout execution. No repository or class tree is copied. |
+| Compiled output | [Output admission](../../../scripts/AtfComponentMaven.ps1) verifies classes, resources, dependency JAR/POM bytes, frozen input inventory and classpath destinations. Missing or altered data selects fresh preparation. |
+| Workspace pointer | [The shared contract](../../../scripts/AtfComponentWorkspace.ps1) binds schema 2 to the original source/release manifests and catalog context. Legacy schema-1 pointers remain explicit and cannot acquire a modern context or qualify reused test results. |
+| Another run | [Borrowing](../../../scripts/AtfComponentMavenReuse.ps1) resolves the original compiler workspace inside the configured external temp root and holds its exclusive lease throughout execution. No repository or class tree is copied. |
 | Proof generation | `-CompilerReuseFrom <compiler-run>` may borrow admitted compilation in single-control or batch generation. Fresh generation executes every selected control. A focused `-TestChangeControl` may resume its own admitted `-ResumeFrom` checkpoint on the identical review and compilation; unresolved invocations execute again and original passing comparisons remain sealed. Failed or incomplete execution never promotes a proof. `-ReuseFrom` remains forbidden for proof generation. |
 | Execution snapshot | The current source and release snapshots remain mandatory. Reusing compilation does not credit a test; owner selection and original report validation remain independent. |
 | Lifetime | References work only while the verified compiler workspace survives. Busy, missing, indirect or foreign workspaces and unsealed compiler receipts trigger fresh compilation; retained reports can still be reused independently. |
@@ -118,7 +118,7 @@ The runner records compiler identity, cache admission and output sealing as name
 
 ### Recovery within a Maven selection
 
-The [component runner](../../scripts/run-component-suites.ps1) admits the same source/release snapshot through `-ResumeFrom` before reading invocation checkpoints. Whole passing owners retain their original reports. Within a failed Maven owner, the [recovery contract](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java) admits exact JUnit IDs, neutral observations and original byte seals before retaining passing invocations.
+The [component runner](../../../scripts/run-component-suites.ps1) admits the same source/release snapshot through `-ResumeFrom` before reading invocation checkpoints. Whole passing owners retain their original reports. Within a failed Maven owner, the [recovery contract](../../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java) admits exact JUnit IDs, neutral observations and original byte seals before retaining passing invocations.
 
 ```mermaid
 flowchart LR
@@ -131,13 +131,13 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: execution and republication remain distinct</summary>
+<summary><strong>Legend: execution and republication remain distinct</strong></summary>
 
 - Completed invocations store neutral inputs, evaluated comparisons, original phase timing and diagnostics in immutable capture files.
 - An independent JUnit checkpoint seals those bytes after registration and outcome events.
 - Recovery executes only unresolved unique IDs.
 - Current suite discovery admits the original population, including parameterized and nested identities; unknown dynamic populations, missing captures, source changes and owner failures reject recovery.
-- The [publisher](../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republishes admitted original values through Reporting alongside fresh retry outcomes.
+- The [publisher](../../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republishes admitted original values through Reporting alongside fresh retry outcomes.
 - A failed retry remains FAIL; the original report is never edited.
 - Canonical Extent remains standalone with complete values and lineage hashes.
 - Its companion index links immutable attempts through relative paths; a prefix rebuilt after process interruption is explicitly labeled as republication.
@@ -146,20 +146,20 @@ flowchart LR
 
 </details>
 
-[Controlled components](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) use child JVMs, independent body counters, actual process interruption and corrupted files. They qualify recovery without Android interaction or pictures.
+[Controlled components](../../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) use child JVMs, independent body counters, actual process interruption and corrupted files. They qualify recovery without Android interaction or pictures.
 
 Historical runs without invocation checkpoints retain whole-selection recovery. Gradle retains its task-level checkpoint protocol; this contract applies to Maven/Jupiter invocations.
 
 ### Snapshot and compiler I/O
 
-[Filesystem support](../../scripts/AtfFileDigest.ps1) reads fresh SHA-256 bytes and uses native directory enumeration; timestamps and file sizes never authorize reuse.
+[Filesystem support](../../../scripts/AtfFileDigest.ps1) reads fresh SHA-256 bytes and uses native directory enumeration; timestamps and file sizes never authorize reuse.
 
 | Boundary | Contract |
 |---|---|
 | Copy admission | Validate the complete manifest, public-signing boundary and direct paths before creating directories or copying files; reject duplicate destinations. |
 | Bounded batch | At most four copy workers recheck each source/destination path at use and independently hash written bytes. Windows uses buffered streams while preserving modification times and attributes; other platforms retain native copy semantics. |
 | Fresh validation | Re-inventory staged and live source/release trees after copying and after compilation; additions, deletions, same-metadata changes and indirect paths remain refusals. |
-| Selection and release copy | [`AtfComponentSelection.ps1`](../../scripts/AtfComponentSelection.ps1) validates the requested groups and hashes the suite, Gradle and ownership catalogs before the run directory or source stage is created. Default/all and legacy `atf-tests` selections remain conservative. A group with `releaseSnapshot: true` receives the full release tree; other explicit groups omit its payload copy but keep the complete `release-inputs.json` inventory and source/catalog context. |
+| Selection and release copy | [`AtfComponentSelection.ps1`](../../../scripts/AtfComponentSelection.ps1) validates the requested groups and hashes the suite, Gradle and ownership catalogs before the run directory or source stage is created. Default/all and legacy `atf-tests` selections remain conservative. A group with `releaseSnapshot: true` receives the full release tree; other explicit groups omit its payload copy but keep the complete `release-inputs.json` inventory and source/catalog context. |
 | Omitted release payload | The source stage must contain no `release/` directory. The runner still hashes the full live release inventory before and after the run and invokes artifact preflight against it. A selector/catalog hash mismatch, release drift or an omitted-payload stage resumed for a release-owning group is rejected. Older workspace receipts without the selection flag retain the full-copy interpretation. |
 | Compiler seal | Sort the same class, resource and dependency records ordinally and hash their exact content; no metadata cache substitutes for a read. |
 | Observability | Record selector admission and `snapshot.inventory`, `snapshot.copy`, `snapshot.verify`, `snapshot.artifact-preflight` and `components.post-compile-snapshot` separately. Snapshot child stages overlap their parent duration and must not be added twice. |
@@ -167,7 +167,7 @@ Historical runs without invocation checkpoints retain whole-selection recovery. 
 
 Inventory and sealing do not initialize the copy compiler. Batch initialization belongs to the measured copy phase; a copy or preflight failure retains its original cause and blocks qualification.
 
-The [selection component](../../atf-tests/tools/component-selection.test.mjs) rejects unknown, duplicate and changed selectors before staging. The [snapshot component](../../atf-tests/tools/snapshot-io.test.mjs) verifies that an unrelated release tree is omitted while its complete live hash inventory and drift refusal remain active. The documentation collection alone declares release-payload ownership; generic RAG controls do not inherit that large copy.
+The [selection component](../../../atf-tests/tools/component-selection.test.mjs) rejects unknown, duplicate and changed selectors before staging. The [snapshot component](../../../atf-tests/tools/snapshot-io.test.mjs) verifies that an unrelated release tree is omitted while its complete live hash inventory and drift refusal remain active. The documentation collection alone declares release-payload ownership; generic RAG controls do not inherit that large copy.
 
 ```mermaid
 flowchart LR
@@ -182,7 +182,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: compiler reuse preserves independent execution evidence</summary>
+<summary><strong>Legend: compiler reuse preserves independent execution evidence</strong></summary>
 
 - ReuseFrom can reuse compilation across different execution snapshots.
 - ResumeFrom still requires the same complete snapshot and its retained workspace.
@@ -200,7 +200,7 @@ flowchart LR
 | Dependency cache | Speeds up fresh preparation but cannot supply a test verdict or qualify compiled output. Keep it separate from disposable snapshots. |
 | No temporary workspace | Start a new run from the checkout and its explicit release inputs. Missing paths select cold preparation; a stale workspace pointer never authorizes reuse. |
 
-The CLI and component adapter share the [temporary-root policy](../../atf-tests/tools/qualification-temp-root.mjs). An explicit scratch root still validates every configured OS temporary directory and physical checkout boundary. Local settings, signing identity and learning data are durable inputs, not build output.
+The CLI and component adapter share the [temporary-root policy](../../../atf-tests/tools/qualification-temp-root.mjs). An explicit scratch root still validates every configured OS temporary directory and physical checkout boundary. Local settings, signing identity and learning data are durable inputs, not build output.
 
 
 ## Readmission after concurrent documentation edits
@@ -227,7 +227,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: readmission preserves the rejected execution</summary>
+<summary><strong>Legend: readmission preserves the rejected execution</strong></summary>
 
 - The observation capture proves what changed at the original boundary.
 - Owner selection then determines what the delivered source still needs.
@@ -241,12 +241,12 @@ Use `run-component-suites.ps1 -ReuseFrom <rejected-run> -RunRoot <new-external-r
 
 ## Launcher fixture cost and diagnostics
 
-The [resource profile](../../config/launcher-fixture-profile.json) declares the suite heap, serial child execution, stream bounds and default fixture deadline. A fixture-specific existing deadline remains explicit; it is not increased to conceal contention. JVM options belong to the suite, never a global `JAVA_TOOL_OPTIONS` variable.
+The [resource profile](../../../config/launcher-fixture-profile.json) declares the suite heap, serial child execution, stream bounds and default fixture deadline. A fixture-specific existing deadline remains explicit; it is not increased to conceal contention. JVM options belong to the suite, never a global `JAVA_TOOL_OPTIONS` variable.
 
-- [The collection runner](../../scripts/run-component-suites.ps1) requires the configured API 36 SDK before Maven only for the `atf-tests-android` fixture group. Other Maven groups do not inherit that fixture requirement; application Gradle selections keep their own SDK gate, and the runner restores environment values when the scope ends.
+- [The collection runner](../../../scripts/run-component-suites.ps1) requires the configured API 36 SDK before Maven only for the `atf-tests-android` fixture group. Other Maven groups do not inherit that fixture requirement; application Gradle selections keep their own SDK gate, and the runner restores environment values when the scope ends.
 
 - A multi-attempt launcher fixture prepares its immutable compiler once, then runs each attempt in a separate bounded child. The profile deadline applies to each child; the enclosing scenario budget includes those stages and explicit harness overhead. Preparation and attempt timings remain separate, with failure receipts outside the disposable fixture root.
-- [Process support](../../atf-tests/tools/fixture-process.mjs) writes a uniquely named diagnostic receipt before fixture cleanup. The receipt retains the original failure identity, bounded stdout/stderr tails and measured elapsed time.
+- [Process support](../../../atf-tests/tools/fixture-process.mjs) writes a uniquely named diagnostic receipt before fixture cleanup. The receipt retains the original failure identity, bounded stdout/stderr tails and measured elapsed time.
 
 - A failed child also emits those bounded observations to its parent so an audit does not depend on a temporary path. Configure `WHIST_FIXTURE_DIAGNOSTICS`, `WHIST_EVIDENCE_ROOT` or `WHIST_QUALIFICATION_TEMP_ROOT` outside the checkout; no output may enter source directories.
 
@@ -293,7 +293,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: measurements and authority</summary>
+<summary><strong>Legend: measurements and authority</strong></summary>
 
 - Clock intervals explain observed cost; source-bound byte receipts authorize reuse.
 - Remaining coordination includes root admission and measurement overhead.

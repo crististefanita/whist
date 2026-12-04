@@ -37,4 +37,4 @@ The bounded local journey covers manual and AutoGame play, score/history and pro
 - Update the owning guide with lasting mechanisms; keep concrete runs, captures and investigation history in the external dossier.
 - Simulator qualification does not establish physical-device installation, signing or distribution.
 
-[Native implementation and test selection](../../ios/README.md) · [Platform policy](../platform/ATF_iOSDelivery.md) · [Shared test strategy](../testing/ATF_TestingGuide.md)
+[Native implementation and test selection](../../../ios/README.md) · [Platform policy](../../platform/ATF_iOSDelivery.md) · [Shared test strategy](../../testing/ATF_TestingGuide.md)

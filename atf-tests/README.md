@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: identity of execution prior to presentation</summary>
+<summary><strong>Legend: identity of execution prior to presentation</strong></summary>
 
 - A record describes an original invocation: identity, parameters, intervals, comparisons and verdict.
 - Selection keeps invocations whole and declares omissions; the adapter supplies data and Reporting renders it.
@@ -35,7 +35,7 @@ flowchart LR
 | [Audit HTML](src/main/java/atf/tests/learning/LearningReportHtmlAudit.java) | Reconciles published identities, rows, values and scope with source data. |
 | [Download APK](src/main/java/atf/tests/distribution/GitHubApkDownload.java) | Checks GitHub metadata, complete transfer, SHA-256 and CRC; main owns support, while tests own local HTTP fixtures and live acceptance. |
 
-[Presentation policy](../docs/reporting/ATF_Presentation.md) holds the rules of volume and navigation. The reusable code is in `src/main/java`; JUnit entries and negative samples are in `src/test/java`.
+[Presentation policy](../docs/testing/reporting/ATF_Presentation.md) holds the rules of volume and navigation. The reusable code is in `src/main/java`; JUnit entries and negative samples are in `src/test/java`.
 
 ## Key contracts
 
@@ -69,7 +69,7 @@ Choose the check after the changed contract:
 
 ## Android intervals at republishing
 
-[Time measurement contract](../docs/reporting/ATF_PhaseTiming.md) keeps the original ranges and their association with the actions. The verification of this contract on captured logs has a different purpose from executing new Android interactions.
+[Time measurement contract](../docs/testing/reporting/ATF_PhaseTiming.md) keeps the original ranges and their association with the actions. The verification of this contract on captured logs has a different purpose from executing new Android interactions.
 
 ## Shared governance and local policy
 
@@ -82,11 +82,11 @@ Choose the check after the changed contract:
 | Native wrappers | Original test identities, negative fixtures, actionable hints and real suite discovery. |
 | Application policy | Whist release identity, source review, Android evidence and publication eligibility. |
 
-[Adoption checks](src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) compare the loaded binary with pinned provenance, refuse old local engines and renamed copies, verify facade delegation and use one AST batch and require actual discovery of the retained native gates. [Integration guide](../docs/ATF_Governance_Library.md) explains the binary dependency and upgrade process.
+[Adoption checks](src/test/java/atf/tests/governance/library/GovernanceLibraryAdoptionTest.java) compare the loaded binary with pinned provenance, refuse old local engines and renamed copies, verify facade delegation and use one AST batch and require actual discovery of the retained native gates. [Integration guide](../docs/governance/ATF_Governance_Library.md) explains the binary dependency and upgrade process.
 ## Levels and governance
 
 <details>
-<summary>Source analysis and declared unit tasks</summary>
+<summary><strong>Source analysis and declared unit tasks</strong></summary>
 
 - Native identities retain their method parameters. Extra audit observations belong in the existing assertion record.
 - The [parser comparison](src/test/java/atf/tests/governance/source/ParserCostProbe.java) freezes source text once and compares whole-inventory batches. Each mode uses one compiler task per trial.
@@ -100,13 +100,13 @@ Components check selection, adapters and publication; integration checks physica
 
 [Quality Suite](src/test/java/atf/tests/governance/AtfQualityGovernanceSuite.java) checks the sources, documentation and contracts of libraries. [Governance Launcher](../scripts/run-atf-governance.ps1) prepares its own temporary copy and Maven cache, retains external results and detects changes in source during the verification.
 
-[Governance](../docs/governance/README.md) · [Publication architecture](../docs/reporting/README.md) · [Documentation index](../docs/README.md)
+[Governance](../docs/governance/README.md) · [Publication architecture](../docs/testing/reporting/README.md) · [Documentation index](../docs/README.md)
 
-[Static analysis](../docs/governance/ATF_StaticAnalysis.md) separates Checkstyle, PMD/CPD and SpotBugs observations from executed tests. ArchUnit checks compiled Maven dependency boundaries; quality-policy and native-report components belong to the primary foundation collection.
+[Static analysis](../docs/governance/source/ATF_StaticAnalysis.md) separates Checkstyle, PMD/CPD and SpotBugs observations from executed tests. ArchUnit checks compiled Maven dependency boundaries; quality-policy and native-report components belong to the primary foundation collection.
 
 ## Limits and qualification
 
-The consumer must retain auditability for large or predominantly failing inputs. [Volume feedback](../docs/feedback/ATF_Reporting.md#cost-of-consumer-inputs) tracks cost qualification; [result handoff](../docs/reporting/ATF_Handoff.md) owns identity and rejection of contradictory provenance.
+The consumer must retain auditability for large or predominantly failing inputs. [Volume feedback](../docs/feedback/ATF_Reporting.md#cost-of-consumer-inputs) tracks cost qualification; [result handoff](../docs/testing/reporting/ATF_Handoff.md) owns identity and rejection of contradictory provenance.
 
 For another game, the [transfer contract](../docs/learning/ATF_GameTransfer.md) separates the semantics of the records from the library API. The new adapter keeps comparisons and provenance; the generic requirements of the JAR follow [Feedback owners](../docs/feedback/README.md).
 

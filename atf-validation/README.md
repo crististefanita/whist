@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend: local context and unique evaluation</summary>
+<summary><strong>Legend: local context and unique evaluation</strong></summary>
 
 - [ContractEvaluation](src/main/java/atf/validation/contract/ContractEvaluation.java) parses the JSON body lazily at the first rule that needs it and reuses that document only within the current evaluation.
 - Header rules work independently; publication consumes the captured result without reevaluating shortened text.
@@ -34,7 +34,7 @@ flowchart LR
 - Strict policy is failing and warning policy retains negative comparisons and status `WARNING`.
 
 <details>
-<summary>Schema subset and contract sources</summary>
+<summary><strong>Schema subset and contract sources</strong></summary>
 
 | Surface | Meaning |
 |---|---|

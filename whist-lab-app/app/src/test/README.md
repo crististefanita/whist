@@ -37,7 +37,7 @@ These tests check the application policies and models without installation or em
 
 - **Evidence:** The artifacts and results belong to the external execution. [Qualification of a relay](../../../../docs/testing/ATF_ReleaseQualification.md) decide on the necessary native selection after local checks.
 
-[Application](../main/java/ro/whistlab/app/README.md) · [Common strategy](../../../../docs/testing/README.md) · [Components display](../../../../docs/testing/ATF_DisplayComponents.md)
+[Application](../main/java/ro/whistlab/app/README.md) · [Common strategy](../../../../docs/testing/README.md) · [Components display](../../../../docs/testing/components/ATF_DisplayComponents.md)
 
 ## Whist projection of the common table
 
