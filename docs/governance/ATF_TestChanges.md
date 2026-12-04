@@ -4,6 +4,8 @@
 
 A change in the tests shall preserve the meaning of the contract and the reason for which an entry is admitted or refused. The change in implementation does not justify adjusting the expected result only to achieve success.
 
+The [reviewed control register](ATF_TestChangesBaseline.md#test-change-proof-flow) maps the diff, original proof and release qualification to their owners.
+
 ## Criteria
 
 | Surface | Contract |

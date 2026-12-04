@@ -1,0 +1,252 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+import { admitEvidence, compareRecordedReuse, planRoutes } from './shadow.mjs';
+
+const sourceFingerprint = 'a'.repeat(64);
+const releaseFingerprint = 'b'.repeat(64);
+const attemptId = '9711e798-8cfe-4814-8574-616434ffad04';
+const secondAttemptId = 'a85a581a-62b7-4e2b-a302-3cfedcc9a5d7';
+const cli = fileURLToPath(new URL('shadow.mjs', import.meta.url));
+const fixtureRoot = fileURLToPath(new URL('.fixture-', import.meta.url));
+
+const decide = (group, decision) => ({ group, decision });
+const fixturePlan = {
+  schemaVersion: 2,
+  decisions: [
+    decide('atf-tests', 'MATCH'),
+    decide('release-tools', 'REUSE'),
+    decide('atf-tests-reporting', 'RUN'),
+    decide('atf-tests-provenance', 'INVALID')
+  ]
+};
+const fixtureReceipt = {
+  schemaVersion: 2,
+  kind: 'live-source-components',
+  sourceFingerprint,
+  qualificationContext: { sourceSha256: sourceFingerprint },
+  reusedGroups: ['atf-tests', 'release-tools']
+};
+
+function evidence(data, bytes = JSON.stringify(data)) {
+  return { data, bytes, sha256: createHash('sha256').update(bytes).digest('hex') };
+}
+
+function boundEvidence(id = attemptId) {
+  const provenance = evidence({
+    schemaVersion: fixtureReceipt.schemaVersion,
+    kind: fixtureReceipt.kind,
+    sourceFingerprint,
+    qualificationContext: fixtureReceipt.qualificationContext,
+    releaseFingerprint,
+    componentReuseAttempt: id
+  });
+  const plan = evidence({
+    ...fixturePlan, schemaVersion: 3, attempt: { id, provenanceSha256: provenance.sha256 }
+  });
+  const receipt = evidence({
+    ...fixtureReceipt,
+    status: 'PASS',
+    releaseFingerprint,
+    provenanceReceiptSha256: provenance.sha256,
+    componentReusePlanSha256: plan.sha256
+  });
+  return { plan, receipt, provenance };
+}
+
+async function fixture(t, plan = fixturePlan, receipt = fixtureReceipt) {
+  const directory = await mkdtemp(fixtureRoot);
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const inputs = ['component-reuse.json', 'source-component-run.json'];
+  const paths = inputs.map(name => join(directory, name));
+  const bytes = [plan, receipt].map(value => JSON.stringify(value));
+  await Promise.all(paths.map((path, index) => writeFile(path, bytes[index])));
+  const invoke = (...args) => spawnSync(process.execPath, [cli, ...args], { cwd: directory, encoding: 'utf8' });
+  const run = () => invoke(...paths);
+  const verifyReadOnly = async () => {
+    assert.deepEqual((await readdir(directory)).sort(), inputs);
+    assert.deepEqual(await Promise.all(paths.map(path => readFile(path, 'utf8'))), bytes);
+  };
+  return { run, verifyReadOnly, bytes, directory, paths, invoke };
+}
+
+test('observes mixed decisions and retains the exact input hashes without writing evidence', async t => {
+  const { run, verifyReadOnly, bytes } = await fixture(t);
+  const result = run();
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stderr, /unbound legacy evidence, read-only diagnostic/);
+  const observation = JSON.parse(result.stdout);
+  assert.equal(observation.kind, 'WHIST_LANGGRAPH_SHADOW_OBSERVATION');
+  assert.deepEqual(observation.expectedReuse, fixtureReceipt.reusedGroups);
+  assert.deepEqual(observation.plannedRuns, ['atf-tests-reporting', 'atf-tests-provenance']);
+  assert.deepEqual(observation.recordedReuse, observation.expectedReuse);
+  assert.deepEqual(observation.comparison, {
+    status: 'MATCH', missingReuse: [], unexpectedReuse: [], orderDiffers: false
+  });
+  assert.deepEqual(observation.inputs, {
+    reusePlanSha256: createHash('sha256').update(bytes[0]).digest('hex'),
+    runReceiptSha256: createHash('sha256').update(bytes[1]).digest('hex'),
+    recordedSourceFingerprint: sourceFingerprint
+  });
+  await verifyReadOnly();
+});
+
+test('reports changed reuse membership as a diagnostic difference', () => {
+  const receipt = { ...fixtureReceipt, reusedGroups: ['atf-tests', 'atf-tests-reporting'] };
+  const routes = planRoutes({ plan: fixturePlan });
+  assert.deepEqual(compareRecordedReuse({ receipt, ...routes }).comparison, {
+    status: 'DIFFERENT',
+    missingReuse: ['release-tools'],
+    unexpectedReuse: ['atf-tests-reporting'],
+    orderDiffers: false
+  });
+});
+
+test('detects changed order even when the groups agree', () => {
+  const receipt = { ...fixtureReceipt, reusedGroups: [...fixtureReceipt.reusedGroups].reverse() };
+  const routes = planRoutes({ plan: fixturePlan });
+  assert.deepEqual(compareRecordedReuse({ receipt, ...routes }).comparison, {
+    status: 'DIFFERENT', missingReuse: [], unexpectedReuse: [], orderDiffers: true
+  });
+});
+
+test('accepts a failed run receipt when its recorded routing still agrees', () => {
+  const { plan, receipt, provenance } = boundEvidence();
+  const failed = { ...receipt.data, status: 'FAIL' };
+  assert.equal(admitEvidence(plan, evidence(failed), provenance, true).legacy, false);
+  assert.equal(compareRecordedReuse({ receipt: failed, ...planRoutes({ plan: plan.data }) }).comparison.status, 'MATCH');
+});
+
+for (const [name, plan, receipt, diagnostic] of [
+  ['unknown decision', { ...fixturePlan, decisions: [decide('atf-tests', 'SKIP')] },
+    fixtureReceipt, /Unknown reuse decision/],
+  ['duplicate group', { ...fixturePlan, decisions: [fixturePlan.decisions[0], fixturePlan.decisions[0]] },
+    fixtureReceipt, /Duplicate planned groups/],
+  ['old schema', { ...fixturePlan, schemaVersion: 1 }, fixtureReceipt, /schema version 2/],
+  ['inconsistent source', fixturePlan, { ...fixtureReceipt, sourceFingerprint: 'b'.repeat(64) },
+    /source-consistent/]
+]) {
+  test(`rejects ${name} during pure admission`, () => {
+    assert.throws(() => admitEvidence(evidence(plan), evidence(receipt)), diagnostic);
+  });
+}
+
+test('rejects partial, foreign and rewritten attempt evidence during pure admission', () => {
+  const { plan, receipt, provenance } = boundEvidence();
+  const foreign = boundEvidence(secondAttemptId);
+  assert.deepEqual(admitEvidence(plan, receipt, provenance, true), {
+    legacy: false,
+    inputs: {
+      reusePlanSha256: plan.sha256,
+      runReceiptSha256: receipt.sha256,
+      recordedSourceFingerprint: sourceFingerprint,
+      componentReuseAttempt: attemptId,
+      sourceProvenanceSha256: provenance.sha256
+    }
+  });
+  assert.throws(() => admitEvidence(plan, receipt), /same complete component reuse attempt/);
+  assert.throws(() => admitEvidence(evidence({ ...plan.data, attempt: undefined }), receipt, provenance),
+    /same complete component reuse attempt/);
+  assert.throws(() => admitEvidence(evidence({ ...plan.data, attempt: { ...plan.data.attempt, id: attemptId.toUpperCase() } }),
+    receipt, provenance), /same complete component reuse attempt/);
+  assert.throws(() => admitEvidence(plan, receipt, foreign.provenance), /same complete component reuse attempt/);
+  assert.throws(() => admitEvidence(plan, foreign.receipt, provenance), /does not bind this source provenance/);
+  const wrongDigest = evidence({ ...plan.data, attempt: { id: attemptId, provenanceSha256: 'c'.repeat(64) } });
+  const rewrittenReceipt = evidence({ ...receipt.data, componentReusePlanSha256: wrongDigest.sha256 });
+  assert.throws(() => admitEvidence(wrongDigest, rewrittenReceipt, provenance), /plan does not bind these source provenance bytes/);
+  assert.throws(() => admitEvidence(evidence(plan.data, `${plan.bytes}\n`), receipt, provenance),
+    /run receipt does not bind these component reuse plan bytes/);
+  assert.throws(() => admitEvidence(plan, evidence({ ...receipt.data, componentReusePlanSha256: undefined }), provenance),
+    /run receipt does not bind these component reuse plan bytes/);
+});
+
+test('legacy evidence cannot replay and mixed legacy/bound evidence is refused', () => {
+  const plan = evidence(fixturePlan);
+  const receipt = evidence(fixtureReceipt);
+  const bound = boundEvidence();
+  assert.equal(admitEvidence(plan, receipt).legacy, true);
+  assert.throws(() => admitEvidence(plan, receipt, undefined, true), /requires a bound component reuse plan/);
+  assert.throws(() => admitEvidence(plan, bound.receipt, bound.provenance), /legacy plan cannot be combined/);
+  assert.throws(() => admitEvidence(evidence({ ...fixturePlan, attempt: null }), receipt), /legacy plan cannot be combined/);
+});
+
+async function replayFixture(t) {
+  const { plan, receipt, provenance } = boundEvidence();
+  const artifacts = await fixture(t, plan.data, receipt.data);
+  const checkpoint = join(artifacts.directory, 'resume.json');
+  const provenancePath = join(artifacts.directory, 'source-provenance.json');
+  await writeFile(provenancePath, provenance.bytes);
+  const replay = (mode, file = checkpoint) => artifacts.invoke(mode, file, ...artifacts.paths, provenancePath);
+  const run = () => artifacts.invoke(...artifacts.paths, provenancePath);
+  return { ...artifacts, run, replay, checkpoint, provenancePath, provenance: provenance.bytes };
+}
+
+function assertRefused(result, diagnostic) {
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, diagnostic);
+  assert.equal(result.stdout, '');
+}
+
+test('resumes in a new process at comparison and preserves the paused checkpoint', async t => {
+  const artifacts = await replayFixture(t);
+  const planned = artifacts.replay('--pause');
+  assert.equal(planned.status, 0, planned.stderr);
+  assert.equal(JSON.parse(planned.stdout).next, 'compareRecordedReuse');
+  const checkpoint = await readFile(artifacts.checkpoint, 'utf8');
+  assertRefused(artifacts.replay('--pause'), /EEXIST/);
+  const resumed = artifacts.replay('--resume');
+  assert.equal(resumed.status, 0, resumed.stderr);
+  assert.equal(resumed.stdout, artifacts.run().stdout);
+  assert.equal(await readFile(artifacts.checkpoint, 'utf8'), checkpoint);
+  assert.deepEqual(await Promise.all(artifacts.paths.map(path => readFile(path, 'utf8'))), artifacts.bytes);
+  assert.equal(await readFile(artifacts.provenancePath, 'utf8'), artifacts.provenance);
+  assert.deepEqual((await readdir(artifacts.directory)).sort(), [
+    'component-reuse.json', 'resume.json', 'source-component-run.json', 'source-provenance.json'
+  ]);
+});
+
+test('rejects changed input bytes and a corrupt checkpoint before producing a comparison', async t => {
+  const artifacts = await replayFixture(t);
+  const planned = artifacts.replay('--pause');
+  assert.equal(planned.status, 0, planned.stderr);
+  const checkpoint = await readFile(artifacts.checkpoint, 'utf8');
+  await writeFile(artifacts.paths[0], `${artifacts.bytes[0]}\n`);
+  assertRefused(artifacts.replay('--resume'), /run receipt does not bind these component reuse plan bytes/);
+  assert.equal(await readFile(artifacts.checkpoint, 'utf8'), checkpoint);
+
+  await writeFile(artifacts.paths[0], artifacts.bytes[0]);
+  const foreign = boundEvidence(secondAttemptId);
+  await writeFile(artifacts.paths[0], foreign.plan.bytes);
+  await writeFile(artifacts.paths[1], foreign.receipt.bytes);
+  await writeFile(artifacts.provenancePath, foreign.provenance.bytes);
+  assertRefused(artifacts.replay('--resume'), /different inputs or pilot code/);
+  assert.equal(await readFile(artifacts.checkpoint, 'utf8'), checkpoint);
+  await writeFile(artifacts.paths[0], artifacts.bytes[0]);
+  await writeFile(artifacts.paths[1], artifacts.bytes[1]);
+  await writeFile(artifacts.provenancePath, artifacts.provenance);
+
+  const altered = JSON.parse(checkpoint);
+  altered.payload += ' ';
+  await writeFile(artifacts.checkpoint, JSON.stringify(altered));
+  assertRefused(artifacts.replay('--resume'), /Invalid shadow checkpoint/);
+
+  const payload = JSON.parse(altered.payload);
+  payload.tuple.checkpoint.channel_values.expectedReuse.reverse();
+  altered.payload = JSON.stringify(payload);
+  altered.payloadSha256 = createHash('sha256').update(altered.payload).digest('hex');
+  const alteredBytes = JSON.stringify(altered);
+  await writeFile(artifacts.checkpoint, alteredBytes);
+  assertRefused(artifacts.replay('--resume'), /saved routing state differs/);
+  assert.equal(await readFile(artifacts.checkpoint, 'utf8'), alteredBytes);
+});
+
+test('rejects checkpoint paths inside a checkout', async t => {
+  const artifacts = await replayFixture(t);
+  await writeFile(join(artifacts.directory, '.git'), 'gitdir: other-checkout');
+  assertRefused(artifacts.replay('--pause'), /must be outside any Git checkout/);
+  assert.ok(!(await readdir(artifacts.directory)).includes('resume.json'));
+});

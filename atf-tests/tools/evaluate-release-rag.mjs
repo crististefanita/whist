@@ -1,5 +1,6 @@
 import {atfCollections, atfComponentGroups, hasAtfCollections, releaseSnapshotRequired} from './atf-component-ownership.mjs';
 import {verifyQualificationContext} from './component-qualification-context.mjs';
+import {verifyComponentReuseBinding} from './component-reuse-binding.mjs';
 import {recoveryArtifactRows, readRecoveryArtifacts} from './component-recovery-artifacts.mjs';
 import {componentInputMap, digest, inputFingerprint, safeRelative} from './source-input-identity.mjs';
 export {componentInputMap, digest, inputFingerprint} from './source-input-identity.mjs';
@@ -866,16 +867,31 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
     bindingEvidence.push(citation(relative, document.sha256, '', 1));
     return document;
   };
+  const originPath = (file, id) => id === undefined ? file : `reports/component/snapshots/${id}/${path.posix.basename(file)}`;
+  const reusePlanPath = id => originPath(path.posix.join(path.posix.dirname(binding.runReceipt), 'component-reuse.json'), id);
+  const originReceipts = new Map();
+  const readOriginReceipts = id => {
+    if (!originReceipts.has(id)) {
+      originReceipts.set(id, (async () => {
+        const run = (await readPayloadJson(originPath(binding.runReceipt, id))).value;
+        const provenance = await readPayloadJson(originPath(binding.provenanceReceipt, id));
+        const planPath = reusePlanPath(id);
+        const reusePlan = declared.has(planPath) ? await readPayloadJson(planPath) : null;
+        verifyComponentReuseBinding(reusePlan, run, provenance);
+        return {run, provenance};
+      })());
+    }
+    return originReceipts.get(id);
+  };
   const origins = new Map();
   const readOrigin = async id => {
     if (id !== undefined && (typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)))
       throw Error('INVALID_COMPONENT_ORIGIN');
     if (!origins.has(id)) {
-      const resolve = file => id === undefined ? file : `reports/component/snapshots/${id}/${path.posix.basename(file)}`;
+      const resolve = file => originPath(file, id);
       const inputRelative = resolve(binding.inputManifest);
       const inputs = await readPayloadJson(inputRelative);
-      const run = (await readPayloadJson(resolve(binding.runReceipt))).value;
-      const provenance = await readPayloadJson(resolve(binding.provenanceReceipt));
+      const {run, provenance} = await readOriginReceipts(id);
       const sourceCheck = run.sourceStable === false
         ? await Promise.all(sourceCheckFiles.map(file => readPayloadJson(resolve(path.posix.join(
           path.posix.dirname(binding.runReceipt), file))))) : undefined;
@@ -889,10 +905,32 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
     }
     return origins.get(id);
   };
+  let invalidAttempt = false;
+  if (selectedGroups.length) {
+    try {
+      // The current attempt can be valid even when it reused every component and executed none.
+      if (declared.has(binding.runReceipt)) {
+        await readOriginReceipts();
+      } else {
+        const provenance = declared.has(binding.provenanceReceipt) ? await readPayloadJson(binding.provenanceReceipt) : null;
+        const plan = declared.has(reusePlanPath()) ? await readPayloadJson(reusePlanPath()) : null;
+        verifyComponentReuseBinding(plan, null, provenance);
+        // A legacy reuse-only dossier can cite the sealed original run directly instead of retaining a new run.
+        const receipt = manifest.qualification?.platforms?.android?.gates?.androidComponents?.receipt;
+        const original = /^reports\/component\/snapshots\/([a-z0-9][a-z0-9-]{0,79})\/source-component-run\.json$/.exec(receipt ?? '');
+        if (!original || !declared.has(receipt)) throw Error('COMPONENT_RUN_RECEIPT_REQUIRED');
+        await readOriginReceipts(original[1]);
+      }
+    } catch (error) {
+      invalidAttempt = true;
+      bindingProblems.push(`Component attempt: ${error.message}`);
+    }
+  }
   const releaseSet = sourceOkay ? componentInputMap(inputDoc.value.files) : null;
   for (const result of groupResults) {
     const name = result.name, group = groups[name];
     try {
+      if (invalidAttempt) throw Error('INVALID_COMPONENT_ATTEMPT');
       if (!releaseSet || result.status !== 'PASS') throw Error('INVALID_RELEASE_SOURCE_OR_REPORT');
       const origin = await readOrigin(group.componentEvidenceOrigin);
       const relative = binding.executionReceiptPattern.replace('{group}', name);

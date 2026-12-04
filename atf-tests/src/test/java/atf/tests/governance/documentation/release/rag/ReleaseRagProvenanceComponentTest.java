@@ -386,6 +386,63 @@ class ReleaseRagProvenanceComponentTest {
         AuditedAssertions.assertEquals("PASS", check(verdict, "COMPONENT_SOURCE_BINDING"));
     }
 
+    @Test @ExtendWith(GameReportAudit.class)
+    void modernComponentReusePlanMustMatchAttemptBeforeOriginEvidenceIsAccepted(ComponentInputs inputs) throws Exception {
+        RagCandidateFixture fixture = create(temporary);
+        Path component = fixture.candidate().resolve("reports/component");
+        Path runFile = component.resolve("source-component-run.json");
+        Path provenanceFile = component.resolve("source-provenance.json");
+        String originId = hash(provenanceFile);
+        Path origin = Files.createDirectories(component.resolve("snapshots").resolve(originId));
+        for (String name : List.of("source-inputs.json", "source-provenance.json", "source-component-run.json", "release-inputs.json")) {
+            Files.copy(component.resolve(name), origin.resolve(name));
+        }
+
+        String attemptId = "aba827c0-6fe7-4e84-b91d-5dbe09d6c6d6";
+        var provenance = (ObjectNode) JSON.readTree(provenanceFile.toFile());
+        JSON.writeValue(provenanceFile.toFile(), provenance.put("componentReuseAttempt", attemptId));
+        String provenanceSha256 = hash(provenanceFile);
+        var plan = JSON.createObjectNode().put("schemaVersion", 3);
+        plan.putObject("attempt").put("id", attemptId).put("provenanceSha256", provenanceSha256);
+        var decisions = plan.putArray("decisions");
+        var manifest = readCandidate(fixture);
+        var groups = (ObjectNode) manifest.at("/qualification/auditedGroups");
+        var run = (ObjectNode) JSON.readTree(runFile.toFile());
+        var reused = run.putArray("reusedGroups");
+        var groupNames = groups.fieldNames();
+        while (groupNames.hasNext()) {
+            String name = groupNames.next();
+            ((ObjectNode) groups.path(name)).put("componentEvidenceOrigin", originId);
+            decisions.addObject().put("group", name).put("decision", "MATCH").put("componentEvidenceOrigin", originId);
+            reused.add(name);
+        }
+        Path planFile = component.resolve("component-reuse.json");
+        JSON.writeValue(planFile.toFile(), plan);
+        String planSha256 = hash(planFile);
+        run.put("componentReusePlanSha256", planSha256).put("provenanceReceiptSha256", provenanceSha256);
+        run.putArray("results");
+        JSON.writeValue(runFile.toFile(), run);
+        ((ObjectNode) manifest.at("/qualification/platforms/android/gates")).set("androidComponents",
+                gate("reports/component/snapshots/" + originId + "/source-component-run.json"));
+        capturePayload(fixture.candidate(), manifest);
+        writeCandidate(fixture, manifest);
+
+        inputs.add("Reuse-only attempt and original origin", plan.toString());
+        inputs.add("Plan SHA-256 sealed by the attempt receipt", planSha256);
+        var valid = evaluateAndRead(fixture);
+        AuditedAssertions.assertEquals("PASS", check(valid, "COMPONENT_SOURCE_BINDING"),
+                details(valid, "COMPONENT_SOURCE_BINDING").toString());
+
+        Files.writeString(planFile, "\n", java.nio.file.StandardOpenOption.APPEND);
+        refreshPayload(fixture.candidate());
+        var altered = evaluateAndRead(fixture);
+        inputs.add("Altered plan SHA-256 declared in the aggregate payload", hash(planFile));
+        AuditedAssertions.assertEquals("BLOCKED", check(altered, "COMPONENT_SOURCE_BINDING"));
+        AuditedAssertions.assertTrue(details(altered, "COMPONENT_SOURCE_BINDING").stream()
+                .anyMatch(value -> value.contains("COMPONENT_REUSE_PLAN_CHECKSUM")),
+                "Updating the aggregate payload does not replace the original attempt binding");
+    }
+
     @Test void aNewCandidateCannotReuseGovernanceFromADifferentReleaseInventory() throws Exception {
         RagCandidateFixture fixture = create(temporary);
         Path added = fixture.project().resolve("release/added.json");

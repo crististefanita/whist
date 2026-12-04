@@ -2,9 +2,85 @@
 
 ## Overview
 
-This register defines reviewed controls, their Git base and exact paths. The [test-change guide](ATF_TestChanges.md) explains eligibility and separates registered checks from evidence executed for the current diff.
+This register records why a protected test change was reviewed, which Git base and paths it covers, and which component selectors demonstrate the contract. The original declarations retain their review bases and expiry dates. Applying an entry to today's diff requires a separate [eligibility check and original proof](ATF_TestChanges.md#proof-of-verified-control).
+
+<a id="test-change-proof-flow"></a>
+
+## From reviewed diff to release evidence
+
+| Stage | What to check | Source of truth |
+|---|---|---|
+| Review the diff | Resolve the Git base and exact protected paths. Each affected path needs one eligible, unexpired `VERIFIED` control. | [Diff and eligibility](ATF_TestChanges.md#checking-the-git-diff) |
+| Admit proof generation | Resolve literal positive and negative selectors before copying sources or running Maven. Recheck the source contract after staging. | [Early admission](ATF_TestChanges.md#early-source-control-admission) |
+| Verify the original proof | Match the control ID, base, commit, raw diff hash and invocation identities. Keep the Extent report with its hash-bound receipt. | [Generation and verification](ATF_TestChanges.md#generate-and-consume-proof) |
+| Qualify the release | Use admitted sources, accepted component evidence and the selected platform checks. RAG evaluates the candidate dossier and produces a verdict for human review. | [RAG verdict](../testing/ATF_ReleaseQualification.md#read-only-rag-verdict) |
+| Observe component routing | Compare recorded reuse routes using `component-reuse.json` and `source-component-run.json`. The diagnostic is independent of test-change proof and the release verdict. | [LangGraph pilot](../testing/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) |
+
+```mermaid
+flowchart LR
+    DIFF["Git base and protected diff"] -->|selects| REGISTER["Reviewed control"]
+    REGISTER -->|checks selectors| PREFLIGHT["Early source admission"]
+    PREFLIGHT -->|admits generation| PROOF["JUnit and original Extent"]
+    PROOF -->|binds| COMPONENTS["Component qualification"]
+    COMPONENTS -->|produces| RECEIPTS["Component receipts"]
+    RECEIPTS -->|feeds the dossier| RAG["Release RAG"]
+    RECEIPTS -.->|supplies routing inputs| SHADOW["Optional LangGraph"]
+```
+
+<details>
+<summary>Legend — declaration, proof and observation</summary>
+
+- The register identifies the control and its review scope.
+- JUnit outcomes and the original Extent report prove the declared selectors for the reviewed diff.
+- Launchers admit evidence and RAG evaluates the release dossier. Promotion belongs to human review.
+- The optional LangGraph pilot compares recorded component routes. It checks `source-provenance.json` when saving the comparison and before resuming it in a new process. Its inputs are separate from test-change proofs and the RAG verdict.
+
+</details>
 
 ## Verified controls
+
+<a id="rag-21-attempt-proof"></a>
+
+<details>
+<summary>RAG-21 — component attempt binding and LangGraph checkpoint</summary>
+
+```yaml
+testChanges:
+  - id: RAG-21-SHADOW-CHECKPOINT
+    status: VERIFIED
+    base: ec9e128e6327ae1758bb8cb38f1651d70dbe0914
+    expires: 2027-01-03
+    reason: Bind the reuse plan to its source attempt and retain the original plan bytes through import. Admit the exact plan and checkpoint and reject altered or foreign evidence before reuse.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#boundReusePublishesTheAttemptAndPreservesOriginalPlanBytes,ReleaseRagProvenanceComponentTest#modernComponentReusePlanMustMatchAttemptBeforeOriginEvidenceIsAccepted,LangGraphShadowCheckpointComponentTest#checkpointPublicationPreservesBoundBytes,ComponentEvidenceScopeComponentTest#boundReuseRejectsChangedAndForeignPlansBeforeCopying,LangGraphShadowCheckpointComponentTest#checkpointAdmissionRejectsForeignAndAlteredPayloads" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#boundReusePublishesTheAttemptAndPreservesOriginalPlanBytes
+        - atf.tests.governance.documentation.release.rag.ReleaseRagProvenanceComponentTest#modernComponentReusePlanMustMatchAttemptBeforeOriginEvidenceIsAccepted
+        - atf.release.tools.LangGraphShadowCheckpointComponentTest#checkpointPublicationPreservesBoundBytes
+      negative:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#boundReuseRejectsChangedAndForeignPlansBeforeCopying
+        - atf.release.tools.LangGraphShadowCheckpointComponentTest#checkpointAdmissionRejectsForeignAndAlteredPayloads
+    paths:
+      - atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - atf-tests/tools/component-reuse-binding.mjs
+      - atf-tests/tools/component-reuse-binding.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/src/test/java/atf/release/tools/LangGraphShadowCheckpointComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs
+      - release-tools/src/test/resources/langgraph-shadow/package-lock.json
+      - release-tools/src/test/resources/langgraph-shadow/package.json
+      - release-tools/src/test/resources/langgraph-shadow/shadow.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+      - scripts/run-component-suites.ps1
+```
+
+</details>
 
 <details>
 <summary>RAG-36 and LAB-02: exact control identity and composer recovery</summary>

@@ -338,12 +338,15 @@ try {
     $libraries = @($snapshot.source | ConvertFrom-Json | Where-Object {$_.path -like 'lib/*.jar'})
     $provenance = [ordered]@{schemaVersion=2;qualificationContext=$qualificationContext;kind='live-source-components';apkQualification=$false;androidExecution=$false;observedUtc=[DateTime]::UtcNow.ToString('o');sourceFingerprint=$fingerprint;inputCount=$snapshot.inputCount;inputManifest='source-inputs.json';inputPartCharacters=$InputPartCharacters;libraries=$libraries
         releaseFingerprint=$releaseFingerprint;releaseInputManifest='release-inputs.json';includeReleasePayload=$snapshot.includeReleasePayload}
+    if ($ReuseFrom) { $provenance.componentReuseAttempt = [Guid]::NewGuid().ToString('D') }
     $provenanceReceipt = Join-Path $RunRoot 'source-provenance.json'
     $provenance | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $provenanceReceipt -Encoding utf8
     $provenanceFingerprint = (Get-FileHash -LiteralPath $provenanceReceipt -Algorithm SHA256).Hash.ToLowerInvariant()
     Write-AtfComponentWorkspace $RunRoot $work $snapshot
     $completedComponents = [Collections.Generic.List[object]]::new()
     $checkpointFile = Join-Path $RunRoot 'component-checkpoint.json'
+    $boundReuse = $null
+    $reused = @()
     function Save-AtfComponentCheckpoint([object[]]$Rows) {
         foreach ($row in $Rows) { $completedComponents.Add($row) }
 
@@ -356,19 +359,28 @@ try {
             status=if (@($completedComponents | Where-Object exitCode -ne 0).Count) {'FAIL'} else {'PASS'}
             results=$completedComponents.ToArray()
         }
+        if ($boundReuse) {
+            $checkpoint.componentReusePlanSha256 = $boundReuse.sha256
+            $checkpoint.reusedGroups = @($reused | ForEach-Object {$_.group})
+        }
         Write-AtfComponentJson $checkpointFile $checkpoint
     }
-    $reused = @()
     if ($ReuseFrom) {
         $reuseTool = Join-Path $stage 'atf-tests/tools/prepare-component-reuse.mjs'
-        $reuseExit = Invoke-AtfQualificationPhase $timing 'components.reuse-check' {
+        $boundReuse = Invoke-AtfQualificationPhase $timing 'components.reuse-check' {
             $recovery = @(if ($ResumeFrom) { '--resume' })
-            & node $reuseTool $RunRoot ([IO.Path]::GetFullPath($ReuseFrom)) @recovery @('--source-root',$stage) @selectedGroups | Out-Host
-            $LASTEXITCODE
-        } -ExitCode
-        if ($reuseExit -ne 0) { throw 'Previous evidence verification failed.' }
-        $plan = Get-Content -LiteralPath (Join-Path $RunRoot 'component-reuse.json') -Raw | ConvertFrom-Json
-        $reused = @($plan.decisions | Where-Object {$_.decision -in @('MATCH','REUSE')})
+            $expected = & node $reuseTool $RunRoot ([IO.Path]::GetFullPath($ReuseFrom)) @recovery @('--source-root',$stage) @selectedGroups
+            if ($LASTEXITCODE -ne 0) { throw 'Previous evidence verification failed.' }
+            $file = Join-Path $RunRoot 'component-reuse.json'
+            $bytes = [IO.File]::ReadAllBytes($file)
+            $sha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
+            if ($expected -isnot [string] -or $sha256 -cne $expected) { throw 'COMPONENT_REUSE_PLAN_CHECKSUM' }
+            $plan = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json
+            if ($plan.schemaVersion -ne 3 -or $plan.attempt.id -cne $provenance.componentReuseAttempt `
+                    -or $plan.attempt.provenanceSha256 -cne $provenanceFingerprint) { throw 'COMPONENT_REUSE_ATTEMPT_BINDING' }
+            @{path=$file;sha256=$sha256;decisions=$plan.decisions}
+        }
+        $reused = @($boundReuse.decisions | Where-Object {$_.decision -in @('MATCH','REUSE')})
     }
     foreach ($group in $reused) {
         Write-AtfQualificationDecision $timing ("components.run." + $group.group) 'REUSED' $group.decision
@@ -489,6 +501,12 @@ try {
         releaseFingerprint=$releaseFingerprint;releaseInputManifest='release-inputs.json';includeReleasePayload=$snapshot.includeReleasePayload;snapshotDifferences=$snapshotDifferences
         results=$results;reusedGroups=@($reused | ForEach-Object {$_.group});gradleBatch=$gradleBatch
         androidComponentsReceipt=$androidComponentsReceipt
+    }
+    if ($boundReuse) {
+        if ((Get-FileHash -LiteralPath $boundReuse.path -Algorithm SHA256).Hash.ToLowerInvariant() -cne $boundReuse.sha256) {
+            throw 'COMPONENT_REUSE_PLAN_CHECKSUM'
+        }
+        $run.componentReusePlanSha256 = $boundReuse.sha256
     }
     $sourceCheck = Join-Path $RunRoot 'source-snapshot-check.json'
     if (Test-Path -LiteralPath $sourceCheck -PathType Leaf) {

@@ -46,7 +46,7 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 | UI-01 | P1 | 86 | Qualify consumer APK headers, player boxes, notifications and Unicode name entry. [Register](ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
 | SPEC-03 | P2 | 85 | Qualify the published Romanian rules and prove that an edit to the published source can fail the test. [Register](ATF_TestInfrastructure.md#spec-03) |
 | UI-02 | P2 | 84 | Qualify shared result-action roles and consumer APK scrolling in both languages with enlarged text. [Register](ATF_CardUi_Extraction.md#result-action-acceptance) |
-| RAG-21 | P2 | 84 | Implement an optional LangGraph shadow pilot and compare graph parity, idempotent recovery and coordination overhead with the deterministic runner. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
+| RAG-21 | P2 | 84 | Prove real command recovery and verdict parity with the attempt-bound LangGraph shadow, then compare paired recovery costs with the deterministic runner. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
 | AI-02 | P2 | 82 | Measure zero-target opportunities, conversions to 500, ranking impact and warmed-up per-seat latency on independent natural and controlled batches. [Register](ATF_Ai.md#playing-for-zero) |
 | WEB-07 | P2 | 79 | Qualify settings, resume, Play again and history in APK and Chrome on the same Android, both languages and enlarged text. [Register](ATF_UiBrowser.md#qualification-on-the-same-device) |
 | WEB-11 | P2 | 78 | Qualify all rank/suit glyphs and access to all 17 cards in Android Chrome with enlarged text. [Register](ATF_UiBrowser.md#qualification-on-the-same-device) |

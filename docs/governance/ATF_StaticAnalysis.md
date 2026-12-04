@@ -28,7 +28,7 @@ Local implementations still validate Maven build-helper eligibility and decode t
 
 ### Verify the shared rule configuration
 
-J0 publishes the Checkstyle and PMD rules in the Governance Kit tools bundle.
+The Governance Kit tools bundle supplies the Checkstyle and PMD rules.
 
 - Whist uses `atf.tests.quality` as its PMD package.
 - The check reports the file and first differing line in `config/quality`. Review the difference before running either analyzer.
