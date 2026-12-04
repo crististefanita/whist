@@ -5346,7 +5346,7 @@ testChanges:
 
 ## GOV-QUALITY-DECODER-20261203 — shared native-report decoding
 
-Bounded plan for original proof generation. Register status does not replace execution, evidence verification or qualification of all collections required for release.
+The original proof executed the declared selection. The [project feedback](../feedback/ATF_Governance.md) records the source and report identities.
 
 <details>
 <summary>Technical control — main</summary>

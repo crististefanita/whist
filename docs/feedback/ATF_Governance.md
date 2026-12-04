@@ -826,10 +826,14 @@ The initial component run on Windows also exposed two fixture limits.
 - Git could not index deeply nested fixture files. A process-local long-path setting admitted the same file in isolation.
 - Some Android presentation checks reached their browser or process deadline. Their original reports remain open for release qualification.
 
-## GOV-QUALITY-DECODER-20261203 — adoption in progress
+## GOV-QUALITY-DECODER-20261203 — native report decoding
 
-The review identified duplicate native-schema decoding. The proposed adapter retains Whist policy and calls the common model in the selected library.
+Whist uses the Governance Kit G6 model for native report schemas. The project owns the class inventory, CPD threshold and mapping of findings to files.
 
-- Preserve every original native declaration and extend negative/repair evidence inside existing methods.
-- Review actual topology, consumers and reader seals before generating new evidence.
-- Native qualification and original proof verification remain required; historical reports do not qualify the change.
+- The six positive cases and three negative controls passed in the component launcher, including rejected producer evidence, unknown reader scopes and a missing JAR.
+- All 1710 common inputs kept their consumers. Simulated changes to each of five shared publication inputs selected all seven governance collections.
+- The executed source was `38b89a148d1d73af5ab990a7c2ff76aacce1cd00`. The original Extent report SHA-256 is `dec019052bf922f10d55e80474bdbcdc6a46fb36d7dbb651eef61572ed012aad`.
+
+In EN, the first attempt on the reviewed source exceeded the 45-second bound for report reuse. The launcher verified eight original captures and reran the remaining case on the same source. Keep the failed report with the accepted proof for diagnosis.
+
+The archive retains `GOV-QUALITY-DECODER-20261203/proof.json` and the original HTML. The [technical register](../governance/ATF_TestChangesBaseline.md) identifies the executed selection.

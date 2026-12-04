@@ -26,6 +26,23 @@ The selected Governance Kit decodes native analyzer schemas, versions, producer 
 
 Local implementations still validate Maven build-helper eligibility and decode the Gradle compiler inventory. They reuse shared secure XML, source inventory and canonical path admission; project source-set mappings remain Whist policy.
 
+### Verify the shared rule configuration
+
+J0 publishes the Checkstyle and PMD rules in the Governance Kit tools bundle. Whist selects `atf.tests.quality` as its PMD package. The command checks both files in `config/quality` and reports the file and first differing line. Review any drift before running the analyzers.
+
+<details>
+<summary>Check the profile from the Whist project root</summary>
+
+Verify `atf-governance-kit-1.0.0-g2-t4-tools.zip` against SHA-256 `1d5bd6d084ecccc89728392f58061c895123a89d5ea63be3b8b9cc1d5839bb25`. Extract it to an external directory and set `ATF_GOVERNANCE_TOOLKIT` to that directory.
+
+```powershell
+node (Join-Path $env:ATF_GOVERNANCE_TOOLKIT 'tools/quality/rulesets.mjs') check config/quality atf.tests.quality
+```
+
+The qualification control changed only the PMD package. The comparator identified `pmd.xml` and accepted the restored configuration.
+
+</details>
+
 ## From source to repair
 
 ```mermaid
