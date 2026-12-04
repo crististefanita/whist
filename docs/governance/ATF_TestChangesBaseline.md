@@ -5347,7 +5347,7 @@ testChanges:
 
 ## GOV-QUALITY-DECODER-20261203 — decodarea comună a rapoartelor native
 
-Plan delimitat pentru generarea probelor originale. Starea registrului nu înlocuiește execuția, verificarea dovezilor sau calificarea tuturor colecțiilor necesare pentru release.
+Proba originală a executat selecția declarată. [Feedbackul proiectului](../feedback/ATF_Governance.md) păstrează identitatea sursei și a raportului.
 
 <details>
 <summary>Control tehnic — main</summary>

@@ -827,10 +827,14 @@ Prima rulare a componentelor pe Windows a evidențiat și două limite ale mediu
 - Git nu a putut indexa unele fișiere de test aflate pe căi lungi. Activarea căilor lungi pentru procesul Git a permis indexarea aceluiași fișier în izolare.
 - Unele verificări ale prezentării Android au depășit limita de așteptare a browserului sau a procesului. Calificarea pentru release rămâne deschisă pentru aceste rapoarte originale.
 
-## GOV-QUALITY-DECODER-20261203 — adopție în curs
+## GOV-QUALITY-DECODER-20261203 — decodarea rapoartelor native
 
-Revizia a identificat decodarea duplicată a schemelor native. Adaptorul propus păstrează politica Whist și apelează modelul comun din biblioteca selectată.
+Whist folosește modelul Governance Kit G6 pentru schemele rapoartelor native. Inventarul claselor, pragul CPD și asocierea constatărilor cu fișierele rămân reguli ale proiectului.
 
-- Păstrează toate declarațiile native originale și adaugă probe negative/cu remediere în metodele existente.
-- Verifică topologia reală, consumatorii și sigiliile cititorilor înaintea generării noilor dovezi.
-- Calificarea nativă și verificarea probelor originale rămân necesare; rapoartele istorice nu califică modificarea.
+- Cele șase cazuri pozitive și cele trei controale negative au trecut în lansatorul de componente, inclusiv refuzul dovezilor nevalide ale producătorului, al cititorilor necunoscuți și al unui JAR lipsă.
+- Cele 1710 intrări comune și-au păstrat consumatorii. Modificările simulate ale celor cinci intrări comune de publicare au selectat toate cele șapte colecții de guvernanță.
+- Sursa executată a fost `001f30ac07b11cf2e3b704b972decb77e17cb71b`. Raportul Extent are SHA-256 `79b9d769c34c80586a42fc4032bc48be9536769d56dc6312b909d5732344179f`.
+
+În ediția EN, prima încercare pe sursa revizuită a depășit limita de 45 s a probei de reutilizare a rapoartelor. Lansatorul a verificat opt capturi originale și a reexecutat cazul rămas pe aceeași sursă. Păstrați și raportul încercării eșuate pentru diagnostic.
+
+Arhiva păstrează `GOV-QUALITY-DECODER-20261203-RO/proof.json` și raportul HTML original. [Registrul tehnic](../governance/ATF_TestChangesBaseline.md) identifică selecția executată.

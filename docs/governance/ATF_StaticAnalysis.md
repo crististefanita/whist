@@ -26,6 +26,23 @@ Biblioteca de guvernanță selectată decodează schemele analizatoarelor native
 
 Implementările locale validează încă eligibilitatea Maven build-helper și decodează inventarul compilatorului Gradle. Acestea reutilizează XML-ul securizat comun, inventarul surselor și admiterea căilor canonice; mapările specifice ale seturilor de surse rămân politica Whist.
 
+### Verificarea configurației comune
+
+J0 publică regulile Checkstyle și PMD în pachetul de unelte Governance Kit. Whist selectează pachetul `atf.tests.quality` pentru PMD. Comanda verifică ambele configurații din `config/quality` și indică fișierul și prima linie diferită. O diferență cere revizuirea configurației înainte de rularea analizatoarelor.
+
+<details>
+<summary>Verifică profilul din rădăcina Whist</summary>
+
+Verificați arhiva `atf-governance-kit-1.0.0-g2-t4-tools.zip` cu SHA-256 `1d5bd6d084ecccc89728392f58061c895123a89d5ea63be3b8b9cc1d5839bb25`. Extrageți-o într-un director extern și indicați acel director prin `ATF_GOVERNANCE_TOOLKIT`.
+
+```powershell
+node (Join-Path $env:ATF_GOVERNANCE_TOOLKIT 'tools/quality/rulesets.mjs') check config/quality atf.tests.quality
+```
+
+Controlul de calificare a schimbat doar pachetul PMD. Comparatorul a identificat `pmd.xml` și a acceptat din nou configurația după restaurare.
+
+</details>
+
 ## De la sursă la reparație
 
 ```mermaid
