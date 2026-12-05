@@ -89,6 +89,18 @@ These rows describe executable boundaries, not Maven annotations. Source-set own
 | Admission and publication | Reject matrices or long plans before startup, then reconcile actual rounds and image references before HTML publication. |
 | Rendering limit | Equal policy plans do not qualify native font painting. [Continuity and adapter contract](components/ATF_TableContinuity.md) |
 
+<a id="one-trick-proof"></a>
+
+### One trick from decision to display
+
+Read the trick outcome at three layers. The Android component verifies the collection state before rendering.
+
+| Stage | What the existing check establishes |
+| --- | --- |
+| Public information | [Policy observation](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/BlindPolicyObservationTest.java) checks that the policy sees the actor’s hand and public seat state. |
+| Legal card and winner | [Game rules](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/GameRulesTest.java) check following suit and winner selection with and without trump. |
+| Visible result state | [Android trick collection](../../whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/CompletedTrickOwnershipComponentTest.java) checks that the collection retains each card and the engine’s winner. |
+
 ### Score, history and resume
 
 | Level | Verification boundary |

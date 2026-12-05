@@ -4,6 +4,8 @@
 
 Whist Lab is a local trick-taking game for 3–6 players and a laboratory for verifying its rules, interfaces and playing policies. Android and browser editions use the same Java engine; the project keeps game correctness, rendered behavior and release qualification as distinct verification responsibilities.
 
+A turn begins with the player’s hand and public plays. The player follows suit when possible. The engine resolves the completed trick and identifies who leads next. [Game rules](docs/game/README.md) · [Proof for one trick](docs/testing/ATF_TestingGuide.md#one-trick-proof)
+
 ## Game
 
 - **[Download APK 0.26.0](https://github.com/crististefanita/whist/releases/download/v0.26.0/WhistLab-0.26.0.apk)**
