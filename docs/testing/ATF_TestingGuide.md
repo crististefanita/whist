@@ -4,6 +4,8 @@
 
 Alege testul după granița care poate eșua, apoi selectează colecția responsabilă. Ghidul mapează modulele Whist la verificările executabile, inclusiv convențiile diferite folosite de Maven, Gradle și adaptorul browser. [Strategia de testare](README.md) rămâne proprietarul normativ al politicii de risc și acceptare; matricea oferă harta implementării.
 
+Pornește de la [harta funcțiilor](#capability-evidence) ca să urmărești un comportament până la testul și dovada lui.
+
 Livrarea Android și publicarea Web sunt active, cu responsabili de calificare distincți. iOS are o cale nativă separată de simulator local, în timp ce calificarea release-ului său rămâne suspendată. Un test JVM al punții nu califică execuția nativă, paritatea vizuală sau aplicația iOS completă.
 
 ```mermaid
@@ -89,6 +91,36 @@ Rândurile descriu granițe executabile, nu adnotări Maven. Proprietatea setulu
 | Admitere și publicare | Respinge matricele sau planurile lungi înainte de pornire, apoi reconciliază rundele reale și referințele imaginilor înaintea publicării HTML. |
 | Limita randării | Planurile egale ale politicii nu califică desenarea nativă a fonturilor. [Continuitate și contractul adaptoarelor](components/ATF_TableContinuity.md) |
 
+### Biblioteci binare consumate
+
+| Bibliotecă | Verificare locală | Limita responsabilității |
+|---|---|---|
+| Core | API public și identitate binară prin consumatorii Maven. | Suitele unitare/de componentă ale producătorului sunt în afara reactorului local. |
+| Reporting | Date capturate, comparații originale, structura Extent în engleză și acoperirea exactă a invocărilor. | Prezența HTML nu dovedește singură lizibilitatea interactivă sau un parcurs nou în aplicație. |
+| Console | Integrarea consumatorilor și diagnostice. | Testele consumatorului nu înlocuiesc testele surselor producătorului. |
+| Mock | Comportamentul consumatorului la granițe controlate deliberat. | Rezultatele simulate rămân intrări explicite, niciodată dovezi live fabricate. |
+| Test Kit | Contracte de nivel, aserțiuni și suite prin consumatorii locali. | Perechea JAR/POM versionată definește dependența locală. |
+
+[Indexul bibliotecilor binare](../../lib/README.md) deține versiunile și proveniența. Modulele sursă UI comune rămân în checkout; consumatorii AAR/JAR-urilor exportate verifică aceiași octeți livrați și arhiva de teste, în loc să copieze sursele producătorului.
+
+<a id="capability-evidence"></a>
+
+## Funcții ale jocului și dovezi
+
+Pornește de la un comportament vizibil jucătorului. Fiecare rând trimite la cea mai mică verificare existentă care poate demonstra granița indicată.
+
+| Funcție | Nivel și task | Dovadă existentă | Dovezi de execuție |
+| --- | --- | --- | --- |
+| Configurare și variante · Valori implicite și alegeri păstrate pentru profilul selectat | Componentă · `:app:testDebugDisplayComponents` | [Testul sursă](../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/MatchSetupComponentTest.java) | [Dovezi de componentă](components/ATF_GradleComponents.md#acceptanță-și-retenție) |
+| Licitare · Recomandare legală și alegere manuală în fiecare poziție | Componentă · `:app:testDebugBiddingComponents` | [Testul sursă](../../whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/HumanBidMatrixComponentTest.java) | [Dovezi de componentă](components/ATF_GradleComponents.md#acceptanță-și-retenție) |
+| Jocul cărților · Urmarea culorii, atuul obligatoriu și câștigătorul levatei | Componentă · `:game-core:quickRegressionTest` | [Testul sursă](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistRulesTest.java) | [Dovezi de componentă](components/ATF_GradleComponents.md#acceptanță-și-retenție) |
+| AutoGame · Jocul automat se oprește la scorul mâinii curente | Componentă · `:app:testDebugCommandsComponents` | [Testul sursă](../../whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/AutoGameHandComponentTest.java) | [Dovezi de componentă](components/ATF_GradleComponents.md#acceptanță-și-retenție) |
+| Punctaj · Bonus exact și penalizare simetrică pentru rezultate legale | Unitar · `:game-core:unitTest` | [Testul sursă](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/scoring/RomanianScoringUnitTest.java) | [Rezultate JUnit](execution/ATF_Collections.md#rulare-offline-din-rădăcina-proiectului) |
+| Istoric · Mâinile jucate păstrează rezultatele cunoscute și valorile istorice necunoscute | Componentă · `:app:testDebugHistoryComponents` | [Testul sursă](../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryOutcomeComponentTest.java) | [Dovezi de componentă](components/ATF_GradleComponents.md#acceptanță-și-retenție) |
+| Reluare · Un checkpoint reface licitarea, levata în curs și scorurile finale | Componentă · `:game-core:regressionSessionTest` | [Testul sursă](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/GameSessionTest.java) | [Dovezi de componentă](components/ATF_GradleComponents.md#acceptanță-și-retenție) |
+| Realizări · O mână restaurată acordă progresul o singură dată | Componentă · `:app:testDebugAchievementsComponents` | [Testul sursă](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistContractAchievementsComponentTest.java) | [Dovezi de componentă](components/ATF_GradleComponents.md#acceptanță-și-retenție) |
+| Clasament final · Clasamentul și rejucarea urmează checkpointul de final | Componentă · `:app:testDebugCommandsComponents` | [Testul sursă](../../whist-lab-app/app/src/test/java/ro/whistlab/app/persistence/GamePersistenceRankingComponentTest.java) | [Dovezi de componentă](components/ATF_GradleComponents.md#acceptanță-și-retenție) |
+
 <a id="one-trick-proof"></a>
 
 ### O levată de la decizie la afișare
@@ -108,18 +140,6 @@ Urmărește rezultatul levatei la trei niveluri. Componenta Android verifică st
 | Unitar | `:game-core:unitTest` verifică aritmetica scorului cu așteptări independente și rezultate JUnit. |
 | Componentă | Restaurează un checkpoint legal controlat și compară licitația, levatele, punctele mâinii și totalul cumulativ ale jucătorului identificat cu valorile așteptate. Verifică jucătorul greșit, totalul greșit și mâna veche. Extent păstrează intrarea, comparațiile și verdictul fără capturi. |
 | E2E | Observă fluxul real de scor sau reluare și o valoare vizibilă reprezentativă. Refolosește o mână existentă sau un checkpoint legal de final, cu cel mult două mâini jucate. |
-
-### Biblioteci binare consumate
-
-| Bibliotecă | Verificare locală | Limita responsabilității |
-|---|---|---|
-| Core | API public și identitate binară prin consumatorii Maven. | Suitele unitare/de componentă ale producătorului sunt în afara reactorului local. |
-| Reporting | Date capturate, comparații originale, structura Extent în engleză și acoperirea exactă a invocărilor. | Prezența HTML nu dovedește singură lizibilitatea interactivă sau un parcurs nou în aplicație. |
-| Console | Integrarea consumatorilor și diagnostice. | Testele consumatorului nu înlocuiesc testele surselor producătorului. |
-| Mock | Comportamentul consumatorului la granițe controlate deliberat. | Rezultatele simulate rămân intrări explicite, niciodată dovezi live fabricate. |
-| Test Kit | Contracte de nivel, aserțiuni și suite prin consumatorii locali. | Perechea JAR/POM versionată definește dependența locală. |
-
-[Indexul bibliotecilor binare](../../lib/README.md) deține versiunile și proveniența. Modulele sursă UI comune rămân în checkout; consumatorii AAR/JAR-urilor exportate verifică aceiași octeți livrați și arhiva de teste, în loc să copieze sursele producătorului.
 
 ## Contracte comune Android–Web
 

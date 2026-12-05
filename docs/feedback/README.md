@@ -42,7 +42,6 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 | WEB-16 | P1 | 90 | Califică dimensionarea calibrată nativ și continuitatea APK/browser pe același dispozitiv; istoricul scorului rămâne singura excepție cu derulare verticală. [Registru](platform/ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](platform/ATF_Android.md) |
 | SPEC-04 | P1 | 89 | Leagă calificarea Web de înregistrarea originală, mediul de execuție și publicare. Păstrează dovada pasului eșuat. [Registru](ATF_TestInfrastructure.md#spec-04) |
-| SPEC-01 | P2 | 88 | Leagă fiecare funcție de testul și dovada sa. Verifică matricea nivelurilor de testare Gradle. [Registru](ATF_TestInfrastructure.md#spec-01) |
 | UI-01 | P1 | 86 | Califică anteturile, chenarele jucătorilor, notificările și numele Unicode în APK-urile consumatoare. [Registru](platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
 | SPEC-03 | P2 | 85 | Califică regulile publicate în română și demonstrează că editarea sursei publicate poate face testul să eșueze. [Registru](ATF_TestInfrastructure.md#spec-03) |
 | UI-02 | P2 | 84 | Califică rolurile comune ale acțiunilor de rezultat și derularea în APK-urile consumatoare, în ambele limbi și cu text mărit. [Registru](platform/ATF_CardUi_Extraction.md#acceptanța-acțiunilor-de-rezultat) |

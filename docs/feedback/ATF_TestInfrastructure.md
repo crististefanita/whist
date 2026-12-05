@@ -39,12 +39,7 @@ Contractul de [reluare RAG](../testing/execution/ATF_QualificationExecution.md#r
 
 <a id="spec-01"></a>
 
-### SPEC-01 Trasabilitatea funcțiilor produsului
-
-Ghidul de testare prezintă acoperirea pe module. Cititorul care pornește de la o funcție a jocului trebuie să găsească scenariul și dovada în mai multe suite. [Ghidul de testare](../testing/ATF_TestingGuide.md)
-
-- Extinde [harta funcțiilor](../testing/ATF_TestingGuide.md#one-trick-proof) pentru comportamentele de produs rămase. Acoperă setările și variantele, licitarea, jocul și AutoGame, scorul și istoricul, reluarea, realizările și clasamentul final. Leagă fiecare criteriu de cel mai jos nivel care îl poate demonstra, de un selector stabil și de indexul dovezii.
-- Verifică prin guvernanță concordanța matricei EN și RO cu taskul Gradle și catalogul de colecții. Respinge selectorii fără responsabil și nivelurile declarate care lipsesc din matrice.
+[Dovezi pentru funcțiile jocului](../testing/ATF_TestingGuide.md#capability-evidence).
 
 <a id="spec-03"></a>
 
@@ -67,3 +62,30 @@ Raportul opțional de reguli marchează individual drept PASS cazurile XML omise
 - Cere înregistrarea originală a execuției, identitatea sursei, mediul și rezultatul pentru fiecare rol calificat. Leagă-le de octeții raportului și de publicarea calificată. Distinge în index sursa curentă, publicarea verificată și dovada reutilizată.
 - Adaugă controale de componentă pentru înregistrare absentă, commit înlocuit și calificare fără identitatea mediului de execuție. La depășirea timpului unei acțiuni, păstrează în audit pasul eșuat, ultima stare observată și cauza originală.
 - Păstrează verdictul original al invocării, inclusiv SKIP, în raportul opțional de reguli. Descrie profilul de reguli din rulare și demonstrează că rezultatele mixte PASS și SKIP se reconciliază cu totalurile suitei.
+
+<details>
+<summary><strong>Revizuirea curentă a dovezilor pentru funcții</strong></summary>
+
+```yaml
+testChanges:
+  - id: SPEC-01-CAPABILITY-EVIDENCE-EN
+    status: ACTIVE
+    base: d4f7925542458de5f2851417ace89b199a1294b2
+    expires: 2027-01-03
+    reason: Bind the capability evidence map to the Gradle sources, test levels and collection declarations.
+    proof: mvn -o -B -ntp -pl atf-tests -am -Dtest=DocumentationPolicyGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+  - id: SPEC-01-CAPABILITY-EVIDENCE-RO
+    status: ACTIVE
+    base: 32df99b441cf311578eea17a0870d2b5c6f1877d
+    expires: 2027-01-03
+    reason: Bind the capability evidence map to the Gradle sources, test levels and collection declarations.
+    proof: mvn -o -B -ntp -pl atf-tests -am -Dtest=DocumentationPolicyGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+```
+
+</details>
