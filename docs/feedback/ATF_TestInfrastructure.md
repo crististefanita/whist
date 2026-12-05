@@ -43,6 +43,7 @@ The [RAG resume contract](../testing/execution/ATF_QualificationExecution.md#res
 
 The testing guide maps coverage by module. A reader starting with a product capability still has to find the qualifying case and its evidence across several suites. [Testing guide](../testing/ATF_TestingGuide.md)
 
+- Use one short product route in the README that follows public information, a legal card and the visible trick result. Use it to lead into the capability map, then the [information boundary](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/BlindPolicyObservationTest.java) and the [game-rule boundary](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/GameRulesBoundaryTest.java). Link to the owning guide for release qualification and detailed dependency maps.
 - Add one capability map to the testing guide. Cover setup and variants, bids, play and AutoGame, scoring and history, resume, achievements and final standings. Link each criterion to the lowest test level that can prove it, a stable selector and its evidence index.
 - Guard the EN and RO matrix against drift from the Gradle task and collection catalog. Fail when a named selector has no owner or a declared test level is missing from the matrix.
 
