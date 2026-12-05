@@ -43,8 +43,7 @@ Contractul de [reluare RAG](../testing/execution/ATF_QualificationExecution.md#r
 
 Ghidul de testare prezintă acoperirea pe module. Cititorul care pornește de la o funcție a jocului trebuie să găsească scenariul și dovada în mai multe suite. [Ghidul de testare](../testing/ATF_TestingGuide.md)
 
-- Arată în README un parcurs scurt de la informația publică la o carte permisă și la rezultatul vizibil al levatei. Leagă-l de harta funcțiilor, apoi de [granița informației](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/BlindPolicyObservationTest.java) și de [granița regulilor de joc](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/GameRulesBoundaryTest.java). Trimite cititorul la ghidul responsabil pentru calificarea versiunilor și hărțile detaliate de dependențe.
-- Adaugă o hartă a funcțiilor în ghidul de testare. Acoperă setările și variantele, licitarea, jocul și AutoGame, scorul și istoricul, reluarea, realizările și clasamentul final. Leagă fiecare criteriu de cel mai jos nivel care îl poate demonstra, de un selector stabil și de indexul dovezii.
+- Extinde [harta funcțiilor](../testing/ATF_TestingGuide.md#one-trick-proof) pentru comportamentele de produs rămase. Acoperă setările și variantele, licitarea, jocul și AutoGame, scorul și istoricul, reluarea, realizările și clasamentul final. Leagă fiecare criteriu de cel mai jos nivel care îl poate demonstra, de un selector stabil și de indexul dovezii.
 - Verifică prin guvernanță concordanța matricei EN și RO cu taskul Gradle și catalogul de colecții. Respinge selectorii fără responsabil și nivelurile declarate care lipsesc din matrice.
 
 <a id="spec-03"></a>

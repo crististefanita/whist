@@ -89,6 +89,18 @@ Rândurile descriu granițe executabile, nu adnotări Maven. Proprietatea setulu
 | Admitere și publicare | Respinge matricele sau planurile lungi înainte de pornire, apoi reconciliază rundele reale și referințele imaginilor înaintea publicării HTML. |
 | Limita randării | Planurile egale ale politicii nu califică desenarea nativă a fonturilor. [Continuitate și contractul adaptoarelor](components/ATF_TableContinuity.md) |
 
+<a id="one-trick-proof"></a>
+
+### O levată de la decizie la afișare
+
+Urmărește rezultatul levatei la trei niveluri. Componenta Android verifică starea colectării înainte de randare.
+
+| Etapă | Ce demonstrează verificarea existentă |
+| --- | --- |
+| Informație publică | [Observația politicii de joc](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/BlindPolicyObservationTest.java) verifică accesul la mâna jucătorului curent și la starea publică a locurilor. |
+| Carte permisă și câștigător | [Regulile jocului](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/GameRulesTest.java) verifică urmarea culorii și alegerea câștigătorului cu și fără atu. |
+| Starea rezultatului afișat | [Colectarea levatei pe Android](../../whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/CompletedTrickOwnershipComponentTest.java) verifică păstrarea cărților și a câștigătorului stabilit de motor. |
+
 ### Scor, istoric și reluare
 
 | Nivel | Ce verifică |

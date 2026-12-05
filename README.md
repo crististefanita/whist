@@ -4,6 +4,8 @@
 
 Whist Lab este un joc local de levate pentru 3–6 jucători și un laborator pentru verificarea regulilor, interfețelor și politicilor sale de joc. Edițiile Android și browser folosesc același motor Java; proiectul păstrează corectitudinea jocului, comportamentul randat și calificarea livrării ca responsabilități de verificare distincte.
 
+O mutare pornește de la mâna jucătorului și de la cărțile deja jucate public. Jucătorul urmează culoarea dacă poate. Motorul stabilește câștigătorul levatei și cine deschide următoarea levată. [Regulile jocului](docs/game/README.md) · [Dovezi pentru o levată](docs/testing/ATF_TestingGuide.md#one-trick-proof)
+
 ## Jocul
 
 - **[Descarcă APK 0.26.0](https://github.com/crististefanita/whist/releases/download/v0.26.0/WhistLab-0.26.0.apk)**
