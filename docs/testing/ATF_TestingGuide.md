@@ -4,6 +4,8 @@
 
 Choose a test by the boundary that can fail, then select the collection that owns it. This guide maps Whist's modules to executable verification, including the different conventions used by Maven, Gradle and the browser adapter. The [test strategy](README.md) remains the normative owner of risk and acceptance policy; this matrix provides the implementation map.
 
+Start with the [capability map](#capability-evidence) to follow a game behavior to its test and evidence.
+
 Android delivery and Web deployment are active, with distinct qualification owners. iOS has a separate local native simulator path, while its release qualification remains parked. A JVM bridge test does not qualify native execution, display parity or the complete iOS application.
 
 ```mermaid
@@ -89,6 +91,36 @@ These rows describe executable boundaries, not Maven annotations. Source-set own
 | Admission and publication | Reject matrices or long plans before startup, then reconcile actual rounds and image references before HTML publication. |
 | Rendering limit | Equal policy plans do not qualify native font painting. [Continuity and adapter contract](components/ATF_TableContinuity.md) |
 
+### Consumed binary libraries
+
+| Library | Local verification | Ownership limit |
+|---|---|---|
+| Core | Public API and binary identity through Maven consumers. | Producer unit/component suites are outside the local reactor. |
+| Reporting | Captured inputs, original comparisons, English Extent structure and exact invocation coverage. | HTML presence alone does not prove interactive readability or a fresh application journey. |
+| Console | Consumer integration and diagnostics. | Consumer tests do not replace the producer's source tests. |
+| Mock | Consumer behavior with deliberately controlled boundaries. | Mocked outcomes remain explicit inputs, never fabricated live evidence. |
+| Test Kit | Layer, assertion and suite contracts through local consumers. | The versioned JAR/POM pair defines the local dependency. |
+
+The [binary library index](../../lib/README.md) owns versions and provenance. Shared UI source modules remain in this checkout; exported AAR/JAR consumers verify the same delivered bytes and test archive instead of copying producer sources.
+
+<a id="capability-evidence"></a>
+
+## Product capabilities and evidence
+
+Start with a player-visible behavior. Each row links to the smallest existing check that can prove the stated boundary.
+
+| Capability | Level and task | Existing proof | Evidence |
+| --- | --- | --- | --- |
+| Setup and variants · Defaults and retained choices for the selected game profile | Component · `:app:testDebugDisplayComponents` | [Source case](../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/MatchSetupComponentTest.java) | [Component receipts](components/ATF_GradleComponents.md#acceptance-and-retention) |
+| Bids · Legal recommendation and manual selection at each seat | Component · `:app:testDebugBiddingComponents` | [Source case](../../whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/HumanBidMatrixComponentTest.java) | [Component receipts](components/ATF_GradleComponents.md#acceptance-and-retention) |
+| Play · Following suit, mandatory trump and trick winner | Component · `:game-core:quickRegressionTest` | [Source case](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistRulesTest.java) | [Component receipts](components/ATF_GradleComponents.md#acceptance-and-retention) |
+| AutoGame · Automatic play stops at the current hand’s score | Component · `:app:testDebugCommandsComponents` | [Source case](../../whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/AutoGameHandComponentTest.java) | [Component receipts](components/ATF_GradleComponents.md#acceptance-and-retention) |
+| Scoring · Exact bonus and symmetric penalty across legal outcomes | Unit · `:game-core:unitTest` | [Source case](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/scoring/RomanianScoringUnitTest.java) | [JUnit output](execution/ATF_Collections.md#offline-execution-from-the-project-root) |
+| History · Played hands preserve known score outcomes and unknown legacy values | Component · `:app:testDebugHistoryComponents` | [Source case](../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryOutcomeComponentTest.java) | [Component receipts](components/ATF_GradleComponents.md#acceptance-and-retention) |
+| Resume · A saved checkpoint restores bidding, mid-trick and final scores | Component · `:game-core:regressionSessionTest` | [Source case](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/GameSessionTest.java) | [Component receipts](components/ATF_GradleComponents.md#acceptance-and-retention) |
+| Achievements · A restored hand cannot award progress twice | Component · `:app:testDebugAchievementsComponents` | [Source case](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistContractAchievementsComponentTest.java) | [Component receipts](components/ATF_GradleComponents.md#acceptance-and-retention) |
+| Final standings · Ranking and replay follow the completed match checkpoint | Component · `:app:testDebugCommandsComponents` | [Source case](../../whist-lab-app/app/src/test/java/ro/whistlab/app/persistence/GamePersistenceRankingComponentTest.java) | [Component receipts](components/ATF_GradleComponents.md#acceptance-and-retention) |
+
 <a id="one-trick-proof"></a>
 
 ### One trick from decision to display
@@ -108,18 +140,6 @@ Read the trick outcome at three layers. The Android component verifies the colle
 | Unit | `:game-core:unitTest` verifies score arithmetic with an independent expectation and JUnit output. |
 | Component | Restore a controlled legal checkpoint and compare the named player's bid, tricks, hand points and cumulative total with explicit expected values. Check wrong-seat, wrong-total and stale-hand inputs. Extent retains the input, comparisons and verdict without screenshots. |
 | E2E | Observe the real score or resume route and one representative visible value. Reuse an existing hand or a legal late-game checkpoint, with at most two played hands. |
-
-### Consumed binary libraries
-
-| Library | Local verification | Ownership limit |
-|---|---|---|
-| Core | Public API and binary identity through Maven consumers. | Producer unit/component suites are outside the local reactor. |
-| Reporting | Captured inputs, original comparisons, English Extent structure and exact invocation coverage. | HTML presence alone does not prove interactive readability or a fresh application journey. |
-| Console | Consumer integration and diagnostics. | Consumer tests do not replace the producer's source tests. |
-| Mock | Consumer behavior with deliberately controlled boundaries. | Mocked outcomes remain explicit inputs, never fabricated live evidence. |
-| Test Kit | Layer, assertion and suite contracts through local consumers. | The versioned JAR/POM pair defines the local dependency. |
-
-The [binary library index](../../lib/README.md) owns versions and provenance. Shared UI source modules remain in this checkout; exported AAR/JAR consumers verify the same delivered bytes and test archive instead of copying producer sources.
 
 ## Shared Android–Web contracts
 

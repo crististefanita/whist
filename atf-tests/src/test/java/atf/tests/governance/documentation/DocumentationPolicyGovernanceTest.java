@@ -22,6 +22,28 @@ import static atf.tests.documentation.policy.DocumentationContentPolicy.publicRe
 
 @AtfComponentTest
 class DocumentationPolicyGovernanceTest {
+    @Test void capabilityEvidenceFollowsNativeTestLevelsAndCollections() throws Exception {
+        var root = GovernanceProject.locateProjectRoot();
+        String guide = Files.readString(root.resolve("docs/testing/ATF_TestingGuide.md"));
+        AuditedAssertions.assertEquals(List.of(), CapabilityEvidenceRules.inspect(root, guide),
+                "Capability proofs match the native test owners and levels");
+    }
+
+    @Test void capabilityEvidenceDetectsLostLevelAndMisdirectedTask() throws Exception {
+        var root = GovernanceProject.locateProjectRoot();
+        String guide = Files.readString(root.resolve("docs/testing/ATF_TestingGuide.md"));
+        String tick = "`";
+        String module = "| " + tick + "whist-lab-app/app" + tick + " | — | ";
+        var missingLevel = CapabilityEvidenceRules.inspect(root, guide.replace(module + "✅ |", module + "— |"));
+        AuditedAssertions.assertTrue(missingLevel.stream().anyMatch(finding ->
+                finding.contains("module matrix") && finding.contains("MatchSetupComponentTest")), missingLevel::toString);
+
+        var wrongTask = CapabilityEvidenceRules.inspect(root,
+                guide.replace(":app:testDebugDisplayComponents", ":app:testDebugCommandsComponents"));
+        AuditedAssertions.assertTrue(wrongTask.stream().anyMatch(finding ->
+                finding.contains("native Gradle collection") && finding.contains("MatchSetupComponentTest")), wrongTask::toString);
+    }
+
     @Test void ownPagesDestinationIsPublicationData() {
         String repository = "https://github.com/owner/atf_j4";
         String pages = "https://owner.github.io/atf_j4/";

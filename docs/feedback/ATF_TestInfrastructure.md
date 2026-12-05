@@ -39,12 +39,7 @@ The [RAG resume contract](../testing/execution/ATF_QualificationExecution.md#res
 
 <a id="spec-01"></a>
 
-### SPEC-01 Product capability traceability
-
-The testing guide maps coverage by module. A reader starting with a product capability still has to find the qualifying case and its evidence across several suites. [Testing guide](../testing/ATF_TestingGuide.md)
-
-- Extend the [capability map](../testing/ATF_TestingGuide.md#one-trick-proof) to the remaining product behaviors. Cover setup and variants, bids, play and AutoGame, scoring and history, resume, achievements and final standings. Link each criterion to the lowest test level that can prove it, a stable selector and its evidence index.
-- Guard the EN and RO matrix against drift from the Gradle task and collection catalog. Fail when a named selector has no owner or a declared test level is missing from the matrix.
+[Capability evidence](../testing/ATF_TestingGuide.md#capability-evidence).
 
 <a id="spec-03"></a>
 
@@ -67,3 +62,30 @@ The optional rules report maps skipped XML cases to individual PASS verdicts and
 - Require the original execution receipt, source identity, environment and outcome for each qualifying role. Bind those to the report bytes and to the publication being qualified. Distinguish current source, verified publication and reused evidence in the index.
 - Add component controls for a missing receipt, a substituted commit and qualification without runtime identity. Preserve the failed in-flight step, its last observed state and the original cause in the audit when an action times out.
 - Preserve the original invocation verdict, including SKIP, in the optional rules report. Describe the rules profile taken from the run and prove that mixed PASS and SKIP results reconcile with the suite totals.
+
+<details>
+<summary><strong>Current capability evidence review</strong></summary>
+
+```yaml
+testChanges:
+  - id: SPEC-01-CAPABILITY-EVIDENCE-EN
+    status: ACTIVE
+    base: d4f7925542458de5f2851417ace89b199a1294b2
+    expires: 2027-01-03
+    reason: Bind the capability evidence map to the Gradle sources, test levels and collection declarations.
+    proof: mvn -o -B -ntp -pl atf-tests -am -Dtest=DocumentationPolicyGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+  - id: SPEC-01-CAPABILITY-EVIDENCE-RO
+    status: ACTIVE
+    base: 32df99b441cf311578eea17a0870d2b5c6f1877d
+    expires: 2027-01-03
+    reason: Bind the capability evidence map to the Gradle sources, test levels and collection declarations.
+    proof: mvn -o -B -ntp -pl atf-tests -am -Dtest=DocumentationPolicyGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+```
+
+</details>
