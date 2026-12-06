@@ -861,3 +861,28 @@ Verificările de componente și scenariul de lansare folosesc același cititor d
 - Cele șase metode din `RecordsFixturesComponentTest` au trecut și în modulul Android. Ghidul de analiză statică separă acum pachetul PMD de pașii de verificare.
 
 Raportul Extent al controlului are SHA-256 `f673831f2a7b3d0670053602aa7d62e97667a30b2ed503e324b94676131eb0ac`. [Registrul tehnic](../governance/ATF_TestChangesBaseline.md) identifică selecțiile și sursele protejate.
+
+<details>
+<summary><strong>Controlul publicării Governance Kit</strong></summary>
+```yaml
+testChanges:
+  - id: J4-GOVERNANCE-KIT-G19-MAIN
+    status: ACTIVE
+    base: 0ff073cb309b5c7d455ec8517ab2264bcd212b92
+    expires: 2027-01-03
+    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+  - id: J4-GOVERNANCE-KIT-G19-MAIN-RO
+    status: ACTIVE
+    base: 714e0bc0de9c1b0cec8166fa7124c90eb66221e7
+    expires: 2027-01-03
+    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+
+```
+
+</details>
