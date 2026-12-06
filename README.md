@@ -24,14 +24,14 @@ flowchart LR
     CORE["card-table-core"]
     ANDROID["Android adapter"]
     WEB["Web adapter"]
-    APK["APK"]
+    SCREEN["Android screen"]
     BROWSER["Browser"]
     GAME -->|supplies| CORE
     CORE -->|defines| ANDROID
     CORE -->|defines| WEB
-    ANDROID -->|renders| APK
+    ANDROID -->|renders| SCREEN
     WEB -->|renders| BROWSER
-    WEB -->|packages for| IOS["Local iOS"]
+    WEB -->|renders in| IOS["Local iOS · WKWebView"]
 ```
 
 <details>
@@ -39,7 +39,7 @@ flowchart LR
 
 - The flow describes runtime responsibilities, not build dependencies.
 - The engine validates commands and exposes state; adapters own screen interaction and platform measurements.
-- Android uses the native table UI.
+- The Android adapter renders the native table on screen.
 - The browser runs through a local JVM server or a TeaVM Web Worker; local iOS bundles the complete static interface and engine in WKWebView, without a game backend.
 - The portable geometry and typography contracts require separate rendered checks for fonts, insets and touch targets. [Android–Web contract](atf-ui-browser/README.md#what-android-and-web-share)
 
@@ -150,43 +150,7 @@ The Gradle table describes default-build modules and direct dependencies between
 
 ### From source to release
 
-Build output and acceptance evidence have separate owners. A JVM result establishes the exercised contract; device or browser acceptance requires its own platform observation.
-
-```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
-flowchart LR
-    Gradle["Gradle"]
-    APK["Android APK"]
-    JVM["JVM components"]
-    Maven["Maven ATF"]
-    ReleaseTools["Release tools"]
-    Platform["Android · Web"]
-    Evidence["Assertions"]
-    Gate["Qualification"]
-    Dossier["Dossier"]
-    Gradle -->|packages| APK
-    Gradle -->|tests| JVM
-    Maven -->|checks| Evidence
-    JVM -->|comparisons| Evidence
-    Maven -->|runs| ReleaseTools
-    APK -->|candidate| Gate
-    Platform -->|observations| Evidence
-    Evidence -->|acceptance| Gate
-    ReleaseTools -->|advises only| Gate
-    Gate -->|records| Dossier
-```
-
-<details>
-<summary><strong>Legend — what qualification establishes</strong></summary>
-
-- Gradle builds the Android application and runs JVM checks.
-- Maven adds the ATF modules, Android scenarios and project governance; browser probes follow their own adapter guide.
-- Extent records assertions and diagnostics for the selected checks.
-- A component result does not stand in for painted geometry or device behavior.
-- RAG qualification relates the selected checks to source and candidate identity.
-- The dossier retains APK provenance, qualification and download verification; it is the release record rather than a general project overview. [Qualification contract](docs/testing/ATF_ReleaseQualification.md)
-
-</details>
+[Android delivery workflow](docs/platform/ATF_AndroidDelivery.md#android-release-flow) explains APK production, evidence and qualification.
 
 ## Verification and guides
 

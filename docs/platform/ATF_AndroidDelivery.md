@@ -25,6 +25,48 @@ flowchart LR
 
 </details>
 
+<a id="android-release-flow"></a>
+
+## From source to release
+
+Build output and acceptance evidence have separate owners. JVM checks establish the exercised contract. Device and browser acceptance each need platform observations.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
+flowchart LR
+    Gradle["Gradle"]
+    APK["Android APK"]
+    JVM["JVM components"]
+    Maven["Maven ATF"]
+    ReleaseTools["Release tools"]
+    Platform["Android · Web"]
+    Evidence["Assertions"]
+    Gate["Qualification"]
+    Dossier["Dossier"]
+    Gradle -->|packages| APK
+    Gradle -->|tests| JVM
+    Maven -->|checks| Evidence
+    JVM -->|comparisons| Evidence
+    Maven -->|runs| ReleaseTools
+    APK -->|candidate| Gate
+    Platform -->|observations| Evidence
+    Evidence -->|acceptance| Gate
+    ReleaseTools -->|advises only| Gate
+    Gate -->|records| Dossier
+```
+
+<details>
+<summary><strong>Legend — what qualification establishes</strong></summary>
+
+- Gradle builds the Android application and runs JVM checks.
+- Maven adds the ATF modules, Android scenarios and project governance; browser probes follow their own adapter guide.
+- Extent records assertions and diagnostics for the selected checks.
+- A component result does not stand in for painted geometry or device behavior.
+- RAG qualification relates the selected checks to source and candidate identity.
+- The dossier retains APK provenance, qualification and download verification; it is the release record rather than a general project overview. [Qualification contract](../testing/ATF_ReleaseQualification.md)
+
+</details>
+
 ## Delivery conditions
 
 - Read package identity, SDK levels and version from the application's [Gradle configuration](../../whist-lab-app/app/build.gradle).
