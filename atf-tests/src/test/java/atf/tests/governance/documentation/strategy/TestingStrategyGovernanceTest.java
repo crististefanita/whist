@@ -17,19 +17,21 @@ import static org.junit.jupiter.api.Assertions.*;
 @AtfComponentTest
 class TestingStrategyGovernanceTest {
     @Test void oneStrategyOwnerServesAllReleasesAndGenericTestingGuides() throws Exception {
-        Path root = GovernanceProject.locateProjectRoot(), owner = root.resolve("docs/testing/README.md");
-        var owners = new ArrayList<Path>();
+        Path root = GovernanceProject.locateProjectRoot();
+        var owners = new ArrayList<String>();
         for (Path file : GovernanceProject.markdown(root)) {
             String text = Files.readString(file);
-            if (text.contains(TestingStrategyRules.OWNER)) owners.add(file);
+            if (text.contains(TestingStrategyRules.OWNER)) owners.add(root.relativize(file).toString().replace('\\', '/'));
             if (file.startsWith(root.resolve("docs/testing")))
                 AuditedAssertions.assertEquals(java.util.List.of(), TestingStrategyRules.violations(text), file.toString());
         }
-        AuditedAssertions.assertEquals(java.util.List.of(owner), owners, "The strategy has one declared normative owner");
+        String index = Files.readString(root.resolve("docs/testing/README.md"));
+        AuditedAssertions.assertTrue(TestingStrategyRules.hasCanonicalRoute(index, owners),
+                "The index links to the sole normative strategy. Declared owners: " + owners);
     }
 
     @Test void everyDeclaredTestRootHasAnExplanationLinkedToTheSameStrategy() throws Exception {
-        Path root = GovernanceProject.locateProjectRoot(), strategy = root.resolve("docs/testing/README.md");
+        Path root = GovernanceProject.locateProjectRoot(), index = root.resolve("docs/testing/README.md");
         var entries = new TreeSet<Path>();
         for (var source : AtfJavaSourceInventory.roots(root)) if (source.test()) entries.add(entry(source.directory()));
         for (var source : GovernanceProject.policy(root).path("additionalSourceRoots")) if (source.path("test").asBoolean())
@@ -37,9 +39,20 @@ class TestingStrategyGovernanceTest {
         AuditedAssertions.assertFalse(entries.isEmpty());
         for (Path readme : entries) {
             AuditedAssertions.assertTrue(Files.isRegularFile(readme), "Test root needs its catalogue: " + readme);
-            String href = readme.getParent().relativize(strategy).toString().replace('\\', '/');
-            AuditedAssertions.assertTrue(Files.readString(readme).contains("(" + href + ")"), "Link the common strategy: " + readme);
+            String href = readme.getParent().relativize(index).toString().replace('\\', '/');
+            AuditedAssertions.assertTrue(Files.readString(readme).contains("(" + href + ")"), "Link the testing index: " + readme);
         }
+    }
+
+    @Test void indexHasOneCanonicalOwnerAndRejectsLegacyOrMissingOwnership() {
+        String index = "[Strategy]" + TestingStrategyRules.INDEX_LINK;
+        var canonical = java.util.List.of(TestingStrategyRules.CANONICAL);
+        AuditedAssertions.assertTrue(TestingStrategyRules.hasCanonicalRoute(index, canonical));
+        AuditedAssertions.assertFalse(TestingStrategyRules.hasCanonicalRoute("[Strategy](README.md)", canonical));
+        AuditedAssertions.assertFalse(TestingStrategyRules.hasCanonicalRoute("<!-- " + index + " -->", canonical));
+        AuditedAssertions.assertFalse(TestingStrategyRules.hasCanonicalRoute(index, java.util.List.of()));
+        AuditedAssertions.assertFalse(TestingStrategyRules.hasCanonicalRoute(index,
+                java.util.List.of(TestingStrategyRules.CANONICAL, "docs/testing/README.md")));
     }
 
     private static Path entry(Path source) {
