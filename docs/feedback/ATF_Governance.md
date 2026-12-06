@@ -860,3 +860,28 @@ The component checks and release scenario share the reader in `records.history`.
 - All six `RecordsFixturesComponentTest` methods also passed in the Android module. The static analysis guide now separates the PMD package choice from the verification steps.
 
 The control’s Extent report SHA-256 is `c12e5f23c60697f6f3131d1c776fbae25fc46b13fc92b412c285ea8b5c0542ee`. The [technical register](../governance/ATF_TestChangesBaseline.md) identifies the selected checks and protected sources.
+
+<details>
+<summary><strong>Governance Kit publication control</strong></summary>
+```yaml
+testChanges:
+  - id: J4-GOVERNANCE-KIT-G19-MAIN
+    status: ACTIVE
+    base: 0ff073cb309b5c7d455ec8517ab2264bcd212b92
+    expires: 2027-01-03
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+  - id: J4-GOVERNANCE-KIT-G19-MAIN-RO
+    status: ACTIVE
+    base: 714e0bc0de9c1b0cec8166fa7124c90eb66221e7
+    expires: 2027-01-03
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+
+```
+
+</details>
