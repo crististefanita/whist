@@ -313,7 +313,7 @@ class ReleaseArtifactLayoutGovernanceTest {
     }
 
     @Test void theTestingStrategyLinksTheCatalogWithoutFixingAReleaseOrItsResults() throws Exception {
-        String strategy = Files.readString(GovernanceProject.locateProjectRoot().resolve("docs/testing/README.md"));
+        String strategy = Files.readString(GovernanceProject.locateProjectRoot().resolve("docs/testing/ATF_TestingStrategy.md"));
         AuditedAssertions.assertTrue(strategy.contains("(../../release/README.md)"));
         AuditedAssertions.assertTrue(strategy.contains("(../../release/index.json)"));
         AuditedAssertions.assertFalse(Pattern.compile("\\b[0-9]+\\.[0-9]+\\.[0-9]+\\b").matcher(strategy).find(), "The strategy must not fix the current release");
