@@ -25,6 +25,48 @@ flowchart LR
 
 </details>
 
+<a id="android-release-flow"></a>
+
+## De la surse la livrare
+
+Ieșirile buildului și dovezile de acceptanță au responsabili separați. Verificarea JVM demonstrează contractul exercitat. Dispozitivul și browserul cer observații de platformă.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
+flowchart LR
+    Gradle["Gradle"]
+    APK["Android APK"]
+    JVM["Componente JVM"]
+    Maven["Maven ATF"]
+    ReleaseTools["Unelte de release"]
+    Platform["Android · Web"]
+    Evidence["Aserțiuni"]
+    Gate["Calificare"]
+    Dossier["Dosar"]
+    Gradle -->|împachetează| APK
+    Gradle -->|testează| JVM
+    Maven -->|verificări| Evidence
+    JVM -->|comparații| Evidence
+    Maven -->|rulează| ReleaseTools
+    APK -->|candidat| Gate
+    Platform -->|observații| Evidence
+    Evidence -->|acceptanță| Gate
+    ReleaseTools -->|recomandă| Gate
+    Gate -->|păstrează| Dossier
+```
+
+<details>
+<summary><strong>Legendă — ce demonstrează calificarea</strong></summary>
+
+- Gradle construiește aplicația Android și rulează verificări JVM.
+- Maven adaugă modulele ATF, scenariile Android și guvernanța proiectului; probele de browser urmează ghidul adaptorului lor.
+- Extent înregistrează aserțiuni și diagnostice pentru verificările selectate.
+- Un rezultat de componentă nu înlocuiește geometria pictată sau comportamentul pe dispozitiv.
+- Calificarea RAG asociază verificările selectate cu identitatea sursei și a candidatului.
+- Dosarul păstrează proveniența APK, calificarea și verificarea descărcării; este evidența versiunii, fără a deveni o prezentare generală a proiectului. [Contract de calificare](../testing/ATF_ReleaseQualification.md)
+
+</details>
+
 ## Condiții de livrare
 
 - Citiți identitatea pachetului, SDK-urile și versiunea din [configurația Gradle a aplicației](../../whist-lab-app/app/build.gradle).
