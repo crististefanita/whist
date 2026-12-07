@@ -18,14 +18,6 @@ The [implementation-language contract](../governance/source/ATF_SourceLanguage.m
 
 [Package responsibilities](../governance/source/ATF_Packages.md), [quality governance](../governance/README.md) and [documentation practices](../governance/ATF_Documentation.md) own the implemented contracts. [Declaration spacing](../governance/source/ATF_Packages.md#declaration-spacing) is enforced through the shared JVM inventory and CLI; it is a maintained rule, not an open TODO. [Browser test boundaries](../../atf-ui-browser/tests/README.md#diagnostic-runner-boundaries) separate controlled components from rendered journeys.
 
-- **Open — JVM source governance.** Both `atf.tests.governance.documentation` and the `atf.release.tools` test package
-  contain nine Java files against a limit of eight. Move `CapabilityEvidenceRules` into
-  `atf.tests.governance.documentation.capability` while preserving its test consumer and the production API. Group
-  LangGraph tests under `atf.release.tools.recovery` and update the suites, catalog and `testChanges` selectors
-  together when a JUnit identity moves. Insert the required blank line before `assertDocumentText` in
-  `ReleaseRagPlatformGovernanceTest.java`. Close when `GOV-COHESION` and `GOV-METHOD-SPACING` pass on a clean
-  checkout under the existing policy.
-
 ## Qualification of claims and launchers
 
 [Proof admission](../governance/ATF_TestChanges.md#independent-proof-domains), [collection execution](../testing/execution/ATF_CollectionExecution.md) and [evidence selection](../testing/execution/ATF_ReleaseEvidence.md) own the stable rules.

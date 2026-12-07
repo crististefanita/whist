@@ -1,17 +1,20 @@
-# Consumption of common libraries
+# Platforms and library integration
+
+<a id="consumption-of-common-libraries"></a>
 
 ## Overview
 
-The project consumes Core, Reporting, Console, Mock and Test Kit as versioned JAR/POM pairs. Its reactor owns Validation, Android infrastructure and local integration checks; library implementation and native tests remain with the producer.
+Whist delivers an Android APK and a browser app. Native iOS engineering has a separate simulator workflow. The Maven reactor verifies the shared library contracts that Whist uses.
 
 ## Complementary guides
 
-- [Library contracts and ownership](../../lib/README.md) explains the shared responsibility and the separate acceptance of consumers.
-- [Integration contract](ATF_Integration.md) defines binary identity, adapters and synchronisation.
-- [Android delivery](ATF_AndroidDelivery.md) explains APK build, publication and installation, including persistence. [Anonymous access verification](ATF_AndroidDelivery.md#anonymous-access-and-public-route) covers the public route and diagnosis of HTTP 404.
-- [Local iOS scope](ATF_iOSDelivery.md) separates simulator engineering from parked signing and distribution; the [native guide](../../ios/README.md) owns staging, installation and test selection.
-- [Release retention](ATF_ReleaseRetention.md) separates local candidate, publication and retirement of previous versions.
-- [Browser presentation](ATF_BrowserPresentation.md) owns responsive geometry, typography, lifecycle and browser verification; [the module](../../atf-ui-browser/README.md) owns transport, installation and package identity.
+| What are you working on? | Owning guide | Scope |
+|---|---|---|
+| Android APK | [Android delivery](ATF_AndroidDelivery.md) · [Anonymous access verification](ATF_AndroidDelivery.md#anonymous-access-and-public-route) | Build, publication, installation, saved data and HTTP 404 diagnosis. |
+| Web app | [Browser presentation](ATF_BrowserPresentation.md) · [Browser module](../../atf-ui-browser/README.md) | Responsive geometry, typography, lifecycle, transport, installation and package identity. |
+| Native iOS | [Local iOS scope](ATF_iOSDelivery.md) · [Native guide](../../ios/README.md) | Simulator staging, installation and tests. Signing and distribution remain parked. |
+| Shared libraries | [Library contracts and ownership](../../lib/README.md) · [Integration contract](ATF_Integration.md) | Producer and consumer responsibilities, adapters, binary identity and synchronization. |
+| Release history | [Release retention](ATF_ReleaseRetention.md) | Local candidate, publication and retirement of older versions. |
 
 ## Responsibilities
 
@@ -21,7 +24,7 @@ flowchart LR
     PRODUCER["Producer"] -->|packages| PAIR["JAR and POM"]
     PAIR -->|identifies| LIB["Local artifact"]
     LIB -->|exposes| API["Public contract"]
-    ADAPTER["Android adapter"] -->|consumes| API
+    ADAPTER["Whist consumer"] -->|consumes| API
     CHECK["Local acceptance"] -->|checks| LIB
 ```
 
@@ -29,7 +32,7 @@ flowchart LR
 <summary><strong>Legend: separate implementation and acceptance</strong></summary>
 
 - The producer qualifies implementation and native tests.
-- The consumer verifies delivered bytes and contracts used by its adapters; an offline result does not establish on-device interaction.
+- Whist verifies delivered bytes and the contracts it consumes. On-device interaction has its own acceptance checks.
 
 </details>
 
@@ -40,13 +43,14 @@ flowchart LR
 | Console | Event formatting and JUnit cycle projection | JUnit integration has an optional Kit dependency; consumers declare Kit when using that integration. |
 | Mock | Deterministic HTTP transport replacement and exact matching | The data and the scenario catalogue belong to the consumer; they do not simulate the engine of the game. |
 | Test Kit | Execution configuration and JUnit extensions | Whist suites and selections remain local. |
+| Governance Kit | Reusable documentation and source checks | Whist owns its scope, policy and JUnit acceptance. [Governance Kit guide](../../lib/README.Governance.md) |
 
 Console and Mock do not depend on Reporting, Validation or application modules. The published POM fixes the dependence of the library, independent of the local reactor version.
 
 ## Identity and integrity
 
 - [Root POM](../../pom.xml) selects the actual coordinates and versions.
-- `lib` contains one physical JAR/POM pair for each library, directly in the directory, along with the README index, the five user guides and the provenance manifest.
+- `lib` contains one physical JAR/POM pair per declared library, alongside the guide index and provenance manifest.
 - [`library-provenance.json`](../../lib/library-provenance.json) records library hashes, producer inputs, the native-test catalog and the current acceptance reference beside the distributed binaries.
 - The JAR-embedded POM matches the adjacent published POM byte for byte.
 - Parallel sources, additional versions, incomplete pairs and nested artifact stores are rejected.

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Java 21 and Maven; five thin JARs, with transitive dependencies declared in their POMs. These guides are usable without the producer's source code.
+Whist uses Java 21 and Maven. Each library has a JAR/POM pair that declares its dependencies. The guides explain how to verify the delivered contracts.
 
 | Guide | Artifact, group `atf.api` | Use |
 |---|---|---|
@@ -11,6 +11,7 @@ Java 21 and Maven; five thin JARs, with transitive dependencies declared in thei
 | [Console](README.Console.md) | `atf-console` | Maven and IntelliJ diagnostics. |
 | [Mock](README.Mock.md) | `atf-mock` | Components and offline HTTP contracts. |
 | [Test Kit](README.TestKit.md) | `atf-test-kit` · audit and a neutral JUnit lifecycle | Classification, comparisons and test support. |
+| [Governance Kit](README.Governance.md) | `atf-governance-kit` | Reusable documentation and source checks. |
 
 ## Integration
 
@@ -36,7 +37,7 @@ For example, declare `atf.api:atf-reporting:<versiunea din POM>` as a dependency
 
 ## Identity and verification
 
-- One JAR/POM pair per library, the index and five guides, directly in lib.
+- `lib` holds one JAR/POM pair per library, the guide index and the provenance manifest.
 - In ATF, pom.xml selects versions; [library provenance](library-provenance.json) records hashes and origin beside the distributed binaries.
 - Governance and acceptance run in TMP; each consumer verifies its own profile and classpath.
 
@@ -49,6 +50,7 @@ For example, declare `atf.api:atf-reporting:<versiunea din POM>` as a dependency
 | Console | [Minimal example](README.Console.md#minimal-example) | Visible message or disabled console, according to the explicit policy. |
 | Mock | [Minimal example](README.Mock.md#minimal-example) | Configuration and request produce the declared response or fallback. |
 | Test Kit | [Minimal example](README.TestKit.md#minimal-example) | One evaluated comparison, PASS/FAIL and the original JUnit cause. |
+| Governance Kit | [Verifiable contract](README.Governance.md#verifiable-contract) | Reject an invalid source inventory and retain the rule, location and repair hint. |
 
 First verify compilation against the physical JAR/POM pairs, then the snippet's behavior. Qualify application contracts, real transport and interactive presentation separately in the consumer.
 

@@ -6,6 +6,7 @@ import atf.testkit.AtfComponentTest;
 import atf.tests.documentation.DocumentationInventory;
 import atf.tests.documentation.DocumentationGovernanceSupport;
 import atf.tests.documentation.DocumentationGovernance;
+import atf.tests.governance.documentation.capability.CapabilityEvidenceRules;
 import atf.tests.governance.documentation.support.DocumentationAssertions;
 import atf.tests.governance.support.GovernanceProject;
 import org.junit.jupiter.api.Test;

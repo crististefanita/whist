@@ -192,23 +192,20 @@ When moving a case, compare its Extent receipts by method, parameterized invocat
 
 ```mermaid
 flowchart LR
-    SNAP[Snapshot TMP] -->|select| TEST[Selected tests]
-    TEST -->|report| EXT[Extent and Receipt]
-    EXT -->|tie| APK[APK and identity]
-    APK -->|qualifies| RAG[RAG read-only]
-    RAG -->|block| FIX[TMP correction]
-    FIX -->|resume| TEST
-    RAG -->|accept| REVIEW[Human review]
-    REVIEW -->|promote| MAIN[Identical source tree]
-    MAIN -->|publishes| PUB[Check download]
+    PINNED["Pinned source"] -->|build and verify| DOSSIER["Prepared dossier"]
+    DOSSIER -->|failing gate| BLOCKED["Blocked"]
+    BLOCKED -->|requalify the correction| PINNED
+    DOSSIER -->|admitted evidence| READY["Ready for human review"]
+    READY -->|operator reviews| APPROVED["Approved for publication"]
+    APPROVED -->|publish and verify download| PUBLISHED["Published and verified"]
 ```
 
 <details>
-<summary><strong>Legend: candidate's stages and responsibilities</strong></summary>
+<summary><strong>Legend — candidate state and decision owner</strong></summary>
 
 - The APK source snapshot is the reference for comparing suite inputs.
-- RAG verifies receipts, hashes and provenance; the release owner compares the complete inventory and justifies risk-based selection.
-- The verdict permits human review before promotion and publication.
+- RAG checks the selected evidence, receipts, hashes and provenance.
+- The operator reviews `READY_FOR_HUMAN_REVIEW` before promotion. Publication retains the verified download URL and hash.
 
 </details>
 

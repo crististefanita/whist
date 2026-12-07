@@ -5282,6 +5282,107 @@ testChanges:
 
 </details>
 
+<details>
+<summary><strong>Reviewed controls — JVM ownership and Android version</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-JVM-OWNERSHIP-EN
+    status: VERIFIED
+    base: 27dfcc6d57224df957a12145fd8b6afdd33cda2e
+    expires: 2027-01-06
+    reason: Repair package cohesion and declaration spacing, preserve existing suite ownership and verify the regenerated reader topology and documented release order.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries,DocumentationPolicyGovernanceTest#capabilityEvidenceFollowsNativeTestLevelsAndCollections,AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses,LangGraphReleaseHardStopComponentTest#recoversSealedStagesAfterForcedTermination,ReleaseRagPlatformGovernanceTest#releaseGuideExplainsTempQualificationBeforePromotionAndCanonicalReporting,AtfSourceQualityGovernanceTest#lexicalGuardFindsRealViolationsAndIgnoresExamples,DocumentationPolicyGovernanceTest#capabilityEvidenceDetectsLostLevelAndMisdirectedTask,AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,LangGraphReleaseRecoveryComponentTest#rejectsTamperedOrForeignRecoveryBeforeCommands,LangGraphReleaseHardStopComponentTest#excludesLiveCommandsBeforeRetryingUnacceptedStage" -Dsurefire.failIfNoSpecifiedTests=false test'
+    allowDelete: true
+    checks:
+      positive:
+        - atf.tests.governance.source.AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries
+        - atf.tests.governance.documentation.DocumentationPolicyGovernanceTest#capabilityEvidenceFollowsNativeTestLevelsAndCollections
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses
+        - atf.release.tools.recovery.LangGraphReleaseHardStopComponentTest#recoversSealedStagesAfterForcedTermination
+        - atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest#releaseGuideExplainsTempQualificationBeforePromotionAndCanonicalReporting
+      negative:
+        - atf.tests.governance.source.AtfSourceQualityGovernanceTest#lexicalGuardFindsRealViolationsAndIgnoresExamples
+        - atf.tests.governance.documentation.DocumentationPolicyGovernanceTest#capabilityEvidenceDetectsLostLevelAndMisdirectedTask
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+        - atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest#rejectsTamperedOrForeignRecoveryBeforeCommands
+        - atf.release.tools.recovery.LangGraphReleaseHardStopComponentTest#excludesLiveCommandsBeforeRetryingUnacceptedStage
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/scripts/README.md
+      - release-tools/src/test/java/atf/release/tools/LangGraphReleaseHardStopComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseHardStopComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+  - id: GOV-JVM-OWNERSHIP-RO
+    status: VERIFIED
+    base: 1254df4e430ed686f5722a41c111c21ee3b447f9
+    expires: 2027-01-06
+    reason: Repair package cohesion and declaration spacing, preserve existing suite ownership and verify the regenerated reader topology and documented release order.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries,DocumentationPolicyGovernanceTest#capabilityEvidenceFollowsNativeTestLevelsAndCollections,AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses,LangGraphReleaseHardStopComponentTest#recoversSealedStagesAfterForcedTermination,ReleaseRagPlatformGovernanceTest#releaseGuideExplainsTempQualificationBeforePromotionAndCanonicalReporting,AtfSourceQualityGovernanceTest#lexicalGuardFindsRealViolationsAndIgnoresExamples,DocumentationPolicyGovernanceTest#capabilityEvidenceDetectsLostLevelAndMisdirectedTask,AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,LangGraphReleaseRecoveryComponentTest#rejectsTamperedOrForeignRecoveryBeforeCommands,LangGraphReleaseHardStopComponentTest#excludesLiveCommandsBeforeRetryingUnacceptedStage" -Dsurefire.failIfNoSpecifiedTests=false test'
+    allowDelete: true
+    checks:
+      positive:
+        - atf.tests.governance.source.AtfSourceQualityGovernanceTest#sourcesRespectPackagePathsImportsAndProductionBoundaries
+        - atf.tests.governance.documentation.DocumentationPolicyGovernanceTest#capabilityEvidenceFollowsNativeTestLevelsAndCollections
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses
+        - atf.release.tools.recovery.LangGraphReleaseHardStopComponentTest#recoversSealedStagesAfterForcedTermination
+        - atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest#releaseGuideExplainsTempQualificationBeforePromotionAndCanonicalReporting
+      negative:
+        - atf.tests.governance.source.AtfSourceQualityGovernanceTest#lexicalGuardFindsRealViolationsAndIgnoresExamples
+        - atf.tests.governance.documentation.DocumentationPolicyGovernanceTest#capabilityEvidenceDetectsLostLevelAndMisdirectedTask
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+        - atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest#rejectsTamperedOrForeignRecoveryBeforeCommands
+        - atf.release.tools.recovery.LangGraphReleaseHardStopComponentTest#excludesLiveCommandsBeforeRetryingUnacceptedStage
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/scripts/README.md
+      - release-tools/src/test/java/atf/release/tools/LangGraphReleaseHardStopComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseHardStopComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+  - id: WHIST-027-ANDROID-VERSION-EN
+    status: VERIFIED
+    base: 27dfcc6d57224df957a12145fd8b6afdd33cda2e
+    expires: 2027-01-06
+    reason: Increase the Android code and version for the next eligible minor release under the diff-based version policy.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=ReleaseVersionComponentTest#theApplicationUsesTheDeclaredPatchReleaseConvention,ReleaseVersionComponentTest#aChangeRiskCannotClaimAnIncorrectVersionIncrement" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.versioning.ReleaseVersionComponentTest#theApplicationUsesTheDeclaredPatchReleaseConvention
+      negative:
+        - atf.tests.governance.documentation.release.versioning.ReleaseVersionComponentTest#aChangeRiskCannotClaimAnIncorrectVersionIncrement
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-027-ANDROID-VERSION-RO
+    status: VERIFIED
+    base: 1254df4e430ed686f5722a41c111c21ee3b447f9
+    expires: 2027-01-06
+    reason: Increase the Android code and version for the next eligible minor release under the diff-based version policy.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=ReleaseVersionComponentTest#theApplicationUsesTheDeclaredPatchReleaseConvention,ReleaseVersionComponentTest#aChangeRiskCannotClaimAnIncorrectVersionIncrement" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.versioning.ReleaseVersionComponentTest#theApplicationUsesTheDeclaredPatchReleaseConvention
+      negative:
+        - atf.tests.governance.documentation.release.versioning.ReleaseVersionComponentTest#aChangeRiskCannotClaimAnIncorrectVersionIncrement
+    paths:
+      - whist-lab-app/app/build.gradle
+```
+
+</details>
+
 <a id="gov-shared-source-hardening"></a>
 <details>
 <summary><strong>English branch: shared algorithms and source-batch qualification</strong></summary>

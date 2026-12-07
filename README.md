@@ -218,7 +218,7 @@ flowchart LR
 
 | Question | Guide |
 |---|---|
-| Which checks should run? | [Test strategy](docs/testing/README.md) · [Module × level matrix](docs/testing/ATF_TestingGuide.md#detailed-module--test-level-matrix) · [Collections](docs/testing/execution/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
+| Which checks should run? | [Test strategy](docs/testing/ATF_TestingStrategy.md) · [Module × level matrix](docs/testing/ATF_TestingGuide.md#detailed-module--test-level-matrix) · [Collections](docs/testing/execution/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
 | Where is the evidence for the latest delivery? | [Android release audit](release/README.md#reading-the-audit) · [Web test dossier](release/WEB/README.md) |
 | What protects code and documentation? | [Quality governance](docs/governance/README.md) · [Documentation standard](docs/governance/ATF_Documentation.md) |
 | Where do configuration and generated paths belong? | [Project configuration](config/README.md) · [Execution and reuse](docs/testing/execution/ATF_CollectionExecution.md) |

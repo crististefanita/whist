@@ -226,7 +226,7 @@ Preserve the `atf-publication` HTML marker when adding the commit-pinned audit l
 | `release/<versionName>/reports/README.md` | Explains selected tests, reports, results and qualification limits. |
 | Manifest and directory metadata | Bind `versionName`, tag, assets, checksums and notes; relative paths start at the version directory. |
 | Reports, captures, results and logs in `reports/` | Retain identified executions, negative diagnostics and labeled copies; local links start at that subdirectory. |
-| [Test strategy](../testing/README.md) | Owns shared selection principles independently of release versions. |
+| [Test strategy](../testing/ATF_TestingStrategy.md) | Owns shared selection principles independently of release versions. |
 
 - Qualify the new external candidate before retiring editions older than the immediate predecessor. Update catalog and index after identity verification; canonical `release/` retains both editions and their APKs.
 - Move reports and supporting files together, compare hashes and repair active references. Preserve the meaning of captured absolute paths and historical commit URLs.

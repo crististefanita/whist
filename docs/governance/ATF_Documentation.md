@@ -73,8 +73,8 @@ The purpose, responsibility and the main limit remain visible. The secondary det
 
 The main README guides the reader to the product, source code and verification.
 
-- Presents the game and provides the Android edition page and direct download, according to [contract of delivery](../testing/ATF_ReleaseQualification.md#public-readme-contract).
-- Just below the download, show the path through build, verification, and delivery. The engine map explains the platforms and state ownership separately. The table complements the responsibilities and leads to the documents of the modules.
+- Present the game with the direct APK download and the browser link. Identify the current APK as specified by the [public README contract](../testing/ATF_ReleaseQualification.md#public-readme-contract).
+- Place the shared engine and platform map immediately after the game links. Use the module table to explain responsibilities and link to each owner. Keep the full build, qualification and publication workflow in the [delivery guide](../platform/ATF_AndroidDelivery.md#android-release-flow).
 - After the map, provide a short local check and links to strategy, governance, and qualification. The rules of the game, the publication steps and the results have their own guides and folders.
 
 Verify the map against the [Maven reactor](../../pom.xml), [Gradle modules](../../whist-lab-app/settings.gradle) and the configuration of each consuming module. Build declarations define the scope of test dependencies. [Map governance](../../atf-tests/src/test/java/atf/tests/governance/documentation/factual/DocumentedModuleMapGovernanceTest.java) checks modules, direct dependencies and application edges for omissions, incorrect scopes and reversed relationships.

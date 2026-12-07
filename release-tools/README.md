@@ -2,33 +2,30 @@
 
 ## Overview
 
-`release-tools` is the Maven-owned boundary for release policy, release gates and delivery adapters. It is the single operational entry point for RAG review, signed APK preparation, publication, download verification and local release projection. It calls shared ATF engines through their owner interfaces; it does not copy or absorb the test runner, Android device infrastructure, game modules or reporting library.
+`release-tools` owns release policy, signing continuity, verdict admission and delivery adapters. Shared ATF modules supply test execution, Android observations and report rendering.
 
 ```mermaid
 flowchart LR
-    SOURCE["Pinned source and candidate"] -->|qualifies| RUNNER["Shared ATF qualification runner"]
-    RUNNER -->|seals evidence| EVIDENCE["Test and release evidence"]
-    EVIDENCE -->|assesses| ENGINE["Shared RAG evidence engine"]
-    ENGINE -->|cites| VERDICT["Advisory verdict"]
-    VERDICT -->|checks| JAVA["release-tools Java gates"]
-    JAVA -->|presents| HUMAN["Human review"]
-    HUMAN -->|authorizes| SIGN["APK build and signer check"]
-    HUMAN -->|authorizes| PUBLISH["GitHub publication adapter"]
-    PUBLISH -->|exposes| DOWNLOAD["Download verification"]
-    DOWNLOAD -->|projects| SYNC["Verified local release projection"]
+    SOURCE["Pinned source"] -->|Gradle builds| APK["Verified signed APK"]
+    SOURCE -->|diff selects| JVM["Affected components"]
+    APK -->|binds| ANDROID["Required Android checks"]
+    APK -->|identifies candidate| EVIDENCE["Candidate dossier"]
+    JVM -->|records results| EVIDENCE
+    ANDROID -->|records results| EVIDENCE
+    EVIDENCE -->|Java verifies inputs| RAG["Node evaluator"]
+    RAG -->|Java verifies verdict| HUMAN["Human review"]
+    HUMAN -->|approves ready candidate| PUBLISH["GitHub publication"]
+    PUBLISH -->|verify downloaded bytes| SYNC["Verified local release projection"]
 ```
 
 <details>
 <summary><strong>Legend — responsibility boundaries</strong></summary>
 
-- The existing Node evaluator owns diff-based selection, evidence citations and aggregate read-only assessment.
-- The Java evidence gate verifies the declared manifest inventory before the RAG evaluator runs.
-- The Java RAG gate checks candidate, source and plan bindings.
-- It only admits `READY_FOR_HUMAN_REVIEW` or `BLOCKED`; it has no signing, promotion or publication authority.
-- The evidence gate verifies every declared path, byte count and SHA-256, and refuses traversal, links and private signing material.
-- PowerShell entry points invoke the Java admission gates and the separately owned build, publication, download and local-sync engines.
-- They do not change a RAG verdict.
-- Game algorithms and Android scenarios stay in their owning game or device modules.
+- The build adapter verifies signing continuity before the signed APK enters qualification.
+- Java `verify-evidence` checks paths, byte counts and SHA-256 against the manifest. Traversal, links and private signing material block admission.
+- Node selects evidence by diff and writes a read-only verdict. Java `verify-rag` binds it to the candidate, source and plan.
+- The gate admits `READY_FOR_HUMAN_REVIEW` and `BLOCKED`. The operator reviews a ready candidate before approving promotion and publication.
+- PowerShell adapters invoke the build, admission, publication, download and local synchronization contracts. The evaluator's verdict stays intact.
 
 </details>
 
@@ -65,15 +62,17 @@ The checkout remains the complete runnable project. `release-tools/` is the rele
 
 | Operation | Adapter | Boundary |
 |---|---|---|
-| RAG evaluation and independent verdict admission | `scripts/Invoke-ReleaseRag.ps1` → `scripts/Invoke-ReleaseToolsJavaGate.ps1` | Read-only inputs; output outside source and candidate; human review required. |
 | APK build and certificate continuity | `scripts/Build-SignedReleaseApk.ps1` → `scripts/Invoke-ReleaseToolsJavaGate.ps1` | Pinned external source snapshot, preserved identity, external output. |
+| RAG evaluation and independent verdict admission | `scripts/Invoke-ReleaseRag.ps1` → `scripts/Invoke-ReleaseToolsJavaGate.ps1` | Read-only inputs; output outside source and candidate; human review required. |
 | GitHub release publication | `scripts/Publish-GithubRelease.ps1` | Qualified candidate and RAG verdict; resumable journal outside the checkout. |
 | Remote release and asset downloads | `scripts/Verify-GithubReleaseDownload.ps1` | Authenticated observation of the two catalogued releases and exact downloaded bytes. |
 | Local release synchronization | `scripts/Sync-LocalRelease.ps1` | Published Git payload, post-publication verdict and verified release projection. |
 
 Use `-ProjectRoot` or `ATF_PROJECT_ROOT` when the checkout is not the script's detected root. The selected root must contain the reactor POM, active release policy and release catalog. Relative paths are resolved from the selected project, never from a developer-specific drive.
 
-For qualification, use the shared root runner first; it resolves affected suite owners, validates the external temp/evidence roots, stages the pinned source and produces the source-bound receipts. Invoke `Invoke-ReleaseRag.ps1` only after that evidence and the plan exist. This ordering is part of the workflow contract, not an implicit side effect of the RAG adapter.
+- Start with the shared root runner. It identifies affected collections, validates external roots, stages pinned sources and produces source-bound receipts.
+- Build the signed APK and collect the required Android evidence for those exact bytes.
+- Invoke `Invoke-ReleaseRag.ps1` when the candidate dossier, plan and receipts are ready.
 
 The component test source root has its own short catalogue at [src/test](src/test/README.md), linked to the shared testing strategy.
 

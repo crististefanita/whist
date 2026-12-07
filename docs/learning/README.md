@@ -4,14 +4,19 @@
 
 Each candidate is an identified change to bidding or card selection. Before execution, the protocol fixes the evaluated role, sources, opponent families, scoring profile and deals.
 
-- **Start:** [Building and improving AI](ATF_PolicyEvolution.md) follows the sequence of rule, context, focused regression, comparison and promotion. Policy changes are explicit; recomputing hand context does not rewrite accepted parameters.
-- **Responsibilities:** [AI lab](../../whist-lab-app/ai-lab/README.md) owns experimental tools and sources; [shared launchers](../../scripts/README.md) select configuration and resources for an isolated run.
+[AI lab](../../whist-lab-app/ai-lab/README.md) owns the experimental tools and sources. [Shared launchers](../../scripts/README.md) select configuration and resources for an isolated run.
 
-- [Corpus](ATF_Corpus.md) defines games and integrity of entries.
-- [Selection](ATF_Selection.md) restricts analysis to distinct lessons.
-- [Arena](ATF_Arena.md) compares policies on controlled deals and seats.
-- [Retention](ATF_Retention.md) maintains the role and provenance of external data.
-- [Transfer to another game](ATF_GameTransfer.md) delimits what we re-use and criteria of the first adapter.
+## Choose a guide
+
+| Question | Guide | Result |
+|---|---|---|
+| How do I improve a policy? | [Policy evolution](ATF_PolicyEvolution.md) | A focused regression and a candidate with explicit parameter changes. Recalculating hand context preserves accepted parameters. |
+| Which games and entries can I use? | [Corpus](ATF_Corpus.md) | A defined partition and verified entry integrity. |
+| Which observations are worth keeping? | [Selection](ATF_Selection.md) | Distinct lessons for focused analysis. |
+| How do I compare two policies? | [Arena](ATF_Arena.md) | Results paired by deal and seat. |
+| Which evaluation ranges have already been exposed? | [Evaluation registry](ATF_EvaluationRegistry.md) | A range check against recorded exposure. |
+| What evidence and data should I retain? | [Retention](ATF_Retention.md) | External data with a recorded purpose and origin. |
+| What can I transfer to another game? | [Game transfer](ATF_GameTransfer.md) | Reusable contracts and acceptance criteria for the first adapter. |
 
 ## Qualification steps
 
