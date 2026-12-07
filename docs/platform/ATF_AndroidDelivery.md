@@ -106,6 +106,28 @@ Compatibilitatea unei versiuni Android noi se califică separat de alegerea `tar
 | Componente JVM | Modelele ferestrei, geometria, salvarea și regulile, cu intrări controlate. | Nu execută callback-urile sistemului sau gesturile reale. |
 | Android identificat | Instalare, restaurare, fereastră, interacțiune și stabilitate pe binarul efectiv. | Califică profilul și sistemul declarate, cu limitele înregistrate. |
 
+<a id="android-existing-api28"></a>
+
+### Calificarea pe dispozitivul API 28 existent
+
+```mermaid
+flowchart LR
+    ROUTE["Serial și server ADB existente"] -->|delimitează| LEASE["Rezervare exclusivă"]
+    LEASE -->|autorizează| PROFILE["Pornire · API 28 · afișaj efectiv"]
+    PROFILE -->|permite| USER["Utilizator temporar deținut"]
+    APK["APK semnat și SHA-256"] -->|identifică| USER
+    USER -->|rulează| FLOW["Flux selectat și curățare verificată"]
+```
+
+<details>
+<summary><strong>Legendă — dispozitivul existent și binarul exact</strong></summary>
+
+- Setați `-Serial` și `-AdbServerSocket` la dispozitivul deja conectat și serverul său. Fluxul pe APK semnat verifică ruta înainte de a modifica dispozitivul.
+- Transmiteți APK-ul deja semnat prin `-ApkPath`. Selecția fixează API-ul și afișajul. Octeții instalați trebuie să coincidă cu cei ai candidatului.
+- După întrerupere, păstrați chitanțele originale și confruntați jurnalul utilizatorului deținut înainte de o nouă încercare. [Comanda lansatorului pentru APK semnat](../testing/execution/ATF_QualificationExecution.md#rularea-și-reluarea-unui-flux-pe-apk-semnat) acoperă fluxurile rămase.
+
+</details>
+
 ## Distribuția prin GitHub
 
 - **Descărcare:** README-ul principal indică un singur APK. `currentVersion` selectează ediția publicată, iar `candidateVersion` selectează candidatul anunțat pentru testare.

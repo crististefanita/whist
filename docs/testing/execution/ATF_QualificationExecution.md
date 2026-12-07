@@ -285,7 +285,13 @@ Raportați timpii verdictului cu acces doar la citire separat de calificare. Ado
 
 ## Preflight Android
 
-Termenul comenzii ADB începe după lansarea procesului; pornirea shell-ului are o limită separată a lansatorului. Componentele controlate folosesc portul privat al procesului pentru a verifica ordinea așteptării, opririi, golirii fluxurilor și eliberării, păstrând diagnosticele originale. Fixture-ul real de timeout publică un semnal de pregătire cu termen propriu, astfel încât eșecul pornirii sale să nu pară un refuz al transportului.
+Lansatorul pentru APK semnat folosește implicit `-AdbCommandTimeoutSeconds 0`. Comenzile ADB se pot încheia și își pot goli fluxurile fără termen de execuție impus. O valoare pozitivă activează diagnosticarea cu limită de timp.
+
+| Limită | Regulă de calificare |
+|---|---|
+| Comandă în execuție | Etapa rămâne în desfășurare până la ieșirea comenzii sau întreruperea de către operator. Citirile Git ale sursei și documentației și probele de capabilități ale lansatorului așteaptă și ele finalizarea. |
+| Verificări funcționale | Pregătirea Android verifică observațiile care s-au încheiat. Controalele pentru pornire, API și afișaj, utilizatorul activ, așteptările scenariului și aserțiunile se aplică în continuare. |
+| Valabilitatea dovezilor | Observațiile de preflight și publicare păstrează propriile ferestre de valabilitate. Durata unei comenzi în execuție nu prelungește valabilitatea unei observații. |
 
 [Lansatorul responsive](../../../scripts/run-whist-responsive-sanity.ps1) rezervă dispozitivul și rulează [preflight-ul comun](../../../scripts/check-android-release-device.ps1) înainte să copieze sursele sau cache-ul Maven. [Lansatorul pentru APK semnat](../../../scripts/run-whist-signed-e2e.ps1) verifică transportul ADB selectat, deja conectat, imediat după rezervare și înainte de instalare sau interacțiune.
 
@@ -336,6 +342,25 @@ Obțineți o rezervare activă pentru același serial și calea originală a rul
 
 ## Reluarea unei calificări
 
+```mermaid
+flowchart LR
+    PIN["Intrări fixate"] -->|delimitează| ADMIT{"Chitanță de etapă validă?"}
+    ADMIT -->|Da| KEEP["Păstrează dovezile acceptate"]
+    ADMIT -->|În așteptare| RUN["Execută etapa rămasă"]
+    RUN -->|raportează| EXIT{"Încheiată și verificată?"}
+    EXIT -->|Da| SEAL["Sigilează rezultatul"]
+    EXIT -->|Eșuată sau întreruptă| RETRY["Păstrează diagnosticul · reia etapa"]
+```
+
+<details>
+<summary><strong>Legendă — admiterea durabilă</strong></summary>
+
+- Verificați din nou chitanța, identitatea sursei și octeții indicați înainte de reutilizare. Dacă se schimbă o intrare, reluați decizia de admitere.
+- Sigilați o chitanță de succes doar după finalizarea etapei și trecerea controalelor. După o întrerupere, etapele rămase intră într-o încercare nouă.
+- Pilotul opțional LangGraph pentru verdict verifică etapele consecutive deja acceptate. Supervizorul lui protejează deținerea și curățarea proceselor.
+
+</details>
+
 | Dovadă | Când se reutilizează | Când se repetă |
 |---|---|---|
 | Build și semnare | APK-ul și manifestul de intrări sunt identice, iar verificările de pachet și certificat corespund. | Schimbarea unei intrări de build cere un binar nou și verificarea impactului. |
@@ -355,7 +380,7 @@ Pregătiți un staging propriu și cache-ul Maven înainte să rezervați dispoz
   -SourceRoot $SourceSnapshotDir -SelectionFile $AndroidSelectionJson `
   -RunRoot $FreshRunRoot -Group $SelectedGroup -ApkPath $ExternalApk `
   -AdbExecutable $AdbExecutable -Serial $Serial -AdbServerSocket $AdbServerSocket `
-  -LeasePath $LeasePath
+  -LeasePath $LeasePath -AdbCommandTimeoutSeconds 0
 
 if (Test-Path -LiteralPath (Join-Path $FreshRunRoot 'evidence/e2e-result.json') -PathType Leaf) {
   node .\atf-tests\tools\apply-android-e2e.mjs $CandidateDir $FreshRunRoot

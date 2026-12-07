@@ -45,8 +45,8 @@ flowchart LR
 | 2. Componente | Executați oracolele schimbate și refuzurile relevante. [Componentele Gradle](components/ATF_GradleComponents.md) și [suita istoricului](components/ATF_DisplayComponents.md#raportarea-componentelor-istoricului) capturează contextul și comparațiile. Fiecare selecție Gradle are HTML Extent și receipt proprii, publicate prin `atf-reporting`; JUnit-ul temporar se confruntă cu HTML-ul înaintea eliminării copiilor finale. |
 | 3. Publicare | Confruntați exact identitățile și rezultatele JUnit–HTML pe fiecare selecție; inspectați fallback-ul numai dacă a fost selectat și calificat. Verificați cauza originală, abort-ul, lipsa capturii și imaginile inline Base64. XML-ul rămâne oracol temporar, nu raport duplicat în dosarul final. FAIL-urile controlate califică publicatorul și sunt delimitate de testele produsului. |
 | 4. HTML | Aplicați [revizia interactivă minimă](reporting/ATF_Audit.md#revizia-interactivă-minimă) pe HTML-ul identificat prin hash; păstrați proprietarii, controalele și limitele probei. |
-| 5. APK | Construiți din snapshot în TMP; verificați versiunea, SDK-urile, bytes, SHA-256, CRC, semnătura și alinierea. Debug și Release au identități distincte. |
-| 6. Android | Rezervă dispozitivul. Rulează scenariile focalizate cu cel mult două mâini jucate și restaurează datele și configurația. Accesează ecranele de final pornind dintr-un checkpoint legal. |
+| 5. APK | Reutilizați candidatul semnat când intrările de build, binarul și verificarea originală corespund. Altfel, construiți snapshot-ul extern fixat și verificați versiunea, SDK-urile, octeții, SHA-256, CRC, semnătura și alinierea. Păstrați identități distincte pentru Debug și Release. |
+| 6. Android | Folosiți [dispozitivul Android deja conectat](../platform/ATF_AndroidDelivery.md#android-existing-api28) și rezervarea sa exclusivă. Rulați fluxurile selectate fără dovezi valide. Verificați eliminarea utilizatorului temporar și păstrarea utilizatorului original. E2E joacă cel mult două mâini și ajunge la ecranele de final dintr-un checkpoint legal. |
 | 7. Predare | Confruntați sursele live, rapoartele, populația testelor, linkurile și guvernanța relevantă. Arhivați precedentul verificat înaintea înlocuirii dosarului activ și APK-ului. |
 
 <a id="qualified-catalog-context"></a>
@@ -172,7 +172,7 @@ Contractul de componentă este în [ReleaseRagProvenanceComponentTest](../../atf
 
 ### Orchestrare și poarta de adoptare LangGraph
 
-Consultă documentul responsabil: [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph).
+Lansatoarele directe produc dovezile canonice. Piloții opționali LangGraph compară selecția sau reiau verdictul în citire. [Ghidul de execuție](execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph) îi descrie pe amândoi și prezintă separat [admiterea durabilă](execution/ATF_QualificationExecution.md#reluarea-unei-calificări).
 
 ### Regresiile evaluatorului
 
