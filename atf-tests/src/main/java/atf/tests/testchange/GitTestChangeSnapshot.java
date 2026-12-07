@@ -7,7 +7,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -92,7 +91,7 @@ final class GitTestChangeSnapshot {
     static CommandProcess.Output git(Path root, String... args) throws IOException, InterruptedException {
         var command = new ArrayList<>(List.of("git", "--no-replace-objects", "--no-lazy-fetch", "-C", root.toString()));
         command.addAll(List.of(args));
-        return CommandProcess.execute(command, ENV, Duration.ofSeconds(30), false);
+        return CommandProcess.execute(command, ENV, false);
     }
 
     static String proofDiff(Snapshot snapshot) throws IOException, InterruptedException {

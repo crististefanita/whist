@@ -12,7 +12,8 @@ param(
     [ValidateRange(1,999)][int]$ExpectedApi = 28,
     [string]$ExpectedDisplayProfile = '1080x1920@440',
     [string]$OwnershipJournal = '',
-    [switch]$ExistingTransportOnly
+    [switch]$ExistingTransportOnly,
+    [ValidateRange(0,2147483)][Nullable[int]]$AdbCommandTimeoutSeconds
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'AtfLocalPaths.ps1')
@@ -55,7 +56,7 @@ $null=New-Item -ItemType Directory -Path (Split-Path -Parent $OwnershipJournal) 
 function Invoke-DeviceShell([string[]]$Arguments,[ValidateRange(1,120)][int]$TimeoutSeconds=30) {
     Get-AtfActiveDeviceLease $LeasePath $LeaseId $Serial | Out-Null
     $result = Invoke-AtfAdbCommand -AdbExecutable $AdbExecutable -Arguments (@('-s',$Serial,'shell') + $Arguments) `
-        -ServerSocket $ServerSocket -TimeoutSeconds $TimeoutSeconds
+        -ServerSocket $ServerSocket -TimeoutSeconds ($AdbCommandTimeoutSeconds ?? $TimeoutSeconds)
     if ($result.ExitCode -ne 0) { throw "ADB shell failed ($($Arguments -join ' ')): $($result.Output)" }
     $result.Output.Trim()
 }
@@ -86,13 +87,38 @@ function Unlock-DisposableUser {
     Invoke-DeviceShell @('input','keyevent','KEYCODE_WAKEUP') | Out-Null
     Invoke-DeviceShell @('input','swipe','540','1750','540','500','300') | Out-Null
     Invoke-DeviceShell @('wm','dismiss-keyguard') | Out-Null
+    $keyguardCleared = {
+        (Invoke-DeviceShell @('dumpsys','window','policy')) -match '(?m)\bisStatusBarKeyguard=false\b'
+    }
+    $failure = 'The disposable Android user remains behind the keyguard after wake, swipe and dismiss requests.'
+    if ($null -ne $AdbCommandTimeoutSeconds) {
+        Wait-AtfAndroidCondition -Observe $keyguardCleared -MaximumObservations 60 -Failure $failure
+        return
+    }
     $unlockDeadline = [DateTime]::UtcNow.AddSeconds(15)
     do {
-        $windowPolicy = Invoke-DeviceShell @('dumpsys','window','policy')
-        if ($windowPolicy -match '(?m)\bisStatusBarKeyguard=false\b') { return }
+        if (& $keyguardCleared) { return }
         Start-Sleep -Milliseconds 250
     } while ([DateTime]::UtcNow -lt $unlockDeadline)
-    throw 'The disposable Android user remains behind the keyguard after wake, swipe and dismiss requests.'
+    throw $failure
+}
+
+function Switch-AtfDeviceUser([int]$TargetId, [int]$PriorId, [string]$Failure) {
+    if ($null -ne $AdbCommandTimeoutSeconds) {
+        $check = {
+            $current = Get-CurrentUserId
+            if ($current -notin @($TargetId,$PriorId)) { throw "ANDROID_USER_SWITCH_FOREIGN: $current" }
+            $current -eq $TargetId
+        }
+        if (& $check) { return }
+        Invoke-DeviceShell @('am','switch-user',[string]$TargetId) | Out-Null
+        Wait-AtfAndroidCondition -Observe $check -MaximumObservations 120 -Failure $Failure
+        return
+    }
+    Invoke-DeviceShell @('am','switch-user',[string]$TargetId) | Out-Null
+    $deadline = [DateTime]::UtcNow.AddSeconds(30)
+    while ((Get-CurrentUserId) -ne $TargetId -and [DateTime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 250 }
+    if ((Get-CurrentUserId) -ne $TargetId) { throw $Failure }
 }
 function Write-JsonFile([string]$Path,[object]$Value) {
     [IO.File]::WriteAllText($Path,($Value | ConvertTo-Json -Depth 8) + "`n",[Text.UTF8Encoding]::new($false))
@@ -105,10 +131,8 @@ function Complete-OwnedProfile {
     }
     Complete-AtfOwnedUser -Path $OwnershipJournal -Serial $Serial -RunRoot $run -LeaseId $LeaseId -ReadUsers {
         ConvertFrom-AtfAndroidUsers (Invoke-DeviceShell @('pm','list','users'))
-    } -ReadCurrent { Get-CurrentUserId } -SwitchOriginal { param($id)
-        Invoke-DeviceShell @('am','switch-user',[string]$id) | Out-Null
-        $deadline=[DateTime]::UtcNow.AddSeconds(30)
-        while ((Get-CurrentUserId) -ne $id -and [DateTime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 250 }
+    } -ReadCurrent { Get-CurrentUserId } -SwitchOriginal { param($id,$testId)
+        Switch-AtfDeviceUser $id $testId 'ANDROID_USER_ORIGINAL_NOT_ACTIVE'
     } -RemoveUser { param($id) Invoke-DeviceShell @('pm','remove-user',[string]$id) | Out-Null
     } -ReadOriginalPackage { param($id) Test-PackageInstalled $id }
 }
@@ -139,13 +163,19 @@ if ($Phase -ceq 'Prepare') {
         LeasePath=$LeasePath; LeaseId=$LeaseId; ExpectedApi=$ExpectedApi; ExpectedDisplayProfile=$ExpectedDisplayProfile
         Receipt=(Join-Path $run 'android-preflight.json'); ExistingTransportOnly=$ExistingTransportOnly
     }
+    if ($null -ne $AdbCommandTimeoutSeconds) { $arguments.TimeoutSeconds = $AdbCommandTimeoutSeconds }
     $observedPreflight = & (Join-Path $PSScriptRoot 'check-android-release-device.ps1') @arguments
     $readiness = $observedPreflight.observed
+    if ($null -ne $AdbCommandTimeoutSeconds) {
+        Assert-AtfAndroidPreflight $observedPreflight $LeasePath $LeaseId $Serial $ServerSocket $ExpectedApi $ExpectedDisplayProfile
+    }
 
     $originalUser = Get-CurrentUserId
     if (-not (Test-UserExists $originalUser)) { throw "Original Android user $originalUser is not present." }
     $originalPackageWasInstalled = Test-PackageInstalled $originalUser
-    Assert-AtfAndroidPreflight $observedPreflight $LeasePath $LeaseId $Serial $ServerSocket $ExpectedApi $ExpectedDisplayProfile
+    if ($null -eq $AdbCommandTimeoutSeconds) {
+        Assert-AtfAndroidPreflight $observedPreflight $LeasePath $LeaseId $Serial $ServerSocket $ExpectedApi $ExpectedDisplayProfile
+    }
     try {
         $ownership = New-AtfUserOwnership $OwnershipJournal $Serial $LeaseId $run $originalUser $originalPackageWasInstalled `
             @(ConvertFrom-AtfAndroidUsers (Invoke-DeviceShell @('pm','list','users')))
@@ -193,7 +223,7 @@ if ($Phase -ceq 'Prepare') {
                 try {
                     Get-AtfActiveDeviceLease $LeasePath $LeaseId $Serial | Out-Null
                     $push = Invoke-AtfAdbCommand -AdbExecutable $AdbExecutable -Arguments @('-s',$Serial,'push',$ApkPath,$remoteApk) `
-                        -ServerSocket $ServerSocket -TimeoutSeconds 90
+                        -ServerSocket $ServerSocket -TimeoutSeconds ($AdbCommandTimeoutSeconds ?? 90)
                     if ($push.ExitCode -ne 0) { throw "Candidate APK transfer failed: $($push.Output)" }
                     $installText = Invoke-DeviceShell -Arguments @('pm','install','-r','--user',[string]$createdUser,$remoteApk) -TimeoutSeconds 120
                     if ($installText -notmatch '(?m)^Success\s*$') { throw "Candidate APK installation failed: $installText" }
@@ -211,16 +241,15 @@ if ($Phase -ceq 'Prepare') {
         Invoke-DeviceShell @('settings','--user',[string]$createdUser,'put','secure','user_setup_complete','1') | Out-Null
         Invoke-DeviceShell @('settings','--user',[string]$createdUser,'put','system','screen_off_timeout','2147483647') | Out-Null
         Invoke-DeviceShell @('am','start-user',[string]$createdUser) | Out-Null
-        $userReadiness = Wait-AtfAndroidUserReady -Read {
+        $userReadyOptions = @{}
+        if ($null -ne $AdbCommandTimeoutSeconds) { $userReadyOptions.MaximumObservations = 360 }
+        $userReadiness = Wait-AtfAndroidUserReady @userReadyOptions -Read {
             Invoke-DeviceShell -Arguments @('am','get-started-user-state',[string]$createdUser) -TimeoutSeconds 10
         } -Unlock {
             $response = Invoke-DeviceShell -Arguments @('am','unlock-user',[string]$createdUser,'!','!') -TimeoutSeconds 10
             if ($response -notmatch 'Success: user unlocked') { throw "ANDROID_USER_UNLOCK: $response" }
         }
-        Invoke-DeviceShell @('am','switch-user',[string]$createdUser) | Out-Null
-        $deadline = [DateTime]::UtcNow.AddSeconds(30)
-        while ((Get-CurrentUserId) -ne $createdUser -and [DateTime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 250 }
-        if ((Get-CurrentUserId) -ne $createdUser) { throw 'Android did not switch to the disposable secondary user.' }
+        Switch-AtfDeviceUser $createdUser $originalUser 'Android did not switch to the disposable secondary user.'
 
         try { Unlock-DisposableUser }
         catch { throw "Android relocked the disposable user during APK installation: $($_.Exception.Message)" }

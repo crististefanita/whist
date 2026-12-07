@@ -3,7 +3,7 @@ function Invoke-AtfAdbCommand {
         [Parameter(Mandatory)][string]$AdbExecutable,
         [Parameter(Mandatory)][string[]]$Arguments,
         [string]$ServerSocket = '',
-        [ValidateRange(1,120)][int]$TimeoutSeconds = 15
+        [ValidateRange(0,2147483)][int]$TimeoutSeconds = 15
     )
 
     $startInfo = [System.Diagnostics.ProcessStartInfo]::new()
@@ -34,25 +34,35 @@ function Complete-AtfAdbProcess($Process, [int]$TimeoutSeconds, [string]$Command
         $started = $Process.Start()
         if (-not $started) { throw "Could not start ADB client: $($Process.StartInfo.FileName)" }
         $streams = @($Process.StandardOutput.ReadToEndAsync(), $Process.StandardError.ReadToEndAsync())
-        $completed = $Process.WaitForExit($TimeoutSeconds * 1000)
+        $waitMilliseconds = if ($TimeoutSeconds) { $TimeoutSeconds * 1000 } else { 250 }
+        do { $completed = $Process.WaitForExit($waitMilliseconds) } while (!$completed -and !$TimeoutSeconds)
         if (-not $completed) {
             $failure = [TimeoutException]::new("ADB command timed out after ${TimeoutSeconds}s: $Command")
+        } else {
+            do {
+                $drained = [System.Threading.Tasks.Task]::WaitAll([System.Threading.Tasks.Task[]]$streams, $waitMilliseconds)
+            } while (!$drained -and !$TimeoutSeconds)
+            if (!$drained) {
+                $failure = [TimeoutException]::new("ADB output timed out after ${TimeoutSeconds}s: $Command")
+            } else {
+                $result = [pscustomobject]@{ExitCode=$Process.ExitCode;Output=($streams[0].Result + $streams[1].Result).Trim()}
+            }
+        }
+    } catch { $failure = $_.Exception }
+    finally {
+        if ($started -and !$completed) {
             try { $Process.Kill($true) } catch { $cleanup.Add($_.Exception) }
             try {
                 if (-not $Process.WaitForExit(2000)) { throw [TimeoutException]::new("ADB process did not exit within the 2s termination bound: $Command") }
             } catch { $cleanup.Add($_.Exception) }
-            if (-not [System.Threading.Tasks.Task]::WaitAll([System.Threading.Tasks.Task[]]$streams, 2000)) {
-                $cleanup.Add([TimeoutException]::new("ADB output did not drain within the 2s termination bound: $Command"))
-            }
-        } elseif (-not [System.Threading.Tasks.Task]::WaitAll([System.Threading.Tasks.Task[]]$streams, $TimeoutSeconds * 1000)) {
-            $failure = [TimeoutException]::new("ADB output timed out after ${TimeoutSeconds}s: $Command")
+            try {
+                if ($streams.Count -and -not [System.Threading.Tasks.Task]::WaitAll([System.Threading.Tasks.Task[]]$streams, 2000)) {
+                    throw [TimeoutException]::new("ADB output did not drain within the 2s termination bound: $Command")
+                }
+            } catch { $cleanup.Add($_.Exception) }
         }
-        if (-not $failure) {
-            $failure = $null
-            $result = [pscustomobject]@{ExitCode=$Process.ExitCode;Output=($streams[0].Result + $streams[1].Result).Trim()}
-        }
-    } catch { $failure = $_.Exception }
-    try { $Process.Dispose() } catch { $cleanup.Add($_.Exception) }
+        try { $Process.Dispose() } catch { $cleanup.Add($_.Exception) }
+    }
     if ($failure -and -not $cleanup.Count) { throw $failure }
     if ($failure) { $cleanup.Insert(0, $failure) }
     if ($cleanup.Count) { throw [AggregateException]::new('ADB process failed; original and cleanup causes retained', $cleanup.ToArray()) }
@@ -64,7 +74,7 @@ function Connect-AtfAndroidDevice {
         [Parameter(Mandatory)][string]$AdbExecutable,
         [Parameter(Mandatory)][string]$Serial,
         [string]$ServerSocket = '',
-        [ValidateRange(1,120)][int]$TimeoutSeconds = 15,
+        [ValidateRange(0,2147483)][int]$TimeoutSeconds = 15,
         [switch]$ExistingTransportOnly
     )
 
@@ -117,7 +127,7 @@ function Get-AtfAndroidReadiness {
         [Parameter(Mandatory)][string]$AdbExecutable,
         [Parameter(Mandatory)][string]$Serial,
         [string]$ServerSocket = '',
-        [ValidateRange(1,120)][int]$TimeoutSeconds = 20,
+        [ValidateRange(0,2147483)][int]$TimeoutSeconds = 20,
         [int]$ExpectedApi = 0,
         [string]$ExpectedDisplayProfile = '',
         [switch]$ExistingTransportOnly

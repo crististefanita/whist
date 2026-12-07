@@ -18,7 +18,7 @@ export function githubReleaseApi(repository, token, fetchResponse = fetch) {
     let response;
     try {
       response = await fetchResponse(url, {
-        method, body, redirect: 'manual', signal: AbortSignal.timeout(download || contentType === binaryAccept ? 120000 : 30000),
+        method, body, redirect: 'manual',
         headers: {
           Accept: accept,
           ...(authorization ? {Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28'} : {}),

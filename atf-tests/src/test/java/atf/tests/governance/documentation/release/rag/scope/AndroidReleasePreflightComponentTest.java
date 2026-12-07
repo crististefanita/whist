@@ -12,7 +12,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -84,11 +83,11 @@ class AndroidReleasePreflightComponentTest {
         Process process = new ProcessBuilder(compiler.toString(), "/nologo",
                 "/out:" + nativeTools.resolve("adb.exe"), source.toString())
                 .redirectErrorStream(true).redirectOutput(output.toFile()).start();
-        if (!process.waitFor(30, TimeUnit.SECONDS)) {
-            process.destroyForcibly();
-            throw new IllegalStateException("Mock ADB compiler timed out");
+        try {
+            if (process.waitFor() != 0) throw new IllegalStateException(Files.readString(output));
+        } finally {
+            stopFixture(process);
         }
-        if (process.exitValue() != 0) throw new IllegalStateException(Files.readString(output));
     }
 
     @Test void theNativeLauncherBlocksBeforeStagingOrMaven(ComponentInputs inputs) throws Exception {
@@ -164,7 +163,7 @@ class AndroidReleasePreflightComponentTest {
                 & (Get-Module AndroidDeviceSetup) {
                     param($FixtureModule, $FixtureSerial, $FixtureSocket)
                     function Invoke-AtfAdbCommand($AdbExecutable, $Arguments, $ServerSocket, $TimeoutSeconds) {
-                        if ($AdbExecutable -cne $FixtureModule -or $ServerSocket -cne $FixtureSocket -or $TimeoutSeconds -ne 10) {
+                        if ($AdbExecutable -cne $FixtureModule -or $ServerSocket -cne $FixtureSocket -or $TimeoutSeconds -ne 0) {
                             throw 'Unexpected ADB executable, socket or timeout'
                         }
                         $command = $Arguments -join ' '
@@ -181,7 +180,7 @@ class AndroidReleasePreflightComponentTest {
                     }
                     $arguments = @{
                         AdbExecutable=$FixtureModule; Serial=$FixtureSerial; ServerSocket=$FixtureSocket
-                        ExpectedApi=28; ExpectedDisplayProfile='1080x1920@420'; TimeoutSeconds=10; ExistingTransportOnly=$true
+                        ExpectedApi=28; ExpectedDisplayProfile='1080x1920@420'; TimeoutSeconds=0; ExistingTransportOnly=$true
                     }
                     $calls = [Collections.Generic.List[string]]::new()
                     $state = 'device'
@@ -200,9 +199,9 @@ class AndroidReleasePreflightComponentTest {
         Process process = new ProcessBuilder("pwsh", "-NoProfile", "-NonInteractive", "-File", probe.toString(),
                 module.toString(), SERIAL, SOCKET).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         try {
-            AuditedAssertions.assertTrue(process.waitFor(30, TimeUnit.SECONDS), "The in-memory transport probe must complete without starting ADB");
+            int exit = process.waitFor();
             String output = Files.readString(log);
-            AuditedAssertions.assertEquals(0, process.exitValue(), output);
+            AuditedAssertions.assertEquals(0, exit, output);
             inputs.add("Observed readiness, rejection and command order", output);
             JsonNode result = JSON.readTree(output);
             AuditedAssertions.assertTrue(result.at("/ready/bootCompleted").asBoolean());
@@ -212,7 +211,7 @@ class AndroidReleasePreflightComponentTest {
             AuditedAssertions.assertTrue(result.required("failure").asText().matches("ANDROID_PREFLIGHT_ADB:.*offline"));
             AuditedAssertions.assertEquals(JSON.valueToTree(List.of(STATE)), result.required("offlineCalls"));
         } finally {
-            if (process.isAlive()) process.destroyForcibly().waitFor(5, TimeUnit.SECONDS);
+            stopFixture(process);
         }
     }
 
@@ -290,18 +289,18 @@ class AndroidReleasePreflightComponentTest {
         Process process = new ProcessBuilder("pwsh", "-NoProfile", "-File", probe.toString(),
                 helper.toString(), lease.toString()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         try {
-            AuditedAssertions.assertTrue(process.waitFor(20, TimeUnit.SECONDS));
+            int exit = process.waitFor();
             String output = Files.readString(log);
-            AuditedAssertions.assertEquals(0, process.exitValue(), output);
+            AuditedAssertions.assertEquals(0, exit, output);
             AuditedAssertions.assertTrue(output.contains("ANDROID_PREFLIGHT_EXPIRED") && output.contains("ANDROID_PREFLIGHT_LEASE"), output);
             AuditedAssertions.assertFalse(Files.exists(scratch.resolve("adb.calls")));
         } finally {
-            if (process.isAlive()) process.destroyForcibly();
+            stopFixture(process);
         }
     }
 
     @Test void aTimedOutAdbProcessProducesABlockedReceipt(ComponentInputs inputs) throws Exception {
-        inputs.add("Precondition", "Actual PowerShell launcher with a compiled local ADB double. Fixture readiness has its own 30-second deadline; the native ADB wait owns a separate 10-second command budget. No emulator is contacted.");
+        inputs.add("Precondition", "Actual PowerShell launcher with a compiled local ADB double. The fixture records entry before blocking so the 10-second native ADB deadline is independently observable. No emulator is contacted.");
         Path receipt = scratch.resolve("preflight.json");
         Run run = check("timeout", activeLease(SERIAL), receipt, "1080x1920@420", "10");
         AuditedAssertions.assertEquals(1, run.exit(), run.log());
@@ -319,7 +318,7 @@ class AndroidReleasePreflightComponentTest {
                 $ErrorActionPreference='Stop'
                 Import-Module $Module -Force
                 & (Get-Module AndroidDeviceSetup) {
-                    foreach ($mode in @('refused','timeout','kill-failure','recovery-timeout','start-failure')) {
+                    foreach ($mode in @('refused','timeout','kill-failure','recovery-timeout','start-failure','no-deadline','cancel-unlimited')) {
                         $events=[Collections.Generic.List[string]]::new()
                         $process=[pscustomobject]@{Events=$events;Mode=$mode;ExitCode=7;Waits=0}
                         foreach ($name in @('StandardOutput','StandardError')) {
@@ -339,6 +338,11 @@ class AndroidReleasePreflightComponentTest {
                             param($Milliseconds)
                             $this.Events.Add('wait:' + $Milliseconds)
                             $this.Waits++
+                            if ($this.Mode -eq 'no-deadline') { return $this.Waits -ge 3 }
+                            if ($this.Mode -eq 'cancel-unlimited' -and $this.Waits -lt 3) {
+                                if ($this.Waits -eq 1) { return $false }
+                                throw [OperationCanceledException]::new('controlled cancellation')
+                            }
                             if ($this.Waits -eq 1) { return $this.Mode -notin @('timeout','kill-failure','recovery-timeout') }
                             return $this.Mode -ne 'recovery-timeout'
                         }
@@ -348,16 +352,18 @@ class AndroidReleasePreflightComponentTest {
                             if ($this.Mode -eq 'kill-failure') { throw 'controlled kill failure' }
                         }
                         $process | Add-Member ScriptMethod Dispose { $this.Events.Add('dispose') }
+                        $seconds = if ($mode -in @('no-deadline','cancel-unlimited')) { 0 } else { 1 }
                         try {
-                            $result=Complete-AtfAdbProcess $process 1 'connect fixture'
-                            if ($mode -ne 'refused' -or $result.ExitCode -ne 7 -or $result.Output -cne 'Connection refused: original cause') { throw 'Original refusal was lost' }
+                            $result=Complete-AtfAdbProcess $process $seconds 'connect fixture'
+                            if ($mode -notin @('refused','no-deadline') -or $result.ExitCode -ne 7 -or $result.Output -cne 'Connection refused: original cause') { throw 'Original refusal was lost' }
                         } catch {
-                            if ($mode -eq 'refused') { throw }
+                            if ($mode -in @('refused','no-deadline')) { throw }
                             $message=$_.Exception.Message
                             if ($mode -eq 'timeout' -and $message -cne 'ADB command timed out after 1s: connect fixture') { throw }
                             if ($mode -eq 'kill-failure' -and (!$message.Contains('ADB command timed out after 1s') -or !$message.Contains('controlled kill failure'))) { throw }
                             if ($mode -eq 'recovery-timeout' -and (!$message.Contains('ADB command timed out after 1s') -or !$message.Contains('did not exit within the 2s termination bound'))) { throw }
                             if ($mode -eq 'start-failure' -and $message -cnotlike '*original start failure*') { throw }
+                            if ($mode -eq 'cancel-unlimited' -and $message -cnotlike '*controlled cancellation*') { throw }
                         }
                         $actual=$events -join ','
                         $expected=switch($mode) {
@@ -366,6 +372,8 @@ class AndroidReleasePreflightComponentTest {
                             kill-failure {'start,StandardOutput,StandardError,wait:1000,kill:True,wait:2000,dispose'}
                             recovery-timeout {'start,StandardOutput,StandardError,wait:1000,kill:True,wait:2000,dispose'}
                             start-failure {'start,dispose'}
+                            no-deadline {'start,StandardOutput,StandardError,wait:250,wait:250,wait:250,dispose'}
+                            cancel-unlimited {'start,StandardOutput,StandardError,wait:250,wait:250,kill:True,wait:2000,dispose'}
                         }
                         if ($actual -cne $expected) { throw "$mode order: $actual; expected: $expected" }
                         Write-Output "$mode=$actual"
@@ -377,13 +385,19 @@ class AndroidReleasePreflightComponentTest {
         Process process = new ProcessBuilder("pwsh", "-NoProfile", "-NonInteractive", "-File", probe.toString(), module.toString())
                 .redirectErrorStream(true).redirectOutput(log.toFile()).start();
         try {
-            AuditedAssertions.assertTrue(process.waitFor(30, TimeUnit.SECONDS), "The controlled process probe must finish independently of device availability");
+            int exit = process.waitFor();
             String output = Files.readString(log);
             inputs.add("Precondition", "Private production process port, controlled start/wait/streams/kill/dispose; no wall-clock sleeps or Android process.");
             inputs.add("Observed process orders and original causes", output);
-            AuditedAssertions.assertEquals(0, process.exitValue(), output);
+            AuditedAssertions.assertEquals(0, exit, output);
             AuditedAssertions.assertTrue(output.contains("wait:1000,kill:True,wait:2000,dispose"), "Timeout cleanup uses a bounded process wait and disposes once");
-        } finally { if (process.isAlive()) process.destroyForcibly(); }
+            AuditedAssertions.assertTrue(output.contains("no-deadline=start,StandardOutput,StandardError,wait:250,wait:250,wait:250,dispose"),
+                    "With no deadline, repeated unsuccessful waits keep the command active until it exits");
+            AuditedAssertions.assertTrue(output.contains("cancel-unlimited=start,StandardOutput,StandardError,wait:250,wait:250,kill:True,wait:2000,dispose"),
+                    "Cancellation still stops the owned process tree and bounds cleanup");
+        } finally {
+            stopFixture(process);
+        }
     }
 
     @Test void theSignedFlowRefusesStaleCompiledClassesAndUnrelatedJUnit() throws Exception {
@@ -426,10 +440,9 @@ class AndroidReleasePreflightComponentTest {
                 helper.toString(), scratch.toString(), System.getProperty("java.home"))
                 .redirectErrorStream(true).redirectOutput(output.toFile()).start();
         try {
-            AuditedAssertions.assertTrue(process.waitFor(30, TimeUnit.SECONDS));
-            AuditedAssertions.assertEquals(0, process.exitValue(), Files.readString(output));
+            AuditedAssertions.assertEquals(0, process.waitFor(), Files.readString(output));
         } finally {
-            if (process.isAlive()) process.destroyForcibly();
+            stopFixture(process);
         }
     }
 
@@ -471,17 +484,22 @@ class AndroidReleasePreflightComponentTest {
         Process process = builder.start();
         try {
             if (mode.equals("timeout")) {
-                long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(30);
                 Path ready = scratch.resolve("adb.ready");
-                while (!Files.exists(ready) && process.isAlive() && System.nanoTime() < deadline) Thread.sleep(20);
+                while (!Files.exists(ready) && process.isAlive()) Thread.sleep(20);
                 AuditedAssertions.assertTrue(Files.exists(ready), "Fixture did not become ready; this is not an ADB transport timeout: " + Files.readString(output));
             }
-            boolean completed = process.waitFor(45, TimeUnit.SECONDS);
+            int exit = process.waitFor();
             String log = new String(Files.readAllBytes(output), StandardCharsets.UTF_8);
-            AuditedAssertions.assertTrue(completed, "Android preflight launcher exceeded its deadline: " + log);
-            return new Run(process.exitValue(), log);
+            return new Run(exit, log);
         } finally {
-            if (process.isAlive()) process.destroyForcibly();
+            stopFixture(process);
+        }
+    }
+
+    private static void stopFixture(Process process) {
+        if (process.isAlive()) {
+            process.descendants().forEach(ProcessHandle::destroyForcibly);
+            process.destroyForcibly();
         }
     }
 

@@ -35,7 +35,7 @@ foreach($invalid in @(('Users:'+$crlf+' UserInfo{0:Owner:13}'+$crlf+' UserInfo{0
 @{cases=$rows;rejected=$rejected}|ConvertTo-Json -Depth 5 -Compress
 `);
   const output=runFixtureProcess('pwsh',['-NoProfile','-File',script,
-    fileURLToPath(new URL('../../scripts/AtfAndroidUserOwnership.ps1',import.meta.url))],{encoding:'utf8',timeout:30000,windowsHide:true});
+    fileURLToPath(new URL('../../scripts/AtfAndroidUserOwnership.ps1',import.meta.url))],{encoding:'utf8',windowsHide:true});
   const result=JSON.parse(output);assert.equal(result.cases.length,4);
   for(const row of result.cases){assert.deepEqual(row.ids,[0,10]);assert.deepEqual(row.names,['Owner','Foreign profile']);}
   assert.deepEqual(result.rejected,Array(4).fill('ANDROID_USER_LIST_UNAVAILABLE'));
@@ -110,7 +110,7 @@ try {ConvertFrom-AtfAndroidUsers "cmd: Can't find service: package"|Out-Null}cat
 @{rows=$results;unavailableList=$invalid}|ConvertTo-Json -Depth 8 -Compress
 `);
   const helper=fileURLToPath(new URL('../../scripts/AtfAndroidUserOwnership.ps1',import.meta.url));
-  const result=JSON.parse(runFixtureProcess('pwsh',['-NoProfile','-NonInteractive','-File',script,helper,root],{encoding:'utf8',timeout:60000}));
+  const result=JSON.parse(runFixtureProcess('pwsh',['-NoProfile','-NonInteractive','-File',script,helper,root],{encoding:'utf8'}));
   const accepted=new Set(['lost-id','bound-id','remove-timeout','package-unavailable','idempotent']);
   for(const row of result.rows){
     if(accepted.has(row.case)){
@@ -141,6 +141,7 @@ function Invoke-AtfAdbCommand($AdbExecutable,$Arguments,$ServerSocket,$TimeoutSe
  $state=Get-Content $env:ATF_OWNERSHIP_MOCK -Raw|ConvertFrom-Json
  $command=$Arguments[3..($Arguments.Count-1)] -join ' '
  $state.commands+=@($command)
+ $state.timeouts+=@($TimeoutSeconds)
  $exitCode=0
  $output=switch -Regex($command){
   '^pm list users$' {if($state.failUsers){"cmd: Can't find service: package"}else{"Users:";foreach($user in $state.users){" UserInfo{$($user.id):$($user.name):0} running"}};break}
@@ -161,7 +162,8 @@ Export-ModuleMember -Function Invoke-AtfAdbCommand
   fs.writeFileSync(path.join(checkout,'release-tools/config/release-platform-rag-policy.json'),
     JSON.stringify({ragEvaluator:{evidenceFreshness:{androidPreflightMaxAgeSeconds:300}}}));
   fs.writeFileSync(path.join(scripts,'check-android-release-device.ps1'),String.raw`
-param($AdbExecutable,$Serial,$AdbServerSocket,$LeasePath,$LeaseId,$ExpectedApi,$ExpectedDisplayProfile,$Receipt)
+param($AdbExecutable,$Serial,$AdbServerSocket,$LeasePath,$LeaseId,$ExpectedApi,$ExpectedDisplayProfile,$Receipt,$ExistingTransportOnly,$TimeoutSeconds)
+if($ExistingTransportOnly -and ($null -eq $TimeoutSeconds -or $TimeoutSeconds -ne 0)){throw 'Signed preflight lost its explicit zero timeout'}
 [pscustomobject]@{schemaVersion=2;status='PASS';serial=$Serial;leaseId=$LeaseId;adbServerSocket=$AdbServerSocket;
  expectedApi=$ExpectedApi;expectedDisplayProfile=$ExpectedDisplayProfile;observedAtUtc=[DateTimeOffset]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ');
  observed=[pscustomobject]@{bootCompleted=$true;api=[int]$ExpectedApi;displayProfile=$ExpectedDisplayProfile}}
@@ -172,7 +174,7 @@ param($Scripts,$Root)
 $ErrorActionPreference='Stop'
 . (Join-Path $Scripts 'AtfAndroidUserOwnership.ps1')
 $rows=@()
-foreach($case in @('recovery','wrong-lease-run','service-unavailable','prepare-failure','prepare-cleanup-unavailable')){
+foreach($case in @('recovery','recovery-no-deadline','recovery-foreign-active','wrong-lease-run','service-unavailable','prepare-failure','prepare-cleanup-unavailable')){
  $run=Join-Path $Root $case;$null=New-Item -ItemType Directory $run
  $journal=Join-Path $run 'ownership.json';$lease=Join-Path $run 'lease.json'
  $preparing=$case.StartsWith('prepare-')
@@ -180,13 +182,16 @@ foreach($case in @('recovery','wrong-lease-run','service-unavailable','prepare-f
  $state=Join-Path $run 'device.json';$env:ATF_OWNERSHIP_MOCK=$state
  $users=@(@{id=0;name='Original'},@{id=9;name='Foreign'})
  if(-not $preparing){$users+=@(@{id=12;name=$record.userName})}
- @{users=$users;current=$(if($preparing){0}else{12});commands=@();failUsers=$false;
+ @{users=$users;current=$(if($preparing){0}elseif($case -eq 'recovery-foreign-active'){9}else{12});commands=@();timeouts=@();failUsers=$false;
    cleanupUnavailable=($case -eq 'prepare-cleanup-unavailable');serviceUnavailable=($case -eq 'service-unavailable')}|ConvertTo-Json -Depth 8|Set-Content $state
  @{active=$true;leaseId=('b'*32);serial='mock-device';run=$(if($case -eq 'wrong-lease-run'){$Root}else{$run})}|ConvertTo-Json|Set-Content $lease
  $caseError=''
  try {
   $parameters=@{Phase='Recover';RunRoot=$run;Serial='mock-device';AdbExecutable='MOCK-NO-ADB';LeasePath=$lease;
    LeaseId=('b'*32);OwnershipJournal=$journal}
+  if($case -in @('recovery-no-deadline','recovery-foreign-active','prepare-failure')){
+   $parameters.AdbCommandTimeoutSeconds=0;$parameters.ExistingTransportOnly=$true
+  }
   if($preparing){
    $parameters.Phase='Prepare';$parameters.ApkPath=Join-Path $run 'candidate.apk'
    [IO.File]::WriteAllText($parameters.ApkPath,'controlled APK bytes')
@@ -197,7 +202,7 @@ foreach($case in @('recovery','wrong-lease-run','service-unavailable','prepare-f
  } catch {$caseError=$_.Exception.Message}
  $device=Get-Content $state -Raw|ConvertFrom-Json
  $receipt=Join-Path $run ('data-isolation-recovery-'+('b'*32)+'.json')
- $rows+=@{case=$case;error=$caseError;commands=$device.commands;remaining=@($device.users.id);
+ $rows+=@{case=$case;error=$caseError;commands=$device.commands;timeouts=$device.timeouts;remaining=@($device.users.id);
    readyExists=(Test-Path (Join-Path $run 'data-isolation-ready.json'));cleanupExists=(Test-Path (Join-Path $run 'data-isolation-cleanup.json'));
    receipt=$(if(Test-Path $receipt){Get-Content $receipt -Raw|ConvertFrom-Json}else{$null})}
  if($preparing){$rows[-1].journal=Get-Content $journal -Raw|ConvertFrom-Json}
@@ -205,12 +210,19 @@ foreach($case in @('recovery','wrong-lease-run','service-unavailable','prepare-f
 ConvertTo-Json -InputObject @($rows) -Depth 10 -Compress
 `);
   const rows=JSON.parse(runFixtureProcess('pwsh',['-NoProfile','-NonInteractive','-File',harness,scripts,root],
-    {encoding:'utf8',timeout:60000}));
+    {encoding:'utf8'}));
   const success=rows.find(row=>row.case==='recovery');
   assert.equal(success.error,'');assert.deepEqual(success.remaining,[0,9]);
   assert.equal(success.commands.filter(cmd=>cmd==='pm remove-user 12').length,1);
   assert.equal(success.receipt.status,'RECOVERED');assert.equal(success.receipt.applicationVerdict,'NOT_RUN');
   assert.equal(success.receipt.creationLeaseId,'a'.repeat(32));assert.equal(success.receipt.recoveryLeaseId,'b'.repeat(32));
+  const unlimited=rows.find(row=>row.case==='recovery-no-deadline');
+  assert.equal(unlimited.error,'');assert.deepEqual(unlimited.remaining,[0,9]);
+  assert.ok(unlimited.timeouts.length>0&&unlimited.timeouts.every(timeout=>timeout===0));
+  assert.equal(unlimited.commands.filter(cmd=>cmd==='pm remove-user 12').length,1);
+  const foreign=rows.find(row=>row.case==='recovery-foreign-active');
+  assert.equal(foreign.error,'ANDROID_USER_SWITCH_FOREIGN: 9');assert.deepEqual(foreign.remaining,[0,9,12]);
+  assert.ok(!foreign.commands.some(cmd=>/remove-user|switch-user/.test(cmd)));
   for(const row of rows){
     assert.equal(row.readyExists,false);assert.equal(row.cleanupExists,false);
     if(['wrong-lease-run','service-unavailable'].includes(row.case)){
@@ -226,6 +238,7 @@ ConvertTo-Json -InputObject @($rows) -Depth 10 -Compress
   }
   const cleaned=rows.find(row=>row.case==='prepare-failure');
   assert.deepEqual(cleaned.remaining,[0,9]);assert.equal(cleaned.journal.state,'REMOVED');
+  assert.ok(cleaned.timeouts.length>0&&cleaned.timeouts.every(timeout=>timeout===0));
   const pending=rows.find(row=>row.case==='prepare-cleanup-unavailable');
   assert.deepEqual(pending.remaining,[0,9,12]);assert.equal(pending.journal.state,'CREATED');
   assert.equal(pending.journal.cleanupFailure,'ANDROID_USER_LIST_UNAVAILABLE');

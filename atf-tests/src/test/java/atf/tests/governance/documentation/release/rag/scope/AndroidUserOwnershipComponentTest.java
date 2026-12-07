@@ -5,7 +5,6 @@ import atf.android.evidence.component.ComponentInputs;
 import atf.tests.reporting.GameReportAudit;
 import atf.tests.governance.support.GovernanceProject;
 import java.nio.file.Files;
-import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
@@ -16,7 +15,7 @@ class AndroidUserOwnershipComponentTest {
     @RegisterExtension static final GameReportAudit AUDIT = new GameReportAudit();
 
     @Test void durableRecoveryPreservesOriginalAndForeignUsersWithMockTransport(ComponentInputs inputs) throws Exception {
-        String output = NodeReleaseContracts.runContracts(Duration.ofSeconds(100),
+        String output = NodeReleaseContracts.runContracts(
                 value -> inputs.add("Original transport and ownership comparisons", value), "android-user-ownership.test.mjs");
         assertTrue(output.contains("16 durable ownership outcomes"), output);
         assertTrue(output.contains("Recovery adapter:"), output);

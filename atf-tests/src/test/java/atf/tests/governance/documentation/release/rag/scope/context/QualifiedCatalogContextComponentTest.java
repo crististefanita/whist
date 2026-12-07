@@ -5,7 +5,6 @@ import atf.testkit.AtfComponentTest;
 import atf.testkit.assertions.AuditedAssertions;
 import atf.tests.reporting.GameReportAudit;
 import atf.tests.governance.support.GovernanceProject;
-import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -37,7 +36,6 @@ class QualifiedCatalogContextComponentTest {
     private static String contracts(String pattern, ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         return runNode(List.of("node", "--test", "--test-name-pattern", pattern,
-                root.resolve("atf-tests/tools/component-qualification-context.test.mjs").toString()), root,
-                Duration.ofSeconds(45), output -> inputs.add("Captured inputs, assertions and outcomes", output));
+                root.resolve("atf-tests/tools/component-qualification-context.test.mjs").toString()), root, output -> inputs.add("Captured inputs, assertions and outcomes", output));
     }
 }

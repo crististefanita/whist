@@ -98,7 +98,7 @@ async function inspectTarget(target) {
   const cwd = path.dirname(target);
   const trackedCheckout = await fs.lstat(path.join(cwd, '.git')).catch(error => error.code === 'ENOENT' ? null : Promise.reject(error));
   if (!trackedCheckout) throw Error('LOCAL_RELEASE_EXISTING_CHANGES');
-  const git = (...args) => execFileSync('git', ['--no-replace-objects', '-C', cwd, ...args], {encoding: 'utf8', timeout: 30000});
+  const git = (...args) => execFileSync('git', ['--no-replace-objects', '-C', cwd, ...args], {encoding: 'utf8'});
   const checkout = await fs.realpath(git('rev-parse', '--show-toplevel').trim());
   const changes = git('status', '--porcelain=v1', '-z', '--untracked-files=all', '--', 'release/').split('\0').filter(Boolean);
   const tracked = new Set(git('ls-files', '-z', '--', 'release/').split('\0'));

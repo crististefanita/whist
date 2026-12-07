@@ -5,7 +5,6 @@ import atf.tests.reporting.GameReportAudit;
 import atf.android.evidence.component.ComponentInputs;
 import atf.tests.governance.documentation.release.rag.scope.NodeReleaseContracts;
 import atf.tests.governance.support.GovernanceProject;
-import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +18,7 @@ class WhistSurfaceAdapterComponentTest {
         var root=GovernanceProject.locateProjectRoot();
         inputs.add("Boundary","Real Android adapter and neutral observation oracle; controlled View/Layout responses. This does not qualify native glyph rasterization or a consumer APK.");
         String actual=NodeReleaseContracts.runNode(List.of("node","--test",
-                root.resolve("atf-ui-browser/tests/native-observation.test.mjs").toString()),root,Duration.ofSeconds(90),
+                root.resolve("atf-ui-browser/tests/native-observation.test.mjs").toString()),root,
                 value->inputs.add("Original native observation producer output",value));
         assertTrue(actual.contains("\"regions\":4"),"Header, fact row, trump and card measurements reach the neutral port");
         assertTrue(actual.contains("\"rejected\":11"),"Clipping, ellipsis, owner replacement, pending layout and wrong-thread captures are refused");
@@ -29,7 +28,7 @@ class WhistSurfaceAdapterComponentTest {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test",
                 "--test-concurrency=1", root.resolve("atf-ui-browser/tests/whist-surface-contract.test.mjs").toString(),
-                root.resolve("atf-ui-browser/tests/automation-handoff.test.mjs").toString()), root, Duration.ofSeconds(160),
+                root.resolve("atf-ui-browser/tests/automation-handoff.test.mjs").toString()), root,
                 value -> inputs.add("Original Web/native adapter observations", value));
         assertTrue(output.contains("Whist adapter observations:"), output);
         assertTrue(output.contains("AutoGame handoff observations:"), "Production command ownership preserves automation intent without duplicate decisions");
@@ -44,7 +43,7 @@ class WhistSurfaceAdapterComponentTest {
                 root.resolve("atf-ui-browser/tests/table-continuity.test.mjs").toString(),
                 root.resolve("atf-ui-browser/tests/layout-delivery.test.mjs").toString(),
                 root.resolve("atf-ui-browser/tests/asset-revision.test.mjs").toString(),
-                root.resolve("atf-ui-browser/tests/hand-lifecycle.test.mjs").toString()), root, Duration.ofSeconds(90),
+                root.resolve("atf-ui-browser/tests/hand-lifecycle.test.mjs").toString()), root,
                 value -> inputs.add("Original mounted-card and delayed-owner observations", value));
         assertTrue(output.contains("Seat paint observations:"), "Frames, hand faces and public cards retain their identities");
         assertTrue(output.contains("Seat measurement observations:"), "Bid and trick values cannot change the native-style fitted line height");
@@ -59,7 +58,7 @@ class WhistSurfaceAdapterComponentTest {
     @Test void adaptiveWebMenusKeepTextIndependentOfTheUsableViewport(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test",
-                root.resolve("atf-ui-browser/tests/responsive-surface.test.mjs").toString()), root, Duration.ofSeconds(240),
+                root.resolve("atf-ui-browser/tests/responsive-surface.test.mjs").toString()), root,
                 value -> inputs.add("Actual Chromium menus with a controlled API boundary", value));
         assertTrue(output.contains("Adaptive policy observations:"), "Model boundaries and invalid dimensions are exercised");
         assertTrue(output.contains("Responsive renderer observations:"), "Actual renderer measurements accompany the comparisons");
@@ -69,7 +68,7 @@ class WhistSurfaceAdapterComponentTest {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test",
                 root.resolve("atf-ui-browser/tests/table-checkpoints.test.mjs").toString(),
-                root.resolve("atf-ui-browser/tests/table-continuity.test.mjs").toString()), root, Duration.ofSeconds(30),
+                root.resolve("atf-ui-browser/tests/table-continuity.test.mjs").toString()), root,
                 value -> inputs.add("Actual before/after trace-oracle outputs, including drift mutations", value));
         assertTrue(output.contains("Table checkpoint observations:"), "Individual deposits retain field assertions and observation ownership");
     }
@@ -79,7 +78,7 @@ class WhistSurfaceAdapterComponentTest {
         String output = NodeReleaseContracts.runNode(List.of("node", "--test", "--test-concurrency=1",
                 root.resolve("atf-ui-browser/tests/seat-handoff.test.mjs").toString(),
                 root.resolve("atf-ui-browser/tests/layout-delivery.test.mjs").toString(),
-                root.resolve("atf-ui-browser/tests/asset-revision.test.mjs").toString()), root, Duration.ofSeconds(60),
+                root.resolve("atf-ui-browser/tests/asset-revision.test.mjs").toString()), root,
                 value -> inputs.add("Controlled anchor, text, assigned-height and callback measurements without screenshots", value));
         assertTrue(output.contains("Seat handoff measurements:"), "Prepared south anchors and live playback retain one intrinsic demand");
         assertTrue(output.contains("Asset revision observations:"), "The published adapter does not retain the previous measurement implementation in cache");
@@ -91,7 +90,7 @@ class WhistSurfaceAdapterComponentTest {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test", "--test-concurrency=1",
                 "--test-name-pattern=all legal|production Web|CSS text", root.resolve("atf-ui-browser/tests/phase-contract.test.mjs").toString(),
-                root.resolve("atf-ui-browser/tests/whist-surface-contract.test.mjs").toString()), root, Duration.ofSeconds(100),
+                root.resolve("atf-ui-browser/tests/whist-surface-contract.test.mjs").toString()), root,
                 value -> inputs.add("Shared APK/Web matrix, observed plans and explicit renderer boundary", value));
         assertTrue(output.contains("Shared table phase observations:"), "All six schedules, legal hand sizes, actors and winners use one oracle");
     }
@@ -99,7 +98,7 @@ class WhistSurfaceAdapterComponentTest {
     @Test void sharedPhaseOracleRejectsEveryDisplacedOrMissingSeat(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test", "--test-name-pattern=shifted",
-                root.resolve("atf-ui-browser/tests/phase-contract.test.mjs").toString()), root, Duration.ofSeconds(60),
+                root.resolve("atf-ui-browser/tests/phase-contract.test.mjs").toString()), root,
                 value -> inputs.add("Controlled one-pixel drift and missing-seat mutations", value));
         assertTrue(output.contains("Shared table phase negative controls:"), "The oracle rejects all 76 deliberate mutations");
     }
@@ -107,7 +106,7 @@ class WhistSurfaceAdapterComponentTest {
     @Test void dropdownAndScoreTypographyPreserveNativeFactsAndCommandBindings(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test",
-                root.resolve("atf-ui-browser/tests/score-typography.test.mjs").toString()), root, Duration.ofSeconds(120),
+                root.resolve("atf-ui-browser/tests/score-typography.test.mjs").toString()), root,
                 value -> inputs.add("Measured dropdown and score typography, original cells and command bindings", value));
         assertTrue(output.contains("Dropdown and score typography observations:"), "Measured role proportions and unchanged score cells accompany the verdict");
     }
@@ -115,7 +114,7 @@ class WhistSurfaceAdapterComponentTest {
     @Test void surfaceLifecycleRejectsInvalidPagesAndCallbacksAfterDisposal(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test",
-                root.resolve("atf-ui-browser/tests/surface-lifecycle.test.mjs").toString()), root, Duration.ofSeconds(30),
+                root.resolve("atf-ui-browser/tests/surface-lifecycle.test.mjs").toString()), root,
                 value -> inputs.add("Controlled observer, animation-frame and pagination deliveries", value));
         assertTrue(output.contains("disposal rejects late animation frames"), "Late callback and observer reconnection regressions execute");
         assertTrue(output.contains("invalid page populations fail"), "Rejected page populations preserve existing content");
@@ -124,7 +123,7 @@ class WhistSurfaceAdapterComponentTest {
     @Test void portableMenuRolesPreserveBothAdapterBaselines(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test",
-                root.resolve("atf-ui-browser/tests/menu-roles.test.mjs").toString()), root, Duration.ofSeconds(60),
+                root.resolve("atf-ui-browser/tests/menu-roles.test.mjs").toString()), root,
                 value -> inputs.add("Original portable text roles and browser CSS conversion", value));
         assertTrue(output.contains("Shared menu role observations:"), "Java roles retain approved native defaults and browser proportions");
     }
@@ -132,7 +131,7 @@ class WhistSurfaceAdapterComponentTest {
     @Test void minimalFlowsReconcileHandsAndRejectMatricesOrExcessiveCaptures(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test",
-                root.resolve("atf-ui-browser/tests/flow-budget.test.mjs").toString()), root, Duration.ofSeconds(30),
+                root.resolve("atf-ui-browser/tests/flow-budget.test.mjs").toString()), root,
                 value -> inputs.add("Original flow plans, executions and rejection causes", value));
         assertTrue(output.contains("Flow budget observations:"), "A selected two-hand flow reconciles actual hands and captures");
         assertTrue(output.contains("Flow budget rejection observations:"), "Long plans, mismatched execution and extra captures are rejected");
@@ -141,7 +140,7 @@ class WhistSurfaceAdapterComponentTest {
     @Test void deliveredSiteModulesAndFontsAreAdmittedBeforeBrowserStartup(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = NodeReleaseContracts.runNode(List.of("node", "--test", "--test-concurrency=1",
-                root.resolve("atf-ui-browser/tests/static-host.test.mjs").toString()), root, Duration.ofSeconds(60),
+                root.resolve("atf-ui-browser/tests/static-host.test.mjs").toString()), root,
                 value -> inputs.add("Controlled static-site inputs, original HTTP bytes and admission failures", value));
         assertTrue(output.contains("Static site HTTP observations:"), "Every delivered module and font retains its bytes and MIME");
         assertTrue(output.contains("Static site admission observations:"), "Missing dependencies reject startup before the browser callback");

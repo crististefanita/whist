@@ -45,8 +45,8 @@ flowchart LR
 | 2. Components | Run the affected oracles and rejection checks. [Gradle components](components/ATF_GradleComponents.md) and the [history suite](components/ATF_DisplayComponents.md#reporting-of-historical-components) capture the context and comparisons. Each Gradle selection has its own Extent HTML report and receipt, published through `atf-reporting`. Temporary JUnit results are checked against the HTML before the temporary copies are removed. |
 | 3. Reporting | Reconcile exact JUnit and HTML identities and outcomes per selection. Check original causes, aborts, missing captures and inline Base64 images. Keep XML as a temporary independent oracle; controlled failures qualify reporting and remain separate from product verdicts. |
 | 4. HTML | Apply [minimum interactive revision](reporting/ATF_Audit.md#minimum-interactive-revision) to the HTML identified by hash; keep owners, controls and sample limits. |
-| 5. APK | Build the pinned external snapshot; verify version, SDKs, bytes, SHA-256, CRC, signature and alignment. Debug and Release have distinct identities. |
-| 6. Android | Acquire the device lease. Run focused changed-flow scenarios with at most two played hands and restore data and configuration. Reach late-game screens from a legal checkpoint. |
+| 5. APK | Reuse the signed candidate when its build inputs, binary and original verification match. Otherwise build the pinned external snapshot and verify version, SDKs, bytes, SHA-256, CRC, signature and alignment. Keep Debug and Release identities separate. |
+| 6. Android | Use the [attached Android device](../platform/ATF_AndroidDelivery.md#android-existing-api28) and its exclusive lease. Run selected flows with missing or invalid evidence. Verify temporary-user cleanup and original-user preservation. E2E plays at most two hands and reaches late-game screens from a legal checkpoint. |
 | 7. Handoff | Verify the relevant live sources, reports, executed tests, links and governance. Record the previously qualified release before replacing the active dossier and APK. |
 
 <a id="qualified-catalog-context"></a>
@@ -172,7 +172,7 @@ The component contract is in [ReleaseRagProvenanceComponentTest](../../atf-tests
 
 ### Orchestration and the LangGraph adoption gate
 
-See the owning contract: [Qualification execution and recovery](execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate).
+The direct launchers produce the canonical evidence. Optional LangGraph pilots compare routing or resume the read-only verdict. The [execution guide](execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) describes both and shows the separate [durable admission](execution/ATF_QualificationExecution.md#resume-a-qualification).
 
 ### Evaluator regression tests
 

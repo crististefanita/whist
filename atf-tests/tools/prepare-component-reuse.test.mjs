@@ -495,7 +495,7 @@ test('durable Maven preparation keeps compilation when classpath is interrupted 
     '}'
   ].join('\n'));
   const run = mode => runFixtureProcess('pwsh', ['-NoProfile', '-NonInteractive', '-File', script, root, mode], {
-    encoding: 'utf8', timeout: 20000, env: {...process.env, ATF_TEST_SCRIPTS: path.resolve(import.meta.dirname, '../../scripts')}
+    encoding: 'utf8', env: {...process.env, ATF_TEST_SCRIPTS: path.resolve(import.meta.dirname, '../../scripts')}
   }).trim();
   run('seal');
   assert.equal(run('resume'), 'REBUILD_CLASSPATH');

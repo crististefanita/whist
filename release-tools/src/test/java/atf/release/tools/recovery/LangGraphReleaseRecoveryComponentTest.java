@@ -13,7 +13,6 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Objects;
-import java.util.concurrent.TimeUnit;
 
 import static atf.testkit.assertions.AuditedAssertions.assertEquals;
 import static atf.testkit.assertions.AuditedAssertions.assertTrue;
@@ -114,7 +113,7 @@ class LangGraphReleaseRecoveryComponentTest {
                 root.toString(), commands.toString(), source, Boolean.toString(resume), stopAfter)
                 .directory(root.getParent().toFile()).redirectErrorStream(true).redirectOutput(output.toFile()).start();
         try {
-            assertTrue(child.waitFor(60, TimeUnit.SECONDS), "The bounded release recovery subprocess completed");
+            child.waitFor();
             String response = Files.readString(output);
             assertEquals(0, child.exitValue(), response);
             return JSON.readTree(response);

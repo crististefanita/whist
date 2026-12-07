@@ -5,7 +5,6 @@ import atf.testkit.AtfComponentTest;
 import atf.testkit.assertions.AuditedAssertions;
 import atf.tests.governance.support.GovernanceProject;
 import atf.tests.reporting.GameReportAudit;
-import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -40,7 +39,7 @@ class SnapshotIoComponentTest {
     private static String exercise(String selection, ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         return runNode(List.of("node", "--test", "--test-name-pattern", selection,
-                root.resolve("atf-tests/tools/snapshot-io.test.mjs").toString()), root, Duration.ofSeconds(70),
+                root.resolve("atf-tests/tools/snapshot-io.test.mjs").toString()), root,
                 value -> inputs.add("Actual filesystem, byte comparison and phase observations", value));
     }
 }

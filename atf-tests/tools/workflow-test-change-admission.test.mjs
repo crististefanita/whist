@@ -47,7 +47,7 @@ try {
   runFixtureProcess('pwsh',['-NoProfile','-NonInteractive','-File',path.join(root,'exercise.ps1')],{
     env:{...process.env,GITHUB_WORKSPACE:root,WHIST_PUBLICATION_TEST_ROOT:path.join(root,'wq/tmp'),
       ATF_TEST_CHANGE_BASE_REF:'a'.repeat(40),ADMISSION_REJECT:rejected?'yes':'no'},
-    windowsHide:true,encoding:'utf8',timeout:30_000});
+    windowsHide:true,encoding:'utf8'});
   assert.equal(await fs.readFile(path.join(root,'admission.entered'),'utf8'),'plan');
   if(rejected){
     assert.match(await fs.readFile(path.join(root,'rejection.txt'),'utf8'),/TEST-CHANGE-PROOF-REVIEW/);

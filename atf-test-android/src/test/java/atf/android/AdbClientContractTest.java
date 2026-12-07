@@ -5,6 +5,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static atf.testkit.assertions.AuditedAssertions.assertEquals;
 import static atf.testkit.assertions.AuditedAssertions.assertArrayEquals;
+import static atf.testkit.assertions.AuditedAssertions.assertDoesNotThrow;
 import static atf.testkit.assertions.AuditedAssertions.assertFalse;
 import static atf.testkit.assertions.AuditedAssertions.assertThrows;
 import static atf.testkit.assertions.AuditedAssertions.assertTrue;
@@ -27,9 +28,8 @@ public class AdbClientContractTest {
     }
 
     @Test
-    void rejectsUnboundedCommandTimeouts() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new AdbClient(Path.of("adb"), "emulator-5554", null, Duration.ZERO));
+    void acceptsTheExplicitNoDeadlineValueAndRejectsNegativeTimeouts() {
+        assertDoesNotThrow(() -> new AdbClient(Path.of("adb"), "emulator-5554", null, Duration.ZERO));
         assertThrows(IllegalArgumentException.class,
                 () -> new AdbClient(Path.of("adb"), "emulator-5554", null, Duration.ofSeconds(-1)));
     }

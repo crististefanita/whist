@@ -117,7 +117,7 @@ if($Selection.StartsWith('timing')){
 `);
   return JSON.parse(runFixtureProcess('pwsh', ['-NoProfile', '-NonInteractive', '-File', script,
     root, path.resolve(import.meta.dirname, '../../scripts'), selection],
-  {fixture: selection, timeout: 60000}));
+  {fixture: selection}));
 }
 
 test('timing keeps action outcomes and protects an existing journal', async t => {

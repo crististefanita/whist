@@ -24,7 +24,7 @@ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function git(project, args, input) {
   const run = spawnSync('git', ['-C', project, ...args], {
-    input, windowsHide: true, maxBuffer: 32 * 1024 * 1024, timeout: 30_000,
+    input, windowsHide: true, maxBuffer: 32 * 1024 * 1024,
     env: {...process.env, GIT_TERMINAL_PROMPT: '0'}
   });
   if (run.status !== 0) throw new Error('Cannot read documentation Git input: ' + args[0]);

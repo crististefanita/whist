@@ -47,7 +47,7 @@ $rows=@(foreach($mode in @('stable','documentation','staged','code','release','r
   [ordered]@{mode=$mode;differences=$differences;captured=(Test-Path -LiteralPath (Join-Path $capture 'source-snapshot-check.json'))}
 })
 ConvertTo-Json -InputObject $rows -Depth 6 -Compress`);
-  const output = runFixtureProcess('pwsh', ['-NoProfile','-NonInteractive','-File',script,root], {encoding:'utf8',timeout:45000});
+  const output = runFixtureProcess('pwsh', ['-NoProfile','-NonInteractive','-File',script,root], {encoding:'utf8'});
   const rows = JSON.parse(output.trim());
   assert.equal(rows.length,6);
   for (const row of rows) {

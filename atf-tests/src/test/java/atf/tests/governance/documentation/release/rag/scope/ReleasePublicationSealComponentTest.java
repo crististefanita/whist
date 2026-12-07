@@ -3,14 +3,13 @@ package atf.tests.governance.documentation.release.rag.scope;
 import atf.testkit.AtfComponentTest;
 import atf.testkit.assertions.AuditedAssertions;
 import org.junit.jupiter.api.Test;
-import java.time.Duration;
 
 import static atf.tests.governance.documentation.release.rag.scope.NodeReleaseContracts.runContracts;
 
 @AtfComponentTest
 class ReleasePublicationSealComponentTest {
     @Test void publicationSealsTheManifestBeforeObservingGithub() throws Exception {
-        String output = runContracts(Duration.ofMinutes(2), "github-retention-seal.test.mjs");
+        String output = runContracts("github-retention-seal.test.mjs");
         AuditedAssertions.assertTrue(output.contains("publication is sealed in Git before inventory and can resume without rebuilding artifacts"),
                 "The real collector verifies published manifest bytes before inventory and retains immutable asset identities");
         AuditedAssertions.assertTrue(output.contains("uncommitted or unpushed manifest edits stop before any GitHub request"),
@@ -20,7 +19,7 @@ class ReleasePublicationSealComponentTest {
     }
 
     @Test void unqualifiedLocalTagsStopBeforeSourceReconstruction() throws Exception {
-        String output = runContracts(Duration.ofMinutes(2), "release-git-snapshot.test.mjs");
+        String output = runContracts("release-git-snapshot.test.mjs");
         AuditedAssertions.assertTrue(output.contains("a remote-only tag blocks before source reconstruction and resumes after local resolution"),
                 "A remote reference cannot silently replace the local qualified tag");
         AuditedAssertions.assertTrue(output.contains("a tag on another commit is refused before reconstructing an invalid source"),

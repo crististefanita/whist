@@ -5,7 +5,6 @@ import atf.testkit.AtfComponentTest;
 import atf.testkit.assertions.AuditedAssertions;
 import atf.tests.governance.support.GovernanceProject;
 import atf.tests.reporting.GameReportAudit;
-import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -43,7 +42,6 @@ class QualificationCostComponentTest {
         var root = GovernanceProject.locateProjectRoot();
         inputs.add("Precondition", "Real timing, sealing and receipt functions in an isolated external directory. No Maven build, device, screenshots or wall-clock performance threshold; journal refusal alone uses an injected writer.");
         return runNode(List.of("node", "--test", "--test-name-pattern", selection,
-                root.resolve("atf-tests/tools/qualification-costs.test.mjs").toString()), root,
-                Duration.ofSeconds(70), value -> inputs.add("Original process comparisons and measured partitions", value));
+                root.resolve("atf-tests/tools/qualification-costs.test.mjs").toString()), root, value -> inputs.add("Original process comparisons and measured partitions", value));
     }
 }

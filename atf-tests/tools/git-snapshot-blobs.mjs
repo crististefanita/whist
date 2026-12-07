@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 
 const objectId = /^[0-9a-f]{40}$/;
 const git = (root, args, options = {}) =>
-  execFileSync('git', ['--no-replace-objects', '-C', root, ...args], {timeout: 60000, ...options});
+  execFileSync('git', ['--no-replace-objects', '-C', root, ...args], options);
 
 export function commitId(root, reference) {
   const commit = git(root, ['rev-parse', '--verify', '--end-of-options', reference + '^{commit}'], {encoding: 'utf8'}).trim();

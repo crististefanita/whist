@@ -56,7 +56,7 @@ public class CommandProcessComponentTest {
     }
 
     @Test void separatesBinaryOutputAndKeepsNonzeroExit() throws Exception {
-        var result = CommandProcess.execute(ProcessFixture.command("output"), Map.of(), Duration.ofSeconds(30), false);
+        var result = CommandProcess.execute(ProcessFixture.command("output"), Map.of(), false);
         assertEquals(7, result.exitCode());
         assertArrayEquals(new byte[] {(byte) 0xff, 0, 1, 13, 10}, result.stdout());
         assertEquals("separate-error", result.stderr());
@@ -65,7 +65,7 @@ public class CommandProcessComponentTest {
     }
 
     @Test void drainsBothFullPipesWithoutDeadlock() throws Exception {
-        var result = CommandProcess.execute(ProcessFixture.command("flood"), Map.of(), Duration.ofSeconds(30), false);
+        var result = CommandProcess.execute(ProcessFixture.command("flood"), Map.of(), false);
         assertEquals(0, result.exitCode());
         assertEquals(256 * 1024, result.stdout().length);
         assertEquals(256 * 1024, result.stderr().length());
@@ -220,6 +220,41 @@ public class CommandProcessComponentTest {
             }
             assertFalse(process.isAlive());
         } finally { process.destroyForcibly(); if (child != null) child.destroyForcibly(); }
+    }
+
+    @Test void cancellingAnUnboundedCommandStopsTheOwnedTree(@TempDir Path directory) throws Exception {
+        Path pidFile = directory.resolve("child.pid");
+        Path release = directory.resolve("parent-can-exit");
+        AtomicReference<Throwable> failure = new AtomicReference<>();
+        AtomicBoolean interrupted = new AtomicBoolean();
+        Thread caller = new Thread(() -> {
+            try { CommandProcess.execute(ProcessFixture.command("tree", pidFile.toString(), release.toString()), Map.of(), false); }
+            catch (IOException | InterruptedException error) { failure.set(error); interrupted.set(Thread.currentThread().isInterrupted()); }
+        });
+        ProcessHandle child = null;
+        ProcessHandle parent = null;
+        try {
+            caller.start();
+            long watchdog = System.nanoTime() + TimeUnit.SECONDS.toNanos(WATCHDOG_SECONDS);
+            while (!Files.exists(pidFile) && caller.isAlive() && System.nanoTime() < watchdog) Thread.sleep(10);
+            assertTrue(Files.exists(pidFile), "The descendant started before cancellation");
+            child = ProcessHandle.of(Long.parseLong(Files.readString(pidFile))).orElseThrow();
+            parent = child.parent().orElseThrow();
+            assertTrue(caller.isAlive(), "The wait remains active while the parent and descendant are running");
+            caller.interrupt();
+            caller.join(TimeUnit.SECONDS.toMillis(WATCHDOG_SECONDS));
+            assertFalse(caller.isAlive(), "The wait returns after interruption");
+            assertInstanceOf(InterruptedException.class, failure.get());
+            assertTrue(interrupted.get());
+            child.onExit().get(WATCHDOG_SECONDS, TimeUnit.SECONDS);
+            parent.onExit().get(WATCHDOG_SECONDS, TimeUnit.SECONDS);
+            assertFalse(child.isAlive());
+            assertFalse(parent.isAlive());
+        } finally {
+            caller.interrupt();
+            if (child != null) child.destroyForcibly();
+            if (parent != null) parent.destroyForcibly();
+        }
     }
 
     private static class StubProcess extends Process {

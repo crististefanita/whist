@@ -13,7 +13,7 @@ test('pure stream matrices retain bounded tails and declared resource limits',()
     const actual=boundedStream(Buffer.alloc(size,120));assert.equal(actual.bytes,size);
     assert.equal(Buffer.byteLength(actual.tail),Math.min(size,65536));assert.equal(actual.truncated,size>65536);
   }
-  assert.equal(fixtureProfile.timeoutMs,90000);assert.equal(fixtureProfile.concurrentChildren,1);
+  assert.equal(fixtureProfile.timeoutMs,0);assert.equal(fixtureProfile.concurrentChildren,1);
   assert.equal(fixtureProfile.jvmHeapMiB,768);
   const jvm=fs.readFileSync(new URL('../../scripts/AtfComponentJvm.ps1',import.meta.url),'utf8');
   assert.ok(jvm.includes('-Xmx'+fixtureProfile.jvmHeapMiB+'m'));
@@ -47,7 +47,8 @@ test('successful child observations retain independent invocation timings and bo
     assert.equal(output,mode);
   }
   const receipts=fs.readdirSync(root).map(file=>JSON.parse(fs.readFileSync(path.join(root,file))));
-  assert.equal(receipts.length,3);assert.ok(receipts.every(row=>row.status==='PASS'&&row.elapsedMs>=0));
+  assert.equal(receipts.length,3);
+  assert.ok(receipts.every(row=>row.status==='PASS'&&row.elapsedMs>=0&&row.timeoutMs===0));
   assert.ok(receipts.every(row=>row.stderr.tail==='observed warning'));
   process.stdout.write(JSON.stringify({observations:receipts.map(({fixture,elapsedMs})=>({fixture,elapsedMs})),
     limit:'Process observations only; compiler reuse is qualified by the real launcher contracts.'})+'\n');

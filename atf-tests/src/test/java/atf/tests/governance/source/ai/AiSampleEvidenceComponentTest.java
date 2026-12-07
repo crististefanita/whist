@@ -5,7 +5,6 @@ import atf.testkit.AtfComponentTest;
 import atf.tests.governance.documentation.release.rag.scope.NodeReleaseContracts;
 import atf.tests.governance.support.GovernanceProject;
 import atf.tests.reporting.GameReportAudit;
-import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,7 +27,7 @@ class AiSampleEvidenceComponentTest {
         var root = GovernanceProject.locateProjectRoot();
         inputs.add("Precondition", "Actual weighted accumulator and Romanian score function, independent finite-population/decimal oracle; controlled outcomes are not new matches or posterior calibration.");
         return NodeReleaseContracts.runNode(List.of("node", "--test", "--test-name-pattern=" + pattern,
-                root.resolve("atf-ui-browser/tests/bid-evidence.test.mjs").toString()), root, Duration.ofSeconds(90),
+                root.resolve("atf-ui-browser/tests/bid-evidence.test.mjs").toString()), root,
                 value -> inputs.add("Original weighted observations and baseline refusal", value));
     }
 }

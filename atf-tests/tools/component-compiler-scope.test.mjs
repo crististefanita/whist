@@ -38,7 +38,7 @@ if($Negative -eq 'hash') {
 } else { Observe | ConvertTo-Json -Depth 7 -Compress }
 `);
  const observe=(mode='')=>JSON.parse(runFixtureProcess('pwsh',['-NoProfile','-NonInteractive','-File',script,
-  path.resolve(import.meta.dirname,'../../scripts'),project,manifest,mode],{encoding:'utf8',windowsHide:true,timeout:20000}));
+  path.resolve(import.meta.dirname,'../../scripts'),project,manifest,mode],{encoding:'utf8',windowsHide:true}));
  if(!negative){
   const first=observe();assert.ok(first.scope);assert.ok(first.scope.compiledRoots.includes('shared/src/test/java'));
   assert.ok(first.scope.compiledRoots.includes('module/checks'));

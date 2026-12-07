@@ -37,7 +37,7 @@ export function liveDependencyInputs(root, runRoot = process.env.WHIST_EVIDENCE_
   }
   const rows = JSON.parse(runFixtureProcess('pwsh', ['-NoProfile', '-NonInteractive', '-File',
     path.join(root, 'scripts/Get-AtfSourceInputs.ps1'), '-SourceRoot', root, '-AsJson'],
-  {encoding: 'utf8', timeout: 30000, maxBuffer: 4 * 1024 * 1024}));
+  {encoding: 'utf8', maxBuffer: 4 * 1024 * 1024}));
   return componentInputMap(rows);
 }
 

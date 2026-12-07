@@ -1,12 +1,13 @@
 package atf.tests.governance.documentation.release.rag;
 
+import atf.android.process.CommandProcess;
 import atf.tests.governance.support.GovernanceProject;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
+import java.util.Map;
 
 final class RagEvaluatorProbe {
     static int evaluate(RagCandidateFixture fixture, Path output) throws Exception {
@@ -17,10 +18,10 @@ final class RagEvaluatorProbe {
                 "--source-root", fixture.source().toString(), "--plan-file", fixture.plan().toString(), "--output", output.toString()));
         Path observation = fixture.output().resolveSibling("github-retention.json");
         if (Files.exists(observation)) command.addAll(List.of("--github-retention-file", observation.toString()));
-        Process process = new ProcessBuilder(command).redirectErrorStream(true).redirectOutput(log.toFile()).start();
-        if (!process.waitFor(45, TimeUnit.SECONDS)) { process.destroyForcibly(); throw new AssertionError("RAG evaluator exceeded 45 seconds"); }
-        if (process.exitValue() == 1) throw new AssertionError(Files.readString(log));
-        return process.exitValue();
+        var result = CommandProcess.execute(command, Map.of(), true);
+        Files.write(log, result.stdout());
+        if (result.exitCode() == 1) throw new AssertionError(Files.readString(log));
+        return result.exitCode();
     }
 
     static String check(JsonNode verdict, String code) {

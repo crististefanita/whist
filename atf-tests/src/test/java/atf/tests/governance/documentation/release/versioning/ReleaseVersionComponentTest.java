@@ -10,7 +10,6 @@ import atf.tests.governance.support.GovernanceProject;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.util.regex.Pattern;
-import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -68,7 +67,7 @@ class ReleaseVersionComponentTest {
     }
 
     @Test void aChangeRiskCannotClaimAnIncorrectVersionIncrement(ComponentInputs inputs) throws Exception {
-        String output = NodeReleaseContracts.runContracts(Duration.ofMinutes(2), "release-version.test.mjs");
+        String output = NodeReleaseContracts.runContracts("release-version.test.mjs");
         inputs.add("Version transition checks", output);
         assertTrue(output.contains("release risk determines patch versus minor increments while the major remains zero"), output);
     }
@@ -78,7 +77,7 @@ class ReleaseVersionComponentTest {
         assertEquals("https://github.com/example/game/releases/download/v0.22/WhistLab-0.22.apk", target.publicUrl());
         var patchTarget = new ApkDownloadTarget("example/game", "0.22.1", 46, "b".repeat(64));
         assertEquals("https://github.com/example/game/releases/download/v0.22.1/WhistLab-0.22.1.apk", patchTarget.publicUrl());
-        String output = NodeReleaseContracts.runContracts(Duration.ofMinutes(2),
+        String output = NodeReleaseContracts.runContracts(
                 value -> inputs.add("Original release-adapter comparisons", value),
                 "release-version.test.mjs", "publication-audit.test.mjs");
         assertTrue(output.contains("two-part publication keeps the exact APK name and checksum"), output);

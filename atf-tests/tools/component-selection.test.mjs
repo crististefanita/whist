@@ -47,7 +47,7 @@ if($sourceChange -notmatch '^COMPONENT-SELECTION-SOURCE-CHANGED:'){throw 'Change
 `);
   const output = await runFixtureProcess('pwsh', ['-NoProfile', '-NonInteractive', '-File', script,
     path.resolve(import.meta.dirname, '../../'), path.resolve(import.meta.dirname, '../../scripts'), root],
-  {encoding: 'utf8', windowsHide: true, timeout: 30000});
+  {encoding: 'utf8', windowsHide: true});
   const result = JSON.parse(output.trim().split(/\r?\n/).at(-1));
   assert.ok(result.defaultGroupCount > 1);
   assert.equal(result.defaultIncludesRelease, true);

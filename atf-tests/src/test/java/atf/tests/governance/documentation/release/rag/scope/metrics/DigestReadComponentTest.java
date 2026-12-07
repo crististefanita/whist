@@ -7,7 +7,6 @@ import atf.tests.governance.support.GovernanceProject;
 import atf.tests.reporting.GameReportAudit;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -56,7 +55,7 @@ class DigestReadComponentTest {
         var root = GovernanceProject.locateProjectRoot();
         inputs.add("Precondition", "Actual old PowerShell/native SHA-256 implementations and full independent Node oracles. Empty, Unicode, block-boundary and multi-megabyte fixtures; controlled reader descriptors and real sharing refusal. No timing threshold or screenshot.");
         return runNode(List.of("node", "--test", "--test-name-pattern", selection,
-                root.resolve("atf-tests/tools/seal-reader.test.mjs").toString()), root, Duration.ofSeconds(130),
+                root.resolve("atf-tests/tools/seal-reader.test.mjs").toString()), root,
                 value -> inputs.add("Original process output and byte comparisons", value));
     }
 

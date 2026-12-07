@@ -5749,3 +5749,94 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Release qualification — observed process completion</strong></summary>
+
+```yaml
+testChanges:
+  - id: RAG-EXIT-BASED-QUALIFICATION
+    status: VERIFIED
+    base: 27dfcc6d57224df957a12145fd8b6afdd33cda2e
+    expires: 2027-01-06
+    reason: Qualify commands by their completed results and keep cancellation, explicit timeout and device isolation checks.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=BrowserToolchainComponentTest#javaAndMavenVersionsPrecedeBrowserPreparation,AndroidReleasePreflightComponentTest#signedPreflightUsesOnlyTheExistingExactTransport,AdbClientContractTest#acceptsTheExplicitNoDeadlineValueAndRejectsNegativeTimeouts,CommandProcessComponentTest#cancellingAnUnboundedCommandStopsTheOwnedTree,AndroidReleasePreflightComponentTest#controlledProcessSeparatesReadinessTimeoutAndOriginalFailure,BrowserToolchainComponentTest#missingOldAliasAndInterruptedToolsCannotPassOrMaskOriginalCauses" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.browser.toolchain.BrowserToolchainComponentTest#javaAndMavenVersionsPrecedeBrowserPreparation
+        - atf.tests.governance.documentation.release.rag.scope.AndroidReleasePreflightComponentTest#signedPreflightUsesOnlyTheExistingExactTransport
+        - atf.android.AdbClientContractTest#acceptsTheExplicitNoDeadlineValueAndRejectsNegativeTimeouts
+      negative:
+        - atf.android.process.CommandProcessComponentTest#cancellingAnUnboundedCommandStopsTheOwnedTree
+        - atf.tests.governance.documentation.release.rag.scope.AndroidReleasePreflightComponentTest#controlledProcessSeparatesReadinessTimeoutAndOriginalFailure
+        - atf.tests.browser.toolchain.BrowserToolchainComponentTest#missingOldAliasAndInterruptedToolsCannotPassOrMaskOriginalCauses
+    paths:
+      - atf-test-android/src/test/java/atf/android/AdbClientContractTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistReleaseSmokeE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriver.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/actions/AndroidUiActionsComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/isolation/ReleaseDeviceHandoff.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/isolation/ReleaseDeviceHandoffComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/isolation/ReleaseTestDataBoundary.java
+      - atf-test-android/src/test/java/atf/android/process/CommandProcessComponentTest.java
+      - atf-test-android/src/test/java/atf/android/suites/AndroidDisplayComponentSuite.java
+      - atf-test-android/tools/AndroidDeviceSetup.psm1
+      - atf-tests/src/main/java/atf/tests/testchange/GitTestChangeSnapshot.java
+      - atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagEvaluatorProbe.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/AchievementOwnerComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/NativeSourceProvenanceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistBindingComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistSurfaceAdapterComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/AndroidReleasePreflightComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/AndroidUserOwnershipComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ReleasePublicationSealComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/VisualContractScopeComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/context/QualifiedCatalogContextComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/io/SnapshotIoComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/launcher/LauncherFixtureComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/launcher/LauncherFixtureUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/metadata/ReleaseMetadataComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/metrics/DigestReadComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/metrics/QualificationCostComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/web/WebReleaseDossierComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/ai/AiSampleEvidenceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/suites/AtfCollectionOwnershipComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+      - atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1
+      - atf-tests/tools/android-e2e-provenance.test.mjs
+      - atf-tests/tools/android-package-registration.test.mjs
+      - atf-tests/tools/android-user-ownership.test.mjs
+      - atf-tests/tools/android-user-readiness.test.mjs
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/component-compiler-scope.test.mjs
+      - atf-tests/tools/component-qualification-context.test.mjs
+      - atf-tests/tools/component-selection.test.mjs
+      - atf-tests/tools/component-source-check.test.mjs
+      - atf-tests/tools/fixture-process.test.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/qualification-costs.test.mjs
+      - atf-tests/tools/seal-reader.test.mjs
+      - atf-tests/tools/snapshot-io.test.mjs
+      - atf-tests/tools/workflow-test-change-admission.test.mjs
+      - config/launcher-fixture-profile.json
+      - release-tools/src/test/java/atf/release/tools/LangGraphShadowCheckpointComponentTest.java
+      - scripts/AtfAndroidUserOwnership.ps1
+      - scripts/AtfBrowserToolchain.ps1
+      - scripts/AtfLauncherCapabilities.ps1
+      - scripts/Invoke-AtfAndroidDisposableUser.ps1
+```
+
+</details>

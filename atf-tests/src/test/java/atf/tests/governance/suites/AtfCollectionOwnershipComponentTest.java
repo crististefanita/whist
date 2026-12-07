@@ -8,7 +8,6 @@ import atf.tests.governance.source.TestLayerRules;
 import atf.tests.governance.support.GovernanceProject;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
-import java.time.Duration;
 import java.util.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -63,7 +62,7 @@ class AtfCollectionOwnershipComponentTest {
     private static String auditedContracts(String script, String pattern, ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         return runNode(List.of("node", "--test", "--test-name-pattern", pattern,
-                root.resolve("atf-tests/tools").resolve(script).toString()), root, Duration.ofSeconds(45),
+                root.resolve("atf-tests/tools").resolve(script).toString()), root,
                 output -> inputs.add("Captured assertions: " + script, output));
     }
 
@@ -119,6 +118,6 @@ class AtfCollectionOwnershipComponentTest {
     private static String contracts(String script, String pattern) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         return runNode(List.of("node", "--test", "--test-name-pattern", pattern,
-                root.resolve("atf-tests/tools").resolve(script).toString()), root, Duration.ofSeconds(45));
+                root.resolve("atf-tests/tools").resolve(script).toString()), root);
     }
 }

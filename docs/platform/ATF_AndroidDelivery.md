@@ -106,6 +106,28 @@ Qualify compatibility with a new Android version separately from choosing `targe
 | JVM components | Window models, geometry, persistence and rules, with controlled inputs. | Do not execute system callbacks or actual gestures. |
 | Identified Android device | Installation, restoration, window behavior, interaction and stability of the actual binary. | Qualifies only the declared system and profile, with recorded limits. |
 
+<a id="android-existing-api28"></a>
+
+### Qualify on the existing API 28 device
+
+```mermaid
+flowchart LR
+    ROUTE["Existing serial and ADB server"] -->|scopes| LEASE["Exclusive lease"]
+    LEASE -->|admits| PROFILE["Boot · API 28 · effective display"]
+    PROFILE -->|allows| USER["Owned disposable user"]
+    APK["Signed APK and SHA-256"] -->|binds| USER
+    USER -->|runs| FLOW["Selected flow and verified cleanup"]
+```
+
+<details>
+<summary><strong>Legend — existing device and exact binary</strong></summary>
+
+- Set `-Serial` and `-AdbServerSocket` to the attached device and its server. The signed flow checks that route before sending device mutations.
+- Pass the already signed APK through `-ApkPath`. The selection pins API and display. The installed bytes must match the candidate.
+- After interruption, preserve the original receipts and reconcile the owned user's journal before another attempt. The [signed runner command](../testing/execution/ATF_QualificationExecution.md#starting-and-resuming-a-game-on-the-signed-apk) covers incomplete flows.
+
+</details>
+
 ## Distribution through GitHub
 
 - **Download:** the main README advertises one APK. `currentVersion` selects the published edition; `candidateVersion` selects an announced test candidate.

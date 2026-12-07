@@ -121,7 +121,7 @@ if($Negative -eq 'false' -and $snapshot.includeReleasePayload){
 }
 `);
  return JSON.parse(runFixtureProcess('pwsh',['-NoProfile','-NonInteractive','-File',script,root,
-  path.resolve(import.meta.dirname,'../../scripts'),String(negative),String(includeReleasePayload)],{encoding:'utf8',windowsHide:true,timeout:60000}));
+  path.resolve(import.meta.dirname,'../../scripts'),String(negative),String(includeReleasePayload)],{encoding:'utf8',windowsHide:true}));
 }
 test('native snapshot I/O preserves independent bytes inventory and child timing identities',async t=>{
  const result=await exercise(t,false),seen=new Map([...result.source,...result.release].map(row=>[row.path,row.sha256]));

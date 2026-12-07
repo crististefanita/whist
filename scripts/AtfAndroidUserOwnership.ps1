@@ -92,7 +92,7 @@ function Complete-AtfOwnedUserCore([string]$Path,[string]$Serial,[string]$RunRoo
         throw 'ANDROID_USER_ORIGINAL_PACKAGE_CHANGED'
     }
     if ($owned.Count) {
-        if ((& $ReadCurrent) -ne $record.originalUserId) { & $SwitchOriginal $record.originalUserId }
+        if ((& $ReadCurrent) -ne $record.originalUserId) { & $SwitchOriginal $record.originalUserId $record.testUserId }
         if ((& $ReadCurrent) -ne $record.originalUserId) { throw 'ANDROID_USER_ORIGINAL_NOT_ACTIVE' }
         $record.state='REMOVING'; $record | Add-Member -NotePropertyName cleanupLeaseId -NotePropertyValue $LeaseId -Force
         Write-AtfUserOwnership $Path $record

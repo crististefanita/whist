@@ -11,7 +11,7 @@ import java.util.Objects;
 import java.util.Map;
 import atf.android.process.CommandProcess;
 
-/** Runs a single explicitly selected Android device command with bounded execution time. */
+/** Runs ADB commands on one explicitly selected Android device, with an optional command timeout. */
 public final class AdbClient {
     private final String executable;
     private final String serial;
@@ -24,7 +24,7 @@ public final class AdbClient {
         this.serial = requireText(serial, "serial");
         this.serverSocket = serverSocket == null || serverSocket.isBlank() ? null : serverSocket.trim();
         this.timeout = Objects.requireNonNull(timeout);
-        if (timeout.isZero() || timeout.isNegative()) throw new IllegalArgumentException("timeout must be positive");
+        if (timeout.isNegative()) throw new IllegalArgumentException("timeout must not be negative");
     }
 
     public static AdbClient fromSystemProperties() {
@@ -51,7 +51,8 @@ public final class AdbClient {
     private CommandProcess.Output execute(List<String> command, boolean mergeError)
             throws IOException, InterruptedException {
         Map<String, String> environment = serverSocket == null ? Map.of() : Map.of("ADB_SERVER_SOCKET", serverSocket);
-        return CommandProcess.execute(command, environment, timeout, mergeError);
+        return timeout.isZero() ? CommandProcess.execute(command, environment, mergeError)
+                : CommandProcess.execute(command, environment, timeout, mergeError);
     }
 
     private List<String> command(String... arguments) {

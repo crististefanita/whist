@@ -99,7 +99,7 @@ if($Mode -eq 'foreign'){
 }
 `);
  const value=JSON.parse(runFixtureProcess('pwsh',['-NoProfile','-NonInteractive','-File',script,root,
-  path.resolve(import.meta.dirname,'../../scripts'),mode],{fixture:'seal-reader-'+mode,timeout:60000}));
+  path.resolve(import.meta.dirname,'../../scripts'),mode],{fixture:'seal-reader-'+mode}));
  const expected=digest([...input.map(row=>row.relative+':'+row.expected),mutation+':'+digest(large)].sort().join('\n'));
  assert.ok(value.fingerprint===undefined||value.fingerprint===expected,'Seal preserves the original jar/pom filter');
  return {value,input,large};

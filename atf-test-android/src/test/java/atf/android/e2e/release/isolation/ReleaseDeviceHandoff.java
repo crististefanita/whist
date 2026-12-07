@@ -3,13 +3,12 @@ package atf.android.e2e.release.isolation;
 import atf.android.e2e.driver.AndroidUiDriver;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Path;
-import java.time.Duration;
 import java.util.OptionalInt;
 import java.util.regex.Pattern;
 
 /** Revalidates the prepared profile when the signed test JVM takes over the leased device. */
 public final class ReleaseDeviceHandoff {
-    private static final Duration RECOVERY_TIMEOUT = Duration.ofSeconds(30);
+    private static final int MAX_STATE_OBSERVATIONS = 120;
     private static final Pattern APK_PATH = Pattern.compile("/[A-Za-z0-9._/+@=~-]+\\.apk");
 
     public static OptionalInt activate(Path run, JsonNode setup, String configuredSerial,
@@ -60,40 +59,40 @@ public final class ReleaseDeviceHandoff {
         if (!original.equals(shell(device, "am", "get-current-user")))
             throw new IllegalStateException("The Android foreground user changed before recovery");
         shell(device, "am", "start-user", user);
-        long deadline = System.nanoTime() + RECOVERY_TIMEOUT.toNanos();
-        boolean unlocked = false;
-        while (true) {
-            String state = userState(device, user);
-            if ("RUNNING_UNLOCKED".equals(state)) break;
-            if (!state.equals("BOOTING") && !state.equals("RUNNING_LOCKED") && !state.equals("RUNNING_UNLOCKING"))
-                throw new IllegalStateException("Unexpected prepared Android user state: " + state);
-            if ("RUNNING_LOCKED".equals(state) && !unlocked) {
-                String result = shell(device, "am", "unlock-user", user, "!", "!");
-                if (!result.equals("Success: user unlocked"))
-                    throw new IllegalStateException("Unable to unlock the prepared Android test user: " + result);
-                unlocked = true;
-            }
-            pauseUntil(deadline, "The prepared Android user did not unlock after restart");
-        }
+        awaitUnlocked(device, user);
         if (!original.equals(shell(device, "am", "get-current-user")))
             throw new IllegalStateException("The Android foreground user changed during recovery");
         shell(device, "am", "switch-user", user);
-        while (true) {
+        for (int observation = 0; observation < MAX_STATE_OBSERVATIONS; observation++) {
             String active = shell(device, "am", "get-current-user");
             if (user.equals(active)) return;
             if (!original.equals(active))
                 throw new IllegalStateException("A foreign Android user became active during recovery");
-            pauseUntil(deadline, "The prepared Android user did not return to the foreground");
+            Thread.sleep(250);
         }
+        throw new IllegalStateException("The prepared Android user did not return to the foreground");
+    }
+
+    private static void awaitUnlocked(AndroidUiDriver.Device device, String user) throws Exception {
+        boolean unlockRequested = false;
+        for (int observation = 0; observation < MAX_STATE_OBSERVATIONS; observation++) {
+            String state = userState(device, user);
+            if ("RUNNING_UNLOCKED".equals(state)) return;
+            if (!state.equals("BOOTING") && !state.equals("RUNNING_LOCKED") && !state.equals("RUNNING_UNLOCKING"))
+                throw new IllegalStateException("Unexpected prepared Android user state: " + state);
+            if ("RUNNING_LOCKED".equals(state) && !unlockRequested) {
+                String result = shell(device, "am", "unlock-user", user, "!", "!");
+                if (!result.equals("Success: user unlocked"))
+                    throw new IllegalStateException("Unable to unlock the prepared Android test user: " + result);
+                unlockRequested = true;
+            }
+            Thread.sleep(250);
+        }
+        throw new IllegalStateException("The prepared Android user did not unlock after restart");
     }
 
     private static String userState(AndroidUiDriver.Device device, String user) throws Exception {
         return shell(device, "am", "get-started-user-state", user);
-    }
-
-    private static void pauseUntil(long deadline, String message) throws InterruptedException {
-        if (System.nanoTime() >= deadline) throw new IllegalStateException(message);
-        Thread.sleep(250);
     }
 
     private static String shell(AndroidUiDriver.Device device, String... arguments) throws Exception {

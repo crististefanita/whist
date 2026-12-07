@@ -9,7 +9,6 @@ import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
-import java.util.concurrent.TimeUnit;
 
 import static atf.testkit.assertions.AuditedAssertions.assertEquals;
 import static atf.testkit.assertions.AuditedAssertions.assertTrue;
@@ -105,7 +104,7 @@ class LangGraphShadowCheckpointComponentTest {
                 module, scratch.resolve("checkpoint.json").toString())
                 .directory(scratch.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         try {
-            assertTrue(child.waitFor(30, TimeUnit.SECONDS), "The bounded Node checkpoint probe completed");
+            child.waitFor();
             String output = Files.readString(log);
             assertEquals(0, child.exitValue(), output);
             return JSON.readTree(output);

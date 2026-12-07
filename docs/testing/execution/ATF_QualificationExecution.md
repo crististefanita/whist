@@ -285,7 +285,13 @@ Report read-only verdict timings separately from qualification. Adoption of broa
 
 ## Preflight Android
 
-The ADB command deadline starts after its process is launched; shell startup is a separate launcher boundary. Controlled components use the private process port to verify wait, termination, drain and disposal order, preserving original exit diagnostics. The actual-launcher timeout fixture publishes a readiness signal under its own deadline, so fixture startup failure cannot masquerade as a transport refusal.
+The signed runner defaults to `-AdbCommandTimeoutSeconds 0`. ADB commands can finish and drain their output without an imposed execution deadline. A positive value enables bounded diagnostics.
+
+| Boundary | Qualification rule |
+|---|---|
+| Running command | The phase stays in progress until the command exits or the operator interrupts it. Source and documentation Git reads and launcher capability probes also wait for completion. |
+| Functional checks | Android readiness checks completed observations. Boot, API and display admission, foreground ownership, scenario waits and assertions still apply. |
+| Evidence freshness | Preflight and publication observations keep their own validity windows. A live command's duration does not extend an observation's validity. |
 
 The [responsive launcher](../../../scripts/run-whist-responsive-sanity.ps1) acquires the lease and runs [shared preflight](../../../scripts/check-android-release-device.ps1) before copying Maven sources or cache. The [signed runner](../../../scripts/run-whist-signed-e2e.ps1) checks the selected, already attached ADB transport immediately after leasing and before installation or interaction.
 
@@ -336,6 +342,25 @@ Acquire an active lease for the same serial and original run path before recover
 
 ## Resume a qualification
 
+```mermaid
+flowchart LR
+    PIN["Pinned inputs"] -->|scopes| ADMIT{"Stage receipt valid?"}
+    ADMIT -->|Yes| KEEP["Preserve accepted evidence"]
+    ADMIT -->|Pending| RUN["Run the pending stage"]
+    RUN -->|reports| EXIT{"Completed and verified?"}
+    EXIT -->|Yes| SEAL["Seal the result"]
+    EXIT -->|Failed or interrupted| RETRY["Keep diagnostics · resume pending"]
+```
+
+<details>
+<summary><strong>Legend — durable admission</strong></summary>
+
+- Revalidate the recorded receipt, source identity and referenced bytes before reuse. An input change starts a new admission decision.
+- Seal a passing receipt only after the stage completes and its checks pass. An interruption leaves pending work for a new attempt.
+- The optional LangGraph verdict pilot checks its own accepted prefix. Its supervisor protects ownership and process cleanup.
+
+</details>
+
 | Evidence | When re-used | When repeated |
 |---|---|---|
 | Build and signing | Identical APK and input manifest, with matching package and certificate checks. | Changed build inputs require a new binary and impact evaluation. |
@@ -355,7 +380,7 @@ Prepare isolated staging and Maven cache before leasing the device. Verify compi
   -SourceRoot $SourceSnapshotDir -SelectionFile $AndroidSelectionJson `
   -RunRoot $FreshRunRoot -Group $SelectedGroup -ApkPath $ExternalApk `
   -AdbExecutable $AdbExecutable -Serial $Serial -AdbServerSocket $AdbServerSocket `
-  -LeasePath $LeasePath
+  -LeasePath $LeasePath -AdbCommandTimeoutSeconds 0
 
 if (Test-Path -LiteralPath (Join-Path $FreshRunRoot 'evidence/e2e-result.json') -PathType Leaf) {
   node .\atf-tests\tools\apply-android-e2e.mjs $CandidateDir $FreshRunRoot

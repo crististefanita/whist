@@ -107,7 +107,7 @@ Get-AtfQualifiedCatalogContext $snapshot | ConvertTo-Json -Compress
     if (mutation === 'foreign-path') value.path=path.join(root,'foreign-workspace');
     await fs.writeFile(path.join(root, 'component-workspace.json'), JSON.stringify(value));
     const invoke = () => runFixtureProcess('pwsh', ['-NoProfile', '-NonInteractive', '-File', program, project, root],
-      {encoding: 'utf8', timeout: 15000, stdio: ['pipe', 'pipe', 'pipe']});
+      {encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe']});
     if (mutation === 'valid') assert.deepEqual(JSON.parse(invoke()), f.context);
     else assert.throws(invoke, error => /COMPONENT_RESUME_(?:CONTEXT|WORKSPACE_RECEIPT)/.test(error.stderr.toString()), mutation);
   }

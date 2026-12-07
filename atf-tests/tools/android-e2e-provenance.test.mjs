@@ -20,7 +20,7 @@ test('validator-only maintenance reuses immutable native bytes and records both 
   assert.notEqual(row.provenance.executionSourceFingerprint, row.provenance.candidateSourceFingerprint);
   assert.equal(row.provenance.validator.fingerprint, (await measureNativeValidator()).fingerprint);
   const inspected = JSON.parse(execFileSync(process.execPath, [fileURLToPath(new URL('./prepare-android-e2e.mjs', import.meta.url)),
-    'inspect', f.candidate, f.run], {encoding: 'utf8', timeout: 30000, windowsHide: true}));
+    'inspect', f.candidate, f.run], {encoding: 'utf8', windowsHide: true}));
   assert.equal(inspected[0].decision, 'REUSE');
   for (const file of Object.values(e2ePaths(flow)))
     assert.deepEqual(await fs.readFile(path.join(f.origin, file)), await fs.readFile(path.join(f.candidate, file)));

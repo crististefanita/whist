@@ -142,7 +142,7 @@ test('live dependency graph admits the complete catalog and keeps unrelated docu
   const manifest = path.join(scratch, 'inputs.json'), proposal = path.join(scratch, 'proposal.json');
   fs.writeFileSync(manifest, JSON.stringify([...inputs].map(([path, sha256]) => ({path, sha256}))));
   const cli = path.join(root, 'atf-tests/tools/atf-dependency-cli.mjs');
-  const result = execFileSync(process.execPath, [cli, manifest, proposal], {encoding: 'utf8', timeout: 30000});
+  const result = execFileSync(process.execPath, [cli, manifest, proposal], {encoding: 'utf8'});
   assert.equal(JSON.parse(result).kind, 'ATF_DEPENDENCY_POLICY_PROPOSAL');
   assert.equal(JSON.parse(fs.readFileSync(proposal)).topologySha256, model.topologySha256);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(scratch, 'atf-component-reader-seals.json'))).readerSeals, model.requiredReaderSeals);

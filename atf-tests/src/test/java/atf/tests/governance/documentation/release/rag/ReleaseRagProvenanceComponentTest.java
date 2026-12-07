@@ -12,7 +12,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Base64;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
@@ -360,12 +359,8 @@ class ReleaseRagProvenanceComponentTest {
         var command = new java.util.ArrayList<>(List.of("node",
                 root.resolve("atf-tests/tools/prepare-component-reuse.mjs").toString(), prepared.toString(), component.toString()));
         groups.fieldNames().forEachRemaining(command::add);
-        var process = new ProcessBuilder(command).redirectErrorStream(true).start();
-        if (!process.waitFor(45, TimeUnit.SECONDS)) {
-            process.destroyForcibly();
-            throw new AssertionError("Component reuse preparation exceeded 45 seconds");
-        }
-        AuditedAssertions.assertEquals(0, process.exitValue(), new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8));
+        var result = atf.android.process.CommandProcess.execute(command, java.util.Map.of(), true);
+        AuditedAssertions.assertEquals(0, result.exitCode(), new String(result.stdout(), StandardCharsets.UTF_8));
 
         var plan = JSON.readTree(prepared.resolve("component-reuse.json").toFile());
         String id = plan.path("decisions").get(0).path("componentEvidenceOrigin").asText();

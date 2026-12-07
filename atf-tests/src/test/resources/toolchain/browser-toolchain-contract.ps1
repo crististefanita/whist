@@ -31,6 +31,7 @@ function New-ControlledProcess {
     }
     $process|Add-Member ScriptMethod WaitForExit {param([int]$Milliseconds)
         $script:Events.Add("wait:$Milliseconds");$script:Waits++
+        if ($script:ProcessMode -eq 'delayed') { return $script:Waits -ge 4 }
         !($script:ProcessMode -in @('timeout','kill') -and $script:Waits -eq 1)
     }
     $process|Add-Member ScriptMethod Kill {param([bool]$Tree)
@@ -56,7 +57,10 @@ if($Case -eq 'ready'){
         $early=$body.IndexOf('Assert-AtfBrowserToolchain');$later=$body.IndexOf($entry.later)
         $bindings+=@{name=$entry.file;preflightBeforePreparation=($early -ge 0 -and $later -gt $early)}
     }
-    @{status='PASS';scope='Controlled resolver/version responses and actual launcher source ordering; no build or renderer';rows=$rows;bindings=$bindings}|ConvertTo-Json -Depth 9 -Compress
+    $script:ProcessMode='delayed';$script:Waits=0;$script:Events.Clear()
+    $completed=Complete-AtfBrowserToolProcess (New-ControlledProcess) 0 'delayed'
+    $deferredProbe=@{exitCode=$completed.ExitCode;output=$completed.Output;events=@($script:Events.ToArray())}
+    @{status='PASS';scope='Controlled resolver/version responses and actual launcher source ordering; no build or renderer';rows=$rows;bindings=$bindings;deferredProbe=$deferredProbe}|ConvertTo-Json -Depth 9 -Compress
 }else{
     foreach($missing in @('java','javac','jar','mvn')){
         $script:Events.Clear();$script:Missing=$missing;$cause=''

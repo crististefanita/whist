@@ -10,7 +10,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.security.MessageDigest;
-import java.time.Duration;
 import java.util.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,11 +28,17 @@ class BrowserToolchainComponentTest {
         for(var row:observed.path("rows")) {
             assertEquals(source,row.path("sourceSha256").asText(),"The receipt identifies the actually consumed preflight implementation");
             assertEquals(4,row.path("capabilities").size());
-            assertEquals(List.of("resolve:java","resolve:javac","resolve:jar","resolve:mvn","probe:java","probe:javac","probe:jar","probe:mvn"),new ObjectMapper().convertValue(row.path("events"),List.class),"All tools are resolved before bounded version probes");
+            assertEquals(List.of("resolve:java","resolve:javac","resolve:jar","resolve:mvn","probe:java","probe:javac","probe:jar","probe:mvn"),new ObjectMapper().convertValue(row.path("events"),List.class),"All tools are resolved before the version probes");
             assertEquals("RUNTIME_VERSION",row.path("capabilities").get(3).path("kind").asText());
         }
         assertEquals(3,observed.path("bindings").size());
         for(var binding:observed.path("bindings"))assertTrue(binding.path("preflightBeforePreparation").asBoolean(),binding.path("name").asText());
+        var deferred=observed.path("deferredProbe");
+        assertEquals(0,deferred.path("exitCode").asInt(-1));
+        assertTrue(deferred.path("output").asText().contains("version output"));
+        assertEquals(List.of("start","read","read","wait:250","wait:250","wait:250","wait:250","dispose"),
+                new ObjectMapper().convertValue(deferred.path("events"),List.class),
+                "A pending default probe waits for process exit and keeps both streams");
     }
 
     @Test void missingOldAliasAndInterruptedToolsCannotPassOrMaskOriginalCauses(ComponentInputs inputs) throws Exception {
@@ -49,8 +54,8 @@ class BrowserToolchainComponentTest {
 
     private static JsonNode fixture(String selection,ComponentInputs inputs) throws Exception {
         var root=GovernanceProject.locateProjectRoot();
-        inputs.add("Precondition","PowerShell fixture with controlled application resolution, bounded version responses and process lifecycle; actual three browser launcher sources. Java 17/21, Maven runtime, missing tools, old/alias responses, refusal, read failure, timeout, kill and dispose failure. No browser, build, device, sleeps or screenshots.");
-        var result=CommandProcess.execute(List.of("pwsh","-NoProfile","-File",root.resolve("atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1").toString(),"-Root",root.toString(),"-Case",selection),root,Map.of(),Duration.ofSeconds(45),true);
+        inputs.add("Precondition","Controlled process exits, deferred completion, explicit timeout and cleanup. Read the actual browser launcher order without starting a browser or device.");
+        var result=CommandProcess.execute(List.of("pwsh","-NoProfile","-File",root.resolve("atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1").toString(),"-Root",root.toString(),"-Case",selection),root,Map.of(),true);
         String output=new String(result.stdout(),StandardCharsets.UTF_8);
         inputs.add("Original controlled process output",output+"\nSTDERR\n"+result.stderr());
         assertEquals(0,result.exitCode(),"PowerShell contract completed: "+output);

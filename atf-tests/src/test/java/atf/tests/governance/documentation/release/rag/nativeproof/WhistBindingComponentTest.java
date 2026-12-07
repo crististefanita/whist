@@ -5,7 +5,6 @@ import atf.testkit.AtfComponentTest;
 import atf.tests.governance.documentation.release.rag.scope.NodeReleaseContracts;
 import atf.tests.governance.support.GovernanceProject;
 import atf.tests.reporting.GameReportAudit;
-import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,7 +26,6 @@ class WhistBindingComponentTest {
         var root = GovernanceProject.locateProjectRoot();
         inputs.add("Precondition", "Production Whist binding and common native measurement API; controlled View/Layout responses and screen composition guards. No APK, native fonts or glyph acceptance.");
         return NodeReleaseContracts.runNode(List.of("node", "--test", "--test-name-pattern=" + pattern,
-                root.resolve("atf-ui-browser/tests/whist-native-bindings.test.mjs").toString()), root,
-                Duration.ofSeconds(60), value -> inputs.add("Original binding observations and refusal causes", value));
+                root.resolve("atf-ui-browser/tests/whist-native-bindings.test.mjs").toString()), root, value -> inputs.add("Original binding observations and refusal causes", value));
     }
 }

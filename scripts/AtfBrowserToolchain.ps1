@@ -15,7 +15,7 @@ function Read-AtfBrowserToolVersion([string]$Executable, [int]$TimeoutSeconds, [
 }
 
 function Assert-AtfBrowserToolchain {
-    param([switch]$RequireMaven, [ValidateRange(1,30)][int]$TimeoutSeconds = 10)
+    param([switch]$RequireMaven, [ValidateRange(0,2147483)][int]$TimeoutSeconds = 0)
     $sourceParts = foreach ($name in @('AtfBrowserToolchain.ps1','AtfLauncherCapabilities.ps1')) {
         $hash = (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot $name) -Algorithm SHA256).Hash.ToLowerInvariant()
         "$name=$hash"

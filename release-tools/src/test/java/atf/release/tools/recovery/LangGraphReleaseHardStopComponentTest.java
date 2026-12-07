@@ -222,7 +222,7 @@ class LangGraphReleaseHardStopComponentTest {
         }
 
         JsonNode complete() throws Exception {
-            assertTrue(process.waitFor(WAIT.toSeconds(), TimeUnit.SECONDS), "The resumed graph reached a terminal state");
+            process.waitFor();
             String response = Files.readString(output);
             assertEquals(0, process.exitValue(), response);
             return JSON.readTree(response).path("result");

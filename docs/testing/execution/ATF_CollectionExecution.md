@@ -245,11 +245,11 @@ Use `run-component-suites.ps1 -ReuseFrom <rejected-run> -RunRoot <new-external-r
 
 ## Launcher fixture cost and diagnostics
 
-The [resource profile](../../../config/launcher-fixture-profile.json) declares the suite heap, serial child execution, stream bounds and default fixture deadline. A fixture-specific existing deadline remains explicit; it is not increased to conceal contention. JVM options belong to the suite, never a global `JAVA_TOOL_OPTIONS` variable.
+The [resource profile](../../../config/launcher-fixture-profile.json) declares the suite heap, serial child execution, stream bounds and suite JVM options. Its default `timeoutMs: 0` lets normal fixture commands run to completion. The timeout control gives its target an explicit deadline.
 
 - [The collection runner](../../../scripts/run-component-suites.ps1) requires the configured API 36 SDK before Maven only for the `atf-tests-android` fixture group. Other Maven groups do not inherit that fixture requirement; application Gradle selections keep their own SDK gate, and the runner restores environment values when the scope ends.
 
-- A multi-attempt launcher fixture prepares its immutable compiler once, then runs each attempt in a separate bounded child. The profile deadline applies to each child; the enclosing scenario budget includes those stages and explicit harness overhead. Preparation and attempt timings remain separate, with failure receipts outside the disposable fixture root.
+- A multi-attempt launcher fixture prepares its immutable compiler once, then runs each attempt in a separate child. Preparation and attempt timings remain separate, with failure receipts outside the disposable fixture root.
 - [Process support](../../../atf-tests/tools/fixture-process.mjs) writes a uniquely named diagnostic receipt before fixture cleanup. The receipt retains the original failure identity, bounded stdout/stderr tails and measured elapsed time.
 
 - A failed child also emits those bounded observations to its parent so an audit does not depend on a temporary path. Configure `WHIST_FIXTURE_DIAGNOSTICS`, `WHIST_EVIDENCE_ROOT` or `WHIST_QUALIFICATION_TEMP_ROOT` outside the checkout; no output may enter source directories.

@@ -15,7 +15,8 @@ param(
     [string]$LeasePath = 'C:\work\whist_back\android-ui-lease.json',
     [string]$Serial = '127.0.0.1:5555',
     [string]$AdbServerSocket = 'tcp:192.168.56.1:5038',
-    [string]$AdbExecutable = 'C:\tools\whist-android-sdk\platform-tools\adb.exe'
+    [string]$AdbExecutable = 'C:\tools\whist-android-sdk\platform-tools\adb.exe',
+    [ValidateRange(0,2147483)][int]$AdbCommandTimeoutSeconds = 0
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'AtfAndroidMaven.ps1')
@@ -174,6 +175,7 @@ try {
         $arguments = @{
             RunRoot=$root;Serial=$Serial;AdbExecutable=$AdbExecutable;ServerSocket=$AdbServerSocket
             LeasePath=$LeasePath;LeaseId=$lease;ExpectedApi=$scenario.api;ExpectedDisplayProfile=$scenario.displayProfile
+            AdbCommandTimeoutSeconds=$AdbCommandTimeoutSeconds
         }
         $executionFailure = $null
         try {
@@ -187,7 +189,7 @@ try {
                     '-Datf.android.enabled=true',"-Datf.android.adb=$AdbExecutable","-Datf.android.adbServerSocket=$AdbServerSocket",
                     "-Datf.android.serial=$Serial","-Datf.android.api=$($scenario.api)",
                     "-Datf.android.artifacts=$artifacts","-Dwhist.records.runRoot=$root","-Dwhist.records.leasePath=$LeasePath",
-                    "-Datf.android.sanity.profiles=$($scenario.responsiveProfiles)","-Datf.android.commandTimeoutSeconds=90",
+                    "-Datf.android.sanity.profiles=$($scenario.responsiveProfiles)","-Datf.android.commandTimeoutSeconds=$AdbCommandTimeoutSeconds",
                     "-Datf.governance.gitRoot=$stage")
                 Assert-AtfSingleJUnitPass $junit $selection
             }

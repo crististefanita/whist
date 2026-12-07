@@ -48,20 +48,30 @@ function Complete-AtfLauncherProcess($Process, [int]$TimeoutSeconds, [string]$To
         if (!$started) { throw "LAUNCHER_CAPABILITY_START: $Tool" }
         $stdout = $Process.StandardOutput.ReadToEndAsync()
         $stderr = $Process.StandardError.ReadToEndAsync()
-        $finished = $Process.WaitForExit($TimeoutSeconds * 1000)
-        if (!$finished) { throw [TimeoutException]::new("LAUNCHER_CAPABILITY_TIMEOUT: $Tool after $($TimeoutSeconds)s") }
-        if (![Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]@($stdout, $stderr), $TimeoutSeconds * 1000)) {
-            throw [TimeoutException]::new("LAUNCHER_CAPABILITY_OUTPUT_TIMEOUT: $Tool")
+        $streams = [Threading.Tasks.Task[]]@($stdout, $stderr)
+        if ($TimeoutSeconds -eq 0) {
+            # Periodic waits let PowerShell process cancellation without imposing a deadline.
+            while (!$Process.WaitForExit(250)) { }
+            $finished = $true
+            while (![Threading.Tasks.Task]::WaitAll($streams, 250)) { }
+        } else {
+            $finished = $Process.WaitForExit($TimeoutSeconds * 1000)
+            if (!$finished) { throw [TimeoutException]::new("LAUNCHER_CAPABILITY_TIMEOUT: $Tool after $($TimeoutSeconds)s") }
+            if (![Threading.Tasks.Task]::WaitAll($streams, $TimeoutSeconds * 1000)) {
+                throw [TimeoutException]::new("LAUNCHER_CAPABILITY_OUTPUT_TIMEOUT: $Tool")
+            }
         }
         $result = [pscustomobject]@{ExitCode=$Process.ExitCode;Output=($stdout.Result + [Environment]::NewLine + $stderr.Result).Trim()}
     } catch { $cause = $_ }
-    if ($started -and !$finished) {
-        try {
-            $Process.Kill($true)
-            if (!$Process.WaitForExit(2000)) { throw "LAUNCHER_CAPABILITY_TIMEOUT_RECOVERY: $Tool" }
-        } catch { $cleanup.Add($_.Exception) }
+    finally {
+        if ($started -and !$finished) {
+            try {
+                $Process.Kill($true)
+                if (!$Process.WaitForExit(2000)) { throw "LAUNCHER_CAPABILITY_TIMEOUT_RECOVERY: $Tool" }
+            } catch { $cleanup.Add($_.Exception) }
+        }
+        try { $Process.Dispose() } catch { $cleanup.Add($_.Exception) }
     }
-    try { $Process.Dispose() } catch { $cleanup.Add($_.Exception) }
     if ($cause -and !$cleanup.Count) { throw $cause }
     if ($cause) { $cleanup.Insert(0, $cause.Exception) }
     if ($cleanup.Count) { throw [AggregateException]::new('LAUNCHER_CAPABILITY_PROCESS: original and cleanup causes retained', $cleanup.ToArray()) }
@@ -76,7 +86,7 @@ function Assert-AtfLauncherCapabilities {
         [string]$Node = '',
         [switch]$RequireNode,
         [string]$GradleRoot = '',
-        [ValidateRange(1,30)][int]$TimeoutSeconds = 30
+        [ValidateRange(0,2147483)][int]$TimeoutSeconds = 0
     )
     $scriptPath = Join-Path $PSScriptRoot 'AtfLauncherCapabilities.ps1'
     $sourceHash = (Get-FileHash -LiteralPath $scriptPath -Algorithm SHA256).Hash.ToLowerInvariant()

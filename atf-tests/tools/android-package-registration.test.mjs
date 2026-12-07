@@ -36,7 +36,7 @@ try {Invoke-AtfVerifiedPackageRegistration -Install {$calls.Add('install')} -Obs
 $rows|ConvertTo-Json -Depth 5 -Compress
 `);
   const helper=path.resolve('scripts/AtfAndroidPackageRegistration.ps1');
-  const rows=JSON.parse(runFixtureProcess('pwsh',['-NoProfile','-File',script,helper],{encoding:'utf8',windowsHide:true,timeout:30000}));
+  const rows=JSON.parse(runFixtureProcess('pwsh',['-NoProfile','-File',script,helper],{encoding:'utf8',windowsHide:true}));
   assert.equal(rows.length,7);
   for(const row of rows.slice(0,6)) assert.deepEqual(row.calls,['install','observe'],row.name);
   assert.equal(rows[0].passed,true);assert.equal(rows[0].recovered,false);

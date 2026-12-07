@@ -5,7 +5,6 @@ import atf.testkit.AtfComponentTest;
 import atf.testkit.assertions.AuditedAssertions;
 import atf.tests.reporting.GameReportAudit;
 import atf.tests.governance.support.GovernanceProject;
-import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -38,7 +37,7 @@ class SourceLanguageComponentTest {
     private static String exercise(String scenario, ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         return runNode(List.of("node", "--test", "--test-name-pattern", scenario,
-                root.resolve("atf-tests/tools/source-language-admission.test.mjs").toString()), root, Duration.ofSeconds(30),
+                root.resolve("atf-tests/tools/source-language-admission.test.mjs").toString()), root,
                 value -> inputs.add("Actual source inventory and admission comparisons", value));
     }
 }

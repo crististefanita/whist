@@ -249,7 +249,7 @@ class ReleasePresentationGovernanceTest {
         String result = atf.tests.governance.documentation.release.rag.scope.NodeReleaseContracts.runNode(
                 List.of("node", "--input-type=module", "-e", program,
                         root.resolve("atf-tests/tools/release-notes-layout.mjs").toUri().toString(), markdown),
-                root, java.time.Duration.ofSeconds(15));
+                root);
         AuditedAssertions.assertEquals(edition.points().size(), JSON.readTree(result).required("changeCount").asInt(),
                 "Current publication preserves the declared change count");
         AuditedAssertions.assertTrue(markdown.contains("](" + edition.evidence() + ")"),

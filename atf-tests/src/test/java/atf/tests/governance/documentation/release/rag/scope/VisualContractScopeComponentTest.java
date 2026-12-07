@@ -6,7 +6,6 @@ import atf.tests.governance.support.GovernanceProject;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
-import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.StreamSupport;
@@ -55,7 +54,7 @@ class VisualContractScopeComponentTest {
     }
 
     @Test void theRealPlannerBindsPinnedBytesAndKeepsUnavailableProofsConservative() throws Exception {
-        String output = runContracts(Duration.ofMinutes(2), "visual-contracts.test.mjs");
+        String output = runContracts("visual-contracts.test.mjs");
         AuditedAssertions.assertTrue(output.contains("the real planner narrows only a pinned numeric contract and retains native sanity"));
         AuditedAssertions.assertTrue(output.contains("a missing baseline Git object keeps every native flow instead of trusting a visual claim"));
         AuditedAssertions.assertTrue(output.contains("registered visual contracts retain live source and declared component owners"));
@@ -64,7 +63,7 @@ class VisualContractScopeComponentTest {
     private static JsonNode probe(String name) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = runNode(List.of("node", root.resolve("atf-tests/tools/visual-scope-fixture.mjs").toString(), name),
-                root, Duration.ofSeconds(30));
+                root);
         return new ObjectMapper().readTree(output);
     }
 

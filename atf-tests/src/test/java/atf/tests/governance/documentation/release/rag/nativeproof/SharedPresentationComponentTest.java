@@ -5,7 +5,6 @@ import atf.testkit.AtfComponentTest;
 import atf.tests.governance.documentation.release.rag.scope.NodeReleaseContracts;
 import atf.tests.governance.support.GovernanceProject;
 import atf.tests.reporting.GameReportAudit;
-import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -34,7 +33,7 @@ class SharedPresentationComponentTest {
     private static String run(String selection, ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         return NodeReleaseContracts.runNode(List.of("node", "--test", "--test-name-pattern=" + selection,
-                root.resolve("atf-ui-browser/tests/shared-presentation.test.mjs").toString()), root, Duration.ofMinutes(2),
+                root.resolve("atf-ui-browser/tests/shared-presentation.test.mjs").toString()), root,
                 output -> inputs.add("Original shared presentation comparisons", output));
     }
 }

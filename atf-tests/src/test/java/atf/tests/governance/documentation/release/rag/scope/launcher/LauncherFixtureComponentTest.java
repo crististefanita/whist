@@ -51,7 +51,7 @@ class LauncherFixtureComponentTest {
     private static String exercise(String scenario, ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         return runNode(List.of("node", "--test", "--test-name-pattern", scenario,
-                root.resolve("atf-tests/tools/fixture-process.test.mjs").toString()), root, Duration.ofSeconds(15),
+                root.resolve("atf-tests/tools/fixture-process.test.mjs").toString()), root,
                 value -> inputs.add("Original child streams, resource limits and timings", value));
     }
 }

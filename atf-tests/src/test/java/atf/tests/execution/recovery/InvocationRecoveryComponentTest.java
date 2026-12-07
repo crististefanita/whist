@@ -201,7 +201,7 @@ class InvocationRecoveryComponentTest {
     @Test void successfulOwnerReusePreservesItsOriginalSealedAttemptArtifacts(ComponentInputs inputs) throws Exception {
         Path root=atf.tests.governance.support.GovernanceProject.locateProjectRoot();
         String result=atf.tests.governance.documentation.release.rag.scope.NodeReleaseContracts.runNode(List.of("node","--test","--test-name-pattern","recovery preserves",
-                root.resolve("atf-tests/tools/prepare-component-reuse.test.mjs").toString()),root,Duration.ofSeconds(30),value -> inputs.add("Original reuse and rejection observations",value));
+                root.resolve("atf-tests/tools/prepare-component-reuse.test.mjs").toString()),root,value -> inputs.add("Original reuse and rejection observations",value));
         assertTrue(result.contains("Recovery artifact observations:"),"The real reuse copier verifies every retained attempt artifact");
     }
 
