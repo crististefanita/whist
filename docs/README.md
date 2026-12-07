@@ -2,9 +2,7 @@
 
 ## Overview
 
-The documentation explains the rules, the architecture of the AI players and how we develop and verify them.
-Each area has one introductory README and supporting guides with explicit owners and sources.
-
+The documentation connects the rules of Whist, the AI policies and the evidence used to verify changes. Each area README leads to the guide that owns the contract.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
@@ -20,8 +18,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — ownership and verification boundary</strong></summary>
 
-- This is a reading map, not a build graph.
-- Choose the area that owns the contract, inspect its code and use the test and evidence layer that observes the change; governance and feedback maintain the resulting contract and remaining gaps.
+- Find the area that owns the changed behavior.
+- Follow its guide to the code, test level and evidence.
 
 </details>
 
@@ -40,11 +38,14 @@ flowchart LR
 
 ## Common workflows
 
-- For a game rule, check the variant profile, the engine, the independent component test and the bilingual help.
-- For an AI policy, check [how it is built and improved](learning/ATF_PolicyEvolution.md), the allowed observation, the decision model, the local regression and the evaluation protocol.
-- For another game, check the [transfer inventory and domain acceptance](learning/ATF_GameTransfer.md), the independent oracle, the adapter and the components before training.
-- For an Android change, identify the app and check the components, the on-device scenario and the captures of the same state.
-- For a reorganization, check the document owner, the references in code and documentation, and then governance.
+| What changed | Start with | What to verify |
+|---|---|---|
+| A game rule | [Rules and variants](game/README.md) | Check the variant profile, engine, independent test and bilingual help. [Capability evidence](testing/ATF_TestingGuide.md#capability-evidence) |
+| An AI policy | [Policy evolution](learning/ATF_PolicyEvolution.md) | Check the allowed observation, decision model, local regression and evaluation protocol. |
+| A game adapter | [Game transfer](learning/ATF_GameTransfer.md) | Verify the domain contract, adapter and independent oracle before training. |
+| An Android flow | [Android verification](testing/ATF_Android.md) | Identify the APK and compare component and device evidence on the same game state. |
+| A release candidate | [Release qualification](testing/ATF_ReleaseQualification.md) | Check the pinned inputs, evidence and verdict. [LangGraph recovery pilot](testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
+| A documentation change | [Documentation governance](governance/ATF_Documentation.md) | Confirm the owner, links and both language editions. |
 
 ## Sources and boundaries
 

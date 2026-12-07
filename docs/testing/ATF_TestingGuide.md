@@ -2,31 +2,15 @@
 
 ## Overview
 
-Choose a test by the boundary that can fail, then select the collection that owns it. This guide maps Whist's modules to executable verification, including the different conventions used by Maven, Gradle and the browser adapter. The [test strategy](README.md) remains the normative owner of risk and acceptance policy; this matrix provides the implementation map.
+Use this guide to find executable tests in Maven, Gradle and the browser adapter. The [testing strategy](ATF_TestingStrategy.md) defines risk, test levels and acceptance.
 
-Start with the [capability map](#capability-evidence) to follow a game behavior to its test and evidence.
-
-Android delivery and Web deployment are active, with distinct qualification owners. iOS has a separate local native simulator path, while its release qualification remains parked. A JVM bridge test does not qualify native execution, display parity or the complete iOS application.
-
-```mermaid
-flowchart LR
-    Change[Changed contract] -->|identify| Owner[Owning module]
-    Owner -->|choose boundary| Layer[Smallest useful level]
-    Layer -->|select| Collection[Primary collection]
-    Collection -->|observe| Evidence[Comparisons and provenance]
-    Evidence -->|admit| RAG[Release qualification]
-```
-
-<details>
-<summary><strong>Legend — ownership before execution</strong></summary>
-
-- A source change selects its consumers through the [dependency contract](execution/ATF_CollectionExecution.md#executable-dependency-selection), rather than through a list inferred from filenames.
-- Reused evidence retains its original invocation identities and report bytes.
-- A fresh execution has a new source-bound receipt.
-- A component result proves the exercised boundary.
-- Fonts, touch behavior and system callbacks require separate rendered acceptance when their contracts change.
-
-</details>
+| What do you need? | Where to start |
+|---|---|
+| Find a test for bidding, play, scoring or resume | [Product capabilities and evidence](#capability-evidence) |
+| Identify a module and its executable levels | [Module × test level matrix](#detailed-module--test-level-matrix) |
+| Select affected collections and verify reused evidence | [Selections and reuse](#selection-and-reuse) |
+| Qualify an Android delivery or Web deployment | [Android testing](ATF_Android.md) · [Browser verification](../platform/ATF_BrowserPresentation.md#verification) |
+| Verify native iOS behavior in the local simulator | [iOS engineering scope](../../ios/README.md). iOS release qualification remains parked. |
 
 ## Levels and environments
 
@@ -152,15 +136,17 @@ Read the trick outcome at three layers. The Android component verifies the colle
 
 Use the [adapter contract](components/ATF_DisplayComponents.md) to identify the same cases on both platforms. Sharing expected values without exercising each adapter is insufficient; comparing a mock screenshot with another mock does not establish rendered parity.
 
+<a id="selection-and-reuse"></a>
+
 ## Selections, reuse and test-change admission
 
-1. Identify changed source paths and the owning collection through the real Git diff and dependency model.
+1. Use the real Git diff and the [executable dependency model](execution/ATF_CollectionExecution.md#executable-dependency-selection) to identify changed paths and their collection owners.
 2. Review protected test changes against their exact base and paths. Admit the source declarations of positive and negative proof selectors before copying sources or dependency caches and before Maven.
 3. Require one unambiguous declared instance `void @Test` method in component scope. Dynamic factories/templates, parameterized/repeated tests, overloads and unresolved annotation composition are not static proof selectors. See [selector admission](../governance/ATF_TestChanges.md#early-source-control-admission).
 4. Compile once for the required controls, then reconcile actual JUnit discovery and outcomes with each declared selector. Source eligibility does not authorize missing, skipped or failing invocations.
-5. Reuse only admitted evidence for unchanged owners. Reassess documentation-only drift against both snapshots; retain a failed aggregate and its original cause.
+5. Reuse only admitted evidence for unchanged owners and preserve the original invocation identities and report bytes. Reassess documentation-only drift against both snapshots. Preserve a failed aggregate and its original cause.
    Original source-control proofs may continue across admitted editorial commits without changing their execution identity; current documentation governance still runs. [Proof continuation](../governance/ATF_TestChanges.md#editorial-continuation-of-original-proofs)
-6. Execute missing or invalidated owners, publish their comparisons and let the read-only RAG evaluator decide whether the required population is qualified.
+6. Execute missing or invalidated collections and publish their comparisons with a new source-bound receipt. The read-only RAG evaluator decides whether the required population is qualified.
 
 Primary suites own disjoint populations. Focused selections retain their primary parents; running a case through both entry points does not create two unique cases. The [suite catalog](../../config/atf-test-suites.json) and [component-owner inventory](../../config/atf-component-collections.json) are executable inputs, not historical result lists.
 

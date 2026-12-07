@@ -2,35 +2,40 @@
 
 ## Overview
 
-The candidate dossier contains the test plan, results and report for each selection. Prepare it outside the checkout and replace the active dossier only after qualifying the new APK, as defined by the [retention policy](../platform/ATF_ReleaseRetention.md). The [platform evidence policy](../../release-tools/config/release-platform-rag-policy.json) defines the provenance requirements and checks for the read-only verdict before promotion.
+The candidate dossier holds the test plan, results and reports for a specific APK. Prepare it outside the checkout. The active dossier changes after qualification, under the [retention policy](../platform/ATF_ReleaseRetention.md).
 
-The official repository branch is `main`. Push qualified code to `main` and tag the verified source commit for the version.
+Push the qualified source to `main` and tag the verified commit for the release.
 
 ## Mechanism map
 
-| Owner guide | Responsibility |
-|---|---|
-| [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md) | Select the required owners from the protected diff, then admit original evidence against its inputs, runtime and freshness boundaries. |
-| [Qualification execution and recovery](execution/ATF_QualificationExecution.md) | The runner owns staging, preflight, invocation checkpoints and recovery. |
+| Decision | Owner | What it establishes |
+|---|---|---|
+| Which checks apply? | [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md) | A plan derived from the protected diff and an inventory of admissible results. |
+| Can work continue after a stop? | [Qualification execution and recovery](execution/ATF_QualificationExecution.md) | The runner verifies staging, preflight and checkpoints before relaunching pending work. |
+| Is the dossier ready for review? | [Platform evidence policy](../../release-tools/config/release-platform-rag-policy.json) | The read-only evaluator checks evidence provenance and issues its verdict. |
+| Who publishes? | [Android delivery workflow](../platform/ATF_AndroidDelivery.md#android-release-flow) | The operator reviews the qualified dossier, publishes it and verifies access. |
 
 ## Order of checks
 
 ```mermaid
 flowchart LR
-    SOURCE[Pinned snapshot] -->|compares with the published edition| DIFF[Tests selected from the diff]
-    DIFF -->|running or re-using in TMP| JVM[Components and contracts]
-    JVM -->|reconciles evidence| HTML[Standalone HTML]
-    HTML -->|permits| APK[APK build and identity]
-    APK -->|check the change| NATIVE[Selected Android sanity checks]
-    NATIVE -->|checks live state and governance| HANDOFF[Qualified dossier]
+    SOURCE["Pinned inputs"] -->|compare| DIFF["Protected diff"]
+    DIFF -->|selects| JVM["Components"]
+    SOURCE -->|feeds| BUILD["Gradle build"]
+    BUILD -->|produces| APK["Identified APK"]
+    APK -->|binds| NATIVE["Required Android checks"]
+    DIFF -->|scopes| NATIVE
+    JVM -->|provides| EVIDENCE["Evidence admission"]
+    NATIVE -->|provides| EVIDENCE
+    EVIDENCE -->|informs| REVIEW["Human review"]
 ```
 
 <details>
-<summary><strong>Legend: each stage keeps its own verdict</strong></summary>
+<summary><strong>Legend — qualification and review</strong></summary>
 
-- The component report validates JVM inputs and comparisons.
-- The sanity check validates interaction with the identified APK, and the browser verifies access to the evidence.
-- An operator publishes the release on GitHub after qualification.
+- The component report verifies the selected JVM inputs and comparisons.
+- Required Android checks verify interaction with the identified APK.
+- Evidence admission checks the origin and result of each required proof. The operator decides on publication.
 
 </details>
 

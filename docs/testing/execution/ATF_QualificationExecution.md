@@ -8,55 +8,83 @@ The runner owns staging, preflight, invocation checkpoints and recovery. The RAG
 
 ## Orchestration and the LangGraph adoption gate
 
-Git inventory selects owners. The PowerShell runner stages and executes missing or invalidated suites and checkpoints accepted work.
-
-The [RAG launcher](../../../release-tools/scripts/Invoke-ReleaseRag.ps1) runs Java `verify-evidence`, the Node evaluator, then Java `verify-rag`. Node writes its verdict to external evidence storage.
-
-Operational controls:
-
-- Both qualification launchers prepare the configured `WHIST_EVIDENCE_ROOT` before staging and reject a root inside the source checkout. Node fixtures also create a missing configured parent themselves, so direct and RAG-launched tests have the same filesystem precondition.
-- `AtfRagGovernanceSuite` has a closed selection contract for schema admission, provenance, Android/GitHub preflight, diff selection, launcher isolation, report integrity and publication sealing. Its contract test rejects missing gates and unrelated/live distribution checks.
-- For `AtfRagGovernanceSuite`, the runner requires one Extent HTML, copies it to `component-extent.html`, and records its byte count and SHA-256 in `governance-report-manifest.json`. The default `AtfQualityGovernanceSuite` records `NOT_REQUIRED` for that report contract.
-- Reuse admits complete component selections. [Recovery within a Maven selection](ATF_CollectionExecution.md#recovery-within-a-maven-selection) reconciles the exact original and retry invocation IDs using a sealed source-bound checkpoint. It produces one new Extent report and preserves both original reports.
+| Need | Path | Output |
+| --- | --- | --- |
+| Qualify a candidate | [Deterministic RAG launcher](../../../release-tools/scripts/Invoke-ReleaseRag.ps1) after the component runner | Evidence and an advisory verdict for human review. |
+| Audit component routing | [Optional routing shadow](#run-the-optional-component-routing-shadow) | Ordered reuse comparison for one recorded attempt. |
+| Resume verdict verification | [Opt-in Windows recovery pilot](#rag-verdict-recovery) | The same read-only verdict, with accepted stages reused. |
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    DIFF[Git diff and pinned inputs] -->|pins| SELECT[Diff ownership]
-    SELECT -->|checks| REUSE[Verify prior receipt]
-    SELECT -->|selects| RUN[PowerShell stage runner]
-    REUSE -->|verifies| IMPORT[Reuse original evidence]
-    REUSE -->|rejects| RUN
-    RUN -->|checkpoints| CHECKPOINT[Hash-bound invocation checkpoint]
-    IMPORT -->|preserves| DOSSIER[Release evidence dossier]
-    CHECKPOINT -->|binds| DOSSIER
-    DOSSIER -->|feeds| ADMIT[Java verify-evidence]
-    ADMIT -->|admits| RAG[Node evaluator]
-    RAG -->|submits| VERIFY[Java verify-rag]
-    VERIFY -->|informs| REVIEW[Human review]
-    RUN -.->|reuse plan and run receipt| PILOT[Optional LangGraph shadow]
-    RECOVER[Opt-in LangGraph verdict recovery] -.->|dispatches the existing stages| ADMIT
+    DIFF["Git diff + pinned inputs"] -->|select required collections| RUN["PowerShell runner"]
+    RUN -->|assembles| DOSSIER["Evidence dossier"]
+    DOSSIER -->|feeds| ADMIT["Java verify-evidence"]
+    ADMIT -->|admits inputs| RAG["Node evaluator"]
+    RAG -->|writes verdict| VERIFY["Java verify-rag"]
+    VERIFY -->|informs| REVIEW["Human review"]
 ```
 
 <details>
-<summary><strong>Legend — execution and decision ownership</strong></summary>
+<summary><strong>Legend — who owns each step</strong></summary>
 
-- The selector chooses owners from source changes.
-- The runner owns execution and checkpoint writes.
-- RAG owns only the cited readiness calculation; human review owns promotion.
-- The LangGraph shadow reads component records and emits a routing comparison to standard output.
-- The verdict recovery pilot runs the existing read-only commands and preserves admitted stage receipts.
+- The selector derives collection ownership from source changes.
+- PowerShell stages sources, runs missing or invalidated suites and saves checkpoints. It reuses original evidence after admission.
+- Java checks evidence and admits the verdict written by Node to external storage.
+- The evaluator calculates readiness from cited evidence. Human review controls promotion.
+
+</details>
+
+<details>
+<summary><strong>Operational controls — workspace, suites and reports</strong></summary>
+
+- Both qualification launchers prepare the configured `WHIST_EVIDENCE_ROOT` before staging and reject a root inside the checkout. Node fixtures create a missing configured parent for direct and RAG-launched tests.
+- `AtfRagGovernanceSuite` covers schema, provenance, Android/GitHub preflight, diff selection, launcher isolation, report integrity and publication sealing. Its contract rejects missing gates and unrelated or live distribution checks.
+- The runner copies the required RAG Extent HTML to `component-extent.html` and records its bytes and SHA-256 in `governance-report-manifest.json`. The default `AtfQualityGovernanceSuite` records `NOT_REQUIRED` for that report contract.
+- Reuse admits complete component selections. [Recovery within a Maven selection](ATF_CollectionExecution.md#recovery-within-a-maven-selection) reconciles original and retried invocation IDs against a sealed source-bound checkpoint. It renders a new Extent report and preserves both originals.
 
 </details>
 
 ### Bind component reuse to an attempt
 
-- With `-ReuseFrom`, the runner records a random GUID as `componentReuseAttempt` in `source-provenance.json`. The reuse producer emits `component-reuse.json` schema v3 with `attempt.id` and `attempt.provenanceSha256`.
-- The producer returns the original plan SHA-256. The runner compares it with the bytes it reads, then verifies attempt identity and provenance before using any decision. It records `componentReusePlanSha256` in the final run receipt and any interrupted-run checkpoint.
-- When admitting earlier evidence, the restore path checks the attempt, provenance, plan hash and ordered reused groups. Reuse decisions can be trusted or copied only after those checks pass.
+| Record | Binding checked by the runner |
+| --- | --- |
+| `source-provenance.json` | `-ReuseFrom` records a fresh GUID as `componentReuseAttempt`. |
+| `component-reuse.json` v3 | The producer binds `attempt.id` and `attempt.provenanceSha256`. The runner hashes the exact plan bytes and compares the producer's SHA-256 before using a decision. |
+| Run receipt and interrupted-run checkpoint | Both record `componentReusePlanSha256`. Restore checks the attempt, provenance, plan hash and ordered reused groups before copying evidence. |
 
 ### Run the optional component-routing shadow
 
-Use the three records from one completed attempt run with `-ReuseFrom`. Copy the [pilot and lockfile](../../../release-tools/src/test/resources/langgraph-shadow/) to a disposable directory outside the checkout. Install its pinned dependencies once, then run the tests and observation locally.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    INPUT["Plan, run receipt and provenance"] -->|admit bytes| PLAN["planRoutes"]
+    PLAN -->|saves before comparison| PAUSE["Native checkpoint"]
+    PLAN -->|passes routes| COMPARE["compareRecordedReuse"]
+    PAUSE -->|restores thread| COMPARE
+    COMPARE -->|prints| OUTPUT["Routing comparison"]
+```
+
+<details>
+<summary><strong>Legend — routing and checkpoint scope</strong></summary>
+
+- Both nodes project or compare routing for one completed attempt.
+- `MATCH` and `REUSE` populate expected reuse. `RUN` and `INVALID` populate planned execution.
+- Comparison checks membership and order against the runner's `reusedGroups`.
+- The optional checkpoint stores a native LangGraph tuple immediately before `compareRecordedReuse`.
+
+</details>
+
+| Input | Supported check |
+| --- | --- |
+| v3 plan, receipt and provenance from the same attempt | Verify the attempt binding. Print the input hashes, source fingerprint and attempt ID, with direct comparison and checkpoint replay available. |
+| v2 plan and original receipt | Compare historical routing. Checkpoint replay requires the v3 binding. |
+| Completed comparison | Exit `0` for agreement, `2` for a mismatch, or `1` when admission or observation fails. |
+
+<details>
+<summary><strong>Commands — install the pilot and compare routing</strong></summary>
+
+Copy the [pilot and lockfile](../../../release-tools/src/test/resources/langgraph-shadow/) to a disposable directory outside the checkout. Use the records from one completed `-ReuseFrom` attempt.
 
 ```powershell
 npm ci --prefix $PilotRoot --ignore-scripts --no-audit --no-fund
@@ -67,35 +95,70 @@ $Inputs = @('component-reuse.json', 'source-component-run.json', 'source-provena
 node $Shadow @Inputs
 ```
 
-- The graph projects `MATCH` and `REUSE` as expected reuse, then compares their membership and order with the runner's recorded `reusedGroups`. It lists `RUN` and `INVALID` as planned execution.
-- With v3, the pilot requires provenance and verifies the attempt binding before comparison. The observation records the input SHA-256 values, source fingerprint and attempt ID.
-- A v2 plan supports historical comparison only. Supply the plan and run receipt from the original attempt. Historical comparison cannot save or resume a bound checkpoint.
-- For a completed comparison, exit `0` means routing agreement, `2` means a discrepancy, and `1` means the input could not be observed. Qualification uses the deterministic runner and evaluator.
+</details>
 
 ### Pause and resume the shadow
 
-Use the v3 inputs above. Choose a new checkpoint path in an existing external directory on a filesystem that supports hard links. The pilot uses that link to publish a complete file without replacing an earlier checkpoint.
+| Command | What it verifies or saves |
+| --- | --- |
+| `--pause` | Run `planRoutes` and write the native tuple before comparison. Exit `0` confirms the save. |
+| `--resume` | Verify the three input hashes, pilot, lockfile, attempt and saved routes. Restore the same thread, run only `compareRecordedReuse` and retain the original checkpoint. |
+| Changed inputs or checkpoint | Stop on foreign provenance, altered state or an unexpected boundary. The LangGraph update stream confirms which node executes. |
+
+<details>
+<summary><strong>Commands — save and restore the routing checkpoint</strong></summary>
+
+Use the v3 inputs and a new checkpoint path under an existing external directory. Publication uses a hard link to keep an existing checkpoint intact.
 
 ```powershell
 node $Shadow --pause $Checkpoint @Inputs
 node $Shadow --resume $Checkpoint @Inputs
 ```
 
-- `--pause` runs planning, stops at the LangGraph comparison boundary, and writes the native checkpoint tuple. Exit `0` at this step means the checkpoint was saved.
-- `--resume` checks the three original byte hashes, the pilot and lockfile, and the runner's attempt binding. It restores the same thread, runs only comparison, and leaves the checkpoint available for replay.
-- The pilot checks saved routes against the original inputs and verifies the executed node from LangGraph's update stream. Changed inputs, foreign provenance, altered state or an unexpected boundary stop the observation.
+[LangGraph checkpointers](https://docs.langchain.com/oss/javascript/langgraph/checkpointers)
 
-The saved checkpoint covers the routing observation. [LangGraph checkpointers](https://docs.langchain.com/oss/javascript/langgraph/checkpointers)
+</details>
 
 <a id="rag-verdict-recovery"></a>
 
 ### Exercise recovery on the read-only RAG verdict
 
-The graph dispatches the same Java, Node and Java commands as the deterministic launcher. Prepare each sample with these inputs.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    PREFIX["Validate ordered stage receipts"] -->|none accepted| ADMIT["admit-evidence"]
+    PREFIX -->|evidence admitted| EVALUATE["evaluate"]
+    PREFIX -->|verdict evaluated| VERIFY["verify-verdict"]
+    PREFIX -->|all accepted| END["Advisory verdict"]
+    PREFIX -->|gap or drift| STOP["Refusal"]
+    ADMIT -->|admits candidate| EVALUATE
+    EVALUATE -->|writes verdict.json| VERIFY
+    VERIFY -->|admits exact verdict| END
+```
 
-- A Windows host with an external pilot installation, its pinned SDK and a clean checkout at a fixed commit.
-- The original candidate, pinned source snapshot and qualification plan.
-- An empty external run directory for either the uninterrupted or interrupted sample.
+<details>
+<summary><strong>Legend — stages, receipts and authority</strong></summary>
+
+- LangGraph schedules the pending suffix in order. A fully accepted run has no pending nodes.
+- The Java, Node and Java commands belong to the same launcher as the deterministic path.
+- Recovery binds each stage receipt to the run ID and the preceding receipt hash.
+- The supervisor owns the Windows process lease. Release operators retain suite execution, signing, promotion and publication.
+
+</details>
+
+| At restart | Result |
+| --- | --- |
+| Contiguous valid receipts | Reuse that prefix after checking the pinned input identities, command logs and exact verdict SHA-256 when evaluation is present. |
+| Incomplete stage with no receipt | Retry from the first stage without a receipt after the supervisor drains the previous Windows job. |
+| Gap, foreign run, changed input or tampering | Stop before any pending command runs. |
+| `--stop-after` reaches its saved boundary | Exit `75`. A completed run returns `0` for `READY_FOR_HUMAN_REVIEW` or `2` for `BLOCKED`, both after Java admission. |
+
+<details>
+<summary><strong>Commands — prepare and resume the Windows pilot</strong></summary>
+
+- Use a clean checkout at a fixed commit, an external copy of the pilot with its pinned SDK, and an empty external run directory for each sample.
+- Pin the original candidate, source snapshot and qualification plan. Keep all input arguments stable across restarts.
+- Add `--github-retention-file` for a published dossier and `--maven` to select a different Maven executable.
 
 ```powershell
 $Recovery = Join-Path $PilotRoot 'release-recovery.mjs'
@@ -107,24 +170,28 @@ node $Recovery @RagInputs --resume --stop-after evaluate
 node $Recovery @RagInputs --resume
 ```
 
-- Append `--github-retention-file` with the observation path when checking a published dossier. Append `--maven` with the Maven executable path when the default is unsuitable. Keep the input arguments stable across restarts.
-- `admit-evidence` verifies the declared candidate files. `evaluate` writes the read-only verdict. The last stage admits that exact verdict through Java `verify-rag`.
-- Exit `75` means a requested stop after persisting the stage. Completion returns `0` for `READY_FOR_HUMAN_REVIEW` or `2` for `BLOCKED` after Java admission.
-- Resume verifies the run identity, candidate and source fingerprints, ordered stage receipts and the exact verdict SHA-256 if evaluation already completed. Only stages without accepted evidence can run. An interruption before a stage receipt is saved can require that stage again.
-- The supervisor holds an exclusive `FileShare.None` lease on `execution.lock` and joins a named Windows Job Object before launching the worker or any stage commands. The empty lease file stays in the run directory and the operating system releases the handle when its owner exits.
-- After a forced stop of the launcher, worker or supervisor, invoke `--resume` on the same run with the pinned inputs. The supervisor drains the previous job before retrying an incomplete stage. A competing launch waits briefly and fails if the lease remains busy.
-- The pilot performs no suite execution, signing, release promotion or publication. The deterministic evaluator owns the verdict and the release process retains human review.
-- For an archived release, preserve original evidence timestamps. A fresh evaluation can legitimately block on stale GitHub or Android evidence. Keep the current blockers in the comparison and keep the original historical verdict separately. Resuming a ready published verdict requires its GitHub observation to remain within the freshness window.
-- To qualify ready-verdict parity, evaluate the same fresh dossier through the deterministic launcher and the resumed graph while its observations remain valid. Compare the verdict and qualification evidence and record elapsed time for each path.
+</details>
+
+<details>
+<summary><strong>Controls — process recovery and verdict parity</strong></summary>
+
+- The supervisor acquires an exclusive `FileShare.None` lease on `execution.lock` and joins a named Windows Job Object before it launches the worker. The OS releases the lease when its owner exits and retains the empty file.
+- After forced termination of the launcher, worker or supervisor, use `--resume` with the same run and pinned inputs. A competing launch waits briefly and fails if the lease stays busy.
+- Preserve original timestamps when comparing archived evidence. A new evaluation can legitimately block on stale GitHub or Android evidence. Retain the historical verdict and current blockers separately.
+- A resumed ready published verdict still needs a fresh GitHub observation. For parity, run both paths on the same fresh dossier and compare verdict, qualification evidence and elapsed time.
+
+</details>
 
 ### Adoption criteria
 
-- Before resuming a persisted graph, verify the run ID, source fingerprint and evidence receipts. Test rejection before entering any node that can perform a side effect.
-- Inject an interruption at each stage and prove identical test selection, original report and JUnit identities, and no repeated side effects.
-- Verify the graph cannot change a read-only verdict, sign an APK or publish a release.
-- Compare the same recovery cases with the existing runner. Adoption requires at least 20% lower median recovery time and no more than 5% overhead on uninterrupted runs.
+| Condition | Required proof |
+| --- | --- |
+| Verified resume | Recheck run ID, source fingerprint and evidence receipts. Exercise rejection before a node with side effects can run. |
+| Interrupt every stage | Keep test selection, original report and JUnit identities identical. Detect repeated side effects. |
+| Authority remains with release operators | The graph preserves the read-only verdict. Signing and publication remain with their release owners. |
+| Faster than the existing runner | At least 20% lower median recovery time and no more than 5% overhead for uninterrupted runs. |
 
-LangGraph can re-enter a resumed node from its beginning. Treat those thresholds as the adoption gate for any coordinator of real commands. [LangGraph workflow reference](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
+A resumed LangGraph node can re-enter from its beginning. These thresholds apply to any coordinator of real commands. [LangGraph workflow reference](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 
 
 ## Maven preparation boundaries

@@ -2,12 +2,14 @@
 
 ## Overview
 
-Choose the guide that owns the policy or verification you need.
+Follow the route that answers your question about selection, execution or evidence.
 
-- [Collection execution and compiler reuse](ATF_CollectionExecution.md)
-- [Test collections](ATF_Collections.md)
-- [Qualification execution and recovery](ATF_QualificationExecution.md)
-- [Release evidence selection and admission](ATF_ReleaseEvidence.md)
-- [Release qualification](../ATF_ReleaseQualification.md)
+| What do I need to know? | Owning guide | What I get |
+|---|---|---|
+| Which collection can I run? | [Test collections](ATF_Collections.md) | Native selectors and scope. |
+| Which collections must rerun? | [Collection execution and compiler reuse](ATF_CollectionExecution.md) | Affected collections and reuse checks. |
+| How do I resume after an interruption? | [Qualification execution and recovery](ATF_QualificationExecution.md) | Runner boundaries, checkpoints and the [optional LangGraph recovery pilot](ATF_QualificationExecution.md#rag-verdict-recovery). |
+| Can I use existing evidence? | [Release evidence selection and admission](ATF_ReleaseEvidence.md) | Provenance, validity and the original receipts to check. |
+| What permits promotion? | [Release qualification](../ATF_ReleaseQualification.md) | Candidate checks, verdict and publication criteria. |
 
 [Parent index](../README.md).
