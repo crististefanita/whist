@@ -2,33 +2,30 @@
 
 ## Pe scurt
 
-`release-tools` este granița deținută de Maven pentru politica de release, porți și adaptoarele de livrare. Este punctul unic de operare pentru revizia RAG, pregătirea APK-ului semnat, publicare, verificarea descărcării și proiecția release-ului local. Apelează motoarele ATF comune prin interfețele proprietarilor lor; nu copiază și nu absoarbe lansatorul de teste, infrastructura dispozitivelor Android, modulele jocurilor sau biblioteca de raportare.
+`release-tools` deține politica de release, continuitatea semnării, admiterea verdictului și adaptoarele de livrare. Modulele ATF comune furnizează execuția testelor, observațiile Android și randarea rapoartelor.
 
 ```mermaid
 flowchart LR
-    SOURCE["Surse fixate și candidat"] -->|califică| RUNNER["Lansator comun de calificare ATF"]
-    RUNNER -->|sigilează dovezile| EVIDENCE["Dovezi de test și release"]
-    EVIDENCE -->|evaluează| ENGINE["Motor comun de dovezi RAG"]
-    ENGINE -->|citează| VERDICT["Verdict consultativ"]
-    VERDICT -->|verifică| JAVA["Porți Java de admitere"]
-    JAVA -->|prezintă| HUMAN["Revizie umană"]
-    HUMAN -->|autorizează| SIGN["Construire APK și verificare semnare"]
-    HUMAN -->|autorizează| PUBLISH["Adaptor publicare GitHub"]
-    PUBLISH -->|expune| DOWNLOAD["Verificare descărcare"]
-    DOWNLOAD -->|proiectează| SYNC["Proiecție locală verificată"]
+    SOURCE["Sursă fixată"] -->|Gradle construiește| APK["APK semnat și verificat"]
+    SOURCE -->|diff-ul selectează| JVM["Componente afectate"]
+    APK -->|leagă de artefact| ANDROID["Verificări Android necesare"]
+    APK -->|identifică candidatul| EVIDENCE["Dosarul candidatului"]
+    JVM -->|înregistrează rezultate| EVIDENCE
+    ANDROID -->|înregistrează rezultate| EVIDENCE
+    EVIDENCE -->|Java verifică intrările| RAG["Evaluator Node"]
+    RAG -->|Java verifică verdictul| HUMAN["Revizie umană"]
+    HUMAN -->|aprobă candidatul eligibil| PUBLISH["Publicare GitHub"]
+    PUBLISH -->|verifică octeții descărcați| SYNC["Proiecție locală verificată"]
 ```
 
 <details>
-<summary><strong>Legendă — granițele din diagramă</strong></summary>
+<summary><strong>Legendă — granițele responsabilităților</strong></summary>
 
-- Evaluatorul Node existent deține selecția după diff, citarea dovezilor și evaluarea agregată fără efecte laterale.
-- Poarta Java pentru dovezi verifică inventarul declarat în manifest înaintea rulării evaluatorului RAG.
-- Poarta RAG Java verifică legarea candidatului, sursei și planului.
-- Ea admite doar `READY_FOR_HUMAN_REVIEW` sau `BLOCKED`; nu poate semna, promova sau publica.
-- Poarta pentru dovezi verifică fiecare cale declarată, numărul de octeți și SHA-256 și refuză traversarea, linkurile și materialul privat de semnare.
-- Intrările PowerShell apelează porțile Java de admitere și motoarele deținute separat pentru construire, publicare, descărcare și sincronizare locală.
-- Ele nu schimbă verdictul RAG.
-- Algoritmii jocului și scenariile Android rămân în modulele jocului sau ale dispozitivului care le dețin.
+- Adaptorul de build verifică continuitatea semnării înainte de calificarea APK-ului.
+- Poarta Java `verify-evidence` verifică în manifest căile, numărul de octeți și SHA-256. Traversarea, linkurile și materialul privat de semnare blochează admiterea.
+- Node selectează dovezile după diff și scrie verdictul pe baza intrărilor accesate doar în citire. Poarta Java `verify-rag` îl leagă de candidat, sursă și plan.
+- Poarta admite `READY_FOR_HUMAN_REVIEW` și `BLOCKED`. Operatorul revizuiește candidatul eligibil înainte de a aproba promovarea și publicarea.
+- Adaptoarele PowerShell apelează contractele de build, admitere, publicare, descărcare și sincronizare locală. Verdictul evaluatorului rămâne intact.
 
 </details>
 
@@ -65,15 +62,17 @@ Checkoutul rămâne proiectul complet și executabil. `release-tools/` deține f
 
 | Operație | Adaptor | Graniță |
 |---|---|---|
-| Evaluare RAG și admiterea independentă a verdictului | `scripts/Invoke-ReleaseRag.ps1` → `scripts/Invoke-ReleaseToolsJavaGate.ps1` | Intrări doar pentru citire; ieșire în afara sursei și candidatului; necesită revizie umană. |
 | Construire APK și continuitatea certificatului | `scripts/Build-SignedReleaseApk.ps1` → `scripts/Invoke-ReleaseToolsJavaGate.ps1` | Snapshot extern al sursei fixate, identitate păstrată, ieșire externă. |
+| Evaluare RAG și admiterea independentă a verdictului | `scripts/Invoke-ReleaseRag.ps1` → `scripts/Invoke-ReleaseToolsJavaGate.ps1` | Intrări doar pentru citire; ieșire în afara sursei și candidatului; necesită revizie umană. |
 | Publicarea release-ului GitHub | `scripts/Publish-GithubRelease.ps1` | Candidat calificat și verdict RAG; jurnal de reluare în afara checkoutului. |
 | Descărcarea release-ului și a asset-urilor la distanță | `scripts/Verify-GithubReleaseDownload.ps1` | Observație autentificată pentru ultimele două release-uri din catalog și octeții descărcați exacți. |
 | Sincronizarea release-ului local | `scripts/Sync-LocalRelease.ps1` | Payload Git publicat, verdict după publicare și proiecție verificată a release-ului. |
 
 Folosește `-ProjectRoot` sau `ATF_PROJECT_ROOT` când checkoutul nu este detectat din calea scriptului. Rădăcina aleasă trebuie să conțină POM-ul reactorului, politica activă de release și catalogul. Căile relative se rezolvă din proiectul ales, nu dintr-o literă de unitate specifică unui dezvoltator.
 
-Pentru calificare, folosește mai întâi lansatorul comun din rădăcină: acesta rezolvă proprietarii suitelor afectate, validează rădăcinile externe temp/dovezi, pregătește sursa fixată și produce receipt-uri legate de sursă. Apelează `Invoke-ReleaseRag.ps1` doar după ce dovezile și planul există. Ordinea face parte din contractul fluxului, nu este un efect implicit al adaptorului RAG.
+- Pornește de la lansatorul comun din rădăcină. El identifică colecțiile afectate, validează rădăcinile externe, pregătește sursa fixată și produce recipise legate de sursă.
+- Construiește APK-ul semnat și colectează dovezile Android necesare pentru aceiași octeți.
+- Apelează `Invoke-ReleaseRag.ps1` când dosarul candidatului, planul și recipisele sunt gata.
 
 Rădăcina sursă a testelor de componentă are un catalog scurt în [src/test](src/test/README.md), cu trimitere la strategia comună de testare.
 

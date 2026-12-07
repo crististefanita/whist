@@ -602,6 +602,7 @@ class ReleaseRagPlatformGovernanceTest {
             if (!platformStatus(candidate, policy, platform).equals("PASS")) return "BLOCKED";
         return "READY_FOR_HUMAN_REVIEW";
     }
+
     private static void assertDocumentText(String document, boolean romanian, String english, String translated) {
         String expected = romanian ? translated : english;
         assertTrue(document.contains(expected), "Missing documented contract: " + expected);

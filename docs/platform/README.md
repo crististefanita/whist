@@ -1,17 +1,20 @@
-# Consumul bibliotecilor comune
+# Platforme și integrarea bibliotecilor
+
+<a id="consumul-bibliotecilor-comune"></a>
 
 ## Pe scurt
 
-Proiectul consumă Core, Reporting, Console, Mock și Test Kit ca perechi JAR/POM. Reactorul conține Validation, infrastructura Android și verificările locale de integrare. Producătorul comun deține sursele și testele bibliotecilor.
+Whist livrează un APK Android și o aplicație de browser. Verificarea aplicației iOS native are un flux propriu în simulator. Reactorul Maven verifică acele contracte ale bibliotecilor comune pe care Whist le folosește.
 
 ## Ghiduri complementare
 
-- [Cod, feedback și sincronizare](../../lib/README.md) explică responsabilitatea comună și acceptanța separată a consumatorilor.
-- [Integrarea API-urilor](ATF_Integration.md) definește identitatea binară, adaptoarele și sincronizarea.
-- [Livrarea Android](ATF_AndroidDelivery.md) explică build-ul, publicarea și instalarea APK-ului, inclusiv păstrarea salvărilor. [Verificarea accesului anonim](ATF_AndroidDelivery.md#accesul-anonim-și-ruta-publică) acoperă ruta publică și diagnosticul HTTP 404.
-- [Scopul iOS local](ATF_iOSDelivery.md) separă ingineria în simulator de semnarea și distribuția suspendate; [ghidul nativ](../../ios/README.md) deține pregătirea, instalarea și selecția testelor.
-- [Retenția și pregătirea release-ului](ATF_ReleaseRetention.md) separă candidatul local, publicarea și retragerea versiunilor precedente.
-- [Prezentarea browserului](ATF_BrowserPresentation.md) deține geometria adaptivă, tipografia, ciclul de viață și verificarea browserului; [modulul](../../atf-ui-browser/README.md) deține transportul, instalarea și identitatea pachetului.
+| La ce lucrezi? | Ghidul responsabil | Perimetru |
+|---|---|---|
+| APK Android | [Livrarea Android](ATF_AndroidDelivery.md) · [Verificarea accesului anonim](ATF_AndroidDelivery.md#accesul-anonim-și-ruta-publică) | Build, publicare, instalare, salvări și diagnosticul HTTP 404. |
+| Aplicație Web | [Prezentarea browserului](ATF_BrowserPresentation.md) · [Modulul de browser](../../atf-ui-browser/README.md) | Geometrie adaptivă, tipografie, ciclu de viață, transport, instalare și identitatea pachetului. |
+| iOS nativ | [Perimetrul iOS local](ATF_iOSDelivery.md) · [Ghidul nativ](../../ios/README.md) | Pregătire, instalare și teste în simulator. Semnarea și distribuția rămân suspendate. |
+| Biblioteci comune | [Contractele bibliotecilor](../../lib/README.md) · [Integrarea API-urilor](ATF_Integration.md) | Responsabilitățile producătorului și ale consumatorului, adaptoare, identitate binară și sincronizare. |
+| Istoricul livrărilor | [Retenția release-urilor](ATF_ReleaseRetention.md) | Candidatul local, publicarea și retragerea versiunilor mai vechi. |
 
 ## Responsabilități
 
@@ -21,7 +24,7 @@ flowchart LR
     PRODUCER["Producător"] -->|împachetează| PAIR["JAR și POM"]
     PAIR -->|identifică| LIB["Bibliotecă locală"]
     LIB -->|expune| API["Contract public"]
-    ADAPTER["Adaptor Android"] -->|consumă| API
+    ADAPTER["Consumatorul Whist"] -->|consumă| API
     CHECK["Acceptanță locală"] -->|verifică| LIB
 ```
 
@@ -29,7 +32,7 @@ flowchart LR
 <summary><strong>Legendă: implementare și acceptanță separate</strong></summary>
 
 - Producătorul califică implementarea și testele native.
-- Consumatorul verifică livrarea fizică și contractele folosite de adaptoarele sale; rezultatul offline nu certifică interacțiunea pe dispozitiv.
+- Whist verifică octeții livrați și contractele pe care le consumă. Interacțiunea pe dispozitiv are verificări de acceptare proprii.
 
 </details>
 
@@ -40,13 +43,14 @@ flowchart LR
 | Console | Formatarea evenimentelor și proiecția ciclului JUnit | Legătura JUnit păstrează dependența opțională de Kit; consumatorul o declară când o folosește. |
 | Mock | Înlocuirea deterministă a transportului HTTP și potrivirea exactă | Datele și catalogul de scenarii aparțin consumatorului; nu simulează motorul jocului. |
 | Test Kit | Configurarea rulărilor și extensiile JUnit | Suitele și selecțiile Whist sunt definite în proiect. |
+| Governance Kit | Verificări reutilizabile de documentație și surse | Whist deține perimetrul, politica și acceptanța JUnit. [Ghidul Governance Kit](../../lib/README.Governance.md) |
 
 Console și Mock nu depind de Reporting, Validation sau modulele aplicației. POM-ul publicat fixează dependențele bibliotecii, independent de versiunea reactorului local.
 
 ## Identitate și integritate
 
 - [POM-ul rădăcină](../../pom.xml) selectează coordonatele și versiunile efective.
-- `lib` conține o singură pereche fizică JAR/POM pentru fiecare bibliotecă, direct în director, alături de indexul README și cele cinci ghiduri de utilizare.
+- `lib` conține câte o pereche fizică JAR/POM pentru fiecare bibliotecă declarată, alături de indexul ghidurilor și manifestul de proveniență.
 - [`library-provenance.json`](../../lib/library-provenance.json) păstrează hash-urile bibliotecilor, intrările producătorului, catalogul testelor native și referința acceptanței curente, lângă binarele distribuite.
 - POM-ul încorporat în JAR coincide octet cu octet cu POM-ul publicat alăturat.
 - Sursele paralele, versiunile suplimentare, perechile incomplete și depozitele imbricate sunt refuzate.

@@ -1,4 +1,4 @@
-package atf.tests.governance.documentation;
+package atf.tests.governance.documentation.capability;
 
 import atf.governance.documentation.links.MarkdownLinkSyntax;
 import atf.governance.markdown.MarkdownSource;
@@ -14,7 +14,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /** Binds the capability map to Whist's Gradle catalogs and existing proof sources. */
-final class CapabilityEvidenceRules {
+public final class CapabilityEvidenceRules {
     private static final String APP_TASKS = "whist-lab-app/gradle/app-component-collections.gradle";
     private static final String CORE_BUILD = "whist-lab-app/game-core/build.gradle";
     private static final Pattern SOURCE = Pattern.compile(
@@ -37,7 +37,7 @@ final class CapabilityEvidenceRules {
 
     private CapabilityEvidenceRules() { }
 
-    static List<String> inspect(Path root, String markdown) throws Exception {
+    public static List<String> inspect(Path root, String markdown) throws Exception {
         var document = MarkdownSource.parse(markdown);
         var tables = document.tables().stream().filter(table -> HEADERS.contains(table.rows().getFirst()))
                 .filter(table -> document.lines().get(table.start() - 1).depth() == 0).toList();

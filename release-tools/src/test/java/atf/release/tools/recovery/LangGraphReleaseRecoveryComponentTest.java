@@ -1,4 +1,4 @@
-package atf.release.tools;
+package atf.release.tools.recovery;
 
 import atf.testkit.AtfComponentTest;
 import com.fasterxml.jackson.databind.JsonNode;

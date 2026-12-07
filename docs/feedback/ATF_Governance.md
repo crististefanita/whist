@@ -18,14 +18,6 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 [Responsabilitățile pachetelor](../governance/source/ATF_Packages.md), [guvernanța calității](../governance/README.md) și [practicile documentare](../governance/ATF_Documentation.md) dețin contractele implementate. [Spațierea declarațiilor](../governance/source/ATF_Packages.md#spațierea-declarațiilor) este impusă prin inventarul JVM și CLI-ul comune; este o regulă menținută, nu un TODO deschis. [Limitele testelor de browser](../../atf-ui-browser/tests/README.md#granițele-runnerului-de-diagnostic) separă componentele controlate de traseele randate.
 
-- **Deschis — guvernanța surselor JVM.** Pachetele `atf.tests.governance.documentation` și `atf.release.tools` din
-  sursele de test au câte nouă fișiere Java față de limita de opt. Mută `CapabilityEvidenceRules` în
-  `atf.tests.governance.documentation.capability`, păstrând testul consumator și API-ul de producție. Grupează
-  testele LangGraph sub `atf.release.tools.recovery` și actualizează împreună suitele, catalogul și selectorii
-  `testChanges` când un identificator JUnit se mută. Inserează linia goală necesară înainte de `assertDocumentText`
-  în `ReleaseRagPlatformGovernanceTest.java`. Închide acțiunea când `GOV-COHESION` și `GOV-METHOD-SPACING` trec
-  pe o copie de lucru curată sub politica existentă.
-
 ## Calificarea afirmațiilor și lansatoarelor
 
 [Admiterea probelor](../governance/ATF_TestChanges.md#domenii-independente-ale-probelor), [executarea colecțiilor](../testing/execution/ATF_CollectionExecution.md) și [selectarea dovezilor](../testing/execution/ATF_ReleaseEvidence.md) dețin regulile stabile.

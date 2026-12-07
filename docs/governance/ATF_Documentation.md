@@ -73,8 +73,8 @@ Scopul, responsabilitatea și limita principală rămân vizibile. Detaliile sec
 
 README-ul principal orientează cititorul către produs, surse și verificare:
 
-- Prezintă jocul și oferă pagina ediției Android și descărcarea directă, conform [contractului de livrare](../testing/ATF_ReleaseQualification.md#suprafața-readme-ului-public).
-- Imediat sub descărcare, arată traseul dintre build, verificări și livrare. Harta motorului explică separat platformele și proprietarii stării. Tabelul completează responsabilitățile și duce la documentele modulelor.
+- Prezintă jocul cu descărcarea directă a APK-ului și linkul pentru browser. Identifică APK-ul curent conform [contractului README-ului public](../testing/ATF_ReleaseQualification.md#suprafața-readme-ului-public).
+- Așază harta motorului comun și a platformelor imediat după linkurile jocului. Folosește tabelul modulelor pentru a explica responsabilitățile și a trimite către fiecare responsabil. Păstrează fluxul complet de construire, calificare și publicare în [ghidul de livrare](../platform/ATF_AndroidDelivery.md#android-release-flow).
 - După hartă, oferă o verificare locală scurtă și trimite la strategie, guvernanță și calificare. Regulile de joc, pașii de publicare și rezultatele au ghiduri și dosare proprii.
 
 Confruntați rolurile din hartă cu [reactorul Maven](../../pom.xml), [modulele Gradle](../../whist-lab-app/settings.gradle) și configurația modulului care consumă dependența. Pentru o dependență de test, sursa de adevăr este declarația ei din build. [Guvernanța hărții](../../atf-tests/src/test/java/atf/tests/governance/documentation/factual/DocumentedModuleMapGovernanceTest.java) confruntă modulele, dependențele directe și muchiile aplicației și verifică omisiunile, scope-urile greșite și inversarea direcției.

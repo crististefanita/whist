@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Java 21 și Maven; cinci JAR-uri, cu dependențele tranzitive declarate în POM. Ghidurile sunt autonome față de sursele producătorului.
+Whist folosește Java 21 și Maven. Fiecare bibliotecă are o pereche JAR/POM care îi declară dependențele. Ghidurile explică verificarea contractelor livrate.
 
 | Ghid | Artefact, grup `atf.api` | Utilizare |
 |---|---|---|
@@ -11,6 +11,7 @@ Java 21 și Maven; cinci JAR-uri, cu dependențele tranzitive declarate în POM.
 | [Console](README.Console.md) | `atf-console` | Diagnostic Maven și IntelliJ. |
 | [Mock](README.Mock.md) | `atf-mock` | Componente și contracte HTTP offline. |
 | [Test Kit](README.TestKit.md) | `atf-test-kit` · audit și lifecycle JUnit neutru | Clasificare, comparații și suportul testelor. |
+| [Governance Kit](README.Governance.md) | `atf-governance-kit` | Verificări reutilizabile de documentație și surse. |
 
 ## Integrare
 
@@ -36,7 +37,7 @@ Declarați, de exemplu, `atf.api:atf-reporting:<versiunea din POM>` în dependen
 
 ## Identitate și verificare
 
-- O singură pereche JAR/POM per bibliotecă, indexul și cele cinci ghiduri, direct în lib.
+- `lib` păstrează o pereche JAR/POM pentru fiecare bibliotecă, indexul ghidurilor și manifestul de proveniență.
 - În ATF, pom.xml selectează versiunile; [proveniența bibliotecilor](library-provenance.json) păstrează hash-urile și originea lângă binarele distribuite.
 - Guvernanța și acceptanța rulează în TMP; fiecare consumer verifică propriul profil și classpath.
 
@@ -49,6 +50,7 @@ Declarați, de exemplu, `atf.api:atf-reporting:<versiunea din POM>` în dependen
 | Console | [Exemplul minim](README.Console.md#exemplu-minim) | Mesaj vizibil sau consolă dezactivată, după politica explicită. |
 | Mock | [Exemplul minim](README.Mock.md#exemplu-minim) | Configurația și cererea produc răspunsul ori fallback-ul declarat. |
 | Test Kit | [Exemplul minim](README.TestKit.md#exemplu-minim) | Comparație evaluată o dată, PASS/FAIL și cauza JUnit păstrate. |
+| Governance Kit | [Contract verificabil](README.Governance.md#contract-verificabil) | Refuză un inventar de surse invalid și păstrează regula, poziția și indicația de remediere. |
 
 Verificați întâi compilarea pe perechile fizice JAR/POM, apoi comportamentul fragmentului. Contractele aplicației, transportul real și prezentarea interactivă se califică separat în consumer.
 

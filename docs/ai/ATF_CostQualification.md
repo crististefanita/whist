@@ -2,23 +2,27 @@
 
 ## Pe scurt
 
-Costul deciziei se califică separat de forța strategică și de latența aplicației Android. [Colecția `cost`](../testing/execution/ATF_Collections.md) exercită Normal, Hard și jucătorul independent pe observații publice rezultate din joc legal generat, la 2–8 cărți și patru jucători. Pregătirea folosește sesiunea reală și comenzi legale; distribuția completă rămâne în suportul testului, iar algoritmul primește mâna proprie și faptele publice.
+Colecția JVM opțională măsoară costul unei decizii de licitare sau de joc. Latența Android și performanța strategică au proceduri proprii de calificare. [Colecția `cost`](../testing/execution/ATF_Collections.md)
 
-[Profilul](../../config/whist-ai-cost-profile.json) declară înaintea execuției inițializările, repetările, încălzirea JVM și limitele de lucru, CPU și timp total. [CostProfile](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostProfile.java) îl validează o singură dată și păstrează identitatea octeților; refuză domenii incomplete, conversii implicite, depășiri numerice și limite nepozitive. Colecția este explicită și nu se adaugă regresiei implicite sau turneelor de învățare.
-
-| Responsabil al verificării | Limită |
+| Domeniu | Intrare declarată |
 |---|---|
-| `CostProfile` | Profil validat și copii independente ale documentului; [componentele profilului](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostProfileTest.java) verifică refuzurile. |
-| `CostPlayer` | Adaptoare tipizate pentru cele două API-uri și controale de măsurare, cu păstrarea diagnosticului la abandon. |
-| `CostChecks` | Legalitatea și limitele structurale, separate de ceas și serializare. |
-| `AiCostQualificationTest` | Orchestrare, interval măsurat și rezultat extern; eroarea publicării se atașează cauzei inițiale când calculul a eșuat deja. |
+| Acoperire | Normal, Hard și jucătorul independent, la patru jucători și mâini de 2–8 cărți. |
+| Observație | O sesiune reală și comenzile legale generează fiecare poziție. Politica primește mâna proprie și faptele publice. Distribuția completă rămâne în fixture-ul testului. |
+| Profil de măsurare | Fixează înaintea execuției seedurile, apelurile de încălzire, repetările și limitele pentru lucru, timpul CPU al firului și timpul total. [Profil](../../config/whist-ai-cost-profile.json) |
+
+| Responsabil | Responsabilitate |
+|---|---|
+| `CostProfile` | Validează profilul o singură dată și fixează SHA-256. Refuză domeniile incomplete, conversiile implicite, depășirile numerice și limitele nepozitive. [Sursa profilului](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostProfile.java) · [Componentele profilului](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostProfileTest.java) |
+| `CostPlayer` | Adaptează ambele API-uri de decizie și păstrează diagnosticul de lucru când execuția se oprește. |
+| `CostChecks` | Verifică legalitatea acțiunilor și limitele structurale. |
+| `AiCostQualificationTest` | Măsoară decizia și scrie rezultatul extern. Atașează eroarea de publicare la eroarea de calcul când apar ambele. |
 
 ## Fluxul măsurării
 
 ```mermaid
 flowchart LR
     PROFILE[Profil copiat] -->|fixează limite| FIXTURE[Poziție legală generată]
-    FIXTURE -->|proiectează| PUBLIC[Observație proprie și publică]
+    FIXTURE -->|proiectează| PUBLIC[Mână proprie și fapte publice]
     PUBLIC -->|încălzește JVM| WARMUP[Decizie de referință]
     WARMUP -->|repetă cu măsurare| MEASURE[Decizie instrumentată]
     MEASURE -->|verifică| CHECK[Legalitate, identitate și limite]
@@ -26,51 +30,51 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: ce intră în măsurare</strong></summary>
+<summary><strong>Legendă — limitele măsurării</strong></summary>
 
-- Pregătirea jocului, încălzirea și publicarea fișierelor sunt în afara intervalului măsurat.
-- Intervalul include proiecția observației, apelul deciziei și citirea contoarelor.
-- Identitatea acțiunii se compară cu apelul fără instrumentare; legalitatea se verifică separat prin contractul regulilor.
-- Rezultatul reține observația permisă, fără mâinile reale ale adversarilor.
+- Pregătirea jocului, încălzirea JVM și publicarea au loc în afara intervalului măsurat.
+- Măsurarea acoperă proiecția observației, apelul deciziei și capturarea contoarelor.
+- Acțiunea măsurată trebuie să coincidă cu decizia de încălzire fără instrumentare. Regulile jocului stabilesc independent legalitatea.
+- Rezultatul consemnează numai observația permisă.
 
 </details>
 
-Pozițiile acoperă începutul și sfârșitul licitării, conducerea, răspunsul în levată și finalul mâinii. La două cărți, începutul și finalul sunt aceeași stare și nu se dublează. Constructorul folosește joc legal determinist pentru pregătire, fără rularea AI-ului și fără citirea corpusului extern.
+Pozițiile acoperă prima și ultima licitație, deschiderea levatei, răspunsul în levată și finalul mâinii. La două cărți, finalul coincide cu deschiderea și este omis. Fixture-ul pregătește pozițiile prin joc legal determinist, independent de politicile AI și de corpusul extern.
 
 ## Unități și limite
 
 | Măsură | Semnificație și limită |
 |---|---|
-| `workUnits` | Frontiere cooperative de calcul efectiv traversate; unitatea depinde de implementare și nu este instrucțiune CPU. |
-| `SAMPLE` / `WORLD` | Apeluri ale eșantionării / lumi fezabile evaluate. O încercare nereușită nu devine lume; enumerarea poate produce lumi fără eșantionare. |
-| `MATCHING` | Expansii ale alocării fezabile din motor, limitate de numărul sloturilor și cărților necunoscute. |
-| `REJECTION` / `FEASIBILITY` | Încercări de respingere și verificări ale fezabilității în implementarea independentă. |
-| `ENUMERATION` | Expansii ale enumerării finite, inclusiv pregătirea dovezilor. |
-| `ROLLOUT` | Cărți parcurse de modelul de continuare; limita derivă din lumi, alternative și cărți rămase. |
-| `ENDGAME` | Noduri de căutare într-o lume ipotetică. Rezolvarea acelei lumi nu este certificat universal. |
-| `PROOF` | Noduri expandate ale verificării universale din domeniul finit admis. Numărul expandat nu depășește bugetul declarat. |
-| CPU al firului | Timp consumat de firul deciziei, măsurat prin `ThreadMXBean`; ceasul trebuie să fie disponibil. |
-| Timp total | Durata observată, inclusiv așteptarea planificării de către sistem; are o limită de protecție separată. |
+| `workUnits` | Puncte cooperative de control numărate de implementare. |
+| `SAMPLE` / `WORLD` | Apeluri de eșantionare și lumi fezabile evaluate. Enumerarea poate găsi lumi fezabile independent de eșantionare. |
+| `MATCHING` | Pași de alocare fezabilă în motor, limitați de pozițiile rămase și cărțile necunoscute. |
+| `REJECTION` / `FEASIBILITY` | Încercări de respingere și verificări de fezabilitate în jucătorul independent. |
+| `ENUMERATION` | Pași de enumerare finită, inclusiv pregătirea dovezilor. |
+| `ROLLOUT` | Cărți jucate de modelul de continuare. Limita depinde de lumi, alternative și cărțile rămase. |
+| `ENDGAME` | Noduri de căutare într-o lume ipotetică. Rezultatul se aplică acelei lumi. |
+| `PROOF` | Noduri de demonstrație expandate în domeniul finit admis și bugetul declarat. |
+| Timp CPU al firului | Timpul CPU al firului deciziei. Calificarea necesită ceasul `ThreadMXBean`. |
+| Timp total | Durata observată, inclusiv așteptarea planificării de către sistem, cu limită de protecție separată. |
 
-[Testul de calificare](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/AiCostQualificationTest.java) verifică separat limitele structurale și profilul măsurat. Contoarele sunt izolate pe fir prin [SearchWork](../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchWork.java) și [PlannerControl](../../whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/PlannerControl.java); niciunul nu schimbă inițializarea aleatoare sau funcția de utilitate. Fără context explicit, limita globală nu este activată.
+Testul de calificare verifică independent limitele structurale și profilul măsurat. Contoarele izolate pe fir păstrează seedul aleator și funcția de utilitate. Limita de lucru se aplică atunci când decizia rulează într-un context explicit de măsurare. [Testul de calificare](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/AiCostQualificationTest.java) · [SearchWork](../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchWork.java) · [PlannerControl](../../whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/PlannerControl.java)
 
 ## Anulare, epuizare și rezervă
 
 | Situație | Comportament obligatoriu |
 |---|---|
-| Bugetul dovezii epuizat | Păstrează propunerea legală de bază, cu `certified=false`; o căutare parțială nu devine certitudine. |
-| Limita globală de lucru atinsă | Aruncă `LimitExceeded`, cu motivul `WORK_LIMIT`; nu returnează decizie parțială. |
-| Fir întrerupt | Aruncă `CancellationException`, păstrează marcajul întreruperii și motivul `INTERRUPTED`. |
-| Context închis | Îngheață măsurile și elimină limita de pe fir; apelul următor nu moștenește bugetul. |
+| Bugetul demonstrației epuizat | Păstrează alternativa legală cu `certified=false`. |
+| Limita de lucru atinsă | Aruncă `LimitExceeded` cu motivul `WORK_LIMIT` și păstrează eroarea inițială. |
+| Firul deciziei întrerupt | Aruncă `CancellationException` și păstrează marcajul întreruperii și motivul `INTERRUPTED`. |
+| Contextul de măsurare închis | Îngheață contoarele și elimină limita firului înaintea următorului apel. |
 
-Motivul `NONE` spune numai că acest control nu a oprit calculul. Verdictul cere și terminarea apelului, legalitate, identitatea deciziei și respectarea tuturor limitelor. Contextele imbricate sau închise de alt fir sunt refuzate.
+`NONE` este motivul neutru al controlului de măsurare. Un rezultat pozitiv cere o decizie legală completă, identică cu referința și încadrată în toate limitele. Contextele imbricate și închiderea de pe alt fir sunt refuzate.
 
 ## Interpretare și guvernanță
 
-Rezultatele păstrează profilul, versiunea Java, VM-ul, sistemul, arhitectura, procesoarele disponibile, heap-ul și fiecare măsurare. Inventarul surselor leagă observațiile de codul executat. O execuție întreruptă sau eșuată își păstrează starea și diagnosticul; limitele nu se relaxează retrospectiv pentru a produce succes.
+Rezultatul consemnează profilul, versiunea Java, VM-ul, sistemul, arhitectura, procesoarele, heap-ul și fiecare măsurare. Inventarul surselor leagă observațiile de codul executat. O execuție eșuată sau întreruptă își păstrează starea, diagnosticul și limitele inițiale.
 
-- **Domeniu:** calificarea JVM identifică un cost pe pozițiile și mediul declarate.
-- **Dispozitiv:** distribuția latenței, consumul bateriei și acceptanța firului Android cer profil și măsurare pe mediul țintă.
-- **Strategie:** progresul cere separat [evaluarea rezervată](../learning/README.md), cu surse înghețate și criterii pe rol, adversar și loc; viteza și numărul lumilor nu demonstrează superioritate.
+- **JVM.** Pozițiile și mediul declarat definesc domeniul costului măsurat.
+- **Android.** Califică latența, consumul bateriei și răspunsul firului pe dispozitivul țintă.
+- **Strategie.** Folosește surse înghețate și criterii pe rol, adversar și loc la masă. [Evaluare rezervată](../learning/README.md)
 
 [Componente AI](../testing/components/ATF_AiComponents.md) · [Colecții](../testing/execution/ATF_Collections.md) · [Criterii deschise](../feedback/ATF_Ai.md)

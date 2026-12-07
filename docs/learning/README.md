@@ -4,14 +4,19 @@
 
 Fiecare candidat reprezintă o modificare identificată a licitării sau a alegerii cărții. Protocolul precizează rolul evaluat, sursele, familiile de adversari, profilul de scor și distribuțiile înaintea execuției.
 
-- **Pornire:** [Construirea și îmbunătățirea AI-ului](ATF_PolicyEvolution.md) urmează regula, contextul, regresia mică, comparația și promovarea. Politica se schimbă explicit; recalcularea contextului mâinii nu rescrie parametrii acceptați.
-- **Responsabilități:** [Laboratorul AI](../../whist-lab-app/ai-lab/README.md) deține uneltele și sursele experimentale; [lansatoarele comune](../../scripts/README.md) selectează configurația și resursele execuției izolate.
+[Laboratorul AI](../../whist-lab-app/ai-lab/README.md) deține uneltele și sursele experimentale. [Lansatoarele comune](../../scripts/README.md) selectează configurația și resursele execuției izolate.
 
-- [Corpusul](ATF_Corpus.md) definește partidele și integritatea intrărilor.
-- [Selecția](ATF_Selection.md) restrânge analiza la lecții distincte.
-- [Arena](ATF_Arena.md) compară politici pe distribuții și locuri controlate.
-- [Retenția](ATF_Retention.md) păstrează rolul și proveniența datelor externe.
-- [Transferul către alt joc](ATF_GameTransfer.md) delimitează ce reutilizăm și criteriile primului adaptor.
+## Alegerea ghidului
+
+| Întrebare | Ghid | Rezultat |
+|---|---|---|
+| Cum îmbunătățesc o politică? | [Evoluția politicilor](ATF_PolicyEvolution.md) | O regresie focalizată și un candidat cu modificări explicite ale parametrilor. Recalcularea contextului mâinii păstrează parametrii acceptați. |
+| Ce partide și intrări pot folosi? | [Corpusul](ATF_Corpus.md) | O partiție definită și integritatea verificată a intrărilor. |
+| Ce observații merită păstrate? | [Selecția](ATF_Selection.md) | Lecții distincte pentru o analiză focalizată. |
+| Cum compar două politici? | [Arena](ATF_Arena.md) | Rezultate pereche pe distribuție și loc la masă. |
+| Ce intervale de evaluare au fost deja expuse? | [Registrul de evaluare](ATF_EvaluationRegistry.md) | Verificarea intervalului față de expunerea înregistrată. |
+| Ce dovezi și date păstrez? | [Retenția](ATF_Retention.md) | Date externe cu scopul și proveniența înregistrate. |
+| Ce pot transfera către alt joc? | [Transferul către alt joc](ATF_GameTransfer.md) | Contracte reutilizabile și criterii de acceptare pentru primul adaptor. |
 
 ## Etapele calificării
 

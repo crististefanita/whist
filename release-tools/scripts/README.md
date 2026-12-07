@@ -7,20 +7,21 @@ Aceste scripturi oferă intrări portabile pentru operațiile de release. Rezolv
 | Script | Proprietar delegat | Regula de ieșire |
 |---|---|---|
 | `Invoke-ReleaseRag.ps1` | `atf-tests/tools/evaluate-release-rag.mjs` și `RagAdvisoryGate` | Verdict în afara tuturor intrărilor; doar revizie umană. |
-| `Invoke-ReleaseToolsJavaGate.ps1` | Adaptor Maven comun pentru porțile de dovezi, RAG și certificat. |
+| `Invoke-ReleaseToolsJavaGate.ps1` | Porțile Java din `release-tools` pentru dovezi, verdict și certificat | Directorul de build Maven rămâne în afara checkoutului. Un refuz oprește apelantul. |
 | `Build-SignedReleaseApk.ps1` | Modulul aplicației Android Gradle | Construiește dintr-un director de sursă fixat; APK-ul și checksum-ul rămân în afara checkoutului. |
 | `Publish-GithubRelease.ps1` | `atf-tests/tools/publish-github-release.mjs` | Jurnal în afara proiectului și candidatului; credențialele rămân în mediul apelantului. |
 | `Verify-GithubReleaseDownload.ps1` | `atf-tests/tools/collect-github-release-retention.mjs` | Fișier nou de observație în afara proiectului. |
 | `Sync-LocalRelease.ps1` | `atf-tests/tools/verify-release-git-snapshot.mjs` | Chitanță în afara depozitului; se proiectează doar octeții publicați și verificați. |
 
-RAG doar citește intrări sigilate, scrie o recomandare auditabilă și cere revizie umană. Nu apelează operații de build, semnare, Git, GitHub sau sincronizare locală. Fiecare adaptor este o acțiune ulterioară explicită și își verifică intrările, granița de ieșire și codul de terminare.
+RAG citește intrările sigilate și scrie o recomandare auditabilă pentru revizia umană. Adaptoarele de build, semnare și livrare verifică fiecare propriile intrări, ieșiri și coduri de terminare.
 
 ## Ordinea calificării
 
 1. Lansatorul comun din rădăcină validează checkoutul, rădăcinile temp/dovezi, proprietarii afectați și intrările sursei fixate înaintea probelor de capabilitate, creării directorului de execuție sau stagingului.
 2. Colecțiile de componente și guvernanță selectate rulează prin proprietarii existenți și produc dovezi Extent/JUnit legate de sursă în dosarul extern.
-3. `Invoke-ReleaseRag.ps1` validează dovezile sigilate și planul, apelează evaluatorul comun read-only, apoi verifică verdictul prin poarta Java a modulului.
-4. Revizia umană autorizează separat construirea/semnarea și publicarea. Verificarea descărcării și proiecția locală se fac după publicare.
+3. `Build-SignedReleaseApk.ps1` construiește din surse fixate și verifică continuitatea semnării. Rulează verificările Android necesare pe APK-ul rezultat.
+4. `Invoke-ReleaseRag.ps1` validează dovezile sigilate și planul, apelează evaluatorul comun cu acces doar în citire, apoi verifică verdictul prin poarta Java a modulului.
+5. Operatorul revizuiește candidatul cu verdictul `READY_FOR_HUMAN_REVIEW` înainte de publicare. Verificarea descărcării și proiecția locală urmează după publicare.
 
 - `scripts/` din rădăcină deține lansatoarele comune de calificare, Android și laborator de joc.
 - `config/` din rădăcină deține politicile și inventarele executabile consumate de mai multe module.

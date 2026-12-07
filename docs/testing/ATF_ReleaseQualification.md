@@ -192,23 +192,20 @@ La mutarea unui caz, confruntați chitanțele din Extent după metodă, indicele
 
 ```mermaid
 flowchart LR
-    SNAP[Snapshot TMP] -->|selectează| TEST[Teste alese]
-    TEST -->|raportează| EXT[Extent și receipt]
-    EXT -->|leagă| APK[APK și identitate]
-    APK -->|califică| RAG[RAG read-only]
-    RAG -->|blochează| FIX[Corecție în TMP]
-    FIX -->|reia| TEST
-    RAG -->|acceptă| REVIEW[Revizie umană]
-    REVIEW -->|promovează| MAIN[Arbore identic]
-    MAIN -->|publică| PUB[Descărcare verificată]
+    PINNED["Sursă fixată"] -->|construiește și verifică| DOSSIER["Dosar pregătit"]
+    DOSSIER -->|verificare eșuată| BLOCKED["Blocat"]
+    BLOCKED -->|recalifică remedierea| PINNED
+    DOSSIER -->|dovezi admise| READY["Gata pentru revizie umană"]
+    READY -->|operatorul revizuiește| APPROVED["Aprobat pentru publicare"]
+    APPROVED -->|publică și verifică descărcarea| PUBLISHED["Publicat și verificat"]
 ```
 
 <details>
-<summary><strong>Legendă: etapele și responsabilitățile candidatului</strong></summary>
+<summary><strong>Legendă — starea candidatului și responsabilul deciziei</strong></summary>
 
-- Snapshot-ul APK este reperul pentru compararea intrărilor fiecărei suite.
-- RAG verifică receipt-urile, hash-urile și proveniența. Responsabilul candidatului confruntă inventarul complet și motivează selecția în funcție de risc.
-- Verdictul permite revizia umană înainte de promovare și publicare.
+- Snapshotul sursei APK-ului este reperul pentru compararea intrărilor suitelor.
+- RAG verifică dovezile selectate, recipisele, hash-urile și proveniența.
+- Operatorul revizuiește `READY_FOR_HUMAN_REVIEW` înainte de promovare. Publicarea păstrează URL-ul verificat al descărcării și hash-ul.
 
 </details>
 
