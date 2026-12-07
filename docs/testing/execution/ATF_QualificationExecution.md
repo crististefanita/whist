@@ -287,7 +287,7 @@ Raportați timpii verdictului cu acces doar la citire separat de calificare. Ado
 
 Termenul comenzii ADB începe după lansarea procesului; pornirea shell-ului are o limită separată a lansatorului. Componentele controlate folosesc portul privat al procesului pentru a verifica ordinea așteptării, opririi, golirii fluxurilor și eliberării, păstrând diagnosticele originale. Fixture-ul real de timeout publică un semnal de pregătire cu termen propriu, astfel încât eșecul pornirii sale să nu pară un refuz al transportului.
 
-[Lansatorul responsive](../../../scripts/run-whist-responsive-sanity.ps1) rezervă dispozitivul și rulează [preflight-ul comun](../../../scripts/check-android-release-device.ps1) înainte să copieze sursele sau cache-ul Maven. Pentru o selecție pe APK semnat, apelați aceeași comandă imediat după obținerea rezervării, înainte de instalare, backup sau interacțiuni cu aplicația.
+[Lansatorul responsive](../../../scripts/run-whist-responsive-sanity.ps1) rezervă dispozitivul și rulează [preflight-ul comun](../../../scripts/check-android-release-device.ps1) înainte să copieze sursele sau cache-ul Maven. [Lansatorul pentru APK semnat](../../../scripts/run-whist-signed-e2e.ps1) verifică transportul ADB selectat, deja conectat, imediat după rezervare și înainte de instalare sau interacțiune.
 
 ```powershell
 $device = @{
@@ -300,7 +300,7 @@ $device = @{
 
 | Control | Criteriu de acceptare |
 | --- | --- |
-| Rezervare și ADB | Rezervarea activă corespunde serialului și ID-ului. ADB răspunde `device` pe ruta cerută în limita de timp a fiecărei comenzi. |
+| Rezervare și ADB | Rezervarea activă corespunde serialului și ID-ului. La E2E semnat, dispozitivul cerut trebuie să răspundă deja `device` prin serverul ADB selectat. |
 | Boot | `sys.boot_completed` este exact `1`. |
 | Profil | API-ul este numeric și corespunde valorii așteptate dacă este specificată. Pentru rezoluție și DPI se compară valorile efective în format `LĂȚIMExÎNĂLȚIME@DPI`, cu `Override` înainte de `Physical`. |
 
@@ -317,6 +317,11 @@ $device = @{
 ## Recuperarea utilizatorului temporar
 
 [Modulul de deținere](../../../scripts/AtfAndroidUserOwnership.ps1) persistă intenția înainte de `pm create-user` și ID-ul primit înaintea înregistrării pachetului. Implicit, jurnalul persistent este `.imp/local/android-ownership/<creationLeaseId>.json`, sub `WHIST_EVIDENCE_ROOT` sau rădăcina externă implicită a dovezilor. Păstrați jurnalul când eliminați staging-ul regenerabil.
+
+**Preluarea la pornirea E2E pe APK semnat**
+
+- Dacă utilizatorul original a revenit în prim-plan înainte de prima aserțiune, verificați rezervarea activă, utilizatorul temporar existent și SHA-256 exact al APK-ului instalat. Readuceți același utilizator în prim-plan cel mult o dată, fără reinstalare sau creare de utilizator.
+- Relansările aplicației vizează explicit utilizatorul temporar și se opresc dacă se schimbă utilizatorul din prim-plan. Un utilizator străin la pornire blochează fluxul. Aserțiunile de produs se execută o singură dată, iar acceptarea rezultatului cere curățare verificată.
 
 | Stare | Acțiune sigură de recuperare |
 |---|---|
@@ -348,14 +353,18 @@ Pregătiți un staging propriu și cache-ul Maven înainte să rezervați dispoz
 ```powershell
 .\scripts\run-whist-signed-e2e.ps1 -CandidateDir $CandidateDir `
   -SourceRoot $SourceSnapshotDir -SelectionFile $AndroidSelectionJson `
-  -RunRoot $FreshRunRoot -Group $SelectedGroup -ApkPath $ExternalApk
+  -RunRoot $FreshRunRoot -Group $SelectedGroup -ApkPath $ExternalApk `
+  -AdbExecutable $AdbExecutable -Serial $Serial -AdbServerSocket $AdbServerSocket `
+  -LeasePath $LeasePath
 
-node .\atf-tests\tools\apply-android-e2e.mjs $CandidateDir $FreshRunRoot
+if (Test-Path -LiteralPath (Join-Path $FreshRunRoot 'evidence/e2e-result.json') -PathType Leaf) {
+  node .\atf-tests\tools\apply-android-e2e.mjs $CandidateDir $FreshRunRoot
+}
 ```
 
-- Lansatorul scrie `e2e-reuse.json` înainte de Maven și rezervare. O dovadă compatibilă produce `REUSE` și încheie comanda.
-- Pentru `RUN`, Maven compilează în staging cu depozit privat. Launcherul confruntă perechile JAR/POM și metoda selectată din clasele compilate, apoi folosește direct Surefire pentru o singură metodă.
-- Opțiunea `-PrepareOnly` se oprește după verificarea compilării, fără Android.
+- Indicați APK-ul candidat deja semnat prin `-ApkPath` și selectați explicit dispozitivul ADB existent. Lansatorul confruntă SHA-256 al APK-ului cu manifestul `PREPARED` înainte să scrie `e2e-reuse.json`. Un rezultat compatibil produce `REUSE` înainte de Maven sau de rezervarea dispozitivului.
+- Pentru `RUN`, folosiți staging și cache izolate. Lansatorul verifică perechile JAR/POM și metoda selectată din clasele compilate, apoi apelează Surefire doar pentru acea metodă.
+- `-PrepareOnly` se oprește după verificarea compilării, fără Android. La reluare, furnizați directorul său prin `-PreparedFrom`. Reutilizarea cere aceeași amprentă a sursei, același hash APK și aceleași clase compilate și biblioteci.
 
 - Execuția verifică exact cazul JUnit, trace-ul încheiat cu PASS și fiecare captură originală, inclusiv octeții din Extent. Verifică și chitanța de restaurare.
 - Importul verifică din nou dosarul acceptat și actualizează manifestul candidatului `PREPARED`. Reluați doar grupurile cu `RUN`; importul le lasă celorlalte raportul și chitanța originale. După import rulați evaluatorul pentru dosarul întreg.
@@ -408,7 +417,7 @@ Reluați aceeași identitate fixată și același spațiu de lucru verificat, î
 | Profil de lucru | Pregătire | Condiție de reluare |
 |---|---|---|
 | Componente | Fixați manifestul surselor și inventarul dosarului activ. Păstrați cache-ul Maven izolat, clasele, classpath-ul și chitanțele de etapă până la finalul livrării. | Refolosiți rapoartele prin planul selecției și hash-urile acceptate. Reutilizarea compilării cere verificarea sursei, claselor și bibliotecilor. |
-| Android headless | Păstrați APK-ul semnat, profilul API și display cerut, selecția și calea de rezervare. Dați fiecărei încercări director propriu și profil Android temporar. | Reluați doar fluxurile fără dovadă validă pentru APK, snapshot, selecție și profil. Verificați boot-ul, fereastra activă și curățarea profilului. După repornirea gazdei, confruntați rezervarea și profilul înainte de orice curățare. |
+| Android headless | Păstrați APK-ul semnat și hash-ul, dispozitivul și ruta ADB selectate, profilul API și display și calea rezervării. Dați fiecărei încercări un director propriu. | Reluați doar fluxurile fără dovezi admisibile. Verificați pornirea și afișajul înainte de fiecare flux executat. După întrerupere, confruntați rezervarea și deținerea înainte de a curăța utilizatorul temporar anterior. |
 | Publicare | Păstrați verdictul, ID-ul draftului, jurnalul încărcării și hash-urile APK-ului și checksum-ului. | Reluați publicarea din același jurnal după ce reconciliați ID-ul și octeții încărcați. Verificați linkul de pe `main` și reînnoiți observația GitHub când expiră. |
 
 Păstrați profilurile de lucru și cache-urile pe durata reluărilor. După publicare și reconstrucția verificată din Git, păstrați rapoartele finale, chitanțele, rețeta EOL aplicabilă și datele de învățare. Directoarele de build și cache-urile izolate se pot elimina. [Retenția după livrare](../../platform/ATF_ReleaseRetention.md#curățarea-locală-după-livrare)
