@@ -8,7 +8,8 @@ param(
     [ValidateRange(0,999)][int]$ExpectedApi = 0,
     [ValidatePattern('^(?:[1-9][0-9]{0,4}x[1-9][0-9]{0,4}@[1-9][0-9]{0,3})?$')][string]$ExpectedDisplayProfile = '',
     [ValidateRange(1,120)][int]$TimeoutSeconds = 20,
-    [Parameter(Mandatory)][string]$Receipt
+    [Parameter(Mandatory)][string]$Receipt,
+    [switch]$ExistingTransportOnly
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'AtfDeviceLease.ps1')
@@ -28,7 +29,7 @@ try {
     Get-AtfActiveDeviceLease $LeasePath $LeaseId $Serial | Out-Null
     $arguments = @{
         AdbExecutable=$AdbExecutable; Serial=$Serial; ServerSocket=$AdbServerSocket; TimeoutSeconds=$TimeoutSeconds
-        ExpectedApi=$ExpectedApi; ExpectedDisplayProfile=$ExpectedDisplayProfile
+        ExpectedApi=$ExpectedApi; ExpectedDisplayProfile=$ExpectedDisplayProfile; ExistingTransportOnly=$ExistingTransportOnly
     }
     $result.observed = Get-AtfAndroidReadiness @arguments
     Get-AtfActiveDeviceLease $LeasePath $LeaseId $Serial | Out-Null

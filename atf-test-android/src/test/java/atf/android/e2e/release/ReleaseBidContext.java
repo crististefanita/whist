@@ -5,7 +5,7 @@ import atf.android.e2e.release.turn.ReleaseTurnWaits;
 import atf.android.AdbClient;
 import atf.android.e2e.display.flow.responsive.ResponsiveDisplayActions;
 import atf.android.e2e.display.profile.ResponsiveDisplayProfile;
-import atf.android.e2e.release.isolation.ReleaseTestDataBoundary;
+import atf.android.e2e.release.isolation.ReleaseDeviceHandoff;
 import atf.android.e2e.driver.AndroidUiDriver;
 import atf.android.e2e.driver.hierarchy.HierarchyDocument;
 import atf.android.e2e.support.AndroidUiFlowReportPublisher;
@@ -51,8 +51,6 @@ public final class ReleaseBidContext {
                 System.getProperty("whist.records.leasePath", "C:/work/whist_back/android-ui-lease.json"),
                 "whist.records.leasePath");
         String configured = System.getProperty("atf.android.serial", System.getenv("ATF_ANDROID_SERIAL"));
-        if (!setup.required("serial").asText().equals(configured)) throw new IllegalStateException("Different configured Android serial");
-        ReleaseTestDataBoundary.verify(run, setup);
         verifyLease();
         output = atf.android.e2e.support.flow.WhistLabScenario.artifacts(id);
         Files.createDirectories(output);
@@ -67,21 +65,13 @@ public final class ReleaseBidContext {
                 verifyLease(); return adb.runBinary(args);
             }
         };
-        ui = new AndroidUiDriver(device, output);
+        var applicationUser = ReleaseDeviceHandoff.activate(run, setup, configured, device);
+        ui = new AndroidUiDriver(device, output, applicationUser);
         turns = new ReleaseTurnWaits(ui);
         ui.recordActionsAs(trace::recordAction); ui.recordCapturesAs(trace::capture);
         Path receipt = output.resolve("signed-package-context.json");
         Files.copy(run.resolve("setup-release.json"), receipt); evidence.add(receipt);
-        if ("DISPOSABLE_SECONDARY_USER".equals(setup.path("dataMode").asText())) {
-            int expectedUser = setup.path("testUserId").asInt(-1);
-            if (expectedUser <= 0) throw new IllegalStateException("Disposable Android user ID is missing");
-            var current = adb.run("shell", "am", "get-current-user"); current.requireSuccess();
-            if (!Integer.toString(expectedUser).equals(current.output().trim()))
-                throw new IllegalStateException("The disposable Android user is not the active test user");
-            var installedForUser = adb.run("shell", "pm", "list", "packages", "--user",
-                    Integer.toString(expectedUser), PACKAGE); installedForUser.requireSuccess();
-            if (!installedForUser.output().contains("package:" + PACKAGE))
-                throw new IllegalStateException("Whist Lab is not installed for the disposable Android user");
+        if (applicationUser.isPresent()) {
             Path boundaryReceipt = output.resolve("data-isolation-ready.json");
             Files.copy(run.resolve("data-isolation-ready.json"), boundaryReceipt); evidence.add(boundaryReceipt);
         }

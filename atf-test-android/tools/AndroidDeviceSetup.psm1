@@ -64,7 +64,8 @@ function Connect-AtfAndroidDevice {
         [Parameter(Mandatory)][string]$AdbExecutable,
         [Parameter(Mandatory)][string]$Serial,
         [string]$ServerSocket = '',
-        [ValidateRange(1,120)][int]$TimeoutSeconds = 15
+        [ValidateRange(1,120)][int]$TimeoutSeconds = 15,
+        [switch]$ExistingTransportOnly
     )
 
     if (-not (Test-Path -LiteralPath $AdbExecutable -PathType Leaf)) {
@@ -72,7 +73,7 @@ function Connect-AtfAndroidDevice {
     }
 
     $connection = ''
-    if ($Serial -match '^[^:]+:\d+$') {
+    if (!$ExistingTransportOnly -and $Serial -match '^[^:]+:\d+$') {
         $connectResult = Invoke-AtfAdbCommand -AdbExecutable $AdbExecutable `
                 -Arguments @('connect', $Serial) -ServerSocket $ServerSocket -TimeoutSeconds $TimeoutSeconds
         $connection = $connectResult.Output
@@ -118,7 +119,8 @@ function Get-AtfAndroidReadiness {
         [string]$ServerSocket = '',
         [ValidateRange(1,120)][int]$TimeoutSeconds = 20,
         [int]$ExpectedApi = 0,
-        [string]$ExpectedDisplayProfile = ''
+        [string]$ExpectedDisplayProfile = '',
+        [switch]$ExistingTransportOnly
     )
 
     function Read-Device([string[]]$Command) {
@@ -132,7 +134,8 @@ function Get-AtfAndroidReadiness {
     }
 
     try {
-        Connect-AtfAndroidDevice -AdbExecutable $AdbExecutable -Serial $Serial -ServerSocket $ServerSocket -TimeoutSeconds $TimeoutSeconds | Out-Null
+        Connect-AtfAndroidDevice -AdbExecutable $AdbExecutable -Serial $Serial -ServerSocket $ServerSocket `
+            -TimeoutSeconds $TimeoutSeconds -ExistingTransportOnly:$ExistingTransportOnly | Out-Null
     } catch {
         throw "ANDROID_PREFLIGHT_ADB: $($_.Exception.Message)"
     }

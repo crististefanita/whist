@@ -154,6 +154,68 @@ class AndroidReleasePreflightComponentTest {
         AuditedAssertions.assertEquals(FULL_PREFLIGHT, calls());
     }
 
+    @Test void signedPreflightUsesOnlyTheExistingExactTransport(ComponentInputs inputs) throws Exception {
+        inputs.add("Precondition", "Production Android readiness module with an in-memory ADB double. The signed route must use only the configured serial and socket. An offline serial must block immediately.");
+        Path probe = scratch.resolve("existing-transport.ps1");
+        Files.writeString(probe, """
+                param($Module, $Serial, $Socket)
+                $ErrorActionPreference = 'Stop'
+                Import-Module $Module -Force
+                & (Get-Module AndroidDeviceSetup) {
+                    param($FixtureModule, $FixtureSerial, $FixtureSocket)
+                    function Invoke-AtfAdbCommand($AdbExecutable, $Arguments, $ServerSocket, $TimeoutSeconds) {
+                        if ($AdbExecutable -cne $FixtureModule -or $ServerSocket -cne $FixtureSocket -or $TimeoutSeconds -ne 10) {
+                            throw 'Unexpected ADB executable, socket or timeout'
+                        }
+                        $command = $Arguments -join ' '
+                        $calls.Add($command)
+                        $output = switch -Exact ($command) {
+                            "-s $FixtureSerial get-state" { $state }
+                            "-s $FixtureSerial shell getprop sys.boot_completed" { '1' }
+                            "-s $FixtureSerial shell getprop ro.build.version.sdk" { '28' }
+                            "-s $FixtureSerial shell wm size" { 'Physical size: 1080x1920' }
+                            "-s $FixtureSerial shell wm density" { "Physical density: 440`nOverride density: 420" }
+                            default { throw "Unexpected ADB command: $command" }
+                        }
+                        [pscustomobject]@{ ExitCode=0; Output=$output }
+                    }
+                    $arguments = @{
+                        AdbExecutable=$FixtureModule; Serial=$FixtureSerial; ServerSocket=$FixtureSocket
+                        ExpectedApi=28; ExpectedDisplayProfile='1080x1920@420'; TimeoutSeconds=10; ExistingTransportOnly=$true
+                    }
+                    $calls = [Collections.Generic.List[string]]::new()
+                    $state = 'device'
+                    $ready = Get-AtfAndroidReadiness @arguments
+                    $connectedCalls = $calls.ToArray()
+                    $calls.Clear()
+                    $state = 'offline'
+                    $failure = $null
+                    try { Get-AtfAndroidReadiness @arguments | Out-Null } catch { $failure = $_.Exception.Message }
+                    [ordered]@{ ready=$ready; connectedCalls=$connectedCalls; failure=$failure; offlineCalls=$calls.ToArray() } |
+                        ConvertTo-Json -Compress -Depth 4
+                } $Module $Serial $Socket
+                """);
+        Path module = GovernanceProject.locateProjectRoot().resolve("atf-test-android/tools/AndroidDeviceSetup.psm1");
+        Path log = scratch.resolve("existing-transport.log");
+        Process process = new ProcessBuilder("pwsh", "-NoProfile", "-NonInteractive", "-File", probe.toString(),
+                module.toString(), SERIAL, SOCKET).redirectErrorStream(true).redirectOutput(log.toFile()).start();
+        try {
+            AuditedAssertions.assertTrue(process.waitFor(30, TimeUnit.SECONDS), "The in-memory transport probe must complete without starting ADB");
+            String output = Files.readString(log);
+            AuditedAssertions.assertEquals(0, process.exitValue(), output);
+            inputs.add("Observed readiness, rejection and command order", output);
+            JsonNode result = JSON.readTree(output);
+            AuditedAssertions.assertTrue(result.at("/ready/bootCompleted").asBoolean());
+            AuditedAssertions.assertEquals(28, result.at("/ready/api").asInt());
+            AuditedAssertions.assertEquals("1080x1920@420", result.at("/ready/displayProfile").asText());
+            AuditedAssertions.assertEquals(JSON.valueToTree(List.of(STATE, BOOT, API, SIZE, DENSITY)), result.required("connectedCalls"));
+            AuditedAssertions.assertTrue(result.required("failure").asText().matches("ANDROID_PREFLIGHT_ADB:.*offline"));
+            AuditedAssertions.assertEquals(JSON.valueToTree(List.of(STATE)), result.required("offlineCalls"));
+        } finally {
+            if (process.isAlive()) process.destroyForcibly().waitFor(5, TimeUnit.SECONDS);
+        }
+    }
+
     @Test void theNativeLauncherStartsMavenOnlyAfterAValidPreflight() throws Exception {
         Path output = scratch.resolve("run");
         Path lease = scratch.resolve("lease.json");

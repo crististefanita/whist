@@ -14,6 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.OptionalInt;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -73,6 +74,38 @@ class AndroidUiActionsComponentTest {
             assertEquals(cause.toString(), records.getFirst().observed());
             assertEquals(11L, records.getFirst().durationMillis());
         }
+    }
+
+    @Test void signedLaunchScopesBothActivityCommandsAndRefusesAForegroundChange(ComponentInputs inputs) throws Exception {
+        inputs.add("Precondition", "Signed APK fixture on Android user 10. Simulate Android reverting to owner 0 before another launch.");
+        var commands = new ArrayList<List<String>>();
+        var foreground = new java.util.concurrent.atomic.AtomicInteger(10);
+        var device = new AndroidUiDriver.Device() {
+            public AdbClient.Result run(String... args) throws IOException {
+                var command = List.of(args);
+                commands.add(command);
+                if (args[0].equals("pull")) Files.writeString(Path.of(args[2]), "<hierarchy/>");
+                String result = command.contains("get-current-user") ? foreground.toString()
+                        : command.contains("uiautomator") ? "dumped to: fixture" : "";
+                return new AdbClient.Result(0, result, command);
+            }
+
+            public AdbClient.BinaryResult runBinary(String... args) {
+                throw new AssertionError("This test does not capture screenshots");
+            }
+        };
+        var driver = new AndroidUiDriver(device, output, OptionalInt.of(10));
+        driver.restartToActivity("fixture.game", ".Home");
+
+        assertEquals(List.of(List.of("shell", "am", "get-current-user"),
+                List.of("shell", "am", "force-stop", "--user", "10", "fixture.game"),
+                List.of("shell", "am", "start", "--user", "10", "-W", "-n", "fixture.game/.Home")),
+                commands.subList(0, 3), "Only the isolated user's application can be stopped or started");
+        commands.clear();
+        foreground.set(0);
+        assertThrows(IllegalStateException.class, () -> driver.restartToActivity("fixture.game", ".Home"));
+        assertEquals(List.of(List.of("shell", "am", "get-current-user")), commands,
+                "A foreground change prevents both mutating commands");
     }
 
     @Test void aSuccessPublicationFailureCannotInventASecondFailedCommand(ComponentInputs inputs) throws Exception {

@@ -164,6 +164,8 @@ try {
             return (Join-Path $root 'compilation.json')
         }
         $junit = Join-Path $root 'junit'
+        if ((Get-AtfAndroidClassFingerprint $stage) -cne $classFingerprint) { throw 'ANDROID_E2E_COMPILED_CLASSES_CHANGED' }
+        if ((Get-PrivateLibraryFingerprint) -cne $libraryFingerprint) { throw 'ANDROID_E2E_MAVEN_LIBRARIES_CHANGED' }
 
         $lease = Invoke-AtfQualificationPhase $timing 'e2e.lease' {
             New-AtfDeviceLease $LeasePath $Serial 'Whist signed release E2E' $root
@@ -173,12 +175,11 @@ try {
             RunRoot=$root;Serial=$Serial;AdbExecutable=$AdbExecutable;ServerSocket=$AdbServerSocket
             LeasePath=$LeasePath;LeaseId=$lease;ExpectedApi=$scenario.api;ExpectedDisplayProfile=$scenario.displayProfile
         }
+        $executionFailure = $null
         try {
             Invoke-AtfQualificationPhase $timing 'e2e.prepare-device' {
-                & $isolation @arguments -Phase Prepare -ApkPath $apk -ApkSha256 $apkHash | Out-Host
+                & $isolation @arguments -Phase Prepare -ApkPath $apk -ApkSha256 $apkHash -ExistingTransportOnly | Out-Host
             }
-            if ((Get-AtfAndroidClassFingerprint $stage) -cne $classFingerprint) { throw 'ANDROID_E2E_COMPILED_CLASSES_CHANGED' }
-            if ((Get-PrivateLibraryFingerprint) -cne $libraryFingerprint) { throw 'ANDROID_E2E_MAVEN_LIBRARIES_CHANGED' }
             $artifacts = Join-Path $root 'android-artifacts'
             Invoke-AtfQualificationPhase $timing "e2e.run.$Group" {
                 Invoke-PrivateMaven 'flow.log' @('-pl','atf-test-android','surefire:test','-Psigned-release-junit',"-Datf.android.junit.dir=$junit","-Dtest=$selection",
@@ -190,10 +191,19 @@ try {
                     "-Datf.governance.gitRoot=$stage")
                 Assert-AtfSingleJUnitPass $junit $selection
             }
+        } catch {
+            $executionFailure = $_
+            throw
         } finally {
             if (Test-Path -LiteralPath (Join-Path $root 'setup-release.json') -PathType Leaf) {
-                Invoke-AtfQualificationPhase $timing 'e2e.restore-device' {
-                    & $isolation @arguments -Phase Teardown | Out-Host
+                try {
+                    Invoke-AtfQualificationPhase $timing 'e2e.restore-device' {
+                        & $isolation @arguments -Phase Teardown | Out-Host
+                    }
+                } catch {
+                    if ($null -eq $executionFailure) { throw }
+                    $executionFailure.Exception.Data['AndroidTeardownFailure'] = $_.Exception
+                    Write-Warning "Android teardown also failed: $($_.Exception.Message)"
                 }
             }
         }

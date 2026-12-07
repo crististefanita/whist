@@ -12,10 +12,14 @@ public final class ReleaseTestDataBoundary {
     static final String PACKAGE = "ro.whistlab.app";
 
     public static void verify(Path run, JsonNode setup) throws Exception {
+        verifiedDisposableUser(run, setup);
+    }
+
+    static JsonNode verifiedDisposableUser(Path run, JsonNode setup) throws Exception {
         String mode = setup.path("dataMode").asText("BACKUP_AND_RESTORE");
         if ("BACKUP_AND_RESTORE".equals(mode)) {
             ReleaseBackupContract.verify(run, setup);
-            return;
+            return null;
         }
         if (!"DISPOSABLE_SECONDARY_USER".equals(mode))
             throw new IllegalStateException("Unknown signed-test data boundary: " + mode);
@@ -57,6 +61,7 @@ public final class ReleaseTestDataBoundary {
                 || !isolation.path("accountsAdded").isBoolean()
                 || isolation.path("accountsAdded").asBoolean())
             throw new IllegalStateException("Disposable-user receipt does not prove a fresh, isolated package scope");
+        return isolation;
     }
 
     private ReleaseTestDataBoundary() { }

@@ -11,7 +11,8 @@ param(
     [string]$ApkSha256 = '',
     [ValidateRange(1,999)][int]$ExpectedApi = 28,
     [string]$ExpectedDisplayProfile = '1080x1920@440',
-    [string]$OwnershipJournal = ''
+    [string]$OwnershipJournal = '',
+    [switch]$ExistingTransportOnly
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'AtfLocalPaths.ps1')
@@ -136,7 +137,7 @@ if ($Phase -ceq 'Prepare') {
     $arguments = @{
         AdbExecutable=$AdbExecutable; Serial=$Serial; AdbServerSocket=$ServerSocket
         LeasePath=$LeasePath; LeaseId=$LeaseId; ExpectedApi=$ExpectedApi; ExpectedDisplayProfile=$ExpectedDisplayProfile
-        Receipt=(Join-Path $run 'android-preflight.json')
+        Receipt=(Join-Path $run 'android-preflight.json'); ExistingTransportOnly=$ExistingTransportOnly
     }
     $observedPreflight = & (Join-Path $PSScriptRoot 'check-android-release-device.ps1') @arguments
     $readiness = $observedPreflight.observed

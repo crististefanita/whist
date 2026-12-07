@@ -3,6 +3,7 @@ package atf.android.e2e.display.flow;
 import atf.android.AdbClient;
 import atf.android.e2e.activation.AndroidE2eTest;
 import atf.android.e2e.driver.AndroidUiDriver;
+import atf.android.e2e.release.isolation.ReleaseDeviceHandoff;
 import atf.android.e2e.support.AndroidUiFlowReportPublisher;
 import atf.android.e2e.support.AndroidUiFlowTrace;
 import atf.android.e2e.support.flow.UiFlowCheckpoint;
@@ -51,16 +52,19 @@ class WhistReleaseSmokeE2eTest {
         };
         Path output = atf.android.e2e.support.flow.WhistLabScenario.artifacts("signed-release-smoke");
         Files.createDirectories(output);
-        var ui = new AndroidUiDriver(device, output);
         var trace = new AndroidUiFlowTrace(output, "signed-release-smoke", "Signed release — home, language and configuration",
                 getClass().getSimpleName(), getClass().getPackageName(), "ro.whistlab.app", List.of("e2e", "android", "signed-release"));
-        ui.recordActionsAs(trace::recordAction); ui.recordCapturesAs(trace::capture);
         var files = new ArrayList<Path>();
         Path context = output.resolve("signed-release-context.json");
         Files.copy(run.resolve("setup-release.json"), context); files.add(context);
         Throwable failure = null;
         try {
             trace.beginPhase("TEST BODY");
+            String configured = System.getProperty("atf.android.serial", System.getenv("ATF_ANDROID_SERIAL"));
+            var applicationUser = ReleaseDeviceHandoff.activate(run, setup, configured, device);
+            var ui = new AndroidUiDriver(device, output, applicationUser);
+            ui.recordActionsAs(trace::recordAction);
+            ui.recordCapturesAs(trace::capture);
             ui.restartToActivity("ro.whistlab.app", ".MainActivity");
             String xml = ui.dump();
             boolean romanian = ui.hasText(xml, "Joc nou");

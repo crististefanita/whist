@@ -287,7 +287,7 @@ Report read-only verdict timings separately from qualification. Adoption of broa
 
 The ADB command deadline starts after its process is launched; shell startup is a separate launcher boundary. Controlled components use the private process port to verify wait, termination, drain and disposal order, preserving original exit diagnostics. The actual-launcher timeout fixture publishes a readiness signal under its own deadline, so fixture startup failure cannot masquerade as a transport refusal.
 
-The [responsive launcher](../../../scripts/run-whist-responsive-sanity.ps1) acquires the lease and runs [shared preflight](../../../scripts/check-android-release-device.ps1) before copying Maven sources or cache. Signed-APK selections use the same check immediately after leasing, before installation, backup or interaction.
+The [responsive launcher](../../../scripts/run-whist-responsive-sanity.ps1) acquires the lease and runs [shared preflight](../../../scripts/check-android-release-device.ps1) before copying Maven sources or cache. The [signed runner](../../../scripts/run-whist-signed-e2e.ps1) checks the selected, already attached ADB transport immediately after leasing and before installation or interaction.
 
 ```powershell
 $device = @{
@@ -300,7 +300,7 @@ $device = @{
 
 | Control | Acceptance criterion |
 | --- | --- |
-| Lease and ADB | Active lease matches serial and lease ID. ADB reports `device` through the requested route within each command's timeout. |
+| Lease and ADB | Active lease matches the serial and lease ID. For signed E2E, the requested device must already report `device` through the selected ADB server. |
 | Boot | `sys.boot_completed` is exactly `1`. |
 | Profile | API is numeric and matches the requested value when specified. Compare effective resolution and density as `WIDTHxHEIGHT@DPI`, preferring `Override` over `Physical`. |
 
@@ -317,6 +317,11 @@ $device = @{
 ## Disposable-user recovery
 
 The [ownership helper](../../../scripts/AtfAndroidUserOwnership.ps1) stores creation intent before `pm create-user` and the returned ID before package registration. By default, the durable journal is `.imp/local/android-ownership/<creationLeaseId>.json` under `WHIST_EVIDENCE_ROOT` or the default external evidence root. Keep that journal when removing regenerable staging.
+
+**Startup handoff in signed E2E**
+
+- If the original user has returned to the foreground before the first assertion, verify the active lease, the existing disposable user and the installed APK’s exact SHA-256. Restore that same user at most once without reinstalling or creating a user.
+- Activity restarts target the owned user explicitly and stop if foreground ownership changes. A foreign user at startup blocks the flow. Product assertions run once, and verified cleanup is required to accept the result.
 
 | State | Safe recovery action |
 |---|---|
@@ -348,14 +353,18 @@ Prepare isolated staging and Maven cache before leasing the device. Verify compi
 ```powershell
 .\scripts\run-whist-signed-e2e.ps1 -CandidateDir $CandidateDir `
   -SourceRoot $SourceSnapshotDir -SelectionFile $AndroidSelectionJson `
-  -RunRoot $FreshRunRoot -Group $SelectedGroup -ApkPath $ExternalApk
+  -RunRoot $FreshRunRoot -Group $SelectedGroup -ApkPath $ExternalApk `
+  -AdbExecutable $AdbExecutable -Serial $Serial -AdbServerSocket $AdbServerSocket `
+  -LeasePath $LeasePath
 
-node .\atf-tests\tools\apply-android-e2e.mjs $CandidateDir $FreshRunRoot
+if (Test-Path -LiteralPath (Join-Path $FreshRunRoot 'evidence/e2e-result.json') -PathType Leaf) {
+  node .\atf-tests\tools\apply-android-e2e.mjs $CandidateDir $FreshRunRoot
+}
 ```
 
-- The launcher writes `e2e-reuse.json` before Maven or device leasing. Compatible evidence produces `REUSE` and ends the command.
-- For `RUN`, Maven compiles in isolated staging and cache. The launcher compares JAR/POM pairs and the selected compiled method, then invokes Surefire for that method only.
-- Option `-PrepareOnly` stops after compiling check without Android.
+- Point `-ApkPath` to the already signed candidate and choose its existing ADB device explicitly. The launcher verifies the APK SHA-256 against the `PREPARED` manifest before writing `e2e-reuse.json`. A compatible result produces `REUSE` before Maven or device leasing.
+- For `RUN`, use isolated staging and cache. The launcher verifies JAR/POM pairs and the selected compiled method, then invokes Surefire for that method only.
+- `-PrepareOnly` stops after compilation checks without Android. For a retry, pass its directory through `-PreparedFrom`. Reuse requires the same source fingerprint and APK hash and matching compiled classes and libraries.
 
 - Execution verifies the exact JUnit case, PASS trace, original captures and Extent bytes. Check the restoration receipt as well.
 - Import revalidates the accepted dossier and updates the `PREPARED` manifest. Resume only `RUN` groups; preserve other groups' original reports and receipts. Then evaluate the whole candidate.
@@ -408,7 +417,7 @@ Resume the same pinned identity and verified workspace in a new attempt output d
 | Work profile | Preparation | Resume condition |
 |---|---|---|
 | Components | Pin sources and active release inventory; retain isolated Maven cache, classes, classpath and stage receipts until delivery completes. | Reuse reports through selection and accepted hashes; compilation reuse also verifies sources, classes and libraries. |
-| Headless Android | Retain signed APK, requested API/display profile, selection and lease path. Give each test its own run directory and temporary user. | Run only flows lacking valid APK, snapshot, selection and profile evidence. Recheck boot, active window and clean profile; after host restart, verify lease and profile before cleanup. |
+| Headless Android | Retain the signed APK and hash, the selected device and ADB route, the API/display profile and the lease path. Give each attempt its own output directory. | Retry only flows without admissible evidence. Check boot and display before each attempted flow. After interruption, reconcile lease and ownership before cleaning up the previous disposable user. |
 | Publication | Retain verdict, draft ID, upload journal and APK/checksum hashes. | Resume the same journal after reconciling IDs and uploaded bytes. Check the `main` link and refresh expired GitHub observations. |
 
 Retain work profiles and caches during reruns. After verified publication and Git reconstruction, preserve final reports, receipts, required EOL recipe and learning data. Regenerable build directories and isolated caches can then be removed. [Post-delivery retention](../../platform/ATF_ReleaseRetention.md#local-cleaning-after-delivery)
