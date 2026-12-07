@@ -2,9 +2,7 @@
 
 ## Pe scurt
 
-Documentația explică regulile jocului, arhitectura jucătorilor și mecanismele prin care îi dezvoltăm și verificăm.
-Fiecare arie are un singur README de orientare și ghiduri complementare, cu responsabilități și surse explicite.
-
+Documentația leagă regulile de Whist, politicile AI și dovezile folosite pentru verificarea schimbărilor. README-ul fiecărei arii trimite la ghidul care deține contractul.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
@@ -20,8 +18,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — responsabilitate și limita verificării</strong></summary>
 
-- Aceasta este o hartă de lectură, fără a reprezenta dependențe de build.
-- Alege aria care deține contractul, inspectează codul său și folosește nivelul de test și dovezi care observă schimbarea; guvernanța și feedback-ul mențin contractul rezultat și lacunele rămase.
+- Identifică aria care deține comportamentul schimbat.
+- Urmează ghidul ei către cod, nivelul de testare și dovezi.
 
 </details>
 
@@ -40,11 +38,14 @@ flowchart LR
 
 ## Trasee uzuale
 
-- Pentru o regulă de joc: profilul variantei, motorul, componenta independentă și ajutorul bilingv.
-- Pentru o politică AI: [construirea și îmbunătățirea](learning/ATF_PolicyEvolution.md), observația permisă, modelul deciziei, regresia locală și protocolul evaluării.
-- Pentru alt joc: [inventarul transferului și admiterea domeniului](learning/ATF_GameTransfer.md), oracolul independent, adaptorul și componentele înaintea antrenării.
-- Pentru o modificare Android: aplicația identificată, componentele, scenariul pe dispozitiv și capturile aceleiași stări.
-- Pentru o reorganizare: proprietarul documentului, referințele din cod și documente, apoi guvernanța.
+| Ce s-a schimbat | Începe cu | Ce verifici |
+|---|---|---|
+| O regulă de joc | [Reguli și variante](game/README.md) | Verifică profilul variantei, motorul, testul independent și ajutorul bilingv. [Dovezi pe funcții](testing/ATF_TestingGuide.md#capability-evidence) |
+| O politică AI | [Evoluția politicilor](learning/ATF_PolicyEvolution.md) | Verifică informația permisă, modelul deciziei, regresia locală și protocolul de evaluare. |
+| Un adaptor de joc | [Transferul către alt joc](learning/ATF_GameTransfer.md) | Verifică regulile domeniului, adaptorul și oracolul independent înainte de antrenare. |
+| Un flux Android | [Verificarea Android](testing/ATF_Android.md) | Identifică APK-ul și compară dovezile de componentă și de pe dispozitiv pentru aceeași stare de joc. |
+| Un candidat de livrare | [Calificarea livrării](testing/ATF_ReleaseQualification.md) | Verifică intrările fixate, dovezile și verdictul. [Pilotul de recuperare LangGraph](testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) |
+| O modificare de documentație | [Guvernanța documentației](governance/ATF_Documentation.md) | Verifică ghidul responsabil, legăturile și ambele ediții. |
 
 ## Surse și limite
 

@@ -2,31 +2,15 @@
 
 ## Pe scurt
 
-Alege testul după granița care poate eșua, apoi selectează colecția responsabilă. Ghidul mapează modulele Whist la verificările executabile, inclusiv convențiile diferite folosite de Maven, Gradle și adaptorul browser. [Strategia de testare](README.md) rămâne proprietarul normativ al politicii de risc și acceptare; matricea oferă harta implementării.
+Ghidul te ajută să găsești testele executabile în Maven, Gradle și adaptorul de browser. [Strategia de testare](ATF_TestingStrategy.md) stabilește politica de risc, nivelurile de testare și criteriile de acceptare.
 
-Pornește de la [harta funcțiilor](#capability-evidence) ca să urmărești un comportament până la testul și dovada lui.
-
-Livrarea Android și publicarea Web sunt active, cu responsabili de calificare distincți. iOS are o cale nativă separată de simulator local, în timp ce calificarea release-ului său rămâne suspendată. Un test JVM al punții nu califică execuția nativă, paritatea vizuală sau aplicația iOS completă.
-
-```mermaid
-flowchart LR
-    Change[Contract modificat] -->|identifică| Owner[Modul responsabil]
-    Owner -->|alege granița| Layer[Nivel minim util]
-    Layer -->|selectează| Collection[Colecție primară]
-    Collection -->|observă| Evidence[Comparații și proveniență]
-    Evidence -->|admite| RAG[Calificarea release-ului]
-```
-
-<details>
-<summary><strong>Legendă — responsabilitate înainte de execuție</strong></summary>
-
-- O modificare de sursă selectează consumatorii prin [contractul dependențelor](execution/ATF_CollectionExecution.md#selecția-după-dependențe-executabile), nu printr-o listă dedusă din numele fișierelor.
-- Dovezile reutilizate își păstrează identitățile invocărilor și octeții raportului original.
-- O execuție nouă are un certificat nou legat de surse.
-- Rezultatul unei componente dovedește granița exercitată.
-- Fonturile, interacțiunea tactilă și callback-urile sistemului necesită acceptare randată separată când li se modifică contractele.
-
-</details>
+| Ce vrei să verifici? | De unde începi |
+|---|---|
+| Găsește un test pentru licitare, joc, scor sau reluare | [Funcții ale jocului și dovezi](#capability-evidence) |
+| Identifică modulul și nivelurile sale executabile | [Matricea modul × nivel de testare](#matrice-detaliată-modul--nivel-de-testare) |
+| Selectează colecțiile afectate și verifică dovezile reutilizate | [Selecții și reutilizare](#selection-and-reuse) |
+| Califică o livrare Android sau o publicare Web | [Testarea Android](ATF_Android.md) · [Verificarea în browser](../platform/ATF_BrowserPresentation.md#verificare) |
+| Verifică aplicația iOS nativă în simulatorul local | [Perimetrul verificărilor iOS](../../ios/README.md). Calificarea livrării iOS rămâne suspendată. |
 
 ## Niveluri și medii
 
@@ -152,16 +136,18 @@ Urmărește rezultatul levatei la trei niveluri. Componenta Android verifică st
 
 Folosește [contractul adaptorului](components/ATF_DisplayComponents.md) pentru a identifica aceleași cazuri pe ambele platforme. Valorile așteptate comune fără exercitarea fiecărui adaptor sunt insuficiente; compararea unei capturi simulate cu alta nu stabilește paritatea randării.
 
+<a id="selection-and-reuse"></a>
+
 ## Selecții, reutilizare și admiterea schimbărilor de teste
 
-1. Identifică sursele modificate și colecția responsabilă prin diff-ul Git real și modelul dependențelor.
+1. Folosește diff-ul Git real și [modelul dependențelor executabile](execution/ATF_CollectionExecution.md#selecția-după-dependențe-executabile) pentru a identifica sursele modificate și colecțiile responsabile.
 2. Revizuiește modificările protejate ale testelor față de baza și căile exacte. Admite declarațiile sursă ale selectorilor pozitivi și negativi înainte de copierea surselor sau cache-urilor de dependențe și înainte de Maven.
 3. Solicită o singură metodă de instanță `void @Test` declarată neambiguu în perimetrul componentelor. Fabricile/șabloanele dinamice, testele parametrizate/repetate, supraîncărcările și compunerea nerezolvată a adnotărilor nu sunt selectori statici de probă. Vezi [admiterea selectorilor](../governance/ATF_TestChanges.md#admiterea-timpurie-a-controlului-sursei).
 4. Compilează o singură dată pentru controalele necesare, apoi reconciliază descoperirea și rezultatele JUnit reale cu fiecare selector declarat. Eligibilitatea sursei nu autorizează invocări lipsă, omise sau eșuate.
-5. Reutilizează numai dovezi admise pentru responsabili nemodificați. Reevaluează deriva exclusiv documentară față de ambele snapshot-uri; păstrează agregatul eșuat și cauza originală.
+5. Reutilizează numai dovezile admise pentru responsabilii nemodificați, păstrând identitățile invocărilor și octeții rapoartelor originale. Reevaluează deriva exclusiv documentară față de ambele snapshot-uri. Păstrează agregatul eșuat și cauza originală.
    Probele originale ale controlului sursei pot continua după commituri editoriale admise fără schimbarea identității execuției; guvernanța documentației curente rulează în continuare. [Continuarea probelor](../governance/ATF_TestChanges.md#editorial-continuation-of-original-proofs)
 
-6. Execută responsabilii lipsă sau invalidați, publică comparațiile și lasă evaluatorul RAG doar în citire să decidă dacă populația necesară este calificată.
+6. Execută colecțiile lipsă sau invalidate și publică rezultatele comparațiilor cu o recipisă nouă, legată de surse. Evaluatorul RAG stabilește în regim de citire dacă populația necesară este calificată.
 
 Suitele primare dețin populații disjuncte. Selecțiile focalizate își păstrează părinții primari; rularea unui caz prin ambele puncte de intrare nu creează două cazuri unice. [Catalogul suitelor](../../config/atf-test-suites.json) și [inventarul responsabililor componentelor](../../config/atf-component-collections.json) sunt intrări executabile, nu liste istorice de rezultate.
 

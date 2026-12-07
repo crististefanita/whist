@@ -2,35 +2,40 @@
 
 ## Pe scurt
 
-Un singur dosar candidat grupează planul, rezultatele și raportul fiecărei selecții. Pregătirea se face în afara proiectului; dosarul activ se înlocuiește numai după calificarea noului APK, conform [retenției](../platform/ATF_ReleaseRetention.md). [Politica de dovezi pe platforme](../../release-tools/config/release-platform-rag-policy.json) fixează proveniența și porțile verdictului read-only înaintea promovării.
+Dosarul candidat grupează planul, rezultatele și rapoartele pentru un APK identificat. Pregătește-l în afara copiei de lucru. Dosarul activ se schimbă după calificare, conform [politicii de retenție](../platform/ATF_ReleaseRetention.md).
 
-Ramura oficială a repository-ului este `main`. Codul calificat se împinge pe `main`, iar tagul versiunii se fixează pe commitul-sursă verificat.
+Publică sursa calificată pe `main` și fixează tagul versiunii pe commitul verificat.
 
 ## Harta mecanismelor
 
-| Ghid responsabil | Responsabilitate |
-|---|---|
-| [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEvidence.md) | Selectează responsabilii necesari din diff-ul protejat, apoi admite dovezile originale față de intrări, runtime și limitele de valabilitate. |
-| [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md) | Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilor și recuperarea. |
+| Decizie | Responsabil | Ce stabilește |
+|---|---|---|
+| Ce verificări se aplică? | [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEvidence.md) | Planul derivat din diff-ul protejat și inventarul rezultatelor admisibile. |
+| Cum continuă lucrul după o oprire? | [Execuția și recuperarea calificării](execution/ATF_QualificationExecution.md) | Runnerul verifică pregătirea izolată, preflight-ul și checkpointurile înainte de a relua lucrul rămas. |
+| E dosarul gata de revizie? | [Politica de dovezi pe platforme](../../release-tools/config/release-platform-rag-policy.json) | Evaluatorul consultativ verifică proveniența dovezilor și emite verdictul. |
+| Cine publică? | [Fluxul de livrare Android](../platform/ATF_AndroidDelivery.md#android-release-flow) | Operatorul revizuiește dosarul calificat, îl publică și verifică accesul. |
 
 ## Ordinea verificărilor
 
 ```mermaid
 flowchart LR
-    SOURCE[Snapshot fixat] -->|compară cu ediția publicată| DIFF[Selecție din diff]
-    DIFF -->|rulează sau reutilizează în TMP| JVM[Componente și contracte]
-    JVM -->|confruntă datele| HTML[HTML detașat]
-    HTML -->|permite| APK[Build și identitate APK]
-    APK -->|verifică schimbarea| NATIVE[Sanity Android selectat]
-    NATIVE -->|confruntă live și guvernanța| HANDOFF[Dosar calificat]
+    SOURCE["Intrări fixate"] -->|compară| DIFF["Diff protejat"]
+    DIFF -->|selectează| JVM["Componente"]
+    SOURCE -->|alimentează| BUILD["Build Gradle"]
+    BUILD -->|produce| APK["APK identificat"]
+    APK -->|fixează identitatea pentru| NATIVE["Verificări Android cerute"]
+    DIFF -->|selectează| NATIVE
+    JVM -->|furnizează| EVIDENCE["Admiterea dovezilor"]
+    NATIVE -->|furnizează| EVIDENCE
+    EVIDENCE -->|informează| REVIEW["Revizie umană"]
 ```
 
 <details>
-<summary><strong>Legendă: fiecare etapă păstrează propriul verdict</strong></summary>
+<summary><strong>Legendă — calificare și revizie</strong></summary>
 
-- Un raport de componentă califică intrările și comparațiile JVM.
-- Sanity-ul califică interacțiunea pe APK-ul identificat; browserul verifică accesul la dovezi.
-- Publicarea GitHub este un pas ulterior al operatorului.
+- Raportul de componentă verifică intrările și comparațiile JVM selectate.
+- Verificările Android cerute observă interacțiunile cu APK-ul identificat.
+- Admiterea verifică proveniența și rezultatul fiecărei dovezi cerute. Operatorul decide publicarea.
 
 </details>
 
