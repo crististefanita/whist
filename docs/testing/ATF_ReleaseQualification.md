@@ -241,7 +241,12 @@ Vezi [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEviden
 
 ### Contracte vizuale și fluxuri obligatorii
 
-Consultă documentul responsabil: [Selectarea și admiterea dovezilor de livrare](execution/ATF_ReleaseEvidence.md#contracte-vizuale-și-fluxuri-obligatorii).
+| Contract | Modificare permisă | Responsabili de componentă obligatorii | Verificare nativă obligatorie |
+|---|---|---|---|
+| Tipografia antetului de joc | Inițializatori numerici pentru `TITLE_SP`, `PROGRESS_SP`, `BID_SUMMARY_SP` | `whist-lab-app-display` | `responsive-ui-sanity`, `signed-release-smoke` |
+| Tipografia rangurilor cărților | Inițializatori numerici pentru `INDEX_SIZE_SP`, `RANK_SCALE`, `INVERTED_SIZE_DP` | `whist-lab-app-display`, `whist-lab-app-atf-card-table-ui`, `whist-lab-app-card-table-core` | `responsive-ui-sanity`, `signed-release-auto-game`, `signed-release-smoke` |
+
+Vezi [dovada surselor și admiterea dovezilor](execution/ATF_ReleaseEvidence.md#contracte-vizuale-și-fluxuri-obligatorii) pentru selecție și revenirea la verificările implicite.
 
 ### Reutilizarea dovezilor de componentă
 

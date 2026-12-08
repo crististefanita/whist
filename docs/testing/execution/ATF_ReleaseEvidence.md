@@ -102,10 +102,7 @@ $Selection = Get-Content -LiteralPath $SelectionFile -Raw | ConvertFrom-Json
 
 [Registrul contractelor vizuale](../../../atf-tests/tools/visual-change-contracts.mjs) restrânge selecția nativă numai după verificarea octeților sursă înainte și după modificare. Fiecare cale schimbată contribuie cu propriile fluxuri obligatorii; selecția finală este reuniunea lor.
 
-| Contract | Modificare permisă | Responsabili de componentă obligatorii | Verificare nativă obligatorie |
-|---|---|---|---|
-| Tipografia antetului de joc | Inițializatori numerici pentru `TITLE_SP`, `PROGRESS_SP`, `BID_SUMMARY_SP` | `whist-lab-app-display` | `signed-release-smoke`, `responsive-ui-sanity` |
-| Tipografia rangurilor cărților | Inițializatori numerici pentru `INDEX_SIZE_SP`, `RANK_SCALE`, `INVERTED_SIZE_DP` | `whist-lab-app-display`, `whist-lab-app-atf-card-table-ui`, `whist-lab-app-card-table-core` | `signed-release-smoke`, `responsive-ui-sanity`, `signed-release-auto-game` |
+Vezi [matricea contractelor active](../ATF_ReleaseQualification.md#contracte-vizuale-și-fluxuri-obligatorii) pentru responsabilii de componentă și fluxurile native exacte.
 
 - [Admiterea surselor](../../../atf-tests/tools/visual-contract-sources.mjs) reconstruiește baza din commitul Git fixat și verifică ambele valori SHA-256. Conversia uniformă EOL din checkout este admisă numai dacă reproduce hash-ul înregistrat al bazei.
 - Tot textul sursă din afara literalilor trebuie să rămână egal. Metodele adăugate, expresiile, numele schimbate, responsabilii lipsă, contractele adăugate sau șterse, textul invalid și octeții sursă indisponibili păstrează toate porțile native.
