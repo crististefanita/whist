@@ -30,12 +30,16 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
   după corectarea surselor. Califică toate colecțiile ATF primare pe o bază curată. Fă un commit pentru schimbarea
   cititorului sub aceeași topologie, verifică ce responsabili de colecții au rulat și compară SHA-256 al fiecărui raport
   Extent reutilizat și al recipisei sale cu originalul.
+- **Deschis — căile lansatorului pe Windows.** Rulează același fixture de intrare și scrie raportul într-o rădăcină externă scurtă, alocată încercării. Păstrează hash-ul intrării și verifică dacă se reiau doar execuțiile incomplete.
 
 ## Proprietatea uneltelor de release și semnarea locală
 
 [Uneltele de livrare](../../release-tools/README.md) dețin politica de livrare, semnarea și adaptoarele de publicare. [Executarea calificării](../testing/execution/ATF_QualificationExecution.md) deține pregătirea izolată, preflight-ul și erorile jurnalului; acestea sunt contracte implementate, nu lucrări deschise.
 
 Declarația RAG-37 de mai jos rămâne acoperire de regresie întreținută; rezultatele specifice candidatului aparțin dosarului livrării.
+
+- **Închis — RAG-42.** [Proveniența componentelor după publicare](../testing/execution/ATF_ReleaseEvidence.md#post-publication-component-provenance) și [sigiliul dosarului publicat](../platform/ATF_ReleaseRetention.md#sigilarea-publicării-înaintea-inventarului) definesc verificările menținute pentru reutilizare și conținutul publicat.
+- **Deschis — întreruperea push-ului atomic.** După o eroare HTTPS, compară ramura și tagul cu commiturile calificate. Continuă dacă ambele corespund, reia același push dacă ambele au rămas la valorile anterioare și oprește-te dacă referințele diferă. Acoperă aceste rezultate cu un server Git simulat.
 
 ## Descărcarea prin browser
 

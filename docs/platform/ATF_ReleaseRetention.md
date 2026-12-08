@@ -129,6 +129,9 @@ Un dosar `QUALIFIED` este un snapshot trecut, legat de sursă, care așteaptă p
 
 Un manifest schimbat invalidează observația sa chiar dacă APK-ul este neschimbat. Observația leagă hash-urile manifestelor finale și commitul main observat; fereastra existentă de valabilitate se aplică în continuare.
 
+- Verifică inventarul sigilat exact pe disc și în dosarul publicat în Git. Verifică separat `release-validation.json` și compară fiecare fișier rămas cu calea declarată și hash-ul SHA-256.
+- Elimină fișierele de lucru și fișierele rezervate auditului din dosarul publicat, inclusiv un `release-notes.template.md` preluat din audit. Păstrează commitul original al auditului și linkul către dovezi.
+
 ## Curățarea locală după livrare
 
 - O ediție publicată pe GitHub cere local `refs/tags/v<versionName>` rezolvat la `source.sourceCommit`, inclusiv pentru taguri adnotate. Tagurile lipsă sau nepotrivite opresc procesul la `git-snapshot.local-tag`, cu reconstrucția `NOT_RUN`.

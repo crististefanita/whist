@@ -154,6 +154,14 @@ Evaluatorul compară fișierele adăugate, șterse și modificate. [Perimetrul s
 - Lansatorul acceptă numai grupuri din catalog. Parametrul -ReuseFrom primește o rulare anterioară de componente sau dosarul reports/component cu receipt-urile originale.
 - Planul component-reuse.json indică motivul deciziei și ID-ul snapshot-ului. Păstrați planul, Extent, receipt-ul de execuție și snapshot-ul original la asamblarea candidatului. În manifest, setați componentEvidenceOrigin pentru fiecare grup refolosit și folosiți calea androidComponentsReceipt, relativă la reports/component, pentru poarta Android de componente. [Componente](../../../scripts/README.md)
 
+<a id="post-publication-component-provenance"></a>
+
+### Proveniența componentelor după publicare
+
+- Evaluează reutilizarea componentelor cu furnizorii de dependențe, politica și sigiliile cititorilor din snapshot-ul sursă calificat. Verifică octeții lor față de inventarul sursei calificate înainte de admiterea rapoartelor și a recipiselor originale.
+- Aplică aceleași verificări ale sursei înainte și după publicare. O revizie ulterioară a validatorului poate verifica dovezi anterioare pe snapshot-ul calificat al acestora. Un furnizor sau cititor modificat în acel snapshot oprește reutilizarea până la rezolvarea diferenței.
+- Citește retenția curentă pe GitHub din catalogul publicat. [Sigiliul dosarului publicat](../../platform/ATF_ReleaseRetention.md#sigilarea-publicării-înaintea-inventarului) verifică fișierele publicate separat de proveniența componentelor.
+
 
 ## Proveniența execuției native și a validatorului
 
