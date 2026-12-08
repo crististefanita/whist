@@ -537,7 +537,7 @@
     "release-tools/src/test/java/atf/release/tools/ReleaseEvidenceGateComponentTest.java": "b4261754e6fb7ee829ef1011199ea13750ed6a3c1bd8bff6b404fc1a41302f71",
     "release-tools/src/test/java/atf/release/tools/ReleaseToolsScriptBoundaryComponentTest.java": "b324797aeb578dfdb7bd98ed0851af13de01a301ef5bfdd53ea6aaf65bb91c21",
     "release-tools/src/test/java/atf/release/tools/SigningIdentityGateComponentTest.java": "215d69a4582c6f1e2a068fed8e2877b7fc33ddb92ea86e85357d852fa86a5b2a",
-    "release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseHardStopComponentTest.java": "af05231aa59f8efc9bdd22a5a722be29643519110db461c71d77dced407f1b5a",
+    "release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseHardStopComponentTest.java": "44801cf7736e96d1b6c2e32c714ee16d9be84b70743aee9a0f2410c003d5e235",
     "release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java": "e49b7a2a4d6f7b2c23f7215083af2faa79f70d1b4a18ff337832001394c54315",
     "scripts/AtfAndroidMaven.ps1": "68e3310b1164bd174da10210caed916e00bd907f5daefadd064a186366a935b0",
     "scripts/AtfAndroidPreflight.ps1": "17a0ec39f5e55538426b87f473c82bb74dae1845d571738808bd86af5b1d4a23",

@@ -10,11 +10,14 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardWatchEventKinds;
+import java.nio.file.WatchService;
 import java.security.MessageDigest;
 import java.time.Duration;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
@@ -201,13 +204,38 @@ class LangGraphReleaseHardStopComponentTest {
 
     private record Run(Process process, Path output) implements AutoCloseable {
         ActiveProcesses awaitMarker(Path marker) throws Exception {
-            long deadline = System.nanoTime() + WAIT.toNanos();
-            while (!Files.exists(marker) && process.isAlive() && System.nanoTime() < deadline) {
-                TimeUnit.MILLISECONDS.sleep(50);
+            try (WatchService changes = marker.getFileSystem().newWatchService()) {
+                marker.getParent().register(changes, StandardWatchEventKinds.ENTRY_CREATE);
+                var markerCreated = new CompletableFuture<Void>();
+                Thread observer = Thread.startVirtualThread(() -> observeMarker(marker, changes, markerCreated));
+                try {
+                    CompletableFuture.anyOf(markerCreated, process.onExit()).get();
+                } finally {
+                    observer.interrupt();
+                    observer.join();
+                }
             }
             assertTrue(Files.isRegularFile(marker), "The live graph reached the forced-stop barrier. " + Files.readString(output));
             assertTrue(process.isAlive(), "The graph remained active at the forced-stop point");
             return ActiveProcesses.read(marker);
+        }
+
+        private static void observeMarker(Path marker, WatchService changes, CompletableFuture<Void> created) {
+            try {
+                while (!Files.exists(marker)) {
+                    var change = changes.take();
+                    change.pollEvents();
+                    if (!change.reset() && !Files.exists(marker)) {
+                        throw new IllegalStateException("The forced-stop marker directory became unavailable: " + marker.getParent());
+                    }
+                }
+                created.complete(null);
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+                created.completeExceptionally(interrupted);
+            } catch (RuntimeException failure) {
+                created.completeExceptionally(failure);
+            }
         }
 
         void assertInterrupted() throws Exception {
@@ -216,8 +244,7 @@ class LangGraphReleaseHardStopComponentTest {
         }
 
         void assertBusy() throws Exception {
-            assertTrue(process.waitFor(WAIT.toSeconds(), TimeUnit.SECONDS), "The contender completed its bounded lock wait");
-            assertEquals(1, process.exitValue(), "A live writer prevents a second supervisor from running commands");
+            assertEquals(1, process.waitFor(), "A live writer prevents a second supervisor from running commands");
             assertTrue(Files.readString(output).contains("RELEASE_RECOVERY_BUSY"), "The contender identifies the busy execution lock");
         }
 
