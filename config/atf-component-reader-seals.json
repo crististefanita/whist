@@ -553,7 +553,7 @@
     "scripts/AtfComponentWorkspace.ps1": "8f9e1c61fb8898ba431b824fca2923960fb4618164ed671eb16525152cdef6bb",
     "scripts/AtfDeviceLease.ps1": "b5e5a45f3c9a8d0f0317958037c7cfd2bb8494921899cd301f6f2524e420934a",
     "scripts/AtfGradleNativeAnalysis.ps1": "f998c58830adb67e2b35b246c57f99e58a68290332ab8dfa813b406423150cea",
-    "scripts/AtfLauncherCapabilities.ps1": "eee68a1b1065e3a8365f8e6b3c988be5c192cc366c0a17fbde3599858ca1fa82",
+    "scripts/AtfLauncherCapabilities.ps1": "cd4472ff6c125fdc16462ccf0653442b21c1342f9fc4aa246e4e552aa7f69e39",
     "scripts/AtfQualificationSnapshot.ps1": "189849db0a561ddace398a74c3f2c8aec921be6acdb29b12fa9fd489ed56180f",
     "scripts/AtfStandaloneJava.ps1": "b77825a5d23a2c4d745ee8fabf630f937707f6987d47e0d60ef2bd5763c6c8b9",
     "scripts/AtfTestChangeAdmission.ps1": "be33a3ee59cb403f1663a7dbf75ed3b5f4eeeb8c7c9034524ca958dd17bd3045",

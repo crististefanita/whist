@@ -119,8 +119,8 @@ function Assert-AtfLauncherCapabilities {
             if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "LAUNCHER_CAPABILITY_GRADLE: missing pinned wrapper input $file; source=$sourceHash" }
         }
         $text = [IO.File]::ReadAllText($properties) -replace '\\:', ':'
-        $distribution = [regex]::Match($text, '(?m)^distributionUrl=https://services\.gradle\.org/distributions/gradle-(?<version>[0-9]+(?:\.[0-9]+){1,2})-(?:bin|all)\.zip$')
-        $checksum = [regex]::Match($text, '(?m)^distributionSha256Sum=(?<sha>[a-f0-9]{64})$')
+        $distribution = [regex]::Match($text, '(?m)^distributionUrl=https://services\.gradle\.org/distributions/gradle-(?<version>[0-9]+(?:\.[0-9]+){1,2})-(?:bin|all)\.zip\r?$')
+        $checksum = [regex]::Match($text, '(?m)^distributionSha256Sum=(?<sha>[a-f0-9]{64})\r?$')
         if (!$distribution.Success -or !$checksum.Success) {
             throw "LAUNCHER_CAPABILITY_GRADLE: wrapper distribution must be HTTPS and SHA-256 pinned; source=$sourceHash"
         }
