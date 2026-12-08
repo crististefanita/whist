@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "qualificationContext": {
+    "schemaVersion": 1,
+    "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+    "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+    "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+    "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+    "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+  },
+  "kind": "live-source-components",
+  "apkQualification": false,
+  "sourceFingerprint": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+  "provenanceReceiptSha256": "5e1fc85967c5c975db8b572e8efaaa35188ef623fc3454ac27f006c46979a234",
+  "inputManifest": "source-inputs.json",
+  "sourceStable": true,
+  "inputCount": 1735,
+  "releaseFingerprint": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+  "releaseInputManifest": "release-inputs.json",
+  "includeReleasePayload": true,
+  "status": "PASS",
+  "results": [
+    {
+      "module": "atf-validation",
+      "suite": "atf.validation.suites.ValidationComponentSuite",
+      "exitCode": 0,
+      "receipt": {
+        "schemaVersion": 1,
+        "kind": "live-source-components",
+        "apkQualification": false,
+        "suite": "atf.validation.suites.ValidationComponentSuite",
+        "tests": 19,
+        "outcomes": {
+          "PASS": 19
+        },
+        "coverageErrors": [],
+        "containerFailures": [],
+        "junitIdentitySha256": "f72e31ccbd6501227471e60204428a2f203bad173b06dc72e872f5a4d8ef40fa",
+        "invocations": [
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:rejectsUndeclaredOutputFieldsByDefaultWithAnEvidenceLinkedHardFail()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:mockAndFallbackNeverReceiveAiQualityScores()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:distinguishesMissingCriticalFromInventedCriticalAndHardFailsBoth()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:rejectsExpectedMissingWhenTheSourceActuallyContainsTheCriticalField()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:criticalMismatchFailsEvenWhenAggregateScoreIsHigh()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:failsBelowConfiguredScoreThresholdWithoutCallingItHardFail()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:comparesNormalizedSetOrderedRangeAndAllowedVariants()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:reportsMissingAndInventedValuesSeparately()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:rejectsAReferenceOutsideTheExpectedSourceAllowlist()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:keepsApprovedExpectationsIndependentAndImmutable()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:missingCriticalGroundingFailsEvenWhenTheFieldValueMatches()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:evaluatesExpectedFieldsAndScoresWeightedMatches()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:realInvocationWithoutCompleteEvidenceHardFailsInsteadOfScoring()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:preservesTypedInvocationEvidenceOnTheEvaluationResult()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:completesAnImmutableSnapshotWithAnInjectedClock()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:recordsSupportedGroundingPerFieldWithoutEmbeddingSourcePayload()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:explicitlyAllowedUndeclaredOutputIsStillVisibleAndLowersTheScore()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:rejectsDuplicateExpectedFieldPaths()]",
+            "outcome": "PASS"
+          },
+          {
+            "id": "[engine:junit-platform-suite]/[suite:atf.validation.suites.ValidationComponentSuite]/[engine:junit-jupiter]/[class:atf.validation.ai.AiEvaluationEvaluatorTest]/[method:freezesNestedExpectedAndObservedValuesAtTheBoundary()]",
+            "outcome": "PASS"
+          }
+        ],
+        "invocationCheckpointSha256": "1581bfcd47c2ac4558f5836a4dc8745956f01be7726b2d1e8f2660205f1d723d",
+        "provenanceSha256": "5e1fc85967c5c975db8b572e8efaaa35188ef623fc3454ac27f006c46979a234",
+        "reportSha256": "ecffb281675b74188f1e11ec639bc995e1d5135f395626cc7dda06dad2566c35"
+      }
+    }
+  ],
+  "componentReusePlanSha256": "5c71c176cf60e61c4770d75591ae1bdb178e6e1bf78918b8236e5b6756fab91a",
+  "reusedGroups": []
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "kind": "android-signed-release-e2e",
+  "flow": "signed-release-auto-game",
+  "status": "PASS",
+  "protocol": "ATF_J24_ANDROID_SIGNED_RELEASE_E2E",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scenario": {
+    "selection": "WhistReleaseBidE2eTest#autoGamePlaysOnlyTheCurrentHandAndReturnsControlForTheNext",
+    "api": 28,
+    "displayProfile": "1080x1920@440",
+    "responsiveProfiles": ""
+  },
+  "compilationReceiptSha256": "2270331310242262746f52d58c4791493397a9018aeeab683ce7ad961a50383c",
+  "releaseVersion": "0.27.0",
+  "installedApkSha256": "49feb5627637db1d006a14680c020c8d6ce97e93184e39449c982dbe37dcb851",
+  "sourceCommit": "252784e85e5c64489b140ba3243d7d3ba4b05ce2",
+  "sourceFingerprint": "448981f547bd64daefc301ea4e8fe419336b1ae6e593205d1eab7e44d7f4c79c",
+  "reportSha256": "ee34666b8253174e66badaeb19cf9d6df4813ac9199794178559fc72c876738b",
+  "inlinePngCount": 7,
+  "checkpointPngCount": 4,
+  "dataBoundary": {
+    "mode": "DISPOSABLE_SECONDARY_USER",
+    "leaseId": "248472e0f8e2410c951afa0b1599d6ed",
+    "testUserId": 11,
+    "readyReceipt": "reports/e2e/isolation/248472e0f8e2410c951afa0b1599d6ed/data-isolation-ready.json",
+    "cleanupReceipt": "reports/e2e/isolation/248472e0f8e2410c951afa0b1599d6ed/data-isolation-cleanup.json",
+    "readyReceiptSha256": "bb7fafe2c08043baabed06a352f07033fda6a6c05864c1bead37d1fbf557867d",
+    "cleanupReceiptSha256": "1e8ef2b03cb9a81232494c1568ce8fc15e778b98649471c49c3b24924cf46acb"
+  }
+}
