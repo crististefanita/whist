@@ -4,7 +4,7 @@
 
 The candidate dossier holds the test plan, results and reports for a specific APK. Prepare it outside the checkout. The active dossier changes after qualification, under the [retention policy](../platform/ATF_ReleaseRetention.md).
 
-Push the qualified source to `main` and tag the verified commit for the release.
+The official repository branch is `main`. Push the qualified source there and tag the verified commit for the release.
 
 ## Mechanism map
 
@@ -241,7 +241,12 @@ See [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md#
 
 ### Visual contracts and mandatory flows
 
-See the owning contract: [Release evidence selection and admission](execution/ATF_ReleaseEvidence.md#visual-contracts-and-mandatory-flows).
+| Contract | Allowed change | Required component owners | Required native sanity |
+|---|---|---|---|
+| Game header typography | Numeric initializers of `TITLE_SP`, `PROGRESS_SP`, `BID_SUMMARY_SP` | `whist-lab-app-display` | `responsive-ui-sanity`, `signed-release-smoke` |
+| Card rank typography | Numeric initializers of `INDEX_SIZE_SP`, `RANK_SCALE`, `INVERTED_SIZE_DP` | `whist-lab-app-display`, `whist-lab-app-atf-card-table-ui`, `whist-lab-app-card-table-core` | `responsive-ui-sanity`, `signed-release-auto-game`, `signed-release-smoke` |
+
+See [source proof and evidence admission](execution/ATF_ReleaseEvidence.md#visual-contracts-and-mandatory-flows) for selection and fallback decisions.
 
 ### Re-use of component evidence
 
