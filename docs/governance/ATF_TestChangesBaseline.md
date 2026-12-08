@@ -5844,3 +5844,25 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Ceasul comun pentru animația levatei</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-027-TRICK-PLAYBACK
+    status: VERIFIED
+    base: 27dfcc6d57224df957a12145fd8b6afdd33cda2e
+    expires: 2027-01-06
+    reason: Verifică animația livrată a levatei cu o limită deterministă pentru cadrul următor și păstrează respingerea independentă a ștergerii premature a levatei.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=SharedPresentationComponentTest#scoreTextAdapterKeepsLocalizedActionsAtLargerWebSizes+trickPlaybackRejectsPrematureClearingAndKeepsCollectionOrigins" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest#scoreTextAdapterKeepsLocalizedActionsAtLargerWebSizes
+      negative:
+        - atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest#trickPlaybackRejectsPrematureClearingAndKeepsCollectionOrigins
+    paths:
+      - atf-ui-browser/tests/trick-playback.mjs
+```
+
+</details>
