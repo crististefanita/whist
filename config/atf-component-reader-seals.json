@@ -313,7 +313,7 @@
     "atf-tests/src/test/java/atf/tests/governance/suites/AtfCollectionOwnershipComponentTest.java": "edbd977562b35859abf9fa1cc860076bc58b6a844b944e5eee233abc5433f06f",
     "atf-tests/src/test/java/atf/tests/governance/suites/SuiteOwnershipGovernanceTest.java": "00f97f297e4f2ea8f1757bcb8c48a8d853089654b8a6c3995a90bce443f5922c",
     "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java": "fd1727215bbac83624a56ecfe91a3a9045ae612f5b6da31d32f72de8744a8982",
-    "atf-tests/src/test/java/atf/tests/governance/support/LauncherCapabilitiesComponentTest.java": "88b7eb2b546bbfef5e0b222a14d6c015218e645484398f8e53b93769d88d462e",
+    "atf-tests/src/test/java/atf/tests/governance/support/LauncherCapabilitiesComponentTest.java": "e9939fbed6a5cf57639f751045062de15c15415d51ef87b076741fc67153fea3",
     "atf-tests/src/test/java/atf/tests/governance/support/LauncherSourceInventoryComponentTest.java": "43bd9aef8dfed0fc9f9f924c1419277ef0a9cbad525409fd286e4559a45a2b91",
     "atf-tests/src/test/java/atf/tests/governance/support/SigningSourceIsolationComponentTest.java": "6821b04da2f48bd981e672753f46ed5fccf70b002722004b390320bad00570a9",
     "atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java": "897d73f23b61bea2bfff7e512af946a0f7b1b5a59680859a08f061721322872c",

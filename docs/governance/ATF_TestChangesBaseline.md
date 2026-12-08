@@ -5760,16 +5760,18 @@ testChanges:
     base: 27dfcc6d57224df957a12145fd8b6afdd33cda2e
     expires: 2027-01-06
     reason: Qualify commands by their completed results and keep cancellation, explicit timeout and device isolation checks.
-    proof: 'mvn -o -pl atf-tests -am "-Dtest=BrowserToolchainComponentTest#javaAndMavenVersionsPrecedeBrowserPreparation,AndroidReleasePreflightComponentTest#signedPreflightUsesOnlyTheExistingExactTransport,AdbClientContractTest#acceptsTheExplicitNoDeadlineValueAndRejectsNegativeTimeouts,CommandProcessComponentTest#cancellingAnUnboundedCommandStopsTheOwnedTree,AndroidReleasePreflightComponentTest#controlledProcessSeparatesReadinessTimeoutAndOriginalFailure,BrowserToolchainComponentTest#missingOldAliasAndInterruptedToolsCannotPassOrMaskOriginalCauses" -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=BrowserToolchainComponentTest#javaAndMavenVersionsPrecedeBrowserPreparation,AndroidReleasePreflightComponentTest#signedPreflightUsesOnlyTheExistingExactTransport,AdbClientContractTest#acceptsTheExplicitNoDeadlineValueAndRejectsNegativeTimeouts,CommandProcessComponentTest#cancellingAnUnboundedCommandStopsTheOwnedTree,AndroidReleasePreflightComponentTest#controlledProcessSeparatesReadinessTimeoutAndOriginalFailure,BrowserToolchainComponentTest#missingOldAliasAndInterruptedToolsCannotPassOrMaskOriginalCauses,LauncherCapabilitiesComponentTest#requiredToolsResolveBeforeVersionProbesAndBeforeLauncherPreparation,LauncherCapabilitiesComponentTest#missingMalformedAndUnpinnedToolsAreRejectedBeforeExpensiveWork" -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:
         - atf.tests.browser.toolchain.BrowserToolchainComponentTest#javaAndMavenVersionsPrecedeBrowserPreparation
         - atf.tests.governance.documentation.release.rag.scope.AndroidReleasePreflightComponentTest#signedPreflightUsesOnlyTheExistingExactTransport
         - atf.android.AdbClientContractTest#acceptsTheExplicitNoDeadlineValueAndRejectsNegativeTimeouts
+        - atf.tests.governance.support.LauncherCapabilitiesComponentTest#requiredToolsResolveBeforeVersionProbesAndBeforeLauncherPreparation
       negative:
         - atf.android.process.CommandProcessComponentTest#cancellingAnUnboundedCommandStopsTheOwnedTree
         - atf.tests.governance.documentation.release.rag.scope.AndroidReleasePreflightComponentTest#controlledProcessSeparatesReadinessTimeoutAndOriginalFailure
         - atf.tests.browser.toolchain.BrowserToolchainComponentTest#missingOldAliasAndInterruptedToolsCannotPassOrMaskOriginalCauses
+        - atf.tests.governance.support.LauncherCapabilitiesComponentTest#missingMalformedAndUnpinnedToolsAreRejectedBeforeExpensiveWork
     paths:
       - atf-test-android/src/test/java/atf/android/AdbClientContractTest.java
       - atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistReleaseSmokeE2eTest.java
@@ -5813,6 +5815,7 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java
       - atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageUnitTest.java
       - atf-tests/src/test/java/atf/tests/governance/suites/AtfCollectionOwnershipComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/support/LauncherCapabilitiesComponentTest.java
       - atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java
       - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
       - atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1
