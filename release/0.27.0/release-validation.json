@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "publication": {
-    "state": "QUALIFIED",
+    "state": "PUBLISHED",
     "channel": "TEST",
     "repository": "crististefanita/whist",
     "accessMode": "AUTHENTICATED",
@@ -56,6 +56,10 @@
           "androidComponents": {
             "status": "PASS",
             "receipt": "reports/component/source-component-run.json"
+          },
+          "distributionDownload": {
+            "status": "PASS",
+            "receipt": "reports/distribution-verification.json"
           }
         }
       }
@@ -318,12 +322,12 @@
   "integrity": {
     "schemaVersion": 1,
     "kind": "OBSERVED_PAYLOAD_HASHES",
-    "observedUtc": "2026-12-08T23:07:09.172Z",
+    "observedUtc": "2026-12-08T23:12:22.385Z",
     "files": [
       {
         "path": "README.md",
-        "bytes": 372,
-        "sha256": "b77e03cc612134817f480288683dd223a2b276852db0b2bf565fd4501b34f2ce"
+        "bytes": 510,
+        "sha256": "ca11969e8bbeca9a13df7f84b340d7e110e1f8ac5088b835da2c205d163a7366"
       },
       {
         "path": "WhistLab-0.27.0.apk",
@@ -336,14 +340,19 @@
         "sha256": "5e630b1b6afffb6ac4f15acb7fd0417cfa5cdaa913734c3e7acd267ae8b3cb0d"
       },
       {
-        "path": "release-notes.template.md",
-        "bytes": 960,
-        "sha256": "f4d0e6bad0b293042fe22373b0c88219ce100e453a266a9d81360b51595c2f87"
+        "path": "github-release.json",
+        "bytes": 873,
+        "sha256": "74f72dbc080a1aa500580525e46305e9f92e8f1510b59a0195960cabab3ed744"
+      },
+      {
+        "path": "release-notes.md",
+        "bytes": 988,
+        "sha256": "2b597c803c997686413468790664b0c32ae032caa857620822d99408204bdf66"
       },
       {
         "path": "release-presentation.json",
-        "bytes": 663,
-        "sha256": "a86289ac3179d2a9d4de8e2e6fbb9ff42ec57b49d74a99dd393f2e6b96cb2715"
+        "bytes": 679,
+        "sha256": "8e81c369ffa4c5c7c0f616cd17bcba6838a4266f7d68a6bbebc5f92c6beec9af"
       },
       {
         "path": "reports/README.md",
@@ -819,6 +828,11 @@
         "path": "reports/diagnostics/signing-compatibility.json",
         "bytes": 485,
         "sha256": "dcfb8d82fe8fcc98454a3d8ed5cbbdf5d96057af196a0fac27d0ecde04ba2ccb"
+      },
+      {
+        "path": "reports/distribution-verification.json",
+        "bytes": 650,
+        "sha256": "af48ab02497555ac9bee04490162a33e509eb0fc3069f90d8be89e88464c619a"
       },
       {
         "path": "reports/e2e/README.md",

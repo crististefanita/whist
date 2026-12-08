@@ -8,5 +8,5 @@
     "Verify score and checkpoint behavior in components and retain short Android release flows.",
     "Bind the release plan and reusable receipts to the pinned source, with separate review and download verification."
   ],
-  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/release/0.27.0/reports/README.md"
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/2518e411b6344001444c099f87cab75738b694bf/release/0.27.0/reports/README.md"
 }
