@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": 3,
+  "attempt": {
+    "id": "3836402f-2885-4ef6-9711-a23cdfb538cf",
+    "provenanceSha256": "eb9bdd4723aef9eb9512720c9e52f30b9f87f5e3887984f698c022c8d720b425"
+  },
+  "comparison": {
+    "baselineRelease": null,
+    "androidVersionMetadataOnly": false
+  },
+  "decisions": [
+    {
+      "group": "atf-validation",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "5e1fc85967c5c975db8b572e8efaaa35188ef623fc3454ac27f006c46979a234",
+      "tests": 19,
+      "reportSha256": "ecffb281675b74188f1e11ec639bc995e1d5135f395626cc7dda06dad2566c35",
+      "executionSha256": "7072e65cc1a332e2725963f427480219ac07caa5c1e664466bb9e6ad065a662d"
+    },
+    {
+      "group": "atf-test-android",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "6350d2a173c1119ec29bc4c8427502b4637d247f370f53c7f46a0470f219528a",
+      "tests": 314,
+      "reportSha256": "be428559abbe7ca2ef10d8aeac5bb4932f3995aff77f2cb8904a5c1e20b5bb01",
+      "executionSha256": "7a90af4c4afed6232e08e7315226c6ebf0cc33342068cd830bed5653d713a524"
+    },
+    {
+      "group": "atf-tests",
+      "decision": "INVALID",
+      "reason": "ENOENT: no such file or directory, lstat 'C:\\work\\whist_back\\rag-reader-live-20261206\\r270-launcher-verification\\components-w3-reuse13\\atf-tests'"
+    },
+    {
+      "group": "whist-lab-app-bidding",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "40d7f0f9c1412a0974e020aee8ce494fcc563a928a1b44db10a38dbf3e818164",
+      "tests": 255,
+      "reportSha256": "b3adf9177c444b3f819cc77bab2e895a2a7bf32d5771b3b23636c2abb299f78d",
+      "executionSha256": "dd0e89f0c66f37e648e05b7c5ee207b85fd5ecc909b3b50553d8a6c3f9e83bb2"
+    },
+    {
+      "group": "whist-lab-app-commands",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "40d7f0f9c1412a0974e020aee8ce494fcc563a928a1b44db10a38dbf3e818164",
+      "tests": 127,
+      "reportSha256": "78e0e12ab9d919a4ab7cc9b04a5eda7bedbb482496bad66a66c80b295b819c72",
+      "executionSha256": "afc7c2f890478b423c359297a63ca903b018ab8108f76187819a0deb95848e0b"
+    },
+    {
+      "group": "whist-lab-app-display",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "40d7f0f9c1412a0974e020aee8ce494fcc563a928a1b44db10a38dbf3e818164",
+      "tests": 107,
+      "reportSha256": "2c065e107d8e3d6667686e377223bda7b6729406871aaf48a22875c12fcf7e3c",
+      "executionSha256": "56e7ff698fa964e403ba1b6ccbe5189195f4187953855a1e6c315af1a3b7afd1"
+    },
+    {
+      "group": "whist-lab-app-history",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "40d7f0f9c1412a0974e020aee8ce494fcc563a928a1b44db10a38dbf3e818164",
+      "tests": 71,
+      "reportSha256": "ffd62bdc0a1465306a4ced48f2d7960f3e48a8cd0e7e79ac6c3b15627964936d",
+      "executionSha256": "e03f4ac8cdb6820b3195037d93597f6f903ea2de515f5fd6672c5ced309bba28"
+    },
+    {
+      "group": "whist-lab-app-achievements",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "40d7f0f9c1412a0974e020aee8ce494fcc563a928a1b44db10a38dbf3e818164",
+      "tests": 28,
+      "reportSha256": "6050f22ff163d6dd6695668c4a93fdea613bc4f1a245b8d6a9e12d6621b7e08a",
+      "executionSha256": "3e721ed5080b1ad38b475e96374066ec63a346f8c607c1c11b82d05cda6bd0d8"
+    },
+    {
+      "group": "whist-lab-app-atf-card-table-ui",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "40d7f0f9c1412a0974e020aee8ce494fcc563a928a1b44db10a38dbf3e818164",
+      "tests": 10,
+      "reportSha256": "270ef3cd1490c0a5f27aa99f509778fd33eb4cc647c2c094bfe702f25a7bf8d6",
+      "executionSha256": "95a05fd4498c1db4d9f7e23fdd1e0dad5413e234667b873b6c5c7ad2cd6bcf9a"
+    },
+    {
+      "group": "whist-lab-app-rules",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "40d7f0f9c1412a0974e020aee8ce494fcc563a928a1b44db10a38dbf3e818164",
+      "tests": 40,
+      "reportSha256": "35c761d2a043ffbdfe9b49b4d22a7b534b2db220b0980adea81302d98f099487",
+      "executionSha256": "f3948896282344455c14ba0ddb5b590801348325df68314b21b59ee67aa03297"
+    },
+    {
+      "group": "whist-lab-app-card-table-core",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "40d7f0f9c1412a0974e020aee8ce494fcc563a928a1b44db10a38dbf3e818164",
+      "tests": 48,
+      "reportSha256": "602c3dc2d03beb8345c2a9dfccf0c98351238ed431c0f3d67d6904df4444644c",
+      "executionSha256": "2d88c58e1ee246e9d11d0accf17708c422b4d8d66867cc927f7778c134e5c22d"
+    },
+    {
+      "group": "release-tools",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "e29ee586ee3c84172ccab237bb646c7c573a4bdf932466b29f0ad50d93c750a8",
+      "tests": 18,
+      "reportSha256": "039923a3183dbaeb5d28b00d59b8e691c744e2401a9114dbf5e5e9b43a597237",
+      "executionSha256": "7d9d69aff19fa64ada5e19456adc5e01331e4455cda6813a64836d45be9f91e8"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "decision": "INVALID",
+      "reason": "ENOENT: no such file or directory, lstat 'C:\\work\\whist_back\\rag-reader-live-20261206\\r270-launcher-verification\\components-w3-reuse13\\atf-tests-documentation'"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "decision": "INVALID",
+      "reason": "ENOENT: no such file or directory, lstat 'C:\\work\\whist_back\\rag-reader-live-20261206\\r270-launcher-verification\\components-w3-reuse13\\atf-tests-provenance'"
+    },
+    {
+      "group": "atf-tests-android",
+      "decision": "INVALID",
+      "reason": "ENOENT: no such file or directory, lstat 'C:\\work\\whist_back\\rag-reader-live-20261206\\r270-launcher-verification\\components-w3-reuse13\\atf-tests-android'"
+    },
+    {
+      "group": "atf-tests-github",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "81765d86ba88fcf652c556016c18e8909b70738eef948ed11ebbb58cfa1ed565",
+      "tests": 33,
+      "reportSha256": "8527fa272b508518c663ff9c73e07ef77e3ef1da83ae74590b5ba45d98755441",
+      "executionSha256": "34df5215b03918663932f9b5977bd153b75a28edfddcc131e7e9b8ba4af2bd22"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "decision": "INVALID",
+      "reason": "ENOENT: no such file or directory, lstat 'C:\\work\\whist_back\\rag-reader-live-20261206\\r270-launcher-verification\\components-w3-reuse13\\atf-tests-orchestration'"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-orchestration"
+      ],
+      "changedInputs": [
+        "atf-ui-browser/tests/trick-playback.mjs",
+        "config/documentation-editions.json",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "e1bad5f2b178bf8fdf48be2971a7aceeae731f7179f1c1002a11474225ca2d12",
+        "releaseSha256": "034e62ede1dcdea316f3635dace15399a683b7e7e1881e6190aea10279f05985",
+        "catalogSha256": "8ed7db3cfeacb6e8404c9f8d63518a2b899bd590998025f7f51adec1dca4ba94",
+        "identitySha256": "419dc88c17b19820df9d0c7b049f135fdc54c99f7ddd1370a5efc8fda93d3ff5"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-ui-browser/tests/trick-playback.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-android",
+            "atf-tests-orchestration"
+          ],
+          "status": "ADMITTED",
+          "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+          "evidence": [
+            {
+              "group": "atf-tests",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/TestChangeDomainComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-documentation",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-android",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/SharedPresentationComponentTest.java",
+                "atf-ui-browser/tests/shared-presentation.test.mjs",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            },
+            {
+              "group": "atf-tests-orchestration",
+              "chain": [
+                "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+                "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+                "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java",
+                "atf-ui-browser/tests/trick-playback.mjs"
+              ]
+            }
+          ],
+          "topologySha256": "14d5dce6616832a296ea1780314fabbffc0a660e02b9c20eb0b4a9bbfb1a1ceb",
+          "policySha256": "c75aa64b6c84613a6d4971fc24c8508ba5922b65acfe18207baa1ee869018156",
+          "readerSealsSha256": "5f8aab458f47d981374c7836ae4b565394020d7db9a34949f2b07f078c5734ca"
+        }
+      ],
+      "componentEvidenceOrigin": "40d7f0f9c1412a0974e020aee8ce494fcc563a928a1b44db10a38dbf3e818164",
+      "tests": 85,
+      "reportSha256": "869de158ab21dd535fb3b6364cda5107c0130d17bfafd9fbb59c388d336f7b2a",
+      "executionSha256": "5cbee2256f8eb38d4f4e057b1adc12bfdb57efc8b4c36c527967029d418ed038"
+    }
+  ]
+}

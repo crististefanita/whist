@@ -8,18 +8,18 @@ Catalogul urmărește ediția Android curentă și predecesoarea imediată. Un r
 
 ## Versiunea curentă
 
-[0.26.0 — Release Android](0.26.0/README.md) este publicat; descărcarea APK-ului și checksum-ul au trecut verificarea completă.
+[0.27.0 — Release Android](0.27.0/README.md) este publicat; descărcarea APK-ului și checksum-ul au trecut verificarea completă.
 
 ## Versiunea precedentă
 
-[0.25.0 — Release Android și dovezi](0.25.0/README.md) este ediția publicată imediat precedentă.
+[0.26.0 — Release Android și dovezi](0.26.0/README.md) este ediția publicată imediat precedentă.
 
 ## Versiuni disponibile
 
 | Versiune | Stare | Dosar |
 |---|---|---|
-| 0.26.0 | Publicat; APK și checksum verificate | [APK și dovezi](0.26.0/README.md) |
-| 0.25.0 | Ediția publicată precedentă | [APK și dovezi](0.25.0/README.md) |
+| 0.27.0 | Publicat; APK și checksum verificate | [APK și dovezi](0.27.0/README.md) |
+| 0.26.0 | Ediția publicată precedentă | [APK și dovezi](0.26.0/README.md) |
 
 ## Publicare și verificare
 
@@ -29,9 +29,9 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 
 | Ce verifici | Dovezi pentru release-ul Android curent |
 |---|---|
-| Descărcare și identitate | [APK semnat și note de release](0.26.0/README.md) · [SHA-256](0.26.0/WhistLab-0.26.0.apk.sha256) · [Recipisa descărcării](0.26.0/reports/distribution-verification.json) · [Manifestul release-ului](0.26.0/release-validation.json) |
-| Comportamentul componentelor | [Indexul suitelor de componentă](0.26.0/reports/component/README.md) leagă fiecare Extent de recipisa sa de execuție. |
-| Interacțiunea reală pe Android | [Indexul E2E Android](0.26.0/reports/e2e/README.md) leagă fluxurile, capturile inline și proveniența sursei originale. Rulările reutilizate și admise identifică același APK semnat. |
-| Ce a calificat release-ul | [Indexul complet al auditului](0.26.0/reports/README.md) · [Planul RAG](0.26.0/reports/qualification-plan.json) · [Manifestul intrărilor sursă](0.26.0/reports/apk-inputs.json) |
+| Descărcare și identitate | [APK semnat și note de release](0.27.0/README.md) · [SHA-256](0.27.0/WhistLab-0.27.0.apk.sha256) · [Recipisa descărcării](0.27.0/reports/distribution-verification.json) · [Manifestul release-ului](0.27.0/release-validation.json) |
+| Comportamentul componentelor | [Indexul suitelor de componentă](0.27.0/reports/component/README.md) leagă fiecare Extent de recipisa sa de execuție. |
+| Interacțiunea reală pe Android | [Indexul E2E Android](0.27.0/reports/e2e/README.md) leagă fluxurile, capturile inline și proveniența sursei originale. Rulările reutilizate și admise identifică același APK semnat. |
+| Ce a calificat release-ul | [Indexul complet al auditului](0.27.0/reports/README.md) · [Planul RAG](0.27.0/reports/qualification-plan.json) · [Manifestul intrărilor sursă](0.27.0/reports/apk-inputs.json) |
 
 [Strategia de testare](../docs/testing/README.md) se aplică fiecărei ediții. Acest dosar păstrează build-ul semnat și dovezile admise pentru el. Verificările ulterioare pe sursă au propriile recipise de execuție.
