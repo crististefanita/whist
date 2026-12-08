@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import {runInNewContext} from 'node:vm';
-
 /** Shared shell contract promoted from the delivered Rentz AI/human handoff regression. */
 export async function verifyTrickPlayback(shell) {
   const start = shell.indexOf('async function playCards(');
@@ -32,7 +31,7 @@ for (const count of [3, 4, 5, 6]) for (const reduced of [false, true]) for (cons
     markSeat:(node,active)=>{if(active) life.push("active:"+seats.indexOf(node));},
     applySeatFacts:()=>{},playedCard:play=>play,placePlayed:()=>{},
     state:{view:{seats}},setup:{},collectionFace:()=>{},
-    requestAnimationFrame:callback=>callback(),setTimeout:(callback,delay)=>{life.push("wait:"+delay);callback();},
+    nextDisplayFrame:async()=>{life.push("frame");},setTimeout:(callback,delay)=>{life.push("wait:"+delay);callback();},
     collect:(_stage,value)=>{collected=value;life.push("collect");return {done};}};
   const run = runInNewContext("(" + source.trim() + ")", vm)(steps);
   for (let turn=0;turn<64 && !collected;turn++) await Promise.resolve();
@@ -41,7 +40,8 @@ for (const count of [3, 4, 5, 6]) for (const reduced of [false, true]) for (cons
   check(context+": next view cannot clear the held trick", 1, life.filter(x=>x==="clear").length);
   check(context+": every actor is marked before its card appears", true,
     order.every(seat=>life.indexOf("active:"+seat)<life.indexOf("card:"+seat)));
-  check(context+": automated cards keep shared first-frame delay", count-1, life.filter(x=>x==="wait:550").length);
+  const automatedWaits = life.flatMap((step, index) => step === "wait:550" ? [life[index - 1]] : []);
+  check(context+": automated cards keep shared first-frame delay", Array(count - 1).fill("frame"), automatedWaits);
   check(context+": own card leaves the fan once", 1, life.filter(x=>x==="hand-remove").length);
   release(); await run;
   check(context+": table clears only after collection completes", 0, visible.length);

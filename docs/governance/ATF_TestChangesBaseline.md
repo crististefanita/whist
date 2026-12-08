@@ -5843,3 +5843,25 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Shared playback frame clock</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-027-TRICK-PLAYBACK
+    status: VERIFIED
+    base: 27dfcc6d57224df957a12145fd8b6afdd33cda2e
+    expires: 2027-01-06
+    reason: Exercise delivered trick playback with a deterministic next-frame boundary and retain the independent rejection of premature trick clearing.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=SharedPresentationComponentTest#scoreTextAdapterKeepsLocalizedActionsAtLargerWebSizes+trickPlaybackRejectsPrematureClearingAndKeepsCollectionOrigins" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest#scoreTextAdapterKeepsLocalizedActionsAtLargerWebSizes
+      negative:
+        - atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest#trickPlaybackRejectsPrematureClearingAndKeepsCollectionOrigins
+    paths:
+      - atf-ui-browser/tests/trick-playback.mjs
+```
+
+</details>
