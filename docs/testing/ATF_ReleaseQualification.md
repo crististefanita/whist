@@ -4,7 +4,7 @@
 
 Dosarul candidat grupează planul, rezultatele și rapoartele pentru un APK identificat. Pregătește-l în afara copiei de lucru. Dosarul activ se schimbă după calificare, conform [politicii de retenție](../platform/ATF_ReleaseRetention.md).
 
-Publică sursa calificată pe `main` și fixează tagul versiunii pe commitul verificat.
+Ramura oficială a proiectului este `main`. Publică acolo sursa calificată și fixează tagul versiunii pe commitul verificat.
 
 ## Harta mecanismelor
 
