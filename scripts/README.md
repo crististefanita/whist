@@ -24,6 +24,18 @@ This directory coordinates operations across modules: checks, application builds
 - Release payload bytes are staged only for groups that declare a release snapshot; every run retains the complete release hash inventory and verifies live release bytes before and after execution.
 - Results stay in the configured external evidence directory.
 
+## Reading a component rerun
+
+Use `component-reuse.json` for the decision and `timing.json` for the cost. The decision applies to a selected group.
+
+| Decision | Read the evidence |
+|---|---|
+| `REUSE` | Follow the recorded origin to the original execution receipt, Extent report and declared recovery artifacts. |
+| `RUN` | Read `affectedInputs` to identify the changed inputs that belong to this group. |
+| `INVALID` | Read the recorded error and the prior evidence path. A missing original requires a fresh run for that group. |
+
+Before passing a continuation to `-ReuseFrom`, check the originals for the groups you expect to carry forward. Keep their source and dependency identities with the report. [Evidence contract](../docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence) · [Whist 0.28.0 findings](../docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
+
 ## Responsibilities
 
 ```mermaid

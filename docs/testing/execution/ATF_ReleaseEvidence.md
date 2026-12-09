@@ -192,6 +192,7 @@ User-visible flow changes require focused E2E for the affected flow. Achievement
 
 - Platform gates require hash-linked receipts for components, APK build, identity and signature.
 - Published qualification requires a verified download in the declared mode: `AUTHENTICATED` or `ANONYMOUS`.
+- The [launcher capability probe](../../../scripts/AtfLauncherCapabilities.ps1) checks tool availability in component qualification. Unmapped scripts retain the conservative native selection.
 - Unchanged flow: E2E can remain `NOT_RUN` with explicit justification.
 - Changed flow: require passing E2E evidence for its selected groups.
 - `NOT_RUN` never counts as a passing result.

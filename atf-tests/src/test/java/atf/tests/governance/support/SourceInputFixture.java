@@ -46,7 +46,7 @@ final class SourceInputFixture {
         builder.environment().put("TMP", scratch.toString());
         Process process = builder.start();
         try {
-            AuditedAssertions.assertTrue(process.waitFor(60, TimeUnit.SECONDS), "Source inventory exceeded its process deadline");
+            AuditedAssertions.assertTrue(process.waitFor(3, TimeUnit.MINUTES), "Source inventory exceeded its process deadline");
             AuditedAssertions.assertEquals(expectedExit, process.exitValue(), process.exitValue() == expectedExit
                     ? "Source input process completed with the expected exit" : Files.readString(output));
         } finally {

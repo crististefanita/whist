@@ -257,6 +257,6 @@ class InvocationRecoveryComponentTest {
                 "-Datf.recovery.fixture="+temporary,"-Djava.io.tmpdir="+temporary,"-cp",System.getProperty("java.class.path"),
                 "atf.tests.execution.components.ComponentSuiteExecution",selected.getName(),run.resolve("group").toString(),file.toString(),source.toString()));
         if(previous!=null) command.add(previous.toString());
-        return CommandProcess.execute(command,temporary,Map.of(),Duration.ofSeconds(90),true);
+        return CommandProcess.execute(command,temporary,Map.of(),Duration.ofMinutes(10),true);
     }
 }

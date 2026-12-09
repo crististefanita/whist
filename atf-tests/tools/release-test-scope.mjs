@@ -42,6 +42,7 @@ function classify(file, metadataOnly, hasRulesComponents) {
     if (pattern.test(projected)) return {rule, e2eGroups};
   }
   if (file === 'pom.xml' || nonProduct.test(file) || testConfiguration.test(file) || testLaunchers.test(file)
+      || file === 'scripts/AtfLauncherCapabilities.ps1'
       || file === android + 'gradle/component-audit.gradle'
       || file === android + 'gradle/app-component-collections.gradle' || isStandaloneGovernanceLauncher(file)) {
     return {rule: 'non-runtime', e2eGroups: []};

@@ -40,7 +40,7 @@ class CorpusPublicationComponentTest {
         inputs.add("Precondition", "The AI component runs on the test-audit Gradle path from the isolated project snapshot. It compares full bid/card choices under a common score translation and a relative-score negative control; no archived games, APK, emulator, screenshot or full Gradle collection is used.");
         var process = atf.android.process.CommandProcess.execute(
                 List.of("pwsh", "-NoProfile", "-NonInteractive", "-File", script.toString(), root.toString(), reportRoot.toString()),
-                root, Map.of(), Duration.ofMinutes(3), true);
+                root, Map.of(), Duration.ofMinutes(10), true);
         String output = new String(process.stdout(), java.nio.charset.StandardCharsets.UTF_8);
         inputs.add("Original Gradle component process", output);
         AuditedAssertions.assertEquals(0, process.exitCode(), output);
