@@ -45,7 +45,7 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 - **Checkpoint-uri.** Păstrați duratele măsurate în dosarul execuției. [Contractul de reluare RAG](../testing/execution/ATF_QualificationExecution.md#reluarea-etapelor-validate)
 - **Reutilizare.** Verificați topologia și sigiliile cititorilor. O verificare eșuată selectează toate colecțiile ATF.
-- **Limite.** JVM de probă 5 min · lot 5 min · Gradle independent 6 min. Verificați codurile de ieșire, reluările și rapoartele originale.
+- **Limite.** JVM de probă 10 min · lot 5 min · Gradle independent 6 min. Verificați codurile de ieșire, reluările și rapoartele originale.
 
 ## Documentația executabilă a produsului
 

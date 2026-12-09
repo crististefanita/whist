@@ -188,7 +188,7 @@
     "atf-tests/src/test/java/atf/tests/execution/jvm/ComponentJvmLauncherComponentTest.java": "6fa0ddb81345f033d5468a2e21bf76ddbe64a8c1168efff3a2d63b38442cc2e0",
     "atf-tests/src/test/java/atf/tests/execution/proofs/BatchProofRecoveryFixture.java": "2b7062dea90ebb448c626b828ba0220d63b6df385cae484c8f049f1844b3c475",
     "atf-tests/src/test/java/atf/tests/execution/proofs/ProofRecoveryFixture.java": "832860739dcba0e57c59cc6f09727027f55997015635b2716e438e6c5fa18b0e",
-    "atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java": "75cdee08378cde81674d30750bb64d8ebed97b63a7bcc669e3b1cd1ace078bdb",
+    "atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java": "375d44774b63a45925d7ccdd7c366b5ede941f0d1fb38021192c3163ab4c98cc",
     "atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRun.java": "db4c9235833214b8612780870a8addb334a7d40cad67221e7378b25b4927433b",
     "atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofSelectors.java": "897dba31cd3e9043b2d50f67b709c09118a7fd3c040b01b393f908de04958f42",
     "atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java": "0c278219cd9de443e9d29e48e72beb8241b246e7749c15bea822f727ecba00da",
