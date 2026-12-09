@@ -6,6 +6,7 @@ import atf.tests.reporting.GameReportAudit;
 import atf.testkit.assertions.AuditedAssertions;
 import atf.tests.governance.support.GovernanceProject;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,6 +15,8 @@ import static atf.tests.governance.documentation.release.rag.scope.NodeReleaseCo
 
 @AtfComponentTest
 class ComponentEvidenceScopeComponentTest {
+    private static final Duration PROCESS_TIMEOUT = Duration.ofSeconds(30);
+    private static final Duration PUBLICATION_TIMEOUT = Duration.ofMinutes(2);
 
     @Test @ExtendWith(GameReportAudit.class)
     void boundReusePublishesTheAttemptAndPreservesOriginalPlanBytes(ComponentInputs inputs) throws Exception {
@@ -33,12 +36,12 @@ class ComponentEvidenceScopeComponentTest {
         Path root = GovernanceProject.locateProjectRoot();
         return runNode(List.of("node", "--test", "--test-name-pattern", scenario,
                         root.resolve("atf-tests/tools/prepare-component-reuse.test.mjs").toString()),
-                root, value -> inputs.add("Attempt binding and report-copy observations", value));
+                root, PUBLICATION_TIMEOUT, value -> inputs.add("Attempt binding and report-copy observations", value));
     }
 
     @Test @ExtendWith(GameReportAudit.class)
     void modernCompilerPointersAndLegacyInputsPreserveSealsAndExplicitRefusals(ComponentInputs inputs) throws Exception {
-        String output=runContracts(value->inputs.add("Original compiler admission observations",value),"component-maven-reuse.test.mjs");
+        String output=runContracts(PUBLICATION_TIMEOUT, value->inputs.add("Original compiler admission observations",value),"component-maven-reuse.test.mjs");
         AuditedAssertions.assertTrue(output.contains("modern emitted pointer and qualified context"),"The actual pointer writer and reader agree on the current schema");
         AuditedAssertions.assertTrue(output.contains("modern context omissions, foreign identities"),"Modern context and original output seals are admitted independently");
         AuditedAssertions.assertTrue(output.contains("changed compiler inputs and unverified workspaces reject"),"Legacy compatibility preserves all original negative controls");
@@ -55,7 +58,7 @@ class ComponentEvidenceScopeComponentTest {
 
     @Test @ExtendWith(GameReportAudit.class)
     void documentationDriftReadmitsOnlyUnchangedOwnersAndPreservesRejectedEvidence(ComponentInputs inputs) throws Exception {
-        String output = runContracts(
+        String output = runContracts(PUBLICATION_TIMEOUT,
                 value -> inputs.add("Original owner decisions, snapshot capture and rejection outcomes", value),
                 "atf-component-ownership.test.mjs", "component-source-check.test.mjs");
         AuditedAssertions.assertTrue(output.contains("documentation drift readmits six unchanged owners"),
@@ -72,7 +75,7 @@ class ComponentEvidenceScopeComponentTest {
     void literalMavenRootsKeepSharedProvidersAndRejectUnknownOrUnboundRecipes(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = runNode(List.of("node", "--test", root.resolve("atf-tests/tools/component-compiler-scope.test.mjs").toString()),
-                root, value -> inputs.add("Literal POM, build-helper, profile resource and recipe rejection observations", value));
+                root, Duration.ofSeconds(100), value -> inputs.add("Literal POM, build-helper, profile resource and recipe rejection observations", value));
         AuditedAssertions.assertTrue(output.contains("Literal Maven compiler scope observations:"), "Compiled providers and resources remain in the key");
         AuditedAssertions.assertTrue(output.contains("Compiler scope rejection observations:"), "Unknown recipes fall back; unbound and indirect recipes are rejected");
     }
@@ -81,7 +84,7 @@ class ComponentEvidenceScopeComponentTest {
     void selectorsAreValidatedBeforePreparationAndOnlyReleaseOwnersStageReleaseBytes(ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String output = runNode(List.of("node", "--test", root.resolve("atf-tests/tools/component-selection.test.mjs").toString()),
-                root, value -> inputs.add("Pre-staging selector and release-payload admission observations", value));
+                root, Duration.ofSeconds(40), value -> inputs.add("Pre-staging selector and release-payload admission observations", value));
         AuditedAssertions.assertTrue(output.contains("Component selection admission observations:"),
                 "Unknown and duplicate groups fail before a run can create staging output");
         AuditedAssertions.assertTrue(output.contains("\"bidOnlyIncludesRelease\":false"),
@@ -140,13 +143,13 @@ class ComponentEvidenceScopeComponentTest {
         inputs.add("Fixture execution", "One preparation process and at most two sequential launcher attempts, observed through their exit status and output.");
         String output = runNode(List.of("node", "--test", "--test-name-pattern", scenario,
                 root.resolve("atf-tests/tools/component-proof-compiler-reuse.test.mjs").toString()),
-                root,
+                root, PUBLICATION_TIMEOUT,
                 value -> inputs.add("Controlled compiler and proof observations", value));
         AuditedAssertions.assertTrue(output.contains(scenario), "The named compiler/proof boundary executed: " + scenario);
     }
 
     @Test void disposablePackageRegistrationReconcilesObservedBytesAndPreservesTheOriginalCause() throws Exception {
-        String output = runContracts("android-package-registration.test.mjs", "android-user-readiness.test.mjs", "documentation-editions.test.mjs");
+        String output = runContracts(PUBLICATION_TIMEOUT, "android-package-registration.test.mjs", "android-user-readiness.test.mjs", "documentation-editions.test.mjs");
         AuditedAssertions.assertTrue(output.contains("7 controlled package-registration outcomes"),
                 "The isolated-user gate covers completion after timeout, missing registration and wrong APK bytes.");
         AuditedAssertions.assertTrue(output.contains("bounded transition observations"),
@@ -156,13 +159,13 @@ class ComponentEvidenceScopeComponentTest {
     }
 
     @Test void currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords() throws Exception {
-        String output = runContracts("check-current-documentation-editions.test.mjs");
+        String output = runContracts(PROCESS_TIMEOUT, "check-current-documentation-editions.test.mjs");
         AuditedAssertions.assertTrue(output.contains("current editions require matching reviewed prose and records on both branches"),
                 "The current-pair control accepts the reviewed pair and detects drift in either edition.");
     }
 
     @Test void nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary() throws Exception {
-        String output = runContracts("release-test-scope.test.mjs", "github-release-retention.test.mjs",
+        String output = runContracts(PROCESS_TIMEOUT, "release-test-scope.test.mjs", "github-release-retention.test.mjs",
                 "workflow-test-change-admission.test.mjs");
         AuditedAssertions.assertTrue(output.contains("Gradle component checkpoint and audit changes keep qualification offline"),
                 "A change limited to Gradle reporting must select offline qualification.");
@@ -187,13 +190,13 @@ class ComponentEvidenceScopeComponentTest {
     }
 
     @Test void sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers() throws Exception {
-        String output = runContracts("release-test-scope.test.mjs");
+        String output = runContracts(PROCESS_TIMEOUT, "release-test-scope.test.mjs");
         AuditedAssertions.assertTrue(output.contains("shared Gradle dependencies invalidate their consumers and unknown paths fail closed"),
                 "Shared dependency and unowned path changes rerun all affected component selections.");
     }
 
     @Test void componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot() throws Exception {
-        String output = runContracts("prepare-component-reuse.test.mjs", "qualification-temp-root.test.mjs");
+        String output = runContracts(PUBLICATION_TIMEOUT, "prepare-component-reuse.test.mjs", "qualification-temp-root.test.mjs");
         AuditedAssertions.assertTrue(output.contains("documentation and separate test-harness changes reuse unaffected Gradle game components"),
                 "The Extent component group must include the precise dependency-scope regression");
         AuditedAssertions.assertTrue(output.contains("after interruption only the completed successful suites are imported"),
@@ -221,7 +224,7 @@ class ComponentEvidenceScopeComponentTest {
     }
 
     @Test void githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation() throws Exception {
-        String output = runContracts("publish-github-release.test.mjs");
+        String output = runContracts(PUBLICATION_TIMEOUT, "publish-github-release.test.mjs");
         AuditedAssertions.assertTrue(output.contains("lost create response recovers from authenticated pages"),
                 "The component report covers draft recovery without tag lookup.");
         AuditedAssertions.assertTrue(output.contains("rotation denies a stale README, missing download, wrong bytes or changed main"),
@@ -231,7 +234,7 @@ class ComponentEvidenceScopeComponentTest {
     }
 
     @Test void localReleaseSyncKeepsOnlyQualifiedPublishedBytesAndRejectsLocalEdits() throws Exception {
-        String output = runContracts("local-release-sync.test.mjs");
+        String output = runContracts(PUBLICATION_TIMEOUT, "local-release-sync.test.mjs");
         AuditedAssertions.assertTrue(output.contains("materializes only the current published release and preserves bytes"),
                 "The local release copy preserves the current manifest and payload.");
         AuditedAssertions.assertTrue(output.contains("refuses unpublished proof, a modified candidate, and unknown local data"),
@@ -243,7 +246,7 @@ class ComponentEvidenceScopeComponentTest {
         String program = "process.stdout.write('x'.repeat(128 * 1024), "
                 + "() => process.stderr.write('y'.repeat(128 * 1024), "
                 + "() => process.stdout.write('\\n' + process.cwd())));";
-        String output = runNode(List.of("node", "-e", program), directory);
+        String output = runNode(List.of("node", "-e", program), directory, PROCESS_TIMEOUT);
         int separator = output.lastIndexOf('\n');
         AuditedAssertions.assertEquals(2 * 128 * 1024, separator, "The child can write beyond both pipe capacities");
         AuditedAssertions.assertEquals(directory.toRealPath(), Path.of(output.substring(separator + 1)).toRealPath(),
@@ -253,7 +256,7 @@ class ComponentEvidenceScopeComponentTest {
     @Test void nonZeroNodeExitKeepsTheChildDiagnostic() throws Exception {
         Path directory = GovernanceProject.locateProjectRoot();
         var failure = AuditedAssertions.assertThrows(AssertionError.class, () -> runNode(List.of("node", "-e",
-                "process.stderr.write('controlled Node failure'); process.exitCode = 7;"), directory));
+                "process.stderr.write('controlled Node failure'); process.exitCode = 7;"), directory, PROCESS_TIMEOUT));
         AuditedAssertions.assertTrue(failure.getMessage().contains("controlled Node failure"),
                 "The failed contract preserves its original stderr");
     }
