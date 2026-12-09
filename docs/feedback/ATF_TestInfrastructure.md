@@ -43,11 +43,9 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 | Android | Measure lease waiting, profile preparation, transport and scenario execution separately. Correlate the active window to attribute interference from another game correctly. [Android acceptance](platform/ATF_Android.md) |
 | Reports | Measure evidence collection and handoff separately from execution on the same invocation inventory. [Reporting register](ATF_Reporting.md) |
 
-The [RAG resume contract](../testing/execution/ATF_QualificationExecution.md#resume-validated-steps) defines checkpoints and snapshot reuse. Concrete execution timelines belong to the external run dossier.
-
-Reuse checks both the dependency topology and the reader body seals. If either check fails, selection keeps every ATF collection.
-
-Allow two minutes per proof JVM, five per batch wrapper and six for the independent Gradle fixture. Exit codes, failed-body replay and original report checks still decide the result.
+- **Checkpoints.** Record execution timings in the run dossier. [RAG resume contract](../testing/execution/ATF_QualificationExecution.md#resume-validated-steps)
+- **Reuse.** Admit the topology and reader seals. A failed admission selects every ATF collection.
+- **Fixture limits.** Proof JVM 2 min · batch 5 min · independent Gradle 6 min. Check exit codes, retries and original reports.
 
 ## Executable product documentation
 
