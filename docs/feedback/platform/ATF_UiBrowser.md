@@ -8,7 +8,8 @@
 
 ## Qualification on the same device
 
-The fractional-height bridge and the public-browser two-hand sanity pass. The [display contract](../../testing/components/ATF_DisplayComponents.md) owns integer normalization and visible-viewport coordinates.
+- **Fractional viewport height.** The display contract defines integer normalization and visible viewport coordinates. [Display contract](../../testing/components/ATF_DisplayComponents.md)
+- **Recorded browser sanity.** Edge mobile emulation passed two hands at 393 × 819 and 1.25× text in RO. The receipt identifies the original source and browser. [Original receipt](../../../release/WEB/e2e/table-sanity/execution.json)
 
 Same-device Android Chrome acceptance remains open; desktop mobile emulation does not close that boundary.
 
@@ -39,25 +40,34 @@ Whist shares native seat, card and animation policies. Preserve that boundary an
 - The [viewport policy](../../../atf-ui-browser/src/main/web/viewport.mjs) derives one proportional fit from usable height, width and required logical content. [The DOM adapter](../../../atf-ui-browser/src/main/web/surface-fit.mjs) fits menus and dialogs, pages long content and follows keyboard offsets. Published packages remain immutable.
 - Explicit typography roles and [native/Web components](../../../atf-ui-browser/tests/ro/cardtable/browser/WhistSurfaceContract.java) govern frames, cards, commands and the reserved action-label band. Collection overlays and AutoGame changes must not trigger fitting callbacks.
 
-**Required direction**
+**Required behavior**
 
-1. Preserve the APK's proportions through one measured fit of the complete scene, including text inside seats, cards, header, help, dropdowns and score tables. Normalize native pixels by density and system insets. Phones use actual useful CSS dimensions; desktop magnifies a native-calibrated reference. Avoid independent font increases, unrelated breakpoint constants or clipping content to hide overflow.
-2. Bidding, play, menus and every non-history dialog fit usable height without vertical scrolling. Rules, achievement groups and rankings use bounded pages; score history is the sole internal vertical-scroll exception. Preserve complete text, input fields, navigation and manual choices.
-3. Keep frames fixed between bidding, play, collection and successive hand sizes. Verify the upper frames at four seats and the lower frames at five seats, including unknown and two-digit facts. Fitted text must retain its intrinsic height as in the APK; legacy multiline CSS must not reach nested fitted ink. Localized play labels sit above frames in bands reserved for both phases. Three-player variants must not intersect labels, bids, frames or the human hand.
-4. Retain the native horizontal hand gesture for dense cards. Test first/last-card access rather than forcing all 17 cards into a narrow viewport by reducing their indices.
-5. Select native policy from useful viewport height, then fit intrinsic scene demand. Keep minimum board reservation separate from allocated slack and old absolute-child bounds. Measure successive hands, not only several tricks in one hand; retain original failing traces when a validator is corrected.
+| Surface | Contract |
+|---|---|
+| Scale | Apply one measured fit to the full scene, including seat text, cards, header, help, selects and score tables. Normalize APK coordinates by density and system insets. Use the actual usable CSS viewport on phones and magnify a native-calibrated reference on desktop. Keep relative font sizes and content intact. |
+| Overflow | Fit bidding, play, menus and dialogs in the usable height. Page rules, achievement groups and rankings while keeping text, fields, navigation and manual choices available. Score history alone can scroll vertically inside its panel. |
+| Seats and action labels | Keep frames fixed from bidding through play and collection, including successive hand sizes. Check unknown and two-digit values, the four-player upper frames and five-player lower frames. Reserve the localized action band in both phases and check for collisions with bids, frames and the human hand in three-player variants. |
+| Dense hand | Preserve the horizontal gesture and access to the first and last cards in a 17-card hand while keeping indices readable. |
+| Fit inputs | Select the native policy by usable height and measure the scene's intrinsic demand. Track minimum board reservation, allocated slack and absolute child bounds separately. Preserve intrinsic label height and isolate fitted labels from legacy multiline CSS. Keep the original failing trace when correcting a validator. |
 
 [The shared phase contract](../../testing/components/ATF_TableContinuity.md) owns legal combinations for 3–6 players, every actor and every winner through native/Web adapters. Keep the screenshot-free matrix in components and few illustrated E2E journeys; physical native acceptance remains separate.
 
-**Closure evidence**
+**Reusable evidence**
 
-- [Components](../../../atf-ui-browser/tests/responsive-surface.test.mjs) cover fixed-height menus/dialogs, paging, callback isolation, localized labels and 1.0×/1.3× text through a controlled HTTP boundary. [Real-engine checks](../../../atf-ui-browser/tests/responsive-game.mjs) retain the same hand across resizing and language changes; neither suite claims native APK acceptance.
-- Record page/panel scroll ranges and all visible bounds. Include compact and desktop profiles, three-player labels and dense hands. Hidden scrollbars or a single one-card picture cannot establish this contract.
-- Keep one primary illustrated E2E report with few representative journeys at a readable resolution and record each deposit's before/after comparisons, including AI-to-human handoffs. Components own resolution, text-scale and anchor combinations without screenshots. The [intrinsic handoff regression](../../../atf-ui-browser/tests/seat-handoff.test.mjs) covers prepared/mounted frames and inherited bottom anchors. The [table phase trace](../../../atf-ui-browser/tests/table-continuity.test.mjs) checks bidding, AI handoff, human card deposit and collection across three to six seats, plus successive 8-, 5- and 1-card deals; it rejects one-unit drift in a later deal and rejects AI-owned deposits as human-hand removal evidence. The reporting component owner captures the original TAP transcript in Extent without screenshots. Keep physical acceptance open and retain individual frame, fact-row and deposited-face assertions in the [Web dossier](../../../release/WEB/README.md).
-- Compare intrinsic seat measurements and native heading/frame reserves, not only rectangles produced from identical injected heights. Verify dropdown options inherit the selected-value role and score columns preserve bid, won tricks, hand delta and cumulative total with balanced native typography. Dialog fitting must not apply text scale twice.
-- Verify paging-label contrast and compact outlines in Achievements, rankings and help, in both languages and enabled/disabled states. Keep Previous/Next separate from Close; check real dismissal as well as the labels. Preserve compatible headers, trump text, seat rows and fitted ink during AI/human handoffs, with unchanged hand nodes, scroll and deposited faces. [Hand ownership](../../../atf-ui-browser/tests/hand-lifecycle.test.mjs) and [delayed layout checks](../../../atf-ui-browser/tests/layout-delivery.test.mjs) isolate stale callbacks, including font completion before layout. Stable outer rectangles alone do not establish paint continuity. Confirm the reported visual motion at three to six seats before closing physical acceptance.
-- Render the same saved checkpoint and home/setup menus in APK and Chrome on one Android device. Compare a compact profile, RO/EN and normal/enlarged text; add a desktop browser profile without repeating complete matches at every size.
-- Extent includes viewport, density, browser/APK identity, text sizes, bounds, scroll verdicts and visible game facts, with inline captures. Keep native acceptance open until the physical comparison passes.
-- Treat a partial native instrumentation run as incomplete when any widget reports an error, even if its assertion-failure count is zero. Identify the APK/test artifact before attributing its results to current source.
+| Layer | What it covers |
+|---|---|
+| HTTP and engine components | [Surface checks](../../../atf-ui-browser/tests/responsive-surface.test.mjs) cover fixed-height dialogs, paging, callback isolation, localized labels and 1.0×/1.3× text. [Real-engine checks](../../../atf-ui-browser/tests/responsive-game.mjs) retain the same hand across resizing and language changes. |
+| Geometry components | [Intrinsic handoffs](../../../atf-ui-browser/tests/seat-handoff.test.mjs) cover prepared/mounted frames and inherited bottom anchors. The [phase trace](../../../atf-ui-browser/tests/table-continuity.test.mjs) covers 3–6 seats and successive 8-, 5- and 1-card deals, including later-deal frame drift and the ownership of played cards. Extent retains the original TAP transcript without screenshots. |
+| Lifecycle components | [Hand ownership](../../../atf-ui-browser/tests/hand-lifecycle.test.mjs) and [delayed layout](../../../atf-ui-browser/tests/layout-delivery.test.mjs) isolate stale callbacks, including font completion before layout. |
+| Illustrated E2E | The [Web dossier](../../../release/WEB/README.md) holds a short representative journey with before/after deposit checks, AI-to-human handoffs and assertions for frames, fact rows and deposited faces. |
+
+**Remaining acceptance**
+
+| Surface | Required observation |
+|---|---|
+| Layout and text | Record visible bounds and scroll ranges on compact and desktop profiles. Include three-player labels and dense hands. Compare intrinsic seat sizes and native heading/frame reserves. Confirm that options inherit the selected-value text role, dialogs apply text scale once, and score cells distinguish bid, tricks, hand delta and total. |
+| Paging and paint | Verify compact outlines, contrast and actual dismissal in both languages and enabled/disabled states. Keep Previous/Next distinct from Close. At 3–6 seats compare headers, trump, seat rows, painted text, hand nodes, scroll and deposited faces across AI/human handoffs. |
+| Same-device comparison | Open the same saved checkpoint and home/setup menus in the APK and Chrome on one Android device. Use a compact profile, RO/EN and normal/enlarged text. Add a desktop browser profile. Capture viewport, density, browser/APK identity, text, bounds, scroll verdicts and visible game facts in Extent with inline images. |
+| Verdict | Leave native acceptance open while the paired comparison is pending or any widget reports an error, even with zero assertion failures. Record the APK and test artifact identities before interpreting the result. |
 
 Use Chess Web's explicit typography and viewport-derived limits as design references, retaining Whist's own engine and adapter ownership. WEB-07 and WEB-11 remain separate flow and glyph criteria.

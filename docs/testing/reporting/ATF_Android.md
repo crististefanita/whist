@@ -8,12 +8,13 @@ Publication provides a standalone presentation of the declared scope, original i
 
 ```mermaid
 flowchart LR
-    ACTION[Real action] -->|produce| OBS[Observation]
-    OBS -->|checks through the oracle| ASSERT[Evaluated comparison]
-    ACTION -->|belongs to| CHECK[Checkpoint]
+    ACTION["Action"] -->|produces| OBS["Observation"]
+    OBS -->|supplies actual value| ASSERT["Evaluated comparison"]
+    ORACLE["Independent expectation"] -->|supplies expected value| ASSERT
+    ACTION -->|belongs to| CHECK["Checkpoint"]
     ASSERT -->|belongs to| CHECK
-    IMAGE[Original PNG] -->|belongs to| CHECK
-    CHECK -->|publish by API| HTML[Standalone HTML]
+    IMAGE["Original PNG"] -->|belongs to| CHECK
+    CHECK -->|publishes through the API| HTML["Standalone HTML"]
 ```
 
 <details>
@@ -48,34 +49,42 @@ flowchart LR
 
 ## Action, observation and result
 
-The action table shall keep the operation dispatched, the semantic target, wait, observation, duration and outcome. The comparison table shall keep ASSERTION, EXPECTED, ACTUAL and RESULT for the assessment performed once only.
-
-- ADB is the source of the Android capture, and UI Automator provides the hierarchy.
-- The browser inspecting HTML is the report auditor.
-- An accepted command and a correct semantic transition have distinct criteria.
-- OBSERVE describes a state without inventing an input.
-- HTTP, SQL, component comparisons and UI actions use the semantic surface of the actual fact.
-- Titles and summaries shall not substitute for detailed comparisons.
+| Record | What it preserves |
+|---|---|
+| Action | The operation dispatched, semantic target, wait, observation, duration and outcome. |
+| Observation | State seen through the relevant interface. ADB supplies the Android capture and UI Automator supplies the hierarchy. `OBSERVE` records state without sending input. |
+| Comparison | `ASSERTION`, `EXPECTED`, `ACTUAL` and `RESULT` for one evaluated assertion. An accepted command and a correct state transition have separate criteria. |
+| Report audit | The browser inspects the generated HTML. Detailed comparisons stay with the original HTTP, SQL, component or UI case. |
 
 <a id="checkpoint-transaction"></a>
 
 ### Checkpoint transaction
 
-The [coordinator](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) fully validates a checkpoint before changing action ownership. The [journal](../../../atf-test-android/src/test/java/atf/android/e2e/support/journal/AndroidUiFlowJournal.java) owns pure encoding and file replacement; serialization never reconstructs outcomes.
+```mermaid
+flowchart LR
+    PENDING["Pending actions and comparisons"] -->|validates| ADMIT{"Checkpoint accepted?"}
+    ADMIT -->|keeps previous state on rejection| RETRY["Pending actions for retry"]
+    ADMIT -->|stages accepted checkpoint| STORE{"Journal replaced?"}
+    STORE -->|restores pending ownership on failure| RETRY
+    STORE -->|commits ownership on success| SEALED["Recorded checkpoint"]
+    SEALED -->|retains original comparisons| REPORT["Standalone HTML"]
+```
 
-| Boundary | Preserved data |
-|---|---|
-| Rejected input | Pending actions, phases and the previous journal stay unchanged. |
-| Write refused before replacement | Only the uncommitted checkpoint is withdrawn; actions can be retried without duplicate registration. |
-| Replacement succeeds, then timing fails | Committed evidence keeps its owner; the original cause stays visible. |
-| Replay and publication | Original identities, comparisons and failures reach the manifest and standalone HTML. |
+<details>
+<summary><strong>Legend: checkpoint ownership and recovery</strong></summary>
 
-The live trace captures the public Reporting settings once. Checkpoint admission and publication share the same assertion preview policy: an oversized expected or actual value is rejected before journal writes or action transfer, with its assertion name, field, limit and measured UTF-16 length. Original values remain untouched; complete diagnostics belong to observation bodies rather than truncated comparison summaries.
+- The coordinator validates phase and action ownership before staging the checkpoint.
+- The journal handles serialization and file replacement. A write failure before replacement restores pending actions without duplicate registration.
+- A timing failure after replacement preserves committed evidence and the original diagnostic.
+- Replay carries the original actions, comparisons and failures into the manifest and the HTML.
 
-- Legacy replay does not invent historical settings: it applies the effective publication policy and retains the original comparisons.
-- The publisher independently checks these records before creating HTML. A bounded summary may be retried without losing or duplicating pending actions.
+</details>
 
-Units verify format, statuses and Unicode fields without Extent. Components verify refusal, interrupted writing, retry and publication without a device; they do not qualify Android pixels.
+- **Assertion preview.** The trace captures Reporting settings once. Admission and publication apply the same bound to expected and actual values. A rejection includes the assertion name, field, limit and measured UTF-16 length, before the journal or action ownership changes.
+- **Complete diagnostics.** Keep full observations in their original bodies. Legacy replay preserves the original comparisons and uses the effective publication policy.
+- **Offline coverage.** Units check format, statuses and Unicode fields without Extent. Components check refusal, interrupted writing, retry and publication without a device.
+
+[Coordinator](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) · [Journal](../../../atf-test-android/src/test/java/atf/android/e2e/support/journal/AndroidUiFlowJournal.java)
 
 ### Full bodies and display budget
 

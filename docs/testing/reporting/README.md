@@ -4,6 +4,15 @@
 
 The consumer owns test selection, game semantics and publication inputs. Reporting turns captured execution records into a standalone presentation, preserving evaluated verdicts and the association between captures and their producing tests.
 
+## Find the latest recorded results
+
+| What you need | Evidence to open | What it establishes |
+|---|---|---|
+| Current Android release | [Release catalog](../../../release/README.md) · [Current version](../../../release/index.json) | Start with the active version's report index. The APK digest, component receipts and native Android profiles identify the qualified scope. |
+| Web publication and rendering | [Web dossier](../../../release/WEB/README.md) · [Report inventory](../../../release/WEB/index.json) | The publication receipt identifies the deployed build. Each report identifies its own validator revision, runtime and viewport. |
+| Latest recorded Pages deployment | [Pages action #110](https://github.com/crististefanita/whist/actions/runs/48184274016) | Records the deployed bundle and its packaging checks on the workflow commit. Open the Web dossier for the original browser journeys. |
+| APK and Web parity on one Android device | [Web dossier limits](../../../release/WEB/README.md) | The open comparison is tracked separately from desktop browser emulation, portable component checks and signed APK flows. |
+
 ## Publication flow
 
 ```mermaid

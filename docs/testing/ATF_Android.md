@@ -1,140 +1,124 @@
-# Testing the Whist Lab on Android
+# Testing Whist Lab on Android
 
 ## Overview
 
-The project verifies the Whist Lab engine offline and the acceptance of its own interface.
-Offline tests do not depend on the emulator; UI tests explicitly start the application
-ro.whistle lab.app and act visible controls.
+The JVM verifies the game rules and controlled state transitions. Native checks exercise the installed `ro.whistlab.app` on an identified Android device and observe the resulting state.
 
 ## Test areas
 
-| Surface | Source | What's he checking? |
+| Surface | Owner | Evidence |
 |---|---|---|
-| Engine and IA | whist-lab-app/game-core and ai-lab | Rules, bids, tricks, score, persistence and repeatable assessments. |
-| Adaptor Android | atf-test-android | DBD controls delimited, captures and contracts for the device. |
-| UI and Extent | atf-test-android | Menu, table, bidding, cards, score, shares, assertions and captures of his own application. |
+| Engine and AI | `whist-lab-app/game-core` and `ai-lab` | Rules, bids, tricks, scores, persistence and repeatable strategy evaluations. |
+| Android adapter | `atf-test-android` | ADB commands, device ownership, capture and restoration. |
+| Installed application | The selected Android scenario | Visible controls, observed transitions, independent comparisons and the recorded device profile. |
 
 ## Preparation and containment
 
 ```mermaid
 flowchart LR
-    CONFIG[Scenario and parameters] -->|checks| PRE[Preliminary conditions]
-    PRE -->|allows| LEASE[Exclusive booking]
-    LEASE -->|isolate| APP[Actions in the application]
-    APP -->|capture| OBS[Status and image]
-    OBS -->|checks through| CHECK[Independent oracle]
-    APP -->|close with| RESTORE[Restoration and release]
+    CONFIG["Scenario and device route"] -->|preflight| LEASE["Exclusive lease"]
+    APK["Requested APK and SHA-256"] -->|bind| INSTALL["Verified installation"]
+    LEASE -->|admit| INSTALL
+    INSTALL -->|run| ACTION["Action on a visible control"]
+    ACTION -->|observe| TRACE["State, timing and capture"]
+    EXPECTED["Independent expectation"] -->|compare| TRACE
+    ACTION -->|finish| CLEANUP["Restore and release"]
 ```
 
 <details>
-<summary><strong>Legend: device control and result</strong></summary>
+<summary><strong>Legend — when a flow can establish acceptance</strong></summary>
 
-- The scenario identifies the application and initial status prior to the actions.
-- Reservation and restoration protect the shared resource; post-action observation determines whether the application has accepted the operation.
+- The preflight identifies the ADB route, device and scenario. Installation evidence ties the action path to the exact APK.
+- The oracle compares the expected and observed state. Transport success establishes only that ADB accepted the command.
+- Restore the owned changes and verify cleanup before releasing the device.
 
 </details>
 
 ## Offline checks
 
-[Collections](execution/ATF_Collections.md) hold the JVM controls and preconditions. The check of the adapter without device is described in [Module Android](../../atf-test-android/README.md#verification-without-device).
-
-[AI validation](../../scripts/run-whist-ai-validation.ps1) runs offline policy experiments. Its optional Android check covers the menu and resume. Strategic evaluation and the observed native transition retain their own verdicts.
+- [Component collections](execution/ATF_Collections.md) own JVM controls and preconditions.
+- [Device-free adapter checks](../../atf-test-android/README.md#verification-without-device) cover Android infrastructure contracts.
+- [AI validation](../../scripts/run-whist-ai-validation.ps1) runs offline policy experiments. The optional Android check observes the menu and resume transition, with its own verdict.
 
 ## Storage recovery
 
-Checkpoint loading distinguishes absence from corruption. Invalid JSON, a wrong preference type or unreadable XML raises an explicit read error and retains the stored bytes.
+```mermaid
+flowchart LR
+    JVM["JVM input contracts"] -->|provide| CASES["Ordered storage cases"]
+    HOST["Lease and verified original APK"] -->|prepare| USER["Disposable Android user"]
+    USER -->|run| NATIVE["Real Android stores"]
+    CASES -->|select| NATIVE
+    NATIVE -->|record| RECEIPT["Phase receipt"]
+    NATIVE -->|restore| ORIGINAL["Original binary and device state"]
+```
 
-- The application explains preservation in the selected language; opening or closing the menu must not erase the failed checkpoint.
-- Ranking errors likewise preserve the original file instead of replacing it with sample entries.
+<details>
+<summary><strong>Legend — storage cases and restoration</strong></summary>
 
-| Layer | Responsibility |
+- The JVM separates an absent checkpoint from invalid JSON, a wrong preference type or unreadable XML. The app preserves corrupt bytes and reports the error in the selected language. Ranking errors also preserve the original file.
+- The native runner exercises `SharedPreferences` and `AtomicFile`, including interrupted writes, a fresh process, exact recovery and RO/EN error messages.
+- Android shares package code across users. Verify the original installed APK before preparation, then remove the owned user and restore the original APK.
+- The phase receipt records inputs, expected values and actual results. The verifier rejects missing or foreign phases and contradictory verdicts.
+
+</details>
+
+| Input | Configuration |
 |---|---|
-| JVM components | Empty and invalid preference documents, typed provider errors, original causes, Unicode values and localized messages. |
-| Native components | Actual `SharedPreferences` and `AtomicFile`: committed backups, interrupted writes, a fresh process, exact state and identity recovery, corrupt bytes and the application's RO/EN error notification. |
-| Host restoration | Exclusive device lease, isolated Android user, original package hash, user teardown and restoration of the original APK binary. |
-
-Build the instrumentation APK with `-Patf.nativeRunner=ro.whistlab.app.persistence.nativecomponent.StorageRecoveryInstrumentation`; the default remains the history component runner. Run [the native storage launcher](../../scripts/run-native-storage-components.ps1) with a new external `RunRoot`, `ApkPath`, `TestApkPath` and `OriginalApkPath`. The original APK must match the installed binary before preparation; Android shares package code across users, so removing the temporary user alone is insufficient restoration.
-
-[The phase plan](../../config/native-storage-components.json) defines the ordered case inventory. Each phase records its actual inputs, expected and observed values; the receipt verifier rejects omissions, foreign phases and contradictory verdicts.
-
-- Components have no screenshots.
-- The source-validation APK and native results remain separate from published release qualification, display acceptance and checkpoint latency.
+| Instrumentation runner | Build with `-Patf.nativeRunner=ro.whistlab.app.persistence.nativecomponent.StorageRecoveryInstrumentation`. The default runner checks history components. |
+| Native launcher | Supply a new external `RunRoot`, `ApkPath`, `TestApkPath` and `OriginalApkPath`. [Launcher](../../scripts/run-native-storage-components.ps1) |
+| Phase inventory | Use the checked-in order and case IDs. [Storage phase plan](../../config/native-storage-components.json) |
+| Evidence boundary | Native storage components keep data comparisons and phase receipts. Release qualification, rendered display and checkpoint latency have separate evidence. |
 
 ## Whist Lab E2E
 
-| Runner | Mechanism |
+| Runner | Selection |
 |---|---|
-| [Sanity responsive](../../scripts/run-whist-responsive-sanity.ps1) | Check display on each profile; game flow is optional and only runs on the first profile. |
-| [Signed APK sanity](../../release/README.md) | Essential platform transitions, including a manual hand and an AutoGame hand when that flow is selected. |
+| [Responsive sanity](../../scripts/run-whist-responsive-sanity.ps1) | Checks display on the selected profiles. The optional game flow runs only on the first profile. |
+| [Signed APK sanity](../../release/README.md) | Checks essential app transitions, including a manual hand and an AutoGame hand when selected. |
+| [Responsive display contract](reporting/ATF_Display.md) | Defines profile boundaries and configuration for display evidence. |
 
-Use an existing legal checkpoint to reach closing scores or final standings. Keep rules, scoring and recovery matrices in offline units and components. Previously recorded full matches can be audited offline with their original provenance.
-
-On Windows, give the launcher a `RunRoot` in the external evidence directory of Whist. It contains the work files and temporary files, test APKs, installation receipts and profile or match exports. Versioned fixtures are part of the test inputs.
-
-[Responsive display contract](reporting/ATF_Display.md) defines the profile boundaries and execution configuration.
-
-Product E2Es selects the displayed items semantically, checks after
-action the transition observed and keeps the capture of the same state. An ADB tap
-successfully alone does not certify acceptance of the move. Test result, acceptance
-the visual and objective of the match remain distinct verdicts.
+- Select a legal checkpoint to reach closing scores or final standings. Rules, scoring and recovery matrices stay in offline checks. Audit historical matches with their original provenance.
+- Point the Windows launcher at a new external `RunRoot` for install receipts, temporary APKs, profiles and match exports. Keep versioned fixtures with the inputs.
+- Select visible controls semantically. Evaluate each state after the action, and capture that same state. Keep test verdict, visual review and match result distinct.
 
 ## Profile, history, leaderboards and series
 
-[Dedicated scenario](../../atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java) separates data preparation from Android actions. The menu configures the name and series; the cards actually played on the interface trigger the closure of the hand or the game. Expected streak points and the last trick shall be calculated prior to the action.
+The [records scenario](../../atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java) calculates expectations before applying the Android action.
 
-| Declared precondition | Verified interaction |
+| Starting state | Comparison |
 |---|---|
-| Isolated local profile | Opening dialogue, saving through Android control and name displayed after re-launch. The record scenario shall maintain the native reset and the names of the opponents. |
-| Component profile | Delayed cancellation and callback, name incompatible with table, rejected writing, retest, reset and reload from simulated storage. [The check](../../whist-lab-app/app/src/test/java/ro/whistlab/app/profile/PlayerProfileEditComponentTest.java) |
-| Unicode component input | Typing and pasting of 10 and 11 non-BMP letters, text selected and NFC form. The mock reproduces Android ranges; APK sample checks focus and selection in system keyboard. [The check](../../whist-lab-app/app/src/test/java/ro/whistlab/app/profile/PlayerNameInputComponentTest.java) |
-| Full history prepared by JVM engine | First and last row, all columns, bids and scores, scrolling in RO/EN. |
-| Prepared turn at every seat | Full label above the correct player, bidding and game, increased text and inactive human controls as AI bid. |
-| Streak counters at the limit of the five hands | Selection ± 5 / ± 10 on the menu, closing by cards played in Android and re-launching without repeated payment. |
-| Match prepared to the last human card | Interface closure, recalculation Top 20 with human and AI, Top 10/20 and isolation between configurations. |
+| Isolated player profile | Save the name through the dialog and verify it after relaunch. Check the reset and opponent names in the records scenario. |
+| Simulated profile storage | Verify cancellation, delayed callbacks, a name conflict, rejected writes, retry, reset and reload. [Profile component](../../whist-lab-app/app/src/test/java/ro/whistlab/app/profile/PlayerProfileEditComponentTest.java) |
+| Unicode input | Exercise typing and pasting ten and eleven non-BMP characters, selection and NFC in the input component. Native observation covers focus and system keyboard selection. [Input component](../../whist-lab-app/app/src/test/java/ro/whistlab/app/profile/PlayerNameInputComponentTest.java) |
+| History or seat prepared by the engine | Compare first and last rows, full cells, bids, totals, seat labels, enlarged text and disabled human controls while the AI bids. |
+| Streak or final human card prepared | Select ±5 or ±10, close by playing cards in Android and verify that relaunch preserves the recorded score. Check Top 20 entries for the human and AI players, Top 10/20 limits and configuration isolation. |
 
-Data prepared by diagnostic fixtures or replicas are excluded from the user's ranking. Verification of controls, observation of the entire cell and restoration of files have distinct criteria:
+<details>
+<summary><strong>Legend — evidence ownership in the records scenario</strong></summary>
 
-| Control | Mechanism |
-|---|---|
-| Initial data | Archiving before isolation; the hash of each restored file is faced before reopening the application. |
-| Parameters | `whist.records.runRoot` identifies the installation and reservation metadata; `atf.android.artifacts` delimits the output. |
-| Preconditions | [Components of fixtures](../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java) is run without device. |
-| Readability | Distinct JUnit case for tables, selectable without repeating names and series; the fully observed cell becomes a scrolling landmark. A clipped node does not confirm legibility. |
-| Reservation | [Session contract](../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsRunContract.java) checks the owner before each transport order. |
-| APK | `setup-install.json` keeps `installedPath`, observed `installedApkSha256` hash and requested `requestedApkSha256` hash; lack or inconsistency stops context before Android commands. |
-| Comparison | The whole JSON has a compact canon print; each position of the ranking has a separate comparison and complete diagnostic data. |
+- `whist.records.runRoot` binds installation and lease metadata. `atf.android.artifacts` identifies the result directory. [Fixture components](../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java)
+- `setup-install.json` binds `installedPath`, `installedApkSha256` and `requestedApkSha256`. The [session contract](../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsRunContract.java) validates ownership before each transport command.
+- Compare the restored files by hash before reopening the app. Diagnostic fixture entries stay outside the user's ranking.
+- Judge the entire observed cell and each leaderboard position. The JSON snapshot has a canonical fingerprint. Corrupt-file recovery and full-match replay have their own checks.
 
-These scenarios do not qualify for an entire game played through the interface and neither does the recovery of corrupt files.
+</details>
 
-The `historyPresentationAcrossDeclaredPortraitProfiles` selection brings together the table, active actions and history in one stage, on the profiles of `atf.android.sanity.profiles`. It requires the identified installation, private archive and reservation of `whist.records.runRoot`; numerical hand formatting, separators and header alignment are confronted with the native observation.
-
-- **Captures:** phases use explicit names for profile and text scale. Repeats of the same profile have separate directories, keeping the original images of each checkpoint.
-- **Diagnosis:** calculation of AI bids and advance of AI cards stop separately, only in a debug APK. The frozen state checks the display and the actor; quality and speed of the decision have separate acceptance.
+- `historyPresentationAcrossDeclaredPortraitProfiles` binds play, active actions and history in one trace on `atf.android.sanity.profiles`. Compare hand number formatting, separators and header alignment. Freeze AI bidding and card advancement separately on the debug build when diagnosing the display.
+- Name captures by profile and text scale. Preserve separate capture directories for repeat observations.
 
 ## History legend sanity check
 
-The `WhistRecordsE2eTest#historyLegendWrapsWithinTheDialogAndStaysFixedWhileColumnsScroll` selection checks the fixed legend in RO/EN at text scales 1.0 and 1.5 on the compact profile, plus reproduction of EN at 1,3 on the high profile. Use the same precondition of 24 hands played by the JVM engine on an identified APK.
+| Control | Contract |
+|---|---|
+| Default plan | `historyLegendWrapsWithinTheDialogAndStaysFixedWhileColumnsScroll` uses a 24-hand engine fixture and an identified APK. It checks RO/EN at 1.0 and 1.5 on the compact profile, and EN at 1.3 on the high profile. [Typed profiles](../../atf-test-android/src/test/java/atf/android/e2e/records/legend/LegendProfiles.java) |
+| Override | `whist.history.legend.cases` accepts up to eight unique comma-separated cases in `WIDTHxHEIGHT@DPI:SCALE:EN\|RO` form, with scales 1.0–1.5. Reject invalid plans before Android context creation. |
+| Native oracle | Observe wrapping, the fixed legend frame, movement of columns at text scale 1.5 and unchanged history. Retain the action, comparison and PNG for each scroll or navigation. |
+| Offline boundary | Components cover plan validation and XML interpretation. Rendered fonts, scrolling and the PNG belong to native observation. |
 
-[LegendProfiles](../../atf-test-android/src/test/java/atf/android/e2e/records/legend/LegendProfiles.java) holds the typed plan.
-
-- **Selection:** property `whist.history.legend.cases` may restrict running, e.g. `720x1280@360:1.5:RO`.
-- **Format:** `WIDTHxHEIGHT@DPI:SCALE:EN|RO`, separated by comma; maximum eight unique cases, scales 1,0–1,5.
-- **Refuses:** invalid configuration is rejected prior to the construction of Android context.
-
-- Each navigation or scroll has fresh observation; the report retains the original actions, comparisons and PNG.
-- The oracle checks the legend's property outside the columns, the line wrapping and the frame stability after scrolling. The actual movement of columns shall be observed in text 1,5.
-- The full register remains unchanged. The PNG review confirms the division and end of the explanation; the test does not require a full match played through the UI.
-- The validation of the plan, the duplicates, limits and interpretation of XML qualify for components. The restricted sanity check keeps the native font, the actual scrolling and the PNG; they are not replaced by simulated rendering.
-- Restoration distinguishes the lack of setting `font_scale` of a numerical value: absence required `settings delete`and the existing value is kept exactly. [Model restoration](../../atf-test-android/src/main/java/atf/android/evidence/FontScaleRestoration.java) refuse unknown values; literal text `null` it is not written as a numerical scale.
+Restore the prior `font_scale` value exactly. Use `settings delete` when the setting was absent. [Restoration model](../../atf-test-android/src/main/java/atf/android/evidence/FontScaleRestoration.java)
 
 ## Retention of results
 
-For a live test, identify the device, check the exclusive availability of
-emulator and use the dedicated runner. No test disabled or skipped
-is the acceptance of the UI. Raw runs and captures shall be kept in the external directory
-configured; [release package](../../release/README.md) retain in project
-only relevant evidence, grouped by the delivered version.
-
-If the renderer or fallback fails to comply with the common contract, record
-problem by [Reporting feedback](../feedback/README.md). Here I stay
-the game-specific expectations and consumer verification.
+- Use the device serial, exclusive lease and dedicated runner for native work. Only an executed, passing check qualifies the selected behavior.
+- Start at the current version in the [release catalog](../../release/README.md). Open its Android E2E index and read the flow, APK hash, API, display profile and execution receipt together.
+- Store raw runs externally and retain only the selected evidence in the dossier. Report shared rendering issues in [reporting feedback](../feedback/README.md).

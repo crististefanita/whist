@@ -8,40 +8,36 @@ The browser adapter applies shared table, typography and interaction policies to
 
 ## Adaptive Whist surface
 
-The [viewport policy](../../atf-ui-browser/src/main/web/viewport.mjs) and [DOM adapter](../../atf-ui-browser/src/main/web/surface-fit.mjs) fit the whole presentation into usable height. Labels, frames, cards and commands keep coherent proportions. Android retains its native renderer; both adapters use the same logical table and card policies.
+The [viewport policy](../../atf-ui-browser/src/main/web/viewport.mjs) and [DOM fitter](../../atf-ui-browser/src/main/web/surface-fit.mjs) translate the useful browser viewport into one logical scene. Android provides its own measurements to the shared table policy.
 
-| Responsibility | Contract |
-|---|---|
-| Available space | Measure visual-viewport width, height, offsets and safe areas. Phones use their actual useful CSS dimensions as logical native units. Desktop uses the native-calibrated 393 × 626 reference, centered with one scale constrained by both window height and width. Content measurement can extend the required logical height before fitting. |
-| Text roles | Native menu title, section, action, selection and helper roles map 25/13/16/14/14 sp to rem at a 16 px root. Dropdown options inherit their control's size. Root text enlargement is distinct from the subsequent scene fit; names, bids, tricks, cards and frames all share that fit. |
-| Fixed-height surfaces | Bidding, play, menus and non-history dialogs fit without vertical page or panel scrolling. Short dialogs retain native content height and scene zoom; achievement catalogues and rankings use the available height. Ranking summaries reserve a 0.75 rem gap before their first dropdown. Measure content before fitting; hiding a scrollbar does not prove that content fits. |
-| Long content | Rules, achievement groups and rankings use bounded pages; Previous/Next navigate and Close dismisses the reader. Original nodes, progress, IDs and handlers remain intact; forms retain all fields together. Score history alone retains internal vertical scrolling. |
-| Table adaptation | The Java port receives logical measured regions and text scale. Measure intrinsic seat content independently of the previous assigned height; shared PlayerSeatMetrics retains the native heading reserve and frame expansion. Reserve the measured bidding/playing label band above every frame, including hidden labels, before positioning the cells. The useful policy viewport selects the native compact policy. |
-| Stable phases | Keep the table footprint for the same match, viewport, language and text scale. Bid selection, fact values, hand size, player turns and collection must not resize the seat frames. Collection overlays and AutoGame toggles do not request a new fit. |
-| Geometry ownership | Whist explicitly enables `usesMeasuredSeatFrames`; borrowing its visual theme does not select this policy. Other adapters retain raw seat geometry and own the reservation of their action-label band. |
-| Intrinsic reservation | `minimumBoardHeight` exposes the native requirement independently of allocated `boardHeight`. The adapter combines it with measured non-board flow, prepares the hidden table at that height and commits one fit. Previously positioned absolute children cannot enlarge the next hand. |
-| Policy viewport | The phone's useful CSS height, or the desktop native reference height, selects compact/short-window policy. Enlarging the logical scene for fitting cannot change that policy. JVM and static-page adapters use the same geometry projection. |
-| Paging controls | Navigation inherits explicit surface colors, including disabled states. Compact outlines sit inside 48-unit touch regions and remain clear of the complete localized label. |
-| Keyboard and lifecycle | Follow visual-viewport offsets when the keyboard pans the page. Observe root text changes; coalesce callbacks and disconnect observers when the adapter is disposed. |
-| Compatibility | Whist opts into the fitted surface. Existing consumers and immutable exports retain their admitted adapter until a new runtime/test package is qualified. |
+| Viewport | Logical reference | Fitting rule |
+|---|---|---|
+| Phone | Useful CSS width and height after safe areas | Preserve the visual viewport origin, including keyboard panning. |
+| Desktop | Native-calibrated 393 × 626 reference | Center the reference using the smaller width or height scale. |
+| Enlarged content | Intrinsic scene and minimum board demand | Measure before painting, then fit the complete scene once. |
 
 ```mermaid
-flowchart LR
-    Viewport[Visual viewport and safe areas] -->|available height and width| Fit[Proportional fit]
-    Font[Root text preference] -->|rem roles| Measure[Measured content]
-    Pages[Bounded content pages] -->|complete visible content| Measure
-    Measure -->|required height| Fit
-    Native[Shared native geometry] -->|seat cells and action bands| Scene[Logical table]
-    Scene -->|measured regions| Fit
-    Fit -->|one scale| Surface[Fixed-height surface]
+flowchart TD
+    Viewport["Visual viewport and safe areas"] -->|select the compact policy| Policy["Useful policy viewport"]
+    Viewport -->|provide usable width and height| Fit["Apply one proportional scale"]
+    Text["Root text size and localized labels"] -->|measure in logical units| Demand["Intrinsic content demand"]
+    Policy -->|sets geometry rules| Board["Minimum board and action band"]
+    Board -->|reserve logical regions| Fit
+    Demand -->|sets required scene height| Fit
+    Fit -->|commits| Scene["Centered scene and stable seats"]
 ```
 
 <details>
-<summary><strong>Legend — measured fit and independent native acceptance</strong></summary>
+<summary><strong>Legend — policy, measurement and committed display</strong></summary>
 
-- Controlled components verify fitting, ownership and paint continuity with independent observations.
-- One illustrated real-game journey checks deposits and collection; components own resolution and player-count combinations.
-- Native glyph and same-device acceptance remain separate from browser measurements.
+- The useful policy viewport selects the compact layout. Increasing the required height of a fitted scene leaves that policy unchanged.
+- Whist opts into `usesMeasuredSeatFrames`. Other adapters keep raw seat geometry and own their action-label reservation.
+- `PlayerSeatMetrics` keeps the native heading reserve and frame expansion. Measure a seat's intrinsic content independently of its previous assigned height.
+- Reserve a band for every action label, including hidden labels. Combine measured non-board flow and `minimumBoardHeight` before laying out the hidden table.
+- Keep the seat anchors across bidding, play and collection for the same match, viewport, language and text scale. Previous absolute children and AutoGame overlays cannot request a new fit.
+- Native title, section, action, selector and helper roles use 25/13/16/14/14 sp. Map these to rem at a 16 px root before fitting the scene. Dropdown options inherit their control size. Bounded pages keep original nodes and handlers, and compact controls preserve 48-unit touch regions.
+- Menus, bidding, play and non-history dialogs fit within the available height. History retains internal vertical scrolling. Achievement and ranking pages fill the available space, and ranking summaries reserve 0.75 rem before the first dropdown.
+- Follow keyboard panning and root text changes. Coalesce pending callbacks and disconnect observers on disposal.
 
 </details>
 
@@ -122,23 +118,41 @@ Whist uses the same native table policy through [WhistBoardAdapter](../../atf-ui
 
 ## Verification
 
-- Components own the combinations, using explicit preconditions and controlled renderer data without screenshots. [Seat handoff regression](../../atf-ui-browser/tests/seat-handoff.test.mjs) varies text scale, width, anchor, prior frame height and active state through the production measurement adapter; it compares intrinsic demand against an independently unanchored probe. [Table phase continuity](../../atf-ui-browser/tests/table-continuity.test.mjs) drives bidding, AI handoff, human card deposit and collection for three to six seats; it permits fan recentering only after a deposited face and rejects one-unit frame drift.
+Use the [Web evidence index](../../release/WEB/README.md) to read the original browser and component reports. Use the [Android dossier](../../release/README.md) to identify the separately qualified APK.
 
-- Keep illustrated E2E coverage small: one readable viewport and a relevant manual/AutoGame journey, with ordered before/after observations and individual assertions. [Current Web dossier](../../release/WEB/README.md) links original reports by relative path and separates the active flow, reused components, references and rejected diagnostics. Components qualify the combinations; a browser flow confirms their integration without claiming native APK acceptance.
+| Evidence | What it establishes |
+|---|---|
+| Controlled components | [Seat handoff](../../atf-ui-browser/tests/seat-handoff.test.mjs) isolates intrinsic demand across text scales, widths and prior frames. [Phase continuity](../../atf-ui-browser/tests/table-continuity.test.mjs) rejects seat drift across bidding, handoff, deposit and collection. |
+| Recorded browser journey | The [Web E2E index](../../release/WEB/e2e/README.md) binds the manual and AutoGame observations to their original profile and captures. |
+| Native comparison | The [open parity criteria](../feedback/platform/ATF_UiBrowser.md) require the APK and Chrome on the same Android device. The native APK dossier and the recorded browser journey each establish their own scope. |
 
-The table menu exposes score history directly in Whist and Rentz through the common menu adapter. Opening history pauses automatic scheduling; closing the dialog resumes the same table without replaying commands. Component checks cover localized labels, one callback per choice, outside-click dismissal and immutable menu plans.
+| Surface | Component observations |
+|---|---|
+| Menu and history | Whist and Rentz expose score history directly. Opening it pauses scheduling and closing it resumes the same table. Check outside-tap dismissal, localized labels and one callback for each entry. |
+| Card faces and fan | Enlarge ordinary 2–A ranks by 50% and fit compact ranks to their band. Use the visible width of `10` to check the overlap in a 17-card fan. Preserve face ink, suit text and reference trump dimensions across hand, table and collection. |
+| Header and bidding | Keep APK title, progress and trump anchors. Fit both trump rows within the available width. Check the bid button as the manual prompt, the 90% bid-summary and 75% selector roles, and the Romanian difficulty selector at widths of 360 and 414 px. |
+| Stable table | Delay the next layout before the player's turn and compare every frame across phases. Check five and six seats in one-card hands and preserve the position and colors of the trump during collection. |
+| Viewport | Compare portrait and landscape, desktop width and height limits, monotonic resize, narrow fallback and invalid measurements. Read the actual frame after resize. |
 
-- The Web adapter enlarges the 2–A ranks of regular cards by 50%. It centres indices in the same band, measured with `10`, and limits compact-face ranks to the available space. Card faces, suit symbols and the trump retain their reference dimensions.
-- The width of the visible index sets the overlap in the fan, including `10` and 17 cards.
-- The Web header retains the APK anchors for the title, progress and trump. Progress and bid summaries, the game menu, the main menu and settings use text enlarged by 50% on Web. The trump tile retains the natural height of its two rows and constrains text to the available width.
-- In the Web, the button is the player's only visual prompt to manually bid.
-- Touching the table outside the game menu closes the menu. Probe inside and outside targets separately, including after redrawing the table.
-- After opponents move, the visible board retains its geometry until the next state is laid out. The component fixture delays measurement just before the player's turn returns. The trump tile retains its position and colours during manual play, AutoGame and collection.
-- Player frames retain the same coordinates during bidding, play and collection. The component fixture compares every frame in one-card hands with five and six players, during manual play and AutoGame.
-- [Turn continuity](../../atf-ui-browser/tests/turn-continuity.mjs) samples actual manual and automatic tricks at five and six seats. Run it with a JVM classpath or published URL and a new external output directory; each profile has independent storage. It records frame/row identity, displacement, collection and deselection without claiming native pixel acceptance.
-- The symbols of the cards use the same face ink in hand, on the table and when collecting. The theme provides the colors, and the Web adapter requires the rendering of symbols as text.
-- In Whist Web, explicit bid-summary and selection roles preserve the approved 90% and 75% proportions respectively. The check at 360 and 414 px measures the Normal/Hard selector on the same row as its Romanian label.
-- The viewport contract compares phone portrait/landscape, desktop height-limited and width-limited sizes, monotonic scale, narrow-window fallback, and invalid measurements. The browser check reads the actual frame after resize and confirms its centering and scale from the useful viewport.
+[Turn continuity](../../atf-ui-browser/tests/turn-continuity.mjs) samples real manual and automatic tricks for five and six seats. Each JVM or published-URL profile uses independent storage and records frame and row identity, displacement, collection and deselection.
+
+```mermaid
+flowchart LR
+    Build["Recorded public asset identity"] -->|selects| Web["Web dossier"]
+    Controls["Controlled renderer observations"] -->|admit geometry and behavior| Web
+    Journey["Short browser journey"] -->|records actions and captures| Web
+    Native["Identified APK and Chrome"] -->|compares on the same Android| Pair["Separate paired acceptance"]
+```
+
+<details>
+<summary><strong>Legend — recorded evidence and paired acceptance</strong></summary>
+
+- The Web dossier distinguishes controlled components, a primary table sanity and supplemental delivery journeys.
+- The [offline report](../../release/WEB/e2e/offline/extent.html) records a scored hand, online repair after asset-cache eviction and a fresh document offline with the same profile and score.
+- The [Safari report](../../release/WEB/e2e/safari/extent.html) records a simulator restart and resume. Physical-device and installed-app lifecycle acceptance need separate evidence.
+- The evidence index retains each report's original publication identity. Read that identity before comparing it with the current source checkout.
+
+</details>
 
 Use `-BuildOnly` with the three launchers and pass the returned classpaths to the component suite. JVM processes serve the adapters on loopback; the suite sends HTTP requests and checks public state. `$EvidenceRoot` identifies an existing external directory dedicated to the run.
 

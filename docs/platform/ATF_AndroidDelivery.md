@@ -79,22 +79,35 @@ flowchart LR
 
 ## Signing and migration plan
 
-Qualify signing-key changes against the last APK available to users. Record package, `versionCode`, `minSdk`, APK SHA-256 and certificate SHA-256 from `apksigner verify --verbose --print-certs`. If the signer is `Android Debug`, recover the exact old key under controlled access before planning rotation. [Android app signing](https://developer.android.com/studio/publish/app-signing)
+```mermaid
+flowchart LR
+    OLD["Last distributed APK"] -->|inspect| KEY{"Previous signer usable?"}
+    KEY -->|yes| UPGRADE["Same package and higher versionCode"]
+    KEY -->|no| TRANSFER["Verified transfer to a fresh install"]
+    UPGRADE -->|validate| PROFILE["API-specific upgrade and data recovery"]
+    TRANSFER -->|validate| PROFILE
+```
 
-1. Prepare a delivery key with protected storage and a test copy. Keep the key, passwords and local configuration outside Git and reports. The build process receives an explicit signature configuration and stops if the identity cannot be verified. Publish only the fingerprints of the certificates and the verification data.
-2. If the exact old key remains safe to use, build a candidate with the same `applicationId`, a higher `versionCode` and verifiable signing lineage. Set the rotation threshold explicitly: `apksigner` defaults to the new key from API 33; rotation from API 28 needs separate configuration and qualification. Below the threshold, updates still depend on the old signer; API 24–27 cannot use v3 rotation. [apksigner options](https://developer.android.com/tools/apksigner)
-3. If the old key is missing or is no longer safe, stop publishing as a transparent upgrade for the affected installations. A migration to new installation requires a route for transferring saved data available for the installed version, fully checked prior to distribution. Treat any decision to change the package or the minimum Android level separately.
+<details>
+<summary><strong>Legend — signing identity and saved data</strong></summary>
+
+- Record package, `versionCode`, `minSdk`, APK SHA-256 and certificate SHA-256. Use `apksigner verify --verbose --print-certs` on the last delivered APK. Recover the exact old key under controlled access if its signer is `Android Debug`. [Android app signing](https://developer.android.com/studio/publish/app-signing)
+- Prepare the delivery key in protected storage with a test copy. The build receives explicit signing configuration and verifies its identity. Publish fingerprints and verification metadata.
+- Retain the package and identify the signing lineage when qualifying a transparent upgrade. The fresh-install route needs a verified transfer from the installed version. Assess package and minimum SDK changes separately.
+- Set the rotation threshold explicitly. `apksigner` defaults to the new key from API 33. Rotation from API 28 needs separate configuration and qualification. Earlier updates depend on the old signer, and APIs 24–27 lack v3 rotation. [apksigner options](https://developer.android.com/tools/apksigner)
+
+</details>
 
 | Android profile | Required verification before publication |
 |---|---|
-| API 24–27 | Upgrade from the published APK with the compatible signatory. Check first installation and data retention. |
-| API 28–32 | Upgrade and clean installation. Check the actual signatory for the selected rotation threshold. |
-| API 33 and later | Upgrade and clean installation. Check the new signatory and the rotation history. |
+| API 24–27 | Upgrade from the published APK with a compatible signer. Verify clean installation and saved data retention. |
+| API 28–32 | Verify upgrade, clean installation and the signer for the selected rotation threshold. |
+| API 33 and later | Verify upgrade, clean installation, new signer and rotation history. |
 
-- For each profile, create a saved match and an ongoing hand in the published version.
-- Install the candidate over it, resume the match and compare preferences, score, history and next legal action.
-- Record the previous version, API level, certificate fingerprints and installed APK hash.
-- A missing required profile or lost saved data blocks public migration. Qualify the exact distributed binary.
+- Prepare a saved match and an ongoing hand on the published version for each profile.
+- Install the candidate, resume the match and compare preferences, score, history and the next legal action.
+- Record the previous version, API, certificate fingerprints and installed APK hash.
+- Block migration if a required profile is missing or saved data is lost. Qualify the exact distributed binary.
 
 ## Compatibility and qualification
 
@@ -130,26 +143,37 @@ flowchart LR
 
 ## Distribution through GitHub
 
-- **Download:** the main README advertises one APK. `currentVersion` selects the published edition; `candidateVersion` selects an announced test candidate.
-- **Branch candidate:** `release/candidate.json` declares `PREPARED`, `artifactSource: MAIN_BRANCH` and anonymous access. Its directory contains the guide, APK and checksum; the direct GitHub link reads the binary from `main`.
-- **Publication:** after qualification, the README links to the GitHub Release asset or verified public copy. The [release catalog](../../release/README.md) retains published editions and links to candidates separately.
-- **Navigation:** GitHub renders repository files and documentation; the README provides a download link rather than an automatic HTTP redirect.
+```mermaid
+flowchart LR
+    README["Main README APK link"] -->|resolves| INDEX["Version and manifest"]
+    INDEX -->|prepared candidate| BRANCH["Pinned main branch file"]
+    INDEX -->|published GitHub| ASSET["Direct release asset"]
+    INDEX -->|published site| HTTPS["Verified HTTPS copy"]
+    BRANCH -->|fetch| VERIFY["Received APK and checksum"]
+    ASSET -->|fetch| VERIFY
+    HTTPS -->|fetch| VERIFY
+    VERIFY -->|check| RECEIPT["Download receipt"]
+```
 
-- **Identity:** the [release register](../../release/README.md) owns version, asset URLs and integrity evidence.
-- **Channels:** authenticated downloads and anonymous access are qualified separately. Failed anonymous access does not invalidate an explicitly declared authenticated channel.
+<details>
+<summary><strong>Legend — the version, channel and received bytes</strong></summary>
 
-| Step | Acceptance criterion |
+- `currentVersion` selects the published edition. `candidateVersion` selects the announced test candidate. The main README exposes one APK link.
+- The branch candidate uses `release/candidate.json` with `PREPARED`, `artifactSource: MAIN_BRANCH` and anonymous access. Its guide, APK and checksum remain separate from published editions in the [release catalog](../../release/README.md).
+- A published GitHub asset or verified public copy has its own channel receipt. The README is the navigation entry point. The [release register](../../release/README.md) binds the version, URL and integrity evidence.
+- Check authenticated and anonymous access independently. A channel outcome applies to that channel only.
+
+</details>
+
+| Check | Acceptance criterion |
 |---|---|
-| Publication | The asset upload has the exact number of bytes of the signed APK; the checksums identify the same file. |
-| Download | The asset is accessible through the declared channel, and the downloaded copy has the original size and SHA-256; for personal use check the authenticated browser. |
-| Integrity | The ZIP archive passes CRC for all entries and contains the Android manifest and application code; signature and alignment are checked separately. |
-| Installation | The check uses the complete copy, with the package identity and the release upgrade key. |
+| Upload | Asset byte count and checksum match the signed APK. |
+| Download | The declared channel returns the complete APK with matching size and SHA-256. Check the browser route separately when required. |
+| Package | Every ZIP entry passes CRC. The manifest and app code are present. Verify signature and alignment independently. |
+| Installation | Verify the complete copy with the expected package ID and compatible upgrade key. |
 
-An HTTP error response is not an APK, regardless of the saved extension. Successful local build and installation do not prove public download; verify the received copy's integrity and provenance separately.
-
-- Download to a temporary file and rename it within the same directory only after verification. On failure, remove only that transfer's temporary file and preserve the original cause. Download and compare the GitHub asset before handoff.
-
-- Qualify authenticated and anonymous access separately. `visibility=public`, `uploaded` and a matching asset digest do not prove browser download. Retain HTTP status, byte count and received SHA-256; keep access failures open until the required channel succeeds.
+- Download to a temporary file. After checking the response, byte count and SHA-256, rename that file in the same directory.
+- On failure, remove only that transfer’s temporary file. Keep its original cause and the declared channel open until verified.
 
 ## Separating access from Android transfer
 
@@ -163,17 +187,27 @@ An HTTP error response is not an APK, regardless of the saved extension. Success
 
 ## Process of a version
 
-[Qualification guide](../testing/ATF_ReleaseQualification.md) orders test selections, HTML review and candidate preparation. This guide owns build, identity and publication.
+The [qualification guide](../testing/ATF_ReleaseQualification.md) owns test selection, HTML review and candidate preparation.
 
-[GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) binds delivery to a tag and attached binaries. The APK is an asset; local `release/` retains the verified dossier without creating a GitHub release or HTTP redirect.
+```mermaid
+flowchart LR
+    SOURCE["Pinned commit and version"] -->|build once| APK["Signed APK"]
+    APK -->|review evidence| QUALIFIED["Qualified candidate"]
+    QUALIFIED -->|attach exact APK and checksum| DRAFT["Draft for the source tag"]
+    DRAFT -->|publish| RELEASE["Versioned release"]
+    RELEASE -->|download and compare| DOSSIER["Verified dossier and links"]
+```
 
-1. Identify source commit and application version. Push to the release branch and verify after `git fetch` that `git merge-base --is-ancestor <commit> origin/<branch>` succeeds. The tag must resolve to that exact commit.
-2. Pin the external build copy, then build and sign once. Check package identity and relevant scenarios against that same binary.
-3. Prepare a draft for the tag with APK and checksum; compare asset identity with the delivery register.
-4. Publish the full version and mark it as the latest version; keep the binary published stable and corrections receive a new version.
-5. Verify download through the declared channel and update the register, links and evidence dossier.
+<details>
+<summary><strong>Legend — publication order</strong></summary>
 
-[GitHub recommends creating a draft before attaching assets and publishing](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) immutable releases. This process follows that order; distinguish the project policy from GitHub's native immutability setting.
+- After `git fetch`, verify the source commit with `git merge-base --is-ancestor <commit> origin/<branch>`. The tag resolves to that exact commit.
+- Pin the external build copy. Use the same signed APK for package checks, selected scenarios and distribution.
+- Create a draft for the tag. Attach the APK and checksum and compare their identities with the delivery register. Prepare assets before promotion. [GitHub release management](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+- Publish the edition and mark it as latest. Ship binary corrections in a new version. [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
+- Verify the declared download channel before updating the register, links and dossier. Project policy governs the retained dossier independently of GitHub’s repository settings.
+
+</details>
 
 ## Maintenance releases
 

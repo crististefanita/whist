@@ -2,7 +2,7 @@
 
 ## Overview
 
-The engine owns match data; the Android app owns their persistence and presentation. Qualify interface changes against the actual installed binary, with the scenario's state and purpose declared.
+The engine owns match data. The Android app persists and presents it. Qualify interface changes on the installed APK with a declared setup and purpose.
 
 ## Native acceptance of proportions and order
 
@@ -10,10 +10,15 @@ The display profiles guide holds geometry and text. The common interface registr
 
 | Priority | Remaining qualification | Closure criterion |
 |---|---|---|
-| P1 | Extension of native qualification beyond the compact profile; components do not substitute the fonts and Android interaction. | High profile and increased text: 13 cards, a complete trick at five seats and the actors' succession to 3/5/6 places, with legible names and indices. Keep the captures, XMLs and APK hashes without repeating a full game on each profile. |
-| P1 | Extend AutoGame's compact sample to the native matrix of the actor and positions. | On the identified APK, check the bidding and the game at 3–6 places, in RO/EN and on compact profile plus increased text: only the current actor has badge, the badge remains visible when AutoGame plays the human player's seat, the manual controls remain locked, and the collection of the trick and the score screen does not mark an actor. The places do not move when the phase changes, and the face and the lifting of the card remain visible. Components check projection and geometry; only Android observation with APK/hash and capture can close the criterion. |
+| P1 | Display beyond the compact profile | On a tall profile with enlarged text, check 13 cards, a full five-seat trick and turn changes at 3, 5 and 6 seats. Names and card ranks stay readable. |
+| P1 | AutoGame actor and seat matrix | At 3–6 seats, in RO/EN and on the compact profile including enlarged text, only the current actor has a badge during bidding or play. AutoGame keeps the badge on the human seat while playing for it and locks manual controls. Collection and score have no actor badge. Seats stay fixed across phases and the card face and lift stay visible. |
 
-Delivery files keep the sample compact with 13 cards and audit of the indices, as well as the AutoGame test at four places with a card, the hand-game marking and the score screen. Acceptance on hand 17 cards check horizontal scrolling and box stability. The marking remains open during the fast automatic move and the matrix with increased text. [Release catalog](../../../release/README.md)
+| Existing evidence | Scope |
+|---|---|
+| Archived compact sample | 13 cards and rank legibility, plus four-seat, one-card examples of manual and automatic play and the score screen. [Release catalog](../../../release/README.md) |
+| Published APK 0.27.0 | The three-seat Down & Up scenario passed on API 28 at `1080×1920@440`. It checks access to all 17 cards and unchanged seat frames from bidding to play. [Original receipt](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
+
+Components verify projection and geometry. To close the remaining native rows, keep the APK hash, original capture and hierarchy XML for the focused scenario on each profile. The fast AutoGame badge and enlarged-text matrix remain open.
 
 ## The compatibility of history
 
@@ -23,20 +28,20 @@ The native prefix confirms a complete row and the resumption in Romanian and Eng
 
 | Surface | Closure criterion |
 |---|---|
-| Two columns | The exact bid and the total score after each hand per player; column `P` displays the balance of the row, including zero and negative values, without a third column. RO/EN, text normal and enlarged, first and last hand and all places, on an APK that includes this contract. |
-| Streak rectangle | Normal contour only after five consecutive eligible successes; red contours after five consecutive eligible failures, including when the total remains positive. Bonuses and penalties ± 5 / ± 10 shall be set in total only by payment row, exclusively in cell `P`; the bid, header, neighbor and unpaid results must not receive a rectangle. |
-| Rendering | The original capture confirms the four sides, the legibility of the number and the sign, the space to the contour and the lack of intersections, including the increased text. The presence of the node in XML does not demonstrate the rectangle and a report of an earlier APK does not qualify for the new marking. |
-| Blunt-cut | A failed bid has a visible mark in the Android raster, including zero and increased text; only the red colour or accessible description does not certify the cut. Compare with a successful contract and keep the cipher readable. |
-| Integrity | Exploration and resumption shall retain the totals and all rows; the marking shall remain in the right hand and place. |
-| separators | Target of 2,1 dp, rounded in pixels once only; all player boundaries remain aligned between headers and body. The component PNG qualifies geometry and color in JVM rendering; Android font and pixels require APK identified. |
+| Two columns | Show each player's bid and cumulative score after each hand. `P` includes zero and negative values. Check the first and last hand and every seat, in RO/EN at normal and enlarged text on an APK with this contract. |
+| Streak rectangle | Draw a regular outline after five eligible successes and red after five eligible failures, even with a positive total. The ±5/±10 award appears only in the `P` cell of the triggering hand. All other cells remain clear. |
+| Rendering | On the APK that contains the marking, capture all four sides, legible digits and sign, clearance to the outline and any overlaps, including at enlarged text. Keep the original raster as the evidence for appearance. |
+| Missed-contract slash | Show a legible slash on missed bids, including zero and enlarged text. Compare its Android pixels with a fulfilled contract and verify that the digit remains readable. |
+| Integrity | Browsing history and resuming keep all rows and totals, with marks on the correct hand and seat. |
+| Separators | Target 2.1 dp, with one rounding to device pixels. Align boundaries between headings and body. The component raster establishes JVM geometry and color. The installed APK establishes Android fonts and pixels. |
 
-[ScoreHistory](../../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) keeps known suffixes of bids and tricks. The points derive from the hips and the failure compares the bid with the tricks; they do not deduce from the color or mark of the score.
+[ScoreHistory](../../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) retains known suffixes of bids and tricks. Total differences give the points for a hand. A missed contract compares the bid with tricks won.
 
 | Priority | Remaining requirement | Closure criterion |
 |---|---|---|
-| P2 | The native acceptance of the import of an old register remains distinct from the components of migration. | The resumption shall retain the outstanding and the unfamiliar prefix; only the demonstrable result shall be marked. Check the hand-auctioned-point-total combination. |
+| P2 | Native acceptance of a legacy history import | Resume with totals and the unknown prefix intact. Mark only known outcomes. Check the seat, hand, bid, tricks, points and total together. |
 
-A balance or a difference of points does not justify rebuilding some missing levatates. The contract implemented and the migration limit remain in [model of history](../../game/ATF_ScoreHistory.md).
+Missing trick counts stay unknown through migration. [History model](../../game/ATF_ScoreHistory.md)
 
 ## Menu, Help and Configuration
 
@@ -56,22 +61,20 @@ For Achievements, the presentation component reopens the progress in simulated s
 
 | Priority | Surface | Required check prior to acceptance |
 |---|---|---|
-| P2 | trick collection: native binding of qualified ports through components | APK identified at 3–6 places: measurement and clipping match the scene, transformations return to cancellation, and the last trick precedes the score. Confront `onPause` / restart, menu and overlapping dialogues, consecutive resizing, configuration notifications, detachment and disabled animations. Only the last geometry can receive the new scene; a delayed callback does not resume the abandoned route and does not consume the suspended time. The portrait policy remains the one in the manifest; the watch and event tests do not qualify pixels or fluidity. |
-| P1 | Table, card and trump | Profiles declared, text enlarged, real intersections, logically coordinated mapped at raster and revision of original capture. |
-| P1 | History and Resume | All hands closed and all accessible places without repeated points or advance the match. |
-| P1 | Accessibility and location | Ordnance assisted, labels of unknown or negative values, first and last removable in both languages. In the enlarged text, face the full title of dialogue and the names of first/last column separately before and after the course; the qualification of the region of legend does not demonstrate the legibility of these regions. |
-| P2 | Configured name and shift badge | Check the name at the maximum accepted length in all positions and with the active badge; the visible identity must be legible and the abbreviation must have an explicit rule and access to the full name. |
+| P2 | Trick collection at 3–6 seats | Verify bounds and clipping on the identified APK. Cancelling restores transforms and the last trick finishes before score. |
+| P2 | Collection interruption | Check pause/resume, menus and overlapping dialogs, successive resizes, configuration changes, detachment and disabled animations. Only the latest geometry receives a scene. Stale callbacks leave abandoned routes untouched and preserve suspended time. Check pixels and fluidity on Android in the portrait configuration declared by the manifest. |
+| P1 | Table, card and trump | Declare profiles and check enlarged text, actual intersections and logical coordinates mapped to the original raster. |
+| P1 | History and resume | Access every settled hand and seat while preserving the score and current hand. |
+| P1 | Accessibility and localization | Verify assistive traversal order, labels for unknown/negative values and the first and last scrollable item in both languages. Check the full dialog title and the first and last column names before and after scrolling at enlarged text. Check the legend separately. |
+| P2 | Configured name and turn badge | Verify maximum-length names at every seat with the badge active. Require legible identity and a defined abbreviation rule with access to the full name. |
 
-- **Region:** the turn action occupies a measured band above the frame; components check its size and separation with enlarged text.
-- **Observation:** E2E uses the same decoder for play and bidding; native acceptance remains necessary for glyphs, actual wrapping and RO/EN captures.
-
-- **Sanity:** observe the complete action above the name at every active seat, including after turn changes and resumption.
-- **History:** check the first and last column after scrolling, card indices and continuous player separators.
+- **Action region.** Components verify the measured band above the frame at enlarged text. E2E uses the same decoder for bidding and play. On Android, verify glyphs, wrapping and full RO/EN action labels above every active seat, including after a turn change or resume.
+- **History.** Check the first and last column after scrolling, card ranks and continuous player separators.
 
 A change of geometry or style is linked to the sources and APK inspected. The device qualification and component audit are separate records, kept externally.
 
-- **Shared trump:** compare the complete frame at the same density and text scale across modes, using a turned card, a suit and no trump. Verify both complete regions and accessible identity, without an extra absence row.
-- **Bidding:** check the complete RO/EN button label with normal and enlarged text; the inset outline remains separate from the touch target. [Display contract](../../testing/reporting/ATF_Display.md) owns the shared sizes and criteria.
+- **Shared trump.** Compare complete frames at the same density and text scale for a turned card, a suit and no trump. Check both regions and accessible identity, with the no-trump state in its existing region.
+- **Button label.** Check the full RO/EN label in normal and enlarged text. The inset outline is distinct from the touch target. [Display contract](../../testing/reporting/ATF_Display.md)
 
 ## Native acceptance on Android 17
 
@@ -91,7 +94,7 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 
 | Priority | Gap and source | Verification level and closure criterion |
 |---|---|---|
-| P2 | [CommandProcess](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) reads the flows in full, without separate budgets for text and binary. | Components with controlled output: explicit outflow of each budget, demarcated memory and incomplete PNG refused prior to publication; the term and initial cause shall be maintained. |
+| P2 | [CommandProcess](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) reads each stream in full and has no separate limits for text and binary output. | Components exercise each output budget and require a clear failure on overflow, bounded memory and rejection of incomplete PNGs before publication. Preserve the timeout and original cause. |
 
 ## Owning contracts
 
@@ -100,18 +103,18 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 - [Qualification of publication](../ATF_Reporting.md) keeps the gap in the early validation of checkpoint; [handing over results](../../testing/reporting/ATF_Handoff.md) holds the distinction between functional verdict and publication.
 - [Governance of publication](../../testing/execution/ATF_ReleaseEvidence.md#evidence-freshness) follows the launcher and resumes after an incomplete GitHub response. [Guide RAG](../../testing/execution/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven) defines the identity of the file and the connection of the published audit.
 
-[Testarea Android](../../testing/ATF_Android.md) · [Screen profiles](../../testing/reporting/ATF_Display.md) · [Interface Atlas](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)
+[Android testing](../../testing/ATF_Android.md) · [Screen profiles](../../testing/reporting/ATF_Display.md) · [Interface atlas](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)
 
 ## Cost of acceptance on device
 
 - Measure the reservation, profile preparation, ADB commands, execution and restoration separately. Check the active window to correctly assign an interruption.
 - Validate each Extent reference to the original capture. Resume the flows without accepted proof for the same APK, snapshot and profile. [Qualification of delivery](../../testing/execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
 
-## ANI-02 · Hand of 17 cards on compact screen
+## AND-02 · A 17-card hand on a compact screen
 
 - Extend [APK's responsive evidence](../../../release/README.md) at the remaining combinations of the matrix 3–6 places, RO/EN, text enlarged and AutoGame. Watch for access to the cards in the scrollable area, the actor's signaling and fixed positions between bid, game and collection. [Display strategy](../../testing/reporting/ATF_Display.md)
 
 ## Android scenario stability
 
-- [ ] Qualify on the device the notification of achievements that occurs after the score. At component level, the order of observations and gestures shall be checked with simulated DBD.
-- [ ] The process of preparation shall confirm the active window of the temporary profile. A service in that profile opened the Android screen with details of an application during history. Isolate third-game processes in the temporary profile and keep the exact cause in the report.
+- [ ] Qualify the post-score achievement notification on Android. Components verify observation and gesture order with simulated ADB.
+- [ ] Verify the active window in the temporary profile before the scenario. Isolate third-party processes and retain the exact cause if another app or system screen interrupts the observation.
