@@ -8,12 +8,12 @@ The handoff keeps the original execution, its offline republication and the acce
 
 ```mermaid
 flowchart LR
-    INPUT["Explicit descriptor and original evidence"] --> CHECK["Verify identities, integrity and effective scope"]
+    INPUT["Explicit descriptor and original evidence"] -->|supplies| CHECK["Verify identities, integrity and effective scope"]
     CHECK -->|evidence or reason for omission| RECORD["Immutable run record"]
     RECORD -->|newer completed attempt| ATTEMPT["Latest attempt"]
     RECORD -->|newer and accepted for the scope| ACCEPTED["Latest accepted result"]
-    ATTEMPT --> INDEX["Navigation index"]
-    ACCEPTED --> INDEX
+    ATTEMPT -->|feeds| INDEX["Navigation index"]
+    ACCEPTED -->|feeds| INDEX
 ```
 
 <details>
@@ -68,8 +68,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    ORIGINAL["Captured evidence and checkpoint owners"] --> INLINE["Standalone HTML with full values and PNGs"]
-    INLINE --> REVIEW["Detached HTML and integrity checks"]
+    ORIGINAL["Captured evidence and checkpoint owners"] -->|populates| INLINE["Standalone HTML with full values and PNGs"]
+    INLINE -->|undergoes| REVIEW["Detached HTML and integrity checks"]
     REVIEW -->|identical embedded copy| REMOVE["Eligible to remove duplicate"]
     REVIEW -->|unique evidence or separate purpose| KEEP["Retain with reason and identity"]
 ```

@@ -45,13 +45,16 @@ flowchart LR
 ```mermaid
 flowchart LR
     subgraph PHASES["Controlled phase trace"]
-        BID["Bid and baseline"] --> AI["AI action"] --> HUMAN["Human turn"] --> DEPOSIT["Confirmed deposit"] --> SETTLED["Collection settled"]
+        BID["Bid and baseline"] -->|precedes| AI["AI action"]
+        AI -->|precedes| HUMAN["Human turn"]
+        HUMAN -->|allows| DEPOSIT["Confirmed deposit"]
+        DEPOSIT -->|precedes| SETTLED["Collection settled"]
     end
     subgraph CHECK["Independent checks"]
-        EXPECTED["Expected facts"] --> ORACLE["Shared comparison"]
-        OBSERVED["Observed bounds"] --> ORACLE
+        EXPECTED["Expected facts"] -->|feed| ORACLE["Shared comparison"]
+        OBSERVED["Observed bounds"] -->|feed| ORACLE
     end
-    PHASES --> OBSERVED
+    PHASES -->|captures| OBSERVED
 ```
 
 <details>

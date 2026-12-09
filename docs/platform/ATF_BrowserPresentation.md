@@ -17,7 +17,7 @@ The [viewport policy](../../atf-ui-browser/src/main/web/viewport.mjs) and [DOM f
 | Enlarged content | Intrinsic scene and minimum board demand | Measure before painting, then fit the complete scene once. |
 
 ```mermaid
-flowchart TD
+flowchart LR
     Viewport["Visual viewport and safe areas"] -->|select the compact policy| Policy["Useful policy viewport"]
     Viewport -->|provide usable width and height| Fit["Apply one proportional scale"]
     Text["Root text size and localized labels"] -->|measure in logical units| Demand["Intrinsic content demand"]

@@ -96,11 +96,11 @@ The selection shall cover differences that may produce another geometry or inter
 
 ```mermaid
 flowchart LR
-    INPUT["Usable window, font scale and seat order"] --> LAYOUT["Shared table geometry"]
-    LAYOUT --> SEATS["Seat boxes and turn labels"]
-    LAYOUT --> CARDS["Hand, bidding and trick regions"]
-    SEATS --> REVIEW["Viewport audit"]
-    CARDS --> REVIEW
+    INPUT["Usable window, font scale and seat order"] -->|defines| LAYOUT["Shared table geometry"]
+    LAYOUT -->|positions| SEATS["Seat boxes and turn labels"]
+    LAYOUT -->|reserves| CARDS["Hand, bidding and trick regions"]
+    SEATS -->|feed| REVIEW["Viewport audit"]
+    CARDS -->|feed| REVIEW
 ```
 
 <details>
