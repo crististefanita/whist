@@ -8,6 +8,20 @@ const build = 'whist-lab-app/app/build.gradle';
 const bid = 'whist-lab-app/app/src/main/java/ro/whistlab/app/bidding/BidPolicy.java';
 const digest = value => createHash('sha256').update(value).digest('hex');
 
+test('launcher capability probes stay in component qualification while unknown scripts retain Android flows', () => {
+  const launcher = 'scripts/AtfLauncherCapabilities.ps1';
+  const old = new Map([[launcher, 'old']]);
+  const current = new Map([[launcher, 'new']]);
+  const known = deriveReleaseTestScope(old, current, groups);
+  assert.equal(known.changes[0].rule, 'non-runtime');
+  assert.deepEqual(known.requiredE2eGroups, []);
+  assert.ok(known.runComponentGroups.includes('atf-tests'));
+
+  current.set('scripts/AtfLauncherCapabilitiesExperimental.ps1', 'new');
+  const unknown = deriveReleaseTestScope(old, current, groups);
+  assert.deepEqual(unknown.requiredE2eGroups, [...allFlows].sort());
+});
+
 test('application collection wiring keeps raster coverage offline without invalidating independent modules', () => {
   const catalog=['atf-tests','whist-lab-app-commands','whist-lab-app-bidding','whist-lab-app-display',
     'whist-lab-app-history','whist-lab-app-achievements','whist-lab-app-card-table-core',
