@@ -34,10 +34,9 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Califică suprafețele pereche rămase, animația intermediară și viewport-ul inițial al mâinilor dense pe iOS și Android. [Registru](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Califică perechile funcționale și de randare rămase, păstrând rolurile observațiilor și proveniența dovezilor reutilizate. [Registru](platform/ATF_iOS.md#ios-conformance-parity) |
-| OPS-01 | P1 | 93 | Reconciliază checkout-ul live și verifică acordul dintre APK-ul afișat, versiunea Android și catalog. [Registru](ATF_TestInfrastructure.md#ops-01-live-release-identity) |
+| OPS-02 | P1 | 94 | Păstrează dovezile originale ale componentelor la continuare și declară intrări proprii pentru proba Gradle lansată din JUnit. Închide cu o reluare focalizată și timpi măsurați. [Registru](ATF_TestInfrastructure.md#ops-02-component-evidence-continuation) |
 | AND-02 | P1 | 92 | Califică vizibilitatea actorului activ, geometria fixă și mâinile accesibile la licitare, joc și AutoGame pentru 3–6 jucători, ambele limbi și text mărit. [Registru](platform/ATF_Android.md) |
 | WEB-07 | P1 | 92 | Califică setările, reluarea, Joacă din nou și istoricul în APK și Chrome pe același Android, în ambele limbi și cu text mărit. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
-| DOC-01 | P1 | 91 | Păstrează un rezultat GitHub Actions trecut pentru perechea de documentație EN/RO promovată. [Registru](ATF_Governance.md#doc-01-hosted-editions) |
 | AI-01 | P1 | 91 | Calibrează inferența Hard la 2–8 cărți pe loturi noi independente; califică separat interpretarea distribuției posterioare și progresul strategic. [Registru](ATF_Ai.md) |
 | UI-04 | P1 | 90 | Califică legăturile Whist montate, vizibilitatea fonturilor native și redesenarea de la un proprietar întârziat pe un renderer identificat. [Registru](platform/ATF_CardUi_Extraction.md#ui-three-module-plan) |
 | ACH-01 | P1 | 90 | Califică recrearea APK-ului, restaurarea poziției de derulare și reluarea notificărilor înainte și după confirmare. [Registru](ATF_Achievements.md) |

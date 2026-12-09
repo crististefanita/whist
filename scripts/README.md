@@ -25,6 +25,18 @@ Acest director coordonează operații care traversează modulele: verificări, c
 - Octeții payload-ului release sunt copiați doar pentru grupurile care declară un snapshot release; fiecare rulare păstrează inventarul complet de hash-uri și verifică octeții live ai release-ului înainte și după execuție.
 - Rezultatele se păstrează în depozitul extern configurat.
 
+## De ce s-a relansat o suită
+
+Citește decizia în `component-reuse.json` și costul în `timing.json`. Decizia se aplică unui grup selectat.
+
+| Decizie | Cum citești dovada |
+|---|---|
+| `REUSE` | Urmărește originea înregistrată până la recipisa de execuție, raportul Extent și artefactele de recuperare declarate. |
+| `RUN` | Citește `affectedInputs` ca să identifici intrările schimbate care aparțin grupului. |
+| `INVALID` | Citește eroarea înregistrată și calea dovezii anterioare. Lipsa unui original cere o rulare nouă pentru acel grup. |
+
+Înainte să dai o continuare la `-ReuseFrom`, verifică originalele grupurilor pe care vrei să le preiei. Păstrează identitatea sursei și a dependențelor împreună cu raportul. [Contractul dovezilor](../docs/testing/execution/ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă) · [Constatările Whist 0.28.0](../docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
+
 ## Responsabilități
 
 ```mermaid

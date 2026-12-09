@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import ro.whistlab.core.session.GamePhase;
 import static atf.testkit.assertions.AuditedAssertions.assertEquals;
 import static atf.testkit.assertions.AuditedAssertions.assertFalse;
+import static atf.testkit.assertions.AuditedAssertions.assertThrows;
 import static atf.testkit.assertions.AuditedAssertions.assertTrue;
 
 /** Validates declared E2E preconditions without accessing Android or user files. */
@@ -62,6 +63,21 @@ class RecordsFixturesComponentTest {
         var observed = seat.observedCells(hierarchy(wrongTotal), true);
         assertEquals(List.of(wrongTotal), observed);
         assertFalse(List.of(expected).equals(observed));
+    }
+
+    @Test void firstHandHistoryRequiresAnUnambiguousSettlementAndOneCellAfterResume() throws Exception {
+        String settlement = "You | Bid: 1 | Tricks won: 1 | Hand: +6 | Total: 6";
+        assertThrows(IllegalStateException.class,
+                () -> HistoryCellObservation.firstHand(hierarchy(settlement, settlement), "You"));
+        assertThrows(IllegalStateException.class,
+                () -> HistoryCellObservation.firstHand(hierarchy(settlement.replace("Bid: 1", "Bid: 2")), "You"));
+
+        var seat = HistoryCellObservation.firstHand(hierarchy(settlement), "You");
+        String romanianCell = "Tu, Mână 1, Licitat 1, Contract realizat, Puncte +6, Total 6";
+        assertEquals(romanianCell, seat.expectedCell(true));
+        assertEquals(List.of(romanianCell), seat.observedCells(hierarchy(romanianCell), true));
+        assertEquals(List.of(romanianCell, romanianCell),
+                seat.observedCells(hierarchy(romanianCell, romanianCell), true));
     }
 
     private static String hierarchy(String... descriptions) {

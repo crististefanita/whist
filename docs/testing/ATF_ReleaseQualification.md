@@ -142,14 +142,32 @@ Prima parte oferă raportul principal și starea calificării. Detaliile rămân
 
 ### Verdictul RAG read-only
 
-Evaluatorul RAG consumă dovezile deja produse și emite un verdict read-only.
+Lansatorul evaluează candidatul sigilat față de sursele fixate și planul JSON. [Pilotul opțional Windows](execution/ATF_QualificationExecution.md#rag-verdict-recovery) execută aceleași trei etape.
 
-- Intrări: plan JSON, manifestul candidatului, raportările Extent selectate și rădăcina snapshot-ului sursă.
-- Citește obiecte Git comise; nu compilează, nu rulează teste și nu mută sau publică fișiere.
-- Scrie numai verdictul JSON, în afara proiectului, candidatului și snapshot-ului.
-- Fiecare verificare citează calea, SHA-256 și JSON Pointer/linia sursei.
-- Verdictul păstrează planul exact, în Base64 UTF-8, în `qualificationPlan.contentBase64`; hash-ul lui permite revizuirea fără o copie temporară externă.
-- Lacunele nerezolvate sunt urmărite în [registrul de feedback](../feedback/README.md#todo-uri-prioritizate).
+```mermaid
+flowchart LR
+    INPUT["Candidat sigilat și plan"] -->|alimentează| ADMIT["Poartă Java pentru dovezi"]
+    ADMIT -->|admite intrările| EVAL["Evaluator Node"]
+    EVAL -->|scrie octeții verdictului| VERIFY["Poartă Java pentru verdict"]
+    VERIFY -->|returnează starea| REVIEW["Responsabilul de livrare"]
+```
+
+<details>
+<summary><strong>Legendă — dovezi, verdict și decizie</strong></summary>
+
+- Poarta de dovezi verifică manifestul dosarului și inventarul fișierelor.
+- Node verifică sursele fixate și dovezile selectate. Fiecare verificare indică sursa, SHA-256 și un JSON Pointer sau o linie.
+- Java confruntă verdictul cu dosarul candidatului și sursele. Responsabilul de livrare controlează promovarea.
+
+</details>
+
+| Rezultat | Semnificație |
+| --- | --- |
+| `0` · `READY_FOR_HUMAN_REVIEW` | Java a admis verdictul după trecerea verificărilor obligatorii. |
+| `2` · `BLOCKED` | Java a admis verdictul care identifică verificările eșuate. Păstrați verdictul și dovezile citate. |
+| Eroare de lansare sau de admitere | Diagnosticați etapa din ieșirea ei. Un fișier de ieșire devine verdict admis după verificarea Java. |
+
+Scrieți verdictul în afara checkout-ului, a candidatului și a copiei surselor. Verdictul include planul exact în UTF-8 Base64 în `qualificationPlan.contentBase64`.
 
 Înaintea publicării, [admiterea auditului](../../atf-tests/tools/publication-audit.mjs) citește prin Git commitul exact al dosarului. Un snapshot `QUALIFIED`, legat de sursă, păstrează dovezile trecute fără să declare livrarea; sursa lipsă, alt APK, raportul modificat și indexul indirect opresc fluxul înaintea oricărei modificări GitHub.
 
