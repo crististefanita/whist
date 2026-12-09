@@ -10,28 +10,29 @@ Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilo
 
 | Scop | Cale | Rezultat |
 | --- | --- | --- |
-| Califică un candidat | [Lansatorul RAG determinist](../../../release-tools/scripts/Invoke-ReleaseRag.ps1), după lansatorul de componente | Dovezi și verdict consultativ pentru revizia umană. |
+| Califică un candidat | [Lansatorul de componente](ATF_CollectionExecution.md), apoi [lansatorul RAG determinist](../../../release-tools/scripts/Invoke-ReleaseRag.ps1) | Dovezi canonice și verdict consultativ. |
 | Auditează rutele componentelor | [Pilotul opțional de rutare](#rularea-pilotului-opțional-pentru-rutele-componentelor) | Comparație ordonată a reutilizării pentru o încercare înregistrată. |
-| Reia verificarea verdictului | [Pilotul opțional de recuperare pe Windows](#rag-verdict-recovery) | Același verdict cu acces doar la citire, cu etapele admise reutilizate. |
+| Reia verificarea verdictului | [Pilotul opțional de recuperare pe Windows](#rag-verdict-recovery) | Verdict consultativ cu etapele admise reutilizate. |
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    DIFF["Diff Git + intrări fixate"] -->|selectează colecțiile necesare| RUN["Lansator PowerShell"]
-    RUN -->|asamblează| DOSSIER["Dosar cu dovezi"]
-    DOSSIER -->|alimentează| ADMIT["Java verify-evidence"]
-    ADMIT -->|admite intrările| RAG["Evaluator Node"]
-    RAG -->|scrie verdictul| VERIFY["Java verify-rag"]
-    VERIFY -->|informează| REVIEW["Revizie umană"]
+    DIFF["Diff Git fixat"] -->|selectează suitele| RUN["Lansator de componente"]
+    RUN -->|asamblează dovezile| DOSSIER["Dosar cu dovezi"]
+    DOSSIER -->|alimentează lansatorul| VERDICT["Verdict RAG"]
+    VERDICT -->|informează| REVIEW["Responsabilul de livrare"]
+    RUN -.->|furnizează înregistrări| SHADOW["Pilot de rutare"]
+    DOSSIER -.->|furnizează intrări| PILOT["Pilot Windows"]
+    PILOT -.->|reia etapele| VERDICT
 ```
 
 <details>
-<summary><strong>Legendă — responsabilitatea fiecărei etape</strong></summary>
+<summary><strong>Legendă — calificarea și aria piloților</strong></summary>
 
-- Selectorul stabilește colecțiile responsabile pe baza schimbărilor sursei.
-- PowerShell pregătește sursele, rulează suitele lipsă sau invalidate și salvează checkpointuri. Reutilizează dovezile originale după admitere.
-- Java verifică dovezile și admite verdictul scris de Node în spațiul extern.
-- Evaluatorul calculează starea pe baza dovezilor citate. Revizia umană decide promovarea.
+- Săgețile continue urmăresc calificarea. PowerShell pregătește sursele, rulează suitele selectate și admite dovezile reutilizabile.
+- Dosarul alimentează succesiunea RAG directă: Java `verify-evidence`, evaluarea Node, apoi Java `verify-rag`.
+- Săgețile punctate arată diagnozele opționale. Pilotul de rutare citește o încercare încheiată. Pilotul Windows programează etapele rămase ale aceluiași lansator RAG.
+- Responsabilul de livrare decide promovarea. Verdictul îi oferă dovezi pentru decizie.
 
 </details>
 
@@ -58,20 +59,20 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    INPUT["Plan, recipisă de rulare și proveniență"] -->|admite octeții| PLAN["planRoutes"]
-    PLAN -->|salvează înaintea comparației| PAUSE["Checkpoint nativ"]
+    INPUT["Înregistrările încercării"] -->|verifică legarea| PLAN["planRoutes"]
     PLAN -->|transmite rutele| COMPARE["compareRecordedReuse"]
-    PAUSE -->|restaurează firul| COMPARE
-    COMPARE -->|afișează| OUTPUT["Comparația rutelor"]
+    PLAN -.->|salvează la --pause| PAUSE["Checkpoint nativ"]
+    PAUSE -.->|restaurează la --resume| COMPARE
+    COMPARE -->|afișează rezultatul| OUTPUT["Comparația rutelor"]
 ```
 
 <details>
 <summary><strong>Legendă — rutele și aria checkpointului</strong></summary>
 
-- Cele două noduri calculează sau compară rutele unei singure încercări încheiate.
+- Înregistrările provin dintr-o singură încercare de componente încheiată. Pilotul citește planul, recipisa originală și, pentru v3, proveniența sursei.
 - `MATCH` și `REUSE` indică reutilizarea așteptată. `RUN` și `INVALID` indică execuția planificată.
-- Comparația verifică grupurile și ordinea față de `reusedGroups` din lansator.
-- Checkpointul opțional păstrează un tuplu nativ LangGraph chiar înainte de `compareRecordedReuse`.
+- Comparația verifică grupurile și ordinea față de `reusedGroups` din recipisă.
+- Traseul punctat salvează un tuplu nativ LangGraph după `planRoutes` și reia de la `compareRecordedReuse`.
 
 </details>
 
@@ -126,32 +127,38 @@ node $Shadow --resume $Checkpoint @Inputs
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    PREFIX["Verifică recipisele etapelor"] -->|fără etape admise| ADMIT["admit-evidence"]
-    PREFIX -->|dovezi admise| EVALUATE["evaluate"]
-    PREFIX -->|verdict evaluat| VERIFY["verify-verdict"]
-    PREFIX -->|toate etapele admise| END["Verdict consultativ"]
-    PREFIX -->|gol sau modificare| STOP["Refuz"]
-    ADMIT -->|admite candidatul| EVALUATE
-    EVALUATE -->|scrie verdict.json| VERIFY
-    VERIFY -->|admite verdictul exact| END
+    RUN["Aceeași rulare și intrări"] -->|verifică recipisele| CHAIN["Lanț de recipise"]
+    CHAIN -->|respinge modificări sau goluri| STOP["Refuz"]
+    CHAIN -->|programează etapele lipsă| PENDING["Etape rămase"]
+    PENDING -->|admite verdictul| END["Verdict consultativ"]
+    CHAIN -->|reutilizează lanțul complet| END
 ```
 
 <details>
-<summary><strong>Legendă — etape, recipise și decizie</strong></summary>
+<summary><strong>Legendă — recipise, planificare și decizie</strong></summary>
 
-- LangGraph planifică în ordine etapele rămase. O rulare complet admisă nu mai are noduri de executat.
-- Comenzile Java, Node și Java aparțin aceluiași lansator ca în fluxul determinist.
-- Reluarea leagă recipisa fiecărei etape de ID-ul rulării și de hash-ul recipisei precedente.
-- Supervizorul deține blocarea proceselor Windows. Operatorii livrării păstrează execuția suitelor, semnarea, promovarea și publicarea.
+- Lanțul începe la etapa 01. Fiecare recipisă leagă etapa ei, ID-ul rulării și hash-ul înregistrării precedente, pornind de la `run.json`.
+- Reluarea verifică identitatea intrărilor, jurnalele etapelor (stdout și stderr) și SHA-256 exact al fișierului `verdict.json` după admiterea etapei de evaluare.
+- LangGraph programează începând cu prima etapă fără recipisă. Un lanț complet și valid returnează verdictul admis fără să execute comenzi de etapă.
+- Supervizorul Windows permite o singură reluare simultană și închide arborele anterior de procese înainte de reîncercare. Responsabilii livrării controlează execuția suitelor, semnarea, promovarea și publicarea.
 
 </details>
 
-| La reluare | Rezultat |
+| Recipise admise la reluare | Etapa următoare din `Invoke-ReleaseRag.ps1` | Recipisă scrisă |
+| --- | --- | --- |
+| Lanț gol | `admit-evidence` execută Java `verify-evidence`. | `01-admit-evidence.json` |
+| Până la 01 inclusiv | `evaluate` execută Node și scrie `verdict.json`. | `02-evaluate.json` |
+| Până la 02 inclusiv | `verify-verdict` execută Java `verify-rag` pe aceiași octeți. | `03-verify-verdict.json` |
+| Până la 03 inclusiv | Returnează verdictul admis. | Reutilizează lanțul. |
+
+| Cod de ieșire | Semnificație |
 | --- | --- |
-| Recipise valide, fără etape lipsă între ele | Reutilizează succesiunea admisă după verificarea identității intrărilor fixate, a jurnalelor comenzilor și a SHA-256 exact al verdictului dacă evaluarea există. |
-| Etapă incompletă, fără recipisă | Reia de la prima etapă fără recipisă după ce supervizorul închide procesele din obiectul Job Windows anterior. |
-| Gol, rulare străină, intrare schimbată sau alterare | Oprește fluxul înaintea oricărei comenzi rămase. |
-| `--stop-after` atinge limita salvată | Codul `75`. Rularea completă returnează `0` pentru `READY_FOR_HUMAN_REVIEW` sau `2` pentru `BLOCKED`, ambele după admiterea în Java. |
+| `0` | Java a admis `READY_FOR_HUMAN_REVIEW`. |
+| `2` | Java a admis `BLOCKED`. |
+| `75` | `--stop-after` a oprit rularea după salvarea recipisei cerute la `admit-evidence` sau `evaluate`. |
+| `1` | Rularea a fost refuzată sau o comandă de etapă a eșuat. |
+
+**Observație GitHub expirată.** Pentru un verdict gata de revizie care include `GITHUB_RETENTION`, reluarea verifică din nou termenul observației. Dacă a expirat, [colectați o observație proaspătă](../ATF_ReleaseQualification.md#retenția-pe-github-după-publicare) și porniți o rulare externă nouă. Fișierul de observație face parte din identitatea intrărilor rulării inițiale.
 
 <details>
 <summary><strong>Comenzi — pregătirea și reluarea pilotului Windows</strong></summary>
@@ -173,12 +180,12 @@ node $Recovery @RagInputs --resume
 </details>
 
 <details>
-<summary><strong>Controale — recuperarea proceselor și paritatea verdictului</strong></summary>
+<summary><strong>Controale — intrări fixate și recuperarea proceselor</strong></summary>
 
-- Supervizorul obține o blocare exclusivă `FileShare.None` pe `execution.lock` și se alătură unui obiect Job Windows cu nume înainte să lanseze procesul de lucru. Sistemul de operare eliberează blocarea când proprietarul iese și păstrează fișierul gol.
-- După oprirea forțată a lansatorului, a procesului de lucru sau a supervizorului, folosiți `--resume` pe aceeași rulare, cu intrările fixate. O lansare concurentă așteaptă puțin și eșuează dacă blocarea rămâne ocupată.
-- Păstrați marcajele de timp originale la compararea dovezilor arhivate. O evaluare nouă poate bloca dosarul când dovezile GitHub sau Android au expirat. Păstrați separat verdictul istoric și blocajele curente.
-- Reluarea unui verdict publicat gata de revizie cere o observație GitHub încă valabilă. Pentru paritate, rulați ambele căi pe același dosar proaspăt și comparați verdictul, dovezile de calificare și durata.
+- Rularea fixează HEAD-ul checkout-ului curat, `origin/main` și `origin/main_RO`, octeții lansatorului și ai pilotului, inventarul candidatului și al surselor, planul, versiunea Node și comanda Maven. O cale Maven absolută fixează și hash-ul executabilului. Fixează și observația GitHub, dacă este furnizată.
+- Supervizorul obține o blocare exclusivă `FileShare.None` pe `execution.lock` și se alătură unui obiect Job Windows cu nume înainte să lanseze procesul de lucru. Windows eliberează blocarea când proprietarul iese. O lansare concurentă așteaptă puțin eliberarea blocării.
+- După o oprire forțată, folosiți `--resume` cu rularea respectivă și intrările fixate. O recipisă lipsă din mijlocul lanțului, o intrare schimbată, un jurnal sau un verdict alterat opresc recuperarea înainte de orice comandă rămasă.
+- La o comparație cu arhiva, păstrați verdictul și marcajele de timp originale. O evaluare curentă poate semnala un blocaj dacă dovezile GitHub sau Android au expirat.
 
 </details>
 
@@ -186,13 +193,14 @@ node $Recovery @RagInputs --resume
 
 | Condiție | Dovadă necesară |
 | --- | --- |
-| Reluare verificată | Reverificați ID-ul rulării, amprenta sursei și recipisele dovezilor. Testați respingerea înaintea unui nod cu efecte secundare. |
-| Întrerupere în fiecare etapă | Păstrați selecția testelor și identitățile originale ale rapoartelor și ale cazurilor JUnit. Detectați repetarea efectelor secundare. |
-| Autoritatea rămâne la operatorii livrării | Graful păstrează verdictul cu acces doar la citire. Semnarea și publicarea rămân la responsabilii livrării. |
-| Mai rapid decât lansatorul existent | Timp median de recuperare cu cel puțin 20% mai mic și cost de cel mult 5% pentru rulările neîntrerupte. |
+| Reluare verificată | Reverificați ID-ul rulării, amprenta sursei și recipisele dovezilor. Demonstrați refuzul înaintea unei comenzi rămase dacă dovezile sunt invalide. |
+| Acoperirea întreruperilor | Testați pe gazde și în puncte de întrerupere reprezentative. Păstrați selecția suitelor și identitățile originale ale rapoartelor și ale rezultatelor JUnit. Detectați repetarea efectelor secundare. |
+| Paritatea verdictului | Comparați dosare gata de revizie și dosare blocate prin ambele căi, cu aceleași intrări proaspete. Confirmați reutilizarea etapelor admise și păstrați decizia de promovare la responsabilul de livrare. |
+| Costul recuperării | Măsurați un timp median de recuperare cu cel puțin 20% mai mic și un cost de cel mult 5% în rulări neîntrerupte față de lansatorul determinist. |
 
 Un nod LangGraph reluat poate porni de la început. Aceste praguri se aplică oricărui coordonator al comenzilor reale. [Îndrumarul LangGraph pentru fluxuri](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 
+[Decizia deschisă și probele controlate](../../feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
 
 ## Limitele pregătirii Maven
 

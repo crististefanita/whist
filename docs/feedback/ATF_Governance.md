@@ -104,19 +104,22 @@ Separarea sursei native de validator aparține [contractului de calificare](../t
 
 ## Pilot LangGraph în umbră
 
-Calea de producție rămâne un lansator PowerShell determinist, cu checkpoint-uri Maven/Gradle legate de sursă și un evaluator Node cu acces doar la citire.
+**RAG-21 · P2 · 84/100.** Acoperirea gazdelor, recuperarea altor etape de livrare și măsurarea performanței rămân deschise. [Fluxurile de execuție](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
 
-[Recuperarea probelor statice](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) și [recuperarea invocărilor](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) acoperă lansatorul determinist. [Pilotul LangGraph](../../release-tools/src/test/resources/langgraph-shadow/) poate salva checkpointul rutelor și relua comparația într-un proces nou, cu aceiași octeți ai dovezilor.
+| Pentru închidere | Dovezi de acceptare |
+| --- | --- |
+| Acoperire | Rulați în pereche lansatorul determinist și graful pe gazde și în puncte de întrerupere reprezentative, cu aceleași dovezi pentru dosare gata de revizie și dosare blocate. |
+| Identitate și paritate | Reutilizați etapele admise, păstrați identitățile originale ale rapoartelor și ale rezultatelor JUnit, obțineți același verdict și detectați repetarea efectelor secundare. |
+| Performanță | Atingeți [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |
 
-[Pilotul opțional de recuperare a verdictului](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) rulează comenzile reale de verificare a dovezilor, evaluare și admitere a verdictului. Pe Windows, supervizarea păstrează recipisele admise după o oprire forțată și așteaptă închiderea proceselor din obiectul Job anterior înainte să reia o etapă incompletă. [Controlul recuperării etapelor](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) acoperă limitele controlate anterior și respingerea înregistrărilor invalide ale etapelor.
+<details>
+<summary><strong>Controale verificate — aria actuală</strong></summary>
 
-[Controlul pentru oprirea forțată](../governance/ATF_TestChangesBaseline.md#rag-21-hard-stop-proof) acoperă arborele de procese Windows, recuperarea automată a spațiului de lucru și respingerea unei comenzi suprapuse.
+- Lansatorul determinist: [recuperarea probelor statice](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) și [recuperarea invocărilor](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java).
+- Pilotul de rutare: [legarea încercării](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) și [reluarea din checkpointul nativ](../testing/execution/ATF_QualificationExecution.md#oprirea-și-reluarea-pilotului).
+- Pilotul de verdict Windows: [recuperarea etapelor](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) și [recuperarea după oprirea forțată](../governance/ATF_TestChangesBaseline.md#rag-21-hard-stop-proof).
 
-| Prioritate | Lacună delimitată | Criteriu de închidere |
-|---|---|---|
-| P2 | Calea Windows de verdict cu acces doar la citire este un pilot delimitat. Acoperirea gazdelor de producție, recuperarea altor etape de release și decizia de performanță rămân deschise. | Rulați comparații pereche între lansatorul determinist și graf pe gazde și puncte de întrerupere reprezentative. Folosiți aceleași dovezi pentru dosare gata de revizie și dosare blocate. Verificați reutilizarea etapelor admise, paritatea verdictului, identitățile originale ale rapoartelor și ale rezultatelor JUnit, precum și pragurile de adoptare. |
-
-Lansatorul fixează fiecare plan nou de reutilizare pe încercarea sa și verifică octeții planului înaintea deciziilor de reutilizare. [Controlul verificat](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) acoperă producătorul determinist, admiterea în RAG și contractul fișierului checkpoint.
+</details>
 
 <a id="testchanges-admission-before-collection-preparation"></a>
 

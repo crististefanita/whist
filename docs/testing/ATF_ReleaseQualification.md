@@ -172,7 +172,9 @@ Contractul de componentă este în [ReleaseRagProvenanceComponentTest](../../atf
 
 ### Orchestrare și poarta de adoptare LangGraph
 
-Lansatoarele directe produc dovezile canonice. Piloții opționali LangGraph compară selecția sau reiau verdictul în citire. [Ghidul de execuție](execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph) îi descrie pe amândoi și prezintă separat [admiterea durabilă](execution/ATF_QualificationExecution.md#reluarea-unei-calificări).
+- [Reluați calificarea canonică](execution/ATF_QualificationExecution.md#reluarea-unei-calificări) cu verificările de admitere durabilă ale lansatorului.
+- [Auditați rutele înregistrate ale componentelor](execution/ATF_QualificationExecution.md#rularea-pilotului-opțional-pentru-rutele-componentelor) cu pilotul opțional LangGraph.
+- [Reluați verdictul consultativ pe Windows](execution/ATF_QualificationExecution.md#rag-verdict-recovery) cu pilotul opțional de recuperare a etapelor.
 
 ### Regresiile evaluatorului
 
@@ -305,9 +307,9 @@ Adaptorul apelează evaluatorul Node existent și apoi poarta Java independentă
 node .\atf-tests\tools\collect-github-release-retention.mjs $ProjectRoot $GithubRetentionFile
 ```
 
-Evaluatorul post-publicare primește aceeași observație prin `--github-retention-file $GithubRetentionFile`. Poarta `GITHUB_RETENTION` cere exact cele două versiuni din `release/index.json`, cu tagurile la commiturile sursă declarate. Fiecare release trebuie să aibă exact APK-ul și checksum-ul, cu numele, URL-ul, dimensiunea și SHA-256 confruntate inclusiv după descărcare.
-
-Colectorul scrie inventarul într-un fișier extern nou și semnalează abaterile prin `BLOCKED`. Dacă accesul sau colectarea eșuează, diagnosticul identifică pasul, iar evaluatorul cere o observație completă. După retragerea autorizată, colectați o observație nouă și reluați evaluarea. [Procesul de retenție](../platform/ATF_ReleaseRetention.md#resetarea-github)
+- Evaluatorul post-publicare primește aceeași observație prin `--github-retention-file $GithubRetentionFile`. Poarta `GITHUB_RETENTION` cere exact cele două versiuni din `release/index.json`, cu tagurile la commiturile sursă declarate. Fiecare release trebuie să aibă exact APK-ul și checksum-ul, cu numele, URL-ul, dimensiunea și SHA-256 confruntate inclusiv după descărcare.
+- Colectorul scrie inventarul într-un fișier extern nou și semnalează abaterile prin `BLOCKED`. Dacă accesul sau colectarea eșuează, diagnosticul identifică pasul, iar evaluatorul cere o observație completă.
+- După retragerea autorizată, colectați o observație nouă și repetați evaluarea directă. Pentru pilotul Windows, urmați [regula pentru o rulare nouă](execution/ATF_QualificationExecution.md#rag-verdict-recovery). [Procesul de retenție](../platform/ATF_ReleaseRetention.md#resetarea-github)
 
 ### Edițiile documentației
 
