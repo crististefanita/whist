@@ -149,6 +149,8 @@ Valorile definite de reguli, limitele API și exemplele didactice generale sunt 
 
 ## Revizie și sincronizare live
 
+[Workflow-ul de documentație](../../.github/workflows/whist-documentation-editions.yml) verifică perechea curentă `main` și `main_RO` la push pe oricare ramură. Compară ambele inventare curente și înregistrarea comună de revizie cu perechea fixată. Publică întâi conținutul românesc și pune aceeași înregistrare de revizie pe ambele ramuri. Un push intermediar poate eșua până ajunge și a doua ramură.
+
 Notele din pagina Release sunt o prezentare pentru utilizator: descărcare și schimbări în bullets, urmate de o legătură către dovezi. [Contractul livrării](../platform/ATF_AndroidDelivery.md#prezentarea-unei-versiuni) definește diferențele confirmate față de versiunea precedentă și rezumatul **Pe scurt** folosit când comparația nu este stabilită.
 
 [Guvernanța prezentării](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java) validează acest perimetru separat de ghidurile tehnice. Detaliile testelor și limitele dispozitivelor se păstrează în dosarul de dovezi al versiunii.

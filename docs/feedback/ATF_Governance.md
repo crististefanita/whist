@@ -6,6 +6,14 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 <a id="source-language-governance"></a>
 
+<a id="doc-01-hosted-editions"></a>
+
+## DOC-01 Verificarea edițiilor în GitHub Actions
+
+**P1 · 91/100**
+
+[Verificarea locală a perechii](../../atf-tests/tools/check-current-documentation-editions.mjs) respinge modificările nerevizuite ale prozei românești și înregistrările de revizie diferite. Închide criteriul după ce [workflow-ul de documentație](../../.github/workflows/whist-documentation-editions.yml) raportează PASS în GitHub Actions pentru commiturile promovate în engleză și română.
+
 ## Guvernanța limbii surselor
 
 [Contractul limbii implementării](../governance/source/ATF_SourceLanguage.md) deține inventarul surselor, controalele lexicale revizuite, limitele datelor localizate și revizia semantică obligatorie.

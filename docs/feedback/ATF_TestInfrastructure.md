@@ -4,6 +4,14 @@
 
 Consumatorul deține validarea API, procesele și adopția locală; [registrul responsabilităților](README.md#suportul-comun-al-testelor) rutează primitivele Kit. Contractele implementate rămân în README-urile modulelor; biblioteca binară și acceptanța Android au verificări separate.
 
+<a id="ops-01-live-release-identity"></a>
+
+## OPS-01 Identitatea versiunii în checkout-ul live
+
+**P1 · 93/100**
+
+Checkout-ul live poate afișa un link către un APK diferit de ediția din catalogul local de livrare. Reconciliază modificările locale cu sursa publicată înaintea promovării. Închide când README-ul live, versiunea declarată în Android și catalogul coincid pentru ediția publicată sincronizată, iar [preflight-ul artefactelor](../../atf-tests/tools/check-release-artifacts.mjs) trece acolo.
+
 ## Concurența Kitului
 
 [Suportul comun](README.md#suportul-comun-al-testelor) deține primitivele și probele generice. Consumatorul păstrează acceptanța adaptorului Android; transferul nu califică paralelismul și nu închide criteriul.

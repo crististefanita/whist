@@ -132,6 +132,20 @@ Un manifest schimbat invalidează observația sa chiar dacă APK-ul este neschim
 - Verifică inventarul sigilat exact pe disc și în dosarul publicat în Git. Verifică separat `release-validation.json` și compară fiecare fișier rămas cu calea declarată și hash-ul SHA-256.
 - Elimină fișierele de lucru și fișierele rezervate auditului din dosarul publicat, inclusiv un `release-notes.template.md` preluat din audit. Păstrează commitul original al auditului și linkul către dovezi.
 
+<a id="offline-retained-release-audit"></a>
+
+## Audit offline al unei versiuni păstrate
+
+Rulează [auditul versiunii păstrate](../../atf-tests/tools/audit-retained-release.mjs) dintr-un checkout Git care are referința publicată și tagul local al versiunii. Verificarea citește identitatea sursei din tag și verifică fiecare fișier declarat direct din arborele Git păstrat.
+
+```powershell
+node atf-tests/tools/audit-retained-release.mjs --repo . --flow signed-release-smoke
+```
+
+- Referința implicită este `origin/main`, iar ediția implicită este intrarea curentă din catalog. Folosește `--ref` pentru a fixa un catalog istoric și `--version` pentru a selecta o ediție din acel catalog.
+- Cu `--flow`, rezultatul leagă selectorul nativ, commitul execuției originale, profilul de afișaj, recipisa și raportul Extent. Verificarea validează izolarea datelor și proveniența consemnate când dosarul le păstrează.
+- `RETAINED_EVIDENCE_ONLY` reprezintă auditul octeților păstrați. Pentru o execuție Android nouă, folosește ID-ul fluxului cu [lansatorul pentru APK-ul semnat](../../scripts/run-whist-signed-e2e.ps1), conform [contractului de execuție a calificării](../testing/execution/ATF_QualificationExecution.md).
+
 ## Curățarea locală după livrare
 
 - O ediție publicată pe GitHub cere local `refs/tags/v<versionName>` rezolvat la `source.sourceCommit`, inclusiv pentru taguri adnotate. Tagurile lipsă sau nepotrivite opresc procesul la `git-snapshot.local-tag`, cu reconstrucția `NOT_RUN`.

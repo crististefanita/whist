@@ -35,3 +35,5 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 | Ce a calificat release-ul | [Indexul complet al auditului](0.27.0/reports/README.md) · [Planul RAG](0.27.0/reports/qualification-plan.json) · [Manifestul intrărilor sursă](0.27.0/reports/apk-inputs.json) |
 
 [Strategia de testare](../docs/testing/README.md) se aplică fiecărei ediții. Acest dosar păstrează build-ul semnat și dovezile admise pentru el. Verificările ulterioare pe sursă au propriile recipise de execuție.
+
+[Auditul offline al unei versiuni păstrate](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifică dosarul arhivat și găsește selectorul și raportul original al unui flux Android indicat.

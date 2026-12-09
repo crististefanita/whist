@@ -10,6 +10,7 @@ Ghidul te ajută să găsești testele executabile în Maven, Gradle și adaptor
 | Identifică modulul și nivelurile sale executabile | [Matricea modul × nivel de testare](#matrice-detaliată-modul--nivel-de-testare) |
 | Selectează colecțiile afectate și verifică dovezile reutilizate | [Selecții și reutilizare](#selection-and-reuse) |
 | Califică o livrare Android sau o publicare Web | [Testarea Android](ATF_Android.md) · [Verificarea în browser](../platform/ATF_BrowserPresentation.md#verificare) |
+| Auditează un flux Android păstrat | [Audit offline al versiunii](../platform/ATF_ReleaseRetention.md#offline-retained-release-audit) |
 | Verifică aplicația iOS nativă în simulatorul local | [Perimetrul verificărilor iOS](../../ios/README.md). Calificarea livrării iOS rămâne suspendată. |
 
 ## Niveluri și medii
