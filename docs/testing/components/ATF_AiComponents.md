@@ -38,7 +38,7 @@ flowchart LR
 
 ## Verification level
 
-[Test architecture](../ATF_Architecture.md) defines the common classification. Pure calculations use unit tests, policy API as a component, and policy-policy-oracle collaboration through domain integration.
+[Test architecture](../execution/ATF_Architecture.md) defines the common classification. Pure calculations use unit tests, policy API as a component, and policy-policy-oracle collaboration through domain integration.
 
 An Android path remains E2E only when performing new interactions in the installed application. The statistical comparison has its own protocol and does not replace these contracts.
 

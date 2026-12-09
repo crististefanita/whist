@@ -96,7 +96,7 @@ In a temporary copy of `whist-lab-app`, the direct entry shall be:
 .\gradlew.bat -p algorithm-build :game-core:quickRegressionTest --offline --no-daemon
 ```
 
-[Test architecture](../../docs/testing/ATF_Architecture.md) delimits components, integration and Android. [Learning offline](../../docs/learning/README.md) explains the extraction of small regressions, comparisons on the same distributions and qualification on new games.
+[Test architecture](../../docs/testing/execution/ATF_Architecture.md) delimits components, integration and Android. [Learning offline](../../docs/learning/README.md) explains the extraction of small regressions, comparisons on the same distributions and qualification on new games.
 
 ## Limits and qualification
 

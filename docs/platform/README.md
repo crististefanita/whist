@@ -76,4 +76,4 @@ Negative evidence builds identifiable synthetic artifacts. Physical acceptance u
 | Development environment | The root POM and the Maven settings define the same dependencies; Kit is explicitly declared for the JUnit adapter that requires it. |
 | Update | Identify the candidate, verify the API and establish local acceptance independently; Android scenarios also require a reserved device and declared initial state. |
 
-[Integration of APIs](ATF_Integration.md) · [Test architecture](../testing/ATF_Architecture.md) · [Feedback owners](../feedback/README.md)
+[Integration of APIs](ATF_Integration.md) · [Test architecture](../testing/execution/ATF_Architecture.md) · [Feedback owners](../feedback/README.md)

@@ -65,7 +65,7 @@ The selection follows the observable risk. [Display matrix](reporting/ATF_Displa
 
 - Identify the property and inputs that can falsify it.
 - Run the matrix on the actual component implementation. Add a negative check for every refusal you transfer.
-- Keep the minimal representative transition that genuinely crosses the platform boundary. Play up to two hands and use a legal prepared checkpoint for closing scores, final standings and Play again. [Transfer matrix](ATF_Architecture.md#moving-the-checks-from-e2e-to-components)
+- Keep the minimal representative transition that genuinely crosses the platform boundary. Play up to two hands and use a legal prepared checkpoint for closing scores, final standings and Play again. [Transfer matrix](execution/ATF_Architecture.md#moving-the-checks-from-e2e-to-components)
 
 ## What does it mean checked
 

@@ -96,7 +96,7 @@ Choose the check after the changed contract:
 
 </details>
 
-Components check selection, adapters and publication; integration checks physical binaries, configuration and composition of modules. [Test layer matrix](../docs/testing/ATF_Architecture.md) is confronted with test statements.
+Components check selection, adapters and publication; integration checks physical binaries, configuration and composition of modules. [Test layer matrix](../docs/testing/execution/ATF_Architecture.md) is confronted with test statements.
 
 [Quality Suite](src/test/java/atf/tests/governance/AtfQualityGovernanceSuite.java) checks the sources, documentation and contracts of libraries. [Governance Launcher](../scripts/run-atf-governance.ps1) prepares its own temporary copy and Maven cache, retains external results and detects changes in source during the verification.
 

@@ -90,4 +90,4 @@ JUnit method keeps the case identity and the scenario explicitly receives the fl
 4. Reconcile live sources and [Full identity of candidate](../../testing/execution/ATF_Collections.md#full-identity-of-candidate-base). A move changes the hash even when the algorithm is the same; the frozen base is not repaired by replacing the hashs.
 5. Run minimal behavioural check and [governance](../README.md). The change in a derogation requires reason and revision; the inventory shall not be regenerated to hide the excess of the limit.
 
-[Test architecture](../../testing/ATF_Architecture.md) · [Change of tests](../ATF_TestChanges.md) · [Documentation rules](../ATF_Documentation.md)
+[Test architecture](../../testing/execution/ATF_Architecture.md) · [Change of tests](../ATF_TestChanges.md) · [Documentation rules](../ATF_Documentation.md)

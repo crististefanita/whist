@@ -31,7 +31,7 @@ flowchart LR
 | Replay | External Trace Identified | Compatibility and association of actions with status. |
 | Android | Installed application and explicit scenario | The semantics of interaction, geometry, accessibility and resumption. |
 
-Unit, component, integration and E2E levels are defined in [the architecture of testing](../ATF_Architecture.md). The complete model, statistical evaluation and resumption of a journal are distinct mechanisms; they do not form additional levels.
+Unit, component, integration and E2E levels are defined in [the architecture of testing](../execution/ATF_Architecture.md). The complete model, statistical evaluation and resumption of a journal are distinct mechanisms; they do not form additional levels.
 
 ## Complete game contract
 

@@ -92,7 +92,7 @@ Geometric oracle and nodes have different limits to visibility in the PNG and ob
 - **Component:** ADB controlled, captures, oracles, geometry and publication.
 - **E2E:** new actions in the identified and installed application under the device reservation.
 
-[Test architecture](../docs/testing/ATF_Architecture.md) separates the level, collection, environment and publication. The resumption of a journal retains its original execution; the acceptance of new interactions requires a new scenario on the device.
+[Test architecture](../docs/testing/execution/ATF_Architecture.md) separates the level, collection, environment and publication. The resumption of a journal retains its original execution; the acceptance of new interactions requires a new scenario on the device.
 
 ## Auditable component reports
 

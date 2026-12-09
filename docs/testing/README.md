@@ -11,7 +11,7 @@ Start with the risk to a Whist contract. The [Testing strategy](ATF_TestingStrat
 | Question | Guide |
 |---|---|
 | Which module owns the test, and which level is declared? | [Testing guide and detailed matrix](ATF_TestingGuide.md) |
-| Which boundary belongs at unit, component, integration or E2E level? | [Test architecture](ATF_Architecture.md) |
+| Which boundary belongs at unit, component, integration or E2E level? | [Test architecture](execution/ATF_Architecture.md) |
 | What selection do I run for my change? | [Collections and commands](execution/ATF_Collections.md) |
 | How do I justify an AI decision without opponents’ actual hands? | [Components and oracles](components/ATF_AiComponents.md) |
 | How do I transfer lessons to another game or a new product? | [Lessons, mocks and adapters](../learning/ATF_PolicyEvolution.md#lessons-to-other-games-and-products) |

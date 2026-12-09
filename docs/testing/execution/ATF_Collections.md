@@ -4,7 +4,7 @@
 
 [Catalogue of collections](../../../config/test-collections.json), [runner](../../../scripts/run-whist-collection.ps1) and [tasks Gradle](../../../whist-lab-app/game-core/build.gradle) The number of cases is read from the native results of each run, not from an inventory fixed in the documentation.
 
-[Test architecture](../ATF_Architecture.md) defines the levels. Use the [module × test level matrix](../ATF_TestingGuide.md#detailed-module--test-level-matrix) to find the owner and the collection to select its cases and execution cost.
+[Test architecture](ATF_Architecture.md) defines the levels. Use the [module × test level matrix](../ATF_TestingGuide.md#detailed-module--test-level-matrix) to find the owner and the collection to select its cases and execution cost.
 
 ## Mechanism map
 
@@ -67,7 +67,7 @@ Each execution shall keep the inventory of the SHA-256 of copied sources, the lo
 
 ## Summary of selection
 
-[Test level](../ATF_Architecture.md) and the name of the collection do not guarantee themselves that a case is discovered. The inventory shall be confronted with the results of the selected execution, including after the package has been moved or the compilation profile has changed.
+[Test level](ATF_Architecture.md) and the name of the collection do not guarantee themselves that a case is discovered. The inventory shall be confronted with the results of the selected execution, including after the package has been moved or the compilation profile has changed.
 
 - Keep the actual selector, configuration and identity `class + method + invocation`; include the inner classes and parametrizations. The suite containers are not additional cases.
 - Run the entry point of the suite without selecting the included classes simultaneously. When compared to an individual launch, explicitly keep the overlap.

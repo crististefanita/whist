@@ -160,4 +160,4 @@ Configure the [external evidence and temporary roots](../../scripts/README.md) b
 - JUnit output reconciles the executed population. Republishing or replaying an archived journal does not qualify a new interaction.
 - Record concrete counts, hashes, timings, failures and reuse decisions in the external audit. Generic guides describe mechanisms and remain valid for future releases.
 
-[Test architecture](ATF_Architecture.md) · [Reporting contract](reporting/ATF_Audit.md) · [Release qualification](ATF_ReleaseQualification.md) · [Quality governance](../governance/README.md)
+[Test architecture](execution/ATF_Architecture.md) · [Reporting contract](reporting/ATF_Audit.md) · [Release qualification](ATF_ReleaseQualification.md) · [Quality governance](../governance/README.md)

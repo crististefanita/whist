@@ -34,23 +34,23 @@ An auxiliary function, a data producer, a loader or an oracle is a support. A cl
 
 ## Module and level inventory
 
-The [detailed module × test level matrix](ATF_TestingGuide.md#detailed-module--test-level-matrix) maps Maven declarations, Gradle boundaries, browser adapters and binary consumers. Source governance checks the exact Maven levels and the presence of the native module entries. Each executable Maven class declares one of `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest` or `@AtfE2eTest` directly or through a composed annotation.
+The [detailed module × test level matrix](../ATF_TestingGuide.md#detailed-module--test-level-matrix) maps Maven declarations, Gradle boundaries, browser adapters and binary consumers. Source governance checks the exact Maven levels and the presence of the native module entries. Each executable Maven class declares one of `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest` or `@AtfE2eTest` directly or through a composed annotation.
 
-Declarations are extracted through the JDK parser, independent of indentation and annotation position towards modifiers. Methods belong to the type declaring them, `@Nested` containers remain explicit and modules retain the identity of the Maven roots; [syntax contract](../governance/README.md#test-declarations) separates this inspection from JUnit execution.
+Declarations are extracted through the JDK parser, independent of indentation and annotation position towards modifiers. Methods belong to the type declaring them, `@Nested` containers remain explicit and modules retain the identity of the Maven roots; [syntax contract](../../governance/README.md#test-declarations) separates this inspection from JUnit execution.
 
-- **Common libraries:** Core, Reporting, Console, Mock and [Test Kit](../../lib/README.TestKit.md) are [binary libraries](../platform/README.md). Their producer tests remain with the library owner; the project verifies separately the integration of the binaries and its adapters.
+- **Common libraries:** Core, Reporting, Console, Mock and [Test Kit](../../../lib/README.TestKit.md) are [binary libraries](../../platform/README.md). Their producer tests remain with the library owner; the project verifies separately the integration of the binaries and its adapters.
 
 | Contract representative | Source |
 |---|---|
-| Clock and intervals | [AndroidPhaseClockTest](../../atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseClockTest.java) |
-| Adapter without device | [AdbClientContractTest](../../atf-test-android/src/test/java/atf/android/AdbClientContractTest.java) |
-| Binary and consumer integration | [CoreReportingConsumerContractTest](../../atf-tests/src/test/java/atf/tests/publishing/CoreReportingConsumerContractTest.java) |
-| Android journey | [WhistLabGameplayE2eTest](../../atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabGameplayE2eTest.java) |
-| Quality of sources and documents | [AtfQualityGovernanceSuite](../../atf-tests/src/test/java/atf/tests/governance/AtfQualityGovernanceSuite.java) |
+| Clock and intervals | [AndroidPhaseClockTest](../../../atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseClockTest.java) |
+| Adapter without device | [AdbClientContractTest](../../../atf-test-android/src/test/java/atf/android/AdbClientContractTest.java) |
+| Binary and consumer integration | [CoreReportingConsumerContractTest](../../../atf-tests/src/test/java/atf/tests/publishing/CoreReportingConsumerContractTest.java) |
+| Android journey | [WhistLabGameplayE2eTest](../../../atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabGameplayE2eTest.java) |
+| Quality of sources and documents | [AtfQualityGovernanceSuite](../../../atf-tests/src/test/java/atf/tests/governance/AtfQualityGovernanceSuite.java) |
 
 ## Primary suites and focused selections
 
-[Catalog executable](../../config/atf-test-suites.json) assigns each Maven class exactly one primary suite from its module and level. Primary selects use the Jupiter engine packages and level label; a new class goes into the selection without manual completion of a list.
+[Catalog executable](../../../config/atf-test-suites.json) assigns each Maven class exactly one primary suite from its module and level. Primary selects use the Jupiter engine packages and level label; a new class goes into the selection without manual completion of a list.
 
 | Role | Responsibility | Aggregation rule |
 |---|---|---|
@@ -59,25 +59,25 @@ Declarations are extracted through the JDK parser, independent of indentation an
 
 - **Coverage:** parents include the entire population of the targeted selection before channel filters. The primary suite does not allow exclusions; the filtration of an offline selection keeps the primary owner of the channel.
 
-- **Governance:** [Selection control](../../atf-tests/src/test/java/atf/tests/governance/suites/SuiteOwnershipGovernanceTest.java) compares declarations, roles and selections. Refuse missed classes, multiple owners, wrong level and unregistered or without parent selections; correction changes entry without removing the test.
+- **Governance:** [Selection control](../../../atf-tests/src/test/java/atf/tests/governance/suites/SuiteOwnershipGovernanceTest.java) compares declarations, roles and selections. Refuse missed classes, multiple owners, wrong level and unregistered or without parent selections; correction changes entry without removing the test.
 
 - **Level:** Governance is a focused selection that crosses several levels. Checks and publishers that consume external journals have their own level of integration and preconditions; rereading or republishing does not become an autonomous component or Android execution.
 
 ## Engine and interface in Gradle
 
-Engine uses JUnit JVM via [configuration](../../whist-lab-app/game-core/build.gradle). It does not depend on Test Kit or declare Maven annotations.
+Engine uses JUnit JVM via [configuration](../../../whist-lab-app/game-core/build.gradle). It does not depend on Test Kit or declare Maven annotations.
 
-[ai-lab](../../whist-lab-app/ai-lab/README.md) is a JVM module consumed only by engine tests. `:ai-lab:check` performs local Java contracts and Node.js tools, with legal data built without archive. The local Java classpath excludes the engine, Android and ATF; experiments kept below `experiments` are excluded from the main sources.
+[ai-lab](../../../whist-lab-app/ai-lab/README.md) is a JVM module consumed only by engine tests. `:ai-lab:check` performs local Java contracts and Node.js tools, with legal data built without archive. The local Java classpath excludes the engine, Android and ATF; experiments kept below `experiments` are excluded from the main sources.
 
 | Area | Test layer | What does it verify? | Execution |
 |---|---|---|---|
 | Rules and score | Unit or component, according to the exercised API | Legality, tricks, points, series and limits | JVM, no Android. |
 | Session and restoration | Component | Commands, transitions and rejection of an inconsistent state | Legal situations controlled. |
-| AI policies | Component | Allowed observations, decisions and independently justified properties | [AI test design](components/ATF_AiComponents.md). |
-| Decision cost | Component and integration between observation and the two decision APIs | Work, CPU time, legality and determinism on generated positions | [Explicit JVM profile](../ai/ATF_CostQualification.md). Android latency and strategic quality are evaluated separately. |
+| AI policies | Component | Allowed observations, decisions and independently justified properties | [AI test design](../components/ATF_AiComponents.md). |
+| Decision cost | Component and integration between observation and the two decision APIs | Work, CPU time, legality and determinism on generated positions | [Explicit JVM profile](../../ai/ATF_CostQualification.md). Android latency and strategic quality are evaluated separately. |
 | Simulated match | Domain integration | Policy collaboration with engine and oracle up to final score | Declared deals and seats. |
-| Android geometry and text | Unit or JVM component | Dimensions, regions, localization and presentation models | [App tests](../../whist-lab-app/app/src/test/java/ro/whistlab/app). |
-| Interaction in the installed app | E2E | The relationship between command, state, capture and score | [Android infrastructure](ATF_Android.md). |
+| Android geometry and text | Unit or JVM component | Dimensions, regions, localization and presentation models | [App tests](../../../whist-lab-app/app/src/test/java/ro/whistlab/app). |
+| Interaction in the installed app | E2E | The relationship between command, state, capture and score | [Android infrastructure](../ATF_Android.md). |
 
 A tournament is a policy assessment with its own population and criteria. The number of games or victory does not replace the independent expectation of a regression of the component.
 
@@ -86,10 +86,10 @@ A tournament is a policy assessment with its own population and criteria. The nu
 | Axis | Question answered | Source of contract |
 |---|---|---|
 | Test layer | Which boundary is checked? | This guide and the executable assertions. |
-| Collection | Why and when do we run this selection? | [Collection catalog](execution/ATF_Collections.md). |
+| Collection | Why and when do we run this selection? | [Collection catalog](ATF_Collections.md). |
 | Environment | What real resources are needed? | JVM, temporary copy or explicitly reserved device. |
 | Channel | What observation is checked? | The user interface, the API or the declared combination. |
-| Publication | Which invocations and data do we present? | [Published data contract](reporting/ATF_Audit.md). |
+| Publication | Which invocations and data do we present? | [Published data contract](../reporting/ATF_Audit.md). |
 
 `quick`, `regression`, `strategy` and `learning` are selection purposes. The publication adapter is a check of the Android journal; it does not execute historical interactions again.
 
@@ -120,8 +120,8 @@ The results shall be kept out of the source. Unit tests shall not be required to
 - **Equivalence:** Map the old case to new cases by property and identity; keep the nominal situation, refusal and healthy neighbor.
 - **Isolation:** the fixture changes the input or controlled observation; expected values come from a rule or independent oracle. Do not use the result of implementation as expected.
 - **Order:** the injected timer checks the sequence of events; actual sleep or a retry does not replace proof of failure.
-- **Selection:** Execute the real suite entry point and compare [the inventory of the execution](execution/ATF_Collections.md#summary-of-selection); the file moved must be compiled and effectively selected.
+- **Selection:** Execute the real suite entry point and compare [the inventory of the execution](ATF_Collections.md#summary-of-selection); the file moved must be compiled and effectively selected.
 
-The components of the oracle and the native sanity check qualify different boundaries. [Display Guide](reporting/ATF_Display.md) holds the remaining native selection and [governance of test change](../governance/ATF_TestChanges.md) holds the withdrawal of cases without losing the contract.
+The components of the oracle and the native sanity check qualify different boundaries. [Display Guide](../reporting/ATF_Display.md) holds the remaining native selection and [governance of test change](../../governance/ATF_TestChanges.md) holds the withdrawal of cases without losing the contract.
 
-[Collections and commands](execution/ATF_Collections.md) · [Verification of the match](components/ATF_Gameplay.md) · [Quality governance](../governance/README.md)
+[Collections and commands](ATF_Collections.md) · [Verification of the match](../components/ATF_Gameplay.md) · [Quality governance](../../governance/README.md)

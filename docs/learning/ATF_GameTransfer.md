@@ -4,7 +4,7 @@
 
 We transfer the method: confirmed rules, allowed observation, independent oracle, small regression and evaluation on reserved data. The engine, policies and formats of the Whist have specific adapters; the start of another game requires identification and verification of these borders.
 
-This guide holds the admission of a new domain. [Development of AIU](ATF_PolicyEvolution.md) holds the improvement of a policy and [the architecture of testing](../testing/ATF_Architecture.md) holds the choice of level of verification.
+This guide holds the admission of a new domain. [Development of AIU](ATF_PolicyEvolution.md) holds the improvement of a policy and [the architecture of testing](../testing/execution/ATF_Architecture.md) holds the choice of level of verification.
 
 ## What can we transfer now?
 
