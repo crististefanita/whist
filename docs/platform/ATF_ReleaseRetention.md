@@ -173,30 +173,50 @@ Resume with `--recipe $GitProof` and a new output file when a recipe was require
 
 ## Synchronisation of local file with current version
 
-Delivery is complete only when the local `release/` projection contains the newest published edition from the canonical catalogue.
+The live checkout follows `origin/main` and carries the tracked catalog. Use a separate, single-version delivery directory when running `--local-release`.
 
-The tracked project `release/` is the canonical two-version catalog. The single-version projection below is a separate `--local-release` delivery directory; it does not rotate the tracked catalog down to one version.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    TAG["Qualified tag"] -->|pins APK source| ASSET["Published APK"]
+    ASSET -->|matches dossier| MAIN["origin/main"]
+    MAIN -->|updates branch| LIVE["Live checkout"]
+    MAIN -.->|projects current edition| COPY["Delivery directory"]
+```
 
-| Location or control | Required state |
-|---|---|
-| Local projection | Exactly one version, selected by the published canonical catalogue. |
-| Canonical Git catalogue and GitHub | The newest two versions, with their own verified APKs and evidence. |
-| Delivery from 0.21.10 | `--local-release` is required after publication verification; cleanup remains blocked until the projection passes. |
-| Integrity receipt | Catalogue commit, manifest SHA-256 and every payload file match; older versions, extra directories, missing files and modified bytes are rejected. |
+<details>
+<summary><strong>Legend — public identity and local copies</strong></summary>
 
-After post-publication verification and source reconstruction, add `--local-release` to synchronize another checkout's local `release/` projection. Here `$ProjectRoot` is the canonical checkout and `$LocalCheckout` receives the projection. Write a new proof in the external run directory.
+- The tag identifies the qualified source commit. The APK and checksum belong to that tag.
+- The canonical commit carries the README download link, the two-version catalog and the sealed edition dossiers.
+- The solid path updates the live `main` checkout through Git. Preserve local changes before resolving a divergence.
+- The dotted path copies one verified edition after post-publication admission. It writes its own `index.json`.
+
+</details>
+
+| Check | Evidence |
+| --- | --- |
+| Public download | The README label and direct URL agree with `release/index.json` and the published tag. The downloaded APK matches the dossier’s size and SHA-256. |
+| Live checkout | Local `main` resolves to the same commit as `origin/main`. Run the [artifact preflight](../../atf-tests/tools/check-release-artifacts.mjs) against the checkout to check both retained editions. |
+| Delivery directory | The current edition, manifest SHA-256 and every payload file match the canonical commit. The tool rejects missing or extra files and changed bytes. |
+| Cleanup of staging | For releases from 0.21.10, the Git proof requires a passing `--local-release` verification before it reports `cleanupEligible: true`. |
+
+<details>
+<summary><strong>Command — produce the single-version delivery copy</strong></summary>
+
+Use the post-publication verdict and the reconstructed source proof. Set `$DeliveryRoot` to an existing directory outside the canonical checkout. Write the new receipt in the external run directory.
 
 ```powershell
 node .\atf-tests\tools\verify-release-git-snapshot.mjs --repo $ProjectRoot --candidate $PublishedEdition `
   --published-verdict $PublishedVerdict --recipe $GitProof `
-  --local-release (Join-Path $LocalCheckout 'release') --output $LocalSyncProof
+  --local-release (Join-Path $DeliveryRoot 'release') --output $LocalSyncProof
 ```
 
-- Omit `--recipe` for direct Git reconstruction. The tool copies the current edition from `origin/main`, verifies its bytes and updates the local index.
-- If preparation or replacement fails, the existing directory remains available. The tool refuses local changes and unknown data.
-- The canonical catalog and GitHub retain two editions for audit, rotation and diff calculation.
+- Omit `--recipe` when Git reconstructs the exact source bytes directly.
+- The copier validates the payload before replacement and checks the target again for concurrent changes. A failure during preparation preserves the existing copy.
+- Keep the delivery directory out of source commits. When a historical checkout hosts it, Git can show differences under `release/`. [Projection implementation](../../atf-tests/tools/local-release-sync.mjs) · [Resume profiles](../testing/execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
 
-The local projection serves delivery. Git can show its `release/` differences in an older checkout; keep projection-only changes out of source commits. [Resume profiles](../testing/execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
+</details>
 
 ## Download verification before rotation
 
