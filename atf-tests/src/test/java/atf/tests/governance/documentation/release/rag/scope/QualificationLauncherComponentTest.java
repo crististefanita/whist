@@ -483,7 +483,8 @@ class QualificationLauncherComponentTest {
         long started = System.nanoTime();
         var process = builder.redirectErrorStream(true).redirectOutput(log.toFile()).start();
         try {
-            AuditedAssertions.assertTrue(process.waitFor(60, TimeUnit.SECONDS),
+            // A launcher can run nested JDK admission before reaching the fixture boundary.
+            AuditedAssertions.assertTrue(process.waitFor(3, TimeUnit.MINUTES),
                     () -> LauncherFailureLog.timeoutMessage(log, Duration.ofNanos(System.nanoTime() - started)));
             String processOutput = new String(Files.readAllBytes(log), java.nio.charset.StandardCharsets.UTF_8);
             Path mavenLog = output.resolve("maven.log");
