@@ -79,22 +79,35 @@ flowchart LR
 
 ## Planul de semnare și de migrare
 
-Calificați schimbarea cheii pornind de la ultimul APK disponibil utilizatorilor. Identificați pachetul, `versionCode`, `minSdk`, SHA-256 al APK-ului și amprenta SHA-256 a certificatului cu `apksigner verify --verbose --print-certs`. Dacă certificatul publicat este `Android Debug`, tratați-l ca semnatar vechi și verificați că puteți recupera exact cheia, cu acces controlat, înainte să pregătiți rotația. [Semnarea aplicațiilor Android](https://developer.android.com/studio/publish/app-signing)
+```mermaid
+flowchart LR
+    OLD["Ultimul APK distribuit"] -->|inspectează| KEY{"Semnatarul anterior este utilizabil?"}
+    KEY -->|da| UPGRADE["Același pachet și versionCode mai mare"]
+    KEY -->|nu| TRANSFER["Transfer verificat la instalare nouă"]
+    UPGRADE -->|validează| PROFILE["Upgrade și recuperarea datelor pe fiecare API"]
+    TRANSFER -->|validează| PROFILE
+```
 
-1. Pregătiți o cheie dedicată livrării, cu stocare protejată și copie de siguranță testată. Păstrați cheia, parolele și configurația locală în afara Git și a rapoartelor. Procesul de build primește o configurație explicită de semnare și se oprește dacă identitatea nu poate fi verificată. Publicați doar amprentele certificatelor și datele de verificare.
-2. Dacă aveți cheia veche exactă și poate fi utilizată în siguranță, construiți un candidat cu același `applicationId`, `versionCode` mai mare și un istoric de rotație verificabil. Stabiliți explicit nivelul de la care intră în vigoare cheia nouă. Rotația implicită din `apksigner` folosește cheia nouă de la API 33. Pentru rotație începând de la API 28, configurați și calificați separat pragul 28. Sub prag, compatibilitatea upgrade-ului depinde de semnatarul vechi. API 24–27 nu pot folosi rotația v3. [Opțiunile `apksigner`](https://developer.android.com/tools/apksigner)
-3. Dacă cheia veche lipsește ori nu mai este sigură, opriți publicarea ca upgrade transparent pentru instalările afectate. O migrare către instalare nouă cere un traseu de transfer al salvării disponibil pentru versiunea instalată, verificat complet înainte de distribuție. Tratați separat orice decizie de schimbare a pachetului sau a nivelului Android minim.
+<details>
+<summary><strong>Legendă — identitatea semnării și datele salvate</strong></summary>
 
-| Profil Android | Probă înainte de publicare |
+- Înregistrează pachetul, `versionCode`, `minSdk`, SHA-256 al APK-ului și al certificatului. Folosește `apksigner verify --verbose --print-certs` pe ultimul APK livrat. Recuperează cheia anterioară exactă sub acces controlat când semnatarul este `Android Debug`. [Semnarea aplicațiilor Android](https://developer.android.com/studio/publish/app-signing)
+- Pregătește cheia de livrare în stocare protejată, cu o copie pentru test. Build-ul primește configurarea explicită a semnării și verifică identitatea. Publică amprentele și metadatele verificării.
+- Păstrează pachetul și identifică linia de semnare pentru a califica un upgrade transparent. Ruta unei instalări noi are nevoie de un transfer verificat din versiunea instalată. Evaluează separat schimbarea pachetului sau a SDK-ului minim.
+- Setează explicit pragul rotației. `apksigner` folosește implicit cheia nouă de la API 33. Rotația de la API 28 are nevoie de configurare și calificare separate. Actualizările pe sisteme anterioare depind de vechiul semnatar, iar API 24–27 nu au rotație v3. [Opțiunile apksigner](https://developer.android.com/tools/apksigner)
+
+</details>
+
+| Profil Android | Verificare necesară înaintea publicării |
 |---|---|
-| API 24–27 | Upgrade de la APK-ul publicat cu semnatarul compatibil. Verificați prima instalare și păstrarea datelor. |
-| API 28–32 | Upgrade și instalare curată. Verificați semnatarul efectiv pentru pragul de rotație ales. |
-| API 33 și mai nou | Upgrade și instalare curată. Verificați semnatarul nou și istoricul de rotație. |
+| API 24–27 | Fă upgrade de la APK-ul publicat cu un semnatar compatibil. Verifică instalarea curată și păstrarea datelor salvate. |
+| API 28–32 | Verifică upgrade-ul, instalarea curată și semnatarul pentru pragul de rotație selectat. |
+| API 33 și mai nou | Verifică upgrade-ul, instalarea curată, semnatarul nou și istoricul rotației. |
 
-- Pentru fiecare profil, creați o partidă salvată și o mână în curs în versiunea publicată.
-- Instalați candidatul peste ea, reluați partida și comparați preferințele, scorul, istoricul și următoarea acțiune legală.
-- Înregistrați versiunea anterioară, nivelul API, amprentele certificatelor și hash-ul APK-ului instalat.
-- Un profil absent sau o salvare pierdută blochează migrarea publicului respectiv. Calificați exact binarul distribuit.
+- Pregătește o partidă salvată și o mână în desfășurare pe versiunea publicată, pentru fiecare profil.
+- Instalează candidatul, reia partida și compară preferințele, scorul, istoricul și următoarea acțiune legală.
+- Înregistrează versiunea precedentă, nivelul API, amprentele certificatelor și hash-ul APK-ului instalat.
+- Blochează migrarea dacă lipsește un profil obligatoriu sau se pierd date salvate. Califică exact binarul distribuit.
 
 ## Compatibilitate și calificare
 
@@ -130,26 +143,37 @@ flowchart LR
 
 ## Distribuția prin GitHub
 
-- **Descărcare:** README-ul principal indică un singur APK. `currentVersion` selectează ediția publicată, iar `candidateVersion` selectează candidatul anunțat pentru testare.
-- **Candidat în ramură:** `release/candidate.json` declară `PREPARED`, `artifactSource: MAIN_BRANCH` și acces anonim. Dosarul candidatului conține ghidul, APK-ul și checksum-ul, iar linkul direct GitHub citește binarul din `main`.
-- **Publicare:** după calificare, README-ul indică asset-ul ediției din GitHub Releases sau copia publică verificată. [Catalogul livrărilor](../../release/README.md) păstrează edițiile publicate și leagă separat candidatul.
-- **Navigare:** GitHub afișează directorul repository-ului ca fișiere și documentație; README-ul oferă o legătură către descărcare, fără redirect HTTP automat.
+```mermaid
+flowchart LR
+    README["Linkul APK din README principal"] -->|rezolvă| INDEX["Versiune și manifest"]
+    INDEX -->|candidat pregătit| BRANCH["Fișier fixat pe main"]
+    INDEX -->|publicat pe GitHub| ASSET["Asset direct de release"]
+    INDEX -->|publicat pe site| HTTPS["Copie HTTPS verificată"]
+    BRANCH -->|descarcă| VERIFY["APK și checksum primite"]
+    ASSET -->|descarcă| VERIFY
+    HTTPS -->|descarcă| VERIFY
+    VERIFY -->|verifică| RECEIPT["Recipisa descărcării"]
+```
 
-- **Identitate:** [registrul release-ului](../../release/README.md) deține versiunea, adresele asset-urilor și probele de integritate.
-- **Canale:** descărcarea personală autentificată și accesul anonim au calificări separate; lipsa accesului anonim nu blochează acceptarea canalului autentificat dacă acesta este canalul declarat.
+<details>
+<summary><strong>Legendă — versiunea, canalul și octeții primiți</strong></summary>
 
-| Etapă | Criteriu de acceptare |
+- `currentVersion` selectează ediția publicată. `candidateVersion` selectează candidatul de test anunțat. README-ul principal prezintă un singur link APK.
+- Candidatul de branch folosește `release/candidate.json` cu `PREPARED`, `artifactSource: MAIN_BRANCH` și acces anonim. Ghidul, APK-ul și checksum-ul sunt separate de edițiile publicate din [catalogul release-urilor](../../release/README.md).
+- Asset-ul publicat pe GitHub sau copia publică verificată are recipisa propriului canal. README-ul este intrarea de navigare. [Registrul release-urilor](../../release/README.md) leagă versiunea, URL-ul și dovada integrității.
+- Verifică independent accesul autentificat și anonim. Verdictul unui canal se aplică doar canalului respectiv.
+
+</details>
+
+| Verificare | Criteriu de acceptanță |
 |---|---|
-| Publicare | Upload-ul asset-ului are exact numărul de bytes al APK-ului semnat; checksum-ul identifică același fișier. |
-| Descărcare | Asset-ul este accesibil în canalul declarat, iar copia descărcată are mărimea și SHA-256 originale; pentru folosirea personală se verifică browserul autentificat. |
-| Integritate | Arhiva ZIP trece CRC pentru toate intrările și conține manifestul Android și codul aplicației; semnătura și alinierea sunt verificate separat. |
-| Instalare | Verificarea folosește copia completă, cu identitatea pachetului și cheia de upgrade a release-ului. |
+| Încărcare | Numărul de octeți și checksum-ul asset-ului corespund APK-ului semnat. |
+| Descărcare | Canalul declarat furnizează APK-ul complet, cu dimensiunea și SHA-256 corecte. Verifică separat ruta prin browser când este necesară. |
+| Pachet | Fiecare intrare ZIP trece CRC. Manifestul și codul aplicației sunt prezente. Verifică separat semnătura și alinierea. |
+| Instalare | Verifică exemplarul complet cu ID-ul de pachet așteptat și cheia de upgrade compatibilă. |
 
-Un răspuns HTTP de eroare nu constituie un APK, indiferent de extensia fișierului salvat. Reușita construirii și instalării locale nu dovedește reușita descărcării publice; integritatea și proveniența copiei descărcate se verifică separat.
-
-- Scrieți transferul într-un fișier temporar și publicați APK-ul prin mutare în același director, după verificare. La eșec, descărcătorul elimină fișierul temporar propriu și păstrează eroarea inițială. Descărcați din nou asset-ul GitHub și confruntați-l înainte de predare.
-
-- Calificați separat accesul autentificat și accesul anonim. `visibility=public`, starea `uploaded` și digest-ul corect al asset-ului nu dovedesc că browserul unui vizitator poate descărca binarul. Proba păstrează codul HTTP, numărul de bytes și hash-ul copiei primite; un blocaj de vizibilitate rămâne deschis până la răspunsul public reușit.
+- Descarcă într-un fișier temporar. După verificarea răspunsului, a octeților și a SHA-256, redenumește fișierul în același director.
+- La eșec elimină doar fișierul temporar al transferului. Păstrează cauza originală și lasă deschisă verificarea canalului declarat până la confirmare.
 
 ## Separarea accesului de transferul Android
 
@@ -163,17 +187,27 @@ Un răspuns HTTP de eroare nu constituie un APK, indiferent de extensia fișieru
 
 ## Procesul unei versiuni
 
-[Calificarea pas cu pas](../testing/ATF_ReleaseQualification.md) ordonează selecțiile, verificarea HTML și dosarul candidat; acest ghid deține build-ul, identitatea și publicarea.
+[Ghidul de calificare](../testing/ATF_ReleaseQualification.md) deține selecția testelor, revizia HTML și pregătirea candidatului.
 
-[Modelul GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) leagă livrarea de un tag și permite atașarea binarelor. APK-ul se distribuie ca asset; dosarul local `release` păstrează livrarea verificată, fără să creeze o secțiune GitHub sau un redirect HTTP.
+```mermaid
+flowchart LR
+    SOURCE["Commit și versiune fixate"] -->|construiește o dată| APK["APK semnat"]
+    APK -->|revizuiește dovezile| QUALIFIED["Candidat calificat"]
+    QUALIFIED -->|atașează APK-ul exact și checksum-ul| DRAFT["Draft pentru tag-ul sursă"]
+    DRAFT -->|publică| RELEASE["Release versionat"]
+    RELEASE -->|descarcă și compară| DOSSIER["Dosar și linkuri verificate"]
+```
 
-1. Identificați commit-ul surselor și versiunea aplicației. Împingeți commit-ul pe ramura de release și confirmați după `git fetch` că `git merge-base --is-ancestor <commit> origin/<ramură>` reușește; tag-ul trebuie să indice exact acel commit.
-2. Fixați copia de construire în TMP, apoi construiți și semnați o singură dată. Verificați pachetul și scenariile relevante ale aceluiași binar.
-3. Pregătiți un draft legat de tag, cu APK și checksum; confruntați identitatea asset-ului cu registrul livrării.
-4. Publicați versiunea completă și marcați-o drept ultima versiune; păstrați binarul publicat stabil, iar corecțiile primesc o versiune nouă.
-5. Verificați descărcarea în canalul cerut și actualizați registrul, legăturile și dosarul de dovezi.
+<details>
+<summary><strong>Legendă — ordinea publicării</strong></summary>
 
-[GitHub recomandă draftul înaintea atașării asset-urilor și publicării](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) pentru release-urile imuabile. Procesul proiectului folosește această ordine și păstrează diferența dintre politica stabilită și activarea opțiunii native de imutabilitate.
+- După `git fetch`, verifică sursele cu `git merge-base --is-ancestor <commit> origin/<branch>`. Tag-ul indică acel commit exact.
+- Fixează copia externă de build. Folosește același APK semnat la verificarea pachetului, scenariile selectate și distribuție.
+- Creează draftul pentru tag. Atașează APK-ul și checksum-ul și compară identitățile cu registrul de livrare. Pregătește asset-urile înainte de promovare. [Administrarea release-urilor GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+- Publică ediția și marcheaz-o drept cea mai recentă. Corecțiile de binar intră într-o versiune nouă. [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
+- Verifică descărcarea pe canalul declarat înainte de a actualiza registrul, linkurile și dosarul. Politica proiectului guvernează dosarul păstrat independent de setările depozitului GitHub.
+
+</details>
 
 ## Release de mentenanță
 

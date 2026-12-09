@@ -8,12 +8,13 @@ Publicarea oferă o prezentare autonomă a scopului, intrărilor și rezultatelo
 
 ```mermaid
 flowchart LR
-    ACTION[Acțiune reală] -->|produce| OBS[Observație]
-    OBS -->|confruntă prin oracol| ASSERT[Comparație evaluată]
-    ACTION -->|aparține| CHECK[Checkpoint]
+    ACTION["Acțiune"] -->|produce| OBS["Observație"]
+    OBS -->|furnizează valoarea observată| ASSERT["Comparație evaluată"]
+    ORACLE["Așteptare independentă"] -->|furnizează valoarea așteptată| ASSERT
+    ACTION -->|aparține| CHECK["Checkpoint"]
     ASSERT -->|aparține| CHECK
-    IMAGE[PNG original] -->|aparține| CHECK
-    CHECK -->|publică prin API| HTML[HTML autonom]
+    IMAGE["PNG original"] -->|aparține| CHECK
+    CHECK -->|publică prin API| HTML["HTML autonom"]
 ```
 
 <details>
@@ -48,34 +49,42 @@ flowchart LR
 
 ## Acțiune, observație și rezultat
 
-Tabelul de acțiuni păstrează operația expediată, ținta semantică, așteptarea, observația, timpul și rezultatul. Tabelul de comparații păstrează ASSERTION, EXPECTED, ACTUAL și RESULT pentru evaluarea executată o singură dată.
-
-- ADB este sursa dispatch-ului Android, iar UI Automator furnizează ierarhia.
-- Browserul care inspectează HTML-ul este auditorul raportului.
-- O comandă acceptată și o tranziție semantică corectă au criterii distincte.
-- OBSERVE descrie o stare fără inventarea unui input.
-- HTTP, SQL, comparațiile de componentă și acțiunile UI folosesc suprafața semantică a faptului real.
-- Titlurile și rezumatele nu substituie comparațiile detaliate.
+| Înregistrare | Ce păstrează |
+|---|---|
+| Acțiune | Operația trimisă, ținta semantică, așteptarea, observația, durata și rezultatul. |
+| Observație | Starea citită prin interfața relevantă. ADB furnizează captura Android, iar UI Automator furnizează ierarhia. `OBSERVE` consemnează starea fără să trimită o comandă. |
+| Comparație | `ASSERTION`, `EXPECTED`, `ACTUAL` și `RESULT` pentru o aserție evaluată. Acceptarea comenzii și tranziția corectă au criterii separate. |
+| Auditul raportului | Browserul inspectează HTML-ul generat. Comparațiile detaliate rămân lângă cazul HTTP, SQL, de componentă sau UI care le-a produs. |
 
 <a id="checkpoint-transaction"></a>
 
 ### Tranzacția checkpoint-ului
 
-[Coordonatorul](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) validează integral checkpoint-ul înaintea schimbării proprietății acțiunilor. [Jurnalul](../../../atf-test-android/src/test/java/atf/android/e2e/support/journal/AndroidUiFlowJournal.java) deține codificarea pură și înlocuirea fișierului; serializarea nu reconstruiește rezultatele.
+```mermaid
+flowchart LR
+    PENDING["Acțiuni și comparații în așteptare"] -->|validează| ADMIT{"Checkpoint admis?"}
+    ADMIT -->|păstrează starea anterioară la respingere| RETRY["Acțiuni în așteptare pentru reluare"]
+    ADMIT -->|pregătește checkpoint-ul admis| STORE{"Jurnal înlocuit?"}
+    STORE -->|redă proprietatea acțiunilor la eșec| RETRY
+    STORE -->|confirmă proprietatea la succes| SEALED["Checkpoint înregistrat"]
+    SEALED -->|păstrează comparațiile originale| REPORT["HTML autonom"]
+```
 
-| Limită | Date păstrate |
-|---|---|
-| Intrare respinsă | Acțiunile în așteptare, fazele și fișierul anterior rămân neschimbate. |
-| Scriere refuzată înaintea înlocuirii | Se retrage numai checkpoint-ul neconfirmat; acțiunile pot fi reluate fără dublă înregistrare. |
-| Înlocuire reușită, apoi eroare de temporizare | Checkpoint-ul confirmat își păstrează proprietatea; cauza inițială rămâne vizibilă. |
-| Reluare și publicare | Identitățile, comparațiile și eșecurile originale ajung în manifest și HTML autonom. |
+<details>
+<summary><strong>Legendă: proprietatea checkpoint-ului și recuperarea</strong></summary>
 
-Trace-ul live capturează o singură dată setările publice Reporting. Admiterea checkpoint-ului și publicarea folosesc aceeași politică de previzualizare a aserțiunilor: o valoare expected sau actual prea lungă este refuzată înaintea scrierii jurnalului ori transferului acțiunilor, cu numele aserțiunii, câmpul, limita și lungimea măsurată în unități UTF-16. Valorile originale rămân intacte; diagnosticele complete aparțin corpurilor observațiilor, nu sumarelor trunchiate ale comparațiilor.
+- Coordonatorul validează faza și proprietatea acțiunilor înainte de pregătirea checkpoint-ului.
+- Jurnalul gestionează serializarea și înlocuirea fișierului. Un eșec de scriere înaintea înlocuirii restaurează acțiunile în așteptare fără dublă înregistrare.
+- O eroare de temporizare după înlocuire păstrează dovada confirmată și diagnosticul original.
+- Reluarea transmite acțiunile, comparațiile și eșecurile originale în manifest și HTML.
 
-- Reluarea istorică nu inventează setări originale: aplică politica efectivă de publicare și păstrează comparațiile originale.
-- Publicatorul verifică independent aceste înregistrări înaintea creării HTML-ului. Un sumar încadrat în limită poate fi reîncercat fără pierderea ori dublarea acțiunilor în așteptare.
+</details>
 
-Unitarele verifică formatul, stările și câmpurile Unicode fără Extent. Componentele verifică refuzurile, scrierea întreruptă, reluarea și publicarea fără dispozitiv; nu califică pixelii Android.
+- **Previzualizarea aserțiunilor.** Trasa capturează o singură dată setările Reporting. Admiterea și publicarea aplică aceeași limită valorilor așteptate și observate. Refuzul indică numele aserțiunii, câmpul, limita și lungimea măsurată în UTF-16 înaintea oricărei schimbări de jurnal ori de proprietate a acțiunilor.
+- **Diagnostic complet.** Păstrează observațiile integrale în corpurile lor originale. Reluarea istorică păstrează comparațiile originale și folosește politica efectivă de publicare.
+- **Acoperire offline.** Unitarele verifică formatul, stările și câmpurile Unicode fără Extent. Componentele verifică refuzul, scrierea întreruptă, reluarea și publicarea fără dispozitiv.
+
+[Coordonator](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java) · [Jurnal](../../../atf-test-android/src/test/java/atf/android/e2e/support/journal/AndroidUiFlowJournal.java)
 
 ### Corpuri integrale și bugetul de afișare
 

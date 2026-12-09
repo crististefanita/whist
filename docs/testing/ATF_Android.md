@@ -2,139 +2,123 @@
 
 ## Pe scurt
 
-Proiectul verifică offline motorul Whist Lab și acceptanța interfeței proprii.
-Testele offline nu depind de emulator; testele UI pornesc explicit aplicația
-ro.whistlab.app și acționează controalele vizibile.
+JVM verifică regulile jocului și tranzițiile controlate de stare. Verificările native folosesc aplicația `ro.whistlab.app` instalată pe un dispozitiv Android identificat și observă starea rezultată.
 
 ## Suprafețe testate
 
-| Suprafață | Sursă | Ce verifică |
+| Suprafață | Responsabil | Dovezi |
 |---|---|---|
-| Motor și AI | whist-lab-app/game-core și ai-lab | Reguli, licitații, levate, scor, persistență și evaluări repetabile. |
-| Adaptor Android | atf-test-android | Comenzi ADB delimitate, capturi și contracte pentru dispozitiv. |
-| UI și Extent | atf-test-android | Meniu, masă, licitare, cărți, scor, acțiuni, aserțiuni și capturi ale aplicației proprii. |
+| Motor și AI | `whist-lab-app/game-core` și `ai-lab` | Reguli, licitații, levate, scoruri, persistență și evaluări reproductibile ale strategiilor. |
+| Adaptor Android | `atf-test-android` | Comenzi ADB, rezervarea dispozitivului, capturi și restaurare. |
+| Aplicație instalată | Scenariul Android selectat | Controale vizibile, tranziții observate, comparații independente și profilul dispozitivului. |
 
 ## Pregătire și izolare
 
 ```mermaid
 flowchart LR
-    CONFIG[Scenariu și parametri] -->|verifică| PRE[Condiții preliminare]
-    PRE -->|permite| LEASE[Rezervare exclusivă]
-    LEASE -->|izolează| APP[Acțiuni în aplicație]
-    APP -->|capturează| OBS[Stare și imagine]
-    OBS -->|confruntă prin| CHECK[Oracol independent]
-    APP -->|închide cu| RESTORE[Restaurare și eliberare]
+    CONFIG["Scenariu și rută către dispozitiv"] -->|preflight| LEASE["Rezervare exclusivă"]
+    APK["APK cerut și SHA-256"] -->|leagă de| INSTALL["Instalare verificată"]
+    LEASE -->|admite| INSTALL
+    INSTALL -->|rulează| ACTION["Acțiune pe un control vizibil"]
+    ACTION -->|observă| TRACE["Stare, timp și captură"]
+    EXPECTED["Așteptare independentă"] -->|compară| TRACE
+    ACTION -->|încheie| CLEANUP["Restaurare și eliberare"]
 ```
 
 <details>
-<summary><strong>Legendă: controlul dispozitivului și rezultatul</strong></summary>
+<summary><strong>Legendă — când un flux stabilește acceptanța</strong></summary>
 
-- Scenariul identifică aplicația și starea inițială înaintea acțiunilor.
-- Rezervarea și restaurarea protejează resursa partajată; observația de după acțiune stabilește dacă aplicația a acceptat operația.
+- Preflight-ul identifică ruta ADB, dispozitivul și scenariul. Dovada instalării leagă traseul acțiunilor de APK-ul exact.
+- Oracolul compară starea așteptată cu cea observată. Succesul transportului confirmă doar că ADB a acceptat comanda.
+- Restaurează modificările proprii și verifică operațiile de curățare înainte de a elibera dispozitivul.
 
 </details>
 
 ## Verificări offline
 
-[Colecțiile](execution/ATF_Collections.md) dețin comenzile și precondițiile JVM. Verificarea adaptorului fără dispozitiv este descrisă în [modulul Android](../../atf-test-android/README.md#verificare-fără-dispozitiv).
-
-[Validarea AI](../../scripts/run-whist-ai-validation.ps1) rulează experimente de strategie offline. Verificarea Android opțională acoperă meniul și reluarea. Evaluarea strategică și tranziția nativă observată au verdicte proprii.
+- [Colecțiile de componente](execution/ATF_Collections.md) dețin verificările JVM și precondițiile.
+- [Verificările adaptorului fără dispozitiv](../../atf-test-android/README.md#verificare-fără-dispozitiv) acoperă contractele infrastructurii Android.
+- [Validarea AI](../../scripts/run-whist-ai-validation.ps1) rulează experimente de strategie offline. Verificarea Android opțională observă meniul și tranziția de reluare, cu verdict propriu.
 
 ## Recuperarea stocării
 
-Citirea checkpoint-ului distinge absența de corupere. JSON-ul invalid, tipul greșit al preferinței sau XML-ul ilizibil produc o eroare explicită de citire și păstrează octeții stocați.
+```mermaid
+flowchart LR
+    JVM["Contracte de intrare JVM"] -->|furnizează| CASES["Cazuri de stocare ordonate"]
+    HOST["Rezervare și APK original verificat"] -->|pregătește| USER["Utilizator Android temporar"]
+    USER -->|rulează| NATIVE["Stocare Android reală"]
+    CASES -->|selectează| NATIVE
+    NATIVE -->|înregistrează| RECEIPT["Recipisa fazei"]
+    NATIVE -->|restaurează| ORIGINAL["Binarul original și starea dispozitivului"]
+```
 
-- Aplicația explică păstrarea în limba selectată; deschiderea ori închiderea meniului nu trebuie să șteargă checkpoint-ul eșuat.
-- Erorile clasamentului păstrează de asemenea fișierul original, fără înlocuire cu înregistrări demonstrative.
+<details>
+<summary><strong>Legendă — cazurile de stocare și restaurarea</strong></summary>
 
-| Strat | Responsabilitate |
+- JVM separă checkpoint-ul absent de JSON-ul invalid, tipul greșit de preferință sau XML-ul ilizibil. Aplicația păstrează octeții corupți și raportează eroarea în limba selectată. Erorile clasamentului păstrează și ele fișierul original.
+- Runnerul nativ folosește `SharedPreferences` și `AtomicFile`, inclusiv scrieri întrerupte, proces nou, recuperare exactă și mesaje de eroare RO/EN.
+- Android partajează codul pachetului între utilizatori. Verifică APK-ul original instalat înainte de pregătire, apoi elimină utilizatorul propriu și restaurează APK-ul original.
+- Recipisa fazei păstrează intrările, așteptările și rezultatele efective. Verificatorul refuză faze lipsă sau străine și verdicte contradictorii.
+
+</details>
+
+| Intrare | Configurare |
 |---|---|
-| Componente JVM | Documente de preferințe goale și invalide, erori de tip ale furnizorului, cauze originale, valori Unicode și mesaje localizate. |
-| Componente native | `SharedPreferences` și `AtomicFile` reale: copii confirmate, scrieri întrerupte, proces nou, recuperarea exactă a stării și identității, octeți corupți și notificarea de eroare RO/EN a aplicației. |
-| Restaurarea gazdei | Rezervare exclusivă, utilizator Android izolat, hash-ul pachetului original, eliminarea utilizatorului și restaurarea binarului APK original. |
-
-Construiți APK-ul de instrumentare cu `-Patf.nativeRunner=ro.whistlab.app.persistence.nativecomponent.StorageRecoveryInstrumentation`; implicit rămâne runnerul componentelor istoricului. Rulați [launcherul stocării native](../../scripts/run-native-storage-components.ps1) cu un `RunRoot` extern nou, `ApkPath`, `TestApkPath` și `OriginalApkPath`. APK-ul original trebuie să corespundă binarului instalat înaintea pregătirii; Android partajează codul pachetelor între utilizatori, deci simpla eliminare a utilizatorului temporar nu restaurează binarul.
-
-[Planul fazelor](../../config/native-storage-components.json) definește inventarul ordonat al cazurilor. Fiecare fază înregistrează intrările reale, valorile așteptate și observate; verificatorul refuză omisiuni, faze străine și verdicte contradictorii.
-
-- Componentele nu au capturi.
-- APK-ul de validare a surselor și rezultatele native rămân distincte de calificarea release-ului publicat, acceptanța afișajului și latența checkpoint-ului.
+| Runner de instrumentare | Construiește cu `-Patf.nativeRunner=ro.whistlab.app.persistence.nativecomponent.StorageRecoveryInstrumentation`. Runnerul implicit verifică componentele istoricului. |
+| Lansator nativ | Furnizează un `RunRoot` extern nou, `ApkPath`, `TestApkPath` și `OriginalApkPath`. [Lansator](../../scripts/run-native-storage-components.ps1) |
+| Inventarul fazelor | Folosește ordinea și ID-urile cazurilor din proiect. [Planul fazelor de stocare](../../config/native-storage-components.json) |
+| Limita probei | Componentele native de stocare păstrează comparațiile datelor și recipisele fazelor. Calificarea release-ului, afișarea randată și latența checkpoint-ului au dovezi separate. |
 
 ## E2E-ul Whist Lab
 
-| Runner | Mecanism |
+| Runner | Selecție |
 |---|---|
-| [Sanity responsive](../../scripts/run-whist-responsive-sanity.ps1) | Verifică afișarea pe fiecare profil; fluxul de joc este opțional și rulează numai pe primul profil. |
-| [Sanity APK semnat](../../release/README.md) | Tranziții esențiale pe platformă, inclusiv o mână manuală și una AutoGame când este selectat acel flux. |
+| [Sanity responsive](../../scripts/run-whist-responsive-sanity.ps1) | Verifică afișarea pe profilele selectate. Fluxul de joc opțional rulează numai pe primul profil. |
+| [Sanity APK semnat](../../release/README.md) | Verifică tranzițiile esențiale din aplicație, inclusiv o mână manuală și una AutoGame când sunt selectate. |
+| [Contractul responsive](reporting/ATF_Display.md) | Definește limitele profilului și configurarea probelor de afișare. |
 
-Folosește un checkpoint legal existent pentru a ajunge la scorul final sau la clasament. Păstrează matricile de reguli, scor și recuperare în testele unitare și de componentă offline. Partidele înregistrate anterior pot fi auditate offline cu proveniența originală.
-
-Pe Windows, dați lansatorului un `RunRoot` în directorul extern de dovezi Whist. Acesta conține dosarele de lucru și fișierele temporare, APK-urile de test, chitanțele de instalare și exporturile de profil sau partidă. Fixture-urile versionate fac parte din intrările testelor.
-
-[Contractul responsive](reporting/ATF_Display.md) definește limitele profilului și configurarea execuției.
-
-E2E-urile de produs selectează semantic elementele afișate, verifică după
-acțiune tranziția observată și păstrează captura aceleiași stări. Un tap ADB
-reușit singur nu certifică acceptarea mutării. Rezultatul testului, acceptanța
-vizuală și obiectivul partidei rămân verdicte distincte.
+- Selectează un checkpoint legal pentru a ajunge la scorul final sau la clasament. Matricele de reguli, scor și recuperare rămân în verificările offline. Auditează partidele istorice cu proveniența originală.
+- Indică lansatorului Windows un `RunRoot` extern nou pentru recipise de instalare, APK-uri temporare, profile și exporturi de partide. Păstrează fixture-urile versionate lângă intrări.
+- Selectează semantic controalele vizibile. Evaluează fiecare stare după acțiune și capturează acea stare. Păstrează distincte verdictul testului, revizia vizuală și rezultatul partidei.
 
 ## Profil, istoric, clasamente și serii
 
-[Scenariul dedicat](../../atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java) separă pregătirea datelor de acțiunile Android. Meniul configurează numele și seria; cărțile efectiv jucate în interfață declanșează închiderea mâinii ori a partidei. Așteptările pentru punctele de serie și ultima levată sunt calculate înaintea acțiunii.
+[Scenariul pentru înregistrări](../../atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java) calculează așteptările înainte de acțiunea Android.
 
-| Precondiție declarată | Interacțiune verificată |
+| Stare inițială | Comparație |
 |---|---|
-| Profil local izolat | Deschiderea dialogului, salvarea prin controlul Android și numele afișat după relansare. Scenariul de înregistrări păstrează resetarea nativă și numele adversarilor. |
-| Profil de componentă | Anulare și callback întârziat, nume incompatibil cu masa, scriere refuzată, reîncercare, resetare și reîncărcare din stocare simulată. [Proba](../../whist-lab-app/app/src/test/java/ro/whistlab/app/profile/PlayerProfileEditComponentTest.java) |
-| Intrare Unicode de componentă | Tastare și lipire a 10 și 11 litere non-BMP, text selectat și formă NFC. Mock-ul reproduce intervalele Android; proba pe APK verifică focusul și selecția în tastatura sistemului. [Proba](../../whist-lab-app/app/src/test/java/ro/whistlab/app/profile/PlayerNameInputComponentTest.java) |
-| Istoric complet pregătit de motorul JVM | Primul și ultimul rând, toate coloanele, licitații și punctaje, derulare în RO/EN. |
-| Tură pregătită la fiecare loc al mesei | Eticheta integrală deasupra jucătorului corect, licitare și joc, text mărit și controale umane inactive cât licitează AI. |
-| Contoare de serie la limita celor cinci mâini | Selectare ±5/±10 în meniu, închidere prin cărți jucate în Android și relansare fără plată repetată. |
-| Partidă pregătită până la ultima carte umană | Încheiere prin interfață, recalculare Top 20 cu om și AI, Top 10/20 și izolare între configurații. |
+| Profil de jucător izolat | Salvează numele din dialog și verifică-l după relansare. În scenariul pentru înregistrări verifică resetarea și numele adversarilor. |
+| Stocare de profil simulată | Verifică anularea, callback-urile întârziate, conflictul de nume, scrierea refuzată, reîncercarea, resetarea și reîncărcarea. [Componenta de profil](../../whist-lab-app/app/src/test/java/ro/whistlab/app/profile/PlayerProfileEditComponentTest.java) |
+| Intrare Unicode | Verifică tastarea și lipirea a zece și unsprezece caractere non-BMP, selecția și NFC în componenta de intrare. Observația nativă acoperă focusul și selecția din tastatura sistemului. [Componenta de intrare](../../whist-lab-app/app/src/test/java/ro/whistlab/app/profile/PlayerNameInputComponentTest.java) |
+| Istoric sau loc pregătit de motor | Compară primul și ultimul rând, celulele întregi, licitațiile, totalurile, etichetele de la masă, textul mărit și controalele umane inactive cât timp licitează AI. |
+| Serie sau ultima carte umană pregătită | Selectează ±5 sau ±10, încheie jucând cărți în Android și verifică păstrarea scorului la relansare. Verifică pozițiile omului și ale AI în Top 20, limitele Top 10/20 și izolarea configurațiilor. |
 
-Datele pregătite de fixture-uri sau replay-uri diagnostice sunt excluse din clasamentul utilizatorului. Verificarea controalelor, observația întregii celule și restaurarea fișierelor au criterii distincte:
+<details>
+<summary><strong>Legendă — proveniența dovezilor din scenariul pentru înregistrări</strong></summary>
 
-| Control | Mecanism |
-|---|---|
-| Date inițiale | Arhivare înaintea izolării; hash-ul fiecărui fișier restaurat se confruntă înaintea redeschiderii aplicației. |
-| Parametri | `whist.records.runRoot` identifică metadatele instalării și rezervării; `atf.android.artifacts` delimitează ieșirea. |
-| Precondiții | [Componentele fixture-urilor](../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java) se execută fără dispozitiv. |
-| Lizibilitate | Caz JUnit distinct pentru tabele, selectabil fără repetarea numelui și a seriilor; celula completă observată devine reper pentru derulare. Un nod tăiat nu confirmă lizibilitatea. |
-| Rezervare | [Contractul sesiunii](../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsRunContract.java) verifică proprietarul înaintea fiecărei comenzi de transport. |
-| APK | `setup-install.json` păstrează `installedPath`, hash-ul observat `installedApkSha256` și hash-ul cerut `requestedApkSha256`; lipsa sau neconcordanța oprește contextul înaintea comenzilor Android. |
-| Comparații | JSON-ul întreg are amprentă canonică compactă; fiecare poziție a clasamentului are comparație separată și date complete de diagnostic. |
+- `whist.records.runRoot` leagă metadatele instalării și ale rezervării. `atf.android.artifacts` identifică directorul rezultatului. [Componentele fixture-urilor](../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java)
+- `setup-install.json` leagă `installedPath`, `installedApkSha256` și `requestedApkSha256`. [Contractul sesiunii](../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsRunContract.java) verifică proprietarul înaintea fiecărei comenzi de transport.
+- Compară hash-urile fișierelor restaurate înainte de redeschiderea aplicației. Intrările de diagnostic rămân în afara clasamentului utilizatorului.
+- Evaluează celula observată integral și fiecare poziție din clasament. Snapshot-ul JSON are o amprentă canonică. Recuperarea fișierelor corupte și reluarea integrală a unei partide au verificări proprii.
 
-Aceste scenarii nu califică o partidă întreagă jucată prin interfață și nici recuperarea fișierelor corupte.
+</details>
 
-Selecția `historyPresentationAcrossDeclaredPortraitProfiles` reunește masa, acțiunile active și istoricul într-un singur trace, pe profilele din `atf.android.sanity.profiles`. Ea cere instalarea identificată, arhiva privată și rezervarea din `whist.records.runRoot`; formatarea numerică a mâinii, separatoarele și alinierea antetului sunt confruntate cu observația nativă.
-
-- **Capturi:** fazele folosesc nume explicite pentru profil și scara textului. Repetările aceluiași profil au directoare distincte, păstrând imaginile originale ale fiecărui checkpoint.
-- **Diagnostic:** calculul licitațiilor AI și avansarea cărților AI se opresc separat, numai într-un APK debug. Starea înghețată verifică afișarea și actorul; calitatea și viteza deciziei au acceptanță separată.
+- `historyPresentationAcrossDeclaredPortraitProfiles` leagă jocul, acțiunile active și istoricul într-un singur traseu pe `atf.android.sanity.profiles`. Compară formatarea numărului mâinii, separatoarele și alinierea antetului. Oprește separat licitarea AI și avansarea cărților AI pe build-ul debug când investighezi afișarea.
+- Denumește capturile după profil și scara textului. Păstrează directoare distincte pentru observațiile repetate.
 
 ## Sanity-ul legendei istoricului
 
-Selecția `WhistRecordsE2eTest#historyLegendWrapsWithinTheDialogAndStaysFixedWhileColumnsScroll` verifică legenda fixă în RO/EN la scările 1,0 și 1,5 pe profilul compact, plus reproducerea EN la 1,3 pe profilul înalt. Folosește aceeași precondiție de 24 de mâini jucate de motorul JVM, pe un APK identificat.
+| Control | Contract |
+|---|---|
+| Plan implicit | `historyLegendWrapsWithinTheDialogAndStaysFixedWhileColumnsScroll` folosește un fixture de 24 de mâini pregătit de motor și un APK identificat. Verifică RO/EN la 1,0 și 1,5 pe profilul compact și EN la 1,3 pe profilul înalt. [Profile tipizate](../../atf-test-android/src/test/java/atf/android/e2e/records/legend/LegendProfiles.java) |
+| Suprascriere | `whist.history.legend.cases` acceptă până la opt cazuri unice separate prin virgulă în forma `WIDTHxHEIGHT@DPI:SCALE:EN\|RO`, cu scări 1,0–1,5. Respinge planurile invalide înainte de crearea contextului Android. |
+| Oracol nativ | Observă încadrarea pe rânduri, rama fixă a legendei, deplasarea coloanelor la scara 1,5 și păstrarea istoricului. Reține acțiunea, comparația și PNG-ul pentru fiecare derulare sau navigare. |
+| Limită offline | Componentele acoperă validarea planului și interpretarea XML. Fonturile randate, derularea și PNG-ul aparțin observației native. |
 
-[LegendProfiles](../../atf-test-android/src/test/java/atf/android/e2e/records/legend/LegendProfiles.java) deține planul tipizat.
-
-- **Selecție:** proprietatea `whist.history.legend.cases` poate restrânge rularea, de exemplu `720x1280@360:1.5:RO`.
-- **Format:** `WIDTHxHEIGHT@DPI:SCALE:EN|RO`, separat prin virgulă; maximum opt cazuri unice, scale 1,0–1,5.
-- **Refuz:** configurația invalidă este respinsă înaintea construirii contextului Android.
-
-- Fiecare navigare sau derulare are observație proaspătă; raportul păstrează acțiunile, comparațiile și PNG-ul original.
-- Oracolul verifică proprietatea legendei în afara coloanelor, încadrarea între rânduri și închidere și stabilitatea ramei după derulare. La text 1,5 trebuie observată și deplasarea reală a coloanelor.
-- Registrul complet rămâne neschimbat. Revizia PNG confirmă împărțirea și sfârșitul explicației; testul nu pretinde o partidă completă jucată prin UI.
-- Validarea planului, duplicatele, limitele și interpretarea XML se califică în componente. Sanity-ul restrâns păstrează fontul nativ, derularea reală și PNG-ul; acestea nu sunt înlocuite cu randare simulată.
-- Restaurarea distinge lipsa setării `font_scale` de o valoare numerică: absența cere `settings delete`, iar valoarea existentă se păstrează exact. [Modelul de restaurare](../../atf-test-android/src/main/java/atf/android/evidence/FontScaleRestoration.java) refuză valorile necunoscute; textul literal `null` nu se scrie drept scară numerică.
+Restaurează exact valoarea anterioară a `font_scale`. Folosește `settings delete` când setarea era absentă. [Modelul de restaurare](../../atf-test-android/src/main/java/atf/android/evidence/FontScaleRestoration.java)
 
 ## Păstrarea rezultatelor
 
-Pentru un test live, identifică serialul, verifică disponibilitatea exclusivă a
-emulatorului și folosește runnerul dedicat. Niciun test dezactivat sau sărit nu
-este acceptanță UI. Rulările brute și capturile se păstrează în directorul extern
-configurat; [pachetul release-ului](../../release/README.md) reține în proiect
-numai dovezile relevante, grupate după versiunea livrată.
-
-Dacă rendererul sau fallback-ul nu respectă contractul comun, înregistrează
-problema prin [feedback-ul de raportare](../feedback/README.md). Aici rămân
-așteptările specifice jocului și verificarea consumerului.
+- Folosește serialul, rezervarea exclusivă și runnerul dedicat pentru verificările native. Doar o verificare executată și trecută califică comportamentul selectat.
+- Pornește de la versiunea curentă din [catalogul release-urilor](../../release/README.md). Deschide indexul E2E Android și citește împreună fluxul, hash-ul APK-ului, API-ul, profilul de afișare și recipisa execuției.
+- Păstrează rulările brute extern și reține în dosar doar dovezile selectate. Înregistrează problemele rendererului comun în [feedback-ul de raportare](../feedback/README.md).

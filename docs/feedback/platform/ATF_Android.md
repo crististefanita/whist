@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Motorul deține datele partidei, iar aplicația Android deține persistența și prezentarea lor. Modificările interfeței se califică pe binarul efectiv instalat, cu starea și scopul scenariului declarate.
+Motorul deține datele partidei. Aplicația Android le salvează și le afișează. Calificați schimbările de interfață pe APK-ul instalat, cu precondițiile și scopul scenariului declarate.
 
 ## Acceptanța nativă a proporțiilor și ordinii
 
@@ -10,10 +10,15 @@ Ghidul profilurilor de afișaj deține geometria și textul. Registrul interfeț
 
 | Prioritate | Calificare rămasă | Criteriu de închidere |
 |---|---|---|
-| P1 | Extinderea calificării native dincolo de profilul compact; componentele nu substituie fonturile și interacțiunea Android. | Profil înalt și text mărit: 13 cărți, levată completă la 5 locuri și succesiunea actorilor la 3/5/6 locuri, cu nume și indici lizibili. Păstrați capturile, XML-ul și hash-ul APK-ului, fără repetarea unei partide complete pe fiecare profil. |
-| P1 | Extinderea probei compacte de AutoGame către matricea nativă a actorului și a pozițiilor. | Pe APK-ul identificat, verificați licitarea și jocul la 3–6 locuri, în RO/EN și pe profil compact plus text mărit: numai actorul curent are badge, badge-ul rămâne vizibil când AutoGame joacă locul omului, comenzile manuale rămân blocate, iar colectarea levatei și ecranul scorului nu marchează un actor. Locurile nu se deplasează la schimbarea fazei, iar fața și ridicarea cărții rămân vizibile. Componentele verifică proiecția și geometria; numai observația Android cu APK/hash și captură poate închide criteriul. |
+| P1 | Afișaj dincolo de profilul compact | Pe un profil înalt cu text mărit, verificați 13 cărți, o levată completă la cinci locuri și schimbarea actorului la 3, 5 și 6 locuri. Numele și rangurile cărților rămân lizibile. |
+| P1 | Matricea actorilor și a locurilor în AutoGame | La 3–6 locuri, în RO/EN și pe profil compact inclusiv cu text mărit, doar actorul curent are insignă la licitare ori joc. AutoGame păstrează insigna jucătorului uman când joacă în locul lui și blochează comenzile manuale. Colectarea și scorul nu marchează un actor. Locurile rămân fixe între faze, iar fața și ridicarea cărții rămân vizibile. |
 
-Dosarele de livrare păstrează proba compactă cu 13 cărți și auditul indicilor, precum și proba AutoGame la patru locuri cu o carte, marcajul la joc manual și ecranul de scor. Acceptanța pe mâna de 17 cărți verifică derularea orizontală și stabilitatea chenarelor. Rămân deschise marcajul în timpul mutării automate rapide și matricea cu text mărit. [Catalogul livrărilor](../../../release/README.md)
+| Dovadă existentă | Domeniu |
+|---|---|
+| Probă compactă arhivată | 13 cărți și lizibilitatea rangurilor, plus exemple la patru locuri cu o carte pentru joc manual, joc automat și ecranul de scor. [Catalogul livrărilor](../../../release/README.md) |
+| APK publicat 0.27.0 | Scenariul Coborâre și urcare la trei locuri a trecut pe API 28 la `1080×1920@440`. Verifică accesul la toate cele 17 cărți și chenarele fixe de la licitare la joc. [Recipisa originală](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
+
+Componentele verifică proiecția și geometria. Pentru a închide verificările native rămase, păstrați hash-ul APK-ului, captura originală și ierarhia XML pentru scenariul focalizat pe fiecare profil. Insigna în timpul mutării automate rapide și matricea cu text mărit rămân deschise.
 
 ## Compatibilitatea istoricului
 
@@ -23,20 +28,20 @@ Prefixul nativ confirmă un rând complet și reluarea în română și engleză
 
 | Suprafață | Criteriu de închidere |
 |---|---|
-| Două coloane | Exact licitat și punctajul total după fiecare mână per jucător; coloana `P` afișează soldul rândului, inclusiv zero și valori negative, fără o a treia coloană. RO/EN, text normal și mărit, prima și ultima mână și toate locurile, pe un APK care include acest contract. |
-| Dreptunghi de serie | Contur normal numai după cinci realizări eligibile consecutive; contur roșu după cinci ratări eligibile consecutive, inclusiv când totalul rămâne pozitiv. Bonusurile și penalizările ±5/±10 încadrează totalul numai pe rândul plății, exclusiv în celula `P`; licitația, antetul, vecinii și rezultatele fără plată nu primesc dreptunghi. |
-| Randare | Captura originală confirmă cele patru laturi, lizibilitatea numărului și semnului, spațiul până la contur și lipsa intersecțiilor, inclusiv la text mărit. Prezența nodului în XML nu demonstrează dreptunghiul, iar un raport al unui APK anterior nu califică noul marcaj. |
-| Tăietură oblică | O licitație ratată are marcaj vizibil în rasterul Android, inclusiv la zero și text mărit; numai culoarea roșie sau descrierea accesibilă nu certifică tăietura. Comparați cu un contract reușit și păstrați lizibilitatea cifrei. |
-| Integritate | Explorarea și reluarea păstrează totalurile și toate rândurile; marcajul rămâne asociat mâinii și locului corect. |
-| Separatoare | Țintă de 2,1 dp, rotunjită în pixeli o singură dată; toate granițele jucătorilor rămân aliniate între antete și corp. PNG-ul de componentă califică geometria și culoarea în randarea JVM; fontul și pixelii Android cer APK identificat. |
+| Două coloane | Afișați licitatul și scorul cumulat al fiecărui jucător după fiecare mână. `P` include zero și valori negative. Verificați prima și ultima mână și toate locurile, în RO/EN cu text normal și mărit pe un APK care include contractul. |
+| Dreptunghi de serie | Desenați contur normal după cinci reușite eligibile și roșu după cinci ratări eligibile, chiar când totalul rămâne pozitiv. Ajustarea ±5/±10 apare numai în celula `P` a mâinii care o declanșează. Celelalte celule rămân nemarcate. |
+| Randare | Pe APK-ul care include marcajul, capturați cele patru laturi, cifrele și semnul lizibile, spațiul până la contur și eventualele suprapuneri, inclusiv la text mărit. Păstrați rasterul original ca probă de aspect. |
+| Tăietură oblică | Afișați o tăietură lizibilă la licitațiile ratate, inclusiv la zero și text mărit. Comparați pixelii Android cu un contract reușit și verificați lizibilitatea cifrei. |
+| Integritate | Consultarea istoricului și reluarea păstrează toate rândurile și totalurile, cu marcaje la mâna și locul corect. |
+| Separatoare | Țintă de 2,1 dp, cu o singură rotunjire în pixeli. Aliniați separatoarele între antet și corp. Rasterul de componentă verifică geometria și culoarea JVM. APK-ul instalat verifică fonturile și pixelii Android. |
 
-[ScoreHistory](../../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) păstrează sufixele cunoscute ale licitațiilor și levatelor. Punctele se derivă din solduri, iar ratarea compară licitatul cu levatele; nu se deduce din culoare sau semnul punctajului.
+[ScoreHistory](../../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) păstrează sufixele cunoscute ale licitațiilor și levatelor. Diferența dintre totaluri dă punctele mâinii. Ratarea compară licitatul cu levatele câștigate.
 
 | Prioritate | Cerință rămasă | Criteriu de închidere |
 |---|---|---|
-| P2 | Acceptanța nativă a importului unui registru vechi rămâne distinctă de componentele migrării. | Reluarea păstrează soldurile și prefixul necunoscut; numai rezultatul demonstrabil primește marcaj. Verificați asocierea loc–mână–licitat–levate–puncte–total. |
+| P2 | Acceptanța nativă a importului unui istoric vechi | Reluați partida cu totalurile și prefixul necunoscut intacte. Marcați numai rezultatele cunoscute. Verificați împreună locul, mâna, licitatul, levatele, punctele și totalul. |
 
-Un sold sau o diferență de puncte nu justifică reconstruirea unor levate lipsă. Contractul implementat și limita migrării rămân în [modelul istoricului](../../game/ATF_ScoreHistory.md).
+Numărul de levate lipsă rămâne necunoscut prin migrare. [Modelul istoricului](../../game/ATF_ScoreHistory.md)
 
 ## Meniu, ajutor și configurare
 
@@ -56,22 +61,20 @@ Pentru Realizări, componenta prezentării redeschide progresul din stocare simu
 
 | Prioritate | Suprafață | Verificare necesară înainte de acceptare |
 |---|---|---|
-| P2 | Colectarea levatei: legarea nativă a porturilor calificate prin componente | APK identificat la 3–6 locuri: măsurarea și clipping-ul corespund scenei, transformările se restaurează la anulare, iar ultima levată precedă scorul. Confruntați `onPause`/reluarea, meniul și dialogurile suprapuse, redimensionări consecutive, notificări de configurație, detașarea și animațiile dezactivate. Numai ultima geometrie poate primi scena nouă; un callback întârziat nu reia ruta abandonată și nu consumă timpul suspendat. Politica portret rămâne cea din manifest; probele cu ceas și evenimente controlate nu califică pixelii sau fluiditatea. |
-| P1 | Masă, carte și atu | Profiluri declarate, text mărit, intersecții reale, coordonate logice mapate la raster și revizie a capturii originale. |
-| P1 | Istoric și reluare | Toate mâinile încheiate și toate locurile accesibile, fără acordarea repetată a punctelor ori avansarea partidei. |
-| P1 | Accesibilitate și localizare | Ordine asistată, etichete ale valorilor necunoscute ori negative, primul și ultimul element derulabil în ambele limbi. La text mărit, confruntați separat titlul integral al dialogului și numele din prima/ultima coloană, înainte și după derulare; calificarea regiunii legendei nu demonstrează lizibilitatea acestor regiuni. |
-| P2 | Nume configurat și insignă de tură | Verificați numele la lungimea maximă acceptată, în toate pozițiile și cu insigna activă; identitatea vizibilă trebuie să fie lizibilă, iar prescurtarea să aibă o regulă explicită și acces la numele complet. |
+| P2 | Colectarea levatei la 3–6 locuri | Verificați limitele și decuparea pe APK-ul identificat. Anularea restaurează transformările, iar ultima levată se încheie înainte de scor. |
+| P2 | Întreruperea colectării | Verificați pauza/reluarea, meniurile și dialogurile suprapuse, redimensionările succesive, schimbările de configurație, detașarea și dezactivarea animațiilor. Doar ultima geometrie primește scena. Callback-urile expirate lasă rutele abandonate intacte și păstrează timpul suspendat. Verificați pixelii și fluiditatea pe Android în orientarea portret declarată în manifest. |
+| P1 | Masă, carte și atu | Declarați profilurile și verificați textul mărit, intersecțiile reale și maparea coordonatelor logice pe rasterul original. |
+| P1 | Istoric și reluare | Accesați fiecare mână încheiată și fiecare loc, păstrând scorul și mâna curentă. |
+| P1 | Accesibilitate și localizare | Verificați ordinea navigării asistate, etichetele valorilor necunoscute/negative și primul și ultimul element derulabil în ambele limbi. Verificați titlul complet al dialogului și numele din prima și ultima coloană înainte și după derulare la text mărit. Verificați separat legenda. |
+| P2 | Nume configurat și insignă de tură | Verificați nume de lungime maximă în fiecare loc cu insigna activă. Cereți identitate lizibilă, o regulă explicită de prescurtare și acces la numele complet. |
 
-- **Regiune:** acțiunea turei are o regiune măsurată deasupra chenarului; componentele verifică dimensiunile și separarea pentru text mărit.
-- **Observație:** E2E folosește același decodor pentru joc și licitare; acceptanța nativă rămâne necesară pentru glyph-uri, împărțirea reală pe rânduri și capturi în RO/EN.
-
-- **Sanity:** observați acțiunea integrală deasupra numelui la toate locurile active, inclusiv după schimbarea turei și la revenirea din pauză.
-- **Istoric:** verificați prima și ultima coloană după derulare, etichetele numerice ale cărților și continuitatea separatoarelor dintre jucători.
+- **Regiunea acțiunii.** Componentele verifică banda măsurată deasupra chenarului la text mărit. E2E folosește același decodor pentru licitare și joc. Pe Android, verificați glifele, încadrarea pe rânduri și etichetele RO/EN complete deasupra fiecărui loc activ, inclusiv după schimbarea turei sau reluare.
+- **Istoric.** Verificați prima și ultima coloană după derulare, rangurile cărților și continuitatea separatoarelor dintre jucători.
 
 O schimbare de geometrie sau stil se leagă de sursele și APK-ul inspectate. Calificarea pe dispozitiv și auditul componentelor sunt înregistrări distincte, păstrate extern.
 
-- **Atu comun:** sanity-ul compară dimensiunile ramei la aceeași densitate și scară de text, în toate modurile, cu o carte întoarsă, o culoare și lipsa atuului. Verifică cele două regiuni complete și identitatea accesibilă, fără un rând suplimentar despre absența cărții.
-- **Depunere:** verificați butonul cu textul RO/EN complet, la font normal și mărit; conturul retras rămâne separat de ținta tactilă. [Contractul display](../../testing/reporting/ATF_Display.md) deține dimensiunile și criteriile comune.
+- **Atu comun.** Comparați ramele complete la aceeași densitate și scară de text pentru o carte întoarsă, o culoare și lipsa atuului. Verificați ambele regiuni și identitatea accesibilă, cu starea fără atu în regiunea existentă.
+- **Eticheta butonului.** Verificați textul RO/EN complet la font normal și mărit. Conturul retras rămâne distinct de ținta tactilă. [Contractul afișajului](../../testing/reporting/ATF_Display.md)
 
 ## Acceptanță nativă Android 17
 
@@ -91,7 +94,7 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 
 | Prioritate | Lacună și sursă | Nivel și criteriu de închidere |
 |---|---|---|
-| P2 | [CommandProcess](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) citește fluxurile integral, fără bugete separate pentru text și binar. | Componente cu ieșire controlată: depășire explicită a fiecărui buget, memorie delimitată și PNG incomplet refuzat înaintea publicării; termenul și cauza inițială se păstrează. |
+| P2 | [CommandProcess](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) citește fiecare flux integral și nu are limite distincte pentru ieșirea text și binară. | Componentele verifică fiecare buget de ieșire, eroarea explicită la depășire, memoria delimitată și respingerea PNG-ului incomplet înaintea publicării. Păstrați termenul și cauza inițială. |
 
 ## Contractele responsabile
 
@@ -113,5 +116,5 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 
 ## Stabilitatea scenariilor Android
 
-- [ ] Calificați pe dispozitiv notificarea de realizări care apare după trecerea la scor. La nivel de componentă, ordinea observațiilor și gesturilor este verificată cu ADB simulat.
-- [ ] Procesul de pregătire trebuie să confirme fereastra activă a profilului temporar. Un serviciu din acel profil a deschis ecranul Android cu detalii despre o aplicație în timpul istoricului. Izolează procesele terțe în profilul temporar și păstrează cauza exactă în raport.
+- [ ] Calificați pe Android notificarea de realizări care apare după scor. Componentele verifică ordinea observațiilor și gesturilor cu ADB simulat.
+- [ ] Verificați fereastra activă a profilului temporar înaintea scenariului. Izolați procesele terțe și păstrați cauza exactă dacă altă aplicație sau un ecran al sistemului întrerupe observația.

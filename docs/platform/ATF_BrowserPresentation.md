@@ -8,40 +8,36 @@ Adaptorul browserului aplică politicile comune de masă, tipografie și interac
 
 ## Suprafața Whist adaptivă
 
-[Politica viewport-ului](../../atf-ui-browser/src/main/web/viewport.mjs) și [adaptorul DOM](../../atf-ui-browser/src/main/web/surface-fit.mjs) încadrează întreaga prezentare în înălțimea utilă. Etichetele, chenarele, cărțile și comenzile păstrează proporții coerente. Android își păstrează randarea nativă; ambele adaptoare folosesc aceleași politici logice ale mesei și cărților.
+[Politica viewportului](../../atf-ui-browser/src/main/web/viewport.mjs) și [încadrarea în DOM](../../atf-ui-browser/src/main/web/surface-fit.mjs) transpun viewportul util al browserului într-o singură scenă logică. Android furnizează propriile măsurători politicii comune a mesei.
 
-| Responsabilitate | Contract |
-|---|---|
-| Spațiul disponibil | Măsoară lățimea, înălțimea, deplasările și zonele sigure ale viewport-ului vizual. Telefoanele folosesc dimensiunile CSS utile reale ca unități logice native. Desktopul folosește referința 393 × 626 calibrată după APK, centrată cu o singură scară limitată de înălțimea și lățimea ferestrei. Măsurarea conținutului poate extinde înălțimea logică necesară înaintea încadrării. |
-| Rolurile textului | Rolurile native pentru titlu, secțiune, acțiune, selecție și text ajutător transpun 25/13/16/14/14 sp în rem la o rădăcină de 16 px. Opțiunile listelor moștenesc dimensiunea controlului. Mărirea textului rădăcină este distinctă de încadrarea ulterioară a scenei; numele, licitațiile, levatele, cărțile și chenarele împart această încadrare. |
-| Suprafețe cu înălțime fixă | Licitarea, jocul, meniurile și dialogurile fără istoric încap fără derulare verticală a paginii sau panoului. Dialogurile scurte păstrează înălțimea nativă a conținutului și mărirea scenei; cataloagele realizărilor și clasamentele folosesc înălțimea disponibilă. Sumarul clasamentului rezervă un spațiu de 0,75 rem înaintea primei liste. Măsoară conținutul înaintea încadrării; ascunderea barei de derulare nu dovedește încadrarea. |
-| Conținut lung | Regulile, grupele de realizări și clasamentele folosesc pagini limitate; Înapoi/Înainte navighează, iar Închide închide cititorul. Nodurile originale, progresul, ID-urile și acțiunile rămân intacte; formularele păstrează împreună toate câmpurile. Numai istoricul scorului păstrează derularea verticală internă. |
-| Adaptarea mesei | Portul Java primește regiunile logice măsurate și scara textului. Măsoară conținutul intrinsec al chenarelor independent de înălțimea atribuită anterior; PlayerSeatMetrics comun păstrează rezerva nativă a titlului și extinderea chenarului. Rezervă banda măsurată a etichetelor de licitare/joc deasupra fiecărui chenar, inclusiv a celor ascunse, înaintea poziționării celulelor. Viewport-ul util al politicii selectează politica nativă compactă. |
-| Faze stabile | Păstrează dimensiunile mesei pentru aceeași partidă, același viewport, aceeași limbă și scară de text. Selecția licitației, valorile, numărul de cărți, turele și colectarea nu trebuie să redimensioneze chenarele. Suprapunerile colectării și bifarea AutoGame nu solicită o nouă încadrare. |
-| Responsabilitatea geometriei | Whist activează explicit `usesMeasuredSeatFrames`; împrumutarea temei sale vizuale nu selectează această politică. Celelalte adaptoare păstrează geometria brută a locurilor și dețin rezervarea benzii etichetei acțiunii. |
-| Rezervarea intrinsecă | `minimumBoardHeight` expune cerința nativă independent de `boardHeight` alocat. Adaptorul o combină cu spațiul măsurat din afara tablei, pregătește masa ascunsă la acea înălțime și confirmă o singură încadrare. Copiii absoluți poziționați anterior nu pot mări mâna următoare. |
-| Viewport-ul politicii | Înălțimea CSS utilă a telefonului, ori înălțimea nativă de referință pe desktop, selectează politica pentru ferestre compacte/scunde. Mărirea scenei logice pentru încadrare nu poate schimba politica. Adaptoarele JVM și de pagină statică folosesc aceeași proiecție geometrică. |
-| Comenzile paginării | Navigarea moștenește culori explicite ale suprafeței, inclusiv în starea inactivă. Contururile compacte stau în interiorul zonelor de apăsare de 48 de unități și înconjoară integral eticheta localizată. |
-| Tastatură și ciclu de viață | Urmărește deplasările viewport-ului vizual când tastatura deplasează pagina. Observă schimbările textului rădăcină; grupează callback-urile și deconectează observatorii la eliberarea adaptorului. |
-| Compatibilitate | Whist adoptă suprafața încadrată. Consumatorii existenți și exporturile imuabile păstrează adaptorul admis până la calificarea unui pachet nou de execuție/teste. |
+| Viewport | Referință logică | Încadrare |
+|---|---|---|
+| Telefon | Lățimea și înălțimea CSS utile după zonele de siguranță | Păstrează originea viewportului vizual, inclusiv la deplasarea produsă de tastatură. |
+| Desktop | Referința calibrată nativ de 393 × 626 | Centrează referința după factorul minim dat de lățime și înălțime. |
+| Conținut mărit | Cerința intrinsecă a scenei și înălțimea minimă a mesei | Măsoară înainte de randare și încadrează o singură dată scena completă. |
 
 ```mermaid
-flowchart LR
-    Viewport[Viewport vizual și zone sigure] -->|înălțime și lățime disponibile| Fit[Încadrare proporțională]
-    Font[Preferința textului rădăcină] -->|roluri rem| Measure[Conținut măsurat]
-    Pages[Pagini limitate ale conținutului] -->|conținut vizibil complet| Measure
-    Measure -->|înălțime necesară| Fit
-    Native[Geometrie nativă comună] -->|celule și benzi de acțiune| Scene[Masă logică]
-    Scene -->|regiuni măsurate| Fit
-    Fit -->|o singură scară| Surface[Suprafață cu înălțime fixă]
+flowchart TD
+    Viewport["Viewport vizual și zone de siguranță"] -->|selectează politica compactă| Policy["Viewport util pentru politică"]
+    Viewport -->|furnizează lățimea și înălțimea utile| Fit["Aplică o singură scalare proporțională"]
+    Text["Mărimea textului rădăcină și etichetele localizate"] -->|măsoară în unități logice| Demand["Necesarul intrinsec al conținutului"]
+    Policy -->|stabilește regulile de geometrie| Board["Masă minimă și bandă de acțiune"]
+    Board -->|rezervă regiuni logice| Fit
+    Demand -->|stabilește înălțimea necesară| Fit
+    Fit -->|aplică| Scene["Scenă centrată și locuri stabile"]
 ```
 
 <details>
-<summary><strong>Legendă — încadrare măsurată și acceptanță nativă independentă</strong></summary>
+<summary><strong>Legendă — politică, măsurare și afișaj aplicat</strong></summary>
 
-- Componentele controlate verifică încadrarea, proprietatea și continuitatea desenării prin observații independente.
-- Un traseu de joc ilustrat verifică depunerile și colectarea; componentele dețin combinațiile de rezoluții și număr de jucători.
-- Acceptanța glifelor native și verificarea pe același dispozitiv rămân separate de măsurătorile din browser.
+- Viewportul util pentru politică selectează așezarea compactă. Creșterea înălțimii necesare pentru încadrare păstrează politica selectată.
+- Whist activează explicit `usesMeasuredSeatFrames`. Celelalte adaptoare păstrează geometria brută a locurilor și gestionează rezerva pentru etichetele de acțiune.
+- `PlayerSeatMetrics` păstrează rezerva nativă a antetului și extinderea chenarului. Măsoară conținutul intrinsec al unui loc independent de înălțimea atribuită anterior.
+- Rezervă o bandă pentru fiecare etichetă de acțiune, inclusiv pentru etichetele ascunse. Combină fluxul măsurat din afara mesei cu `minimumBoardHeight` înainte de a așeza masa ascunsă.
+- Păstrează ancorele locurilor între licitare, joc și colectare pentru aceeași partidă, același viewport, aceeași limbă și aceeași scară a textului. Copiii poziționați anterior și suprapunerile AutoGame nu pot cere o nouă încadrare.
+- Rolurile native pentru titlu, secțiune, acțiune, selector și indiciu folosesc 25/13/16/14/14 sp. Transpune-le în rem la o rădăcină de 16 px înainte de încadrarea scenei. Opțiunile selectorului preiau mărimea controlului. Paginile delimitate păstrează nodurile și acțiunile, iar controalele compacte păstrează ținte tactile de 48 de unități.
+- Meniurile, licitarea, jocul și dialogurile în afara istoricului încap în înălțimea disponibilă. Istoricul păstrează derularea verticală internă. Paginile de realizări și clasamente folosesc spațiul disponibil, iar rezumatul clasamentului rezervă 0,75 rem înaintea primului selector.
+- Urmărește deplasarea tastaturii și schimbarea textului rădăcină. Grupează apelurile în așteptare și deconectează observatorii la închidere.
 
 </details>
 
@@ -122,23 +118,41 @@ Whist folosește aceeași politică nativă a mesei prin [WhistBoardAdapter](../
 
 ## Verificare
 
-- Componentele dețin combinațiile, cu precondiții explicite și date controlate ale rendererului, fără capturi. [Regresia trecerii între jucători](../../atf-ui-browser/tests/seat-handoff.test.mjs) variază scara textului, lățimea, ancora, înălțimea anterioară și starea activă prin adaptorul de măsurare din producție; compară cerința intrinsecă cu o probă independentă fără ancore. [Continuitatea fazelor tablei](../../atf-ui-browser/tests/table-continuity.test.mjs) parcurge licitarea, transferul AI, depunerea cărții de către jucător și colectarea pentru trei până la șase locuri; recentrarea evantaiului este permisă doar după depunerea unei fețe, iar deplasarea chenarelor cu un pixel este respinsă.
+Folosește [indexul dovezilor Web](../../release/WEB/README.md) pentru rapoartele originale de browser și componente. Folosește [dosarul Android](../../release/README.md) pentru a identifica APK-ul calificat separat.
 
-- Păstrați puține E2E-uri ilustrate: un viewport lizibil și un parcurs relevant manual/AutoGame, cu observații ordonate înainte/după și aserțiuni individuale. [Dosarul Web curent](../../release/WEB/README.md) leagă rapoartele originale prin căi relative și separă parcursul activ, componentele refolosite, referințele și diagnosticele respinse. Componentele califică combinațiile; parcursul browser confirmă integrarea fără a pretinde acceptanță nativă APK.
+| Dovadă | Ce stabilește |
+|---|---|
+| Componente controlate | [Trecerea între jucători](../../atf-ui-browser/tests/seat-handoff.test.mjs) izolează necesarul intrinsec pentru diferite scări ale textului, lățimi și chenare anterioare. [Continuitatea fazelor](../../atf-ui-browser/tests/table-continuity.test.mjs) respinge deplasarea locurilor la licitare, trecere, depunere și colectare. |
+| Parcurs browser înregistrat | [Indexul E2E Web](../../release/WEB/e2e/README.md) leagă observațiile manuale și AutoGame de profilul și capturile originale. |
+| Comparație nativă | [Criteriile de paritate deschise](../feedback/platform/ATF_UiBrowser.md) cer APK și Chrome pe același dispozitiv Android. Dosarul APK nativ și parcursul browser înregistrat își stabilesc fiecare propriul domeniu. |
 
-Meniul mesei expune direct istoricul scorului în Whist și Rentz prin adaptorul comun de meniu. Deschiderea istoricului suspendă programarea automată; închiderea dialogului reia aceeași masă fără repetarea comenzilor. Componentele verifică etichetele localizate, un callback per alegere, închiderea la click în exterior și planurile de meniu imuabile.
+| Suprafață | Observații de componentă |
+|---|---|
+| Meniu și istoric | Whist și Rentz expun direct istoricul scorului. Deschiderea lui suspendă programarea, iar închiderea reia aceeași masă. Verifică închiderea la atingere în exterior, etichetele localizate și un callback pentru fiecare intrare. |
+| Fețe și evantai | Mărește cu 50% rangurile obișnuite 2–A și încadrează rangurile compacte în banda lor. Folosește lățimea vizibilă a lui `10` pentru a verifica suprapunerea într-un evantai de 17 cărți. Păstrează cerneala feței, simbolul textual și dimensiunile de referință ale atuului în mână, pe masă și la colectare. |
+| Antet și licitare | Păstrează ancorele titlului, progresului și atuului din APK. Încadrează cele două rânduri ale atuului în lățimea disponibilă. Verifică butonul ca îndemn manual, rolurile de 90% pentru sumar și 75% pentru selector și selectorul românesc de dificultate la lățimi de 360 și 414 px. |
+| Masă stabilă | Întârzie așezarea următoare înaintea turei jucătorului și compară toate chenarele între faze. Verifică cinci și șase locuri la mâini de o carte și păstrează poziția și culorile atuului la colectare. |
+| Viewport | Compară portretul cu peisajul, limitele de lățime și înălțime pe desktop, redimensionarea monotonă, fereastra îngustă și măsurătorile nevalide. Citește cadrul efectiv după redimensionare. |
 
-- Adaptorul Web mărește cu 50% rangurile 2–A ale cărților obișnuite. Centrează indicii în aceeași bandă, măsurată cu `10`, și limitează rangul feței compacte la spațiul disponibil. Fețele, simbolurile culorilor și atuul își păstrează dimensiunile de referință.
-- Lățimea indicelui vizibil stabilește suprapunerea în evantai, inclusiv pentru `10` și pentru mâinile de 17 cărți.
-- Antetul Web păstrează ancorele titlului, progresului și atuului din APK. Progresul și sumarul licitațiilor, meniul de joc, meniul principal și setările folosesc text cu 50% mai mare în Web. Chenarul de atu păstrează înălțimea naturală a celor două rânduri și restrânge textul care depășește lățimea disponibilă.
-- În Web, butonul este singurul îndemn vizual al jucătorului la licitarea manuală.
-- Atingerea mesei în afara meniului de joc închide meniul. Probează separat țintele din interior și din exterior, inclusiv după redesenarea mesei.
-- După mutările adversarilor, tabla vizibilă își păstrează geometria până când următoarea stare este așezată. Proba de componentă întârzie măsurarea chiar înainte să revină rândul jucătorului. Chenarul atuului își păstrează poziția și culorile în jocul manual, în AutoGame și în timpul colectării.
-- Chenarele au aceleași coordonate la licitare, joc și colectare. Proba de componentă compară toate chenarele în mâini de o carte la cinci și șase jucători, manual și cu AutoGame.
-- [Continuitatea turelor](../../atf-ui-browser/tests/turn-continuity.mjs) eșantionează levate reale, manuale și automate, la cinci și șase jucători. Rulați proba cu un classpath JVM sau URL publicat și un director extern nou; fiecare profil are stocare independentă. Proba înregistrează identitatea chenarelor/rândurilor, deplasarea, colectarea și deselectarea fără a pretinde acceptarea pixelilor nativi.
-- Simbolurile cărților folosesc cerneala aceleiași fețe în mână, pe masă și la colectare. Tema furnizează culorile, iar adaptorul Web cere randarea simbolurilor ca text.
-- În Whist Web, rolurile explicite ale sumarului licitațiilor și selecției păstrează proporțiile aprobate de 90%, respectiv 75%. Verificarea la 360 și 414 px măsoară selectorul Normal/Dificil pe același rând cu eticheta românească.
-- Contractul de viewport compară telefonul portret/landscape, desktopul limitat de înălțime sau lățime, scalarea monotonă, fereastra îngustă și măsurătorile nevalide. Proba din browser citește cadrul efectiv după redimensionare și confirmă centrarea și scara față de viewportul util.
+[Continuitatea turelor](../../atf-ui-browser/tests/turn-continuity.mjs) eșantionează levate reale manuale și automate la cinci și șase locuri. Fiecare profil JVM sau URL publicat are stocare independentă și înregistrează identitatea chenarelor și a rândurilor, deplasarea, colectarea și deselectarea.
+
+```mermaid
+flowchart LR
+    Build["Identitatea înregistrată a resurselor publice"] -->|selectează| Web["Dosarul Web"]
+    Controls["Observații controlate de randare"] -->|admit geometria și comportamentul| Web
+    Journey["Parcurs scurt în browser"] -->|înregistrează acțiuni și capturi| Web
+    Native["APK și Chrome identificate"] -->|compară pe același Android| Pair["Acceptanță pereche separată"]
+```
+
+<details>
+<summary><strong>Legendă — dovezi înregistrate și acceptanță pereche</strong></summary>
+
+- Dosarul Web distinge componentele controlate, proba principală a mesei și parcursurile suplimentare de livrare.
+- [Raportul offline](../../release/WEB/e2e/offline/extent.html) consemnează o mână cu punctaj, repararea online după evacuarea cache-ului de resurse și un document nou offline cu același profil și scor.
+- [Raportul Safari](../../release/WEB/e2e/safari/extent.html) consemnează repornirea și reluarea pe simulator. Acceptanța pe dispozitiv fizic și a ciclului de viață al aplicației instalate necesită dovezi separate.
+- Indexul dovezilor păstrează identitatea publicării originale pentru fiecare raport. Consultă acea identitate înainte de a compara cu sursa curentă.
+
+</details>
 
 Folosiți `-BuildOnly` la cele trei lansatoare și treceți valorile de classpath returnate către suita de componente. Procesele JVM servesc adaptoarele pe loopback, iar suita trimite cereri HTTP și verifică starea publică. `$EvidenceRoot` indică un director extern, existent și dedicat rulării.
 

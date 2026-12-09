@@ -4,6 +4,15 @@
 
 Consumatorul Whist Lab deține selecția testelor, semantica jocului și datele de intrare pentru publicare. Biblioteca de raportare transformă înregistrările de execuție într-o prezentare autonomă, păstrând verdictele evaluate și asocierea capturilor cu testele care le-au produs.
 
+## Unde găsești ultimele rezultate consemnate
+
+| Ce cauți | Dovada de consultat | Ce stabilește |
+|---|---|---|
+| Versiunea Android curentă | [Catalogul livrărilor](../../../release/README.md) · [Versiunea curentă](../../../release/index.json) | Pornește de la indexul rapoartelor versiunii active. Hash-ul APK-ului, recipisele componentelor și profilurile Android native identifică domeniul calificat. |
+| Publicare și randare Web | [Dosarul Web](../../../release/WEB/README.md) · [Inventarul rapoartelor](../../../release/WEB/index.json) | Recipisa publicării identifică buildul distribuit. Fiecare raport identifică revizia validatorului, mediul de execuție și viewportul propriu. |
+| Ultima publicare Pages consemnată | [Acțiunea Pages #110](https://github.com/crististefanita/whist/actions/runs/48184274016) | Înregistrează pachetul publicat și verificările de împachetare pe commitul fluxului. Dosarul Web păstrează traseele originale din browser. |
+| Paritatea APK și Web pe același Android | [Limitele dosarului Web](../../../release/WEB/README.md) | Comparația deschisă se urmărește separat de emularea mobilă în browserul desktop, verificările componentelor portabile și fluxurile APK-ului semnat. |
+
 ## Fluxul publicării
 
 ```mermaid

@@ -32,7 +32,7 @@ flowchart LR
 
 | Parametru | Contract |
 |---|---|
-| Profiles | Listă de forme LĂȚIMExÎNĂLȚIME@DPI, portret și fără duplicate, în limitele componentei de profil. |
+| Profiles | Listă de forme WIDTHxHEIGHT@DPI, portret și fără duplicate, în limitele componentei de profil. |
 | Hands | Număr de mâini dacă `IncludeGameFlow` este activat; fluxul rulează numai pe primul profil. |
 | IncludeGameFlow | Opțional. Implicit, matricea verifică display-ul și nu joacă o partidă la fiecare rezoluție. |
 | DenseLayout | Opțional. Verifică numai mâna de 13 cărți și grila de 9 licitații pe profilele declarate; nu joacă o partidă. |
@@ -40,7 +40,7 @@ flowchart LR
 | HardAiCompatibility | Opțional. Verifică o singură dată fixture-ul de licitare Hard, pe primul profil. |
 | Serial | Dispozitivul Android rezervat pentru scenariu. |
 | AdbServerSocket | Serverul ADB configurat pentru stație sau VM. |
-| ExpectedApi și ExpectedDisplayProfile | API și profil inițial așteptat, în format LĂȚIMExÎNĂLȚIME@DPI. |
+| ExpectedApi și ExpectedDisplayProfile | API și profil inițial așteptat, în format WIDTHxHEIGHT@DPI. |
 | Director de rezultate | Destinație externă pentru trace-ul și rezultatele execuției. |
 | ComponentsOnly | Selectează exclusiv matricea JVM; exclude opțiunile de profil și flux, rezervarea și comenzile dispozitivului. |
 
@@ -48,7 +48,7 @@ flowchart LR
 
 - Matricea normală parcurge meniul, configurarea și situațiile controlate de afișare pe fiecare profil.
 - `-IncludeGameFlow` activează un singur flux normal pe primul profil.
-- Pentru fluxul de joc, `-Hands` acceptă 1–5 mâini și are implicit 1.
+- Pentru fluxul de joc, `-Hands` acceptă 1–2 mâini și are implicit 1.
 - `-DenseLayout` selectează suita de afișare compactă: o mână de 13 cărți, 9 licitații și capturi după selectarea licitației. Profilele implicite verifică lățimi logice de aproximativ 320, 353, 393 și 600 dp; o rulare scurtă poate declara numai profilul compact.
 
 ```powershell
@@ -80,7 +80,7 @@ Selecția acoperă diferențele care pot produce altă geometrie sau altă inter
 
 | Risc | Componentă și variație | Sanity nativ selectat |
 |---|---|---|
-| Mână și carte selectată | O carte, maximul legal până la 13, benzi expuse și ridicare; locurile la masă nu modifică proporția feței. | Centrare la minim și lizibilitate la maxim pe profilul critic; fără repetarea partidei complete. |
+| Mână și carte selectată | O carte, maximul legal al variantei și zonele cărților expuse sau ridicate. Numărul locurilor păstrează proporțiile fețelor. | Centrare la minim și lizibilitate la maxim pe profilul critic; fără repetarea partidei complete. |
 | Licitare | Valorile permise ale mâinii curente, ținte distincte, distanțe până la locuri și rame stabile după selecție. | Cea mai densă grilă legală și selectarea unei valori prin controlul afișat. |
 | Levata și ordinea | Locuri la 3–6 jucători, fiecare actor și câștigător, pauză și evenimente întârziate. | O levată completă și o tranziție reprezentativă; se adaugă alte locuri când schimbă aranjarea. |
 | Istoric și reluare | Prima/ultima celulă, totaluri, serii și prefix necunoscut; RO/EN, text mărit și lățimi compacte. | Legendă, marcaj, derulare reală și aceeași stare după relansare, pe APK-ul care include schimbarea. |
@@ -92,36 +92,53 @@ Selecția acoperă diferențele care pot produce altă geometrie sau altă inter
 
 ## Invariante vizuale și de interacțiune
 
-- Meniul păstrează configurarea accesibilă în viewport.
-- Masa de joc folosește înălțimea măsurată a ferestrei. Mâna, levata și chenarele încap simultan când există spațiu; pe ferestre joase, pagina se derulează fără să micșoreze cărțile sau țintele tactile.
-- [Tipografia antetului](../../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/theme/GameHeaderTypography.java) păstrează titlul la 14 sp și progresul la 11 sp; cele două rânduri ale licitației folosesc 11,7 sp, exact +30% față de 9 sp. Dimensiunea fracționară rămâne în SP pentru scalarea Android, iar câmpul multilinie își măsoară înălțimea. [Componenta de contract](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/theme/GameHeaderTypographyComponentTest.java) protejează proporția și rolurile celorlalte texte; fontul Android are calificare nativă separată.
-- Licitarea nu acoperă locurile jucătorilor; selecția semantică distinge etichetele duplicate.
-- Fiecare acțiune este confruntată cu starea observată după ea.
-- Reluarea păstrează registrul scorului și informația cunoscută.
-- Captura păstrează PNG-ul nativ nemodificat. În funcție de dispozitiv, rasterul coincide exact cu dimensiunile fizice sau cu dimensiunile logice active din `wm size`; profilul logic este verificat separat.
-- [Oracolul rasterului](../../../atf-test-android/src/main/java/atf/android/evidence/DisplayRaster.java) identifică explicit modul fizic sau logic. O axă mixtă, o tăiere de un pixel ori o scalare arbitrară sunt respinse; coordonatele sunt mapate la rasterul observat.
-- Fețele folosesc proporția comună 5:7: mâna are 63×88 dp, iar cărțile jucate au 46×64 sau 50×70 dp, după înălțimea ferestrei. Numărul cărților schimbă suprapunerea mâinii; numărul jucătorilor schimbă pozițiile, fără subțierea fețelor.
-- La patru jucători, adversarii ocupă un arc superior și eliberează banda levatei; cărțile păstrează crucea cu omul la sud. La 3–6 locuri, numele și cărțile urmează circular indicii motorului, inclusiv reluarea de la jucătorul care începe levata.
-- Banda dintre chenare rezervă înălțimea maximă dintre grila de licitație și levată pe întregul program al partidei, nu doar pentru mâna curentă. La trei jucători rezervarea acceptă mâna maximă de 17 cărți; licitația și jocul păstrează aceleași ancore în toate rundele. Masa cere un spațiu de 28 dp deasupra mâinii, dar folosește numai surplusul disponibil; ferestrele joase pot derula pagina. Țintele tactile ale licitației rămân de minimum 48 dp.
-- Regiunea ocupată a unui loc include și acțiunea deasupra chenarului. Distanțele și intersecțiile licitației folosesc această regiune completă; comparația chenarelor după selectare păstrează separat conturul propriu al fiecărui jucător.
-- Rama atuului folosește aceeași fabrică de fundal și contur ca locul activ. E2E compară umplerea raster și verifică lizibilitatea titlului și valorii; identitatea completă rămâne în descrierea accesibilă.
-- Auditul umplerii compară culoarea dominantă din interiorul ramelor, după maparea coordonatelor la raster. Componentele verifică textul suprapus punctului de eșantionare, culori diferite și schimbarea scării capturii.
-- [TableViewportAudit](../../../atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java) deține comparațiile geometrice reutilizate de E2E și componente. Probele simulate introduc cadre lipsă, fețe tăiate, scroll, suprapuneri și o singură carte deplasată.
-- Componentele validează oracolul pe observații controlate; verificarea rasterului și acceptanța nativă rămân niveluri separate. Rezumatele sunt confruntate cu limita efectivă de preview, iar geometria completă rămâne în XML-urile capturii.
-- Fixture-ul maxim verifică 13 fețe întregi de 88 dp și toate chenarele în aceeași stare. Un al doilea fixture joacă legal o levată: cele patru cărți sunt afișate împreună cu cele 12 rămase în mână.
-- Profilul compact decalează vertical crucea levatei în trei coloane distincte. Numele redundante de sub cărți rămân în descrierile accesibile și în chenare; acțiunea are o regiune proprie deasupra chenarului, centrată pe nume și măsurată integral.
-- Scala feței este comună tuturor variantelor și meselor pe aceeași fereastră. Textul mărit păstrează proporția cărții și lizibilitatea indicelui; când banda măsurată nu încape pe lățime, mâna păstrează accesul orizontal la cărți. Dacă înălțimea utilă este sub înălțimea naturală a ecranului, pagina de joc se poate derula vertical și păstrează poziția la trecerea dintre licitație și joc în aceeași mână.
-- Eticheta actorului se poate împărți pe rânduri și se măsoară la lățimea reală a locului, fără elipsă. Toate locurile rezervă aceeași înălțime, calculată după eticheta mai înaltă dintre licitare și joc; schimbarea fazei nu deplasează chenarul. Actorul rămâne marcat în AutoGame, chiar dacă omul nu poate interveni, și dispare numai cât se colectează levata ori pe ecranul scorului. Banda mâinii rezervă fața completă și ridicarea cărții în ambele faze.
-- Chenarul păstrează regiunea de referință a antetului când acțiunea este mutată deasupra și îi rezervă o înălțime cu 25% mai mare, rotunjită în sus. Compoziția preferă un spațiu superior de 5% din masă, limitat la surplusul disponibil, pentru a păstra mâna separată.
-- Alegerea aranjării compacte ține cont și de scara fontului. Textul mărit pe un ecran înalt poate elimina decorul redundant înainte de a pierde o regiune; această alegere nu micșorează fețele mâinii sau țintele tactile.
-- Indicatorul atuului are lățimea de 57 dp și două regiuni măsurate: titlu și valoare. Înălțimea comună tuturor modurilor este de minimum 48 dp și crește după aceleași măsurători de font; cartea, culoarea și lipsa atuului nu schimbă dimensiunile la aceeași configurare.
-- Valoarea atuului arată cartea întoarsă, simbolul culorii sau textul localizat pentru lipsa atuului. Nu există un rând suplimentar despre absența cărții întoarse; textul se adaptează lățimii utile.
-- Butonul de depunere păstrează textul de 13 sp și ținta tactilă de 119 × 48 dp. La scara standard, conturul este cu 15% mai mic pe ambele axe, cu rotunjire în pixeli. La text mărit, conturul face loc etichetei măsurate.
-- `Automat` apare în dreapta sus. Titlul se poate împărți pe cel mult două rânduri; bifa rămâne lângă el cât timp rămâne o lățime utilă pentru text și trece pe rândul următor la ecrane înguste sau cu text mărit. Descrierea accesibilă păstrează titlul integral. Atuul și progresul rămân dedesubt. Rezumatul separă licitațiile depuse de total printr-un rând nou. [Antetul comun](../../../whist-lab-app/atf-card-table-ui/README.md#antetul-mesei)
-- La jocul normal, indicatorul turei și o carte legală trebuie să fie vizibile înaintea acțiunii. Sanity-ul compact nu acceptă derularea ca remediu pentru o regiune lipsă.
-- Simularea unei rezoluții logice nu dovedește proprietățile unui panou fizic de aceeași dimensiune.
-- Istoricul folosește antete scurte și legendă. Lățimile compacte preferate sunt 29,7 dp pentru cărți și 18,9/23,4 dp pentru licitat și totalul afișat; separatoarele sunt de 2,1 dp, cu 30% sub grosimea de 3 dp, rotunjite o singură dată în pixeli. Textul măsurat poate extinde cele două coloane înaintea derulării, fără elipsă pe cifre; [modelul istoricului](../../game/ATF_ScoreHistory.md) deține semantica și diferența față de punctele mâinii.
-- Tăietura oblică traversează doar cifra licitației ratate, inclusiv zero. Componentele verifică încadrarea în coloană; sanity-ul verifică rezultatul accesibil, cifrele, legenda și captura nativă în RO/EN cu text normal și mărit.
+### Fereastră, mână și locuri
+
+```mermaid
+flowchart LR
+    INPUT["Fereastră utilă, scară de text și ordine la masă"] --> LAYOUT["Geometria comună a mesei"]
+    LAYOUT --> SEATS["Chenare și etichete de acțiune"]
+    LAYOUT --> CARDS["Zone pentru mână, licitație și levată"]
+    SEATS --> REVIEW["Verificarea ferestrei utile"]
+    CARDS --> REVIEW
+```
+
+<details>
+<summary><strong>Legendă: geometrie măsurată și poziții stabile</strong></summary>
+
+- Fereastra utilă exclude barele de sistem și decupajele. Profilul logic descrie zona măsurată și densitatea ei.
+- Masa rezervă pe durata programului de mâini spațiul mai mare dintre licitație și jocul levatei. Locurile rămân fixe între faze.
+- Verificarea urmărește întreaga zonă ocupată de fiecare loc, inclusiv eticheta de acțiune, și fețele complete ale cărților vizibile.
+- Verificarea nativă compactă cere ca aceste zone să încapă în prima vedere, cu indicatorul de tură și o carte legală vizibile înainte de joc.
+
+</details>
+
+| Zonă | Contract de afișare și interacțiune |
+|---|---|
+| Meniu și masă | Păstrează accesibile controalele de configurare. Ferestrele foarte joase permit derularea și păstrează poziția între licitație și joc în aceeași mână. Verificarea compactă cere vizibilitate simultană fără derulare. |
+| Locuri | La patru jucători, adversarii ocupă arcul de sus, iar levata formează o cruce cu omul la sud. La 3–6 jucători, locurile și cărțile urmează indicii circulari din motor, inclusiv la reluarea levatei. |
+| Etichetă de acțiune | Rezervă pentru toate locurile înălțimea măsurată mai mare dintre eticheta de licitație și cea de joc. Împarte textul pe rânduri la lățimea reală, fără elipsă. Păstrează actorul vizibil în AutoGame până la colectare sau ecranul de scor. |
+| Fețele cărților | Folosește proporția comună de aproximativ 5:7. Mâna folosește 63×88 dp. Masa folosește 46×64 sau 50×70 dp în funcție de înălțime. Cărțile suplimentare modifică suprapunerea; mâinile înguste păstrează accesul orizontal. Rezervă fața completă și ridicarea în ambele faze. |
+| Mâini dense și maxime | La trei locuri poate fi necesar spațiu pentru 17 cărți. Cazul compact separat verifică 13 fețe complete și grila cu 9 licitații; al doilea caz prezintă o levată completă de patru cărți cu 12 cărți rămase în mână. |
+| Licitație | Păstrează grila în afara zonelor complete ale locurilor. Compară contururile după selecție și deosebește semantic etichetele repetate. Menține ținte tactile de cel puțin 48 dp. |
+| Buget de spațiu | Rezervă 25% în plus pentru antetul locului activ, rotunjit în sus. Spațiul cerut de 28 dp deasupra mâinii și distanțele preferate la masă sunt limitate la spațiul rămas. Modul compact ține cont de scara textului înainte să elimine decorul. |
+
+### Antet și afișarea scorului
+
+| Suprafață | Contract de afișare |
+|---|---|
+| Tipografia antetului | Titlu 14 sp, progres 11 sp, cele două rânduri ale licitației 11,7 sp (+30% față de 9 sp). Măsoară rândurile după scalarea textului. [Tipografie](../../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/theme/GameHeaderTypography.java) · [Componentă](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/theme/GameHeaderTypographyComponentTest.java) |
+| AutoGame și progres | Păstrează bifa în dreapta sus lângă titlu când încape. Titlul ocupă cel mult două rânduri și păstrează numele accesibil integral. Bifa se poate muta pe rândul următor; atuul și progresul rămân dedesubt. Numărul licitațiilor și totalul au rânduri distincte. [Antet comun](../../../whist-lab-app/atf-card-table-ui/README.md#antetul-mesei) |
+| Atu | Folosește umplerea și conturul locului activ. Rezervă 57 dp lățime și cel puțin 48 dp înălțime, cu aceleași zone măsurate pentru titlu și valoare în stările carte, culoare și fără atu. Păstrează identitatea completă accesibilă. |
+| Confirmarea licitației | Menține eticheta la 13 sp și ținta la 119×48 dp. Conturul standard este cu 15% mai mic pe ambele axe, cu rotunjire în pixeli. Textul mărit poate extinde conturul. |
+| Istoricul scorului | Preferă 29,7 dp pentru cărți și 18,9/23,4 dp pentru licitații/totaluri. Folosește separatoare de 2,1 dp, cu 30% mai subțiri decât cele de 3 dp, rotunjite o singură dată. Permite extinderea coloanelor înaintea derulării și păstrează cifrele lizibile. Diagonala taie doar licitația ratată, inclusiv zero. [Contractul istoricului](../../game/ATF_ScoreHistory.md) |
+
+### Citirea dovezilor
+
+- **Geometrie de componentă.** [TableViewportAudit](../../../atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java) folosește observații controlate pentru locuri absente, fețe tăiate, derulare, suprapuneri și cărți deplasate.
+- **Raster nativ.** [DisplayRaster](../../../atf-test-android/src/main/java/atf/android/evidence/DisplayRaster.java) acceptă dimensiunile fizice sau logice active exacte ale PNG-ului și respinge axele amestecate, decuparea și scalarea arbitrară. Maparea în raster permite comparații ale umplerii dominante, inclusiv când textul acoperă un punct de eșantionare.
+- **Acțiuni native.** Compară fiecare acțiune cu observația care rezultă. Verifică păstrarea istoricului la reluare și consultă textele accesibile și marcajele istoricului în limba și profilul de font declarate.
+- **Trasă și raport.** Citește geometria completă în XML și pixelii nativi în PNG-ul original. Extent păstrează aserțiunile numite și sumarele limitate. Profilul raportului delimitează rezultatul nativ.
 
 ## Guvernanța execuției
 
