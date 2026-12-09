@@ -8,9 +8,11 @@ Consumatorul deține validarea API, procesele și adopția locală; [registrul r
 
 ## OPS-01 Identitatea versiunii în checkout-ul live
 
-**P1 · 93/100**
+**Închis · P1 · 93/100.**
 
-Checkout-ul live poate afișa un link către un APK diferit de ediția din catalogul local de livrare. Reconciliază modificările locale cu sursa publicată înaintea promovării. Închide când README-ul live, versiunea declarată în Android și catalogul coincid pentru ediția publicată sincronizată, iar [preflight-ul artefactelor](../../atf-tests/tools/check-release-artifacts.mjs) trece acolo.
+Checkout-ul live și `origin/main` au coincis la `0d1b41ec`. Linkul din README, declarația Android, catalogul și metadatele APK au indicat `0.27.0` cu `versionCode 55`. Verificarea artefactelor a trecut în live, iar descărcarea publicată a avut SHA-256 din dosar.
+
+[Commitul verificat](https://github.com/crististefanita/whist/commit/0d1b41ec53465c6f6be2b137abf67ac942534210) · [Verificarea recurentă în live](../platform/ATF_ReleaseRetention.md#sincronizarea-dosarului-local-cu-versiunea-curentă)
 
 ## Concurența Kitului
 
@@ -94,6 +96,24 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/governance/documentation/CapabilityEvidenceRules.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+  - id: HISTORY-SETTLEMENT-COMPONENT-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Verifică la nivel de componentă rândurile duplicate sau invalide ale primei mâini și celulele românești repetate înainte de calificarea APK-ului semnat.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=RecordsFixturesComponentTest#firstHandHistoryRequiresAnUnambiguousSettlementAndOneCellAfterResume -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
+  - id: HISTORY-SETTLEMENT-COMPONENT-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Verifică la nivel de componentă rândurile duplicate sau invalide ale primei mâini și celulele românești repetate înainte de calificarea APK-ului semnat.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=RecordsFixturesComponentTest#firstHandHistoryRequiresAnUnambiguousSettlementAndOneCellAfterResume -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
 ```
 
 </details>

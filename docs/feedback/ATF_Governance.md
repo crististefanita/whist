@@ -10,9 +10,11 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 ## DOC-01 Verificarea edițiilor în GitHub Actions
 
-**P1 · 91/100**
+**Închis · P1 · 91/100.**
 
-[Verificarea locală a perechii](../../atf-tests/tools/check-current-documentation-editions.mjs) respinge modificările nerevizuite ale prozei românești și înregistrările de revizie diferite. Închide criteriul după ce [workflow-ul de documentație](../../.github/workflows/whist-documentation-editions.yml) raportează PASS în GitHub Actions pentru commiturile promovate în engleză și română.
+GitHub Actions a trecut verificarea edițiilor curente pentru engleză la `0d1b41ec` și română la `ac937a14`. Workflow-ul citește ambele ramuri publicate și verifică perechea de documentație sigilată. [Verificarea locală](../../atf-tests/tools/check-current-documentation-editions.mjs) folosește aceeași poartă.
+
+[Rularea GitHub Actions trecută](https://github.com/crististefanita/whist/actions/runs/48273632093) · [Workflow](../../.github/workflows/whist-documentation-editions.yml)
 
 <details>
 <summary><strong>Admiterea schimbării testelor pentru workflow-ul de documentație</strong></summary>
