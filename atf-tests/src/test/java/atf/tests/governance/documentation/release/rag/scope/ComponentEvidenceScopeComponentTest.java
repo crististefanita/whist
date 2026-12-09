@@ -155,6 +155,12 @@ class ComponentEvidenceScopeComponentTest {
                 "A pinned bilingual pair remains immutable and the current pair still requires review after edits.");
     }
 
+    @Test void currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords() throws Exception {
+        String output = runContracts("check-current-documentation-editions.test.mjs");
+        AuditedAssertions.assertTrue(output.contains("current editions require matching reviewed prose and records on both branches"),
+                "The current-pair control accepts the reviewed pair and detects drift in either edition.");
+    }
+
     @Test void nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary() throws Exception {
         String output = runContracts("release-test-scope.test.mjs", "github-release-retention.test.mjs",
                 "workflow-test-change-admission.test.mjs");
