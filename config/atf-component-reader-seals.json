@@ -322,7 +322,7 @@
     "atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java": "90fa3c46d24ba4bcc2982db881397e0a7a929565900669fd8e627a79159d525f",
     "atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java": "1ce9fef6576a38af78008b79cd482be7ae08c0d64086cfb7ec9dc8c4bbc6f60f",
     "atf-tests/src/test/java/atf/tests/learning/LearningRunReportTest.java": "fa6ded6f6c54d1847d6eb52e72835e32ff5db618a4fa985aaf0cdee096ac9216",
-    "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java": "3f1283b884b3734a62d290a2dd733c8153162262de3f4cb91e7556e3379d880c",
+    "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java": "b0f083ace64374eb944674e87ec2c9ec2faf8f21027818bd1747322c269bb6d1",
     "atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionComponentTest.java": "971d151eb96e09135004508e47b93a9f812fce0ef57da11fb8d688118c19637a",
     "atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionUnitTest.java": "c0319fdd0ec4903f1e340ad229282eeb7aabdd4cdb8a7d26f43f14feec5d36fa",
     "atf-tests/src/test/java/atf/tests/learning/selection/SelectionCostProbe.java": "ecd19bde41b461445288117a9cbce0f0a28c379ea8b4ba49a03c3c228e08d6ab",
