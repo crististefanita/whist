@@ -104,19 +104,22 @@ Native source and validator separation belongs to the [qualification contract](.
 
 ## LangGraph shadow pilot
 
-The production path remains a deterministic PowerShell stage runner with source-bound Maven/Gradle checkpoints and a read-only Node evaluator.
+**RAG-21 · P2 · 84/100.** Host coverage, recovery of other release stages and measured performance remain open. [Execution flows](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
 
-[Static proof recovery](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) and [invocation recovery](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java) cover the deterministic runner. The [LangGraph shadow](../../release-tools/src/test/resources/langgraph-shadow/) can save the routing checkpoint, then resume comparison in a new process using the same evidence bytes.
+| To close | Acceptance evidence |
+| --- | --- |
+| Coverage | Pair deterministic and graph runs on representative hosts and interruption points, with the same evidence for ready and blocked dossiers. |
+| Identity and parity | Reuse accepted stages, preserve original report and JUnit identities, match the verdict and detect repeated side effects. |
+| Performance | Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |
 
-The [opt-in verdict recovery pilot](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery) executes the real evidence, evaluator and verdict-admission commands. On Windows, supervision preserves the accepted receipts across forced termination and drains any previous job before an incomplete stage is retried. The [stage recovery control](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) covers the earlier controlled boundaries and invalid stage records.
+<details>
+<summary><strong>Verified controls — current scope</strong></summary>
 
-The [forced-stop control](../governance/ATF_TestChangesBaseline.md#rag-21-hard-stop-proof) covers the Windows process tree, automatic workspace recovery and rejection of an overlapping command.
+- Deterministic runner: [static proof recovery](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) and [invocation recovery](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java).
+- Routing shadow: [attempt binding](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) and [native checkpoint replay](../testing/execution/ATF_QualificationExecution.md#pause-and-resume-the-shadow).
+- Windows verdict pilot: [stage recovery](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) and [forced-stop recovery](../governance/ATF_TestChangesBaseline.md#rag-21-hard-stop-proof).
 
-| Priority | Bounded gap | Closure criterion |
-|---|---|---|
-| P2 | The read-only Windows verdict path is a bounded pilot. Production host coverage, broader release-stage recovery and the performance decision remain open. | Run paired deterministic and graph comparisons across representative hosts and interruption points. Use unchanged evidence from ready and blocked dossiers, and verify accepted-stage reuse, verdict parity, original report and JUnit identities, and the adoption thresholds. |
-
-The runner pins each new reuse plan to its attempt and verifies the plan bytes before taking reuse decisions. The [verified control](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) covers the deterministic producer, RAG admission and checkpoint file contract.
+</details>
 
 <a id="testchanges-admission-before-collection-preparation"></a>
 

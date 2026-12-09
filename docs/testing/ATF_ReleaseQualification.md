@@ -172,7 +172,9 @@ The component contract is in [ReleaseRagProvenanceComponentTest](../../atf-tests
 
 ### Orchestration and the LangGraph adoption gate
 
-The direct launchers produce the canonical evidence. Optional LangGraph pilots compare routing or resume the read-only verdict. The [execution guide](execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) describes both and shows the separate [durable admission](execution/ATF_QualificationExecution.md#resume-a-qualification).
+- [Resume canonical qualification](execution/ATF_QualificationExecution.md#resume-a-qualification) with the runner’s durable admission checks.
+- [Audit recorded component routing](execution/ATF_QualificationExecution.md#run-the-optional-component-routing-shadow) with the optional LangGraph shadow.
+- [Resume the advisory verdict on Windows](execution/ATF_QualificationExecution.md#rag-verdict-recovery) with the opt-in stage recovery pilot.
 
 ### Evaluator regression tests
 
@@ -306,9 +308,9 @@ Before withdrawal, check [kept downloads and editions](../platform/ATF_ReleaseRe
 node .\atf-tests\tools\collect-github-release-retention.mjs $ProjectRoot $GithubRetentionFile
 ```
 
-Pass that observation through `--github-retention-file $GithubRetentionFile`. `GITHUB_RETENTION` requires exactly the two indexed versions, tags at their declared source commits, and exact APK/checksum assets with matching name, URL, size and downloaded SHA-256.
-
-The collector writes the inventory in a new external file and reports deviations as `BLOCKED`. If access or collection fails, the diagnosis identifies the step, and the evaluator asks for a full observation. After the authorized withdrawal, collect a new observation and resume the evaluation. [Retention process](../platform/ATF_ReleaseRetention.md#github-reset)
+- Pass that observation through `--github-retention-file $GithubRetentionFile`. `GITHUB_RETENTION` requires exactly the two indexed versions, tags at their declared source commits, and exact APK/checksum assets with matching name, URL, size and downloaded SHA-256.
+- The collector writes the inventory in a new external file and reports deviations as `BLOCKED`. If access or collection fails, the diagnosis identifies the step, and the evaluator asks for a full observation.
+- After the authorized withdrawal, collect a new observation and rerun the direct evaluation. For the Windows pilot, use the [new-run rule](execution/ATF_QualificationExecution.md#rag-verdict-recovery). [Retention process](../platform/ATF_ReleaseRetention.md#github-reset)
 
 ### Documentation editions
 
