@@ -14,6 +14,33 @@ Open governance and release-integration gaps are listed here. Stable mechanisms 
 
 The [local pair check](../../atf-tests/tools/check-current-documentation-editions.mjs) rejects unreviewed changes to Romanian prose and diverging review records. Close this criterion when the [documentation workflow](../../.github/workflows/whist-documentation-editions.yml) reports PASS for the promoted English and Romanian commits on GitHub Actions.
 
+<details>
+<summary><strong>Test change admission for the documentation workflow</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-01-CURRENT-EDITIONS-EN
+    status: ACTIVE
+    base: 8cfafc7d3979dae6c5a61628a5817c63e7b6eca3
+    expires: 2027-01-03
+    reason: Qualify the current bilingual review on both published branches. Accept the identical pair and reject English drift, Romanian drift and mismatched review records.
+    proof: 'node --test atf-tests/tools/documentation-editions.test.mjs atf-tests/tools/check-current-documentation-editions.test.mjs'
+    paths:
+      - .github/workflows/whist-documentation-editions.yml
+      - atf-tests/tools/check-current-documentation-editions.test.mjs
+  - id: DOC-01-CURRENT-EDITIONS-RO
+    status: ACTIVE
+    base: 36c63a9331b323c4e1b6c93519310bbb4874519b
+    expires: 2027-01-03
+    reason: Qualify the current bilingual review on both published branches. Accept the identical pair and reject English drift, Romanian drift and mismatched review records.
+    proof: 'node --test atf-tests/tools/documentation-editions.test.mjs atf-tests/tools/check-current-documentation-editions.test.mjs'
+    paths:
+      - .github/workflows/whist-documentation-editions.yml
+      - atf-tests/tools/check-current-documentation-editions.test.mjs
+```
+
+</details>
+
 ## Source language governance
 
 The [implementation-language contract](../governance/source/ATF_SourceLanguage.md) owns the source inventory, reviewed lexical checks, localized-data boundaries and mandatory semantic review.
