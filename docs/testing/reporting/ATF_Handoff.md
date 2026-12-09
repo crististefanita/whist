@@ -96,8 +96,8 @@ flowchart LR
 
 | Archive | Verified scope | Where to check |
 |---|---|---|
-| Signed APK 0.27.0 | Seven passing Android E2E flows on API 28. The responsive receipt records `1080x1920@440`, four checkpoint PNGs and seven inline PNGs in total. | [Android E2E index](../../../release/0.27.0/reports/e2e/README.md) · [Responsive receipt](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
-| Web table sanity | Two one-card hands in Romanian, manual then AutoGame, in Edge mobile emulation at 393 × 819 and page scale 1.25. | [Web dossier](../../../release/WEB/README.md) · [Original browser receipt](../../../release/WEB/e2e/table-sanity/execution.json) |
+| Signed APK | Android receipts identify the build, selected flow, device profile and checkpoint captures. | [Release audit](../../../release/README.md#reading-the-audit) |
+| Web table sanity | The browser receipt identifies the renderer, viewport, page scale and captured transitions. | [Web E2E index](../../../release/WEB/e2e/README.md) |
 | Same-device APK and Chrome | The archived Web dossier keeps paired native acceptance open. | [Comparison criteria](../../feedback/platform/ATF_UiBrowser.md) |
 
 ## Execution and limits

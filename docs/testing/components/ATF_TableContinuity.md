@@ -80,8 +80,8 @@ flowchart LR
 
 | Existing evidence | What it qualifies |
 |---|---|
-| [Web table sanity receipt](../../../release/WEB/e2e/table-sanity/execution.json) · [Extent](../../../release/WEB/e2e/table-sanity/extent.html) | Two one-card hands, manual then AutoGame, in Edge mobile emulation at 393 × 819, RO and 1.25 page scale. The trace records zero frame displacement across 30 samples and binds the four inline captures to that run. |
-| [APK 0.27.0 native suite](../../../release/0.27.0/reports/e2e/README.md) | The seven recorded Android flows cover the signed APK on API 28. Each receipt names its own selection and device profile. |
+| [Web E2E index](../../../release/WEB/e2e/README.md) | The table sanity flow records manual play and AutoGame. Its receipt identifies the browser, viewport, page scale, frame measurements and inline captures. |
+| [Release audit](../../../release/README.md#reading-the-audit) | The Android E2E index links signed APK flows. Each receipt identifies the scenario and device profile. |
 | [Same-device APK/Chrome acceptance](../../feedback/platform/ATF_UiBrowser.md) | A separate comparison from the same legal checkpoint remains open. Use the same device, compare actual usable bounds and retain the original renderer and capture identities. |
 
 ## E2E budget and suite ownership

@@ -239,17 +239,11 @@ flowchart LR
 
 A formula change first runs the components; a change of rendering or integration with the system adds [focused native sanity checks](../reporting/ATF_Display.md). The results are external and identify the sources verified.
 
-### Evidence retained from release 0.27.0
+### Release evidence
 
-| Selection | Recorded result | Original evidence |
-|---|---|---|
-| Maven Android adapter components | 314 PASS. The dossier reuses the full adapter suite. | [Receipt](../../../release/0.27.0/reports/component/atf-test-android/execution.json) · [Extent](../../../release/0.27.0/reports/component/atf-test-android/component-report.html) |
-| App display components | 107 PASS. The dossier reuses `testDebugDisplayComponents`. | [Receipt](../../../release/0.27.0/reports/component/whist-lab-app-display/execution.json) · [Extent](../../../release/0.27.0/reports/component/whist-lab-app-display/component-report.html) |
-| App history components | 71 PASS. The dossier reuses `testDebugHistoryComponents`. | [Receipt](../../../release/0.27.0/reports/component/whist-lab-app-history/execution.json) · [Extent](../../../release/0.27.0/reports/component/whist-lab-app-history/component-report.html) |
-| Signed APK display | PASS. The 17-card hand was exercised on API 28 at `1080x1920@440`. | [Receipt](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) · [Extent](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/report.html) |
-| Signed APK history | PASS. The completed one-card hand resumed with RO and EN headings on the same recorded profile. | [Receipt](../../../release/0.27.0/reports/e2e/history-release-sanity/execution.json) · [Extent](../../../release/0.27.0/reports/e2e/history-release-sanity/report.html) |
+[Release audit](../../../release/README.md#reading-the-audit) indexes the component reports and signed APK flows for the current release. The Android adapter, app display and app history selections retain their own execution receipts.
 
-Both receipts for the installed APK identify its SHA-256 and one display profile. The [paired Chrome comparison](../../feedback/platform/ATF_UiBrowser.md) has its own acceptance criteria.
+Signed APK receipts identify the build hash and display profile for each flow. The [paired Chrome comparison](../../feedback/platform/ATF_UiBrowser.md) has its own acceptance criteria.
 
 ## Frontier of reusable UI components
 
