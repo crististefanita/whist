@@ -1,0 +1,31 @@
+name: Whist documentation editions
+
+on:
+  push:
+    branches: [main, main_RO]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whist-documentation-editions
+  cancel-in-progress: true
+
+jobs:
+  verify-editions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test the comparator
+        run: node --test atf-tests/tools/documentation-editions.test.mjs atf-tests/tools/check-current-documentation-editions.test.mjs
+      - name: Verify the current English and Romanian pair
+        run: node atf-tests/tools/check-current-documentation-editions.mjs . origin/main origin/main_RO

@@ -149,6 +149,8 @@ The values defined by the rules, the limits of the API and general teaching exam
 
 ## Review and synchronization
 
+The [documentation workflow](../../.github/workflows/whist-documentation-editions.yml) checks the current `main` and `main_RO` pair on either push. It compares both current inventories and their shared review record with the pinned pair. Publish the Romanian content first, then record the same review on both branches. An intermediate push can fail until the second branch arrives.
+
 The notes in the Release page are a user presentation: download and changes in the bullets, followed by a link to evidence. [Delivery contract](../platform/ATF_AndroidDelivery.md#presentation-of-a-version) defines the confirmed differences from the previous version and the summary **Overview** used when the comparison is not established.
 
 [Governance of presentation](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java) validates this perimeter separately from the technical guides. The test details and the limits of the devices shall be kept in the record of the version.

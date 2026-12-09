@@ -23,9 +23,9 @@ Same-device Android Chrome acceptance remains open; desktop mobile emulation doe
 | Step | Evidence to keep |
 |---|---|
 | Verify inputs | The published 0.27.0 APK matches its manifest hash. Reuse its signed Android flows and the archived browser sanity for their original scopes. [APK dossier](../../../release/0.27.0/README.md) · [Web dossier](../../../release/WEB/README.md) |
-| Admit the device | Use the existing API 28 emulator and a disposable Android user. The latest preflight from the VM received a connection reset from the host ADB server and a direct ADB transport in `offline` state. No same-device captures were produced. |
+| Admit the device | Confirm the server route from the runner, the expected serial in state `device`, boot completion and API 28. Record the display profile and use the same disposable user for both clients. [Android preflight](../../../scripts/check-android-release-device.ps1) |
 | Compare only the missing paths | Load the same legal checkpoint into both clients. Reuse the ordered bidding, play, score and return-to-control roles. Measure the actual viewport and enlarged text in RO and EN. Use the legal long-hand fixture for the distinct 17-card check. [Sanity plan](../../../config/table-sanity-plan.json) · [Checkpoint fixtures](../../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
-| Publish the paired observation | Record the APK digest, Chrome version, display profile and checkpoint identity alongside each paired assertion. Publish `paired-android.json` through the existing Extent publisher with inline PNGs. Keep the archived browser report as the primary Web E2E. [Publisher](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
+| Publish the paired observation | Record the same checkpoint hash, device and display profile for both sides. Retain the APK digest, Chrome version, language, text scale, ordered comparisons and their owned captures in `paired-android.json` and Extent. [Publisher](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
 
 Use the same useful profile and document the density, scale of text, language, browser version and APK hash. Compare geometry by the reserved areas of the system. Record separately the rounding of edges, font measurement and interactive areas. [Display matrix](../../testing/reporting/ATF_Display.md)
 

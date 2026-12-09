@@ -34,7 +34,10 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](platform/ATF_iOS.md#ios-conformance-parity) |
+| OPS-01 | P1 | 93 | Reconcile the live checkout and verify that the advertised APK, Android version and catalog agree. [Register](ATF_TestInfrastructure.md#ops-01-live-release-identity) |
 | AND-02 | P1 | 92 | Qualify active-actor visibility, fixed geometry and accessible hands through bidding, play and AutoGame for 3–6 players, both languages and enlarged text. [Register](platform/ATF_Android.md) |
+| WEB-07 | P1 | 92 | Qualify settings, resume, Play again and history in APK and Chrome on the same Android, both languages and enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
+| DOC-01 | P1 | 91 | Retain a passing GitHub Actions run for the promoted EN/RO documentation pair. [Register](ATF_Governance.md#doc-01-hosted-editions) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on independent fresh lots; qualify posterior interpretation and playing-strength gains separately. [Register](ATF_Ai.md) |
 | UI-04 | P1 | 90 | Qualify mounted Whist bindings, native font visibility and late-owner repaint on an identified renderer. [Register](platform/ATF_CardUi_Extraction.md#ui-three-module-plan) |
 | ACH-01 | P1 | 90 | Qualify APK recreation, scroll restoration and notification resumption before and after acknowledgement. [Register](ATF_Achievements.md) |
@@ -47,7 +50,6 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 | UI-02 | P2 | 84 | Qualify shared result-action roles and consumer APK scrolling in both languages with enlarged text. [Register](platform/ATF_CardUi_Extraction.md#result-action-acceptance) |
 | RAG-21 | P2 | 84 | Extend qualification beyond the Windows verdict pilot and verify production recovery thresholds on paired runs across representative hosts. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
 | AI-02 | P2 | 82 | Measure zero-target opportunities, conversions to 500, ranking impact and warmed-up per-seat latency on independent natural and controlled batches. [Register](ATF_Ai.md#playing-for-zero) |
-| WEB-07 | P2 | 79 | Qualify settings, resume, Play again and history in APK and Chrome on the same Android, both languages and enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | WEB-11 | P2 | 78 | Qualify all rank/suit glyphs and access to all 17 cards in Android Chrome with enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 

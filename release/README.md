@@ -35,3 +35,5 @@ Preparation, qualification and publication follow the [RAG process](../docs/test
 | What qualified the release | [Full audit index](0.27.0/reports/README.md) · [RAG plan](0.27.0/reports/qualification-plan.json) · [Source input manifest](0.27.0/reports/apk-inputs.json) |
 
 The [test strategy](../docs/testing/README.md) applies to every edition. This dossier records the signed build and its admitted evidence. Later source checks have their own execution receipts.
+
+[Offline audit of a retained release](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifies the archived dossier and resolves a named Android flow to its original selector and report.

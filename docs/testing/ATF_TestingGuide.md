@@ -10,6 +10,7 @@ Use this guide to find executable tests in Maven, Gradle and the browser adapter
 | Identify a module and its executable levels | [Module × test level matrix](#detailed-module--test-level-matrix) |
 | Select affected collections and verify reused evidence | [Selections and reuse](#selection-and-reuse) |
 | Qualify an Android delivery or Web deployment | [Android testing](ATF_Android.md) · [Browser verification](../platform/ATF_BrowserPresentation.md#verification) |
+| Audit a retained Android flow | [Offline release audit](../platform/ATF_ReleaseRetention.md#offline-retained-release-audit) |
 | Verify native iOS behavior in the local simulator | [iOS engineering scope](../../ios/README.md). iOS release qualification remains parked. |
 
 ## Levels and environments

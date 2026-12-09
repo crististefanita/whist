@@ -4,6 +4,14 @@
 
 The consumer owns API validation, process checks and local adoption; the [ownership register](README.md#common-test-support) routes generic Kit primitives. Module READMEs define implemented contracts; binary-library and native Android acceptance remain separate.
 
+<a id="ops-01-live-release-identity"></a>
+
+## OPS-01 Release identity in the live checkout
+
+**P1 · 93/100**
+
+The live checkout can advertise a different APK from the edition in its local delivery catalog. Reconcile local changes with the published source before promotion. Close when the live README, Android version declaration and catalog agree for the synchronized published edition, and the [artifact preflight](../../atf-tests/tools/check-release-artifacts.mjs) passes there.
+
 ## Test kit concurrency
 
 [Shared support](README.md#common-test-support) owns generic primitives and controlled tests. The consumer retains Android-adapter acceptance; transferring code does not qualify concurrency or close that criterion.

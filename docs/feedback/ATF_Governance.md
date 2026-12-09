@@ -6,6 +6,14 @@ Open governance and release-integration gaps are listed here. Stable mechanisms 
 
 <a id="source-language-governance"></a>
 
+<a id="doc-01-hosted-editions"></a>
+
+## DOC-01 Hosted verification of documentation editions
+
+**P1 · 91/100**
+
+The [local pair check](../../atf-tests/tools/check-current-documentation-editions.mjs) rejects unreviewed changes to Romanian prose and diverging review records. Close this criterion when the [documentation workflow](../../.github/workflows/whist-documentation-editions.yml) reports PASS for the promoted English and Romanian commits on GitHub Actions.
+
 ## Source language governance
 
 The [implementation-language contract](../governance/source/ATF_SourceLanguage.md) owns the source inventory, reviewed lexical checks, localized-data boundaries and mandatory semantic review.

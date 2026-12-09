@@ -132,6 +132,20 @@ A changed manifest invalidates its observation even when the APK is unchanged. T
 - Verify the exact sealed inventory on disk and in the published Git dossier. Check `release-validation.json` separately and match each remaining file to its declared path and SHA-256.
 - Remove draft or audit-only files from the published dossier, including an inherited `release-notes.template.md`. Preserve the original audit commit and its evidence link.
 
+<a id="offline-retained-release-audit"></a>
+
+## Offline audit of a retained release
+
+Run the [retained release audit](../../atf-tests/tools/audit-retained-release.mjs) from a Git checkout with the published ref and local release tag available. It reads the tagged source identity and verifies every declared file directly from the retained Git tree.
+
+```powershell
+node atf-tests/tools/audit-retained-release.mjs --repo . --flow signed-release-smoke
+```
+
+- The default ref is `origin/main` and the default edition is its current catalog entry. Use `--ref` to pin a historical catalog and `--version` to select an edition in that catalog.
+- With `--flow`, the result binds the native selector, original execution commit, display profile, execution receipt and Extent report. The same check verifies the recorded data isolation and provenance when the dossier retains them.
+- `RETAINED_EVIDENCE_ONLY` is the audit of the stored bytes. For a fresh Android execution, use the flow ID with the [signed runner](../../scripts/run-whist-signed-e2e.ps1) under the [qualification execution contract](../testing/execution/ATF_QualificationExecution.md).
+
 ## Local cleaning after delivery
 
 - A published GitHub edition requires local `refs/tags/v<versionName>` resolving to `source.sourceCommit`, including annotated tags. Missing or mismatched tags stop at `git-snapshot.local-tag` with reconstruction `NOT_RUN`.
