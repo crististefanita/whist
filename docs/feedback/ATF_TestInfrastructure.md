@@ -134,6 +134,24 @@ testChanges:
     paths:
       - atf-tests/tools/release-test-scope.mjs
       - atf-tests/tools/release-test-scope.test.mjs
+  - id: ANDROID-028-VERSION-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Advance only the APK version literals for 0.28.0 and verify exact reconstruction of the previous Gradle input.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: ANDROID-028-VERSION-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Advance only the APK version literals for 0.28.0 and verify exact reconstruction of the previous Gradle input.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
 ```
 
 </details>
