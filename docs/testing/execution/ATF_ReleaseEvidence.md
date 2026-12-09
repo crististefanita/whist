@@ -154,6 +154,14 @@ The evaluator compares the added, deleted and modified files. [Scope suite](../.
 - The launcher accepts only catalog groups. `-ReuseFrom` takes a prior component run or `reports/component` directory with original receipts.
 - `component-reuse.json` records decisions and snapshot IDs. Retain it with Extent, execution receipts and original snapshots. Set `componentEvidenceOrigin` per reused group and `androidComponentsReceipt` relative to `reports/component` for the Android-component gate. [Launcher contract](../../../scripts/README.md)
 
+<a id="post-publication-component-provenance"></a>
+
+### Component provenance after publication
+
+- Evaluate component reuse with the dependency providers, policy and reader seals from the qualified source snapshot. Verify their bytes against the qualified source inventory before admitting the original receipts and reports.
+- Apply the same source checks before and after publication. A later validator revision can verify earlier evidence against its qualified snapshot. A changed provider or reader in that snapshot stops reuse until the difference is resolved.
+- Read live GitHub retention from the published catalog. The [published dossier seal](../../platform/ATF_ReleaseRetention.md#sealing-publication-before-inventory) checks the released payload separately from component provenance.
+
 
 ## Native execution and validator provenance
 

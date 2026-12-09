@@ -14,6 +14,8 @@ class ReleasePublicationSealComponentTest {
                 "The real collector verifies published manifest bytes before inventory and retains immutable asset identities");
         AuditedAssertions.assertTrue(output.contains("uncommitted or unpushed manifest edits stop before any GitHub request"),
                 "A local manifest change must fail before remote work");
+        AuditedAssertions.assertTrue(output.contains("tracked files outside or different from the published seal stop before any GitHub request"),
+                "An extra, missing or tampered file in either published dossier stops collection before remote work");
         AuditedAssertions.assertTrue(output.contains("a changed local manifest during observation cannot become accepted evidence"),
                 "The seal is checked again before an observation is returned");
     }

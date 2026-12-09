@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {referenceIndex, sourceReferences, opaqueReader, readerBody} from './atf-dependency-references.mjs';
-import {atfCollections, atfGroups} from './atf-component-ownership.mjs';
+import {atfGroups, atfOwnershipPath} from './atf-component-ownership.mjs';
 import {componentInputMap} from './source-input-identity.mjs';
 
 export const atfDependencyPolicyPath = 'config/atf-component-dependencies.json';
@@ -161,19 +161,21 @@ export function buildAtfDependencyModel(inputs, read, policy, collections) {
   return model;
 }
 
-const cache = new WeakMap();
-function readDirect(file) {
+function readDirect(sourceRoot, file) {
   if (!relative(file)) throw Error('DEPENDENCY_PATH');
-  const target = path.join(root, file);
+  const target = path.join(sourceRoot, file);
   for (let current = target; current !== path.dirname(current); current = path.dirname(current)) {
     if (fs.lstatSync(current).isSymbolicLink()) throw Error('DEPENDENCY_INDIRECT');
   }
   return fs.readFileSync(target);
 }
-function loadModel(inputs) {
-  const bytes = readDirect(atfDependencyPolicyPath);
+function loadModel(inputs, sourceRoot) {
+  const read = file => readDirect(sourceRoot, file);
+  const bytes = read(atfDependencyPolicyPath);
   if (hash(bytes) !== inputs.get(atfDependencyPolicyPath)) throw Error('DEPENDENCY_POLICY_HASH');
   const policy = JSON.parse(bytes);
+  const ownership = read(atfOwnershipPath);
+  if (hash(ownership) !== inputs.get(atfOwnershipPath)) throw Error('DEPENDENCY_OWNERSHIP_HASH');
   // The input manifest must not omit a code provider that exists in this source
   // tree. Snapshot/hash admission precedes dependency classification.
   for (const directory of [...policy.javaRoots, ...policy.scriptRoots]) {
@@ -181,7 +183,9 @@ function loadModel(inputs) {
     const pending = [directory];
     while (pending.length) {
       const relativeDirectory = pending.pop();
-      for (const entry of fs.readdirSync(path.join(root, relativeDirectory), {withFileTypes: true})) {
+      const directoryPath = path.join(sourceRoot, relativeDirectory);
+      if (fs.lstatSync(directoryPath).isSymbolicLink()) throw Error('DEPENDENCY_INDIRECT');
+      for (const entry of fs.readdirSync(directoryPath, {withFileTypes: true})) {
         const file = relativeDirectory + '/' + entry.name;
         if (entry.isSymbolicLink()) throw Error('DEPENDENCY_INDIRECT');
         if (entry.isDirectory()) pending.push(file);
@@ -189,7 +193,7 @@ function loadModel(inputs) {
       }
     }
   }
-  return buildAtfDependencyModel(inputs, readDirect, policy, atfCollections);
+  return buildAtfDependencyModel(inputs, read, policy, JSON.parse(ownership).collections);
 }
 
 export function dependencyDecision(file, current, previous, load, groups = atfGroups) {
@@ -229,10 +233,11 @@ export function dependencyDecision(file, current, previous, load, groups = atfGr
     policySha256: current.get(atfDependencyPolicyPath), readerSealsSha256: current.get(atfReaderSealsPath)};
 }
 
-export function atfDependencySelection(file, current, previous) {
-  return dependencyDecision(file, current, previous, () => {
+export function createAtfDependencySelection(sourceRoot) {
+  const cache = new WeakMap();
+  return (file, current, previous) => dependencyDecision(file, current, previous, () => {
     if (!cache.has(current)) {
-      try { cache.set(current, {model: loadModel(current)}); }
+      try { cache.set(current, {model: loadModel(current, sourceRoot)}); }
       catch (error) { cache.set(current, {error: error.message}); }
     }
     const {model, error} = cache.get(current);
@@ -240,3 +245,5 @@ export function atfDependencySelection(file, current, previous) {
     return model;
   });
 }
+
+export const atfDependencySelection = createAtfDependencySelection(root);

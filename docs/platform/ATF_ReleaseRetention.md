@@ -129,6 +129,9 @@ A `QUALIFIED` dossier is a source-bound, passing snapshot awaiting publication. 
 
 A changed manifest invalidates its observation even when the APK is unchanged. The observation binds the final manifest hashes and observed main commit; its existing freshness window still applies.
 
+- Verify the exact sealed inventory on disk and in the published Git dossier. Check `release-validation.json` separately and match each remaining file to its declared path and SHA-256.
+- Remove draft or audit-only files from the published dossier, including an inherited `release-notes.template.md`. Preserve the original audit commit and its evidence link.
+
 ## Local cleaning after delivery
 
 - A published GitHub edition requires local `refs/tags/v<versionName>` resolving to `source.sourceCommit`, including annotated tags. Missing or mismatched tags stop at `git-snapshot.local-tag` with reconstruction `NOT_RUN`.

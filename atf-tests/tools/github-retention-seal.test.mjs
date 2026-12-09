@@ -21,6 +21,11 @@ async function published(t) {
     await fs.mkdir(path.dirname(path.join(root, name)), {recursive: true});
     await fs.writeFile(path.join(root, name), bytes);
   }
+  for (const edition of f.expected.editions) {
+    for (const asset of edition.assets) {
+      await fs.writeFile(path.join(root, 'release', edition.tag.slice(1), asset.name), f.bytes.get(asset.id));
+    }
+  }
   f.git('add', '.'); f.git('commit', '-qm', 'sealed publication');
   f.commit = f.git('rev-parse', 'HEAD');
   f.git('update-ref', 'refs/remotes/origin/main', f.commit);
@@ -50,6 +55,23 @@ test('uncommitted or unpushed manifest edits stop before any GitHub request', as
     await fs.appendFile(path.join(f.root, 'release/1.2.0/release-validation.json'), '\n');
     if (commit) { f.git('add', '.'); f.git('commit', '-qm', 'not pushed'); }
     await assert.rejects(collectGithubRetention(f.root, 'fixture', f.fetchResponse), /GITHUB_PAYLOAD_NOT_SEALED/);
+    assert.deepEqual(f.calls, []);
+  }
+});
+
+test('tracked files outside or different from the published seal stop before any GitHub request', async t => {
+  for (const [file, operation, reason] of [
+    ['release/1.2.0/release-notes.template.md', file => fs.writeFile(file, 'stale audit template'), 'INVENTORY'],
+    ['release/1.2.0/WhistLab-1.2.0.apk.sha256', file => fs.unlink(file), 'INVENTORY'],
+    ['release/1.1.0/WhistLab-1.1.0.apk', file => fs.writeFile(file, 'changed published bytes'), 'HASH']
+  ]) {
+    const f = await published(t);
+    await operation(path.join(f.root, file));
+    f.git('add', '.'); f.git('commit', '-qm', 'change release payload without resealing');
+    f.commit = f.git('rev-parse', 'HEAD');
+    f.git('update-ref', 'refs/remotes/origin/main', f.commit);
+    await assert.rejects(collectGithubRetention(f.root, 'fixture', f.fetchResponse),
+      {message: 'GITHUB_GIT_PAYLOAD_' + reason + ':' + file});
     assert.deepEqual(f.calls, []);
   }
 });

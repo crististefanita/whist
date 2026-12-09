@@ -13,10 +13,13 @@ import {readE2eEvidence} from './android-e2e-evidence.mjs';
 import {QualificationTiming} from './release-timing.mjs';
 import {evidenceFreshness} from './release-evidence-freshness.mjs';
 import {componentEvidenceScope} from './component-evidence-scope.mjs';
+import {createAtfDependencySelection} from './atf-component-dependencies.mjs';
 import {sourceCheckFiles, verifyDocumentationDrift} from './component-source-check.mjs';
 import {deriveReleaseTestScope, isOnlyAndroidVersionChange} from './release-test-scope.mjs';
 import {readVisualContractSources} from './visual-contract-sources.mjs';
 import {catalogVersions, expectedEdition, githubRetentionPolicy, githubRetentionProblems} from './github-release-retention.mjs';
+import {commitId} from './git-snapshot-blobs.mjs';
+import {verifyPublishedGithubDossiers} from './release-git-payload.mjs';
 import {documentationEditionsPolicy, matchesDocumentationEditionsPolicy, verifyReviewedDocumentation} from './documentation-editions.mjs';
 
 import {releaseVersionPattern as VERSION, releaseVersionAtLeast, releaseIncrementAllowed} from './release-version.mjs';
@@ -291,7 +294,7 @@ async function sourceInventoryProblems(source, inputs) {
   return summarizeListDiff(expected, actual, 'manifest', 'snapshot');
 }
 
-async function readTestScope(project, source, version, candidateInputs, policy) {
+async function readTestScope(project, source, version, candidateInputs, policy, selectDependencies) {
   const catalogFile = scopePolicy.baseline;
   const catalogDoc = await strictJson(await regularFile(project, catalogFile));
   const {currentVersion, versions} = catalogDoc.value;
@@ -335,7 +338,7 @@ async function readTestScope(project, source, version, candidateInputs, policy) 
     schemaVersion: 2, releaseVersion: version, catalogued: index >= 0,
     scope: {baselineVersion, baselineCommit: baseline.source.sourceCommit, baselineFingerprint,
       candidateFingerprint: inputFingerprint(candidateInputs)},
-    ...deriveReleaseTestScope(previous, candidateInputs, groups, metadataOnly, visualSources),
+    ...deriveReleaseTestScope(previous, candidateInputs, groups, metadataOnly, visualSources, selectDependencies),
     evidence: [citation(catalogFile, catalogDoc.sha256, '/versions', catalogDoc.lines.get('/versions')),
       citation(baselineFile, baselineDoc.sha256, '/source', baselineDoc.lines.get('/source')),
       citation(inputFile, baselineInputsDoc.sha256, '/fingerprint', baselineInputsDoc.lines.get('/fingerprint'))]
@@ -351,7 +354,7 @@ export async function loadReleaseTestScope(project, source, version, rows) {
   }
   const policy = (await strictJson(await regularFile(project, 'release-tools/config/release-platform-rag-policy.json'))).value;
   if (!isDeepStrictEqual({...policy.ragEvaluator?.testScope}, scopePolicy)) throw Error('RAG_TEST_SCOPE_POLICY');
-  return readTestScope(project, source, version, inputs, policy);
+  return readTestScope(project, source, version, inputs, policy, createAtfDependencySelection(source));
 }
 
 export async function loadGithubRetentionCatalog(project) {
@@ -613,9 +616,9 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
         const file = await regularFile(candidate, relative), bytes = await fs.readFile(file);
         if (bytes.length !== item.bytes || digest(bytes) !== item.sha256) throw Error('PAYLOAD_MISMATCH:' + relative);
       }
-      const actual = await inventory(candidate); actual.splice(actual.indexOf('release-validation.json'), 1);
-      const expected = [...declared.keys()].sort();
-      payloadOkay = actual.length === declared.size && actual.every((name, index) => name === expected[index]);
+      const actual = await inventory(candidate);
+      const expected = ['release-validation.json', ...declared.keys()].sort();
+      payloadOkay = actual.length === expected.length && actual.every((name, index) => name === expected[index]);
       if (!payloadOkay) payloadProblem = summarizeListDiff(expected, actual, 'expected', 'actual');
     } catch (error) { payloadOkay = false; payloadProblem = [error.message]; }
   }
@@ -660,9 +663,11 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
   let testScope;
   const diffProblems = [];
   const diffEvidence = [planCitation('/scope')];
-  if (sourceOkay) {
+  const releaseSet = sourceOkay ? componentInputMap(inputDoc.value.files) : null;
+  const selectDependencies = createAtfDependencySelection(source);
+  if (releaseSet) {
     try {
-      testScope = await readTestScope(project, source, version, componentInputMap(inputDoc.value.files), policy);
+      testScope = await readTestScope(project, source, version, releaseSet, policy, selectDependencies);
       diffEvidence.push(...testScope.evidence, citation(inputRel, inputDoc.sha256, '/fingerprint', inputDoc.lines.get('/fingerprint') ?? 1));
       if (!isDeepStrictEqual({...plan.scope}, testScope.scope)) diffProblems.push('The declared published-source and candidate binding differs from the calculated diff.');
       if (testScope.userFlowChanged && plan.userFlowChanged !== true) diffProblems.push('The diff changes user flows but the plan declares an unchanged flow.');
@@ -926,7 +931,6 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       bindingProblems.push(`Component attempt: ${error.message}`);
     }
   }
-  const releaseSet = sourceOkay ? componentInputMap(inputDoc.value.files) : null;
   for (const result of groupResults) {
     const name = result.name, group = groups[name];
     try {
@@ -948,7 +952,7 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
         await verifyGovernanceReleaseSnapshot(project, origin.releaseInputs);
       }
       const scope = componentEvidenceScope(name, releaseSet, origin.sourceSet,
-        {androidVersionMetadataOnly: testScope?.androidVersionMetadataOnly === true});
+        {androidVersionMetadataOnly: testScope?.androidVersionMetadataOnly === true, selectDependencies});
       result.sourceEvidence = {decision: scope.decision, originalSourceFingerprint: origin.sourceFingerprint,
         reason: scope.reason, affectedGroups: scope.affectedGroups,
         changedInputCount: scope.changed.length, affectedInputs: scope.affected.slice(0, 30),
@@ -1061,6 +1065,11 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       retentionEvidence.push(citation(posix(path.relative(project, githubRetentionFile)), observed.sha256, '/', 1));
       if (hasCredentialField(observed.value)) throw Error('RETENTION_OBSERVATION_CONTAINS_CREDENTIAL_FIELD');
       retentionProblems.push(...githubRetentionProblems(catalog, observed.value));
+      if (retentionProblems.length === 0) {
+        const publishedCommit = commitId(project, 'refs/remotes/origin/main');
+        if (publishedCommit !== observed.value.mainCommit) throw Error('GITHUB_SEAL_REMOTE_COMMIT: refresh the retention observation');
+        verifyPublishedGithubDossiers(project, publishedCommit, catalog.evidence);
+      }
     } catch (error) { retentionProblems.push(error.message); }
     recordCheck('GITHUB_RETENTION', retentionProblems.length === 0,
         retentionProblems.length ? 'The GitHub inventory is missing, expired or inconsistent with the active catalog.' : 'The two releases, tags and downloaded assets match the active catalog.',

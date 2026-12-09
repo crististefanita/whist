@@ -49,7 +49,7 @@ function classify(file, metadataOnly, hasRulesComponents) {
   return {rule: 'unclassified-or-shared-runtime', e2eGroups: allFlows};
 }
 
-export function deriveReleaseTestScope(previous, candidate, componentGroups, metadataOnly = false, visualSources = new Map()) {
+export function deriveReleaseTestScope(previous, candidate, componentGroups, metadataOnly = false, visualSources = new Map(), selectDependencies) {
   const changes = changedInputs(candidate, previous).map(file => {
     const visual = visualChangeContract(file, previous.get(file), candidate.get(file), visualSources.get(file), componentGroups);
     const selected = visual ? {rule: visual.status === 'PROVEN' ? 'visual-contract' : 'visual-contract-fallback',
@@ -64,7 +64,7 @@ export function deriveReleaseTestScope(previous, candidate, componentGroups, met
   const e2eGroups = [...new Set(changes.flatMap(row => row.e2eGroups))].sort();
   const components = componentGroups.map(group => {
     const {decision, reason, affected, affectedGroups} = componentEvidenceScope(group, candidate, previous,
-      {androidVersionMetadataOnly: metadataOnly});
+      {androidVersionMetadataOnly: metadataOnly, selectDependencies});
     return {group, decision, reason, affectedGroups, affectedInputs: affected};
   });
   return {

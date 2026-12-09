@@ -5,8 +5,9 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import os from 'node:os';
-import {buildAtfDependencyModel, dependencyDecision, atfDependencyPolicyPath, dependencyPattern} from './atf-component-dependencies.mjs';
-import {atfCollections} from './atf-component-ownership.mjs';
+import {buildAtfDependencyModel, createAtfDependencySelection, dependencyDecision,
+  atfDependencyPolicyPath, dependencyPattern} from './atf-component-dependencies.mjs';
+import {atfCollections, atfOwnershipPath} from './atf-component-ownership.mjs';
 
 import {dependencyFixture as fixture, dependencyDigest as digest, liveDependencyInputs} from './atf-dependency-fixture.mjs';
 
@@ -87,6 +88,42 @@ test('new opaque readers require topology admission and changed bodies require r
   assert.deepEqual(model().owners('tools/middle.mjs'), ['first']);
   sources.set('tools/middle.mjs', sources.get('tools/middle.mjs') + '\n// changed reader');
   assert.throws(() => model(), /DEPENDENCY_READER_NOT_QUALIFIED/);
+});
+
+test('dependency graph selects the qualified reader snapshot when the publication checkout has different bytes', t => {
+  const {sources, collections, inputs, qualify} = fixture();
+  const reader = 'tools/middle.mjs';
+  const provider = "import fs from 'node:fs'; export const read = file => fs.readFileSync(file);";
+  sources.set(reader, provider);
+  sources.set(atfOwnershipPath, JSON.stringify({collections}));
+  qualify();
+  const current = inputs();
+  const previous = new Map(current).set(reader, digest('previous reader'));
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'whist-qualified-readers-'));
+  t.after(() => fs.rmSync(scratch, {recursive: true, force: true}));
+  const qualified = path.join(scratch, 'qualified');
+  const published = path.join(scratch, 'published');
+  for (const root of [qualified, published]) {
+    for (const [file, text] of sources) {
+      const target = path.join(root, file);
+      fs.mkdirSync(path.dirname(target), {recursive: true});
+      fs.writeFileSync(target, text);
+    }
+  }
+  const changedProvider = provider + '\n// Later publication checkout.';
+  fs.writeFileSync(path.join(published, reader), changedProvider);
+
+  const live = createAtfDependencySelection(published)(reader, current, previous);
+  assert.equal(live.status, 'CONSERVATIVE');
+  assert.equal(live.reason, 'DEPENDENCY_SOURCE_HASH: ' + reader);
+  const pinned = createAtfDependencySelection(qualified)(reader, current, previous);
+  assert.equal(pinned.status, 'ADMITTED');
+  assert.deepEqual(pinned.groups, ['first']);
+
+  const foreign = new Map(current).set(reader, digest(changedProvider));
+  const invalid = createAtfDependencySelection(published)(reader, foreign, current);
+  assert.equal(invalid.status, 'CONSERVATIVE');
+  assert.equal(invalid.reason, 'DEPENDENCY_READER_NOT_QUALIFIED: ' + reader);
 });
 
 test('generated module providers retain their producer inputs while undeclared imports are rejected', () => {

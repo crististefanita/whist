@@ -1,25 +1,26 @@
 import {isDeepStrictEqual} from 'node:util';
-import {digest, loadGithubRetentionCatalog} from './evaluate-release-rag.mjs';
-import {commitId, gitBlob} from './git-snapshot-blobs.mjs';
+import {loadGithubRetentionCatalog} from './evaluate-release-rag.mjs';
+import {commitId} from './git-snapshot-blobs.mjs';
+import {verifyPublishedGithubDossiers} from './release-git-payload.mjs';
 
-// The final catalog and manifests must already exist byte-for-byte in published Git.
-export async function sealGithubRetentionCatalog(project) {
+async function publishedCatalog(project) {
   const expected = await loadGithubRetentionCatalog(project);
   let publishedCommit;
   try { publishedCommit = commitId(project, 'refs/remotes/origin/main'); }
   catch { throw Error('GITHUB_SEAL_PUBLISHED_REF_REQUIRED: fetch origin/main before collection'); }
-  for (const file of expected.evidence) {
-    let bytes;
-    try { bytes = gitBlob(project, publishedCommit, file.path); }
-    catch { throw Error('GITHUB_PAYLOAD_NOT_SEALED: ' + file.path); }
-    if (digest(bytes) !== file.sha256) throw Error('GITHUB_PAYLOAD_NOT_SEALED: ' + file.path);
-  }
   return {...expected, publishedCommit};
+}
+
+export async function sealGithubRetentionCatalog(project) {
+  const sealed = await publishedCatalog(project);
+  verifyPublishedGithubDossiers(project, sealed.publishedCommit, sealed.evidence);
+  return sealed;
 }
 
 export async function assertGithubRetentionSeal(project, sealed) {
   let current;
-  try { current = await sealGithubRetentionCatalog(project); }
+  // An unchanged commit and manifest digest identify the Git payload already verified before collection.
+  try { current = await publishedCatalog(project); }
   catch (error) { throw Error('GITHUB_SEAL_CHANGED: ' + error.message); }
   if (!isDeepStrictEqual(current, sealed)) throw Error('GITHUB_SEAL_CHANGED: catalog, manifests or published commit changed');
 }

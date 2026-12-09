@@ -37,6 +37,15 @@ class AtfCollectionOwnershipComponentTest {
     }
 
     @Test @ExtendWith(GameReportAudit.class)
+    void postPublicationSelectionUsesQualifiedReaders(ComponentInputs inputs) throws Exception {
+        inputs.add("Source boundary", "The qualified snapshot and publication checkout contain different reader bytes. "
+                + "Compare both against the same source inventory, then test the changed reader with its original seal.");
+        String output = auditedContracts("atf-component-dependencies.test.mjs", "qualified reader snapshot", inputs);
+        AuditedAssertions.assertTrue(output.contains("dependency graph selects the qualified reader snapshot"),
+                "Only the qualified snapshot admits the expected consumer, and a changed reader with a stale seal is rejected");
+    }
+
+    @Test @ExtendWith(GameReportAudit.class)
     void reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports(ComponentInputs inputs) throws Exception {
         inputs.add("Preconditions", "Two independent reader consumers share the same admitted topology; only reviewed body seals change. Original source/report receipts remain immutable.");
         String output = auditedContracts("atf-reader-seals.test.mjs", "reviewed seal-only|simultaneous|seal inventory observers", inputs);

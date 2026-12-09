@@ -30,12 +30,16 @@ The [implementation-language contract](../governance/source/ATF_SourceLanguage.m
   primary ATF collections on a clean baseline. Commit a reader change under the same topology, check which
   collection owners executed and compare the SHA-256 of every reused Extent report and receipt against its
   original.
+- **Open — Windows launcher paths.** Exercise the same fixture input and report write with a compact, attempt-owned external root. Keep the fixture input hash fixed and verify that only incomplete invocations are retried.
 
 ## Release-tool ownership and local signing
 
 [Release tools](../../release-tools/README.md) own release-only policy, signing and publication adapters. [Qualification execution](../testing/execution/ATF_QualificationExecution.md) owns staging, preflight and journal failures; these are implemented contracts rather than open work.
 
 The RAG-37 declaration below remains maintained regression coverage; candidate-specific results belong to the release dossier.
+
+- **Closed — RAG-42.** [Component provenance after publication](../testing/execution/ATF_ReleaseEvidence.md#post-publication-component-provenance) and the [published dossier seal](../platform/ATF_ReleaseRetention.md#sealing-publication-before-inventory) define the maintained checks for reuse and the released payload.
+- **Open — interrupted atomic push.** Reconcile the branch and tag with the exact qualified commits after an HTTPS failure. Resume when both match, retry the same push when both retain their prior values, and stop on conflicting refs. Cover these outcomes with a mocked remote.
 
 ## Download via browser
 

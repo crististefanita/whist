@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 import {componentInputMap, digest, inputFingerprint, readApkArtifact, regularFile, strictJson} from './evaluate-release-rag.mjs';
 import {assertAncestor, commitId, gitBlob, readGitBlobs, trackedEntries} from './git-snapshot-blobs.mjs';
+import {verifyReleaseGitPayload} from './release-git-payload.mjs';
 import {applyEol, eolRecipe} from './git-snapshot-eol.mjs';
 import {syncLocalRelease} from './local-release-sync.mjs';
 import {within, writeTimingReceipt, QualificationTiming} from './release-timing.mjs';
@@ -94,24 +95,9 @@ async function verifyPublication(repository, candidate, manifestDoc, verdictDoc,
   if (digest(gitBlob(repository, evidenceCommit, releasePath + 'release-validation.json')) !== manifestDoc.sha256)
     throw Error('CLEANUP_MANIFEST_ABSENT_FROM_PUBLISHED_GIT');
   const {apk, sidecar} = await readApkArtifact(candidate, manifest.release);
-  const expected = new Map();
-  for (const item of manifest.integrity?.files ?? []) {
-    const name = item.path;
-    if (typeof name !== 'string' || !name || name.includes('\\') || name.split('/').some(part => !part || part === '.' || part === '..')
-        || !hashPattern.test(item.sha256 ?? '') || expected.has(name)) throw Error('CLEANUP_INVALID_PAYLOAD');
-    expected.set(name, item.sha256);
-  }
-  if (expected.get(apk.path) !== apk.sha256 || expected.get(sidecar.path) !== sidecar.sha256)
+  const expected = verifyReleaseGitPayload(repository, evidenceCommit, releasePath, manifest.integrity?.files, 'CLEANUP_GIT_PAYLOAD');
+  if (expected.get(apk.path)?.sha256 !== apk.sha256 || expected.get(sidecar.path)?.sha256 !== sidecar.sha256)
     throw Error('CLEANUP_APK_PAYLOAD_BINDING');
-  const tracked = trackedEntries(repository, evidenceCommit, releasePath);
-  tracked.delete(releasePath + 'release-validation.json');
-  if (tracked.size !== expected.size) throw Error('CLEANUP_GIT_PAYLOAD_INVENTORY');
-  for (const [name, entry] of tracked) {
-    if (!entry || !expected.has(name.slice(releasePath.length))) throw Error('CLEANUP_GIT_PAYLOAD_INVENTORY:' + name);
-  }
-  for (const [name, bytes] of readGitBlobs(repository, tracked)) {
-    if (digest(bytes) !== expected.get(name.slice(releasePath.length))) throw Error('CLEANUP_GIT_PAYLOAD_HASH:' + name);
-  }
   return {evidenceCommit, checkedOriginMain: main, qualifiedTag, postpublicationVerdictSha256: verdictDoc.sha256, apkSha256: apk.sha256};
 }
 

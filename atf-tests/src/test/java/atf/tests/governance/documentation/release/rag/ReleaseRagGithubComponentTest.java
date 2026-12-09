@@ -19,6 +19,7 @@ import static atf.tests.governance.documentation.release.rag.RagCandidateFixture
 import static atf.tests.governance.documentation.release.rag.RagEvaluatorProbe.check;
 import static atf.tests.governance.documentation.release.rag.RagEvaluatorProbe.details;
 import static atf.tests.governance.documentation.release.rag.RagEvaluatorProbe.evaluate;
+import static atf.tests.governance.documentation.release.rag.RagGithubEvidenceFixture.commitPublishedDossiers;
 import static atf.tests.governance.documentation.release.rag.RagGithubEvidenceFixture.selectAuthenticatedPublication;
 
 @AtfComponentTest
@@ -55,6 +56,42 @@ class ReleaseRagGithubComponentTest {
         AuditedAssertions.assertEquals(0, exit, JSON.writeValueAsString(verdict.path("checks")));
         AuditedAssertions.assertEquals("READY_FOR_HUMAN_REVIEW", verdict.path("verdict").asText());
         AuditedAssertions.assertEquals("PASS", check(verdict, "PLATFORM_GATES"));
+    }
+
+    @Test void publishedDossierRejectsAnUnsealedGitFileEvenWithMatchingCatalogAndObservation() throws Exception {
+        RagCandidateFixture fixture = create(temporary);
+        selectAuthenticatedPublication(fixture);
+        String relative = "release/" + VERSION + "/release-notes.template.md";
+        Files.writeString(fixture.project().resolve(relative), "stale audit template");
+        String newCommit = commitPublishedDossiers(fixture.project());
+
+        AuditedAssertions.assertEquals(2, evaluate(fixture, fixture.output()));
+        var stale = JSON.readTree(fixture.output().toFile());
+        AuditedAssertions.assertTrue(details(stale, "GITHUB_RETENTION").stream()
+                .anyMatch(value -> value.contains("GITHUB_SEAL_REMOTE_COMMIT")));
+
+        Path file = fixture.output().resolveSibling("github-retention.json");
+        ObjectNode observation = (ObjectNode) JSON.readTree(file.toFile());
+        JSON.writeValue(file.toFile(), observation.put("mainCommit", newCommit));
+        AuditedAssertions.assertEquals(2, evaluate(fixture, fixture.output()));
+        var unsealed = JSON.readTree(fixture.output().toFile());
+        AuditedAssertions.assertEquals("PASS", check(unsealed, "PAYLOAD_INTEGRITY"));
+        AuditedAssertions.assertEquals("BLOCKED", check(unsealed, "GITHUB_RETENTION"));
+        AuditedAssertions.assertEquals(List.of("GITHUB_GIT_PAYLOAD_INVENTORY:" + relative),
+                details(unsealed, "GITHUB_RETENTION"));
+    }
+
+    @Test void publishedCandidateRejectsAnUnsealedLocalFileDespiteAnExactPublishedGitDossier() throws Exception {
+        RagCandidateFixture fixture = create(temporary);
+        selectAuthenticatedPublication(fixture);
+        Files.writeString(fixture.candidate().resolve("release-notes.template.md"), "stale audit template");
+
+        AuditedAssertions.assertEquals(2, evaluate(fixture, fixture.output()));
+        var verdict = JSON.readTree(fixture.output().toFile());
+        AuditedAssertions.assertEquals("PASS", check(verdict, "GITHUB_RETENTION"));
+        AuditedAssertions.assertEquals("BLOCKED", check(verdict, "PAYLOAD_INTEGRITY"));
+        AuditedAssertions.assertEquals(List.of("actual-only: release-notes.template.md"),
+                details(verdict, "PAYLOAD_INTEGRITY"));
     }
 
     @ParameterizedTest

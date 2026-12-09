@@ -1,10 +1,15 @@
 package atf.tests.governance.documentation.release.rag;
 
+import atf.android.process.CommandProcess;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static atf.tests.governance.documentation.release.rag.RagCandidateFixture.BASELINE;
 import static atf.tests.governance.documentation.release.rag.RagCandidateFixture.JSON;
@@ -51,24 +56,35 @@ final class RagGithubEvidenceFixture {
         Path currentDir = Files.createDirectories(fixture.project().resolve("release/" + VERSION));
         Path currentManifest = currentDir.resolve("release-validation.json");
         Files.copy(fixture.candidate().resolve("release-validation.json"), currentManifest);
+        JsonNode current = JSON.readTree(currentManifest.toFile());
+        for (JsonNode entry : current.at("/integrity/files")) {
+            String name = entry.path("path").asText();
+            Path file = currentDir.resolve(name);
+            Files.createDirectories(file.getParent());
+            Files.copy(fixture.candidate().resolve(name), file);
+        }
 
         Path previousManifest = fixture.project().resolve("release/" + BASELINE + "/release-validation.json");
         var previous = (ObjectNode) JSON.readTree(previousManifest.toFile());
         String apk = "WhistLab-" + BASELINE + ".apk";
+        Path previousApk = Files.writeString(previousManifest.resolveSibling(apk), "previous APK fixture");
+        String previousHash = hash(previousApk);
+        Files.writeString(previousManifest.resolveSibling(apk + ".sha256"), previousHash + "  " + apk + "\n");
         ((ObjectNode) previous.path("release")).put("apkName", apk).put("apkRelativePath", apk)
-                .put("apkBytes", 100).put("apkSha256", "a".repeat(64));
+                .put("apkBytes", Files.size(previousApk)).put("apkSha256", previousHash);
         ((ObjectNode) previous.path("publication")).put("repository", "example/game")
                 .put("targetUrl", "https://github.com/example/game/releases/download/v" + BASELINE + "/" + apk);
-        var inventory = (com.fasterxml.jackson.databind.node.ArrayNode) previous.at("/integrity/files");
-        inventory.addObject().put("path", apk).put("bytes", 100).put("sha256", "a".repeat(64));
-        inventory.addObject().put("path", apk + ".sha256").put("bytes", 88).put("sha256", "b".repeat(64));
         JSON.writeValue(previousManifest.toFile(), previous);
+        refreshPayload(previousManifest.getParent());
+        Path project = fixture.project();
+        git(project, "init", "-q", "-b", "main");
+        String publishedCommit = commitPublishedDossiers(project);
 
         var observation = JSON.createObjectNode().put("schemaVersion", 1).put("kind", "github-release-retention")
                 .put("observedAtUtc", new java.time.format.DateTimeFormatterBuilder().appendInstant(3).toFormatter()
                         .format(java.time.Instant.now()))
                 .put("repository", "example/game").put("catalogSha256", hash(catalog))
-                .put("mainCommit", "e".repeat(40)).put("releaseListAccess", "AUTHENTICATED_WRITE");
+                .put("mainCommit", publishedCommit).put("releaseListAccess", "AUTHENTICATED_WRITE");
         var mainFiles = observation.putObject("mainFileSha256").put("release/index.json", hash(catalog));
         for (Path file : List.of(currentManifest, previousManifest)) {
             mainFiles.put(fixture.project().relativize(file).toString().replace('\\', '/'), hash(file));
@@ -96,6 +112,23 @@ final class RagGithubEvidenceFixture {
             }
         }
         JSON.writeValue(fixture.output().resolveSibling("github-retention.json").toFile(), observation);
+    }
+
+    static String commitPublishedDossiers(Path project) throws Exception {
+        git(project, "add", "--", "release");
+        git(project, "commit", "-qm", "Published dossier fixture");
+        String commit = git(project, "rev-parse", "HEAD");
+        git(project, "update-ref", "refs/remotes/origin/main", commit);
+        return commit;
+    }
+
+    private static String git(Path project, String... arguments) throws Exception {
+        var command = new ArrayList<>(List.of("git", "-c", "core.autocrlf=false", "-c", "user.name=RAG fixture",
+                "-c", "user.email=fixture@example.invalid"));
+        command.addAll(List.of(arguments));
+        var result = CommandProcess.execute(command, project, Map.of(), true);
+        if (result.exitCode() != 0) throw new IOException("Git fixture failed: " + result.stderr());
+        return new String(result.stdout(), StandardCharsets.UTF_8).trim();
     }
 
     private RagGithubEvidenceFixture() { }

@@ -116,7 +116,8 @@ function affectedGroups(file) {
   return allGroups;
 }
 
-export function componentEvidenceScope(group, releaseInputs, executionInputs, {androidVersionMetadataOnly = false} = {}) {
+export function componentEvidenceScope(group, releaseInputs, executionInputs,
+  {androidVersionMetadataOnly = false, selectDependencies = atfDependencySelection} = {}) {
   const changed = changedInputs(releaseInputs, executionInputs);
   const modern = hasAtfCollections(releaseInputs);
   const knownGroups = modern ? modernGroups : allGroups;
@@ -132,7 +133,7 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs, {a
       if (nonBuildDocumentation(file)) groups = /^docs\/game\/ATF_Rules(?:Ro|En)\.md$/.test(file)
         ? ['atf-tests-documentation', 'whist-lab-app-rules'] : ['atf-tests-documentation'];
       else if (groups.includes('atf-tests') && file !== 'pom.xml') {
-        const dependency = atfDependencySelection(file, releaseInputs, executionInputs);
+        const dependency = selectDependencies(file, releaseInputs, executionInputs);
         groups = [...new Set([...groups.filter(group => group !== 'atf-tests'), ...dependency.groups])];
         if (!compatible) groups = [...new Set([...groups, ...atfGroups])];
         return {file, groups, dependency};
