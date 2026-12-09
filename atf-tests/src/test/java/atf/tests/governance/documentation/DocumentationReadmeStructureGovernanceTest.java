@@ -1,5 +1,6 @@
 package atf.tests.governance.documentation;
 
+import atf.governance.packages.PackageCohesionRules;
 import atf.testkit.AtfComponentTest;
 import atf.tests.documentation.DocumentationGovernanceSupport;
 import atf.tests.documentation.DocumentationGovernance;
@@ -14,16 +15,75 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
 
 import static atf.tests.governance.support.GovernanceProject.locateProjectRoot;
+import static atf.tests.governance.support.GovernanceProject.markdown;
 import static atf.testkit.assertions.AuditedAssertions.*;
 
 @AtfComponentTest
 public class DocumentationReadmeStructureGovernanceTest {
     @Test
     void ownerDocumentsKeepAReadableStableShape() throws Exception {
-        var result = DocumentationGovernance.scanProject(locateProjectRoot(), DocumentationGovernance.Rule.STRUCTURE);
+        Path root = locateProjectRoot().toRealPath();
+        var result = DocumentationGovernance.scanProject(root, DocumentationGovernance.Rule.STRUCTURE);
         DocumentationAssertions.assertNoViolations("README structure governance", result.violations());
+
+        requireDocumentationNavigation(root);
+    }
+
+    @Test
+    void ninthGuideOrChildGroupIsRejectedWithoutCountingGeneratedReports(@TempDir Path root) throws Exception {
+        Path docs = Files.createDirectory(root.resolve("docs"));
+        Files.writeString(docs.resolve("README.md"), "# Index");
+        for (int index = 1; index <= 7; index++) {
+            Files.writeString(docs.resolve("Guide" + index + ".md"), "# Guide");
+        }
+        Path reports = Files.createDirectory(docs.resolve("artifacts"));
+        Files.writeString(reports.resolve("README.md"), "# Generated");
+        requireDocumentationNavigation(root);
+
+        Path ninth = Files.writeString(docs.resolve("Guide8.md"), "# Extra guide");
+        var extraGuide = assertThrows(AssertionError.class, () -> requireDocumentationNavigation(root));
+        assertTrue(extraGuide.getMessage().contains("Guide8.md"), extraGuide::getMessage);
+        Files.delete(ninth);
+
+        Path topic = Files.createDirectory(docs.resolve("topic"));
+        Path guide = Files.writeString(topic.resolve("README.md"), "# Topic");
+        var extraTopic = assertThrows(AssertionError.class, () -> requireDocumentationNavigation(root));
+        assertTrue(extraTopic.getMessage().contains("topic/"), extraTopic::getMessage);
+
+        Files.move(docs.resolve("Guide7.md"), topic.resolve("Guide7.md"));
+        requireDocumentationNavigation(root);
+        Files.delete(guide);
+        var missingIndex = assertThrows(AssertionError.class, () -> requireDocumentationNavigation(root));
+        assertTrue(missingIndex.getMessage().contains("missing README indexes: [docs/topic]"),
+                missingIndex::getMessage);
+    }
+
+    private static void requireDocumentationNavigation(Path root) throws IOException {
+        Path docs = root.resolve("docs");
+        Map<String, Set<String>> groups = new TreeMap<>();
+        for (Path file : markdown(root)) {
+            if (!file.startsWith(docs)) continue;
+            Path current = root.relativize(file);
+            while (!current.equals(Path.of("docs"))) {
+                Path parent = current.getParent();
+                String key = parent.toString().replace('\\', '/');
+                String member = current.getFileName() + (current.equals(root.relativize(file)) ? "" : "/");
+                groups.computeIfAbsent(key, ignored -> new TreeSet<>()).add(member);
+                current = parent;
+            }
+        }
+        assertFalse(groups.isEmpty(), "Governed documentation must contain thematic groups");
+        var overBudget = PackageCohesionRules.check(groups, 8, Map.of());
+        assertTrue(overBudget.isEmpty(), () -> "DOC-NAVIGATION: split groups above eight entries: " + overBudget);
+        var missingIndexes = groups.entrySet().stream().filter(entry -> !entry.getValue().contains("README.md"))
+                .map(Map.Entry::getKey).toList();
+        assertTrue(missingIndexes.isEmpty(), () -> "DOC-NAVIGATION: missing README indexes: " + missingIndexes);
     }
 
     @Test
