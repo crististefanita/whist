@@ -142,14 +142,32 @@ Start with the main report and qualification status. Keep details schematic, wit
 
 ### Read-only RAG verdict
 
-The RAG evaluator consumes the evidence already produced and issues a readonly verdict.
+The launcher evaluates a sealed candidate against its pinned sources and JSON plan. The optional [Windows pilot](execution/ATF_QualificationExecution.md#rag-verdict-recovery) runs the same three stages.
 
-- Inputs: JSON plan, candidate manifest, selected Extent reports and source-snapshot root.
-- It reads committed Git objects; it does not build, run tests, move or publish files.
-- Write only the JSON verdict, outside the project, candidate and snapshot directories.
-- Each check cites its evidence path, SHA-256 and JSON Pointer or line.
-- The verdict embeds the exact plan as UTF-8 Base64 in `qualificationPlan.contentBase64`; its hash supports review without a separate temporary plan copy.
-- Unresolved gaps are tracked in [feedback register](../feedback/README.md#prioritized-todos).
+```mermaid
+flowchart LR
+    INPUT["Sealed candidate + plan"] -->|feeds| ADMIT["Java evidence gate"]
+    ADMIT -->|admits inputs| EVAL["Node evaluator"]
+    EVAL -->|writes verdict bytes| VERIFY["Java verdict gate"]
+    VERIFY -->|returns status| REVIEW["Release owner"]
+```
+
+<details>
+<summary><strong>Legend — evidence, verdict and decision</strong></summary>
+
+- The evidence gate verifies the dossier manifest and payload inventory.
+- Node checks the pinned source snapshot and selected evidence. Each check records its source, SHA-256 and a JSON Pointer or line.
+- Java verifies the resulting verdict against the candidate and source. The release owner controls promotion.
+
+</details>
+
+| Outcome | Meaning |
+| --- | --- |
+| `0` · `READY_FOR_HUMAN_REVIEW` | Java admitted a verdict whose required checks passed. |
+| `2` · `BLOCKED` | Java admitted a verdict that identifies failed checks. Keep the verdict and the cited evidence. |
+| Launcher or admission failure | Diagnose the failed stage from its output. Treat an output file as an accepted verdict only after Java verification. |
+
+Write the verdict outside the checkout, candidate and source snapshot. It embeds the exact plan in UTF-8 Base64 as `qualificationPlan.contentBase64`.
 
 Before publication, [audit admission](../../atf-tests/tools/publication-audit.mjs) reads the exact dossier commit through Git. A source-bound `QUALIFIED` snapshot retains passing evidence without claiming delivery; missing sources, another APK, changed report bytes and an indirect index stop before any GitHub mutation.
 

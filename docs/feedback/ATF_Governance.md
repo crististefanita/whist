@@ -10,9 +10,11 @@ Open governance and release-integration gaps are listed here. Stable mechanisms 
 
 ## DOC-01 Hosted verification of documentation editions
 
-**P1 · 91/100**
+**Closed · P1 · 91/100.**
 
-The [local pair check](../../atf-tests/tools/check-current-documentation-editions.mjs) rejects unreviewed changes to Romanian prose and diverging review records. Close this criterion when the [documentation workflow](../../.github/workflows/whist-documentation-editions.yml) reports PASS for the promoted English and Romanian commits on GitHub Actions.
+GitHub Actions passed the current-editions check for English `0d1b41ec` and Romanian `ac937a14`. The workflow reads both published branches and checks the sealed documentation pair. The [local check](../../atf-tests/tools/check-current-documentation-editions.mjs) exercises the same gate.
+
+[Passing GitHub Actions run](https://github.com/crististefanita/whist/actions/runs/48273632093) · [Workflow](../../.github/workflows/whist-documentation-editions.yml)
 
 <details>
 <summary><strong>Test change admission for the documentation workflow</strong></summary>

@@ -8,9 +8,11 @@ The consumer owns API validation, process checks and local adoption; the [owners
 
 ## OPS-01 Release identity in the live checkout
 
-**P1 · 93/100**
+**Closed · P1 · 93/100.**
 
-The live checkout can advertise a different APK from the edition in its local delivery catalog. Reconcile local changes with the published source before promotion. Close when the live README, Android version declaration and catalog agree for the synchronized published edition, and the [artifact preflight](../../atf-tests/tools/check-release-artifacts.mjs) passes there.
+The live checkout and `origin/main` agreed at `0d1b41ec`. The README link, Android build declaration, catalog, and APK badging agreed on `0.27.0` with `versionCode 55`. The artifact preflight passed in live, and the published download matched the dossier SHA-256.
+
+[Verified commit](https://github.com/crististefanita/whist/commit/0d1b41ec53465c6f6be2b137abf67ac942534210) · [Recurring live verification](../platform/ATF_ReleaseRetention.md#synchronisation-of-local-file-with-current-version)
 
 ## Test kit concurrency
 
@@ -94,6 +96,24 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/governance/documentation/CapabilityEvidenceRules.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+  - id: HISTORY-SETTLEMENT-COMPONENT-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Check duplicate or invalid first-hand settlement rows and repeated Romanian history cells in a component fixture before signed-device qualification.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=RecordsFixturesComponentTest#firstHandHistoryRequiresAnUnambiguousSettlementAndOneCellAfterResume -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
+  - id: HISTORY-SETTLEMENT-COMPONENT-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Check duplicate or invalid first-hand settlement rows and repeated Romanian history cells in a component fixture before signed-device qualification.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=RecordsFixturesComponentTest#firstHandHistoryRequiresAnUnambiguousSettlementAndOneCellAfterResume -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
 ```
 
 </details>
