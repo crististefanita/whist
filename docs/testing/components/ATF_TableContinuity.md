@@ -38,9 +38,33 @@ flowchart LR
 | Măsurători | Cerința logică furnizată a chenarului este explicită. Contractele existente de densitate/rotunjire și fețe ale mâinii își păstrează responsabilitatea. |
 | Controale negative | Deplasați fiecare loc cu un pixel în fiecare fază și eliminați un loc; oracle-ul comun trebuie să respingă fiecare mutație. |
 
-Oracle-ul compară fiecare loc ordonat cu aceeași referință a partidei și verifică populația, limitele pozitive și separarea de controale. Fixture-urile controlate ale rendererului măsoară suplimentar toate cele șase clase de ancore și păstrează rândurile încadrate și nodurile montate. Componentele au precondiții, valori capturate și aserțiuni fără poze.
+<a id="phase-observation"></a>
 
-Adaptorul Web trece prin oracol și o trasare de faze limitată: licitare, acțiune AI, revenirea la jucător, depunerea confirmată a cărții și colectarea încheiată. Trasarea se repetă pentru trei până la șase locuri, permite recentrarea mâinii rămase numai la depunerea cărții și modifică o coordonată de chenar pentru a demonstra că o deplasare de un pixel este detectată.
+### Observarea tranzițiilor
+
+```mermaid
+flowchart LR
+    subgraph PHASES["Trasare controlată pe faze"]
+        BID["Licitație și reper inițial"] --> AI["Acțiune AI"] --> HUMAN["Rândul jucătorului"] --> DEPOSIT["Depunere confirmată"] --> SETTLED["Colectare încheiată"]
+    end
+    subgraph CHECK["Verificări independente"]
+        EXPECTED["Date așteptate"] --> ORACLE["Comparație comună"]
+        OBSERVED["Limite observate"] --> ORACLE
+    end
+    PHASES --> OBSERVED
+```
+
+<details>
+<summary><strong>Legendă: ce se verifică la fiecare tranziție</strong></summary>
+
+- Oracolul comun verifică prezența tuturor locurilor, dimensiunile pozitive, distanța față de controale și chenarele stabile pentru fiecare loc față de reperul inițial al partidei.
+- Fixture-urile DOM controlate măsoară toate cele șase clase de ancore și păstrează rândurile încadrate și nodurile montate.
+- Trasa Web acoperă de la trei la șase locuri. O carte părăsește mâna jucătorului după depunerea confirmată a acestuia, moment în care cărțile rămase se pot recentra.
+- Deplasarea cu o unitate și lipsa unui loc sunt controale negative deliberate. Se păstrează intrările, observațiile și aserțiunile originale fără capturi.
+
+</details>
+
+[Oracol Web](../../../atf-ui-browser/tests/table-continuity.mjs) · [Cazuri controlate](../../../atf-ui-browser/tests/table-continuity.test.mjs)
 
 ## E2E și organizarea auditului
 
@@ -51,7 +75,11 @@ Adaptorul Web trece prin oracol și o trasare de faze limitată: licitare, acți
 | E2E | Puține parcursuri la un singur viewport lizibil; păstrați depunerile înainte/după, trecerile AI–om, colectarea, aserțiunile individuale și imaginile inline. |
 | Livrare | Indexul README folosește legături relative spre HTML-ul canonic. Dovezile refolosite păstrează identitatea, domeniul și verdictul original; nu redenumiți un rezultat de politică drept acceptanță a APK-ului instalat. |
 
-[Dosarul Web curent](../../../release/WEB/README.md) separă artefactele componentelor de E2E. [Catalogul Android](../../../release/README.md) păstrează dovezile imuabile ale release-urilor; un parcurs nativ neexecutat rămâne explicit neexecutat. Paritatea runtime și identitatea artefactelor sunt separate de revizia validatorului.
+| Dovadă existentă | Ce califică |
+|---|---|
+| [Recipisa sanity Web](../../../release/WEB/e2e/table-sanity/execution.json) · [Extent](../../../release/WEB/e2e/table-sanity/extent.html) | Două mâini de o carte, manual apoi AutoGame, în emularea mobilă Edge la 393 × 819, în RO și cu scara de pagină 1,25. Trasa consemnează o deplasare zero a chenarelor în 30 de observații și leagă cele patru capturi inline de rularea originală. |
+| [Suita nativă APK 0.27.0](../../../release/0.27.0/reports/e2e/README.md) | Cele șapte fluxuri Android consemnate acoperă APK-ul semnat pe API 28. Fiecare recipisă indică selecția și profilul de dispozitiv proprii. |
+| [Acceptanța APK/Chrome pe același dispozitiv](../../feedback/platform/ATF_UiBrowser.md) | Comparația separată de la același checkpoint legal rămâne deschisă. Folosește același dispozitiv, compară limitele utile măsurate și păstrează identitățile rendererelor și capturilor originale. |
 
 ## Bugetul E2E și proprietatea suitei
 

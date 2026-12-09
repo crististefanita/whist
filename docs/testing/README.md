@@ -36,6 +36,7 @@ Pornește de la riscul pentru un contract Whist. [Strategia de testare](ATF_Test
 | Ce pot verifica despre display fără emulator? | [Componente display](components/ATF_DisplayComponents.md) |
 | Cum verific jocul, geometria și gesturile în browser? | [Componentele adaptorului și Playwright](../platform/ATF_BrowserPresentation.md#verificare) |
 | Cum refolosesc APK și Web aserțiunile fazelor pentru fiecare loc? | [Continuitatea comună a mesei](components/ATF_TableContinuity.md) |
+| Cum verific istoricul de scor în Android și Web? | [Istoricul comun de scor și dovezile arhivate](../game/ATF_ScoreHistory.md) |
 | Cum auditez componentele Gradle fără raportări paralele? | [Captură și colecții Gradle](components/ATF_GradleComponents.md) |
 
 ## De la proprietate la rezultat

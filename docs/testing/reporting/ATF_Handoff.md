@@ -2,23 +2,27 @@
 
 ## Pe scurt
 
-Predarea publică rezultatele într-un depozit extern și menține separat încercarea, republicarea și acceptanța unui scop. Identitatea execuției originale se păstrează la orice publicare ulterioară.
+Arhiva externă identifică separat execuția originală, republicarea offline și decizia de acceptare.
 
 ## Fluxul publicării
 
 ```mermaid
 flowchart LR
-    TRACE[Trace original] -->|leagă de descriptor| DESC[Descriptor explicit]
-    DESC -->|validează| CHECK[Integritate și scop]
-    CHECK -->|arhivează imuabil| ARCH[Înregistrare externă]
-    ARCH -->|actualizează atomic| POINTER[Pointer pe scop]
+    INPUT["Descriptor explicit și dovezi originale"] --> CHECK["Verificarea identității, integrității și scopului efectiv"]
+    CHECK -->|dovezi sau motivul absenței| RECORD["Înregistrare imuabilă"]
+    RECORD -->|încercare încheiată mai recent| ATTEMPT["Ultima încercare"]
+    RECORD -->|rezultat mai recent și acceptat pentru scop| ACCEPTED["Ultimul rezultat acceptat"]
+    ATTEMPT --> INDEX["Index de navigare"]
+    ACCEPTED --> INDEX
 ```
 
 <details>
 <summary><strong>Legendă: publicare și acceptare</strong></summary>
 
-- O înregistrare poate descrie succes, eșec sau refuzul execuției.
-- Acceptarea cere controalele stabilite de scop; simpla existență a unui HTML sau trecerea JUnit nu actualizează implicit acceptanța.
+- Descriptorul leagă invocarea JUnit nativă, aplicația și HTML-ul original. Pentru o încercare fără HTML, păstrează motivul și dovezile disponibile pentru acel rezultat.
+- Arhiva ordonează pointerele după momentul încheierii și folosește identificatorul rulării la egalitate. Republicarea unei rulări mai vechi păstrează momentul original al încheierii.
+- O încercare eșuată ori refuzată poate actualiza pointerul de încercare. Pointerul de acceptare cere acoperirea completă a scopului, verificări trecute și o revizie vizuală consemnată.
+- Indexul oferă legături către deciziile arhivate și către ultima execuție auditată.
 
 </details>
 
@@ -26,66 +30,82 @@ flowchart LR
 
 | Grup | Responsabilitate |
 |---|---|
-| Identitate | Run ID, sursa republicării, pachet, scenariu și scop declarat/efectiv. |
-| Execuție | Verdict nativ, început/sfârșit capturat, bază temporală și limite. |
-| Aplicație și surse | Identitatea binarului instalat, a surselor și a bibliotecilor folosite. |
-| Conținut | HTML, manifest, checkpoint-uri și asocieri între acțiuni, observații și comparații. |
-| Revizie | Verificările cerute de scop, legate de hash-ul conținutului inspectat. |
-
-Datele lipsă rămân marcate explicit. Un timp estimat, o identitate citită ulterior sau o distribuție întreruptă nu devin capturi originale complete.
+| Identitate | Identificatorul rulării și al sursei originale, pachetul, scenariul și scopul cerut/efectiv. |
+| Execuție | Verdictul original, începutul și sfârșitul cunoscute, baza temporală și limitele. |
+| Aplicație și surse | Identitatea APK-ului instalat, instantaneul surselor și bibliotecile identificate în classpath. |
+| Conținut | Hash-ul HTML, manifestul, checkpoint-urile și asocierea acțiunilor, observațiilor și comparațiilor. |
+| Revizie | Verificările cerute de scop și confirmarea auditului legată de hash-ul exact al HTML-ului. |
 
 ## Identitate și momentul măsurării
 
-Descriptorul separă datele capturate la execuție de cele verificate la revizia offline. În [whist_ui_handoff.py](../../../atf-test-android/tools/whist_ui_handoff.py), un JAR identificat din classpath-ul nativ poate avea hash disponibil numai la revizie; acel hash nu devine retrospectiv o măsurătoare de la execuție.
+| Moment | Ce poate atesta înregistrarea |
+|---|---|
+| Execuția originală | Verdictul și durata JUnit, identitatea observată a aplicației și checkpoint-urile capturate. Marcați explicit lipsa observațiilor. |
+| Publicarea raportului | Publicatorul Android calculează hash-ul și citește textul asociat în aceeași operație. |
+| Revizia offline | Hash-ul unui JAR din classpath obținut acum intră în `sha256AtOfflineReview`. Câmpul de execuție rămâne necompletat când hash-ul lipsește din captura originală. |
+| Republicarea offline | Înregistrarea păstrează rularea-sursă și identifică publicarea drept `OFFLINE_REPUBLICATION`. |
 
-- Păstrați momentul și sursa fiecărei identități, inclusiv când informația originală lipsește.
-- Corelați revizia interactivă cu hash-ul exact al HTML-ului verificat.
-- Tratați acceptarea descriptorului de republicare și o nouă execuție Android ca înregistrări cu scop distinct.
+[Implementarea predării offline](../../../atf-test-android/tools/whist_ui_handoff.py)
 
 ## Spații de nume externe
 
-| Contract | Semnificație |
+| Locație | Rol |
 |---|---|
-| runs și metadata | Înregistrări imuabile pentru fiecare execuție sau republicare. |
-| latest-attempt pe scop | Cea mai recentă încercare înregistrată, inclusiv eșecul. |
-| latest-accepted pe scop | Cea mai recentă acceptanță care îndeplinește criteriile scopului. |
-| public-trace | Observațiile permise pentru replay, distincte de datele ex-post ale oracolului. |
-| indexes | Indici generați de conveniență, fără autoritate de a declara acceptanța. |
+| `whist-lab/runs/<runId>` | Dovezile arhivate și fișierul `metadata.json` pentru înregistrarea unei rulări. |
+| `whist-lab/scopes/<scope>/latest-attempt.json` | Cea mai recentă încercare încheiată pentru acel scop, inclusiv una eșuată sau refuzată. |
+| `whist-lab/scopes/<scope>/latest-accepted.json` | Cel mai recent rezultat acceptat pentru acel scop. |
+| `public-trace.json` | Export opțional pentru reluare, cu observațiile jucătorului și datele oracolului separate, disponibile după joc. |
+| `indexes` | Navigarea generată către ultima execuție auditată. |
 
 ## Invariante operaționale
 
-- Identificatorul unei înregistrări este imuabil; reimportul identic este idempotent.
-- Pointerele sunt ordonate după timpul execuției, cu un singur lock și înlocuire atomică.
-- O republicare veche nu devine execuție nouă prin data copierii.
-- Scope-ul și pachetul delimitează rezultatele care pot fi comparate.
-- Datele rezervate oracolului nu ajung în API-ul jucătorului.
-- Rădăcina externă este transmisă explicit, independent de directorul de staging.
-- Indexarea automată refuză destinațiile din checkout și nu rescrie README-uri editoriale.
+- Transmiteți explicit rădăcina arhivei. Păstrați fișierele de lucru și indicii generați în afara checkout-ului.
+- Reimportați același identificator de rulare doar cu dovezi și metadate identice. Arhiva le verifică pe ambele când înregistrarea există deja.
+- Publicați sub un singur lock și înlocuiți atomic fiecare fișier-pointer. Păstrați vizibile scopul cerut, scopul efectiv și pachetul.
+- Țineți datele oracolului de după joc în afara API-ului jucătorului. Păstrați indicii generați separat de README-urile editoriale.
 
 ## Livrabil compact și excepții
 
-Ținta predării este un HTML auditabil care include informațiile obligatorii, valorile integrale și capturile asociate fiecărui checkpoint. Fișierele deja încorporate nu primesc copii finale doar pentru navigare; un director ori ZIP cu anexele raportului nu reprezintă autonomie.
+```mermaid
+flowchart LR
+    ORIGINAL["Dovezi capturate și checkpoint-uri asociate"] --> INLINE["HTML autonom cu valori integrale și fișiere PNG"]
+    INLINE --> REVIEW["Verificări de integritate și acces la HTML-ul detașat"]
+    REVIEW -->|copie identică inclusă în raport| REMOVE["Duplicat care poate fi eliminat"]
+    REVIEW -->|dovadă unică sau scop separat| KEEP["Păstrare cu motiv și identitate"]
+```
 
-| Conținut | Politică de predare |
+<details>
+<summary><strong>Legendă: ce trebuie să conțină raportul</strong></summary>
+
+- Includeți valorile integrale folosite pentru verdict, comparațiile, observațiile și capturile disponibile la checkpoint-ul care le deține.
+- Verificați identitatea octeților și accesul offline din HTML-ul detașat înainte de a elimina o copie inclusă în raport.
+- Păstrați anexele unice ale rulărilor istorice și materialul de diagnostic cu scop declarat. Indicați explicit în feedback orice dependență încă deschisă.
+- Folosiți indexul și manifestul de integritate pentru a localiza și verifica dovezile. Păstrați în raport dovezile obligatorii.
+
+</details>
+
+| Producător | Ce intră în livrabil |
 |---|---|
-| Date obligatorii ale verdictului | Corp accesibil în HTML, cu identitate și asociere; un hash sau nume de fișier nu înlocuiește conținutul. |
-| Copie identică încorporată | Eliminată numai după confruntarea octeților și verificarea raportului detașat. |
-| Diagnostic ori rezultat auxiliar cu scop separat | Păstrat numai cu motiv concret, consumator sau întrebare diagnostică și identitate; nu poate ascunde o informație necesară auditului HTML. |
-| Metadate ale distribuției | Indexul și manifestul integrității rămân compacte, cu rol verificabil pentru navigare ori guvernanță; nu substituie inputul, comparațiile sau observațiile accesibile în HTML. |
-| Dovadă unică încă externă | Păstrată până la publicarea completă; dependența rămâne explicită în feedback. |
+| [Publicatorul Android](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisher.java) | PNG-uri inline, manifestul și textele capturate acceptate, asociate checkpoint-ului sau rulării relevante. |
+| [Suitele de componentă migrate](../components/ATF_DisplayComponents.md#familii-care-folosesc-același-audit) | Datele de intrare și comparațiile capturate. Selecțiile fără adaptor își păstrează scopul distinct de audit. |
+| [Publicatorul Web](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) | Observațiile originale din browser și imaginile lor inline. Comparația Android cere dovezi pereche de pe dispozitiv. |
 
-[Publicatorul Android](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisher.java) include PNG-urile, manifestul și corpurile text furnizate ori declarate de checkpoint-uri. [Suitele de componentă migrate](../components/ATF_DisplayComponents.md#familii-care-folosesc-același-audit) includ inputurile și comparațiile capturate; selecțiile fără adaptor păstrează calificarea distinctă a auditului.
+[Contractul auditului detașat](ATF_Audit.md)
 
-- **Istoric:** rapoartele native produse înaintea acestei încorporări păstrează anexele unice; schimbarea publicatorului nu le actualizează retrospectiv.
-- **Moment:** hash-ul și corpul text provin din aceeași citire la publicare; acest moment rămâne distinct de execuția Android și de revizia ulterioară.
-- **Admitere:** [contractul auditului](ATF_Audit.md) cere calificarea inventarului, octeților și asocierilor fiecărui producător înaintea eliminării dovezii unice.
+## Citirea rezultatelor consemnate
+
+| Arhivă | Scop verificat | Unde se verifică |
+|---|---|---|
+| APK semnat 0.27.0 | Șapte fluxuri Android E2E trecute pe API 28. Confirmarea scenariului responsiv consemnează `1080x1920@440`, patru PNG-uri la checkpoint-uri și șapte PNG-uri inline în total. | [Indexul Android E2E](../../../release/0.27.0/reports/e2e/README.md) · [Confirmarea scenariului responsiv](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
+| Scenariul Web la masă | Două mâini de câte o carte în română, manual și apoi AutoGame, în emularea mobilă Edge la 393 × 819 și scară de pagină 1,25. | [Dosarul Web](../../../release/WEB/README.md) · [Confirmarea originală din browser](../../../release/WEB/e2e/table-sanity/execution.json) |
+| APK și Chrome pe același dispozitiv | Dosarul Web arhivat păstrează deschisă acceptarea comparației native pereche. | [Criteriile comparației](../../feedback/platform/ATF_UiBrowser.md) |
 
 ## Implementări și limite
 
 | Implementare | Contract și limită |
 |---|---|
-| [whist_ui_handoff.py](../../../atf-test-android/tools/whist_ui_handoff.py) | Implementează republicarea offline, cu descriptor și rădăcină externă. Tipul său de înregistrare nu trebuie folosit pentru a pretinde o nouă execuție Android. |
-| [WhistExtentFeedback](../../../atf-test-android/src/main/java/atf/android/whist/evidence/WhistExtentFeedback.java) | Publică indexul unei rulări auditate în spațiul extern indexes. Rădăcina de handoff și directorul indexului sunt configurabile; directorul sursă nu este o destinație validă. |
-| [Componentele predării](../../../atf-test-android/tools/test_whist_ui_handoff.py) | Verifică refuzul datelor corupte și păstrarea acceptanței la eșec ori republicare veche. Indexul Java indică ultima publicare auditată; descriptorul și pointerul pe scop stabilesc acceptanța, inclusiv când ultima încercare a eșuat. |
+| [whist_ui_handoff.py](../../../atf-test-android/tools/whist_ui_handoff.py) | Republică offline dovezi existente, pe baza descriptorului și a rădăcinii explicite a arhivei. |
+| [WhistExtentFeedback](../../../atf-test-android/src/main/java/atf/android/whist/evidence/WhistExtentFeedback.java) | Actualizează indexul extern de navigare după audit. Acceptarea rezultă din înregistrarea scopului și pointerul său. |
+| [Componentele predării](../../../atf-test-android/tools/test_whist_ui_handoff.py) | Verifică importul imuabil și pointerul de acceptare după un eșec ulterior sau după republicarea unei rulări mai vechi. |
 
-[Arhitectura publicării](README.md) · [Contractul Android](ATF_Android.md) · [Criterii pentru handoff](../../feedback/ATF_Reporting.md)
+[Arhitectura publicării](README.md) · [Contractul Android](ATF_Android.md) · [Criterii pentru predare](../../feedback/ATF_Reporting.md)

@@ -42,53 +42,68 @@ flowchart LR
 
 ## Contractul mock-ului
 
-- [Ierarhia sintetică](../../../atf-test-android/src/test/java/atf/android/e2e/display/component/SyntheticTableHierarchy.java) păstrează o bază validă și modifică explicit regiunea care trebuie respinsă.
-- [Matricea parametrizată](../../../atf-test-android/src/test/java/atf/android/e2e/display/component/TableViewportObservationComponentTest.java) combină profile și înălțimi măsurate pentru scale de text diferite; nu randează fonturi Android.
-- Transportul simulat aruncă eroare la orice comandă sau captură. Un apel accidental la dispozitiv eșuează în componentă.
-- Execuția JVM folosește dependențele Java reale înaintea stub-urilor SDK atunci când numele claselor coincid. Proveniența classpath-ului se păstrează; un eșec al infrastructurii nu substituie verdictul produsului.
-- Prezența unui nod nu dovedește vizibilitatea lui; regiunile fără suprafață și elementele din afara ferestrei sunt respinse.
-- Fereastra folosește `android:id/content` când este disponibil; capturile fără această regiune au fallback explicit la profilul declarat.
-- Decodarea completă a fixture-urilor folosește semnalele EN, iar verificarea acțiunii are contracte explicite RO/EN. Schimbarea limbii nu permite prescurtarea etichetei sau pierderea asocierii cu jucătorul activ.
-- [PlayerSeatMetrics](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/seat/PlayerSeatMetrics.java) primește înălțimea completă a acțiunii; Android o măsoară cu textul real, iar componenta injectează extinderi pentru text mărit și mai multe rânduri. Modelul nu limitează numărul rândurilor și nu deduce lizibilitatea din prezența textului în XML.
-- Verificarea acțiunii din [decodor](../../../atf-test-android/src/test/java/atf/android/e2e/display/support/TableViewportObservation.java) este comună observațiilor simulate și checkpoint-urilor E2E de joc și licitare. Controalele negative elimină acțiunea, îi schimbă textul sau o mută peste nume; pauza are explicit zero acțiuni active.
-- Distanța până la jucător se măsoară față de reuniunea chenarului și a acțiunii lui. Un spațiu liber până la chenar nu permite unui control să acopere eticheta aflată deasupra.
-- Dimensiunile declarate ale atuului și fețelor jucate au comparații în pixeli și toleranță de rotunjire. O față mai înaltă decât cea cerută nu trece doar pentru că depășește un prag minim.
-- [ScoreHistoryMeasure](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryMeasure.java) primește separat măsurătorile fontului numeric și ale antetului. Componentele verifică întregul tabel, inclusiv ultima celulă, semnele, valori necunoscute, nume lungi și text mărit; Android furnizează implementarea măsurării glifurilor.
-- [HistoryViewportComponentTest](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/layout/HistoryViewportComponentTest.java) verifică bugetul vertical, revenirea la o fereastră mai mare, densitățile fracționare și măsurile invalide. Politica nu substituie randarea fontului Android.
-- [HistoryLegendAuditComponentTest](../../../atf-test-android/src/test/java/atf/android/e2e/records/legend/HistoryLegendAuditComponentTest.java) reproduce proprietatea greșită din containerul orizontal, regiuni goale ori intersectate și dovezi lipsă. Textul complet din XML nu este suficient pentru PASS.
-- [LegendProfilesComponentTest](../../../atf-test-android/src/test/java/atf/android/e2e/records/legend/LegendProfilesComponentTest.java) califică offline planul implicit, selecția focalizată, identitățile canonice și refuzul configurațiilor invalide. E2E consumă cazurile tipizate și execută numai proba nativă selectată.
-- [RecordsRunContractComponentTest](../../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsRunContractComponentTest.java) verifică selectarea textului vizibil cu o singură observație, recitirea după dezvăluire și identitatea erorii. Dispatch-ul păstrează citirea proaspătă a driverului și un singur tap; recitirile redundante nu sunt folosite ca mecanism de sincronizare.
-- Istoricul măsoară licitația și punctajul total al fiecărui rând; diferența de puncte a mâinii rămâne în registru și în citirea asistată. Componentele confruntă soldurile tuturor locurilor, inclusiv zero, totaluri negative și limita prefixului vechi; marcajele seriilor se compară cu un oracol aritmetic independent după reîncărcare, iar randarea nativă a dreptunghiului rămâne distinctă de proiecție.
-- Familia `score.award` păstrează dreptunghiul exclusiv în celula `P`; numărul, fontul și conturul participă la măsurare. Componentele acoperă bonusurile și penalizările configurate, plata pe ultima mână eligibilă, seriile dezactivate, schimbarea sensului seriei și istoricul complet după reluare, la 3–6 locuri.
-- Familia de test `score.raster` randează proiecția și geometria reale cu fonturi JVM, fără dispozitiv. Oracolul compară pixelii cu o imagine identică fără contururi: licitațiile, antetele și vecinii trebuie să rămână identici, iar fiecare marcaj trebuie să aibă patru laturi și culoarea ajustării de serie.
-- Recuperarea raster scrie și citește checkpoint-uri JSON prin codec-ul aplicației, apoi compară integral pixelii PNG decodați înainte și după restaurare. La 3–6 locuri, RO/EN și text mărit, verifică păstrarea marcajelor istorice în licitare, joc, închiderea mâinii și finalul partidei. Ultimul rând și ultima plată eligibilă se verifică separat când mâna finală are o singură carte; salvarea de fișier nu califică portul Android `SharedPreferences`.
-- Grosimea separatoarelor are ținta de 2,1 dp, cu 30% sub 3 dp; conversia în pixeli întregi poate modifica procentul observat pe un profil. Componentele verifică grosimea rasterului pentru fiecare densitate, separat de lizibilitatea și randarea Android.
-- Coloanele de zero pixeli, depășirile numerice și măsurătorile negative sunt refuzate înaintea construirii vederii. Un eșec al furnizorului de font păstrează cauza inițială și nu devine o măsurătoare de zero.
+```mermaid
+flowchart LR
+    FIXTURE["XML cunoscut și profil de afișare"] -->|modifică un singur element| CASE["Observație validă sau defectă"]
+    CASE -->|decodează| DECODER["TableViewportObservation"]
+    DECODER -->|restituie limite măsurate| AUDIT["TableViewportAudit"]
+    RULES["Limite așteptate independent"] -->|furnizează valori de comparație| AUDIT
+    AUDIT -->|înregistrează fiecare verificare| VERDICT["Verdict de geometrie și vizibilitate"]
+```
 
-- [TrumpIndicatorComponentTest](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrumpIndicatorComponentTest.java) verifică aceeași proiecție a atuului în toate modurile și limbile, lipsa rândului redundant, două regiuni de font complete și separarea conturului butonului de ținta tactilă. Măsurătorile injectate nu înlocuiesc randarea fontului Android.
-- [CardFaceMetrics](../../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/cards/CardFaceMetrics.java) deține proporția 5:7: 63×88 dp în mână, respectiv 46×64 sau 50×70 dp pe masă. Componentele verifică reducerea înălțimii cu 10%, rotunjirea, ridicarea și dimensiunile identice la 1–13 cărți și 3–6 locuri.
-- [Ordinea locurilor](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableSeatOrderComponentTest.java) confruntă numele și cărțile cu aceeași parcurgere circulară; un test folosește licitația și prima levată efectivă din motor, pentru fiecare variantă și număr de jucători. La patru locuri, arcul adversarilor eliberează lățimea completă a levatei.
-- [Guvernanța API-urilor Java](../../../atf-tests/src/test/java/atf/tests/governance/source/android/AndroidJavaApiGovernanceTest.java) respinge terminalul `Stream.toList()` în sursele Android; permite colectorii compatibili și ignoră comentariile și textele. JDK-ul testelor nu dovedește disponibilitatea metodei pe dispozitiv.
-- Oracolul păstrează așteptări independente: înălțimea fiecărei cărți și lățimea ultimei fețe neacoperite au toleranță de un pixel. Pentru cărțile suprapuse, XML-ul Android descrie banda expusă, care trebuie să fie pozitivă și cel mult cât fața standard; nu dovedește lățimea ascunsă sub vecin. Componentele verifică separat lățimea completă a tuturor fețelor. Probele negative acoperă fața finală subțiată, banda nulă ori prea lată și fețele jucate deformate.
-- Măsurarea indicilor adaugă padding-ul direct în pixeli, fără traseul pixeli–dp–pixeli. Cazul cu densitate 2,25 și 13 cărți verifică ambele margini ale evantaiului, inclusiv rotunjirea benzii măsurate.
+<details>
+<summary><strong>Legendă: construirea unei observații controlate</strong></summary>
+
+- Fixture-ul pornește de la o observație validă și introduce un defect în regiunea verificată.
+- Driverul componentei respinge orice comandă către dispozitiv și orice captură.
+- Limitele măsurate din XML și așteptările calculate independent se întâlnesc numai în oracol.
+- Rendererul nativ furnizează fonturile și pixelii pe dispozitiv.
+
+</details>
+
+| Risc | Test sau sursă reprezentativă | Ce dovedește comparația |
+|---|---|---|
+| Observație invalidă ori invizibilă | [Ierarhie sintetică](../../../atf-test-android/src/test/java/atf/android/e2e/display/component/SyntheticTableHierarchy.java) · [Matrice parametrizată](../../../atf-test-android/src/test/java/atf/android/e2e/display/component/TableViewportObservationComponentTest.java) | Regiunile lipsă, duplicate, cu dimensiune zero sau din afara ferestrei sunt respinse. Decodorul folosește `android:id/content` când există și revine la profilul declarat pentru capturile vechi. |
+| Asocierea locului și acțiunii | [PlayerSeatMetrics](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/seat/PlayerSeatMetrics.java) · [Decodor de observații](../../../atf-test-android/src/test/java/atf/android/e2e/display/support/TableViewportObservation.java) | Licitarea și jocul cer acțiunea localizată integral, măsurată deasupra numelui asociat. Pauza cere zero acțiuni active. Spațierea se măsoară față de reuniunea acțiunii și a locului. |
+| Ordinea locurilor | [Componenta de ordine a locurilor](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableSeatOrderComponentTest.java) | Numele și cărțile urmează aceeași ordine circulară. Fixture-urile folosesc prima licitație și prima levată din motor pentru fiecare variantă și număr de jucători. Arcul celor patru locuri lasă spațiu levatei. |
+| Fețele cărților și rotunjire | [CardFaceMetrics](../../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/cards/CardFaceMetrics.java) · [Oracolul geometriei mesei](../../../atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java) | Cărțile din mână și cele jucate au aceeași proporție portret. Compară fiecare înălțime și lățimea ultimei fețe neacoperite cu toleranță de un pixel. XML-ul arată doar fâșia expusă prin suprapunere, iar lățimile integrale au verificări independente. Cazul cu 13 cărți și densitate 2,25 acoperă rotunjirea fâșiei și ambele margini ale evantaiului. |
+| Atu și țintă tactilă | [TrumpIndicatorComponentTest](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrumpIndicatorComponentTest.java) | Verifică regiunile complete pentru titlu și valoare în stările carte, culoare și fără atu, în ambele limbi. Separă conturul desenat de ținta tactilă. |
+| Măsurarea istoricului | [ScoreHistoryMeasure](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryMeasure.java) · [HistoryViewportComponentTest](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/layout/HistoryViewportComponentTest.java) | Încadrează antetele, semnele, valorile necunoscute, numele lungi și ultima celulă. Păstrează înălțimea legendei la redimensionare și mărirea fontului. Respinge măsurile invalide ori depășite înainte de aranjare și păstrează cauza eșecului furnizorului de font. |
+| Dovezi vizibile ale istoricului | [Auditul legendei](../../../atf-test-android/src/test/java/atf/android/e2e/records/legend/HistoryLegendAuditComponentTest.java) · [Selecția profilurilor](../../../atf-test-android/src/test/java/atf/android/e2e/records/legend/LegendProfilesComponentTest.java) · [Comenzile istoricului](../../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsRunContractComponentTest.java) | Respinge limitele goale sau intersectate și configurațiile invalide ale profilului. Comanda folosește o observație proaspătă, o singură atingere și o recitire proaspătă a regiunii dezvăluite. |
+| Totaluri și ajustări | `score.award` | Compară licitația și totalul cumulativ cu aritmetica independentă, inclusiv zero, totaluri negative și prefixul vechi absent. Verifică seriile dezactivate și inversate, ultima mână eligibilă și 3–6 locuri după restaurare. Desenează dreptunghiul de bonus sau penalizare numai în celula `P`. |
+| Randare JVM și restaurare | `score.raster` | Compară integral pixelii PNG decodați înainte și după restaurarea unui checkpoint JSON. Compară cu o referință fără marcaje pentru a izola cele patru laturi și culoarea. Păstrează pixelii vecini și rotunjește separatoarele de 2,1 dp pentru fiecare densitate. Verifică separat ultima mână cu o carte. |
+| Compatibilitate API Android | [Guvernanța API-urilor Java](../../../atf-tests/src/test/java/atf/tests/governance/source/android/AndroidJavaApiGovernanceTest.java) | Respinge terminalul `Stream.toList()` în sursele Android și permite colectorii portabili. Execuția JVM și compatibilitatea binară Android au dovezi separate. |
+
+- Rendererul JVM folosește proiecția de scor a produsului cu fonturi JVM. Android furnizează măsurarea glifurilor și portul de stocare `SharedPreferences` în execuția nativă.
+- Classpath-ul JVM pune dependențele reale înaintea substitutelor SDK echivalente. Păstrează proveniența classpath-ului și înregistrează eșecurile de inițializare separat de aserțiunile UI.
 
 ## Colecții și comenzi
 
-Pentru o modificare limitată la istoric, selecția JVM se poate restrânge la `:app:testDebugUnitTest --tests 'ro.whistlab.app.score.ScoreHistory*Test' --tests 'ro.whistlab.app.score.layout.*'`. Colecția display extinsă califică ulterior compoziția comună; testele de antrenare și emulatorul nu sunt precondiții pentru politica de măsurare.
+Pentru o modificare limitată la istoric, selecția JVM se poate restrânge la `:app:testDebugUnitTest --tests 'ro.whistlab.app.score.ScoreHistory*Test' --tests 'ro.whistlab.app.score.layout.*'`. Folosește colecția de afișaj pentru schimbările comune cu masa.
 
 | Colecție | Precondiții | Rezultat |
 |---|---|---|
-| `AndroidDisplayComponentSuite` | Java 21, Maven și dependențe deja disponibile | JUnit XML și Extent cu auditul invocărilor selectate. Fără ADB sau SDK Android; include planul nativ. |
+| `AndroidDisplayComponentSuite` | Java 21, Maven și dependențe deja disponibile | JUnit XML pentru selecția completă și Extent pentru proba de istoric. Rulează fără ADB sau SDK Android și verifică planul de execuție nativă ca date. |
 | `whist.displayComponents=true` | Java, Gradle și SDK Android pentru compilare | Componentele JVM ale aplicației; fără instalare sau emulator. |
 | `:app:historyRasterTest` | JDK complet, Gradle și clasele aplicației compilate cu SDK | Proiecția totalurilor și imaginile de componentă, fără biblioteci grafice în compilarea Android. |
 
-Selecția aplicației include modelul colectării levatei, coada refacerii din `presentation` și fereastra temporală `CompletedTrick*`, alături de geometria statică. Navigarea și configurarea au componente proprii în selecția locală completă; modelele nu califică animatorul Android ori pixelii randării.
+```mermaid
+flowchart LR
+    EVENTS["Evenimente controlate de layout, cadru și finalizare"] -->|conduc| SCENE["Portul scenei de colectare"]
+    SCENE -->|ordonează callback-urile prin| LIFECYCLE["Navigare și ciclul levatei"]
+    LIFECYCLE -->|citește ultima geometrie după eliberare| REBUILD["Scenă înlocuitoare"]
+    LIFECYCLE -->|eliberează o singură dată| COMPLETE["Scor sau joc reluat"]
+```
 
-Portul scenei permite livrarea explicită a evenimentelor de layout, cadrelor și finalizării, inclusiv după anulare sau în timpul înregistrării. Compoziția folosește navigarea și motorul reale; un timp suspendat nu este latență a animatorului, iar un subproces sau un somn real nu înlocuiește ordinea controlată a evenimentelor.
+<details>
+<summary><strong>Legendă: colectarea și refacerea cu timp controlat</strong></summary>
 
-- **Refacere:** coada citește ultima geometrie după eliberarea scenei anterioare; componentele variază lățimea și înălțimea pentru fiecare câștigător la 3–6 locuri.
-- **Ordine:** bugetul se păstrează inclusiv înaintea scorului, iar evenimentele vechi se livrează după înlocuire; numai ultima închidere validă a dialogurilor permite reluarea în prim-plan.
-- **Limită:** probele păstrează politica portret și nu califică tranziția sau fluiditatea nativă.
+- Selecția de afișaj acoperă modelul colectării, coada de refacere `presentation`, fereastra `CompletedTrick*` și geometria statică.
+- Portul scenei poate livra callback-uri după anulare sau în timpul înregistrării. Componentele variază dimensiunile ferestrei pentru fiecare câștigător la 3–6 locuri.
+- Tranziția spre scor păstrează bugetul geometric. Când dialogurile se suprapun, ultima închidere validă permite reluarea scenei din prim-plan.
+- Ceasul controlat dovedește ordinea evenimentelor. Sanity-ul nativ verifică animatorul Android, timpii și pixelii randați.
+
+</details>
 
 Din rădăcina proiectului:
 
@@ -96,9 +111,9 @@ Din rădăcina proiectului:
 pwsh -NoProfile -File .\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly
 ```
 
-Lansatorul pregătește o copie temporară și un repository Maven privat. `-MavenRepository` indică sursa cache-ului; JAR-urile ATF sunt instalate și confruntate în copia execuției, fără înlocuirea celor citite de alt proces.
+Lansatorul pregătește un checkout temporar și copiază cache-ul selectat prin `-MavenRepository` într-un repository Maven privat. Instalează și verifică JAR-urile ATF în acea copie.
 
-Regresia concurentă păstrează un JAR deschis pentru citire în cache-ul sursă și cere bootstrap reușit în copia privată, cu sursa intactă. Hash-urile bibliotecilor rezolvate trebuie să coincidă cu cele din copia surselor; un eșec de bootstrap rămâne distinct de verdictul interfeței.
+Regresia de acces concurent ține deschis un JAR în cache-ul sursă. Inițializarea privată trebuie să reușească, să păstreze octeții sursei și să rezolve biblioteci cu hash-uri identice.
 
 Dintr-o copie temporară a aplicației, cu dependențele pregătite:
 
@@ -119,7 +134,25 @@ Sursele din `src/rasterTest/java` folosesc JDK-ul complet printr-o sarcină de c
 
 ## Raportarea componentelor istoricului
 
-[AndroidHistoryComponentSuite](../../../atf-test-android/src/test/java/atf/android/suites/AndroidHistoryComponentSuite.java) selectează oracolele legendei și planul profilelor. Intrările reale ale componentei și comparațiile evaluate sunt capturate în timpul invocării; publicarea ulterioară nu reexecută testele și nu reconstruiește valori din JUnit XML.
+[AndroidHistoryComponentSuite](../../../atf-test-android/src/test/java/atf/android/suites/AndroidHistoryComponentSuite.java) selectează oracolele legendei și planurile de profil. Invocarea înregistrează intrările componentei și comparațiile evaluate înaintea publicării HTML.
+
+```mermaid
+flowchart LR
+    TEST["Invocarea componentei de istoric"] -->|înregistrează intrări și comparații| KIT["Auditul componentei în Test Kit"]
+    KIT -->|exportă observația și timpul fazei| ADAPTER["Publicatorul componentelor Android"]
+    ADAPTER -->|formatează| EXTENT["HTML Extent"]
+    ADAPTER -->|formatează aceleași date| FALLBACK["HTML fallback"]
+```
+
+<details>
+<summary><strong>Legendă: o invocare înregistrată și două renderere</strong></summary>
+
+- `ComponentAuditExtension` înregistrează fazele, duratele măsurate și cauza inițială. `TEST_BODY` cere o aserțiune auditată.
+- `ComponentInputs` furnizează XML-ul și profilul. `AuditedAssertions` păstrează valorile așteptate și efective evaluate.
+- Publicatorul folosește `AssertionAuditReport.publishStep` cu setările capturate o singură dată. Publicarea folosește datele deja înregistrate și nu rulează teste.
+- Identitatea JUnit leagă fiecare invocare imbricată sau parametrizată de rezultatul original.
+
+</details>
 
 | Responsabil | Contract |
 |---|---|
@@ -134,13 +167,12 @@ Dintr-o copie TMP, cu repository-ul Maven propriu deja pregătit:
 mvn -B -o -pl atf-test-android -am -Phistory-components '-Dtest=AndroidHistoryComponentSuite' '-Dsurefire.failIfNoSpecifiedTests=false' test
 ```
 
-- **Individual:** selectorul `HistoryLegendAuditComponentTest` produce raportul clasei; suita folosește `atf.test.run.scope=suite` și un singur owner.
-- **Output:** implicit `%TEMP%/whist-component-reports`; `atf.android.component.report-directory` acceptă o cale absolută. Numele unic păstrează invocările distincte, fără suprascrierea unui raport deschis.
-- **Renderer:** `atf.android.component.renderer=extent` este implicit; `fallback` permite verificarea aceluiași contract fără Extent.
-- **Context:** XML-urile și selecțiile de profil sunt corpuri text integrale, pliabile; copiile externe nu sunt necesare acestei selecții. Preview-ul aserțiunilor folosește setarea Reporting capturată, după redactare.
-- **Valori lungi:** expected și actual care depășesc preview-ul sunt publicate integral în observații, după redactare, fără reevaluarea comparației. Identitatea unică JUnit permite confruntarea fiecărei invocări parametrizate sau imbricate cu rezultatul XML.
-- **Bugetul corpurilor:** părțile numerotate păstrează textul integral chiar peste plafonul de afișare; concatenarea și ultimul caracter au controale de componentă, separat de preview-ul aserțiunilor.
-- **Timp:** fazele păstrează durata măsurată de Kit; începutul sesiunii HTML identifică publicarea ulterioară, fără inventarea unui timp Android.
+| Câmp din raport | Cum se citește |
+|---|---|
+| Invocare | Selectorul `HistoryLegendAuditComponentTest` produce raportul clasei. Suita setează `atf.test.run.scope=suite` și folosește un singur responsabil pentru raport. |
+| Fișier și renderer | Directorul implicit este `%TEMP%/whist-component-reports`. Setează `atf.android.component.report-directory` la o cale absolută pentru alt loc. Setează `atf.android.component.renderer=fallback` pentru HTML fallback sau păstrează valoarea implicită `extent`. |
+| Valori capturate | Raportul păstrează XML-ul și datele profilului în corpuri text pliabile. Valorile așteptate și efective care depășesc limita de previzualizare rămân în observația integrală după redactare. |
+| Corpuri lungi și timp | Secțiunile numerotate păstrează corpul integral peste limita de afișare. Timpul fazei provine din Test Kit. Sesiunea raportului începe la publicarea HTML-ului. |
 
 ### Familii care folosesc același audit
 
@@ -206,6 +238,18 @@ flowchart LR
 | Compoziție | Aceeași stare conține toate regiunile necesare în rasterul real. |
 
 O modificare de formulă rulează întâi componentele; o schimbare de randare sau de integrare cu sistemul adaugă [sanity-ul nativ selectat](../reporting/ATF_Display.md). Rezultatele sunt externe și identifică sursele verificate.
+
+### Dovezi păstrate din release-ul 0.27.0
+
+| Selecție | Rezultat înregistrat | Dovadă originală |
+|---|---|---|
+| Componentele Maven ale adaptorului Android | 314 PASS. Dosarul reutilizează suita completă a adaptorului. | [Recipisă](../../../release/0.27.0/reports/component/atf-test-android/execution.json) · [Extent](../../../release/0.27.0/reports/component/atf-test-android/component-report.html) |
+| Componentele de afișaj ale aplicației | 107 PASS. Dosarul reutilizează `testDebugDisplayComponents`. | [Recipisă](../../../release/0.27.0/reports/component/whist-lab-app-display/execution.json) · [Extent](../../../release/0.27.0/reports/component/whist-lab-app-display/component-report.html) |
+| Componentele de istoric ale aplicației | 71 PASS. Dosarul reutilizează `testDebugHistoryComponents`. | [Recipisă](../../../release/0.27.0/reports/component/whist-lab-app-history/execution.json) · [Extent](../../../release/0.27.0/reports/component/whist-lab-app-history/component-report.html) |
+| Afișajul APK-ului semnat | PASS. Mâna cu 17 cărți a fost verificată pe API 28 la `1080x1920@440`. | [Recipisă](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) · [Extent](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/report.html) |
+| Istoricul APK-ului semnat | PASS. Mâna încheiată cu o carte a fost reluată cu antete RO și EN pe același profil consemnat. | [Recipisă](../../../release/0.27.0/reports/e2e/history-release-sanity/execution.json) · [Extent](../../../release/0.27.0/reports/e2e/history-release-sanity/report.html) |
+
+Ambele recipise pentru APK-ul instalat identifică hash-ul SHA-256 și un singur profil de afișaj. [Comparația pereche cu Chrome](../../feedback/platform/ATF_UiBrowser.md) are criterii proprii de acceptanță.
 
 ## Frontiera componentelor UI reutilizabile
 

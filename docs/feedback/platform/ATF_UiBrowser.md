@@ -9,7 +9,7 @@
 ## Calificarea pe același dispozitiv
 
 - **Înălțimea fracționară a viewport-ului.** Contractul de afișare definește normalizarea la întregi și coordonatele viewport-ului vizibil. [Contractul de afișare](../../testing/components/ATF_DisplayComponents.md)
-- **Sanity înregistrat în browser.** Emularea mobilă Edge a trecut două mâini la 393 × 819 și text 1,25× în RO. Recipisa identifică sursa și browserul originale. [Recipisa originală](../../../release/WEB/e2e/table-sanity/execution.json)
+- **Sanity înregistrat în browser.** Emularea mobilă Edge a trecut două mâini în RO la 393 × 819, cu font rădăcină de 16 px și scara viewport-ului vizual de 1,25. Recipisa identifică sursa și browserul originale. [Recipisa originală](../../../release/WEB/e2e/table-sanity/execution.json)
 
 Acceptanța în Chrome Android pe același dispozitiv rămâne deschisă; emularea mobilă pe desktop nu închide această limită.
 
