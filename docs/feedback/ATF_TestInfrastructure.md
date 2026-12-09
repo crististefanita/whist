@@ -45,7 +45,48 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 - **Checkpoints.** Record execution timings in the run dossier. [RAG resume contract](../testing/execution/ATF_QualificationExecution.md#resume-validated-steps)
 - **Reuse.** Admit the topology and reader seals. A failed admission selects every ATF collection.
-- **Fixture limits.** Source inventory 3 min · batch 5 min · proof and recovery JVMs or independent Gradle 10 min. Check exit codes, retries and original reports.
+- **Fixture limits.** Source inventory and launcher 3 min · batch 5 min · proof and recovery JVMs or independent Gradle 10 min. Check exit codes, retries and original reports.
+
+<a id="ops-02-component-evidence-continuation"></a>
+
+## OPS-02 Preserve component evidence across continuation
+
+**Open · P1 · 94/100 priority.**
+
+The next run can inherit a successful continuation summary while two selected groups lack evidence eligible for reuse. Show the admission result per group at the handoff, before the next operator reads that summary as coverage of the entire selection. [Reuse implementation](../../atf-tests/tools/prepare-component-reuse.mjs) · [Execution contract](../testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence)
+
+| Whist 0.28.0 observation | Consequence |
+|---|---|
+| The `components-editorial` plan reused 15 groups and 1,338 tests, including both card-table groups. | The reuse path already saves work for groups with matching inputs and admissible originals. |
+| The `components-continuation` directory lacked the Documentation and Orchestration originals. The previous `components-repaired` reports had one and ten failures respectively. | Both groups were `INVALID` in the reuse plan. They need passing evidence from a fresh qualification. |
+| The `atf-tests` decision identified five affected inputs, including the independent-score test, two recovery tests, a shared source fixture and the reader seals. | The group ran for 11 min 25 s. Attribute this execution to its recorded inputs. |
+| The preceding continuation spent 25 min 39 s in its Gradle batch and 11 min 19 s validating the resume. | Measure admission separately from execution when comparing the next continuation. |
+
+Evidence is in the external run under `components-editorial/component-reuse.json`, `components-editorial/timing.json` and `components-continuation/timing.json`.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+flowchart LR
+    SUITE["Orchestration suite"] -->|selects| CASE["Independent score test"]
+    CASE -->|launches| GRADLE["Gradle · :ai-lab:test"]
+    GRADLE -->|produces| REPORT["Original HTML and digest"]
+```
+
+<details>
+<summary><strong>Legend — Cost inside a suite</strong></summary>
+
+- The test runs one exact AI selector through the real Gradle launcher with `--offline --no-daemon`.
+- Its output includes the original HTML. The parent test verifies the child process verdict and records the report identity. [Integration test](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java)
+
+</details>
+
+| Close this item when | Required proof |
+|---|---|
+| A continuation carries complete group evidence | A paired run retains the original `execution.json`, `component-report.html`, provenance and declared recovery artifacts with the same hashes. The reuse plan records the admitted origin. |
+| One missing original has a bounded impact | Remove one receipt in a controlled fixture. The plan reports `INVALID` for that group, names the missing path, and carries the admissible results for independent groups. Preserve earlier failures in the audit. |
+| The expensive integration has an explicit scope | Exercise the AI, Gradle launcher and reporting contract through a declared selection. A documentation-only pair with admitted originals starts zero child `:ai-lab:test` invocations. A change to an owning input starts the exact integration selection and emits its original report. |
+
+Evaluate packaging separately. For a versioned JAR/POM or AAR, retain the producer PASS evidence and digest and verify the binary consumed by Whist. Compare cold and reused runs for compilation time, evidence-admission time and the number of child launches. [Existing packaged libraries](../../lib/README.md)
 
 ## Executable product documentation
 
@@ -179,26 +220,28 @@ testChanges:
     base: 0d1b41ec53465c6f6be2b137abf67ac942534210
     expires: 2027-01-03
     reason: >-
-      Keep proof recovery bounded on the Windows host, where a successful isolated proof exceeded its former 60-second budget.
-    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,InvocationRecoveryComponentTest,LauncherSourceInventoryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
+      Bound proof recovery and launcher fixtures on Windows. The former 60-second deadline expired during nested JDK admission.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,InvocationRecoveryComponentTest,LauncherSourceInventoryComponentTest,QualificationLauncherComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
       - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
   - id: ATF-FIXTURE-DEADLINES-RO
     status: ACTIVE
     base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
     expires: 2027-01-03
     reason: >-
-      Keep proof recovery bounded on the Windows host, where a successful isolated proof exceeded its former 60-second budget.
-    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,InvocationRecoveryComponentTest,LauncherSourceInventoryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
+      Bound proof recovery and launcher fixtures on Windows. The former 60-second deadline expired during nested JDK admission.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,InvocationRecoveryComponentTest,LauncherSourceInventoryComponentTest,QualificationLauncherComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
       - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
 ```
 

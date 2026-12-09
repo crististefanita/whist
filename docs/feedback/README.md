@@ -34,6 +34,7 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](platform/ATF_iOS.md#ios-conformance-parity) |
+| OPS-02 | P1 | 94 | Preserve original component evidence across continuation and give the nested Gradle check its own declared inputs. Close with a scoped rerun and measured cost. [Register](ATF_TestInfrastructure.md#ops-02-component-evidence-continuation) |
 | AND-02 | P1 | 92 | Qualify active-actor visibility, fixed geometry and accessible hands through bidding, play and AutoGame for 3–6 players, both languages and enlarged text. [Register](platform/ATF_Android.md) |
 | WEB-07 | P1 | 92 | Qualify settings, resume, Play again and history in APK and Chrome on the same Android, both languages and enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on independent fresh lots; qualify posterior interpretation and playing-strength gains separately. [Register](ATF_Ai.md) |
