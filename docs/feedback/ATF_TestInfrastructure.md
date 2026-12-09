@@ -45,7 +45,7 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 - **Checkpoints.** Record execution timings in the run dossier. [RAG resume contract](../testing/execution/ATF_QualificationExecution.md#resume-validated-steps)
 - **Reuse.** Admit the topology and reader seals. A failed admission selects every ATF collection.
-- **Fixture limits.** Proof JVM 10 min · batch 5 min · independent Gradle 6 min. Check exit codes, retries and original reports.
+- **Fixture limits.** Source inventory 3 min · batch 5 min · proof and recovery JVMs or independent Gradle 10 min. Check exit codes, retries and original reports.
 
 ## Executable product documentation
 
@@ -180,10 +180,12 @@ testChanges:
     expires: 2027-01-03
     reason: >-
       Keep proof recovery bounded on the Windows host, where a successful isolated proof exceeded its former 60-second budget.
-    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,InvocationRecoveryComponentTest,LauncherSourceInventoryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java
       - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
   - id: ATF-FIXTURE-DEADLINES-RO
     status: ACTIVE
@@ -191,10 +193,12 @@ testChanges:
     expires: 2027-01-03
     reason: >-
       Keep proof recovery bounded on the Windows host, where a successful isolated proof exceeded its former 60-second budget.
-    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,InvocationRecoveryComponentTest,LauncherSourceInventoryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java
       - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
 ```
 
