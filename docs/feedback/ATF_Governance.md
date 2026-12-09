@@ -24,19 +24,21 @@ testChanges:
     base: 8cfafc7d3979dae6c5a61628a5817c63e7b6eca3
     expires: 2027-01-03
     reason: Califică revizia bilingvă curentă pe ambele ramuri publicate. Acceptă perechea identică și respinge modificarea prozei în engleză sau română și înregistrările de revizie diferite.
-    proof: 'node --test atf-tests/tools/documentation-editions.test.mjs atf-tests/tools/check-current-documentation-editions.test.mjs'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - .github/workflows/whist-documentation-editions.yml
       - atf-tests/tools/check-current-documentation-editions.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
   - id: DOC-01-CURRENT-EDITIONS-RO
     status: ACTIVE
     base: 36c63a9331b323c4e1b6c93519310bbb4874519b
     expires: 2027-01-03
     reason: Califică revizia bilingvă curentă pe ambele ramuri publicate. Acceptă perechea identică și respinge modificarea prozei în engleză sau română și înregistrările de revizie diferite.
-    proof: 'node --test atf-tests/tools/documentation-editions.test.mjs atf-tests/tools/check-current-documentation-editions.test.mjs'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - .github/workflows/whist-documentation-editions.yml
       - atf-tests/tools/check-current-documentation-editions.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
 ```
 
 </details>
