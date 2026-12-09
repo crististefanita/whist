@@ -173,30 +173,50 @@ Reluați verificarea cu `--recipe $GitProof` și o ieșire nouă dacă a fost fo
 
 ## Sincronizarea dosarului local cu versiunea curentă
 
-Livrarea este completă numai când proiecția locală `release/` conține cea mai nouă ediție publicată din catalogul canonic.
+Checkout-ul live urmărește `origin/main` și conține catalogul versionat. Folosiți un director de livrare separat, cu o singură ediție, pentru `--local-release`.
 
-Directorul `release/` versionat în proiect este catalogul canonic cu două versiuni. Proiecția de mai jos, cu o singură versiune, este un director separat de livrare `--local-release`; nu reduce catalogul versionat la o versiune.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    TAG["Tag calificat"] -->|fixează sursa APK| ASSET["APK publicat"]
+    ASSET -->|coincide cu dosarul| MAIN["origin/main"]
+    MAIN -->|actualizează ramura| LIVE["Checkout live"]
+    MAIN -.->|copiază ediția curentă| COPY["Director de livrare"]
+```
 
-| Locație sau control | Stare cerută |
-|---|---|
-| Proiecția locală | Exact o versiune, selectată de catalogul canonic publicat. |
-| Catalogul Git canonic și GitHub | Ultimele două versiuni, cu propriile APK-uri și dovezi verificate. |
-| Livrarea de la 0.21.10 | `--local-release` este obligatoriu după verificarea publicării; curățarea rămâne blocată până trece proiecția. |
-| Receipt-ul de integritate | Commitul catalogului, SHA-256 al manifestului și fiecare fișier coincid; versiunile vechi, directoarele suplimentare, fișierele lipsă și octeții modificați sunt respinși. |
+<details>
+<summary><strong>Legendă — identitatea publică și copiile locale</strong></summary>
 
-După verdictul postpublicare și confirmarea surselor din Git, adăugați `--local-release` la verificatorul Git pentru dosarul `release` al unui alt checkout. În exemplu, `$ProjectRoot` este checkout-ul canonic, iar `$LocalCheckout` este checkout-ul care primește copia. Scrieți dovada într-un fișier nou din directorul extern al rulării.
+- Tagul identifică commitul sursă calificat. APK-ul și checksum-ul aparțin acelui tag.
+- Commitul canonic conține linkul de descărcare din README, catalogul cu două versiuni și dosarele sigilate.
+- Traseul continuu actualizează prin Git checkout-ul live pe `main`. Păstrați modificările locale înainte de a rezolva o divergență.
+- Traseul punctat copiază o singură ediție verificată, după admiterea postpublicare. Scrie propriul `index.json`.
+
+</details>
+
+| Verificare | Dovadă |
+| --- | --- |
+| Descărcare publică | Eticheta și URL-ul direct din README corespund cu `release/index.json` și tagul publicat. APK-ul descărcat are aceeași dimensiune și același SHA-256 ca în dosar. |
+| Checkout live | `main` local indică același commit ca `origin/main`. Rulați [verificarea artefactelor](../../atf-tests/tools/check-release-artifacts.mjs) pe checkout pentru a verifica ambele ediții păstrate. |
+| Director de livrare | Ediția curentă, SHA-256 al manifestului și fiecare fișier corespund cu commitul canonic. Instrumentul respinge fișierele lipsă sau suplimentare și octeții modificați. |
+| Curățarea zonei de lucru | Pentru livrările de la 0.21.10, dovada Git cere o verificare `--local-release` reușită înainte de a raporta `cleanupEligible: true`. |
+
+<details>
+<summary><strong>Comandă — generați copia de livrare cu o singură ediție</strong></summary>
+
+Folosiți verdictul postpublicare și dovada reconstrucției sursei. Setați `$DeliveryRoot` la un director existent în afara checkout-ului canonic. Scrieți recipisa nouă în directorul extern al rulării.
 
 ```powershell
 node .\atf-tests\tools\verify-release-git-snapshot.mjs --repo $ProjectRoot --candidate $PublishedEdition `
   --published-verdict $PublishedVerdict --recipe $GitProof `
-  --local-release (Join-Path $LocalCheckout 'release') --output $LocalSyncProof
+  --local-release (Join-Path $DeliveryRoot 'release') --output $LocalSyncProof
 ```
 
-- Omiteți `--recipe` când reconstrucția este exactă direct din Git. Instrumentul copiază ediția curentă din `origin/main`, validează octeții și actualizează indexul local.
-- Dacă eșuează pregătirea sau mutarea, dosarul existent rămâne disponibil. Instrumentul refuză un dosar cu modificări locale ori date nerecunoscute.
-- Catalogul canonic și GitHub păstrează două ediții pentru audit, rotație și calculul diff-ului.
+- Omiteți `--recipe` dacă Git reconstruiește direct octeții exacți ai sursei.
+- Instrumentul verifică toate fișierele înainte de înlocuire și verifică din nou destinația pentru schimbări concurente. Un eșec la pregătire păstrează copia existentă.
+- Păstrați directorul de livrare în afara commiturilor de sursă. Dacă se află într-un checkout istoric, Git poate afișa diferențe în `release/`. [Implementarea proiecției](../../atf-tests/tools/local-release-sync.mjs) · [Profiluri de reluare](../testing/execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
 
-Copia locală are rol de distribuție. Într-un checkout istoric, Git afișează diferențele din `release/` față de ramura activă. Păstrați această copie în afara commiturilor de sursă. [Profilurile de reluare](../testing/execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
+</details>
 
 ## Verificarea descărcării înaintea rotației
 
