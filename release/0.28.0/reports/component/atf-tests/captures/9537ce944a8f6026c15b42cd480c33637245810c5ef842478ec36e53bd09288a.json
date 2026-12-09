@@ -1,0 +1,94 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeReviewComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments(Path)",
+    "method" : "rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments(java.nio.file.Path)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments(Path)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments(java.nio.file.Path)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeReviewComponentTest.java:278",
+      "expected" : "[TEST-CHANGE-UNCOVERED: A config/atf-test-suites.json (base c17bf648636a855527b1d02606f2cdfad71159d9)]",
+      "actual" : "[TEST-CHANGE-UNCOVERED: A config/atf-test-suites.json (base c17bf648636a855527b1d02606f2cdfad71159d9)]",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeReviewComponentTest.java:284",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeReviewComponentTest.java:285 · TEST-CHANGE-SCHEMA: docs/feedback/ATF_Example.md: use a closed yaml fence",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeReviewComponentTest.java:284",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeReviewComponentTest.java:285 · TEST-CHANGE-SCHEMA: docs/feedback/ATF_Example.md: invalid control fields",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeReviewComponentTest.java:284",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeReviewComponentTest.java:285 · TEST-CHANGE-SCHEMA: docs/feedback/ATF_Example.md: REVIEW-SCHEMA belongs in the document for VERIFIED",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeReviewComponentTest.java:284",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeReviewComponentTest.java:285 · TEST-CHANGE-SCHEMA: docs/feedback/ATF_Example.md: invalid or duplicate path for REVIEW-SCHEMA: config/*.json",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeReviewComponentTest.java:284",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeReviewComponentTest.java:285 · TEST-CHANGE-SCHEMA: docs/feedback/ATF_Example.md: invalid or duplicate path for REVIEW-SCHEMA: config/../pom.xml",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeReviewComponentTest.java:289",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeReviewComponentTest.java:290",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 99603916600,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

@@ -1,0 +1,47 @@
+{
+  "identity" : {
+    "testClass" : "MavenQualitySourcesComponentTest",
+    "testPackage" : "atf.tests.governance.source.quality.sources",
+    "scenario" : "declaredSharedSourcesRetainTheirMavenAnalysisRole(Path, ComponentInputs)",
+    "method" : "declaredSharedSourcesRetainTheirMavenAnalysisRole",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "declaredSharedSourcesRetainTheirMavenAnalysisRole [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest]/[method:declaredSharedSourcesRetainTheirMavenAnalysisRole(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Source declarations",
+    "value" : "Maven main/test roots plus an explicitly declared engine root compiled as test input by build-helper"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "declaredSharedSourcesRetainTheirMavenAnalysisRole(Path, ComponentInputs)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest]/[method:declaredSharedSourcesRetainTheirMavenAnalysisRole(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · MavenQualitySourcesComponentTest.java:24 · The bridge does not disappear behind the default Maven roots",
+      "expected" : "3",
+      "actual" : "3",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · MavenQualitySourcesComponentTest.java:26 · The original engine source path is preserved",
+      "expected" : "C:\\work\\3\\whist-028-run\\component-tmp\\whist-component-suites-70407c697d104c75b9443630788c72cd\\component-jvm-temp\\junit-63924326373754825\\engine\\src\\main\\java",
+      "actual" : "C:\\work\\3\\whist-028-run\\component-tmp\\whist-component-suites-70407c697d104c75b9443630788c72cd\\component-jvm-temp\\junit-63924326373754825\\engine\\src\\main\\java",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · MavenQualitySourcesComponentTest.java:27 · The native Maven compilation role remains explicit",
+      "expected" : "test",
+      "actual" : "test",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 1442284100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

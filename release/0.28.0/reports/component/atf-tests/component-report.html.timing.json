@@ -1,0 +1,12 @@
+{
+  "schemaVersion" : 1,
+  "stages" : [ {
+    "elapsedMs" : 33251,
+    "endedUtc" : "2026-12-09T21:59:09.882675800Z",
+    "startedUtc" : "2026-12-09T21:58:20.003522400Z",
+    "stage" : "extent.publish-and-audit",
+    "status" : "PASS"
+  } ],
+  "kind" : "ATF_RELEASE_TIMING",
+  "owner" : "extent.component-report.html"
+}

@@ -1,0 +1,239 @@
+{
+  "identity" : {
+    "testClass" : "GradleAuditGovernanceTest",
+    "testPackage" : "atf.tests.governance.source.gradle",
+    "scenario" : "everyApplicationPackageHasExactlyOneNonemptyPrimaryCollection()",
+    "method" : "everyApplicationPackageHasExactlyOneNonemptyPrimaryCollection",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "everyApplicationPackageHasExactlyOneNonemptyPrimaryCollection [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:everyApplicationPackageHasExactlyOneNonemptyPrimaryCollection()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "everyApplicationPackageHasExactlyOneNonemptyPrimaryCollection()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:everyApplicationPackageHasExactlyOneNonemptyPrimaryCollection()]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:307 · One package has one primary collection",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertNull · GradleAuditGovernanceTest.java:308 · Duplicate application package ownership",
+      "expected" : "null",
+      "actual" : "null",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:316 · New or obsolete package ownership cannot silently omit or duplicate tests",
+      "expected" : "[achievements, animation, bidding, cards, fixtures, highscores, lifecycle, localization, navigation, persistence, presentation, profile, score, screens, seat, table, theme, window]",
+      "actual" : "[achievements, animation, bidding, cards, fixtures, highscores, lifecycle, localization, navigation, persistence, presentation, profile, score, screens, seat, table, theme, window]",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:318 · The application collection catalog cannot be empty",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GradleAuditGovernanceTest.java:319 · Every primary collection has a valid stable identifier",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GradleAuditGovernanceTest.java:322 · The original task delegates and does not execute a duplicate population",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GradleAuditGovernanceTest.java:323 · History owns both state and rendered JVM components",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GradleAuditGovernanceTest.java:325 · Raster compatibility must delegate to its primary owner",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 3992573600,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

@@ -1,0 +1,89 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeProofComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff(Path)",
+    "method" : "requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff(java.nio.file.Path)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff(Path)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff(java.nio.file.Path)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:140",
+      "expected" : "[ANOTHER-TEST-PROOF, FIXTURE-TEST-PROOF]",
+      "actual" : "[ANOTHER-TEST-PROOF, FIXTURE-TEST-PROOF]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:142",
+      "expected" : "[ANOTHER-TEST-PROOF, FIXTURE-TEST-PROOF]",
+      "actual" : "[ANOTHER-TEST-PROOF, FIXTURE-TEST-PROOF]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:144",
+      "expected" : "4efe596d374adc1130ea35241a125888d8712a99",
+      "actual" : "4efe596d374adc1130ea35241a125888d8712a99",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:145",
+      "expected" : "6ee98cecc5673ccdfe4f1e31fbfd62a11221303f",
+      "actual" : "6ee98cecc5673ccdfe4f1e31fbfd62a11221303f",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:146",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:147",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:144",
+      "expected" : "4efe596d374adc1130ea35241a125888d8712a99",
+      "actual" : "4efe596d374adc1130ea35241a125888d8712a99",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:145",
+      "expected" : "6ee98cecc5673ccdfe4f1e31fbfd62a11221303f",
+      "actual" : "6ee98cecc5673ccdfe4f1e31fbfd62a11221303f",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:146",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:147",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeProofComponentTest.java:150",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:152 · TEST-CHANGE-PROOF-DIRTY: evidence requires the clean reviewed commit (initialIgnoredProtected=false, currentIgnoredProtected=false, workingTreeChanged=true, headChanged=false)",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 21669542500,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

@@ -1,0 +1,39 @@
+{
+  "identity" : {
+    "testClass" : "TestLayerSyntaxTest",
+    "testPackage" : "atf.tests.governance.source",
+    "scenario" : "wildcardImportsResolveOnlyAnUnambiguousComposedAnnotation()",
+    "method" : "wildcardImportsResolveOnlyAnUnambiguousComposedAnnotation",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "wildcardImportsResolveOnlyAnUnambiguousComposedAnnotation [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:wildcardImportsResolveOnlyAnUnambiguousComposedAnnotation()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "wildcardImportsResolveOnlyAnUnambiguousComposedAnnotation()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:wildcardImportsResolveOnlyAnUnambiguousComposedAnnotation()]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestLayerSyntaxTest.java:84",
+      "expected" : "[@AtfComponentTest]",
+      "actual" : "[@AtfComponentTest]",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestLayerSyntaxTest.java:85",
+      "expected" : "java.lang.IllegalArgumentException",
+      "actual" : "java.lang.IllegalArgumentException",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 247744100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

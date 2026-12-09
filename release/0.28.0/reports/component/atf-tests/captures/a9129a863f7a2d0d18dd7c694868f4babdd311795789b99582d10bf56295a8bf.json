@@ -1,0 +1,54 @@
+{
+  "identity" : {
+    "testClass" : "AtfSourceQualityGovernanceTest",
+    "testPackage" : "atf.tests.governance.source",
+    "scenario" : "lexicalGuardFindsRealViolationsAndIgnoresExamples()",
+    "method" : "lexicalGuardFindsRealViolationsAndIgnoresExamples",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "lexicalGuardFindsRealViolationsAndIgnoresExamples [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.AtfSourceQualityGovernanceTest]/[method:lexicalGuardFindsRealViolationsAndIgnoresExamples()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "lexicalGuardFindsRealViolationsAndIgnoresExamples()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.AtfSourceQualityGovernanceTest]/[method:lexicalGuardFindsRealViolationsAndIgnoresExamples()]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · AtfSourceQualityGovernanceTest.java:31",
+      "expected" : "[java.util.List]",
+      "actual" : "[java.util.List]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · AtfSourceQualityGovernanceTest.java:32",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · AtfSourceQualityGovernanceTest.java:34",
+      "expected" : "[GOV-PACKAGE-PATH: expected a]",
+      "actual" : "[GOV-PACKAGE-PATH: expected a]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · AtfSourceQualityGovernanceTest.java:35",
+      "expected" : "[org.junit]",
+      "actual" : "[org.junit]",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AtfSourceQualityGovernanceTest.java:36",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 994748700,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

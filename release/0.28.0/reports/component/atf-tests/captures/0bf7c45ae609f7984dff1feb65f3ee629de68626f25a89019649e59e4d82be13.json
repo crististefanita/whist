@@ -1,0 +1,79 @@
+{
+  "identity" : {
+    "testClass" : "GradleAuditGovernanceTest",
+    "testPackage" : "atf.tests.governance.source.gradle",
+    "scenario" : "rawUnitTaskRejectsIncompleteDynamicOrAmbiguousSelectors()",
+    "method" : "rawUnitTaskRejectsIncompleteDynamicOrAmbiguousSelectors",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "rawUnitTaskRejectsIncompleteDynamicOrAmbiguousSelectors [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:rawUnitTaskRejectsIncompleteDynamicOrAmbiguousSelectors()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "rawUnitTaskRejectsIncompleteDynamicOrAmbiguousSelectors()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:rawUnitTaskRejectsIncompleteDynamicOrAmbiguousSelectors()]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:120 · Catalog membership cannot repair an incomplete, dynamic or ambiguous selector",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:120 · Catalog membership cannot repair an incomplete, dynamic or ambiguous selector",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:120 · Catalog membership cannot repair an incomplete, dynamic or ambiguous selector",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:120 · Catalog membership cannot repair an incomplete, dynamic or ambiguous selector",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:120 · Catalog membership cannot repair an incomplete, dynamic or ambiguous selector",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:120 · Catalog membership cannot repair an incomplete, dynamic or ambiguous selector",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:120 · Catalog membership cannot repair an incomplete, dynamic or ambiguous selector",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:120 · Catalog membership cannot repair an incomplete, dynamic or ambiguous selector",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:120 · Catalog membership cannot repair an incomplete, dynamic or ambiguous selector",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:123 · The raw task cannot admit a component through a neighbouring selector",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 4974100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

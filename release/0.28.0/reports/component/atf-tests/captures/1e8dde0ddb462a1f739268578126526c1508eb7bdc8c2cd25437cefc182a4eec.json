@@ -1,0 +1,79 @@
+{
+  "identity" : {
+    "testClass" : "TestLayerSyntaxTest",
+    "testPackage" : "atf.tests.governance.source",
+    "scenario" : "parserCostProbeRejectsAmbiguousInputsAndMalformedSources()",
+    "method" : "parserCostProbeRejectsAmbiguousInputsAndMalformedSources",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "parserCostProbeRejectsAmbiguousInputsAndMalformedSources [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:parserCostProbeRejectsAmbiguousInputsAndMalformedSources()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "parserCostProbeRejectsAmbiguousInputsAndMalformedSources()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:parserCostProbeRejectsAmbiguousInputsAndMalformedSources()]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertThrows · TestLayerSyntaxTest.java:47",
+      "expected" : "java.lang.IllegalArgumentException",
+      "actual" : "java.lang.IllegalArgumentException",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestLayerSyntaxTest.java:49",
+      "expected" : "java.lang.IllegalArgumentException",
+      "actual" : "java.lang.IllegalArgumentException",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestLayerSyntaxTest.java:50",
+      "expected" : "java.lang.IllegalArgumentException",
+      "actual" : "java.lang.IllegalArgumentException",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestLayerSyntaxTest.java:51",
+      "expected" : "java.lang.IllegalArgumentException",
+      "actual" : "java.lang.IllegalArgumentException",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestLayerSyntaxTest.java:53",
+      "expected" : "java.lang.IllegalArgumentException",
+      "actual" : "atf.governance.jvm.JavaSourceParser$SyntaxException",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestLayerSyntaxTest.java:53",
+      "expected" : "java.lang.IllegalArgumentException",
+      "actual" : "java.lang.IllegalArgumentException",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestLayerSyntaxTest.java:58 · Both original inputs belong to the same trial",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestLayerSyntaxTest.java:59 · Adding the second source does not add another compiler task",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestLayerSyntaxTest.java:58 · Both original inputs belong to the same trial",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestLayerSyntaxTest.java:59 · Adding the second source does not add another compiler task",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 9194861000,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

@@ -1,0 +1,52 @@
+{
+  "identity" : {
+    "testClass" : "NativeQualityReportComponentTest",
+    "testPackage" : "atf.tests.governance.source.quality",
+    "scenario" : "cliRejectsFailedProducersMissingMetadataAndStaleReports(Path, ComponentInputs)",
+    "method" : "cliRejectsFailedProducersMissingMetadataAndStaleReports",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "cliRejectsFailedProducersMissingMetadataAndStaleReports [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.NativeQualityReportComponentTest]/[method:cliRejectsFailedProducersMissingMetadataAndStaleReports(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Invocation boundary",
+    "value" : "A fresh complete native report is admitted; nonzero producer exit, missing exit metadata and stale bytes are rejected"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "cliRejectsFailedProducersMissingMetadataAndStaleReports(Path, ComponentInputs)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.NativeQualityReportComponentTest]/[method:cliRejectsFailedProducersMissingMetadataAndStaleReports(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · NativeQualityReportComponentTest.java:50 · Native findings do not masquerade as a failed analyzer process",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · NativeQualityReportComponentTest.java:53 · A failed producer is incomplete even when XML exists",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · NativeQualityReportComponentTest.java:56 · Missing process metadata cannot default to success",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · NativeQualityReportComponentTest.java:60 · An earlier native file cannot be reused as a fresh producer result",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 286629000,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

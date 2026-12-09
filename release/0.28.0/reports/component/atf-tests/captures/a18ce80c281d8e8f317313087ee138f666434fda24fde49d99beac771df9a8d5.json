@@ -1,0 +1,125 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeProofComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "admissionRechecksChangedSourcesAndSeparatesProofGeneration(Path, ComponentInputs)",
+    "method" : "admissionRechecksChangedSourcesAndSeparatesProofGeneration",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "admissionRechecksChangedSourcesAndSeparatesProofGeneration [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:admissionRechecksChangedSourcesAndSeparatesProofGeneration(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Proof-generation phase counts",
+    "value" : "{\"snapshotPasses\":1,\"reviewPasses\":1,\"protectedDiffDigests\":1,\"stableCheckoutChecks\":2,\"elapsedMs\":18846}"
+  }, {
+    "name" : "Cost reduction boundary",
+    "value" : "The former generation path performed one raw Git snapshot, a full requiredProofs review and a full inspect review. The new path performs one source/control review, shares one protected raw-diff digest across all controls, then checks the clean checkout and HEAD without re-enumerating source inputs. The Extent records the actual elapsed time; it does not claim a build-time speedup."
+  }, {
+    "name" : "JUnit display name",
+    "value" : "admissionRechecksChangedSourcesAndSeparatesProofGeneration(Path, ComponentInputs)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:admissionRechecksChangedSourcesAndSeparatesProofGeneration(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:105",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:66",
+      "expected" : "PASS",
+      "actual" : "PASS",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:105",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:69",
+      "expected" : "BLOCKED",
+      "actual" : "BLOCKED",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:70",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:76",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:77",
+      "expected" : "GENERATE",
+      "actual" : "GENERATE",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:78",
+      "expected" : "FIXTURE-TEST-PROOF",
+      "actual" : "FIXTURE-TEST-PROOF",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:79 · One protected Git snapshot is shared by the generation decision",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:81 · Control parsing and static selector validation run once per generation",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:83 · One exact protected diff digest is shared by every selected control",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:85 · A clean-state and HEAD check surrounds the shared digest without rescanning all source inputs",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:87",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:105",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:90 · Generation admission never becomes authorization for a normal collection",
+      "expected" : "BLOCKED",
+      "actual" : "BLOCKED",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:105",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:95",
+      "expected" : "TEST-CHANGE-EXPIRED: M nested/module/src/test/resources/settings.json [FIXTURE-TEST-PROOF]",
+      "actual" : "TEST-CHANGE-EXPIRED: M nested/module/src/test/resources/settings.json [FIXTURE-TEST-PROOF]",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:97",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 114300527400,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

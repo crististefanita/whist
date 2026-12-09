@@ -1,0 +1,49 @@
+{
+  "identity" : {
+    "testClass" : "AtfCollectionOwnershipComponentTest",
+    "testPackage" : "atf.tests.governance.suites",
+    "scenario" : "realDependencyClosuresSelectOnlyTheirConsumers()",
+    "method" : "realDependencyClosuresSelectOnlyTheirConsumers",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "realDependencyClosuresSelectOnlyTheirConsumers [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:realDependencyClosuresSelectOnlyTheirConsumers()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "realDependencyClosuresSelectOnlyTheirConsumers()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:realDependencyClosuresSelectOnlyTheirConsumers()]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · NodeReleaseContracts.java:37 · The Node child completed successfully",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AtfCollectionOwnershipComponentTest.java:21 · Imports, package peers, process inputs and script providers retain every transitive consumer",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AtfCollectionOwnershipComponentTest.java:23 · A test-data path and an unrelated nested type do not become executable dependencies",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AtfCollectionOwnershipComponentTest.java:25 · The real source population and reader contracts admit the expected documentation-rule owners",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 9903434100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

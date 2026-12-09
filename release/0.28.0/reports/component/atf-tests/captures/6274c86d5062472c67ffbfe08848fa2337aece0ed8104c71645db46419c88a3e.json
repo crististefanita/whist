@@ -1,0 +1,67 @@
+{
+  "identity" : {
+    "testClass" : "NativeQualityReportComponentTest",
+    "testPackage" : "atf.tests.governance.source.quality",
+    "scenario" : "nativeFindingsRemainObservationsWithOriginalLocations(Path, ComponentInputs)",
+    "method" : "nativeFindingsRemainObservationsWithOriginalLocations",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "nativeFindingsRemainObservationsWithOriginalLocations [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.NativeQualityReportComponentTest]/[method:nativeFindingsRemainObservationsWithOriginalLocations(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Native Checkstyle input",
+    "value" : "<checkstyle version=\"14.5.0\"><file name=\"C:\\work\\3\\whist-028-run\\component-tmp\\whist-component-suites-70407c697d104c75b9443630788c72cd\\component-jvm-temp\\junit-8304394862226733403\\src\\main\\java\\example\\Card.java\"><error line=\"7\" severity=\"error\" message=\"Empty statement\" source=\"EmptyStatementCheck\"/></file><file name=\"C:\\work\\3\\whist-028-run\\component-tmp\\whist-component-suites-70407c697d104c75b9443630788c72cd\\component-jvm-temp\\junit-8304394862226733403\\src\\test\\java\\example\\CardTest.java\"/></checkstyle>"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "nativeFindingsRemainObservationsWithOriginalLocations(Path, ComponentInputs)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.NativeQualityReportComponentTest]/[method:nativeFindingsRemainObservationsWithOriginalLocations(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · NativeQualityReportComponentTest.java:28 · The accepted inventory includes both production and test sources",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · NativeQualityReportComponentTest.java:29 · One native finding remains one observation rather than a synthetic test failure",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · NativeQualityReportComponentTest.java:30 · The source location is preserved",
+      "expected" : "7",
+      "actual" : "7",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · NativeQualityReportComponentTest.java:31 · The native rule ID is preserved",
+      "expected" : "EmptyStatementCheck",
+      "actual" : "EmptyStatementCheck",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · NativeQualityReportComponentTest.java:33 · PMD preserves its independently reported observation",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · NativeQualityReportComponentTest.java:35 · CPD retains both occurrence locations",
+      "expected" : "2",
+      "actual" : "2",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · NativeQualityReportComponentTest.java:37 · SpotBugs retains its bytecode observation",
+      "expected" : "NP_NULL_ON_SOME_PATH",
+      "actual" : "NP_NULL_ON_SOME_PATH",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 87441000,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

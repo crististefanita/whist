@@ -1,0 +1,50 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeReviewComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "signingMetadataMovesRequireReviewAtBothOldAndNewOwners(Path)",
+    "method" : "signingMetadataMovesRequireReviewAtBothOldAndNewOwners",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "signingMetadataMovesRequireReviewAtBothOldAndNewOwners [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:signingMetadataMovesRequireReviewAtBothOldAndNewOwners(java.nio.file.Path)]"
+  }, {
+    "name" : "Full comparison value — EXPECTED — assertEquals · TestChangeReviewComponentTest.java:154 · Both the retired location and new module owner are review-protected",
+    "value" : "[TEST-CHANGE-UNCOVERED: A .atf-signing/.gitignore (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A .atf-signing/README.md (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A .atf-signing/whist-android-test.fingerprint (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A .atf-signing/whist-android-test.pem (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A release-tools/.atf-signing/.gitignore (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A release-tools/.atf-signing/README.md (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A release-tools/.atf-signing/whist-android-test.fingerprint (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A release-tools/.atf-signing/whist-android-test.pem (base 909839c988d3ca58b872a08d8ea4f541f71a3240)]"
+  }, {
+    "name" : "Full comparison value — ACTUAL — assertEquals · TestChangeReviewComponentTest.java:154 · Both the retired location and new module owner are review-protected",
+    "value" : "[TEST-CHANGE-UNCOVERED: A .atf-signing/.gitignore (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A .atf-signing/README.md (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A .atf-signing/whist-android-test.fingerprint (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A .atf-signing/whist-android-test.pem (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A release-tools/.atf-signing/.gitignore (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A release-tools/.atf-signing/README.md (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A release-tools/.atf-signing/whist-android-test.fingerprint (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A release-tools/.atf-signing/whist-android-test.pem (base 909839c988d3ca58b872a08d8ea4f541f71a3240)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "signingMetadataMovesRequireReviewAtBothOldAndNewOwners(Path)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:signingMetadataMovesRequireReviewAtBothOldAndNewOwners(java.nio.file.Path)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeReviewComponentTest.java:154 · Both the retired location and new module owner are review-protected",
+      "expected" : "[TEST-CHANGE-UNCOVERED: A .atf-signing/.gitignore (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A .atf-signing/README.md (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A .atf-signing/whist…",
+      "actual" : "[TEST-CHANGE-UNCOVERED: A .atf-signing/.gitignore (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A .atf-signing/README.md (base 909839c988d3ca58b872a08d8ea4f541f71a3240), TEST-CHANGE-UNCOVERED: A .atf-signing/whist…",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeReviewComponentTest.java:159",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · TestChangeReviewComponentTest.java:160 · Local private signing bytes are governed by source exclusion and certificate continuity, not by Git diff controls",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 21723837200,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

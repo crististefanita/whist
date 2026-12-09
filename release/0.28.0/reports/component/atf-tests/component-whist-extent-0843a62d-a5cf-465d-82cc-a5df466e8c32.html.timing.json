@@ -1,0 +1,12 @@
+{
+  "schemaVersion" : 1,
+  "stages" : [ {
+    "elapsedMs" : 23922,
+    "endedUtc" : "2026-12-09T21:57:04.159250600Z",
+    "startedUtc" : "2026-12-09T21:56:45.069809100Z",
+    "stage" : "extent.publish-and-audit",
+    "status" : "PASS"
+  } ],
+  "kind" : "ATF_RELEASE_TIMING",
+  "owner" : "extent.component-whist-extent-0843a62d-a5cf-465d-82cc-a5df466e8c32.html"
+}

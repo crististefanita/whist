@@ -1,0 +1,49 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeProofComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "proofMatchesExactGitReviewAndDeclaredCases(Path)",
+    "method" : "proofMatchesExactGitReviewAndDeclaredCases",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "proofMatchesExactGitReviewAndDeclaredCases [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:proofMatchesExactGitReviewAndDeclaredCases(java.nio.file.Path)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "proofMatchesExactGitReviewAndDeclaredCases(Path)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:proofMatchesExactGitReviewAndDeclaredCases(java.nio.file.Path)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:113",
+      "expected" : "7cfb734de6f5e2bce321d17fac9cf18969930a5e",
+      "actual" : "7cfb734de6f5e2bce321d17fac9cf18969930a5e",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:114",
+      "expected" : "3f0ccf1f1c5b69339a93230e416795b2098ac9ce",
+      "actual" : "3f0ccf1f1c5b69339a93230e416795b2098ac9ce",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:115",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeProofComponentTest.java:116",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 87616577100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}
