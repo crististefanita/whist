@@ -5888,14 +5888,17 @@ testChanges:
     status: VERIFIED
     base: 87fd7b7e872a3808ef140b966cb262e3a700e55e
     expires: 2027-03-09
-    reason: Apply the J0 document budget, check indexes and exclude generated reports.
-    proof: 'mvn -o -pl atf-tests -am "-Dtest=DocumentationReadmeStructureGovernanceTest#ownerDocumentsKeepAReadableStableShape+ninthGuideOrChildGroupIsRejectedWithoutCountingGeneratedReports" -Dsurefire.failIfNoSpecifiedTests=false test'
+    reason: Apply the J0 document budget and align component adapters with the Romanian Node contract.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=DocumentationReadmeStructureGovernanceTest#ownerDocumentsKeepAReadableStableShape+ninthGuideOrChildGroupIsRejectedWithoutCountingGeneratedReports,ComponentEvidenceScopeComponentTest#verboseNodeRunDrainsBothStreamsFromTheSelectedDirectory+nonZeroNodeExitKeepsTheChildDiagnostic" -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:
         - atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest#ownerDocumentsKeepAReadableStableShape
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#verboseNodeRunDrainsBothStreamsFromTheSelectedDirectory
       negative:
         - atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest#ninthGuideOrChildGroupIsRejectedWithoutCountingGeneratedReports
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nonZeroNodeExitKeepsTheChildDiagnostic
     paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
       - config/atf-component-reader-seals.json
       - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
 ```
