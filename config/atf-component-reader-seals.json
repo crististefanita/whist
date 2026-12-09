@@ -246,7 +246,7 @@
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagEvaluatorProbe.java": "f5631767c8696c234ebb16cdaafa59e45308e7218480d741612e2cb1bd416818",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagGithubEvidenceFixture.java": "2e2919afa49d8eb770ccfa42f3a6dddd41abb8cf27ec595d212f007d538addde",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagAndroidComponentTest.java": "2f0eeff582e7044dfd8f8a39723b7999eba49951061955f6df66407c6d215520",
-    "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagGithubComponentTest.java": "38264bb8f8a49cf1e480f8ecbdc1752378660c8a1c9ff61a848b93344ae18a50",
+    "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagGithubComponentTest.java": "49efa4011b53e17541219c52b13d9649867957cb349bd70ea5e55f2da9357c6e",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java": "9f1378f5bfc58596a576b6f0b44154d32099a5d0088ac9031d03b557deaeef9a",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/AchievementOwnerComponentTest.java": "5fd47219fd594694dc5d58d71c95b3755ceb053664db48c36cb84e7a576db98a",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/NativeSourceProvenanceComponentTest.java": "2ce54267e341f6f7be245b7e58aad7b35cfc19ed60271e0c559060dfbbaf2f81",
