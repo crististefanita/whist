@@ -45,7 +45,7 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 - **Checkpoints.** Record execution timings in the run dossier. [RAG resume contract](../testing/execution/ATF_QualificationExecution.md#resume-validated-steps)
 - **Reuse.** Admit the topology and reader seals. A failed admission selects every ATF collection.
-- **Fixture limits.** Proof JVM 2 min · batch 5 min · independent Gradle 6 min. Check exit codes, retries and original reports.
+- **Fixture limits.** Proof JVM 5 min · batch 5 min · independent Gradle 6 min. Check exit codes, retries and original reports.
 
 ## Executable product documentation
 
