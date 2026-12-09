@@ -65,7 +65,7 @@ Selecția urmează riscul observabil. [Matricea de afișaj](reporting/ATF_Displa
 
 - Identifică proprietatea și intrările care o pot infirma.
 - Rulează matricea pe implementarea reală a componentei. Adaugă un control negativ pentru fiecare refuz pe care îl transferi.
-- Păstrează tranziția reprezentativă minimă care trece efectiv prin platformă. Joacă cel mult două mâini și pornește dintr-un checkpoint legal pentru închiderea scorului, clasamentul final și Joacă din nou. [Matricea transferului](ATF_Architecture.md#mutarea-verificărilor-din-e2e-în-componente)
+- Păstrează tranziția reprezentativă minimă care trece efectiv prin platformă. Joacă cel mult două mâini și pornește dintr-un checkpoint legal pentru închiderea scorului, clasamentul final și Joacă din nou. [Matricea transferului](execution/ATF_Architecture.md#mutarea-verificărilor-din-e2e-în-componente)
 
 ## Ce înseamnă verificat
 

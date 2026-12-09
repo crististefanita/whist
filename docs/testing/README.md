@@ -11,7 +11,7 @@ Pornește de la riscul pentru un contract Whist. [Strategia de testare](ATF_Test
 | Întrebare | Ghid |
 |---|---|
 | Ce modul deține testul și ce nivel este declarat? | [Ghid de testare și matrice detaliată](ATF_TestingGuide.md) |
-| Ce graniță aparține nivelului unitar, de componentă, de integrare sau E2E? | [Arhitectura testelor](ATF_Architecture.md) |
+| Ce graniță aparține nivelului unitar, de componentă, de integrare sau E2E? | [Arhitectura testelor](execution/ATF_Architecture.md) |
 | Ce selecție rulez pentru schimbarea mea? | [Colecții și comenzi](execution/ATF_Collections.md) |
 | Cum justific o decizie AI fără mâinile adverse reale? | [Componente și oracole](components/ATF_AiComponents.md) |
 | Cum transfer lecțiile către alt joc sau un produs nou? | [Lecții, mock-uri și adaptoare](../learning/ATF_PolicyEvolution.md#lecții-transferabile-către-alte-jocuri-și-produse) |

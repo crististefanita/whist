@@ -161,4 +161,4 @@ Configurează [rădăcinile externe pentru dovezi și fișiere temporare](../../
 - Rezultatele JUnit reconciliază populația executată. Republicarea sau reluarea unui jurnal arhivat nu califică o interacțiune nouă.
 - Păstrează numerele concrete, hash-urile, timpii, eșecurile și deciziile de reutilizare în auditul extern. Ghidurile generice descriu mecanisme și rămân valabile pentru release-uri viitoare.
 
-[Arhitectura testelor](ATF_Architecture.md) · [Contractul auditului](reporting/ATF_Audit.md) · [Calificarea release-ului](ATF_ReleaseQualification.md) · [Guvernanța calității](../governance/README.md)
+[Arhitectura testelor](execution/ATF_Architecture.md) · [Contractul auditului](reporting/ATF_Audit.md) · [Calificarea release-ului](ATF_ReleaseQualification.md) · [Guvernanța calității](../governance/README.md)

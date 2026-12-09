@@ -96,7 +96,7 @@ Dintr-o copie temporară proprie a `whist-lab-app`, intrarea directă este:
 .\gradlew.bat -p algorithm-build :game-core:quickRegressionTest --offline --no-daemon
 ```
 
-[Arhitectura testării](../../docs/testing/ATF_Architecture.md) delimitează componentele, integrarea și Android. [Învățarea offline](../../docs/learning/README.md) explică extragerea regresiilor mici, comparațiile pe aceleași distribuții și calificarea pe partide noi.
+[Arhitectura testării](../../docs/testing/execution/ATF_Architecture.md) delimitează componentele, integrarea și Android. [Învățarea offline](../../docs/learning/README.md) explică extragerea regresiilor mici, comparațiile pe aceleași distribuții și calificarea pe partide noi.
 
 ## Limite și calificare
 

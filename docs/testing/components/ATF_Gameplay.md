@@ -31,7 +31,7 @@ flowchart LR
 | Replay | Trace extern identificat | Compatibilitatea și asocierea acțiunilor cu starea. |
 | Android | Aplicație instalată și scenariu explicit | Semantica interacțiunii, geometrie, accesibilitate și reluare. |
 
-Nivelurile unitar, componentă, integrare și E2E sunt definite în [arhitectura testării](../ATF_Architecture.md). Modelul complet, evaluarea statistică și reluarea unui jurnal sunt mecanisme distincte; ele nu formează niveluri suplimentare.
+Nivelurile unitar, componentă, integrare și E2E sunt definite în [arhitectura testării](../execution/ATF_Architecture.md). Modelul complet, evaluarea statistică și reluarea unui jurnal sunt mecanisme distincte; ele nu formează niveluri suplimentare.
 
 ## Contractul unei partide complete
 

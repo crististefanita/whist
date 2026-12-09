@@ -76,7 +76,7 @@ mvn -B -pl atf-validation -am test
 | Subsetul schemei și refuzuri | [JsonSchemaContractTest](src/test/java/atf/validation/JsonSchemaContractTest.java). |
 | Clasificarea antetului | [JsonMediaTypeContractTest](src/test/java/atf/validation/media/JsonMediaTypeContractTest.java). |
 
-[Arhitectura testării](../docs/testing/ATF_Architecture.md) separă regulile unitare de componentele evaluării contractelor și de colaborarea prin API-ul public. [POM-ul](pom.xml) definește dependențele și limita modulului.
+[Arhitectura testării](../docs/testing/execution/ATF_Architecture.md) separă regulile unitare de componentele evaluării contractelor și de colaborarea prin API-ul public. [POM-ul](pom.xml) definește dependențele și limita modulului.
 
 ## Cost și limite
 

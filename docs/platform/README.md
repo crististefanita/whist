@@ -76,4 +76,4 @@ Probele negative construiesc artefacte sintetice identificabile. Acceptanța fiz
 | Mediu de dezvoltare | POM-ul rădăcină și setările Maven definesc aceleași dependențe; Kit se declară explicit pentru adaptorul JUnit care îl necesită. |
 | Actualizare | Candidat identificat, verificarea API-ului și acceptanță locală independentă; scenariile Android cer separat dispozitiv și stare inițială declarate. |
 
-[Integrarea API-urilor](ATF_Integration.md) · [Arhitectura testării](../testing/ATF_Architecture.md) · [Rutarea responsabilităților](../feedback/README.md)
+[Integrarea API-urilor](ATF_Integration.md) · [Arhitectura testării](../testing/execution/ATF_Architecture.md) · [Rutarea responsabilităților](../feedback/README.md)

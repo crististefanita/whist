@@ -90,4 +90,4 @@ Metoda JUnit păstrează identitatea cazului, iar scenariul primește explicit p
 4. Reconciliați sursele live și [identitatea completă a candidatului](../../testing/execution/ATF_Collections.md#identitatea-completă-a-bazei-candidatului). O mutare schimbă hash-ul chiar când algoritmul este același; baza înghețată nu se repară prin înlocuirea hash-urilor.
 5. Rulați verificarea comportamentală minimă și [guvernanța](../README.md). Modificarea unei derogări cere motiv și revizie; inventarul nu se regenerează pentru a ascunde depășirea limitei.
 
-[Arhitectura testării](../../testing/ATF_Architecture.md) · [Schimbarea testelor](../ATF_TestChanges.md) · [Regulile documentației](../ATF_Documentation.md)
+[Arhitectura testării](../../testing/execution/ATF_Architecture.md) · [Schimbarea testelor](../ATF_TestChanges.md) · [Regulile documentației](../ATF_Documentation.md)

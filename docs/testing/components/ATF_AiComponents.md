@@ -38,7 +38,7 @@ flowchart LR
 
 ## Nivelul verificării
 
-[Arhitectura testării](../ATF_Architecture.md) definește clasificarea comună. Calculul pur se verifică unitar, API-ul politicii ca o componentă, iar colaborarea motor–politici–oracol prin integrare de domeniu.
+[Arhitectura testării](../execution/ATF_Architecture.md) definește clasificarea comună. Calculul pur se verifică unitar, API-ul politicii ca o componentă, iar colaborarea motor–politici–oracol prin integrare de domeniu.
 
 Un parcurs Android rămâne E2E numai când execută interacțiuni noi în aplicația instalată. Comparația statistică are protocol propriu și nu înlocuiește aceste contracte.
 

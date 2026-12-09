@@ -34,23 +34,23 @@ O funcție auxiliară, un constructor de date, un încărcător sau un oracol es
 
 ## Inventarul modulelor și nivelurilor
 
-[Matricea detaliată modul × nivel de testare](ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) leagă declarațiile Maven, granițele Gradle, adaptoarele browser și consumatorii binarelor. Guvernanța din surse verifică nivelurile exacte pentru Maven și prezența rândurilor modulelor native. Fiecare clasă Maven executabilă declară una dintre adnotările `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest` sau `@AtfE2eTest`, direct sau printr-o adnotare compusă.
+[Matricea detaliată modul × nivel de testare](../ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) leagă declarațiile Maven, granițele Gradle, adaptoarele browser și consumatorii binarelor. Guvernanța din surse verifică nivelurile exacte pentru Maven și prezența rândurilor modulelor native. Fiecare clasă Maven executabilă declară una dintre adnotările `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest` sau `@AtfE2eTest`, direct sau printr-o adnotare compusă.
 
-Declarațiile sunt extrase prin parserul JDK, independent de indentare și de poziția adnotării față de modificatori. Metodele aparțin tipului care le declară, containerele `@Nested` au rol explicit, iar modulele păstrează identitatea rădăcinilor Maven; [contractul sintactic](../governance/README.md#declarațiile-testelor) delimitează această inspecție de execuția JUnit.
+Declarațiile sunt extrase prin parserul JDK, independent de indentare și de poziția adnotării față de modificatori. Metodele aparțin tipului care le declară, containerele `@Nested` au rol explicit, iar modulele păstrează identitatea rădăcinilor Maven; [contractul sintactic](../../governance/README.md#declarațiile-testelor) delimitează această inspecție de execuția JUnit.
 
-- **Biblioteci comune:** Core, Reporting, Console, Mock și [Test Kit](../../lib/README.TestKit.md) sunt [biblioteci binare](../platform/README.md). Testele lor native rămân la responsabilul comun; proiectul verifică separat integrarea binarelor și adaptoarele sale.
+- **Biblioteci comune:** Core, Reporting, Console, Mock și [Test Kit](../../../lib/README.TestKit.md) sunt [biblioteci binare](../../platform/README.md). Testele lor native rămân la responsabilul comun; proiectul verifică separat integrarea binarelor și adaptoarele sale.
 
 | Contract reprezentativ | Sursă |
 |---|---|
-| Ceas și intervale | [AndroidPhaseClockTest](../../atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseClockTest.java) |
-| Adaptor fără dispozitiv | [AdbClientContractTest](../../atf-test-android/src/test/java/atf/android/AdbClientContractTest.java) |
-| Binar și integrarea consumatorului | [CoreReportingConsumerContractTest](../../atf-tests/src/test/java/atf/tests/publishing/CoreReportingConsumerContractTest.java) |
-| Parcurs Android | [WhistLabGameplayE2eTest](../../atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabGameplayE2eTest.java) |
-| Calitatea surselor și documentelor | [AtfQualityGovernanceSuite](../../atf-tests/src/test/java/atf/tests/governance/AtfQualityGovernanceSuite.java) |
+| Ceas și intervale | [AndroidPhaseClockTest](../../../atf-test-android/src/test/java/atf/android/evidence/timing/AndroidPhaseClockTest.java) |
+| Adaptor fără dispozitiv | [AdbClientContractTest](../../../atf-test-android/src/test/java/atf/android/AdbClientContractTest.java) |
+| Binar și integrarea consumatorului | [CoreReportingConsumerContractTest](../../../atf-tests/src/test/java/atf/tests/publishing/CoreReportingConsumerContractTest.java) |
+| Parcurs Android | [WhistLabGameplayE2eTest](../../../atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabGameplayE2eTest.java) |
+| Calitatea surselor și documentelor | [AtfQualityGovernanceSuite](../../../atf-tests/src/test/java/atf/tests/governance/AtfQualityGovernanceSuite.java) |
 
 ## Suite primare și selecții focalizate
 
-[Catalogul executabil](../../config/atf-test-suites.json) atribuie fiecărei clase Maven exact o suită primară din modulul și nivelul ei. Selectorii primari folosesc pachetele și eticheta nivelului, cu motorul Jupiter; o clasă nouă intră în selecție fără completarea manuală a unei liste.
+[Catalogul executabil](../../../config/atf-test-suites.json) atribuie fiecărei clase Maven exact o suită primară din modulul și nivelul ei. Selectorii primari folosesc pachetele și eticheta nivelului, cu motorul Jupiter; o clasă nouă intră în selecție fără completarea manuală a unei liste.
 
 | Rol | Responsabilitate | Regula de agregare |
 |---|---|---|
@@ -59,25 +59,25 @@ Declarațiile sunt extrase prin parserul JDK, independent de indentare și de po
 
 - **Acoperire:** părinții includ întreaga populație a selecției focalizate înaintea filtrelor de canal. Suita primară nu permite excluderi; filtrarea unei selecții offline păstrează proprietarul primar al canalului.
 
-- **Guvernanță:** [controlul selecțiilor](../../atf-tests/src/test/java/atf/tests/governance/suites/SuiteOwnershipGovernanceTest.java) confruntă declarațiile, rolurile și selecțiile. Refuză clase omise, proprietari multipli, nivel greșit și selecții neînregistrate ori fără părinte; corecția modifică intrarea, fără eliminarea testului.
+- **Guvernanță:** [controlul selecțiilor](../../../atf-tests/src/test/java/atf/tests/governance/suites/SuiteOwnershipGovernanceTest.java) confruntă declarațiile, rolurile și selecțiile. Refuză clase omise, proprietari multipli, nivel greșit și selecții neînregistrate ori fără părinte; corecția modifică intrarea, fără eliminarea testului.
 
 - **Nivel:** guvernanța este o selecție focalizată care traversează mai multe niveluri. Verificările și publicatoarele care consumă jurnale externe au nivel de integrare și precondiții proprii; recitirea ori republicarea nu devine componentă autonomă sau execuție Android.
 
 ## Motorul și interfața în Gradle
 
-Motorul folosește JUnit JVM prin [configurația proprie](../../whist-lab-app/game-core/build.gradle). Nu depinde de Test Kit și nu pretinde adnotările Maven.
+Motorul folosește JUnit JVM prin [configurația proprie](../../../whist-lab-app/game-core/build.gradle). Nu depinde de Test Kit și nu pretinde adnotările Maven.
 
-[ai-lab](../../whist-lab-app/ai-lab/README.md) este modul JVM consumat numai la testarea motorului. `:ai-lab:check` execută contractele Java locale și uneltele Node.js, cu date legale construite fără arhivă. Classpath-ul Java local exclude motorul, Android și ATF; experimentele păstrate sub `experiments` sunt excluse din sursele principale.
+[ai-lab](../../../whist-lab-app/ai-lab/README.md) este modul JVM consumat numai la testarea motorului. `:ai-lab:check` execută contractele Java locale și uneltele Node.js, cu date legale construite fără arhivă. Classpath-ul Java local exclude motorul, Android și ATF; experimentele păstrate sub `experiments` sunt excluse din sursele principale.
 
 | Zonă | Nivel semantic | Ce verifică | Execuție |
 |---|---|---|---|
 | Reguli și scor | Unitar sau componentă, după API-ul exercitat | Legalitate, levate, puncte, serii și limite | JVM, fără Android. |
 | Sesiune și restaurare | Componentă | Comenzi, tranziții și respingerea unei stări inconsistente | Situații legale controlate. |
-| Politici AI | Componentă | Observația permisă, decizia și proprietățile justificate independent | [Proiectarea testelor AI](components/ATF_AiComponents.md). |
-| Costul deciziei | Componentă și integrare între observație și cele două API-uri AI | Lucru, CPU, legalitate și determinism pe poziții generate | [Profil JVM explicit](../ai/ATF_CostQualification.md); fără latență Android sau verdict strategic. |
+| Politici AI | Componentă | Observația permisă, decizia și proprietățile justificate independent | [Proiectarea testelor AI](../components/ATF_AiComponents.md). |
+| Costul deciziei | Componentă și integrare între observație și cele două API-uri AI | Lucru, CPU, legalitate și determinism pe poziții generate | [Profil JVM explicit](../../ai/ATF_CostQualification.md); fără latență Android sau verdict strategic. |
 | Partidă simulată | Integrare de domeniu | Colaborarea politicilor cu motorul și oracolul până la scorul final | Distribuții și locuri declarate. |
-| Geometrie și texte Android | Unitar sau componentă JVM | Dimensiuni, regiuni, localizare și modele de prezentare | [Testele aplicației](../../whist-lab-app/app/src/test/java/ro/whistlab/app). |
-| Interacțiune în aplicația instalată | E2E | Legătura dintre comandă, stare, captură și scor | [Infrastructura Android](ATF_Android.md). |
+| Geometrie și texte Android | Unitar sau componentă JVM | Dimensiuni, regiuni, localizare și modele de prezentare | [Testele aplicației](../../../whist-lab-app/app/src/test/java/ro/whistlab/app). |
+| Interacțiune în aplicația instalată | E2E | Legătura dintre comandă, stare, captură și scor | [Infrastructura Android](../ATF_Android.md). |
 
 Un turneu este o evaluare de politică, cu populație și criterii proprii. Numărul partidelor sau victoria nu înlocuiesc așteptarea independentă a unei regresii de componentă.
 
@@ -86,10 +86,10 @@ Un turneu este o evaluare de politică, cu populație și criterii proprii. Num�
 | Axă | Întrebarea la care răspunde | Sursa contractului |
 |---|---|---|
 | Nivel | Ce limită este verificată? | Acest ghid și declarațiile executabile. |
-| Colecție | De ce și când rulăm selecția? | [Catalogul colecțiilor](execution/ATF_Collections.md). |
+| Colecție | De ce și când rulăm selecția? | [Catalogul colecțiilor](ATF_Collections.md). |
 | Mediu | Ce resurse reale sunt necesare? | JVM, copie temporară sau dispozitiv rezervat explicit. |
 | Canal | Ce observație verificăm? | Interfață, API ori combinația declarată. |
-| Publicare | Ce invocări și date prezentăm? | [Contractul datelor publicate](reporting/ATF_Audit.md). |
+| Publicare | Ce invocări și date prezentăm? | [Contractul datelor publicate](../reporting/ATF_Audit.md). |
 
 `quick`, `regression`, `strategy` și `learning` sunt scopuri de selecție. Republicarea unui jurnal Android este o verificare a adaptorului de publicare; nu execută din nou interacțiunile istorice.
 
@@ -120,8 +120,8 @@ Rezultatele se păstrează în afara surselor. Testele unitare nu sunt obligate 
 - **Echivalență:** mapați cazul vechi la cazurile noi prin proprietate și identitate; păstrați situația nominală, refuzul și vecinul sănătos.
 - **Izolare:** fixture-ul schimbă intrarea ori observația controlată, iar așteptarea provine din regulă sau oracol independent. Nu folosiți rezultatul implementării ca expected.
 - **Ordine:** temporizarea injectată verifică succesiunea evenimentelor; un somn real sau un retry nu înlocuiește dovada opririi la eșec.
-- **Selecție:** rulați punctul de intrare real al suitei și confruntați [inventarul execuției](execution/ATF_Collections.md#inventarul-unei-selecții); fișierul mutat trebuie compilat și selectat efectiv.
+- **Selecție:** rulați punctul de intrare real al suitei și confruntați [inventarul execuției](ATF_Collections.md#inventarul-unei-selecții); fișierul mutat trebuie compilat și selectat efectiv.
 
-Componentele oracolului și sanity-ul nativ califică frontiere diferite. [Ghidul afișajului](reporting/ATF_Display.md) deține selecția nativă rămasă, iar [guvernanța schimbării testelor](../governance/ATF_TestChanges.md) deține retragerea cazurilor fără pierderea contractului.
+Componentele oracolului și sanity-ul nativ califică frontiere diferite. [Ghidul afișajului](../reporting/ATF_Display.md) deține selecția nativă rămasă, iar [guvernanța schimbării testelor](../../governance/ATF_TestChanges.md) deține retragerea cazurilor fără pierderea contractului.
 
-[Colecții și comenzi](execution/ATF_Collections.md) · [Verificarea partidei](components/ATF_Gameplay.md) · [Guvernanța calității](../governance/README.md)
+[Colecții și comenzi](ATF_Collections.md) · [Verificarea partidei](../components/ATF_Gameplay.md) · [Guvernanța calității](../../governance/README.md)

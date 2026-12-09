@@ -4,7 +4,7 @@
 
 [Catalogul colecțiilor](../../../config/test-collections.json), [runnerul](../../../scripts/run-whist-collection.ps1) și [task-urile Gradle](../../../whist-lab-app/game-core/build.gradle) definesc execuția curentă. Numărul de cazuri se citește din rezultatele native ale fiecărei rulări, nu dintr-un inventar fixat în documentație.
 
-[Arhitectura testării](../ATF_Architecture.md) definește nivelurile. Folosește [matricea modul × nivel de testare](../ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) ca să găsești modulul responsabil, iar colecția ca să alegi cazurile și costul execuției.
+[Arhitectura testării](ATF_Architecture.md) definește nivelurile. Folosește [matricea modul × nivel de testare](../ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) ca să găsești modulul responsabil, iar colecția ca să alegi cazurile și costul execuției.
 
 ## Harta mecanismelor
 
@@ -67,7 +67,7 @@ Fiecare execuție păstrează inventarul SHA-256 al surselor copiate, logul, rez
 
 ## Inventarul unei selecții
 
-[Nivelul testului](../ATF_Architecture.md) și numele colecției nu garantează singure că un caz este descoperit. Inventarul se confruntă cu rezultatele execuției selectate, inclusiv după mutarea pachetului sau schimbarea profilului de compilare.
+[Nivelul testului](ATF_Architecture.md) și numele colecției nu garantează singure că un caz este descoperit. Inventarul se confruntă cu rezultatele execuției selectate, inclusiv după mutarea pachetului sau schimbarea profilului de compilare.
 
 - Păstrați selectorul efectiv, configurația și identitatea `clasă + metodă + invocare`; includeți clasele interioare și parametrizările. Containerele suitei nu sunt cazuri suplimentare.
 - Rulați punctul de intrare suitei fără a selecta simultan încă o dată clasele incluse. La comparația cu o lansare individuală, păstrați explicit suprapunerea.

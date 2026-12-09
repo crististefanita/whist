@@ -92,7 +92,7 @@ Oracolul geometric și existența nodurilor au limite diferite de vizibilitatea 
 - **Componentă:** ADB controlat, capturi, oracole, geometrie și publicare.
 - **E2E:** acțiuni noi în aplicația identificată și instalată, sub rezervarea dispozitivului.
 
-[Arhitectura testării](../docs/testing/ATF_Architecture.md) separă nivelul, colecția, mediul și publicarea. Reluarea unui jurnal păstrează execuția sa originală; acceptanța unor interacțiuni noi cere un scenariu nou pe dispozitiv.
+[Arhitectura testării](../docs/testing/execution/ATF_Architecture.md) separă nivelul, colecția, mediul și publicarea. Reluarea unui jurnal păstrează execuția sa originală; acceptanța unor interacțiuni noi cere un scenariu nou pe dispozitiv.
 
 ## Componente cu raport auditabil
 

@@ -4,7 +4,7 @@
 
 Transferăm metoda: reguli confirmate, observație permisă, oracol independent, regresii mici și evaluare pe date rezervate. Motorul, politicile și formatele Whist au adaptoare specifice; începerea unui alt joc cere identificarea și verificarea acestor frontiere.
 
-Acest ghid deține admiterea unui domeniu nou. [Evoluția AI-ului](ATF_PolicyEvolution.md) deține îmbunătățirea unei politici, iar [arhitectura testării](../testing/ATF_Architecture.md) deține alegerea nivelului verificării.
+Acest ghid deține admiterea unui domeniu nou. [Evoluția AI-ului](ATF_PolicyEvolution.md) deține îmbunătățirea unei politici, iar [arhitectura testării](../testing/execution/ATF_Architecture.md) deține alegerea nivelului verificării.
 
 ## Ce putem transfera acum
 
