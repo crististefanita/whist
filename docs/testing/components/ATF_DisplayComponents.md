@@ -42,53 +42,68 @@ The [shared UI module](../../../whist-lab-app/atf-card-table-ui/README.md) owns 
 
 ## Mock contract
 
-- [Synthetic hierarchy](../../../atf-test-android/src/test/java/atf/android/e2e/display/component/SyntheticTableHierarchy.java) maintains a valid base and explicitly changes the region to be rejected.
-- [Parametrized matrix](../../../atf-test-android/src/test/java/atf/android/e2e/display/component/TableViewportObservationComponentTest.java) combines profiles and heights measured for different text scales; does not render Android fonts.
-- The controlled transport rejects every device command or capture. An accidental device call fails the component test.
-- JVM execution uses real Java dependencies before SDK stubs when the names of the classes coincide. Classpath provenance is preserved; an infrastructure failure cannot become a product verdict.
-- The presence of a node does not prove its visibility; the areas without surface and the elements outside the window are rejected.
-- The window uses `android:id/content` when available; captures without this region have explicit fallback to the declared profile.
-- Full decaying of fixtures uses the EN signals and the action check has explicit contracts RO/EN. Change of language does not allow shortening of the label or loss of association with the active player.
-- [PlayerSeatMetrics](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/seat/PlayerSeatMetrics.java) receives the full action height; Android measures it with the actual text and the component injects extensions for the larger text and more. The model does not limit the number of rows and does not deduce legibility from the text's presence in XML.
-- The check of the action of [decoder](../../../atf-test-android/src/test/java/atf/android/e2e/display/support/TableViewportObservation.java) is common to simulated observations and E2E game and bidding checkpoints. Negative controls remove the action, change the text or move it over the name; the break has clearly zero active actions.
-- The distance to the player shall be measured from the box meeting and its action. A free space up to the box does not allow a control to cover the label above.
-- The declared dimensions of the played edge and faces have comparisons in pixels and rounding tolerance. A face higher than the one required does not pass simply because it exceeds a minimum threshold.
-- [ScoreHistoryMeasure](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryMeasure.java) receives separately the measurements of the font and header. Components check the entire table, including the last cell, signs, unknown values, long names and increased text; Android provides the glyph-measurement implementation.
-- [HistoryViewportComponentTest](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/layout/HistoryViewportComponentTest.java) checks the vertical budget, the return to a larger window, fractional densities and invalid measures. Policy does not substitute the rendering of Android font.
-- [HistoryLegendAuditComponentTest](../../../atf-test-android/src/test/java/atf/android/e2e/records/legend/HistoryLegendAuditComponentTest.java) reproduces the wrong property in the horizontal container, empty or intersected regions and missing evidence. The full text of XML is not enough for PASS.
-- [LegendProfilesComponentTest](../../../atf-test-android/src/test/java/atf/android/e2e/records/legend/LegendProfilesComponentTest.java) qualifies offline default plan, focused selection, canonical identities and refusal of invalid configurations. E2E consumes typed cases and performs only the selected native sample.
-- [RecordsRunContractComponentTest](../../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsRunContractComponentTest.java) checks the selection of visible text with one observation, the re-reading after disclosure and the identity of the error. The display keeps the driver's fresh reading and a single tap; redundant reads are not used as a synchronization mechanism.
-- History measures the total bid and score of each line; the difference in points of hand remains in the register and in the assisted reading. The components shall be weighed against the balances of all places, including zero, negative totals and the limit of the old prefix; series markings shall be compared to an independent arithmetic oracle after reloading, and the native rendering of the rectangle shall be distinct from the projection.
-- The `score.award` family keeps the exclusive rectangle in cell `P`; the number, font and contour participate in the measurement. The components cover the set-up bonuses and penalties, payment on the last eligible hand, disabled series, change of meaning of the series and complete history after resumption, at 3–6 places.
-- The `score.raster` test family is providing real projection and geometry with JVM fonts without a device. The oracle compares pixels with an identical image without contours: bids, headers and neighboring cells must remain identical and each marking must have four sides and the colour of the series adjustment.
-- Raster recovery writes and reads JSON checkpoints through the application codec, then fully compares PNG pixels decoded before and after restoration. At 3–6 seats, RO/EN and enlarged text, check the keeping of historical markings in the bidding, game, closing of hand and end of match. The last row and last eligible payment shall be checked separately when the final hand has a single card; the file saving does not qualify the port of Android `SharedPreferences`.
-- The thickness of the separators has a target of 2,1 dp, with 30% below 3 dp; conversion to whole pixels can change the percentage observed on a profile. Components check raster thickness for each density, separate from Android readability and rendering.
-- The columns of zero pixels, numerical overruns and negative measurements are rejected prior to the construction of the view. A font-provider failure retains the original cause and does not become a zero measurement.
+```mermaid
+flowchart LR
+    FIXTURE["Known XML and display profile"] -->|makes one controlled change| CASE["Valid or faulty observation"]
+    CASE -->|decodes| DECODER["TableViewportObservation"]
+    DECODER -->|returns measured bounds| AUDIT["TableViewportAudit"]
+    RULES["Independent expected bounds"] -->|supplies comparison values| AUDIT
+    AUDIT -->|records each check| VERDICT["Geometry and visibility verdict"]
+```
 
-- [TrumpIndicatorComponentTest](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrumpIndicatorComponentTest.java) checks the same projection of the asset in all ways and languages, the lack of redundant row, two regions of complete font and the separation of the contour of the button from the tactile target. Injected measurements shall not replace the rendering of the Android font.
-- [CardFaceMetrics](../../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/cards/CardFaceMetrics.java) holds the proportion 5: 7: 63×88 dp in hand, respectively 46×64 or 50×70 dp per table. The components check the height reduction by 10%, rounding up, lifting and identical sizes to 1–13 cards and 3–6 seats.
-- [Order seats](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableSeatOrderComponentTest.java) confronts names and cards with the same circular scroll; a test uses the bid and the first effective trick from the engine for each variant and number of players. At four places, the bow of the opponents releases the full width of the trick.
-- [Java API Governance](../../../atf-tests/src/test/java/atf/tests/governance/source/android/AndroidJavaApiGovernanceTest.java) rejects terminal `Stream.toList()` in Android sources; allows compatible collectors and ignores comments and texts. The JDK of tests does not prove the method's availability on the device.
-- Oracle keeps independent expectations: the height of each card and the width of the last uncovered face have a pixel tolerance. For overlapping cards, the Android XMLs describe the exposed tape, which must be positive and at most the standard face; it does not prove the width hidden under the neighbor. The components shall verify separately the full width of all faces. The negative samples cover the thin final face, the null or too wide tape and the deformed faces.
-- The rank measurement adds padding directly in pixels, without converting from pixels to dp and back. The case with density 2.25 and 13 cards checks both edges of the fan, including rounding of the measured strip.
+<details>
+<summary><strong>Legend: construction of a controlled observation</strong></summary>
+
+- The fixture starts from a valid observation and introduces a defect in the region under test.
+- The component driver rejects every device command and capture.
+- Measured XML bounds and independently computed expectations meet only at the oracle.
+- The native renderer owns fonts and pixels on the device.
+
+</details>
+
+| Risk | Representative test or source | What the comparison proves |
+|---|---|---|
+| Invalid or invisible observation | [Synthetic hierarchy](../../../atf-test-android/src/test/java/atf/android/e2e/display/component/SyntheticTableHierarchy.java) · [Parameterized matrix](../../../atf-test-android/src/test/java/atf/android/e2e/display/component/TableViewportObservationComponentTest.java) | Missing, duplicate, zero-sized and off-window regions fail. The decoder uses `android:id/content` where present and falls back to the declared profile for older captures. |
+| Seat and action association | [PlayerSeatMetrics](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/seat/PlayerSeatMetrics.java) · [Observation decoder](../../../atf-test-android/src/test/java/atf/android/e2e/display/support/TableViewportObservation.java) | Bidding and play require the complete localized action, measured above the matching name. Pause requires zero active actions. Spacing checks use the union of the action and its seat. |
+| Seat order | [Seat order component](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableSeatOrderComponentTest.java) | Names and cards follow the same circular order. Fixtures use the engine's first bid and trick for each variant and player count. The four-seat arc leaves room for the trick. |
+| Card faces and rounding | [CardFaceMetrics](../../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/cards/CardFaceMetrics.java) · [Table geometry oracle](../../../atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java) | Held and played cards share the same portrait proportion. Compare every height and the last unobstructed width with a one-pixel tolerance. Overlap exposes only a strip in XML, so full face widths have independent component checks. The 13-card case at density 2.25 covers strip rounding and both fan edges. |
+| Trump and input target | [TrumpIndicatorComponentTest](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrumpIndicatorComponentTest.java) | Check complete title and value regions for card, suit and no trump across locales. Keep the drawn outline separate from the touch target. |
+| History measurement | [ScoreHistoryMeasure](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryMeasure.java) · [HistoryViewportComponentTest](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/layout/HistoryViewportComponentTest.java) | Fit headers, signs, unknowns, long names and the last cell. Preserve the legend height through resizing and larger fonts. Reject invalid or overflowing measurements before layout and preserve a font-provider failure as the original cause. |
+| Visible history evidence | [Legend audit](../../../atf-test-android/src/test/java/atf/android/e2e/records/legend/HistoryLegendAuditComponentTest.java) · [Profile selection](../../../atf-test-android/src/test/java/atf/android/e2e/records/legend/LegendProfilesComponentTest.java) · [Records dispatch](../../../atf-test-android/src/test/java/atf/android/e2e/records/RecordsRunContractComponentTest.java) | Reject empty or intersecting bounds and invalid profile configurations. Dispatch uses a fresh observation, one tap and a fresh read of the revealed region. |
+| Totals and awards | `score.award` | Compare bid and running total with independent arithmetic, including zero, negative totals and a missing legacy prefix. Verify disabled and reversing streaks, the last qualifying hand and 3–6 seats after restoration. Draw the four-sided bonus or penalty rectangle only in cell `P`. |
+| JVM rendering and restoration | `score.raster` | Compare all decoded PNG pixels before and after restoring a JSON checkpoint. Compare against a baseline without award marks to isolate the four sides and their colour. Preserve neighbouring pixels, and round 2.1 dp separators for each density. Verify the last one-card hand separately. |
+| Android API compatibility | [Java API governance](../../../atf-tests/src/test/java/atf/tests/governance/source/android/AndroidJavaApiGovernanceTest.java) | Reject terminal `Stream.toList()` in Android sources and allow portable collectors. JVM execution and Android-binary compatibility have separate evidence. |
+
+- A JVM renderer uses the product score projection with JVM fonts. Android supplies glyph measurements and the `SharedPreferences` storage port in native execution.
+- JVM classpath order uses real dependencies ahead of equivalent SDK stubs. Preserve the classpath provenance and record bootstrap failures separately from UI assertions.
 
 ## Collections and commands
 
-For a change limited to historical, JVM selection may be restricted to `:app:testDebugUnitTest --tests 'ro.whistlab.app.score.ScoreHistory*Test' --tests 'ro.whistlab.app.score.layout.*'`. The extended display collection subsequently qualifies for the common composition; the training tests and the emulator are not preconditions for the measurement policy.
+For a change limited to score history, restrict the JVM selection to `:app:testDebugUnitTest --tests 'ro.whistlab.app.score.ScoreHistory*Test' --tests 'ro.whistlab.app.score.layout.*'`. Use the display collection for changes shared with the table.
 
 | Collection | Preconditions | Result |
 |---|---|---|
-| `AndroidDisplayComponentSuite` | Java 21, Maven and already available dependencies | JUnit XML and Extent with audit of selected invocations. Without ADB or SDK Android; includes the native plan. |
+| `AndroidDisplayComponentSuite` | Java 21, Maven and already available dependencies | JUnit XML for the full selection and Extent for the history pilot. Runs without ADB or Android SDK and checks the native execution plan as data. |
 | `whist.displayComponents=true` | Java, Gradle and SDK Android for compilation | JVM components of the application; without installation or emulator. |
 | `:app:historyRasterTest` | Full JDK, Gradle and SDK compiled application classes | Projection of totals and component images without graphics libraries in Android compilation. |
 
-The application selection includes the levatee collection model, the `presentation` recovery line and the `CompletedTrick*` time window, alongside static geometry. Navigation and configuration have their own components in the complete local selection; models do not qualify the Android animator or the rendering pixels.
+```mermaid
+flowchart LR
+    EVENTS["Controlled layout, frame and completion events"] -->|drive| SCENE["Collection scene port"]
+    SCENE -->|serializes callbacks through| LIFECYCLE["Navigation and trick lifecycle"]
+    LIFECYCLE -->|reads latest geometry after release| REBUILD["Replacement scene"]
+    LIFECYCLE -->|releases once| COMPLETE["Score or resumed play"]
+```
 
-The stage port allows explicit delivery of layout, frames and completion events, including after cancellation or during registration. The composition uses the actual navigation and engine; a suspended time is not the animator's latency and a real subprocess or sleep does not replace the controlled order of events.
+<details>
+<summary><strong>Legend: collection and recovery under controlled time</strong></summary>
 
-- **Recovery: ** the tail reads the last geometry after the release of the previous scene; the components vary the width and height for each winner at 3–6 places.
-- **Order: ** budget is kept even before the score, and the old events are delivered after the replacement; only the last valid closing of the dialogues allows resumption in the first-plan.
-- **Limit: ** evidence retains portrait policy and does not qualify for transition or native fluidity.
+- The display selection covers the collection model, the `presentation` recovery queue, the `CompletedTrick*` window and static geometry.
+- The scene port can deliver callbacks after cancellation or during registration. Components vary viewport dimensions for each winner at 3–6 seats.
+- The score transition preserves the geometry budget. When dialogs overlap, the last valid closure allows the foreground scene to resume.
+- The controlled clock proves event order. Native sanity checks the Android animator, timing and rendered pixels.
+
+</details>
 
 From the root of the project:
 
@@ -96,9 +111,9 @@ From the root of the project:
 pwsh -NoProfile -File .\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly
 ```
 
-The launcher prepares a temporary copy and a private Maven repository. `-MavenRepository` indicates the source of the cache; ATF JARs are installed and confronted in the copy of the execution without replacing those read by another process.
+The launcher stages a temporary checkout and copies the cache selected by `-MavenRepository` into a private Maven repository. It installs and verifies the ATF JARs in that copy.
 
-The competing regression keeps an JAR open for reading in the source cache and requires successful bootstrap in private copy with the source intact. The hashes of the resolved libraries must coincide with those of the source copy; a botstrap failure remains distinct from the interface verdict.
+A concurrent-access regression holds a JAR open in the source cache. The private bootstrap must succeed, retain the source bytes and resolve libraries with matching hashes.
 
 A temporary copy of the application with prepared dependencies:
 
@@ -119,7 +134,25 @@ The sources in `src/rasterTest/java` use the JDK completely through a separate c
 
 ## Reporting of historical components
 
-[AndroidHistoryComponentSuite](../../../atf-test-android/src/test/java/atf/android/suites/AndroidHistoryComponentSuite.java) selects the oracles of legend and the profiling plan. Actual component inputs and comparisons assessed shall be captured during the declaration; subsequent publication shall not reperform the tests and shall not reconstruct values in JUnit XML.
+[AndroidHistoryComponentSuite](../../../atf-test-android/src/test/java/atf/android/suites/AndroidHistoryComponentSuite.java) selects the legend oracles and profile plans. The invocation records component inputs and evaluated comparisons before HTML publication.
+
+```mermaid
+flowchart LR
+    TEST["History component invocation"] -->|records inputs and comparisons| KIT["Component audit in Test Kit"]
+    KIT -->|exports original observation and phase time| ADAPTER["Android component publisher"]
+    ADAPTER -->|formats| EXTENT["Extent HTML"]
+    ADAPTER -->|formats same data| FALLBACK["Fallback HTML"]
+```
+
+<details>
+<summary><strong>Legend: one recorded invocation and two renderers</strong></summary>
+
+- `ComponentAuditExtension` records phases, measured durations and the original cause. `TEST_BODY` requires an audited assertion.
+- `ComponentInputs` supplies the XML and profile. `AuditedAssertions` preserves evaluated expected and actual values.
+- The publisher uses `AssertionAuditReport.publishStep` with settings captured once. Publication uses the already recorded data and runs no tests.
+- A JUnit identity links each nested or parameterized invocation to its original outcome.
+
+</details>
 
 | Owner | Contract |
 |---|---|
@@ -128,19 +161,18 @@ The sources in `src/rasterTest/java` use the JDK completely through a separate c
 | Android adapter | [Composition](../../../atf-test-android/src/main/java/atf/android/evidence/component/AndroidComponentReports.java) captures settings once; [owner](../../../atf-test-android/src/main/java/atf/android/evidence/component/AndroidComponentRun.java) publishes full inputs and comparison in HTML. |
 | Reporting | The `AssertionAuditReport.publishStep` binary API provides the standard folding group; Extent and fallback have the same comparisons captured. |
 
-With a copy of TMP, with his own Maven repository already prepared:
+From a temporary checkout with a prepared private Maven repository:
 
 ```powershell
 mvn -B -o -pl atf-test-android -am -Phistory-components '-Dtest=AndroidHistoryComponentSuite' '-Dsurefire.failIfNoSpecifiedTests=false' test
 ```
 
-- **Individual:** the `HistoryLegendAuditComponentTest` selector produces class report; the suite uses `atf.test.run.scope=suite` and only one owner.
-- **Output: ** default `%TEMP%/whist-component-reports`; `atf.android.component.report-directory` accepts an absolute path. The sole name shall keep separate claims without overwriting an open report.
-- **Renderer: ** `atf.android.component.renderer=extent` is default; `fallback` allows checking the same contract without Extent.
-- **Context: ** XMLs and profile selections are complete, collapsible text bodies; external copies are not required for this selection. The preview of the assertions uses the captured reporting setting after the drafting.
-- **Long values:** expected and current above the preview are published in full in observations after redaction, without reassessing the comparison. The unique identity JUnit allows each parameterized or nested invocation to be confronted with the XML result.
-- **Budget of bodies: ** numbered parts keep the text entirely right above the display ceiling; concatenation and last character have component controls, separate from the forecast of assertions.
-- **Time: ** phases keep the duration measured by Kit; the start of the HTML session identifies subsequent publication without inventing an Android time.
+| Report field | How to read it |
+|---|---|
+| Invocation | The `HistoryLegendAuditComponentTest` selector produces a class report. The suite sets `atf.test.run.scope=suite` and uses a single report owner. |
+| File and renderer | The default directory is `%TEMP%/whist-component-reports`. Set `atf.android.component.report-directory` to an absolute path for another location. Set `atf.android.component.renderer=fallback` for fallback HTML, or use the default `extent`. |
+| Captured values | The report retains XML and profile inputs in collapsible text bodies. Expected and actual values above the preview limit remain in the full observation after redaction. |
+| Long bodies and time | Numbered sections preserve the full body beyond the display limit. The phase time comes from Test Kit. The report session starts when the HTML is published. |
 
 ### Families using the same audit
 
@@ -206,6 +238,18 @@ flowchart LR
 | Composition | The same state contains all the necessary regions in the real raster. |
 
 A formula change first runs the components; a change of rendering or integration with the system adds [focused native sanity checks](../reporting/ATF_Display.md). The results are external and identify the sources verified.
+
+### Evidence retained from release 0.27.0
+
+| Selection | Recorded result | Original evidence |
+|---|---|---|
+| Maven Android adapter components | 314 PASS. The dossier reuses the full adapter suite. | [Receipt](../../../release/0.27.0/reports/component/atf-test-android/execution.json) · [Extent](../../../release/0.27.0/reports/component/atf-test-android/component-report.html) |
+| App display components | 107 PASS. The dossier reuses `testDebugDisplayComponents`. | [Receipt](../../../release/0.27.0/reports/component/whist-lab-app-display/execution.json) · [Extent](../../../release/0.27.0/reports/component/whist-lab-app-display/component-report.html) |
+| App history components | 71 PASS. The dossier reuses `testDebugHistoryComponents`. | [Receipt](../../../release/0.27.0/reports/component/whist-lab-app-history/execution.json) · [Extent](../../../release/0.27.0/reports/component/whist-lab-app-history/component-report.html) |
+| Signed APK display | PASS. The 17-card hand was exercised on API 28 at `1080x1920@440`. | [Receipt](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) · [Extent](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/report.html) |
+| Signed APK history | PASS. The completed one-card hand resumed with RO and EN headings on the same recorded profile. | [Receipt](../../../release/0.27.0/reports/e2e/history-release-sanity/execution.json) · [Extent](../../../release/0.27.0/reports/e2e/history-release-sanity/report.html) |
+
+Both receipts for the installed APK identify its SHA-256 and one display profile. The [paired Chrome comparison](../../feedback/platform/ATF_UiBrowser.md) has its own acceptance criteria.
 
 ## Frontier of reusable UI components
 

@@ -9,7 +9,7 @@
 ## Qualification on the same device
 
 - **Fractional viewport height.** The display contract defines integer normalization and visible viewport coordinates. [Display contract](../../testing/components/ATF_DisplayComponents.md)
-- **Recorded browser sanity.** Edge mobile emulation passed two hands at 393 × 819 and 1.25× text in RO. The receipt identifies the original source and browser. [Original receipt](../../../release/WEB/e2e/table-sanity/execution.json)
+- **Recorded browser sanity.** Edge mobile emulation passed two hands in RO at 393 × 819, with a 16 px root font and visual viewport scale 1.25. The receipt identifies the original source and browser. [Original receipt](../../../release/WEB/e2e/table-sanity/execution.json)
 
 Same-device Android Chrome acceptance remains open; desktop mobile emulation does not close that boundary.
 

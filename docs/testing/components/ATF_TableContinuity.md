@@ -38,9 +38,33 @@ flowchart LR
 | Measurements | Supplied logical frame demand is explicit. Existing density/rounding and hand-face contracts retain their own ownership. |
 | Negative controls | Move each seat by one pixel in every phase and remove a seat; the common oracle must reject each mutation. |
 
-The oracle compares every ordered seat against the same match baseline, checks population, positive bounds and separation from controls. Controlled renderer fixtures additionally measure all six anchor classes and preserve fitted rows and mounted nodes. Components have preconditions, captured values and assertions without screenshots.
+<a id="phase-observation"></a>
 
-The Web adapter also feeds a bounded phase trace through this oracle: bidding, AI action, human return, confirmed human-card deposit and settled collection. The trace repeats for three through six seats, permits remaining-hand recentering only at the deposited-face boundary, and mutates one frame coordinate to prove that a single-unit change is observable.
+### Observing transitions
+
+```mermaid
+flowchart LR
+    subgraph PHASES["Controlled phase trace"]
+        BID["Bid and baseline"] --> AI["AI action"] --> HUMAN["Human turn"] --> DEPOSIT["Confirmed deposit"] --> SETTLED["Collection settled"]
+    end
+    subgraph CHECK["Independent checks"]
+        EXPECTED["Expected facts"] --> ORACLE["Shared comparison"]
+        OBSERVED["Observed bounds"] --> ORACLE
+    end
+    PHASES --> OBSERVED
+```
+
+<details>
+<summary><strong>Legend: what is checked at each transition</strong></summary>
+
+- The shared oracle checks seat population, positive bounds, clearance from controls and stable frames for every seat against the same match baseline.
+- Controlled DOM fixtures measure all six anchor classes and preserve fitted rows and mounted nodes.
+- The Web phase trace covers three through six seats. A card leaves the human hand only after a confirmed human deposit; at that point the remaining hand can recenter.
+- A single-unit shift and a missing seat are deliberate negative controls. Original inputs, observations and assertions are retained without screenshots.
+
+</details>
+
+[Web oracle](../../../atf-ui-browser/tests/table-continuity.mjs) · [Controlled cases](../../../atf-ui-browser/tests/table-continuity.test.mjs)
 
 ## E2E and audit organization
 
@@ -51,7 +75,11 @@ The Web adapter also feeds a bounded phase trace through this oracle: bidding, A
 | E2E | Few journeys at one readable viewport; preserve before/after deposits, AI-to-human transitions, collection, individual assertions and inline images. |
 | Delivery | A README index uses relative links to canonical HTML. Reused evidence keeps its identity, scope and original verdict; never relabel a policy result as installed-APK acceptance. |
 
-The [current Web dossier](../../../release/WEB/README.md) separates component and E2E artifacts. The [Android catalog](../../../release/README.md) retains immutable release evidence; an unexecuted native flow remains explicitly unexecuted. Runtime parity and artifact identity are separate from the validator revision.
+| Existing evidence | What it qualifies |
+|---|---|
+| [Web table sanity receipt](../../../release/WEB/e2e/table-sanity/execution.json) · [Extent](../../../release/WEB/e2e/table-sanity/extent.html) | Two one-card hands, manual then AutoGame, in Edge mobile emulation at 393 × 819, RO and 1.25 page scale. The trace records zero frame displacement across 30 samples and binds the four inline captures to that run. |
+| [APK 0.27.0 native suite](../../../release/0.27.0/reports/e2e/README.md) | The seven recorded Android flows cover the signed APK on API 28. Each receipt names its own selection and device profile. |
+| [Same-device APK/Chrome acceptance](../../feedback/platform/ATF_UiBrowser.md) | A separate comparison from the same legal checkpoint remains open. Use the same device, compare actual usable bounds and retain the original renderer and capture identities. |
 
 ## E2E budget and suite ownership
 

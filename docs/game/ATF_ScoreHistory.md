@@ -2,92 +2,74 @@
 
 ## Overview
 
-The historian shall retain the bid, the points of the hand and the total of each place after a hand has been completed. The presentation and persistence consume the same register, and the unknown data from an old rescue remains marked as unknown.
-
-The register stores the bids, the won tricks and the balances; the points are balance differences. The result of the contract compares the bid with tricks, independently of the point sign. A failed bid shall be cut obliquely in red, keeping the readable figure and the explicitly accessible description.
-
-- Each player has exactly two visible columns: auctioned and total score after the respective hand; column `P` uses the balance recorded for that line.
-- The total is placed in a rectangle only on the hand in which the bonus or series penalty is granted, exclusively in the `P` cell of the player concerned; the positive or negative sign alone does not justify the marking.
-- The difference in points of the hand remains in the register and in the accessible description, together with the total, without additional visible column.
+An entry records each seat’s bid, tricks won and balance after a completed hand. Android and Web project the same history into rows for the entire schedule, including values that a legacy save could not supply.
 
 ## Data flow
 
 ```mermaid
 flowchart LR
-    END[Completed hand] -->|calculate| SCORE[Score rules and series]
-    SCORE -->|add a record| HISTORY[ScoreHistory]
-    HISTORY -->|persists| STORE[Checkpoint JSON]
-    HISTORY -->|projects every seat into| COLUMN[ScoreHistoryTable]
-    COLUMN -->|display| VIEW[History UI]
+    END[Completed hand] -->|scores| SCORE[Score rules and series]
+    SCORE -->|appends| HISTORY[ScoreHistory]
+    HISTORY -->|saves| STORE[Checkpoint JSON]
+    STORE -->|restores known values| HISTORY
+    HISTORY -->|projects through| COLUMN[ScoreHistoryTable]
+    COLUMN -->|renders| NATIVE[Android view]
+    COLUMN -->|renders| WEB[Web grid]
 ```
 
 <details>
-<summary><strong>Legend: score and presentation</strong></summary>
+<summary><strong>Legend — score and presentation</strong></summary>
 
-- The score is calculated once upon closing the hand.
-- The register shall keep the totals and contracts in order of seats; the UI table shall follow the chronological order of the programme without changing the ownership of values.
+- The engine calculates the score once when the hand closes.
+- The ledger associates values with seats. Both renderers order rows by scheduled hand.
+- The projection supplies the bid, hand delta, total, outcome and series marker. Each adapter owns its visible and accessible rendering.
 
 </details>
 
 ## Invariants
 
-| Contract | All right |
+| Contract | Rule |
 |---|---|
-| Hand points | Difference between the new total and the previous balance, including the series. |
-| Display | The total by hand of the row for each place; the first and last record shall keep its own balance. |
-| Playing for zero | At the end of the eligible match, the result and ranking convert the total exactly 0 into 500. The last hand cell keeps the balance, and the legend indicates the players who received the transformation. |
-| Bidding | Elaborated, even if the actions were captured in another order. |
-| Tricks | The values are whole, placed in the hand, and the amount per seat is the number of cards per hand. The last hand ended is consistent with the status of the players. |
-| The contract result | Accomplished, missed or unknown; positive points do not imply the performance of the contract. Zero is a bid distinct from the unknown value. |
-| Registration | One advance for each hand completed. |
-| Limits | An invalid site is not unknown information; indexation and overrun of the hand interval are explicitly refused. A new record includes tricks without deleting the known suffix. |
-| Reload | The final balance shall correspond to the status of the players and the session phase. |
-| Date old | The known balance shall be maintained; cards, bids and unregistered hands shall not be reconstructed by assumption. |
-| New game | Own register and initial validated balance. |
+| Points and total | Keep the difference between the new and previous balance as hand points, including any series adjustment. Display the cumulative total after that row’s hand in column `P`. |
+| Playing for zero | The eligible final result and ranking convert exactly 0 to 500. The final history cell keeps the recorded balance. Android names converted players in its legend. |
+| Bid and tricks | Match bids to seats regardless of action order. Tricks won are integers within the hand size and sum across seats to that size when all values are known. |
+| Outcome | Compare bid with tricks won to determine success, miss or unknown. A bid of zero remains a known number. |
+| Closure and limits | Append one entry per completed hand. Reject invalid seats and history beyond the schedule. The last balance reconciles with the players’ state and session phase. |
+| Restore and new game | Preserve the known opening balance and any known bid and trick suffixes. A new fully recorded hand extends history without filling unknown older values. A new game starts a separate ledger. |
 
 ## Compatibility and UI
 
-[GameSessionStore](../../whist-lab-app/app/src/main/java/ro/whistlab/app/persistence/GameSessionStore.java) defines the migration of each scheme and the validation of the checkpoint. [ScoreHistory](../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) defines the integrity of the register.
+| Owner | Responsibility |
+|---|---|
+| [ScoreHistory](../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) and [GameSessionStore](../../whist-lab-app/app/src/main/java/ro/whistlab/app/persistence/GameSessionStore.java) | Preserve the unknown prefix through save and restore. The known trick suffix is independent of the known bid suffix. A migration can recover the latest completed hand’s tricks from the saved player state where available. |
+| [ScoreHistoryTable](../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/score/ScoreHistoryTable.java) | Classify rows as earlier, recorded, current or future. The last earlier row retains the known opening balance. An in-progress hand can show known bids, and unawarded points remain unknown. |
+| [Android history view](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryView.java) | Show card count, then separate bid and total columns per seat. Localized accessible descriptions include chronological hand identity, hand points and total. History remains available after the match. |
+| [Web score projection](../../atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistScores.java) and [DOM grid](../../atf-ui-browser/src/main/web/records.mjs) | Consume the same row order and cell values. Render player column groups and transfer the projected descriptions and markers to the HTML cells. |
 
-- All players have their own columns; the headers remain above the rows removable vertically and move along with them at the horizontal run. If the fixed elements no longer leave a complete row, the full content shall be conducted vertically, keeping access to the table and legend.
-- The first column only shows the number of cards of the hand. The chronological identity remains in the model and in accessible descriptions, including when several hands have the same number of cards.
-- Vertical separators delimit the players' groups without separating the bid from the same place. The two subcolumns are rounded once in pixels; their sum also measures the header, and the paddingle enters the removable width. The measurement shall use the totals displayed, including zero and negative sign; the differences in the hands shall not size up column `P`.
-- The full program includes the completed hands, the current hand and the future hands; the unawarded points are displayed as unknown, without invented totals.
-- The zero contract shall be displayed as value and the unknown contract shall have a distinct marking and accessible text.
-- History remains available after the game is over.
-- The projection shall provide the same order and values of the assisted display and reading.
-- Short Headings are explained by legend, and separators delimit each player. The compact preferred widths extend after the measured text; the figures and full names have priority over compression.
-- The legend has the useful width of dialogue and remains outside the horizontal development of columns. Text RO/EN is divided naturally by row; its height and lettages are reserved before the budget for refundable rows.
-- [HistoryViewport](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryViewport.java) receives measured pixels. Each measurement restores the budget from the current space so that the return from a compact window or an enlarged font can expand the table again.
-- The current scheme keeps a known trick suffix separate from the suffix of the known bids. Migrating a hand can recover the last value from the player's condition; older and ongoing hands do not receive invented values.
-- Persistence and reloading keep the unfamiliar prefix. A new hand adds complete information without reinterpreting old data; an unknown contract does not receive a cut.
-- The serial marking compares the points recorded with the usual score of the known contract, in the Romanian profile with activated series. Only the adjustment equal to the bonus or the set-up penalty receives rectangle; a hand of a card, unknown results and uncompleted hands do not receive marking. Accessible description calls separately adjustment, including for old asymmetrical profiles.
-- The geometry of the rectangle reserves the complete number, font height and distance from the contour. The measurement may extend column `P` and the row height; drawing shall remain in that cell without contour around the bid or the entire player group.
-- Normal contour marks the bonus after five consecutive eligible achievements; red contours mark penalty after five consecutive eligible misstatements. The colour of the contour follows the series adjustment, including when the aggregate total is opposite; the width and height of the rectangle shall be measured separately.
+- A diagonal red stroke marks a missed bid; an unknown outcome keeps the unmarked value and its own accessible description.
+- A rectangle belongs only in the affected seat’s `P` cell on the hand that pays the series. In Romanian modes with series enabled, the recorded hand delta must differ from ordinary scoring by exactly the configured bonus or penalty. One-card, unfinished and unknown hands do not earn a rectangle.
+- Five consecutive eligible successes pay a bonus; five consecutive eligible misses pay a penalty. A penalty uses a red outline, including when the displayed total stays positive. The description conveys the signed adjustment, including legacy asymmetric values.
 
 ## Verification of mechanism
 
 ### Adaptation to the window
 
-| Responsibility | Mechanism |
+| Responsibility | Android mechanism |
 |---|---|
-| The dialogue window | [HistoryDialogWindow](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryDialogWindow.java) follows the useful window protected from the system bars. The edges shall be proportionate and capped; the observer shall be removed at closure. |
-| Table width | [Grid](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryGridMetrics.java) extends proportionately the columns to the width available, with the same header borders and rows. Rounding debris does not leave an empty band. |
-| Minimum content | Full text measurement sets the compression limit. When the limit exceeds the window, the horizontal running shall retain the numbers and names without reducing the accessibility scale. |
-| Height | Headings and measured legend first receive space; removable rows occupy the rest without fixed ceiling. When a complete row is not in place, [container](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryContentScroll.java) allows the full content to run; a new measurement may return to fixed headers. |
-| Text and Markings | [Typography](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryTypography.java) keeps dimensions in spp. [diagonal](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/BidStrikeGeometry.java) draw in red over the missed bid and retain thickness when changing the text or outline of the series. |
+| Usable viewport | [HistoryDialogWindow](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryDialogWindow.java) follows the area inside system bars with capped margins. The size observer is removed when the dialog closes. |
+| Width and alignment | [Grid](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryGridMetrics.java) expands columns to the usable width. Bid and total widths are rounded once, and their sum aligns each player heading with the rows. Vertical dividers separate players. Measurement includes padding and the displayed totals, including zero and minus signs. |
+| Height and scrolling | [HistoryViewport](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryViewport.java) subtracts the measured headings and wrapped legend from the usable height. The legend stays outside horizontal scroll. Headers and rows move together horizontally. If a row cannot fit, [the scroll container](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryContentScroll.java) exposes the full dialog vertically and can return to fixed headers after resizing. |
+| Readable marks | [Typography](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryTypography.java) keeps scalable text. Preserve full names and digits with measured minima and horizontal scrolling. [Bid strike](../../whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/BidStrikeGeometry.java) preserves stroke thickness independently of text or series. The series frame measures width and height around the complete number and stays inside its cell. |
 
 ### Graphical components and samples
 
-The components check the closure of the hand, migration, corruption of the checkpoint and projection of all places. The external tracer replayer is eighty-in and checks the contract- point-total combination after reloading, with the identity and hash of the controlled entry.
-
-[Components of the totals displayed](../../whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/ScoreHistoryCumulativeComponentTest.java) face each historical balance and limit of the prefix known to 3–6 places, in RO/EN. [Measurement of columns](../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryMeasureComponentTest.java) uses the same visible value, including for the last row and last player.
-
-- [Streak components](../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistorySeriesComponentTest.java) plays legal games with controlled contracts and calculate balances and streak counters independently without calling the engine formula into the oracle; JSON restoration covers the bidding, playing and closing of the hand.
-- [Geometry of marking](../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/award/SeriesPointsFrameComponentTest.java) confronts the rectangle and the entire contour with cell boundaries at fractional density, long numbers and enlarged font; the pixels and Android font retain distinct native qualification.
-- [Test component raster](../../whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/ScoreHistoryCumulativeComponentTest.java) designs legal states through production geometry in a JVM image with controlled fonts. The difference between images with and without markings shall be only of the awarded `P` cells and contain the four sides; the red shall be checked after a penalty leaving the total positive.
-- [Recovery of history in images](../../whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/ScoreHistoryRecoveryRasterComponentTest.java) writes the JSON checkpoint in a file, reads it through the application code and compares PNG pixels before and after restoration, to 3–6 places, in RO/EN and with increased text. Check the historical markings in the bid, game and after closing another hand; do not deduct them from the current meter of the series.
-- [Adaptive grid](../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryGridMetricsComponentTest.java) verifies the use of width, measured minima, resizing and rounding. [Checks graphics](../../whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/ScoreHistoryResponsiveRasterComponentTest.java) composes policies in a controlled view and compares images separately with and without diagonal: only the failed bid cells can change, with red pixels and oblique direction.
-- The last hand and last eligible payment are distinct points: a final hand of a card does not receive a new mark but retains the previous payment in history; a program ending with an eligible hand may pay the series even in the last row. The raster window is limited to the existing program without accessing a row after the last hand.
+| Evidence | What it checks |
+|---|---|
+| Controlled scores and checkpoints | [Series component](../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistorySeriesComponentTest.java) uses an independent oracle for totals and series and restores bidding, play and score states. [Archive replay](../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/ArchivedScoreHistoryReplayTest.java) is opt-in and checks bid, delta and total after restoring the identified external input. |
+| Full values and markers | [Column measurements](../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryMeasureComponentTest.java) use the displayed totals, including the last row and seat. [Frame geometry](../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/award/SeriesPointsFrameComponentTest.java) checks fractional density, long numbers and enlarged text. [JVM raster](../../whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/ScoreHistoryCumulativeComponentTest.java) checks 3–6 seats in RO/EN, unknown values and differences confined to the marked `P` cells, including a penalty with a positive total. |
+| Resize and restoration | [Adaptive grid](../../whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryGridMetricsComponentTest.java) verifies width, minima and rounding. [Responsive raster](../../whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/ScoreHistoryResponsiveRasterComponentTest.java) confines bid-strike changes to missed bids. [Recovery raster](../../whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/ScoreHistoryRecoveryRasterComponentTest.java) compares the history before and after checkpoint restore, including the last eligible series hand. A final one-card hand keeps the earlier award without adding one on the final row. |
+| Web adapter | [Menu and history checks](../../atf-ui-browser/tests/menu-history.test.mjs) cover measured history layout and all-or-nothing application of appearance values. These checks cover the Web contract independently of the installed APK. |
+| Retained Android result | APK 0.27.0 passed one history/resume invocation with RO/EN headings on API 28 at `1080x1920@440`. Its Extent report has five inline PNGs, two at checkpoints. [Original receipt](../../release/0.27.0/reports/e2e/history-release-sanity/execution.json) · [Extent](../../release/0.27.0/reports/e2e/history-release-sanity/report.html) |
+| Retained Web boundary | The public Web dossier records its original browser evidence. The same-device APK/Chrome comparison is still `NOT_RUN`. [Web dossier](../../release/WEB/README.md) |
 
 [Engine](../../whist-lab-app/game-core/README.md) · [Persistence and interface](../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)

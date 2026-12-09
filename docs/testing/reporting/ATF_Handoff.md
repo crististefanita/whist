@@ -2,23 +2,27 @@
 
 ## Overview
 
-Handoff publishes results to an external store and separates execution, republication and acceptance of a declared scope. Every later publication retains the original execution identity.
+The handoff keeps the original execution, its offline republication and the acceptance decision identifiable in the external archive.
 
 ## Publication flow
 
 ```mermaid
 flowchart LR
-    TRACE[Original trace] -->|link to the descriptor| DESC[Explicit descriptor]
-    DESC -->|validates| CHECK[Integrity and scope]
-    CHECK -->|records immutably| ARCH[External record]
-    ARCH -->|updates atomically| POINTER[Pointer by scope]
+    INPUT["Explicit descriptor and original evidence"] --> CHECK["Verify identities, integrity and effective scope"]
+    CHECK -->|evidence or reason for omission| RECORD["Immutable run record"]
+    RECORD -->|newer completed attempt| ATTEMPT["Latest attempt"]
+    RECORD -->|newer and accepted for the scope| ACCEPTED["Latest accepted result"]
+    ATTEMPT --> INDEX["Navigation index"]
+    ACCEPTED --> INDEX
 ```
 
 <details>
 <summary><strong>Legend: publication and acceptance</strong></summary>
 
-- A record may describe success, failure or refusal of execution.
-- Acceptance requires the controls required for the declared scope; the mere existence of an HTML or passing JUnit result does not by default update the acceptance.
+- The descriptor binds the native JUnit invocation, application and original HTML. An attempt without HTML records its reason and the evidence available for that outcome.
+- The archive orders pointers by completion time and uses the run ID to break ties. An older republication preserves the original completion time.
+- A failed or refused attempt can move the attempt pointer. The accepted pointer requires a complete scope, passing checks and a recorded visual review.
+- The index provides links to the archived decisions and the latest audited execution.
 
 </details>
 
@@ -26,66 +30,82 @@ flowchart LR
 
 | Group | Responsibility |
 |---|---|
-| Identity | Run ID, source of republishing, package, scenario and declared/actual scope. |
-| Execution | Native verdict, captured beginning / end, temporal basis and limits. |
-| Application and sources | Identity of the installed binary, sources and libraries used. |
-| Content | HTML, manifest, checkpoints and associations of actions, observations and comparisons. |
-| Review | The checks required for the purpose, related to the hash of the inspected content. |
-
-Missing data remains explicitly marked. An estimated time, later reading identity or an interrupted transfer shall not become full original captures.
+| Identity | Run ID, original source run ID, package, scenario and requested/effective scope. |
+| Execution | Original verdict, known start and end, timing basis and limits. |
+| Application and sources | Installed APK identity, source snapshot and libraries identified on the classpath. |
+| Content | HTML hash, manifest, checkpoints and ownership of actions, observations and comparisons. |
+| Review | Scope-specific checks and the audit receipt bound to the exact HTML hash. |
 
 ## Identity and time of measurement
 
-The descriptor separates the data captured on execution from data checked during offline review. In [whist_ui_handoff.py](../../../atf-test-android/tools/whist_ui_handoff.py), a JAR identified in the native classpath may receive its hash only during review; that hash does not retrospectively become an execution-time observation.
+| Moment | What the record can attest |
+|---|---|
+| Original execution | JUnit verdict and duration, observed application identity and captured checkpoints. Mark missing observations explicitly. |
+| Report publication | The Android publisher computes a hash and obtains the associated text from the same read. |
+| Offline review | A classpath JAR hash obtained now belongs to `sha256AtOfflineReview`. The execution field remains unset when the original capture has no hash. |
+| Offline republication | The record preserves the source run and identifies the publication as `OFFLINE_REPUBLICATION`. |
 
-- Keep the moment and source of each identity, including when the original information is missing.
-- Correlate the interactive revision with the exact hash of the verified HTML.
-- Treat acceptance of the republication descriptor and a new Android execution as separate-purpose records.
+[Offline handoff implementation](../../../atf-test-android/tools/whist_ui_handoff.py)
 
 ## External name spaces
 
-| Contract | Meaning |
+| Location | Role |
 |---|---|
-| runs and metadata | Immutable records for each execution or republishing. |
-| latest-attempt by scope | The latest recorded attempt, including failure. |
-| latest-accepted by scope | The most recent acceptance that meets the scope criteria. |
-| public-trace | Observations permitted to the player, separate from the oracle’s post-game data. |
-| indexes | Navigation indexes, without authority to declare acceptance. |
+| `whist-lab/runs/<runId>` | Archived evidence and `metadata.json` for one run record. |
+| `whist-lab/scopes/<scope>/latest-attempt.json` | Most recent completed attempt for that scope, including a failed or refused attempt. |
+| `whist-lab/scopes/<scope>/latest-accepted.json` | Most recent accepted result for that scope. |
+| `public-trace.json` | Optional replay export with player observations and separate post-game oracle data. |
+| `indexes` | Generated navigation for the latest audited execution. |
 
 ## Operational invariants
 
-- A record identity is immutable; importing identical content again is idempotent.
-- Pointers are ordered by execution time, with one lock and atomic replacement.
-- Republishing an older run does not create a new execution, regardless of the copy time.
-- Scope and package define which results are comparable.
-- The data reserved for the oracle does not reach the Player's API.
-- The external root shall be transmitted explicitly, independently of the staging directory.
-- Automatic indexing refuses checkout destinations and does not rewrite editorial READMEs.
+- Give the archive root explicitly. Keep staging and generated indexes outside the checkout.
+- Import the same run ID again only with identical evidence and metadata. The archive checks both when a record already exists.
+- Publish under one lock and replace each pointer file atomically. Keep the requested scope, effective scope and package visible.
+- Keep post-game oracle data out of the player API. Keep generated indexes separate from editorial READMEs.
 
 ## Compact handoff and exceptions
 
-The target of handoff is an auditable HTML that includes mandatory information, full values and captures associated with each checkpoint. Do not keep duplicate final copies merely for navigation after their bytes are embedded. A directory or ZIP of required annexes does not make the HTML standalone.
+```mermaid
+flowchart LR
+    ORIGINAL["Captured evidence and checkpoint owners"] --> INLINE["Standalone HTML with full values and PNGs"]
+    INLINE --> REVIEW["Detached HTML and integrity checks"]
+    REVIEW -->|identical embedded copy| REMOVE["Eligible to remove duplicate"]
+    REVIEW -->|unique evidence or separate purpose| KEEP["Retain with reason and identity"]
+```
 
-| Content | Retention policy |
+<details>
+<summary><strong>Legend: what the report must carry</strong></summary>
+
+- Include full verdict inputs, comparisons, observations and available captures under their owning checkpoint.
+- Verify identical bytes and offline access from the detached HTML before removing an embedded duplicate.
+- Preserve unique annexes from historical runs and diagnostic material with a stated purpose. Keep any outstanding dependency explicit in feedback.
+- Use the index and integrity manifest to locate and verify evidence. Keep the required evidence itself in the report.
+
+</details>
+
+| Producer | What goes into the handoff |
 |---|---|
-| Mandatory data of the verdict | Body accessible in HTML with identity and association; a hash or file name does not replace content. |
-| Identical copy incorporated | Delete only after the byte-for-byte comparison and detached-report verification. |
-| Diagnosis or auxiliary result for separate purposes | Preserved for specific reasons, consumer or diagnostic question and identity; cannot hide any information necessary for HTML audit. |
-| Distribution metadata | The index and integrity manifest remain compact, with verifiable role for navigation or governance; do not substitute the input, comparison or comments accessible in HTML. |
-| Evidence unit still external | Preserved until full publication; dependency remains explicit in feedback. |
+| [Android publisher](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisher.java) | Inline PNGs, manifest and supported captured text, owned by the relevant checkpoint or run. |
+| [Migrated component suites](../components/ATF_DisplayComponents.md#families-using-the-same-audit) | Captured inputs and comparisons. Selections without an adapter retain their separate audit scope. |
+| [Web publisher](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) | Original browser observations and their inline images. An Android comparison requires paired input from the device. |
 
-[Android publisher](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisher.java) includes PNGs, manifests and text bodies provided or declared by checkpoints. [Migrated component suites](../components/ATF_DisplayComponents.md#families-using-the-same-audit) includes inputs and comparisons captured; selections without adaptor keep the audit qualification distinct.
+[Detached audit contract](ATF_Audit.md)
 
-- **History:** older native reports retain unique annexes not yet qualified for removal; changing the publisher does not update historical reports.
-- **Observation time:** the hash and body come from the same publication-time read, separately from Android execution and later review.
-- **Admission:** [the audit contract](ATF_Audit.md) requires qualification of each producer's inventory, bytes and associations before unique evidence is removed.
+## Reading the recorded results
+
+| Archive | Verified scope | Where to check |
+|---|---|---|
+| Signed APK 0.27.0 | Seven passing Android E2E flows on API 28. The responsive receipt records `1080x1920@440`, four checkpoint PNGs and seven inline PNGs in total. | [Android E2E index](../../../release/0.27.0/reports/e2e/README.md) · [Responsive receipt](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
+| Web table sanity | Two one-card hands in Romanian, manual then AutoGame, in Edge mobile emulation at 393 × 819 and page scale 1.25. | [Web dossier](../../../release/WEB/README.md) · [Original browser receipt](../../../release/WEB/e2e/table-sanity/execution.json) |
+| Same-device APK and Chrome | The archived Web dossier keeps paired native acceptance open. | [Comparison criteria](../../feedback/platform/ATF_UiBrowser.md) |
 
 ## Execution and limits
 
 | Implementation | Contract and limit |
 |---|---|
-| [whist_ui_handoff.py](../../../atf-test-android/tools/whist_ui_handoff.py) | Implement offline republishing with external descriptor and root. Its record type cannot claim a new Android execution. |
-| [WhistExtentFeedback](../../../atf-test-android/src/main/java/atf/android/whist/evidence/WhistExtentFeedback.java) | Publish the index of an audited run in the external index directory. The Handoff root and index directory are configurable; the source directory is not a valid destination. |
-| [Handoff components](../../../atf-test-android/tools/test_whist_ui_handoff.py) | Check the refusal of corrupt data and the preservation of accepted pointers after failure or republication of an older run. The Java index identifies the last published audit; acceptance comes from the scope descriptor and pointer, even when the latest attempt failed. |
+| [whist_ui_handoff.py](../../../atf-test-android/tools/whist_ui_handoff.py) | Republishes existing evidence offline from an explicit descriptor and archive root. |
+| [WhistExtentFeedback](../../../atf-test-android/src/main/java/atf/android/whist/evidence/WhistExtentFeedback.java) | Updates the external navigation index after audit. Acceptance comes from the scope record and its pointer. |
+| [Handoff components](../../../atf-test-android/tools/test_whist_ui_handoff.py) | Check immutable imports and the accepted pointer after a later failure or an older republication. |
 
-[Publication architecture](README.md) · [Android contract](ATF_Android.md) · [criteria for handoff](../../feedback/ATF_Reporting.md)
+[Publication architecture](README.md) · [Android contract](ATF_Android.md) · [Handoff criteria](../../feedback/ATF_Reporting.md)

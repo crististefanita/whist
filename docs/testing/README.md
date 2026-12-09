@@ -36,6 +36,7 @@ Start with the risk to a Whist contract. The [Testing strategy](ATF_TestingStrat
 | What can I check about the display without the emulator? | [Display components](components/ATF_DisplayComponents.md) |
 | How do I check the game, geometry and gestures in the browser? | [Adapter and Playwright Components](../platform/ATF_BrowserPresentation.md#verification) |
 | How do APK and Web reuse every-seat phase assertions? | [Shared table continuity](components/ATF_TableContinuity.md) |
+| How do I verify score history across Android and Web? | [Shared score history and archived evidence](../game/ATF_ScoreHistory.md) |
 | How do I audit Gradle components without parallel reports? | [Gradle capture and collections](components/ATF_GradleComponents.md) |
 
 ## From property to result
