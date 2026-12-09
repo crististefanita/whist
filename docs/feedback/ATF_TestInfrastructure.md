@@ -47,6 +47,8 @@ The [RAG resume contract](../testing/execution/ATF_QualificationExecution.md#res
 
 Reuse checks both the dependency topology and the reader body seals. If either check fails, selection keeps every ATF collection.
 
+Allow two minutes per proof JVM and five per batch wrapper. The controlled exit codes, failed-body replay and original report checks still decide the result.
+
 ## Executable product documentation
 
 <a id="spec-01"></a>
@@ -174,6 +176,26 @@ testChanges:
     paths:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
+  - id: ATF-FIXTURE-DEADLINES-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Keep proof recovery bounded on the Windows host, where a successful isolated proof exceeded its former 60-second budget.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
+  - id: ATF-FIXTURE-DEADLINES-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Keep proof recovery bounded on the Windows host, where a successful isolated proof exceeded its former 60-second budget.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
 ```
 
 </details>

@@ -25,6 +25,7 @@ import org.junit.jupiter.api.io.TempDir;
 class TestChangeBatchRecoveryComponentTest {
     private static final List<String> IDS = List.of("FIRST-CONTROL", "SECOND-CONTROL");
     private static final ObjectMapper JSON = new ObjectMapper();
+    private static final Duration BATCH_DEADLINE = Duration.ofMinutes(5);
     @TempDir Path scratch;
 
     @Test void mixedBatchRecoveryExecutesOnlyTheFailedBodyAndPreservesOriginalReports(ComponentInputs inputs) throws Exception {
@@ -137,9 +138,10 @@ class TestChangeBatchRecoveryComponentTest {
                         "ATF_TEST_BATCH_ROOT", scratch.toString(), "ATF_TEST_BATCH_OUTPUT", output.toString(),
                         "ATF_TEST_BATCH_PREVIOUS", previous.isEmpty() ? "" : scratch.resolve(previous).toString(),
                         "ATF_TEST_BATCH_JAVA", Path.of(System.getProperty("java.home"), "bin/java.exe").toString(),
-                        "ATF_TEST_BATCH_CLASSPATH", System.getProperty("java.class.path")), Duration.ofMinutes(3), true);
+                        "ATF_TEST_BATCH_CLASSPATH", System.getProperty("java.class.path")), BATCH_DEADLINE, true);
         } finally {
-            var observation = new StringBuilder("budgetSeconds=180; elapsedNanos=").append(System.nanoTime() - started);
+            var observation = new StringBuilder("budgetSeconds=%d; elapsedNanos=%d".formatted(
+                    BATCH_DEADLINE.toSeconds(), System.nanoTime() - started));
             for (String id : IDS) {
                 Path log = output.resolve(id + ".log");
                 if (Files.isRegularFile(log)) observation.append("\n").append(id).append(": ").append(Files.readString(log));

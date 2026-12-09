@@ -147,7 +147,7 @@ class StaticProofRecoveryComponentTest {
                 "-Xmx256m", "-XX:ActiveProcessorCount=2", "-cp", System.getProperty("java.class.path"),
                 ProofRecoveryFixture.class.getName(), root.toString(), attempt));
         if (previous != null) command.add(previous);
-        return CommandProcess.execute(command, Map.of(), Duration.ofSeconds(60), false);
+        return CommandProcess.execute(command, Map.of(), Duration.ofMinutes(2), false);
     }
 
     private long count(String name) throws Exception { return Files.readAllLines(root.resolve(name + ".count")).size(); }
