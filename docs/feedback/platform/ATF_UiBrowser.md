@@ -18,6 +18,15 @@ Acceptanța în Chrome Android pe același dispozitiv rămâne deschisă; emular
 | WEB-07 | Cel mult două mâini românești 1–8–1 cu patru locuri, de la același checkpoint legal în APK și Chrome pe Android. | Compară mutările legale, actorul, ultima carte și colectarea, scorul și istoricul cu ajustări. Verifică setările, Realizările, Joacă din nou și reluarea după redeschidere în RO/EN, cu text normal și mărit. |
 | WEB-11 | Mâna maximă în Chrome Android la 360 × 800 și 414 × 896, cu text mărit. | Confirmă accesul la toate cele 17 cărți, inclusiv la A, K, Q, J și `10`. Compară glifele în mână, pe masă și la colectare, inclusiv în browser fără `font-variant-emoji`. Componenta comună verifică și text-presentation pentru fiecare pereche rang/simbol, atât în mână, cât și în forma compactă de pe masă; aceasta nu înlocuiește acceptanța redării native în Chrome. |
 
+### Dovezi rămase pe API 28
+
+| Pas | Dovadă de păstrat |
+|---|---|
+| Verificarea intrărilor | APK-ul 0.27.0 publicat corespunde hash-ului din manifest. Refolosește fluxurile Android pe APK-ul semnat și proba Web arhivată în domeniile lor originale. [Dosar APK](../../../release/0.27.0/README.md) · [Dosar Web](../../../release/WEB/README.md) |
+| Admiterea dispozitivului | Folosește emulatorul API 28 existent și un utilizator Android temporar. Ultimul preflight din VM a primit resetarea conexiunii de la serverul ADB al gazdei, iar legătura ADB directă a rămas în starea `offline`. Nu s-au produs capturi pe același dispozitiv. |
+| Compararea traseelor lipsă | Încarcă același checkpoint legal în ambii clienți. Refolosește rolurile ordonate pentru licitație, joc, scor și revenirea controlului. Măsoară viewport-ul real și textul mărit în RO și EN. Folosește cazul legal de mână lungă pentru verificarea distinctă cu 17 cărți. [Planul sanity](../../../config/table-sanity-plan.json) · [Checkpoint-uri de test](../../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
+| Publicarea observației pereche | Înregistrează hash-ul APK-ului, versiunea Chrome, profilul de afișaj și identitatea checkpoint-ului lângă fiecare aserțiune pereche. Publică `paired-android.json` prin publicatorul Extent existent, cu PNG-uri inline. Raportul Web arhivat rămâne E2E-ul principal. [Publicator](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
+
 Folosiți același profil util și documentați densitatea, scara textului, limba, versiunea browserului și hash-ul APK-ului. Comparați geometria după zonele rezervate sistemului. Înregistrați separat rotunjirea marginilor, măsurarea fonturilor și zonele interactive. [Matricea de afișaj](../../testing/reporting/ATF_Display.md)
 
 Deciziile AI, seriile și Jocul la 0 se extind prin componente cu oracol de domeniu. Oracolul de continuitate fără capturi verifică mâini consecutive de 8, 5 și 1 carte pentru trei până la șase locuri, respinge deplasarea de un pixel într-o mână ulterioară și nu acceptă depunerea AI drept dovadă pentru eliminarea unei cărți din mâna jucătorului. Capturile și interacțiunile fizice rămân în selecția vizuală. [Strategia de testare](../../testing/README.md)
