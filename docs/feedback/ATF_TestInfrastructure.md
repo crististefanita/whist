@@ -45,6 +45,8 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 Contractul de [reluare RAG](../testing/execution/ATF_QualificationExecution.md#reluarea-etapelor-validate) deține checkpoint-urile și reutilizarea snapshot-ului. Cronologiile concrete aparțin dosarului extern al execuției.
 
+Reutilizarea verifică topologia dependențelor și sigiliile cititorilor. Dacă o verificare eșuează, selecția păstrează toate colecțiile ATF.
+
 ## Documentația executabilă a produsului
 
 <a id="spec-01"></a>
@@ -152,6 +154,26 @@ testChanges:
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - whist-lab-app/app/build.gradle
+  - id: ATF-DEPENDENCY-READERS-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Sigilează graful ATF și conținutul cititorilor pentru ca reutilizarea să păstreze exact colecțiile admise.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: ATF-DEPENDENCY-READERS-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Sigilează graful ATF și conținutul cititorilor pentru ca reutilizarea să păstreze exact colecțiile admise.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
 ```
 
 </details>
