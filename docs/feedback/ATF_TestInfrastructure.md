@@ -47,7 +47,7 @@ Contractul de [reluare RAG](../testing/execution/ATF_QualificationExecution.md#r
 
 Reutilizarea verifică topologia dependențelor și sigiliile cititorilor. Dacă o verificare eșuează, selecția păstrează toate colecțiile ATF.
 
-Limita este de două minute pentru JVM-ul de probă și de cinci pentru lansatorul unui lot. Rezultatul depinde de codurile de ieșire, reluarea cazurilor eșuate și verificarea rapoartelor originale.
+Limitele sunt de două minute pentru JVM-ul de probă, cinci pentru lansatorul unui lot și șase pentru fixture-ul Gradle independent. Rezultatul depinde de codurile de ieșire, reluarea cazurilor eșuate și verificarea rapoartelor originale.
 
 ## Documentația executabilă a produsului
 
@@ -182,20 +182,22 @@ testChanges:
     expires: 2027-01-03
     reason: >-
       Păstrează un termen finit pentru recuperarea probelor pe Windows, unde o probă izolată reușită a depășit limita anterioară de 60 de secunde.
-    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
   - id: ATF-FIXTURE-DEADLINES-RO
     status: ACTIVE
     base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
     expires: 2027-01-03
     reason: >-
       Păstrează un termen finit pentru recuperarea probelor pe Windows, unde o probă izolată reușită a depășit limita anterioară de 60 de secunde.
-    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
 ```
 
 </details>

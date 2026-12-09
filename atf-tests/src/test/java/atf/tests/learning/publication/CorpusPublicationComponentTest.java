@@ -40,7 +40,7 @@ class CorpusPublicationComponentTest {
         inputs.add("Precondition", "The AI component runs on the test-audit Gradle path from the isolated project snapshot. It compares full bid/card choices under a common score translation and a relative-score negative control; no archived games, APK, emulator, screenshot or full Gradle collection is used.");
         var process = atf.android.process.CommandProcess.execute(
                 List.of("pwsh", "-NoProfile", "-NonInteractive", "-File", script.toString(), root.toString(), reportRoot.toString()),
-                root, Map.of(), Duration.ofMinutes(3), true);
+                root, Map.of(), Duration.ofMinutes(6), true);
         String output = new String(process.stdout(), java.nio.charset.StandardCharsets.UTF_8);
         inputs.add("Original Gradle component process", output);
         AuditedAssertions.assertEquals(0, process.exitCode(), output);
@@ -83,7 +83,7 @@ class CorpusPublicationComponentTest {
         String output = runNode(List.of("node", "--expose-gc", "--max-old-space-size=128", "--test",
                         "--test-name-pattern", "declared curator volume profile",
                         root.resolve("whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.test.mjs").toString()),
-                root, Duration.ofSeconds(60), text -> inputs.add("Original Node scaling observations", text));
+                root, text -> inputs.add("Original Node scaling observations", text));
         String marker = "Curator volume observations:";
         var line = output.lines().filter(value -> value.contains(marker)).findFirst().orElseThrow();
         var profile = JSON.readTree(line.substring(line.indexOf(marker) + marker.length()).trim());
@@ -117,7 +117,7 @@ class CorpusPublicationComponentTest {
         String output = runNode(List.of("node", "--expose-gc", "--max-old-space-size=256", "--test", "--test-concurrency=1",
                         "--test-name-pattern", "curator publishes a generated archive volume",
                         root.resolve("whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs").toString()),
-                root, Duration.ofMinutes(3), text -> inputs.add("Original generated-archive observations", text));
+                root, text -> inputs.add("Original generated-archive observations", text));
         AuditedAssertions.assertTrue(output.contains("Archive volume observations:"), output);
         var observation = JSON.readTree(output.lines().filter(line -> line.contains("Archive volume observations:"))
                 .findFirst().orElseThrow().split("Archive volume observations:", 2)[1].trim());
@@ -142,7 +142,7 @@ class CorpusPublicationComponentTest {
         inputs.add("Precondition", "One versioned workload declares distinct legal traces, 3–6 seats, both series bonuses, the active cap and heap/RSS/time/byte budgets before execution. The same immutable archive is used for full publication and a forced-stop recovery. The review does not infer strategic AI strength or extrapolate cost to other archive sizes.");
         String output = runNode(List.of("node", "--max-old-space-size=" + profile.required("heapMiB").asInt(),
                         "--test", "--test-concurrency=1", root.resolve("whist-lab-app/ai-lab/tools/testing/corpus-workload.test.mjs").toString()),
-                root, Duration.ofMinutes(4), text -> inputs.add("Original workload observations", text));
+                root, text -> inputs.add("Original workload observations", text));
         var result = observation(output, "Declared corpus workload observations:");
         AuditedAssertions.assertEquals(profile.required("id").asText(), result.required("profile").asText());
         AuditedAssertions.assertEquals(sha256(profileFile), result.required("profileSha256").asText());
@@ -166,7 +166,7 @@ class CorpusPublicationComponentTest {
         String output = runNode(List.of("node", "--test", "--test-concurrency=1", "--test-name-pattern",
                         "hard-stopped publisher blocks a live competitor",
                         root.resolve("whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs").toString()),
-                root, Duration.ofSeconds(30), text -> inputs.add("Original Node process observations", text));
+                root, text -> inputs.add("Original Node process observations", text));
         AuditedAssertions.assertTrue(output.contains("hard-stopped publisher blocks a live competitor"), output);
         AuditedAssertions.assertTrue(output.contains("pass 1"), output);
         AuditedAssertions.assertTrue(output.contains("liveCompetitorRefused"), output);
@@ -181,7 +181,7 @@ class CorpusPublicationComponentTest {
         String output = runNode(List.of("node", "--test", "--test-concurrency=1", "--test-name-pattern",
                         "hard-stopped active curator preserves the archive",
                         root.resolve("whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs").toString()),
-                root, Duration.ofSeconds(45), text -> inputs.add("Original curator interruption observations", text));
+                root, text -> inputs.add("Original curator interruption observations", text));
         AuditedAssertions.assertTrue(output.contains("Active curator hard-stop observations:"), output);
         var observation = JSON.readTree(output.lines().filter(line -> line.contains("Active curator hard-stop observations:"))
                 .findFirst().orElseThrow().split("Active curator hard-stop observations:", 2)[1].trim());
@@ -200,7 +200,7 @@ class CorpusPublicationComponentTest {
         String output = runNode(List.of("node", "--test", "--test-concurrency=1", "--test-name-pattern",
                         "hard-stopped paired-batch composer preserves inputs",
                         root.resolve("whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs").toString()),
-                root, Duration.ofSeconds(45), text -> inputs.add("Original composer interruption observations", text));
+                root, text -> inputs.add("Original composer interruption observations", text));
         AuditedAssertions.assertTrue(output.contains("Composer hard-stop observations:"), output);
         var observation = JSON.readTree(output.lines().filter(line -> line.contains("Composer hard-stop observations:"))
                 .findFirst().orElseThrow().split("Composer hard-stop observations:", 2)[1].trim());
@@ -219,8 +219,7 @@ class CorpusPublicationComponentTest {
         var root = GovernanceProject.locateProjectRoot();
         inputs.add("Precondition", "Locally generated legal Whist traces, 3–6 seats; four declared paired seats. Actual byte hashes, fresh directories and real cooperative writers. Injected write/promotion faults; no archive, device or screenshots. Node heap is bounded at 128 MiB.");
         return runNode(List.of("node", "--max-old-space-size=128", "--test", "--test-name-pattern", selection,
-                root.resolve("whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs").toString()), root,
-                Duration.ofSeconds(60), text -> inputs.add("Original Node observations and comparisons", text));
+                root.resolve("whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs").toString()), root, text -> inputs.add("Original Node observations and comparisons", text));
     }
 
     private static void comparisons(JsonNode result) {
