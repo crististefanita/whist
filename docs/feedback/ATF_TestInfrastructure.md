@@ -43,11 +43,9 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 | Android | Măsurați separat așteptarea rezervării, pregătirea profilului, transportul și fluxul. Confruntați fereastra activă pentru a atribui corect întreruperile terțe. [Acceptanța Android](platform/ATF_Android.md) |
 | Rapoarte | Calificați costul colectării și predării separat de execuție, la același inventar de invocări. [Registrul raportării](ATF_Reporting.md) |
 
-Contractul de [reluare RAG](../testing/execution/ATF_QualificationExecution.md#reluarea-etapelor-validate) deține checkpoint-urile și reutilizarea snapshot-ului. Cronologiile concrete aparțin dosarului extern al execuției.
-
-Reutilizarea verifică topologia dependențelor și sigiliile cititorilor. Dacă o verificare eșuează, selecția păstrează toate colecțiile ATF.
-
-Limitele sunt de două minute pentru JVM-ul de probă, cinci pentru lansatorul unui lot și șase pentru fixture-ul Gradle independent. Rezultatul depinde de codurile de ieșire, reluarea cazurilor eșuate și verificarea rapoartelor originale.
+- **Checkpoint-uri.** Păstrați duratele măsurate în dosarul execuției. [Contractul de reluare RAG](../testing/execution/ATF_QualificationExecution.md#reluarea-etapelor-validate)
+- **Reutilizare.** Verificați topologia și sigiliile cititorilor. O verificare eșuată selectează toate colecțiile ATF.
+- **Limite.** JVM de probă 2 min · lot 5 min · Gradle independent 6 min. Verificați codurile de ieșire, reluările și rapoartele originale.
 
 ## Documentația executabilă a produsului
 
