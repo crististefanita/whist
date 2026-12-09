@@ -14,6 +14,33 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 [Verificarea locală a perechii](../../atf-tests/tools/check-current-documentation-editions.mjs) respinge modificările nerevizuite ale prozei românești și înregistrările de revizie diferite. Închide criteriul după ce [workflow-ul de documentație](../../.github/workflows/whist-documentation-editions.yml) raportează PASS în GitHub Actions pentru commiturile promovate în engleză și română.
 
+<details>
+<summary><strong>Admiterea schimbării testelor pentru workflow-ul de documentație</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-01-CURRENT-EDITIONS-EN
+    status: ACTIVE
+    base: 8cfafc7d3979dae6c5a61628a5817c63e7b6eca3
+    expires: 2027-01-03
+    reason: Califică revizia bilingvă curentă pe ambele ramuri publicate. Acceptă perechea identică și respinge modificarea prozei în engleză sau română și înregistrările de revizie diferite.
+    proof: 'node --test atf-tests/tools/documentation-editions.test.mjs atf-tests/tools/check-current-documentation-editions.test.mjs'
+    paths:
+      - .github/workflows/whist-documentation-editions.yml
+      - atf-tests/tools/check-current-documentation-editions.test.mjs
+  - id: DOC-01-CURRENT-EDITIONS-RO
+    status: ACTIVE
+    base: 36c63a9331b323c4e1b6c93519310bbb4874519b
+    expires: 2027-01-03
+    reason: Califică revizia bilingvă curentă pe ambele ramuri publicate. Acceptă perechea identică și respinge modificarea prozei în engleză sau română și înregistrările de revizie diferite.
+    proof: 'node --test atf-tests/tools/documentation-editions.test.mjs atf-tests/tools/check-current-documentation-editions.test.mjs'
+    paths:
+      - .github/workflows/whist-documentation-editions.yml
+      - atf-tests/tools/check-current-documentation-editions.test.mjs
+```
+
+</details>
+
 ## Guvernanța limbii surselor
 
 [Contractul limbii implementării](../governance/source/ATF_SourceLanguage.md) deține inventarul surselor, controalele lexicale revizuite, limitele datelor localizate și revizia semantică obligatorie.
