@@ -45,6 +45,8 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 The [RAG resume contract](../testing/execution/ATF_QualificationExecution.md#resume-validated-steps) defines checkpoints and snapshot reuse. Concrete execution timelines belong to the external run dossier.
 
+Reuse checks both the dependency topology and the reader body seals. If either check fails, selection keeps every ATF collection.
+
 ## Executable product documentation
 
 <a id="spec-01"></a>
@@ -152,6 +154,26 @@ testChanges:
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - whist-lab-app/app/build.gradle
+  - id: ATF-DEPENDENCY-READERS-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Seal the observed ATF graph and reader bodies so component reuse retains exactly the admitted consumers.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: ATF-DEPENDENCY-READERS-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Seal the observed ATF graph and reader bodies so component reuse retains exactly the admitted consumers.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
 ```
 
 </details>
