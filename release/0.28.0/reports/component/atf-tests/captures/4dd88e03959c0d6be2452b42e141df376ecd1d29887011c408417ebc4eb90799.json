@@ -1,0 +1,201 @@
+{
+  "identity" : {
+    "testClass" : "SchemaBudgetComponentTest",
+    "testPackage" : "atf.tests.contracts.validation",
+    "scenario" : "excessiveInputsAndRepeatedRulesFailClosedUnderBothPolicies(ComponentInputs)",
+    "method" : "excessiveInputsAndRepeatedRulesFailClosedUnderBothPolicies",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "excessiveInputsAndRepeatedRulesFailClosedUnderBothPolicies [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.validation.SchemaBudgetComponentTest]/[method:excessiveInputsAndRepeatedRulesFailClosedUnderBothPolicies(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Precondition",
+    "value" : "Independent literal boundaries: depth 64, 16384 nodes, 1048576 UTF-16 text units and 200000 work steps per evaluation. Limit refusals are comparisons, not truncated successful evaluations."
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=4; instance characters=131; warning=false; status=FAIL; actual=instance: JSON Schema budget exceeded (depth, maximum 64)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=4; instance characters=32769; warning=false; status=FAIL; actual=instance: JSON Schema budget exceeded (nodes, maximum 16384)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=4; instance characters=1048579; warning=false; status=FAIL; actual=instance: JSON Schema budget exceeded (text units, maximum 1048576)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=143; instance characters=4; warning=false; status=FAIL; actual=schema: JSON Schema budget exceeded (depth, maximum 64)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=3900; instance characters=1; warning=false; status=FAIL; actual=evaluation: JSON Schema budget exceeded (steps, maximum 200000)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=3516; instance characters=2401; warning=false; status=FAIL; actual=evaluation: JSON Schema budget exceeded (steps, maximum 200000)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=4; instance characters=131; warning=true; status=WARNING; actual=instance: JSON Schema budget exceeded (depth, maximum 64)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=4; instance characters=32769; warning=true; status=WARNING; actual=instance: JSON Schema budget exceeded (nodes, maximum 16384)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=4; instance characters=1048579; warning=true; status=WARNING; actual=instance: JSON Schema budget exceeded (text units, maximum 1048576)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=143; instance characters=4; warning=true; status=WARNING; actual=schema: JSON Schema budget exceeded (depth, maximum 64)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=3900; instance characters=1; warning=true; status=WARNING; actual=evaluation: JSON Schema budget exceeded (steps, maximum 200000)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=3516; instance characters=2401; warning=true; status=WARNING; actual=evaluation: JSON Schema budget exceeded (steps, maximum 200000)"
+  }, {
+    "name" : "Compared evaluation",
+    "value" : "schema characters=4; instance characters=4; warning=false; status=PASS; actual=schema matched"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "excessiveInputsAndRepeatedRulesFailClosedUnderBothPolicies(ComponentInputs)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.validation.SchemaBudgetComponentTest]/[method:excessiveInputsAndRepeatedRulesFailClosedUnderBothPolicies(atf.android.evidence.component.ComponentInputs)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "FAIL",
+      "actual" : "FAIL",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:46",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "FAIL",
+      "actual" : "FAIL",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:47",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "FAIL",
+      "actual" : "FAIL",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:48",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "FAIL",
+      "actual" : "FAIL",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:49 · Annotation and unvisited data cannot bypass structural admission",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "FAIL",
+      "actual" : "FAIL",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:50 · Schema prevalidation shares the work budget",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "FAIL",
+      "actual" : "FAIL",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:51 · Repeated property scans consume work even when no instance field matches",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "WARNING",
+      "actual" : "WARNING",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:46",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "WARNING",
+      "actual" : "WARNING",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:47",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "WARNING",
+      "actual" : "WARNING",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:48",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "WARNING",
+      "actual" : "WARNING",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:49 · Annotation and unvisited data cannot bypass structural admission",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "WARNING",
+      "actual" : "WARNING",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:50 · Schema prevalidation shares the work budget",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "WARNING",
+      "actual" : "WARNING",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SchemaBudgetComponentTest.java:51 · Repeated property scans consume work even when no instance field matches",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:63 · Strict and warning policies retain the evaluated comparison",
+      "expected" : "PASS",
+      "actual" : "PASS",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · SchemaBudgetComponentTest.java:53 · A rejected evaluation cannot poison the next one",
+      "expected" : "schema matched",
+      "actual" : "schema matched",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 290821700,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

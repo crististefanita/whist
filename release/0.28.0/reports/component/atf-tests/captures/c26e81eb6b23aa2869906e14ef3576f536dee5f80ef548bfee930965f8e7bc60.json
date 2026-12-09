@@ -1,0 +1,97 @@
+{
+  "identity" : {
+    "testClass" : "MavenCoverageProfileComponentTest",
+    "testPackage" : "atf.tests.governance.source.quality.coverage",
+    "scenario" : "rejectsActivationStaleDataFilteringAndIncompleteReports(Path, ComponentInputs)",
+    "method" : "rejectsActivationStaleDataFilteringAndIncompleteReports",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "rejectsActivationStaleDataFilteringAndIncompleteReports [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest]/[method:rejectsActivationStaleDataFilteringAndIncompleteReports(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Negative controls",
+    "value" : "Implicit activation, floating version, merged cohorts, filtered classes, lost memory options, missing XML"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "rejectsActivationStaleDataFilteringAndIncompleteReports(Path, ComponentInputs)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest]/[method:rejectsActivationStaleDataFilteringAndIncompleteReports(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:44 · The fixture changes the live declaration for COVERAGE-MODE",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:47 · The altered profile is rejected with COVERAGE-MODE",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:44 · The fixture changes the live declaration for COVERAGE-VERSION",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:47 · The altered profile is rejected with COVERAGE-VERSION",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:44 · The fixture changes the live declaration for COVERAGE-CAPTURE",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:47 · The altered profile is rejected with COVERAGE-CAPTURE",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:44 · The fixture changes the live declaration for COVERAGE-CAPTURE",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:47 · The altered profile is rejected with COVERAGE-CAPTURE",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:44 · The fixture changes the live declaration for COVERAGE-FORK",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:47 · The altered profile is rejected with COVERAGE-FORK",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:44 · The fixture changes the live declaration for COVERAGE-REPORT",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · MavenCoverageProfileComponentTest.java:47 · The altered profile is rejected with COVERAGE-REPORT",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · MavenCoverageProfileComponentTest.java:51 · Restoring the live profile repairs all controls",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 174847100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

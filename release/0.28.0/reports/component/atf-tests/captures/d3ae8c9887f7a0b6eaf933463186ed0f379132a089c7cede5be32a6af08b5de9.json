@@ -1,0 +1,54 @@
+{
+  "identity" : {
+    "testClass" : "GradleAuditGovernanceTest",
+    "testPackage" : "atf.tests.governance.source.gradle",
+    "scenario" : "gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners()",
+    "method" : "gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners()]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:200",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:202",
+      "expected" : "[missing Gradle owner: beta.UnitTest]",
+      "actual" : "[missing Gradle owner: beta.UnitTest]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:204",
+      "expected" : "[duplicate Gradle owner: alpha.ComponentTest]",
+      "actual" : "[duplicate Gradle owner: alpha.ComponentTest]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:206",
+      "expected" : "[unknown Gradle layer: alpha.ComponentTest=integration]",
+      "actual" : "[unknown Gradle layer: alpha.ComponentTest=integration]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:208",
+      "expected" : "[unknown Gradle owner: obsolete.Test]",
+      "actual" : "[unknown Gradle owner: obsolete.Test]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 1949800,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

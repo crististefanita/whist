@@ -1,0 +1,34 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeReviewComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "releasePackageNamesRemainProtectedWhileTheRootReleasePayloadIsGenerated(Path)",
+    "method" : "releasePackageNamesRemainProtectedWhileTheRootReleasePayloadIsGenerated",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "releasePackageNamesRemainProtectedWhileTheRootReleasePayloadIsGenerated [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:releasePackageNamesRemainProtectedWhileTheRootReleasePayloadIsGenerated(java.nio.file.Path)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "releasePackageNamesRemainProtectedWhileTheRootReleasePayloadIsGenerated(Path)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:releasePackageNamesRemainProtectedWhileTheRootReleasePayloadIsGenerated(java.nio.file.Path)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeReviewComponentTest.java:87 · Output directory names inside Java package paths must not hide new release-tools code",
+      "expected" : "[TEST-CHANGE-UNCOVERED: A release-tools/src/main/java/atf/release/tools/ReleaseToolsCli.java (base 6c674ed555043e53b0e222b022da041e73d405d2)]",
+      "actual" : "[TEST-CHANGE-UNCOVERED: A release-tools/src/main/java/atf/release/tools/ReleaseToolsCli.java (base 6c674ed555043e53b0e222b022da041e73d405d2)]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 19472161300,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

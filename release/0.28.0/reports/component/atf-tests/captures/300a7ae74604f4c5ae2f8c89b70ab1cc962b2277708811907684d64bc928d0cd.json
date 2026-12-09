@@ -1,0 +1,50 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeReviewComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "fullDiffSeesCommittedStagedUnstagedUntrackedAndIgnoredTestPaths(Path)",
+    "method" : "fullDiffSeesCommittedStagedUnstagedUntrackedAndIgnoredTestPaths",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "fullDiffSeesCommittedStagedUnstagedUntrackedAndIgnoredTestPaths [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:fullDiffSeesCommittedStagedUnstagedUntrackedAndIgnoredTestPaths(java.nio.file.Path)]"
+  }, {
+    "name" : "Full comparison value — EXPECTED — assertEquals · TestChangeReviewComponentTest.java:209",
+    "value" : "[TEST-CHANGE-UNCOVERED: A nested/module/src/test/java/demo/Test nou ș.java (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: A whist-lab-app/app/src/androidTest/java/demo/Ignored.java (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: A whist-lab-app/card-table-core/src/unitTest/java/UnitTest.java (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: A whist-lab-app/test-audit/src/testFixtures/resources/replay.json (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: D nested/module/src/test/java/demo/Old Test.java (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: M nested/module/src/test/resources/settings.json (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: M pom.xml (base 92b092039ff72fd7704133ca17887416b612e134)]"
+  }, {
+    "name" : "Full comparison value — ACTUAL — assertEquals · TestChangeReviewComponentTest.java:209",
+    "value" : "[TEST-CHANGE-UNCOVERED: A nested/module/src/test/java/demo/Test nou ș.java (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: A whist-lab-app/app/src/androidTest/java/demo/Ignored.java (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: A whist-lab-app/card-table-core/src/unitTest/java/UnitTest.java (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: A whist-lab-app/test-audit/src/testFixtures/resources/replay.json (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: D nested/module/src/test/java/demo/Old Test.java (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: M nested/module/src/test/resources/settings.json (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: M pom.xml (base 92b092039ff72fd7704133ca17887416b612e134)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "fullDiffSeesCommittedStagedUnstagedUntrackedAndIgnoredTestPaths(Path)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:fullDiffSeesCommittedStagedUnstagedUntrackedAndIgnoredTestPaths(java.nio.file.Path)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeReviewComponentTest.java:208 · [TEST-CHANGE-UNCOVERED: A nested/module/src/test/java/demo/Test nou ș.java (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: A whist-lab-app/app/src/androidTest/…",
+      "expected" : "7",
+      "actual" : "7",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeReviewComponentTest.java:209",
+      "expected" : "[TEST-CHANGE-UNCOVERED: A nested/module/src/test/java/demo/Test nou ș.java (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: A whist-lab-app/app/src/androidTest/java/demo/Ignored.java (base 92b092039ff72fd7704133ca178…",
+      "actual" : "[TEST-CHANGE-UNCOVERED: A nested/module/src/test/java/demo/Test nou ș.java (base 92b092039ff72fd7704133ca17887416b612e134), TEST-CHANGE-UNCOVERED: A whist-lab-app/app/src/androidTest/java/demo/Ignored.java (base 92b092039ff72fd7704133ca178…",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeReviewComponentTest.java:215 · An exact control covers every Git change",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 63152219300,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

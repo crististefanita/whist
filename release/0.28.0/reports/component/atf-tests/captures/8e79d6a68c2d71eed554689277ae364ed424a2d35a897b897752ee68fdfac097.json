@@ -1,0 +1,74 @@
+{
+  "identity" : {
+    "testClass" : "PlatformLibraryIntegrityTest",
+    "testPackage" : "atf.libraries",
+    "scenario" : "onlyExactReviewedCoreSubstitutionsPreserveImmutableLibraryPoms()",
+    "method" : "onlyExactReviewedCoreSubstitutionsPreserveImmutableLibraryPoms",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "onlyExactReviewedCoreSubstitutionsPreserveImmutableLibraryPoms [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.libraries.PlatformLibraryIntegrityTest]/[method:onlyExactReviewedCoreSubstitutionsPreserveImmutableLibraryPoms()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "onlyExactReviewedCoreSubstitutionsPreserveImmutableLibraryPoms()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.libraries.PlatformLibraryIntegrityTest]/[method:onlyExactReviewedCoreSubstitutionsPreserveImmutableLibraryPoms()]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertTrue · PlatformLibraryIntegrityTest.java:110",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · PlatformLibraryIntegrityTest.java:111",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · PlatformLibraryIntegrityTest.java:112",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · PlatformLibraryIntegrityTest.java:113",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · PlatformLibraryIntegrityTest.java:114",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · PlatformLibraryIntegrityTest.java:115",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · PlatformLibraryIntegrityTest.java:123 · The positive fixture declares a real direct Core edge",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · PlatformLibraryIntegrityTest.java:125",
+      "expected" : "java.lang.IllegalStateException",
+      "actual" : "java.lang.IllegalStateException",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · PlatformLibraryIntegrityTest.java:125 · A matching version property alone cannot replace the required direct Core dependency",
+      "expected" : "LIB-CORE-VERSION",
+      "actual" : "LIB-CORE-VERSION",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 2471534000,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

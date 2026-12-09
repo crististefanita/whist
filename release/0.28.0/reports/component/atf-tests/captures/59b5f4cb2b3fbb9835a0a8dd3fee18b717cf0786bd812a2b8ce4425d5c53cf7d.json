@@ -1,0 +1,45 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeReviewComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "userRecoveryAndEnglishVocabularyRequireReviewedControls(Path)",
+    "method" : "userRecoveryAndEnglishVocabularyRequireReviewedControls",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "userRecoveryAndEnglishVocabularyRequireReviewedControls [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:userRecoveryAndEnglishVocabularyRequireReviewedControls(java.nio.file.Path)]"
+  }, {
+    "name" : "Full comparison value — EXPECTED — assertEquals · TestChangeReviewComponentTest.java:112",
+    "value" : "[TEST-CHANGE-UNCOVERED: A atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java (base 8c2e8ce89ae3e657a8dadbf4ecea8b87e255b5d7), TEST-CHANGE-UNCOVERED: A atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationTerminologyRules.java (base 8c2e8ce89ae3e657a8dadbf4ecea8b87e255b5d7), TEST-CHANGE-UNCOVERED: A scripts/AtfAndroidUserOwnership.ps1 (base 8c2e8ce89ae3e657a8dadbf4ecea8b87e255b5d7), TEST-CHANGE-UNCOVERED: A scripts/Invoke-AtfAndroidDisposableUser.ps1 (base 8c2e8ce89ae3e657a8dadbf4ecea8b87e255b5d7)]"
+  }, {
+    "name" : "Full comparison value — ACTUAL — assertEquals · TestChangeReviewComponentTest.java:112",
+    "value" : "[TEST-CHANGE-UNCOVERED: A atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java (base 8c2e8ce89ae3e657a8dadbf4ecea8b87e255b5d7), TEST-CHANGE-UNCOVERED: A atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationTerminologyRules.java (base 8c2e8ce89ae3e657a8dadbf4ecea8b87e255b5d7), TEST-CHANGE-UNCOVERED: A scripts/AtfAndroidUserOwnership.ps1 (base 8c2e8ce89ae3e657a8dadbf4ecea8b87e255b5d7), TEST-CHANGE-UNCOVERED: A scripts/Invoke-AtfAndroidDisposableUser.ps1 (base 8c2e8ce89ae3e657a8dadbf4ecea8b87e255b5d7)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "userRecoveryAndEnglishVocabularyRequireReviewedControls(Path)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:userRecoveryAndEnglishVocabularyRequireReviewedControls(java.nio.file.Path)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeReviewComponentTest.java:112",
+      "expected" : "[TEST-CHANGE-UNCOVERED: A atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java (base 8c2e8ce89ae3e657a8dadbf4ecea8b87e255b5d7), TEST-CHANGE-UNCOVERED: A atf-tests/src/main/java/atf/tests/documentation/policy/Documen…",
+      "actual" : "[TEST-CHANGE-UNCOVERED: A atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java (base 8c2e8ce89ae3e657a8dadbf4ecea8b87e255b5d7), TEST-CHANGE-UNCOVERED: A atf-tests/src/main/java/atf/tests/documentation/policy/Documen…",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeReviewComponentTest.java:115",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 19943894800,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

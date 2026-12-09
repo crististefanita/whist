@@ -1,0 +1,54 @@
+{
+  "identity" : {
+    "testClass" : "GovernanceLibraryAdoptionTest",
+    "testPackage" : "atf.tests.governance.library",
+    "scenario" : "nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair(Path)",
+    "method" : "nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair(java.nio.file.Path)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair(Path)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair(java.nio.file.Path)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · GovernanceLibraryAdoptionTest.java:80",
+      "expected" : "DOC-STYLE-BULLET",
+      "actual" : "DOC-STYLE-BULLET",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GovernanceLibraryAdoptionTest.java:80",
+      "expected" : "3",
+      "actual" : "3",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GovernanceLibraryAdoptionTest.java:81",
+      "expected" : "Guide.md",
+      "actual" : "Guide.md",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GovernanceLibraryAdoptionTest.java:81",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GovernanceLibraryAdoptionTest.java:83",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 113491100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

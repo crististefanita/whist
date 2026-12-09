@@ -1,0 +1,64 @@
+{
+  "identity" : {
+    "testClass" : "GovernanceLibraryAdoptionTest",
+    "testPackage" : "atf.tests.governance.library",
+    "scenario" : "loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance()",
+    "method" : "loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance()]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · GovernanceLibraryAdoptionTest.java:90",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertNotNull · GovernanceLibraryAdoptionTest.java:92 · The project declares its exact shared-library version",
+      "expected" : "not null",
+      "actual" : "1.0.0-g19",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GovernanceLibraryAdoptionTest.java:93",
+      "expected" : "atf.api:atf-governance-kit:1.0.0-g19",
+      "actual" : "atf.api:atf-governance-kit:1.0.0-g19",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GovernanceLibraryAdoptionTest.java:104 · The loaded publication matches the selected coordinate",
+      "expected" : "atf.api:atf-governance-kit:1.0.0-g19",
+      "actual" : "atf.api:atf-governance-kit:1.0.0-g19",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GovernanceLibraryAdoptionTest.java:105 · The producer manifest remains source-bound",
+      "expected" : "3fccaf7e3ddd67f94bd0a7b302a476b41c40531572c0c1c31801f6c3e5c27c8a",
+      "actual" : "3fccaf7e3ddd67f94bd0a7b302a476b41c40531572c0c1c31801f6c3e5c27c8a",
+      "passed" : true
+    }, {
+      "name" : "assertNotNull · GovernanceLibraryAdoptionTest.java:108 · The project declares its exact Core dependency",
+      "expected" : "not null",
+      "actual" : "1.0.0-c6",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GovernanceLibraryAdoptionTest.java:109",
+      "expected" : "atf.api:atf-core:1.0.0-c6",
+      "actual" : "atf.api:atf-core:1.0.0-c6",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 279385600,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

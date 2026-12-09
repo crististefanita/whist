@@ -1,0 +1,45 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeReviewComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "nativeSourceAdmissionAndAdapterOraclesCannotBypassReview(Path)",
+    "method" : "nativeSourceAdmissionAndAdapterOraclesCannotBypassReview",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "nativeSourceAdmissionAndAdapterOraclesCannotBypassReview [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:nativeSourceAdmissionAndAdapterOraclesCannotBypassReview(java.nio.file.Path)]"
+  }, {
+    "name" : "Full comparison value — EXPECTED — assertEquals · TestChangeReviewComponentTest.java:101",
+    "value" : "[TEST-CHANGE-UNCOVERED: A atf-tests/tools/android-e2e-evidence.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-tests/tools/android-e2e-provenance.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-tests/tools/apply-android-e2e.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-tests/tools/prepare-android-e2e.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-tests/tools/source-input-identity.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-ui-browser/tests/fixtures.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-ui-browser/tests/ro/cardtable/browser/WhistSurfaceContract.java (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-ui-browser/tests/shared-presentation.test.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-ui-browser/tests/trick-playback.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-ui-browser/tests/whist-surface-contract.test.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55)]"
+  }, {
+    "name" : "Full comparison value — ACTUAL — assertEquals · TestChangeReviewComponentTest.java:101",
+    "value" : "[TEST-CHANGE-UNCOVERED: A atf-tests/tools/android-e2e-evidence.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-tests/tools/android-e2e-provenance.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-tests/tools/apply-android-e2e.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-tests/tools/prepare-android-e2e.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-tests/tools/source-input-identity.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-ui-browser/tests/fixtures.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-ui-browser/tests/ro/cardtable/browser/WhistSurfaceContract.java (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-ui-browser/tests/shared-presentation.test.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-ui-browser/tests/trick-playback.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-ui-browser/tests/whist-surface-contract.test.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "nativeSourceAdmissionAndAdapterOraclesCannotBypassReview(Path)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:nativeSourceAdmissionAndAdapterOraclesCannotBypassReview(java.nio.file.Path)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeReviewComponentTest.java:101",
+      "expected" : "[TEST-CHANGE-UNCOVERED: A atf-tests/tools/android-e2e-evidence.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-tests/tools/android-e2e-provenance.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-C…",
+      "actual" : "[TEST-CHANGE-UNCOVERED: A atf-tests/tools/android-e2e-evidence.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-CHANGE-UNCOVERED: A atf-tests/tools/android-e2e-provenance.mjs (base a2d3808f5d53da3a421bb5dd7333d911711e7f55), TEST-C…",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeReviewComponentTest.java:103",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 47192752300,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}
