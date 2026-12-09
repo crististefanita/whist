@@ -96,8 +96,8 @@ flowchart LR
 
 | Arhivă | Scop verificat | Unde se verifică |
 |---|---|---|
-| APK semnat 0.27.0 | Șapte fluxuri Android E2E trecute pe API 28. Confirmarea scenariului responsiv consemnează `1080x1920@440`, patru PNG-uri la checkpoint-uri și șapte PNG-uri inline în total. | [Indexul Android E2E](../../../release/0.27.0/reports/e2e/README.md) · [Confirmarea scenariului responsiv](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
-| Scenariul Web la masă | Două mâini de câte o carte în română, manual și apoi AutoGame, în emularea mobilă Edge la 393 × 819 și scară de pagină 1,25. | [Dosarul Web](../../../release/WEB/README.md) · [Confirmarea originală din browser](../../../release/WEB/e2e/table-sanity/execution.json) |
+| APK semnat | Recipisele Android identifică buildul, fluxul selectat, profilul dispozitivului și capturile de la checkpoint-uri. | [Auditul livrării](../../../release/README.md#parcurgerea-auditului) |
+| Scenariul Web la masă | Recipisa browserului identifică rendererul, viewportul, scara paginii și tranzițiile capturate. | [Indexul Web E2E](../../../release/WEB/e2e/README.md) |
 | APK și Chrome pe același dispozitiv | Dosarul Web arhivat păstrează deschisă acceptarea comparației native pereche. | [Criteriile comparației](../../feedback/platform/ATF_UiBrowser.md) |
 
 ## Implementări și limite

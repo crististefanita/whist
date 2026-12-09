@@ -80,8 +80,8 @@ flowchart LR
 
 | Dovadă existentă | Ce califică |
 |---|---|
-| [Recipisa sanity Web](../../../release/WEB/e2e/table-sanity/execution.json) · [Extent](../../../release/WEB/e2e/table-sanity/extent.html) | Două mâini de o carte, manual apoi AutoGame, în emularea mobilă Edge la 393 × 819, în RO și cu scara de pagină 1,25. Trasa consemnează o deplasare zero a chenarelor în 30 de observații și leagă cele patru capturi inline de rularea originală. |
-| [Suita nativă APK 0.27.0](../../../release/0.27.0/reports/e2e/README.md) | Cele șapte fluxuri Android consemnate acoperă APK-ul semnat pe API 28. Fiecare recipisă indică selecția și profilul de dispozitiv proprii. |
+| [Indexul Web E2E](../../../release/WEB/e2e/README.md) | Scenariul de verificare la masă consemnează jocul manual și AutoGame. Recipisa identifică browserul, viewportul, scara paginii, măsurătorile chenarelor și capturile inline. |
+| [Auditul livrării](../../../release/README.md#parcurgerea-auditului) | Indexul Android E2E trimite la fluxurile pe APK-ul semnat. Fiecare recipisă identifică scenariul și profilul dispozitivului. |
 | [Acceptanța APK/Chrome pe același dispozitiv](../../feedback/platform/ATF_UiBrowser.md) | Comparația separată de la același checkpoint legal rămâne deschisă. Folosește același dispozitiv, compară limitele utile măsurate și păstrează identitățile rendererelor și capturilor originale. |
 
 ## Bugetul E2E și proprietatea suitei

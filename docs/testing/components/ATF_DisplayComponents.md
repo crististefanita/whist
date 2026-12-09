@@ -239,17 +239,11 @@ flowchart LR
 
 O modificare de formulă rulează întâi componentele; o schimbare de randare sau de integrare cu sistemul adaugă [sanity-ul nativ selectat](../reporting/ATF_Display.md). Rezultatele sunt externe și identifică sursele verificate.
 
-### Dovezi păstrate din release-ul 0.27.0
+### Dovezi de livrare
 
-| Selecție | Rezultat înregistrat | Dovadă originală |
-|---|---|---|
-| Componentele Maven ale adaptorului Android | 314 PASS. Dosarul reutilizează suita completă a adaptorului. | [Recipisă](../../../release/0.27.0/reports/component/atf-test-android/execution.json) · [Extent](../../../release/0.27.0/reports/component/atf-test-android/component-report.html) |
-| Componentele de afișaj ale aplicației | 107 PASS. Dosarul reutilizează `testDebugDisplayComponents`. | [Recipisă](../../../release/0.27.0/reports/component/whist-lab-app-display/execution.json) · [Extent](../../../release/0.27.0/reports/component/whist-lab-app-display/component-report.html) |
-| Componentele de istoric ale aplicației | 71 PASS. Dosarul reutilizează `testDebugHistoryComponents`. | [Recipisă](../../../release/0.27.0/reports/component/whist-lab-app-history/execution.json) · [Extent](../../../release/0.27.0/reports/component/whist-lab-app-history/component-report.html) |
-| Afișajul APK-ului semnat | PASS. Mâna cu 17 cărți a fost verificată pe API 28 la `1080x1920@440`. | [Recipisă](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) · [Extent](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/report.html) |
-| Istoricul APK-ului semnat | PASS. Mâna încheiată cu o carte a fost reluată cu antete RO și EN pe același profil consemnat. | [Recipisă](../../../release/0.27.0/reports/e2e/history-release-sanity/execution.json) · [Extent](../../../release/0.27.0/reports/e2e/history-release-sanity/report.html) |
+[Auditul livrării](../../../release/README.md#parcurgerea-auditului) indexează rapoartele de componente și fluxurile pe APK-ul semnat pentru versiunea curentă. Selecțiile pentru adaptorul Android, afișajul aplicației și istoricul aplicației au recipise de execuție proprii.
 
-Ambele recipise pentru APK-ul instalat identifică hash-ul SHA-256 și un singur profil de afișaj. [Comparația pereche cu Chrome](../../feedback/platform/ATF_UiBrowser.md) are criterii proprii de acceptanță.
+Recipisele pentru APK-ul semnat identifică hash-ul buildului și profilul de afișaj pentru fiecare flux. [Comparația pereche cu Chrome](../../feedback/platform/ATF_UiBrowser.md) are criterii proprii de acceptanță.
 
 ## Frontiera componentelor UI reutilizabile
 
