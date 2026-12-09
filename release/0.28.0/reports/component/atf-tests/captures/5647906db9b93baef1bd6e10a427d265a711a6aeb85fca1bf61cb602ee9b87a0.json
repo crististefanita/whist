@@ -1,0 +1,519 @@
+{
+  "identity" : {
+    "testClass" : "HeuristicCatalogContractTest",
+    "testPackage" : "atf.tests.contracts",
+    "scenario" : "generatedYamlSeparatesGuaranteedRulesAndConditionalNonAdditiveHints()",
+    "method" : "generatedYamlSeparatesGuaranteedRulesAndConditionalNonAdditiveHints",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "generatedYamlSeparatesGuaranteedRulesAndConditionalNonAdditiveHints [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.HeuristicCatalogContractTest]/[method:generatedYamlSeparatesGuaranteedRulesAndConditionalNonAdditiveHints()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "generatedYamlSeparatesGuaranteedRulesAndConditionalNonAdditiveHints()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.HeuristicCatalogContractTest]/[method:generatedYamlSeparatesGuaranteedRulesAndConditionalNonAdditiveHints()]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · HeuristicCatalogContractTest.java:12",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · HeuristicCatalogContractTest.java:12",
+      "expected" : "EXACT_CONTRACT_PROBABILITY",
+      "actual" : "EXACT_CONTRACT_PROBABILITY",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · HeuristicCatalogContractTest.java:12",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:12",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · HeuristicCatalogContractTest.java:13",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 157218600,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

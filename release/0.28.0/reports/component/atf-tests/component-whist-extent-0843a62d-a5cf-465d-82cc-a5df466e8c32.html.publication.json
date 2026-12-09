@@ -1,0 +1,32 @@
+{
+  "kind" : "COMPONENT_REPORT_PUBLICATION",
+  "canonical" : "C:\\work\\3\\whist-028-run\\components-ops02-resumed\\atf-tests\\component-whist-extent-0843a62d-a5cf-465d-82cc-a5df466e8c32.html",
+  "staged" : "C:\\work\\3\\whist-028-run\\components-ops02-resumed\\atf-tests\\.component-publication-7801510947352735891\\component-whist-extent-0843a62d-a5cf-465d-82cc-a5df466e8c32.html",
+  "maximumBytes" : 67108864,
+  "maximumHeapBytes" : 805306368,
+  "stages" : [ {
+    "name" : "RENDER_AND_FINALIZE",
+    "status" : "PASS",
+    "heapUsedBefore" : 27506248,
+    "elapsedNanos" : 6239346600,
+    "heapUsedAfter" : 81522728,
+    "cumulativePoolPeakUpperBound" : 175172008
+  }, {
+    "name" : "VERIFY",
+    "status" : "PASS",
+    "heapUsedBefore" : 81522728,
+    "elapsedNanos" : 17218961900,
+    "heapUsedAfter" : 87983896,
+    "cumulativePoolPeakUpperBound" : 175172008
+  }, {
+    "name" : "PROMOTE",
+    "status" : "PASS",
+    "heapUsedBefore" : 87983896,
+    "elapsedNanos" : 4556200,
+    "heapUsedAfter" : 87983896,
+    "cumulativePoolPeakUpperBound" : 175172008
+  } ],
+  "bytes" : 2453152,
+  "sha256" : "b26a990248b2df1b162b0a8780a73669e781c59c14f88a359a56a37718355abb",
+  "status" : "PASS"
+}

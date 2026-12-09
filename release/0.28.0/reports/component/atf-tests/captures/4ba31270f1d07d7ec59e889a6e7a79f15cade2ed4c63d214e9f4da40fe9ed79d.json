@@ -1,0 +1,50 @@
+{
+  "identity" : {
+    "testClass" : "AiSampleEvidenceComponentTest",
+    "testPackage" : "atf.tests.governance.source.ai",
+    "scenario" : "invalidSamplesPreserveEvidenceAndTheOriginalDefectIsDetected(ComponentInputs)",
+    "method" : "invalidSamplesPreserveEvidenceAndTheOriginalDefectIsDetected",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "invalidSamplesPreserveEvidenceAndTheOriginalDefectIsDetected [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.ai.AiSampleEvidenceComponentTest]/[method:invalidSamplesPreserveEvidenceAndTheOriginalDefectIsDetected(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Precondition",
+    "value" : "Actual weighted accumulator and Romanian score function, independent finite-population/decimal oracle; controlled outcomes are not new matches or posterior calibration."
+  }, {
+    "name" : "Original weighted observations and baseline refusal",
+    "value" : "STDOUT\n{\"fixtureDiagnostic\":\"C:\\\\work\\\\3\\\\whist-028-run\\\\components-ops02\\\\fixture-diagnostics\\\\fixture-59e71489-b1b6-4640-9779-ed8d07465688.json\",\"status\":\"PASS\",\"elapsedMs\":19576.399}\n{\"fixtureDiagnostic\":\"C:\\\\work\\\\3\\\\whist-028-run\\\\components-ops02\\\\fixture-diagnostics\\\\fixture-e510961a-8d06-464e-a4b9-82b5c3b566bd.json\",\"status\":\"PASS\",\"elapsedMs\":2966.160899999999}\n{\"fixtureDiagnostic\":\"C:\\\\work\\\\3\\\\whist-028-run\\\\components-ops02\\\\fixture-diagnostics\\\\fixture-9687ac20-9632-4e53-bb12-e1c9eba68acf.json\",\"status\":\"PASS\",\"elapsedMs\":23944.363800000003}\n{\"fixtureDiagnostic\":\"C:\\\\work\\\\3\\\\whist-028-run\\\\components-ops02\\\\fixture-diagnostics\\\\fixture-badb4028-4b6b-4970-b586-3e0affb48984.json\",\"schemaVersion\":1,\"kind\":\"ATF_FIXTURE_PROCESS\",\"fixture\":\"Weighted evidence oracle\",\"timeoutMs\":0,\"profile\":{\"schemaVersion\":1,\"timeoutMs\":0,\"maximumRetainedBytesPerStream\":65536,\"maximumBufferedBytesPerStream\":1048576,\"concurrentChildren\":1,\"nodeTestConcurrency\":1,\"jvmHeapMiB\":768},\"maximumBufferedBytesPerStream\":1048576,\"status\":\"FAIL\",\"cause\":{\"name\":\"Error\",\"code\":\"FIXTURE-CHILD-EXIT\",\"status\":1,\"signal\":null,\"message\":{\"bytes\":35,\"truncated\":false,\"tail\":\"Fixture child exited unsuccessfully\"}},\"stdout\":{\"bytes\":0,\"truncated\":false,\"tail\":\"\"},\"stderr\":{\"bytes\":258,\"truncated\":false,\"tail\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Rejected row changed accumulated options\\r\\n\\tat BidEvidenceProbe.check(BidEvidenceProbe.java:6)\\r\\n\\tat BidEvidenceProbe.rejected(BidEvidenceProbe.java:11)\\r\\n\\tat BidEvidenceProbe.main(BidEvidenceProbe.java:18)\\r\\n\"},\"elapsedMs\":7057.705099999999}\nBid evidence rejection: rows=14; domains=3; continuation=unchanged; controlledMutantSha256=e01df51847636afc9788350f814c79211321e96644dff09af718f1322b36ea90; original refusal=Exception in thread \"main\" java.lang.AssertionError: Rejected row changed accumulated options\r\n\tat BidEvidenceProbe.check(BidEvidenceProbe.java:6)\r\n\tat BidEvidenceProbe.rejected(BidEvidenceProbe.java:11)\r\n\tat BidEvidenceProbe.main(BidEvidenceProbe.java:18)\r\n\n✔ invalid rows are atomic and a nontransactional mutant is caught by the same oracle (53744.1275ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 55713.9704\n\nSTDERR\n"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "invalidSamplesPreserveEvidenceAndTheOriginalDefectIsDetected(ComponentInputs)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.ai.AiSampleEvidenceComponentTest]/[method:invalidSamplesPreserveEvidenceAndTheOriginalDefectIsDetected(atf.android.evidence.component.ComponentInputs)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · NodeReleaseContracts.java:37 · The Node child completed successfully",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AiSampleEvidenceComponentTest.java:22 · Every rejected row leaves the admitted evidence unchanged",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AiSampleEvidenceComponentTest.java:23 · The same oracle catches a controlled mutant that restores the original partial-mutation defect",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 59137357300,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

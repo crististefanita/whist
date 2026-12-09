@@ -1,0 +1,40 @@
+{
+  "identity" : {
+    "testClass" : "MavenCoverageProfileComponentTest",
+    "testPackage" : "atf.tests.governance.source.quality.coverage",
+    "scenario" : "liveProfileCapturesUnfilteredCoverageInOneOptInFork(ComponentInputs)",
+    "method" : "liveProfileCapturesUnfilteredCoverageInOneOptInFork",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "liveProfileCapturesUnfilteredCoverageInOneOptInFork [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest]/[method:liveProfileCapturesUnfilteredCoverageInOneOptInFork(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Profile",
+    "value" : "coverage-audit"
+  }, {
+    "name" : "Lifecycle",
+    "value" : "initialize captures one reused test fork; verify reports HTML, XML and CSV per module"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "liveProfileCapturesUnfilteredCoverageInOneOptInFork(ComponentInputs)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest]/[method:liveProfileCapturesUnfilteredCoverageInOneOptInFork(atf.android.evidence.component.ComponentInputs)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · MavenCoverageProfileComponentTest.java:24 · The live Maven reactor pins JaCoCo and retains explicit activation, fork arguments and native reports",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 19021200,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

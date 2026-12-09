@@ -1,0 +1,45 @@
+{
+  "identity" : {
+    "testClass" : "AtfCollectionOwnershipComponentTest",
+    "testPackage" : "atf.tests.governance.suites",
+    "scenario" : "postPublicationSelectionUsesQualifiedReaders(ComponentInputs)",
+    "method" : "postPublicationSelectionUsesQualifiedReaders",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "postPublicationSelectionUsesQualifiedReaders [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:postPublicationSelectionUsesQualifiedReaders(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Source boundary",
+    "value" : "The qualified snapshot and publication checkout contain different reader bytes. Compare both against the same source inventory, then test the changed reader with its original seal."
+  }, {
+    "name" : "Captured assertions: atf-component-dependencies.test.mjs",
+    "value" : "STDOUT\n✔ dependency graph selects the qualified reader snapshot when the publication checkout has different bytes (341.2861ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 854.6583\n\nSTDERR\n"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "postPublicationSelectionUsesQualifiedReaders(ComponentInputs)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:postPublicationSelectionUsesQualifiedReaders(atf.android.evidence.component.ComponentInputs)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · NodeReleaseContracts.java:37 · The Node child completed successfully",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AtfCollectionOwnershipComponentTest.java:44 · Only the qualified snapshot admits the expected consumer, and a changed reader with a stale seal is rejected",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 1238720700,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

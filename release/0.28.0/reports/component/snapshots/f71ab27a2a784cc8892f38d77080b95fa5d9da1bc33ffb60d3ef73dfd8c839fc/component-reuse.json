@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 3,
+  "attempt": {
+    "id": "77fbbbe3-a2e9-466a-8552-c08c6c05821b",
+    "provenanceSha256": "f71ab27a2a784cc8892f38d77080b95fa5d9da1bc33ffb60d3ef73dfd8c839fc"
+  },
+  "comparison": {
+    "baselineRelease": null,
+    "androidVersionMetadataOnly": false
+  },
+  "decisions": [
+    {
+      "group": "atf-validation",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_TestInfrastructure.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "ab4a55828f8fb15fc1b0f8c4355059b3c4fd128f8f4ff796cc8d93ef8840a1b1",
+        "releaseSha256": "c39e53321bc04002c69244dd86fe74047d3e56fe300451a7a23894ff1fa2e2e7",
+        "catalogSha256": "bdcfffcfeab5b694d20d98c461967dfb24eb0a3f4c9235bd7b3c68b185aecda0",
+        "identitySha256": "74590244937765d3b082399f117f2890c250afd0cdb09c3135e50d53ac71aedb"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "1785b4226ae53361e1411028e0b4c3f9099a7a98237af132d2e8178b0581e386",
+      "tests": 19,
+      "reportSha256": "fcb4224cb33d8e2fbde0a02683fbbb0bbb6184e9a2c025d5756b4787a11cc7dc",
+      "executionSha256": "137c5b87edc39daf1889b9009b54477e3a985951ebde745bd2fc1f53ba0127dd"
+    },
+    {
+      "group": "atf-test-android",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_TestInfrastructure.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "ab4a55828f8fb15fc1b0f8c4355059b3c4fd128f8f4ff796cc8d93ef8840a1b1",
+        "releaseSha256": "c39e53321bc04002c69244dd86fe74047d3e56fe300451a7a23894ff1fa2e2e7",
+        "catalogSha256": "bdcfffcfeab5b694d20d98c461967dfb24eb0a3f4c9235bd7b3c68b185aecda0",
+        "identitySha256": "74590244937765d3b082399f117f2890c250afd0cdb09c3135e50d53ac71aedb"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "1785b4226ae53361e1411028e0b4c3f9099a7a98237af132d2e8178b0581e386",
+      "tests": 315,
+      "reportSha256": "35c9e18fe6db19e1ac160747f08eb31a90639f38d9190993011886f389e621f0",
+      "executionSha256": "ef2de6c2a0a51fa7a2fbcc76c2d3b851154fd8879bee960dfe3b1231a2c87018"
+    },
+    {
+      "group": "atf-tests",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-bidding",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-commands",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-display",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-history",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-achievements",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-atf-card-table-ui",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-rules",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "whist-lab-app-card-table-core",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "release-tools",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting"
+      ],
+      "changedInputs": [
+        "atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_TestInfrastructure.md"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "ab4a55828f8fb15fc1b0f8c4355059b3c4fd128f8f4ff796cc8d93ef8840a1b1",
+        "releaseSha256": "c39e53321bc04002c69244dd86fe74047d3e56fe300451a7a23894ff1fa2e2e7",
+        "catalogSha256": "bdcfffcfeab5b694d20d98c461967dfb24eb0a3f4c9235bd7b3c68b185aecda0",
+        "identitySha256": "74590244937765d3b082399f117f2890c250afd0cdb09c3135e50d53ac71aedb"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "1785b4226ae53361e1411028e0b4c3f9099a7a98237af132d2e8178b0581e386",
+      "tests": 18,
+      "reportSha256": "abd8a78db012f952c411dc7d513dd80e70b2d4f68332b169004d2b9e1aa6f271",
+      "executionSha256": "2b6e3c8b7f9f2ae58ae0e9d217785d9d1235b010f41f93b5bf1c17973a66c122"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-provenance",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-android",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-github",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    },
+    {
+      "group": "atf-tests-reporting",
+      "decision": "INVALID",
+      "reason": "The provenance receipt or root run does not match the input manifest."
+    }
+  ]
+}

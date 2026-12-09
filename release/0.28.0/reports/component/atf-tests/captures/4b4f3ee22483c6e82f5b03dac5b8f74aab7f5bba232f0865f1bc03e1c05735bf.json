@@ -1,0 +1,59 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeProofComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "proofRequiresTheSameIdentityAndReportBytes(Path)",
+    "method" : "proofRequiresTheSameIdentityAndReportBytes",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "proofRequiresTheSameIdentityAndReportBytes [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:proofRequiresTheSameIdentityAndReportBytes(java.nio.file.Path)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "proofRequiresTheSameIdentityAndReportBytes(Path)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:proofRequiresTheSameIdentityAndReportBytes(java.nio.file.Path)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertThrows · TestChangeProofComponentTest.java:249",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:250 · TEST-CHANGE-PROOF-ID: FIXTURE-TEST-PROOF",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeProofComponentTest.java:249",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:250 · TEST-CHANGE-PROOF-BASE: FIXTURE-TEST-PROOF",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeProofComponentTest.java:243",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:244 · TEST-CHANGE-PROOF-REPORT: FIXTURE-TEST-PROOF Extent SHA-256 differs",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 19403862700,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

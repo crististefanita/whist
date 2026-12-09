@@ -1,0 +1,44 @@
+{
+  "identity" : {
+    "testClass" : "GradleAuditGovernanceTest",
+    "testPackage" : "atf.tests.governance.source.gradle",
+    "scenario" : "qualityInventoryOwnsEachAndroidCompilerRoleAndUsesActualCompilationInputs()",
+    "method" : "qualityInventoryOwnsEachAndroidCompilerRoleAndUsesActualCompilationInputs",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "qualityInventoryOwnsEachAndroidCompilerRoleAndUsesActualCompilationInputs [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:qualityInventoryOwnsEachAndroidCompilerRoleAndUsesActualCompilationInputs()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "qualityInventoryOwnsEachAndroidCompilerRoleAndUsesActualCompilationInputs()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:qualityInventoryOwnsEachAndroidCompilerRoleAndUsesActualCompilationInputs()]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertTrue · GradleAuditGovernanceTest.java:35 · Debug and release implementations retain separate production compiler identities",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GradleAuditGovernanceTest.java:38 · Unit, instrumentation and raster inputs are compiled and attributed to test scope",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GradleAuditGovernanceTest.java:42 · The inventory reads sources, bytecode and dependencies from JavaCompile and the Android SDK",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 34577100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

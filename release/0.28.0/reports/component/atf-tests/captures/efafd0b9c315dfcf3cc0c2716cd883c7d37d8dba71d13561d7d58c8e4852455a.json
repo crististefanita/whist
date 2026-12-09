@@ -1,0 +1,46 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeProofComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "proofFromAnotherCommitCannotBeReused(Path)",
+    "method" : "proofFromAnotherCommitCannotBeReused",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "proofFromAnotherCommitCannotBeReused [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:proofFromAnotherCommitCannotBeReused(java.nio.file.Path)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "proofFromAnotherCommitCannotBeReused(Path)"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertThrows · TestChangeProofComponentTest.java:243",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:244 · TEST-CHANGE-PROOF-COMMIT: protected Git diff changed since the original proof",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeProofComponentTest.java:243",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeProofComponentTest.java:244 · TEST-CHANGE-PROOF-DIFF: FIXTURE-TEST-PROOF",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 32930678900,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

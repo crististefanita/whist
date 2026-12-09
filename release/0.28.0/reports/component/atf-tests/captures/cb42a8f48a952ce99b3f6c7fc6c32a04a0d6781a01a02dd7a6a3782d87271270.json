@@ -1,0 +1,48 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeDomainComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes.domains",
+    "scenario" : "mixedDiffsRestoreEachAffectedDomain(Path, ComponentInputs)",
+    "method" : "mixedDiffsRestoreEachAffectedDomain",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "mixedDiffsRestoreEachAffectedDomain [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest]/[method:mixedDiffsRestoreEachAffectedDomain(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Precondition",
+    "value" : "Controlled selector symbols model the live domain declarations; actual UI and reporting implementations are not executed."
+  }, {
+    "name" : "Actual validator and UI plan",
+    "value" : "[RAG-DOMAIN-UI, RAG-DOMAIN-VALIDATOR]"
+  }, {
+    "name" : "Actual validator and reporting plan",
+    "value" : "[RAG-DOMAIN-REPORTING, RAG-DOMAIN-VALIDATOR]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "mixedDiffsRestoreEachAffectedDomain(Path, ComponentInputs)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest]/[method:mixedDiffsRestoreEachAffectedDomain(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]\",\"originalReportSha256\":\"48dd10f63153b723117d92b7e94c64b4816b7295efab148c7e0c20f123374c9f\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeDomainComponentTest.java:76 · A real UI change cannot reuse the validator-only selection",
+      "expected" : "[RAG-DOMAIN-UI, RAG-DOMAIN-VALIDATOR]",
+      "actual" : "[RAG-DOMAIN-UI, RAG-DOMAIN-VALIDATOR]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeDomainComponentTest.java:79 · A renderer change restores reporting qualification without unrelated native UI",
+      "expected" : "[RAG-DOMAIN-REPORTING, RAG-DOMAIN-VALIDATOR]",
+      "actual" : "[RAG-DOMAIN-REPORTING, RAG-DOMAIN-VALIDATOR]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 52835538400,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}
