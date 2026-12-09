@@ -15,7 +15,9 @@ export function verifyReleaseGitPayload(repository, commit, releasePath, rows, c
   }
 
   const tracked = trackedEntries(repository, commit, releasePath);
-  tracked.delete(releasePath + manifestName);
+  const manifestPath = releasePath + manifestName;
+  if (!tracked.get(manifestPath)) throw Error(code + '_INVENTORY:' + manifestPath);
+  tracked.delete(manifestPath);
   for (const [name, entry] of tracked) {
     if (!entry || !expected.has(name.slice(releasePath.length))) throw Error(code + '_INVENTORY:' + name);
   }
