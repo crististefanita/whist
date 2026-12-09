@@ -96,11 +96,11 @@ Selecția acoperă diferențele care pot produce altă geometrie sau altă inter
 
 ```mermaid
 flowchart LR
-    INPUT["Fereastră utilă, scară de text și ordine la masă"] --> LAYOUT["Geometria comună a mesei"]
-    LAYOUT --> SEATS["Chenare și etichete de acțiune"]
-    LAYOUT --> CARDS["Zone pentru mână, licitație și levată"]
-    SEATS --> REVIEW["Verificarea ferestrei utile"]
-    CARDS --> REVIEW
+    INPUT["Fereastră utilă, scară de text și ordine la masă"] -->|definește| LAYOUT["Geometria comună a mesei"]
+    LAYOUT -->|poziționează| SEATS["Chenare și etichete de acțiune"]
+    LAYOUT -->|rezervă| CARDS["Zone pentru mână, licitație și levată"]
+    SEATS -->|alimentează| REVIEW["Verificarea ferestrei utile"]
+    CARDS -->|alimentează| REVIEW
 ```
 
 <details>

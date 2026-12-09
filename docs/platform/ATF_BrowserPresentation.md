@@ -17,7 +17,7 @@ Adaptorul browserului aplică politicile comune de masă, tipografie și interac
 | Conținut mărit | Cerința intrinsecă a scenei și înălțimea minimă a mesei | Măsoară înainte de randare și încadrează o singură dată scena completă. |
 
 ```mermaid
-flowchart TD
+flowchart LR
     Viewport["Viewport vizual și zone de siguranță"] -->|selectează politica compactă| Policy["Viewport util pentru politică"]
     Viewport -->|furnizează lățimea și înălțimea utile| Fit["Aplică o singură scalare proporțională"]
     Text["Mărimea textului rădăcină și etichetele localizate"] -->|măsoară în unități logice| Demand["Necesarul intrinsec al conținutului"]

@@ -8,12 +8,12 @@ Arhiva externă identifică separat execuția originală, republicarea offline �
 
 ```mermaid
 flowchart LR
-    INPUT["Descriptor explicit și dovezi originale"] --> CHECK["Verificarea identității, integrității și scopului efectiv"]
+    INPUT["Descriptor explicit și dovezi originale"] -->|alimentează| CHECK["Verificarea identității, integrității și scopului efectiv"]
     CHECK -->|dovezi sau motivul absenței| RECORD["Înregistrare imuabilă"]
     RECORD -->|încercare încheiată mai recent| ATTEMPT["Ultima încercare"]
     RECORD -->|rezultat mai recent și acceptat pentru scop| ACCEPTED["Ultimul rezultat acceptat"]
-    ATTEMPT --> INDEX["Index de navigare"]
-    ACCEPTED --> INDEX
+    ATTEMPT -->|alimentează| INDEX["Index de navigare"]
+    ACCEPTED -->|alimentează| INDEX
 ```
 
 <details>
@@ -68,8 +68,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    ORIGINAL["Dovezi capturate și checkpoint-uri asociate"] --> INLINE["HTML autonom cu valori integrale și fișiere PNG"]
-    INLINE --> REVIEW["Verificări de integritate și acces la HTML-ul detașat"]
+    ORIGINAL["Dovezi capturate și checkpoint-uri asociate"] -->|completează| INLINE["HTML autonom cu valori integrale și fișiere PNG"]
+    INLINE -->|trece prin| REVIEW["Verificări de integritate și acces la HTML-ul detașat"]
     REVIEW -->|copie identică inclusă în raport| REMOVE["Duplicat care poate fi eliminat"]
     REVIEW -->|dovadă unică sau scop separat| KEEP["Păstrare cu motiv și identitate"]
 ```

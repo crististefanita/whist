@@ -45,13 +45,16 @@ flowchart LR
 ```mermaid
 flowchart LR
     subgraph PHASES["Trasare controlată pe faze"]
-        BID["Licitație și reper inițial"] --> AI["Acțiune AI"] --> HUMAN["Rândul jucătorului"] --> DEPOSIT["Depunere confirmată"] --> SETTLED["Colectare încheiată"]
+        BID["Licitație și reper inițial"] -->|precedă| AI["Acțiune AI"]
+        AI -->|precedă| HUMAN["Rândul jucătorului"]
+        HUMAN -->|permite| DEPOSIT["Depunere confirmată"]
+        DEPOSIT -->|precedă| SETTLED["Colectare încheiată"]
     end
     subgraph CHECK["Verificări independente"]
-        EXPECTED["Date așteptate"] --> ORACLE["Comparație comună"]
-        OBSERVED["Limite observate"] --> ORACLE
+        EXPECTED["Date așteptate"] -->|alimentează| ORACLE["Comparație comună"]
+        OBSERVED["Limite observate"] -->|alimentează| ORACLE
     end
-    PHASES --> OBSERVED
+    PHASES -->|capturează| OBSERVED
 ```
 
 <details>
