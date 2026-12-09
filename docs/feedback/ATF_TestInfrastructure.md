@@ -114,6 +114,26 @@ testChanges:
     proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=RecordsFixturesComponentTest#firstHandHistoryRequiresAnUnambiguousSettlementAndOneCellAfterResume -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
+  - id: SCOPE-LAUNCHER-CAPABILITY-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Păstrează proba capabilităților lansatorului la nivel de componentă și selecția Android pentru scripturi fără clasificare.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+  - id: SCOPE-LAUNCHER-CAPABILITY-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Păstrează proba capabilităților lansatorului la nivel de componentă și selecția Android pentru scripturi fără clasificare.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
 ```
 
 </details>

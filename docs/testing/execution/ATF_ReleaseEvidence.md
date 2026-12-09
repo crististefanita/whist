@@ -192,6 +192,7 @@ Schimbările vizibile în fluxul utilizatorului cer un E2E focalizat pe acel flu
 
 - Porțile platformei cer receipt-uri legate prin hash pentru componente, build APK, identitate și semnare.
 - Stadiul publicat cere dovada descărcării în modul declarat, `AUTHENTICATED` pentru conturile autorizate sau `ANONYMOUS` pentru o copie publică.
+- [Verificarea capabilităților lansatorului](../../../scripts/AtfLauncherCapabilities.ps1) acoperă disponibilitatea uneltelor la nivel de componentă. Scripturile fără clasificare păstrează selecția nativă conservatoare.
 - Flux neschimbat: E2E poate rămâne `NOT_RUN` cu justificare explicită.
 - Flux schimbat: verdictul cere rapoarte E2E trecute.
 - `NOT_RUN` nu devine rezultat pozitiv.
