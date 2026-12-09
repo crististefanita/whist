@@ -18,6 +18,15 @@ Same-device Android Chrome acceptance remains open; desktop mobile emulation doe
 | WEB-07 | Up to two Romanian 1–8–1 hands with four seats, from the same legal checkpoint in APK and Chrome on Android. | Compare legal moves, actor, last card and collection, score and history with adjustments. Check settings, Achievements, Play again and resume after reopening in RO/EN, with normal text and enlarged. |
 | WEB-11 | A maximum-size hand in Android Chrome at 360 × 800 and 414 × 896, with enlarged text. | Confirm access to all 17 cards, including A, K, Q, J and `10`. Compare glyphs in hand, on the table and during collection, including browsers without `font-variant-emoji`. The shared component also verifies text-presentation output for every rank/suit pair in the hand and compact-table forms; this does not replace native Chrome rendering acceptance. |
 
+### Remaining evidence on API 28
+
+| Step | Evidence to keep |
+|---|---|
+| Verify inputs | The published 0.27.0 APK matches its manifest hash. Reuse its signed Android flows and the archived browser sanity for their original scopes. [APK dossier](../../../release/0.27.0/README.md) · [Web dossier](../../../release/WEB/README.md) |
+| Admit the device | Use the existing API 28 emulator and a disposable Android user. The latest preflight from the VM received a connection reset from the host ADB server and a direct ADB transport in `offline` state. No same-device captures were produced. |
+| Compare only the missing paths | Load the same legal checkpoint into both clients. Reuse the ordered bidding, play, score and return-to-control roles. Measure the actual viewport and enlarged text in RO and EN. Use the legal long-hand fixture for the distinct 17-card check. [Sanity plan](../../../config/table-sanity-plan.json) · [Checkpoint fixtures](../../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
+| Publish the paired observation | Record the APK digest, Chrome version, display profile and checkpoint identity alongside each paired assertion. Publish `paired-android.json` through the existing Extent publisher with inline PNGs. Keep the archived browser report as the primary Web E2E. [Publisher](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
+
 Use the same useful profile and document the density, scale of text, language, browser version and APK hash. Compare geometry by the reserved areas of the system. Record separately the rounding of edges, font measurement and interactive areas. [Display matrix](../../testing/reporting/ATF_Display.md)
 
 Extend coverage of AI decisions, streaks and playing for zero through component tests with a domain oracle. The screenshot-free continuity oracle also checks successive 8-, 5- and 1-card deals for three to six seats, rejects one-unit frame drift in a later deal, and rejects an AI-owned deposit as authority to remove a card from the human hand. Captures and physical interactions remain part of visual verification. [Test strategy](../../testing/README.md)
