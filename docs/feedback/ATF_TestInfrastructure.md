@@ -45,7 +45,7 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 - **Checkpoint-uri.** Păstrați duratele măsurate în dosarul execuției. [Contractul de reluare RAG](../testing/execution/ATF_QualificationExecution.md#reluarea-etapelor-validate)
 - **Reutilizare.** Verificați topologia și sigiliile cititorilor. O verificare eșuată selectează toate colecțiile ATF.
-- **Limite.** JVM de probă 10 min · lot 5 min · Gradle independent 6 min. Verificați codurile de ieșire, reluările și rapoartele originale.
+- **Limite.** Inventar 3 min · lot 5 min · JVM de probă sau reluare și Gradle independent 10 min. Verificați codurile de ieșire, reluările și rapoartele originale.
 
 ## Documentația executabilă a produsului
 
@@ -180,10 +180,12 @@ testChanges:
     expires: 2027-01-03
     reason: >-
       Păstrează un termen finit pentru recuperarea probelor pe Windows, unde o probă izolată reușită a depășit limita anterioară de 60 de secunde.
-    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,InvocationRecoveryComponentTest,LauncherSourceInventoryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java
       - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
   - id: ATF-FIXTURE-DEADLINES-RO
     status: ACTIVE
@@ -191,10 +193,12 @@ testChanges:
     expires: 2027-01-03
     reason: >-
       Păstrează un termen finit pentru recuperarea probelor pe Windows, unde o probă izolată reușită a depășit limita anterioară de 60 de secunde.
-    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,InvocationRecoveryComponentTest,LauncherSourceInventoryComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java
       - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
 ```
 
