@@ -148,7 +148,7 @@ Evaluatorul compară fișierele adăugate, șterse și modificate. [Perimetrul s
 | `INVALID` | Recuperează dovezile originale sau execută selecția dacă receipt-ul, proveniența ori raportul nu pot fi validate. |
 
 - `componentEvidenceOrigin` identifică dosarul original din `reports/component/snapshots/{id}/`. Acesta păstrează `source-inputs.json`, `source-provenance.json`, `source-component-run.json` și, când este declarată, lista `release-inputs.json`.
-- Pentru un candidat nou, evaluatorul cere suitei `atf-tests` inventarul de release și îl confruntă cu dosarul catalogului. O proveniență mai veche fără inventar separat poate susține în continuare celelalte suite, conform perimetrului fiecăreia.
+- Pentru un candidat nou, evaluatorul compară catalogul cu inventarul de release al colecției `atf-tests-documentation` sau al colecției monolitice istorice `atf-tests`. Proveniența mai veche fără acest inventar poate susține celelalte suite, conform perimetrului fiecăreia.
 - Extent și `execution.json` păstrează calea canonică a suitei și intră în inventarul cu hash-uri al candidatului.
 - O rulare agregată cu eșecuri poate furniza dovezi pentru grupurile trecute dacă sursa a rămas stabilă. Fiecare grup obligatoriu trebuie să aibă propria dovadă validată.
 - Lansatorul acceptă numai grupuri din catalog. Parametrul -ReuseFrom primește o rulare anterioară de componente sau dosarul reports/component cu receipt-urile originale.
@@ -162,7 +162,7 @@ Folosește `-ResumeFrom $CandidateAttempt -ReuseFrom $PreviousComponentEvidence`
 
 ```mermaid
 flowchart LR
-    START[Snapshot identic al candidatului] --> STATE{Dovada grupului în încercarea candidatului}
+    START[Snapshot identic al candidatului] -->|inspectează| STATE{Dovada grupului în încercarea candidatului}
     STATE -->|PASS cu sigiliu valid| KEEP[Preia originalul]
     STATE -->|Eșec sau întrerupere| RETRY[Admite checkpoint-ul invocărilor]
     STATE -->|Grup absent| ARCHIVE[Compară release-ul anterior cu diff-ul]
