@@ -2,7 +2,7 @@ import {releaseSnapshotRequired} from './atf-component-ownership.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {androidAppBuild, componentEvidenceScope} from './component-evidence-scope.mjs';
+import {androidAppBuild, componentEvidenceScope, gameCoreBuild, rulesTestInputsBaseline} from './component-evidence-scope.mjs';
 import {sourceCheckFiles} from './component-source-check.mjs';
 import {readRecoveryArtifacts} from './component-recovery-artifacts.mjs';
 import {verifyComponentReuseBinding} from './component-reuse-binding.mjs';
@@ -52,6 +52,9 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
   const fallbackPlan = fallback && await readPreviousPlan(fallback, false);
   const fallbackSource = fallback && componentInputMap((await strictJsonAt(fallback, inputManifest)).value);
   const fallbackMetadataOnly = fallback && await verifyAndroidVersionMetadataOnly(fallback, sourceRoot, fallbackSource, current);
+  const rulesBaselineSha256 = sourceRoot && current.has(gameCoreBuild)
+    ? rulesTestInputsBaseline(current, await fs.readFile(await regularFile(await fs.realpath(sourceRoot), gameCoreBuild), 'utf8'), digest)
+    : undefined;
   const origins = new Map();
   const published = new Map();
   const decisions = [];
@@ -86,7 +89,8 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
       const versionBaseline = active === previous ? previousSource : fallbackSource;
       const versionOnly = (active === previous ? androidVersionMetadataOnly : fallbackMetadataOnly)
         && origin.sourceSet.get(androidAppBuild) === versionBaseline.get(androidAppBuild);
-      const scope = componentEvidenceScope(group, current, origin.sourceSet, {androidVersionMetadataOnly: versionOnly});
+      const scope = componentEvidenceScope(group, current, origin.sourceSet,
+        {androidVersionMetadataOnly: versionOnly, rulesBaselineSha256});
       const decision = {group, decision: scope.decision, reason: scope.reason, ...fallbackDecision,
         affectedGroups: scope.affectedGroups, changedInputs: scope.changed, affectedInputs: scope.affected,
         alwaysEvaluatedRagChecks: scope.alwaysEvaluatedRagChecks,

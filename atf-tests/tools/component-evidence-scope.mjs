@@ -24,6 +24,34 @@ const standaloneGovernanceLaunchers = new Set([
 ]);
 export const isStandaloneGovernanceLauncher = file => standaloneGovernanceLaunchers.has(file);
 export const androidAppBuild = 'whist-lab-app/app/build.gradle';
+export const gameCoreBuild = 'whist-lab-app/game-core/build.gradle';
+
+// Reverse only the reviewed relocation of an existing document list and its Test input binding.
+export function rulesTestInputsBaseline(candidate, text, digest) {
+  if (typeof text !== 'string' || digest(text) !== candidate.get(gameCoreBuild)) return;
+  const newline = text.includes('\r\n') ? '\r\n' : '\n';
+  const documentList = [
+    'def ruleDocuments = ["README.md", "ATF_RulesRo.md", "ATF_RulesEn.md"].collect {',
+    '    new File(projectDir, "../../docs/game/${it}")', '}'
+  ].join(newline);
+  const task = 'tasks.register("releaseRulesComponents", Test) {';
+  const test = ['tasks.named("test", Test) {', '    inputs.files(ruleDocuments)'].join(newline);
+  const current = [documentList, '', task].join(newline);
+  const at = text.indexOf(current);
+  const taskEnd = text.indexOf(newline + '}', at + current.length);
+  const input = '    inputs.files(ruleDocuments)' + newline + '    jacoco.enabled = false';
+  const block = text.slice(at, taskEnd);
+  if (at < 0 || taskEnd < 0 || !block.includes(input) || text.split(current).length !== 2
+      || text.split(test).length !== 2) return;
+  const oldInput = [
+    '    inputs.files(new File(rootDir.parentFile, "docs/game/ATF_RulesRo.md"),',
+    '                 new File(rootDir.parentFile, "docs/game/ATF_RulesEn.md"))',
+    '    jacoco.enabled = false'
+  ].join(newline);
+  const restored = text.slice(0, at) + block.replace(current, task).replace(input, oldInput)
+    + text.slice(taskEnd).replace(test, documentList + newline + test);
+  return digest(restored);
+}
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const collectionOwners = readFileSync(path.join(projectRoot, 'config/gradle-app-collections.properties'), 'utf8')
@@ -127,7 +155,7 @@ function ownsIndependentScore(file) {
 }
 
 export function componentEvidenceScope(group, releaseInputs, executionInputs,
-  {androidVersionMetadataOnly = false, selectDependencies = atfDependencySelection} = {}) {
+  {androidVersionMetadataOnly = false, rulesBaselineSha256, selectDependencies = atfDependencySelection} = {}) {
   const changed = changedInputs(releaseInputs, executionInputs);
   const modern = hasAtfCollections(releaseInputs);
   const knownGroups = modern ? modernGroups : allGroups;
@@ -136,7 +164,8 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs,
   }
   const compatible = atfOwnershipCompatible(releaseInputs, executionInputs);
   const classified = changed.map(file => {
-    let groups = affectedGroups(file);
+    let groups = file === gameCoreBuild && rulesBaselineSha256 && executionInputs.get(file) === rulesBaselineSha256
+      ? ['whist-lab-app-rules', 'atf-tests'] : affectedGroups(file);
     if (modern) {
       // Markdown and dossier bytes have no launcher/runtime dependency. Other code
       // dependencies remain conservative until a narrower edge is qualified.
