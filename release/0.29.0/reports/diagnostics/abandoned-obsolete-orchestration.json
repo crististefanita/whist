@@ -1,0 +1,42 @@
+{
+  "status": "STOPPED_BEFORE_REQUALIFICATION",
+  "group": "atf-tests-orchestration",
+  "sourceCommit": "eacaa66d532f603d361d900dd812d0824a7ff893",
+  "evidenceScope": [
+    "atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java",
+    "atf-tests/tools/prepare-component-reuse.mjs",
+    "atf-tests/tools/prepare-component-reuse.test.mjs",
+    "config/atf-component-reader-seals.json"
+  ],
+  "finishedOutcomes": [
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.support.SigningSourceIsolationComponentTest]/[method:publicIdentityAndUnexpectedSourcesRemainFingerprintInputs(java.nio.file.Path)]",
+      "outcome": "PASS"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.support.SigningSourceIsolationComponentTest]/[method:aPublicPathCannotFollowALinkToPrivateMaterial(java.nio.file.Path)]",
+      "outcome": "PASS"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.support.SigningSourceIsolationComponentTest]/[method:gitReconstructionMatchesACheckoutContainingALocalKey(java.nio.file.Path)]",
+      "outcome": "PASS"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.support.SigningSourceIsolationComponentTest]/[method:localKeysAndTheirRotationDoNotChangeThePublicSourceSnapshot(java.nio.file.Path)]",
+      "outcome": "PASS"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.support.SigningSourceIsolationComponentTest]/[method:aForgedManifestCannotCopyPrivateMaterialOrPartiallyExportPublicFiles(java.nio.file.Path)]",
+      "outcome": "PASS"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.execution.components.ComponentSuiteExecutionComponentTest]/[method:provenanceReceiptHashesTheExactJsonFileBytes()]",
+      "outcome": "PASS"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.execution.proofs.TestChangeBatchRecoveryComponentTest]/[method:mixedBatchRecoveryExecutesOnlyTheFailedBodyAndPreservesOriginalReports(atf.android.evidence.component.ComponentInputs)]",
+      "outcome": "PASS"
+    }
+  ],
+  "checkpointSha256": "6dd7fbce5f7e7897d03498e358fa4a549a406d51cbe27730052aaf2e0e75a12d"
+}

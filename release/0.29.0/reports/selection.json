@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 2,
+  "releaseVersion": "0.29.0",
+  "catalogued": false,
+  "scope": {
+    "baselineVersion": "0.28.0",
+    "baselineCommit": "01ebea2456f7769ce7d28735a237e11a3b1ad51d",
+    "baselineFingerprint": "cea5e2f48f1c13a4a0aa2b54074a326bcdaea0b4742d7b3daf0db9d671574508",
+    "candidateFingerprint": "2db2831d86b4d15b6b796b9a0adb236e07c919eec9a5cbcb06da6140f24da76e"
+  },
+  "kind": "MAINTENANCE",
+  "userFlowChanged": false,
+  "androidVersionMetadataOnly": true,
+  "changes": [
+    {
+      "path": "README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-test-android/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/tools/component-evidence-scope.mjs",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/tools/documentation-editions.mjs",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/tools/documentation-editions.test.mjs",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/tools/evaluate-release-rag.mjs",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/tools/prepare-component-reuse.mjs",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/tools/prepare-component-reuse.test.mjs",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/tools/release-test-scope.mjs",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-tests/tools/release-test-scope.test.mjs",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "atf-validation/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "config/atf-component-dependencies.json",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "config/atf-component-reader-seals.json",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "config/documentation-editions.json",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/feedback/ATF_TestInfrastructure.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/feedback/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/governance/ATF_TestChangesBaseline.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/governance/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/governance/source/ATF_Packages.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/learning/ATF_GameTransfer.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/platform/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/ATF_Architecture.md",
+      "kind": "DELETED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/ATF_TestingGuide.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/ATF_TestingStrategy.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/components/ATF_AiComponents.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/components/ATF_Gameplay.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/execution/ATF_Architecture.md",
+      "kind": "ADDED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/execution/ATF_Collections.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/execution/ATF_ReleaseEvidence.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "docs/testing/execution/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "release-tools/config/release-platform-rag-policy.json",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "scripts/AtfComponentSelection.ps1",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "scripts/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "scripts/run-component-suites.ps1",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "whist-lab-app/ai-lab/build.gradle",
+      "kind": "MODIFIED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "whist-lab-app/ai-lab/score-artifact.gradle",
+      "kind": "ADDED",
+      "rule": "non-runtime",
+      "e2eGroups": []
+    },
+    {
+      "path": "whist-lab-app/app/build.gradle",
+      "kind": "MODIFIED",
+      "rule": "android-version-metadata",
+      "e2eGroups": []
+    },
+    {
+      "path": "whist-lab-app/game-core/README.md",
+      "kind": "MODIFIED",
+      "rule": "documentation",
+      "e2eGroups": []
+    },
+    {
+      "path": "whist-lab-app/game-core/build.gradle",
+      "kind": "MODIFIED",
+      "rule": "release-rules-test-inputs",
+      "e2eGroups": []
+    }
+  ],
+  "componentGroups": [
+    "atf-validation",
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "release-tools",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "components": [
+    {
+      "group": "atf-validation",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": []
+    },
+    {
+      "group": "atf-test-android",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": []
+    },
+    {
+      "group": "atf-tests",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/documentation-editions.mjs",
+        "atf-tests/tools/documentation-editions.test.mjs",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "atf-tests/tools/prepare-component-reuse.mjs",
+        "atf-tests/tools/prepare-component-reuse.test.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/AtfComponentSelection.ps1",
+        "scripts/run-component-suites.ps1",
+        "whist-lab-app/ai-lab/build.gradle",
+        "whist-lab-app/ai-lab/score-artifact.gradle",
+        "whist-lab-app/game-core/build.gradle"
+      ]
+    },
+    {
+      "group": "whist-lab-app-bidding",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": []
+    },
+    {
+      "group": "whist-lab-app-commands",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": []
+    },
+    {
+      "group": "whist-lab-app-display",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": []
+    },
+    {
+      "group": "whist-lab-app-history",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": []
+    },
+    {
+      "group": "whist-lab-app-achievements",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": []
+    },
+    {
+      "group": "whist-lab-app-atf-card-table-ui",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": []
+    },
+    {
+      "group": "whist-lab-app-ai",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "scripts/AtfComponentSelection.ps1",
+        "scripts/run-component-suites.ps1",
+        "whist-lab-app/ai-lab/build.gradle",
+        "whist-lab-app/ai-lab/score-artifact.gradle"
+      ]
+    },
+    {
+      "group": "whist-lab-app-rules",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "whist-lab-app/ai-lab/build.gradle",
+        "whist-lab-app/ai-lab/score-artifact.gradle",
+        "whist-lab-app/game-core/build.gradle"
+      ]
+    },
+    {
+      "group": "whist-lab-app-card-table-core",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": []
+    },
+    {
+      "group": "release-tools",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "release-tools/config/release-platform-rag-policy.json"
+      ]
+    },
+    {
+      "group": "atf-tests-documentation",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "README.md",
+        "atf-test-android/README.md",
+        "atf-tests/README.md",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/documentation-editions.mjs",
+        "atf-tests/tools/documentation-editions.test.mjs",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "atf-tests/tools/prepare-component-reuse.mjs",
+        "atf-tests/tools/prepare-component-reuse.test.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "atf-validation/README.md",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "docs/feedback/ATF_TestInfrastructure.md",
+        "docs/feedback/README.md",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/governance/README.md",
+        "docs/governance/source/ATF_Packages.md",
+        "docs/learning/ATF_GameTransfer.md",
+        "docs/platform/README.md",
+        "docs/testing/ATF_Architecture.md",
+        "docs/testing/ATF_TestingGuide.md",
+        "docs/testing/ATF_TestingStrategy.md",
+        "docs/testing/README.md",
+        "docs/testing/components/ATF_AiComponents.md",
+        "docs/testing/components/ATF_Gameplay.md",
+        "docs/testing/execution/ATF_Architecture.md",
+        "docs/testing/execution/ATF_Collections.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md",
+        "docs/testing/execution/README.md",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/AtfComponentSelection.ps1",
+        "scripts/README.md",
+        "scripts/run-component-suites.ps1",
+        "whist-lab-app/ai-lab/build.gradle",
+        "whist-lab-app/ai-lab/score-artifact.gradle",
+        "whist-lab-app/game-core/README.md",
+        "whist-lab-app/game-core/build.gradle"
+      ]
+    },
+    {
+      "group": "atf-tests-provenance",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/documentation-editions.mjs",
+        "atf-tests/tools/documentation-editions.test.mjs",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "atf-tests/tools/prepare-component-reuse.mjs",
+        "atf-tests/tools/prepare-component-reuse.test.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/AtfComponentSelection.ps1",
+        "scripts/run-component-suites.ps1",
+        "whist-lab-app/ai-lab/build.gradle",
+        "whist-lab-app/ai-lab/score-artifact.gradle",
+        "whist-lab-app/game-core/build.gradle"
+      ]
+    },
+    {
+      "group": "atf-tests-android",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/documentation-editions.mjs",
+        "atf-tests/tools/documentation-editions.test.mjs",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "atf-tests/tools/prepare-component-reuse.mjs",
+        "atf-tests/tools/prepare-component-reuse.test.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/AtfComponentSelection.ps1",
+        "scripts/run-component-suites.ps1",
+        "whist-lab-app/ai-lab/build.gradle",
+        "whist-lab-app/ai-lab/score-artifact.gradle",
+        "whist-lab-app/game-core/build.gradle"
+      ]
+    },
+    {
+      "group": "atf-tests-github",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/documentation-editions.mjs",
+        "atf-tests/tools/documentation-editions.test.mjs",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "atf-tests/tools/prepare-component-reuse.mjs",
+        "atf-tests/tools/prepare-component-reuse.test.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/AtfComponentSelection.ps1",
+        "scripts/run-component-suites.ps1",
+        "whist-lab-app/ai-lab/build.gradle",
+        "whist-lab-app/ai-lab/score-artifact.gradle",
+        "whist-lab-app/game-core/build.gradle"
+      ]
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/documentation-editions.mjs",
+        "atf-tests/tools/documentation-editions.test.mjs",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "atf-tests/tools/prepare-component-reuse.mjs",
+        "atf-tests/tools/prepare-component-reuse.test.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/AtfComponentSelection.ps1",
+        "scripts/run-component-suites.ps1",
+        "whist-lab-app/ai-lab/build.gradle",
+        "whist-lab-app/ai-lab/score-artifact.gradle",
+        "whist-lab-app/game-core/build.gradle"
+      ]
+    },
+    {
+      "group": "atf-tests-reporting",
+      "decision": "RUN",
+      "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-ai",
+        "whist-lab-app-rules"
+      ],
+      "affectedInputs": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java",
+        "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/documentation-editions.mjs",
+        "atf-tests/tools/documentation-editions.test.mjs",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "atf-tests/tools/prepare-component-reuse.mjs",
+        "atf-tests/tools/prepare-component-reuse.test.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/AtfComponentSelection.ps1",
+        "scripts/run-component-suites.ps1",
+        "whist-lab-app/ai-lab/build.gradle",
+        "whist-lab-app/ai-lab/score-artifact.gradle",
+        "whist-lab-app/game-core/build.gradle"
+      ]
+    }
+  ],
+  "runComponentGroups": [
+    "atf-tests",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "release-tools",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "requiredE2eGroups": [],
+  "androidVersionBaselineSha256": "245c0260cde0c6e0d40cf39c8eea678d0306e119001d0b42389cf5accf4ceefa",
+  "rulesBaselineSha256": "2d20344c2b47c1128505c01e0bc86b53afae2df56c27bd96dfd17785a90f48e6",
+  "evidence": [
+    {
+      "path": "release/index.json",
+      "sha256": "518e00f48c1c3519af92b52b458bfb41bd30c7bdcf860ac230872b50c67a3909",
+      "jsonPointer": "/versions",
+      "line": 4
+    },
+    {
+      "path": "release/0.28.0/release-validation.json",
+      "sha256": "54f58630cd930b4a2aa5fb0c4041ce64dcedb3c4ae52deea09a6c132de204da3",
+      "jsonPointer": "/source",
+      "line": 29
+    },
+    {
+      "path": "release/0.28.0/reports/apk-inputs.json",
+      "sha256": "37c24184264fd0e976b87b30b25b3e2fc7242323e7f95df0c5254c7cd8835329",
+      "jsonPointer": "/fingerprint",
+      "line": 3
+    }
+  ]
+}
