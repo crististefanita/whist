@@ -296,6 +296,7 @@ testChanges:
     reason: Bind the 0.29.0 release and prove that the rules task diff changes declared test inputs only.
     proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java
       - atf-tests/tools/release-test-scope.mjs
       - whist-lab-app/app/build.gradle
   - id: WHIST-029-RULE-INPUTS-RO
@@ -305,6 +306,7 @@ testChanges:
     reason: Bind the 0.29.0 release and prove that the rules task diff changes declared test inputs only.
     proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java
       - atf-tests/tools/release-test-scope.mjs
       - whist-lab-app/app/build.gradle
   - id: RAG-RESUME-RELEASE-RO

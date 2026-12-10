@@ -10,6 +10,7 @@ import {
   componentInputMap, digest, inlinePngCount, regularFile, strictJson, verifyComponentExecution, verifyComponentOrigin, verifyReleaseInputs
 } from './evaluate-release-rag.mjs';
 import {isOnlyAndroidVersionChange} from './release-test-scope.mjs';
+import {publishedVersionPattern} from './release-version.mjs';
 
 const inputManifest = 'source-inputs.json';
 const provenanceReceipt = 'source-provenance.json';
@@ -55,6 +56,7 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
   const rulesBaselineSha256 = sourceRoot && current.has(gameCoreBuild)
     ? rulesTestInputsBaseline(current, await fs.readFile(await regularFile(await fs.realpath(sourceRoot), gameCoreBuild), 'utf8'), digest)
     : undefined;
+  const stagedBaseline = await readStagedPublishedBaseline(sourceRoot, current);
   const origins = new Map();
   const published = new Map();
   const decisions = [];
@@ -86,9 +88,11 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
       verifyComponentExecution(origin, group, execution.value, execution.value?.tests, digest(report));
       const recoveryArtifacts = await readRecoveryArtifacts(execution.value,
         async relative => fs.readFile(await regularFile(active, group + '/' + relative)));
-      const versionBaseline = active === previous ? previousSource : fallbackSource;
-      const versionOnly = (active === previous ? androidVersionMetadataOnly : fallbackMetadataOnly)
-        && origin.sourceSet.get(androidAppBuild) === versionBaseline.get(androidAppBuild);
+      const originBuild = origin.sourceSet.get(androidAppBuild);
+      const versionOnly = Boolean(originBuild && (
+        (androidVersionMetadataOnly && originBuild === previousSource.get(androidAppBuild))
+        || (fallbackMetadataOnly && originBuild === fallbackSource.get(androidAppBuild))
+        || originBuild === stagedBaseline?.get(androidAppBuild)));
       const scope = componentEvidenceScope(group, current, origin.sourceSet,
         {androidVersionMetadataOnly: versionOnly, rulesBaselineSha256});
       const decision = {group, decision: scope.decision, reason: scope.reason, ...fallbackDecision,
@@ -141,6 +145,28 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
   await fs.writeFile(pending, planBytes, {flag: 'wx'});
   await fs.rename(pending, planFile);
   return {decisions, planSha256: digest(planBytes)};
+}
+
+async function readStagedPublishedBaseline(sourceRoot, current) {
+  if (!sourceRoot) return null;
+  const root = await fs.realpath(sourceRoot);
+  const catalog = await optionalEvidence(root, 'release/index.json');
+  if (!catalog || catalog.value.schemaVersion !== 2
+      || catalog.value.versions?.[0] !== catalog.value.currentVersion
+      || !publishedVersionPattern.test(catalog.value.currentVersion ?? '')) return null;
+  const release = 'release/' + catalog.value.currentVersion + '/';
+  const manifest = (await strictJsonAt(root, release + 'release-validation.json')).value;
+  const name = 'reports/apk-inputs.json';
+  if (manifest.release?.versionName !== catalog.value.currentVersion || manifest.qualification?.state !== 'PASS'
+      || !['PUBLISHED', 'PUBLISHED_SITE'].includes(manifest.publication?.state)
+      || manifest.source?.inputManifest !== name) return null;
+  const inputs = await strictJsonAt(root, release + name);
+  const entry = manifest.integrity?.files?.filter(item => item.path === name);
+  if (entry?.length !== 1 || entry[0].sha256 !== inputs.sha256 || entry[0].bytes !== inputs.bytes.length
+      || inputs.value.fingerprint !== manifest.source.workingTreeFingerprint
+      || inputs.value.sourceCommit !== manifest.source.sourceCommit) return null;
+  const source = componentInputMap(inputs.value.files);
+  return await verifyAndroidVersionMetadataOnly(path.join(root, release), root, source, current) ? source : null;
 }
 
 async function findBaselineManifest(previousRoot) {

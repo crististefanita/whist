@@ -5874,7 +5874,7 @@ testChanges:
     status: VERIFIED
     base: 23856c85ab015144a907058ed9274bd1062c6146
     expires: 2027-03-09
-    reason: Apply the J0 document budget, check indexes and exclude generated reports.
+    reason: Apply the shared-library document budget, check indexes and exclude generated reports.
     proof: 'mvn -o -pl atf-tests -am "-Dtest=DocumentationReadmeStructureGovernanceTest#ownerDocumentsKeepAReadableStableShape+ninthGuideOrChildGroupIsRejectedWithoutCountingGeneratedReports" -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:
@@ -5888,7 +5888,7 @@ testChanges:
     status: VERIFIED
     base: 87fd7b7e872a3808ef140b966cb262e3a700e55e
     expires: 2027-03-09
-    reason: Apply the J0 document budget and align component adapters with the Romanian Node contract.
+    reason: Apply the shared-library document budget and align component adapters with the Romanian Node contract.
     proof: 'mvn -o -pl atf-tests -am "-Dtest=DocumentationReadmeStructureGovernanceTest#ownerDocumentsKeepAReadableStableShape+ninthGuideOrChildGroupIsRejectedWithoutCountingGeneratedReports,ComponentEvidenceScopeComponentTest#verboseNodeRunDrainsBothStreamsFromTheSelectedDirectory+nonZeroNodeExitKeepsTheChildDiagnostic" -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:
