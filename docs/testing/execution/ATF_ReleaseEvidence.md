@@ -148,7 +148,7 @@ The evaluator compares the added, deleted and modified files. [Scope suite](../.
 | `INVALID` | Recover original evidence or execute the selection if the Receipt, provenance or report cannot be validated. |
 
 - `componentEvidenceOrigin` identifies the original `reports/component/snapshots/{id}/` directory. Retain `source-inputs.json`, `source-provenance.json`, `source-component-run.json` and, when declared, `release-inputs.json`.
-- For a new candidate, the evaluator requires the `atf-tests` release inventory and compares it with the candidate catalog. Older provenance without that inventory can support other suites only within their dependency boundaries.
+- For a new candidate, the evaluator compares the catalog with the release inventory of `atf-tests-documentation` or the legacy monolithic `atf-tests` owner. Older provenance without that inventory can support other suites within their dependency boundaries.
 - Extent HTML and `execution.json` retain canonical suite paths and belong to the candidate's integrity inventory.
 - A partially failed aggregate run can supply passing groups when sources remain stable. Every mandatory group still needs its own valid evidence.
 - The launcher accepts only catalog groups. `-ReuseFrom` takes a prior component run or `reports/component` directory with original receipts.
@@ -162,7 +162,7 @@ Use `-ResumeFrom $CandidateAttempt -ReuseFrom $PreviousComponentEvidence` with t
 
 ```mermaid
 flowchart LR
-    START[Identical candidate snapshot] --> STATE{Group evidence in candidate attempt}
+    START[Identical candidate snapshot] -->|inspect| STATE{Group evidence in candidate attempt}
     STATE -->|PASS and valid seal| KEEP[Carry original]
     STATE -->|Failed or partial| RETRY[Admit invocation checkpoint]
     STATE -->|Group absent| ARCHIVE[Check previous release against diff]
