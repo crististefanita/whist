@@ -1,0 +1,66 @@
+{
+  "version": "0.28.0",
+  "comparison": "PASS invocation identities shared by the editorial and OPS-02 attempts",
+  "sourceReceipts": [
+    {
+      "path": "components-editorial/source-inputs.json",
+      "sha256": "940c1cacf5d7d4a9f0d67d8c9767ada4b2dcb67e05c3263ad7b287c5ee2f1494"
+    },
+    {
+      "path": "components-ops02/source-inputs.json",
+      "sha256": "e2ae89ca5f80be61f8e46e6a6f98f0c78b284703efe0816076014c5d2a86d4c5"
+    }
+  ],
+  "groups": [
+    {
+      "group": "atf-tests",
+      "repeatedPassingIdentities": 152,
+      "identicalDeclaringJava": 152,
+      "checkpoints": [
+        {
+          "path": "components-editorial/atf-tests/invocation-checkpoint.json",
+          "sha256": "0dbe349141e9f0bc66b9c9fb48148a0373226bff805e834574acb4aad6d14047"
+        },
+        {
+          "path": "components-ops02/atf-tests/invocation-checkpoint.json",
+          "sha256": "7b5473484919634b6b0d89a303f273fa53b71a851356f60ee1f2d42cdb5cbdc7"
+        }
+      ]
+    },
+    {
+      "group": "atf-tests-documentation",
+      "repeatedPassingIdentities": 209,
+      "identicalDeclaringJava": 209,
+      "checkpoints": [
+        {
+          "path": "components-editorial/atf-tests-documentation/invocation-checkpoint.json",
+          "sha256": "b2ad026445a9d9869531be5ce0d41e3e48b5435d306b2a1caea7fc4879e00db6"
+        },
+        {
+          "path": "components-ops02/atf-tests-documentation/invocation-checkpoint.json",
+          "sha256": "d90369b0beb9d923107d593b99645382d2e66d578d282ce3d52537cd07892aed"
+        }
+      ]
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "repeatedPassingIdentities": 137,
+      "identicalDeclaringJava": 129,
+      "checkpoints": [
+        {
+          "path": "components-editorial/atf-tests-orchestration/invocation-checkpoint.json",
+          "sha256": "7574e16ef3f0cfb002b7cfa58a7efba16d4cad14be0adcf6d650cacb46dfbbaa"
+        },
+        {
+          "path": "components-ops02/atf-tests-orchestration/invocation-checkpoint.json",
+          "sha256": "05f5fac622bfd9a119b021b88e671632597fa694bad98af4eed913baae461742"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "repeatedPassingIdentities": 498,
+    "identicalDeclaringJava": 490
+  },
+  "interpretation": "Declaring-class equality is descriptive. Component admission also checks transitive inputs and original reports."
+}

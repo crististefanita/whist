@@ -1,0 +1,20 @@
+{
+  "version": "0.28.0",
+  "retainedOriginal": "cae48f0066938c380650195c3520ee4801522fa9",
+  "files": [
+    {
+      "path": "release/0.28.0/release-validation.json",
+      "before": "8dcdcf8d517fd5f86883492ae79771ea1732d1e2ca9b2c533efd60212bed5505",
+      "after": "54f58630cd930b4a2aa5fb0c4041ce64dcedb3c4ae52deea09a6c132de204da3"
+    },
+    {
+      "path": "release/0.28.0/reports/README.md",
+      "before": "3b7b70186bff423268b4d8e6109fa682cbd9bcc4b33ca40cb1c1cfb54373fd64",
+      "after": "d470b921022f1f94559e503e1cf05a293fe8e9e49527c4e07a5c188391cdc291"
+    }
+  ],
+  "previousInvocationTotal": 1164,
+  "verifiedInvocations": 1850,
+  "apkSha256": "731bfd8157358376bd0def1ab5c4f73762937fedb7b3d66a58f50b99256adb77",
+  "reason": "Count the Gradle invocation receipts already retained and add the shared strategy link. The published APK, receipts and Extent reports retain their original bytes."
+}
