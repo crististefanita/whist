@@ -110,6 +110,34 @@ export function verifyComponentExecution(origin, name, execution, tests, reportH
   recoveryArtifactRows(execution);
 }
 
+export function publishedComponentBindings(manifest) {
+  if (manifest.qualification?.state !== 'PASS'
+      || !['PUBLISHED', 'PUBLISHED_SITE'].includes(manifest.publication?.state)
+      || !Array.isArray(manifest.integrity?.files)) return {};
+  const entries = manifest.integrity.files;
+  const hash = file => {
+    const matches = entries.filter(row => row.path === file);
+    return matches.length === 1 && HASH.test(matches[0].sha256) ? matches[0].sha256 : undefined;
+  };
+  return Object.fromEntries(Object.entries(manifest.qualification.auditedGroups ?? {}).flatMap(([name, group]) => {
+    const provenance = group.componentEvidenceOrigin;
+    const directory = 'reports/component/' + name + '/';
+    if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(name) || !HASH.test(provenance ?? '')
+        || group.report !== directory + 'component-report.html' || !Number.isSafeInteger(group.tests) || group.tests < 1
+        || group.failures !== 0 || group.errors !== 0 || group.skipped !== 0) return [];
+    const report = hash(group.report), execution = hash(directory + 'execution.json');
+    const origin = 'reports/component/snapshots/' + provenance + '/';
+    const inputs = hash(origin + 'source-inputs.json');
+    if (!report || !execution || !inputs || hash(origin + 'source-provenance.json') !== provenance) return [];
+    return [[name, {provenance, inputs, execution, report, tests: group.tests}]];
+  }));
+}
+
+export function matchesPublishedComponent(binding, origin, execution, reportSha256) {
+  return Boolean(binding && binding.provenance === origin.provenance.sha256 && binding.inputs === origin.sourceFingerprint
+    && binding.tests === execution.value.tests && binding.execution === execution.sha256 && binding.report === reportSha256);
+}
+
 // A small strict JSON reader keeps duplicate keys and trailing data from changing a receipt silently.
 class StrictJsonReader {
   constructor(text) { this.text = text; this.at = 0; this.line = 1; this.lines = new Map(); }
@@ -342,7 +370,8 @@ async function readTestScope(project, source, version, candidateInputs, policy, 
     scope: {baselineVersion, baselineCommit: baseline.source.sourceCommit, baselineFingerprint,
       candidateFingerprint: inputFingerprint(candidateInputs)},
     ...deriveReleaseTestScope(previous, candidateInputs, groups, metadataOnly, visualSources, selectDependencies, rulesBaselineSha256),
-    ...(metadataOnly ? {androidVersionBaselineSha256: previous.get(buildPath)} : {}),
+    ...(metadataOnly ? {androidVersionBaselineSha256: previous.get(buildPath),
+      androidVersionComponentEvidence: publishedComponentBindings(baseline)} : {}),
     ...(rulesBaselineSha256 ? {rulesBaselineSha256} : {}),
     evidence: [citation(catalogFile, catalogDoc.sha256, '/versions', catalogDoc.lines.get('/versions')),
       citation(baselineFile, baselineDoc.sha256, '/source', baselineDoc.lines.get('/source')),
@@ -943,9 +972,10 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       if (!releaseSet || result.status !== 'PASS') throw Error('INVALID_RELEASE_SOURCE_OR_REPORT');
       const origin = await readOrigin(group.componentEvidenceOrigin);
       const relative = binding.executionReceiptPattern.replace('{group}', name);
-      const execution = (await readPayloadJson(relative)).value;
-      verifyComponentExecution(origin, name, execution, group.tests, componentReportHashes.get(name));
-      await readRecoveryArtifacts(execution, async artifact => {
+      const execution = await readPayloadJson(relative);
+      const reportSha256 = componentReportHashes.get(name);
+      verifyComponentExecution(origin, name, execution.value, group.tests, reportSha256);
+      await readRecoveryArtifacts(execution.value, async artifact => {
         const relative = path.posix.join(path.posix.dirname(group.report), artifact);
         const bytes = await fs.readFile(await regularFile(candidate, relative));
         const sha256 = digest(bytes);
@@ -958,7 +988,8 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       }
       const scope = componentEvidenceScope(name, releaseSet, origin.sourceSet,
         {androidVersionMetadataOnly: testScope?.androidVersionMetadataOnly === true
-          && origin.sourceSet.get(androidAppBuild) === testScope.androidVersionBaselineSha256,
+          && (origin.sourceSet.get(androidAppBuild) === testScope.androidVersionBaselineSha256
+            || matchesPublishedComponent(testScope.androidVersionComponentEvidence?.[name], origin, execution, reportSha256)),
           rulesBaselineSha256: testScope?.rulesBaselineSha256, selectDependencies});
       result.sourceEvidence = {decision: scope.decision, originalSourceFingerprint: origin.sourceFingerprint,
         reason: scope.reason, affectedGroups: scope.affectedGroups,

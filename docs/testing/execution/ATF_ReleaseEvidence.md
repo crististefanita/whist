@@ -176,7 +176,7 @@ flowchart LR
 <summary><strong>Legend — Release and candidate evidence</strong></summary>
 
 - An attempted group stays bound to its candidate result. A previous release PASS cannot replace its failure or partial captures.
-- Binary build changes stay in scope. An exemption for version literals requires exact byte reconstruction against the original build input. Other changed inputs keep their own owners.
+- For a version-only change, reconstruct the previous edition build exactly. When that edition already qualified older evidence, check the hashes of the origin inventory, provenance, execution receipt and report. The exception covers the Android version declaration only.
 - The 0.28.0 checkpoint replay admitted eight Gradle groups with 686 cases from 0.27.0. Two candidate collections with failures stayed in the recovery selection.
 
 </details>
@@ -189,6 +189,8 @@ flowchart LR
 - Apply the same source checks before and after publication. A later validator revision can verify earlier evidence against its qualified snapshot. A changed provider or reader in that snapshot stops reuse until the difference is resolved.
 - Read live GitHub retention from the published catalog. The [published dossier seal](../../platform/ATF_ReleaseRetention.md#sealing-publication-before-inventory) checks the released payload separately from component provenance.
 
+
+- LangGraph also pins the Git refs used by the verdict. Refresh the refs and check both editions before starting the graph. A changed ref requires a fresh evaluation of the same sealed evidence. Collect GitHub inventory immediately before the post-publication verdict.
 
 ## Native execution and validator provenance
 

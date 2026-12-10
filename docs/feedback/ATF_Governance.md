@@ -65,10 +65,7 @@ The [implementation-language contract](../governance/source/ATF_SourceLanguage.m
 - [Batch recovery](../governance/ATF_TestChanges.md#resume-a-proof-batch) covers per-control reuse, original evidence and conservative fallback after source changes.
 - The [reader baseline control](../governance/ATF_TestChangesBaseline.md#rag-reader-baseline-proof) covers live topology admission, reuse scoped to consumers, and conservative selection across policy changes.
 
-- **Open — real reader diff.** Refresh the provider topology and reader seals after the source fixes. Qualify all
-  primary ATF collections on a clean baseline. Commit a reader change under the same topology, check which
-  collection owners executed and compare the SHA-256 of every reused Extent report and receipt against its
-  original.
+- **Closed — real reader diff.** Qualification starts from the published 0.29.0 dossier under the same topology. The new dossier records the changed owners and the hashes of carried receipts and reports. [Evidence and selection](../../release/README.md)
 - **Open — Windows launcher paths.** Exercise the same fixture input and report write with a compact, attempt-owned external root. Keep the fixture input hash fixed and verify that only incomplete invocations are retried.
 
 ## Release-tool ownership and local signing
@@ -78,7 +75,59 @@ The [implementation-language contract](../governance/source/ATF_SourceLanguage.m
 The RAG-37 declaration below remains maintained regression coverage; candidate-specific results belong to the release dossier.
 
 - **Closed — RAG-42.** [Component provenance after publication](../testing/execution/ATF_ReleaseEvidence.md#post-publication-component-provenance) and the [published dossier seal](../platform/ATF_ReleaseRetention.md#sealing-publication-before-inventory) define the maintained checks for reuse and the released payload.
-- **Open — interrupted atomic push.** Reconcile the branch and tag with the exact qualified commits after an HTTPS failure. Resume when both match, retry the same push when both retain their prior values, and stop on conflicting refs. Cover these outcomes with a mocked remote.
+- **Closed — interrupted atomic push.** The mocked remote covers a lost response, retry with unchanged refs and conflict. [Publication procedure](../platform/ATF_ReleaseRetention.md#reconcile-interrupted-push)
+
+<details>
+<summary><strong>Test change admission for these controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0291-READER-EN
+    status: ACTIVE
+    base: 5a17bef5d36d620098bc2d26aef98097010f0427
+    expires: 2027-03-10
+    reason: Qualify inherited Android evidence with exact published bindings and the real changed readers.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0291-PUSH-EN
+    status: ACTIVE
+    base: 5a17bef5d36d620098bc2d26aef98097010f0427
+    expires: 2027-03-10
+    reason: Verify the exact remote refs after interruption and bound retries to the original atomic update.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/publish-github-release.mjs
+      - atf-tests/tools/publish-github-release.test.mjs
+  - id: WHIST-0291-READER-RO
+    status: ACTIVE
+    base: b8275c8a32ad47eaa1a5562c838d749277bd78f1
+    expires: 2027-03-10
+    reason: Qualify inherited Android evidence with exact published bindings and the real changed readers.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0291-PUSH-RO
+    status: ACTIVE
+    base: b8275c8a32ad47eaa1a5562c838d749277bd78f1
+    expires: 2027-03-10
+    reason: Verify the exact remote refs after interruption and bound retries to the original atomic update.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/publish-github-release.mjs
+      - atf-tests/tools/publish-github-release.test.mjs
+```
+
+</details>
+
 
 ## Download via browser
 

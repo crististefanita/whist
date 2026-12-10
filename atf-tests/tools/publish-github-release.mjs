@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
 import {digest, strictJson} from './evaluate-release-rag.mjs';
 import {evidenceFreshness, observationDeadline} from './release-evidence-freshness.mjs';
 import {githubReleaseApi, githubId, gitCommit} from './github-release-api.mjs';
@@ -223,6 +224,55 @@ export async function runGithubPublication({mode, candidate, journalDir, token, 
   });
 }
 
+export async function publishQualifiedRefs(refs, {observe, push}) {
+  const classify = async () => {
+    const observed = await observe();
+    if (refs.every(({destination, target}) => observed.get(destination) === target)) return 'APPLIED';
+    if (refs.every(({destination, previous}) => (observed.get(destination) ?? null) === previous)) return 'PENDING';
+    throw Error('QUALIFIED_REFS_CONFLICT');
+  };
+  if (await classify() === 'APPLIED') return {status: 'ALREADY_APPLIED', attempts: 0};
+  let pushError;
+  for (const attempt of [1, 2]) {
+    pushError = undefined;
+    try { await push(); } catch (error) { pushError = error; }
+    if (await classify() === 'APPLIED') return {status: pushError ? 'RECOVERED' : 'PUSHED', attempts: attempt};
+    if (!pushError) break;
+  }
+  throw Error('QUALIFIED_REFS_NOT_APPLIED', {cause: pushError});
+}
+
+async function pushReleaseRefs(project, request) {
+  const {version, refs} = (await strictJson(request)).value;
+  if (typeof version !== 'string' || !/^0\.\d+\.\d+$/.test(version) || !Array.isArray(refs) || !refs.length) {
+    throw Error('QUALIFIED_REFS_PLAN');
+  }
+  const destinations = new Set(['refs/heads/main', 'refs/heads/main_RO', `refs/tags/v${version}`,
+    `refs/heads/release-audit/whist-${version}`]);
+  const localPrefix = `refs/whist-integration/${version}/`;
+  const sha = /^[a-f\d]{40}$/;
+  if (new Set(refs.map(row => row?.destination)).size !== refs.length || refs.some(row => {
+    const branch = ['refs/heads/main', 'refs/heads/main_RO'].includes(row?.destination);
+    return !destinations.has(row?.destination) || !sha.test(row?.target ?? '')
+      || (branch ? !sha.test(row.previous ?? '') : row.previous !== null)
+      || typeof row.local !== 'string' || !row.local.startsWith(localPrefix) || !/^[a-zA-Z0-9_-]+$/.test(row.local.slice(localPrefix.length));
+  })) throw Error('QUALIFIED_REFS_PLAN');
+  const git = (...args) => execFileSync('git', ['-C', project, ...args], {encoding: 'utf8', windowsHide: true,
+    stdio: ['ignore', 'pipe', 'pipe']}).trim();
+  for (const row of refs) {
+    if (git('rev-parse', '--verify', row.local) !== row.target) throw Error('QUALIFIED_REF_LOCAL_IDENTITY');
+    if (row.previous) git('merge-base', '--is-ancestor', row.previous, row.target);
+  }
+  const result = await publishQualifiedRefs(refs, {
+    observe: () => new Map(git('ls-remote', '--refs', 'origin', ...refs.map(row => row.destination))
+      .split('\n').filter(Boolean).map(line => line.trim().split('\t').reverse())),
+    push: () => git('push', '--atomic', '--porcelain',
+      ...refs.map(row => `--force-with-lease=${row.destination}:${row.previous ?? ''}`),
+      'origin', ...refs.map(row => `${row.target}:${row.destination}`))
+  });
+  return {...result, refs: refs.map(({destination, target}) => ({destination, target}))};
+}
+
 function within(root, target) {
   const relative = path.relative(root, target);
   return relative === '' || (!path.isAbsolute(relative) && relative !== '..' && !relative.startsWith('..' + path.sep));
@@ -230,16 +280,21 @@ function within(root, target) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    if (process.argv.length !== 7) throw Error('Use: node publish-github-release.mjs <publish|verify-rotation> <project> <qualified-candidate> <verdict-json> <external-journal-dir>');
-    const [mode, projectArg, candidateArg, verdictArg, journalArg] = process.argv.slice(2);
-    const [project, candidateDir, verdictFile, journalDir] = await Promise.all(
-      [projectArg, candidateArg, verdictArg, journalArg].map(file => fs.realpath(file)));
-    if (within(project, journalDir) || within(candidateDir, journalDir)
-        || path.join(journalDir, publicationJournalName) === verdictFile) throw Error('OUTPUT_MUST_BE_OUTSIDE_INPUTS');
-    const candidate = await loadPublication(candidateDir, verdictFile);
-    verifyPublicationAudit(project, candidate);
-    const result = await runGithubPublication({mode, candidate, journalDir, token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN});
-    console.log(JSON.stringify(result, null, 2));
+    if (process.argv[2] === 'push-refs') {
+      if (process.argv.length !== 5) throw Error('Use: node publish-github-release.mjs push-refs <project> <ref-plan-json>');
+      console.log(JSON.stringify(await pushReleaseRefs(process.argv[3], process.argv[4])));
+    } else {
+      if (process.argv.length !== 7) throw Error('Use: node publish-github-release.mjs <publish|verify-rotation> <project> <qualified-candidate> <verdict-json> <external-journal-dir>');
+      const [mode, projectArg, candidateArg, verdictArg, journalArg] = process.argv.slice(2);
+      const [project, candidateDir, verdictFile, journalDir] = await Promise.all(
+        [projectArg, candidateArg, verdictArg, journalArg].map(file => fs.realpath(file)));
+      if (within(project, journalDir) || within(candidateDir, journalDir)
+          || path.join(journalDir, publicationJournalName) === verdictFile) throw Error('OUTPUT_MUST_BE_OUTSIDE_INPUTS');
+      const candidate = await loadPublication(candidateDir, verdictFile);
+      verifyPublicationAudit(project, candidate);
+      const result = await runGithubPublication({mode, candidate, journalDir, token: process.env.GH_TOKEN || process.env.GITHUB_TOKEN});
+      console.log(JSON.stringify(result, null, 2));
+    }
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

@@ -118,6 +118,18 @@ A `QUALIFIED` dossier is a source-bound, passing snapshot awaiting publication. 
 
 `versionName` identifies the edition; increment `versionCode` for every delivered APK. Even after resetting visible numbering, preserve the Android [version-code](https://developer.android.com/studio/publish/versioning) and signing-certificate upgrade path. Explicitly mark the promoted GitHub edition as latest.
 
+<a id="reconcile-interrupted-push"></a>
+
+### Reconciling an interrupted push
+
+The verified plan fixes the previous value and target of each ref in the same batch. The push-refs adapter uses one atomic push and reads the refs again after the result. [Adapter](../../atf-tests/tools/publish-github-release.mjs)
+
+| Observed refs | Decision |
+|---|---|
+| All targets | Continue publication. |
+| All previous values after an error | Retry the same batch once. |
+| Mixed or other values | Stop the batch and preserve the evidence. |
+
 ## Sealing publication before inventory
 
 | Boundary | Required action |
