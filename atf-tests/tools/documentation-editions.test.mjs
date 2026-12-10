@@ -91,6 +91,13 @@ test('an unchanged layout cannot hide unreviewed Romanian or English prose', t =
   git('init', '-b', 'main_RO');
   mkdirSync(join(root, 'docs'));
   mkdirSync(join(root, 'config'));
+  mkdirSync(join(root, 'docs/game'));
+  const rules = 'docs/game/ATF_RulesRo.md';
+  const help = 'whist-lab-app/game-core/src/test/resources/app-help/romanian.txt';
+  mkdirSync(join(root, help, '..'), {recursive: true});
+  const romanianRules = '# Reguli\n\n- Trebuie să pui atu.\n- Totalul zero primește 500 de puncte.\n';
+  write(rules, romanianRules);
+  write(help, romanianRules);
   write('config/atf-governance-policy.json', '{"documentationLanguage":"ro"}');
   write('README.md', markdown('Pe scurt', 'Reguli'));
   write('docs/rules.md', '# Reguli\n');
@@ -100,6 +107,7 @@ test('an unchanged layout cannot hide unreviewed Romanian or English prose', t =
   write('config/atf-governance-policy.json', '{"documentationLanguage":"en"}');
   write('README.md', markdown('Overview', 'Rules'));
   write('docs/rules.md', '# Rules\n');
+  write(rules, '# Rules\n\n- You must play trump.\n- A total of zero earns 500 points.\n');
   const en = commit('English edition');
   const reviewed = inspectDocumentationEditions(root, en, ro);
   write('config/documentation-editions.json', JSON.stringify(reviewed.review));
@@ -120,6 +128,14 @@ test('an unchanged layout cannot hide unreviewed Romanian or English prose', t =
   assert.deepEqual(verifyReviewedDocumentation(root, pinned).problems, [], 'A later branch edit cannot rewrite the reviewed release pair');
   assert.notDeepEqual(inspectDocumentationEditions(root,pinned,newerRomanian).review,reviewed.review,
     'The current pair still requires a new review after changing Romanian prose');
+  for (const [before, after, line] of [['Trebuie să pui atu', 'Poți arunca', 3], ['500', '50', 4]]) {
+    write(rules, romanianRules.replace(before, after));
+    const changedRule = commit('Change a rule while keeping the app-help fixture');
+    const againstFixture = inspectDocumentationEditions(root, pinned, changedRule);
+    assert.deepEqual(againstFixture.romanianRules.differences, [line]);
+    assert.equal(againstFixture.romanianRules.fixtureSha256, reviewed.romanianRules.fixtureSha256);
+    assert.ok(againstFixture.problems.includes('Published Romanian rules differ from the qualified app help at lines ' + line + '.'));
+  }
   const unrelated = git('-c','user.name=Component Test','-c','user.email=component@example.invalid',
     'commit-tree',git('rev-parse','HEAD^{tree}'),'-m','unrelated history');
   git('update-ref','refs/heads/main_RO',unrelated);

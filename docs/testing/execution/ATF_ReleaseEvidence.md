@@ -154,6 +154,33 @@ Evaluatorul compară fișierele adăugate, șterse și modificate. [Perimetrul s
 - Lansatorul acceptă numai grupuri din catalog. Parametrul -ReuseFrom primește o rulare anterioară de componente sau dosarul reports/component cu receipt-urile originale.
 - Planul component-reuse.json indică motivul deciziei și ID-ul snapshot-ului. Păstrați planul, Extent, receipt-ul de execuție și snapshot-ul original la asamblarea candidatului. În manifest, setați componentEvidenceOrigin pentru fiecare grup refolosit și folosiți calea androidComponentsReceipt, relativă la reports/component, pentru poarta Android de componente. [Componente](../../../scripts/README.md)
 
+<a id="resume-with-the-published-baseline"></a>
+
+### Reluarea cu dosarul publicat
+
+Folosește `-ResumeFrom $CandidateAttempt -ReuseFrom $PreviousComponentEvidence` cu același candidat fixat și același catalog. Lansatorul verifică mai întâi încercarea candidatului și consemnează `evidenceSource: FALLBACK` pentru grupurile evaluate folosind a doua sursă.
+
+```mermaid
+flowchart LR
+    START[Snapshot identic al candidatului] --> STATE{Dovada grupului în încercarea candidatului}
+    STATE -->|PASS cu sigiliu valid| KEEP[Preia originalul]
+    STATE -->|Eșec sau întrerupere| RETRY[Admite checkpoint-ul invocărilor]
+    STATE -->|Grup absent| ARCHIVE[Compară release-ul anterior cu diff-ul]
+    ARCHIVE -->|PASS și intrări identice| KEEP
+    ARCHIVE -->|Intrări afectate sau dovadă lipsă| RUN[Execută grupul selectat]
+    RETRY -->|Populație și capturi Maven complete| FAILS[Execută identitățile rămase]
+    RETRY -->|Checkpoint al invocărilor absent| RUN
+```
+
+<details>
+<summary><strong>Legendă — Dovezile release-ului și ale candidatului</strong></summary>
+
+- Un grup încercat rămâne legat de rezultatul candidatului. Un PASS din release-ul anterior nu poate înlocui eșecul sau capturile parțiale.
+- Modificările de build rămân în perimetru. Excepția pentru valorile versiunii cere reconstrucția exactă a octeților intrării originale. Celelalte intrări schimbate își păstrează responsabilii.
+- Reluarea checkpoint-ului 0.28.0 a admis din 0.27.0 opt grupuri Gradle cu 686 de cazuri. Două colecții cu eșecuri ale candidatului au rămas în selecția de recuperare.
+
+</details>
+
 <a id="post-publication-component-provenance"></a>
 
 ### Proveniența componentelor după publicare

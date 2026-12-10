@@ -37,6 +37,8 @@ Citește decizia fiecărui grup în `component-reuse.json` și costul în `timin
 
 Înainte să dai o continuare la `-ReuseFrom`, verifică originalele grupurilor pe care vrei să le preiei. Păstrează identitatea sursei și a dependențelor împreună cu raportul. [Contractul dovezilor](../docs/testing/execution/ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă) · [Constatările Whist 0.28.0](../docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
 
+Pe un snapshot identic al candidatului, combină `-ResumeFrom` cu `-ReuseFrom` pentru a relua invocările eșuate și a completa grupurile absente din încercare cu dovezile release-ului anterior. Planul marchează a doua sursă prin `FALLBACK`. [Decizia de reluare](../docs/testing/execution/ATF_ReleaseEvidence.md#resume-with-the-published-baseline)
+
 <a id="ops-02"></a>
 
 ## Componenta de scor AI independent

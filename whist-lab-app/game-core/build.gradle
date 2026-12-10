@@ -28,6 +28,10 @@ dependencies {
     testImplementation project(":ai-lab")
 }
 
+def ruleDocuments = ["README.md", "ATF_RulesRo.md", "ATF_RulesEn.md"].collect {
+    new File(projectDir, "../../docs/game/${it}")
+}
+
 tasks.register("releaseRulesComponents", Test) {
     description = "Verifies bilingual help and rule examples in the production JVM model."
     testClassesDirs = sourceSets.test.output.classesDirs
@@ -37,8 +41,7 @@ tasks.register("releaseRulesComponents", Test) {
             includeTestsMatching coreTestClass(it)
         }
     }
-    inputs.files(new File(rootDir.parentFile, "docs/game/ATF_RulesRo.md"),
-                 new File(rootDir.parentFile, "docs/game/ATF_RulesEn.md"))
+    inputs.files(ruleDocuments)
     jacoco.enabled = false
 }
 
@@ -220,9 +223,6 @@ tasks.register("quickRegressionTest", Test) {
         includeTestsMatching "ro.whistlab.core.ai.zero.ZeroMatchFinalLossComponentTest"
         includeTestsMatching "ro.whistlab.core.scoring.ZeroMatchScoringComponentTest"
     }
-}
-def ruleDocuments = ["README.md", "ATF_RulesRo.md", "ATF_RulesEn.md"].collect {
-    new File(projectDir, "../../docs/game/${it}")
 }
 tasks.named("test", Test) {
     inputs.files(ruleDocuments)

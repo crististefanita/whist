@@ -104,13 +104,12 @@ flowchart LR
 
 <a id="spec-03"></a>
 
-### SPEC-03 Executarea regulilor publicate în română
+### SPEC-03 Calificarea regulilor publicate în română
 
-Testul de ajutor citește ghidul englezesc din checkout și textul românesc din datele de test. O modificare viitoare a ediției românești poate trece calificarea dacă lasă neschimbat fișierul de test. [Componenta de ajutor](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java)
+**Închis · P2 · prioritate 85/100.** Verificarea edițiilor din RAG citește ghidul românesc de la commitul Git revizuit, îl compară cu fișierul de test calificat pentru ajutorul aplicației și consemnează cele două amprente și liniile diferite. [Verificarea edițiilor](../../atf-tests/tools/documentation-editions.mjs) · [Componenta de ajutor](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java)
 
-- Compară ediția RO publicată de la revizia Git admisă cu același contract al regulilor și al ajutorului în aplicație. Păstrează ediția și selectorul în dovadă.
-- Modifică într-un caz controlat regula publicată a atuului sau criteriul celor 500 de puncte și verifică eșecul cu fișierul de test neschimbat. Când selecția de release atinge codul responsabil de reguli, înregistrează în selecția calificată cazul independent afectat pentru reguli sau modelul sesiunii.
-- Declară [documentul de punctaj](../game/README.md) ca intrare a taskului de reguli pentru release. Demonstrează că editarea tabelului său de punctaj invalidează un rezultat Gradle anterior marcat la zi.
+- Modificările Git controlate ale obligației de a pune atu și ale premiului de 500 de puncte produc fiecare un eșec al comparației, iar fișierul de test își păstrează amprenta originală.
+- [Documentul de punctaj](../game/README.md) selectează responsabilii pentru reguli și documentație. O editare controlată a punctajului a invalidat `releaseRulesComponents` și a făcut să eșueze testul tabelului. Rularea cu intrări identice a reutilizat ieșirile taskului.
 
 <a id="spec-04"></a>
 
@@ -272,6 +271,42 @@ testChanges:
       - scripts/run-component-suites.ps1
       - whist-lab-app/ai-lab/build.gradle
       - whist-lab-app/ai-lab/score-artifact.gradle
+  - id: RAG-RESUME-RELEASE-EN
+    status: ACTIVE
+    base: cae48f0066938c380650195c3520ee4801522fa9
+    expires: 2027-03-10
+    reason: Admite release-ul anterior pentru grupurile absente, păstrează eșecurile candidatului și verifică regulile românești revizuite față de ajutorul aplicației.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot+currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords,InvocationRecoveryComponentTest#retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/documentation-editions.mjs
+      - atf-tests/tools/documentation-editions.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/game-core/build.gradle
+  - id: RAG-RESUME-RELEASE-RO
+    status: ACTIVE
+    base: 34b222625d7343c65525736f599ecba3ed32ed30
+    expires: 2027-03-10
+    reason: Admite release-ul anterior pentru grupurile absente, păstrează eșecurile candidatului și verifică regulile românești revizuite față de ajutorul aplicației.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot+currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords,InvocationRecoveryComponentTest#retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/documentation-editions.mjs
+      - atf-tests/tools/documentation-editions.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/game-core/build.gradle
   - id: OPS-02-HANDOFF-RO
     status: ACTIVE
     base: c04468dae934bf91ad1bd2c7ae4f7e74d12dbcb6

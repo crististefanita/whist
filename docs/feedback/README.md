@@ -44,7 +44,6 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](platform/ATF_Android.md) |
 | SPEC-04 | P1 | 89 | Leagă calificarea Web de înregistrarea originală, mediul de execuție și publicare. Păstrează dovada pasului eșuat. [Registru](ATF_TestInfrastructure.md#spec-04) |
 | UI-01 | P1 | 86 | Califică anteturile, chenarele jucătorilor, notificările și numele Unicode în APK-urile consumatoare. [Registru](platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
-| SPEC-03 | P2 | 85 | Califică regulile publicate în română și demonstrează că editarea sursei publicate poate face testul să eșueze. [Registru](ATF_TestInfrastructure.md#spec-03) |
 | UI-02 | P2 | 84 | Califică rolurile comune ale acțiunilor de rezultat și derularea în APK-urile consumatoare, în ambele limbi și cu text mărit. [Registru](platform/ATF_CardUi_Extraction.md#acceptanța-acțiunilor-de-rezultat) |
 | RAG-21 | P2 | 84 | Extinde calificarea dincolo de pilotul de verdict pe Windows și verifică pragurile de recuperare pentru producție prin rulări pereche pe gazde reprezentative. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |
 | AI-02 | P2 | 82 | Măsoară ocaziile de țintire a zeroului, conversiile la 500, impactul în clasament și latența pe loc după încălzire, pe loturi naturale și controlate independente. [Registru](ATF_Ai.md#joc-la-0) |

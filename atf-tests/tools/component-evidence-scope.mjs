@@ -23,6 +23,7 @@ const standaloneGovernanceLaunchers = new Set([
   'scripts/run-jvm-inventory.ps1'
 ]);
 export const isStandaloneGovernanceLauncher = file => standaloneGovernanceLaunchers.has(file);
+export const androidAppBuild = 'whist-lab-app/app/build.gradle';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const collectionOwners = readFileSync(path.join(projectRoot, 'config/gradle-app-collections.properties'), 'utf8')
@@ -39,9 +40,12 @@ const gradleGroups = [...appGroups, 'whist-lab-app-atf-card-table-ui', 'whist-la
 const mavenGroups = ['atf-validation', 'atf-test-android', 'release-tools', 'atf-tests'];
 const allGroups = [...mavenGroups, ...gradleGroups];
 const modernGroups = [...new Set([...allGroups, ...atfGroups])];
+const ruleDocument = file => /^docs\/game\/(?:README|ATF_Rules(?:Ro|En))\.md$/.test(file);
+const governanceWorkflow = file => file === '.github/workflows/whist-components.yml'
+    || file === '.github/workflows/whist-documentation-editions.yml';
 const frameworkOnly = file => nonBuildDocumentation(file)
     || file.startsWith('atf-tests/') || file.startsWith('docs/') || file.startsWith('release/')
-    || file.startsWith('atf-ui-browser/') || file === '.github/workflows/whist-components.yml'
+    || file.startsWith('atf-ui-browser/') || governanceWorkflow(file)
     || file === 'config/documentation-editions.json'
     || file.startsWith('release-tools/config/release-platform-rag-policy.')
     || file.startsWith('config/atf-governance-policy.') || file.startsWith('config/atf-test-suites.')
@@ -60,8 +64,8 @@ function affectedGroups(file) {
   // must not invalidate the independent Maven framework suite by itself.
   if (file === 'config/documentation-editions.json') return [];
   if (file.startsWith('release-tools/')) return ['release-tools', 'atf-tests'];
-  if (/^docs\/game\/ATF_Rules(?:Ro|En)\.md$/.test(file)) return ['whist-lab-app-rules', 'atf-tests'];
-  if (file.startsWith('.github/')) return file === '.github/workflows/whist-components.yml' ? ['atf-tests'] : allGroups;
+  if (ruleDocument(file)) return ['whist-lab-app-rules', 'atf-tests'];
+  if (file.startsWith('.github/')) return governanceWorkflow(file) ? ['atf-tests'] : allGroups;
   if (frameworkOnly(file)) return ['atf-tests'];
 
   if (file.startsWith('atf-validation/')) return ['atf-validation', 'atf-tests'];
@@ -135,7 +139,7 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs, {a
     if (modern) {
       // Markdown and dossier bytes have no launcher/runtime dependency. Other code
       // dependencies remain conservative until a narrower edge is qualified.
-      if (nonBuildDocumentation(file)) groups = /^docs\/game\/ATF_Rules(?:Ro|En)\.md$/.test(file)
+      if (nonBuildDocumentation(file)) groups = ruleDocument(file)
         ? ['atf-tests-documentation', 'whist-lab-app-rules'] : ['atf-tests-documentation'];
       else if (groups.includes('atf-tests') && file !== 'pom.xml') {
         const dependency = atfDependencySelection(file, releaseInputs, executionInputs);
@@ -158,11 +162,9 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs, {a
   const alwaysEvaluatedRagChecks = [...new Set(classified
     .filter(row => row.file === 'config/documentation-editions.json')
     .map(() => 'DOCUMENTATION_EDITIONS'))].sort();
-  const metadataOnlyBuildFile = androidVersionMetadataOnly
-      && classified.every(row => row.file === 'whist-lab-app/app/build.gradle' || row.file === 'pom.xml' || frameworkOnly(row.file));
-  const affected = classified.filter(row => row.groups.includes(group)
-      && !(metadataOnlyBuildFile && row.file === 'whist-lab-app/app/build.gradle')).map(row => row.file);
-  const unclassified = classified.filter(row => knownGroups.every(group => row.groups.includes(group)));
+  const owningChanges = androidVersionMetadataOnly ? classified.filter(row => row.file !== androidAppBuild) : classified;
+  const affected = owningChanges.filter(row => row.groups.includes(group)).map(row => row.file);
+  const unclassified = owningChanges.filter(row => knownGroups.every(group => row.groups.includes(group)));
   const decision = affected.length ? 'RUN' : changed.length ? 'REUSE' : 'MATCH';
   const reason = affected.length
       ? unclassified.some(row => affected.includes(row.file)) ? 'UNKNOWN_INPUT_FAIL_CLOSED' : 'OWNED_OR_SHARED_INPUT_CHANGED'
@@ -170,6 +172,6 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs, {a
         : changed.length ? 'OWNED_INPUTS_UNCHANGED' : 'IDENTICAL_INPUTS';
   const dependencyEvidence = classified.filter(row => row.dependency).map(row => ({path: row.file, ...row.dependency}));
   return {decision, reason, changed, affected,
-    affectedGroups: [...new Set(classified.flatMap(row => row.groups))].sort(),
+    affectedGroups: [...new Set(owningChanges.flatMap(row => row.groups))].sort(),
     alwaysEvaluatedRagChecks, ...(dependencyEvidence.length ? {dependencyEvidence} : {})};
 }
