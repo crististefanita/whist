@@ -236,7 +236,7 @@
       "status": "NOT_RUN",
       "rationale": "The recomputed source diff proves exact Android version metadata changes and selects no changed user flow. Qualification used component evidence and APK identity checks."
     },
-    "uniqueJunitInvocations": 1164
+    "uniqueJunitInvocations": 1850
   },
   "integrity": {
     "schemaVersion": 1,
@@ -275,8 +275,8 @@
       },
       {
         "path": "reports/README.md",
-        "bytes": 3352,
-        "sha256": "3b7b70186bff423268b4d8e6109fa682cbd9bcc4b33ca40cb1c1cfb54373fd64"
+        "bytes": 3413,
+        "sha256": "d470b921022f1f94559e503e1cf05a293fe8e9e49527c4e07a5c188391cdc291"
       },
       {
         "path": "reports/apk-inputs.json",

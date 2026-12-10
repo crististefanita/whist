@@ -5875,7 +5875,7 @@ testChanges:
     status: VERIFIED
     base: 23856c85ab015144a907058ed9274bd1062c6146
     expires: 2027-03-09
-    reason: Aplică pragul documentar J0, verifică indexurile și exclude rapoartele generate.
+    reason: Aplică pragul documentar al bibliotecii comune, verifică indexurile și exclude rapoartele generate.
     proof: 'mvn -o -pl atf-tests -am "-Dtest=DocumentationReadmeStructureGovernanceTest#ownerDocumentsKeepAReadableStableShape+ninthGuideOrChildGroupIsRejectedWithoutCountingGeneratedReports" -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:
@@ -5889,7 +5889,7 @@ testChanges:
     status: VERIFIED
     base: 87fd7b7e872a3808ef140b966cb262e3a700e55e
     expires: 2027-03-09
-    reason: Aplică pragul documentar J0 și aliniază adaptoarele de componentă la contractul Node al ediției române.
+    reason: Aplică pragul documentar al bibliotecii comune și aliniază adaptoarele de componentă la contractul Node al ediției române.
     proof: 'mvn -o -pl atf-tests -am "-Dtest=DocumentationReadmeStructureGovernanceTest#ownerDocumentsKeepAReadableStableShape+ninthGuideOrChildGroupIsRejectedWithoutCountingGeneratedReports,ComponentEvidenceScopeComponentTest#verboseNodeRunDrainsBothStreamsFromTheSelectedDirectory+nonZeroNodeExitKeepsTheChildDiagnostic" -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:

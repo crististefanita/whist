@@ -34,3 +34,4 @@ The source diff qualifies the signed Android package through component evidence,
 - [Qualification plan](qualification-plan.json) · [APK source inventory](apk-inputs.json)
 - [Component reuse plan](component/component-reuse.json) · [Measured phase durations](component/timing.json)
 - [APK identity](diagnostics/apk-identity.json) · [Signing compatibility](diagnostics/signing-compatibility.json)
+- [Shared testing strategy](../../../docs/testing/README.md)

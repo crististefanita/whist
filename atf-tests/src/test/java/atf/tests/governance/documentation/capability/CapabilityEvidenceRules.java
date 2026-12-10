@@ -118,7 +118,7 @@ public final class CapabilityEvidenceRules {
             }
             var className = type.substring(type.lastIndexOf('.') + 1);
             int start = core.indexOf("tasks.register(\"quickRegressionTest\", Test)");
-            int end = core.indexOf("def ruleDocuments", Math.max(0, start));
+            int end = core.indexOf("\n}", Math.max(0, start));
             if (start >= 0 && end > start && core.substring(start, end).contains("\"" + className + "\"")) {
                 return ":game-core:quickRegressionTest".equals(quick) ? quick : "";
             }
