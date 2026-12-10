@@ -58,6 +58,8 @@ Run the producer from the repository root with `$artifacts` set to an absolute d
 
 The producer seals the versioned JAR and POM alongside `producer.json` and the original Extent report. The consumer verifies those hashes and runs the same exact case against the binary. An admitted continuation carries the earlier report without launching Gradle.
 
+For an editorial continuation, keep `component-reuse.json` and `source-component-run.json` together. The reuse plan records the original digests and the aggregate shows whether Gradle launched.
+
 ## Responsibilities
 
 ```mermaid
