@@ -296,12 +296,7 @@ testChanges:
     reason: Bind the 0.29.0 release and prove that the rules task diff changes declared test inputs only.
     proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
-      - atf-tests/tools/component-evidence-scope.mjs
-      - atf-tests/tools/evaluate-release-rag.mjs
-      - atf-tests/tools/prepare-component-reuse.mjs
       - atf-tests/tools/release-test-scope.mjs
-      - atf-tests/tools/release-test-scope.test.mjs
-      - config/atf-component-reader-seals.json
       - whist-lab-app/app/build.gradle
   - id: WHIST-029-RULE-INPUTS-RO
     status: ACTIVE
@@ -310,12 +305,7 @@ testChanges:
     reason: Bind the 0.29.0 release and prove that the rules task diff changes declared test inputs only.
     proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
-      - atf-tests/tools/component-evidence-scope.mjs
-      - atf-tests/tools/evaluate-release-rag.mjs
-      - atf-tests/tools/prepare-component-reuse.mjs
       - atf-tests/tools/release-test-scope.mjs
-      - atf-tests/tools/release-test-scope.test.mjs
-      - config/atf-component-reader-seals.json
       - whist-lab-app/app/build.gradle
   - id: RAG-RESUME-RELEASE-RO
     status: ACTIVE
