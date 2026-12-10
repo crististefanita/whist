@@ -9,9 +9,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Duration;
 import java.util.List;
-import java.util.Map;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -22,36 +20,6 @@ import static atf.tests.governance.documentation.release.rag.scope.NodeReleaseCo
 @ExtendWith(GameReportAudit.class)
 class CorpusPublicationComponentTest {
     private static final ObjectMapper JSON = new ObjectMapper();
-
-    @Test void independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent(
-            @TempDir Path scratch, ComponentInputs inputs) throws Exception {
-        var root = GovernanceProject.locateProjectRoot();
-        var reportRoot = Files.createDirectories(scratch.resolve("independent-score-context-report"));
-        var script = scratch.resolve("run-independent-score-context.ps1");
-        Files.writeString(script, """
-                param($Root,$ReportRoot)
-                $ErrorActionPreference='Stop'
-                $project=Join-Path $Root 'whist-lab-app'
-                $gradle=Join-Path $project 'gradlew.bat'
-                $build=Join-Path $project 'algorithm-build'
-                & $gradle -p $build :ai-lab:test --tests 'ro.whistlab.coach.IndependentPlayerContractTest.equivalentRelativeScoreContextsKeepIndependentSamplesAndDecisions' --offline --no-daemon "-Pwhist.auditOutput=$ReportRoot" '-Pwhist.auditSource=ATF-J4 independent score context component'
-                exit $LASTEXITCODE
-                """);
-        inputs.add("Precondition", "The AI component runs on the test-audit Gradle path from the isolated project snapshot. It compares full bid/card choices under a common score translation and a relative-score negative control; no archived games, APK, emulator, screenshot or full Gradle collection is used.");
-        var process = atf.android.process.CommandProcess.execute(
-                List.of("pwsh", "-NoProfile", "-NonInteractive", "-File", script.toString(), root.toString(), reportRoot.toString()),
-                root, Map.of(), Duration.ofMinutes(10), true);
-        String output = new String(process.stdout(), java.nio.charset.StandardCharsets.UTF_8);
-        inputs.add("Original Gradle component process", output);
-        AuditedAssertions.assertEquals(0, process.exitCode(), output);
-        try (var reports = Files.list(reportRoot)) {
-            var html = reports.filter(file -> file.getFileName().toString().endsWith(".html")).toList();
-            AuditedAssertions.assertEquals(1, html.size(), "The Gradle AI component owns one canonical HTML report");
-            AuditedAssertions.assertTrue(Files.size(html.getFirst()) > 0, "The original Gradle report remains available beside its digest");
-            inputs.add("Gradle component report identity", html.getFirst().getFileName() + " SHA-256=" + sha256(html.getFirst()));
-        }
-        AuditedAssertions.assertTrue(output.contains("BUILD SUCCESSFUL"), "The child build reports its original successful completion");
-    }
 
     @Test void completeCorpusAndPairedBatchesKeepIndependentOriginalByteHashes(ComponentInputs inputs) throws Exception {
         String output = exercise("retains", inputs);

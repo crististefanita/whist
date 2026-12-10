@@ -243,6 +243,7 @@ class ReleaseRagPlatformGovernanceTest {
         var allExpectedGroups = new java.util.TreeSet<>(expectedGroups);
         allExpectedGroups.add("whist-lab-app-atf-card-table-ui");
         allExpectedGroups.add("whist-lab-app-rules");
+        allExpectedGroups.add("whist-lab-app-ai");
         allExpectedGroups.add("whist-lab-app-card-table-core");
         JsonNode rag = policy().path("ragEvaluator");
         var declaredGroups = new java.util.TreeSet<String>();

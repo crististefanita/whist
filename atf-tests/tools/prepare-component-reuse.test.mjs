@@ -521,3 +521,44 @@ test('durable Maven preparation keeps compilation when classpath is interrupted 
   await fs.writeFile(path.join(root, 'project/demo/target/classes/Probe.class'), 'modified class');
   assert.equal(run('resume'), 'RECOMPILE');
 });
+
+test('an editorial continuation carries original AI proof and executes only for AI-owned inputs or a missing original', async t => {
+  const ai = 'whist-lab-app-ai', display = 'whist-lab-app-display';
+  const owned = [
+    'whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/IndependentPlayer.java',
+    'scripts/run-component-suites.ps1',
+    'whist-lab-app/gradle/component-audit.gradle',
+    'lib/atf-reporting-1.0.jar'
+  ];
+  const catalog = 'config/atf-component-collections.json';
+  const catalogHash = digest(await fs.readFile(new URL('../../' + catalog, import.meta.url)));
+  const previous = [...inputs, {path: catalog, sha256: catalogHash},
+    ...owned.map(file => ({path: file, sha256: 'c'.repeat(64)}))];
+  const editorial = previous.map(row => row.path === 'README.md' ? {...row, sha256: 'e'.repeat(64)} : row);
+  const {root, previous: origin, target, provenanceSha256} = await fixture(t, {
+    groups: [ai, display], previous, current: editorial
+  });
+  const retained = await prepareComponentReuse(target, origin, [ai, display]);
+  assert.deepEqual(retained.map(row => row.decision), ['REUSE', 'REUSE']);
+  for (const relative of [ai + '/execution.json', ai + '/component-report.html']) {
+    assert.deepEqual(await read(target, relative), await read(origin, relative));
+  }
+  assert.deepEqual(await read(target, 'snapshots/' + provenanceSha256 + '/' + provenanceReceipt),
+    await read(origin, provenanceReceipt));
+
+  const missing = await fs.mkdir(path.join(root, 'missing')).then(() => path.join(root, 'missing'));
+  await writeJson(missing, inputManifest, editorial);
+  await fs.unlink(path.join(origin, ai, 'execution.json'));
+  const decisions = await prepareComponentReuse(missing, origin, [ai, display]);
+  assert.deepEqual(decisions.map(row => row.decision), ['INVALID', 'REUSE']);
+  assert.equal(decisions[0].reason, 'COMPONENT_ORIGINAL_MISSING:' + ai + '/execution.json');
+  assert.deepEqual(await read(missing, display + '/execution.json'), await read(origin, display + '/execution.json'));
+
+  const from = new Map(previous.map(row => [row.path, row.sha256]));
+  for (const owner of owned) {
+    const next = new Map(from).set(owner, 'f'.repeat(64));
+    const selected = componentEvidenceScope(ai, next, from);
+    assert.deepEqual(selected.affected, [owner]);
+    assert.equal(selected.decision, 'RUN');
+  }
+});

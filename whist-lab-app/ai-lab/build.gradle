@@ -14,6 +14,12 @@ tasks.withType(Test).configureEach {
     systemProperty "whist.coach.runtimeClasspath", sourceSets.main.runtimeClasspath.asPath
 }
 
+tasks.named('test', Test) {
+    if (providers.gradleProperty('whist.independentScoreComponent').getOrElse('false') == 'true') {
+        filter.includeTestsMatching 'ro.whistlab.coach.IndependentPlayerContractTest.equivalentRelativeScoreContextsKeepIndependentSamplesAndDecisions'
+    }
+}
+
 // Default components use constructed local data. Archive replay has its own explicit entrypoint.
 tasks.register("testTools", Exec) {
     group = "verification"
@@ -40,3 +46,5 @@ tasks.register("replayArchive", Exec) {
                 file("tools/corpus/whist-corpus-cli.mjs").absolutePath, "replay", fixture, seal
     }
 }
+
+apply from: 'score-artifact.gradle'

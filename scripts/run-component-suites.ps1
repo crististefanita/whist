@@ -7,6 +7,7 @@ param(
     [string]$CompilerReuseFrom = '',
     [string]$ResumeFrom = '',
     [string]$PinnedSourceInputs = '',
+    [string]$AiScoreArtifactRepository = '',
     [string]$JavaHome = $env:JAVA_HOME,
     [string]$MavenCache = (Join-Path $env:USERPROFILE '.m2/repository'),
     [string]$Maven = 'mvn',
@@ -331,6 +332,7 @@ try {
     $primaryComponents = $selection.primaryComponents
     $gradleGroups = $selection.gradleGroups
     $selectedGroups = $selection.groups
+    $handoffGroups = @($primaryComponents.group) + @($gradleGroups.group)
 
     $fingerprint = Get-AtfInputFingerprint $snapshot.source
     $releaseFingerprint = Get-AtfInputFingerprint $snapshot.release
@@ -369,7 +371,7 @@ try {
         $reuseTool = Join-Path $stage 'atf-tests/tools/prepare-component-reuse.mjs'
         $boundReuse = Invoke-AtfQualificationPhase $timing 'components.reuse-check' {
             $recovery = @(if ($ResumeFrom) { '--resume' })
-            $expected = & node $reuseTool $RunRoot ([IO.Path]::GetFullPath($ReuseFrom)) @recovery @('--source-root',$stage) @selectedGroups
+            $expected = & node $reuseTool $RunRoot ([IO.Path]::GetFullPath($ReuseFrom)) @recovery @('--source-root',$stage) @handoffGroups
             if ($LASTEXITCODE -ne 0) { throw 'Previous evidence verification failed.' }
             $file = Join-Path $RunRoot 'component-reuse.json'
             $bytes = [IO.File]::ReadAllBytes($file)
@@ -427,7 +429,8 @@ try {
             }
             if ($gradleSelections.Count) {
                 $coreOnly = $gradleSelections.Count -eq 1 -and $gradleSelections[0].group -ceq 'whist-lab-app-card-table-core'
-                if (-not $coreOnly) {
+                $aiOnly = $gradleSelections.Count -eq 1 -and $gradleSelections[0].group -ceq 'whist-lab-app-ai'
+                if (-not ($coreOnly -or $aiOnly)) {
                     $AndroidSdk = Get-AtfAndroidSdkRoot $AndroidSdk
                     $env:ANDROID_HOME = [IO.Path]::GetFullPath($AndroidSdk)
                     $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
@@ -448,6 +451,12 @@ try {
                     @("-Pwhist.auditOutput=$RunRoot", "-Pwhist.auditSource=$fingerprint", "-Pwhist.auditCheckpoint=$checkpointPlan")
                 if ($tasks.Count -eq 1 -and $tasks[0] -ceq $uiTask) { $arguments += '-Pcardui.only=component' }
                 if ($coreOnly) { $arguments += '-Pcardui.only=core' }
+                if ($tasks -ccontains ':ai-lab:test') { $arguments += '-Pwhist.independentScoreComponent=true' }
+                if ($aiOnly) { $arguments += @('-p', (Join-Path $stage 'whist-lab-app/algorithm-build')) }
+                if ($AiScoreArtifactRepository -and $aiOnly) {
+                    $artifacts = (Resolve-Path -LiteralPath $AiScoreArtifactRepository).ProviderPath
+                    $arguments += "-Pwhist.ai.artifactRepository=$artifacts"
+                }
                 $log = Join-Path $RunRoot 'gradle-components.log'
                 Push-Location (Join-Path $stage 'whist-lab-app')
                 try {
@@ -483,7 +492,8 @@ try {
         }
     })
     $stable = $snapshotDifferences.Count -eq 0
-    $passed = $stable -and ($results.Count + $reused.Count) -eq $selectedGroups.Count -and @($results | Where-Object {$_.exitCode -ne 0}).Count -eq 0
+    $selectedReuse = @($reused | Where-Object { $_.group -cin $selectedGroups })
+    $passed = $stable -and ($results.Count + $selectedReuse.Count) -eq $selectedGroups.Count -and @($results | Where-Object {$_.exitCode -ne 0}).Count -eq 0
     if ($TestChangeControl) {
         $directory = Join-Path $RunRoot $TestChangeControl
         if (!$passed) { throw "Proof $TestChangeControl failed; inspect $RunRoot/atf-tests.log and timing.json." }
@@ -515,7 +525,7 @@ try {
     }
     Write-AtfComponentJson (Join-Path $RunRoot 'source-component-run.json') $run
     $lines = @('# Component reports for the pinned source','','## Overview','','Each newly executed selection has its own Extent report and execution receipt. These results qualify the pinned source; APK qualification and native Android flows have separate evidence.','','| Selection | Execution | Report | Metadata |','|---|---|---|---|')
-    foreach ($group in $selectedGroups) {
+    foreach ($group in ($selectedGroups + @($reused.group) | Select-Object -Unique)) {
         $origin = $reused | Where-Object {$_.group -ceq $group}
         $mode = if ($origin) { $origin.decision } else { 'RUN' }
         $reportPath = $group + '/component-report.html'

@@ -35,7 +35,7 @@ if (collectionOwners.some(([owner, group]) => !owner || !group)
 const gradleAppPackages = new Map(collectionOwners.map(([owner, group]) => [owner, `whist-lab-app-${group}`]));
 
 const appGroups = [...new Set(gradleAppPackages.values())];
-const gradleGroups = [...appGroups, 'whist-lab-app-atf-card-table-ui', 'whist-lab-app-card-table-core', 'whist-lab-app-rules'];
+const gradleGroups = [...appGroups, 'whist-lab-app-atf-card-table-ui', 'whist-lab-app-card-table-core', 'whist-lab-app-rules', 'whist-lab-app-ai'];
 const mavenGroups = ['atf-validation', 'atf-test-android', 'release-tools', 'atf-tests'];
 const allGroups = [...mavenGroups, ...gradleGroups];
 const modernGroups = [...new Set([...allGroups, ...atfGroups])];
@@ -116,6 +116,12 @@ function affectedGroups(file) {
   return allGroups;
 }
 
+function ownsIndependentScore(file) {
+  return /^(?:whist-lab-app\/(?:ai-lab|algorithm-build|test-audit|gradle)\/|lib\/atf-(?:reporting|test-kit)-)/.test(file)
+    || /^(?:whist-lab-app\/(?:gradlew(?:\.bat)?|(?:build|settings)\.gradle|gradle\.properties)|config\/gradle-audit-collections\.properties|scripts\/(?:AtfComponentSelection|run-component-suites)\.ps1)$/.test(file)
+    || file === 'pom.xml';
+}
+
 export function componentEvidenceScope(group, releaseInputs, executionInputs,
   {androidVersionMetadataOnly = false, selectDependencies = atfDependencySelection} = {}) {
   const changed = changedInputs(releaseInputs, executionInputs);
@@ -143,6 +149,13 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs,
     } else if (!compatible) groups = [...new Set([...groups, 'atf-tests'])];
     return {file, groups};
   });
+  if (modern) {
+    for (const row of classified) {
+      if (!nonBuildDocumentation(row.file) && ownsIndependentScore(row.file) && !row.groups.includes('whist-lab-app-ai')) {
+        row.groups = [...row.groups, 'whist-lab-app-ai'];
+      }
+    }
+  }
   const alwaysEvaluatedRagChecks = [...new Set(classified
     .filter(row => row.file === 'config/documentation-editions.json')
     .map(() => 'DOCUMENTATION_EDITIONS'))].sort();

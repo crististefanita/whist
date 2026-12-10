@@ -1,0 +1,80 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
+
+// The optional binary is scoped to the exact offline score component.
+def repository = providers.gradleProperty('whist.ai.artifactRepository').map { file(it) }.orNull
+if (repository == null) return
+if (providers.gradleProperty('whist.independentScoreComponent').orNull != 'true') {
+    throw new GradleException('A score artifact requires the isolated score component')
+}
+def produce = providers.gradleProperty('whist.ai.produceScoreArtifact').orNull == 'true'
+def sha = { byte[] bytes -> MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString() }
+def buildInputs = sourceSets.main.allSource.files + [buildFile, file('score-artifact.gradle')]
+def recipe = buildInputs.collect { input ->
+    "${projectDir.toPath().relativize(input.toPath()).toString().replace('\\', '/')}\t${sha(input.bytes)}"
+}.sort().join('\n')
+def version = "1-${sha((System.getProperty('java.runtime.version') + '\n' + recipe).getBytes('UTF-8'))}"
+def directory = new File(repository, "ro/whistlab/ai-lab/${version}")
+def jarFile = new File(directory, "ai-lab-${version}.jar")
+def pomFile = new File(directory, "ai-lab-${version}.pom")
+def originalReport = new File(directory, 'component-report.html')
+def receiptFile = new File(directory, 'producer.json')
+
+if (produce) {
+    if (directory.exists()) throw new GradleException("The score artifact is already sealed at ${directory}")
+    def stagingRepository = new File(repository, ".score-${UUID.randomUUID()}")
+    def stagingVersion = new File(stagingRepository, "ro/whistlab/ai-lab/${version}")
+    apply plugin: 'maven-publish'
+    tasks.named('jar', Jar) {
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+    publishing {
+        publications {
+            score(MavenPublication) {
+                from components.java
+                groupId = 'ro.whistlab'
+                artifactId = 'ai-lab'
+                setVersion(version)
+            }
+        }
+        repositories { maven { name = 'scoreArtifacts'; url = stagingRepository.toURI() } }
+    }
+    def testTask = tasks.named('test', Test)
+    tasks.named('publishScorePublicationToScoreArtifactsRepository') {
+        dependsOn testTask
+    }
+    tasks.register('sealIndependentScoreArtifact') {
+        dependsOn tasks.named('publishScorePublicationToScoreArtifactsRepository')
+        doLast {
+            def report = file(testTask.get().systemProperties['atf.gradle.audit.report'])
+            def marker = layout.buildDirectory.file('component-verification/test.ok').get().asFile
+            if (marker.text != 'PASS' || !report.isFile()) throw new GradleException('Missing original score component PASS')
+            Files.copy(report.toPath(), new File(stagingVersion, originalReport.name).toPath())
+            def receipt = [schemaVersion: 1, status: 'PASS', version: version,
+                jarSha256: sha(new File(stagingVersion, jarFile.name).bytes),
+                pomSha256: sha(new File(stagingVersion, pomFile.name).bytes), reportSha256: sha(report.bytes)]
+            new File(stagingVersion, receiptFile.name).text = JsonOutput.prettyPrint(JsonOutput.toJson(receipt))
+            Files.createDirectories(directory.parentFile.toPath())
+            Files.move(stagingVersion.toPath(), directory.toPath(), StandardCopyOption.ATOMIC_MOVE)
+            delete(stagingRepository)
+            logger.lifecycle("Whist score producer ${receiptFile}")
+        }
+    }
+} else {
+    def receipt = new JsonSlurper().parse(receiptFile)
+    if (receipt.schemaVersion != 1 || receipt.status != 'PASS' || receipt.version != version
+            || receipt.jarSha256 != sha(jarFile.bytes) || receipt.pomSha256 != sha(pomFile.bytes)
+            || receipt.reportSha256 != sha(originalReport.bytes)) {
+        throw new GradleException('The score artifact and original producer evidence must match the current inputs')
+    }
+    sourceSets.main.java.setSrcDirs([])
+    dependencies.add('implementation', files(jarFile))
+    tasks.named('test', Test) {
+        inputs.file(receiptFile)
+        doFirst { logger.lifecycle("Whist score consumer ro.whistlab:ai-lab:${version} SHA-256 ${receipt.jarSha256}") }
+    }
+}

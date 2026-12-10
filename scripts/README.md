@@ -26,7 +26,7 @@ This directory coordinates operations across modules: checks, application builds
 
 ## Reading a component rerun
 
-Use `component-reuse.json` for the decision and `timing.json` for the cost. The decision applies to a selected group.
+Use `component-reuse.json` for every group’s decision and `timing.json` for the cost. `-Groups` limits execution. A successful scoped run carries the admitted originals for the other groups too.
 
 | Decision | Read the evidence |
 |---|---|
@@ -35,6 +35,28 @@ Use `component-reuse.json` for the decision and `timing.json` for the cost. The 
 | `INVALID` | Read the recorded error and the prior evidence path. A missing original requires a fresh run for that group. |
 
 Before passing a continuation to `-ReuseFrom`, check the originals for the groups you expect to carry forward. Keep their source and dependency identities with the report. [Evidence contract](../docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence) · [Whist 0.28.0 findings](../docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
+
+<a id="ops-02"></a>
+
+## Independent AI score component
+
+Use `-Groups whist-lab-app-ai` for the offline score case. With `-ReuseFrom`, read the AI row in `component-reuse.json`. The AI group uses one exact selector in `:ai-lab:test` and emits the Gradle Extent report and execution receipt.
+
+| Measure | Where to read it |
+|---|---|
+| Evidence admission | `components.reuse-check` in `timing.json` |
+| Gradle launches | `gradleBatch` in `source-component-run.json`. `null` means zero launches for the batch. |
+| Compilation | `:ai-lab:compileJava` and its work status in the Gradle task timing. |
+
+Run the producer from the repository root with `$artifacts` set to an absolute directory you control. Then pass the same directory to the component launcher with `-AiScoreArtifactRepository $artifacts`.
+
+```powershell
+& ./whist-lab-app/gradlew.bat -p ./whist-lab-app/algorithm-build --offline `
+  -Pwhist.independentScoreComponent=true "-Pwhist.ai.artifactRepository=$artifacts" `
+  -Pwhist.ai.produceScoreArtifact=true :ai-lab:sealIndependentScoreArtifact
+```
+
+The producer seals the versioned JAR and POM alongside `producer.json` and the original Extent report. The consumer verifies those hashes and runs the same exact case against the binary. An admitted continuation carries the earlier report without launching Gradle.
 
 ## Responsibilities
 

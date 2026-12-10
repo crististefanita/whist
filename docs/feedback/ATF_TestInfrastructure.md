@@ -53,40 +53,42 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 **Open · P1 · 94/100 priority.**
 
-The next run can inherit a successful continuation summary while two selected groups lack evidence eligible for reuse. Show the admission result per group at the handoff, before the next operator reads that summary as coverage of the entire selection. [Reuse implementation](../../atf-tests/tools/prepare-component-reuse.mjs) · [Execution contract](../testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence)
+A focused continuation carries every admitted original from its named baseline. Only selected groups can execute. A missing original invalidates its group and stays visible in the reuse plan.
 
-| Whist 0.28.0 observation | Consequence |
+| Whist 0.28.0 evidence | Observed cost |
 |---|---|
-| The `components-editorial` plan reused 15 groups and 1,338 tests, including both card-table groups. | The reuse path already saves work for groups with matching inputs and admissible originals. |
-| The `components-continuation` directory lacked the Documentation and Orchestration originals. The previous `components-repaired` reports had one and ten failures respectively. | Both groups were `INVALID` in the reuse plan. They need passing evidence from a fresh qualification. |
-| The `atf-tests` decision identified five affected inputs, including the independent-score test, two recovery tests, a shared source fixture and the reader seals. | The group ran for 11 min 25 s. Attribute this execution to its recorded inputs. |
-| The preceding continuation spent 25 min 39 s in its Gradle batch and 11 min 19 s validating the resume. | Measure admission separately from execution when comparing the next continuation. |
+| Editorial attempt | Reused 15 groups and 1,338 tests. The Gradle batch from the preceding continuation took 25 min 39 s. |
+| Editorial attempt to OPS-02 run | Repeated 498 successful invocation identities across 3 groups. For 490, the declaring test class also had identical bytes. Shared inputs still determine whether the evidence is reusable. |
+| Independent score case in orchestration | Four recorded invocations in distinct attempts took 15 min 11 s in total. Two passed and two timed out. |
+| Final continuation on fixed source | Reused 17 groups and 152 cases of the remaining group. Replayed two failed cases in 4 min 35 s. The aggregate passed. |
 
-Evidence is in the external run under `components-editorial/component-reuse.json`, `components-editorial/timing.json` and `components-continuation/timing.json`.
+The historical measurements use the original invocation receipts and timing from the 0.28.0 qualification. Compare group execution, evidence admission and Gradle launches separately.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
 flowchart LR
-    SUITE["Orchestration suite"] -->|selects| CASE["Independent score test"]
-    CASE -->|launches| GRADLE["Gradle · :ai-lab:test"]
-    GRADLE -->|produces| REPORT["Original HTML and digest"]
+    OLD["Original receipt + Extent"] -->|seal and scope| PLAN["Reuse plan"]
+    PLAN -->|admitted| KEEP["Carry original"]
+    PLAN -->|missing or affected| SELECT["Run selected group"]
+    SELECT -->|AI owner| GRADLE["Gradle · :ai-lab:test"]
+    GRADLE -->|one selector| REPORT["Original HTML and digest"]
 ```
 
 <details>
-<summary><strong>Legend — Cost inside a suite</strong></summary>
+<summary><strong>Legend — Scope and evidence</strong></summary>
 
-- The test runs one exact AI selector through the real Gradle launcher with `--offline --no-daemon`.
-- Its output includes the original HTML. The parent test verifies the child process verdict and records the report identity. [Integration test](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java)
+- Editorial input with an admitted AI original retains its report and starts zero AI launches.
+- AI, launcher or reporting input changes select the independent score case.
+- A missing receipt produces `INVALID` with its relative path. Other admitted groups retain their original bytes.
 
 </details>
 
-| Close this item when | Required proof |
+| Closure criterion | Verification |
 |---|---|
-| A continuation carries complete group evidence | A paired run retains the original `execution.json`, `component-report.html`, provenance and declared recovery artifacts with the same hashes. The reuse plan records the admitted origin. |
-| One missing original has a bounded impact | Remove one receipt in a controlled fixture. The plan reports `INVALID` for that group, names the missing path, and carries the admissible results for independent groups. Preserve earlier failures in the audit. |
-| The expensive integration has an explicit scope | Exercise the AI, Gradle launcher and reporting contract through a declared selection. A documentation-only pair with admitted originals starts zero child `:ai-lab:test` invocations. A change to an owning input starts the exact integration selection and emits its original report. |
+| Complete handoff | The plan binds each accepted Extent report, execution receipt and origin. A selected group determines execution and each accepted group remains available for the next run. |
+| Exact AI selection | `whist-lab-app-ai` selects one case via `:ai-lab:test`. The Gradle audit compares JUnit with Extent and emits the same receipt format used by the other Gradle groups. |
+| Versioned packaging | The score component consumes a JAR/POM only after checking its source-derived version and the hashes of both files and the original producer report. Measure producer time, consumer compilation and evidence admission separately. |
 
-Evaluate packaging separately. For a versioned JAR/POM or AAR, retain the producer PASS evidence and digest and verify the binary consumed by Whist. Compare cold and reused runs for compilation time, evidence-admission time and the number of child launches. [Existing packaged libraries](../../lib/README.md)
+[Launcher and usage](../../scripts/README.md#ops-02) · [Reuse implementation](../../atf-tests/tools/prepare-component-reuse.mjs)
 
 ## Executable product documentation
 
@@ -243,6 +245,44 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
       - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+  - id: OPS-02-HANDOFF-EN
+    status: ACTIVE
+    base: 713341eabb1800f564031d41923e91f29b083ada
+    expires: 2027-03-10
+    reason: Preserve admitted originals and qualify the exact AI selection independently of document and orchestration work.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,ReleaseRagPlatformGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/config/release-platform-rag-policy.json
+      - scripts/AtfComponentSelection.ps1
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/ai-lab/build.gradle
+      - whist-lab-app/ai-lab/score-artifact.gradle
+  - id: OPS-02-HANDOFF-RO
+    status: ACTIVE
+    base: c04468dae934bf91ad1bd2c7ae4f7e74d12dbcb6
+    expires: 2027-03-10
+    reason: Preserve admitted originals and qualify the exact AI selection independently of document and orchestration work.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,ReleaseRagPlatformGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/config/release-platform-rag-policy.json
+      - scripts/AtfComponentSelection.ps1
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/ai-lab/build.gradle
+      - whist-lab-app/ai-lab/score-artifact.gradle
 ```
 
 </details>
