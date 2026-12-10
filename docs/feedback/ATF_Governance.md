@@ -65,10 +65,7 @@ testChanges:
 - [Recuperarea lotului](../governance/ATF_TestChanges.md#reluarea-unui-lot-de-probe) acoperă reutilizarea pe control, dovezile originale și reluarea conservatoare după schimbarea sursei.
 - [Controlul bazei cititorilor](../governance/ATF_TestChangesBaseline.md#rag-reader-baseline-proof) acoperă admiterea topologiei curente, reutilizarea limitată la consumatori și selecția conservatoare la schimbarea politicii.
 
-- **Deschis — diferență Git reală pentru un cititor.** Actualizează topologia furnizorilor și sigiliile cititorilor
-  după corectarea surselor. Califică toate colecțiile ATF primare pe o bază curată. Fă un commit pentru schimbarea
-  cititorului sub aceeași topologie, verifică ce responsabili de colecții au rulat și compară SHA-256 al fiecărui raport
-  Extent reutilizat și al recipisei sale cu originalul.
+- **Închis — diferență Git reală pentru un cititor.** Calificarea pleacă de la dosarul publicat 0.29.0, sub aceeași topologie. Registrul noii ediții arată responsabilii atinși de diff și hash-urile recipiselor și rapoartelor preluate. [Dovezi și selecție](../../release/README.md)
 - **Deschis — căile lansatorului pe Windows.** Rulează același fixture de intrare și scrie raportul într-o rădăcină externă scurtă, alocată încercării. Păstrează hash-ul intrării și verifică dacă se reiau doar execuțiile incomplete.
 
 ## Proprietatea uneltelor de release și semnarea locală
@@ -78,7 +75,59 @@ testChanges:
 Declarația RAG-37 de mai jos rămâne acoperire de regresie întreținută; rezultatele specifice candidatului aparțin dosarului livrării.
 
 - **Închis — RAG-42.** [Proveniența componentelor după publicare](../testing/execution/ATF_ReleaseEvidence.md#post-publication-component-provenance) și [sigiliul dosarului publicat](../platform/ATF_ReleaseRetention.md#sigilarea-publicării-înaintea-inventarului) definesc verificările menținute pentru reutilizare și conținutul publicat.
-- **Deschis — întreruperea push-ului atomic.** După o eroare HTTPS, compară ramura și tagul cu commiturile calificate. Continuă dacă ambele corespund, reia același push dacă ambele au rămas la valorile anterioare și oprește-te dacă referințele diferă. Acoperă aceste rezultate cu un server Git simulat.
+- **Închis — întreruperea push-ului atomic.** Proba cu server Git simulat acoperă răspunsul pierdut, reluarea cu referințe neschimbate și conflictul. [Procedura de publicare](../platform/ATF_ReleaseRetention.md#reconcile-interrupted-push)
+
+<details>
+<summary><strong>Admiterea schimbărilor pentru aceste controale</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0291-READER-EN
+    status: ACTIVE
+    base: 5a17bef5d36d620098bc2d26aef98097010f0427
+    expires: 2027-03-10
+    reason: Qualify inherited Android evidence with exact published bindings and the real changed readers.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0291-PUSH-EN
+    status: ACTIVE
+    base: 5a17bef5d36d620098bc2d26aef98097010f0427
+    expires: 2027-03-10
+    reason: Verify the exact remote refs after interruption and bound retries to the original atomic update.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/publish-github-release.mjs
+      - atf-tests/tools/publish-github-release.test.mjs
+  - id: WHIST-0291-READER-RO
+    status: ACTIVE
+    base: b8275c8a32ad47eaa1a5562c838d749277bd78f1
+    expires: 2027-03-10
+    reason: Qualify inherited Android evidence with exact published bindings and the real changed readers.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0291-PUSH-RO
+    status: ACTIVE
+    base: b8275c8a32ad47eaa1a5562c838d749277bd78f1
+    expires: 2027-03-10
+    reason: Verify the exact remote refs after interruption and bound retries to the original atomic update.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/publish-github-release.mjs
+      - atf-tests/tools/publish-github-release.test.mjs
+```
+
+</details>
+
 
 ## Descărcarea prin browser
 

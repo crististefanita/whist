@@ -7,7 +7,8 @@ import {sourceCheckFiles} from './component-source-check.mjs';
 import {readRecoveryArtifacts} from './component-recovery-artifacts.mjs';
 import {verifyComponentReuseBinding} from './component-reuse-binding.mjs';
 import {
-  componentInputMap, digest, inlinePngCount, inputFingerprint, regularFile, strictJson, verifyComponentExecution, verifyComponentOrigin, verifyReleaseInputs
+  componentInputMap, digest, inlinePngCount, inputFingerprint, matchesPublishedComponent, publishedComponentBindings,
+  regularFile, strictJson, verifyComponentExecution, verifyComponentOrigin, verifyReleaseInputs
 } from './evaluate-release-rag.mjs';
 import {isOnlyAndroidVersionChange} from './release-test-scope.mjs';
 
@@ -84,14 +85,16 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
       const report = await fs.readFile(await originalFile(active, group + '/component-report.html'));
       const html = report.toString('utf8');
       if (!/<html\b/i.test(html.slice(0, 8192)) || inlinePngCount(html) === 0) throw Error('INVALID_EXTENT');
-      verifyComponentExecution(origin, group, execution.value, execution.value?.tests, digest(report));
+      const reportHash = digest(report);
+      verifyComponentExecution(origin, group, execution.value, execution.value?.tests, reportHash);
       const recoveryArtifacts = await readRecoveryArtifacts(execution.value,
         async relative => fs.readFile(await regularFile(active, group + '/' + relative)));
       const originBuild = origin.sourceSet.get(androidAppBuild);
       const versionOnly = Boolean(originBuild && (
         (androidVersionMetadataOnly && originBuild === previousSource.get(androidAppBuild))
         || (fallbackMetadataOnly && originBuild === fallbackSource.get(androidAppBuild))
-        || originBuild === stagedBaseline?.get(androidAppBuild)));
+        || originBuild === stagedBaseline?.source.get(androidAppBuild)
+        || matchesPublishedComponent(stagedBaseline?.bindings[group], origin, execution, reportHash)));
       const scope = componentEvidenceScope(group, current, origin.sourceSet,
         {androidVersionMetadataOnly: versionOnly, rulesBaselineSha256});
       const decision = {group, decision: scope.decision, reason: scope.reason, ...fallbackDecision,
@@ -167,7 +170,8 @@ async function readStagedPublishedBaseline(sourceRoot, current) {
       || inputs.value.sourceCommit !== manifest.source.sourceCommit) return null;
   const source = componentInputMap(inputs.value.files);
   if (inputFingerprint(source) !== inputs.value.fingerprint) return null;
-  return await verifyAndroidVersionMetadataOnly(path.join(root, release), root, source, current) ? source : null;
+  return await verifyAndroidVersionMetadataOnly(path.join(root, release), root, source, current)
+    ? {source, bindings: publishedComponentBindings(manifest)} : null;
 }
 
 async function findBaselineManifest(previousRoot) {

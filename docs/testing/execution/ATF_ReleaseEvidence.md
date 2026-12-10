@@ -176,7 +176,7 @@ flowchart LR
 <summary><strong>Legendă — Dovezile release-ului și ale candidatului</strong></summary>
 
 - Un grup încercat rămâne legat de rezultatul candidatului. Un PASS din release-ul anterior nu poate înlocui eșecul sau capturile parțiale.
-- Modificările de build rămân în perimetru. Excepția pentru valorile versiunii cere reconstrucția exactă a octeților intrării originale. Celelalte intrări schimbate își păstrează responsabilii.
+- La o schimbare exclusiv de versiune, reconstruiește exact build-ul ediției anterioare. Dacă ea a calificat deja o dovadă mai veche, verifică hash-urile inventarului originii, ale provenienței, recipisei și raportului. Excepția acoperă numai declarația Android de versiune.
 - Reluarea checkpoint-ului 0.28.0 a admis din 0.27.0 opt grupuri Gradle cu 686 de cazuri. Două colecții cu eșecuri ale candidatului au rămas în selecția de recuperare.
 
 </details>
@@ -189,6 +189,8 @@ flowchart LR
 - Aplică aceleași verificări ale sursei înainte și după publicare. O revizie ulterioară a validatorului poate verifica dovezi anterioare pe snapshot-ul calificat al acestora. Un furnizor sau cititor modificat în acel snapshot oprește reutilizarea până la rezolvarea diferenței.
 - Citește retenția curentă pe GitHub din catalogul publicat. [Sigiliul dosarului publicat](../../platform/ATF_ReleaseRetention.md#sigilarea-publicării-înaintea-inventarului) verifică fișierele publicate separat de proveniența componentelor.
 
+
+- LangGraph fixează și referințele Git folosite la verdict. Actualizează referințele și verifică edițiile înainte de a porni graful. O referință schimbată cere o nouă evaluare pe aceleași dovezi sigilate. Colectează inventarul GitHub imediat înainte de verdictul postpublicare.
 
 ## Proveniența execuției native și a validatorului
 

@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {digest} from './evaluate-release-rag.mjs';
 import {loadPublication, publicationJournalName, withPublicationJournal} from './github-release-journal.mjs';
-import {runGithubPublication} from './publish-github-release.mjs';
+import {publishQualifiedRefs, runGithubPublication} from './publish-github-release.mjs';
 import {validateReleaseNotes} from './release-notes-layout.mjs';
 
 const repository = 'example/whist';
@@ -15,6 +15,36 @@ const previousSource = 'c'.repeat(40);
 const fingerprint = 'd'.repeat(64);
 const repoPath = '/repos/' + repository;
 const slug = 'https://github.com/' + repository;
+
+test('an interrupted atomic push observes exact branch and tag values before continuing', async () => {
+  const refs = [
+    {destination: 'refs/heads/main', previous: previousSource, target: source},
+    {destination: 'refs/tags/v0.29.1', previous: null, target: head}
+  ];
+  const previous = new Map([[refs[0].destination, previousSource]]);
+  const applied = new Map(refs.map(row => [row.destination, row.target]));
+  const cases = [
+    {name: 'committed but response lost', start: previous, partial: applied, status: 'RECOVERED', attempts: 1},
+    {name: 'unchanged remote', start: previous, partial: previous, status: 'PUSHED', attempts: 2},
+    {name: 'already committed', start: applied, status: 'ALREADY_APPLIED', attempts: 0},
+    {name: 'mixed refs', start: previous, partial: new Map([[refs[0].destination, source]]), attempts: 1},
+    {name: 'unrelated tag', start: new Map([...previous, [refs[1].destination, previousSource]]), attempts: 0}
+  ];
+  for (const {name, start, partial, status, attempts} of cases) {
+    let remote = start, calls = 0;
+    const operation = publishQualifiedRefs(refs, {
+      observe: async () => remote,
+      push: async () => {
+        calls++;
+        if (calls === 1) { remote = partial; throw Error('HTTPS response lost'); }
+        remote = applied;
+      }
+    });
+    if (status) assert.deepEqual(await operation, {status, attempts}, name);
+    else await assert.rejects(operation, /QUALIFIED_REFS_CONFLICT/, name);
+    assert.equal(calls, attempts, name);
+  }
+});
 
 function edition(versionName, commit) {
   const tag = 'v' + versionName;

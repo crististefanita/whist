@@ -118,6 +118,18 @@ Un dosar `QUALIFIED` este un snapshot trecut, legat de sursă, care așteaptă p
 
 `versionName` identifică ediția cerută, iar `versionCode` crește la fiecare APK livrat. După resetarea numerotării vizibile, [codul Android](https://developer.android.com/studio/publish/versioning) și certificatul de semnare păstrează calea de actualizare; promovarea GitHub se marchează explicit drept ultimul release.
 
+<a id="reconcile-interrupted-push"></a>
+
+### Reconcilierea push-ului întrerupt
+
+Planul verificat fixează valoarea anterioară și ținta fiecărei referințe în același lot. Adaptorul push-refs folosește un singur push atomic și recitește referințele după rezultat. [Adaptor](../../atf-tests/tools/publish-github-release.mjs)
+
+| Referințe observate | Decizie |
+|---|---|
+| Toate țintele | Continuă publicarea. |
+| Toate valorile anterioare după o eroare | Reia o dată același lot. |
+| Amestec sau altă valoare | Oprește lotul și păstrează dovada. |
+
 ## Sigilarea publicării înaintea inventarului
 
 | Limită | Acțiune obligatorie |

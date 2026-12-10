@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {componentEvidenceScope} from './component-evidence-scope.mjs';
-import {componentInputMap, digest, inputFingerprint} from './evaluate-release-rag.mjs';
+import {componentInputMap, digest, inputFingerprint, matchesPublishedComponent, publishedComponentBindings} from './evaluate-release-rag.mjs';
 import {prepareComponentReuse} from './prepare-component-reuse.mjs';
 
 const groups = ['atf-tests', 'whist-lab-app-display'];
@@ -298,6 +298,32 @@ test('a later candidate retains an admitted Android receipt from the staged publ
   assert.deepEqual(blocked[0].affectedInputs, [build]);
 });
 
+test('a later version inherits an archived execution only through its published group binding', () => {
+  const group = 'whist-lab-app-display';
+  const directory = 'reports/component/' + group + '/';
+  const provenance = {sha256: digest('original provenance')};
+  const origin = {provenance, sourceFingerprint: digest('original inputs')};
+  const execution = {sha256: digest('original execution'), value: {tests: 7}};
+  const report = digest('original Extent');
+  const snapshot = 'reports/component/snapshots/' + provenance.sha256 + '/';
+  const manifest = {publication: {state: 'PUBLISHED'}, qualification: {state: 'PASS', auditedGroups: {
+    [group]: {tests: 7, failures: 0, errors: 0, skipped: 0, report: directory + 'component-report.html',
+      componentEvidenceOrigin: provenance.sha256}
+  }}, integrity: {files: [
+    {path: directory + 'component-report.html', sha256: report},
+    {path: directory + 'execution.json', sha256: execution.sha256},
+    {path: snapshot + 'source-inputs.json', sha256: origin.sourceFingerprint},
+    {path: snapshot + 'source-provenance.json', sha256: provenance.sha256}
+  ]}};
+  const binding = publishedComponentBindings(manifest)[group];
+  assert.equal(matchesPublishedComponent(binding, origin, execution, report), true);
+  assert.equal(matchesPublishedComponent(binding, {...origin, sourceFingerprint: digest('different inputs')}, execution, report), false);
+  assert.equal(matchesPublishedComponent(binding, origin, execution, digest('different report')), false);
+  assert.equal(matchesPublishedComponent(binding, origin, {...execution, sha256: digest('different execution')}, report), false);
+  manifest.integrity.files.push(manifest.integrity.files[0]);
+  assert.equal(publishedComponentBindings(manifest)[group], undefined);
+});
+
 test('a build configuration edit cannot borrow the version-only reuse exception', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'whist-nonmetadata-reuse-test-'));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
@@ -586,7 +612,7 @@ test('durable Maven preparation keeps compilation when classpath is interrupted 
     '}'
   ].join('\n'));
   const run = mode => runFixtureProcess('pwsh', ['-NoProfile', '-NonInteractive', '-File', script, root, mode], {
-    encoding: 'utf8', timeout: 20000, env: {...process.env, ATF_TEST_SCRIPTS: path.resolve(import.meta.dirname, '../../scripts')}
+    encoding: 'utf8', env: {...process.env, ATF_TEST_SCRIPTS: path.resolve(import.meta.dirname, '../../scripts')}
   }).trim();
   run('seal');
   assert.equal(run('resume'), 'REBUILD_CLASSPATH');

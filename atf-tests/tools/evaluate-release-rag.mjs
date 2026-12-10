@@ -13,10 +13,13 @@ import {readE2eEvidence} from './android-e2e-evidence.mjs';
 import {QualificationTiming} from './release-timing.mjs';
 import {evidenceFreshness} from './release-evidence-freshness.mjs';
 import {androidAppBuild, componentEvidenceScope, gameCoreBuild, rulesTestInputsBaseline} from './component-evidence-scope.mjs';
+import {createAtfDependencySelection} from './atf-component-dependencies.mjs';
 import {sourceCheckFiles, verifyDocumentationDrift} from './component-source-check.mjs';
 import {deriveReleaseTestScope, isOnlyAndroidVersionChange} from './release-test-scope.mjs';
 import {readVisualContractSources} from './visual-contract-sources.mjs';
 import {catalogVersions, expectedEdition, githubRetentionPolicy, githubRetentionProblems} from './github-release-retention.mjs';
+import {commitId} from './git-snapshot-blobs.mjs';
+import {verifyPublishedGithubDossiers} from './release-git-payload.mjs';
 import {documentationEditionsPolicy, matchesDocumentationEditionsPolicy, verifyReviewedDocumentation} from './documentation-editions.mjs';
 
 import {releaseVersionPattern as VERSION, releaseVersionAtLeast, releaseIncrementAllowed} from './release-version.mjs';
@@ -105,6 +108,34 @@ export function verifyComponentExecution(origin, name, execution, tests, reportH
       && receipt?.exitCode === 0 && isDeepStrictEqual(receipt.receipt, execution);
   if (!receiptPass) throw Error('The execution receipt, invocation count or Extent hash does not match the root run.');
   recoveryArtifactRows(execution);
+}
+
+export function publishedComponentBindings(manifest) {
+  if (manifest.qualification?.state !== 'PASS'
+      || !['PUBLISHED', 'PUBLISHED_SITE'].includes(manifest.publication?.state)
+      || !Array.isArray(manifest.integrity?.files)) return {};
+  const entries = manifest.integrity.files;
+  const hash = file => {
+    const matches = entries.filter(row => row.path === file);
+    return matches.length === 1 && HASH.test(matches[0].sha256) ? matches[0].sha256 : undefined;
+  };
+  return Object.fromEntries(Object.entries(manifest.qualification.auditedGroups ?? {}).flatMap(([name, group]) => {
+    const provenance = group.componentEvidenceOrigin;
+    const directory = 'reports/component/' + name + '/';
+    if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(name) || !HASH.test(provenance ?? '')
+        || group.report !== directory + 'component-report.html' || !Number.isSafeInteger(group.tests) || group.tests < 1
+        || group.failures !== 0 || group.errors !== 0 || group.skipped !== 0) return [];
+    const report = hash(group.report), execution = hash(directory + 'execution.json');
+    const origin = 'reports/component/snapshots/' + provenance + '/';
+    const inputs = hash(origin + 'source-inputs.json');
+    if (!report || !execution || !inputs || hash(origin + 'source-provenance.json') !== provenance) return [];
+    return [[name, {provenance, inputs, execution, report, tests: group.tests}]];
+  }));
+}
+
+export function matchesPublishedComponent(binding, origin, execution, reportSha256) {
+  return Boolean(binding && binding.provenance === origin.provenance.sha256 && binding.inputs === origin.sourceFingerprint
+    && binding.tests === execution.value.tests && binding.execution === execution.sha256 && binding.report === reportSha256);
 }
 
 // A small strict JSON reader keeps duplicate keys and trailing data from changing a receipt silently.
@@ -291,7 +322,7 @@ async function sourceInventoryProblems(source, inputs) {
   return summarizeListDiff(expected, actual, 'manifest', 'snapshot');
 }
 
-async function readTestScope(project, source, version, candidateInputs, policy) {
+async function readTestScope(project, source, version, candidateInputs, policy, selectDependencies) {
   const catalogFile = scopePolicy.baseline;
   const catalogDoc = await strictJson(await regularFile(project, catalogFile));
   const {currentVersion, versions} = catalogDoc.value;
@@ -338,9 +369,10 @@ async function readTestScope(project, source, version, candidateInputs, policy) 
     schemaVersion: 2, releaseVersion: version, catalogued: index >= 0,
     scope: {baselineVersion, baselineCommit: baseline.source.sourceCommit, baselineFingerprint,
       candidateFingerprint: inputFingerprint(candidateInputs)},
-    ...deriveReleaseTestScope(previous, candidateInputs, groups, metadataOnly, visualSources, undefined, rulesBaselineSha256),
+    ...deriveReleaseTestScope(previous, candidateInputs, groups, metadataOnly, visualSources, selectDependencies, rulesBaselineSha256),
+    ...(metadataOnly ? {androidVersionBaselineSha256: previous.get(buildPath),
+      androidVersionComponentEvidence: publishedComponentBindings(baseline)} : {}),
     ...(rulesBaselineSha256 ? {rulesBaselineSha256} : {}),
-    ...(metadataOnly ? {androidVersionBaselineSha256: previous.get(buildPath)} : {}),
     evidence: [citation(catalogFile, catalogDoc.sha256, '/versions', catalogDoc.lines.get('/versions')),
       citation(baselineFile, baselineDoc.sha256, '/source', baselineDoc.lines.get('/source')),
       citation(inputFile, baselineInputsDoc.sha256, '/fingerprint', baselineInputsDoc.lines.get('/fingerprint'))]
@@ -356,7 +388,7 @@ export async function loadReleaseTestScope(project, source, version, rows) {
   }
   const policy = (await strictJson(await regularFile(project, 'release-tools/config/release-platform-rag-policy.json'))).value;
   if (!isDeepStrictEqual({...policy.ragEvaluator?.testScope}, scopePolicy)) throw Error('RAG_TEST_SCOPE_POLICY');
-  return readTestScope(project, source, version, inputs, policy);
+  return readTestScope(project, source, version, inputs, policy, createAtfDependencySelection(source));
 }
 
 export async function loadGithubRetentionCatalog(project) {
@@ -618,9 +650,9 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
         const file = await regularFile(candidate, relative), bytes = await fs.readFile(file);
         if (bytes.length !== item.bytes || digest(bytes) !== item.sha256) throw Error('PAYLOAD_MISMATCH:' + relative);
       }
-      const actual = await inventory(candidate); actual.splice(actual.indexOf('release-validation.json'), 1);
-      const expected = [...declared.keys()].sort();
-      payloadOkay = actual.length === declared.size && actual.every((name, index) => name === expected[index]);
+      const actual = await inventory(candidate);
+      const expected = ['release-validation.json', ...declared.keys()].sort();
+      payloadOkay = actual.length === expected.length && actual.every((name, index) => name === expected[index]);
       if (!payloadOkay) payloadProblem = summarizeListDiff(expected, actual, 'expected', 'actual');
     } catch (error) { payloadOkay = false; payloadProblem = [error.message]; }
   }
@@ -665,9 +697,11 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
   let testScope;
   const diffProblems = [];
   const diffEvidence = [planCitation('/scope')];
-  if (sourceOkay) {
+  const releaseSet = sourceOkay ? componentInputMap(inputDoc.value.files) : null;
+  const selectDependencies = createAtfDependencySelection(source);
+  if (releaseSet) {
     try {
-      testScope = await readTestScope(project, source, version, componentInputMap(inputDoc.value.files), policy);
+      testScope = await readTestScope(project, source, version, releaseSet, policy, selectDependencies);
       diffEvidence.push(...testScope.evidence, citation(inputRel, inputDoc.sha256, '/fingerprint', inputDoc.lines.get('/fingerprint') ?? 1));
       if (!isDeepStrictEqual({...plan.scope}, testScope.scope)) diffProblems.push('The declared published-source and candidate binding differs from the calculated diff.');
       if (testScope.userFlowChanged && plan.userFlowChanged !== true) diffProblems.push('The diff changes user flows but the plan declares an unchanged flow.');
@@ -931,7 +965,6 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       bindingProblems.push(`Component attempt: ${error.message}`);
     }
   }
-  const releaseSet = sourceOkay ? componentInputMap(inputDoc.value.files) : null;
   for (const result of groupResults) {
     const name = result.name, group = groups[name];
     try {
@@ -939,9 +972,10 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       if (!releaseSet || result.status !== 'PASS') throw Error('INVALID_RELEASE_SOURCE_OR_REPORT');
       const origin = await readOrigin(group.componentEvidenceOrigin);
       const relative = binding.executionReceiptPattern.replace('{group}', name);
-      const execution = (await readPayloadJson(relative)).value;
-      verifyComponentExecution(origin, name, execution, group.tests, componentReportHashes.get(name));
-      await readRecoveryArtifacts(execution, async artifact => {
+      const execution = await readPayloadJson(relative);
+      const reportSha256 = componentReportHashes.get(name);
+      verifyComponentExecution(origin, name, execution.value, group.tests, reportSha256);
+      await readRecoveryArtifacts(execution.value, async artifact => {
         const relative = path.posix.join(path.posix.dirname(group.report), artifact);
         const bytes = await fs.readFile(await regularFile(candidate, relative));
         const sha256 = digest(bytes);
@@ -954,8 +988,9 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       }
       const scope = componentEvidenceScope(name, releaseSet, origin.sourceSet,
         {androidVersionMetadataOnly: testScope?.androidVersionMetadataOnly === true
-          && origin.sourceSet.get(androidAppBuild) === testScope.androidVersionBaselineSha256,
-          rulesBaselineSha256: testScope?.rulesBaselineSha256});
+          && (origin.sourceSet.get(androidAppBuild) === testScope.androidVersionBaselineSha256
+            || matchesPublishedComponent(testScope.androidVersionComponentEvidence?.[name], origin, execution, reportSha256)),
+          rulesBaselineSha256: testScope?.rulesBaselineSha256, selectDependencies});
       result.sourceEvidence = {decision: scope.decision, originalSourceFingerprint: origin.sourceFingerprint,
         reason: scope.reason, affectedGroups: scope.affectedGroups,
         changedInputCount: scope.changed.length, affectedInputs: scope.affected.slice(0, 30),
@@ -1068,6 +1103,11 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       retentionEvidence.push(citation(posix(path.relative(project, githubRetentionFile)), observed.sha256, '/', 1));
       if (hasCredentialField(observed.value)) throw Error('RETENTION_OBSERVATION_CONTAINS_CREDENTIAL_FIELD');
       retentionProblems.push(...githubRetentionProblems(catalog, observed.value));
+      if (retentionProblems.length === 0) {
+        const publishedCommit = commitId(project, 'refs/remotes/origin/main');
+        if (publishedCommit !== observed.value.mainCommit) throw Error('GITHUB_SEAL_REMOTE_COMMIT: refresh the retention observation');
+        verifyPublishedGithubDossiers(project, publishedCommit, catalog.evidence);
+      }
     } catch (error) { retentionProblems.push(error.message); }
     recordCheck('GITHUB_RETENTION', retentionProblems.length === 0,
         retentionProblems.length ? 'The GitHub inventory is missing, expired or inconsistent with the active catalog.' : 'The two releases, tags and downloaded assets match the active catalog.',
