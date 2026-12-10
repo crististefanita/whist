@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {componentEvidenceScope} from './component-evidence-scope.mjs';
-import {digest} from './evaluate-release-rag.mjs';
+import {componentInputMap, digest, inputFingerprint} from './evaluate-release-rag.mjs';
 import {prepareComponentReuse} from './prepare-component-reuse.mjs';
 
 const groups = ['atf-tests', 'whist-lab-app-display'];
@@ -252,6 +252,50 @@ test('the current published release admits reuse for an exact Android version-on
   const scoped = await prepareComponentReuse(secondTarget, previous, [group], {sourceRoot: source});
   assert.equal(scoped[0].decision, 'RUN');
   assert.deepEqual(scoped[0].affectedInputs, [build]);
+});
+
+test('a later candidate retains an admitted Android receipt from the staged published release', async t => {
+  const group = 'whist-lab-app-display', build = 'whist-lab-app/app/build.gradle';
+  const baseBuild = 'android {\n    versionCode 45\n    versionName "0.22"\n    targetSdk 36\n}\n';
+  const nextBuild = baseBuild.replace('versionCode 45', 'versionCode 46').replace('"0.22"', '"0.22.1"');
+  const docs = 'config/documentation-editions.json';
+  const oldRows = [{path: build, sha256: digest(baseBuild)}, {path: docs, sha256: 'a'.repeat(64)}];
+  const nextRows = [{path: build, sha256: digest(nextBuild)}, {path: docs, sha256: 'b'.repeat(64)}];
+  const {root, previous, target} = await fixture(t, {groups: [group], previous: oldRows, current: nextRows});
+  const source = path.join(root, 'staged');
+  const published = path.join(source, 'release', '0.22');
+  await fs.mkdir(path.join(source, path.dirname(build)), {recursive: true});
+  await fs.mkdir(path.join(published, 'reports'), {recursive: true});
+  await fs.writeFile(path.join(source, build), nextBuild);
+  await writeJson(source, 'release/index.json', {schemaVersion: 2, currentVersion: '0.22', versions: ['0.22', '0.21']});
+  const sourceCommit = 'a'.repeat(40), input = 'reports/apk-inputs.json';
+  const fingerprint = inputFingerprint(componentInputMap(oldRows));
+  await writeJson(published, input, {sourceCommit, fingerprint, files: oldRows});
+  const originalInputs = await read(published, input);
+  await writeJson(published, 'release-validation.json', {
+    release: {versionName: '0.22', versionCode: 45},
+    qualification: {state: 'PASS'}, publication: {state: 'PUBLISHED'},
+    source: {sourceCommit, workingTreeFingerprint: fingerprint, inputManifest: input},
+    integrity: {files: [{path: input, sha256: digest(originalInputs), bytes: originalInputs.length}]}
+  });
+  const first = await prepareComponentReuse(target, previous, [group], {sourceRoot: source});
+  assert.equal(first[0].decision, 'REUSE');
+
+  const correctedRows = [nextRows[0], {...nextRows[1], sha256: 'c'.repeat(64)}];
+  const continued = await fs.mkdir(path.join(root, 'continued')).then(() => path.join(root, 'continued'));
+  await writeJson(continued, inputManifest, correctedRows);
+  const resumed = await prepareComponentReuse(continued, target, [group], {sourceRoot: source});
+  assert.equal(resumed[0].decision, 'REUSE');
+  assert.equal(resumed[0].componentEvidenceOrigin, first[0].componentEvidenceOrigin);
+  assert.deepEqual(await read(continued, group + '/execution.json'), await read(previous, group + '/execution.json'));
+  assert.deepEqual(await read(continued, group + '/component-report.html'), await read(previous, group + '/component-report.html'));
+
+  await fs.writeFile(path.join(published, input), Buffer.concat([originalInputs, Buffer.from('\n')]));
+  const tampered = await fs.mkdir(path.join(root, 'tampered')).then(() => path.join(root, 'tampered'));
+  await writeJson(tampered, inputManifest, correctedRows);
+  const blocked = await prepareComponentReuse(tampered, target, [group], {sourceRoot: source});
+  assert.equal(blocked[0].decision, 'RUN');
+  assert.deepEqual(blocked[0].affectedInputs, [build]);
 });
 
 test('a build configuration edit cannot borrow the version-only reuse exception', async t => {

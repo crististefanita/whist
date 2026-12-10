@@ -154,12 +154,13 @@ async function readStagedPublishedBaseline(sourceRoot, current) {
       || catalog.value.versions?.[0] !== catalog.value.currentVersion
       || !/^0\.\d+(?:\.\d+)?$/.test(catalog.value.currentVersion ?? '')) return null;
   const release = 'release/' + catalog.value.currentVersion + '/';
-  const manifest = (await strictJsonAt(root, release + 'release-validation.json')).value;
+  const manifest = (await optionalEvidence(root, release + 'release-validation.json'))?.value;
   const name = 'reports/apk-inputs.json';
-  if (manifest.release?.versionName !== catalog.value.currentVersion || manifest.qualification?.state !== 'PASS'
+  if (manifest?.release?.versionName !== catalog.value.currentVersion || manifest.qualification?.state !== 'PASS'
       || !['PUBLISHED', 'PUBLISHED_SITE'].includes(manifest.publication?.state)
       || manifest.source?.inputManifest !== name) return null;
-  const inputs = await strictJsonAt(root, release + name);
+  const inputs = await optionalEvidence(root, release + name);
+  if (!inputs) return null;
   const entry = manifest.integrity?.files?.filter(item => item.path === name);
   if (entry?.length !== 1 || entry[0].sha256 !== inputs.sha256 || entry[0].bytes !== inputs.bytes.length
       || inputs.value.fingerprint !== manifest.source.workingTreeFingerprint
