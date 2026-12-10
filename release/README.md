@@ -31,7 +31,7 @@ Preparation, qualification and publication follow the [RAG process](../docs/test
 |---|---|
 | Download and identity | [Signed APK and release notes](0.28.0/README.md) · [SHA-256](0.28.0/WhistLab-0.28.0.apk.sha256) · [Download receipt](0.28.0/reports/distribution-verification.json) · [Release manifest](0.28.0/release-validation.json) |
 | Component behavior | [Component suite index](0.28.0/reports/component/README.md) links each Extent to its execution receipt. |
-| Actual Android interaction | [Android E2E index](0.28.0/reports/e2e/README.md) links flows, inline captures and original source provenance. Admitted reused runs identify the identical signed APK. |
+| Actual Android interaction | For 0.28.0, the source diff selected zero Android flows. The [0.27.0 Android E2E index](0.27.0/reports/e2e/README.md) keeps the previous edition’s flows, captures and original source provenance. |
 | What qualified the release | [Full audit index](0.28.0/reports/README.md) · [RAG plan](0.28.0/reports/qualification-plan.json) · [Source input manifest](0.28.0/reports/apk-inputs.json) |
 
 The [test strategy](../docs/testing/README.md) applies to every edition. This dossier records the signed build and its admitted evidence. Later source checks have their own execution receipts.
