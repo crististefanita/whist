@@ -16,7 +16,7 @@ Ghidul profilurilor de afișaj deține geometria și textul. Registrul interfeț
 | Dovadă existentă | Domeniu |
 |---|---|
 | Probă compactă arhivată | 13 cărți și lizibilitatea rangurilor, plus exemple la patru locuri cu o carte pentru joc manual, joc automat și ecranul de scor. [Catalogul livrărilor](../../../release/README.md) |
-| APK publicat 0.27.0 | Scenariul Coborâre și urcare la trei locuri a trecut pe API 28 la `1080×1920@440`. Verifică accesul la toate cele 17 cărți și chenarele fixe de la licitare la joc. [Recipisa originală](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
+| APK arhivat 0.27.0 | Scenariul Coborâre și urcare la trei locuri a trecut pe API 28 la `1080×1920@440`. Verifică accesul la toate cele 17 cărți și chenarele fixe de la licitare la joc. [Recipisa originală](https://github.com/crististefanita/whist/blob/cae48f0066938c380650195c3520ee4801522fa9/release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
 
 Componentele verifică proiecția și geometria. Pentru a închide verificările native rămase, păstrați hash-ul APK-ului, captura originală și ierarhia XML pentru scenariul focalizat pe fiecare profil. Insigna în timpul mutării automate rapide și matricea cu text mărit rămân deschise.
 

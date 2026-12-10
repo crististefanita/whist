@@ -12,11 +12,19 @@ The structural release qualification has a diff-selected offline scope. The sign
 
 ~~~mermaid
 flowchart LR
-    A["0.28.0 · 9 admitted groups"] --> D["0.29.0 · 19 passing groups"]
-    B["Earlier candidate · 9 admitted groups"] --> D
-    C["Final attempt · 1 executed groups"] --> D
-    D --> E["RAG · signed APK and original evidence"]
+    A["0.28.0 · 9 admitted groups"] -->|admits original proof| D["0.29.0 · 19 passing groups"]
+    B["Earlier candidate · 9 admitted groups"] -->|carries accepted reports| D
+    C["Final attempt · 1 executed groups"] -->|runs selected work| D
+    D -->|qualifies| E["RAG · signed APK and original evidence"]
 ~~~
+
+<details>
+<summary><strong>Legend — Release qualification</strong></summary>
+
+- The previous release and earlier attempts supply the accepted originals.
+- The final attempt runs the remaining selection before RAG checks the complete dossier.
+
+</details>
 
 ## Component collections
 
