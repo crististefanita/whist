@@ -27,7 +27,7 @@ Acest director coordonează operații care traversează modulele: verificări, c
 
 ## De ce s-a relansat o suită
 
-Citește decizia în `component-reuse.json` și costul în `timing.json`. Decizia se aplică unui grup selectat.
+Citește decizia fiecărui grup în `component-reuse.json` și costul în `timing.json`. `-Groups` limitează execuția. O rulare restrânsă reușită preia și originalele admise ale celorlalte grupuri.
 
 | Decizie | Cum citești dovada |
 |---|---|
@@ -36,6 +36,30 @@ Citește decizia în `component-reuse.json` și costul în `timing.json`. Decizi
 | `INVALID` | Citește eroarea înregistrată și calea dovezii anterioare. Lipsa unui original cere o rulare nouă pentru acel grup. |
 
 Înainte să dai o continuare la `-ReuseFrom`, verifică originalele grupurilor pe care vrei să le preiei. Păstrează identitatea sursei și a dependențelor împreună cu raportul. [Contractul dovezilor](../docs/testing/execution/ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă) · [Constatările Whist 0.28.0](../docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
+
+<a id="ops-02"></a>
+
+## Componenta de scor AI independent
+
+Folosește `-Groups whist-lab-app-ai` pentru cazul offline de scor. Cu `-ReuseFrom`, citește rândul AI din `component-reuse.json`. Grupul selectează un singur caz în `:ai-lab:test` și produce raportul Extent și recipisa Gradle.
+
+| Măsură | Unde o citești |
+|---|---|
+| Admiterea dovezilor | `components.reuse-check` în `timing.json` |
+| Lansări Gradle | `gradleBatch` în `source-component-run.json`. `null` înseamnă zero lansări în lot. |
+| Compilare | `:ai-lab:compileJava` și indicatorul de lucru din cronometrarea Gradle. |
+
+Rulează producătorul din rădăcina proiectului, cu `$artifacts` setat la un director absolut pe care îl controlezi. Pasează același director lansatorului de componente prin `-AiScoreArtifactRepository $artifacts`.
+
+```powershell
+& ./whist-lab-app/gradlew.bat -p ./whist-lab-app/algorithm-build --offline `
+  -Pwhist.independentScoreComponent=true "-Pwhist.ai.artifactRepository=$artifacts" `
+  -Pwhist.ai.produceScoreArtifact=true :ai-lab:sealIndependentScoreArtifact
+```
+
+Producătorul sigilează perechea versionată JAR/POM împreună cu `producer.json` și raportul Extent original. Consumatorul verifică hash-urile și rulează același caz exact pe binar. O continuare admisă preia raportul anterior fără să lanseze Gradle.
+
+Pentru o continuare editorială, păstrează împreună `component-reuse.json` și `source-component-run.json`. Planul înregistrează amprentele originale, iar recipisa agregată arată dacă s-a lansat Gradle.
 
 ## Responsabilități
 

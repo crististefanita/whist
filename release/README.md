@@ -31,7 +31,7 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 |---|---|
 | Descărcare și identitate | [APK semnat și note de release](0.28.0/README.md) · [SHA-256](0.28.0/WhistLab-0.28.0.apk.sha256) · [Recipisa descărcării](0.28.0/reports/distribution-verification.json) · [Manifestul release-ului](0.28.0/release-validation.json) |
 | Comportamentul componentelor | [Indexul suitelor de componentă](0.28.0/reports/component/README.md) leagă fiecare Extent de recipisa sa de execuție. |
-| Interacțiunea reală pe Android | [Indexul E2E Android](0.28.0/reports/e2e/README.md) leagă fluxurile, capturile inline și proveniența sursei originale. Rulările reutilizate și admise identifică același APK semnat. |
+| Interacțiunea reală pe Android | Pentru 0.28.0, diff-ul sursei a selectat zero fluxuri Android. [Indexul E2E Android 0.27.0](0.27.0/reports/e2e/README.md) păstrează fluxurile, capturile și proveniența originală a ediției precedente. |
 | Ce a calificat release-ul | [Indexul complet al auditului](0.28.0/reports/README.md) · [Planul RAG](0.28.0/reports/qualification-plan.json) · [Manifestul intrărilor sursă](0.28.0/reports/apk-inputs.json) |
 
 [Strategia de testare](../docs/testing/README.md) se aplică fiecărei ediții. Acest dosar păstrează build-ul semnat și dovezile admise pentru el. Verificările ulterioare pe sursă au propriile recipise de execuție.

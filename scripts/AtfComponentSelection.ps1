@@ -33,6 +33,7 @@ function Resolve-AtfComponentSelection([string]$SourceRoot, [string[]]$Requested
     $gradle += [pscustomobject]@{group='whist-lab-app-atf-card-table-ui';project='whist-lab-app/atf-card-table-ui';task='testDebugUnitTest';path=':card-table-android:testDebugUnitTest';selection=':card-table-android:testDebugUnitTest'}
     $gradle += [pscustomobject]@{group='whist-lab-app-card-table-core';project='whist-lab-app/card-table-core';task='test';path=':card-table-core:test';selection=':card-table-core:test'}
     $gradle += [pscustomobject]@{group='whist-lab-app-rules';project='whist-lab-app/game-core';task='releaseRulesComponents';path=':game-core:releaseRulesComponents';selection=':game-core:releaseRulesComponents'}
+    $gradle += [pscustomobject]@{group='whist-lab-app-ai';project='whist-lab-app/ai-lab';task='test';path=':ai-lab:test';selection=':ai-lab:test'}
     $known = @($primary.group) + @($gradle.group)
     if (@($known | Sort-Object -Unique).Count -ne $known.Count) { throw 'COMPONENT-SELECTION-CATALOG-DUPLICATE' }
     $requested = @($RequestedGroups)

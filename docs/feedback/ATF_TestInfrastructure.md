@@ -51,42 +51,50 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 ## OPS-02 Păstrează dovezile componentelor între continuări
 
-**Deschis · P1 · prioritate 94/100.**
+**Închis · P1 · prioritate 94/100.**
 
-Următoarea rulare poate primi un sumar de continuare reușită, cu două grupuri selectate care încă au nevoie de dovezi admisibile. Afișează verdictul de admitere pentru fiecare grup la predarea dosarului, înainte ca operatorul să atribuie sumarului întreaga selecție. [Implementarea reutilizării](../../atf-tests/tools/prepare-component-reuse.mjs) · [Contractul execuției](../testing/execution/ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă)
+O continuare cu selecție restrânsă preia fiecare original admis din dosarul indicat. Doar grupurile selectate pot rula. Un original lipsă invalidează grupul aferent și rămâne vizibil în plan.
 
-| Observație Whist 0.28.0 | Consecință |
+| Dovezi Whist 0.28.0 | Cost observat |
 |---|---|
-| Planul `components-editorial` a reutilizat 15 grupuri și 1.338 de teste, inclusiv ambele grupuri ale bibliotecii mesei. | Reutilizarea economisește deja timp pentru grupurile cu intrări identice și originale admisibile. |
-| Din `components-continuation` lipseau originalele pentru documentație și orchestrare. În rapoartele `components-repaired` existau un eșec, respectiv zece. | Ambele grupuri au primit `INVALID` în plan. Au nevoie de o calificare nouă cu rezultat PASS. |
-| Decizia pentru `atf-tests` a identificat cinci intrări afectate, inclusiv testul de scor independent, două teste de recuperare, o fixtură comună și sigiliile cititorilor. | Grupul a rulat 11 min 25 s. Atribuie costul intrărilor consemnate în decizie. |
-| Continuarea precedentă a consumat 25 min 39 s în lotul Gradle și 11 min 19 s la validarea reluării. | Măsoară separat admiterea și execuția când compari următoarea continuare. |
+| Încercarea editorială | A reutilizat 15 grupuri și 1.338 de teste. Lotul Gradle din continuarea precedentă a durat 25 min 39 s. |
+| Încercarea editorială și rularea OPS-02 | S-au repetat 498 de invocări reușite în 3 grupuri. Pentru 490, clasa care declară testul avea aceiași octeți. Intrările comune decid dacă dovada se poate reutiliza. |
+| Cazul de scor independent în orchestrare | Patru invocări în încercări distincte au însumat 15 min 11 s. Două au trecut, iar două au depășit limita de timp. |
+| Continuarea finală pe aceeași sursă | A reutilizat 17 grupuri și 152 de cazuri din grupul rămas. A reluat cele două cazuri eșuate în 4 min 35 s. Verificarea agregată a trecut. |
 
-Dovezile sunt în dosarul extern, la `components-editorial/component-reuse.json`, `components-editorial/timing.json` și `components-continuation/timing.json`.
+Măsurătorile istorice provin din recipisele originale și cronometrarea calificării 0.28.0. Compară separat execuția grupurilor, admiterea dovezilor și lansările Gradle.
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
 flowchart LR
-    SUITE["Suita de orchestrare"] -->|selectează| CASE["Testul de scor independent"]
-    CASE -->|pornește| GRADLE["Gradle · :ai-lab:test"]
-    GRADLE -->|produce| REPORT["HTML original și amprentă"]
+    OLD["Recipisă originală + Extent"] -->|sigiliu și perimetru| PLAN["Plan de reutilizare"]
+    PLAN -->|admis| KEEP["Preia originalul"]
+    PLAN -->|lipsă sau afectat| SELECT["Rulează grupul selectat"]
+    SELECT -->|responsabil AI| GRADLE["Gradle · :ai-lab:test"]
+    GRADLE -->|un selector| REPORT["HTML original și amprentă"]
 ```
 
 <details>
-<summary><strong>Legendă — Costul din interiorul unei suite</strong></summary>
+<summary><strong>Legendă — Perimetru și dovezi</strong></summary>
 
-- Testul rulează un selector AI exact prin lansatorul Gradle real cu `--offline --no-daemon`.
-- Execuția produce HTML-ul original. Testul părinte verifică verdictul procesului copil și consemnează identitatea raportului. [Testul de integrare](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java)
+- O schimbare editorială cu dovada AI admisă păstrează raportul și pornește zero lansări AI.
+- Intrările schimbate din AI, lansator sau raportare selectează cazul de scor independent.
+- O recipisă lipsă produce `INVALID` cu calea relativă. Celelalte grupuri admise își păstrează octeții originali.
 
 </details>
 
-| Închide punctul când | Dovada cerută |
+| Criteriu de închidere | Verificare |
 |---|---|
-| Continuarea predă dovezile complete pentru fiecare grup preluat | Două rulări comparate păstrează originalele `execution.json` și `component-report.html`, proveniența și artefactele de recuperare declarate, cu aceleași amprente. Planul indică originea admisă. |
-| Lipsa unui original are un efect delimitat | Elimină o recipisă într-o fixtură controlată. Planul afișează `INVALID` pentru grupul respectiv, indică fișierul lipsă și preia rezultatele admisibile ale grupurilor independente. Păstrează eșecurile anterioare în audit. |
-| Integrarea costisitoare are intrări explicite | Verifică AI, lansatorul Gradle și contractul de raportare într-o selecție declarată. O pereche de revizii cu schimbări exclusiv editoriale și originale admise pornește zero invocări copil `:ai-lab:test`. Schimbarea unei intrări din acest contract pornește selecția exactă și produce raportul original. |
+| Predare completă | Planul leagă raportul Extent, recipisa și originea fiecărui grup admis. Selecția decide ce rulează. Toate grupurile admise rămân disponibile continuării. |
+| Selecție AI exactă | `whist-lab-app-ai` selectează un caz prin `:ai-lab:test`. Auditul Gradle compară JUnit cu Extent și emite formatul de recipisă folosit de celelalte grupuri Gradle. |
+| Împachetare versionată | Componenta de scor consumă perechea JAR/POM după verificarea versiunii derivate din sursă și a hash-urilor celor două fișiere și ale raportului original al producătorului. Măsoară separat producerea, compilarea consumatorului și admiterea dovezilor. |
 
-Evaluează separat împachetarea. Pentru o pereche JAR/POM sau un AAR cu versiune fixă, păstrează dovada PASS și amprenta producătorului și verifică binarul consumat de Whist. Compară între rularea la rece și cea cu reutilizare timpul de compilare, timpul de admitere și numărul de lansări copil. [Bibliotecile împachetate existente](../../lib/README.md)
+| Verificare măsurată | Rezultat |
+|---|---|
+| Lansator cu selecție restrânsă | Lipsa recipisei AI a selectat un caz și o lansare Gradle. S-au preluat nouă grupuri originale. Lotul Gradle a durat 63,89 s. |
+| Continuare editorială | S-a schimbat un fișier Markdown. Zece grupuri admise au păstrat 981 de cazuri, inclusiv raportul, recipisa și proveniența AI, identice octet cu octet. Admiterea a durat 2,19 s. Zero lansări Gradle și zero invocări ale testului AI. |
+| JAR versionat | Cu cache-ul de task-uri ocolit, publicarea a durat 93,59 s. Consumatorul binar a rulat același test în 81,72 s. Pasul de compilare a codului principal AI a scăzut de la 6,11 s cu compilare la 0,24 s fără compilare. |
+
+[Lansator și utilizare](../../scripts/README.md#ops-02) · [Implementarea reutilizării](../../atf-tests/tools/prepare-component-reuse.mjs)
 
 ## Documentația executabilă a produsului
 
@@ -243,6 +251,48 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
       - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+  - id: OPS-02-HANDOFF-EN
+    status: ACTIVE
+    base: 713341eabb1800f564031d41923e91f29b083ada
+    expires: 2027-03-10
+    reason: Păstrează originalele admise și califică selecția AI exactă separat de documentație și orchestrare.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,ReleaseRagPlatformGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/config/release-platform-rag-policy.json
+      - scripts/AtfComponentSelection.ps1
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/ai-lab/build.gradle
+      - whist-lab-app/ai-lab/score-artifact.gradle
+  - id: OPS-02-HANDOFF-RO
+    status: ACTIVE
+    base: c04468dae934bf91ad1bd2c7ae4f7e74d12dbcb6
+    expires: 2027-03-10
+    reason: Păstrează originalele admise și califică selecția AI exactă separat de documentație și orchestrare.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,ReleaseRagPlatformGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/config/release-platform-rag-policy.json
+      - scripts/AtfComponentSelection.ps1
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/ai-lab/build.gradle
+      - whist-lab-app/ai-lab/score-artifact.gradle
 ```
 
 </details>

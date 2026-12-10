@@ -129,6 +129,10 @@
           "sinceReleaseVersion": "0.20.2"
         },
         {
+          "group": "whist-lab-app-ai",
+          "sinceReleaseVersion": "0.29.0"
+        },
+        {
           "group": "whist-lab-app-rules",
           "sinceReleaseVersion": "0.21.5"
         },

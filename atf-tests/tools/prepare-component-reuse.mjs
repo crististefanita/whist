@@ -61,8 +61,8 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
       if (releaseSnapshotRequired(group, current) && currentRelease?.sha256 !== origin.releaseInputs?.sha256) {
         throw Error('GOVERNANCE_RELEASE_SNAPSHOT_CHANGED');
       }
-      const execution = await strictJson(await regularFile(previous, group + '/execution.json'));
-      const report = await fs.readFile(await regularFile(previous, group + '/component-report.html'));
+      const execution = await strictJson(await originalFile(previous, group + '/execution.json'));
+      const report = await fs.readFile(await originalFile(previous, group + '/component-report.html'));
       const html = report.toString('utf8');
       if (!/<html\b/i.test(html.slice(0, 8192)) || inlinePngCount(html) === 0) throw Error('INVALID_EXTENT');
       verifyComponentExecution(origin, group, execution.value, execution.value?.tests, digest(report));
@@ -200,6 +200,15 @@ async function readOrigin(root, id, resume) {
   const boundPlan = plan?.value.schemaVersion === 3 ? [plan] : [];
   return {...origin, files: [...files, ...boundPlan, ...(sourceCheck ?? [])],
     fileNames: [...originFiles, ...(boundPlan.length ? [reusePlan] : []), ...(sourceCheck ? sourceCheckFiles : [])], releaseInputs: release};
+}
+
+async function originalFile(root, relative) {
+  try {
+    return await regularFile(root, relative);
+  } catch (error) {
+    if (error.code === 'ENOENT') throw Error('COMPONENT_ORIGINAL_MISSING:' + relative, {cause: error});
+    throw error;
+  }
 }
 
 async function strictJsonAt(root, relative) {
