@@ -22,6 +22,17 @@ test('launcher capability probes stay in component qualification while unknown s
   assert.deepEqual(unknown.requiredE2eGroups, [...allFlows].sort());
 });
 
+test('a change to the AI component selector requires offline proof without Android flows', () => {
+  const launcher = 'scripts/AtfComponentSelection.ps1';
+  const group = 'whist-lab-app-ai';
+  const previous = new Map([['config/atf-component-collections.json', 'catalog'], [launcher, 'old']]);
+  const selection = deriveReleaseTestScope(previous, new Map(previous).set(launcher, 'new'), [...groups, group]);
+  assert.equal(selection.changes[0].rule, 'non-runtime');
+  assert.deepEqual(selection.requiredE2eGroups, []);
+  assert.deepEqual(selection.components.find(row => row.group === group).affectedInputs, [launcher]);
+  assert.ok(selection.runComponentGroups.includes(group));
+});
+
 test('application collection wiring keeps raster coverage offline without invalidating independent modules', () => {
   const catalog=['atf-tests','whist-lab-app-commands','whist-lab-app-bidding','whist-lab-app-display',
     'whist-lab-app-history','whist-lab-app-achievements','whist-lab-app-card-table-core',

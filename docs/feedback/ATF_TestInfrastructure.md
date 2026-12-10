@@ -51,7 +51,7 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 ## OPS-02 Preserve component evidence across continuation
 
-**Open · P1 · 94/100 priority.**
+**Closed · P1 · 94/100 priority.**
 
 A focused continuation carries every admitted original from its named baseline. Only selected groups can execute. A missing original invalidates its group and stays visible in the reuse plan.
 
@@ -87,6 +87,12 @@ flowchart LR
 | Complete handoff | The plan binds each accepted Extent report, execution receipt and origin. A selected group determines execution and each accepted group remains available for the next run. |
 | Exact AI selection | `whist-lab-app-ai` selects one case via `:ai-lab:test`. The Gradle audit compares JUnit with Extent and emits the same receipt format used by the other Gradle groups. |
 | Versioned packaging | The score component consumes a JAR/POM only after checking its source-derived version and the hashes of both files and the original producer report. Measure producer time, consumer compilation and evidence admission separately. |
+
+| Measured verification | Result |
+|---|---|
+| Scoped launcher | A missing AI receipt selected one case and one Gradle launch. Nine original groups were carried. The Gradle batch took 63.89 s. |
+| Editorial continuation | One Markdown file changed. Ten admitted groups carried 981 cases, including the byte-identical AI report, receipt and provenance. Admission took 2.19 s. Gradle launches and AI test invocations were both zero. |
+| Versioned JAR | With task caching bypassed, publication took 93.59 s. The binary consumer took 81.72 s and executed the same test. The main AI compile step went from 6.11 s with compilation to 0.24 s with no compilation. |
 
 [Launcher and usage](../../scripts/README.md#ops-02) · [Reuse implementation](../../atf-tests/tools/prepare-component-reuse.mjs)
 
@@ -257,6 +263,8 @@ testChanges:
       - atf-tests/tools/component-evidence-scope.mjs
       - atf-tests/tools/prepare-component-reuse.mjs
       - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - release-tools/config/release-platform-rag-policy.json
@@ -276,6 +284,8 @@ testChanges:
       - atf-tests/tools/component-evidence-scope.mjs
       - atf-tests/tools/prepare-component-reuse.mjs
       - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - release-tools/config/release-platform-rag-policy.json
