@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {test} from 'node:test';
 import {allFlows, deriveReleaseTestScope, isOnlyAndroidVersionChange} from './release-test-scope.mjs';
+import {gameCoreBuild, rulesTestInputsBaseline} from './component-evidence-scope.mjs';
 
 const groups = ['atf-tests', 'atf-test-android', 'whist-lab-app-bidding', 'whist-lab-app-atf-card-table-ui'];
 const build = 'whist-lab-app/app/build.gradle';
@@ -57,6 +58,27 @@ test('the bilingual workflow and proven version literals preserve Android compon
   const mixed = deriveReleaseTestScope(previous, new Map(candidate).set(bid, 'changed'), groups, true);
   assert.deepEqual(mixed.runComponentGroups, ['atf-tests', 'whist-lab-app-bidding']);
   assert.deepEqual(mixed.requiredE2eGroups, ['signed-release-auto-game', 'signed-release-bidding']);
+});
+
+test('only the exact rules Test input relocation bypasses native replay', () => {
+  const list = 'def ruleDocuments = ["README.md", "ATF_RulesRo.md", "ATF_RulesEn.md"].collect {\n'
+    + '    new File(projectDir, "../../docs/game/${it}")\n}\n';
+  const rulesTask = 'tasks.register("releaseRulesComponents", Test) {\n';
+  const standard = 'tasks.named("test", Test) {\n    inputs.files(ruleDocuments)\n}\n';
+  const runtime = 'dependencies { implementation project(":card-table-names") }\n\n';
+  const old = runtime + rulesTask + '    inputs.files(new File(rootDir.parentFile, "docs/game/ATF_RulesRo.md"),\n'
+    + '                 new File(rootDir.parentFile, "docs/game/ATF_RulesEn.md"))\n'
+    + '    jacoco.enabled = false\n}\n\n' + list + standard;
+  const changed = runtime + list + '\n' + rulesTask + '    inputs.files(ruleDocuments)\n    jacoco.enabled = false\n}\n\n' + standard;
+  const plan = text => {
+    const inventory = new Map([[gameCoreBuild, digest(text)]]);
+    return deriveReleaseTestScope(new Map([[gameCoreBuild, digest(old)]]), inventory,
+      [...groups, 'whist-lab-app-rules'], false, new Map(), undefined, rulesTestInputsBaseline(inventory, text, digest));
+  };
+  assert.deepEqual(plan(changed).runComponentGroups, ['atf-tests', 'whist-lab-app-rules']);
+  assert.deepEqual(plan(changed).requiredE2eGroups, []);
+  assert.deepEqual(plan(changed.replace(':card-table-names', ':ai-lab')).requiredE2eGroups, [...allFlows].sort());
+  assert.deepEqual(plan(changed.replace('jacoco.enabled = false', 'jacoco.enabled = true')).requiredE2eGroups, [...allFlows].sort());
 });
 
 test('application collection wiring keeps raster coverage offline without invalidating independent modules', () => {

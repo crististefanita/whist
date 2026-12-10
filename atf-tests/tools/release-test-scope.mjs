@@ -1,4 +1,4 @@
-import {componentEvidenceScope, changedInputs, nonBuildDocumentation, isStandaloneGovernanceLauncher} from './component-evidence-scope.mjs';
+import {componentEvidenceScope, changedInputs, gameCoreBuild, nonBuildDocumentation, isStandaloneGovernanceLauncher} from './component-evidence-scope.mjs';
 
 import {androidFlows} from './android-e2e-contract.mjs';
 import {visualChangeContract} from './visual-change-contracts.mjs';
@@ -50,12 +50,14 @@ function classify(file, metadataOnly, hasRulesComponents) {
   return {rule: 'unclassified-or-shared-runtime', e2eGroups: allFlows};
 }
 
-export function deriveReleaseTestScope(previous, candidate, componentGroups, metadataOnly = false, visualSources = new Map(), selectDependencies) {
+export function deriveReleaseTestScope(previous, candidate, componentGroups, metadataOnly = false, visualSources = new Map(), selectDependencies, rulesBaselineSha256) {
   const changes = changedInputs(candidate, previous).map(file => {
     const visual = visualChangeContract(file, previous.get(file), candidate.get(file), visualSources.get(file), componentGroups);
     const selected = visual ? {rule: visual.status === 'PROVEN' ? 'visual-contract' : 'visual-contract-fallback',
       visualContract: visual, e2eGroups: visual.status === 'PROVEN' ? visual.e2eGroups : allFlows}
-      : classify(file, metadataOnly, componentGroups.includes('whist-lab-app-rules'));
+      : file === gameCoreBuild && rulesBaselineSha256 && previous.get(file) === rulesBaselineSha256
+        ? {rule: 'release-rules-test-inputs', e2eGroups: []}
+        : classify(file, metadataOnly, componentGroups.includes('whist-lab-app-rules'));
     return {
       path: file,
       kind: !previous.has(file) ? 'ADDED' : !candidate.has(file) ? 'DELETED' : 'MODIFIED',
@@ -65,7 +67,7 @@ export function deriveReleaseTestScope(previous, candidate, componentGroups, met
   const e2eGroups = [...new Set(changes.flatMap(row => row.e2eGroups))].sort();
   const components = componentGroups.map(group => {
     const {decision, reason, affected, affectedGroups} = componentEvidenceScope(group, candidate, previous,
-      {androidVersionMetadataOnly: metadataOnly, selectDependencies});
+      {androidVersionMetadataOnly: metadataOnly, rulesBaselineSha256, selectDependencies});
     return {group, decision, reason, affectedGroups, affectedInputs: affected};
   });
   return {

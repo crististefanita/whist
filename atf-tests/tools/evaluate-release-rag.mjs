@@ -12,7 +12,7 @@ import {androidExecutionProfile, e2ePaths, scenarioFor, signedExecutionProfileSi
 import {readE2eEvidence} from './android-e2e-evidence.mjs';
 import {QualificationTiming} from './release-timing.mjs';
 import {evidenceFreshness} from './release-evidence-freshness.mjs';
-import {androidAppBuild, componentEvidenceScope} from './component-evidence-scope.mjs';
+import {androidAppBuild, componentEvidenceScope, gameCoreBuild, rulesTestInputsBaseline} from './component-evidence-scope.mjs';
 import {sourceCheckFiles, verifyDocumentationDrift} from './component-source-check.mjs';
 import {deriveReleaseTestScope, isOnlyAndroidVersionChange} from './release-test-scope.mjs';
 import {readVisualContractSources} from './visual-contract-sources.mjs';
@@ -328,6 +328,9 @@ async function readTestScope(project, source, version, candidateInputs, policy) 
   const buildText = candidateInputs.has(buildPath) && previous.has(buildPath) && candidateInputs.get(buildPath) !== previous.get(buildPath)
     ? await fs.readFile(await regularFile(source, buildPath), 'utf8') : null;
   const metadataOnly = isOnlyAndroidVersionChange(previous, candidateInputs, buildText, baseline.release, version, digest);
+  const rulesBaselineSha256 = candidateInputs.has(gameCoreBuild)
+    ? rulesTestInputsBaseline(candidateInputs, await fs.readFile(await regularFile(source, gameCoreBuild), 'utf8'), digest)
+    : undefined;
   const groups = [...new Set([...componentGroupsRequiredForVersion(policy, 'android', version), ...atfComponentGroups(candidateInputs)])];
   if (!REQUIRED_ANDROID_COMPONENT_GROUPS.every(group => groups.includes(group))) throw Error('REQUIRED_COMPONENT_GROUPS_MISSING');
   const visualSources = await readVisualContractSources(project, source, baseline.source.sourceCommit, previous, candidateInputs);
@@ -335,7 +338,8 @@ async function readTestScope(project, source, version, candidateInputs, policy) 
     schemaVersion: 2, releaseVersion: version, catalogued: index >= 0,
     scope: {baselineVersion, baselineCommit: baseline.source.sourceCommit, baselineFingerprint,
       candidateFingerprint: inputFingerprint(candidateInputs)},
-    ...deriveReleaseTestScope(previous, candidateInputs, groups, metadataOnly, visualSources),
+    ...deriveReleaseTestScope(previous, candidateInputs, groups, metadataOnly, visualSources, undefined, rulesBaselineSha256),
+    ...(rulesBaselineSha256 ? {rulesBaselineSha256} : {}),
     ...(metadataOnly ? {androidVersionBaselineSha256: previous.get(buildPath)} : {}),
     evidence: [citation(catalogFile, catalogDoc.sha256, '/versions', catalogDoc.lines.get('/versions')),
       citation(baselineFile, baselineDoc.sha256, '/source', baselineDoc.lines.get('/source')),
@@ -950,7 +954,8 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       }
       const scope = componentEvidenceScope(name, releaseSet, origin.sourceSet,
         {androidVersionMetadataOnly: testScope?.androidVersionMetadataOnly === true
-          && origin.sourceSet.get(androidAppBuild) === testScope.androidVersionBaselineSha256});
+          && origin.sourceSet.get(androidAppBuild) === testScope.androidVersionBaselineSha256,
+          rulesBaselineSha256: testScope?.rulesBaselineSha256});
       result.sourceEvidence = {decision: scope.decision, originalSourceFingerprint: origin.sourceFingerprint,
         reason: scope.reason, affectedGroups: scope.affectedGroups,
         changedInputCount: scope.changed.length, affectedInputs: scope.affected.slice(0, 30),
