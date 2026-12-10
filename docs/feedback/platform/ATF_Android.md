@@ -16,7 +16,7 @@ The display profiles guide holds geometry and text. The common interface registr
 | Existing evidence | Scope |
 |---|---|
 | Archived compact sample | 13 cards and rank legibility, plus four-seat, one-card examples of manual and automatic play and the score screen. [Release catalog](../../../release/README.md) |
-| Published APK 0.27.0 | The three-seat Down & Up scenario passed on API 28 at `1080×1920@440`. It checks access to all 17 cards and unchanged seat frames from bidding to play. [Original receipt](../../../release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
+| Archived APK 0.27.0 | The three-seat Down & Up scenario passed on API 28 at `1080×1920@440`. It checks access to all 17 cards and unchanged seat frames from bidding to play. [Original receipt](https://github.com/crististefanita/whist/blob/cae48f0066938c380650195c3520ee4801522fa9/release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
 
 Components verify projection and geometry. To close the remaining native rows, keep the APK hash, original capture and hierarchy XML for the focused scenario on each profile. The fast AutoGame badge and enlarged-text matrix remain open.
 
