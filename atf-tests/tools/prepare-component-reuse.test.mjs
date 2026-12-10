@@ -233,6 +233,25 @@ test('the current published release admits reuse for an exact Android version-on
   assert.equal(decisions[0].reason, 'RAG_GATE_ONLY');
   assert.deepEqual(decisions[0].alwaysEvaluatedRagChecks, ['DOCUMENTATION_EDITIONS']);
   assert.equal(JSON.parse(await read(target, 'component-reuse.json')).comparison.androidVersionMetadataOnly, true);
+
+  const secondTarget = await fs.mkdir(path.join(root, 'older-origin')).then(() => path.join(root, 'older-origin'));
+  const group = 'whist-lab-app-display';
+  const olderRows = [{path: build, sha256: digest(oldText.replace('targetSdk 36', 'targetSdk 35'))}, oldRows[1]];
+  const older = {...original, sourceFingerprint: digest(JSON.stringify(olderRows))};
+  const originId = digest(JSON.stringify(older));
+  const origin = path.join(previous, 'snapshots', originId);
+  await fs.mkdir(origin, {recursive: true});
+  await writeJson(origin, inputManifest, olderRows);
+  await writeJson(origin, provenanceReceipt, older);
+  const olderExecution = {...execution, provenanceSha256: originId};
+  await writeJson(origin, runReceipt, {...older, provenanceReceiptSha256: originId, sourceStable: true,
+    status: 'PASS', results: [{module: group, exitCode: 0, receipt: olderExecution}]});
+  await writeJson(previous, reusePlan, {schemaVersion: 2, decisions: [{group, componentEvidenceOrigin: originId}]});
+  await writeJson(previous, group + '/execution.json', olderExecution);
+  await writeJson(secondTarget, inputManifest, currentRows);
+  const scoped = await prepareComponentReuse(secondTarget, previous, [group], {sourceRoot: source});
+  assert.equal(scoped[0].decision, 'RUN');
+  assert.deepEqual(scoped[0].affectedInputs, [build]);
 });
 
 test('a build configuration edit cannot borrow the version-only reuse exception', async t => {
@@ -440,6 +459,34 @@ test('after interruption only the completed successful suites are imported', asy
     await read(previous, 'component-checkpoint.json'));
   await assert.rejects(fs.access(path.join(target, groups[1], 'execution.json')));
   await assert.rejects(fs.access(path.join(target, 'atf-validation')));
+});
+
+test('resume fills unattempted groups from the release without masking candidate failures or changes', async t => {
+  const failed = 'atf-tests', passing = 'atf-validation', unchanged = 'whist-lab-app-display';
+  const affected = 'whist-lab-app-bidding', interrupted = 'whist-lab-app-commands';
+  const bid = 'whist-lab-app/app/src/main/java/ro/whistlab/app/bidding/BidPolicy.java';
+  const current = [...inputs, {path: bid, sha256: digest('new bid policy')}];
+  const {previous, target} = await fixture(t, {previous: current, release: true,
+    groups: [failed, passing], failed});
+  await fs.rename(path.join(previous, runReceipt), path.join(previous, 'component-checkpoint.json'));
+  await fs.rename(path.join(previous, failed), path.join(previous, 'missing-original'));
+  await fs.mkdir(path.join(previous, interrupted));
+  await writeJson(previous, interrupted + '/invocation-checkpoint.json', {populationComplete: false});
+  const release = await fixture(t, {release: true, groups: [failed, passing, unchanged, affected, interrupted]});
+
+  const decisions = await prepareComponentReuse(target, previous, [failed, passing, unchanged, affected, interrupted],
+    {resume: true, fallbackRoot: release.previous});
+  assert.deepEqual(decisions.map(row => [row.decision, row.evidenceSource]), [
+    ['INVALID', undefined], ['MATCH', undefined], ['REUSE', 'FALLBACK'], ['RUN', 'FALLBACK'], ['INVALID', undefined]
+  ]);
+  assert.deepEqual(decisions[3].affectedInputs, [bid]);
+  assert.deepEqual(await read(target, unchanged + '/execution.json'), await read(release.previous, unchanged + '/execution.json'));
+  assert.deepEqual(await read(target, unchanged + '/component-report.html'), await read(release.previous, unchanged + '/component-report.html'));
+  assert.deepEqual(await read(target, 'snapshots/' + release.provenanceSha256 + '/' + provenanceReceipt),
+    await read(release.previous, provenanceReceipt));
+  assert.deepEqual(await read(target, passing + '/execution.json'), await read(previous, passing + '/execution.json'));
+  await assert.rejects(fs.access(path.join(target, failed)), {code: 'ENOENT'});
+  await assert.rejects(fs.access(path.join(target, interrupted)), {code: 'ENOENT'});
 });
 
 test('a Gradle checkpoint skips the validated task and reruns failed or interrupted siblings', async t => {

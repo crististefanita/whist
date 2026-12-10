@@ -12,7 +12,7 @@ import {androidExecutionProfile, e2ePaths, scenarioFor, signedExecutionProfileSi
 import {readE2eEvidence} from './android-e2e-evidence.mjs';
 import {QualificationTiming} from './release-timing.mjs';
 import {evidenceFreshness} from './release-evidence-freshness.mjs';
-import {componentEvidenceScope} from './component-evidence-scope.mjs';
+import {androidAppBuild, componentEvidenceScope} from './component-evidence-scope.mjs';
 import {createAtfDependencySelection} from './atf-component-dependencies.mjs';
 import {sourceCheckFiles, verifyDocumentationDrift} from './component-source-check.mjs';
 import {deriveReleaseTestScope, isOnlyAndroidVersionChange} from './release-test-scope.mjs';
@@ -327,7 +327,7 @@ async function readTestScope(project, source, version, candidateInputs, policy, 
       || baselineInputsDoc.value.fingerprint !== baselineFingerprint
       || baseline.source.workingTreeFingerprint !== baselineFingerprint) throw Error('BASELINE_SOURCE_BINDING:' + baselineVersion);
 
-  const buildPath = 'whist-lab-app/app/build.gradle';
+  const buildPath = androidAppBuild;
   const buildText = candidateInputs.has(buildPath) && previous.has(buildPath) && candidateInputs.get(buildPath) !== previous.get(buildPath)
     ? await fs.readFile(await regularFile(source, buildPath), 'utf8') : null;
   const metadataOnly = isOnlyAndroidVersionChange(previous, candidateInputs, buildText, baseline.release, version, digest);
@@ -339,6 +339,7 @@ async function readTestScope(project, source, version, candidateInputs, policy, 
     scope: {baselineVersion, baselineCommit: baseline.source.sourceCommit, baselineFingerprint,
       candidateFingerprint: inputFingerprint(candidateInputs)},
     ...deriveReleaseTestScope(previous, candidateInputs, groups, metadataOnly, visualSources, selectDependencies),
+    ...(metadataOnly ? {androidVersionBaselineSha256: previous.get(buildPath)} : {}),
     evidence: [citation(catalogFile, catalogDoc.sha256, '/versions', catalogDoc.lines.get('/versions')),
       citation(baselineFile, baselineDoc.sha256, '/source', baselineDoc.lines.get('/source')),
       citation(inputFile, baselineInputsDoc.sha256, '/fingerprint', baselineInputsDoc.lines.get('/fingerprint'))]
@@ -952,7 +953,8 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
         await verifyGovernanceReleaseSnapshot(project, origin.releaseInputs);
       }
       const scope = componentEvidenceScope(name, releaseSet, origin.sourceSet,
-        {androidVersionMetadataOnly: testScope?.androidVersionMetadataOnly === true, selectDependencies});
+        {androidVersionMetadataOnly: testScope?.androidVersionMetadataOnly === true
+          && origin.sourceSet.get(androidAppBuild) === testScope.androidVersionBaselineSha256, selectDependencies});
       result.sourceEvidence = {decision: scope.decision, originalSourceFingerprint: origin.sourceFingerprint,
         reason: scope.reason, affectedGroups: scope.affectedGroups,
         changedInputCount: scope.changed.length, affectedInputs: scope.affected.slice(0, 30),

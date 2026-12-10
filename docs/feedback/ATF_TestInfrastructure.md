@@ -104,13 +104,12 @@ flowchart LR
 
 <a id="spec-03"></a>
 
-### SPEC-03 Execute the published Romanian rules
+### SPEC-03 Qualify the published Romanian rules
 
-The help test loads the English guide from the checkout and the Romanian text from a test fixture. A future edit to the Romanian edition can pass qualification while leaving the fixture unchanged. [Help component](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java)
+**Closed · P2 · 85/100 priority.** The RAG edition check reads the Romanian guide at the reviewed Git commit, compares it with the qualified app-help fixture and records both hashes and differing line numbers. [Edition check](../../atf-tests/tools/documentation-editions.mjs) · [App-help component](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java)
 
-- Compare the published RO edition from the admitted Git revision with the same rule and app-help contract. Preserve the recorded edition and selector in the evidence.
-- Change the published trump rule or the 500-point criterion in a controlled input and assert failure with the fixture unchanged. When release selection touches rule owners, record the affected independent rule or session-model case in the qualified selection.
-- Declare the [scoring document](../game/README.md) as an input of the release rules task. Demonstrate that changing its scoring table invalidates a prior Gradle up-to-date result.
+- Controlled Git changes to the trump rule and 500-point award each fail the comparison while the fixture keeps its original hash.
+- The [scoring document](../game/README.md) selects the rules and documentation owners. A controlled scoring edit invalidated `releaseRulesComponents` and failed the table test. An unchanged run reused its task outputs.
 
 <a id="spec-04"></a>
 
@@ -272,6 +271,42 @@ testChanges:
       - scripts/run-component-suites.ps1
       - whist-lab-app/ai-lab/build.gradle
       - whist-lab-app/ai-lab/score-artifact.gradle
+  - id: RAG-RESUME-RELEASE-EN
+    status: ACTIVE
+    base: cae48f0066938c380650195c3520ee4801522fa9
+    expires: 2027-03-10
+    reason: Admit the previous release for absent groups while retaining candidate failures and validate the reviewed Romanian rules against app help.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot+currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords,InvocationRecoveryComponentTest#retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/documentation-editions.mjs
+      - atf-tests/tools/documentation-editions.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/game-core/build.gradle
+  - id: RAG-RESUME-RELEASE-RO
+    status: ACTIVE
+    base: 34b222625d7343c65525736f599ecba3ed32ed30
+    expires: 2027-03-10
+    reason: Admit the previous release for absent groups while retaining candidate failures and validate the reviewed Romanian rules against app help.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot+currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords,InvocationRecoveryComponentTest#retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/documentation-editions.mjs
+      - atf-tests/tools/documentation-editions.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/game-core/build.gradle
   - id: OPS-02-HANDOFF-RO
     status: ACTIVE
     base: c04468dae934bf91ad1bd2c7ae4f7e74d12dbcb6

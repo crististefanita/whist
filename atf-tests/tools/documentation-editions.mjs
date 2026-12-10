@@ -19,6 +19,8 @@ const ARCHIVED = /^release\/\d+\.\d+(?:\.\d+)?(?:-[\w.-]+)?\/.+\.md$/;
 const FENCE = /^\s*(~{3,}|\x60{3,})(\w*)\s*$/;
 const LINK = /!?\[(?:[^[\]]|\[[^[\]]*\])*\]\(((?:[^()]|\([^()]*\))*)\)/g;
 const REPO_LINK = /^https:\/\/github\.com\/crististefanita\/whist\/blob\/(?:main|main_RO)\//;
+const romanianGuide = 'docs/game/ATF_RulesRo.md';
+const romanianHelpFixture = 'whist-lab-app/game-core/src/test/resources/app-help/romanian.txt';
 const utf8 = new TextDecoder('utf-8', {fatal: true});
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -162,7 +164,22 @@ export function compareDocumentationEditions(englishFiles, romanianFiles) {
 export function inspectDocumentationEditions(project, englishRef, romanianRef) {
   const englishCommit = resolveCommit(project, englishRef);
   const romanianCommit = resolveCommit(project, romanianRef);
-  const checked = compareDocumentationEditions(readEdition(project, englishCommit), readEdition(project, romanianCommit));
+  const romanian = readEdition(project, romanianCommit);
+  const checked = compareDocumentationEditions(readEdition(project, englishCommit), romanian);
+  const guide = romanian.get(romanianGuide);
+  if (!guide && git(project, ['ls-tree', '-r', '--name-only', englishCommit, '--', romanianHelpFixture]).length) {
+    checked.problems.push('The reviewed Romanian edition is missing ' + romanianGuide + '.');
+  } else if (guide) {
+    const fixture = filesAt(project, englishCommit, [romanianHelpFixture]).get(romanianHelpFixture);
+    const lines = bytes => utf8.decode(bytes).replaceAll('\r\n', '\n').replace(/\n$/, '').split('\n');
+    const expected = lines(fixture), published = lines(guide);
+    const differences = Array.from({length: Math.max(expected.length, published.length)}, (_, index) => index)
+      .filter(index => published[index] !== expected[index]).map(index => index + 1);
+    checked.romanianRules = {guide: romanianGuide, guideSha256: sha256(guide),
+      fixture: romanianHelpFixture, fixtureSha256: sha256(fixture), differences};
+    if (differences.length) checked.problems.push('Published Romanian rules differ from the qualified app help at lines '
+      + differences.slice(0, 10).join(', ') + '.');
+  }
   const configuration = 'config/atf-governance-policy.json';
   const language = commit => JSON.parse(utf8.decode(filesAt(project, commit, [configuration]).get(configuration)))
     .documentationLanguage ?? 'ro';

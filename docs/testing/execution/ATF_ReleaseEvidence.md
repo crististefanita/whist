@@ -154,6 +154,33 @@ The evaluator compares the added, deleted and modified files. [Scope suite](../.
 - The launcher accepts only catalog groups. `-ReuseFrom` takes a prior component run or `reports/component` directory with original receipts.
 - `component-reuse.json` records decisions and snapshot IDs. Retain it with Extent, execution receipts and original snapshots. Set `componentEvidenceOrigin` per reused group and `androidComponentsReceipt` relative to `reports/component` for the Android-component gate. [Launcher contract](../../../scripts/README.md)
 
+<a id="resume-with-the-published-baseline"></a>
+
+### Resume with the published baseline
+
+Use `-ResumeFrom $CandidateAttempt -ReuseFrom $PreviousComponentEvidence` with the same pinned candidate and catalog. The launcher checks the candidate attempt first and records `evidenceSource: FALLBACK` for groups evaluated against the second source.
+
+```mermaid
+flowchart LR
+    START[Identical candidate snapshot] --> STATE{Group evidence in candidate attempt}
+    STATE -->|PASS and valid seal| KEEP[Carry original]
+    STATE -->|Failed or partial| RETRY[Admit invocation checkpoint]
+    STATE -->|Group absent| ARCHIVE[Check previous release against diff]
+    ARCHIVE -->|PASS and unchanged inputs| KEEP
+    ARCHIVE -->|Affected inputs or missing proof| RUN[Execute the selected group]
+    RETRY -->|Complete Maven population and captures| FAILS[Execute unresolved identities]
+    RETRY -->|No invocation checkpoint| RUN
+```
+
+<details>
+<summary><strong>Legend — Release and candidate evidence</strong></summary>
+
+- An attempted group stays bound to its candidate result. A previous release PASS cannot replace its failure or partial captures.
+- Binary build changes stay in scope. An exemption for version literals requires exact byte reconstruction against the original build input. Other changed inputs keep their own owners.
+- The 0.28.0 checkpoint replay admitted eight Gradle groups with 686 cases from 0.27.0. Two candidate collections with failures stayed in the recovery selection.
+
+</details>
+
 <a id="post-publication-component-provenance"></a>
 
 ### Component provenance after publication

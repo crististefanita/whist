@@ -34,13 +34,11 @@ Assert-AtfComponentJavaEnvironment
 $sourceRoot = [IO.Path]::GetFullPath($SourceRoot)
 $tempRoot = Get-AtfQualificationTempRoot $sourceRoot
 if ($ResumeFrom) {
-    if ($ReuseFrom) {
-        throw 'ResumeFrom requires its own validated evidence source, without ReuseFrom.'
-    }
     $ResumeFrom = (Resolve-Path -LiteralPath $ResumeFrom).ProviderPath
-    if (-not $TestChangeControl -and -not $AllTestChangeControls) { $ReuseFrom = $ResumeFrom }
-    elseif (-not $CompilerReuseFrom) { $CompilerReuseFrom = $ResumeFrom }
+    if (!$CompilerReuseFrom) { $CompilerReuseFrom = $ResumeFrom }
 }
+$componentPrevious = if ($TestChangeControl -or $AllTestChangeControls) { '' }
+    elseif ($ResumeFrom) { $ResumeFrom } else { $ReuseFrom }
 $proofCommit = ''
 if ($TestChangeControl -or $AllTestChangeControls) {
     if (($TestChangeControl -and ($AllTestChangeControls -or $TestChangeControl -cnotmatch '^[A-Z][A-Z0-9-]{3,79}$')) -or
@@ -340,7 +338,7 @@ try {
     $libraries = @($snapshot.source | ConvertFrom-Json | Where-Object {$_.path -like 'lib/*.jar'})
     $provenance = [ordered]@{schemaVersion=2;qualificationContext=$qualificationContext;kind='live-source-components';apkQualification=$false;androidExecution=$false;observedUtc=[DateTime]::UtcNow.ToString('o');sourceFingerprint=$fingerprint;inputCount=$snapshot.inputCount;inputManifest='source-inputs.json';inputPartCharacters=$InputPartCharacters;libraries=$libraries
         releaseFingerprint=$releaseFingerprint;releaseInputManifest='release-inputs.json';includeReleasePayload=$snapshot.includeReleasePayload}
-    if ($ReuseFrom) { $provenance.componentReuseAttempt = [Guid]::NewGuid().ToString('D') }
+    if ($componentPrevious) { $provenance.componentReuseAttempt = [Guid]::NewGuid().ToString('D') }
     $provenanceReceipt = Join-Path $RunRoot 'source-provenance.json'
     $provenance | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $provenanceReceipt -Encoding utf8
     $provenanceFingerprint = (Get-FileHash -LiteralPath $provenanceReceipt -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -367,11 +365,12 @@ try {
         }
         Write-AtfComponentJson $checkpointFile $checkpoint
     }
-    if ($ReuseFrom) {
+    if ($componentPrevious) {
         $reuseTool = Join-Path $stage 'atf-tests/tools/prepare-component-reuse.mjs'
         $boundReuse = Invoke-AtfQualificationPhase $timing 'components.reuse-check' {
             $recovery = @(if ($ResumeFrom) { '--resume' })
-            $expected = & node $reuseTool $RunRoot ([IO.Path]::GetFullPath($ReuseFrom)) @recovery @('--source-root',$stage) @handoffGroups
+            if ($ResumeFrom -and $ReuseFrom) { $recovery += @('--fallback', [IO.Path]::GetFullPath($ReuseFrom)) }
+            $expected = & node $reuseTool $RunRoot ([IO.Path]::GetFullPath($componentPrevious)) @recovery @('--source-root',$stage) @handoffGroups
             if ($LASTEXITCODE -ne 0) { throw 'Previous evidence verification failed.' }
             $file = Join-Path $RunRoot 'component-reuse.json'
             $bytes = [IO.File]::ReadAllBytes($file)

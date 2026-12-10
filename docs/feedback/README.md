@@ -44,7 +44,6 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md) |
 | SPEC-04 | P1 | 89 | Bind Web qualification to the original receipt, runtime and publication. Preserve failed-step evidence. [Register](ATF_TestInfrastructure.md#spec-04) |
 | UI-01 | P1 | 86 | Qualify consumer APK headers, player boxes, notifications and Unicode name entry. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
-| SPEC-03 | P2 | 85 | Qualify the published Romanian rules and prove that an edit to the published source can fail the test. [Register](ATF_TestInfrastructure.md#spec-03) |
 | UI-02 | P2 | 84 | Qualify shared result-action roles and consumer APK scrolling in both languages with enlarged text. [Register](platform/ATF_CardUi_Extraction.md#result-action-acceptance) |
 | RAG-21 | P2 | 84 | Extend qualification beyond the Windows verdict pilot and verify production recovery thresholds on paired runs across representative hosts. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
 | AI-02 | P2 | 82 | Measure zero-target opportunities, conversions to 500, ranking impact and warmed-up per-seat latency on independent natural and controlled batches. [Register](ATF_Ai.md#playing-for-zero) |

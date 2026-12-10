@@ -2,7 +2,7 @@ import {releaseSnapshotRequired} from './atf-component-ownership.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {componentEvidenceScope} from './component-evidence-scope.mjs';
+import {androidAppBuild, componentEvidenceScope} from './component-evidence-scope.mjs';
 import {sourceCheckFiles} from './component-source-check.mjs';
 import {readRecoveryArtifacts} from './component-recovery-artifacts.mjs';
 import {verifyComponentReuseBinding} from './component-reuse-binding.mjs';
@@ -24,13 +24,16 @@ export async function prepareComponentReuse(runRoot, previousRoot, groups, optio
   return (await publishComponentReusePlan(runRoot, previousRoot, groups, options)).decisions;
 }
 
-async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume = false, sourceRoot = null} = {}) {
+async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume = false, sourceRoot = null, fallbackRoot = null} = {}) {
   if (!groups.length || new Set(groups).size !== groups.length || groups.some(group => !groupPattern.test(group))) {
     throw Error('INVALID_COMPONENT_GROUPS');
   }
   const target = await fs.realpath(runRoot);
   const previous = await fs.realpath(previousRoot);
+  if (fallbackRoot && !resume) throw Error('COMPONENT_FALLBACK_REQUIRES_RESUME');
+  const fallback = fallbackRoot && await fs.realpath(fallbackRoot);
   if (target === previous) throw Error('REUSE_SOURCE_EQUALS_DESTINATION');
+  if (fallback && (fallback === target || fallback === previous)) throw Error('INVALID_COMPONENT_FALLBACK_ROOT');
   const currentInputs = await strictJson(await regularFile(target, inputManifest));
   const current = componentInputMap(currentInputs.value);
   const previousInputs = await strictJson(await regularFile(previous, inputManifest));
@@ -46,30 +49,45 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
   }
   const androidVersionMetadataOnly = await verifyAndroidVersionMetadataOnly(previous, sourceRoot, previousSource, current);
   const previousPlan = await readPreviousPlan(previous, resume);
+  const fallbackPlan = fallback && await readPreviousPlan(fallback, false);
+  const fallbackSource = fallback && componentInputMap((await strictJsonAt(fallback, inputManifest)).value);
+  const fallbackMetadataOnly = fallback && await verifyAndroidVersionMetadataOnly(fallback, sourceRoot, fallbackSource, current);
   const origins = new Map();
-  const published = new Set();
+  const published = new Map();
   const decisions = [];
   for (const group of groups) {
     let evidence;
+    let active = previous, plan = previousPlan, fallbackDecision = {};
     try {
-      const previousOrigin = previousPlan.get(group);
-      if (!origins.has(previousOrigin)) {
-        // Cache the promise too so an invalid origin is read only once.
-        origins.set(previousOrigin, readOrigin(previous, previousOrigin, resume));
+      // Checkpoint failures and on-disk partial captures take precedence over a prior release PASS.
+      if (fallback && !previousPlan.attempted.has(group) && !previousPlan.origins.has(group)
+          && !await hasGroupDirectory(previous, group)) {
+        active = fallback;
+        plan = fallbackPlan;
+        fallbackDecision = {evidenceSource: 'FALLBACK'};
       }
-      const origin = await origins.get(previousOrigin);
+      const previousOrigin = plan.origins.get(group);
+      const key = active + '\0' + (previousOrigin ?? '');
+      if (!origins.has(key)) {
+        // Cache the promise too so an invalid origin is read only once.
+        origins.set(key, readOrigin(active, previousOrigin, active === previous && resume));
+      }
+      const origin = await origins.get(key);
       if (releaseSnapshotRequired(group, current) && currentRelease?.sha256 !== origin.releaseInputs?.sha256) {
         throw Error('GOVERNANCE_RELEASE_SNAPSHOT_CHANGED');
       }
-      const execution = await strictJson(await originalFile(previous, group + '/execution.json'));
-      const report = await fs.readFile(await originalFile(previous, group + '/component-report.html'));
+      const execution = await strictJson(await originalFile(active, group + '/execution.json'));
+      const report = await fs.readFile(await originalFile(active, group + '/component-report.html'));
       const html = report.toString('utf8');
       if (!/<html\b/i.test(html.slice(0, 8192)) || inlinePngCount(html) === 0) throw Error('INVALID_EXTENT');
       verifyComponentExecution(origin, group, execution.value, execution.value?.tests, digest(report));
       const recoveryArtifacts = await readRecoveryArtifacts(execution.value,
-        async relative => fs.readFile(await regularFile(previous, group + '/' + relative)));
-      const scope = componentEvidenceScope(group, current, origin.sourceSet, {androidVersionMetadataOnly});
-      const decision = {group, decision: scope.decision, reason: scope.reason,
+        async relative => fs.readFile(await regularFile(active, group + '/' + relative)));
+      const versionBaseline = active === previous ? previousSource : fallbackSource;
+      const versionOnly = (active === previous ? androidVersionMetadataOnly : fallbackMetadataOnly)
+        && origin.sourceSet.get(androidAppBuild) === versionBaseline.get(androidAppBuild);
+      const scope = componentEvidenceScope(group, current, origin.sourceSet, {androidVersionMetadataOnly: versionOnly});
+      const decision = {group, decision: scope.decision, reason: scope.reason, ...fallbackDecision,
         affectedGroups: scope.affectedGroups, changedInputs: scope.changed, affectedInputs: scope.affected,
         alwaysEvaluatedRagChecks: scope.alwaysEvaluatedRagChecks,
         ...(origin.qualificationContext ? {qualificationContext: origin.qualificationContext} : {}),
@@ -79,9 +97,11 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
         decisions.push(decision);
         continue;
       }
+      const previousRunHash = published.get(origin.provenance.sha256);
+      if (previousRunHash && previousRunHash !== origin.runSha256) throw Error('COMPONENT_CONFLICTING_ORIGIN_RUN');
       evidence = {origin, execution, report, decision, recoveryArtifacts};
     } catch (error) {
-      decisions.push({group, decision: 'INVALID', reason: error.message});
+      decisions.push({group, decision: 'INVALID', reason: error.message, ...fallbackDecision});
       continue;
     }
     const {origin, execution, report, decision, recoveryArtifacts} = evidence;
@@ -93,7 +113,7 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
         await fs.writeFile(path.join(originDir, name), origin.files[index].bytes, {flag: 'wx'});
       }
       if (origin.releaseInputs) await fs.writeFile(path.join(originDir, releaseInputs), origin.releaseInputs.bytes, {flag: 'wx'});
-      published.add(id);
+      published.set(id, origin.runSha256);
     }
     const destination = path.join(target, group);
     await fs.mkdir(destination);
@@ -112,7 +132,8 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
   const receipt = attempt === undefined ? {schemaVersion: 2}
     : {schemaVersion: 3, attempt: {id: attempt, provenanceSha256: targetProvenance.sha256}};
   const planBytes = Buffer.from(JSON.stringify({...receipt,
-    comparison: {baselineRelease: await findBaselineVersion(previous), androidVersionMetadataOnly}, decisions}, null, 2) + '\n');
+    comparison: {baselineRelease: await findBaselineVersion(previous), androidVersionMetadataOnly,
+      ...(fallback ? {fallbackRelease: await findBaselineVersion(fallback), fallbackMetadataOnly} : {})}, decisions}, null, 2) + '\n');
   await fs.writeFile(pending, planBytes, {flag: 'wx'});
   await fs.rename(pending, planFile);
   return {decisions, planSha256: digest(planBytes)};
@@ -138,7 +159,7 @@ async function findBaselineVersion(previousRoot) {
 }
 
 async function verifyAndroidVersionMetadataOnly(previousRoot, sourceRoot, previousSource, currentSource) {
-  const build = 'whist-lab-app/app/build.gradle';
+  const build = androidAppBuild;
   if (!sourceRoot || previousSource.get(build) === currentSource.get(build)) return false;
   const baselineManifest = await findBaselineManifest(previousRoot);
   if (!baselineManifest) return false;
@@ -167,7 +188,12 @@ async function readPreviousPlan(root, resume) {
     }
     origins.set(row.group, row.componentEvidenceOrigin);
   }
-  return origins;
+  return {origins, attempted: new Set((run?.value.results ?? []).map(row => row.module))};
+}
+
+async function hasGroupDirectory(root, group) {
+  try { await fs.lstat(path.join(root, group)); return true; }
+  catch (error) { if (error.code === 'ENOENT') return false; throw error; }
 }
 
 async function optionalEvidence(root, relative) {
@@ -198,7 +224,7 @@ async function readOrigin(root, id, resume) {
     verifyReleaseInputs(origin, release);
   }
   const boundPlan = plan?.value.schemaVersion === 3 ? [plan] : [];
-  return {...origin, files: [...files, ...boundPlan, ...(sourceCheck ?? [])],
+  return {...origin, runSha256: run.sha256, files: [...files, ...boundPlan, ...(sourceCheck ?? [])],
     fileNames: [...originFiles, ...(boundPlan.length ? [reusePlan] : []), ...(sourceCheck ? sourceCheckFiles : [])], releaseInputs: release};
 }
 
@@ -223,14 +249,16 @@ async function readReleaseInputs(root, prefix) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const [runRoot, previousRoot, ...arguments_] = process.argv.slice(2);
-    let resume = false, sourceRoot = null;
+    let resume = false, sourceRoot = null, fallbackRoot = null;
     for (let index = 0; index < arguments_.length;) {
       if (arguments_[index] === '--resume') { resume = true; arguments_.splice(index, 1); }
       else if (arguments_[index] === '--source-root' && arguments_[index + 1]) {
         sourceRoot = arguments_[index + 1]; arguments_.splice(index, 2);
+      } else if (arguments_[index] === '--fallback' && arguments_[index + 1]) {
+        fallbackRoot = arguments_[index + 1]; arguments_.splice(index, 2);
       } else index++;
     }
-    const {planSha256} = await publishComponentReusePlan(runRoot, previousRoot, arguments_, {resume, sourceRoot});
+    const {planSha256} = await publishComponentReusePlan(runRoot, previousRoot, arguments_, {resume, sourceRoot, fallbackRoot});
     console.log(planSha256);
   } catch (error) {
     console.error(error.message);

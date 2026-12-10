@@ -36,6 +36,8 @@ Use `component-reuse.json` for every group’s decision and `timing.json` for th
 
 Before passing a continuation to `-ReuseFrom`, check the originals for the groups you expect to carry forward. Keep their source and dependency identities with the report. [Evidence contract](../docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence) · [Whist 0.28.0 findings](../docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
 
+On an identical candidate snapshot, combine `-ResumeFrom` with `-ReuseFrom` to recover failed invocations and fill groups absent from the attempt using the previous release. The plan marks that second source as `FALLBACK`. [Recovery decision](../docs/testing/execution/ATF_ReleaseEvidence.md#resume-with-the-published-baseline)
+
 <a id="ops-02"></a>
 
 ## Independent AI score component

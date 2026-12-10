@@ -33,6 +33,32 @@ test('a change to the AI component selector requires offline proof without Andro
   assert.ok(selection.runComponentGroups.includes(group));
 });
 
+test('a change to the scoring document keeps unrelated JVM and Android selections reusable', () => {
+  const scoring = 'docs/game/README.md', rules = 'whist-lab-app-rules';
+  const previous = new Map([['config/atf-component-collections.json', 'catalog'], [scoring, 'old']]);
+  const selection = deriveReleaseTestScope(previous, new Map(previous).set(scoring, 'new'),
+    [...groups, rules, 'atf-tests-documentation']);
+  assert.deepEqual(selection.requiredE2eGroups, []);
+  assert.ok(selection.runComponentGroups.includes(rules));
+  assert.ok(selection.runComponentGroups.includes('atf-tests-documentation'));
+  assert.equal(selection.components.find(row => row.group === 'whist-lab-app-bidding').decision, 'REUSE');
+});
+
+test('the bilingual workflow and proven version literals preserve Android component evidence', () => {
+  const workflow = '.github/workflows/whist-documentation-editions.yml';
+  const previous = new Map([[build, 'old']]);
+  const candidate = new Map([[build, 'new'], [workflow, 'added']]);
+  const selection = deriveReleaseTestScope(previous, candidate, groups, true);
+  assert.deepEqual(selection.requiredE2eGroups, []);
+  assert.deepEqual(selection.runComponentGroups, ['atf-tests']);
+  const unproven = deriveReleaseTestScope(previous, candidate, groups);
+  assert.ok(unproven.runComponentGroups.includes('whist-lab-app-bidding'));
+  assert.deepEqual(unproven.requiredE2eGroups, [...allFlows].sort());
+  const mixed = deriveReleaseTestScope(previous, new Map(candidate).set(bid, 'changed'), groups, true);
+  assert.deepEqual(mixed.runComponentGroups, ['atf-tests', 'whist-lab-app-bidding']);
+  assert.deepEqual(mixed.requiredE2eGroups, ['signed-release-auto-game', 'signed-release-bidding']);
+});
+
 test('application collection wiring keeps raster coverage offline without invalidating independent modules', () => {
   const catalog=['atf-tests','whist-lab-app-commands','whist-lab-app-bidding','whist-lab-app-display',
     'whist-lab-app-history','whist-lab-app-achievements','whist-lab-app-card-table-core',
