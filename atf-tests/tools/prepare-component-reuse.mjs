@@ -7,10 +7,9 @@ import {sourceCheckFiles} from './component-source-check.mjs';
 import {readRecoveryArtifacts} from './component-recovery-artifacts.mjs';
 import {verifyComponentReuseBinding} from './component-reuse-binding.mjs';
 import {
-  componentInputMap, digest, inlinePngCount, regularFile, strictJson, verifyComponentExecution, verifyComponentOrigin, verifyReleaseInputs
+  componentInputMap, digest, inlinePngCount, inputFingerprint, regularFile, strictJson, verifyComponentExecution, verifyComponentOrigin, verifyReleaseInputs
 } from './evaluate-release-rag.mjs';
 import {isOnlyAndroidVersionChange} from './release-test-scope.mjs';
-import {publishedVersionPattern} from './release-version.mjs';
 
 const inputManifest = 'source-inputs.json';
 const provenanceReceipt = 'source-provenance.json';
@@ -153,7 +152,7 @@ async function readStagedPublishedBaseline(sourceRoot, current) {
   const catalog = await optionalEvidence(root, 'release/index.json');
   if (!catalog || catalog.value.schemaVersion !== 2
       || catalog.value.versions?.[0] !== catalog.value.currentVersion
-      || !publishedVersionPattern.test(catalog.value.currentVersion ?? '')) return null;
+      || !/^0\.\d+(?:\.\d+)?$/.test(catalog.value.currentVersion ?? '')) return null;
   const release = 'release/' + catalog.value.currentVersion + '/';
   const manifest = (await strictJsonAt(root, release + 'release-validation.json')).value;
   const name = 'reports/apk-inputs.json';
@@ -166,6 +165,7 @@ async function readStagedPublishedBaseline(sourceRoot, current) {
       || inputs.value.fingerprint !== manifest.source.workingTreeFingerprint
       || inputs.value.sourceCommit !== manifest.source.sourceCommit) return null;
   const source = componentInputMap(inputs.value.files);
+  if (inputFingerprint(source) !== inputs.value.fingerprint) return null;
   return await verifyAndroidVersionMetadataOnly(path.join(root, release), root, source, current) ? source : null;
 }
 
