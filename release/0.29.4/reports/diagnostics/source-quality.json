@@ -1,8 +1,0 @@
-{
-  "status": "PASS",
-  "sourceCommit": "5c97adfe12a64b2145e8081239a349e23ca94157",
-  "files": 1075,
-  "packages": 340,
-  "diagnostics": [],
-  "reviewedReaderTopology": "d3f1f6ad51db8abe76817ad25bfac09f38b21de22bceeb04fb4ebcd4d338822e"
-}

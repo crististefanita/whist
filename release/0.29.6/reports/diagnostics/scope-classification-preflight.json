@@ -1,0 +1,44 @@
+{
+  "kind": "ATF_QA_SCOPE_PREFLIGHT",
+  "status": "PASS",
+  "attempts": [
+    {
+      "classification": "USER_FLOW",
+      "profile": {
+        "path": "config/atf-catalog-repair-profile.json",
+        "kind": "ADDED",
+        "rule": "unclassified-or-shared-runtime",
+        "e2eGroups": [
+          "signed-release-smoke",
+          "signed-release-bidding",
+          "signed-release-auto-game",
+          "history-release-sanity",
+          "signed-release-achievements",
+          "signed-release-home-profile",
+          "responsive-ui-sanity"
+        ]
+      },
+      "requiredE2eGroups": [
+        "history-release-sanity",
+        "responsive-ui-sanity",
+        "signed-release-achievements",
+        "signed-release-auto-game",
+        "signed-release-bidding",
+        "signed-release-home-profile",
+        "signed-release-smoke"
+      ],
+      "status": "BLOCKED_BEFORE_DISPATCH"
+    },
+    {
+      "classification": "MAINTENANCE",
+      "profile": {
+        "path": "config/atf-catalog-repair-profile.json",
+        "kind": "ADDED",
+        "rule": "non-runtime",
+        "e2eGroups": []
+      },
+      "requiredE2eGroups": [],
+      "status": "ADMITTED"
+    }
+  ]
+}

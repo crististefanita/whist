@@ -1,0 +1,61 @@
+{
+  "identity" : {
+    "testClass" : "ReleaseArtifactLayoutGovernanceTest",
+    "testPackage" : "atf.tests.governance.documentation.release",
+    "scenario" : "registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes()",
+    "method" : "registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertTrue · ReleaseArtifactLayoutGovernanceTest.java:28 · The project entry points to the release catalog",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · ReleaseArtifactLayoutGovernanceTest.java:29 · The project entry must not revive the retired distribution directory",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertDoesNotThrow · ReleaseArtifactLayoutGovernanceTest.java:40",
+      "expected" : "no exception",
+      "actual" : "no exception",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · ReleaseArtifactLayoutGovernanceTest.java:43 · The current entry follows the structured index",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · ReleaseArtifactLayoutGovernanceTest.java:45 · C:\\work\\3\\w2u\\controlled\\project-original\\release\\0.29.3",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · ReleaseArtifactLayoutGovernanceTest.java:48 · The edition links to its audit index",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · ReleaseArtifactLayoutGovernanceTest.java:49 · Results point to the shared strategy",
+      "expected" : "true",
+      "actual" : "false",
+      "passed" : false
+    } ],
+    "outcome" : "FAIL",
+    "diagnostic" : "org.opentest4j.AssertionFailedError: Results point to the shared strategy ==> expected: <true> but was: <false>",
+    "elapsedNanos" : 232411100,
+    "intervals" : 1
+  } ],
+  "outcome" : "FAIL"
+}
