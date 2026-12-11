@@ -194,7 +194,7 @@
     "atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java": "0c278219cd9de443e9d29e48e72beb8241b246e7749c15bea822f727ecba00da",
     "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCaptureUnitTest.java": "00207d2f1c80fbeaa8d3b4447d9bb9f2d5f3bedc1e8226a2d5a85fbbeaaebcc1",
     "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java": "45da4f4540d47f8aec9093a3884583d9248c92f61a273602139d6f8d538deefd",
-    "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java": "035e8784a6ba42500781a819a5bd2f782f95c1037f0b80083dac64b92e28183a",
+    "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java": "762dc79842532c68d484d1a0939c8191e2cc80548bb5236e8c2bfd6336a40bc5",
     "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java": "2cff0beb06f9c40050e309d85fe5f263bcf759ba46339527dea15bc698ac76cf",
     "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java": "9ace279fb633dde37d1479a5aabeb9922b0c8a0b009b76cec60841145405e3db",
     "atf-tests/src/test/java/atf/tests/governance/configuration/ConfigurationLocationComponentTest.java": "b3afc4dd24a6c0b29d4ef865a9635967a0a08386f15f539e4e5c5591be5f00cc",
