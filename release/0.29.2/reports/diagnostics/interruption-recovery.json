@@ -1,0 +1,50 @@
+{
+  "kind": "INTERRUPTED_WITH_INCOMPLETE_INVOCATION_POPULATION",
+  "checkpointSha256": "36c9751cf578f260f6463803221711955833852e625b23bd5691522f89f5fe4a",
+  "aggregateSha256": "546308cb6c3404cce2be8fb3c96e7bd26e8570328c58b34e865aefc847edd8f3",
+  "sourceCommit": "aee7652c7283a95146890b1c4c1fb33e5cd1d723",
+  "sourceStableAtLastHandoff": true,
+  "group": "atf-tests-android",
+  "provenanceSha256": "d23b3c03bf9f8ef91619cb9ac40c8f4f397564eb304ad3980ffe54e1da46cd41",
+  "suite": "atf.tests.suites.components.AtfAndroidComponentSuite",
+  "originalPass": 7,
+  "knownPending": 42,
+  "populationComplete": false,
+  "invocations": [
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:historyTypographyAndDividersFollowTheNativePolicy(atf.android.evidence.component.ComponentInputs)]",
+      "outcome": "PASS",
+      "captureSha256": "74b3f8321ea6c76af435e970ecce44e024d0845e17cee7af8100632087097088"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:newLibraryCoordinatesUseTwoPartsAndLegacyCoordinatesAreReuseOnly(atf.android.evidence.component.ComponentInputs)]",
+      "outcome": "PASS",
+      "captureSha256": "0fc160b94bf3f76f4b0a271c90580514a4e94d4b0ce318ce1199751b89f1778a"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:menuAdaptersKeepNativeLabelsOrderAndDispatch(atf.android.evidence.component.ComponentInputs)]",
+      "outcome": "PASS",
+      "captureSha256": "4ab75ee34a4497f779b44f781f0f8d6908bb6919cd53b9e74c751a7a8c0630c4"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:semanticActionTypographyMatchesHomeSetupAndScoreWithoutChangingCommands(atf.android.evidence.component.ComponentInputs)]",
+      "outcome": "PASS",
+      "captureSha256": "1e52a71e783b3c49faf4f562061a10496a86fdcbbd139b424102ae776def891b"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:invalidStylesAreAtomicAndClearingRestoresTheBaseline(atf.android.evidence.component.ComponentInputs)]",
+      "outcome": "PASS",
+      "captureSha256": "46c522ea57fd4d78599950ba6f67da3a44713963bf7ef4471d304f6c48772ba0"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.AchievementOwnerComponentTest]/[method:hiddenAbsentAndObsoleteStateCannotReopenAnotherRoute(atf.android.evidence.component.ComponentInputs)]",
+      "outcome": "PASS",
+      "captureSha256": "c43b87ba975d53c951b66833d5a080803e58843f126bb83f6d1ec4390b4b6f14"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.AchievementOwnerComponentTest]/[method:activityOwnedStatePreservesTheSharedSelectionAndScroll(atf.android.evidence.component.ComponentInputs)]",
+      "outcome": "PASS",
+      "captureSha256": "b0efd2d889dfa049264e4f044a635d881b3e90ba3bee0a24cc1a684fe1c912a4"
+    }
+  ]
+}
