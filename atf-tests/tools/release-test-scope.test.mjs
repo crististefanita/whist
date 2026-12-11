@@ -23,6 +23,15 @@ test('launcher capability probes stay in component qualification while unknown s
   assert.deepEqual(unknown.requiredE2eGroups, [...allFlows].sort());
 });
 
+test('only the exact catalog repair policy is verification-only', () => {
+  const profile = 'config/atf-catalog-repair-profile.json';
+  const known = deriveReleaseTestScope(new Map(), new Map([[profile, 'added']]), groups);
+  assert.equal(known.changes[0].rule, 'non-runtime');
+  assert.deepEqual(known.requiredE2eGroups, []);
+  const unknown = deriveReleaseTestScope(new Map(), new Map([[profile.replace('.json', '-other.json'), 'added']]), groups);
+  assert.deepEqual(unknown.requiredE2eGroups, [...allFlows].sort());
+});
+
 test('a change to the AI component selector requires offline proof without Android flows', () => {
   const launcher = 'scripts/AtfComponentSelection.ps1';
   const group = 'whist-lab-app-ai';

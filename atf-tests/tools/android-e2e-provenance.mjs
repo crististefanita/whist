@@ -14,7 +14,7 @@ const runtimeInput = file => !editorial(file) && !validatorInput(file) && !scena
 const browserOnly = file => file.startsWith('atf-ui-browser/');
 const verificationOnly = file => /^atf-(?:tests|validation)\/src\/test\//.test(file)
   || /^release-tools\/(?:scripts\/[A-Za-z0-9-]+\.ps1|src\/test\/)/.test(file)
-  || ['config/atf-component-dependencies.json', 'config/atf-component-reader-seals.json'].includes(file);
+  || ['config/atf-catalog-repair-profile.json', 'config/atf-component-dependencies.json', 'config/atf-component-reader-seals.json'].includes(file);
 
 export function admitWebOnlyRuntimeChanges(originalFiles, currentFiles) {
   const original = select(componentInputMap(originalFiles), runtimeInput);
