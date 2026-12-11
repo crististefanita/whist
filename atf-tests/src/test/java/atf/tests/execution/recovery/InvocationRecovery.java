@@ -81,10 +81,10 @@ public final class InvocationRecovery {
         }
         return false;
     }
+
     public static Plan admit(Path previous,String suite,byte[] currentProvenance) throws IOException {
         return admit(previous,suite,currentProvenance,previous.getParent().resolve("source-provenance.json"),List.of());
     }
-
 
     public static Plan admit(Path previous,String suite,byte[] currentProvenance,Path provenance,
                              List<String> additionalIdentityFields) throws IOException {
