@@ -101,6 +101,9 @@ testChanges:
       - atf-tests/tools/catalog-repair-profile.mjs
       - atf-tests/tools/catalog-repair-profile.test.mjs
       - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/android-e2e-provenance.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
       - config/atf-catalog-repair-profile.json
       - config/atf-component-reader-seals.json
       - config/atf-component-dependencies.json
@@ -119,6 +122,9 @@ testChanges:
       - atf-tests/tools/catalog-repair-profile.mjs
       - atf-tests/tools/catalog-repair-profile.test.mjs
       - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/android-e2e-provenance.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
       - config/atf-catalog-repair-profile.json
       - config/atf-component-reader-seals.json
       - config/atf-component-dependencies.json
