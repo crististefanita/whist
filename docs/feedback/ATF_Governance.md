@@ -66,7 +66,7 @@ The [implementation-language contract](../governance/source/ATF_SourceLanguage.m
 - The [reader baseline control](../governance/ATF_TestChangesBaseline.md#rag-reader-baseline-proof) covers live topology admission, reuse scoped to consumers, and conservative selection across policy changes.
 
 - **Closed — real reader diff.** Qualification starts from the published 0.29.0 dossier under the same topology. The new dossier records the changed owners and the hashes of carried receipts and reports. [Evidence and selection](../../release/README.md)
-- **Open — Windows launcher paths.** Exercise the same fixture input and report write with a compact, attempt-owned external root. Keep the fixture input hash fixed and verify that only incomplete invocations are retried.
+- **Closed — Windows launcher paths.** The invocation checkpoint retries a transient rename lock with the same atomic replacement. A persistent lock keeps the last checkpoint. The compact Windows run checks the original fixture hash, the report and the exact retry identities. [Candidate evidence](../../release/README.md)
 
 ## Release-tool ownership and local signing
 
@@ -76,6 +76,7 @@ The RAG-37 declaration below remains maintained regression coverage; candidate-s
 
 - **Closed — RAG-42.** [Component provenance after publication](../testing/execution/ATF_ReleaseEvidence.md#post-publication-component-provenance) and the [published dossier seal](../platform/ATF_ReleaseRetention.md#sealing-publication-before-inventory) define the maintained checks for reuse and the released payload.
 - **Closed — interrupted atomic push.** The mocked remote covers a lost response, retry with unchanged refs and conflict. [Publication procedure](../platform/ATF_ReleaseRetention.md#reconcile-interrupted-push)
+- **Closed — Windows evaluator handoff within RAG-21.** Resume preserves a verdict written before receipt 02, keeps receipt 01 and runs only evaluation and verification. [Resume contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 
 <details>
 <summary><strong>Test change admission for these controls</strong></summary>
@@ -124,6 +125,46 @@ testChanges:
     paths:
       - atf-tests/tools/publish-github-release.mjs
       - atf-tests/tools/publish-github-release.test.mjs
+  - id: WHIST-0292-WINDOWS-CHECKPOINT-EN
+    status: ACTIVE
+    base: 582e3e5cdebcfaae83838a9e8257d8991f06500b
+    expires: 2027-03-10
+    reason: Retry the same atomic checkpoint replacement after a transient Windows lock.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#transientCheckpointLockRetriesTheSameAtomicReplacement -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0292-RAG-21-HANDOFF-EN
+    status: ACTIVE
+    base: 582e3e5cdebcfaae83838a9e8257d8991f06500b
+    expires: 2027-03-10
+    reason: Keep unfinished evaluator output and resume only stages without accepted receipts.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#preservesAnUnadmittedVerdictAndResumesAtEvaluation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+  - id: WHIST-0292-WINDOWS-CHECKPOINT-RO
+    status: ACTIVE
+    base: 69bd64181c9186d449d342adc50ea540e8deb764
+    expires: 2027-03-10
+    reason: Retry the same atomic checkpoint replacement after a transient Windows lock.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#transientCheckpointLockRetriesTheSameAtomicReplacement -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0292-RAG-21-HANDOFF-RO
+    status: ACTIVE
+    base: 69bd64181c9186d449d342adc50ea540e8deb764
+    expires: 2027-03-10
+    reason: Keep unfinished evaluator output and resume only stages without accepted receipts.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#preservesAnUnadmittedVerdictAndResumesAtEvaluation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
 ```
 
 </details>

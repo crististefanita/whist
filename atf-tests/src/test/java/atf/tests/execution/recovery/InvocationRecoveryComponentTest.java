@@ -59,6 +59,31 @@ class InvocationRecoveryComponentTest {
         inputs.add("Concurrent invocation population",JSON.writerWithDefaultPrettyPrinter().writeValueAsString(saved.path("invocations")));
     }
 
+    @Test void transientCheckpointLockRetriesTheSameAtomicReplacement(ComponentInputs inputs) throws Exception {
+        Path target = Files.writeString(temporary.resolve("invocation-checkpoint.json"), "admitted");
+        Path replacement = Files.writeString(temporary.resolve("invocation-checkpoint.writing"), "next");
+        var attempts = new java.util.concurrent.atomic.AtomicInteger();
+        InvocationCheckpoint.replaceCheckpoint(replacement, target, (source, destination) -> {
+            if (attempts.incrementAndGet() <= 2) throw new AccessDeniedException(destination.toString());
+            assertEquals("admitted", Files.readString(destination), "The original remains available until the atomic move");
+            Files.move(source, destination, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        });
+        assertEquals(3, attempts.get(), "Two locked moves retry and the third publishes the same replacement");
+        assertEquals("next", Files.readString(target), "The replacement reaches the canonical path");
+        assertFalse(Files.exists(replacement), "The successful atomic move consumes the temporary file");
+
+        var permanent = new java.util.concurrent.atomic.AtomicInteger();
+        Path blocked = Files.writeString(temporary.resolve("invocation-checkpoint.writing"), "blocked");
+        assertThrows(AccessDeniedException.class, () -> InvocationCheckpoint.replaceCheckpoint(blocked, target,
+                (source, destination) -> {
+                    permanent.incrementAndGet();
+                    throw new AccessDeniedException(destination.toString());
+                }));
+        assertEquals(5, permanent.get(), "A permanent lock exhausts the retry budget");
+        assertEquals("next", Files.readString(target), "An exhausted retry leaves the canonical checkpoint unchanged");
+        inputs.add("Checkpoint replacement", "Transient lock: 3 attempts. Persistent lock: 5 attempts, original retained.");
+    }
+
     private static final class ConcurrentTestDescriptor extends AbstractTestDescriptor {
         ConcurrentTestDescriptor(String name) { super(UniqueId.forEngine("fixture").append("test",name),name); }
 

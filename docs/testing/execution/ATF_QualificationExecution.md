@@ -132,6 +132,7 @@ flowchart LR
     CHAIN -->|schedules missing stages| PENDING["Pending stages"]
     PENDING -->|admits verdict| END["Advisory verdict"]
     CHAIN -->|reuses full chain| END
+    PENDING -->|preserves output without receipt 02| OLD["Unadmitted verdict"]
 ```
 
 <details>
@@ -140,6 +141,7 @@ flowchart LR
 - The chain starts at stage 01. Each receipt binds its stage, the run ID and the preceding record’s hash, starting with `run.json`.
 - Resume rechecks the input identities, stage logs (stdout and stderr), and the exact SHA-256 of `verdict.json` once evaluation has been accepted.
 - LangGraph schedules from the first stage without a receipt. A complete valid chain returns the admitted verdict with zero stage commands.
+- If an interruption leaves `verdict.json` before receipt 02, resume keeps those bytes as `unadmitted-verdict-*.json` and runs the evaluator. Receipt 02 and its exact verdict hash govern reuse.
 - The Windows supervisor serializes recovery and drains the previous process tree before retry. The release owners control suite execution, signing, promotion and publication.
 
 </details>
@@ -203,6 +205,8 @@ A resumed LangGraph node can re-enter from its beginning. These thresholds apply
 [Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
 
 ## Maven preparation boundaries
+
+On Windows, monitor completed receipts or allow delete sharing when reading a live invocation checkpoint. The writer retries an access-denied atomic move at most five times, with pauses totalling 250 ms. A persistent refusal keeps the last checkpoint and blocks collection admission.
 
 [Snapshot recovery](../../../scripts/AtfComponentResume.ps1) owns source identity and checkpoint persistence; [Maven admission](../../../scripts/AtfComponentMaven.ps1) owns compiled outputs, dependencies and classpath verification.
 

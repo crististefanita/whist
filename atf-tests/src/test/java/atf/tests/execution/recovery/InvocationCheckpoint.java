@@ -12,6 +12,7 @@ import java.util.*;
 /** Independent JUnit state, replaced after every registration/outcome; captured values have separate seals. */
 public final class InvocationCheckpoint {
     private static final ObjectMapper JSON=new ObjectMapper();
+    private static final int MOVE_ATTEMPTS = 5;
     private final Path output;
     private final String suite,provenanceHash;
     private final JsonNode context;
@@ -41,9 +42,32 @@ public final class InvocationCheckpoint {
             value.put("populationComplete",complete);value.put("containerFailures",failures);value.put("invocations",rows);
             Path target=output.resolve("invocation-checkpoint.json"),temporary=output.resolve("invocation-checkpoint.writing");
             JSON.writerWithDefaultPrettyPrinter().writeValue(temporary.toFile(),value);
-            Files.move(temporary,target,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
+            replaceCheckpoint(temporary, target, (source, destination) ->
+                    Files.move(source, destination, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING));
         } catch(IOException error) {if(failure==null) failure=error;throw new UncheckedIOException(error);}
     }
 
     public void requireSaved() throws IOException {if(failure!=null) throw new IOException("COMPONENT_INVOCATION_CHECKPOINT_WRITE",failure);}
+
+    @FunctionalInterface
+    interface CheckpointMove {
+        void replace(Path source, Path destination) throws IOException;
+    }
+
+    static void replaceCheckpoint(Path temporary, Path target, CheckpointMove move) throws IOException {
+        for (int attempt = 1; ; attempt++) {
+            try {
+                move.replace(temporary, target);
+                return;
+            } catch (AccessDeniedException locked) {
+                if (attempt == MOVE_ATTEMPTS) throw locked;
+                try {
+                    Thread.sleep(25L * attempt);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new IOException("COMPONENT_INVOCATION_CHECKPOINT_INTERRUPTED", interrupted);
+                }
+            }
+        }
+    }
 }

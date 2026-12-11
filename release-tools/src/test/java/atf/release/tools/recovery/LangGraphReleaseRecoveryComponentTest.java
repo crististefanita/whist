@@ -81,6 +81,29 @@ class LangGraphReleaseRecoveryComponentTest {
     }
 
     @Test
+    void preservesAnUnadmittedVerdictAndResumesAtEvaluation(@TempDir Path scratch) throws Exception {
+        Path root = Files.createDirectory(scratch.resolve("attempt"));
+        Path commands = scratch.resolve("commands.log");
+        result(run(root, commands, "source", false, EVIDENCE));
+        Path verdict = root.resolve("verdict.json");
+        Files.writeString(verdict, "{\"partial\":true}");
+        String oldVerdict = digest(verdict);
+        String evidence = digest(root.resolve("01-admit-evidence.json"));
+
+        JsonNode resumed = result(run(root, commands, "source", true, ""));
+        assertStages(List.of(EVIDENCE), resumed.path("reused"), "The evidence receipt is still admitted");
+        assertStages(List.of(EVALUATE, VERIFY), resumed.path("executed"), "Only the pending stages execute");
+        try (var files = Files.list(root)) {
+            var archived = files.filter(path -> path.getFileName().toString().startsWith("unadmitted-verdict-")).toList();
+            assertEquals(1, archived.size(), "The verdict without an evaluator receipt is retained once");
+            assertEquals(oldVerdict, digest(archived.getFirst()), "Recovery preserves the exact unfinished output");
+        }
+        assertTrue(Files.notExists(verdict), "The old verdict cannot be read as this evaluator's output");
+        assertEquals(evidence, digest(root.resolve("01-admit-evidence.json")), "The admitted evidence bytes stay unchanged");
+        assertEquals(List.of(EVIDENCE, EVALUATE, VERIFY), Files.readAllLines(commands), "No accepted command repeats");
+    }
+
+    @Test
     void rejectsTamperedOrForeignRecoveryBeforeCommands(@TempDir Path scratch) throws Exception {
         Path root = Files.createDirectory(scratch.resolve("attempt"));
         Path commands = scratch.resolve("commands.log");
