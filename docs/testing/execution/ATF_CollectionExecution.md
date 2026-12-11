@@ -213,6 +213,41 @@ flowchart LR
 The CLI and component adapter share the [temporary-root policy](../../../atf-tests/tools/qualification-temp-root.mjs). An explicit scratch root still validates every configured OS temporary directory and physical checkout boundary. Local settings, signing identity and learning data are durable inputs, not build output.
 
 
+
+<a id="select-invocations-after-a-reviewed-source-repair"></a>
+
+## Select invocations after a reviewed source repair
+
+- Pass `-RepairFrom <attempt> -RepairSourceRoot <previous-pinned-source>` to the component runner. Keep the original suite checkpoint, captures and Extent report.
+- The regular whole-collection reuse decision comes first. With `-ResumeFrom`, an existing checkpoint for the same current snapshot takes precedence.
+
+```mermaid
+flowchart LR
+    OLD["Original capture and manifests"] -->|binds| DIFF["Verify approved diff"]
+    DIFF -->|reviewed static PASS| KEEP["Preserve comparison"]
+    DIFF -->|failed, dynamic or unreviewed| RUN["Run JUnit identity"]
+    DIFF -->|foreign diff or missing seal| SUITE["Run complete selected suite"]
+    KEEP -->|publishes| EXTENT["Canonical Extent"]
+    RUN -->|adds| EXTENT
+    SUITE -->|produces| EXTENT
+```
+
+<details>
+<summary><strong>Legend — test-level selection</strong></summary>
+
+- The checkpoint and captures establish the original observation.
+- The current JUnit discovery verifies the identities used for selection.
+
+</details>
+
+| Decision | Evidence |
+| --- | --- |
+| `REUSE_PASS` | Same catalog, release inventory and report profile. Exact static test ID, sealed fixture and original passing comparison. |
+| `RUN_*` | Failed, aborted or undiscovered case, dynamic identity, or an input dependency outside the reviewed profile. |
+| `RUN_ALL` | Missing originals, changed executable source, unknown diff, changed population or unreviewed fixture dependencies. |
+
+The initial profile covers ledger and review metadata plus empty-line-only corrections to the two reviewed launcher files. Live source scans and dynamic cases rerun. RAG checks the sealed `attempts/source-repair.json` against the source, original checkpoint and reconciled invocation IDs.
+
 ## Readmission after concurrent documentation edits
 
 A final snapshot check can reject an aggregate even when its isolated collections passed. Readmission retains that original `FAIL`; it admits each passing owner separately against the delivered inputs. It never rewrites the aggregate, invocation identities, execution receipts or Extent bytes.

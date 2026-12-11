@@ -88,7 +88,7 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
       const reportHash = digest(report);
       verifyComponentExecution(origin, group, execution.value, execution.value?.tests, reportHash);
       const recoveryArtifacts = await readRecoveryArtifacts(execution.value,
-        async relative => fs.readFile(await regularFile(active, group + '/' + relative)));
+        async relative => fs.readFile(await regularFile(active, group + '/' + relative)), origin);
       const originBuild = origin.sourceSet.get(androidAppBuild);
       const versionOnly = Boolean(originBuild && (
         (androidVersionMetadataOnly && originBuild === previousSource.get(androidAppBuild))

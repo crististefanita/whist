@@ -1,7 +1,7 @@
 import {digest} from './source-input-identity.mjs';
 
 const hash=/^[0-9a-f]{64}$/;
-const allowed=new Set(['README.md','attempts/original-report.html','attempts/retry-report.html','attempts/original-checkpoint.json']);
+const allowed=new Set(['README.md','attempts/original-report.html','attempts/retry-report.html','attempts/original-checkpoint.json','attempts/source-repair.json']);
 
 export function recoveryArtifactRows(execution) {
   if(execution.recovery===undefined) return [];
@@ -23,12 +23,40 @@ export function recoveryArtifactRows(execution) {
   return recovery.artifacts;
 }
 
-export async function readRecoveryArtifacts(execution,read) {
+export async function readRecoveryArtifacts(execution,read,source) {
   const result=[];
   for(const artifact of recoveryArtifactRows(execution)) {
     const bytes=await read(artifact.path);
     if(digest(bytes)!==artifact.sha256) throw Error('COMPONENT_RECOVERY_ARTIFACT_HASH');
     result.push({...artifact,bytes});
   }
+  const repair=result.find(row=>row.path==='attempts/source-repair.json');
+  if(repair) verifySourceRepair(execution,result,repair,source);
   return result;
+}
+
+function verifySourceRepair(execution,artifacts,repair,source) {
+  const receipt=JSON.parse(repair.bytes);
+  const original=JSON.parse(artifacts.find(row=>row.path==='attempts/original-checkpoint.json').bytes);
+  const decisions=receipt.decisions;
+  if(receipt.schemaVersion!==1 || receipt.kind!=='COMPONENT_SOURCE_REPAIR'
+      || receipt.previousSourceSha256!==original.sourceContext?.sourceFingerprint
+      || receipt.currentSourceSha256!==source?.sourceFingerprint
+      || receipt.previousSourceSha256===receipt.currentSourceSha256
+      || !Array.isArray(receipt.changes) || !receipt.changes.length
+      || new Set(receipt.changes.map(row=>row.path)).size!==receipt.changes.length
+      || receipt.changes.some(row=>!hash.test(row.previousSha256) || row.previousSha256===row.currentSha256
+        || row.currentSha256!==source.sourceSet.get(row.path)
+        || !['JAVA_BLANK_LINES','REVIEWED_GOVERNANCE_INPUT'].includes(row.scope))
+      || !Array.isArray(decisions) || !Array.isArray(original.invocations)
+      || decisions.length!==original.invocations.length || decisions.length!==execution.invocations.length) {
+    throw Error('COMPONENT_SOURCE_REPAIR_BINDING');
+  }
+  const admitted=new Set(execution.recovery.reusedInvocationIds);
+  for(const [index,row] of original.invocations.entries()) {
+    const actual=decisions[index];
+    const expected=row.outcome==='PASS' ? ['REUSE_PASS','RUN_UNREVIEWED','RUN_DISCOVERY'] : ['RUN_'+row.outcome];
+    if(actual?.id!==row.id || !expected.includes(actual.decision)
+        || admitted.has(row.id)!==(actual.decision==='REUSE_PASS')) throw Error('COMPONENT_SOURCE_REPAIR_DECISIONS');
+  }
 }

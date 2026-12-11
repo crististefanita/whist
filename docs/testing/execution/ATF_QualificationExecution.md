@@ -54,6 +54,10 @@ flowchart LR
 | `component-reuse.json` v3 | The producer binds `attempt.id` and `attempt.provenanceSha256`. The runner hashes the exact plan bytes and compares the producer's SHA-256 before using a decision. |
 | Run receipt and interrupted-run checkpoint | Both record `componentReusePlanSha256`. Restore checks the attempt, provenance, plan hash and ordered reused groups before copying evidence. |
 
+The component launcher writes the first bound checkpoint before Maven or Gradle dispatch.
+
+An empty `results` list means execution has not started; it still binds the verified reuse plan and its carried owners. Resume these records with `-ResumeFrom`. The verdict pilot consumes the result after component qualification; its stage receipts own verdict replay.
+
 ### Run the optional component-routing shadow
 
 ```mermaid

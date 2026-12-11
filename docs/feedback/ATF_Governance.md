@@ -69,6 +69,8 @@ The [implementation-language contract](../governance/source/ATF_SourceLanguage.m
 - **Closed — Windows launcher paths.** The invocation checkpoint retries a transient rename lock with the same atomic replacement. A persistent lock keeps the last checkpoint. The compact Windows run checks the original fixture hash, the report and the exact retry identities. [Candidate evidence](../../release/README.md)
 - **Closed — static PASS after interrupted discovery.** A child JVM stops after seven static PASS and before the parameterized population is known. The retry keeps the seven captures and executes the failed, interrupted and newly discovered cases. [Recovery contract](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
 
+- **Component recovery before dispatch.** The first bound checkpoint carries admitted owners even when compilation or execution has not started. The LangGraph comparison accepts completed attempts; the component launcher owns this early checkpoint. [Run boundary](../testing/execution/ATF_QualificationExecution.md#bind-component-reuse-to-an-attempt)
+
 ## Release-tool ownership and local signing
 
 [Release tools](../../release-tools/README.md) own release-only policy, signing and publication adapters. [Qualification execution](../testing/execution/ATF_QualificationExecution.md) owns staging, preflight and journal failures; these are implemented contracts rather than open work.
@@ -85,6 +87,44 @@ The RAG-37 declaration below remains maintained regression coverage; candidate-s
 
 ```yaml
 testChanges:
+  - id: WHIST-0294-DIFF-INVOCATIONS-EN
+    status: ACTIVE
+    base: 8171791374d924e929b2a9e6e6700e5a7ce81aac
+    expires: 2027-01-03
+    reason: Carry reviewed original comparisons and bind the attempt before dispatch.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#sourceRepairSelectsExactPassesAndRetainsDiffAndFailedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0294-DIFF-INVOCATIONS-RO
+    status: ACTIVE
+    base: 45a46bf64859438265f194ac349e32dfeda7f16f
+    expires: 2027-01-03
+    reason: Carry reviewed original comparisons and bind the attempt before dispatch.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#sourceRepairSelectsExactPassesAndRetainsDiffAndFailedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/app/build.gradle
   - id: WHIST-0293-PARTIAL-DISCOVERY-EN
     status: ACTIVE
     base: 07fb324f81ccda594ead21cd3c489cd7ea22331f

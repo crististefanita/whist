@@ -51,6 +51,10 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 ## OPS-02 Preserve component evidence across continuation
 
+- **Invocation-level continuation.** In 0.29.3, the source repair selected 514 invocations across three owners. Four had failed, and 510 had passed.
+- A later restart on the corrected snapshot executed zero invocations. Replaying the original manifests and JUnit IDs against the new selector classified 39 for reuse, 370 for execution without a reviewed dependency scope, 101 for runtime discovery and four for failure.
+- This historical comparison used published receipts. Carrying comparisons on a live run also requires the original captures. [Per-invocation rules](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-reviewed-source-repair)
+
 **Closed · P1 · 94/100 priority.**
 
 A focused continuation carries every admitted original from its named baseline. Only selected groups can execute. A missing original invalidates its group and stays visible in the reuse plan.
