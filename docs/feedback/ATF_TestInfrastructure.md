@@ -51,6 +51,8 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 ## OPS-02 Păstrează dovezile componentelor între continuări
 
+- **Revizuirea dependențelor catalogului.** Dintre cele 75 PASS statice sau parametrizate rămase, 63 pot păstra comparațiile originale. Unsprezece citesc catalogul modificat, iar una verifică revizia Git live. Cazul eșuat se execută. [Domeniul verificat al catalogului](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
+
 - **Continuare după corecția catalogului.** În 0.29.4, legătura lipsă către strategie a selectat din nou documentația. Cele 209 PASS și un FAIL arată unde contează selecția pe test. Corecția verifică indexul activ și propria intrare din inventar. [Corecția de catalog](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
 
 - **Continuare la nivel de invocare.** În 0.29.3, corecția surselor a selectat 514 invocări din trei colecții. Patru eșuaseră și 510 trecuseră.

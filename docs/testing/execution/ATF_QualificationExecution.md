@@ -56,9 +56,9 @@ flowchart LR
 
 Lansatorul de componente scrie primul checkpoint asociat înainte de pornirea Maven sau Gradle.
 
-Lista `results` goală arată că execuția încă nu a început și leagă planul verificat de colecțiile păstrate. Reluați prin `-ResumeFrom`. Pilotul de verdict folosește rezultatul după calificarea componentelor și își reia etapele prin recipisele proprii.
-
-Navigarea în catalog se verifică înainte de execuția componentelor. Pilotul de verdict citește raportul Extent final și deciziile sigilate pe invocări. O schimbare a candidatului sau catalogului cere o încercare nouă de verdict. [Corecția de catalog](ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
+- **Reluare.** Lista `results` goală arată că execuția încă nu a început și leagă planul verificat de colecțiile păstrate. Reluați prin `-ResumeFrom`. Pilotul de verdict folosește rezultatul după calificarea componentelor și își reia etapele prin recipisele proprii.
+- **Navigarea.** Navigarea în catalog se verifică înainte de execuția componentelor. Pilotul de verdict citește raportul Extent final și deciziile sigilate pe invocări. O schimbare a candidatului sau catalogului cere o încercare nouă de verdict. [Corecția de catalog](ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
+- **Evaluare independentă.** La o corecție de catalog pe invocări, evaluarea citește checkpointul original, profilul sigilat în inventarul surselor și raportul Extent reconciliat. Trecerea unui test din execuție în reutilizare în ambele rezumate eșuează la verificarea independentă. [Profilul de decizie](ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
 
 ### Rularea pilotului opțional pentru rutele componentelor
 

@@ -274,6 +274,15 @@ flowchart LR
 
 </details>
 
+| Decizie | Limita verificării |
+| --- | --- |
+| `REUSE_PASS` | Intrări verificate și identice, plus captura PASS a ID-ului JUnit. |
+| `RUN_AFFECTED` | Testul citește octeții modificați sau navigarea catalogului. |
+| `RUN_UNREVIEWED` | Dependența rămâne neclarificată, de exemplu verificarea Git live. |
+| `RUN_FAIL` | Rezultatul original a eșuat și ID-ul său se execută. |
+
+[Profilul](../../../config/atf-catalog-repair-profile.json) înregistrează domeniul verificat al surselor și regulile invocărilor. Recipisa păstrează octeții exacți ai profilului. RAG recalculează deciziile JUnit din profilul legat de surse și rezultatele originale.
+
 O captură lipsă, un diff străin sau un profil neverificat selectează suita completă. [Fluxul de calificare](ATF_QualificationExecution.md#rag-verdict-recovery) consumă recipisa reconciliată.
 
 

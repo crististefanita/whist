@@ -125,9 +125,12 @@ class InvocationRecoveryComponentTest {
                 + "/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#1]";
         String observer = "[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]"
                 + "/[method:registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes()]";
-        assertEquals("REUSE_PASS",CatalogNavigationRepair.decision(new ComponentReportCoverage.Invocation(fixture,"PASS")));
-        assertEquals("RUN_FAIL",CatalogNavigationRepair.decision(new ComponentReportCoverage.Invocation(fixture,"FAIL")));
-        assertEquals("RUN_UNREVIEWED",CatalogNavigationRepair.decision(new ComponentReportCoverage.Invocation(observer,"PASS")));
+        var root = atf.tests.governance.support.GovernanceProject.locateProjectRoot();
+        var profile = new CatalogNavigationRepair.Profile(
+                JSON.readTree(root.resolve(CatalogNavigationRepair.PROFILE_PATH).toFile()).path("rules"),"");
+        assertEquals("REUSE_PASS",profile.decision(new ComponentReportCoverage.Invocation(fixture,"PASS")));
+        assertEquals("RUN_FAIL",profile.decision(new ComponentReportCoverage.Invocation(fixture,"FAIL")));
+        assertEquals("RUN_AFFECTED",profile.decision(new ComponentReportCoverage.Invocation(observer,"PASS")));
         inputs.add("Catalog continuation guards", "Fixture parameter is reusable and a catalog observer executes. APK or report changes block admission.");
     }
     private static final class ConcurrentTestDescriptor extends AbstractTestDescriptor {
