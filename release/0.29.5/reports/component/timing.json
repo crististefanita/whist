@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATF_RELEASE_TIMING",
+  "owner": "components",
+  "stages": [
+    {
+      "stage": "components.test-change-admission",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:49:24.2686397+00:00",
+      "endedUtc": "2026-12-11T19:49:35.7468969+00:00",
+      "elapsedMs": 16694
+    },
+    {
+      "stage": "components.metadata-preflight",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:49:35.7874568+00:00",
+      "endedUtc": "2026-12-11T19:49:43.7342280+00:00",
+      "elapsedMs": 10519
+    },
+    {
+      "stage": "snapshot.inventory",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:49:43.7953063+00:00",
+      "endedUtc": "2026-12-11T19:51:06.3113151+00:00",
+      "elapsedMs": 78256
+    },
+    {
+      "stage": "snapshot.copy",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:51:06.7661208+00:00",
+      "endedUtc": "2026-12-11T19:51:54.3689604+00:00",
+      "elapsedMs": 60257
+    },
+    {
+      "stage": "snapshot.verify",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:51:54.3712887+00:00",
+      "endedUtc": "2026-12-11T19:52:02.3999845+00:00",
+      "elapsedMs": 10445
+    },
+    {
+      "stage": "snapshot.artifact-preflight",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:52:02.4029680+00:00",
+      "endedUtc": "2026-12-11T19:52:02.8779990+00:00",
+      "elapsedMs": 580
+    },
+    {
+      "stage": "components.snapshot-preflight",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:49:43.7795736+00:00",
+      "endedUtc": "2026-12-11T19:52:02.8844331+00:00",
+      "elapsedMs": 150059
+    },
+    {
+      "stage": "components.selection-recheck",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:52:02.8868147+00:00",
+      "endedUtc": "2026-12-11T19:52:02.8998955+00:00",
+      "elapsedMs": 16
+    },
+    {
+      "stage": "components.metadata-recheck",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:52:02.9016179+00:00",
+      "endedUtc": "2026-12-11T19:52:03.6941004+00:00",
+      "elapsedMs": 969
+    },
+    {
+      "stage": "components.test-change-recheck",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:52:03.6972104+00:00",
+      "endedUtc": "2026-12-11T19:52:19.7287261+00:00",
+      "elapsedMs": 17959
+    },
+    {
+      "stage": "components.reuse-check",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:52:20.0301979+00:00",
+      "endedUtc": "2026-12-11T19:52:33.0446002+00:00",
+      "elapsedMs": 12560
+    },
+    {
+      "stage": "components.run.atf-validation",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1182064+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1182064+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.atf-test-android",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1239202+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1239202+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.release-tools",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1280126+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1280126+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.whist-lab-app-achievements",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1376375+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1376375+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.whist-lab-app-bidding",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1395936+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1395936+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.whist-lab-app-commands",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1446703+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1446703+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.whist-lab-app-display",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1471049+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1471049+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.whist-lab-app-history",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1503006+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1503006+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.whist-lab-app-atf-card-table-ui",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1545830+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1545830+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.whist-lab-app-card-table-core",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1681302+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1681302+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.whist-lab-app-rules",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1717814+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1717814+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.whist-lab-app-ai",
+      "status": "REUSED",
+      "startedUtc": "2026-12-11T19:52:33.1743408+00:00",
+      "endedUtc": "2026-12-11T19:52:33.1743408+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.compiler-identity",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:52:33.2518932+00:00",
+      "endedUtc": "2026-12-11T19:52:43.4492075+00:00",
+      "elapsedMs": 8874
+    },
+    {
+      "stage": "components.compiler-admission",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:52:43.4735183+00:00",
+      "endedUtc": "2026-12-11T19:52:43.6883673+00:00",
+      "elapsedMs": 179
+    },
+    {
+      "stage": "components.compiler-reuse",
+      "status": "NOT_RUN",
+      "startedUtc": "2026-12-11T19:52:43.7117022+00:00",
+      "endedUtc": "2026-12-11T19:52:43.7117022+00:00",
+      "elapsedMs": 0,
+      "reason": "Cannot find path 'C:\\work\\1\\atf_j4\\release\\0.29.4\\reports\\component\\component-workspace.json' because it does not exist."
+    },
+    {
+      "stage": "components.preparation-snapshot",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:52:43.7343749+00:00",
+      "endedUtc": "2026-12-11T19:53:07.5052031+00:00",
+      "elapsedMs": 18887
+    },
+    {
+      "stage": "components.maven-cache",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:53:07.5112223+00:00",
+      "endedUtc": "2026-12-11T19:53:54.4856391+00:00",
+      "elapsedMs": 43847
+    },
+    {
+      "stage": "components.maven-compile",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:53:54.5387710+00:00",
+      "endedUtc": "2026-12-11T19:56:09.4047934+00:00",
+      "elapsedMs": 159025
+    },
+    {
+      "stage": "components.post-compile-snapshot",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:56:09.4119365+00:00",
+      "endedUtc": "2026-12-11T19:56:31.4517363+00:00",
+      "elapsedMs": 18706
+    },
+    {
+      "stage": "components.compiler-output-seal",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:56:31.4767252+00:00",
+      "endedUtc": "2026-12-11T19:58:32.8045746+00:00",
+      "elapsedMs": 112853
+    },
+    {
+      "stage": "components.maven-classpath",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:58:32.8541100+00:00",
+      "endedUtc": "2026-12-11T19:58:56.3074302+00:00",
+      "elapsedMs": 23728
+    },
+    {
+      "stage": "components.run.atf-tests",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T19:58:56.3787135+00:00",
+      "endedUtc": "2026-12-11T20:10:45.6209373+00:00",
+      "elapsedMs": 686350
+    },
+    {
+      "stage": "components.run.atf-tests-documentation",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T20:10:45.6987260+00:00",
+      "endedUtc": "2026-12-11T20:12:16.5793148+00:00",
+      "elapsedMs": 87027
+    },
+    {
+      "stage": "components.run.atf-tests-provenance",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T20:12:16.6913314+00:00",
+      "endedUtc": "2026-12-11T20:14:23.8698279+00:00",
+      "elapsedMs": 134020
+    },
+    {
+      "stage": "components.run.atf-tests-android",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T20:14:23.9484941+00:00",
+      "endedUtc": "2026-12-11T20:22:39.7031348+00:00",
+      "elapsedMs": 498657
+    },
+    {
+      "stage": "components.run.atf-tests-github",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T20:22:39.8900534+00:00",
+      "endedUtc": "2026-12-11T20:26:39.6095741+00:00",
+      "elapsedMs": 228816
+    },
+    {
+      "stage": "components.run.atf-tests-orchestration",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T20:26:39.7980853+00:00",
+      "endedUtc": "2026-12-11T20:52:04.2167294+00:00",
+      "elapsedMs": 1537747
+    },
+    {
+      "stage": "components.run.atf-tests-reporting",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T20:52:04.2912645+00:00",
+      "endedUtc": "2026-12-11T20:54:09.2912816+00:00",
+      "elapsedMs": 121798
+    },
+    {
+      "stage": "components.snapshot-recheck",
+      "status": "PASS",
+      "startedUtc": "2026-12-11T20:54:09.3418387+00:00",
+      "endedUtc": "2026-12-11T20:54:33.3997472+00:00",
+      "elapsedMs": 30209
+    }
+  ]
+}
