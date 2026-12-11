@@ -53,6 +53,7 @@ public final class ComponentExecutionListener implements TestExecutionListener {
     public synchronized List<Invocation> invocations() { return rows.entrySet().stream().map(e -> new Invocation(e.getKey(),e.getValue())).toList(); }
 
     public synchronized List<String> containerFailures() { return List.copyOf(failures); }
+
     public synchronized Set<String> discoveredContainers() { return Set.copyOf(discoveredContainers); }
 
     public synchronized boolean populationComplete() { return complete || unresolved.isEmpty(); }
