@@ -1,0 +1,19 @@
+{
+  "version": "0.29.0",
+  "priorDossierCommit": "5a17bef5d36d620098bc2d26aef98097010f0427",
+  "apkSha256": "9b13046d5fbe276cc51b64bbf6b5dd463ac6d0166fc6eb897fed05f7117c1173",
+  "files": [
+    {
+      "path": "release/0.29.0/reports/README.md",
+      "before": "1b0ac03ae0e32077177091504d469271ca7a351908a9943316182cacd43d0f97",
+      "after": "76fd57b637f89fc7b5078dfacd3fd0d3edb181ff76496af4482f73bc574de14b"
+    },
+    {
+      "path": "release/0.29.0/release-validation.json",
+      "before": "8b09dc200387e71fd20b48301c6018833897d4112ad7aca199887059f2fdcd66",
+      "after": "114d5bdadeb0a8abd260bc282ab8d989ee06121c3edeb6bf0e7a982ca2c4787c"
+    }
+  ],
+  "historicalEdition": "0.27.0",
+  "historicalCommit": "cae48f0066938c380650195c3520ee4801522fa9"
+}

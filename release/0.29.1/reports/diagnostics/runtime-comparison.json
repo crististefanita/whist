@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "sourceCommit": "48b61a46177ae6c3a1dae055bbfd56d8cf6a951b",
+  "baselineVersion": "0.29.0",
+  "candidateVersion": "0.29.1",
+  "baselineApkSha256": "9b13046d5fbe276cc51b64bbf6b5dd463ac6d0166fc6eb897fed05f7117c1173",
+  "candidateApkSha256": "05b83bd552a77275b7999516e7043294be90fcd4e4ab7fa50f28279be495681f",
+  "entries": [
+    "APK entries compared 42",
+    "Manifest and signing entry changes [AndroidManifest.xml]",
+    "Other entry changes [classes21.dex]"
+  ],
+  "manifestChanges": [
+    "versionCode",
+    "versionName"
+  ],
+  "dexClass": "ro.whistlab.app.BuildConfig",
+  "dexChanges": [
+    "VERSION_CODE",
+    "VERSION_NAME"
+  ]
+}
