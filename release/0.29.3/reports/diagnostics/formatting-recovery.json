@@ -1,0 +1,86 @@
+{
+  "status": "FAIL",
+  "sourceCommit": "db414fd839b9e4b4201a832e4f26713973be7cf5",
+  "resultingSourceCommit": "4303cac2f66ea0d42783cd3c8c25fb096cedac7a",
+  "failedInvocations": [
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.AtfSourceQualityGovernanceTest]/[method:sourcesRespectPackagePathsImportsAndProductionBoundaries()]",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports(atf.android.evidence.component.ComponentInputs)]",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:realDependencyClosuresSelectOnlyTheirConsumers()]",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest]/[method:documentationDriftReadmitsOnlyUnchangedOwnersAndPreservesRejectedEvidence(atf.android.evidence.component.ComponentInputs)]",
+      "outcome": "FAIL"
+    }
+  ],
+  "diagnostics": [
+    "atf-tests/src/test/java/atf/tests/execution/components/ComponentExecutionListener.java:56: GOV-METHOD-SPACING: insert a blank line before discoveredContainers and its comments or annotations",
+    "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java:84: GOV-METHOD-SPACING: insert a blank line before admit and its comments or annotations"
+  ],
+  "changedFiles": [
+    "atf-tests/src/test/java/atf/tests/execution/components/ComponentExecutionListener.java",
+    "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+    "config/atf-component-reader-seals.json",
+    "docs/feedback/ATF_Governance.md"
+  ],
+  "readerReview": {
+    "previousTopology": "f8c80399be76ebcc020d425f8ce8570745a965abb110c4ca429adcd10ecd4987",
+    "qualifiedTopology": "f8c80399be76ebcc020d425f8ce8570745a965abb110c4ca429adcd10ecd4987",
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+      "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+      "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+      "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+      "release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java"
+    ],
+    "removed": []
+  },
+  "otherPassingCollections": [
+    {
+      "group": "release-tools",
+      "cases": 20
+    },
+    {
+      "group": "atf-tests-documentation",
+      "cases": 210
+    },
+    {
+      "group": "atf-tests-provenance",
+      "cases": 125
+    },
+    {
+      "group": "atf-tests-android",
+      "cases": 55
+    },
+    {
+      "group": "atf-tests-github",
+      "cases": 35
+    },
+    {
+      "group": "atf-tests-reporting",
+      "cases": 85
+    }
+  ],
+  "failedReports": [
+    {
+      "group": "atf-tests",
+      "sha256": "df64410d162dcfee46e42ad1950cc4bb7da54c70401464a55fdfeb1722406002"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "sha256": "8bec80d9917ad500c9674d0b1dd0c2b08b1a196248b4e74c58c4aaf766a98b60"
+    }
+  ],
+  "testsBeforeCorrection": 834,
+  "apkInputsChanged": false,
+  "preflightAdditionalMethodSeparator": [
+    "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java:84: GOV-METHOD-SPACING: insert a blank line before admit and its comments or annotations"
+  ]
+}
