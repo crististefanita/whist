@@ -98,6 +98,7 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - config/atf-component-reader-seals.json
       - whist-lab-app/app/build.gradle
   - id: WHIST-0293-ATTEMPT-IDENTITY-EN
     status: ACTIVE
@@ -121,6 +122,7 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - config/atf-component-reader-seals.json
       - whist-lab-app/app/build.gradle
   - id: WHIST-0293-ATTEMPT-IDENTITY-RO
     status: ACTIVE
