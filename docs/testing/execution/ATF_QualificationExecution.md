@@ -132,6 +132,7 @@ flowchart LR
     CHAIN -->|programează etapele lipsă| PENDING["Etape rămase"]
     PENDING -->|admite verdictul| END["Verdict consultativ"]
     CHAIN -->|reutilizează lanțul complet| END
+    PENDING -->|păstrează ieșirea fără recipisa 02| OLD["Verdict neadmis"]
 ```
 
 <details>
@@ -140,6 +141,7 @@ flowchart LR
 - Lanțul începe la etapa 01. Fiecare recipisă leagă etapa ei, ID-ul rulării și hash-ul înregistrării precedente, pornind de la `run.json`.
 - Reluarea verifică identitatea intrărilor, jurnalele etapelor (stdout și stderr) și SHA-256 exact al fișierului `verdict.json` după admiterea etapei de evaluare.
 - LangGraph programează începând cu prima etapă fără recipisă. Un lanț complet și valid returnează verdictul admis fără să execute comenzi de etapă.
+- Dacă o întrerupere lasă `verdict.json` înaintea recipisei 02, reluarea păstrează acei octeți în `unadmitted-verdict-*.json` și execută evaluatorul. Recipisa 02 și hash-ul exact al verdictului guvernează reutilizarea.
 - Supervizorul Windows permite o singură reluare simultană și închide arborele anterior de procese înainte de reîncercare. Responsabilii livrării controlează execuția suitelor, semnarea, promovarea și publicarea.
 
 </details>
@@ -203,6 +205,8 @@ Un nod LangGraph reluat poate porni de la început. Aceste praguri se aplică or
 [Decizia deschisă și probele controlate](../../feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
 
 ## Limitele pregătirii Maven
+
+Pe Windows, monitorizați recipisele închise sau permiteți partajarea la ștergere când citiți un checkpoint activ. Scriitorul invocă înlocuirea atomică de cel mult cinci ori la refuz de acces, cu pauze de 250 ms în total. Un refuz persistent păstrează ultimul checkpoint și blochează admiterea colecției.
 
 [Recuperarea snapshotului](../../../scripts/AtfComponentResume.ps1) deține identitatea sursei și persistența checkpointurilor; [admiterea Maven](../../../scripts/AtfComponentMaven.ps1) deține verificarea claselor compilate, a dependențelor și a classpathului.
 

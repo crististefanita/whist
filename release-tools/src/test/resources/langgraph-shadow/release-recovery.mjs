@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { lstat, readFile, realpath } from 'node:fs/promises';
+import { lstat, readFile, realpath, rename } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { publishCheckpoint, readCheckpoint, sha256Of } from './checkpoint.mjs';
@@ -88,6 +88,11 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
   await graphRunner({ pending, dispatch: async stage => {
     const index = receipts.length;
     if (stage !== stages[index] || index >= end) throw new Error('RELEASE_RECOVERY_STAGE_ORDER');
+    const verdictFile = join(root, 'verdict.json');
+    if (resume && stage === 'evaluate' && await exists(verdictFile)) {
+      if (!(await lstat(verdictFile)).isFile()) throw new Error('RELEASE_RECOVERY_UNOWNED_VERDICT');
+      await rename(verdictFile, join(root, `unadmitted-verdict-${randomUUID()}.json`));
+    }
     const started = performance.now();
     const outcome = await execute(stage);
     validateStage(stage, outcome, receipts[1]?.outcome);
