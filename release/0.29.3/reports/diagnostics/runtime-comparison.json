@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "baseline": "0.29.2",
+  "candidate": "0.29.3",
+  "entryCount": 42,
+  "changedEntries": [
+    "AndroidManifest.xml",
+    "classes21.dex"
+  ],
+  "dexMetadataOffsets": [
+    41957,
+    71152
+  ],
+  "dexCompilerClassChecksumChanges": "BuildConfig",
+  "apkManifestBadgingExceptVersion": "IDENTICAL",
+  "dexClassLayoutExceptVersion": "IDENTICAL",
+  "apkSha256": "8e8bab84a70a7c5cfb5115690c6e1738a7f81d33ce3d6d5a16656b958a7b0f7f"
+}
