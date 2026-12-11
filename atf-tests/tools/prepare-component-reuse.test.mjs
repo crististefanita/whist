@@ -519,6 +519,28 @@ test('the disposable Android runner imports its command module and records the o
   assert.match(module, /Export-ModuleMember\s+-Function[^\r\n]*Invoke-AtfAdbCommand/);
 });
 
+test('the first bound checkpoint can resume before Maven or Gradle dispatches a suite', async t => {
+  const group = 'whist-lab-app-display', pending = 'whist-lab-app-bidding';
+  const {root, previous, target} = await fixture(t, {release: true, groups: [group]});
+  const provenance = JSON.parse(await read(previous, provenanceReceipt));
+  await writeJson(target, provenanceReceipt, {...provenance, componentReuseAttempt: nextAttempt});
+  const provenanceSha256 = digest(await read(target, provenanceReceipt));
+  const planned = await prepareComponentReuse(target, previous, [group, pending]);
+  assert.deepEqual(planned.map(row => row.decision), ['MATCH', 'INVALID']);
+  const checkpoint = {...provenance, sourceStable: true, status: 'PASS', results: [],
+    provenanceReceiptSha256: provenanceSha256, componentReusePlanSha256: digest(await read(target, reusePlan)),
+    reusedGroups: [group]};
+  await writeJson(target, 'component-checkpoint.json', checkpoint);
+
+  const resumed = await fs.mkdir(path.join(root, 'resumed')).then(() => path.join(root, 'resumed'));
+  for (const name of [inputManifest, 'release-inputs.json']) await fs.copyFile(path.join(target, name), path.join(resumed, name));
+  const result = await prepareComponentReuse(resumed, target, [group, pending], {resume: true, fallbackRoot: previous});
+  assert.deepEqual(result.map(row => row.decision), ['MATCH', 'INVALID']);
+  assert.deepEqual(await read(resumed, group + '/component-report.html'), await read(previous, group + '/component-report.html'));
+  await assert.rejects(fs.access(path.join(resumed, pending)), {code: 'ENOENT'});
+  const runner = await fs.readFile(new URL('../../scripts/run-component-suites.ps1', import.meta.url), 'utf8');
+  assert.match(runner, /Save-AtfComponentCheckpoint @\(\)[\s\S]*if \(\$groupsToRun.Count\)/);
+});
 test('after interruption only the completed successful suites are imported', async t => {
   const {previous, target, provenanceSha256} = await fixture(t, {release: true, failed: groups[1]});
   await fs.rename(path.join(previous, runReceipt), path.join(previous, 'component-checkpoint.json'));

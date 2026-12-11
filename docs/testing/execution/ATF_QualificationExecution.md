@@ -54,6 +54,10 @@ flowchart LR
 | `component-reuse.json` v3 | Producătorul leagă `attempt.id` și `attempt.provenanceSha256`. Lansatorul calculează hash-ul octeților planului și compară SHA-256 cu valoarea producătorului înainte de a folosi o decizie. |
 | Recipisa rulării și checkpointul întreruperii | Ambele înregistrează `componentReusePlanSha256`. Reluarea verifică încercarea, proveniența, hash-ul planului și ordinea grupurilor reutilizate înainte de copierea dovezilor. |
 
+Lansatorul de componente scrie primul checkpoint asociat înainte de pornirea Maven sau Gradle.
+
+Lista `results` goală arată că execuția încă nu a început și leagă planul verificat de colecțiile păstrate. Reluați prin `-ResumeFrom`. Pilotul de verdict folosește rezultatul după calificarea componentelor și își reia etapele prin recipisele proprii.
+
 ### Rularea pilotului opțional pentru rutele componentelor
 
 ```mermaid

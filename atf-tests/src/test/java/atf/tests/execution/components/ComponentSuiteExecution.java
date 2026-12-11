@@ -15,7 +15,9 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
 /** Executes one declared primary component gate and rejects an incomplete HTML instead of converting old XML. */
 public final class ComponentSuiteExecution {
     public static void main(String[] args) throws Exception {
-        if (args.length != 4 && args.length != 5) throw new IllegalArgumentException("suite, new external output, provenance JSON, source root and optional previous selection required");
+        boolean repair = args.length == 8 && args[4].equals("--repair");
+        if (args.length != 4 && args.length != 5 && !repair)
+            throw new IllegalArgumentException("suite, external output, provenance, source and optional recovery required");
         Path root = Path.of(args[3]).toRealPath(), output = Path.of(args[1]).toAbsolutePath().normalize();
         if (output.startsWith(root)) throw new IllegalArgumentException("Execution output must be external");
         if (Files.exists(output)) throw new IllegalArgumentException("Execution output must be new");
@@ -40,8 +42,20 @@ public final class ComponentSuiteExecution {
         var checkpoint=new atf.tests.execution.recovery.InvocationCheckpoint(output,args[0],provenanceBytes);
         var listener = new ComponentExecutionListener(checkpoint::save);
         var fullRequest=request(List.of(selectClass(args[0])));
+        Map<String,Object> repairReceipt = null;
         try (var session = LauncherFactory.openSession()) {
             var launcher=session.getLauncher();
+            if (repair) {
+                try {
+                    var admitted = InvocationRecovery.admitRepairSuite(Path.of(args[5]),args[0],provenanceBytes,
+                            Path.of(args[6]),root,Path.of(args[7]));
+                    recovery = admitted.plan().validatePopulation(launcher.discover(fullRequest));
+                    repairReceipt = admitted.selection();
+                } catch (java.io.IOException | IllegalArgumentException invalid) {
+                    repairReceipt = Map.of("kind","COMPONENT_SOURCE_REPAIR","decision","RUN_ALL",
+                            "reason",Objects.toString(invalid.getMessage(),invalid.getClass().getSimpleName()));
+                }
+            }
             if(recovery==null) launcher.execute(fullRequest,listener);
             else {
                 recovery=recovery.validatePopulation(launcher.discover(fullRequest));
@@ -66,6 +80,15 @@ public final class ComponentSuiteExecution {
                 if(!defects.isEmpty()) throw new IllegalStateException("Retry HTML differs from executed observations: "+defects);
             }
             reconciliation=atf.tests.execution.recovery.RecoveryPublication.publish(recovery,listener.invocations(),output);
+            if (repairReceipt != null) {
+                Path selection = output.resolve("attempts/source-repair.json");
+                byte[] bytes = mapper.writerWithDefaultPrettyPrinter().writeValueAsBytes(repairReceipt);
+                Files.write(selection,bytes,StandardOpenOption.CREATE_NEW);
+                var artifacts = new ArrayList<Object>((List<?>) reconciliation.get("artifacts"));
+                artifacts.add(Map.of("path","attempts/source-repair.json","sha256",digest(bytes)));
+                reconciliation = new LinkedHashMap<>(reconciliation);
+                reconciliation.put("artifacts",artifacts);
+            }
             checkpoint.save(invocations,true,listener.containerFailures());
             checkpoint.requireSaved();
         }
@@ -88,6 +111,7 @@ public final class ComponentSuiteExecution {
         result.put("invocations", invocations);
         result.put("invocationCheckpointSha256",digest(Files.readAllBytes(output.resolve("invocation-checkpoint.json"))));
         if(reconciliation!=null) result.put("recovery",reconciliation);
+        if(repairReceipt!=null && reconciliation==null) result.put("repairSelection",repairReceipt);
         result.put("provenanceSha256", provenanceFingerprint(provenanceBytes));
         if (Files.exists(canonical)) result.put("reportSha256", digest(Files.readAllBytes(canonical)));
         mapper.writerWithDefaultPrettyPrinter().writeValue(output.resolve("execution.json").toFile(), result);

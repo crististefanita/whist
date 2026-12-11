@@ -982,7 +982,7 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
         if (declared.get(relative)?.sha256 !== sha256) throw Error('RECOVERY_ARTIFACT_NOT_DECLARED:' + relative);
         bindingEvidence.push(citation(relative, sha256));
         return bytes;
-      });
+      }, origin);
       if (releaseSnapshotRequired(name, origin.sourceSet) && testScope?.catalogued === false) {
         await verifyGovernanceReleaseSnapshot(project, origin.releaseInputs);
       }

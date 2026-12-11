@@ -213,6 +213,41 @@ flowchart LR
 CLI-ul și adaptorul de componentă folosesc aceeași [politică a rădăcinilor temporare](../../../atf-tests/tools/qualification-temp-root.mjs). O rădăcină explicită de lucru verifică în continuare fiecare director temporar configurat al sistemului și limita fizică a checkout-ului. Setările locale, identitatea de semnare și datele de învățare sunt intrări durabile, nu ieșiri ale compilării.
 
 
+
+<a id="select-invocations-after-a-reviewed-source-repair"></a>
+
+## Selectarea invocărilor după o corecție verificată
+
+- Transmiteți `-RepairFrom <încercare> -RepairSourceRoot <surse-inițiale-fixate>` lansatorului. Păstrați checkpointul suitei originale, capturile și raportul Extent.
+- Admiterea pe colecții are prioritate. Cu `-ResumeFrom`, checkpointul existent al snapshotului curent are prioritate.
+
+```mermaid
+flowchart LR
+    OLD["Capturi și inventare originale"] -->|leagă| DIFF["Verifică diff-ul admis"]
+    DIFF -->|PASS static verificat| KEEP["Păstrează comparația"]
+    DIFF -->|eșuat, dinamic sau neverificat| RUN["Execută ID-ul JUnit"]
+    DIFF -->|diff străin sau sigiliu lipsă| SUITE["Execută toată suita selectată"]
+    KEEP -->|publică| EXTENT["Extent canonic"]
+    RUN -->|adaugă| EXTENT
+    SUITE -->|produce| EXTENT
+```
+
+<details>
+<summary><strong>Legendă — selecție pe test</strong></summary>
+
+- Checkpointul și capturile confirmă observația originală.
+- Descoperirea JUnit curentă verifică identitățile selectate.
+
+</details>
+
+| Decizie | Dovadă |
+| --- | --- |
+| `REUSE_PASS` | Același catalog, același inventar de release și același profil de raportare. ID static exact, fixture sigilat și comparație originală trecută. |
+| `RUN_*` | Caz eșuat, întrerupt sau nedescoperit, identitate dinamică ori dependență în afara profilului verificat. |
+| `RUN_ALL` | Originale lipsă, cod executabil schimbat, diff necunoscut, populație schimbată ori dependențe neverificate ale fixture-urilor. |
+
+Profilul inițial acoperă registrul, metadatele reviziei și numai adăugarea sau eliminarea de linii goale în cele două fișiere lansator verificate. Scanările surselor live și cazurile dinamice se execută. RAG verifică `attempts/source-repair.json` față de surse, checkpointul original și ID-urile reconciliate.
+
 ## Readmiterea după editări concurente ale documentației
 
 Verificarea finală a snapshot-ului poate respinge un agregat chiar dacă au trecut colecțiile sale izolate. Readmiterea păstrează acel `FAIL` original; admite separat fiecare responsabil promovat, pe baza intrărilor livrate. Nu rescrie agregatul, identitățile invocărilor, receipt-urile execuțiilor sau octeții Extent.

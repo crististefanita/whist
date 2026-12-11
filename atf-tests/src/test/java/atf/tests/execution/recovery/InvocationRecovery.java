@@ -88,15 +88,35 @@ public final class InvocationRecovery {
 
     public static Plan admit(Path previous,String suite,byte[] currentProvenance,Path provenance,
                              List<String> additionalIdentityFields) throws IOException {
-        return admit(previous,suite,currentProvenance,provenance,additionalIdentityFields,false);
+        return admit(previous,suite,currentProvenance,provenance,additionalIdentityFields,false,false);
     }
 
     public static Plan admitSuite(Path previous,String suite,byte[] currentProvenance) throws IOException {
-        return admit(previous,suite,currentProvenance,previous.getParent().resolve("source-provenance.json"),List.of(),true);
+        return admit(previous,suite,currentProvenance,previous.getParent().resolve("source-provenance.json"),List.of(),true,false);
+    }
+
+    public record Repair(Plan plan, Map<String,Object> selection) { }
+
+    public static Repair admitRepairSuite(Path previous, String suite, byte[] currentProvenance, Path oldRoot,
+                                         Path currentRoot, Path currentInventory) throws IOException {
+        Path previousProvenance = previous.getParent().resolve("source-provenance.json");
+        var plan = admit(previous, suite, currentProvenance, previousProvenance, List.of(), false, true);
+        if (plan.originalReportSha256().isBlank()) throw invalid("REPAIR_ORIGINAL_REPORT", "");
+        var scope = SourceRepairSelection.verify(oldRoot, currentRoot,
+                previous.getParent().resolve("source-inputs.json"), currentInventory,
+                JSON.readTree(Files.readAllBytes(previousProvenance)), JSON.readTree(currentProvenance), JSON);
+        var receipt = scope.receipt(plan.original());
+        var inherited = plan.original().stream().filter(row -> scope.decision(row).equals("REUSE_PASS"))
+                .map(Invocation::id).collect(java.util.stream.Collectors.toSet());
+        var selected = new Plan(plan.original(), plan.captured(),
+                plan.reused().stream().filter(row -> inherited.contains(row.id())).toList(),
+                plan.original().stream().map(Invocation::id).filter(id -> !inherited.contains(id)).toList(),
+                plan.checkpointSha256(), plan.originalReportSha256(), previous);
+        return new Repair(selected, receipt);
     }
 
     private static Plan admit(Path previous,String suite,byte[] currentProvenance,Path provenance,
-                              List<String> additionalIdentityFields,boolean permitRuntimeDiscovery) throws IOException {
+                              List<String> additionalIdentityFields,boolean permitRuntimeDiscovery,boolean repair) throws IOException {
         Path checkpoint=previous.resolve("invocation-checkpoint.json"); ComponentCaptureJournal.direct(checkpoint);
         byte[] checkpointBytes=Files.readAllBytes(checkpoint);
         JsonNode prior=JSON.readTree(checkpointBytes),current=JSON.readTree(currentProvenance);
@@ -108,7 +128,14 @@ public final class InvocationRecovery {
         byte[] oldProvenance=Files.readAllBytes(originalProvenance);
         if(!prior.required("provenanceSha256").asText().equals(ComponentCaptureJournal.sha256(oldProvenance))
                 || !source.equals(JSON.readTree(oldProvenance))) throw invalid("PROVENANCE","");
-        for(String field:List.of("sourceFingerprint","releaseFingerprint","qualificationContext","inputPartCharacters"))
+        var exactFields = repair ? List.of("releaseFingerprint","inputPartCharacters","libraries","includeReleasePayload")
+                : List.of("sourceFingerprint","releaseFingerprint","qualificationContext","inputPartCharacters");
+        if (repair) {
+            var oldCatalog = source.path("qualificationContext").path("catalogSha256");
+            if (!oldCatalog.isTextual() || !oldCatalog.equals(current.path("qualificationContext").path("catalogSha256")))
+                throw invalid("REPAIR_CATALOG", "");
+        }
+        for(String field:exactFields)
             if(!source.hasNonNull(field) || !source.get(field).equals(current.get(field))) throw invalid("SOURCE",field);
         for(String field:additionalIdentityFields)
             if(!source.hasNonNull(field) || !source.get(field).equals(current.get(field))) throw invalid("SOURCE",field);

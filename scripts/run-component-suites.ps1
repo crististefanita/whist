@@ -6,6 +6,8 @@ param(
     [string]$ReuseFrom = '',
     [string]$CompilerReuseFrom = '',
     [string]$ResumeFrom = '',
+    [string]$RepairFrom = '',
+    [string]$RepairSourceRoot = '',
     [string]$PinnedSourceInputs = '',
     [string]$AiScoreArtifactRepository = '',
     [string]$JavaHome = $env:JAVA_HOME,
@@ -36,6 +38,13 @@ $tempRoot = Get-AtfQualificationTempRoot $sourceRoot
 if ($ResumeFrom) {
     $ResumeFrom = (Resolve-Path -LiteralPath $ResumeFrom).ProviderPath
     if (!$CompilerReuseFrom) { $CompilerReuseFrom = $ResumeFrom }
+}
+if ([bool]$RepairFrom -ne [bool]$RepairSourceRoot -or ($RepairFrom -and ($TestChangeControl -or $AllTestChangeControls))) {
+    throw 'Component source repair requires an original attempt and its pinned source. Proof controls have independent recovery.'
+}
+if ($RepairFrom) {
+    $RepairFrom = (Resolve-Path -LiteralPath $RepairFrom).ProviderPath
+    $RepairSourceRoot = (Resolve-Path -LiteralPath $RepairSourceRoot).ProviderPath
 }
 $componentPrevious = if ($TestChangeControl -or $AllTestChangeControls) { '' }
     elseif ($ResumeFrom) { $ResumeFrom } else { $ReuseFrom }
@@ -241,6 +250,10 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
                     $arguments += $previousSelection
                 }
             }
+            if ($RepairFrom -and $arguments.Count -eq 5) {
+                $arguments += @('--repair', (Join-Path $RepairFrom $gate.group), $RepairSourceRoot,
+                    (Join-Path $RunRoot 'source-inputs.json'))
+            }
             Push-Location (Join-Path $stage $gate.module)
             $savedSuiteTemp = $env:TEMP
             $savedSuiteTmp = $env:TMP
@@ -383,6 +396,8 @@ try {
         }
         $reused = @($boundReuse.decisions | Where-Object {$_.decision -in @('MATCH','REUSE')})
     }
+    # Persist the bound plan before Maven setup or the first selected suite can be interrupted.
+    if (!$TestChangeControl -and !$AllTestChangeControls) { Save-AtfComponentCheckpoint @() }
     foreach ($group in $reused) {
         Write-AtfQualificationDecision $timing ("components.run." + $group.group) 'REUSED' $group.decision
     }

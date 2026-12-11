@@ -70,6 +70,8 @@ testChanges:
 
 - **Închis — PASS statice după întreruperea descoperirii.** Un JVM copil se oprește după șapte PASS statice, înainte de descoperirea cazurilor parametrizate. Reluarea păstrează cele șapte capturi și execută cazurile eșuate, întrerupte și nou descoperite. [Contractul de reluare](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
 
+- **Reluarea înainte de execuție.** Primul checkpoint asociat reține colecțiile admise chiar dacă pregătirea sau execuția încă nu a început. Comparația LangGraph citește încercări încheiate. Lansatorul de componente deține acest checkpoint timpuriu. [Limita rulării](../testing/execution/ATF_QualificationExecution.md#legarea-reutilizării-componentelor-de-o-încercare)
+
 ## Proprietatea uneltelor de release și semnarea locală
 
 [Uneltele de livrare](../../release-tools/README.md) dețin politica de livrare, semnarea și adaptoarele de publicare. [Executarea calificării](../testing/execution/ATF_QualificationExecution.md) deține pregătirea izolată, preflight-ul și erorile jurnalului; acestea sunt contracte implementate, nu lucrări deschise.
@@ -86,6 +88,44 @@ Declarația RAG-37 de mai jos rămâne acoperire de regresie întreținută; rez
 
 ```yaml
 testChanges:
+  - id: WHIST-0294-DIFF-INVOCATIONS-EN
+    status: ACTIVE
+    base: 8171791374d924e929b2a9e6e6700e5a7ce81aac
+    expires: 2027-01-03
+    reason: Păstrează comparațiile originale și leagă încercarea înaintea execuției.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#sourceRepairSelectsExactPassesAndRetainsDiffAndFailedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0294-DIFF-INVOCATIONS-RO
+    status: ACTIVE
+    base: 45a46bf64859438265f194ac349e32dfeda7f16f
+    expires: 2027-01-03
+    reason: Păstrează comparațiile originale și leagă încercarea înaintea execuției.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#sourceRepairSelectsExactPassesAndRetainsDiffAndFailedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/app/build.gradle
   - id: WHIST-0293-PARTIAL-DISCOVERY-EN
     status: ACTIVE
     base: 07fb324f81ccda594ead21cd3c489cd7ea22331f

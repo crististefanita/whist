@@ -84,6 +84,22 @@ class InvocationRecoveryComponentTest {
         inputs.add("Checkpoint replacement", "Transient lock: 3 attempts. Persistent lock: 5 attempts, original retained.");
     }
 
+    @Test void sourceRepairSelectsExactPassesAndRetainsDiffAndFailedCases(ComponentInputs inputs) {
+        String owner = "atf.tests.governance.documentation.language.DocumentationLanguageComponentTest";
+        String known = "[engine:junit-jupiter]/[class:" + owner + "]/[method:anchorAttributesRemainTechnicalDataInBothEditions()]";
+        String unknown = "[engine:junit-jupiter]/[class:fixtures.Reader]/[method:readsRealInventory()]";
+        String dynamic = "[engine:junit-jupiter]/[class:" + owner + "]/[test-template:parameterized()]/[test-template-invocation:#1]";
+        var evidence = Map.of("atf-tests/src/test/java/" + owner.replace('.', '/') + ".java",
+                "1d1323eba0d29f563c12af2c38d19fd07913dd3dfc118558cf24a895f9487a9c");
+        var scope = new SourceRepairSelection.Scope(evidence, List.of(), "before", "after");
+        assertEquals("REUSE_PASS", scope.decision(new ComponentReportCoverage.Invocation(known, "PASS")));
+        assertEquals("RUN_FAIL", scope.decision(new ComponentReportCoverage.Invocation(known, "FAIL")));
+        assertEquals("RUN_UNREVIEWED", scope.decision(new ComponentReportCoverage.Invocation(unknown, "PASS")));
+        assertEquals("RUN_DISCOVERY", scope.decision(new ComponentReportCoverage.Invocation(dynamic, "PASS")));
+        var changed = new SourceRepairSelection.Scope(Map.of(), List.of(), "before", "after");
+        assertEquals("RUN_UNREVIEWED", changed.decision(new ComponentReportCoverage.Invocation(known, "PASS")));
+        inputs.add("Reviewed JUnit identity and reasons", known + " / REUSE_PASS, RUN_FAIL, RUN_UNREVIEWED, RUN_DISCOVERY");
+    }
     private static final class ConcurrentTestDescriptor extends AbstractTestDescriptor {
         ConcurrentTestDescriptor(String name) { super(UniqueId.forEngine("fixture").append("test",name),name); }
 
