@@ -67,6 +67,7 @@ The [implementation-language contract](../governance/source/ATF_SourceLanguage.m
 
 - **Closed — real reader diff.** Qualification starts from the published 0.29.0 dossier under the same topology. The new dossier records the changed owners and the hashes of carried receipts and reports. [Evidence and selection](../../release/README.md)
 - **Closed — Windows launcher paths.** The invocation checkpoint retries a transient rename lock with the same atomic replacement. A persistent lock keeps the last checkpoint. The compact Windows run checks the original fixture hash, the report and the exact retry identities. [Candidate evidence](../../release/README.md)
+- **Closed — static PASS after interrupted discovery.** A child JVM stops after seven static PASS and before the parameterized population is known. The retry keeps the seven captures and executes the failed, interrupted and newly discovered cases. [Recovery contract](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
 
 ## Release-tool ownership and local signing
 
@@ -77,12 +78,59 @@ The RAG-37 declaration below remains maintained regression coverage; candidate-s
 - **Closed — RAG-42.** [Component provenance after publication](../testing/execution/ATF_ReleaseEvidence.md#post-publication-component-provenance) and the [published dossier seal](../platform/ATF_ReleaseRetention.md#sealing-publication-before-inventory) define the maintained checks for reuse and the released payload.
 - **Closed — interrupted atomic push.** The mocked remote covers a lost response, retry with unchanged refs and conflict. [Publication procedure](../platform/ATF_ReleaseRetention.md#reconcile-interrupted-push)
 - **Closed — Windows evaluator handoff within RAG-21.** Resume preserves a verdict written before receipt 02, keeps receipt 01 and runs only evaluation and verification. [Resume contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
+- **Closed — RAG-21 attempt initialization.** A missing `run.json` blocks resume before any stage command. A second initialization preserves the existing receipt chain. [Resume contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 
 <details>
 <summary><strong>Test change admission for these controls</strong></summary>
 
 ```yaml
 testChanges:
+  - id: WHIST-0293-PARTIAL-DISCOVERY-EN
+    status: ACTIVE
+    base: 07fb324f81ccda594ead21cd3c489cd7ea22331f
+    expires: 2027-01-03
+    reason: Reuse the seven sealed static successes and run only failed, interrupted and newly discovered cases after a JVM halt.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#partialDiscoveryKeepsSevenPassingBodiesAndRunsOnlyUnresolvedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentExecutionListener.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0293-ATTEMPT-IDENTITY-EN
+    status: ACTIVE
+    base: 07fb324f81ccda594ead21cd3c489cd7ea22331f
+    expires: 2027-01-03
+    reason: Refuse implicit initialization during resume and duplicate initialization after partial RAG admission.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#resumeRequiresAnExistingAttemptAndInitCannotRestartIt -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+  - id: WHIST-0293-PARTIAL-DISCOVERY-RO
+    status: ACTIVE
+    base: 1ec90abd04f4d1e8ffbc4b87fc772bf815277172
+    expires: 2027-01-03
+    reason: Reuse the seven sealed static successes and run only failed, interrupted and newly discovered cases after a JVM halt.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#partialDiscoveryKeepsSevenPassingBodiesAndRunsOnlyUnresolvedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentExecutionListener.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0293-ATTEMPT-IDENTITY-RO
+    status: ACTIVE
+    base: 1ec90abd04f4d1e8ffbc4b87fc772bf815277172
+    expires: 2027-01-03
+    reason: Refuse implicit initialization during resume and duplicate initialization after partial RAG admission.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#resumeRequiresAnExistingAttemptAndInitCannotRestartIt -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
   - id: WHIST-0291-READER-EN
     status: ACTIVE
     base: 5a17bef5d36d620098bc2d26aef98097010f0427

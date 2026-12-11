@@ -168,7 +168,9 @@ flowchart LR
     STATE -->|Group absent| ARCHIVE[Check previous release against diff]
     ARCHIVE -->|PASS and unchanged inputs| KEEP
     ARCHIVE -->|Affected inputs or missing proof| RUN[Execute the selected group]
-    RETRY -->|Complete Maven population and captures| FAILS[Execute unresolved identities]
+    RETRY -->|Admitted Maven captures| FAILS[Execute unresolved identities]
+    RETRY -->|Runtime population still open| DISCOVER[Discover pending runtime cases]
+    DISCOVER -->|Adds identities within admitted owners| FAILS
     RETRY -->|No invocation checkpoint| RUN
 ```
 
@@ -176,6 +178,7 @@ flowchart LR
 <summary><strong>Legend — Release and candidate evidence</strong></summary>
 
 - An attempted group stays bound to its candidate result. A previous release PASS cannot replace its failure or partial captures.
+- On an identical snapshot, [invocation recovery](ATF_CollectionExecution.md#invocation-recovery) keeps static PASS captures even when runtime case discovery was interrupted.
 - For a version-only change, reconstruct the previous edition build exactly. When that edition already qualified older evidence, check the hashes of the origin inventory, provenance, execution receipt and report. The exception covers the Android version declaration only.
 - The 0.28.0 checkpoint replay admitted eight Gradle groups with 686 cases from 0.27.0. Two candidate collections with failures stayed in the recovery selection.
 

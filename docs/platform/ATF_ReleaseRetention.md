@@ -44,6 +44,17 @@ release/
 - Keep canonical reports and only evidence or diagnostics justified for that APK. [Handoff contract](../testing/reporting/ATF_Handoff.md#compact-handoff-and-exceptions) removes incorporated duplicates and preserves unique evidence until publication completes. Keep omitted or blocked results explicit; never inherit another version's verdict automatically.
 - Builds, intermediate candidates and historical diagnostics stay in external staging or an explicitly retained archive. [Shared test strategy](../testing/README.md) remains version-independent.
 
+### Start from a clean checkout
+
+| Input | Read from |
+| --- | --- |
+| Source, bilingual editions and release tags | Fetch `main`, `main_RO` and the retained release tags from `origin`. Check the live checkout against those refs before staging the candidate. |
+| Reusable component results | Pass the published `release/<version>/reports/component` to `-ReuseFrom`. Its receipts, provenance and report bytes determine admission. |
+| Signing identity and toolchain | Use the retained signing identity in the live checkout and the configured SDK and build tools. Keep key material out of Git and external staging. |
+| Unfinished qualification | Use `-ResumeFrom` only with the original attempt and its pinned inputs. An empty workspace can start a new qualification from the published baseline. |
+
+[Qualification flow](../testing/execution/ATF_ReleaseEvidence.md#resume-with-the-published-baseline) · [Signing continuity](../../release-tools/README.md)
+
 ## Replacement and recovery
 
 ### Independent Web evidence

@@ -120,6 +120,8 @@ Compilation and execution have separate identities. The [compiler inventory](../
 
 The runner records compiler identity, cache admission and output sealing as named timing stages. Rejected borrowing records its refusal reason before fresh preparation; a borrowed build retains its original receipt and a hash-bound reference. Current source/catalog context and fresh control execution remain independent of that original compiler context.
 
+<a id="invocation-recovery"></a>
+
 ### Recovery within a Maven selection
 
 The [component runner](../../../scripts/run-component-suites.ps1) admits the same source/release snapshot through `-ResumeFrom` before reading invocation checkpoints. Whole passing owners retain their original reports. Within a failed Maven owner, the [recovery contract](../../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java) admits exact JUnit IDs, neutral observations and original byte seals before retaining passing invocations.
@@ -128,8 +130,10 @@ The [component runner](../../../scripts/run-component-suites.ps1) admits the sam
 flowchart LR
     CHECKPOINT[Original JUnit checkpoint] -->|binds| ADMIT[Source and evidence admission]
     ADMIT -->|retains| PASS[Original passing comparisons]
-    ADMIT -->|selects| RETRY[Failed or incomplete IDs]
-    RETRY -->|executes| JUNIT[Fresh JUnit outcomes]
+    ADMIT -->|selects known IDs| RETRY[Failed or incomplete IDs]
+    ADMIT -->|runtime population open| DISCOVER[Method containers]
+    DISCOVER -->|registers children| JUNIT[Fresh JUnit outcomes]
+    RETRY -->|executes| JUNIT
     PASS -->|supplies| REPORT[Reconciled Extent]
     JUNIT -->|supplies| REPORT
 ```
@@ -139,8 +143,10 @@ flowchart LR
 
 - Completed invocations store neutral inputs, evaluated comparisons, original phase timing and diagnostics in immutable capture files.
 - An independent JUnit checkpoint seals those bytes after registration and outcome events.
-- Recovery executes only unresolved unique IDs.
-- Current suite discovery admits the original population, including parameterized and nested identities; unknown dynamic populations, missing captures, source changes and owner failures reject recovery.
+- With a complete checkpoint, only unresolved unique IDs execute. Discovery validates static and nested cases and checks the owners of parameterized identities.
+- With an incomplete checkpoint, current discovery admits sealed static PASS captures by exact ID. The retry selects the remaining static IDs and the runtime method containers that can register further cases.
+- A runtime case observed before an incomplete checkpoint runs again with its container. The final receipt requires every selected container to finish, every previously pending ID to appear and every new ID to belong to a selected container.
+- Missing captures, changed source, foreign identities and container failures block admission.
 - The [publisher](../../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republishes admitted original values through Reporting alongside fresh retry outcomes.
 - A failed retry remains FAIL; the original report is never edited.
 - Canonical Extent remains standalone with complete values and lineage hashes.

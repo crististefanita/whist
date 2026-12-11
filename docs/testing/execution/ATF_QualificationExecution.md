@@ -127,8 +127,9 @@ node $Shadow --resume $Checkpoint @Inputs
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    RUN["Same run + inputs"] -->|checks receipts| CHAIN["Receipt chain"]
-    CHAIN -->|rejects drift or gaps| STOP["Refusal"]
+    RUN["Resume + pinned inputs"] -->|run.json exists| CHAIN["Receipt chain"]
+    RUN -->|run.json missing| STOP["Refusal"]
+    CHAIN -->|rejects drift or gaps| STOP
     CHAIN -->|schedules missing stages| PENDING["Pending stages"]
     PENDING -->|admits verdict| END["Advisory verdict"]
     CHAIN -->|reuses full chain| END
@@ -139,6 +140,7 @@ flowchart LR
 <summary><strong>Legend — receipts, scheduling and authority</strong></summary>
 
 - The chain starts at stage 01. Each receipt binds its stage, the run ID and the preceding record’s hash, starting with `run.json`.
+- Initialize a fresh external root explicitly. `--resume` requires `run.json` and refuses a missing or deleted attempt before dispatch. Initialization refuses an existing identity and leaves it unchanged.
 - Resume rechecks the input identities, stage logs (stdout and stderr), and the exact SHA-256 of `verdict.json` once evaluation has been accepted.
 - LangGraph schedules from the first stage without a receipt. A complete valid chain returns the admitted verdict with zero stage commands.
 - If an interruption leaves `verdict.json` before receipt 02, resume keeps those bytes as `unadmitted-verdict-*.json` and runs the evaluator. Receipt 02 and its exact verdict hash govern reuse.
@@ -148,7 +150,7 @@ flowchart LR
 
 | Accepted receipts on restart | Next stage in `Invoke-ReleaseRag.ps1` | Receipt written |
 | --- | --- | --- |
-| Empty chain | `admit-evidence` runs Java `verify-evidence`. | `01-admit-evidence.json` |
+| Identity only | `admit-evidence` runs Java `verify-evidence`. | `01-admit-evidence.json` |
 | Through 01 | `evaluate` runs Node and writes `verdict.json`. | `02-evaluate.json` |
 | Through 02 | `verify-verdict` runs Java `verify-rag` against those exact bytes. | `03-verify-verdict.json` |
 | Through 03 | Return the admitted verdict. | Reuse the chain. |
@@ -166,6 +168,7 @@ flowchart LR
 <summary><strong>Commands — prepare and resume the Windows pilot</strong></summary>
 
 - Use a clean checkout at a fixed commit, an external copy of the pilot with its pinned SDK, and an empty external run directory for each sample.
+- To repeat a completed experiment, use a new root. To continue it, keep the same root and pass `--resume`.
 - Pin the original candidate, source snapshot and qualification plan. Keep all input arguments stable across restarts.
 - Add `--github-retention-file` for a published dossier and `--maven` to select a different Maven executable.
 

@@ -10,6 +10,7 @@ public final class ComponentExecutionListener implements TestExecutionListener {
     private final Map<String, String> rows = new LinkedHashMap<>();
     private final List<String> failures = new ArrayList<>();
     private final Set<String> unresolved = new LinkedHashSet<>();
+    private final Set<String> discoveredContainers = new LinkedHashSet<>();
     private final java.util.function.Consumer<ComponentExecutionListener> checkpoint;
     private boolean complete;
     public ComponentExecutionListener() { this(ignored -> { }); }
@@ -43,13 +44,16 @@ public final class ComponentExecutionListener implements TestExecutionListener {
             failure.printStackTrace(new java.io.PrintWriter(diagnostic));
             return diagnostic.toString();
         }).orElse("No original throwable supplied"));
-        if (!id.isTest() && result.getStatus()==TestExecutionResult.Status.SUCCESSFUL) unresolved.remove(id.getUniqueId());
+        if (!id.isTest() && result.getStatus()==TestExecutionResult.Status.SUCCESSFUL && unresolved.remove(id.getUniqueId())) {
+            discoveredContainers.add(id.getUniqueId());
+        }
         checkpoint.accept(this);
     }
 
     public synchronized List<Invocation> invocations() { return rows.entrySet().stream().map(e -> new Invocation(e.getKey(),e.getValue())).toList(); }
 
     public synchronized List<String> containerFailures() { return List.copyOf(failures); }
+    public synchronized Set<String> discoveredContainers() { return Set.copyOf(discoveredContainers); }
 
     public synchronized boolean populationComplete() { return complete || unresolved.isEmpty(); }
 

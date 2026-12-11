@@ -18,6 +18,47 @@ final class RecoveryFixture {
     @ConfigurationParameter(key="atf.component.aggregate",value="true")
     @ConfigurationParameter(key="junit.jupiter.extensions.autodetection.enabled",value="true")
     public static class InterruptedSuite { }
+
+    @Suite @SelectClasses({PartiallyDiscoveredCases.class}) @IncludeEngines("junit-jupiter") @IncludeTags("component")
+    @ConfigurationParameter(key="atf.component.aggregate",value="true")
+    @ConfigurationParameter(key="junit.jupiter.extensions.autodetection.enabled",value="true")
+    public static class PartiallyDiscoveredSuite { }
+
+    @AtfComponentTest @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+    public static class PartiallyDiscoveredCases {
+        @Test @Order(1) void first() throws Exception { passingStatic(1); }
+
+        @Test @Order(2) void second() throws Exception { passingStatic(2); }
+
+        @Test @Order(3) void third() throws Exception { passingStatic(3); }
+
+        @Test @Order(4) void fourth() throws Exception { passingStatic(4); }
+
+        @Test @Order(5) void fifth() throws Exception { passingStatic(5); }
+
+        @Test @Order(6) void sixth() throws Exception { passingStatic(6); }
+
+        @Test @Order(7) void seventh() throws Exception { passingStatic(7); }
+
+        @Test @Order(8) void failed() throws Exception {
+            AuditedAssertions.assertTrue(Cases.observed("partial-fail"),"The failed body needs the second attempt");
+        }
+
+        @Test @Order(9) void interrupted() throws Exception {
+            if(!Cases.observed("partial-interrupted")) Runtime.getRuntime().halt(23);
+            AuditedAssertions.assertTrue(true,"The interrupted body completes during recovery");
+        }
+
+        @ParameterizedTest @Order(10) @ValueSource(ints={0,1}) void undiscovered(int value) throws Exception {
+            AuditedAssertions.assertTrue(Cases.observed("partial-parameter-"+value),"Runtime discovery reaches both missing identities");
+        }
+
+        private static void passingStatic(int index) throws Exception {
+            Cases.observed("partial-pass-"+index);
+            AuditedAssertions.assertEquals(index,index,"Each sealed static body runs once");
+        }
+    }
+
     @AtfComponentTest @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
     public static class InterruptedCases {
         @Test @Order(1) void completed() throws Exception { Cases.observed("completed");AuditedAssertions.assertTrue(true,"The completed body survives process interruption"); }

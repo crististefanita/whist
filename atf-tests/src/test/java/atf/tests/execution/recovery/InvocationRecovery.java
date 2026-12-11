@@ -8,40 +8,78 @@ import com.fasterxml.jackson.databind.*;
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
+import org.junit.platform.engine.UniqueId;
+import org.junit.platform.engine.support.descriptor.MethodSource;
+import org.junit.platform.launcher.TestIdentifier;
+import org.junit.platform.launcher.TestPlan;
 
 /** Admission precedes selection; only complete, source-bound PASS observations may be carried forward. */
 public final class InvocationRecovery {
     private static final ObjectMapper JSON=new ObjectMapper().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
             .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
     public record Plan(List<Invocation> original,List<CapturedInvocation> captured,List<CapturedInvocation> reused,
-                       List<String> retry,String checkpointSha256,String originalReportSha256,Path previous) {
-        public Plan { original=List.copyOf(original);captured=List.copyOf(captured);reused=List.copyOf(reused);retry=List.copyOf(retry); }
+                       List<String> retry,String checkpointSha256,String originalReportSha256,Path previous,
+                       boolean populationComplete, Set<String> discoverContainers) {
+        public Plan {
+            original=List.copyOf(original);captured=List.copyOf(captured);reused=List.copyOf(reused);retry=List.copyOf(retry);
+            discoverContainers=Collections.unmodifiableSet(new LinkedHashSet<>(discoverContainers));
+        }
 
-        public void validatePopulation(org.junit.platform.launcher.TestPlan current) throws IOException {
-            var known=new LinkedHashMap<String,org.junit.platform.launcher.TestIdentifier>();
+        public Plan(List<Invocation> original,List<CapturedInvocation> captured,List<CapturedInvocation> reused,
+                    List<String> retry,String checkpointSha256,String originalReportSha256,Path previous) {
+            this(original,captured,reused,retry,checkpointSha256,originalReportSha256,previous,true,Set.of());
+        }
+
+        public Plan validatePopulation(TestPlan current) throws IOException {
+            var known=new LinkedHashMap<String,TestIdentifier>();
             for(var root:current.getRoots()) for(var node:current.getDescendants(root)) known.put(node.getUniqueId(),node);
             var expected=new HashSet<String>();original.forEach(row -> expected.add(row.id()));
             for(var node:known.values()) if(node.isTest() && !expected.contains(node.getUniqueId())) throw invalid("MISSING_IDENTITY",node.getUniqueId());
+            var methodContainers=new LinkedHashSet<String>();
+            for(var node:known.values()) if(node.isContainer() && node.getSource().orElse(null) instanceof MethodSource)
+                methodContainers.add(node.getUniqueId());
             for(var row:original) {
-                var id=org.junit.platform.engine.UniqueId.parse(row.id());
-                if(known.containsKey(id.toString())) continue;
-                while(!id.getSegments().isEmpty() && !known.containsKey(id.toString())) {
-                    if(id.getSegments().size()==1) break;
-                    id=id.removeLastSegment();
-                }
-                var parent=known.get(id.toString());
-                if(parent==null || parent.isTest() || !(parent.getSource().orElse(null) instanceof org.junit.platform.engine.support.descriptor.MethodSource))
+                var node=known.get(row.id());
+                if(node!=null ? !node.isTest() : !isBelow(row.id(),methodContainers))
                     throw invalid("FOREIGN_IDENTITY",row.id());
             }
+            if(populationComplete) return this;
+            if(methodContainers.isEmpty()) throw invalid("INCOMPLETE_POPULATION","Current suite has no runtime discovery owners");
+            var retained=reused.stream().filter(row -> known.containsKey(row.id())).toList();
+            var retainedIds=new HashSet<String>();retained.forEach(row -> retainedIds.add(row.id()));
+            var pending=original.stream().map(Invocation::id).filter(id -> !retainedIds.contains(id)).toList();
+            return new Plan(original,captured,retained,pending,checkpointSha256,originalReportSha256,previous,false,methodContainers);
+        }
+
+        public List<String> selectors() throws IOException {
+            if(!populationComplete && discoverContainers.isEmpty()) throw invalid("UNDISCOVERED_POPULATION","");
+            var selected=new ArrayList<>(discoverContainers);
+            retry.stream().filter(id -> !isBelow(id,discoverContainers)).forEach(selected::add);
+            return List.copyOf(selected);
         }
 
         public List<Invocation> reconcile(List<Invocation> executed) throws IOException {
             var fresh=new LinkedHashMap<String,String>();
             for(var row:executed) if(fresh.put(row.id(),row.outcome())!=null) throw invalid("DUPLICATE_RETRY",row.id());
-            if(!fresh.keySet().equals(new LinkedHashSet<>(retry))) throw invalid("RETRY_POPULATION",fresh.keySet().toString());
+            var newlyDiscovered=new LinkedHashSet<>(fresh.keySet());newlyDiscovered.removeAll(retry);
+            if(!fresh.keySet().containsAll(retry) || newlyDiscovered.stream().anyMatch(id -> !isBelow(id,discoverContainers)))
+                throw invalid("RETRY_POPULATION",fresh.keySet().toString());
             var pass=new HashSet<String>(); reused.forEach(row -> pass.add(row.id()));
-            return original.stream().map(row -> new Invocation(row.id(),pass.contains(row.id()) ? "PASS" : fresh.get(row.id()))).toList();
+            var reconciled=new ArrayList<Invocation>();
+            original.forEach(row -> reconciled.add(new Invocation(row.id(),pass.contains(row.id()) ? "PASS" : fresh.get(row.id()))));
+            newlyDiscovered.forEach(id -> reconciled.add(new Invocation(id,fresh.get(id))));
+            return List.copyOf(reconciled);
         }
+    }
+
+    private static boolean isBelow(String identity, Set<String> containers) {
+        if(containers.isEmpty()) return false;
+        var id=UniqueId.parse(identity);
+        while(id.getSegments().size()>1) {
+            id=id.removeLastSegment();
+            if(containers.contains(id.toString())) return true;
+        }
+        return false;
     }
     public static Plan admit(Path previous,String suite,byte[] currentProvenance) throws IOException {
         return admit(previous,suite,currentProvenance,previous.getParent().resolve("source-provenance.json"),List.of());
@@ -49,6 +87,15 @@ public final class InvocationRecovery {
 
     public static Plan admit(Path previous,String suite,byte[] currentProvenance,Path provenance,
                              List<String> additionalIdentityFields) throws IOException {
+        return admit(previous,suite,currentProvenance,provenance,additionalIdentityFields,false);
+    }
+
+    public static Plan admitSuite(Path previous,String suite,byte[] currentProvenance) throws IOException {
+        return admit(previous,suite,currentProvenance,previous.getParent().resolve("source-provenance.json"),List.of(),true);
+    }
+
+    private static Plan admit(Path previous,String suite,byte[] currentProvenance,Path provenance,
+                              List<String> additionalIdentityFields,boolean permitRuntimeDiscovery) throws IOException {
         Path checkpoint=previous.resolve("invocation-checkpoint.json"); ComponentCaptureJournal.direct(checkpoint);
         byte[] checkpointBytes=Files.readAllBytes(checkpoint);
         JsonNode prior=JSON.readTree(checkpointBytes),current=JSON.readTree(currentProvenance);
@@ -64,13 +111,14 @@ public final class InvocationRecovery {
             if(!source.hasNonNull(field) || !source.get(field).equals(current.get(field))) throw invalid("SOURCE",field);
         for(String field:additionalIdentityFields)
             if(!source.hasNonNull(field) || !source.get(field).equals(current.get(field))) throw invalid("SOURCE",field);
-        if(!prior.path("populationComplete").asBoolean() || !prior.required("containerFailures").isEmpty()) throw invalid("INCOMPLETE_POPULATION","");
+        boolean populationComplete=prior.path("populationComplete").asBoolean();
+        if((!populationComplete && !permitRuntimeDiscovery) || !prior.required("containerFailures").isEmpty()) throw invalid("INCOMPLETE_POPULATION","");
         var original=new ArrayList<Invocation>();var captured=new ArrayList<CapturedInvocation>();var reused=new ArrayList<CapturedInvocation>();var retry=new ArrayList<String>();
         var ids=new LinkedHashSet<String>();
         for(var row:prior.required("invocations")) {
             String id=row.required("id").asText(),outcome=row.required("outcome").asText();
             if(!row.required("id").isTextual() || !row.required("outcome").isTextual() || id.isBlank() || !ids.add(id) || !Set.of("PASS","FAIL","ABORTED","NOT_EXECUTED").contains(outcome)) throw invalid("IDENTITY",id);
-            try { org.junit.platform.engine.UniqueId.parse(id); } catch(RuntimeException failure) {throw invalid("IDENTITY",id);}
+            try { UniqueId.parse(id); } catch(RuntimeException failure) {throw invalid("IDENTITY",id);}
             original.add(new Invocation(id,outcome));
             CapturedInvocation value=null;
             if(row.hasNonNull("captureSha256")) {
@@ -103,7 +151,7 @@ public final class InvocationRecovery {
             if(!receipt.required("reportSha256").asText().equals(reportHash)
                     || !receipt.required("invocationCheckpointSha256").asText().equals(ComponentCaptureJournal.sha256(checkpointBytes))) throw invalid("ORIGINAL_SEAL","");
         }
-        return new Plan(original,captured,reused,retry,ComponentCaptureJournal.sha256(checkpointBytes),reportHash,previous);
+        return new Plan(original,captured,reused,retry,ComponentCaptureJournal.sha256(checkpointBytes),reportHash,previous,populationComplete,Set.of());
     }
 
     public static IOException invalid(String code,String detail) {return new IOException("COMPONENT_INVOCATION_RECOVERY_"+code+": "+detail);}

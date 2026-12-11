@@ -104,6 +104,27 @@ class LangGraphReleaseRecoveryComponentTest {
     }
 
     @Test
+    void resumeRequiresAnExistingAttemptAndInitCannotRestartIt(@TempDir Path scratch) throws Exception {
+        Path root = Files.createDirectory(scratch.resolve("attempt"));
+        Path commands = scratch.resolve("commands.log");
+        JsonNode missing = run(root, commands, "source", true, "");
+        assertEquals("RELEASE_RECOVERY_RUN_REQUIRED", missing.path("error").asText(), "Resume on an empty root fails visibly");
+        assertTrue(Files.notExists(commands) && Files.notExists(root.resolve("run.json")), "Missing recovery identity starts no stage and creates no attempt");
+
+        JsonNode first = result(run(root, commands, "source", false, EVIDENCE));
+        String identity = digest(root.resolve("run.json"));
+        JsonNode fresh = run(root, commands, "source", false, "");
+        assertEquals("RELEASE_RECOVERY_RUN_ALREADY_INITIALIZED", fresh.path("error").asText(), "A second initialization must use another root");
+        assertEquals(List.of(EVIDENCE), Files.readAllLines(commands), "Rejected initialization cannot repeat evidence admission");
+        assertEquals(identity, digest(root.resolve("run.json")), "The attempt identity stays byte-identical");
+
+        JsonNode resumed = result(run(root, commands, "source", true, ""));
+        assertEquals(first.path("runId"), resumed.path("runId"), "Resume continues the initialized attempt");
+        assertStages(List.of(EVALUATE, VERIFY), resumed.path("executed"), "Only pending commands run");
+        assertEquals(List.of(EVIDENCE, EVALUATE, VERIFY), Files.readAllLines(commands), "Each stage dispatches exactly once");
+    }
+
+    @Test
     void rejectsTamperedOrForeignRecoveryBeforeCommands(@TempDir Path scratch) throws Exception {
         Path root = Files.createDirectory(scratch.resolve("attempt"));
         Path commands = scratch.resolve("commands.log");
