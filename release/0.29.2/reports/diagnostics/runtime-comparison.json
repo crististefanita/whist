@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "baselineVersion": "0.29.1",
+  "candidateVersion": "0.29.2",
+  "entries": 42,
+  "changedEntries": [
+    "AndroidManifest.xml",
+    "classes21.dex"
+  ],
+  "baselineApkSha256": "05b83bd552a77275b7999516e7043294be90fcd4e4ab7fa50f28279be495681f",
+  "candidateApkSha256": "419f3fef0517fc36f4e177f5ebc2774b9fb604467bada7559b01af25a4a2e17a",
+  "manifestChanges": [
+    "versionCode",
+    "versionName"
+  ],
+  "dexClass": "ro.whistlab.app.BuildConfig",
+  "dexChanges": [
+    "VERSION_CODE",
+    "VERSION_NAME"
+  ],
+  "sourceCommit": "aee7652c7283a95146890b1c4c1fb33e5cd1d723"
+}
