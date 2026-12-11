@@ -168,6 +168,42 @@ class InvocationRecoveryComponentTest {
         assertEquals(3,Files.readAllLines(temporary.resolve("failure.count")).size(),"Only the unresolved body executes in each attempt");
     }
 
+    @Test void partialDiscoveryKeepsSevenPassingBodiesAndRunsOnlyUnresolvedCases(ComponentInputs inputs) throws Exception {
+        var source=prepare(RecoveryFixture.PartiallyDiscoveredSuite.class);
+        var first=execute(source,"initial",null);
+        assertEquals(23,first.exitCode(),"The original JVM halts before the parameterized body is discovered");
+        Path initial=temporary.resolve("initial/group");
+        byte[] original=Files.readAllBytes(initial.resolve("invocation-checkpoint.json"));
+        var checkpoint=JSON.readTree(original);
+        assertFalse(checkpoint.required("populationComplete").asBoolean());
+        assertEquals(7L,checkpoint.required("invocations").findValuesAsText("outcome").stream().filter("PASS"::equals).count());
+        assertFalse(checkpoint.required("invocations").findValuesAsText("id").stream().anyMatch(id -> id.contains("test-template-invocation")));
+
+        Files.writeString(temporary.resolve("allow-pass"),"enabled");
+        var next=execute(source,"retry",initial);
+        inputs.add("Partial discovery retry output",new String(next.stdout(),StandardCharsets.UTF_8)+next.stderr());
+        assertEquals(0,next.exitCode(),"The selected template must register both missing identities and publish full coverage. " + next.stderr());
+
+        var result=JSON.readTree(temporary.resolve("retry/group/execution.json").toFile());
+        assertEquals(11,result.required("tests").asInt());
+        assertEquals(11,result.at("/outcomes/PASS").asInt());
+        assertEquals(7,result.at("/recovery/reusedInvocationIds").size());
+        assertEquals(4,result.at("/recovery/executedInvocationIds").size());
+        assertFalse(result.at("/recovery/originalPopulationComplete").asBoolean(true));
+        assertEquals(1,result.at("/recovery/rediscoveredContainers").size());
+        assertTrue(Arrays.equals(original,Files.readAllBytes(initial.resolve("invocation-checkpoint.json"))));
+        for(int index=1;index<=7;index++) assertEquals(1,bodyRuns("partial-pass-"+index));
+        assertEquals(2,bodyRuns("partial-fail"));
+        assertEquals(2,bodyRuns("partial-interrupted"));
+        assertEquals(1,bodyRuns("partial-parameter-0"));
+        assertEquals(1,bodyRuns("partial-parameter-1"));
+        inputs.add("Partial discovery receipt",JSON.writerWithDefaultPrettyPrinter().writeValueAsString(result));
+    }
+
+    private int bodyRuns(String id) throws Exception {
+        return Files.readAllLines(temporary.resolve(id+".count")).size();
+    }
+
     @Test void changedSourcesUnknownPopulationsAndTamperedEvidenceAreRefused(ComponentInputs inputs) throws Exception {
         var source=prepare(RecoveryFixture.ControlledSuite.class);execute(source,"initial",null);
         Path initial=temporary.resolve("initial/group"),checkpoint=initial.resolve("invocation-checkpoint.json");

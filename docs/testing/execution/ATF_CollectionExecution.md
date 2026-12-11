@@ -120,6 +120,8 @@ Compilarea și execuția au identități separate. [Inventarul compilatorului](.
 
 Runnerul înregistrează identitatea compilatorului, admiterea cache-ului și sigilarea ieșirii ca etape de timp distincte. Împrumutul refuzat înregistrează motivul înaintea pregătirii noi; compilarea împrumutată păstrează recipisa originală și referința legată prin hash. Contextul curent al sursei/catalogului și execuția nouă a controalelor rămân independente de contextul original al compilării.
 
+<a id="invocation-recovery"></a>
+
 ### Reluarea în interiorul unei selecții Maven
 
 [Lansatorul componentelor](../../../scripts/run-component-suites.ps1) admite același snapshot de sursă/release prin `-ResumeFrom` înaintea citirii checkpoint-urilor invocărilor. Responsabilii complet trecuți își păstrează rapoartele originale. Într-un responsabil Maven eșuat, [contractul reluării](../../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java) admite exact ID-urile JUnit, observațiile neutre și sigiliile originale ale octeților înaintea păstrării invocărilor trecute.
@@ -128,8 +130,10 @@ Runnerul înregistrează identitatea compilatorului, admiterea cache-ului și si
 flowchart LR
     CHECKPOINT[Checkpoint JUnit original] -->|leagă| ADMIT[Admiterea sursei și dovezilor]
     ADMIT -->|păstrează| PASS[Comparații originale trecute]
-    ADMIT -->|selectează| RETRY[ID-uri eșuate sau incomplete]
-    RETRY -->|execută| JUNIT[Rezultate JUnit proaspete]
+    ADMIT -->|selectează ID-urile cunoscute| RETRY[ID-uri eșuate sau incomplete]
+    ADMIT -->|descoperire în curs| DISCOVER[Containere de metodă]
+    DISCOVER -->|înregistrează cazurile| JUNIT[Rezultate JUnit proaspete]
+    RETRY -->|execută| JUNIT
     PASS -->|furnizează| REPORT[Extent reconciliat]
     JUNIT -->|furnizează| REPORT
 ```
@@ -139,8 +143,10 @@ flowchart LR
 
 - Invocările finalizate păstrează intrările neutre, comparațiile evaluate, temporizarea originală a fazelor și diagnosticele în fișiere de captură imuabile.
 - Un checkpoint JUnit independent sigilează acei octeți după evenimentele de înregistrare și rezultat.
-- Reluarea execută numai ID-urile unice nerezolvate.
-- Descoperirea suitei curente admite populația originală, inclusiv identitățile parametrizate și imbricate; populațiile dinamice necunoscute, capturile lipsă, schimbările sursei și erorile responsabilului refuză reluarea.
+- Cu un checkpoint complet se execută numai ID-urile nerezolvate. Descoperirea verifică testele statice, inclusiv cele imbricate, și containerele identităților parametrizate.
+- Cu un checkpoint incomplet, descoperirea curentă admite capturile PASS statice sigilate după ID. Reluarea selectează ID-urile statice rămase și containerele de metodă care mai pot înregistra cazuri.
+- Un caz dinamic observat înaintea unui checkpoint incomplet se execută odată cu containerul său. Recipisa finală cere finalizarea fiecărui container selectat, apariția tuturor ID-urilor restante și apartenența noilor ID-uri la containerele selectate.
+- Capturile lipsă, sursa schimbată, identitățile străine și erorile de container blochează admiterea.
 - [Publicatorul](../../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republică valorile originale admise prin Reporting, alături de rezultatele proaspete ale reluării.
 - O reluare eșuată rămâne FAIL; raportul original nu este editat niciodată.
 - Extent-ul canonic rămâne autonom, cu valori complete și hash-urile provenienței.

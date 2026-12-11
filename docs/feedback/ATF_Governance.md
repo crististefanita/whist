@@ -68,6 +68,8 @@ testChanges:
 - **Închis — diferență Git reală pentru un cititor.** Calificarea pleacă de la dosarul publicat 0.29.0, sub aceeași topologie. Registrul noii ediții arată responsabilii atinși de diff și hash-urile recipiselor și rapoartelor preluate. [Dovezi și selecție](../../release/README.md)
 - **Închis — căile lansatorului pe Windows.** Checkpointul reîncearcă aceeași înlocuire atomică la o blocare tranzitorie. Blocarea persistentă păstrează ultimul checkpoint. Rularea din rădăcina Windows compactă verifică hash-ul fixture-ului original, raportul și identitățile reluate. [Dovezile candidatului](../../release/README.md)
 
+- **Închis — PASS statice după întreruperea descoperirii.** Un JVM copil se oprește după șapte PASS statice, înainte de descoperirea cazurilor parametrizate. Reluarea păstrează cele șapte capturi și execută cazurile eșuate, întrerupte și nou descoperite. [Contractul de reluare](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
+
 ## Proprietatea uneltelor de release și semnarea locală
 
 [Uneltele de livrare](../../release-tools/README.md) dețin politica de livrare, semnarea și adaptoarele de publicare. [Executarea calificării](../testing/execution/ATF_QualificationExecution.md) deține pregătirea izolată, preflight-ul și erorile jurnalului; acestea sunt contracte implementate, nu lucrări deschise.
@@ -77,12 +79,59 @@ Declarația RAG-37 de mai jos rămâne acoperire de regresie întreținută; rez
 - **Închis — RAG-42.** [Proveniența componentelor după publicare](../testing/execution/ATF_ReleaseEvidence.md#post-publication-component-provenance) și [sigiliul dosarului publicat](../platform/ATF_ReleaseRetention.md#sigilarea-publicării-înaintea-inventarului) definesc verificările menținute pentru reutilizare și conținutul publicat.
 - **Închis — întreruperea push-ului atomic.** Proba cu server Git simulat acoperă răspunsul pierdut, reluarea cu referințe neschimbate și conflictul. [Procedura de publicare](../platform/ATF_ReleaseRetention.md#reconcile-interrupted-push)
 - **Închis — predarea evaluării Windows din RAG-21.** Reluarea păstrează verdictul scris înaintea recipisei 02, preia recipisa 01 și execută doar evaluarea și verificarea. [Contractul de reluare](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
+- **Închis — inițializarea încercării RAG-21.** Lipsa fișierului `run.json` oprește reluarea înaintea oricărei etape. A doua inițializare păstrează lanțul existent de recipise. [Contractul de reluare](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 
 <details>
 <summary><strong>Admiterea schimbărilor pentru aceste controale</strong></summary>
 
 ```yaml
 testChanges:
+  - id: WHIST-0293-PARTIAL-DISCOVERY-EN
+    status: ACTIVE
+    base: 07fb324f81ccda594ead21cd3c489cd7ea22331f
+    expires: 2027-01-03
+    reason: Reuse the seven sealed static successes and run only failed, interrupted and newly discovered cases after a JVM halt.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#partialDiscoveryKeepsSevenPassingBodiesAndRunsOnlyUnresolvedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentExecutionListener.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0293-ATTEMPT-IDENTITY-EN
+    status: ACTIVE
+    base: 07fb324f81ccda594ead21cd3c489cd7ea22331f
+    expires: 2027-01-03
+    reason: Refuse implicit initialization during resume and duplicate initialization after partial RAG admission.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#resumeRequiresAnExistingAttemptAndInitCannotRestartIt -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+  - id: WHIST-0293-PARTIAL-DISCOVERY-RO
+    status: ACTIVE
+    base: 1ec90abd04f4d1e8ffbc4b87fc772bf815277172
+    expires: 2027-01-03
+    reason: Reuse the seven sealed static successes and run only failed, interrupted and newly discovered cases after a JVM halt.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#partialDiscoveryKeepsSevenPassingBodiesAndRunsOnlyUnresolvedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentExecutionListener.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0293-ATTEMPT-IDENTITY-RO
+    status: ACTIVE
+    base: 1ec90abd04f4d1e8ffbc4b87fc772bf815277172
+    expires: 2027-01-03
+    reason: Refuse implicit initialization during resume and duplicate initialization after partial RAG admission.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#resumeRequiresAnExistingAttemptAndInitCannotRestartIt -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
   - id: WHIST-0291-READER-EN
     status: ACTIVE
     base: 5a17bef5d36d620098bc2d26aef98097010f0427

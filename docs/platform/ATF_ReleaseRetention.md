@@ -44,6 +44,17 @@ release/
 - Dosarul păstrează raportul canonic și numai dovezile ori diagnosticele auxiliare justificate pentru APK. [Contractul predării](../testing/reporting/ATF_Handoff.md#livrabil-compact-și-excepții) cere eliminarea copiilor deja încorporate și păstrarea dovezii unice până la publicarea completă. Un rezultat omis sau blocat rămâne explicit; nu se preia automat verdictul altei versiuni.
 - Build-urile, candidații intermediari și diagnosticele istorice rămân în TMP sau în arhiva externă. [Strategia comună](../testing/README.md) rămâne independentă de versiune.
 
+### Pornirea dintr-un checkout curat
+
+| Intrare | Sursă |
+| --- | --- |
+| Cod, ediții de documentație și taguri | Preluați `main`, `main_RO` și tagurile edițiilor păstrate din `origin`. Verificați checkout-ul live față de aceste referințe înainte de pregătirea candidatului. |
+| Rezultate de componentă reutilizabile | Transmiteți dosarul publicat `release/<version>/reports/component` la `-ReuseFrom`. Admiterea verifică recipisele, proveniența și octeții rapoartelor. |
+| Identitate de semnare și unelte | Folosiți identitatea de semnare păstrată în checkout-ul live, SDK-ul și uneltele configurate. Cheile rămân în afara Git și a spațiului de pregătire. |
+| Calificare întreruptă | Folosiți `-ResumeFrom` cu încercarea originală și intrările fixate. Un spațiu gol permite o calificare nouă, pornind de la ediția publicată. |
+
+[Fluxul de calificare](../testing/execution/ATF_ReleaseEvidence.md#resume-with-the-published-baseline) · [Continuitatea semnării](../../release-tools/README.md)
+
 ## Înlocuire și recuperare
 
 ### Dovezi Web independente

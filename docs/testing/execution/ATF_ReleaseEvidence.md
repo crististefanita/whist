@@ -168,7 +168,9 @@ flowchart LR
     STATE -->|Grup absent| ARCHIVE[Compară release-ul anterior cu diff-ul]
     ARCHIVE -->|PASS și intrări identice| KEEP
     ARCHIVE -->|Intrări afectate sau dovadă lipsă| RUN[Execută grupul selectat]
-    RETRY -->|Populație și capturi Maven complete| FAILS[Execută identitățile rămase]
+    RETRY -->|Capturi Maven admise| FAILS[Execută identitățile rămase]
+    RETRY -->|Descoperire încă deschisă| DISCOVER[Descoperă cazurile rămase]
+    DISCOVER -->|Adaugă ID-uri din containerele admise| FAILS
     RETRY -->|Checkpoint al invocărilor absent| RUN
 ```
 
@@ -176,6 +178,7 @@ flowchart LR
 <summary><strong>Legendă — Dovezile release-ului și ale candidatului</strong></summary>
 
 - Un grup încercat rămâne legat de rezultatul candidatului. Un PASS din release-ul anterior nu poate înlocui eșecul sau capturile parțiale.
+- Pe același snapshot, [reluarea invocărilor](ATF_CollectionExecution.md#invocation-recovery) păstrează capturile PASS statice și când descoperirea cazurilor dinamice a fost întreruptă.
 - La o schimbare exclusiv de versiune, reconstruiește exact build-ul ediției anterioare. Dacă ea a calificat deja o dovadă mai veche, verifică hash-urile inventarului originii, ale provenienței, recipisei și raportului. Excepția acoperă numai declarația Android de versiune.
 - Reluarea checkpoint-ului 0.28.0 a admis din 0.27.0 opt grupuri Gradle cu 686 de cazuri. Două colecții cu eșecuri ale candidatului au rămas în selecția de recuperare.
 

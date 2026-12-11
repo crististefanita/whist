@@ -57,7 +57,7 @@ public final class RecoveryPublication {
             if(all.put(row.id(),capture)!=null) throw InvocationRecovery.invalid("DUPLICATE_RETRY",row.id());
         }
         var ordinals=new HashMap<String,Integer>();var ordered=new ArrayList<CapturedInvocation>();
-        for(var row:plan.original()) {
+        for(var row:plan.reconcile(executed)) {
             var value=Objects.requireNonNull(all.get(row.id()));
             String key=value.identity().testPackage()+"/"+value.identity().testClass()+"/"+value.identity().method();
             int ordinal=ordinals.merge(key,1,Integer::sum);
@@ -78,6 +78,7 @@ public final class RecoveryPublication {
                 +"The original failure is never edited or presented as an original PASS.\n");
         evidence.add(Map.of("path","README.md","sha256",ComponentCaptureJournal.sha256(Files.readAllBytes(output.resolve("README.md")))));
         return Map.of("schemaVersion",1,"originalCheckpointSha256",plan.checkpointSha256(),
+                "originalPopulationComplete",plan.populationComplete(),"rediscoveredContainers",plan.discoverContainers(),
                 "reusedInvocationIds",plan.reused().stream().map(CapturedInvocation::id).toList(),
                 "executedInvocationIds",executed.stream().map(Invocation::id).toList(),"artifacts",evidence);
     }

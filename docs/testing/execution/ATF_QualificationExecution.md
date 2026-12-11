@@ -127,8 +127,9 @@ node $Shadow --resume $Checkpoint @Inputs
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    RUN["Aceeași rulare și intrări"] -->|verifică recipisele| CHAIN["Lanț de recipise"]
-    CHAIN -->|respinge modificări sau goluri| STOP["Refuz"]
+    RUN["Reluare cu intrări fixate"] -->|run.json există| CHAIN["Lanț de recipise"]
+    RUN -->|run.json lipsește| STOP["Refuz"]
+    CHAIN -->|respinge modificări sau goluri| STOP
     CHAIN -->|programează etapele lipsă| PENDING["Etape rămase"]
     PENDING -->|admite verdictul| END["Verdict consultativ"]
     CHAIN -->|reutilizează lanțul complet| END
@@ -139,6 +140,7 @@ flowchart LR
 <summary><strong>Legendă — recipise, planificare și decizie</strong></summary>
 
 - Lanțul începe la etapa 01. Fiecare recipisă leagă etapa ei, ID-ul rulării și hash-ul înregistrării precedente, pornind de la `run.json`.
+- Inițializați explicit o rădăcină externă nouă. `--resume` cere `run.json` și oprește înainte de execuție o încercare lipsă sau ștearsă. Inițializarea refuză o identitate existentă și o păstrează intactă.
 - Reluarea verifică identitatea intrărilor, jurnalele etapelor (stdout și stderr) și SHA-256 exact al fișierului `verdict.json` după admiterea etapei de evaluare.
 - LangGraph programează începând cu prima etapă fără recipisă. Un lanț complet și valid returnează verdictul admis fără să execute comenzi de etapă.
 - Dacă o întrerupere lasă `verdict.json` înaintea recipisei 02, reluarea păstrează acei octeți în `unadmitted-verdict-*.json` și execută evaluatorul. Recipisa 02 și hash-ul exact al verdictului guvernează reutilizarea.
@@ -148,7 +150,7 @@ flowchart LR
 
 | Recipise admise la reluare | Etapa următoare din `Invoke-ReleaseRag.ps1` | Recipisă scrisă |
 | --- | --- | --- |
-| Lanț gol | `admit-evidence` execută Java `verify-evidence`. | `01-admit-evidence.json` |
+| Doar identitatea rulării | `admit-evidence` execută Java `verify-evidence`. | `01-admit-evidence.json` |
 | Până la 01 inclusiv | `evaluate` execută Node și scrie `verdict.json`. | `02-evaluate.json` |
 | Până la 02 inclusiv | `verify-verdict` execută Java `verify-rag` pe aceiași octeți. | `03-verify-verdict.json` |
 | Până la 03 inclusiv | Returnează verdictul admis. | Reutilizează lanțul. |
@@ -166,6 +168,7 @@ flowchart LR
 <summary><strong>Comenzi — pregătirea și reluarea pilotului Windows</strong></summary>
 
 - Folosiți un checkout curat la un commit fixat, o copie externă a pilotului cu SDK-ul fixat și un director extern gol pentru fiecare probă.
+- Pentru repetarea unui experiment încheiat, folosiți o rădăcină nouă. Pentru continuare, păstrați aceeași rădăcină și transmiteți `--resume`.
 - Fixați candidatul original, copia surselor și planul de calificare. Păstrați toate argumentele de intrare la fiecare reluare.
 - Adăugați `--github-retention-file` pentru un dosar publicat și `--maven` pentru a selecta alt executabil Maven.
 

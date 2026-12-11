@@ -55,7 +55,10 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
   if (stopAfter !== undefined && !stages.slice(0, -1).includes(stopAfter)) throw new Error('RELEASE_RECOVERY_STOP_BOUNDARY');
   const runFile = join(root, 'run.json');
   const runBinding = { kind: 'WHIST_LANGGRAPH_RELEASE_FLOW', root, binding };
-  if (!resume || !await exists(runFile)) {
+  const initialized = await exists(runFile);
+  if (resume && !initialized) throw new Error('RELEASE_RECOVERY_RUN_REQUIRED');
+  if (!resume && initialized) throw new Error('RELEASE_RECOVERY_RUN_ALREADY_INITIALIZED');
+  if (!resume) {
     if (await exists(join(root, 'verdict.json'))) throw new Error('RELEASE_RECOVERY_PREEXISTING_VERDICT');
     for (const [index, stage] of stages.entries()) {
       if (await exists(join(root, stageFilename(index, stage)))) throw new Error('RELEASE_RECOVERY_PREEXISTING_RECEIPT');
