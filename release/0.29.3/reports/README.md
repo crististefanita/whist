@@ -55,3 +55,4 @@ flowchart LR
 - [Clean-checkout observations](diagnostics/bootstrap-reproducibility.json) · [Source reconstruction](diagnostics/source-reconstruction.json)
 - [Interruption recovery](diagnostics/interruption-recovery.json) · [Formatting recovery](diagnostics/formatting-recovery.json) · [Final restart](diagnostics/final-restart.json)
 - [Qualification execution](../../../docs/testing/execution/ATF_QualificationExecution.md)
+- [Shared testing strategy](../../../docs/testing/README.md)
