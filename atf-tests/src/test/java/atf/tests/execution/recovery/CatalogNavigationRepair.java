@@ -23,7 +23,7 @@ final class CatalogNavigationRepair {
     static final String SUITE = "atf.tests.suites.components.AtfDocumentationComponentSuite";
     private static final String STRATEGY = "- [Shared testing strategy](../../../docs/testing/README.md)";
     private static final String ROOT_DOC = "atf.tests.governance.documentation.";
-    private static final Set<String> REVIEWED_CLOSURES = Set.of("a4fce5d26ed0bd1029db232990e3bcd52daa8c71c4724daf4729736493ccc5d1", "0d3f90d7a954f75f30d18a9648e9d08d6308bcd3db6ab49b0a9ccd726bdd45f0");
+    private static final Set<String> REVIEWED_CLOSURES = Set.of("a4fce5d26ed0bd1029db232990e3bcd52daa8c71c4724daf4729736493ccc5d1", "166d77ec5fad6ff2a6a0d1aed4be55b34f138b564c967935642af74a3235008e");
 
     // Each entry was reviewed against the sealed suite and its shared helpers. Excluded methods read live or unreviewed inputs.
     private static final Map<String,Set<String>> CATALOG_READERS = Map.ofEntries(
