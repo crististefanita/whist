@@ -1,0 +1,11 @@
+{
+  "version": "0.29.6",
+  "mode": "changes",
+  "previousVersion": "0.29.5",
+  "points": [
+    "Use a reviewed dependency profile to retain unaffected assertions after a catalog navigation repair.",
+    "Recalculate every invocation decision during LangGraph evaluation using the original checkpoint and the sealed profile.",
+    "Publish the signed test APK with the historical selection and a focused retry receipt."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/302eb4d74f71d68f387497fe9b168e94052a0b27/release/0.29.6/reports/README.md"
+}

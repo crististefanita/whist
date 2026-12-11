@@ -1,0 +1,46 @@
+{
+  "identity" : {
+    "testClass" : "DocumentationPolicyGovernanceTest",
+    "testPackage" : "atf.tests.governance.documentation",
+    "scenario" : "externalAndNonCanonicalPagesDestinationsRemainSubjectToProseRules()",
+    "method" : "externalAndNonCanonicalPagesDestinationsRemainSubjectToProseRules",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "externalAndNonCanonicalPagesDestinationsRemainSubjectToProseRules [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:externalAndNonCanonicalPagesDestinationsRemainSubjectToProseRules()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "externalAndNonCanonicalPagesDestinationsRemainSubjectToProseRules()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · DocumentationPolicyGovernanceTest.java:63",
+      "expected" : "[Joacă](https://other.github.io/atf_j4/)",
+      "actual" : "[Joacă](https://other.github.io/atf_j4/)",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · DocumentationPolicyGovernanceTest.java:63",
+      "expected" : "[Joacă](https://owner.github.io/atf_j5/)",
+      "actual" : "[Joacă](https://owner.github.io/atf_j5/)",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · DocumentationPolicyGovernanceTest.java:63",
+      "expected" : "[Joacă](https://owner.github.io/atf_j4/other)",
+      "actual" : "[Joacă](https://owner.github.io/atf_j4/other)",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · DocumentationPolicyGovernanceTest.java:63",
+      "expected" : "[Joacă](https://owner.github.io/atf_j4/?preview=1)",
+      "actual" : "[Joacă](https://owner.github.io/atf_j4/?preview=1)",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 12487200,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}
