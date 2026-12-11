@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "gitRemote": "isolated local bare repository",
+  "first": {
+    "status": "PUSHED",
+    "attempts": 1,
+    "refs": [
+      {
+        "destination": "refs/heads/main",
+        "target": "b3a91ce888b167e2f4778a180f6f019298bf7606"
+      },
+      {
+        "destination": "refs/tags/v0.29.1",
+        "target": "5c17008724a9d6b167c476d12d914c6eeb5f372f"
+      }
+    ]
+  },
+  "replay": {
+    "status": "ALREADY_APPLIED",
+    "attempts": 0,
+    "refs": [
+      {
+        "destination": "refs/heads/main",
+        "target": "b3a91ce888b167e2f4778a180f6f019298bf7606"
+      },
+      {
+        "destination": "refs/tags/v0.29.1",
+        "target": "5c17008724a9d6b167c476d12d914c6eeb5f372f"
+      }
+    ]
+  }
+}
