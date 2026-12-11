@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "sourceCommit": "4303cac2f66ea0d42783cd3c8c25fb096cedac7a",
+  "baselineSourceCommit": "aee7652c7283a95146890b1c4c1fb33e5cd1d723",
+  "baselineInventorySha256": "20621b19a6b17c10224dbba964b478355f94c1c5913fd5ccaf4089ae0300f9e2",
+  "firstScope": [
+    "atf-tests",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "release-tools",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "restored": [
+    {
+      "path": ".github/workflows/whist-documentation-editions.yml",
+      "gitBlob": "3f0a50ff1c9e8694b55bb124bc0075c059c04407",
+      "initialSha256": "478a1bf5335c973837d48a79794331018b8c266ddfdf56f3dc1f9aec6eec948f",
+      "reconstructedSha256": "8524ac45215f92c9e9f75fcabb14effabd961c2a455504f53f610dbcde3a255c",
+      "recipe": {
+        "kind": "LF"
+      },
+      "method": "LF"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java",
+      "gitBlob": "f90d20d1d0f21484603a2e7fb28eb4a830618b04",
+      "initialSha256": "509ce71df8dc0225065de7b85a25c1f8581550f51a0271a420a0c4b610352ebc",
+      "reconstructedSha256": "4360332aa6882ad269dbb3ec7ed81aeaac4b93040bf3dc07f88c3b2ef9c23a2f",
+      "recipe": {
+        "kind": "LF"
+      },
+      "method": "LF"
+    },
+    {
+      "path": "atf-tests/tools/audit-retained-release.mjs",
+      "gitBlob": "4806df651ea7f769cb63a67066b3bafb4cc26ecd",
+      "initialSha256": "af6f920827d463d384024f15bc2ff91005219f3ce31a6983097ecd8186bdce6e",
+      "reconstructedSha256": "873a91015a42e8c98bb9ae5cab5e86ceeb5e5dd0f8a8c462f3212c5ed4cd7229",
+      "recipe": {
+        "kind": "LF"
+      },
+      "method": "LF"
+    },
+    {
+      "path": "atf-tests/tools/check-current-documentation-editions.mjs",
+      "gitBlob": "6d0547ba76feaba86fa03e5d8153cfb60c552063",
+      "initialSha256": "076e77df2d844ac77ba8cfcc5b40cc0f94611ddbadbb8aef52dcd730df568ddb",
+      "reconstructedSha256": "23c050cc8756a55d2b63eb0c60e94a6570470ae63cbedd0bfde38f1bf50983e7",
+      "recipe": {
+        "kind": "LF"
+      },
+      "method": "LF"
+    },
+    {
+      "path": "atf-tests/tools/check-current-documentation-editions.test.mjs",
+      "gitBlob": "a06efba263f45ca948bdab2eaa7145460d4e54be",
+      "initialSha256": "547f59b0b4f0eac9035fab43344156d37bdd58f28fc45f8a6f5cb99c9d9e2f95",
+      "reconstructedSha256": "9f6ead51ae6248de9209dda052a20448977eba52cf38543687c6a93fdc55a89f",
+      "recipe": {
+        "kind": "LF"
+      },
+      "method": "LF"
+    },
+    {
+      "path": "scripts/run-component-suites.ps1",
+      "gitBlob": "f7de05901c986de07bab5586e351f78d0edd5880",
+      "initialSha256": "96f76e0389cfa7118694f26152f8b9f252fbecb3934dde6b496d807b98c0e1d6",
+      "reconstructedSha256": "7f736ce3354a5204784aff4750c649a5c71fd42bae308acb7a39be146c7e1b23",
+      "recipe": {
+        "kind": "MIXED",
+        "crlfBits": "//////////////////////////////////////////////////////////////////////////8//v///////////38="
+      },
+      "method": "one verified range 455-457"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/score-artifact.gradle",
+      "gitBlob": "07c2e1d4e66393b96fbe1c08bd9dcfb5106fac2b",
+      "initialSha256": "7e65a8dcf0b48a67dbad4d38943eef724653e6c510226929374bded1b3a4718f",
+      "reconstructedSha256": "ab861a86407725273bb9d7bff5ff9f13d5f8710ec95b9a3a5ab607b8c96db06e",
+      "recipe": {
+        "kind": "MIXED",
+        "crlfBits": "AAAAAAAAAAAAgA=="
+      },
+      "method": "one verified range 80-80"
+    }
+  ],
+  "unresolved": [],
+  "originalCandidateSourceCommit": "db414fd839b9e4b4201a832e4f26713973be7cf5"
+}
