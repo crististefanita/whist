@@ -89,6 +89,8 @@ După fixarea dosarului, [înregistrați integritatea](ATF_AndroidDelivery.md#in
 - **Dezvoltare paralelă:** poate continua după fixarea candidatului. Inventariați fișierele ulterioare în `source-freeze.json` și păstrați arhiva surselor calificate cu hash și CRC; publicarea trebuie legată de acel snapshot. Un commit care include cod nou nu preia automat calificarea APK-ului anterior.
 - **Comparație live:** identificați momentul observației și confruntați întreaga populație: fișiere modificate, adăugate și șterse. Manifestul snapshot-ului rămâne neschimbat; actualizarea comparației nu reconstruiește retrospectiv un alt APK sau alte rezultate.
 
+Indexul rapoartelor păstrate și dosarul nou trimit la [strategia comună de testare](../testing/README.md). Calificarea verifică navigarea sigilată înainte de execuție și din nou în RAG. Catalogul final păstrează fiecare commit de audit în istoricul lui `main`, astfel încât legătura prin hash rămâne accesibilă.
+
 ## Pregătire și livrare
 
 ```mermaid

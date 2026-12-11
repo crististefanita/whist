@@ -248,6 +248,36 @@ flowchart LR
 
 Profilul inițial acoperă registrul, metadatele reviziei și numai adăugarea sau eliminarea de linii goale în cele două fișiere lansator verificate. Scanările surselor live și cazurile dinamice se execută. RAG verifică `attempts/source-repair.json` față de surse, checkpointul original și ID-urile reconciliate.
 
+<a id="select-invocations-after-a-catalog-navigation-repair"></a>
+
+## Selectarea invocărilor după o corecție de navigare în catalog
+
+Folosiți încercarea originală și sursele fixate prin aceleași opțiuni `-RepairFrom` și `-RepairSourceRoot`. Lansatorul compară inventarele de release atunci când hash-urile surselor coincid. Domeniul verificat admite adăugarea legăturii lipsă către strategie în indexul rapoartelor active și actualizarea intrării sale din inventar.
+
+~~~mermaid
+flowchart LR
+    OLD["Checkpoint și catalog originale"] -->|leagă| DIFF["Verifică două fișiere schimbate"]
+    DIFF -->|admite PASS din fixture| KEEP["Comparații păstrate"]
+    DIFF -->|selectează FAIL și cititorii| RUN["Rezultate JUnit proaspete"]
+    DIFF -->|refuză schimbări necunoscute| FULL["Suita completă de documentație"]
+    KEEP -->|publică| EXTENT["Extent canonic"]
+    RUN -->|publică| EXTENT
+    FULL -->|publică| EXTENT
+~~~
+
+<details>
+<summary><strong>Legendă — corecție de catalog</strong></summary>
+
+- Indexul de release, sursele, identitatea APK-ului și restul dosarului trebuie să coincidă.
+- Parametrii verificați ai fixture-urilor își păstrează ID-urile JUnit. Cititorii catalogului și cazurile nerezolvate se execută.
+- Dosarul leagă hash-urile ambelor inventare, diff-ul fișierelor și fiecare decizie JUnit.
+
+</details>
+
+O captură lipsă, un diff străin sau un profil neverificat selectează suita completă. [Fluxul de calificare](ATF_QualificationExecution.md#rag-verdict-recovery) consumă recipisa reconciliată.
+
+
+
 ## Readmiterea după editări concurente ale documentației
 
 Verificarea finală a snapshot-ului poate respinge un agregat chiar dacă au trecut colecțiile sale izolate. Readmiterea păstrează acel `FAIL` original; admite separat fiecare responsabil promovat, pe baza intrărilor livrate. Nu rescrie agregatul, identitățile invocărilor, receipt-urile execuțiilor sau octeții Extent.

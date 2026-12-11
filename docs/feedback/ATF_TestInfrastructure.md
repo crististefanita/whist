@@ -51,6 +51,8 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 ## OPS-02 Păstrează dovezile componentelor între continuări
 
+- **Continuare după corecția catalogului.** În 0.29.4, legătura lipsă către strategie a selectat din nou documentația. Cele 209 PASS și un FAIL arată unde contează selecția pe test. Corecția verifică indexul activ și propria intrare din inventar. [Corecția de catalog](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
+
 - **Continuare la nivel de invocare.** În 0.29.3, corecția surselor a selectat 514 invocări din trei colecții. Patru eșuaseră și 510 trecuseră.
 - O repornire ulterioară pe snapshotul corectat a executat zero invocări. Pe inventarele și ID-urile JUnit originale, noua selecție indică 39 pentru reutilizare, 370 pentru execuție fără domeniu de dependențe verificat, 101 pentru descoperire dinamică și patru pentru eșec.
 - Comparația istorică folosește recipisele publicate. Păstrarea comparațiilor într-o rulare cere și capturile originale. [Regulile pe invocări](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-reviewed-source-repair)

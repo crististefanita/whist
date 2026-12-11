@@ -1,3 +1,4 @@
+import {linksToTestingStrategy} from './release-report-navigation.mjs';
 import {atfCollections, atfComponentGroups, hasAtfCollections, releaseSnapshotRequired} from './atf-component-ownership.mjs';
 import {verifyQualificationContext} from './component-qualification-context.mjs';
 import {verifyComponentReuseBinding} from './component-reuse-binding.mjs';
@@ -657,6 +658,17 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
     } catch (error) { payloadOkay = false; payloadProblem = [error.message]; }
   }
   if (!Array.isArray(payloadEntries) || payloadEntries.length === 0) payloadProblem = ['integrity.files is missing or empty.'];
+  if (releaseVersionAtLeast(manifest.release?.versionName ?? '0.0.0','0.29.5')) {
+    const navigation = 'reports/README.md';
+    payloadProblem ??= [];
+    const guide = await regularFile(candidate,navigation).then(file => fs.readFile(file)).catch(error => {
+      payloadProblem.push('REPORT_STRATEGY_MISSING: ' + error.message);
+      return null;
+    });
+    if (guide && !linksToTestingStrategy(guide.toString('utf8')))
+      payloadProblem.push('REPORT_STRATEGY_LINK: ' + navigation);
+    payloadOkay = payloadOkay && Boolean(guide) && !payloadProblem.length;
+  }
   recordCheck('PAYLOAD_INTEGRITY', payloadOkay, payloadOkay ? 'The candidate inventory and SHA-256 match the receipt.' : 'Receipt-ul nu descrie exact payload-ul existent.', evidence('/integrity'), payloadProblem ?? []);
 
   let sourceOkay = false, inputDoc, inputRel = manifest.source?.inputManifest;

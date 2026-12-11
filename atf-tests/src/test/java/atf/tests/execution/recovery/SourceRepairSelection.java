@@ -34,7 +34,7 @@ final class SourceRepairSelection {
             "atf.tests.governance.source.changes.TestChangeSelectorComponentTest", "230f7af3bb73b6f695b4d4dc510b7809979c07da09015fb302e30f6ac08c9699",
             "atf.tests.governance.source.spacing.JavaMethodSpacingComponentTest", "2969963ad3c3e17a2570c668bf95ce6846cb69af0713e63b41f3e3a688e9a6c5");
 
-    private static final Set<String> REVIEWED_CLOSURES = Set.of("c5f6c85999e082c4d8153a3a34b1e7545d74a920835aff34cf90964f56767ea8", "9f497a85212d947aa308354604c6410258922f3bad94d1ec19dd8a61cc7e9501");
+    private static final Set<String> REVIEWED_CLOSURES = Set.of("c5f6c85999e082c4d8153a3a34b1e7545d74a920835aff34cf90964f56767ea8", "9f497a85212d947aa308354604c6410258922f3bad94d1ec19dd8a61cc7e9501", "678f68ae9e307bbed58ace828cb025b602220ebfc046b355c9aa2dcfa5c3b349");
 
     record Scope(Map<String,String> inputs, List<Map<String,String>> changes, String previousSha, String currentSha) {
         String decision(Invocation row) {
@@ -80,7 +80,7 @@ final class SourceRepairSelection {
         var closure = new StringBuilder();
         after.forEach((name,sha) -> {
             if (!name.endsWith(".md") && !EDITORIAL.contains(name) && !FORMATTING.contains(name)
-                    && !name.equals(JAVA + "atf/tests/execution/recovery/SourceRepairSelection.java"))
+                    && !Set.of("SourceRepairSelection.java","CatalogNavigationRepair.java").contains(Path.of(name).getFileName().toString()))
                 closure.append(name).append('\t').append(sha).append('\n');
         });
         String closureSha = ComponentCaptureJournal.sha256(closure.toString().getBytes(StandardCharsets.UTF_8));
@@ -89,7 +89,7 @@ final class SourceRepairSelection {
         return new Scope(Map.copyOf(after), List.copyOf(changes), previousSha, currentSha);
     }
 
-    private static Map<String,String> inventory(Path file, String expected, ObjectMapper json) throws IOException {
+    static Map<String,String> inventory(Path file, String expected, ObjectMapper json) throws IOException {
         ComponentCaptureJournal.direct(file);
         byte[] bytes = Files.readAllBytes(file);
         if (!ComponentCaptureJournal.sha256(bytes).equals(expected)) throw InvocationRecovery.invalid("REPAIR_INVENTORY_HASH", "");
@@ -104,7 +104,7 @@ final class SourceRepairSelection {
         return result;
     }
 
-    private static String verifiedSource(Path root, String file, String sha) throws IOException {
+    static String verifiedSource(Path root, String file, String sha) throws IOException {
         Path source = root.resolve(file);
         ComponentCaptureJournal.direct(source);
         byte[] bytes = Files.readAllBytes(source);
