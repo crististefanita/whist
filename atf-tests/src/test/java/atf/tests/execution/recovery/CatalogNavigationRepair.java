@@ -22,58 +22,77 @@ import org.junit.platform.engine.UniqueId;
 final class CatalogNavigationRepair {
     static final String SUITE = "atf.tests.suites.components.AtfDocumentationComponentSuite";
     private static final String STRATEGY = "- [Shared testing strategy](../../../docs/testing/README.md)";
-    private static final String ROOT_DOC = "atf.tests.governance.documentation.";
-    private static final Set<String> REVIEWED_CLOSURES = Set.of("a4fce5d26ed0bd1029db232990e3bcd52daa8c71c4724daf4729736493ccc5d1", "166d77ec5fad6ff2a6a0d1aed4be55b34f138b564c967935642af74a3235008e");
-
-    // Each entry was reviewed against the sealed suite and its shared helpers. Excluded methods read live or unreviewed inputs.
-    private static final Map<String,Set<String>> CATALOG_READERS = Map.ofEntries(
-            Map.entry(ROOT_DOC + "DocumentationAnchorGovernanceTest", Set.of()),
-            Map.entry(ROOT_DOC + "language.DocumentationLanguageComponentTest", Set.of()),
-            Map.entry(ROOT_DOC + "language.DocumentationTerminologyComponentTest", Set.of()),
-            Map.entry(ROOT_DOC + "ownership.DocumentationOwnershipComponentTest", Set.of("projectMechanismsHaveOneOwnerAndDirectReturnRoutes")),
-            Map.entry(ROOT_DOC + "DocumentationReadmeStructureGovernanceTest", Set.of("ownerDocumentsKeepAReadableStableShape", "mainGameSectionUsesTheSharedBrowserActionLabel")),
-            Map.entry(ROOT_DOC + "DocumentationDiagramGovernanceTest", Set.of("nonRootReadmeDiagramsKeepTheDocumentedVisualContract")),
-            Map.entry(ROOT_DOC + "feedback.FeedbackIndexGovernanceTest", Set.of("projectFeedbackIndexHasUniqueOrderedScoresAndExistingOwnerLinks")),
-            Map.entry(ROOT_DOC + "strategy.TestingStrategyGovernanceTest", Set.of("oneStrategyOwnerServesAllReleasesAndGenericTestingGuides", "everyDeclaredTestRootHasAnExplanationLinkedToTheSameStrategy")),
-            Map.entry(ROOT_DOC + "release.ReleaseArtifactLayoutGovernanceTest", Set.of("registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes",
-                    "theGameSectionHasOnlyTheDirectApkAndTheOnlineGame", "theMainReadmeOmitsRawApkDigestWhileTheVersionManifestRetainsIt",
-                    "theMainReadmeAlwaysTargetsTheCurrentVersionLocallyThenOnGitHub", "theTestingStrategyLinksTheCatalogWithoutFixingAReleaseOrItsResults")),
-            Map.entry(ROOT_DOC + "release.ReleaseEvidenceRetentionGovernanceTest", Set.of("activeReleasesDoNotRetainExactCopiesOfImagesAlreadyEmbeddedInTheirHtml", "releasePayloadDisablesGitTextConversionForEveryRegisteredFile")),
-            Map.entry(ROOT_DOC + "release.ReleasePresentationGovernanceTest", Set.of("everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset", "currentPublisherNotesUseTheCanonicalValidatorAndRetainTheAuditLink")),
-            Map.entry("atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest", Set.of("iosWorkflowRunsOnTheOfficialMainBranch", "releaseGuidanceAndRepositoryDocumentsUseMainWithoutStaleBranchTargets")),
-            Map.entry("atf.tests.governance.configuration.ConfigurationLocationComponentTest", Set.of()));
+    static final String PROFILE_PATH = "config/atf-catalog-repair-profile.json";
 
     record Scope(String sourceSha, String beforeSha, String afterSha, String previousInventory,
-                 List<Map<String,String>> changes) {
+                 List<Map<String,String>> changes, Profile profile) {
         Map<String,Object> receipt(List<Invocation> original) {
-            return Map.of("schemaVersion",1,"kind","COMPONENT_CATALOG_NAVIGATION_REPAIR","sourceSha256",sourceSha,
+            return Map.of("schemaVersion",2,"kind","COMPONENT_CATALOG_NAVIGATION_REPAIR","sourceSha256",sourceSha,
                     "previousReleaseSha256",beforeSha,"currentReleaseSha256",afterSha,"previousInventoryBase64",previousInventory,
-                    "changes",changes,"decisions",original.stream().map(row -> Map.of("id",row.id(),"decision",decision(row))).toList());
+                    "changes",changes,"profileBase64",profile.originalBase64(),
+                    "decisions",original.stream().map(row -> Map.of("id",row.id(),"decision",profile.decision(row))).toList());
         }
     }
 
-    static String decision(Invocation row) {
-        if (!row.outcome().equals("PASS")) return "RUN_" + row.outcome();
-        var segments = UniqueId.parse(row.id()).getSegments();
-        int last = segments.size() - 1;
-        if (segments.getLast().getType().equals("test-template-invocation")) {
-            if (last == 0 || !segments.get(last - 1).getType().equals("test-template")) return "RUN_DISCOVERY";
-            last--;
-        } else if (!segments.getLast().getType().equals("method")) return "RUN_DISCOVERY";
-        if (last == 0 || !segments.get(last - 1).getType().equals("class")) return "RUN_UNREVIEWED";
-        var excluded = CATALOG_READERS.get(segments.get(last - 1).getValue());
-        String signature = segments.get(last).getValue();
-        int paren = signature.indexOf('(');
-        return excluded != null && paren > 0 && !excluded.contains(signature.substring(0,paren))
-                ? "REUSE_PASS" : "RUN_UNREVIEWED";
+    record Profile(JsonNode rules, String originalBase64) {
+        String decision(Invocation row) {
+            if (!row.outcome().equals("PASS")) return "RUN_" + row.outcome();
+            var segments = UniqueId.parse(row.id()).getSegments();
+            int last = segments.size() - 1;
+            if (segments.getLast().getType().equals("test-template-invocation")) {
+                if (last == 0 || !segments.get(last - 1).getType().equals("test-template")) return "RUN_DISCOVERY";
+                last--;
+            } else if (!segments.getLast().getType().equals("method")) return "RUN_DISCOVERY";
+            if (last == 0 || !segments.get(last - 1).getType().equals("class")) return "RUN_UNREVIEWED";
+            var rule = rules.path(segments.get(last - 1).getValue());
+            String signature = segments.get(last).getValue();
+            int paren = signature.indexOf('(');
+            if (paren <= 0) return "RUN_UNREVIEWED";
+            String name = signature.substring(0,paren);
+            if (contains(rule.path("affected"),name)) return "RUN_AFFECTED";
+            var reuse = rule.path("reuse");
+            return reuse.asText().equals("all") || contains(reuse,name) ? "REUSE_PASS" : "RUN_UNREVIEWED";
+        }
+
+        private static boolean contains(JsonNode values, String name) {
+            return values.isArray() && java.util.stream.StreamSupport.stream(values.spliterator(),false)
+                    .anyMatch(value -> value.asText().equals(name));
+        }
+    }
+
+    static Profile readProfile(Path root, Map<String,String> inputs, ObjectMapper json) throws IOException {
+        String expected = inputs.get(PROFILE_PATH);
+        if (expected == null) throw InvocationRecovery.invalid("CATALOG_REPAIR_PROFILE_MISSING","");
+        String contents = SourceRepairSelection.verifiedSource(root,PROFILE_PATH,expected);
+        var document = json.readTree(contents);
+        var rules = document.path("rules");
+        String closureSha = closure(inputs);
+        if (document.path("schemaVersion").asInt()!=1 || !document.path("suite").asText().equals(SUITE)
+                || !document.path("closureSha256").asText().equals(closureSha) || !rules.isObject() || rules.isEmpty())
+            throw InvocationRecovery.invalid("CATALOG_REPAIR_CLOSURE",closureSha);
+        for (var entry : rules.properties()) {
+            var rule = entry.getValue();
+            var reuse = rule.path("reuse");
+            if (!entry.getKey().matches("(?:[\\w$]+\\.)+[\\w$]+") || !methodNames(rule.path("affected"))
+                    || (!reuse.asText().equals("all") && !methodNames(reuse)))
+                throw InvocationRecovery.invalid("CATALOG_REPAIR_PROFILE_RULE",entry.getKey());
+        }
+        return new Profile(rules,encoded(contents));
+    }
+
+    private static boolean methodNames(JsonNode rows) {
+        if (!rows.isArray()) return false;
+        var seen = new java.util.HashSet<String>();
+        for (var row : rows)
+            if (!row.isTextual() || !row.asText().matches("[\\w$]+") || !seen.add(row.asText())) return false;
+        return true;
     }
 
     static Scope verify(Path oldRoot, Path newRoot, Path oldRun, Path currentSourceInputs,
                         JsonNode previous, JsonNode current, ObjectMapper json) throws IOException {
         String source = current.path("sourceFingerprint").asText();
         var inputs = SourceRepairSelection.inventory(currentSourceInputs,source,json);
-        String closure = closure(inputs);
-        if (!REVIEWED_CLOSURES.contains(closure)) throw InvocationRecovery.invalid("CATALOG_REPAIR_CLOSURE",closure);
+        var profile = readProfile(newRoot,inputs,json);
 
         String beforeSha = previous.path("releaseFingerprint").asText(), afterSha = current.path("releaseFingerprint").asText();
         Path oldInventory = oldRun.resolve("release-inputs.json");
@@ -106,7 +125,7 @@ final class CatalogNavigationRepair {
         }
         byte[] raw = Files.readAllBytes(oldInventory);
         if (!ComponentCaptureJournal.sha256(raw).equals(beforeSha)) throw InvocationRecovery.invalid("CATALOG_REPAIR_INVENTORY","");
-        return new Scope(source,beforeSha,afterSha,Base64.getEncoder().encodeToString(raw),List.copyOf(changes));
+        return new Scope(source,beforeSha,afterSha,Base64.getEncoder().encodeToString(raw),List.copyOf(changes),profile);
     }
 
     static void verifyChange(String original, String corrected, JsonNode before, JsonNode after, String version) throws IOException {
@@ -142,10 +161,10 @@ final class CatalogNavigationRepair {
         return Base64.getEncoder().encodeToString(text.getBytes(StandardCharsets.UTF_8));
     }
 
-    private static String closure(Map<String,String> inputs) {
+    static String closure(Map<String,String> inputs) {
         var builder = new StringBuilder();
         inputs.forEach((name,sha) -> {
-            if (!name.endsWith(".md") && !Set.of("config/documentation-editions.json","config/atf-component-reader-seals.json").contains(name)
+            if (!name.endsWith(".md") && !name.equals(PROFILE_PATH) && !Set.of("config/documentation-editions.json","config/atf-component-reader-seals.json").contains(name)
                     && !Set.of("SourceRepairSelection.java","CatalogNavigationRepair.java").contains(Path.of(name).getFileName().toString()))
                 builder.append(name).append('\t').append(sha).append('\n');
         });

@@ -116,7 +116,7 @@ public final class InvocationRecovery {
         if (catalog) {
             var scope = CatalogNavigationRepair.verify(oldRoot,currentRoot,previous.getParent(),currentInventory,before,after,JSON);
             receipt = scope.receipt(plan.original());
-            decision = CatalogNavigationRepair::decision;
+            decision = scope.profile()::decision;
         } else {
             var scope = SourceRepairSelection.verify(oldRoot,currentRoot,previous.getParent().resolve("source-inputs.json"),
                     currentInventory,before,after,JSON);

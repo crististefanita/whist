@@ -274,6 +274,15 @@ flowchart LR
 
 </details>
 
+| Decision | Review boundary |
+| --- | --- |
+| `REUSE_PASS` | Reviewed unchanged inputs and a passing capture for that JUnit ID. |
+| `RUN_AFFECTED` | The test reads the corrected catalog bytes or navigation. |
+| `RUN_UNREVIEWED` | The dependency remains unresolved, such as a live Git review. |
+| `RUN_FAIL` | The original outcome failed and its ID executes. |
+
+The [profile](../../../config/atf-catalog-repair-profile.json) records the reviewed source closure and each invocation rule. The receipt carries the exact profile bytes. RAG recomputes the JUnit decisions from the source-bound profile and original outcomes.
+
 A missing capture, foreign file diff or unreviewed source profile selects the full suite. The [qualification flow](ATF_QualificationExecution.md#rag-verdict-recovery) consumes the reconciled receipt.
 
 

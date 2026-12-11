@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
+  "closureSha256": "0c8f11f86e7a0452f27f8227a51458a4f5132732e6d30c0069eee88560af5c29",
+  "rules": {
+    "atf.tests.governance.documentation.DocumentationAnchorGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.language.DocumentationLanguageComponentTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest": {
+      "reuse": "all",
+      "affected": [
+        "ownerDocumentsKeepAReadableStableShape"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationDiagramGovernanceTest": {
+      "reuse": "all",
+      "affected": [
+        "nonRootReadmeDiagramsKeepTheDocumentedVisualContract"
+      ]
+    },
+    "atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest": {
+      "reuse": "all",
+      "affected": [
+        "registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest": {
+      "reuse": "all",
+      "affected": [
+        "releaseGuidanceAndRepositoryDocumentsUseMainWithoutStaleBranchTargets"
+      ]
+    },
+    "atf.tests.governance.configuration.ConfigurationLocationComponentTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.DocumentationPolicyGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.DocumentationProseGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.release.web.WebReleaseDossierComponentTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.source.TestLayerGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.DocumentationArchiveGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "translatedReleaseGuidesRetainTheOriginalDocumentsAtTheirPinnedGitCommit"
+      ]
+    },
+    "atf.tests.governance.documentation.links.DocumentationLinkGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "governedMarkdownKeepsResolvableLocalDestinationsAndFragments"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationStyleGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "everyOwnerReadmeUsesTheRendererNeutralAtfStyle"
+      ]
+    },
+    "atf.tests.governance.documentation.language.DocumentationTerminologyGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "englishOperationalTermsStayConsistentWithReviewedVocabulary"
+      ]
+    },
+    "atf.tests.governance.documentation.DynamicPathDocumentationArchitectureTest": {
+      "reuse": [],
+      "affected": [
+        "markdownAndReadmesDoNotPublishMachineSpecificAbsolutePaths",
+        "markdownAndReadmesDoNotPublishConcreteGeneratedReportNames"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleaseIntegrityGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "registeredReleasesKeepTheirActualApkManifestPayloadAndSuccessfulJunitPopulation"
+      ]
+    },
+    "atf.tests.governance.documentation.release.reporting.ReleaseSuiteReportingGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "activeComponentAndE2eSuitesOwnDistinctHashBoundExtentReports"
+      ]
+    }
+  }
+}

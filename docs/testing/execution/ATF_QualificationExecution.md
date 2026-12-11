@@ -56,9 +56,9 @@ flowchart LR
 
 The component launcher writes the first bound checkpoint before Maven or Gradle dispatch.
 
-An empty `results` list means execution has not started; it still binds the verified reuse plan and its carried owners. Resume these records with `-ResumeFrom`. The verdict pilot consumes the result after component qualification; its stage receipts own verdict replay.
-
-Catalog navigation runs before component dispatch. The verdict pilot reads the final Extent and the sealed invocation decisions. A changed candidate or catalog starts a fresh verdict attempt. [Catalog repair](ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
+- **Resume.** An empty `results` list means execution has not started; it still binds the verified reuse plan and its carried owners. Resume these records with `-ResumeFrom`. The verdict pilot consumes the result after component qualification; its stage receipts own verdict replay.
+- **Catalog navigation.** Catalog navigation runs before component dispatch. The verdict pilot reads the final Extent and the sealed invocation decisions. A changed candidate or catalog starts a fresh verdict attempt. [Catalog repair](ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
+- **Independent evaluation.** For an invocation-level catalog repair, evaluation reads the original checkpoint, the policy sealed in the source inventory and the reconciled Extent. Changing a test from execution to reuse in both summaries still fails the independent policy check. [Decision profile](ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
 
 ### Run the optional component-routing shadow
 

@@ -1,3 +1,4 @@
+import {catalogRepairDecision,catalogRepairProfilePath,readCatalogRepairProfile} from './catalog-repair-profile.mjs';
 import {isDeepStrictEqual} from 'node:util';
 import {componentInputMap,digest} from './source-input-identity.mjs';
 
@@ -40,8 +41,9 @@ function verifyRepair(execution,artifacts,repair,source) {
   const receipt=JSON.parse(repair.bytes);
   const original=JSON.parse(artifacts.find(row=>row.path==='attempts/original-checkpoint.json').bytes);
   const decisions=receipt.decisions;
+  let catalogProfile;
   if (receipt.kind==='COMPONENT_CATALOG_NAVIGATION_REPAIR') {
-    verifyCatalogRepair(receipt,original,source);
+    catalogProfile=verifyCatalogRepair(receipt,original,source);
   } else if(receipt.schemaVersion!==1 || receipt.kind!=='COMPONENT_SOURCE_REPAIR'
       || receipt.previousSourceSha256!==original.sourceContext?.sourceFingerprint
       || receipt.currentSourceSha256!==source?.sourceFingerprint
@@ -60,7 +62,8 @@ function verifyRepair(execution,artifacts,repair,source) {
   const admitted=new Set(execution.recovery.reusedInvocationIds);
   for(const [index,row] of original.invocations.entries()) {
     const actual=decisions[index];
-    const expected=row.outcome==='PASS' ? ['REUSE_PASS','RUN_UNREVIEWED','RUN_DISCOVERY'] : ['RUN_'+row.outcome];
+    const expected=catalogProfile ? [catalogRepairDecision(catalogProfile,row)]
+      : row.outcome==='PASS' ? ['REUSE_PASS','RUN_UNREVIEWED','RUN_DISCOVERY'] : ['RUN_'+row.outcome];
     if(actual?.id!==row.id || !expected.includes(actual.decision)
         || admitted.has(row.id)!==(actual.decision==='REUSE_PASS')) throw Error('COMPONENT_SOURCE_REPAIR_DECISIONS');
   }
@@ -70,7 +73,8 @@ function verifyCatalogRepair(receipt,original,source) {
   const prior=original.sourceContext;
   const current=source?.provenance?.value;
   const bad=() => { throw Error('COMPONENT_CATALOG_REPAIR_BINDING'); };
-  if(receipt.schemaVersion!==1 || receipt.sourceSha256!==prior?.sourceFingerprint
+  const hasProfile=source?.sourceSet?.has(catalogRepairProfilePath);
+  if(receipt.schemaVersion!==(hasProfile?2:1) || receipt.sourceSha256!==prior?.sourceFingerprint
       || receipt.sourceSha256!==source?.sourceFingerprint || receipt.previousReleaseSha256!==prior?.releaseFingerprint
       || receipt.currentReleaseSha256!==current?.releaseFingerprint
       || receipt.previousReleaseSha256===receipt.currentReleaseSha256
@@ -106,4 +110,9 @@ function verifyCatalogRepair(receipt,original,source) {
   rows[0].sha256=digest(newGuide);
   originalManifest.integrity.observedUtc=correctedManifest.integrity.observedUtc;
   if(!isDeepStrictEqual(originalManifest,correctedManifest)) bad();
+  if (hasProfile) {
+    const profile=readCatalogRepairProfile(Buffer.from(receipt.profileBase64,'base64'),source.sourceSet);
+    if(profile.suite!==original.suite) bad();
+    return profile;
+  }
 }
