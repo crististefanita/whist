@@ -89,6 +89,8 @@ After fixing the payload, [record integrity](ATF_AndroidDelivery.md#integrity-of
 - **Parallel development:** work can continue after pinning the candidate. Inventory later differences in `source-freeze.json` and retain the qualified sources with their hashes and CRCs; publication must identify that snapshot. A commit containing new code does not inherit the prior APK's qualification.
 - **Live comparison:** record observation time and compare the full population of added, modified and deleted files. Keep the snapshot manifest immutable; refreshing the comparison does not reconstruct another APK or execution retrospectively.
 
+The retained report index and the new dossier link to the [shared testing strategy](../testing/README.md). Qualification checks the sealed navigation before execution and again during RAG. The final catalog preserves each audit commit in the history of `main`, keeping its hash-bound evidence link reachable.
+
 ## Preparation and delivery
 
 ```mermaid

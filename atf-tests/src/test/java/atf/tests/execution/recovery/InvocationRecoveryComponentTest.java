@@ -100,6 +100,36 @@ class InvocationRecoveryComponentTest {
         assertEquals("RUN_UNREVIEWED", changed.decision(new ComponentReportCoverage.Invocation(known, "PASS")));
         inputs.add("Reviewed JUnit identity and reasons", known + " / REUSE_PASS, RUN_FAIL, RUN_UNREVIEWED, RUN_DISCOVERY");
     }
+
+    @Test void catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters(ComponentInputs inputs) throws Exception {
+        String original = "# Original results\n";
+        String corrected = original + "- [Shared testing strategy](../../../docs/testing/README.md)\n";
+        var before = JSON.createObjectNode();
+        before.putObject("release").put("versionName","0.29.4").put("apkSha256","bound apk");
+        var integrity = before.putObject("integrity").put("schemaVersion",1).put("kind","OBSERVED_PAYLOAD_HASHES")
+                .put("observedUtc","2026-12-10T00:00:00Z");
+        integrity.putArray("files").addObject().put("path","reports/README.md").put("bytes",original.length())
+                .put("sha256", atf.android.evidence.component.snapshot.ComponentCaptureJournal.sha256(original.getBytes(StandardCharsets.UTF_8)));
+        var after = before.deepCopy();
+        var next = (com.fasterxml.jackson.databind.node.ObjectNode) after.path("integrity");
+        next.put("observedUtc","2026-12-11T00:00:00Z");
+        ((com.fasterxml.jackson.databind.node.ObjectNode) next.path("files").get(0)).put("bytes",corrected.length())
+                .put("sha256",atf.android.evidence.component.snapshot.ComponentCaptureJournal.sha256(corrected.getBytes(StandardCharsets.UTF_8)));
+        assertDoesNotThrow(() -> CatalogNavigationRepair.verifyChange(original,corrected,before,after,"0.29.4"));
+        var changed = after.deepCopy();
+        ((com.fasterxml.jackson.databind.node.ObjectNode) changed.path("release")).put("apkSha256","foreign apk");
+        assertThrows(java.io.IOException.class, () -> CatalogNavigationRepair.verifyChange(original,corrected,before,changed,"0.29.4"));
+        assertThrows(java.io.IOException.class, () -> CatalogNavigationRepair.verifyChange(original,corrected + "edited evidence\n",before,after,"0.29.4"));
+
+        String fixture = "[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]"
+                + "/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#1]";
+        String observer = "[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]"
+                + "/[method:registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes()]";
+        assertEquals("REUSE_PASS",CatalogNavigationRepair.decision(new ComponentReportCoverage.Invocation(fixture,"PASS")));
+        assertEquals("RUN_FAIL",CatalogNavigationRepair.decision(new ComponentReportCoverage.Invocation(fixture,"FAIL")));
+        assertEquals("RUN_UNREVIEWED",CatalogNavigationRepair.decision(new ComponentReportCoverage.Invocation(observer,"PASS")));
+        inputs.add("Catalog continuation guards", "Fixture parameter is reusable and a catalog observer executes. APK or report changes block admission.");
+    }
     private static final class ConcurrentTestDescriptor extends AbstractTestDescriptor {
         ConcurrentTestDescriptor(String name) { super(UniqueId.forEngine("fixture").append("test",name),name); }
 

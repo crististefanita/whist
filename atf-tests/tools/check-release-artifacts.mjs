@@ -4,6 +4,8 @@ import {fileURLToPath} from 'node:url';
 import {readApkArtifact, regularFile, strictJson} from './evaluate-release-rag.mjs';
 
 import {releaseVersionPattern as versionPattern} from './release-version.mjs';
+import {linksToTestingStrategy} from './release-report-navigation.mjs';
+import {digest} from './source-input-identity.mjs';
 
 export async function checkReleaseArtifacts(projectRoot) {
   const root = await fs.realpath(projectRoot);
@@ -48,6 +50,15 @@ async function verifyArtifact(version, directory, {value: manifest, sha256: mani
     const matches = Array.isArray(inventory) ? inventory.filter(entry => entry?.path === observed.path) : [];
     if (matches.length !== 1 || matches[0].bytes !== observed.bytes || matches[0].sha256 !== observed.sha256) {
       throw Error('RELEASE-PREFLIGHT-INVENTORY:' + version + ':' + observed.path);
+    }
+  }
+  if (['PUBLISHED','PUBLISHED_SITE'].includes(manifest.publication?.state)) {
+    const relative = 'reports/README.md';
+    const guide = await fs.readFile(await regularFile(directory,relative));
+    const entries = Array.isArray(inventory) ? inventory.filter(row => row?.path === relative) : [];
+    if (!linksToTestingStrategy(guide.toString('utf8')) || entries.length !== 1
+        || entries[0].sha256 !== digest(guide) || entries[0].bytes !== guide.length) {
+      throw Error('RELEASE-PREFLIGHT-REPORT-STRATEGY:' + version);
     }
   }
   return {version, manifestSha256, ...artifact};

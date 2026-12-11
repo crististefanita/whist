@@ -87,6 +87,44 @@ The RAG-37 declaration below remains maintained regression coverage; candidate-s
 
 ```yaml
 testChanges:
+  - id: WHIST-0295-CATALOG-REPAIR-EN
+    status: ACTIVE
+    base: 63405649a06d59f7c15fb961b3c0391d661597ab
+    expires: 2027-01-03
+    reason: Bind a catalog-only repair to original JUnit comparisons and qualify report navigation before dispatch.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/check-release-artifacts.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/release-report-navigation.mjs
+      - atf-tests/tools/release-report-navigation.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0295-CATALOG-REPAIR-RO
+    status: ACTIVE
+    base: bc6296c65c2aaf3e8f4b058e3897b35e10470c56
+    expires: 2027-01-03
+    reason: Bind a catalog-only repair to original JUnit comparisons and qualify report navigation before dispatch.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/check-release-artifacts.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/release-report-navigation.mjs
+      - atf-tests/tools/release-report-navigation.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
   - id: WHIST-0294-DIFF-INVOCATIONS-EN
     status: ACTIVE
     base: 8171791374d924e929b2a9e6e6700e5a7ce81aac

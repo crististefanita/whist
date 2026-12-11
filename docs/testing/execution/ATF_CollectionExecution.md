@@ -248,6 +248,36 @@ flowchart LR
 
 The initial profile covers ledger and review metadata plus empty-line-only corrections to the two reviewed launcher files. Live source scans and dynamic cases rerun. RAG checks the sealed `attempts/source-repair.json` against the source, original checkpoint and reconciled invocation IDs.
 
+<a id="select-invocations-after-a-catalog-navigation-repair"></a>
+
+## Select invocations after a catalog navigation repair
+
+Use the original attempt and its pinned source with the same `-RepairFrom` and `-RepairSourceRoot` options. The launcher compares release inventories when source hashes match. The reviewed scope accepts a missing strategy link added to the active report index and the matching update to its inventory entry.
+
+~~~mermaid
+flowchart LR
+    OLD["Original checkpoint and catalog"] -->|binds| DIFF["Verify two changed files"]
+    DIFF -->|admit fixture PASS| KEEP["Preserved comparisons"]
+    DIFF -->|select FAIL and observers| RUN["Fresh JUnit outcomes"]
+    DIFF -->|reject unknown changes| FULL["Full documentation suite"]
+    KEEP -->|publish| EXTENT["Canonical Extent"]
+    RUN -->|publish| EXTENT
+    FULL -->|publish| EXTENT
+~~~
+
+<details>
+<summary><strong>Legend — catalog repair</strong></summary>
+
+- The release index, source, APK identity and remaining payload must match.
+- Reviewed fixture parameters keep their exact JUnit IDs. Catalog observers and unresolved cases execute.
+- The dossier binds both inventory hashes, the file diff and every JUnit decision.
+
+</details>
+
+A missing capture, foreign file diff or unreviewed source profile selects the full suite. The [qualification flow](ATF_QualificationExecution.md#rag-verdict-recovery) consumes the reconciled receipt.
+
+
+
 ## Readmission after concurrent documentation edits
 
 A final snapshot check can reject an aggregate even when its isolated collections passed. Readmission retains that original `FAIL`; it admits each passing owner separately against the delivered inputs. It never rewrites the aggregate, invocation identities, execution receipts or Extent bytes.

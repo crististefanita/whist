@@ -88,25 +88,42 @@ public final class InvocationRecovery {
 
     public static Plan admit(Path previous,String suite,byte[] currentProvenance,Path provenance,
                              List<String> additionalIdentityFields) throws IOException {
-        return admit(previous,suite,currentProvenance,provenance,additionalIdentityFields,false,false);
+        return admit(previous,suite,currentProvenance,provenance,additionalIdentityFields,false,RepairMode.NONE);
     }
 
     public static Plan admitSuite(Path previous,String suite,byte[] currentProvenance) throws IOException {
-        return admit(previous,suite,currentProvenance,previous.getParent().resolve("source-provenance.json"),List.of(),true,false);
+        return admit(previous,suite,currentProvenance,previous.getParent().resolve("source-provenance.json"),List.of(),true,RepairMode.NONE);
     }
+
+    private enum RepairMode { NONE, SOURCE, CATALOG }
 
     public record Repair(Plan plan, Map<String,Object> selection) { }
 
     public static Repair admitRepairSuite(Path previous, String suite, byte[] currentProvenance, Path oldRoot,
                                          Path currentRoot, Path currentInventory) throws IOException {
         Path previousProvenance = previous.getParent().resolve("source-provenance.json");
-        var plan = admit(previous, suite, currentProvenance, previousProvenance, List.of(), false, true);
+        ComponentCaptureJournal.direct(previousProvenance);
+        var before = JSON.readTree(Files.readAllBytes(previousProvenance));
+        var after = JSON.readTree(currentProvenance);
+        boolean catalog = before.path("sourceFingerprint").equals(after.path("sourceFingerprint"))
+                && !before.path("releaseFingerprint").equals(after.path("releaseFingerprint"));
+        if (catalog && !CatalogNavigationRepair.SUITE.equals(suite)) throw invalid("CATALOG_REPAIR_SUITE",suite);
+        var plan = admit(previous, suite, currentProvenance, previousProvenance, List.of(), false,
+                catalog ? RepairMode.CATALOG : RepairMode.SOURCE);
         if (plan.originalReportSha256().isBlank()) throw invalid("REPAIR_ORIGINAL_REPORT", "");
-        var scope = SourceRepairSelection.verify(oldRoot, currentRoot,
-                previous.getParent().resolve("source-inputs.json"), currentInventory,
-                JSON.readTree(Files.readAllBytes(previousProvenance)), JSON.readTree(currentProvenance), JSON);
-        var receipt = scope.receipt(plan.original());
-        var inherited = plan.original().stream().filter(row -> scope.decision(row).equals("REUSE_PASS"))
+        Map<String,Object> receipt;
+        java.util.function.Function<Invocation,String> decision;
+        if (catalog) {
+            var scope = CatalogNavigationRepair.verify(oldRoot,currentRoot,previous.getParent(),currentInventory,before,after,JSON);
+            receipt = scope.receipt(plan.original());
+            decision = CatalogNavigationRepair::decision;
+        } else {
+            var scope = SourceRepairSelection.verify(oldRoot,currentRoot,previous.getParent().resolve("source-inputs.json"),
+                    currentInventory,before,after,JSON);
+            receipt = scope.receipt(plan.original());
+            decision = scope::decision;
+        }
+        var inherited = plan.original().stream().filter(row -> decision.apply(row).equals("REUSE_PASS"))
                 .map(Invocation::id).collect(java.util.stream.Collectors.toSet());
         var selected = new Plan(plan.original(), plan.captured(),
                 plan.reused().stream().filter(row -> inherited.contains(row.id())).toList(),
@@ -116,7 +133,7 @@ public final class InvocationRecovery {
     }
 
     private static Plan admit(Path previous,String suite,byte[] currentProvenance,Path provenance,
-                              List<String> additionalIdentityFields,boolean permitRuntimeDiscovery,boolean repair) throws IOException {
+                              List<String> additionalIdentityFields,boolean permitRuntimeDiscovery,RepairMode repair) throws IOException {
         Path checkpoint=previous.resolve("invocation-checkpoint.json"); ComponentCaptureJournal.direct(checkpoint);
         byte[] checkpointBytes=Files.readAllBytes(checkpoint);
         JsonNode prior=JSON.readTree(checkpointBytes),current=JSON.readTree(currentProvenance);
@@ -128,9 +145,14 @@ public final class InvocationRecovery {
         byte[] oldProvenance=Files.readAllBytes(originalProvenance);
         if(!prior.required("provenanceSha256").asText().equals(ComponentCaptureJournal.sha256(oldProvenance))
                 || !source.equals(JSON.readTree(oldProvenance))) throw invalid("PROVENANCE","");
-        var exactFields = repair ? List.of("releaseFingerprint","inputPartCharacters","libraries","includeReleasePayload")
-                : List.of("sourceFingerprint","releaseFingerprint","qualificationContext","inputPartCharacters");
-        if (repair) {
+        var exactFields = switch (repair) {
+            case NONE -> List.of("sourceFingerprint","releaseFingerprint","qualificationContext","inputPartCharacters");
+            case SOURCE -> List.of("releaseFingerprint","inputPartCharacters","libraries","includeReleasePayload");
+            case CATALOG -> List.of("sourceFingerprint","inputPartCharacters","libraries","includeReleasePayload");
+        };
+        if (repair == RepairMode.CATALOG && !source.path("includeReleasePayload").asBoolean())
+            throw invalid("CATALOG_REPAIR_PAYLOAD","");
+        if (repair != RepairMode.NONE) {
             var oldCatalog = source.path("qualificationContext").path("catalogSha256");
             if (!oldCatalog.isTextual() || !oldCatalog.equals(current.path("qualificationContext").path("catalogSha256")))
                 throw invalid("REPAIR_CATALOG", "");
