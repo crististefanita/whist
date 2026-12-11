@@ -1,0 +1,11 @@
+{
+  "version": "0.29.5",
+  "mode": "changes",
+  "previousVersion": "0.29.4",
+  "points": [
+    "Retain reviewed JUnit comparisons after a catalog navigation correction, including stable fixture parameters.",
+    "Verify the report index link before component execution and again during the LangGraph verdict.",
+    "Publish the signed test APK with its diff selection, original component evidence and clean-checkout verification."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/06337e00e31695273b85b0771133d4a76d95973e/release/0.29.5/reports/README.md"
+}

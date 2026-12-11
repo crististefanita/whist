@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "sourceCommit": "4360af9844e9b50c88c8322fb3a3ed6e656a42ef",
+  "baseline": "5c97adfe12a64b2145e8081239a349e23ca94157",
+  "sourceFiles": 1745,
+  "sourceInventorySha256": "d7c9b9dd510417df73aa8cf3ee4b50ba6e953adb8c34b49d9f7c8acfa0949171",
+  "applicationComponentExecutions": 0,
+  "restored": [],
+  "unresolved": []
+}
