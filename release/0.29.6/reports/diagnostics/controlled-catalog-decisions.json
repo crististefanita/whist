@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "kind": "ATF_CATALOG_REPAIR_CONTROLLED_PROBE",
+  "historicalCatalog": "8171791374d924e929b2a9e6e6700e5a7ce81aac",
+  "correctionCommit": "fc759ab4",
+  "scope": "Four real JUnit methods selected in an external focused suite",
+  "original": {
+    "FAIL": 1,
+    "PASS": 3
+  },
+  "corrected": {
+    "PASS": 4
+  },
+  "decisions": [
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:ownPagesDestinationIsPublicationData()]",
+      "decision": "REUSE_PASS"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:externalAndNonCanonicalPagesDestinationsRemainSubjectToProseRules()]",
+      "decision": "REUSE_PASS"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationDiagramGovernanceTest]/[method:nonRootReadmeDiagramsKeepTheDocumentedVisualContract()]",
+      "decision": "RUN_AFFECTED"
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes()]",
+      "decision": "RUN_FAIL"
+    }
+  ],
+  "invocationReused": 2,
+  "invocationExecuted": 2,
+  "resealedInvalidRoute": "REJECTED_COMPONENT_SOURCE_REPAIR_DECISIONS",
+  "sourceFingerprint": "2eebfb87d16489cbd1e6b8b1abca383ad07150b06a173adf7452b349f8ac6662",
+  "originalReleaseSha256": "62dc1ee8078bb8dd5033fe747824279c5f575ea7d9493e7f04d2b10b672498d4",
+  "correctedReleaseSha256": "b88b18c45f9859dc21a6904142410e220ae2ee497696c99c09c1108754acf73c",
+  "preflight": {
+    "mode": "profile inventory mismatch control",
+    "firstAttempt": {
+      "originalOutcomes": {
+        "FAIL": 1,
+        "PASS": 3
+      },
+      "correctedOutcomes": {
+        "PASS": 4
+      },
+      "repairedExecutions": 4,
+      "decision": "RUN_ALL",
+      "reason": "COMPONENT_INVOCATION_RECOVERY_REPAIR_FILE_HASH: config/atf-catalog-repair-profile.json",
+      "kind": "COMPONENT_SOURCE_REPAIR",
+      "executionSha256": "0b77febbb8d8bfdf0d5bbb9af95b1b1f20f33fb0e806717614a705d85c09713b"
+    },
+    "acceptedAttempt": {
+      "reused": 2,
+      "executed": 2
+    }
+  }
+}

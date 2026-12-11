@@ -1,0 +1,39 @@
+{
+  "identity" : {
+    "testClass" : "DocumentationPolicyGovernanceTest",
+    "testPackage" : "atf.tests.governance.documentation",
+    "scenario" : "ownPagesDestinationIsPublicationData()",
+    "method" : "ownPagesDestinationIsPublicationData",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "ownPagesDestinationIsPublicationData [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:ownPagesDestinationIsPublicationData()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "ownPagesDestinationIsPublicationData()"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalCheckpointSha256\":\"419b33aba57a53ff431ad6900e866c4ab4fa95c309e3931ec203f0d59cdec878\",\"originalInvocationId\":\"[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:ownPagesDestinationIsPublicationData()]\",\"originalReportSha256\":\"c0bc28362e455fe2ec7105dea27fd0381b49da7e348c7c254cb7e574aed337e5\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · DocumentationPolicyGovernanceTest.java:51",
+      "expected" : "[Joacă](<resursă-publică>)",
+      "actual" : "[Joacă](<resursă-publică>)",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · DocumentationPolicyGovernanceTest.java:53",
+      "expected" : "[atf_j4](<resursă-publică>)",
+      "actual" : "[atf_j4](<resursă-publică>)",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 80364100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}
