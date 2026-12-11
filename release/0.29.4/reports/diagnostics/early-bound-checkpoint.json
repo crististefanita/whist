@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "qualificationContext": {
+    "schemaVersion": 1,
+    "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+    "sourceSha256": "e81798d7ebebad2f83ed6b68bbcffc1aab7baa3b3089fe957359632627fafcd0",
+    "releaseSha256": "62dc1ee8078bb8dd5033fe747824279c5f575ea7d9493e7f04d2b10b672498d4",
+    "catalogSha256": "fc29d21982aad8235eb5ca0090b8bc263404193ad4469f1da58cf3bcea484f54",
+    "identitySha256": "9a242b00f6bf609a08e98327347cb9649a06d2a683f66816ff618b75d86186e5"
+  },
+  "kind": "live-source-components",
+  "apkQualification": false,
+  "sourceFingerprint": "e81798d7ebebad2f83ed6b68bbcffc1aab7baa3b3089fe957359632627fafcd0",
+  "provenanceReceiptSha256": "69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2",
+  "inputManifest": "source-inputs.json",
+  "sourceStable": true,
+  "inputCount": 1742,
+  "releaseFingerprint": "62dc1ee8078bb8dd5033fe747824279c5f575ea7d9493e7f04d2b10b672498d4",
+  "releaseInputManifest": "release-inputs.json",
+  "includeReleasePayload": true,
+  "status": "PASS",
+  "results": [],
+  "componentReusePlanSha256": "8f6b5932e92b15c53abd2ad9136a1ad3e68498121c3c8ecb0bd807074a458c61",
+  "reusedGroups": [
+    "atf-validation",
+    "atf-test-android",
+    "release-tools",
+    "whist-lab-app-achievements",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-card-table-core",
+    "whist-lab-app-rules"
+  ]
+}

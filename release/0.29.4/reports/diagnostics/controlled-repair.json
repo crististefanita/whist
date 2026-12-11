@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "control": "Original+retry on reviewed pinned manifests, separate JVMs and Extent comparisons",
+  "originalPass": 5,
+  "originalFail": 1,
+  "carriedIds": [
+    "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:anchorAttributesRemainTechnicalDataInBothEditions()]",
+    "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:codeAndLinkTargetsRemainTechnicalDataWhileVisibleLabelsAreChecked()]",
+    "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:anchorMarkupCannotHideForeignVisibleTextOrItsLine()]",
+    "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:romanianBranchRejectsAnEnglishGuideOrOwnerHeading()]",
+    "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:englishBranchRejectsShortForeignLabelsAndDiagramCaptions()]"
+  ],
+  "freshIds": [
+    "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.execution.recovery.RepairProbePending]/[method:pendingBodyFollowsIndependentMarker(atf.android.evidence.component.ComponentInputs)]"
+  ],
+  "finalPass": 6,
+  "priorCheckpointSha256": "6e66d444f32cbd3640866e1aa8a7acd1152536558527d8aa36076692d0c713de",
+  "originalReportSha256": "2afb7daf5b5694cc0e7902debfef60443803ee44659c0066ffc9ac8123086cad",
+  "reconciledReportSha256": "7b843e739f735cc7e4a544f1cb1b3b8f003ee95b3991aae0b467c519b002a688",
+  "pendingBodyExecutions": 2,
+  "artifact": {
+    "kind": "COMPONENT_SOURCE_REPAIR",
+    "decisions": [
+      {
+        "decision": "REUSE_PASS",
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:anchorAttributesRemainTechnicalDataInBothEditions()]"
+      },
+      {
+        "decision": "REUSE_PASS",
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:codeAndLinkTargetsRemainTechnicalDataWhileVisibleLabelsAreChecked()]"
+      },
+      {
+        "decision": "REUSE_PASS",
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:anchorMarkupCannotHideForeignVisibleTextOrItsLine()]"
+      },
+      {
+        "decision": "REUSE_PASS",
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:romanianBranchRejectsAnEnglishGuideOrOwnerHeading()]"
+      },
+      {
+        "decision": "REUSE_PASS",
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:englishBranchRejectsShortForeignLabelsAndDiagramCaptions()]"
+      },
+      {
+        "decision": "RUN_FAIL",
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.execution.recovery.RepairProbeSuite]/[engine:junit-jupiter]/[class:atf.tests.execution.recovery.RepairProbePending]/[method:pendingBodyFollowsIndependentMarker(atf.android.evidence.component.ComponentInputs)]"
+      }
+    ],
+    "changes": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/execution/components/ComponentExecutionListener.java",
+        "scope": "JAVA_BLANK_LINES",
+        "currentSha256": "6343f85ddcaec5899714012a86a47f1ea8b15c97784e32b9523f0f05112b8034",
+        "previousSha256": "e1caccc7f3d501ad95d4034061fbdf57bb81bc2919253e921cbf20d53d1be744"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+        "scope": "JAVA_BLANK_LINES",
+        "currentSha256": "72313eb44c34e0829e3d4499c8bd7623543f92b02a9737093d598a7969e6a310",
+        "previousSha256": "e810436d8ee9e40ed7c8d79f7fea9f881f719480b766600f9bce4a26c53aef44"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "scope": "REVIEWED_GOVERNANCE_INPUT",
+        "currentSha256": "9923a3abb64cdf90ace17598930aafaaae778ea199db502858828cba52242d58",
+        "previousSha256": "81db0dddafd206f2935a4621b0af6c25862ae467ea16bc1d49433cd3e4f51936"
+      },
+      {
+        "path": "config/documentation-editions.json",
+        "scope": "REVIEWED_GOVERNANCE_INPUT",
+        "currentSha256": "3a76646f522ae7d9ad3ce7f49065d444896bb29c9246bcda73800b1e2378d3a3",
+        "previousSha256": "d5d9e0a8bdc2c54ba34cc643a02eac8490f6ac3d87bf833e462fff0958f8c7aa"
+      },
+      {
+        "path": "docs/feedback/ATF_Governance.md",
+        "scope": "REVIEWED_GOVERNANCE_INPUT",
+        "currentSha256": "2d516d2c4dcbddaf98d98831a7e324d2890c1dff06f1e9713ceabee59c42f854",
+        "previousSha256": "790da31e75a054dce52f1273633072cb05fcd91fa28715c8c170d084ac667337"
+      }
+    ],
+    "previousSourceSha256": "2a728878459c159294244a0047bbe47d39b16fcfb0cacbb2b7b98ce7387720bd",
+    "currentSourceSha256": "0324353e60b8af71299d1243d97494142a5974fcbcab399c9bd85f13c4344e2c",
+    "schemaVersion": 1
+  },
+  "ragReader": {
+    "verifiedArtifacts": 5,
+    "coherentlyResealedWrongDecision": "REJECTED",
+    "foreignSource": "REJECTED"
+  }
+}

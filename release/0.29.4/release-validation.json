@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 2,
+  "publication": {
+    "state": "QUALIFIED",
+    "channel": "TEST",
+    "repository": "crististefanita/whist",
+    "accessMode": "AUTHENTICATED",
+    "targetUrl": "https://github.com/crististefanita/whist/releases/download/v0.29.4/WhistLab-0.29.4.apk"
+  },
+  "release": {
+    "applicationId": "ro.whistlab.app",
+    "versionName": "0.29.4",
+    "versionCode": 61,
+    "minSdk": 24,
+    "targetSdk": 36,
+    "artifactKind": "apk",
+    "platforms": [
+      "android"
+    ],
+    "platform": "android",
+    "apkName": "WhistLab-0.29.4.apk",
+    "apkRelativePath": "WhistLab-0.29.4.apk",
+    "apkBytes": 2263541,
+    "apkSha256": "b3d822491dec6c03839c29445eef2d7d9b222447e1d1891756a8296d7cea53fd",
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "signingCertificate": "Android Debug",
+    "productionManagedKey": false
+  },
+  "source": {
+    "sourceCommit": "5c97adfe12a64b2145e8081239a349e23ca94157",
+    "inputManifest": "reports/apk-inputs.json",
+    "workingTreeFingerprint": "6fbe1ac68ed39fe3406ac620d47240a11efea069902a745d268f96b7fc618378",
+    "fingerprintFormat": "SHA-256 of UTF-8 ordinal-sorted path TAB sha256 LF records"
+  },
+  "evidenceRetention": {
+    "canonicalReport": "reports/component/atf-tests/component-report.html",
+    "canonicalReportSha256": "fcf2f2a981bbf53afb8f69532d2f1a817aceb5124cb86c0c8663a68b34a078bc"
+  },
+  "qualification": {
+    "state": "PASS",
+    "schemaVersion": 3,
+    "reportSchema": "ATF_EXTENT_HTML_INLINE_BASE64_V1",
+    "platforms": {
+      "android": {
+        "implemented": true,
+        "artifactKind": "apk",
+        "gates": {
+          "apkBuild": {
+            "status": "PASS",
+            "receipt": "reports/diagnostics/build-final.log"
+          },
+          "apkIdentity": {
+            "status": "PASS",
+            "receipt": "reports/diagnostics/apk-identity.json"
+          },
+          "signing": {
+            "status": "PASS",
+            "receipt": "reports/diagnostics/signing-compatibility.json"
+          },
+          "androidComponents": {
+            "status": "PASS",
+            "receipt": "reports/component/source-component-run.json"
+          }
+        }
+      }
+    },
+    "auditedGroups": {
+      "atf-validation": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/atf-validation/component-report.html",
+        "componentEvidenceOrigin": "1785b4226ae53361e1411028e0b4c3f9099a7a98237af132d2e8178b0581e386"
+      },
+      "atf-test-android": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 315,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/atf-test-android/component-report.html",
+        "componentEvidenceOrigin": "1785b4226ae53361e1411028e0b4c3f9099a7a98237af132d2e8178b0581e386"
+      },
+      "atf-tests": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 154,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/atf-tests/component-report.html",
+        "componentEvidenceOrigin": "69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2"
+      },
+      "whist-lab-app-bidding": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 255,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/whist-lab-app-bidding/component-report.html",
+        "componentEvidenceOrigin": "17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a"
+      },
+      "whist-lab-app-commands": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 127,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/whist-lab-app-commands/component-report.html",
+        "componentEvidenceOrigin": "17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a"
+      },
+      "whist-lab-app-display": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 107,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/whist-lab-app-display/component-report.html",
+        "componentEvidenceOrigin": "17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a"
+      },
+      "whist-lab-app-history": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 71,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/whist-lab-app-history/component-report.html",
+        "componentEvidenceOrigin": "17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a"
+      },
+      "whist-lab-app-achievements": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 28,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/whist-lab-app-achievements/component-report.html",
+        "componentEvidenceOrigin": "17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a"
+      },
+      "whist-lab-app-atf-card-table-ui": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/whist-lab-app-atf-card-table-ui/component-report.html",
+        "componentEvidenceOrigin": "17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a"
+      },
+      "whist-lab-app-ai": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/whist-lab-app-ai/component-report.html",
+        "componentEvidenceOrigin": "69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2"
+      },
+      "whist-lab-app-rules": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 40,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/whist-lab-app-rules/component-report.html",
+        "componentEvidenceOrigin": "9a39a0c8b44d716314dc4dfb587c2341d47af9fb57de2d3f488943885fcec173"
+      },
+      "whist-lab-app-card-table-core": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 48,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/whist-lab-app-card-table-core/component-report.html",
+        "componentEvidenceOrigin": "17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a"
+      },
+      "release-tools": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/release-tools/component-report.html",
+        "componentEvidenceOrigin": "aa7e4ba166490d7130ba6d5cace818500b575a48e5bc7d1da40bc690f115fd96"
+      },
+      "atf-tests-documentation": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 210,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/atf-tests-documentation/component-report.html"
+      },
+      "atf-tests-provenance": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 125,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/atf-tests-provenance/component-report.html",
+        "componentEvidenceOrigin": "69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2"
+      },
+      "atf-tests-android": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 55,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/atf-tests-android/component-report.html",
+        "componentEvidenceOrigin": "69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2"
+      },
+      "atf-tests-github": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/atf-tests-github/component-report.html",
+        "componentEvidenceOrigin": "69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2"
+      },
+      "atf-tests-orchestration": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 151,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/atf-tests-orchestration/component-report.html",
+        "componentEvidenceOrigin": "a79714fde0c9b0461a604d31ebb1738557dce42eaa1ef7485eed312597235d91"
+      },
+      "atf-tests-reporting": {
+        "protocol": "ATF_J24_COMPONENT_EXTENT",
+        "tests": 85,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "report": "reports/component/atf-tests-reporting/component-report.html",
+        "componentEvidenceOrigin": "69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2"
+      }
+    },
+    "e2eGroups": {},
+    "e2e": {
+      "status": "NOT_RUN",
+      "rationale": "The complete diff selects zero native flows. Android build changes are limited to exactly reconstructed version metadata."
+    },
+    "uniqueJunitInvocations": 1856
+  },
+  "integrity": {
+    "schemaVersion": 1,
+    "kind": "OBSERVED_PAYLOAD_HASHES",
+    "observedUtc": "2026-12-11T19:18:36.060Z",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 252,
+        "sha256": "e38c73f65d4f6fe8286737017a6412eaa4a0316588fb10beb7a26f0e5ab8e7f6"
+      },
+      {
+        "path": "WhistLab-0.29.4.apk",
+        "bytes": 2263541,
+        "sha256": "b3d822491dec6c03839c29445eef2d7d9b222447e1d1891756a8296d7cea53fd"
+      },
+      {
+        "path": "WhistLab-0.29.4.apk.sha256",
+        "bytes": 86,
+        "sha256": "3b21552bcaf800fdc792b5f85fda7d4b040806f3d0d85637cdde3123613e71c0"
+      },
+      {
+        "path": "reports/README.md",
+        "bytes": 5241,
+        "sha256": "fb1614b4016f605e686b8d4b7ca7fbd593e781d3f03f2d891e08a73545454b4b"
+      },
+      {
+        "path": "reports/apk-inputs.json",
+        "bytes": 323896,
+        "sha256": "b0a8a18d3739a0cd768f94b43b98e0d5518230cb9df234e344df1e30d55be978"
+      },
+      {
+        "path": "reports/component/README.md",
+        "bytes": 2545,
+        "sha256": "1682fba5052411f56601284584016b5c33411c131b9b4d496990f38d6cadee93"
+      },
+      {
+        "path": "reports/component/atf-test-android/component-report.html",
+        "bytes": 27427587,
+        "sha256": "35c9e18fe6db19e1ac160747f08eb31a90639f38d9190993011886f389e621f0"
+      },
+      {
+        "path": "reports/component/atf-test-android/execution.json",
+        "bytes": 101266,
+        "sha256": "ef2de6c2a0a51fa7a2fbcc76c2d3b851154fd8879bee960dfe3b1231a2c87018"
+      },
+      {
+        "path": "reports/component/atf-tests-android/component-report.html",
+        "bytes": 4701307,
+        "sha256": "a714747492b94947b2a0ae178cb465af8a0499213b34bd89acd604f5b488f39f"
+      },
+      {
+        "path": "reports/component/atf-tests-android/execution.json",
+        "bytes": 19982,
+        "sha256": "da2f5ba0eb7f5d382fe116170d1a22cb2724eff36d4c35bf7c083c76b5624111"
+      },
+      {
+        "path": "reports/component/atf-tests-documentation/component-report.html",
+        "bytes": 5561315,
+        "sha256": "5d0e3585446cea64e2cff7159f4f581c4a570a133e802cbb5df99416bff03b4e"
+      },
+      {
+        "path": "reports/component/atf-tests-documentation/execution.json",
+        "bytes": 73537,
+        "sha256": "1ad1254490c00d0d54d26d59bf5cfec3d3257c422a8b5d5b1b533ce5187896f4"
+      },
+      {
+        "path": "reports/component/atf-tests-github/component-report.html",
+        "bytes": 2887912,
+        "sha256": "c647cc10babeeac2f3194c6242d5b2d2cd8b5188b32ee7dd8e80e1aba85accb7"
+      },
+      {
+        "path": "reports/component/atf-tests-github/execution.json",
+        "bytes": 13078,
+        "sha256": "7ac98c643662983c49db13ea917c05cc94b46ad63fb6c4a19cdf16fb0e9a5441"
+      },
+      {
+        "path": "reports/component/atf-tests-orchestration/README.md",
+        "bytes": 628,
+        "sha256": "89a507f8a565bc8ec1471b274221ea1eb8def7919691cd068ef2d3216a79ad8b"
+      },
+      {
+        "path": "reports/component/atf-tests-orchestration/attempts/original-checkpoint.json",
+        "bytes": 69519,
+        "sha256": "7d28b2e70aa9ff0a0ac388fdb2b091715404174e76e3e99ab74ad371605e97ab"
+      },
+      {
+        "path": "reports/component/atf-tests-orchestration/attempts/original-report.html",
+        "bytes": 10977700,
+        "sha256": "751405f0ddc214ec31143fb9fd1f3ee576c96f313076802eb4942c43a86b94be"
+      },
+      {
+        "path": "reports/component/atf-tests-orchestration/attempts/retry-report.html",
+        "bytes": 2425775,
+        "sha256": "5ed3dd4e522fcca828aec052b3ac90c0d19e829aec9b9debb935d15e91093b36"
+      },
+      {
+        "path": "reports/component/atf-tests-orchestration/component-report.html",
+        "bytes": 11370543,
+        "sha256": "5c6b3f709808d382ab596c44923725a99dfe200bc4336b5c1be12c1480fba3ef"
+      },
+      {
+        "path": "reports/component/atf-tests-orchestration/execution.json",
+        "bytes": 101734,
+        "sha256": "3de81e942fc9678121747844b31234f351bb3287dce51ba9359bfd47bf4b2235"
+      },
+      {
+        "path": "reports/component/atf-tests-provenance/component-report.html",
+        "bytes": 4377831,
+        "sha256": "a843cf1511902df2124593474b71ac8e36ca48a39826eb38b96e8bbc77e353f2"
+      },
+      {
+        "path": "reports/component/atf-tests-provenance/execution.json",
+        "bytes": 46869,
+        "sha256": "a7e5e0f25cb565b875f03b916ae687b1ea790506e256cb17556a9256f195cda0"
+      },
+      {
+        "path": "reports/component/atf-tests-reporting/component-report.html",
+        "bytes": 4021425,
+        "sha256": "d3fffbdf195155184ddd68637434e94080e67e8e18149a1cd1071f2754460c5e"
+      },
+      {
+        "path": "reports/component/atf-tests-reporting/execution.json",
+        "bytes": 29049,
+        "sha256": "4240f556d254356f6f2585a608546f60ffb0b96cf6d682fb5812ee3ebdbaea44"
+      },
+      {
+        "path": "reports/component/atf-tests/component-report.html",
+        "bytes": 5620148,
+        "sha256": "fcf2f2a981bbf53afb8f69532d2f1a817aceb5124cb86c0c8663a68b34a078bc"
+      },
+      {
+        "path": "reports/component/atf-tests/execution.json",
+        "bytes": 47649,
+        "sha256": "8cb8d38159d77f135c543c806ad3436f4189179285da89435309e7b857679e62"
+      },
+      {
+        "path": "reports/component/atf-validation/component-report.html",
+        "bytes": 2665186,
+        "sha256": "fcb4224cb33d8e2fbde0a02683fbbb0bbb6184e9a2c025d5756b4787a11cc7dc"
+      },
+      {
+        "path": "reports/component/atf-validation/execution.json",
+        "bytes": 5848,
+        "sha256": "137c5b87edc39daf1889b9009b54477e3a985951ebde745bd2fc1f53ba0127dd"
+      },
+      {
+        "path": "reports/component/component-reuse.json",
+        "bytes": 235479,
+        "sha256": "4f0df52fc9169473067f6f713833975c95c2e3be897be1f4e1bb1b3313fbea7a"
+      },
+      {
+        "path": "reports/component/qualification-worklist.json",
+        "bytes": 10487,
+        "sha256": "9d50d4ecc50d23cd700f9b3f559d66e7e1de26236dd48cd4a992c210eba26a8f"
+      },
+      {
+        "path": "reports/component/release-inputs.json",
+        "bytes": 35137,
+        "sha256": "b88b18c45f9859dc21a6904142410e220ae2ee497696c99c09c1108754acf73c"
+      },
+      {
+        "path": "reports/component/release-tools/component-report.html",
+        "bytes": 2727931,
+        "sha256": "678f521713bb1c3e1db74da282d3dda7446b3acb979d5b4e0746a015ac22fc9d"
+      },
+      {
+        "path": "reports/component/release-tools/execution.json",
+        "bytes": 6582,
+        "sha256": "4487272510406e3353974fd757ec354619c88d23219c50cb20d8ae9867cff7b9"
+      },
+      {
+        "path": "reports/component/snapshots/17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a/component-reuse.json",
+        "bytes": 18917,
+        "sha256": "7cde4662210d2e97338777d78e9457d8b24d864daa1ccc4968321aa3143eaff8"
+      },
+      {
+        "path": "reports/component/snapshots/17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a/release-inputs.json",
+        "bytes": 76342,
+        "sha256": "c39e53321bc04002c69244dd86fe74047d3e56fe300451a7a23894ff1fa2e2e7"
+      },
+      {
+        "path": "reports/component/snapshots/17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a/source-component-run.json",
+        "bytes": 66587,
+        "sha256": "6c046a5a8e8a90ca5c93ace0fb9c99fb9868be56235fede84bb0786e1e844ba7"
+      },
+      {
+        "path": "reports/component/snapshots/17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a/source-inputs.json",
+        "bytes": 278131,
+        "sha256": "09f342104f07bc90dfcbe04aec0a2dbd60d0113e54a45de02c381790dc348c73"
+      },
+      {
+        "path": "reports/component/snapshots/17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a/source-provenance.json",
+        "bytes": 1979,
+        "sha256": "17685acfe53c97527e5dc3bc73ab85605a8a81102a6383dea10f051d50f3765a"
+      },
+      {
+        "path": "reports/component/snapshots/1785b4226ae53361e1411028e0b4c3f9099a7a98237af132d2e8178b0581e386/component-reuse.json",
+        "bytes": 301136,
+        "sha256": "7d73f334d23fd928dbc6e4549c69743843acaf1dc623632fc65f4d760f01bf6a"
+      },
+      {
+        "path": "reports/component/snapshots/1785b4226ae53361e1411028e0b4c3f9099a7a98237af132d2e8178b0581e386/release-inputs.json",
+        "bytes": 76342,
+        "sha256": "c39e53321bc04002c69244dd86fe74047d3e56fe300451a7a23894ff1fa2e2e7"
+      },
+      {
+        "path": "reports/component/snapshots/1785b4226ae53361e1411028e0b4c3f9099a7a98237af132d2e8178b0581e386/source-component-run.json",
+        "bytes": 267565,
+        "sha256": "27cae14551f4a566807203976423676c539eb2c77be0a72b225c55f20ad57026"
+      },
+      {
+        "path": "reports/component/snapshots/1785b4226ae53361e1411028e0b4c3f9099a7a98237af132d2e8178b0581e386/source-inputs.json",
+        "bytes": 278131,
+        "sha256": "ab4a55828f8fb15fc1b0f8c4355059b3c4fd128f8f4ff796cc8d93ef8840a1b1"
+      },
+      {
+        "path": "reports/component/snapshots/1785b4226ae53361e1411028e0b4c3f9099a7a98237af132d2e8178b0581e386/source-provenance.json",
+        "bytes": 1979,
+        "sha256": "1785b4226ae53361e1411028e0b4c3f9099a7a98237af132d2e8178b0581e386"
+      },
+      {
+        "path": "reports/component/snapshots/69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2/component-reuse.json",
+        "bytes": 294316,
+        "sha256": "8f6b5932e92b15c53abd2ad9136a1ad3e68498121c3c8ecb0bd807074a458c61"
+      },
+      {
+        "path": "reports/component/snapshots/69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2/release-inputs.json",
+        "bytes": 35137,
+        "sha256": "62dc1ee8078bb8dd5033fe747824279c5f575ea7d9493e7f04d2b10b672498d4"
+      },
+      {
+        "path": "reports/component/snapshots/69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2/source-component-run.json",
+        "bytes": 315468,
+        "sha256": "a8cdf045e7271a6f0411059f3992f930890ad3bf8409258fadc74b2575c10cbf"
+      },
+      {
+        "path": "reports/component/snapshots/69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2/source-inputs.json",
+        "bytes": 278438,
+        "sha256": "e81798d7ebebad2f83ed6b68bbcffc1aab7baa3b3089fe957359632627fafcd0"
+      },
+      {
+        "path": "reports/component/snapshots/69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2/source-provenance.json",
+        "bytes": 1979,
+        "sha256": "69b0fcd9fe74fdfe2fd0651896a64d42b1a940fc1ed0f3267d498d2fe1f41bd2"
+      },
+      {
+        "path": "reports/component/snapshots/9a39a0c8b44d716314dc4dfb587c2341d47af9fb57de2d3f488943885fcec173/component-reuse.json",
+        "bytes": 261014,
+        "sha256": "259a0c222d01dea82f54691b0cf2a5c03be8cd72a60110b1ffe6d228e13e2670"
+      },
+      {
+        "path": "reports/component/snapshots/9a39a0c8b44d716314dc4dfb587c2341d47af9fb57de2d3f488943885fcec173/release-inputs.json",
+        "bytes": 75904,
+        "sha256": "211ddab81ac1c7617a9d1038e4bb4a30d4edd4b5682b59203890f5d75fb4d373"
+      },
+      {
+        "path": "reports/component/snapshots/9a39a0c8b44d716314dc4dfb587c2341d47af9fb57de2d3f488943885fcec173/source-component-run.json",
+        "bytes": 263809,
+        "sha256": "e0038d493e634bf3d1a516356c4cfbbb328ea4cd2e393927d26bf737e62489ee"
+      },
+      {
+        "path": "reports/component/snapshots/9a39a0c8b44d716314dc4dfb587c2341d47af9fb57de2d3f488943885fcec173/source-inputs.json",
+        "bytes": 278271,
+        "sha256": "582c5fe0957d56524a1c4c63aaea9c6499af427ea1f4419322b80bcea6ea2a08"
+      },
+      {
+        "path": "reports/component/snapshots/9a39a0c8b44d716314dc4dfb587c2341d47af9fb57de2d3f488943885fcec173/source-provenance.json",
+        "bytes": 1979,
+        "sha256": "9a39a0c8b44d716314dc4dfb587c2341d47af9fb57de2d3f488943885fcec173"
+      },
+      {
+        "path": "reports/component/snapshots/a79714fde0c9b0461a604d31ebb1738557dce42eaa1ef7485eed312597235d91/component-reuse.json",
+        "bytes": 234648,
+        "sha256": "69e22832b5e8651405bec6522055ccffdc02ccf8a7d9c473249c1bdd6cd229c8"
+      },
+      {
+        "path": "reports/component/snapshots/a79714fde0c9b0461a604d31ebb1738557dce42eaa1ef7485eed312597235d91/release-inputs.json",
+        "bytes": 35137,
+        "sha256": "62dc1ee8078bb8dd5033fe747824279c5f575ea7d9493e7f04d2b10b672498d4"
+      },
+      {
+        "path": "reports/component/snapshots/a79714fde0c9b0461a604d31ebb1738557dce42eaa1ef7485eed312597235d91/source-component-run.json",
+        "bytes": 110982,
+        "sha256": "153ca9f2f855ca567f3a072e988ee851a50d9d3e9bc36cb6d57d67fd92506084"
+      },
+      {
+        "path": "reports/component/snapshots/a79714fde0c9b0461a604d31ebb1738557dce42eaa1ef7485eed312597235d91/source-inputs.json",
+        "bytes": 278438,
+        "sha256": "e81798d7ebebad2f83ed6b68bbcffc1aab7baa3b3089fe957359632627fafcd0"
+      },
+      {
+        "path": "reports/component/snapshots/a79714fde0c9b0461a604d31ebb1738557dce42eaa1ef7485eed312597235d91/source-provenance.json",
+        "bytes": 1979,
+        "sha256": "a79714fde0c9b0461a604d31ebb1738557dce42eaa1ef7485eed312597235d91"
+      },
+      {
+        "path": "reports/component/snapshots/aa7e4ba166490d7130ba6d5cace818500b575a48e5bc7d1da40bc690f115fd96/component-reuse.json",
+        "bytes": 278672,
+        "sha256": "a19eaeb88bd3e116a57ce9773778993e7ec4b5a42640947500e081f1e9b5f5d4"
+      },
+      {
+        "path": "reports/component/snapshots/aa7e4ba166490d7130ba6d5cace818500b575a48e5bc7d1da40bc690f115fd96/release-inputs.json",
+        "bytes": 37251,
+        "sha256": "725ccb246995542ec9ebcbf905254e390469940d1cad94f543af96a84b619b10"
+      },
+      {
+        "path": "reports/component/snapshots/aa7e4ba166490d7130ba6d5cace818500b575a48e5bc7d1da40bc690f115fd96/source-component-run.json",
+        "bytes": 321757,
+        "sha256": "ed8b374d919da9fd5afd04c439d096db3050c5df962a7e41592c99e107bbbd91"
+      },
+      {
+        "path": "reports/component/snapshots/aa7e4ba166490d7130ba6d5cace818500b575a48e5bc7d1da40bc690f115fd96/source-inputs.json",
+        "bytes": 278271,
+        "sha256": "2a728878459c159294244a0047bbe47d39b16fcfb0cacbb2b7b98ce7387720bd"
+      },
+      {
+        "path": "reports/component/snapshots/aa7e4ba166490d7130ba6d5cace818500b575a48e5bc7d1da40bc690f115fd96/source-provenance.json",
+        "bytes": 1979,
+        "sha256": "aa7e4ba166490d7130ba6d5cace818500b575a48e5bc7d1da40bc690f115fd96"
+      },
+      {
+        "path": "reports/component/source-component-run.json",
+        "bytes": 82583,
+        "sha256": "3ed36df0c9d007247bfe4bbf5c1452c937bf005330da28d6d6f2182f4e37e47b"
+      },
+      {
+        "path": "reports/component/source-inputs.json",
+        "bytes": 278438,
+        "sha256": "e81798d7ebebad2f83ed6b68bbcffc1aab7baa3b3089fe957359632627fafcd0"
+      },
+      {
+        "path": "reports/component/source-provenance.json",
+        "bytes": 1979,
+        "sha256": "9d2134a63933c856f1284a704bb095d3cbc91fbd0f818c5432d82a28fe8eaaa5"
+      },
+      {
+        "path": "reports/component/timing.json",
+        "bytes": 9196,
+        "sha256": "97c65b3627ce8aae2f2d312cee1c775f7a454540fd2f44306ba22cb175cefae1"
+      },
+      {
+        "path": "reports/component/whist-lab-app-achievements/component-report.html",
+        "bytes": 3374963,
+        "sha256": "cb9fe313e698eb5572cca165f384c2a8bb5dc796f7b86dae5b5b70a99c4003ef"
+      },
+      {
+        "path": "reports/component/whist-lab-app-achievements/execution.json",
+        "bytes": 395,
+        "sha256": "aa47423c1d1d841b332c203cbfbd6997d24eaa78f2b679713551140056fa9f0d"
+      },
+      {
+        "path": "reports/component/whist-lab-app-ai/component-report.html",
+        "bytes": 2423716,
+        "sha256": "b4a8cfc38907b0a9ea234722027a9803fc08874e3a9b2be96aabbf534cf91fd7"
+      },
+      {
+        "path": "reports/component/whist-lab-app-ai/execution.json",
+        "bytes": 374,
+        "sha256": "9def7e0a41d52444fd58574e6022c9732c2931432dd3c00edaa88df198cd870c"
+      },
+      {
+        "path": "reports/component/whist-lab-app-atf-card-table-ui/component-report.html",
+        "bytes": 2558029,
+        "sha256": "0f6ec81b47e72e9704799ff5f7f6db61bf8d533aea5edd355cdc73636b8e602d"
+      },
+      {
+        "path": "reports/component/whist-lab-app-atf-card-table-ui/execution.json",
+        "bytes": 401,
+        "sha256": "97a72e2e2c48b8f35acba1ed4a1615f8522ef06dab4f528853524dc31473a8d7"
+      },
+      {
+        "path": "reports/component/whist-lab-app-bidding/component-report.html",
+        "bytes": 16744172,
+        "sha256": "f49dbea3f03cf09774b1b7a83e9101cbe06bd3b7a5dcf416d032a32d9f707358"
+      },
+      {
+        "path": "reports/component/whist-lab-app-bidding/execution.json",
+        "bytes": 392,
+        "sha256": "d63214801e95bd05c48cbb43edea74c9b7d7716f52738f254252ecd10f36b3d0"
+      },
+      {
+        "path": "reports/component/whist-lab-app-card-table-core/component-report.html",
+        "bytes": 4121260,
+        "sha256": "d4b49a71f32e1a40abe6a3e68c0f76d1bcbbc54afec65a747e03e76ac765eb31"
+      },
+      {
+        "path": "reports/component/whist-lab-app-card-table-core/execution.json",
+        "bytes": 385,
+        "sha256": "8e0481db123fe653f0b2a804baa899b92e52430137028c0dc54398aba9d22520"
+      },
+      {
+        "path": "reports/component/whist-lab-app-commands/component-report.html",
+        "bytes": 5789620,
+        "sha256": "30d634310549c7cf26f8a32f70acb506437e0add879f25304ca884338ae3a8d9"
+      },
+      {
+        "path": "reports/component/whist-lab-app-commands/execution.json",
+        "bytes": 393,
+        "sha256": "0d35bcfe7c7a5ec0e8b66cfb6f0cd6b2aa5c206df7aac2c5c5f8fa4175729699"
+      },
+      {
+        "path": "reports/component/whist-lab-app-display/component-report.html",
+        "bytes": 6481432,
+        "sha256": "e85a991c3b25b5c2109b5bd4beb322a3de46c9110e42367a3c08abb7fbab0cba"
+      },
+      {
+        "path": "reports/component/whist-lab-app-display/execution.json",
+        "bytes": 392,
+        "sha256": "af79a09032dcf1dea857275999179681ed6b1b09c8f514dcf9da8c9c54f51544"
+      },
+      {
+        "path": "reports/component/whist-lab-app-history/component-report.html",
+        "bytes": 11711910,
+        "sha256": "942def553c0fa521f335614fbedbb2f24ff6489921bfd784be078c0d2e56f1d2"
+      },
+      {
+        "path": "reports/component/whist-lab-app-history/execution.json",
+        "bytes": 390,
+        "sha256": "b1aeb05baae62acee82e566224bf2e084420fa837519522338ef51b14fe45564"
+      },
+      {
+        "path": "reports/component/whist-lab-app-rules/component-report.html",
+        "bytes": 3140094,
+        "sha256": "b1ef60baa2be85caa78cab5cf5edc2f992035e8f39ddcb2aa40389b98232b14c"
+      },
+      {
+        "path": "reports/component/whist-lab-app-rules/execution.json",
+        "bytes": 397,
+        "sha256": "8366816e11f7c909dbd8c73c6d2b9b12e5858d216c38802f4b9226bb2972737e"
+      },
+      {
+        "path": "reports/diagnostics/apk-identity.json",
+        "bytes": 260,
+        "sha256": "7341a40ece9afc296736b29e73b88fdeff714a61c0e5566fcf1b6870732748ce"
+      },
+      {
+        "path": "reports/diagnostics/baseline-navigation-correction.json",
+        "bytes": 943,
+        "sha256": "49c56485f800c199cba979ce7f6fead02b6a59b7ac0961caa15cb3c9fc9f5da7"
+      },
+      {
+        "path": "reports/diagnostics/bootstrap-reproducibility.json",
+        "bytes": 99,
+        "sha256": "5a2f344ff1d9225958bf47441b36327b2a5fd91eaace4df068fa37af2c1017d7"
+      },
+      {
+        "path": "reports/diagnostics/build-final.log",
+        "bytes": 4978,
+        "sha256": "23c0472f47884a5dba0189d0b3009a5b98ea02aa50e39bde0ca8333b0ac510da"
+      },
+      {
+        "path": "reports/diagnostics/controlled-repair.json",
+        "bytes": 6135,
+        "sha256": "160b04e160d420b42b9f918a2e661d6cf0f3310e9d52e46a600f4735634e7fe1"
+      },
+      {
+        "path": "reports/diagnostics/early-bound-checkpoint.json",
+        "bytes": 1512,
+        "sha256": "1dd3f21d7c96497c18ebf9c2878adedc349184620552bb86fa4590bd75a1b4d8"
+      },
+      {
+        "path": "reports/diagnostics/early-checkpoint-replay.json",
+        "bytes": 875,
+        "sha256": "b399c665ca626f59a10e2d65cb68f062710ec59752a363298fea37063867abfd"
+      },
+      {
+        "path": "reports/diagnostics/historical-invocation-selection.json",
+        "bytes": 194196,
+        "sha256": "097ef2106c726b8ea1c193376fa0378858970ce09029bfc60687bcb5cceb84ca"
+      },
+      {
+        "path": "reports/diagnostics/rejected-documentation-attempt/component-report.html",
+        "bytes": 5564747,
+        "sha256": "a3018fd31fd7d4ab42734b6afaead379b5ee2929308e54069299fb10f1051e66"
+      },
+      {
+        "path": "reports/diagnostics/rejected-documentation-attempt/execution.json",
+        "bytes": 73554,
+        "sha256": "994696640b8af9acc88bbaec9ebb65943b84456ad0a4474228dbae2a590b2fcf"
+      },
+      {
+        "path": "reports/diagnostics/runtime-comparison.json",
+        "bytes": 467,
+        "sha256": "a96f92caa1a3a03eceefb0953cdc4ee373a21ce7ff78e5f03e7ac8f43c34836d"
+      },
+      {
+        "path": "reports/diagnostics/signing-compatibility.json",
+        "bytes": 495,
+        "sha256": "06cd51db0bb2cb071f2bb57c0e53ec6d81e7b01db8380d5f029e866a9c3803bf"
+      },
+      {
+        "path": "reports/diagnostics/source-quality.json",
+        "bytes": 238,
+        "sha256": "380041c71b99f6b3b5f4569860298f2933612241cce2b1388eaebd1ca3db4b07"
+      },
+      {
+        "path": "reports/diagnostics/source-reconstruction.json",
+        "bytes": 527079,
+        "sha256": "b7593f2310ad7a2212178bae64a12f3b5304661a02ed46214fe06ccc9c3e2124"
+      },
+      {
+        "path": "reports/diagnostics/source-repair-control/README.md",
+        "bytes": 628,
+        "sha256": "89a507f8a565bc8ec1471b274221ea1eb8def7919691cd068ef2d3216a79ad8b"
+      },
+      {
+        "path": "reports/diagnostics/source-repair-control/attempts/original-checkpoint.json",
+        "bytes": 4741,
+        "sha256": "6e66d444f32cbd3640866e1aa8a7acd1152536558527d8aa36076692d0c713de"
+      },
+      {
+        "path": "reports/diagnostics/source-repair-control/attempts/original-report.html",
+        "bytes": 2498806,
+        "sha256": "2afb7daf5b5694cc0e7902debfef60443803ee44659c0066ffc9ac8123086cad"
+      },
+      {
+        "path": "reports/diagnostics/source-repair-control/attempts/retry-report.html",
+        "bytes": 2425891,
+        "sha256": "9c9743981aceb8b7c7ad42781543eaa2b292a7b24e1a61e7eb7864a482e2b4ca"
+      },
+      {
+        "path": "reports/diagnostics/source-repair-control/attempts/source-repair.json",
+        "bytes": 3680,
+        "sha256": "925fe4ec02c9eebd590742129a7fac02f9f256071906cec250d07014d3bd9e5e"
+      },
+      {
+        "path": "reports/diagnostics/source-repair-control/component-report.html",
+        "bytes": 2512523,
+        "sha256": "7b843e739f735cc7e4a544f1cb1b3b8f003ee95b3991aae0b467c519b002a688"
+      },
+      {
+        "path": "reports/diagnostics/source-repair-control/execution.json",
+        "bytes": 5099,
+        "sha256": "1bee4aaecf31602c9d9ce4b0b10405be3da8fbaac1676f0d119eed5868415a26"
+      },
+      {
+        "path": "reports/diagnostics/test-change-admission.json",
+        "bytes": 228,
+        "sha256": "b00de9e344a858e105913a6800050ffd97075925e15f0a03a080ec3a0b7e383c"
+      },
+      {
+        "path": "reports/diagnostics/transient-invocation-retry.json",
+        "bytes": 47674,
+        "sha256": "e527a9bad3f4d3292a85324c521610806ccd903d61671d2caecbfe49e18e388d"
+      },
+      {
+        "path": "reports/qualification-plan.json",
+        "bytes": 1233,
+        "sha256": "5458e2e0a0893e0c0db64ee07491b226d9049efd1cd57f472ad6bc44c0a976d1"
+      },
+      {
+        "path": "reports/selection.json",
+        "bytes": 26062,
+        "sha256": "515bce8940cd1f59387f054ddd19d39015ec39b919c48224de5bb58f7ddf9029"
+      }
+    ]
+  }
+}
