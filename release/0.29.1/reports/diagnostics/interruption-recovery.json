@@ -1,0 +1,11 @@
+{
+  "kind": "OBSERVED_INTERRUPTION",
+  "sourceCommit": "65e4f3e57effd2309eb8ad686cd55da77248511b",
+  "planSha256": "8b912ce4d5d728e41889aefce1bef2bef7694c42ef52dd19ffaa04c7a56dc165",
+  "provenanceSha256": "c8374db8f12361d320d415ca3d468a1c6b132898cc6f3ca0fc06d2512fab83e0",
+  "checkpointSha256": "82700f764578d6065ff7fa460ae57c6256a2ac97528b46d799be854286d74cda",
+  "originalPass": 123,
+  "pending": 31,
+  "completedCollectionRows": 0,
+  "workspaceReverified": true
+}

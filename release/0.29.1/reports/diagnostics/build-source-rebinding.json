@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "sourceCommit": "48b61a46177ae6c3a1dae055bbfd56d8cf6a951b",
+  "apkSha256": "05b83bd552a77275b7999516e7043294be90fcd4e4ab7fa50f28279be495681f",
+  "buildPreparation": "WARM",
+  "gradleOutcome": [
+    "61 actionable tasks: 11 executed, 50 up-to-date"
+  ],
+  "priorBuildSource": "65e4f3e57effd2309eb8ad686cd55da77248511b",
+  "apkBytesRetained": true,
+  "artifactRebind": "DOCUMENTATION_ONLY",
+  "sourceChanges": [
+    "config/documentation-editions.json",
+    "docs/feedback/platform/ATF_Android.md",
+    "docs/feedback/platform/ATF_UiBrowser.md",
+    "docs/game/ATF_ScoreHistory.md"
+  ]
+}
