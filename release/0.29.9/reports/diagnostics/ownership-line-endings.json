@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "catalog": "config/atf-component-collections.json",
+  "pinnedSha256": "928a0807c09be99fc78bb70b9716a1a91a2d64ab0e08cec0d45bde64ba168097",
+  "liveCheckoutSha256": "0b781ef2d93a80ea67f566be6479500ece197b2a34a59dda378c41637a88ac3b",
+  "ownershipCompatible": true,
+  "changedContentRejected": true,
+  "scope": "OWNERSHIP_ONLY"
+}

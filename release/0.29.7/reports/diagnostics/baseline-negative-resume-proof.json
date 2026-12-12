@@ -1,6 +1,0 @@
-{
-  "status": "PASS",
-  "exitCode": 1,
-  "acceptedFilesUnchanged": 5,
-  "message": "The shadow checkpoint belongs to different inputs or pilot code."
-}

@@ -1,0 +1,10 @@
+{
+  "minSdk": 24,
+  "apkSha256": "cb3ca0f559696bee6a4296ef6cff6940abcabcfff6caceceda42af6c7289a4dd",
+  "targetSdk": 36,
+  "versionCode": 66,
+  "applicationId": "ro.whistlab.app",
+  "apkBytes": 2263537,
+  "result": "PASS",
+  "versionName": "0.29.9"
+}

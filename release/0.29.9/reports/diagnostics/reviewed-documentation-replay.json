@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "baseline": "0.29.8",
+  "methods": 36,
+  "reused": 22,
+  "executed": 14,
+  "totals": {
+    "REUSE_PASS": 172,
+    "RUN_AFFECTED": 38
+  },
+  "testBodiesLaunched": 0
+}
