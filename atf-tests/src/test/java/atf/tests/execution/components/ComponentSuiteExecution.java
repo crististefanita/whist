@@ -52,6 +52,7 @@ public final class ComponentSuiteExecution {
                     recovery = admitted.plan().validatePopulation(launcher.discover(fullRequest));
                     repairReceipt = admitted.selection();
                 } catch (java.io.IOException | IllegalArgumentException invalid) {
+                    if (InvocationRecovery.requiresPublishedDocumentationRepair(args[0],root,provenance)) throw invalid;
                     repairReceipt = Map.of("kind","COMPONENT_SOURCE_REPAIR","decision","RUN_ALL",
                             "reason",Objects.toString(invalid.getMessage(),invalid.getClass().getSimpleName()));
                 }

@@ -83,11 +83,49 @@ Declarația RAG-37 de mai jos rămâne acoperire de regresie întreținută; rez
 - **Închis — predarea evaluării Windows din RAG-21.** Reluarea păstrează verdictul scris înaintea recipisei 02, preia recipisa 01 și execută doar evaluarea și verificarea. [Contractul de reluare](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 - **Închis — inițializarea încercării RAG-21.** Lipsa fișierului `run.json` oprește reluarea înaintea oricărei etape. A doua inițializare păstrează lanțul existent de recipise. [Contractul de reluare](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 
+- **RAG-21 · decizii pe invocare.** RAG leagă originalele de candidat și recalculează fiecare decizie din rezultatul și ID-ul JUnit originale. [Selecția publicată](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
+
 <details>
 <summary><strong>Admiterea schimbărilor pentru aceste controale</strong></summary>
 
 ```yaml
 testChanges:
+  - id: WHIST-PUBLISHED-DOCS-RECOVERY-EN
+    status: ACTIVE
+    base: 969fd83152aaf5eac858bd457f2480790f769130
+    expires: 2027-01-12
+    reason: Admit published invocation originals and independently verify the reviewed rotation decisions.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-PUBLISHED-DOCS-RECOVERY-RO
+    status: ACTIVE
+    base: f82a43261072cecc0fe30c4d3abe1a1711898197
+    expires: 2027-01-12
+    reason: Admit published invocation originals and independently verify the reviewed rotation decisions.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
+      - whist-lab-app/app/build.gradle
   - id: WHIST-RAG-RESTORE-WEB-EN
     status: ACTIVE
     base: 49434073e5247614b3041a735bf10d716fdc3c00

@@ -1,4 +1,4 @@
-import {catalogRepairDecision,catalogRepairProfilePath,readCatalogRepairProfile} from './catalog-repair-profile.mjs';
+import {catalogRepairDecision,catalogRepairProfilePath,readCatalogRepairProfile,readPublishedRotation} from './catalog-repair-profile.mjs';
 import {isDeepStrictEqual} from 'node:util';
 import {componentInputMap,digest} from './source-input-identity.mjs';
 
@@ -39,11 +39,19 @@ export async function readRecoveryArtifacts(execution,read,source) {
 
 function verifyRepair(execution,artifacts,repair,source) {
   const receipt=JSON.parse(repair.bytes);
-  const original=JSON.parse(artifacts.find(row=>row.path==='attempts/original-checkpoint.json').bytes);
+  const checkpoint=artifacts.find(row=>row.path==='attempts/original-checkpoint.json');
+  const original=JSON.parse(checkpoint.bytes);
   const decisions=receipt.decisions;
   let catalogProfile;
   if (receipt.kind==='COMPONENT_CATALOG_NAVIGATION_REPAIR') {
     catalogProfile=verifyCatalogRepair(receipt,original,source);
+  } else if (receipt.kind==='COMPONENT_PUBLISHED_DOCUMENTATION_REUSE') {
+    const report=artifacts.find(row=>row.path==='attempts/original-report.html');
+    if(receipt.schemaVersion!==1 || receipt.checkpointSha256!==checkpoint.sha256
+        || !report || receipt.reportSha256!==report.sha256)
+      throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
+    catalogProfile=readPublishedRotation(Buffer.from(receipt.profileBase64,'base64'),original,source,
+      checkpoint.sha256,report.sha256,Buffer.from(receipt.publishedSealBase64,'base64'));
   } else if(receipt.schemaVersion!==1 || receipt.kind!=='COMPONENT_SOURCE_REPAIR'
       || receipt.previousSourceSha256!==original.sourceContext?.sourceFingerprint
       || receipt.currentSourceSha256!==source?.sourceFingerprint

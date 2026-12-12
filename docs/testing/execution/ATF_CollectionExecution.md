@@ -248,6 +248,32 @@ flowchart LR
 
 Profilul inițial acoperă registrul, metadatele reviziei și numai adăugarea sau eliminarea de linii goale în cele două fișiere lansator verificate. Scanările surselor live și cazurile dinamice se execută. RAG verifică `attempts/source-repair.json` față de surse, checkpointul original și ID-urile reconciliate.
 
+<a id="reuse-published-documentation-observations"></a>
+
+## Reutilizarea observațiilor publicate de documentație
+
+Arhiva de componente conține checkpointul, capturile, recipisa și raportul Extent. Verifică hash-ul arhivei în manifestul publicat înainte de extragerea într-un workspace extern.
+
+```mermaid
+flowchart LR
+    ORIGINAL["Originale publicate"] -->|verifică hashurile| REVIEW["Sursă și catalog revizuite"]
+    REVIEW -->|intrări identice| CARRY["Păstrează PASS original"]
+    REVIEW -->|afectat sau eșuat| RUN["Execută ID-urile selectate"]
+    CARRY -->|aduce comparațiile originale| EXTENT["Extent canonic"]
+    RUN -->|aduce rezultatele noi| EXTENT
+    EXTENT -->|predă deciziile| RAG["Verifică deciziile în RAG"]
+```
+
+<details>
+<summary><strong>Legendă — observații publicate</strong></summary>
+
+- Profilul leagă cele două cataloage, checkpointul și raportul original, precum și inventarul sursei candidatului. Hashurile profilului și sigiliului bilingv se păstrează în inventar.
+- Profilul indică fixture-urile și metodele revizuite. Un observator afectat, un FAIL sau o metodă fără revizie intră în execuție.
+- Transmite arhiva extrasă prin `-RepairFrom` și sursa calificată prin `-RepairSourceRoot`. Pentru catalogul revizuit, o dovadă de documentație invalidă oprește reluarea înainte de JUnit.
+- Extent leagă originalul de reluare. RAG recalculează decizia pentru fiecare ID JUnit.
+
+</details>
+
 <a id="select-invocations-after-a-catalog-navigation-repair"></a>
 
 ## Selectarea invocărilor după o corecție de navigare în catalog

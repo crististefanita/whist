@@ -1,4 +1,4 @@
-import {digest} from './source-input-identity.mjs';
+import {componentInputMap,digest} from './source-input-identity.mjs';
 
 export const catalogRepairProfilePath = 'config/atf-catalog-repair-profile.json';
 const suite = 'atf.tests.suites.components.AtfDocumentationComponentSuite';
@@ -16,14 +16,50 @@ export function catalogRepairClosure(inputs) {
 export function readCatalogRepairProfile(bytes,inputs) {
   if(digest(bytes)!==inputs.get(catalogRepairProfilePath)) throw Error('COMPONENT_CATALOG_REPAIR_PROFILE_HASH');
   const profile=JSON.parse(bytes);
-  if(profile.schemaVersion!==1 || profile.suite!==suite || profile.closureSha256!==catalogRepairClosure(inputs)
-      || !profile.rules || Array.isArray(profile.rules) || typeof profile.rules!=='object' || !Object.keys(profile.rules).length)
+  if(profile.schemaVersion!==1 || profile.suite!==suite || profile.closureSha256!==catalogRepairClosure(inputs))
     throw Error('COMPONENT_CATALOG_REPAIR_PROFILE');
-  for(const [owner,rule] of Object.entries(profile.rules)) {
+  validateRules(profile.rules);
+  return profile;
+}
+
+function validateRules(rules) {
+  if(!rules || Array.isArray(rules) || typeof rules!=='object' || !Object.keys(rules).length)
+    throw Error('COMPONENT_CATALOG_REPAIR_PROFILE_RULE');
+  for(const [owner,rule] of Object.entries(rules)) {
     if (!/^(?:[\w$]+\.)+[\w$]+$/u.test(owner) || !validNames(rule?.affected)
         || (rule.reuse!=='all' && !validNames(rule.reuse))) throw Error('COMPONENT_CATALOG_REPAIR_PROFILE_RULE');
   }
-  return profile;
+}
+
+export function publishedSourceSeal(inputs) {
+  return digest([...inputs.keys()].sort()
+    .filter(name=>name!==catalogRepairProfilePath && name!=='config/documentation-editions.json')
+    .map(name=>name+'\t'+inputs.get(name)+'\n').join(''));
+}
+
+export function readPublishedRotation(bytes, original, source, checkpointSha256, reportSha256, sealBytes) {
+  const profile=readCatalogRepairProfile(bytes,source.sourceSet);
+  const review=profile.publishedRotation;
+  const prior=original.sourceContext;
+  const current=source.provenance.value;
+  if(review?.schemaVersion!==1 || profile.suite!==original.suite
+      || !/^0\.\d+\.\d+$/u.test(review.baselineVersion??'')
+      || prior?.includeReleasePayload!==true || current.includeReleasePayload!==true
+      || review.previousSourceSha256!==prior.sourceFingerprint || review.previousReleaseSha256!==prior.releaseFingerprint
+      || review.currentReleaseSha256!==current.releaseFingerprint || review.currentSourceSeal!==publishedSourceSeal(source.sourceSet)
+      || review.checkpointSha256!==checkpointSha256 || review.reportSha256!==reportSha256
+      || typeof checkpointSha256!=='string' || typeof reportSha256!=='string')
+    throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
+  const release=source.releaseInputs instanceof Map ? source.releaseInputs : componentInputMap(source.releaseInputs?.value);
+  const sealPath=`release/${review.baselineVersion}/reports/component/invocation-originals.json`;
+  if(digest(sealBytes)!==release.get(sealPath)) throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_ORIGINALS');
+  const seal=JSON.parse(sealBytes);
+  const groups=seal.collections?.filter(row=>row.group==='atf-tests-documentation');
+  if(seal.status!=='PASS' || seal.schemaVersion!==1 || groups?.length!==1
+      || groups[0].invocations!==original.invocations?.length || groups[0].checkpointSha256!==checkpointSha256
+      || groups[0].reportSha256!==reportSha256) throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_ORIGINALS');
+  validateRules(review.rules);
+  return {suite:profile.suite,rules:review.rules};
 }
 
 export function catalogRepairDecision(profile,row) {
