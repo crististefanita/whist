@@ -201,6 +201,7 @@ Selecțiile Gradle ale aplicației, motorului și bibliotecii grafice folosesc [
 - Rolurile antetului și ale rândurilor informative, ambele linii de atu și indicii cărților private/publice curente sunt identificați din etichetele View reale la fiecare captură. Cărțile detașate nu sunt păstrate.
 - Rolurile obligatorii lipsă sau duplicate sunt refuzate înainte de măsurare.
 - Înlocuirea sau părăsirea ecranului invalidează proprietarul original. O redesenare în timpul capturii trebuie refuzată de verificarea finală a epocii.
+- Un callback întârziat de primă desenare se oprește înainte de a modifica ascultătorul mesei noi. Callback-ul curent pornește colectarea o singură dată.
 - Fixture-urile Android controlate verifică acest contract de integrare separat de vizibilitatea glifelor native.
 
 ```mermaid

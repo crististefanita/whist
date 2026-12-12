@@ -58,6 +58,7 @@ flowchart LR
 | Ecranul comun | Poziția derulării, ID-ul stabil al obiectivului selectat și restaurarea detaliului său. |
 | Proprietarul activității Whist | Refolosește starea la redeschidere sau schimbarea limbii; salvează dacă era vizibil catalogul și redeschide numai ruta salvată. |
 | Bundle-ul activității | Copiază valorile de navigare la salvare; callback-urile ulterioare ale stării vechi nu pot modifica valorile salvate. |
+| Scorul mâinii încheiate | Compară ID-ul partidei salvate și numărul mâinii înainte de a redeschide scorul. Noua activitate citește notificarea din progresul persistent. |
 | Depozitul realizărilor | Progres persistent, chei de idempotentă și notificări în așteptare; navigarea nu rescrie aceste date. |
 | Coordonatorul notificărilor | Confirmă notificarea curentă, păstrează obiectivele neconfirmate și refuză callback-urile depășite de confirmare. |
 
@@ -83,7 +84,7 @@ Componenta Gradle verifică recrearea snapshot-ului, limitele poziției, rezolva
 ## Acumulare și reluare
 
 - `SUM` adună evenimentele eligibile, iar `BEST_MATCH` păstrează cel mai bun rezultat dintr-o partidă; seriile nu se unesc între partide. ID-urile persistente, derivate din `matchId`, fac salvarea, reluarea și reconcilierea idempotente.
-- La atingerea pragului, ID-ul realizării intră în coada locală. Ecranul de scor grupează notificările după mână sau partidă; elementele rămân în coadă până la închidere și reapar după o oprire prematură.
+- La atingerea pragului, ID-ul obiectivului intră în coada locală. Ecranul grupează notificările după mână sau partidă. Obiectivele neconfirmate rămân în coadă după închidere și reapar când scorul se redeschide după recreare.
 - Proiecția Whist pregătește textul și ordinea pentru lista și panoul comune. Coordonatorul păstrează fereastra unică și confirmarea durabilă. [Proiecția](../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/presentation/WhistAchievementPresentation.java) · [Coordonatorul](../../whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/notice/WhistAchievementNoticeCoordinator.java) · [Interfața comună](../../whist-lab-app/atf-card-table-ui/README.md#realizări)
 - Starea JSON versionată este separată de clasamente și profil. Extinderea catalogului păstrează ID-urile, pragurile și deblocările existente. Obiectivele adăugate primesc credit la evenimente noi, iar o partidă reluată păstrează istoricul de deduplicare.
 

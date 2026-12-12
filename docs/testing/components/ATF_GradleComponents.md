@@ -20,6 +20,7 @@ Gradle separă unitarele izolate, componentele auditate și observațiile opțio
 Directorul fizic al proiectului Android rămâne `atf-card-table-ui`; identitatea Gradle este `card-table-android`. Core deține clasele portabile și fixture-urile neutre de testare. Web depinde de core; launcherul construiește JAR-uri de module din rădăcini complete de surse, fără liste individuale de surse comune.
 
 - [Catalogul aplicației](../../../config/gradle-app-collections.properties) atribuie fiecare pachet unei singure colecții primare: `testDebugCommandsComponents`, `testDebugBiddingComponents`, `testDebugHistoryComponents`, `testDebugDisplayComponents` sau `testDebugAchievementsComponents`. Taskul original `testDebugUnitTest` deleagă către acestea fără să execute o populație duplicată.
+- Pentru reluarea unei metode, identifică pachetul în catalog și aplică `--tests Class.method` taskului care deține colecția. Taskul agregat deleagă către toate colecțiile chiar dacă invocarea sa are un filtru.
 
 - Responsabilul istoricului include atât testele modelului, cât și întreaga populație `src/rasterTest`; `historyRasterTest` deleagă către el. O singură recipisă Extent acoperă contractele stării și desenării JVM fără o a doua execuție raster.
 

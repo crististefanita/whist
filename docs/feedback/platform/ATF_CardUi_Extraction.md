@@ -73,3 +73,30 @@ Modelele portabile, geometria, rolurile textului și efectele deterministe apar�
 |---|---|---|---|
 | UI-04 | P1 | Acceptanța nativă a glifelor și redesenării | Calificați legăturile Whist montate pentru tăierea fonturilor, text mărit și redesenarea unui proprietar vechi pe un renderer nativ identificat. Refolosiți ca dovezi la nivelurile inferioare unitarele portabile pentru lățimea antetului și componentele cu profiluri măsurate. |
 [Observațiile măsurate ale rendererului](../../testing/components/ATF_DisplayComponents.md#observații-măsurate-ale-rendererului) definesc API-ul nativ, legăturile Whist montate, protecția epocii și oracolul independent al conținutului. Observațiile fonturilor native rămân o graniță separată de acceptanță.
+
+Componenta primei desenări livrează callback-ul depășit după înlocuirea mesei. Masa nouă își păstrează callback-ul și pornește colectarea o singură dată. Limitele glifelor și textul mărit rămân de verificat pe APK-ul identificat. [Controlul callback-ului](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
+
+<details>
+<summary><strong>Controale de test pentru prima desenare</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI04-FIRST-DRAW-EN
+    status: ACTIVE
+    base: 33d9470f94750e000a97b0805f4a85ac9db24623
+    expires: 2027-01-12
+    reason: Preserve the first-draw callback owned by the replacement table.
+    proof: 'gradlew.bat :app:testDebugDisplayComponents --tests ro.whistlab.app.screens.AutoGameHeaderComponentTest.staleFirstDrawCannotConsumeTheReplacementCallback'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+  - id: UI04-FIRST-DRAW-RO
+    status: ACTIVE
+    base: d85c7437d3fbcd1b2662fb029bc524a33d55dfd0
+    expires: 2027-01-12
+    reason: Preserve the first-draw callback owned by the replacement table.
+    proof: 'gradlew.bat :app:testDebugDisplayComponents --tests ro.whistlab.app.screens.AutoGameHeaderComponentTest.staleFirstDrawCannotConsumeTheReplacementCallback'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+```
+
+</details>

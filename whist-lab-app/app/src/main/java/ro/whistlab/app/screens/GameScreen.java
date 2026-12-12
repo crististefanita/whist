@@ -20,6 +20,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.function.LongSupplier;
 import ro.whistlab.core.model.Card;
 import ro.whistlab.core.session.GamePhase;
@@ -140,18 +141,34 @@ public final class GameScreen {
 
     private void attachAtFirstDraw(GameTablePanel table, LongSupplier startCollection, Runnable resized) {
         var observer = table.getViewTreeObserver();
-        ViewTreeObserver.OnPreDrawListener firstDraw = () -> {
+        var firstDraw = new FirstDraw(() -> currentTable == table, () -> {
             cancelFirstDraw.run();
             cancelFirstDraw = () -> { };
-            if (currentTable == table) {
-                long deadline = startCollection.getAsLong();
-                if (deadline > 0) table.collectCompletedTrick(deadline - SystemClock.uptimeMillis(), resized);
-            }
-            return true;
-        };
+            long deadline = startCollection.getAsLong();
+            if (deadline > 0) table.collectCompletedTrick(deadline - SystemClock.uptimeMillis(), resized);
+        });
         cancelFirstDraw = () -> (observer.isAlive() ? observer : table.getViewTreeObserver())
                 .removeOnPreDrawListener(firstDraw);
         observer.addOnPreDrawListener(firstDraw);
+    }
+
+    static final class FirstDraw implements ViewTreeObserver.OnPreDrawListener {
+        private final BooleanSupplier ownsTable;
+        private final Runnable draw;
+        private boolean pending = true;
+
+        FirstDraw(BooleanSupplier ownsTable, Runnable draw) {
+            this.ownsTable = ownsTable;
+            this.draw = draw;
+        }
+
+        @Override public boolean onPreDraw() {
+            if (pending && ownsTable.getAsBoolean()) {
+                pending = false;
+                draw.run();
+            }
+            return true;
+        }
     }
 
     private void addGameHeader(LinearLayout page, GameSession.Snapshot state,

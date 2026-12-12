@@ -10,6 +10,21 @@ import static atf.gradle.audit.assertions.GradleAssertions.*;
 
 /** The opt-in control follows the Rentz header pattern and only exists during an active hand. */
 public final class AutoGameHeaderComponentTest extends atf.gradle.audit.GradleAuditedTest {
+    @Test public void staleFirstDrawCannotConsumeTheReplacementCallback() {
+        var mounted = new java.util.concurrent.atomic.AtomicReference<>("old table");
+        var actions = new java.util.ArrayList<String>();
+        var old = new GameScreen.FirstDraw(() -> mounted.get().equals("old table"), () -> actions.add("old"));
+        var replacement = new GameScreen.FirstDraw(() -> mounted.get().equals("replacement"), () -> actions.add("replacement"));
+        atf.gradle.audit.GradleInputs.fixture("Retained pre-draw callback delivered after table replacement",
+                "initialOwner", mounted.get(), "replacement", "replacement");
+        mounted.set("replacement");
+        assertTrue("An obsolete draw does not block the frame", old.onPreDraw());
+        assertTrue("Obsolete draw never enters the block that unregisters and starts collection", actions.isEmpty());
+        assertTrue("The replacement callback still draws", replacement.onPreDraw());
+        replacement.onPreDraw();
+        assertEquals("Only the replacement starts collection and runs once", java.util.List.of("replacement"), actions);
+    }
+
     @Test public void gameViewportKeepsItsOffsetAcrossPhasesOfTheSameHand() {
         atf.gradle.audit.GradleInputs.fixture("A scrolled game page is redrawn within the same hand",
                 "hand", 2, "scrollOffset", 341);

@@ -4,6 +4,21 @@ import static atf.gradle.audit.assertions.GradleAssertions.*;
 import org.junit.Test;
 
 public class AppNavigationComponentTest extends atf.gradle.audit.GradleAuditedTest {
+    @Test public void activityRecreationReopensOnlyTheSameSettledHand() {
+        var navigation = new AppNavigation();
+        String match = "recorded-match";
+        int savedHand = 4;
+        atf.gradle.audit.GradleInputs.fixture("Activity score and durable saved match", "match", match, "hand", savedHand);
+        assertFalse("A home snapshot keeps the home route", navigation.restoreSettledHand(null, 0, match, savedHand));
+        assertFalse("A stale score cannot reopen a different match", navigation.restoreSettledHand(match, savedHand, "replacement", savedHand));
+        assertFalse("A stale score cannot reopen a different hand", navigation.restoreSettledHand(match, savedHand, match, 5));
+        assertFalse("A live or missing game has no settled hand", navigation.restoreSettledHand(match, savedHand, match, 0));
+        assertEquals("Unadmitted snapshots keep the home route", AppNavigation.Screen.HOME, navigation.screen());
+        assertTrue("The same settled hand reopens on recreation", navigation.restoreSettledHand(match, savedHand, match, savedHand));
+        assertTrue("The visible game route will render its settled score on resume", navigation.gameVisible());
+        assertFalse("A dialog is recreated from durable progress on the new route", navigation.blocksAutomation());
+    }
+
     @Test public void backReturnsHomeFromEverySecondaryScreen() {
         var navigation = new AppNavigation();
 

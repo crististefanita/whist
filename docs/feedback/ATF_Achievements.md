@@ -10,9 +10,37 @@ Validarea YAML la build și compatibilitatea progresului sunt documentate în [c
 
 - Pe un APK identificat în RO/EN, selectează un obiectiv, derulează până la un rând, recreează activitatea și verifică aceeași poziție și selecție, inclusiv după schimbarea limbii. Păstrează aceasta drept poartă de acceptanță nativă; nu duplica în E2E matricea de limite și chei independente de limbă.
 - Componentele acoperă păstrarea cozii la închidere, reapariția notificării neconfirmate și refuzul unei confirmări depășite. Pe APK, recreează activitatea înainte și după confirmare și confruntă fiecare apariție cu starea cozii și progresul salvat. [Componentele notificării](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementNoticeCoordinatorComponentTest.java)
+- Activitatea redeschide scorul doar pentru aceeași partidă și aceeași mână încheiată. Componenta verifică partida veche, mâna veche și scorul absent. Proba APK observă în continuare notificarea înainte și după confirmare. [Controlul navigării](../../whist-lab-app/app/src/test/java/ro/whistlab/app/navigation/AppNavigationComponentTest.java)
 - Folosește checkpoint-urile existente pentru catalog și detaliu. Extinde proba cu recrearea activității în ambele limbi și verifică revenirea la același obiectiv, la aceeași poziție și cu etichetele vizibile corecte.
 
 [Adaptorul Android](../../whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/presentation/WhistAchievementsScreen.java) · [Ecranul comun](../../whist-lab-app/atf-card-table-ui/README.md#realizări) · [Acceptanța Android](../../atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java)
+
+<details>
+<summary><strong>Controale de test pentru restaurarea scorului</strong></summary>
+
+```yaml
+testChanges:
+  - id: ACH01-SETTLED-HAND-EN
+    status: ACTIVE
+    base: 33d9470f94750e000a97b0805f4a85ac9db24623
+    expires: 2027-01-12
+    reason: Bind activity recreation to the original scored match and hand.
+    proof: 'gradlew.bat :app:testDebugCommandsComponents --tests ro.whistlab.app.navigation.AppNavigationComponentTest.activityRecreationReopensOnlyTheSameSettledHand'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/navigation/AppNavigationComponentTest.java
+      - config/atf-component-reader-seals.json
+  - id: ACH01-SETTLED-HAND-RO
+    status: ACTIVE
+    base: d85c7437d3fbcd1b2662fb029bc524a33d55dfd0
+    expires: 2027-01-12
+    reason: Bind activity recreation to the original scored match and hand.
+    proof: 'gradlew.bat :app:testDebugCommandsComponents --tests ro.whistlab.app.navigation.AppNavigationComponentTest.activityRecreationReopensOnlyTheSameSettledHand'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/navigation/AppNavigationComponentTest.java
+      - config/atf-component-reader-seals.json
+```
+
+</details>
 
 ## P2 · Calibrarea ordinii cu jucători umani
 

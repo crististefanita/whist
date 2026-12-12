@@ -40,6 +40,13 @@ public final class AppNavigation {
 
     public boolean backReturnsHome() { return screen != Screen.HOME; }
 
+    /** A recreated activity reopens only the saved score for the same durable hand. */
+    public boolean restoreSettledHand(String savedMatch, int savedHand, String match, int settledHand) {
+        if (savedHand <= 0 || settledHand != savedHand || savedMatch == null || !savedMatch.equals(match)) return false;
+        show(Screen.GAME);
+        return true;
+    }
+
     public void show(Screen target) {
         Objects.requireNonNull(target);
         if (screen == Screen.GAME && target == screen) return;
