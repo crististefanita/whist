@@ -156,9 +156,14 @@ Tabelul Gradle descrie modulele buildului implicit și dependențele directe în
 
 Din rădăcina repository-ului, folosește Java 21, PowerShell 7 și Node.js. Colecția rapidă pregătește o rulare izolată și verifică reguli și contexte publice; consultă ghidul colecțiilor înainte de a alege regresii mai largi, verificări pe dispozitiv sau cercetare.
 
+<details>
+<summary><strong>Rulează colecția Quick</strong></summary>
+
 ```powershell
 .\scripts\run-whist-collection.ps1 -Collection quick
 ```
+
+</details>
 
 <details>
 <summary><strong>Stack tehnologic — execuție, raportare și verificare</strong></summary>

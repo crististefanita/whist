@@ -49,9 +49,14 @@ Porniți [inventarul JVM](../../scripts/run-jvm-inventory.ps1) din checkout-ul c
 
 Sunt necesare PowerShell 7, JDK 21 și cache-ul local Jackson.
 
+<details>
+<summary><strong>Exportă inventarul JVM</strong></summary>
+
 ```powershell
 .\scripts\run-jvm-inventory.ps1 -ProjectRoot $checkout -ScratchRoot $scratch
 ```
+
+</details>
 
 | Intrare sau verdict | Contract |
 |---|---|
@@ -117,9 +122,14 @@ Pentru verificarea dovezilor publicate, folosiți un checkout Git cu obiectele c
 
 Din rădăcina proiectului:
 
+<details>
+<summary><strong>Rulează guvernanța în izolare</strong></summary>
+
 ```powershell
 .\scripts\run-atf-governance.ps1
 ```
+
+</details>
 
 Lansatorul compilează și verifică aceeași copie temporară. [Preflight-ul de calificare](../testing/execution/ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven) confruntă artefactele și fixează separat sursele și dosarul de release. Schimbările din checkout sau copie invalidează rezultatul.
 
@@ -127,9 +137,14 @@ Depozitul Maven al rulării este propriu copiei temporare. Cache-ul existent poa
 
 Pentru o copie de lucru deja pregătită, cu bibliotecile și modulele necesare:
 
+<details>
+<summary><strong>Rulează suita de calitate dintr-un checkout pregătit</strong></summary>
+
 ```powershell
 mvn -B '-Dmaven.repo.local=<depozit-Maven-propriu>' -pl atf-tests -am '-Dtest=AtfQualityGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' test
 ```
+
+</details>
 
 `atf.governance.root` selectează copia verificată. Proprietatea `atf.governance.gitRoot` indică checkout-ul folosit pentru [diff-ul testelor](ATF_TestChanges.md#verificarea-diff-ului-git) și pentru obiectele istorice ale dovezilor publicate.
 
