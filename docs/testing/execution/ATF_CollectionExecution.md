@@ -131,7 +131,7 @@ flowchart LR
     CHECKPOINT[Checkpoint JUnit original] -->|leagă| ADMIT[Admiterea sursei și dovezilor]
     ADMIT -->|păstrează| PASS[Comparații originale trecute]
     ADMIT -->|selectează ID-urile cunoscute| RETRY[ID-uri eșuate sau incomplete]
-    ADMIT -->|descoperire în curs| DISCOVER[Containere de metodă]
+    ADMIT -->|descoperire în curs| DISCOVER[Containere de metodă de redescoperit]
     DISCOVER -->|înregistrează cazurile| JUNIT[Rezultate JUnit proaspete]
     RETRY -->|execută| JUNIT
     PASS -->|furnizează| REPORT[Extent reconciliat]
@@ -144,8 +144,8 @@ flowchart LR
 - Invocările finalizate păstrează intrările neutre, comparațiile evaluate, temporizarea originală a fazelor și diagnosticele în fișiere de captură imuabile.
 - Un checkpoint JUnit independent sigilează acei octeți după evenimentele de înregistrare și rezultat.
 - Cu un checkpoint complet se execută numai ID-urile nerezolvate. Descoperirea verifică testele statice, inclusiv cele imbricate, și containerele identităților parametrizate.
-- Cu un checkpoint incomplet, descoperirea curentă admite capturile PASS statice sigilate după ID. Reluarea selectează ID-urile statice rămase și containerele de metodă care mai pot înregistra cazuri.
-- Un caz dinamic observat înaintea unui checkpoint incomplet se execută odată cu containerul său. Recipisa finală cere finalizarea fiecărui container selectat, apariția tuturor ID-urilor restante și apartenența noilor ID-uri la containerele selectate.
+- Cu un checkpoint incomplet, descoperirea curentă admite capturile PASS statice după ID. Păstrează și un container de metodă finalizat cu succes dacă are cel puțin un caz înregistrat și fiecare caz are o captură PASS admisă.
+- Celelalte containere își redescoperă cazurile. Aici intră și checkpointurile fără marcaj de finalizare. Recipisa finală cere finalizarea containerelor selectate, apariția tuturor ID-urilor restante și apartenența noilor ID-uri la acele containere.
 - Capturile lipsă, sursa schimbată, identitățile străine și erorile de container blochează admiterea.
 - [Publicatorul](../../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republică valorile originale admise prin Reporting, alături de rezultatele proaspete ale reluării.
 - O reluare eșuată rămâne FAIL; raportul original nu este editat niciodată.

@@ -19,15 +19,17 @@ public final class InvocationRecovery {
             .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
     public record Plan(List<Invocation> original,List<CapturedInvocation> captured,List<CapturedInvocation> reused,
                        List<String> retry,String checkpointSha256,String originalReportSha256,Path previous,
-                       boolean populationComplete, Set<String> discoverContainers) {
+                       boolean populationComplete, Set<String> discoverContainers, Set<String> completedMethodContainers,
+                       boolean discoveryValidated) {
         public Plan {
             original=List.copyOf(original);captured=List.copyOf(captured);reused=List.copyOf(reused);retry=List.copyOf(retry);
             discoverContainers=Collections.unmodifiableSet(new LinkedHashSet<>(discoverContainers));
+            completedMethodContainers=Set.copyOf(completedMethodContainers);
         }
 
         public Plan(List<Invocation> original,List<CapturedInvocation> captured,List<CapturedInvocation> reused,
                     List<String> retry,String checkpointSha256,String originalReportSha256,Path previous) {
-            this(original,captured,reused,retry,checkpointSha256,originalReportSha256,previous,true,Set.of());
+            this(original,captured,reused,retry,checkpointSha256,originalReportSha256,previous,true,Set.of(),Set.of(),true);
         }
 
         public Plan validatePopulation(TestPlan current) throws IOException {
@@ -43,16 +45,28 @@ public final class InvocationRecovery {
                 if(node!=null ? !node.isTest() : !isBelow(row.id(),methodContainers))
                     throw invalid("FOREIGN_IDENTITY",row.id());
             }
+            if(!methodContainers.containsAll(completedMethodContainers))
+                throw invalid("FOREIGN_COMPLETED_METHOD",completedMethodContainers.toString());
             if(populationComplete) return this;
             if(methodContainers.isEmpty()) throw invalid("INCOMPLETE_POPULATION","Current suite has no runtime discovery owners");
-            var retained=reused.stream().filter(row -> known.containsKey(row.id())).toList();
+            // A finished template is reusable only when every recorded child passed admission.
+            // An empty, failed or open template still goes through runtime discovery.
+            var sealed=new LinkedHashSet<String>();
+            for(var owner:completedMethodContainers) {
+                var scope=Set.of(owner);
+                var children=original.stream().filter(row -> isBelow(row.id(),scope)).toList();
+                if(!children.isEmpty() && children.stream().allMatch(row -> row.outcome().equals("PASS"))) sealed.add(owner);
+            }
+            methodContainers.removeAll(sealed);
+            var retained=reused.stream().filter(row -> !isBelow(row.id(),methodContainers)
+                    && (known.containsKey(row.id()) || isBelow(row.id(),sealed))).toList();
             var retainedIds=new HashSet<String>();retained.forEach(row -> retainedIds.add(row.id()));
             var pending=original.stream().map(Invocation::id).filter(id -> !retainedIds.contains(id)).toList();
-            return new Plan(original,captured,retained,pending,checkpointSha256,originalReportSha256,previous,false,methodContainers);
+            return new Plan(original,captured,retained,pending,checkpointSha256,originalReportSha256,previous,false,methodContainers,sealed,true);
         }
 
         public List<String> selectors() throws IOException {
-            if(!populationComplete && discoverContainers.isEmpty()) throw invalid("UNDISCOVERED_POPULATION","");
+            if(!populationComplete && !discoveryValidated) throw invalid("UNDISCOVERED_POPULATION","");
             var selected=new ArrayList<>(discoverContainers);
             retry.stream().filter(id -> !isBelow(id,discoverContainers)).forEach(selected::add);
             return List.copyOf(selected);
@@ -220,7 +234,21 @@ public final class InvocationRecovery {
             if(!receipt.required("reportSha256").asText().equals(reportHash)
                     || !receipt.required("invocationCheckpointSha256").asText().equals(ComponentCaptureJournal.sha256(checkpointBytes))) throw invalid("ORIGINAL_SEAL","");
         }
-        return new Plan(original,captured,reused,retry,ComponentCaptureJournal.sha256(checkpointBytes),reportHash,previous,populationComplete,Set.of());
+        return new Plan(original,captured,reused,retry,ComponentCaptureJournal.sha256(checkpointBytes),reportHash,previous,
+                populationComplete,Set.of(),readCompletedMethods(prior),false);
+    }
+
+    private static Set<String> readCompletedMethods(JsonNode checkpoint) throws IOException {
+        if(!checkpoint.has("completedMethodContainers")) return Set.of();
+        var rows=checkpoint.get("completedMethodContainers");
+        if(!rows.isArray()) throw invalid("COMPLETED_METHODS","Expected an array");
+        var completed=new LinkedHashSet<String>();
+        for(var row:rows) {
+            if(!row.isTextual() || !completed.add(row.asText())) throw invalid("COMPLETED_METHODS",row.toString());
+            try { UniqueId.parse(row.asText()); }
+            catch(RuntimeException malformed) { throw invalid("COMPLETED_METHODS",row.asText()); }
+        }
+        return completed;
     }
 
     public static IOException invalid(String code,String detail) {return new IOException("COMPONENT_INVOCATION_RECOVERY_"+code+": "+detail);}

@@ -51,6 +51,9 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 ## OPS-02 Păstrează dovezile componentelor între continuări
 
+- **Șabloane JUnit finalizate.** Reluarea ediției 0.29.9 a preluat șapte din zece rezultate PASS salvate. A reexecutat trei cazuri ale unei metode parametrizate deja încheiate. Checkpointul înregistrează acum finalizarea cu succes a metodei. [Reluarea înregistrată](https://github.com/crististefanita/whist/blob/e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10/release/0.29.9/reports/diagnostics/interrupted-reporting-continuation.json)
+- Proba cu JVM întrerupt păstrează cele trei capturi PASS. Execută metoda rămasă și cele două cazuri redescoperite. [Contractul de reluare](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
+
 - **Dependențele metodelor din 0.29.8.** Rotația anterioară a lăsat 36 de metode de documentație fără revizie. Profilul leagă declarațiile și fișierele observate înainte de execuție. Dosarul următor arată dependențele afectate și observațiile PASS preluate. [Revizia metodelor](../testing/execution/ATF_CollectionExecution.md#review-the-unresolved-methods-before-junit)
 
 - **Rotația catalogului.** Dosarul 0.29.7 conține originalele celor 210 observații. Candidatul verifică checkpointul și profilul sursei și catalogului înainte de execuție. [Selecția pe invocare](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
@@ -133,13 +136,54 @@ Validatorul Web leagă acum publicarea de recipisa care califică rularea în br
 | --- | --- |
 | Publicare, mediu și execuție originală | Controalele au respins recipisele absente, commiturile înlocuite, rapoartele schimbate și pașii originali eșuați. |
 | Acțiune cu timp depășit | Păstrați pasul eșuat, ultima observație și cauza originală. |
-| Raportul opțional de reguli | Păstrați `SKIP` din XML și reconciliați rezultatele mixte cu totalurile suitei. Extrageți profilul de reguli din rulare. [Generatorul de reguli](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
+| Rezultatele raportului opțional de reguli | Proba XML mixtă păstrează `PASS`, `SKIP`, `FAIL` și `ERROR` împreună cu diagnosticele originale. Publicatorul respinge totalurile declarate care diferă de cazuri. [Generatorul de reguli](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
+| Profilul opțional de reguli | Extrageți profilul din intrările înregistrate ale rulării. |
 
 <details>
 <summary><strong>Revizuirea curentă a dovezilor pentru funcții</strong></summary>
 
 ```yaml
 testChanges:
+  - id: OPS02-COMPLETED-TEMPLATE-EN
+    status: ACTIVE
+    base: e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10
+    expires: 2027-01-12
+    reason: Reuse the sealed children of completed JUnit templates after an interrupted suite.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#interruptedDiscoveryKeepsAllThreePassesFromTheCompletedTemplate -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - config/atf-component-reader-seals.json
+  - id: OPS02-COMPLETED-TEMPLATE-RO
+    status: ACTIVE
+    base: 48a854b43c8ba868e20021a976afc01280487fbd
+    expires: 2027-01-12
+    reason: Reuse the sealed children of completed JUnit templates after an interrupted suite.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#interruptedDiscoveryKeepsAllThreePassesFromTheCompletedTemplate -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - config/atf-component-reader-seals.json
+  - id: SPEC04-RULE-XML-OUTCOMES-EN
+    status: ACTIVE
+    base: e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10
+    expires: 2027-01-12
+    reason: Preserve original JUnit outcomes and reconcile the rules report suite counters.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#mixedXmlPreservesSkippedCasesAndRefusesMismatchedTotals -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
+  - id: SPEC04-RULE-XML-OUTCOMES-RO
+    status: ACTIVE
+    base: 48a854b43c8ba868e20021a976afc01280487fbd
+    expires: 2027-01-12
+    reason: Preserve original JUnit outcomes and reconcile the rules report suite counters.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#mixedXmlPreservesSkippedCasesAndRefusesMismatchedTotals -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
   - id: SPEC-01-CAPABILITY-EVIDENCE-EN
     status: ACTIVE
     base: d4f7925542458de5f2851417ace89b199a1294b2
