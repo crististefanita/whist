@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "schemaVersion": 1,
+  "sourceCommit": "3491a45c8abd4aa5494325bf69c04125af2b4332",
+  "archive": "invocation-originals.tar.gz",
+  "sha256": "c43e781703507e8287dec0106d1658c57c0f2b73e76b066d69c3dd4137bec6fd",
+  "files": 840,
+  "collections": [
+    {
+      "group": "atf-tests",
+      "invocations": 154,
+      "checkpointSha256": "7d92bf4355965c1248f904783271c455a1a44592cedee3240331ee06181a8e38",
+      "reportSha256": "c6e782d8c562f3a12c828fae5ae6ce5408949594d8686cde19e20e3ee1ae8f38"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "invocations": 210,
+      "checkpointSha256": "2c2a25aa67337af5aff485ffd512da591f64441bd5f0277d7b53b7fd275b6b54",
+      "reportSha256": "821f4c8abcfeccdc647563b23fbfeb73847ffa449f555cce69649a479c8a086e"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "invocations": 125,
+      "checkpointSha256": "4bc76d65539b16e5cfc48a7c32dbd5f4103482ad0805bd81908f2f8f883b8abe",
+      "reportSha256": "35c3982155127aad050617f8a9b34a65ebf61d6b0533ba388e9eefc5936c953a"
+    },
+    {
+      "group": "atf-tests-android",
+      "invocations": 55,
+      "checkpointSha256": "c102f73218f79f3dbb61b7ac4671c3dd6df8308e873c2e6d51331637db5e3fc8",
+      "reportSha256": "fa46985d33b48d9d921bdf64c6e96a3e6361544e4c1e90b688f65034fc93bfd4"
+    },
+    {
+      "group": "atf-tests-github",
+      "invocations": 35,
+      "checkpointSha256": "291b442a5d6e4eb743a63e5eedd82fbad2c5167ad7b2d0542bae7bf1d203bc44",
+      "reportSha256": "2754d45c6c7bf372d0844aaa2086830b97e481c64dbeb0c548689dea5dcedf5c"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "invocations": 152,
+      "checkpointSha256": "66ddad308c1c7aa6417de7cd55dfcf2bdcfcd0a8b50c20af49024735daeba751",
+      "reportSha256": "6871bb25d3f0b61aad43f57920175ad8c852953745e08c5cfaa2b4f165464637"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "invocations": 85,
+      "checkpointSha256": "98cc4dbf7fa31e9c943dfa22cbc016a987fd79d36518365439b3f4765bc2dfad",
+      "reportSha256": "ab73a214ac82b614a6fccef565fb1dbbab1a265fb2e2b79f26eaa0105efb34a6"
+    }
+  ]
+}

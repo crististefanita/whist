@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "releaseVersion": "0.29.7",
+  "channel": "TEST",
+  "changeRisk": "maintenanceOrRefactor",
+  "declaredPlatforms": [
+    "android"
+  ],
+  "componentGroups": [
+    "atf-validation",
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "release-tools",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "userFlowChanged": false,
+  "scope": {
+    "baselineVersion": "0.29.6",
+    "baselineCommit": "1bf76f44c89dba719a1f92ce3f4439b2bc07505c",
+    "baselineFingerprint": "eaa7518f39370fc5e31ceeb4026f7f7583e9b2a428d2714b61bfcc2cb44764a6",
+    "candidateFingerprint": "6a3900473d32be6c7aad53d0033658d1500a8bfc407c333a05802262aa3cbfad"
+  },
+  "e2e": {
+    "status": "NOT_RUN",
+    "rationale": "The maintenance diff selects zero native flows. Android build changes are limited to the exact version metadata."
+  }
+}

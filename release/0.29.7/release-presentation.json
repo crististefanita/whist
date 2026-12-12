@@ -1,0 +1,11 @@
+{
+  "version": "0.29.7",
+  "mode": "changes",
+  "previousVersion": "0.29.6",
+  "points": [
+    "Restore qualified source snapshots from Git before replaying a published RAG verdict.",
+    "Bind Web browser qualification to its original execution, runtime and publication.",
+    "Review the bilingual delivery guides and record the diff-selected evidence for the signed Android test edition."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/f148ae80c10774b649ea1f9335c934b98a51aa48/release/0.29.7/reports/README.md"
+}
