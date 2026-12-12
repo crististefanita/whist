@@ -95,7 +95,7 @@ public final class InvocationRecovery {
         return admit(previous,suite,currentProvenance,previous.getParent().resolve("source-provenance.json"),List.of(),true,RepairMode.NONE);
     }
 
-    private enum RepairMode { NONE, SOURCE, CATALOG }
+    private enum RepairMode { NONE, SOURCE, CATALOG, PUBLISHED_DOCUMENTATION }
 
     public record Repair(Plan plan, Map<String,Object> selection) { }
 
@@ -108,13 +108,20 @@ public final class InvocationRecovery {
         boolean catalog = before.path("sourceFingerprint").equals(after.path("sourceFingerprint"))
                 && !before.path("releaseFingerprint").equals(after.path("releaseFingerprint"));
         if (catalog && !CatalogNavigationRepair.SUITE.equals(suite)) throw invalid("CATALOG_REPAIR_SUITE",suite);
+        boolean published = !catalog && CatalogNavigationRepair.SUITE.equals(suite)
+                && !before.path("releaseFingerprint").equals(after.path("releaseFingerprint"));
+        var mode = catalog ? RepairMode.CATALOG : published ? RepairMode.PUBLISHED_DOCUMENTATION : RepairMode.SOURCE;
         var plan = admit(previous, suite, currentProvenance, previousProvenance, List.of(), false,
-                catalog ? RepairMode.CATALOG : RepairMode.SOURCE);
+                mode);
         if (plan.originalReportSha256().isBlank()) throw invalid("REPAIR_ORIGINAL_REPORT", "");
         Map<String,Object> receipt;
         java.util.function.Function<Invocation,String> decision;
         if (catalog) {
             var scope = CatalogNavigationRepair.verify(oldRoot,currentRoot,previous.getParent(),currentInventory,before,after,JSON);
+            receipt = scope.receipt(plan.original());
+            decision = scope.profile()::decision;
+        } else if (published) {
+            var scope = CatalogNavigationRepair.verifyPublished(currentRoot,currentInventory,before,after,plan,JSON);
             receipt = scope.receipt(plan.original());
             decision = scope.profile()::decision;
         } else {
@@ -149,10 +156,12 @@ public final class InvocationRecovery {
             case NONE -> List.of("sourceFingerprint","releaseFingerprint","qualificationContext","inputPartCharacters");
             case SOURCE -> List.of("releaseFingerprint","inputPartCharacters","libraries","includeReleasePayload");
             case CATALOG -> List.of("sourceFingerprint","inputPartCharacters","libraries","includeReleasePayload");
+            case PUBLISHED_DOCUMENTATION -> List.of("inputPartCharacters","libraries","includeReleasePayload");
         };
-        if (repair == RepairMode.CATALOG && !source.path("includeReleasePayload").asBoolean())
+        if ((repair == RepairMode.CATALOG || repair == RepairMode.PUBLISHED_DOCUMENTATION)
+                && !source.path("includeReleasePayload").asBoolean())
             throw invalid("CATALOG_REPAIR_PAYLOAD","");
-        if (repair != RepairMode.NONE) {
+        if (repair == RepairMode.SOURCE || repair == RepairMode.CATALOG) {
             var oldCatalog = source.path("qualificationContext").path("catalogSha256");
             if (!oldCatalog.isTextual() || !oldCatalog.equals(current.path("qualificationContext").path("catalogSha256")))
                 throw invalid("REPAIR_CATALOG", "");

@@ -15,7 +15,8 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
 /** Executes one declared primary component gate and rejects an incomplete HTML instead of converting old XML. */
 public final class ComponentSuiteExecution {
     public static void main(String[] args) throws Exception {
-        boolean repair = args.length == 8 && args[4].equals("--repair");
+        boolean requireRepair = args.length == 8 && args[4].equals("--require-repair");
+        boolean repair = requireRepair || args.length == 8 && args[4].equals("--repair");
         if (args.length != 4 && args.length != 5 && !repair)
             throw new IllegalArgumentException("suite, external output, provenance, source and optional recovery required");
         Path root = Path.of(args[3]).toRealPath(), output = Path.of(args[1]).toAbsolutePath().normalize();
@@ -52,6 +53,7 @@ public final class ComponentSuiteExecution {
                     recovery = admitted.plan().validatePopulation(launcher.discover(fullRequest));
                     repairReceipt = admitted.selection();
                 } catch (java.io.IOException | IllegalArgumentException invalid) {
+                    if (requireRepair) throw invalid;
                     repairReceipt = Map.of("kind","COMPONENT_SOURCE_REPAIR","decision","RUN_ALL",
                             "reason",Objects.toString(invalid.getMessage(),invalid.getClass().getSimpleName()));
                 }

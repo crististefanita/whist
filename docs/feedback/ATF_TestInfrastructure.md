@@ -51,6 +51,8 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 ## OPS-02 Preserve component evidence across continuation
 
+- **Published catalog rotation.** The 0.29.7 dossier carries all 210 documentation observations with their originals. Future candidates admit the checkpoint and compare the reviewed source and catalog before dispatch. [Published invocation selection](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
+
 - **Catalog dependency review.** Of the 75 previously unreviewed static or parameterized PASS, 63 can carry original comparisons. Eleven read the changed catalog and one checks the live Git review. The previous failure still executes. [Reviewed catalog scope](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
 
 - **Catalog continuation.** In 0.29.4, a missing strategy link selected the documentation owner again. Its 209 PASS observations and one FAIL show where test-level scope matters. The guarded correction verifies the active index and its own inventory entry. [Catalog repair](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)

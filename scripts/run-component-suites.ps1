@@ -8,6 +8,7 @@ param(
     [string]$ResumeFrom = '',
     [string]$RepairFrom = '',
     [string]$RepairSourceRoot = '',
+    [string]$RequiredRepairGroup = '',
     [string]$PinnedSourceInputs = '',
     [string]$AiScoreArtifactRepository = '',
     [string]$JavaHome = $env:JAVA_HOME,
@@ -42,6 +43,9 @@ if ($ResumeFrom) {
 if ([bool]$RepairFrom -ne [bool]$RepairSourceRoot -or ($RepairFrom -and ($TestChangeControl -or $AllTestChangeControls))) {
     throw 'Component source repair requires an original attempt and its pinned source. Proof controls have independent recovery.'
 }
+if ($RequiredRepairGroup -and (!$RepairFrom -or $ResumeFrom)) {
+    throw 'Required repair needs an original attempt and cannot be combined with same-source resume.'
+}
 if ($RepairFrom) {
     $RepairFrom = (Resolve-Path -LiteralPath $RepairFrom).ProviderPath
     $RepairSourceRoot = (Resolve-Path -LiteralPath $RepairSourceRoot).ProviderPath
@@ -65,6 +69,9 @@ if ($TestChangeControl -or $AllTestChangeControls) {
 }
 $selection = Resolve-AtfComponentSelection $sourceRoot $Groups
 $selectedMaven = @($selection.primaryComponents | Where-Object { $_.group -cin $selection.groups })
+if ($RequiredRepairGroup -and $RequiredRepairGroup -cnotin @($selectedMaven.group)) {
+    throw 'Required repair must name a selected Maven component collection.'
+}
 $selectedGradle = @($selection.gradleGroups | Where-Object { $_.group -cin $selection.groups })
 $gradleRoot = if ($selectedGradle.Count) { Join-Path $sourceRoot 'whist-lab-app' } else { '' }
 $launcherCapabilities = Assert-AtfLauncherCapabilities -JavaHome $JavaHome -Maven $Maven `
@@ -250,8 +257,9 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
                     $arguments += $previousSelection
                 }
             }
-            if ($RepairFrom -and $arguments.Count -eq 5) {
-                $arguments += @('--repair', (Join-Path $RepairFrom $gate.group), $RepairSourceRoot,
+            if ($RepairFrom -and $arguments.Count -eq 5 -and (!$RequiredRepairGroup -or $RequiredRepairGroup -ceq $gate.group)) {
+                $repairFlag = if ($RequiredRepairGroup) { '--require-repair' } else { '--repair' }
+                $arguments += @($repairFlag, (Join-Path $RepairFrom $gate.group), $RepairSourceRoot,
                     (Join-Path $RunRoot 'source-inputs.json'))
             }
             Push-Location (Join-Path $stage $gate.module)
@@ -402,6 +410,9 @@ try {
         Write-AtfQualificationDecision $timing ("components.run." + $group.group) 'REUSED' $group.decision
     }
     $groupsToRun = @($selectedGroups | Where-Object {$_ -cnotin @($reused.group)})
+    if ($RequiredRepairGroup -and $RequiredRepairGroup -cnotin $groupsToRun) {
+        throw 'Required repair unexpectedly matched an existing collection.'
+    }
     $mavenSelections = @($primaryComponents | Where-Object {$_.group -cin $groupsToRun})
     $gradleSelections = @($gradleGroups | Where-Object {$_.group -cin $groupsToRun})
 

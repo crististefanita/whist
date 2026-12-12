@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Set;
 import org.junit.platform.engine.UniqueId;
 
-/** A sealed catalog repair affects one results index and its own inventory entry. */
+/** Reviewed invocation dependencies for catalog correction and published catalog rotation. */
 final class CatalogNavigationRepair {
     static final String SUITE = "atf.tests.suites.components.AtfDocumentationComponentSuite";
     private static final String STRATEGY = "- [Shared testing strategy](../../../docs/testing/README.md)";
@@ -60,6 +60,63 @@ final class CatalogNavigationRepair {
         }
     }
 
+    record Published(Profile profile, String checkpointSha256, String reportSha256, String publishedSeal) {
+        Map<String,Object> receipt(List<Invocation> original) {
+            return Map.of("schemaVersion",1,"kind","COMPONENT_PUBLISHED_DOCUMENTATION_REUSE",
+                    "profileBase64",profile.originalBase64(),"checkpointSha256",checkpointSha256,
+                    "reportSha256",reportSha256,"publishedSealBase64",publishedSeal,"decisions",original.stream()
+                            .map(row -> Map.of("id",row.id(),"decision",profile.decision(row))).toList());
+        }
+    }
+
+    static Published verifyPublished(Path root, Path inventory, JsonNode previous, JsonNode current,
+                                     InvocationRecovery.Plan plan, ObjectMapper json) throws IOException {
+        var inputs = SourceRepairSelection.inventory(inventory,current.path("sourceFingerprint").asText(),json);
+        var profile = readProfile(root,inputs,json);
+        var review = json.readTree(Base64.getDecoder().decode(profile.originalBase64())).path("publishedRotation");
+        if (review.path("schemaVersion").asInt()!=1
+                || !review.path("previousSourceSha256").equals(previous.path("sourceFingerprint"))
+                || !review.path("previousReleaseSha256").equals(previous.path("releaseFingerprint"))
+                || !review.path("currentReleaseSha256").equals(current.path("releaseFingerprint"))
+                || !review.path("currentSourceSeal").asText().equals(publishedSourceSeal(inputs))
+                || !review.path("checkpointSha256").asText().equals(plan.checkpointSha256())
+                || !review.path("reportSha256").asText().equals(plan.originalReportSha256())) {
+            throw InvocationRecovery.invalid("PUBLISHED_DOCUMENTATION_REVIEW","");
+        }
+        var rules = review.path("rules");
+        validateRules(rules);
+        var releaseInputs = SourceRepairSelection.inventory(inventory.resolveSibling("release-inputs.json"),
+                current.path("releaseFingerprint").asText(),json);
+        String catalog = SourceRepairSelection.verifiedSource(root,"release/index.json",releaseInputs.get("release/index.json"));
+        String version = review.path("baselineVersion").asText();
+        if (!version.matches("0\\.\\d+\\.\\d+") || !json.readTree(catalog).path("currentVersion").asText().equals(version)) {
+            throw InvocationRecovery.invalid("PUBLISHED_DOCUMENTATION_BASELINE",version);
+        }
+        String releaseSeal = "release/"+version+"/reports/component/invocation-originals.json";
+        String seal = SourceRepairSelection.verifiedSource(root,releaseSeal,releaseInputs.get(releaseSeal));
+        var receipt = json.readTree(seal);
+        var group = java.util.stream.StreamSupport.stream(receipt.path("collections").spliterator(),false).filter(row -> row.path("group").asText()
+                .equals("atf-tests-documentation")).toList();
+        if (!receipt.path("status").asText().equals("PASS") || receipt.path("schemaVersion").asInt()!=1
+                || group.size()!=1 || group.getFirst().path("invocations").asInt()!=plan.original().size()
+                || !group.getFirst().path("checkpointSha256").asText().equals(plan.checkpointSha256())
+                || !group.getFirst().path("reportSha256").asText().equals(plan.originalReportSha256())) {
+            throw InvocationRecovery.invalid("PUBLISHED_DOCUMENTATION_ORIGINALS",version);
+        }
+        return new Published(new Profile(rules,profile.originalBase64()),plan.checkpointSha256(),plan.originalReportSha256(),encoded(seal));
+    }
+
+    static String publishedSourceSeal(Map<String,String> inputs) {
+        var seal = new StringBuilder();
+        inputs.forEach((name,sha) -> {
+            // These two inventories refer to this review or the commits containing it.
+            if (!Set.of(PROFILE_PATH,"config/documentation-editions.json").contains(name)) {
+                seal.append(name).append('\t').append(sha).append('\n');
+            }
+        });
+        return ComponentCaptureJournal.sha256(seal.toString().getBytes(StandardCharsets.UTF_8));
+    }
+
     static Profile readProfile(Path root, Map<String,String> inputs, ObjectMapper json) throws IOException {
         String expected = inputs.get(PROFILE_PATH);
         if (expected == null) throw InvocationRecovery.invalid("CATALOG_REPAIR_PROFILE_MISSING","");
@@ -68,8 +125,14 @@ final class CatalogNavigationRepair {
         var rules = document.path("rules");
         String closureSha = closure(inputs);
         if (document.path("schemaVersion").asInt()!=1 || !document.path("suite").asText().equals(SUITE)
-                || !document.path("closureSha256").asText().equals(closureSha) || !rules.isObject() || rules.isEmpty())
+                || !document.path("closureSha256").asText().equals(closureSha))
             throw InvocationRecovery.invalid("CATALOG_REPAIR_CLOSURE",closureSha);
+        validateRules(rules);
+        return new Profile(rules,encoded(contents));
+    }
+
+    private static void validateRules(JsonNode rules) throws IOException {
+        if (!rules.isObject() || rules.isEmpty()) throw InvocationRecovery.invalid("CATALOG_REPAIR_PROFILE_RULE","");
         for (var entry : rules.properties()) {
             var rule = entry.getValue();
             var reuse = rule.path("reuse");
@@ -77,7 +140,6 @@ final class CatalogNavigationRepair {
                     || (!reuse.asText().equals("all") && !methodNames(reuse)))
                 throw InvocationRecovery.invalid("CATALOG_REPAIR_PROFILE_RULE",entry.getKey());
         }
-        return new Profile(rules,encoded(contents));
     }
 
     private static boolean methodNames(JsonNode rows) {

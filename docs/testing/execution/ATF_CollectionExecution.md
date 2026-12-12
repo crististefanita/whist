@@ -248,6 +248,30 @@ flowchart LR
 
 The initial profile covers ledger and review metadata plus empty-line-only corrections to the two reviewed launcher files. Live source scans and dynamic cases rerun. RAG checks the sealed `attempts/source-repair.json` against the source, original checkpoint and reconciled invocation IDs.
 
+## Reuse published documentation observations
+
+The published component archive contains the original checkpoint, captures, execution receipt and Extent report. Check the archive against the published manifest before extracting it into an external workspace.
+
+```mermaid
+flowchart LR
+    ORIGINAL["Published originals"] -->|verify hashes| REVIEW["Reviewed source and catalog"]
+    REVIEW -->|unchanged dependencies| CARRY["Carry original PASS"]
+    REVIEW -->|affected or failed| RUN["Execute selected JUnit IDs"]
+    CARRY --> EXTENT["Canonical Extent"]
+    RUN --> EXTENT
+    EXTENT --> RAG["Verify decisions in RAG"]
+```
+
+<details>
+<summary><strong>Legend — Published observations</strong></summary>
+
+- The reviewed profile binds both catalogs, the original checkpoint and report, and the complete candidate source inventory. The profile and bilingual seal are excluded from the source digest to avoid self-reference. Their own hashes remain in the source inventory.
+- The profile lists the reviewed fixture owners and methods. A changed observer, a failed invocation or a method outside the review requires execution.
+- Supply the extracted archive through `-RepairFrom`, the qualified baseline through `-RepairSourceRoot` and `-RequiredRepairGroup atf-tests-documentation`. An invalid checkpoint or review stops the requested repair before JUnit executes.
+- The report links the original and retry attempts. RAG recomputes the decision for each JUnit ID from its original outcome and the sealed review.
+
+</details>
+
 <a id="select-invocations-after-a-catalog-navigation-repair"></a>
 
 ## Select invocations after a catalog navigation repair
