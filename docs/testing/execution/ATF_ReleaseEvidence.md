@@ -271,6 +271,7 @@ flowchart LR
 
 - `OPEN` retains the historical publication and observations.
 - `BROWSER_QUALIFIED` requires a sealed browser receipt for the primary E2E and passing original comparisons.
+- A Web action timeout records a `FAIL` step. It keeps the original cause and the last available browser state, with the capture point identified.
 
 </details>
 

@@ -98,6 +98,7 @@ flowchart LR
 |---|---|---|
 | Signed APK | Android receipts identify the build, selected flow, device profile and checkpoint captures. | [Release audit](../../../release/README.md#reading-the-audit) |
 | Web table sanity | The browser receipt identifies the renderer, viewport, page scale and captured transitions. | [Web E2E index](../../../release/WEB/e2e/README.md) |
+| Optional rules report | The profile comes from the original match configuration and observed totals. The report names the trace and exposes its SHA-256. | [Rules publisher](../../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
 | Same-device APK and Chrome | The archived Web dossier keeps paired native acceptance open. | [Comparison criteria](../../feedback/platform/ATF_UiBrowser.md) |
 
 ## Execution and limits

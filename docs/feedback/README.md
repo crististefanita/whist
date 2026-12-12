@@ -42,7 +42,6 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 | RPT-03 | P1 | 90 | Qualify isolated library render/navigation peaks, generic copy reduction and consumer-process recovery beyond the bounded consumer-input profile. [Register](ATF_Reporting.md#rpt-bounded-report-heap---safe-completion-for-large-suites) |
 | WEB-16 | P1 | 90 | Qualify native-calibrated sizing and same-device APK/browser continuity; score history remains the sole vertical-scroll exception. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md) |
-| SPEC-04 | P1 | 89 | Preserve the failed Web step on timeout and derive the optional rules profile from recorded run inputs. [Register](ATF_TestInfrastructure.md#spec-04) |
 | UI-01 | P1 | 86 | Qualify consumer APK headers, player boxes, notifications and Unicode name entry. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
 | UI-02 | P2 | 84 | Qualify shared result-action roles and consumer APK scrolling in both languages with enlarged text. [Register](platform/ATF_CardUi_Extraction.md#result-action-acceptance) |
 | RAG-21 | P2 | 84 | Extend qualification beyond the Windows verdict pilot and verify production recovery thresholds on paired runs across representative hosts. [Register](ATF_Governance.md#langgraph-shadow-pilot) |

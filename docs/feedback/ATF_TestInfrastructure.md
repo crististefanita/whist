@@ -133,15 +133,55 @@ The Web validator now binds the publication and the qualifying browser receipt. 
 | Criterion | Status |
 | --- | --- |
 | Publication, runtime and original execution | Verified by rejection controls for missing receipts, substituted commits, changed reports and failing original steps. |
-| Action timeout | Keep the failed step, last observation and original cause. |
+| Action timeout | The controlled Web timeout retains the failed role, last available browser state and original cause. The step stays `FAIL` in Extent. [Sanity control](../../atf-ui-browser/tests/sanity-plan.test.mjs) |
 | Optional rules report outcomes | The mixed XML control preserves `PASS`, `SKIP`, `FAIL` and `ERROR` along with their original diagnostics. The publisher rejects declared counts that differ from the cases. [Rules publisher](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
-| Optional rules profile | Derive the profile from recorded run inputs. |
+| Optional rules profile | The recorded configuration and match totals supply the profile and trace SHA-256. Component publication rejects missing inputs and inconsistent totals. [Rules publisher](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
 
 <details>
 <summary><strong>Current capability evidence review</strong></summary>
 
 ```yaml
 testChanges:
+  - id: SPEC04-WEB-TIMEOUT-EN
+    status: ACTIVE
+    base: 78339e7791d572533f55929e64aeee0232cbaa3e
+    expires: 2027-01-12
+    reason: Preserve the failed browser step and original action deadline evidence.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=BrowserExtentPublicationComponentTest#orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-ui-browser/tests/sanity-plan.test.mjs'
+    paths:
+      - atf-ui-browser/tests/match-continuity.mjs
+      - atf-ui-browser/tests/sanity-plan.mjs
+      - atf-ui-browser/tests/sanity-plan.test.mjs
+      - config/atf-component-reader-seals.json
+  - id: SPEC04-WEB-TIMEOUT-RO
+    status: ACTIVE
+    base: 8d417e59ae46ec60b21467a6cc508f9f1e0f63bf
+    expires: 2027-01-12
+    reason: Preserve the failed browser step and original action deadline evidence.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=BrowserExtentPublicationComponentTest#orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-ui-browser/tests/sanity-plan.test.mjs'
+    paths:
+      - atf-ui-browser/tests/match-continuity.mjs
+      - atf-ui-browser/tests/sanity-plan.mjs
+      - atf-ui-browser/tests/sanity-plan.test.mjs
+      - config/atf-component-reader-seals.json
+  - id: SPEC04-RULE-PROFILE-EN
+    status: ACTIVE
+    base: 78339e7791d572533f55929e64aeee0232cbaa3e
+    expires: 2027-01-12
+    reason: Bind the optional rules profile to the original game configuration and measured totals.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#publishesTheRecordedRuleProfileAndRejectsAnUnboundTrace -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistModelTest.java
+  - id: SPEC04-RULE-PROFILE-RO
+    status: ACTIVE
+    base: 8d417e59ae46ec60b21467a6cc508f9f1e0f63bf
+    expires: 2027-01-12
+    reason: Bind the optional rules profile to the original game configuration and measured totals.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#publishesTheRecordedRuleProfileAndRejectsAnUnboundTrace -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistModelTest.java
   - id: OPS02-COMPLETED-TEMPLATE-EN
     status: ACTIVE
     base: e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10
