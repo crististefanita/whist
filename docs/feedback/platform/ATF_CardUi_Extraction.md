@@ -74,3 +74,30 @@ Portable models, geometry, text roles and deterministic effects belong to `card-
 | UI-04 | P1 | Native glyph and repaint acceptance | Qualify the mounted Whist bindings for font clipping, enlarged text and late-owner repaint on an identified native renderer. Reuse the portable header width units and measured-profile components as lower-layer evidence. |
 
 [Measured renderer observations](../../testing/components/ATF_DisplayComponents.md#measured-renderer-observations) owns the native API, mounted Whist bindings, epoch guard and independent content oracle. Native font observations remain a separate acceptance boundary.
+
+The first-draw component delivers the obsolete callback after a table replacement. The replacement keeps its callback and starts collection once. Native glyph bounds and enlarged text remain open on the identified APK. [Callback control](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
+
+<details>
+<summary><strong>Test change controls for first draw</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI04-FIRST-DRAW-EN
+    status: ACTIVE
+    base: 33d9470f94750e000a97b0805f4a85ac9db24623
+    expires: 2027-01-12
+    reason: Preserve the first-draw callback owned by the replacement table.
+    proof: 'gradlew.bat :app:testDebugDisplayComponents --tests ro.whistlab.app.screens.AutoGameHeaderComponentTest.staleFirstDrawCannotConsumeTheReplacementCallback'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+  - id: UI04-FIRST-DRAW-RO
+    status: ACTIVE
+    base: d85c7437d3fbcd1b2662fb029bc524a33d55dfd0
+    expires: 2027-01-12
+    reason: Preserve the first-draw callback owned by the replacement table.
+    proof: 'gradlew.bat :app:testDebugDisplayComponents --tests ro.whistlab.app.screens.AutoGameHeaderComponentTest.staleFirstDrawCannotConsumeTheReplacementCallback'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+```
+
+</details>

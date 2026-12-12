@@ -54,6 +54,8 @@ import ro.whistlab.core.session.GameSession;
 import ro.whistlab.core.model.PlayedCard;
 
 public final class MainActivity extends Activity {
+    private static final String SETTLED_MATCH = "whistSettledMatch";
+    private static final String SETTLED_HAND = "whistSettledHand";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Handler aiResults = new Handler(Looper.getMainLooper());
@@ -153,13 +155,26 @@ public final class MainActivity extends Activity {
             else driveAutomatedTurns();
         } else {
             loadSavedGame();
-            if (achievementScreen.reopen()) showAchievements(); else renderHome();
+            if (achievementScreen.reopen()) showAchievements();
+            else if (state == null || !navigation.restoreSettledHand(state.getString(SETTLED_MATCH),
+                    state.getInt(SETTLED_HAND), matchId, settledHandNumber())) renderHome();
         }
     }
 
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
         achievementScreen.save(state, navigation.screen() == AppNavigation.Screen.ACHIEVEMENTS);
+        int settledHand = settledHandNumber();
+        if (navigation.gameVisible() && settledHand > 0) {
+            state.putString(SETTLED_MATCH, matchId);
+            state.putInt(SETTLED_HAND, settledHand);
+        }
+    }
+
+    private int settledHandNumber() {
+        if (game == null) return 0;
+        var current = game.snapshot();
+        return current.phase() == GamePhase.SCORE ? current.handNumber() : 0;
     }
 
     private void loadSavedGame() {

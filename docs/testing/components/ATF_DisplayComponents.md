@@ -201,6 +201,7 @@ Whist's `GameScreen.observeTable()` binds the mounted page through `WhistSurface
 - Header and fact-row roles, both trump text lines and current private/public card indices are resolved from actual View tags on every capture. Detached cards are not retained.
 - Missing or duplicate mandatory roles fail before measurement.
 - Replacing or leaving the screen disposes its original owner. A repaint during capture must fail the final epoch check.
+- A late first-draw callback returns before changing the replacement table's listener. The current callback starts collection only once.
 - Controlled Android fixtures verify this integration contract separately from native glyph visibility.
 
 ```mermaid

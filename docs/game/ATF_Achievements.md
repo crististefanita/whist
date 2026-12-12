@@ -58,6 +58,7 @@ flowchart LR
 | Shared screen | Scroll position, selected stable objective ID and restoration of its detail. |
 | Whist activity owner | Reuse state when reopening or changing language; save whether the catalog was visible and reopen only that saved route. |
 | Activity Bundle | Copy navigation values at save time; later callbacks on the old state cannot modify the saved values. |
+| Settled score | Match the saved game ID and hand number before reopening the score. The new activity reads the notice from durable progress. |
 | Achievement repository | Durable progress, idempotency keys and pending notifications; navigation never rewrites these data. |
 | Notice coordinator | Acknowledge the current notice, preserve unacknowledged goals and refuse stale acknowledgement callbacks. |
 
@@ -83,7 +84,7 @@ The Gradle component verifies snapshot recreation, position bounds, resolution o
 ## Accumulation and restoration
 
 - `SUM` gathers the eligible events, and `BEST_MATCH` keeps the best outcome of the match; the series do not unite between games. Persistent IDs derived from `matchId` make saving, resuming and reconciling idempotents.
-- At the threshold, the output IDA enters the local tail. The score screen groups notifications by hand or by match; the items remain in line until closure and reappear after premature shutdown.
+- At the threshold, the goal ID enters the local queue. The score screen groups notices by hand or match. Unacknowledged goals stay queued after dismissal and reappear when the score reopens after recreation.
 - The Whist projection prepares text and order for the common list and panel. The coordinator shall keep the unique window and durable confirmation. [Projection](../../whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/presentation/WhistAchievementPresentation.java) · [Coordinator](../../whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/notice/WhistAchievementNoticeCoordinator.java) · [Common interface](../../whist-lab-app/atf-card-table-ui/README.md#achievements)
 - The state of the JSON is separated from the leaderboards and profile. The extension of the catalogue shall retain existing IDs, thresholds and unlocks. The added objectives receive credit for new events and a resumption of game keeps the history of the deduction.
 
