@@ -92,7 +92,7 @@ testChanges:
     base: 49434073e5247614b3041a735bf10d716fdc3c00
     expires: 2027-01-12
     reason: Restore byte-exact RAG inputs from the published source and require original evidence for a Web verdict.
-    proof: 'node --test atf-tests/tools/release-git-snapshot.test.mjs atf-tests/tools/web-release-dossier.test.mjs'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleasePublicationSealComponentTest#unqualifiedLocalTagsStopBeforeSourceReconstruction,WebReleaseDossierComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/tools/git-snapshot-blobs.mjs
       - atf-tests/tools/release-git-snapshot.test.mjs
@@ -106,7 +106,7 @@ testChanges:
     base: 003f8f9ee3b89d2cf8e538ff1d82501bd69ed32e
     expires: 2027-01-12
     reason: Restore byte-exact RAG inputs from the published source and require original evidence for a Web verdict.
-    proof: 'node --test atf-tests/tools/release-git-snapshot.test.mjs atf-tests/tools/web-release-dossier.test.mjs'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleasePublicationSealComponentTest#unqualifiedLocalTagsStopBeforeSourceReconstruction,WebReleaseDossierComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/tools/git-snapshot-blobs.mjs
       - atf-tests/tools/release-git-snapshot.test.mjs
