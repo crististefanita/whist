@@ -13,6 +13,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import atf.reporting.contract.AtfReportStatus;
 
 import atf.reporting.model.*;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
@@ -34,7 +35,16 @@ class RuleComponentExtentReportTest {
                 "scoring cannot be applied twice.")));
     @Test void publishesOfflineRuleCasesAndActualIndependentGameTrace()throws Exception {
         assumeTrue(Boolean.getBoolean("atf.rules.publish"));
-        Path run=Path.of(System.getProperty("atf.rules.runDir")),report=run.resolve("component-extent-report.html");
+        publish(Path.of(System.getProperty("atf.rules.runDir")));
+    }
+
+    private static void publish(Path run)throws Exception {
+        Path report=run.resolve("component-extent-report.html");
+        Path originalTrace=run.resolve("evidence/representative-game-trace.properties");
+        byte[] traceBytes=Files.readAllBytes(originalTrace);
+        Properties trace=new Properties();trace.load(new ByteArrayInputStream(traceBytes));
+        var profile=RuleProfile.read(trace);
+        var boundTrace=artifact(originalTrace,traceBytes);
         List<Path> xmls;
         try(var files=Files.walk(run.resolve("components"))){xmls=files.filter(p->p.getFileName().toString().startsWith("TEST-")&&p.toString().endsWith(".xml")).sorted().toList();}
         AuditedAssertions.assertFalse(xmls.isEmpty());
@@ -51,7 +61,6 @@ class RuleComponentExtentReportTest {
                 cases.add(new ReportObservation(test.name(),details,List.of(),List.of(original)));
             }
         }
-        Properties trace=load(run.resolve("evidence/representative-game-trace.properties"));
         Properties ai=load(run.resolve("evidence/ai-tournament.properties"));
         int games=0,moves=0,tricks=0,forced=0,discards=0,negative=0;
         try(var files=Files.list(run.resolve("evidence"))) {
@@ -68,11 +77,13 @@ class RuleComponentExtentReportTest {
             var scenario=session.startScenario("Whist romanesc — component rule contracts and AI evaluation","atf.tests","JVM / offline",List.of("component","romanian-whist","independent-oracle","AI"));
             try(var phase=scenario.startPhase("SETUP")) {
                 phase.observation(new ReportObservation("Rule profile and source contract",List.of(
-                        new ReportField("Profile","ROMANIAN_WHIST: classic 1–8–1; mandatory trump when void; exact 5 + tricks; otherwise minus absolute bid error"),
+                        new ReportField("Profile",profile.describe()),
+                        new ReportField("Original trace",boundTrace.label()),
+                        new ReportField("Original trace SHA-256",boundTrace.sha256()),
                         new ReportField("Primary game publisher rules","https://ro.goobix.com/jocuri-online/whist/"),
                         new ReportField("Detailed rule description","https://www.pagat.com/exact/romwhist.html"),
                         new ReportField("Source comparison","Club and platform variants differ. This profile has no streak bonuses, forced overtrump, blind one-card bidding or tournament penalties."),
-                        new ReportField("Scope","Actual JVM component execution. No Android UI execution, simulated screenshots, or original-app parity is asserted.")),List.of(),List.of()));
+                        new ReportField("Scope","Actual JVM component execution. No Android UI execution, simulated screenshots, or original-app parity is asserted.")),List.of(),List.of(boundTrace)));
                 phase.observation(new ReportObservation("Complete normative rules (RW01–RW07)",RULES,List.of(),List.of()));
                 phase.complete(AtfReportStatus.PASS);
             }
@@ -102,13 +113,14 @@ class RuleComponentExtentReportTest {
                         new ReportField("Command","scripts/run-rule-components.ps1"),
                         new ReportField("AI information boundary",("Only own cards, public bids/counters, remaining hand sizes and played-card history are passed to the sampling API. Hidden-card permutations must leave the obser" +
                             "vation and decision identical.")),
-                        new ReportField("AI limitation","32 sampled deals and a heuristic rollout opponent. The held-out benchmark measures this declared sample, not global optimality or human-level strength."),
+                        new ReportField("AI limitation","The paired benchmark measures its recorded sample and baseline policy."),
                         new ReportField("Android next",("Only after component acceptance: restore the preserved original match, then validate Android integration and exact replay. Romanian rules do not redefine the se" +
                             "parate Oh Hell oracle."))),List.of(),List.of()));
                 phase.complete(pass?AtfReportStatus.PASS:AtfReportStatus.FAIL);
             }
             scenario.complete(pass?AtfReportStatus.PASS:AtfReportStatus.FAIL);
-            var game=session.startScenario("Whist romanesc — complete 4-seat component game, every move explained","game-core","JVM / offline",List.of("component-flow","24-hands","94-tricks","376-cards"));
+            var game=session.startScenario("Whist romanesc — complete "+profile.players()+"-seat component game, every move explained","game-core","JVM / offline",
+                    List.of("component-flow",profile.hands()+"-hands",profile.tricks()+"-tricks",profile.moves()+"-cards"));
             for(String name:List.of("SETUP","TEST BODY","TEARDOWN"))try(var phase=game.startPhase(name)) {
                 for(int i=0;i<Integer.parseInt(trace.getProperty("step.count"));i++) {
                     String k="step."+i+".";if(!name.equals(trace.getProperty(k+"phase")))continue;
@@ -123,7 +135,8 @@ class RuleComponentExtentReportTest {
             }
             game.complete(AtfReportStatus.PASS);
         }
-        String html=Files.readString(report);AuditedAssertions.assertTrue(html.contains("RW04/RW05"));AuditedAssertions.assertTrue(html.contains("376"));
+        String html=Files.readString(report);AuditedAssertions.assertTrue(html.contains("RW04/RW05"));
+        AuditedAssertions.assertTrue(html.contains(profile.describe()),"Report omitted the observed rule profile");
         AuditedAssertions.assertTrue(html.contains("Expected")&&html.contains("Actual"));
         for(ReportField rule:RULES)AuditedAssertions.assertTrue(html.contains(rule.value()),"Report lost rule contract: "+rule.name());
         for(int i=0;i<Integer.parseInt(trace.getProperty("step.count"));i++)for(String field:List.of("title","rules","context","expected","actual")) {
@@ -137,6 +150,50 @@ class RuleComponentExtentReportTest {
         verification.setProperty("status",pass?"PASS":"FAIL");verification.setProperty("report.bytes",""+Files.size(report));
         try(var stream=Files.newOutputStream(run.resolve("component-report-verification.properties"))){verification.store(stream,"Actual component results and native Extent output");}
         AuditedAssertions.assertTrue(pass,"Component or AI acceptance failed; the retained Extent report includes the failure");
+    }
+
+    @Test void publishesTheRecordedRuleProfileAndRejectsAnUnboundTrace(@TempDir Path run)throws Exception {
+        var components=Files.createDirectory(run.resolve("components"));
+        Files.writeString(components.resolve("TEST-rules.xml"),"""
+                <testsuite tests="1" failures="0" errors="0" skipped="0">
+                  <testcase classname="rules" name="pass" time="0.01"/>
+                </testsuite>
+                """);
+        var evidence=Files.createDirectory(run.resolve("evidence"));
+        Files.writeString(evidence.resolve("ai-tournament.properties"),"status=PASS\ncomparisons=3\n");
+        String trace="""
+                mode=ROMANIAN_WHIST
+                status=PASS
+                streakBonuses=false
+                allowZeroGame=false
+                players=3
+                difficulty=HARD
+                seed=19
+                hands=21
+                tricks=84
+                moves=252
+                step.count=1
+                step.0.phase=TEST BODY
+                step.0.title=First move
+                step.0.rules=RW04/RW05
+                step.0.context=Observed evidence
+                step.0.expected=Expected trick
+                step.0.actual=Actual trick
+                """;
+        Path source=Files.writeString(evidence.resolve("representative-game-trace.properties"),trace);
+        publish(run);
+        Path report=run.resolve("component-extent-report.html");
+        String html=Files.readString(report);
+        assertTrue(html.contains("ROMANIAN_WHIST, 3 seats, HARD, seed 19, streak bonuses=false, playing for zero=false, 21 hands, 84 tricks, 252 plays"));
+        assertTrue(html.contains("representative-game-trace.properties"));
+        assertTrue(html.contains(artifact(source).sha256()));
+        Files.writeString(source,trace.replace("mode=ROMANIAN_WHIST\n",""));
+        assertTrue(assertThrows(IOException.class,()->publish(run)).getMessage().contains("Rule profile mode"));
+        Files.writeString(source,trace.replace("allowZeroGame=false","allowZeroGame=true"));
+        assertTrue(assertThrows(IOException.class,()->publish(run)).getMessage().contains("classic rules"));
+        Files.writeString(source,trace.replace("moves=252","moves=253"));
+        assertTrue(assertThrows(IOException.class,()->publish(run)).getMessage().contains("Rule profile totals"));
+        assertEquals(html,Files.readString(report));
     }
 
     @Test void mixedXmlPreservesSkippedCasesAndRefusesMismatchedTotals(@TempDir Path temp) throws Exception {
@@ -174,9 +231,53 @@ class RuleComponentExtentReportTest {
 
     private static Properties load(Path p)throws Exception{Properties v=new Properties();try(var in=Files.newInputStream(p)){v.load(in);}return v;}
 
-    private static ReportObservation.Artifact artifact(Path p) {
-        try{return new ReportObservation.Artifact(p.getFileName().toString(),p.toUri(),HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(p))));}
+    private static ReportObservation.Artifact artifact(Path p)throws IOException {
+        return artifact(p,Files.readAllBytes(p));
+    }
+
+    private static ReportObservation.Artifact artifact(Path p,byte[] content) {
+        try{return new ReportObservation.Artifact(p.getFileName().toString(),p.toUri(),HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(content)));}
         catch(Exception e){throw new IllegalStateException(e);}
+    }
+
+    private record RuleProfile(String mode,int players,String difficulty,long seed,boolean streakBonuses,
+                               boolean allowZeroGame,int hands,int tricks,int moves) {
+        static RuleProfile read(Properties trace)throws IOException {
+            String mode=input(trace,"mode");
+            String difficulty=input(trace,"difficulty");
+            boolean streakBonuses=flag(trace,"streakBonuses"),allowZeroGame=flag(trace,"allowZeroGame");
+            if(!"PASS".equals(input(trace,"status")) || !"ROMANIAN_WHIST".equals(mode) || streakBonuses || allowZeroGame)
+                throw new IOException("Trace does not verify the classic rules contract");
+            try {
+                int players=Integer.parseInt(input(trace,"players")),hands=Integer.parseInt(input(trace,"hands"));
+                int tricks=Integer.parseInt(input(trace,"tricks")),moves=Integer.parseInt(input(trace,"moves"));
+                long seed=Long.parseLong(input(trace,"seed"));
+                if(players<3 || players>6 || hands!=3*players+12 || tricks!=10*players+54 || moves!=players*tricks)
+                    throw new IOException("Rule profile totals disagree with the classic rules contract");
+                return new RuleProfile(mode,players,difficulty,seed,streakBonuses,allowZeroGame,hands,tricks,moves);
+            } catch(NumberFormatException invalid) {
+                throw new IOException("Invalid number in rule profile",invalid);
+            }
+        }
+
+        String describe() {
+            return mode+", "+players+" seats, "+difficulty+", seed "+seed+", streak bonuses="+streakBonuses
+                    +", playing for zero="+allowZeroGame+", "+hands+" hands, "+tricks+" tricks, "+moves+" plays";
+        }
+
+        private static String input(Properties trace,String key)throws IOException {
+            String value=trace.getProperty(key);
+            if(value==null || value.isBlank()) throw new IOException("Rule profile "+key+" is missing");
+            return value;
+        }
+
+        private static boolean flag(Properties trace,String key)throws IOException {
+            return switch(input(trace,key)) {
+                case "true" -> true;
+                case "false" -> false;
+                default -> throw new IOException("Rule profile "+key+" is not Boolean");
+            };
+        }
     }
 
     /** Observations and totals from one Gradle JUnit XML suite. */

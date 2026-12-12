@@ -135,15 +135,55 @@ Validatorul Web leagă acum publicarea de recipisa care califică rularea în br
 | Criteriu | Stare |
 | --- | --- |
 | Publicare, mediu și execuție originală | Controalele au respins recipisele absente, commiturile înlocuite, rapoartele schimbate și pașii originali eșuați. |
-| Acțiune cu timp depășit | Păstrați pasul eșuat, ultima observație și cauza originală. |
+| Acțiune cu timp depășit | Proba Web controlată păstrează pasul eșuat, ultima stare disponibilă din browser și cauza originală. Pasul rămâne `FAIL` în Extent. [Proba fluxului scurt](../../atf-ui-browser/tests/sanity-plan.test.mjs) |
 | Rezultatele raportului opțional de reguli | Proba XML mixtă păstrează `PASS`, `SKIP`, `FAIL` și `ERROR` împreună cu diagnosticele originale. Publicatorul respinge totalurile declarate care diferă de cazuri. [Generatorul de reguli](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
-| Profilul opțional de reguli | Extrageți profilul din intrările înregistrate ale rulării. |
+| Profilul opțional de reguli | Configurația înregistrată și totalurile meciului furnizează profilul și amprenta SHA-256 a trasei. Publicarea componentei respinge intrările lipsă și totalurile incoerente. [Generatorul de reguli](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
 
 <details>
 <summary><strong>Revizuirea curentă a dovezilor pentru funcții</strong></summary>
 
 ```yaml
 testChanges:
+  - id: SPEC04-WEB-TIMEOUT-EN
+    status: ACTIVE
+    base: 78339e7791d572533f55929e64aeee0232cbaa3e
+    expires: 2027-01-12
+    reason: Preserve the failed browser step and original action deadline evidence.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=BrowserExtentPublicationComponentTest#orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-ui-browser/tests/sanity-plan.test.mjs'
+    paths:
+      - atf-ui-browser/tests/match-continuity.mjs
+      - atf-ui-browser/tests/sanity-plan.mjs
+      - atf-ui-browser/tests/sanity-plan.test.mjs
+      - config/atf-component-reader-seals.json
+  - id: SPEC04-WEB-TIMEOUT-RO
+    status: ACTIVE
+    base: 8d417e59ae46ec60b21467a6cc508f9f1e0f63bf
+    expires: 2027-01-12
+    reason: Preserve the failed browser step and original action deadline evidence.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=BrowserExtentPublicationComponentTest#orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-ui-browser/tests/sanity-plan.test.mjs'
+    paths:
+      - atf-ui-browser/tests/match-continuity.mjs
+      - atf-ui-browser/tests/sanity-plan.mjs
+      - atf-ui-browser/tests/sanity-plan.test.mjs
+      - config/atf-component-reader-seals.json
+  - id: SPEC04-RULE-PROFILE-EN
+    status: ACTIVE
+    base: 78339e7791d572533f55929e64aeee0232cbaa3e
+    expires: 2027-01-12
+    reason: Bind the optional rules profile to the original game configuration and measured totals.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#publishesTheRecordedRuleProfileAndRejectsAnUnboundTrace -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistModelTest.java
+  - id: SPEC04-RULE-PROFILE-RO
+    status: ACTIVE
+    base: 8d417e59ae46ec60b21467a6cc508f9f1e0f63bf
+    expires: 2027-01-12
+    reason: Bind the optional rules profile to the original game configuration and measured totals.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#publishesTheRecordedRuleProfileAndRejectsAnUnboundTrace -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistModelTest.java
   - id: OPS02-COMPLETED-TEMPLATE-EN
     status: ACTIVE
     base: e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10

@@ -271,6 +271,7 @@ flowchart LR
 
 - `OPEN` păstrează publicarea și observațiile istorice.
 - `BROWSER_QUALIFIED` cere recipisa sigilată a testului E2E principal și comparații originale reușite.
+- O acțiune Web cu timp depășit înregistrează un pas `FAIL`. Păstrează cauza originală și ultima stare disponibilă din browser, cu momentul observării identificat.
 
 </details>
 

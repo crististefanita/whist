@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {inspect} from 'node:util';
 
 const integer = n => Number.isInteger(n) && n >= -2147483648 && n <= 2147483647;
 export function admitSanityContract(spec) {
@@ -24,6 +25,32 @@ export const tableSanityPlan = admitSanityContract(JSON.parse(readFileSync(new U
 export async function executeSanityPlan(plan, driver) {
   const admitted = admitSanityContract(plan);
   for (const step of admitted.steps) await driver(step);
+}
+
+export async function recordSanityAction({step,url,observe,run,steps}) {
+  const started=performance.now();
+  let before={observation:'unavailable'};
+  try {
+    before=await observe();
+    await run(before);
+  } catch (error) {
+    const cause=inspect(error,{colors:false});
+    const assertion={name:step+' action completed',expected:'Action completed',observed:cause,passed:false};
+    const recorded=steps.at(-1);
+    if(recorded?.id==='FLOW-'+step && recorded.status==='FAIL') {
+      recorded.assertions.push(assertion);
+      recorded.after={...recorded.after,cause};
+    } else {
+      const readFailure=await Promise.resolve().then(observe).then(
+        value=>({value,source:'after-failure'}),
+        error=>({value:before,source:'last-observed',diagnostic:inspect(error,{colors:false})}));
+      steps.push({id:'FAIL-'+step,name:step,keyword:'THEN',action:'Execute '+step,url,source:'ACTION',
+        durationMillis:Math.round(performance.now()-started),before,
+        after:{observation:readFailure.source,state:readFailure.value,cause,diagnostic:readFailure.diagnostic},
+        assertions:[assertion],images:[],status:'FAIL'});
+    }
+    throw error;
+  }
 }
 
 export function verifySanityFrames(spec, frames, complete = true) {

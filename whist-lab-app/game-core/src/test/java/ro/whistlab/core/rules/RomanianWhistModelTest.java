@@ -153,14 +153,19 @@ public class RomanianWhistModelTest extends atf.gradle.audit.GradleAuditedTest {
         String output=System.getProperty("whist.componentEvidence","");
         if(!output.isBlank()) {
             Path out=Path.of(output);Files.createDirectories(out);
-            Properties summary=new Properties();summary.setProperty("players",""+players);summary.setProperty("difficulty",difficulty.name());
-            summary.setProperty("seed",""+seed);summary.setProperty("hands",""+sequence.size());summary.setProperty("moves",""+moves);
+            var config=game.config();
+            Properties summary=new Properties();summary.setProperty("players",""+config.playerCount());
+            summary.setProperty("difficulty",config.aiDifficulty().name());summary.setProperty("seed",""+config.seed());
+            summary.setProperty("mode",config.mode().name());
+            summary.setProperty("streakBonuses",Boolean.toString(config.streakBonuses()));
+            summary.setProperty("allowZeroGame",Boolean.toString(config.allowZeroGame()));
+            summary.setProperty("hands",""+sequence.size());summary.setProperty("moves",""+moves);
             summary.setProperty("tricks",""+tricks);summary.setProperty("negativeScoreCheckpoints",""+negativeScores);
             summary.setProperty("forcedTrumpMoves",""+forcedTrumps);summary.setProperty("voidDiscardMoves",""+voidDiscards);
             summary.setProperty("totals",Arrays.toString(totals));summary.setProperty("status","PASS");
             try(var stream=Files.newOutputStream(out.resolve("game-"+players+"-"+difficulty+"-"+seed+".properties"))){summary.store(stream,"Actual offline model execution");}
             if(players==4&&difficulty==AiDifficulty.NORMAL&&seed==0) {
-                trace.setProperty("step.count",""+steps);trace.setProperty("status","PASS");
+                trace.putAll(summary);trace.setProperty("step.count",""+steps);
                 try(var stream=Files.newOutputStream(out.resolve("representative-game-trace.properties"))){trace.store(stream,"Actual game-core trace; no Android execution or images");}
             }
         }

@@ -6,7 +6,7 @@ import {withServer,withBrowser,until} from './fixtures.mjs';
 import {tableContinuity} from './table-continuity.mjs';
 import {tableCheckpoints} from './table-checkpoints.mjs';
 import {admitFlowPlan,verifyFlowExecution} from './flow-budget.mjs';
-import {executeSanityPlan} from './sanity-plan.mjs';
+import {executeSanityPlan,recordSanityAction} from './sanity-plan.mjs';
 
 const [target,output,selection='four-sanity']=process.argv.slice(2);
 if(!target||!output)throw Error('Supply JVM classpath or public URL, new evidence directory and optional named profile');
@@ -64,8 +64,8 @@ async function exercise(url){
    let before,face;
    const flowState=()=>evaluate('({at:performance.now(),bid:!!document.querySelector(".bid-submit"),score:!!document.querySelector(".whist-score"),cards:document.querySelectorAll(".fan .card").length,legal:document.querySelectorAll(".fan .legal-card").length,automatic:document.querySelector(".whist-auto input")?.checked??false})');
    const expectedStates={bidding:{bid:true,cards:1,automatic:false},'before-human':{legal:1},'after-human':{score:true},'manual-score':{score:true},'auto-bidding':{bid:true,cards:1,automatic:false},'auto-score':{score:true},'return-control':{bid:true,automatic:false}};
-   await executeSanityPlan(profile.scenario,async step=>{
-    const stateBefore=await flowState();
+   await executeSanityPlan(profile.scenario,step=>recordSanityAction({step,url:url.origin+url.pathname,
+    observe:flowState,steps:flowSteps,run:async stateBefore=>{
     let scoreComparison;
     switch(step){
      case 'bidding': await bidding();assert.equal(await evaluate('document.querySelectorAll(".fan .card").length'),profile.deals[0]);break;
@@ -103,14 +103,14 @@ async function exercise(url){
       assert.equal(await evaluate('document.querySelector(".whist-auto input").checked'),false);break;
      default: throw Error('Unsupported paired step: '+step);
     }
-    const image=profile.scenario.captureSteps.includes(step)?await capture(step):null;
-    flowFrames.push({id:step,capture:image?.file??null});
     const after=await flowState();
     const assertions=Object.entries(expectedStates[step]).map(([name,expected])=>({name:step+' '+name,expected,observed:after[name],passed:Object.is(expected,after[name])}));
     if(scoreComparison)assertions.push(scoreComparison);
+    const image=profile.scenario.captureSteps.includes(step)?await capture(step):null;
+    flowFrames.push({id:step,capture:image?.file??null});
     const observedStep={id:'FLOW-'+step,name:step,keyword:'THEN',action:'Execute '+step,url:url.origin+url.pathname,source:'ACTION',durationMillis:Math.max(0,Math.round(after.at-stateBefore.at)),before:stateBefore,after,assertions,images:image?[image]:[],status:assertions.every(a=>a.passed)?'PASS':'FAIL'};
     flowSteps.push(observedStep);assert.ok(observedStep.status==='PASS','Shared flow step '+step+' preserves its expected state');
-   });
+   }}));
    const samples=await evaluate('window.recordAnchors=false;window.anchorSamples');
    await fs.writeFile(path.join(output,id+'-samples.json'),JSON.stringify(samples,null,2));
    await fs.writeFile(path.join(output,id+'-manual.json'),JSON.stringify(manual,null,2));
@@ -133,7 +133,11 @@ async function exercise(url){
    }catch(error){
     const diagnosticFailures=[];
     if(!flowSteps.some(step=>step.status==='FAIL'&&step.images.length)){
-     try{const image=await capture('failure');flowFrames.push({id:'failure',capture:image.file});}catch(captureError){diagnosticFailures.push(String(captureError));}
+     try{
+      const image=await capture('failure');flowFrames.push({id:'failure',capture:image.file});
+      const lastStep=flowSteps.at(-1);
+      if(lastStep?.status==='FAIL') lastStep.images.push(image);
+     }catch(captureError){diagnosticFailures.push(String(captureError));}
     }
     let diagnostic={};try{diagnostic=await evaluate('({samples:window.anchorSamples??[],text:document.body.innerText,error:document.querySelector(".error")?.textContent})');}catch(readError){diagnosticFailures.push(String(readError));}
     let flowBudget=null;try{flowBudget=verifyFlowExecution(profile,rounds,images,flowFrames,false);}catch(budgetError){diagnosticFailures.push(String(budgetError));}
