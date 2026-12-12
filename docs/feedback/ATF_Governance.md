@@ -85,11 +85,43 @@ Declarația RAG-37 de mai jos rămâne acoperire de regresie întreținută; rez
 
 - **RAG-21 · decizii pe invocare.** RAG leagă originalele de candidat și recalculează fiecare decizie din rezultatul și ID-ul JUnit originale. [Selecția publicată](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
 
+- **RAG-21 · terminații de linie.** Catalogul recunoaște formele LF și CRLF ale acelorași octeți de ownership. Reconstrucția sursei și admiterea dovezilor verifică hashurile originale. [Contractul de reluare](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
+
 <details>
 <summary><strong>Admiterea schimbărilor pentru aceste controale</strong></summary>
 
 ```yaml
 testChanges:
+  - id: WHIST-OWNERSHIP-METHOD-REVIEW-EN
+    status: ACTIVE
+    base: 20296bc64f664ab128fedbacde7b379f13a20597
+    expires: 2027-01-12
+    reason: Preserve ownership through LF and CRLF and review documentation methods before execution.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/atf-component-ownership.mjs
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-OWNERSHIP-METHOD-REVIEW-RO
+    status: ACTIVE
+    base: a8eb857b648cf2f15a0e524f3296de2a32de7161
+    expires: 2027-01-12
+    reason: Preserve ownership through LF and CRLF and review documentation methods before execution.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/atf-component-ownership.mjs
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
   - id: WHIST-PUBLISHED-DOCS-RECOVERY-EN
     status: ACTIVE
     base: 969fd83152aaf5eac858bd457f2480790f769130

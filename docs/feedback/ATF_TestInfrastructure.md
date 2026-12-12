@@ -51,6 +51,8 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 ## OPS-02 Păstrează dovezile componentelor între continuări
 
+- **Dependențele metodelor din 0.29.8.** Rotația anterioară a lăsat 36 de metode de documentație fără revizie. Profilul leagă declarațiile și fișierele observate înainte de execuție. Dosarul următor arată dependențele afectate și observațiile PASS preluate. [Revizia metodelor](../testing/execution/ATF_CollectionExecution.md#review-the-unresolved-methods-before-junit)
+
 - **Rotația catalogului.** Dosarul 0.29.7 conține originalele celor 210 observații. Candidatul verifică checkpointul și profilul sursei și catalogului înainte de execuție. [Selecția pe invocare](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
 
 - **Revizuirea dependențelor catalogului.** Dintre cele 75 PASS statice sau parametrizate rămase, 63 pot păstra comparațiile originale. Unsprezece citesc catalogul modificat, iar una verifică revizia Git live. Cazul eșuat se execută. [Domeniul verificat al catalogului](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)

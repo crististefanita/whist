@@ -274,6 +274,18 @@ flowchart LR
 
 </details>
 
+<a id="review-the-unresolved-methods-before-junit"></a>
+
+### Revizuirea metodelor rămase înainte de JUnit
+
+| Comparația intrărilor | Decizia |
+| --- | --- |
+| PASS anterior, declarație și intrări identice | Păstrează comparația și captura originale. |
+| O intrare revizuită a fost adăugată, eliminată sau modificată | Execută metoda afectată. |
+| FAIL anterior sau dependență neclară | Execută ID-ul JUnit original. |
+
+[Profilul revizuit](../../../config/atf-catalog-repair-profile.json) enumeră intrările fiecărei metode. Comparația acoperă inventarele sursei și ale release-ului. Un selector de director detectează adăugările și eliminările. Dosarul consemnează căile afectate lângă fiecare decizie, înainte de pornirea JUnit.
+
 <a id="select-invocations-after-a-catalog-navigation-repair"></a>
 
 ## Selectarea invocărilor după o corecție de navigare în catalog

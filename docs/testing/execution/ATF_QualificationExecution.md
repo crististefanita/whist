@@ -130,6 +130,8 @@ node $Shadow --resume $Checkpoint @Inputs
 
 ### Verificarea recuperării verdictului RAG cu acces doar la citire
 
+Catalogul de ownership acceptă formele LF și CRLF ale acelorași octeți la selectarea dependențelor. Admiterea sursei și a recipiselor verifică hashurile originale. O modificare de conținut invalidează reutilizarea ownership-ului, iar graful păstrează verdictul blocat în istoricul încercării.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR

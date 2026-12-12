@@ -5,7 +5,9 @@ import {fileURLToPath} from 'node:url';
 export const atfOwnershipPath = 'config/atf-component-collections.json';
 const bytes = readFileSync(fileURLToPath(new URL('../../config/atf-component-collections.json', import.meta.url)));
 const catalog = JSON.parse(bytes);
-const hash = createHash('sha256').update(bytes).digest('hex');
+const lf = bytes.toString('utf8').replaceAll('\r\n', '\n');
+const checkoutHashes = new Set([lf, lf.replaceAll('\n', '\r\n')]
+  .map(text => createHash('sha256').update(text).digest('hex')));
 if (catalog.schemaVersion !== 1 || !Array.isArray(catalog.collections) || !catalog.collections.length
     || catalog.collections.some(row => row.module !== 'atf-tests' || !/^atf-tests(?:-[a-z]+)?$/.test(row.group)
       || !row.suite || !Array.isArray(row.classes) || !row.classes.length)
@@ -21,8 +23,10 @@ export const atfComponentGroups = inputs => hasAtfCollections(inputs) ? [...atfG
 export const releaseSnapshotRequired = (group, inputs) => hasAtfCollections(inputs)
     ? atfCollections.some(row => row.group === group && row.releaseSnapshot) : group === 'atf-tests';
 
-// Never reinterpret the old monolithic receipt as a new, narrower owner.
 export function atfOwnershipCompatible(candidate, previous) {
-  return candidate.get(atfOwnershipPath) === previous.get(atfOwnershipPath)
-      && (!hasAtfCollections(candidate) || candidate.get(atfOwnershipPath) === hash);
+  const candidateHash = candidate.get(atfOwnershipPath), previousHash = previous.get(atfOwnershipPath);
+  // Recognize only the two Git checkout forms of these exact catalog bytes.
+  // Source and receipt admission still compare the original file hashes.
+  return candidateHash === undefined && previousHash === undefined
+    || checkoutHashes.has(candidateHash) && checkoutHashes.has(previousHash);
 }

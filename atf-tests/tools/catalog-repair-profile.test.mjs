@@ -1,8 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {catalogRepairClosure,catalogRepairDecision,catalogRepairProfilePath,publishedSourceSeal,readCatalogRepairProfile} from './catalog-repair-profile.mjs';
+import {catalogRepairClosure,catalogRepairDecision,catalogRepairProfilePath,publishedSourceSeal,readCatalogRepairProfile,reviewPublishedMethods} from './catalog-repair-profile.mjs';
 import {readRecoveryArtifacts} from './component-recovery-artifacts.mjs';
 import {digest} from './source-input-identity.mjs';
+
+test('method review binds the test declaration and observes added and removed inputs before dispatch', () => {
+  const owner = 'atf.tests.Fixture';
+  const declaration = 'atf-tests/src/test/java/atf/tests/Fixture.java';
+  const methodInputs = {[owner]: {isolated: ['fixture.json'], catalog: ['release/**']}};
+  const before = new Map([[declaration, '1'], ['fixture.json', '2'], ['release/old.json', '3']]);
+  const after = new Map([[declaration, '1'], ['fixture.json', '2'], ['release/new.json', '4']]);
+  assert.deepEqual(reviewPublishedMethods(methodInputs, before, after).map(row => row.changed),
+    [[], ['release/new.json', 'release/old.json']]);
+  after.set(declaration, '5');
+  assert.deepEqual(reviewPublishedMethods({[owner]: {isolated: ['fixture.json']}}, before, after)[0].changed, [declaration]);
+  assert.throws(() => reviewPublishedMethods({[owner]: {isolated: ['missing.json']}}, before, after), /METHOD_INPUT_MISSING/);
+});
 
 test('catalog scope admits only signed inventory bytes and decides observers independently of the checkpoint',()=>{
   const inputs=new Map([['fixture.java','a'.repeat(64)]]);
