@@ -1,0 +1,28 @@
+{
+  "apkSha256": "c7e7e2dbbcb31cca16eaed8950e8d42ac7cf91d215e49e4a2c4cec65623b7873",
+  "apkManifestBadgingExceptVersion": "IDENTICAL",
+  "androidSourceInputsVerified": 686,
+  "status": "PASS",
+  "candidate": "0.29.8",
+  "changedEntries": [
+    "AndroidManifest.xml",
+    "classes21.dex"
+  ],
+  "baseline": "0.29.7",
+  "entryCount": 42,
+  "dexComparison": {
+    "status": "PASS",
+    "entry": "classes21.dex",
+    "class": "ro.whistlab.app.BuildConfig",
+    "disassemblyChanges": [
+      "VERSION_CODE",
+      "VERSION_NAME"
+    ],
+    "additionalByteChanges": [
+      "DEX signature",
+      "DEX checksum",
+      "D8 BuildConfig class checksum"
+    ],
+    "dexBytes": 73712
+  }
+}
