@@ -1,0 +1,11 @@
+{
+  "version": "0.29.9",
+  "mode": "changes",
+  "previousVersion": "0.29.8",
+  "points": [
+    "Preserve collection ownership across LF and CRLF checkout forms.",
+    "Review the inputs of 36 documentation methods before scheduling JUnit.",
+    "Publish the signed Android test edition with the qualified component evidence."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/5064e2839454d1396ea9dd3d5b2f797addddffec/release/0.29.9/reports/README.md"
+}

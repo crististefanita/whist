@@ -8,18 +8,18 @@ The [Web test dossier](WEB/README.md) has its own reports, publication snapshot 
 
 ## Current version
 
-[0.29.8 — Android release](0.29.8/README.md) is published; the APK download and checksum passed complete verification.
+[0.29.9 — Android release](0.29.9/README.md) is published; the APK download and checksum passed complete verification.
 
 ## Previous version
 
-[0.29.7 — Android release and evidence](0.29.7/README.md) is the immediately preceding published edition.
+[0.29.8 — Android release and evidence](0.29.8/README.md) is the immediately preceding published edition.
 
 ## Available versions
 
 | Version | State | Dossier |
 |---|---|---|
-| 0.29.8 | Published; APK and checksum verified | [APK and evidence](0.29.8/README.md) |
-| 0.29.7 | Previous published edition | [APK and evidence](0.29.7/README.md) |
+| 0.29.9 | Published; APK and checksum verified | [APK and evidence](0.29.9/README.md) |
+| 0.29.8 | Previous published edition | [APK and evidence](0.29.8/README.md) |
 
 ## Publication and verification
 
@@ -29,10 +29,10 @@ Preparation, qualification and publication follow the [RAG process](../docs/test
 
 | What to verify | Evidence for the current Android release |
 |---|---|
-| Download and identity | [Signed APK and release notes](0.29.8/README.md) · [SHA-256](0.29.8/WhistLab-0.29.8.apk.sha256) · [Download receipt](0.29.8/reports/distribution-verification.json) · [Release manifest](0.29.8/release-validation.json) |
-| Component behavior | [Component suite index](0.29.8/reports/component/README.md) links each Extent to its execution receipt. |
-| Actual Android interaction | The [diff selection](0.29.8/reports/selection.json) required zero native flows for this edition. |
-| What qualified the release | [Full audit index](0.29.8/reports/README.md) · [RAG plan](0.29.8/reports/qualification-plan.json) · [Source input manifest](0.29.8/reports/apk-inputs.json) |
+| Download and identity | [Signed APK and release notes](0.29.9/README.md) · [SHA-256](0.29.9/WhistLab-0.29.9.apk.sha256) · [Download receipt](0.29.9/reports/distribution-verification.json) · [Release manifest](0.29.9/release-validation.json) |
+| Component behavior | [Component suite index](0.29.9/reports/component/README.md) links each Extent to its execution receipt. |
+| Actual Android interaction | The [diff selection](0.29.9/reports/selection.json) required zero native flows for this edition. |
+| What qualified the release | [Full audit index](0.29.9/reports/README.md) · [RAG plan](0.29.9/reports/qualification-plan.json) · [Source input manifest](0.29.9/reports/apk-inputs.json) |
 
 The [test strategy](../docs/testing/README.md) applies to every edition. This dossier records the signed build and its admitted evidence. Later source checks have their own execution receipts.
 
