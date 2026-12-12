@@ -48,9 +48,14 @@ Start [inventory JVM](../../scripts/run-jvm-inventory.ps1) from the checkout tha
 
 PowerShell 7, JDK 21 and local cache Jackson are required.
 
+<details>
+<summary><strong>Export the JVM inventory</strong></summary>
+
 ```powershell
 .\scripts\run-jvm-inventory.ps1 -ProjectRoot $checkout -ScratchRoot $scratch
 ```
+
+</details>
 
 | Entry or verdict | Contract |
 |---|---|
@@ -116,9 +121,14 @@ To verify the published evidence, use a checkout Git with the commit objects ide
 
 From the root of the project:
 
+<details>
+<summary><strong>Run governance in isolation</strong></summary>
+
 ```powershell
 .\scripts\run-atf-governance.ps1
 ```
+
+</details>
 
 The launcher compiles and checks the same temporary copy. [Qualification preflight](../testing/execution/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven) confronts the artifacts and locks the sources and release folder separately. The changes in checkout or copy invalidate the result.
 
@@ -126,9 +136,14 @@ The run uses a Maven cache owned by its temporary workspace. The existing cache 
 
 For a working copy already prepared, with the required libraries and modules:
 
+<details>
+<summary><strong>Run the quality suite from a prepared checkout</strong></summary>
+
 ```powershell
 mvn -B '-Dmaven.repo.local=<depozit-Maven-propriu>' -pl atf-tests -am '-Dtest=AtfQualityGovernanceSuite' '-Dsurefire.failIfNoSpecifiedTests=false' test
 ```
+
+</details>
 
 `atf.governance.root` selects the inspected copy; `atf.governance.gitRoot` identifies the checkout used for [test-change diff review](ATF_TestChanges.md#checking-the-git-diff) and for historical objects of published evidence.
 

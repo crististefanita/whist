@@ -31,9 +31,14 @@ The [reviewed control register](ATF_TestChangesBaseline.md#test-change-proof-flo
 
 Run the [governance launcher](../../scripts/run-atf-governance.ps1) from the reviewed checkout. Select the shared commit before the change. The launcher checks tests on an isolated copy and reads the Git diff from the declared checkout.
 
+<details>
+<summary><strong>Verify the changes against the Git baseline</strong></summary>
+
 ```powershell
 .\scripts\run-atf-governance.ps1 -TestChangeBaseRef $reviewBase
 ```
+
+</details>
 
 | Contract | Verification |
 |---|---|
@@ -142,11 +147,16 @@ The hosted workflow prepares only the pinned JSON/YAML parser inputs from Maven 
 
 Keep the control and its test selection in the reviewed commit. Write proof to a new directory outside the checkout. The launcher prepares an isolated copy and publishes evidence only after confirming that the inputs did not change.
 
+<details>
+<summary><strong>Generate and verify the control evidence</strong></summary>
+
 ```powershell
 .\scripts\run-component-suites.ps1 -AllTestChangeControls -TestChangeBaseRef $reviewBase -RunRoot $runRoot
 $env:ATF_TEST_CHANGE_PROOF_ROOT = Join-Path $runRoot 'proofs'
 .\scripts\run-atf-governance.ps1 -TestChangeBaseRef $reviewBase
 ```
+
+</details>
 
 | Element | Contract |
 |---|---|
@@ -209,9 +219,14 @@ flowchart LR
 
 Use a new external run directory and the original run as `-ResumeFrom`, together with the same `-TestChangeControl` and Git base. The launcher first admits the complete source/release snapshot and verified compilation.
 
+<details>
+<summary><strong>Resume a single control</strong></summary>
+
 ```powershell
 .\scripts\run-component-suites.ps1 -TestChangeControl $control -TestChangeBaseRef $reviewBase -ResumeFrom $previousRun -RunRoot $newRun
 ```
+
+</details>
 
 | Boundary | Recovery contract |
 |---|---|
@@ -231,9 +246,14 @@ Use a new external run directory and the original run as `-ResumeFrom`, together
 - Missing control output starts fresh; existing control evidence goes through the same invocation admission used by a single control.
 - A passing control executes no bodies; a partially failed control retries only its failed or missing bodies.
 
+<details>
+<summary><strong>Resume the full control batch</strong></summary>
+
 ```powershell
 .\scripts\run-component-suites.ps1 -AllTestChangeControls -TestChangeBaseRef $reviewBase -ResumeFrom $previousRun -RunRoot $newRun
 ```
+
+</details>
 
 | Input domain | Per-control admission |
 |---|---|

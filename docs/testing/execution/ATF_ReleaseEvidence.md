@@ -57,11 +57,16 @@ Reuse is decided per suite, not per release. A passing run from another source f
 
 The bilingual inventory is not a Maven suite input: every RAG evaluation checks it and records that gate beside each affected reuse decision. This keeps the documentation inventory governed without recompiling unrelated framework tests.
 
+<details>
+<summary><strong>Calculate the release test selection</strong></summary>
+
 ```powershell
 $ProjectRoot = (Get-Location).Path
 node .\atf-tests\tools\plan-release-tests.mjs $ProjectRoot $SourceSnapshotDir `
   $SourceInputsFile $ReleaseVersion $SelectionFile
 ```
+
+</details>
 
 Configure machine-specific paths per workstation and keep generated files outside the source tree.
 
@@ -89,11 +94,16 @@ In the `schemaVersion: 2` qualification plan, keep `releaseVersion`, `scope`, `c
 
 Use the calculated selection when launching the components. `$PreviousComponentEvidence` indicates the folder with the evidence available for reuse.
 
+<details>
+<summary><strong>Launch the selected component groups</strong></summary>
+
 ```powershell
 $Selection = Get-Content -LiteralPath $SelectionFile -Raw | ConvertFrom-Json
 .\scripts\run-component-suites.ps1 -SourceRoot $ProjectRoot -PinnedSourceInputs $SourceInputsFile `
   -Groups $Selection.componentGroups -ReuseFrom $PreviousComponentEvidence
 ```
+
+</details>
 
 `runComponentGroups` identifies affected suites against the published baseline. The launcher verifies each evidence group's original sources before deciding which groups actually run.
 
