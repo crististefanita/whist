@@ -95,6 +95,7 @@ testChanges:
     reason: Reconstruiți intrările RAG octet cu octet din sursa publicată și cereți dovezi originale pentru verdictul Web.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleasePublicationSealComponentTest#unqualifiedLocalTagsStopBeforeSourceReconstruction,WebReleaseDossierComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/tools/atf-component-dependencies.mjs
       - atf-tests/tools/git-snapshot-blobs.mjs
       - atf-tests/tools/release-git-snapshot.test.mjs
       - atf-tests/tools/verify-release-git-snapshot.mjs
@@ -109,6 +110,7 @@ testChanges:
     reason: Reconstruiți intrările RAG octet cu octet din sursa publicată și cereți dovezi originale pentru verdictul Web.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleasePublicationSealComponentTest#unqualifiedLocalTagsStopBeforeSourceReconstruction,WebReleaseDossierComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/tools/atf-component-dependencies.mjs
       - atf-tests/tools/git-snapshot-blobs.mjs
       - atf-tests/tools/release-git-snapshot.test.mjs
       - atf-tests/tools/verify-release-git-snapshot.mjs
