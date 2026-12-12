@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
-  "closureSha256": "5217121a963ae94d4f4166e2756692de952971c6530671bc48d1d1af4604cf7b",
+  "closureSha256": "d43d04a4806186b8c4e91ee736f45a29a4fe887aa16600bd7597001e0e8c4015",
   "rules": {
     "atf.tests.governance.documentation.DocumentationAnchorGovernanceTest": {
       "reuse": "all",

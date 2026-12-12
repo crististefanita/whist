@@ -102,6 +102,7 @@ testChanges:
       - atf-tests/tools/web-release-dossier.test.mjs
       - config/atf-catalog-repair-profile.json
       - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
   - id: WHIST-RAG-RESTORE-WEB-RO
     status: ACTIVE
     base: 003f8f9ee3b89d2cf8e538ff1d82501bd69ed32e
@@ -117,6 +118,7 @@ testChanges:
       - atf-tests/tools/web-release-dossier.test.mjs
       - config/atf-catalog-repair-profile.json
       - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
   - id: WHIST-0296-CATALOG-DECISIONS-EN
     status: ACTIVE
     base: eb3e203b203b68c6c929ba237b516747c96f4b2d
