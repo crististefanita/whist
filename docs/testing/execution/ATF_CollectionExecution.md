@@ -131,7 +131,7 @@ flowchart LR
     CHECKPOINT[Original JUnit checkpoint] -->|binds| ADMIT[Source and evidence admission]
     ADMIT -->|retains| PASS[Original passing comparisons]
     ADMIT -->|selects known IDs| RETRY[Failed or incomplete IDs]
-    ADMIT -->|runtime population open| DISCOVER[Method containers]
+    ADMIT -->|runtime population open| DISCOVER[Method containers to rediscover]
     DISCOVER -->|registers children| JUNIT[Fresh JUnit outcomes]
     RETRY -->|executes| JUNIT
     PASS -->|supplies| REPORT[Reconciled Extent]
@@ -144,8 +144,8 @@ flowchart LR
 - Completed invocations store neutral inputs, evaluated comparisons, original phase timing and diagnostics in immutable capture files.
 - An independent JUnit checkpoint seals those bytes after registration and outcome events.
 - With a complete checkpoint, only unresolved unique IDs execute. Discovery validates static and nested cases and checks the owners of parameterized identities.
-- With an incomplete checkpoint, current discovery admits sealed static PASS captures by exact ID. The retry selects the remaining static IDs and the runtime method containers that can register further cases.
-- A runtime case observed before an incomplete checkpoint runs again with its container. The final receipt requires every selected container to finish, every previously pending ID to appear and every new ID to belong to a selected container.
+- With an incomplete checkpoint, current discovery admits static PASS captures by exact ID. It also retains a successfully finished method container with at least one recorded child and admitted PASS captures for every child.
+- Other method containers rediscover their children. This includes checkpoints without completion markers. The final receipt requires every selected container to finish, all pending IDs to appear and all new IDs to belong to those containers.
 - Missing captures, changed source, foreign identities and container failures block admission.
 - The [publisher](../../../atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java) republishes admitted original values through Reporting alongside fresh retry outcomes.
 - A failed retry remains FAIL; the original report is never edited.

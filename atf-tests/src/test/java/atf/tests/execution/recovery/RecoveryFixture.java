@@ -24,6 +24,29 @@ final class RecoveryFixture {
     @ConfigurationParameter(key="junit.jupiter.extensions.autodetection.enabled",value="true")
     public static class PartiallyDiscoveredSuite { }
 
+    @Suite @SelectClasses({CompletedTemplateCases.class}) @IncludeEngines("junit-jupiter") @IncludeTags("component")
+    @ConfigurationParameter(key="atf.component.aggregate",value="true")
+    @ConfigurationParameter(key="junit.jupiter.extensions.autodetection.enabled",value="true")
+    public static class CompletedTemplateSuite { }
+
+    @AtfComponentTest @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+    public static class CompletedTemplateCases {
+        @ParameterizedTest @Order(1) @ValueSource(ints={0,1,2}) void completed(int value) throws Exception {
+            Cases.observed("closed-template-"+value);
+            AuditedAssertions.assertEquals(value,value,"Comparison from the completed template");
+        }
+
+        @Test @Order(2) void interrupted() throws Exception {
+            if(!Cases.observed("between-templates")) Runtime.getRuntime().halt(23);
+            AuditedAssertions.assertTrue(true,"The interrupted method completes on retry");
+        }
+
+        @ParameterizedTest @Order(3) @ValueSource(ints={0,1}) void undiscovered(int value) throws Exception {
+            Cases.observed("open-template-"+value);
+            AuditedAssertions.assertEquals(value,value,"The open template is discovered on retry");
+        }
+    }
+
     @AtfComponentTest @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
     public static class PartiallyDiscoveredCases {
         @Test @Order(1) void first() throws Exception { passingStatic(1); }

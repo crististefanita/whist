@@ -13,9 +13,12 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import atf.reporting.contract.AtfReportStatus;
 
 import atf.reporting.model.*;
+import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.w3c.dom.Element;
 
 /** Consumer composition through the J0-owned binary; no private HTML renderer. */
 @AtfIntegrationTest
@@ -35,17 +38,17 @@ class RuleComponentExtentReportTest {
         List<Path> xmls;
         try(var files=Files.walk(run.resolve("components"))){xmls=files.filter(p->p.getFileName().toString().startsWith("TEST-")&&p.toString().endsWith(".xml")).sorted().toList();}
         AuditedAssertions.assertFalse(xmls.isEmpty());
-        long tests=0,failures=0,skips=0;List<ReportObservation> cases=new ArrayList<>();
+        long tests=0,failures=0,errors=0,skips=0;List<ReportObservation> cases=new ArrayList<>();
         for(Path file:xmls) {
-            var root=parse(file).getDocumentElement();tests+=number(root,"tests");failures+=number(root,"failures")+number(root,"errors");skips+=number(root,"skipped");
-            var nodes=root.getElementsByTagName("testcase");
-            for(int i=0;i<nodes.getLength();i++) {
-                var test=(org.w3c.dom.Element)nodes.item(i);
-                boolean pass=test.getElementsByTagName("failure").getLength()+test.getElementsByTagName("error").getLength()==0;
-                List<ReportField> details=new ArrayList<>();details.add(new ReportField("Result",pass?"PASS":"FAIL"));
-                details.add(new ReportField("Execution time (seconds)",test.getAttribute("time")));
-                if(!pass)details.add(new ReportField("Failure",test.getTextContent()));
-                cases.add(new ReportObservation(test.getAttribute("classname")+" :: "+test.getAttribute("name"),details,List.of(),List.of(artifact(file))));
+            var suite=RuleJUnitResults.read(parse(file).getDocumentElement());
+            tests+=suite.cases().size(); failures+=suite.failures(); errors+=suite.errors(); skips+=suite.skipped();
+            var original=artifact(file);
+            for(var test:suite.cases()) {
+                List<ReportField> details=new ArrayList<>();
+                details.add(new ReportField("Result",test.outcome().name()));
+                details.add(new ReportField("Execution time (seconds)",test.seconds()));
+                if(!test.diagnostic().isBlank()) details.add(new ReportField("Original diagnostic",test.diagnostic()));
+                cases.add(new ReportObservation(test.name(),details,List.of(),List.of(original)));
             }
         }
         Properties trace=load(run.resolve("evidence/representative-game-trace.properties"));
@@ -59,7 +62,7 @@ class RuleComponentExtentReportTest {
                 negative+=Integer.parseInt(game.getProperty("negativeScoreCheckpoints"));
             }
         }
-        boolean pass=failures==0&&skips==0&&"PASS".equals(ai.getProperty("status"));
+        boolean pass=failures==0&&errors==0&&skips==0&&"PASS".equals(ai.getProperty("status"));
 
         try(var session=GameReportSession.open(report)) {
             var scenario=session.startScenario("Whist romanesc — component rule contracts and AI evaluation","atf.tests","JVM / offline",List.of("component","romanian-whist","independent-oracle","AI"));
@@ -75,7 +78,7 @@ class RuleComponentExtentReportTest {
             }
             try(var phase=scenario.startPhase("TEST BODY")) {
                 phase.observation(new ReportObservation("Executed coverage",List.of(
-                        new ReportField("JUnit cases",Long.toString(tests)),new ReportField("Failures / skipped",failures+" / "+skips),
+                        new ReportField("JUnit cases",Long.toString(tests)),new ReportField("Failures / errors / skipped",failures+" / "+errors+" / "+skips),
                         new ReportField("Complete independent-model games",""+games),new ReportField("Card plays / tricks",moves+" / "+tricks),
                         new ReportField("Forced trump moves / void discards",forced+" / "+discards),
                         new ReportField("Negative-score checkpoints",""+negative),
@@ -128,11 +131,35 @@ class RuleComponentExtentReportTest {
             String escaped=value.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace("\"","&quot;").replace("'","&#39;");
             AuditedAssertions.assertTrue(html.contains(value)||html.contains(escaped),"Report omitted complete component evidence: "+value);
         }
-        Properties verification=new Properties();verification.setProperty("cases",""+tests);verification.setProperty("failures",""+failures);
+        Properties verification=new Properties();verification.setProperty("cases",""+tests);verification.setProperty("failures",""+(failures+errors));
+        verification.setProperty("errors",""+errors);verification.setProperty("skipped",""+skips);
         verification.setProperty("games",""+games);verification.setProperty("moves",""+moves);verification.setProperty("tricks",""+tricks);
         verification.setProperty("status",pass?"PASS":"FAIL");verification.setProperty("report.bytes",""+Files.size(report));
         try(var stream=Files.newOutputStream(run.resolve("component-report-verification.properties"))){verification.store(stream,"Actual component results and native Extent output");}
         AuditedAssertions.assertTrue(pass,"Component or AI acceptance failed; the retained Extent report includes the failure");
+    }
+
+    @Test void mixedXmlPreservesSkippedCasesAndRefusesMismatchedTotals(@TempDir Path temp) throws Exception {
+        String mixed="""
+                <testsuite tests="4" failures="1" errors="1" skipped="1">
+                  <testcase classname="rules" name="pass" time="0.01"/>
+                  <testcase classname="rules" name="skip" time="0"><skipped message="Profile unavailable"/></testcase>
+                  <testcase classname="rules" name="fail" time="0.02"><failure>Original assertion</failure></testcase>
+                  <testcase classname="rules" name="error" time="0.03"><error message="Missing fixture"/></testcase>
+                </testsuite>
+                """;
+        Path file=Files.writeString(temp.resolve("TEST-rules.xml"),mixed);
+        var suite=RuleJUnitResults.read(parse(file).getDocumentElement());
+        assertEquals(List.of("PASS","SKIP","FAIL","ERROR"),suite.cases().stream().map(row->row.outcome().name()).toList());
+        assertEquals(List.of("","Profile unavailable","Original assertion","Missing fixture"),
+                suite.cases().stream().map(RuleJUnitResults.Case::diagnostic).toList());
+        assertEquals(1,suite.skipped());
+        Files.writeString(file,mixed.replace("skipped=\"1\"","skipped=\"0\""));
+        assertTrue(assertThrows(java.io.IOException.class,()->RuleJUnitResults.read(parse(file).getDocumentElement()))
+                .getMessage().contains("JUnit total skipped: declared 0, observed 1"));
+        Files.writeString(file,mixed.replace("<skipped message=\"Profile unavailable\"/>","<skipped/><error/>"));
+        assertTrue(assertThrows(java.io.IOException.class,()->RuleJUnitResults.read(parse(file).getDocumentElement()))
+                .getMessage().contains("Conflicting JUnit outcomes"));
     }
 
     private static org.w3c.dom.Document parse(Path p)throws Exception {
@@ -144,12 +171,70 @@ class RuleComponentExtentReportTest {
         return factory.newDocumentBuilder().parse(p.toFile());
     }
 
-    private static long number(org.w3c.dom.Element e,String k){return Long.parseLong(e.getAttribute(k));}
 
     private static Properties load(Path p)throws Exception{Properties v=new Properties();try(var in=Files.newInputStream(p)){v.load(in);}return v;}
 
     private static ReportObservation.Artifact artifact(Path p) {
         try{return new ReportObservation.Artifact(p.getFileName().toString(),p.toUri(),HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(p))));}
         catch(Exception e){throw new IllegalStateException(e);}
+    }
+
+    /** Observations and totals from one Gradle JUnit XML suite. */
+    private record RuleJUnitResults(List<Case> cases, long failures, long errors, long skipped) {
+        enum Outcome { PASS, FAIL, ERROR, SKIP }
+
+        record Case(String name, String seconds, Outcome outcome, String diagnostic) { }
+
+        RuleJUnitResults { cases = List.copyOf(cases); }
+
+        static RuleJUnitResults read(Element suite) throws IOException {
+            if (!suite.getTagName().equals("testsuite")) throw new IOException("Expected a JUnit testsuite");
+            var counts = new EnumMap<Outcome, Long>(Outcome.class);
+            var cases = new ArrayList<Case>();
+            for (var child = suite.getFirstChild(); child != null; child = child.getNextSibling()) {
+                if (child instanceof Element test && test.getTagName().equals("testcase")) {
+                    var row = readCase(test);
+                    cases.add(row);
+                    counts.merge(row.outcome(), 1L, Long::sum);
+                }
+            }
+            long failures = counts.getOrDefault(Outcome.FAIL, 0L);
+            long errors = counts.getOrDefault(Outcome.ERROR, 0L);
+            long skipped = counts.getOrDefault(Outcome.SKIP, 0L);
+            verifyCount(suite, "tests", cases.size());
+            verifyCount(suite, "failures", failures);
+            verifyCount(suite, "errors", errors);
+            verifyCount(suite, "skipped", skipped);
+            return new RuleJUnitResults(cases, failures, errors, skipped);
+        }
+
+        private static Case readCase(Element test) throws IOException {
+            Outcome outcome = Outcome.PASS;
+            String diagnostic = "";
+            String name = test.getAttribute("classname") + " :: " + test.getAttribute("name");
+            for (var child = test.getFirstChild(); child != null; child = child.getNextSibling()) {
+                if (!(child instanceof Element entry)) continue;
+                var observed = switch (entry.getTagName()) {
+                    case "failure" -> Outcome.FAIL;
+                    case "error" -> Outcome.ERROR;
+                    case "skipped" -> Outcome.SKIP;
+                    default -> null;
+                };
+                if (observed == null) continue;
+                if (outcome != Outcome.PASS) throw new IOException("Conflicting JUnit outcomes: " + name);
+                outcome = observed;
+                String body = entry.getTextContent();
+                diagnostic = body.isBlank() ? entry.getAttribute("message") : body;
+            }
+            return new Case(name, test.getAttribute("time"), outcome, diagnostic);
+        }
+
+        private static void verifyCount(Element suite, String name, long observed) throws IOException {
+            String value = suite.getAttribute(name);
+            long reported;
+            try { reported = Long.parseLong(value); }
+            catch (NumberFormatException invalid) { throw new IOException("Invalid JUnit total " + name + ": " + value, invalid); }
+            if (reported != observed) throw new IOException("JUnit total " + name + ": declared " + reported + ", observed " + observed);
+        }
     }
 }

@@ -253,12 +253,45 @@ class InvocationRecoveryComponentTest {
         return Files.readAllLines(temporary.resolve(id+".count")).size();
     }
 
+    @Test void interruptedDiscoveryKeepsAllThreePassesFromTheCompletedTemplate(ComponentInputs inputs) throws Exception {
+        var source=prepare(RecoveryFixture.CompletedTemplateSuite.class);
+        assertEquals(23,execute(source,"initial",null).exitCode());
+        Path initial=temporary.resolve("initial/group");
+        Path checkpointFile=initial.resolve("invocation-checkpoint.json");
+        byte[] before=Files.readAllBytes(checkpointFile);
+        var checkpoint=JSON.readTree(before);
+        assertFalse(checkpoint.required("populationComplete").asBoolean());
+        var completed=checkpoint.required("completedMethodContainers");
+        assertEquals(1,completed.size());
+        assertTrue(completed.get(0).asText().contains("[test-template:completed(int)]"));
+        byte[] provenance=Files.readAllBytes(initial.getParent().resolve("source-provenance.json"));
+        var unverified=InvocationRecovery.admitSuite(initial,RecoveryFixture.CompletedTemplateSuite.class.getName(),provenance);
+        assertThrows(java.io.IOException.class,unverified::selectors);
+
+        Files.writeString(temporary.resolve("allow-pass"),"enabled");
+        var next=execute(source,"retry",initial);
+        assertEquals(0,next.exitCode(),next.stderr());
+        var result=JSON.readTree(temporary.resolve("retry/group/execution.json").toFile());
+        var recovery=result.required("recovery");
+        assertEquals(6,result.at("/outcomes/PASS").asInt());
+        assertEquals(3,recovery.required("reusedInvocationIds").size());
+        assertEquals(3,recovery.required("executedInvocationIds").size());
+        var reopened=recovery.required("rediscoveredContainers");
+        assertEquals(1,reopened.size());
+        assertTrue(reopened.get(0).asText().contains("[test-template:undiscovered(int)]"));
+        for(int index=0;index<3;index++) assertEquals(1,bodyRuns("closed-template-"+index));
+        assertEquals(2,bodyRuns("between-templates"));
+        for(int index=0;index<2;index++) assertEquals(1,bodyRuns("open-template-"+index));
+        assertTrue(Arrays.equals(before,Files.readAllBytes(checkpointFile)));
+        inputs.add("Completed and rediscovered templates",recovery.toString());
+    }
+
     @Test void changedSourcesUnknownPopulationsAndTamperedEvidenceAreRefused(ComponentInputs inputs) throws Exception {
         var source=prepare(RecoveryFixture.ControlledSuite.class);execute(source,"initial",null);
         Path initial=temporary.resolve("initial/group"),checkpoint=initial.resolve("invocation-checkpoint.json");
         byte[] original=Files.readAllBytes(checkpoint),provenance=Files.readAllBytes(initial.getParent().resolve("source-provenance.json"));
         var observations=new ArrayList<String>();
-        for(String change:List.of("schema","suite","provenance","source","release","context","budget","unfinished","owner-failure","duplicate","unknown-outcome","missing-capture")) {
+        for(String change:List.of("schema","suite","provenance","source","release","context","budget","unfinished","owner-failure","duplicate","unknown-outcome","missing-capture","completed-methods")) {
             var edited=(com.fasterxml.jackson.databind.node.ObjectNode)JSON.readTree(original);
             switch(change) {
                 case "schema" -> edited.put("schemaVersion",99);
@@ -273,6 +306,7 @@ class InvocationRecoveryComponentTest {
                 case "duplicate" -> ((com.fasterxml.jackson.databind.node.ArrayNode)edited.get("invocations")).add(edited.get("invocations").get(0).deepCopy());
                 case "unknown-outcome" -> ((com.fasterxml.jackson.databind.node.ObjectNode)edited.get("invocations").get(0)).put("outcome","UNKNOWN");
                 case "missing-capture" -> {for(var row:edited.get("invocations")) if(row.path("outcome").asText().equals("PASS")) ((com.fasterxml.jackson.databind.node.ObjectNode)row).remove("captureSha256");}
+                case "completed-methods" -> edited.putArray("completedMethodContainers").add("foreign-not-a-junit-id");
                 default -> throw new AssertionError(change);
             }
             JSON.writeValue(checkpoint.toFile(),edited);

@@ -51,6 +51,8 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 ## OPS-02 Preserve component evidence across continuation
 
+- **Completed JUnit templates.** The 0.29.9 restart carried seven of ten saved PASS results and replayed three children from a finished parameterized method. The checkpoint now records successful method completion. [Recorded restart](https://github.com/crististefanita/whist/blob/e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10/release/0.29.9/reports/diagnostics/interrupted-reporting-continuation.json)
+- The interrupted-JVM control carries all three PASS captures. It executes the pending method and the two newly discovered children. [Recovery contract](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
 - **Published catalog rotation.** The 0.29.7 dossier carries all 210 documentation observations with their originals. Future candidates admit the checkpoint and compare the reviewed source and catalog before dispatch. [Published invocation selection](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
 - **Method dependencies from 0.29.8.** The earlier rotation left 36 documentation methods unreviewed. The method review binds their declarations and observed files before launch. The next dossier records which dependencies changed and which PASS observations it carried. [Method review](../testing/execution/ATF_CollectionExecution.md#review-the-unresolved-methods-before-junit)
 
@@ -132,13 +134,54 @@ The Web validator now binds the publication and the qualifying browser receipt. 
 | --- | --- |
 | Publication, runtime and original execution | Verified by rejection controls for missing receipts, substituted commits, changed reports and failing original steps. |
 | Action timeout | Keep the failed step, last observation and original cause. |
-| Optional rules report | Preserve XML `SKIP` and reconcile mixed results with suite totals. Derive the rules profile from the run. [Rules publisher](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
+| Optional rules report outcomes | The mixed XML control preserves `PASS`, `SKIP`, `FAIL` and `ERROR` along with their original diagnostics. The publisher rejects declared counts that differ from the cases. [Rules publisher](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
+| Optional rules profile | Derive the profile from recorded run inputs. |
 
 <details>
 <summary><strong>Current capability evidence review</strong></summary>
 
 ```yaml
 testChanges:
+  - id: OPS02-COMPLETED-TEMPLATE-EN
+    status: ACTIVE
+    base: e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10
+    expires: 2027-01-12
+    reason: Reuse the sealed children of completed JUnit templates after an interrupted suite.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#interruptedDiscoveryKeepsAllThreePassesFromTheCompletedTemplate -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - config/atf-component-reader-seals.json
+  - id: OPS02-COMPLETED-TEMPLATE-RO
+    status: ACTIVE
+    base: 48a854b43c8ba868e20021a976afc01280487fbd
+    expires: 2027-01-12
+    reason: Reuse the sealed children of completed JUnit templates after an interrupted suite.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#interruptedDiscoveryKeepsAllThreePassesFromTheCompletedTemplate -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - config/atf-component-reader-seals.json
+  - id: SPEC04-RULE-XML-OUTCOMES-EN
+    status: ACTIVE
+    base: e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10
+    expires: 2027-01-12
+    reason: Preserve original JUnit outcomes and reconcile the rules report suite counters.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#mixedXmlPreservesSkippedCasesAndRefusesMismatchedTotals -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
+  - id: SPEC04-RULE-XML-OUTCOMES-RO
+    status: ACTIVE
+    base: 48a854b43c8ba868e20021a976afc01280487fbd
+    expires: 2027-01-12
+    reason: Preserve original JUnit outcomes and reconcile the rules report suite counters.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#mixedXmlPreservesSkippedCasesAndRefusesMismatchedTotals -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
   - id: SPEC-01-CAPABILITY-EVIDENCE-EN
     status: ACTIVE
     base: d4f7925542458de5f2851417ace89b199a1294b2
