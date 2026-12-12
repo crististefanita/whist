@@ -104,7 +104,6 @@ testChanges:
       - config/atf-catalog-repair-profile.json
       - config/atf-component-reader-seals.json
       - config/atf-component-dependencies.json
-      - scripts/run-component-suites.ps1
       - whist-lab-app/app/build.gradle
   - id: WHIST-PUBLISHED-DOCS-RECOVERY-RO
     status: ACTIVE
@@ -122,7 +121,6 @@ testChanges:
       - config/atf-catalog-repair-profile.json
       - config/atf-component-reader-seals.json
       - config/atf-component-dependencies.json
-      - scripts/run-component-suites.ps1
       - whist-lab-app/app/build.gradle
   - id: WHIST-RAG-RESTORE-WEB-EN
     status: ACTIVE

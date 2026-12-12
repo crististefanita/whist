@@ -99,6 +99,16 @@ public final class InvocationRecovery {
 
     public record Repair(Plan plan, Map<String,Object> selection) { }
 
+    public static boolean requiresPublishedDocumentationRepair(String suite, Path root, JsonNode provenance) throws IOException {
+        if (!suite.equals(CatalogNavigationRepair.SUITE)) return false;
+        var profile = root.resolve(CatalogNavigationRepair.PROFILE_PATH);
+        if (!Files.isRegularFile(profile)) return false;
+        ComponentCaptureJournal.direct(profile);
+        var review = JSON.readTree(Files.readAllBytes(profile)).path("publishedRotation");
+        var releaseFingerprint = review.path("currentReleaseSha256");
+        return releaseFingerprint.isTextual() && releaseFingerprint.equals(provenance.path("releaseFingerprint"));
+    }
+
     public static Repair admitRepairSuite(Path previous, String suite, byte[] currentProvenance, Path oldRoot,
                                          Path currentRoot, Path currentInventory) throws IOException {
         Path previousProvenance = previous.getParent().resolve("source-provenance.json");

@@ -269,7 +269,7 @@ flowchart LR
 
 - The reviewed profile binds both catalogs, the original checkpoint and report, and the complete candidate source inventory. The profile and bilingual seal are excluded from the source digest to avoid self-reference. Their own hashes remain in the source inventory.
 - The profile lists the reviewed fixture owners and methods. A changed observer, a failed invocation or a method outside the review requires execution.
-- Supply the extracted archive through `-RepairFrom`, the qualified baseline through `-RepairSourceRoot` and `-RequiredRepairGroup atf-tests-documentation`. An invalid checkpoint or review stops the requested repair before JUnit executes.
+- Supply the extracted archive through `-RepairFrom` and the qualified baseline through `-RepairSourceRoot`. For the reviewed catalog, an invalid documentation checkpoint or review stops the repair before JUnit executes.
 - The report links the original and retry attempts. RAG recomputes the decision for each JUnit ID from its original outcome and the sealed review.
 
 </details>
