@@ -94,6 +94,7 @@ testChanges:
     reason: Restore byte-exact RAG inputs from the published source and require original evidence for a Web verdict.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleasePublicationSealComponentTest#unqualifiedLocalTagsStopBeforeSourceReconstruction,WebReleaseDossierComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/tools/atf-component-dependencies.mjs
       - atf-tests/tools/git-snapshot-blobs.mjs
       - atf-tests/tools/release-git-snapshot.test.mjs
       - atf-tests/tools/verify-release-git-snapshot.mjs
@@ -108,6 +109,7 @@ testChanges:
     reason: Restore byte-exact RAG inputs from the published source and require original evidence for a Web verdict.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleasePublicationSealComponentTest#unqualifiedLocalTagsStopBeforeSourceReconstruction,WebReleaseDossierComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/tools/atf-component-dependencies.mjs
       - atf-tests/tools/git-snapshot-blobs.mjs
       - atf-tests/tools/release-git-snapshot.test.mjs
       - atf-tests/tools/verify-release-git-snapshot.mjs
