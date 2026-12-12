@@ -19,6 +19,7 @@ import org.junit.platform.engine.UniqueId;
 final class SourceRepairSelection {
     private static final String JAVA = "atf-tests/src/test/java/";
     private static final String DIAGRAM = "docs/testing/execution/ATF_CollectionExecution.md";
+    private static final String GOVERNANCE = "docs/feedback/ATF_Governance.md";
     private static final String SELECTOR = JAVA + "atf/tests/execution/recovery/SourceRepairSelection.java";
     private static final String DIAGRAM_ORIGINAL = "a641dbf98253b1d20e89adb4c0ca8bea44154d2448277bc58ec20779b1d530e0";
     private static final String DIAGRAM_CLOSURE = "fa7ba4475162ad753a6906cdbafedd175942d5109c12092609c08c2f2d0c0a41";
@@ -56,7 +57,7 @@ final class SourceRepairSelection {
             "staticProofResumeRejectsMalformedOriginalControlPath",
             "batchProofResumeKeepsOriginalPendingControlsAndVerifiedCompilation");
     private static final Set<String> EDITORIAL = Set.of(
-            "config/atf-component-reader-seals.json", "config/documentation-editions.json", "docs/feedback/ATF_Governance.md");
+            "config/atf-component-reader-seals.json", "config/documentation-editions.json", GOVERNANCE);
     private static final Set<String> FORMATTING = Set.of(
             JAVA + "atf/tests/execution/components/ComponentExecutionListener.java",
             JAVA + "atf/tests/execution/recovery/InvocationRecovery.java");
@@ -124,15 +125,18 @@ final class SourceRepairSelection {
         var after = inventory(currentInventory, currentSha, json);
         if (!before.keySet().equals(after.keySet())) throw InvocationRecovery.invalid("REPAIR_POPULATION_INPUTS", "");
         boolean diagramRepair = DIAGRAM_ORIGINAL.equals(previousSha) && !before.get(DIAGRAM).equals(after.get(DIAGRAM));
-        if (diagramRepair) verifyDiagram(previousSource,currentSource,before.get(DIAGRAM),after.get(DIAGRAM));
+        if (diagramRepair) {
+            verifyDiagram(previousSource,currentSource,before.get(DIAGRAM),after.get(DIAGRAM));
+            if (!before.get(GOVERNANCE).equals(after.get(GOVERNANCE)))
+                verifyControlPaths(previousSource,currentSource,before.get(GOVERNANCE),after.get(GOVERNANCE));
+        }
         var changes = new ArrayList<Map<String,String>>();
         for (var entry : before.entrySet()) {
             String name = entry.getKey(), old = entry.getValue(), fresh = after.get(name);
             if (old.equals(fresh)) continue;
             String scope;
             if (diagramRepair && Set.of(DIAGRAM,SELECTOR).contains(name)) scope = "REVIEWED_GOVERNANCE_INPUT";
-            else if (EDITORIAL.contains(name) && (!diagramRepair || !name.equals("docs/feedback/ATF_Governance.md")))
-                scope = "REVIEWED_GOVERNANCE_INPUT";
+            else if (EDITORIAL.contains(name)) scope = "REVIEWED_GOVERNANCE_INPUT";
             else if (FORMATTING.contains(name)
                     && layout(verifiedSource(previousSource, name, old)).equals(layout(verifiedSource(currentSource, name, fresh)))) {
                 scope = "JAVA_BLANK_LINES";
@@ -163,6 +167,21 @@ final class SourceRepairSelection {
         }
         if (!expected.equals(verifiedSource(current,DIAGRAM,newHash)))
             throw InvocationRecovery.invalid("REPAIR_UNREVIEWED_DIFF",DIAGRAM);
+    }
+
+    private static void verifyControlPaths(Path previous,Path current,String oldHash,String newHash) throws IOException {
+        String old = verifiedSource(previous,GOVERNANCE,oldHash);
+        int start = old.indexOf("  - id: WHIST-PUBLISHED-DOCS-RECOVERY-EN");
+        int end = old.indexOf("  - id: WHIST-RAG-RESTORE-WEB-EN",start);
+        if (start<0 || end<=start) throw InvocationRecovery.invalid("REPAIR_DIAGRAM_CONTROLS",GOVERNANCE);
+        String region = old.substring(start,end);
+        String entry = "      - "+JAVA+"atf/tests/execution/recovery/InvocationRecovery.java";
+        if (region.indexOf(entry)<0 || region.indexOf(entry)==region.lastIndexOf(entry)
+                || region.contains("      - "+SELECTOR)) throw InvocationRecovery.invalid("REPAIR_DIAGRAM_CONTROLS",GOVERNANCE);
+        String newline = region.contains("\r\n") ? "\r\n" : "\n";
+        String allowed = old.substring(0,start)+region.replace(entry,entry+newline+"      - "+SELECTOR)+old.substring(end);
+        if (!allowed.equals(verifiedSource(current,GOVERNANCE,newHash)))
+            throw InvocationRecovery.invalid("REPAIR_UNREVIEWED_DIFF",GOVERNANCE);
     }
 
     static Map<String,String> inventory(Path file, String expected, ObjectMapper json) throws IOException {

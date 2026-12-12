@@ -98,6 +98,7 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
       - atf-tests/tools/catalog-repair-profile.mjs
       - atf-tests/tools/catalog-repair-profile.test.mjs
       - atf-tests/tools/component-recovery-artifacts.mjs
@@ -115,6 +116,7 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
       - atf-tests/tools/catalog-repair-profile.mjs
       - atf-tests/tools/catalog-repair-profile.test.mjs
       - atf-tests/tools/component-recovery-artifacts.mjs
