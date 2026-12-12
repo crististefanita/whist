@@ -96,6 +96,7 @@ testChanges:
     reason: Preserve ownership through LF and CRLF and review documentation methods before execution.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
       - atf-tests/tools/atf-component-ownership.mjs
       - atf-tests/tools/atf-component-ownership.test.mjs
       - atf-tests/tools/catalog-repair-profile.mjs
@@ -111,6 +112,7 @@ testChanges:
     reason: Preserve ownership through LF and CRLF and review documentation methods before execution.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
       - atf-tests/tools/atf-component-ownership.mjs
       - atf-tests/tools/atf-component-ownership.test.mjs
       - atf-tests/tools/catalog-repair-profile.mjs

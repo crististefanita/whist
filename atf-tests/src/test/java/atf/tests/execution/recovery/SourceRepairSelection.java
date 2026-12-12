@@ -23,6 +23,28 @@ final class SourceRepairSelection {
     private static final String SELECTOR = JAVA + "atf/tests/execution/recovery/SourceRepairSelection.java";
     private static final String DIAGRAM_ORIGINAL = "a641dbf98253b1d20e89adb4c0ca8bea44154d2448277bc58ec20779b1d530e0";
     private static final String DIAGRAM_CLOSURE = "fa7ba4475162ad753a6906cdbafedd175942d5109c12092609c08c2f2d0c0a41";
+    private static final String PROSE_ORIGINAL = "83f4a7268ee94e6b1e4612e51ff2914c9c9c05458891df0628cea89b538d7b00";
+    private static final String PROSE_CLOSURE = "f2c514aaac517674cac5a3a818a5cb1ac3d9da680605d1dd991c4b605781d95a";
+    private static final String PROSE_BOUNDARY = "inventories. A directory selector covers additions and removals.";
+    // The correction splits one prose paragraph and adds this source-repair branch.
+    // These observers read the changed layout, executable declaration, controls or reader seal.
+    private static final Set<String> PROSE_OBSERVERS = Set.of(
+            "sourcesRespectPackagePathsImportsAndProductionBoundaries",
+            "implementationCommentsAndDiagnosticsUseEnglish",
+            "realDependencyClosuresSelectOnlyTheirConsumers",
+            "reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports",
+            "positiveInventoriesPartitionEveryAtfComponentWithoutChangingLeafNames",
+            "syntaxInspectionCostUsesOneFrozenInventoryAndPreservesAstAcrossOptions",
+            "protectedChangesRequireOneCurrentControlOnTheReviewedGitBase",
+            "executableMavenClassesHaveOneLayerAndTheGuideMatchesTheirDeclarations",
+            "ownerDocumentsKeepAReadableStableShape",
+            "everyOwnerReadmeUsesTheRendererNeutralAtfStyle",
+            "ownerReadmesKeepRapidScanProseWithinTheDocumentedLimit",
+            "governedMarkdownKeepsResolvableLocalDestinationsAndFragments",
+            "nonRootReadmeDiagramsKeepTheDocumentedVisualContract",
+            "sourceRepairSelectsExactPassesAndRetainsDiffAndFailedCases",
+            "catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters",
+            "changedSourcesUnknownPopulationsAndTamperedEvidenceAreRefused");
     private static final Map<String,String> DIAGRAM_LABELS = Map.of(
             "CARRY --> EXTENT[\"Canonical Extent\"]", "CARRY -->|adds original comparisons| EXTENT[\"Canonical Extent\"]",
             "RUN --> EXTENT", "RUN -->|adds fresh outcomes| EXTENT",
@@ -78,6 +100,8 @@ final class SourceRepairSelection {
         String decision(Invocation row) {
             if (!row.outcome().equals("PASS")) return "RUN_" + row.outcome();
             var parts = UniqueId.parse(row.id()).getSegments();
+            if (PROSE_ORIGINAL.equals(previousSha) && changes.stream().anyMatch(change -> DIAGRAM.equals(change.get("path"))))
+                return proseDecision(parts);
             if (DIAGRAM_ORIGINAL.equals(previousSha) && changes.stream().anyMatch(change -> DIAGRAM.equals(change.get("path")))) {
                 String diagram = diagramDecision(parts);
                 if (diagram != null) return diagram;
@@ -90,6 +114,16 @@ final class SourceRepairSelection {
             String type = owner.getValue(), reviewed = FIXTURES.get(type);
             return reviewed != null && reviewed.equals(inputs.get(JAVA + type.replace('.', '/') + ".java"))
                     ? "REUSE_PASS" : "RUN_UNREVIEWED";
+        }
+
+        private String proseDecision(List<UniqueId.Segment> parts) {
+            int methodIndex = parts.size() - 1;
+            if (parts.getLast().getType().equals("test-template-invocation")) methodIndex--;
+            if (methodIndex < 1 || !parts.get(methodIndex - 1).getType().equals("class")) return "RUN_DISCOVERY";
+            var method = parts.get(methodIndex);
+            int paren = method.getValue().indexOf('(');
+            if (paren < 1 || !Set.of("method", "test-template").contains(method.getType())) return "RUN_DISCOVERY";
+            return PROSE_OBSERVERS.contains(method.getValue().substring(0, paren)) ? "RUN_UNREVIEWED" : "REUSE_PASS";
         }
 
         private String diagramDecision(List<UniqueId.Segment> parts) {
@@ -125,17 +159,22 @@ final class SourceRepairSelection {
         var after = inventory(currentInventory, currentSha, json);
         if (!before.keySet().equals(after.keySet())) throw InvocationRecovery.invalid("REPAIR_POPULATION_INPUTS", "");
         boolean diagramRepair = DIAGRAM_ORIGINAL.equals(previousSha) && !before.get(DIAGRAM).equals(after.get(DIAGRAM));
+        boolean proseRepair = PROSE_ORIGINAL.equals(previousSha) && !before.get(DIAGRAM).equals(after.get(DIAGRAM));
         if (diagramRepair) {
             verifyDiagram(previousSource,currentSource,before.get(DIAGRAM),after.get(DIAGRAM));
             if (!before.get(GOVERNANCE).equals(after.get(GOVERNANCE)))
                 verifyControlPaths(previousSource,currentSource,before.get(GOVERNANCE),after.get(GOVERNANCE));
+        }
+        if (proseRepair) {
+            verifyProse(previousSource,currentSource,before.get(DIAGRAM),after.get(DIAGRAM));
+            verifyProseControls(previousSource,currentSource,before.get(GOVERNANCE),after.get(GOVERNANCE));
         }
         var changes = new ArrayList<Map<String,String>>();
         for (var entry : before.entrySet()) {
             String name = entry.getKey(), old = entry.getValue(), fresh = after.get(name);
             if (old.equals(fresh)) continue;
             String scope;
-            if (diagramRepair && Set.of(DIAGRAM,SELECTOR).contains(name)) scope = "REVIEWED_GOVERNANCE_INPUT";
+            if ((diagramRepair || proseRepair) && Set.of(DIAGRAM,SELECTOR).contains(name)) scope = "REVIEWED_GOVERNANCE_INPUT";
             else if (EDITORIAL.contains(name)) scope = "REVIEWED_GOVERNANCE_INPUT";
             else if (FORMATTING.contains(name)
                     && layout(verifiedSource(previousSource, name, old)).equals(layout(verifiedSource(currentSource, name, fresh)))) {
@@ -146,14 +185,41 @@ final class SourceRepairSelection {
         if (changes.isEmpty()) throw InvocationRecovery.invalid("REPAIR_EMPTY_DIFF", "");
         var closure = new StringBuilder();
         after.forEach((name,sha) -> {
-            if (!name.endsWith(".md") && !EDITORIAL.contains(name) && (!FORMATTING.contains(name) || diagramRepair)
+            if (!name.endsWith(".md") && !EDITORIAL.contains(name) && (!FORMATTING.contains(name) || diagramRepair || proseRepair)
                     && !Set.of("SourceRepairSelection.java","CatalogNavigationRepair.java").contains(Path.of(name).getFileName().toString()))
                 closure.append(name).append('\t').append(sha).append('\n');
         });
         String closureSha = ComponentCaptureJournal.sha256(closure.toString().getBytes(StandardCharsets.UTF_8));
-        if (diagramRepair ? !DIAGRAM_CLOSURE.equals(closureSha) : !REVIEWED_CLOSURES.contains(closureSha))
+        boolean reviewed = diagramRepair ? DIAGRAM_CLOSURE.equals(closureSha)
+                : proseRepair ? PROSE_CLOSURE.equals(closureSha) : REVIEWED_CLOSURES.contains(closureSha);
+        if (!reviewed)
             throw InvocationRecovery.invalid("REPAIR_CLOSURE_NOT_REVIEWED", closureSha);
         return new Scope(Map.copyOf(after), List.copyOf(changes), previousSha, currentSha);
+    }
+
+    private static void verifyProse(Path previous, Path current, String oldHash, String newHash) throws IOException {
+        String old = verifiedSource(previous,DIAGRAM,oldHash);
+        String newline = old.contains("\r\n") ? "\r\n" : "\n";
+        int at = old.indexOf(PROSE_BOUNDARY);
+        String split = "inventories." + newline + newline + "A directory selector covers additions and removals.";
+        if (at < 0 || old.indexOf(PROSE_BOUNDARY,at + 1) >= 0
+                || !old.replace(PROSE_BOUNDARY,split).equals(verifiedSource(current,DIAGRAM,newHash)))
+            throw InvocationRecovery.invalid("REPAIR_UNREVIEWED_PROSE", DIAGRAM);
+    }
+
+    private static void verifyProseControls(Path previous, Path current, String oldHash, String newHash) throws IOException {
+        String old = verifiedSource(previous,GOVERNANCE,oldHash);
+        int start = old.indexOf("  - id: WHIST-OWNERSHIP-METHOD-REVIEW-EN");
+        int end = old.indexOf("  - id: WHIST-PUBLISHED-DOCS-RECOVERY-EN",start);
+        if (start < 0 || end <= start) throw InvocationRecovery.invalid("REPAIR_PROSE_CONTROLS", GOVERNANCE);
+        String region = old.substring(start,end);
+        String newline = region.contains("\r\n") ? "\r\n" : "\n";
+        String header = "    paths:" + newline;
+        String expected = old.substring(0,start)
+                + region.replace(header,header + "      - " + SELECTOR + newline) + old.substring(end);
+        if (region.indexOf(header) < 0 || region.indexOf(header) == region.lastIndexOf(header)
+                || !expected.equals(verifiedSource(current,GOVERNANCE,newHash)))
+            throw InvocationRecovery.invalid("REPAIR_PROSE_CONTROLS", GOVERNANCE);
     }
 
     private static void verifyDiagram(Path previous, Path current, String oldHash, String newHash) throws IOException {

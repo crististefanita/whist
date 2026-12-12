@@ -284,7 +284,9 @@ flowchart LR
 | A reviewed input was added, removed or changed | Execute the affected method. |
 | Prior FAIL or unresolved dependency | Execute the original JUnit ID. |
 
-The [review profile](../../../config/atf-catalog-repair-profile.json) names the method inputs. The comparison includes both the source and release inventories. A directory selector covers additions and removals. The dossier records the affected paths beside each decision, so the review can finish before JUnit starts.
+The [review profile](../../../config/atf-catalog-repair-profile.json) names the method inputs. The comparison includes both the source and release inventories.
+
+A directory selector covers additions and removals. The dossier records the affected paths beside each decision, so the review can finish before JUnit starts.
 
 <a id="select-invocations-after-a-catalog-navigation-repair"></a>
 
