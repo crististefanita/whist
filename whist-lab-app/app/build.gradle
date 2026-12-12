@@ -10,8 +10,8 @@ android {
         applicationId "ro.whistlab.app"
         minSdk 24
         targetSdk 36
-        versionCode 63
-        versionName "0.29.6"
+        versionCode 64
+        versionName "0.29.7"
         def nativeRunner = providers.gradleProperty('atf.nativeRunner').getOrElse(
                 'ro.whistlab.app.score.nativecomponent.HistoryMarksComponentInstrumentation')
         if (!(nativeRunner in ['ro.whistlab.app.score.nativecomponent.HistoryMarksComponentInstrumentation',
