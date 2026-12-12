@@ -284,7 +284,9 @@ flowchart LR
 | O intrare revizuită a fost adăugată, eliminată sau modificată | Execută metoda afectată. |
 | FAIL anterior sau dependență neclară | Execută ID-ul JUnit original. |
 
-[Profilul revizuit](../../../config/atf-catalog-repair-profile.json) enumeră intrările fiecărei metode. Comparația acoperă inventarele sursei și ale release-ului. Un selector de director detectează adăugările și eliminările. Dosarul consemnează căile afectate lângă fiecare decizie, înainte de pornirea JUnit.
+[Profilul revizuit](../../../config/atf-catalog-repair-profile.json) enumeră intrările fiecărei metode. Comparația acoperă inventarele sursei și ale release-ului.
+
+Un selector de director detectează adăugările și eliminările. Dosarul consemnează căile afectate lângă fiecare decizie, înainte de pornirea JUnit.
 
 <a id="select-invocations-after-a-catalog-navigation-repair"></a>
 
