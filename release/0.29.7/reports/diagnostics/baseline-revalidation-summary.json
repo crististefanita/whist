@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_PUBLISHED_RAG_REVALIDATION",
+  "status": "PASS",
+  "releaseVersion": "0.29.6",
+  "sourceCommit": "1bf76f44c89dba719a1f92ce3f4439b2bc07505c",
+  "manifestSha256": "7d30c7eb1ca48c976dab58a44b24982960f7951ede58b58214cb8a9b003f9840",
+  "qualifiedSourceFiles": 1748,
+  "verdict": "READY_FOR_HUMAN_REVIEW",
+  "identicalChecks": 20,
+  "componentCollectionsExecuted": 0,
+  "nativeFlowsExecuted": 0,
+  "assessmentEqual": true,
+  "deterministicVerdictSha256": "7b51f526769c12874768f795066375be790ba0b77b35486e835ca2acfa6b0f81",
+  "langGraphVerdictSha256": "4a0e397c9b355bee5b9d67581535c0b6d9ffded5d69195f41ddc0a4fd6f0557c",
+  "retentionSha256": "6122deae6c24237568fc270819fddb823686c98287b5c44b025b2e6011eee96a",
+  "stages": [
+    {
+      "run": "admit",
+      "executed": [
+        "admit-evidence"
+      ],
+      "reused": [],
+      "verdict": null,
+      "inputAdmissionMs": 70998,
+      "elapsedMs": 181038,
+      "receiptSha256": "883f04f5c146197db477d7d3a5d07b20714d36b8db67fa2cdc17f4865f32e560"
+    },
+    {
+      "run": "evaluate",
+      "executed": [
+        "evaluate"
+      ],
+      "reused": [
+        "admit-evidence"
+      ],
+      "verdict": "READY_FOR_HUMAN_REVIEW",
+      "inputAdmissionMs": 19762,
+      "elapsedMs": 104458,
+      "receiptSha256": "06e3d920c0a5779c69430d837335e020a0b8ec6e1a507bdff4fd12d8d8c5f3fa"
+    },
+    {
+      "run": "verify",
+      "executed": [
+        "verify-verdict"
+      ],
+      "reused": [
+        "admit-evidence",
+        "evaluate"
+      ],
+      "verdict": "READY_FOR_HUMAN_REVIEW",
+      "inputAdmissionMs": 17901,
+      "elapsedMs": 40747,
+      "receiptSha256": "f087e4edd82aa840590725a559db9509916b8bf18e87ac37a6d0f72d25a70691"
+    },
+    {
+      "run": "replay",
+      "executed": [],
+      "reused": [
+        "admit-evidence",
+        "evaluate",
+        "verify-verdict"
+      ],
+      "verdict": "READY_FOR_HUMAN_REVIEW",
+      "inputAdmissionMs": 5308,
+      "elapsedMs": 5451,
+      "receiptSha256": "a7b2df65948847d1c3670961603a9f97a6988307c0942ea6027e44a7df408cc1"
+    }
+  ]
+}
