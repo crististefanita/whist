@@ -1,0 +1,2 @@
+{"status":"PASS","maySign":false,"mayPublish":false,"verdict":"READY_FOR_HUMAN_REVIEW","mayPromote":false,"verdictSha256":"95439a255fcb4651c3cf8798449b1b7ed555c865b747be954275a2aecfb25934","candidateManifestSha256":"a87799e0411c2d5b6e3b5d0aba87560750ffa29a854f2bf11201c7fb125b1e97","humanReviewRequired":true,"checks":19,"releaseVersion":"0.29.8"}
+
