@@ -1,16 +1,16 @@
 # Whist Lab 0.29.5
 
-## Overview
+## Pe scurt
 
-Signed Android edition issued with verified qualification and download evidence.
+Ediție Android semnată. Calificarea și descărcarea au fost verificate.
 
-## Download
+## Descărcare
 
-- [Download the signed APK](https://github.com/crististefanita/whist/releases/download/v0.29.5/WhistLab-0.29.5.apk)
+- [Descarcă APK-ul semnat](https://github.com/crististefanita/whist/releases/download/v0.29.5/WhistLab-0.29.5.apk)
 - [SHA-256](https://github.com/crististefanita/whist/releases/download/v0.29.5/WhistLab-0.29.5.apk.sha256)
 
-## Qualification
+## Calificare
 
-- [Qualification reports](reports/README.md)
-- [Download verification](reports/distribution-verification.json)
-- [Release notes](release-notes.md)
+- [Rapoarte de calificare](reports/README.md)
+- [Verificarea descărcării](reports/distribution-verification.json)
+- [Note de lansare](release-notes.md)

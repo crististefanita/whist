@@ -244,12 +244,12 @@
   "integrity": {
     "schemaVersion": 1,
     "kind": "OBSERVED_PAYLOAD_HASHES",
-    "observedUtc": "2026-12-11T20:57:22.694Z",
+    "observedUtc": "2026-12-12T08:53:47.402Z",
     "files": [
       {
         "path": "README.md",
-        "bytes": 517,
-        "sha256": "72851cf3c069a8ecdb98d2eaa5791a3bdd860f5766d0367cb0948aecc963b695"
+        "bytes": 518,
+        "sha256": "a10bffb72e5c03dc69ed2c2424ae4a3832d0405df6a41c49c4d10bb834a1d214"
       },
       {
         "path": "WhistLab-0.29.5.apk",
@@ -260,6 +260,11 @@
         "path": "WhistLab-0.29.5.apk.sha256",
         "bytes": 86,
         "sha256": "5968ad02e037938c3abff2320aaa43811e60d714178f44de6d84547576008ac7"
+      },
+      {
+        "path": "documentation-provenance.json",
+        "bytes": 595,
+        "sha256": "8be0446ed66fa418eb9021ce9ac6135551a56b8217b13847714871a4ff46311d"
       },
       {
         "path": "github-release.json",
