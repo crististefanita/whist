@@ -298,6 +298,9 @@ Instrucțiunile executabile și formatul chitanței de distribuție sunt în [gh
 
 Din orice director, cu proiectul selectat explicit și planul/candidatul păstrate în afara checkout-ului:
 
+<details>
+<summary><strong>Rulează RAG înainte de promovare</strong></summary>
+
 ```powershell
 pwsh -NoProfile -File .\release-tools\scripts\Invoke-ReleaseRag.ps1 `
   -ProjectRoot $ProjectRoot `
@@ -306,6 +309,8 @@ pwsh -NoProfile -File .\release-tools\scripts\Invoke-ReleaseRag.ps1 `
   -PlanFile $QualificationPlan `
   -VerdictFile $VerdictFile
 ```
+
+</details>
 
 Adaptorul apelează evaluatorul Node existent și apoi poarta Java independentă `RagAdvisoryGate`. Acceptă numai `READY_FOR_HUMAN_REVIEW` sau `BLOCKED`; calificarea, semnarea, promovarea și publicarea rămân operații separate. Adaptorul este consultativ și nu primește autoritate de semnare sau publicare.
 - Variabilele indică dosarul candidatului, rădăcina completă a surselor fixate, planul JSON și destinația verdictului; creează destinația separat, în afara tuturor intrărilor.
@@ -321,9 +326,14 @@ Adaptorul apelează evaluatorul Node existent și apoi poarta Java independentă
 - Finalizați modificările payload-ului și publicați catalogul și manifestele finale înainte de colectare. Colectorul sigilează octeții lor față de `origin/main` local, cere același commit la distanță și reverifică sigiliul după observare.
 - Folosiți `GH_TOKEN` sau `GITHUB_TOKEN` cu acces la ciorne. Colectorul inventariază toate paginile de release-uri, inclusiv ciornele, toate tagurile și toate asset-urile.
 
+<details>
+<summary><strong>Colectează dovada de retenție din GitHub</strong></summary>
+
 ```powershell
 node .\atf-tests\tools\collect-github-release-retention.mjs $ProjectRoot $GithubRetentionFile
 ```
+
+</details>
 
 - Evaluatorul post-publicare primește aceeași observație prin `--github-retention-file $GithubRetentionFile`. Poarta `GITHUB_RETENTION` cere exact cele două versiuni din `release/index.json`, cu tagurile la commiturile sursă declarate. Fiecare release trebuie să aibă exact APK-ul și checksum-ul, cu numele, URL-ul, dimensiunea și SHA-256 confruntate inclusiv după descărcare.
 - Colectorul scrie inventarul într-un fișier extern nou și semnalează abaterile prin `BLOCKED`. Dacă accesul sau colectarea eșuează, diagnosticul identifică pasul, iar evaluatorul cere o observație completă.
@@ -338,11 +348,16 @@ Verificarea release-ului cere documentația în engleză pe `main` și ediția c
 - Faceți commit pentru ambele ediții, actualizați referința `main_RO` și rulați comparația de mai jos. După revizia editorială, înregistrați obiectul `review` în `config/documentation-editions.json`.
 - Controlul `DOCUMENTATION_EDITIONS` blochează calificarea când lipsește o traducere sau inventarele diferă de amprentele revizuite. Confruntați schimbările de sens cu sursa sau testul care deține contractul.
 
+<details>
+<summary><strong>Inspectează și verifică edițiile documentației</strong></summary>
+
 ```powershell
 git fetch origin main_RO
 node atf-tests/tools/documentation-editions.mjs inspect . HEAD origin/main_RO
 node atf-tests/tools/documentation-editions.mjs verify . HEAD
 ```
+
+</details>
 
 ### Valabilitatea dovezilor
 

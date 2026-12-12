@@ -85,9 +85,14 @@ flowchart LR
 
 Folosiți PowerShell 7, JDK 21, Maven și Git. Alegeți un dosar extern nou pentru rulare și un depozit Maven extern dedicat rulărilor de calitate cooperante. Căile sunt configurate de apelant, nu constante ale proiectului.
 
+<details>
+<summary><strong>Rulează auditul Maven izolat</strong></summary>
+
 ```powershell
 .\scripts\run-code-quality.ps1 -RunRoot $auditRun -MavenRepository $qualityCache
 ```
+
+</details>
 
 - [Lansatorul](../../../scripts/run-code-quality.ps1) capturează intrările sursă fără material privat de semnare, compilează o dată, rulează componentele focalizate de calitate și generează rapoarte native.
 - [Adaptorul de proces](../../../scripts/AtfCodeQualityProcess.ps1) deține fiecare JVM Maven, transportul argumentelor UTF-8, fișierele temporare externe, jurnalele, bugetul heap și termenul-limită; nu setează variabile globale de injectare JVM.
@@ -107,9 +112,14 @@ Cititorul nativ verifică inventarele complete Checkstyle și CPD, bytecode-ul S
 
 Configurați Android SDK pentru platforma declarată, un director extern de utilizator Gradle și un cache Maven care conține dependențele Java cu versiuni fixate ale cititorului. Folosiți un director extern nou pentru rulare.
 
+<details>
+<summary><strong>Rulează auditul Gradle fără dispozitiv</strong></summary>
+
 ```powershell
 .\scripts\run-gradle-code-quality.ps1 -RunRoot $auditRun -GradleUserHome $gradleCache -MavenRepository $qualityCache -AndroidSdk $androidSdk
 ```
+
+</details>
 
 - [Lansatorul Gradle](../../../scripts/run-gradle-code-quality.ps1) fixează același inventar de surse și rulează sarcinile de compilare ale modulelor prin wrapperul cu versiune fixată.
 - Graful de sarcini admite compilarea și cerințele ei. Respinge execuția testelor, împachetarea APK, instalarea și semnarea.

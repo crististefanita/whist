@@ -57,11 +57,16 @@ Reutilizarea se decide per suită, nu per release. Un rezultat trecut pentru alt
 
 Inventarul bilingv nu este o intrare de suită Maven: fiecare evaluare RAG îl verifică și notează această gardă lângă fiecare decizie de reutilizare afectată. Astfel, inventarul documentației rămâne guvernat fără recompilarea testelor de framework care nu au legătură cu schimbarea.
 
+<details>
+<summary><strong>Calculează selecția de teste pentru release</strong></summary>
+
 ```powershell
 $ProjectRoot = (Get-Location).Path
 node .\atf-tests\tools\plan-release-tests.mjs $ProjectRoot $SourceSnapshotDir `
   $SourceInputsFile $ReleaseVersion $SelectionFile
 ```
+
+</details>
 
 Configurați căile specifice mașinii pentru fiecare stație de lucru și păstrați fișierele generate în afara arborelui sursă.
 
@@ -89,11 +94,16 @@ Configurați căile specifice mașinii pentru fiecare stație de lucru și păst
 
 Folosiți selecția calculată la lansarea componentelor. `$PreviousComponentEvidence` indică dosarul cu dovezile disponibile pentru reutilizare.
 
+<details>
+<summary><strong>Pornește grupurile de componente selectate</strong></summary>
+
 ```powershell
 $Selection = Get-Content -LiteralPath $SelectionFile -Raw | ConvertFrom-Json
 .\scripts\run-component-suites.ps1 -SourceRoot $ProjectRoot -PinnedSourceInputs $SourceInputsFile `
   -Groups $Selection.componentGroups -ReuseFrom $PreviousComponentEvidence
 ```
+
+</details>
 
 `runComponentGroups` arată suitele afectate față de baza publicată. Lansatorul verifică fiecare dovadă față de sursa ei originală înainte să decidă ce rulează efectiv.
 

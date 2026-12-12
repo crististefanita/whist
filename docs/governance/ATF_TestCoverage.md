@@ -16,9 +16,14 @@ Tratarea excepțiilor este în afara [contorului JaCoCo pentru ramuri](https://w
 
 [Profilul Maven de acoperire](../../pom.xml) atașează un agent la un singur proces Surefire reutilizat în fiecare modul, conform modelului folosit în proiect. Motorul Gradle păstrează [propria sarcină de acoperire](../../whist-lab-app/game-core/build.gradle).
 
+<details>
+<summary><strong>Măsoară acoperirea testelor selectate</strong></summary>
+
 ```powershell
 mvn -Pcoverage-audit -pl atf-tests -am "-Dtest=$testSelector" '-Dsurefire.failIfNoSpecifiedTests=false' verify
 ```
+
+</details>
 
 - Rulați dintr-o copie externă nouă a surselor. Păstrați pentru fiecare cohortă selectorul exact, identitatea sursei și rezultatele JUnit.
 - Păstrați `target/coverage/jacoco.exec` și `target/coverage/report` pentru fiecare modul Maven executat. XML și CSV susțin comparația, iar HTML permite consultarea rezultatelor.

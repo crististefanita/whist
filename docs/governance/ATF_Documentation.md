@@ -168,11 +168,16 @@ Trasabilitatea unei afirmații este `afirmație → sursă live → document res
 
 [Lansatorul](../../scripts/run-documentation-governance.ps1) acceptă rădăcina explicită a proiectului și unul sau mai multe documente. Omiterea opțiunii `-File` verifică inventarul complet. API-ul Java și suita folosesc aceeași [implementare a regulilor](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java).
 
+<details>
+<summary><strong>Verifică fișierele selectate prin CLI</strong></summary>
+
 ```powershell
 .\scripts\run-documentation-governance.ps1 -ProjectRoot $ProjectRoot -File @(
     'README.md', 'docs/governance/ATF_Documentation.md'
 ) -Json
 ```
+
+</details>
 
 - Căile sunt relative la proiect. Inventarul include README-uri, ghidurile bibliotecilor din `lib` și fișierele Markdown din `docs`. Căile externe, cele necanonice și directoarele generate sunt refuzate la selecția explicită.
 - Lansatorul cere JDK 21, dependențele Jackson/SnakeYAML din cache și JAR-urile Governance Kit/Core fixate în `lib/`. `-MavenCache` indică depozitul local, iar `-ScratchRoot` indică un director extern existent pentru compilare. Lansarea folosește cache-ul pentru citire și compilează doar sursele necesare CLI-ului.

@@ -31,9 +31,14 @@ O modificare a testelor păstrează sensul contractului și motivul pentru care 
 
 Rulați [lansatorul de guvernanță](../../scripts/run-atf-governance.ps1) din checkout-ul revizuit. Selectați commitul comun de dinaintea schimbării. Lansatorul verifică testele într-o copie izolată și citește diff-ul Git din checkout-ul declarat.
 
+<details>
+<summary><strong>Verifică modificările față de baza Git</strong></summary>
+
 ```powershell
 .\scripts\run-atf-governance.ps1 -TestChangeBaseRef $reviewBase
 ```
+
+</details>
 
 | Contract | Verificare |
 |---|---|
@@ -142,11 +147,16 @@ Workflow-ul găzduit pregătește numai intrările JSON/YAML fixate ale parserul
 
 Păstrați controlul și selecția de teste în commitul revizuit. Scrieți dovada într-un dosar nou, în afara checkout-ului. Lansatorul pregătește o copie izolată și publică dovada numai după ce confirmă că intrările nu s-au schimbat.
 
+<details>
+<summary><strong>Generează și verifică dovezile controalelor</strong></summary>
+
 ```powershell
 .\scripts\run-component-suites.ps1 -AllTestChangeControls -TestChangeBaseRef $reviewBase -RunRoot $runRoot
 $env:ATF_TEST_CHANGE_PROOF_ROOT = Join-Path $runRoot 'proofs'
 .\scripts\run-atf-governance.ps1 -TestChangeBaseRef $reviewBase
 ```
+
+</details>
 
 | Element | Contract |
 |---|---|
@@ -209,9 +219,14 @@ flowchart LR
 
 Folosiți un director extern nou al rulării și rularea originală ca `-ResumeFrom`, împreună cu același `-TestChangeControl` și aceeași bază Git. Lansatorul admite întâi snapshot-ul complet sursă/release și compilarea verificată.
 
+<details>
+<summary><strong>Reia un singur control</strong></summary>
+
 ```powershell
 .\scripts\run-component-suites.ps1 -TestChangeControl $control -TestChangeBaseRef $reviewBase -ResumeFrom $previousRun -RunRoot $newRun
 ```
+
+</details>
 
 | Frontieră | Contractul recuperării |
 |---|---|
@@ -231,9 +246,14 @@ Folosiți un director extern nou al rulării și rularea originală ca `-ResumeF
 - Ieșirea lipsă a unui control pornește de la zero; dovezile existente trec prin aceeași admitere a invocărilor folosită de un singur control.
 - Un control trecut nu execută niciun corp; un control parțial eșuat reia numai corpurile eșuate sau lipsă.
 
+<details>
+<summary><strong>Reia lotul complet de controale</strong></summary>
+
 ```powershell
 .\scripts\run-component-suites.ps1 -AllTestChangeControls -TestChangeBaseRef $reviewBase -ResumeFrom $previousRun -RunRoot $newRun
 ```
+
+</details>
 
 | Domeniu al intrărilor | Admitere per control |
 |---|---|
