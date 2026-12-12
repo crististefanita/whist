@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "baseline": "0.29.7",
+  "first": {
+    "sourceCommit": "b669e1f4de761105de6c48add8346aac5721157a",
+    "reused": 150,
+    "executed": 60,
+    "passed": 209,
+    "failed": [
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationDiagramGovernanceTest]/[method:nonRootReadmeDiagramsKeepTheDocumentedVisualContract()]"
+    ]
+  },
+  "continuation": {
+    "sourceCommit": "eaae68cf3c9fc22e08accf2b0f557bc6f8ad7953",
+    "reused": 207,
+    "executed": [
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeGovernanceTest]/[method:protectedChangesRequireOneCurrentControlOnTheReviewedGitBase()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:executableMavenClassesHaveOneLayerAndTheGuideMatchesTheirDeclarations()]",
+      "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationDiagramGovernanceTest]/[method:nonRootReadmeDiagramsKeepTheDocumentedVisualContract()]"
+    ]
+  },
+  "sourceRepair": {
+    "affected": [
+      {
+        "group": "atf-tests",
+        "affected": [
+          "atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java",
+          "config/atf-component-reader-seals.json"
+        ]
+      },
+      {
+        "group": "atf-tests-documentation",
+        "affected": [
+          "atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java",
+          "config/atf-component-reader-seals.json",
+          "docs/feedback/ATF_Governance.md",
+          "docs/testing/execution/ATF_CollectionExecution.md"
+        ]
+      },
+      {
+        "group": "atf-tests-orchestration",
+        "affected": [
+          "atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java",
+          "config/atf-component-reader-seals.json"
+        ]
+      }
+    ],
+    "topologySha256": "149d826a1375ea685b452f14177f8b59630d2882763ed27de9293cd3d466a78a"
+  },
+  "originalExecutionSha256": "68356135ebecb26442307b852abcd5fe66726c1fad429c34ce7016fe0e1e78d7"
+}

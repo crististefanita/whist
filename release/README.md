@@ -8,18 +8,18 @@ Catalogul urmărește ediția Android curentă și predecesoarea imediată. Un r
 
 ## Versiunea curentă
 
-[0.29.7 — Release Android](0.29.7/README.md) este publicat; descărcarea APK-ului și checksum-ul au trecut verificarea completă.
+[0.29.8 — Release Android](0.29.8/README.md) este publicat; descărcarea APK-ului și checksum-ul au trecut verificarea completă.
 
 ## Versiunea precedentă
 
-[0.29.6 — Release Android și dovezi](0.29.6/README.md) este ediția publicată imediat precedentă.
+[0.29.7 — Release Android și dovezi](0.29.7/README.md) este ediția publicată imediat precedentă.
 
 ## Versiuni disponibile
 
 | Versiune | Stare | Dosar |
 |---|---|---|
-| 0.29.7 | Publicat; APK și checksum verificate | [APK și dovezi](0.29.7/README.md) |
-| 0.29.6 | Ediția publicată precedentă | [APK și dovezi](0.29.6/README.md) |
+| 0.29.8 | Publicat; APK și checksum verificate | [APK și dovezi](0.29.8/README.md) |
+| 0.29.7 | Ediția publicată precedentă | [APK și dovezi](0.29.7/README.md) |
 
 ## Publicare și verificare
 
@@ -29,10 +29,10 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 
 | Ce verifici | Dovezi pentru release-ul Android curent |
 |---|---|
-| Descărcare și identitate | [APK semnat și note de release](0.29.7/README.md) · [SHA-256](0.29.7/WhistLab-0.29.7.apk.sha256) · [Recipisa descărcării](0.29.7/reports/distribution-verification.json) · [Manifestul release-ului](0.29.7/release-validation.json) |
-| Comportamentul componentelor | [Indexul suitelor de componentă](0.29.7/reports/component/README.md) leagă fiecare Extent de recipisa sa de execuție. |
-| Interacțiunea reală pe Android | [Selecția din diff](0.29.7/reports/selection.json) a cerut zero fluxuri native pentru această ediție. |
-| Ce a calificat release-ul | [Indexul complet al auditului](0.29.7/reports/README.md) · [Planul RAG](0.29.7/reports/qualification-plan.json) · [Manifestul intrărilor sursă](0.29.7/reports/apk-inputs.json) |
+| Descărcare și identitate | [APK semnat și note de release](0.29.8/README.md) · [SHA-256](0.29.8/WhistLab-0.29.8.apk.sha256) · [Recipisa descărcării](0.29.8/reports/distribution-verification.json) · [Manifestul release-ului](0.29.8/release-validation.json) |
+| Comportamentul componentelor | [Indexul suitelor de componentă](0.29.8/reports/component/README.md) leagă fiecare Extent de recipisa sa de execuție. |
+| Interacțiunea reală pe Android | [Selecția din diff](0.29.8/reports/selection.json) a cerut zero fluxuri native pentru această ediție. |
+| Ce a calificat release-ul | [Indexul complet al auditului](0.29.8/reports/README.md) · [Planul RAG](0.29.8/reports/qualification-plan.json) · [Manifestul intrărilor sursă](0.29.8/reports/apk-inputs.json) |
 
 [Strategia de testare](../docs/testing/README.md) se aplică fiecărei ediții. Acest dosar păstrează build-ul semnat și dovezile admise pentru el. Verificările ulterioare pe sursă au propriile recipise de execuție.
 
