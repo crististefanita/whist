@@ -1,0 +1,77 @@
+{
+  "schemaVersion" : 1,
+  "kind" : "live-source-components",
+  "apkQualification" : false,
+  "suite" : "atf.release.tools.ReleaseToolsComponentSuite",
+  "tests" : 20,
+  "outcomes" : {
+    "PASS" : 20
+  },
+  "coverageErrors" : [ ],
+  "containerFailures" : [ ],
+  "junitIdentitySha256" : "45189bca09d2fbd8b060bb96ece96cb0080c316df33541bc28b211814fe7a35f",
+  "invocations" : [ {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.RagAdvisoryGateComponentTest]/[method:admitsOnlyAHashBoundReadOnlyReviewRecommendation(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.RagAdvisoryGateComponentTest]/[method:blocksPromotionStateWrongHashesAndVerdictsInsideInputs(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseHardStopComponentTest]/[method:excludesLiveCommandsBeforeRetryingUnacceptedStage(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseHardStopComponentTest]/[method:recoversSealedStagesAfterForcedTermination(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest]/[method:rejectsTamperedOrForeignRecoveryBeforeCommands(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest]/[method:resumeRequiresAnExistingAttemptAndInitCannotRestartIt(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest]/[method:preservesAnUnadmittedVerdictAndResumesAtEvaluation(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest]/[method:reusesSealedStagesAcrossProcesses(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.SigningIdentityGateComponentTest]/[method:preservedKeyAndProducedCertificateMustMatchThePublicFingerprint(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.SigningIdentityGateComponentTest]/[method:aNonDirectoryModuleParentCannotSubstituteAnExternalIdentity(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.SigningIdentityGateComponentTest]/[method:missingKeyMalformedIdentityAndCertificateRotationFailClosed(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.LangGraphShadowCheckpointComponentTest]/[method:checkpointPublicationPreservesBoundBytes(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.LangGraphShadowCheckpointComponentTest]/[method:checkpointAdmissionRejectsForeignAndAlteredPayloads(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.ReleaseEvidenceGateComponentTest]/[method:changedBytesAndEscapingOrPrivatePathsAreRejected(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.ReleaseEvidenceGateComponentTest]/[method:verifiesTheExactBytesForEveryDeclaredEvidenceFile(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.ReleaseProjectRootComponentTest]/[method:explicitAndEnvironmentOverridesResolveTheSameQualifiedRoot(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.ReleaseProjectRootComponentTest]/[method:invalidOverrideAndMissingAncestorFailClosed(java.nio.file.Path)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.ReleaseToolsScriptBoundaryComponentTest]/[method:adaptersUseTheOwningCheckoutAndPortableSigningIdentity()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.ReleaseToolsScriptBoundaryComponentTest]/[method:windowsBatchArgumentsDoNotUseTheBrokenCombinedProjectPropertyForm()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.ReleaseToolsScriptBoundaryComponentTest]/[method:operationAdaptersStaySeparateFromRagAndGameTestOwners()]",
+    "outcome" : "PASS"
+  } ],
+  "invocationCheckpointSha256" : "2eac060cf736ce5a5fabf6ac2fbd05c4bdbc19b83ae3d3dfb6546610872a58d2",
+  "provenanceSha256" : "aa7e4ba166490d7130ba6d5cace818500b575a48e5bc7d1da40bc690f115fd96",
+  "reportSha256" : "678f521713bb1c3e1db74da282d3dda7446b3acb979d5b4e0746a015ac22fc9d"
+}

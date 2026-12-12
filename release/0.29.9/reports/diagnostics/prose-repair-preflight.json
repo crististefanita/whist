@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "sourceBefore": "83f4a7268ee94e6b1e4612e51ff2914c9c9c05458891df0628cea89b538d7b00",
+  "sourceAfter": "976c37667a1f2d1072a498200b2775afa39ac8b7eec733b090c0bad5c4e3edd7",
+  "affected": [
+    {
+      "group": "atf-tests",
+      "affected": [
+        "atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java",
+        "config/atf-component-reader-seals.json"
+      ]
+    },
+    {
+      "group": "atf-tests-documentation",
+      "affected": [
+        "atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java",
+        "config/atf-component-reader-seals.json",
+        "docs/feedback/ATF_Governance.md",
+        "docs/testing/execution/ATF_CollectionExecution.md"
+      ]
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "affected": [
+        "atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java",
+        "config/atf-component-reader-seals.json"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "group": "atf-tests",
+      "testBodiesLaunched": 0,
+      "status": "PASS",
+      "kept": 148,
+      "selected": 6,
+      "original": 154
+    },
+    {
+      "group": "atf-tests-documentation",
+      "kept": 203,
+      "selected": 7,
+      "original": 210,
+      "testBodiesLaunched": 0,
+      "status": "PASS"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "status": "PASS",
+      "testBodiesLaunched": 0,
+      "original": 152,
+      "selected": 3,
+      "kept": 149
+    }
+  ],
+  "apkRebuilt": false
+}

@@ -1,0 +1,16 @@
+{
+  "collection": "atf-tests-orchestration",
+  "testClass": "ComponentEvidenceScopeComponentTest",
+  "observedMethods": [
+    "gradleOnlyChangesReuseCompilationWithoutReusingControlVerdicts",
+    "staticProofResumeKeepsItsOriginalControlAndVerifiedCompilation"
+  ],
+  "evidenceSource": "INITIAL_COMPONENT_RUN",
+  "observedInvocationPath": [
+    "JUnit method",
+    "Node fixture",
+    "PowerShell exercise",
+    "component qualification launcher"
+  ],
+  "counting": "A JUnit invocation can launch more than one process while it exercises the control. Collection and invocation totals exclude fixture child process counts."
+}

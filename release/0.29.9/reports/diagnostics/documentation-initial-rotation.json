@@ -1,0 +1,639 @@
+{
+  "publishedSealBase64" : "ewogICJzdGF0dXMiOiAiUEFTUyIsCiAgInNjaGVtYVZlcnNpb24iOiAxLAogICJzb3VyY2VDb21taXQiOiAiZWFhZTY4Y2YzYzlmYzIyZTA4YWNjZjJiMGY1NTdiYzZmOGFkNzk1MyIsCiAgImFyY2hpdmUiOiAiaW52b2NhdGlvbi1vcmlnaW5hbHMudGFyLmd6IiwKICAic2hhMjU2IjogIjZmN2RkNzgyYWVmNjc4ZTMxYzA3NTcwN2M5MDYzMDJjZWUyMDBmYjkyOGE0NWVmNmI3ZWIyMTdjZDRlODFmZjIiLAogICJmaWxlcyI6IDU4NiwKICAiY29sbGVjdGlvbnMiOiBbCiAgICB7CiAgICAgICJncm91cCI6ICJhdGYtdGVzdHMiLAogICAgICAiaW52b2NhdGlvbnMiOiAxNTQsCiAgICAgICJjaGVja3BvaW50U2hhMjU2IjogIjBiOGI1YTdjM2I2YWY0MzcxYWNlN2ZmMTBmZWE2NGJlMzIwN2IxMGE1YjU1MGRhY2E3NzZhMDk2OTFhYmZlOTgiLAogICAgICAicmVwb3J0U2hhMjU2IjogIjJhZWFiZjZhZTczZGRmYzcwYzI3ODVjM2NkYTExM2FhNjIzNDRhMTE5YjM4NjFmNGU3YzQwZmViNjk1MTU2NTUiCiAgICB9LAogICAgewogICAgICAiZ3JvdXAiOiAiYXRmLXRlc3RzLWRvY3VtZW50YXRpb24iLAogICAgICAiaW52b2NhdGlvbnMiOiAyMTAsCiAgICAgICJjaGVja3BvaW50U2hhMjU2IjogIjEwY2MxODZkNGZjOGEyMDZiNDYwMWY4ODBmYWJiZGFjYmEzYzZmYmRjZDIwYjEyZmViYTc4ZDk3ZjZhZTNiODQiLAogICAgICAicmVwb3J0U2hhMjU2IjogIjA1OGY5NGFmOTVlZTk1NjI4Njc0NzU1MjRmYzMyMzMyZDkxNDdkY2FmYWI0ZGVhMTM4NDNiNDhmZTg3Yjg5MjAiCiAgICB9LAogICAgewogICAgICAiZ3JvdXAiOiAiYXRmLXRlc3RzLWFuZHJvaWQiLAogICAgICAiaW52b2NhdGlvbnMiOiA1NSwKICAgICAgImNoZWNrcG9pbnRTaGEyNTYiOiAiZDdhZTQ0ZDU3MmJjMmVjZjQ1N2E0YWE3YWI5MmRlNmJhZmE4OGRkNjgyODNiYzg5ZGEwYmVkNmEzYTE2MjNkYiIsCiAgICAgICJyZXBvcnRTaGEyNTYiOiAiMzRlNzhkOGNkOTM2NWQ2NzA2ZWE2MTRlZTcwZWExYzlmZTBjMmIxNjNkZDJhMDRiMjViYzQwMGMxZGM0MTQ0MyIKICAgIH0sCiAgICB7CiAgICAgICJncm91cCI6ICJhdGYtdGVzdHMtb3JjaGVzdHJhdGlvbiIsCiAgICAgICJpbnZvY2F0aW9ucyI6IDE1MiwKICAgICAgImNoZWNrcG9pbnRTaGEyNTYiOiAiYjQzNzU3Njc3MTVjMDdmYjMwZDMwMGRjZDFkZDRlOWE3ZDdkYWE3NjIwMGE1MGUyY2RlZjY4MDBhMjY3ZWU3ZCIsCiAgICAgICJyZXBvcnRTaGEyNTYiOiAiYmU4YzM0NTNhNTM0OGI1YzQwZmJhZjhmNDhmNGQ0MWYzYTQ5NTVlNjg4N2M3ZDRlNzk5MWM3YzljODM2OTAxZCIKICAgIH0KICBdCn0K",
+  "schemaVersion" : 1,
+  "decisions" : [ {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest]/[method:aMissingModuleAChangedScopeAndAnInvertedEdgeAreRejected()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest]/[method:thePublishedApkIsFollowedByTheArchitectureMap()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest]/[method:explicitModuleLocationsRejectDuplicateAndEscapingAliases(java.nio.file.Path)]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest]/[method:rootMapMatchesTheBuildDeclarations()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[method:projectMechanismsHaveOneOwnerAndDirectReturnRoutes(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[method:anExternalReferenceAloneDoesNotSatisfyOwnershipOrCrashTheCli(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[method:externalReferencesBeforeTheOwnerRouteAreValidMarkdown(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[method:anExistingRegistryCannotBeSilentlyDisabledByRemovingItsDeclaration(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[method:theOwnerMustLinkBackToTheEntryGuide(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[method:aMissingEntryRouteHasIdenticalSelectedAndFullCliDiagnostics(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[method:ninthGuideOrChildGroupIsRejectedWithoutCountingGeneratedReports(java.nio.file.Path)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[method:declaredReleaseReportIndexKeepsItsOriginalShape(java.nio.file.Path)]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[method:ownerDocumentsKeepAReadableStableShape()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[method:mainGameSectionUsesTheSharedBrowserActionLabel()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[method:theOtherEditionHeadingIsRejectedByTheStructuralRule(java.nio.file.Path)]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DynamicPathDocumentationArchitectureTest]/[method:markdownAndReadmesDoNotPublishMachineSpecificAbsolutePaths()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DynamicPathDocumentationArchitectureTest]/[method:markdownAndReadmesDoNotPublishConcreteGeneratedReportNames()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:anchorAttributesRemainTechnicalDataInBothEditions()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:codeAndLinkTargetsRemainTechnicalDataWhileVisibleLabelsAreChecked()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:anchorMarkupCannotHideForeignVisibleTextOrItsLine()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:romanianBranchRejectsAnEnglishGuideOrOwnerHeading()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationLanguageComponentTest]/[method:englishBranchRejectsShortForeignLabelsAndDiagramCaptions()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeGovernanceTest]/[method:protectedChangesRequireOneCurrentControlOnTheReviewedGitBase()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest]/[method:iosWorkflowRunsOnTheOfficialMainBranch()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest]/[method:gameTerminologyAboutMasterTrumpsIsNotARepositoryBranchReference()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest]/[method:releaseGuidanceAndRepositoryDocumentsUseMainWithoutStaleBranchTargets()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.configuration.ConfigurationLocationComponentTest]/[method:explicitOverridesRemainIndependentAndProjectRelativeEscapesAreRejected(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.configuration.ConfigurationLocationComponentTest]/[method:allProjectModulesDiscoverTheCanonicalFileAndRetainReportingLimits(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.configuration.ConfigurationLocationComponentTest]/[method:aMissingCanonicalFileIsAnActionableFailure(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.configuration.ConfigurationLocationComponentTest]/[method:responsiveStagingCopiesTheCanonicalDirectory(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:theGuideCannotHideMissingDuplicateOrIncorrectLevels()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:composedAnnotationsResolveCyclesAndIgnoreNestedFixtureLayers()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:executableMavenClassesHaveOneLayerAndTheGuideMatchesTheirDeclarations()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:releaseToolsIsIncludedAsAnExecutableMavenOwner()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:theGuideMapsEveryGovernedSourceModuleWithoutClaimingBinarySourceSuites()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationStyleGovernanceTest]/[method:everyOwnerReadmeUsesTheRendererNeutralAtfStyle()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:theTestingStrategyLinksTheCatalogWithoutFixingAReleaseOrItsResults()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:currentSectionCannotBorrowAnEntryFromTheVersionsTable()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:theGameSectionHasOnlyTheDirectApkAndTheOnlineGame()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:candidateReceiptAndAnnouncementMustBePresentTogether()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:theMainReadmeAlwaysTargetsTheCurrentVersionLocallyThenOnGitHub()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:authenticatedDownloadMustMatchADeclaredAccountChannelAndApk()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:anUnregisteredRetiredRunCannotRemainInsideReports()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:onlyTheExplicitTypedWebFolderIsAcceptedBesideAndroidVersions(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:aPreparedCandidateReceiptIsRegisteredOnlyByItsMatchingAnnouncement()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:aSecondDistributionDirectoryCannotReappearBesideTheReleaseCatalog()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:aThirdRegisteredVersionCannotRemainInTheActiveStore()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:aPreparedAuthenticatedCandidateMayDeclareOnlyItsExactFutureGithubAsset()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:theRetiredArtifactDirectoryCannotReappearEvenWhenEmpty()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:aLegacyVersionFolderCannotBeSilentlyExcludedFromThePopulation()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:theMainReadmeOmitsRawApkDigestWhileTheVersionManifestRetainsIt()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:missingMetadataAndDivergentVersionOrTagCannotPass()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:renamingAnOldRunDoesNotQualifyANewVersion()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:emptyDuplicateEscapingAndUnknownCurrentVersionsAreRejected()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:currentAndPreviousRegisteredVersionsRemainInTheActiveStore()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[method:aPublicDownloadMustMatchThePublishedVersionAndHash()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationProseGovernanceTest]/[method:ownerReadmesKeepRapidScanProseWithinTheDocumentedLimit()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyGovernanceTest]/[method:englishOperationalTermsStayConsistentWithReviewedVocabulary()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:theInventoryContainsAllModuleReadmesAndNoPerReleaseVerificationNotes()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:deploymentGuardProtectsProseWithoutRewritingValidTechnicalControlIdentities()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:sealedReportIndexesStayOutsideOwnerProseAndLanguageRules()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:generatedDirectoriesAreExcludedButNestedReadmesAndDocsRemainVisible(java.nio.file.Path)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:externalAndNonCanonicalPagesDestinationsRemainSubjectToProseRules()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:ownPagesDestinationIsPublicationData()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:onlyTheDeclaredReleasePageIsTechnicalDataAlongsideItsAsset()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:librarySourceNoteCannotHideWrongPathsFencesOrExtraProjectText()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:capabilityEvidenceDetectsLostLevelAndMisdirectedTask()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:capabilityEvidenceFollowsNativeTestLevelsAndCollections()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:libraryUsageGuidesAreGovernedAsLocalConsumerContracts()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:publicReleaseUriDoesNotExemptVisibleProseOrForeignAndAlteredDestinations()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:onlyTheDeclaredPublishedAssetIsTechnicalDataWhileItsVisibleTextRemainsProse()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:copiedValidatorsDetectInjectedDefectsAndAcceptAHealthyNeighbour(java.nio.file.Path)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:historicalReleaseReadmeRecognizesOnlyItsOwnTaggedUrisAsTechnicalData()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:languageGuardDetectsProseInEitherLanguageAndKeepsQuotedApiAndCommands()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:canonicalLibrarySourceNotesAreNavigationInBothLanguages()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationArchiveGovernanceTest]/[method:translatedReleaseGuidesRetainTheOriginalDocumentsAtTheirPinnedGitCommit()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.reporting.ReleaseSuiteReportingGovernanceTest]/[method:activeComponentAndE2eSuitesOwnDistinctHashBoundExtentReports(java.nio.file.Path)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:githubPublicationRequiresBoundQualificationAndASeparateReadOnlyRotationPreflight()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:changeRiskSelectsCoverageInsteadOfTheVersionLabel()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:ragPlanSnapshotAndComponentDiagnosticsArePortable()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:apkSigningGateDistinguishesTestDistributionFromProduction()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:androidPassCannotSatisfyAnExplicitIosClaim()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:missingIosReceiptRemainsNotRunAndAbsentIosTargetRemainsNotImplemented()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:componentAndE2eReportsUseAtfExtentAndKeepJUnitOnlyAsATemporaryOracle()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:bothQualificationLaunchersPrepareOnlyExternalEvidenceRoots()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:legacyApkManifestDoesNotClaimIosSupport()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:releaseTimingAndCleanupProofStayWithTheReleaseOwners()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:executableRagIsReadOnlyCitedAndKeepsUnchangedApplicationE2eFrozen()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:anUnscopedCandidateCannotReachHumanReview()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:releaseToolsKeepAssessmentSigningPublicationAndSinglePolicyOwnershipSeparate()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:everyDeclaredApplicationAndSharedUiCollectionIsIncludedInReleaseExtentAndRag()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:onlyAllDeclaredPlatformsCanReachHumanReviewAndNeverPublished()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:catalogManifestAndPublicVersionConflictBlocksHumanReview()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:policyKeepsAndroidAndIosArtifactsAndNativeGatesDistinct()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest]/[method:releaseGuideExplainsTempQualificationBeforePromotionAndCanonicalReporting()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[method:technicalLiteralsAndRomanianAreOutsideTheEnglishProseRule()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[method:domainTermsRetainMeaningWithoutRejectingCodeOrExceptionTerminology(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[method:linkLabelsAndTableCellsRemainVisible()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.links.DocumentationLinkGovernanceTest]/[method:governedMarkdownKeepsResolvableLocalDestinationsAndFragments()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseIntegrityGovernanceTest]/[method:registeredReleasesKeepTheirActualApkManifestPayloadAndSuccessfulJunitPopulation()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationAnchorGovernanceTest]/[method:acceptsLocalCrossFileEncodedAndExplicitFragments(java.nio.file.Path)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationAnchorGovernanceTest]/[method:indexesUnicodeMarkupDuplicatesSetextAndExplicitAnchors()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationAnchorGovernanceTest]/[method:missingFilesInvalidEscapesAndCaseMismatchesDoNotPass(java.nio.file.Path)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationAnchorGovernanceTest]/[method:aRemovedHeadingFailsAtTheOriginalLinkLineWithRemediation(java.nio.file.Path)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationAnchorGovernanceTest]/[method:documentDiscoveryIncludesAllMarkdownAndExcludesGeneratedDirectories(java.nio.file.Path)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationAnchorGovernanceTest]/[method:nonReadmeDocumentsAndTheirRenamedFragmentsAreGoverned(java.nio.file.Path)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationAnchorGovernanceTest]/[method:fencesIgnoreLinksAndHeadingsUntilAMatchingLongEnoughClosingMarker()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationAnchorGovernanceTest]/[method:rejectsMachinePathsAndExistingSiblingTargets(java.nio.file.Path)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest]/[method:filenamesHashesAndExternalLinksDoNotProveThatTheBytesWereEmbedded()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest]/[method:releasePayloadDisablesGitTextConversionForEveryRegisteredFile()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest]/[method:everyDuplicatePathIsReportedIncludingNestedAndUppercaseImages()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest]/[method:activeReleasesDoNotRetainExactCopiesOfImagesAlreadyEmbeddedInTheirHtml()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest]/[method:missingAutomaticForcedAndNestedTextRulesAreRejected()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest]/[method:differentBytesAndIndependentDiagnosticImagesRemainSeparate()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest]/[method:everyDeclaredTestRootHasAnExplanationLinkedToTheSameStrategy()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest]/[method:oneStrategyOwnerServesAllReleasesAndGenericTestingGuides()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest]/[method:indexHasOneCanonicalOwnerAndRejectsLegacyOrMissingOwnership()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest]/[method:unboundEvidenceIsOnlyAcceptedAsAnExplicitLocalTemplate()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest]/[method:rawRepositoryLinksAndAnotherVersionsAssetsAreRejected()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest]/[method:aSummaryDoesNotPretendToBeAnUnverifiedVersionComparison()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest]/[method:currentPublisherNotesUseTheCanonicalValidatorAndRetainTheAuditLink()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest]/[method:aPreparedCandidateCannotClaimPublicationOrInventASourceCommit()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest]/[method:aQualifiedUnpublishedDossierBindsItsSourceWithoutClaimingDelivery()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest]/[method:testCountsAndUntestedDeviceStatementsStayInTheEvidenceFolder()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest]/[method:missingEvidenceNonBulletProseAndUnrecordedChangesAreRejected()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest]/[method:everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest]/[method:translatedPresentationKeepsTheReleaseStructureAssetsAndOriginalPointCount()]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationDiagramGovernanceTest]/[method:canonicalBoldLegendKeepsTheSharedLabelAndStructureChecks(java.nio.file.Path)]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationDiagramGovernanceTest]/[method:nonRootReadmeDiagramsKeepTheDocumentedVisualContract()]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest]/[method:projectFeedbackIndexHasUniqueOrderedScoresAndExistingOwnerLinks(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest]/[method:smallMultipleTracksAndExplicitCompletionHaveNoArtificialMinimum(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest]/[method:requiresARecognizableTodoTableAndAResolvableLocalOwnerLink(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest]/[method:laterTablesInvalidPrioritiesAndFalseCompletionRemainVisible(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest]/[method:rejectsDuplicateIdsInvalidScoresWrongOrderAndBrokenOwnerLinks(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "RUN_AFFECTED",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.web.WebReleaseDossierComponentTest]/[method:currentWebDossierHasOneIllustratedFlowAndNoComponentCaptures(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.web.WebReleaseDossierComponentTest]/[method:portableWebInventoryChecksHashesPathsAndEvidenceOwnership(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:schemaVersionMustBeAnIntegerRatherThanACoercibleValue(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:schemaVersionMustBeAnIntegerRatherThanACoercibleValue(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:schemaVersionMustBeAnIntegerRatherThanACoercibleValue(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:localNavigationUsesTheSameUriRulesAsTheLinkValidator(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:localNavigationUsesTheSameUriRulesAsTheLinkValidator(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:aMechanismIdentityMustBeText(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:aMechanismIdentityMustBeText(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:invalidRegistriesAreRejectedBeforeTheirClaimsAreUsed(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:invalidRegistriesAreRejectedBeforeTheirClaimsAreUsed(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:invalidRegistriesAreRejectedBeforeTheirClaimsAreUsed(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:invalidRegistriesAreRejectedBeforeTheirClaimsAreUsed(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#4]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:invalidRegistriesAreRejectedBeforeTheirClaimsAreUsed(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#5]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:invalidRegistriesAreRejectedBeforeTheirClaimsAreUsed(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#6]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:invalidRegistriesAreRejectedBeforeTheirClaimsAreUsed(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#7]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:invalidRegistriesAreRejectedBeforeTheirClaimsAreUsed(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#8]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:examplesAndWrongDestinationsCannotSatisfyOwnership(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:examplesAndWrongDestinationsCannotSatisfyOwnership(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:examplesAndWrongDestinationsCannotSatisfyOwnership(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:duplicateKeysCannotReplaceARejectedIdentity(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest]/[test-template:duplicateKeysCannotReplaceARejectedIdentity(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:partialAndUnrelatedHeadingsFailOnTheMainReadme(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:partialAndUnrelatedHeadingsFailOnTheMainReadme(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:partialAndUnrelatedHeadingsFailOnTheMainReadme(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:partialAndUnrelatedHeadingsFailOnTheMainReadme(java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#4]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:theDeclaredLanguageControlsRootModuleAndGuideHeadings(java.lang.String, java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:theDeclaredLanguageControlsRootModuleAndGuideHeadings(java.lang.String, java.lang.String, java.lang.String, java.nio.file.Path)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:malformedLanguageCannotDefaultToAnotherEdition(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:malformedLanguageCannotDefaultToAnotherEdition(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:malformedLanguageCannotDefaultToAnotherEdition(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:malformedLanguageCannotDefaultToAnotherEdition(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#4]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:malformedLanguageCannotDefaultToAnotherEdition(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#5]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[test-template:malformedLanguageCannotDefaultToAnotherEdition(java.lang.String, java.nio.file.Path)]/[test-template-invocation:#6]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest]/[test-template:obsoletePrimaryBranchFormsAreDetected(java.lang.String)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest]/[test-template:obsoletePrimaryBranchFormsAreDetected(java.lang.String)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest]/[test-template:obsoletePrimaryBranchFormsAreDetected(java.lang.String)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest]/[test-template:obsoletePrimaryBranchFormsAreDetected(java.lang.String)]/[test-template-invocation:#4]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest]/[test-template:obsoletePrimaryBranchFormsAreDetected(java.lang.String)]/[test-template-invocation:#5]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest]/[test-template:obsoletePrimaryBranchFormsAreDetected(java.lang.String)]/[test-template-invocation:#6]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.configuration.ConfigurationLocationComponentTest]/[test-template:competingDefaultsAreRejectedWithoutRewritingEitherFile(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.configuration.ConfigurationLocationComponentTest]/[test-template:competingDefaultsAreRejectedWithoutRewritingEitherFile(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.configuration.ConfigurationLocationComponentTest]/[test-template:competingDefaultsAreRejectedWithoutRewritingEitherFile(java.lang.String, atf.android.evidence.component.ComponentInputs)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:absentOrReversedSectionsHaveAnExplicitCatalogDiagnostic(java.lang.String)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:absentOrReversedSectionsHaveAnExplicitCatalogDiagnostic(java.lang.String)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:absentOrReversedSectionsHaveAnExplicitCatalogDiagnostic(java.lang.String)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:staleAmbiguousAndUnpublishedDownloadClaimsAreRejected(java.lang.String)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:staleAmbiguousAndUnpublishedDownloadClaimsAreRejected(java.lang.String)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:staleAmbiguousAndUnpublishedDownloadClaimsAreRejected(java.lang.String)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:staleAmbiguousAndUnpublishedDownloadClaimsAreRejected(java.lang.String)]/[test-template-invocation:#4]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:staleAmbiguousAndUnpublishedDownloadClaimsAreRejected(java.lang.String)]/[test-template-invocation:#5]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:staleAmbiguousAndUnpublishedDownloadClaimsAreRejected(java.lang.String)]/[test-template-invocation:#6]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:staleAmbiguousAndUnpublishedDownloadClaimsAreRejected(java.lang.String)]/[test-template-invocation:#7]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:releaseOverviewAndReportIndexAreBothRequired(java.lang.String)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]/[test-template:releaseOverviewAndReportIndexAreBothRequired(java.lang.String)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#4]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#5]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#6]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#7]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#8]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#9]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest]/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#10]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest]/[test-template:genericContractsAndStableNavigationRemainAllowed(java.lang.String)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest]/[test-template:genericContractsAndStableNavigationRemainAllowed(java.lang.String)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest]/[test-template:genericContractsAndStableNavigationRemainAllowed(java.lang.String)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest]/[test-template:genericContractsAndStableNavigationRemainAllowed(java.lang.String)]/[test-template-invocation:#4]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest]/[test-template:variableResultsAndConcreteReleaseLinksAreRefused(java.lang.String)]/[test-template-invocation:#1]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest]/[test-template:variableResultsAndConcreteReleaseLinksAreRefused(java.lang.String)]/[test-template-invocation:#2]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest]/[test-template:variableResultsAndConcreteReleaseLinksAreRefused(java.lang.String)]/[test-template-invocation:#3]"
+  }, {
+    "decision" : "REUSE_PASS",
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest]/[test-template:variableResultsAndConcreteReleaseLinksAreRefused(java.lang.String)]/[test-template-invocation:#4]"
+  } ],
+  "reportSha256" : "058f94af95ee9562867475524fc32332d9147dcafab4dea13843b48fe87b8920",
+  "kind" : "COMPONENT_PUBLISHED_DOCUMENTATION_REUSE",
+  "profileBase64" : "ewogICJzY2hlbWFWZXJzaW9uIjogMSwKICAic3VpdGUiOiAiYXRmLnRlc3RzLnN1aXRlcy5jb21wb25lbnRzLkF0ZkRvY3VtZW50YXRpb25Db21wb25lbnRTdWl0ZSIsCiAgImNsb3N1cmVTaGEyNTYiOiAiZjIyMzY0MzRlYTllYWNhYzE2ZWI5MWNkMWQ4MDExM2M5NmM0NDlkODg5NmUyYmE5ZTY2ZmZmYTAzMjg5NzFiMSIsCiAgInJ1bGVzIjogewogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uRG9jdW1lbnRhdGlvbkFuY2hvckdvdmVybmFuY2VUZXN0IjogewogICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgImFmZmVjdGVkIjogW10KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5sYW5ndWFnZS5Eb2N1bWVudGF0aW9uTGFuZ3VhZ2VDb21wb25lbnRUZXN0IjogewogICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgImFmZmVjdGVkIjogW10KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5sYW5ndWFnZS5Eb2N1bWVudGF0aW9uVGVybWlub2xvZ3lDb21wb25lbnRUZXN0IjogewogICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgImFmZmVjdGVkIjogW10KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5vd25lcnNoaXAuRG9jdW1lbnRhdGlvbk93bmVyc2hpcENvbXBvbmVudFRlc3QiOiB7CiAgICAgICJyZXVzZSI6ICJhbGwiLAogICAgICAiYWZmZWN0ZWQiOiBbXQogICAgfSwKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLkRvY3VtZW50YXRpb25SZWFkbWVTdHJ1Y3R1cmVHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAib3duZXJEb2N1bWVudHNLZWVwQVJlYWRhYmxlU3RhYmxlU2hhcGUiCiAgICAgIF0KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5Eb2N1bWVudGF0aW9uRGlhZ3JhbUdvdmVybmFuY2VUZXN0IjogewogICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgImFmZmVjdGVkIjogWwogICAgICAgICJub25Sb290UmVhZG1lRGlhZ3JhbXNLZWVwVGhlRG9jdW1lbnRlZFZpc3VhbENvbnRyYWN0IgogICAgICBdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uZmVlZGJhY2suRmVlZGJhY2tJbmRleEdvdmVybmFuY2VUZXN0IjogewogICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgImFmZmVjdGVkIjogW10KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5zdHJhdGVneS5UZXN0aW5nU3RyYXRlZ3lHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICJhZmZlY3RlZCI6IFtdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24ucmVsZWFzZS5SZWxlYXNlQXJ0aWZhY3RMYXlvdXRHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAicmVnaXN0ZXJlZFZlcnNpb25zT3duVGhlaXJFdmlkZW5jZUFuZEhhdmVEaXNjb3ZlcmFibGVSZWFkbWVzIgogICAgICBdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24ucmVsZWFzZS5SZWxlYXNlRXZpZGVuY2VSZXRlbnRpb25Hb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICJhZmZlY3RlZCI6IFtdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24ucmVsZWFzZS5SZWxlYXNlUHJlc2VudGF0aW9uR292ZXJuYW5jZVRlc3QiOiB7CiAgICAgICJyZXVzZSI6ICJhbGwiLAogICAgICAiYWZmZWN0ZWQiOiBbXQogICAgfSwKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5zb3VyY2Uud29ya3NwYWNlLlByaW1hcnlCcmFuY2hHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAicmVsZWFzZUd1aWRhbmNlQW5kUmVwb3NpdG9yeURvY3VtZW50c1VzZU1haW5XaXRob3V0U3RhbGVCcmFuY2hUYXJnZXRzIgogICAgICBdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmNvbmZpZ3VyYXRpb24uQ29uZmlndXJhdGlvbkxvY2F0aW9uQ29tcG9uZW50VGVzdCI6IHsKICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICJhZmZlY3RlZCI6IFtdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uRG9jdW1lbnRhdGlvblBvbGljeUdvdmVybmFuY2VUZXN0IjogewogICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgImFmZmVjdGVkIjogW10KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5Eb2N1bWVudGF0aW9uUHJvc2VHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICJhZmZlY3RlZCI6IFtdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uZmFjdHVhbC5Eb2N1bWVudGVkTW9kdWxlTWFwR292ZXJuYW5jZVRlc3QiOiB7CiAgICAgICJyZXVzZSI6ICJhbGwiLAogICAgICAiYWZmZWN0ZWQiOiBbXQogICAgfSwKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLnJlbGVhc2UuUmVsZWFzZVJhZ1BsYXRmb3JtR292ZXJuYW5jZVRlc3QiOiB7CiAgICAgICJyZXVzZSI6ICJhbGwiLAogICAgICAiYWZmZWN0ZWQiOiBbXQogICAgfSwKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLnJlbGVhc2Uud2ViLldlYlJlbGVhc2VEb3NzaWVyQ29tcG9uZW50VGVzdCI6IHsKICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICJhZmZlY3RlZCI6IFtdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLnNvdXJjZS5UZXN0TGF5ZXJHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICJhZmZlY3RlZCI6IFtdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uRG9jdW1lbnRhdGlvbkFyY2hpdmVHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgInJldXNlIjogW10sCiAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAidHJhbnNsYXRlZFJlbGVhc2VHdWlkZXNSZXRhaW5UaGVPcmlnaW5hbERvY3VtZW50c0F0VGhlaXJQaW5uZWRHaXRDb21taXQiCiAgICAgIF0KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5saW5rcy5Eb2N1bWVudGF0aW9uTGlua0dvdmVybmFuY2VUZXN0IjogewogICAgICAicmV1c2UiOiBbXSwKICAgICAgImFmZmVjdGVkIjogWwogICAgICAgICJnb3Zlcm5lZE1hcmtkb3duS2VlcHNSZXNvbHZhYmxlTG9jYWxEZXN0aW5hdGlvbnNBbmRGcmFnbWVudHMiCiAgICAgIF0KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5Eb2N1bWVudGF0aW9uU3R5bGVHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgInJldXNlIjogW10sCiAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAiZXZlcnlPd25lclJlYWRtZVVzZXNUaGVSZW5kZXJlck5ldXRyYWxBdGZTdHlsZSIKICAgICAgXQogICAgfSwKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLmxhbmd1YWdlLkRvY3VtZW50YXRpb25UZXJtaW5vbG9neUdvdmVybmFuY2VUZXN0IjogewogICAgICAicmV1c2UiOiBbXSwKICAgICAgImFmZmVjdGVkIjogWwogICAgICAgICJlbmdsaXNoT3BlcmF0aW9uYWxUZXJtc1N0YXlDb25zaXN0ZW50V2l0aFJldmlld2VkVm9jYWJ1bGFyeSIKICAgICAgXQogICAgfSwKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLkR5bmFtaWNQYXRoRG9jdW1lbnRhdGlvbkFyY2hpdGVjdHVyZVRlc3QiOiB7CiAgICAgICJyZXVzZSI6IFtdLAogICAgICAiYWZmZWN0ZWQiOiBbCiAgICAgICAgIm1hcmtkb3duQW5kUmVhZG1lc0RvTm90UHVibGlzaE1hY2hpbmVTcGVjaWZpY0Fic29sdXRlUGF0aHMiLAogICAgICAgICJtYXJrZG93bkFuZFJlYWRtZXNEb05vdFB1Ymxpc2hDb25jcmV0ZUdlbmVyYXRlZFJlcG9ydE5hbWVzIgogICAgICBdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24ucmVsZWFzZS5SZWxlYXNlSW50ZWdyaXR5R292ZXJuYW5jZVRlc3QiOiB7CiAgICAgICJyZXVzZSI6IFtdLAogICAgICAiYWZmZWN0ZWQiOiBbCiAgICAgICAgInJlZ2lzdGVyZWRSZWxlYXNlc0tlZXBUaGVpckFjdHVhbEFwa01hbmlmZXN0UGF5bG9hZEFuZFN1Y2Nlc3NmdWxKdW5pdFBvcHVsYXRpb24iCiAgICAgIF0KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5yZWxlYXNlLnJlcG9ydGluZy5SZWxlYXNlU3VpdGVSZXBvcnRpbmdHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgInJldXNlIjogW10sCiAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAiYWN0aXZlQ29tcG9uZW50QW5kRTJlU3VpdGVzT3duRGlzdGluY3RIYXNoQm91bmRFeHRlbnRSZXBvcnRzIgogICAgICBdCiAgICB9CiAgfSwKICAicHVibGlzaGVkUm90YXRpb24iOiB7CiAgICAic2NoZW1hVmVyc2lvbiI6IDEsCiAgICAiYmFzZWxpbmVWZXJzaW9uIjogIjAuMjkuOCIsCiAgICAicHJldmlvdXNTb3VyY2VTaGEyNTYiOiAiZTYxY2RjZTU2MTVmZTQ3MDg2ZjJjOTQyYmM2ZTkxODY4YWE4NzE4NjgwNDQ2ZGM1MzFmY2I5ODM4NTAwZDkxNCIsCiAgICAicHJldmlvdXNSZWxlYXNlU2hhMjU2IjogIjY0MWQzOGJiNDJmMWE1NzdiZjc1YzFlNmIzYjA0MWM2OWJiMTFiNjVhYmE1YjcxY2VmY2Y5YWYyMTFjMzljMTYiLAogICAgImN1cnJlbnRTb3VyY2VTZWFsIjogImU4MmEzMmFjM2I5NDg0MDE0NmIxNmQzNjU1MjdiYzE4MDhlMDFjMWZmMzhhNjNlMTIxNGFkZGQzNmUzZDljM2EiLAogICAgImN1cnJlbnRSZWxlYXNlU2hhMjU2IjogIjMyZWZiMzhjODQ1ZDY4YWU2ZDE4Y2ViMzYwOWE1YTk1MzgwNThmYmJkOGY2ZGEzMGVkZmM0MDk0MjAyNjJlNjIiLAogICAgImNoZWNrcG9pbnRTaGEyNTYiOiAiMTBjYzE4NmQ0ZmM4YTIwNmI0NjAxZjg4MGZhYmJkYWNiYTNjNmZiZGNkMjBiMTJmZWJhNzhkOTdmNmFlM2I4NCIsCiAgICAicmVwb3J0U2hhMjU2IjogIjA1OGY5NGFmOTVlZTk1NjI4Njc0NzU1MjRmYzMyMzMyZDkxNDdkY2FmYWI0ZGVhMTM4NDNiNDhmZTg3Yjg5MjAiLAogICAgInJ1bGVzIjogewogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuY29uZmlndXJhdGlvbi5Db25maWd1cmF0aW9uTG9jYXRpb25Db21wb25lbnRUZXN0IjogewogICAgICAgICJyZXVzZSI6ICJhbGwiLAogICAgICAgICJhZmZlY3RlZCI6IFtdCiAgICAgIH0sCiAgICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLkRvY3VtZW50YXRpb25BbmNob3JHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgICAiYWZmZWN0ZWQiOiBbXQogICAgICB9LAogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5Eb2N1bWVudGF0aW9uRGlhZ3JhbUdvdmVybmFuY2VUZXN0IjogewogICAgICAgICJyZXVzZSI6ICJhbGwiLAogICAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAgICJub25Sb290UmVhZG1lRGlhZ3JhbXNLZWVwVGhlRG9jdW1lbnRlZFZpc3VhbENvbnRyYWN0IgogICAgICAgIF0KICAgICAgfSwKICAgICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uRG9jdW1lbnRhdGlvblBvbGljeUdvdmVybmFuY2VUZXN0IjogewogICAgICAgICJyZXVzZSI6ICJhbGwiLAogICAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAgICJ0aGVJbnZlbnRvcnlDb250YWluc0FsbE1vZHVsZVJlYWRtZXNBbmROb1BlclJlbGVhc2VWZXJpZmljYXRpb25Ob3RlcyIsCiAgICAgICAgICAic2VhbGVkUmVwb3J0SW5kZXhlc1N0YXlPdXRzaWRlT3duZXJQcm9zZUFuZExhbmd1YWdlUnVsZXMiLAogICAgICAgICAgImZlZWRiYWNrUHJpb3JpdHlSZWdpc3RlclVzZXNVbmlxdWVTY29yZXNGcm9tSGlnaGVzdFRvTG93ZXN0IiwKICAgICAgICAgICJjYXBhYmlsaXR5RXZpZGVuY2VGb2xsb3dzTmF0aXZlVGVzdExldmVsc0FuZENvbGxlY3Rpb25zIiwKICAgICAgICAgICJjYW5vbmljYWxMaWJyYXJ5U291cmNlTm90ZXNBcmVOYXZpZ2F0aW9uSW5Cb3RoTGFuZ3VhZ2VzIgogICAgICAgIF0KICAgICAgfSwKICAgICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uRG9jdW1lbnRhdGlvblJlYWRtZVN0cnVjdHVyZUdvdmVybmFuY2VUZXN0IjogewogICAgICAgICJyZXVzZSI6ICJhbGwiLAogICAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAgICJvd25lckRvY3VtZW50c0tlZXBBUmVhZGFibGVTdGFibGVTaGFwZSIsCiAgICAgICAgICAibWFpbkdhbWVTZWN0aW9uVXNlc1RoZVNoYXJlZEJyb3dzZXJBY3Rpb25MYWJlbCIKICAgICAgICBdCiAgICAgIH0sCiAgICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLmZhY3R1YWwuRG9jdW1lbnRlZE1vZHVsZU1hcEdvdmVybmFuY2VUZXN0IjogewogICAgICAgICJyZXVzZSI6ICJhbGwiLAogICAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAgICJ0aGVQdWJsaXNoZWRBcGtJc0ZvbGxvd2VkQnlUaGVBcmNoaXRlY3R1cmVNYXAiLAogICAgICAgICAgInJvb3RNYXBNYXRjaGVzVGhlQnVpbGREZWNsYXJhdGlvbnMiCiAgICAgICAgXQogICAgICB9LAogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5mZWVkYmFjay5GZWVkYmFja0luZGV4R292ZXJuYW5jZVRlc3QiOiB7CiAgICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICAgImFmZmVjdGVkIjogWwogICAgICAgICAgInByb2plY3RGZWVkYmFja0luZGV4SGFzVW5pcXVlT3JkZXJlZFNjb3Jlc0FuZEV4aXN0aW5nT3duZXJMaW5rcyIKICAgICAgICBdCiAgICAgIH0sCiAgICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLmxhbmd1YWdlLkRvY3VtZW50YXRpb25MYW5ndWFnZUNvbXBvbmVudFRlc3QiOiB7CiAgICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICAgImFmZmVjdGVkIjogW10KICAgICAgfSwKICAgICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24ubGFuZ3VhZ2UuRG9jdW1lbnRhdGlvblRlcm1pbm9sb2d5Q29tcG9uZW50VGVzdCI6IHsKICAgICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgICAiYWZmZWN0ZWQiOiBbXQogICAgICB9LAogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5vd25lcnNoaXAuRG9jdW1lbnRhdGlvbk93bmVyc2hpcENvbXBvbmVudFRlc3QiOiB7CiAgICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICAgImFmZmVjdGVkIjogWwogICAgICAgICAgInByb2plY3RNZWNoYW5pc21zSGF2ZU9uZU93bmVyQW5kRGlyZWN0UmV0dXJuUm91dGVzIgogICAgICAgIF0KICAgICAgfSwKICAgICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24ucmVsZWFzZS5SZWxlYXNlQXJ0aWZhY3RMYXlvdXRHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgICAiYWZmZWN0ZWQiOiBbCiAgICAgICAgICAicmVnaXN0ZXJlZFZlcnNpb25zT3duVGhlaXJFdmlkZW5jZUFuZEhhdmVEaXNjb3ZlcmFibGVSZWFkbWVzIiwKICAgICAgICAgICJ0aGVNYWluUmVhZG1lQWx3YXlzVGFyZ2V0c1RoZUN1cnJlbnRWZXJzaW9uTG9jYWxseVRoZW5PbkdpdEh1YiIsCiAgICAgICAgICAidGhlTWFpblJlYWRtZU9taXRzUmF3QXBrRGlnZXN0V2hpbGVUaGVWZXJzaW9uTWFuaWZlc3RSZXRhaW5zSXQiLAogICAgICAgICAgInRoZUdhbWVTZWN0aW9uSGFzT25seVRoZURpcmVjdEFwa0FuZFRoZU9ubGluZUdhbWUiLAogICAgICAgICAgInRoZVRlc3RpbmdTdHJhdGVneUxpbmtzVGhlQ2F0YWxvZ1dpdGhvdXRGaXhpbmdBUmVsZWFzZU9ySXRzUmVzdWx0cyIKICAgICAgICBdCiAgICAgIH0sCiAgICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLnJlbGVhc2UuUmVsZWFzZUV2aWRlbmNlUmV0ZW50aW9uR292ZXJuYW5jZVRlc3QiOiB7CiAgICAgICAgInJldXNlIjogImFsbCIsCiAgICAgICAgImFmZmVjdGVkIjogWwogICAgICAgICAgInJlbGVhc2VQYXlsb2FkRGlzYWJsZXNHaXRUZXh0Q29udmVyc2lvbkZvckV2ZXJ5UmVnaXN0ZXJlZEZpbGUiLAogICAgICAgICAgImFjdGl2ZVJlbGVhc2VzRG9Ob3RSZXRhaW5FeGFjdENvcGllc09mSW1hZ2VzQWxyZWFkeUVtYmVkZGVkSW5UaGVpckh0bWwiCiAgICAgICAgXQogICAgICB9LAogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5yZWxlYXNlLlJlbGVhc2VQcmVzZW50YXRpb25Hb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgICAiYWZmZWN0ZWQiOiBbCiAgICAgICAgICAiY3VycmVudFB1Ymxpc2hlck5vdGVzVXNlVGhlQ2Fub25pY2FsVmFsaWRhdG9yQW5kUmV0YWluVGhlQXVkaXRMaW5rIiwKICAgICAgICAgICJldmVyeUhhbmRvZmZLZWVwc1NjaGVtYXRpY05vdGVzQm91bmRUb0l0c0FjdHVhbFN0YXRlQW5kQXNzZXQiCiAgICAgICAgXQogICAgICB9LAogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5zdHJhdGVneS5UZXN0aW5nU3RyYXRlZ3lHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgICAiYWZmZWN0ZWQiOiBbCiAgICAgICAgICAiZXZlcnlEZWNsYXJlZFRlc3RSb290SGFzQW5FeHBsYW5hdGlvbkxpbmtlZFRvVGhlU2FtZVN0cmF0ZWd5IiwKICAgICAgICAgICJvbmVTdHJhdGVneU93bmVyU2VydmVzQWxsUmVsZWFzZXNBbmRHZW5lcmljVGVzdGluZ0d1aWRlcyIKICAgICAgICBdCiAgICAgIH0sCiAgICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5zb3VyY2Uud29ya3NwYWNlLlByaW1hcnlCcmFuY2hHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgICAicmV1c2UiOiAiYWxsIiwKICAgICAgICAiYWZmZWN0ZWQiOiBbCiAgICAgICAgICAicmVsZWFzZUd1aWRhbmNlQW5kUmVwb3NpdG9yeURvY3VtZW50c1VzZU1haW5XaXRob3V0U3RhbGVCcmFuY2hUYXJnZXRzIgogICAgICAgIF0KICAgICAgfSwKICAgICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uRHluYW1pY1BhdGhEb2N1bWVudGF0aW9uQXJjaGl0ZWN0dXJlVGVzdCI6IHsKICAgICAgICAicmV1c2UiOiBbXSwKICAgICAgICAiYWZmZWN0ZWQiOiBbCiAgICAgICAgICAibWFya2Rvd25BbmRSZWFkbWVzRG9Ob3RQdWJsaXNoTWFjaGluZVNwZWNpZmljQWJzb2x1dGVQYXRocyIsCiAgICAgICAgICAibWFya2Rvd25BbmRSZWFkbWVzRG9Ob3RQdWJsaXNoQ29uY3JldGVHZW5lcmF0ZWRSZXBvcnROYW1lcyIKICAgICAgICBdCiAgICAgIH0sCiAgICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5zb3VyY2UuY2hhbmdlcy5UZXN0Q2hhbmdlR292ZXJuYW5jZVRlc3QiOiB7CiAgICAgICAgInJldXNlIjogW10sCiAgICAgICAgImFmZmVjdGVkIjogWwogICAgICAgICAgInByb3RlY3RlZENoYW5nZXNSZXF1aXJlT25lQ3VycmVudENvbnRyb2xPblRoZVJldmlld2VkR2l0QmFzZSIKICAgICAgICBdCiAgICAgIH0sCiAgICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5zb3VyY2UuVGVzdExheWVyR292ZXJuYW5jZVRlc3QiOiB7CiAgICAgICAgInJldXNlIjogWwogICAgICAgICAgInRoZUd1aWRlQ2Fubm90SGlkZU1pc3NpbmdEdXBsaWNhdGVPckluY29ycmVjdExldmVscyIsCiAgICAgICAgICAiY29tcG9zZWRBbm5vdGF0aW9uc1Jlc29sdmVDeWNsZXNBbmRJZ25vcmVOZXN0ZWRGaXh0dXJlTGF5ZXJzIiwKICAgICAgICAgICJleGVjdXRhYmxlTWF2ZW5DbGFzc2VzSGF2ZU9uZUxheWVyQW5kVGhlR3VpZGVNYXRjaGVzVGhlaXJEZWNsYXJhdGlvbnMiLAogICAgICAgICAgInJlbGVhc2VUb29sc0lzSW5jbHVkZWRBc0FuRXhlY3V0YWJsZU1hdmVuT3duZXIiLAogICAgICAgICAgInRoZUd1aWRlTWFwc0V2ZXJ5R292ZXJuZWRTb3VyY2VNb2R1bGVXaXRob3V0Q2xhaW1pbmdCaW5hcnlTb3VyY2VTdWl0ZXMiCiAgICAgICAgXSwKICAgICAgICAiYWZmZWN0ZWQiOiBbXQogICAgICB9LAogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5Eb2N1bWVudGF0aW9uU3R5bGVHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgICAicmV1c2UiOiBbXSwKICAgICAgICAiYWZmZWN0ZWQiOiBbCiAgICAgICAgICAiZXZlcnlPd25lclJlYWRtZVVzZXNUaGVSZW5kZXJlck5ldXRyYWxBdGZTdHlsZSIKICAgICAgICBdCiAgICAgIH0sCiAgICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLkRvY3VtZW50YXRpb25Qcm9zZUdvdmVybmFuY2VUZXN0IjogewogICAgICAgICJyZXVzZSI6IFtdLAogICAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAgICJvd25lclJlYWRtZXNLZWVwUmFwaWRTY2FuUHJvc2VXaXRoaW5UaGVEb2N1bWVudGVkTGltaXQiCiAgICAgICAgXQogICAgICB9LAogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5sYW5ndWFnZS5Eb2N1bWVudGF0aW9uVGVybWlub2xvZ3lHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgICAicmV1c2UiOiBbXSwKICAgICAgICAiYWZmZWN0ZWQiOiBbCiAgICAgICAgICAiZW5nbGlzaE9wZXJhdGlvbmFsVGVybXNTdGF5Q29uc2lzdGVudFdpdGhSZXZpZXdlZFZvY2FidWxhcnkiCiAgICAgICAgXQogICAgICB9LAogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5Eb2N1bWVudGF0aW9uQXJjaGl2ZUdvdmVybmFuY2VUZXN0IjogewogICAgICAgICJyZXVzZSI6IFtdLAogICAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAgICJ0cmFuc2xhdGVkUmVsZWFzZUd1aWRlc1JldGFpblRoZU9yaWdpbmFsRG9jdW1lbnRzQXRUaGVpclBpbm5lZEdpdENvbW1pdCIKICAgICAgICBdCiAgICAgIH0sCiAgICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLnJlbGVhc2UucmVwb3J0aW5nLlJlbGVhc2VTdWl0ZVJlcG9ydGluZ0dvdmVybmFuY2VUZXN0IjogewogICAgICAgICJyZXVzZSI6IFtdLAogICAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAgICJhY3RpdmVDb21wb25lbnRBbmRFMmVTdWl0ZXNPd25EaXN0aW5jdEhhc2hCb3VuZEV4dGVudFJlcG9ydHMiCiAgICAgICAgXQogICAgICB9LAogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5yZWxlYXNlLlJlbGVhc2VSYWdQbGF0Zm9ybUdvdmVybmFuY2VUZXN0IjogewogICAgICAgICJyZXVzZSI6IFsKICAgICAgICAgICJnaXRodWJQdWJsaWNhdGlvblJlcXVpcmVzQm91bmRRdWFsaWZpY2F0aW9uQW5kQVNlcGFyYXRlUmVhZE9ubHlSb3RhdGlvblByZWZsaWdodCIsCiAgICAgICAgICAiY2hhbmdlUmlza1NlbGVjdHNDb3ZlcmFnZUluc3RlYWRPZlRoZVZlcnNpb25MYWJlbCIsCiAgICAgICAgICAicmFnUGxhblNuYXBzaG90QW5kQ29tcG9uZW50RGlhZ25vc3RpY3NBcmVQb3J0YWJsZSIsCiAgICAgICAgICAiYXBrU2lnbmluZ0dhdGVEaXN0aW5ndWlzaGVzVGVzdERpc3RyaWJ1dGlvbkZyb21Qcm9kdWN0aW9uIiwKICAgICAgICAgICJhbmRyb2lkUGFzc0Nhbm5vdFNhdGlzZnlBbkV4cGxpY2l0SW9zQ2xhaW0iLAogICAgICAgICAgIm1pc3NpbmdJb3NSZWNlaXB0UmVtYWluc05vdFJ1bkFuZEFic2VudElvc1RhcmdldFJlbWFpbnNOb3RJbXBsZW1lbnRlZCIsCiAgICAgICAgICAiY29tcG9uZW50QW5kRTJlUmVwb3J0c1VzZUF0ZkV4dGVudEFuZEtlZXBKVW5pdE9ubHlBc0FUZW1wb3JhcnlPcmFjbGUiLAogICAgICAgICAgImxlZ2FjeUFwa01hbmlmZXN0RG9lc05vdENsYWltSW9zU3VwcG9ydCIsCiAgICAgICAgICAiZXhlY3V0YWJsZVJhZ0lzUmVhZE9ubHlDaXRlZEFuZEtlZXBzVW5jaGFuZ2VkQXBwbGljYXRpb25FMmVGcm96ZW4iLAogICAgICAgICAgImFuVW5zY29wZWRDYW5kaWRhdGVDYW5ub3RSZWFjaEh1bWFuUmV2aWV3IiwKICAgICAgICAgICJyZWxlYXNlVG9vbHNLZWVwQXNzZXNzbWVudFNpZ25pbmdQdWJsaWNhdGlvbkFuZFNpbmdsZVBvbGljeU93bmVyc2hpcFNlcGFyYXRlIiwKICAgICAgICAgICJldmVyeURlY2xhcmVkQXBwbGljYXRpb25BbmRTaGFyZWRVaUNvbGxlY3Rpb25Jc0luY2x1ZGVkSW5SZWxlYXNlRXh0ZW50QW5kUmFnIiwKICAgICAgICAgICJjYW5kaWRhdGVMaWZlY3ljbGVLZWVwc0J1aWxkQW5kUHVibGljYXRpb25PdXRzaWRlUmFnQW5kUmVxdWlyZXNBbkV4YWN0TWFpblNuYXBzaG90IiwKICAgICAgICAgICJvbmx5QWxsRGVjbGFyZWRQbGF0Zm9ybXNDYW5SZWFjaEh1bWFuUmV2aWV3QW5kTmV2ZXJQdWJsaXNoZWQiLAogICAgICAgICAgImNhdGFsb2dNYW5pZmVzdEFuZFB1YmxpY1ZlcnNpb25Db25mbGljdEJsb2Nrc0h1bWFuUmV2aWV3IiwKICAgICAgICAgICJwb2xpY3lLZWVwc0FuZHJvaWRBbmRJb3NBcnRpZmFjdHNBbmROYXRpdmVHYXRlc0Rpc3RpbmN0IgogICAgICAgIF0sCiAgICAgICAgImFmZmVjdGVkIjogWwogICAgICAgICAgImJvdGhRdWFsaWZpY2F0aW9uTGF1bmNoZXJzUHJlcGFyZU9ubHlFeHRlcm5hbEV2aWRlbmNlUm9vdHMiLAogICAgICAgICAgInJlbGVhc2VUaW1pbmdBbmRDbGVhbnVwUHJvb2ZTdGF5V2l0aFRoZVJlbGVhc2VPd25lcnMiLAogICAgICAgICAgInJlbGVhc2VHdWlkZUV4cGxhaW5zVGVtcFF1YWxpZmljYXRpb25CZWZvcmVQcm9tb3Rpb25BbmRDYW5vbmljYWxSZXBvcnRpbmciCiAgICAgICAgXQogICAgICB9LAogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5saW5rcy5Eb2N1bWVudGF0aW9uTGlua0dvdmVybmFuY2VUZXN0IjogewogICAgICAgICJyZXVzZSI6IFtdLAogICAgICAgICJhZmZlY3RlZCI6IFsKICAgICAgICAgICJnb3Zlcm5lZE1hcmtkb3duS2VlcHNSZXNvbHZhYmxlTG9jYWxEZXN0aW5hdGlvbnNBbmRGcmFnbWVudHMiCiAgICAgICAgXQogICAgICB9LAogICAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5yZWxlYXNlLlJlbGVhc2VJbnRlZ3JpdHlHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgICAicmV1c2UiOiBbXSwKICAgICAgICAiYWZmZWN0ZWQiOiBbCiAgICAgICAgICAicmVnaXN0ZXJlZFJlbGVhc2VzS2VlcFRoZWlyQWN0dWFsQXBrTWFuaWZlc3RQYXlsb2FkQW5kU3VjY2Vzc2Z1bEp1bml0UG9wdWxhdGlvbiIKICAgICAgICBdCiAgICAgIH0sCiAgICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLnJlbGVhc2Uud2ViLldlYlJlbGVhc2VEb3NzaWVyQ29tcG9uZW50VGVzdCI6IHsKICAgICAgICAicmV1c2UiOiBbCiAgICAgICAgICAicG9ydGFibGVXZWJJbnZlbnRvcnlDaGVja3NIYXNoZXNQYXRoc0FuZEV2aWRlbmNlT3duZXJzaGlwIgogICAgICAgIF0sCiAgICAgICAgImFmZmVjdGVkIjogWwogICAgICAgICAgImN1cnJlbnRXZWJEb3NzaWVySGFzT25lSWxsdXN0cmF0ZWRGbG93QW5kTm9Db21wb25lbnRDYXB0dXJlcyIKICAgICAgICBdCiAgICAgIH0KICAgIH0KICB9LAogICJyZXZpZXdlZE1ldGhvZElucHV0cyI6IHsKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLkR5bmFtaWNQYXRoRG9jdW1lbnRhdGlvbkFyY2hpdGVjdHVyZVRlc3QiOiB7CiAgICAgICJtYXJrZG93bkFuZFJlYWRtZXNEb05vdFB1Ymxpc2hNYWNoaW5lU3BlY2lmaWNBYnNvbHV0ZVBhdGhzIjogWwogICAgICAgICJSRUFETUUubWQiLAogICAgICAgICJhdGYtdGVzdHMvc3JjL21haW4vamF2YS9hdGYvdGVzdHMvZG9jdW1lbnRhdGlvbi8qKiIsCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3N1cHBvcnQvR292ZXJuYW5jZVByb2plY3QuamF2YSIsCiAgICAgICAgImNvbmZpZy9hdGYtZ292ZXJuYW5jZS1wb2xpY3kuanNvbiIsCiAgICAgICAgImRvY3MvKioiLAogICAgICAgICJyZWxlYXNlLyoqIiwKICAgICAgICAicmVsZWFzZS9pbmRleC5qc29uIgogICAgICBdLAogICAgICAibWFya2Rvd25BbmRSZWFkbWVzRG9Ob3RQdWJsaXNoQ29uY3JldGVHZW5lcmF0ZWRSZXBvcnROYW1lcyI6IFsKICAgICAgICAiUkVBRE1FLm1kIiwKICAgICAgICAiYXRmLXRlc3RzL3NyYy9tYWluL2phdmEvYXRmL3Rlc3RzL2RvY3VtZW50YXRpb24vKioiLAogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9zdXBwb3J0L0dvdmVybmFuY2VQcm9qZWN0LmphdmEiLAogICAgICAgICJjb25maWcvYXRmLWdvdmVybmFuY2UtcG9saWN5Lmpzb24iLAogICAgICAgICJkb2NzLyoqIiwKICAgICAgICAicmVsZWFzZS8qKiIsCiAgICAgICAgInJlbGVhc2UvaW5kZXguanNvbiIKICAgICAgXQogICAgfSwKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5zb3VyY2UuY2hhbmdlcy5UZXN0Q2hhbmdlR292ZXJuYW5jZVRlc3QiOiB7CiAgICAgICJwcm90ZWN0ZWRDaGFuZ2VzUmVxdWlyZU9uZUN1cnJlbnRDb250cm9sT25UaGVSZXZpZXdlZEdpdEJhc2UiOiBbCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3NvdXJjZS9jaGFuZ2VzLyoqIiwKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAiYXRmLXRlc3RzL3Rvb2xzLyoqIiwKICAgICAgICAiY29uZmlnLyoqIiwKICAgICAgICAiZG9jcy9mZWVkYmFjay9BVEZfR292ZXJuYW5jZS5tZCIKICAgICAgXQogICAgfSwKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5zb3VyY2UuVGVzdExheWVyR292ZXJuYW5jZVRlc3QiOiB7CiAgICAgICJ0aGVHdWlkZUNhbm5vdEhpZGVNaXNzaW5nRHVwbGljYXRlT3JJbmNvcnJlY3RMZXZlbHMiOiBbCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3N1cHBvcnQvR292ZXJuYW5jZVByb2plY3QuamF2YSIsCiAgICAgICAgImRvY3MvdGVzdGluZy9BVEZfVGVzdGluZ0d1aWRlLm1kIgogICAgICBdLAogICAgICAiY29tcG9zZWRBbm5vdGF0aW9uc1Jlc29sdmVDeWNsZXNBbmRJZ25vcmVOZXN0ZWRGaXh0dXJlTGF5ZXJzIjogWwogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9zb3VyY2UvSmF2YVRlc3REZWNsYXJhdGlvbnMuamF2YSIsCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3NvdXJjZS9UZXN0TGF5ZXJSdWxlcy5qYXZhIiwKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIgogICAgICBdLAogICAgICAiZXhlY3V0YWJsZU1hdmVuQ2xhc3Nlc0hhdmVPbmVMYXllckFuZFRoZUd1aWRlTWF0Y2hlc1RoZWlyRGVjbGFyYXRpb25zIjogWwogICAgICAgICJhdGYtdGVzdC1hbmRyb2lkL3BvbS54bWwiLAogICAgICAgICJhdGYtdGVzdC1hbmRyb2lkL3NyYy8qKiIsCiAgICAgICAgImF0Zi10ZXN0cy9wb20ueG1sIiwKICAgICAgICAiYXRmLXRlc3RzL3NyYy8qKiIsCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvbWFpbi9qYXZhL2F0Zi90ZXN0cy9qdm0vQXRmSmF2YVNvdXJjZUludmVudG9yeS5qYXZhIiwKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc291cmNlL0phdmFUZXN0RGVjbGFyYXRpb25zLmphdmEiLAogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9zb3VyY2UvVGVzdExheWVyUnVsZXMuamF2YSIsCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3N1cHBvcnQvR292ZXJuYW5jZVByb2plY3QuamF2YSIsCiAgICAgICAgImF0Zi12YWxpZGF0aW9uL3BvbS54bWwiLAogICAgICAgICJhdGYtdmFsaWRhdGlvbi9zcmMvKioiLAogICAgICAgICJjb25maWcvYXRmLWdvdmVybmFuY2UtcG9saWN5Lmpzb24iLAogICAgICAgICJkb2NzL3Rlc3RpbmcvQVRGX1Rlc3RpbmdHdWlkZS5tZCIsCiAgICAgICAgImxpYi8qKiIsCiAgICAgICAgInBvbS54bWwiLAogICAgICAgICJyZWxlYXNlLXRvb2xzL3BvbS54bWwiLAogICAgICAgICJyZWxlYXNlLXRvb2xzL3NyYy8qKiIKICAgICAgXSwKICAgICAgInJlbGVhc2VUb29sc0lzSW5jbHVkZWRBc0FuRXhlY3V0YWJsZU1hdmVuT3duZXIiOiBbCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3N1cHBvcnQvR292ZXJuYW5jZVByb2plY3QuamF2YSIsCiAgICAgICAgImRvY3MvdGVzdGluZy9BVEZfVGVzdGluZ0d1aWRlLm1kIgogICAgICBdLAogICAgICAidGhlR3VpZGVNYXBzRXZlcnlHb3Zlcm5lZFNvdXJjZU1vZHVsZVdpdGhvdXRDbGFpbWluZ0JpbmFyeVNvdXJjZVN1aXRlcyI6IFsKICAgICAgICAiYXRmLXRlc3QtYW5kcm9pZC9wb20ueG1sIiwKICAgICAgICAiYXRmLXRlc3RzL3BvbS54bWwiLAogICAgICAgICJhdGYtdGVzdHMvc3JjL21haW4vamF2YS9hdGYvdGVzdHMvanZtL0F0ZkphdmFTb3VyY2VJbnZlbnRvcnkuamF2YSIsCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3N1cHBvcnQvR292ZXJuYW5jZVByb2plY3QuamF2YSIsCiAgICAgICAgImF0Zi12YWxpZGF0aW9uL3BvbS54bWwiLAogICAgICAgICJjb25maWcvYXRmLWdvdmVybmFuY2UtcG9saWN5Lmpzb24iLAogICAgICAgICJkb2NzL3Rlc3RpbmcvQVRGX1Rlc3RpbmdHdWlkZS5tZCIsCiAgICAgICAgImlvcy9wcm9qZWN0LnltbCIsCiAgICAgICAgInBvbS54bWwiLAogICAgICAgICJyZWxlYXNlLXRvb2xzL3BvbS54bWwiCiAgICAgIF0KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5Eb2N1bWVudGF0aW9uU3R5bGVHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgImV2ZXJ5T3duZXJSZWFkbWVVc2VzVGhlUmVuZGVyZXJOZXV0cmFsQXRmU3R5bGUiOiBbCiAgICAgICAgIlJFQURNRS5tZCIsCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvbWFpbi9qYXZhL2F0Zi90ZXN0cy9kb2N1bWVudGF0aW9uLyoqIiwKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAiY29uZmlnL2F0Zi1nb3Zlcm5hbmNlLXBvbGljeS5qc29uIiwKICAgICAgICAiZG9jcy8qKiIsCiAgICAgICAgInJlbGVhc2UvKioiLAogICAgICAgICJyZWxlYXNlL2luZGV4Lmpzb24iCiAgICAgIF0KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5Eb2N1bWVudGF0aW9uUHJvc2VHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgIm93bmVyUmVhZG1lc0tlZXBSYXBpZFNjYW5Qcm9zZVdpdGhpblRoZURvY3VtZW50ZWRMaW1pdCI6IFsKICAgICAgICAiUkVBRE1FLm1kIiwKICAgICAgICAiYXRmLXRlc3RzL3NyYy9tYWluL2phdmEvYXRmL3Rlc3RzL2RvY3VtZW50YXRpb24vKioiLAogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9zdXBwb3J0L0dvdmVybmFuY2VQcm9qZWN0LmphdmEiLAogICAgICAgICJjb25maWcvYXRmLWdvdmVybmFuY2UtcG9saWN5Lmpzb24iLAogICAgICAgICJkb2NzLyoqIiwKICAgICAgICAicmVsZWFzZS8qKiIsCiAgICAgICAgInJlbGVhc2UvaW5kZXguanNvbiIKICAgICAgXQogICAgfSwKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLmxhbmd1YWdlLkRvY3VtZW50YXRpb25UZXJtaW5vbG9neUdvdmVybmFuY2VUZXN0IjogewogICAgICAiZW5nbGlzaE9wZXJhdGlvbmFsVGVybXNTdGF5Q29uc2lzdGVudFdpdGhSZXZpZXdlZFZvY2FidWxhcnkiOiBbCiAgICAgICAgIlJFQURNRS5tZCIsCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvbWFpbi9qYXZhL2F0Zi90ZXN0cy9kb2N1bWVudGF0aW9uLyoqIiwKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAiY29uZmlnL2F0Zi1nb3Zlcm5hbmNlLXBvbGljeS5qc29uIiwKICAgICAgICAiZG9jcy8qKiIsCiAgICAgICAgInJlbGVhc2UvKioiLAogICAgICAgICJyZWxlYXNlL2luZGV4Lmpzb24iCiAgICAgIF0KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5Eb2N1bWVudGF0aW9uQXJjaGl2ZUdvdmVybmFuY2VUZXN0IjogewogICAgICAidHJhbnNsYXRlZFJlbGVhc2VHdWlkZXNSZXRhaW5UaGVPcmlnaW5hbERvY3VtZW50c0F0VGhlaXJQaW5uZWRHaXRDb21taXQiOiBbCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3N1cHBvcnQvR292ZXJuYW5jZVByb2plY3QuamF2YSIsCiAgICAgICAgInJlbGVhc2UvKioiLAogICAgICAgICJyZWxlYXNlL2luZGV4Lmpzb24iCiAgICAgIF0KICAgIH0sCiAgICAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5yZWxlYXNlLnJlcG9ydGluZy5SZWxlYXNlU3VpdGVSZXBvcnRpbmdHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgImFjdGl2ZUNvbXBvbmVudEFuZEUyZVN1aXRlc093bkRpc3RpbmN0SGFzaEJvdW5kRXh0ZW50UmVwb3J0cyI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2UvZG9jdW1lbnRhdGlvbi9yZWxlYXNlL3JlcG9ydGluZy8qKiIsCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3N1cHBvcnQvR292ZXJuYW5jZVByb2plY3QuamF2YSIsCiAgICAgICAgInJlbGVhc2UtdG9vbHMvY29uZmlnL3JlbGVhc2UtcGxhdGZvcm0tcmFnLXBvbGljeS5qc29uIiwKICAgICAgICAicmVsZWFzZS8qKiIsCiAgICAgICAgInJlbGVhc2UvaW5kZXguanNvbiIKICAgICAgXQogICAgfSwKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLnJlbGVhc2UuUmVsZWFzZVJhZ1BsYXRmb3JtR292ZXJuYW5jZVRlc3QiOiB7CiAgICAgICJnaXRodWJQdWJsaWNhdGlvblJlcXVpcmVzQm91bmRRdWFsaWZpY2F0aW9uQW5kQVNlcGFyYXRlUmVhZE9ubHlSb3RhdGlvblByZWZsaWdodCI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAiYXRmLXRlc3RzL3Rvb2xzL3B1Ymxpc2gtZ2l0aHViLXJlbGVhc2UubWpzIiwKICAgICAgICAiZG9jcy9wbGF0Zm9ybS9BVEZfUmVsZWFzZVJldGVudGlvbi5tZCIsCiAgICAgICAgInJlbGVhc2UtdG9vbHMvY29uZmlnL3JlbGVhc2UtcGxhdGZvcm0tcmFnLXBvbGljeS5qc29uIgogICAgICBdLAogICAgICAiY2hhbmdlUmlza1NlbGVjdHNDb3ZlcmFnZUluc3RlYWRPZlRoZVZlcnNpb25MYWJlbCI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAicmVsZWFzZS10b29scy9jb25maWcvcmVsZWFzZS1wbGF0Zm9ybS1yYWctcG9saWN5Lmpzb24iCiAgICAgIF0sCiAgICAgICJyYWdQbGFuU25hcHNob3RBbmRDb21wb25lbnREaWFnbm9zdGljc0FyZVBvcnRhYmxlIjogWwogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9zdXBwb3J0L0dvdmVybmFuY2VQcm9qZWN0LmphdmEiLAogICAgICAgICJyZWxlYXNlLXRvb2xzL2NvbmZpZy9yZWxlYXNlLXBsYXRmb3JtLXJhZy1wb2xpY3kuanNvbiIsCiAgICAgICAgInNjcmlwdHMvQXRmUXVhbGlmaWNhdGlvblNuYXBzaG90LnBzMSIsCiAgICAgICAgInNjcmlwdHMvcnVuLWNvbXBvbmVudC1zdWl0ZXMucHMxIgogICAgICBdLAogICAgICAiYXBrU2lnbmluZ0dhdGVEaXN0aW5ndWlzaGVzVGVzdERpc3RyaWJ1dGlvbkZyb21Qcm9kdWN0aW9uIjogWwogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9zdXBwb3J0L0dvdmVybmFuY2VQcm9qZWN0LmphdmEiLAogICAgICAgICJyZWxlYXNlLXRvb2xzL2NvbmZpZy9yZWxlYXNlLXBsYXRmb3JtLXJhZy1wb2xpY3kuanNvbiIKICAgICAgXSwKICAgICAgImFuZHJvaWRQYXNzQ2Fubm90U2F0aXNmeUFuRXhwbGljaXRJb3NDbGFpbSI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAicmVsZWFzZS10b29scy9jb25maWcvcmVsZWFzZS1wbGF0Zm9ybS1yYWctcG9saWN5Lmpzb24iCiAgICAgIF0sCiAgICAgICJtaXNzaW5nSW9zUmVjZWlwdFJlbWFpbnNOb3RSdW5BbmRBYnNlbnRJb3NUYXJnZXRSZW1haW5zTm90SW1wbGVtZW50ZWQiOiBbCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3N1cHBvcnQvR292ZXJuYW5jZVByb2plY3QuamF2YSIsCiAgICAgICAgInJlbGVhc2UtdG9vbHMvY29uZmlnL3JlbGVhc2UtcGxhdGZvcm0tcmFnLXBvbGljeS5qc29uIgogICAgICBdLAogICAgICAiY29tcG9uZW50QW5kRTJlUmVwb3J0c1VzZUF0ZkV4dGVudEFuZEtlZXBKVW5pdE9ubHlBc0FUZW1wb3JhcnlPcmFjbGUiOiBbCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3N1cHBvcnQvR292ZXJuYW5jZVByb2plY3QuamF2YSIsCiAgICAgICAgInJlbGVhc2UtdG9vbHMvY29uZmlnL3JlbGVhc2UtcGxhdGZvcm0tcmFnLXBvbGljeS5qc29uIgogICAgICBdLAogICAgICAiYm90aFF1YWxpZmljYXRpb25MYXVuY2hlcnNQcmVwYXJlT25seUV4dGVybmFsRXZpZGVuY2VSb290cyI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAiZG9jcy90ZXN0aW5nL2V4ZWN1dGlvbi9BVEZfUXVhbGlmaWNhdGlvbkV4ZWN1dGlvbi5tZCIsCiAgICAgICAgInJlbGVhc2UtdG9vbHMvY29uZmlnL3JlbGVhc2UtcGxhdGZvcm0tcmFnLXBvbGljeS5qc29uIiwKICAgICAgICAic2NyaXB0cy9BdGZMb2NhbFBhdGhzLnBzMSIsCiAgICAgICAgInNjcmlwdHMvcnVuLWF0Zi1nb3Zlcm5hbmNlLnBzMSIsCiAgICAgICAgInNjcmlwdHMvcnVuLWNvbXBvbmVudC1zdWl0ZXMucHMxIgogICAgICBdLAogICAgICAibGVnYWN5QXBrTWFuaWZlc3REb2VzTm90Q2xhaW1Jb3NTdXBwb3J0IjogWwogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9zdXBwb3J0L0dvdmVybmFuY2VQcm9qZWN0LmphdmEiLAogICAgICAgICJyZWxlYXNlLXRvb2xzL2NvbmZpZy9yZWxlYXNlLXBsYXRmb3JtLXJhZy1wb2xpY3kuanNvbiIKICAgICAgXSwKICAgICAgInJlbGVhc2VUaW1pbmdBbmRDbGVhbnVwUHJvb2ZTdGF5V2l0aFRoZVJlbGVhc2VPd25lcnMiOiBbCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3N1cHBvcnQvR292ZXJuYW5jZVByb2plY3QuamF2YSIsCiAgICAgICAgImRvY3MvcGxhdGZvcm0vQVRGX1JlbGVhc2VSZXRlbnRpb24ubWQiLAogICAgICAgICJkb2NzL3Rlc3RpbmcvZXhlY3V0aW9uL0FURl9RdWFsaWZpY2F0aW9uRXhlY3V0aW9uLm1kIiwKICAgICAgICAicmVsZWFzZS10b29scy9jb25maWcvcmVsZWFzZS1wbGF0Zm9ybS1yYWctcG9saWN5Lmpzb24iCiAgICAgIF0sCiAgICAgICJleGVjdXRhYmxlUmFnSXNSZWFkT25seUNpdGVkQW5kS2VlcHNVbmNoYW5nZWRBcHBsaWNhdGlvbkUyZUZyb3plbiI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAiYXRmLXRlc3RzL3Rvb2xzL2V2YWx1YXRlLXJlbGVhc2UtcmFnLm1qcyIsCiAgICAgICAgInJlbGVhc2UtdG9vbHMvY29uZmlnL3JlbGVhc2UtcGxhdGZvcm0tcmFnLXBvbGljeS5qc29uIgogICAgICBdLAogICAgICAiYW5VbnNjb3BlZENhbmRpZGF0ZUNhbm5vdFJlYWNoSHVtYW5SZXZpZXciOiBbCiAgICAgICAgImF0Zi10ZXN0cy9zcmMvdGVzdC9qYXZhL2F0Zi90ZXN0cy9nb3Zlcm5hbmNlL3N1cHBvcnQvR292ZXJuYW5jZVByb2plY3QuamF2YSIsCiAgICAgICAgInJlbGVhc2UtdG9vbHMvY29uZmlnL3JlbGVhc2UtcGxhdGZvcm0tcmFnLXBvbGljeS5qc29uIgogICAgICBdLAogICAgICAicmVsZWFzZVRvb2xzS2VlcEFzc2Vzc21lbnRTaWduaW5nUHVibGljYXRpb25BbmRTaW5nbGVQb2xpY3lPd25lcnNoaXBTZXBhcmF0ZSI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAicmVsZWFzZS10b29scy8qKiIsCiAgICAgICAgInJlbGVhc2UtdG9vbHMvY29uZmlnL3JlbGVhc2UtcGxhdGZvcm0tcmFnLXBvbGljeS5qc29uIgogICAgICBdLAogICAgICAiZXZlcnlEZWNsYXJlZEFwcGxpY2F0aW9uQW5kU2hhcmVkVWlDb2xsZWN0aW9uSXNJbmNsdWRlZEluUmVsZWFzZUV4dGVudEFuZFJhZyI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAiY29uZmlnL2dyYWRsZS1hcHAtY29sbGVjdGlvbnMucHJvcGVydGllcyIsCiAgICAgICAgImRvY3MvdGVzdGluZy9jb21wb25lbnRzL0FURl9HcmFkbGVDb21wb25lbnRzLm1kIiwKICAgICAgICAicmVsZWFzZS10b29scy9jb25maWcvcmVsZWFzZS1wbGF0Zm9ybS1yYWctcG9saWN5Lmpzb24iLAogICAgICAgICJzY3JpcHRzL0F0ZkNvbXBvbmVudFNlbGVjdGlvbi5wczEiCiAgICAgIF0sCiAgICAgICJjYW5kaWRhdGVMaWZlY3ljbGVLZWVwc0J1aWxkQW5kUHVibGljYXRpb25PdXRzaWRlUmFnQW5kUmVxdWlyZXNBbkV4YWN0TWFpblNuYXBzaG90IjogWwogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9zdXBwb3J0L0dvdmVybmFuY2VQcm9qZWN0LmphdmEiLAogICAgICAgICJyZWxlYXNlLXRvb2xzL2NvbmZpZy9yZWxlYXNlLXBsYXRmb3JtLXJhZy1wb2xpY3kuanNvbiIKICAgICAgXSwKICAgICAgIm9ubHlBbGxEZWNsYXJlZFBsYXRmb3Jtc0NhblJlYWNoSHVtYW5SZXZpZXdBbmROZXZlclB1Ymxpc2hlZCI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAicmVsZWFzZS10b29scy9jb25maWcvcmVsZWFzZS1wbGF0Zm9ybS1yYWctcG9saWN5Lmpzb24iCiAgICAgIF0sCiAgICAgICJjYXRhbG9nTWFuaWZlc3RBbmRQdWJsaWNWZXJzaW9uQ29uZmxpY3RCbG9ja3NIdW1hblJldmlldyI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAicmVsZWFzZS10b29scy9jb25maWcvcmVsZWFzZS1wbGF0Zm9ybS1yYWctcG9saWN5Lmpzb24iCiAgICAgIF0sCiAgICAgICJwb2xpY3lLZWVwc0FuZHJvaWRBbmRJb3NBcnRpZmFjdHNBbmROYXRpdmVHYXRlc0Rpc3RpbmN0IjogWwogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9zdXBwb3J0L0dvdmVybmFuY2VQcm9qZWN0LmphdmEiLAogICAgICAgICJkb2NzL3BsYXRmb3JtL0FURl9pT1NEZWxpdmVyeS5tZCIsCiAgICAgICAgInJlbGVhc2UtdG9vbHMvY29uZmlnL3JlbGVhc2UtcGxhdGZvcm0tcmFnLXBvbGljeS5qc29uIgogICAgICBdLAogICAgICAicmVsZWFzZUd1aWRlRXhwbGFpbnNUZW1wUXVhbGlmaWNhdGlvbkJlZm9yZVByb21vdGlvbkFuZENhbm9uaWNhbFJlcG9ydGluZyI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAiYXRmLXRlc3RzL3Rvb2xzL2V2YWx1YXRlLXJlbGVhc2UtcmFnLm1qcyIsCiAgICAgICAgImRvY3MvZmVlZGJhY2svUkVBRE1FLm1kIiwKICAgICAgICAiZG9jcy9wbGF0Zm9ybS9BVEZfQW5kcm9pZERlbGl2ZXJ5Lm1kIiwKICAgICAgICAiZG9jcy90ZXN0aW5nL0FURl9SZWxlYXNlUXVhbGlmaWNhdGlvbi5tZCIsCiAgICAgICAgImRvY3MvdGVzdGluZy9leGVjdXRpb24vQVRGX1F1YWxpZmljYXRpb25FeGVjdXRpb24ubWQiLAogICAgICAgICJkb2NzL3Rlc3RpbmcvZXhlY3V0aW9uL0FURl9SZWxlYXNlRXZpZGVuY2UubWQiLAogICAgICAgICJyZWxlYXNlLXRvb2xzL2NvbmZpZy9yZWxlYXNlLXBsYXRmb3JtLXJhZy1wb2xpY3kuanNvbiIsCiAgICAgICAgInNjcmlwdHMvcnVuLXdoaXN0LXJlc3BvbnNpdmUtc2FuaXR5LnBzMSIsCiAgICAgICAgInNjcmlwdHMvcnVuLXdoaXN0LXNpZ25lZC1lMmUucHMxIgogICAgICBdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24ubGlua3MuRG9jdW1lbnRhdGlvbkxpbmtHb3Zlcm5hbmNlVGVzdCI6IHsKICAgICAgImdvdmVybmVkTWFya2Rvd25LZWVwc1Jlc29sdmFibGVMb2NhbERlc3RpbmF0aW9uc0FuZEZyYWdtZW50cyI6IFsKICAgICAgICAiUkVBRE1FLm1kIiwKICAgICAgICAiYXRmLXRlc3RzL3NyYy9tYWluL2phdmEvYXRmL3Rlc3RzL2RvY3VtZW50YXRpb24vKioiLAogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9zdXBwb3J0L0dvdmVybmFuY2VQcm9qZWN0LmphdmEiLAogICAgICAgICJjb25maWcvYXRmLWdvdmVybmFuY2UtcG9saWN5Lmpzb24iLAogICAgICAgICJkb2NzLyoqIiwKICAgICAgICAicmVsZWFzZS8qKiIsCiAgICAgICAgInJlbGVhc2UvaW5kZXguanNvbiIKICAgICAgXQogICAgfSwKICAgICJhdGYudGVzdHMuZ292ZXJuYW5jZS5kb2N1bWVudGF0aW9uLnJlbGVhc2UuUmVsZWFzZUludGVncml0eUdvdmVybmFuY2VUZXN0IjogewogICAgICAicmVnaXN0ZXJlZFJlbGVhc2VzS2VlcFRoZWlyQWN0dWFsQXBrTWFuaWZlc3RQYXlsb2FkQW5kU3VjY2Vzc2Z1bEp1bml0UG9wdWxhdGlvbiI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAicmVsZWFzZS10b29scy9jb25maWcvcmVsZWFzZS1wbGF0Zm9ybS1yYWctcG9saWN5Lmpzb24iLAogICAgICAgICJyZWxlYXNlLyoqIiwKICAgICAgICAicmVsZWFzZS9pbmRleC5qc29uIgogICAgICBdCiAgICB9LAogICAgImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24ucmVsZWFzZS53ZWIuV2ViUmVsZWFzZURvc3NpZXJDb21wb25lbnRUZXN0IjogewogICAgICAiY3VycmVudFdlYkRvc3NpZXJIYXNPbmVJbGx1c3RyYXRlZEZsb3dBbmROb0NvbXBvbmVudENhcHR1cmVzIjogWwogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9kb2N1bWVudGF0aW9uL3JlbGVhc2UvcmFnL3Njb3BlL05vZGVSZWxlYXNlQ29udHJhY3RzLmphdmEiLAogICAgICAgICJhdGYtdGVzdHMvc3JjL3Rlc3QvamF2YS9hdGYvdGVzdHMvZ292ZXJuYW5jZS9zdXBwb3J0L0dvdmVybmFuY2VQcm9qZWN0LmphdmEiLAogICAgICAgICJhdGYtdGVzdHMvdG9vbHMvd2ViLXJlbGVhc2UtZG9zc2llci5tanMiLAogICAgICAgICJyZWxlYXNlL1dFQi8qKiIsCiAgICAgICAgInJlbGVhc2UvaW5kZXguanNvbiIKICAgICAgXSwKICAgICAgInBvcnRhYmxlV2ViSW52ZW50b3J5Q2hlY2tzSGFzaGVzUGF0aHNBbmRFdmlkZW5jZU93bmVyc2hpcCI6IFsKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2UvZG9jdW1lbnRhdGlvbi9yZWxlYXNlL3JhZy9zY29wZS9Ob2RlUmVsZWFzZUNvbnRyYWN0cy5qYXZhIiwKICAgICAgICAiYXRmLXRlc3RzL3NyYy90ZXN0L2phdmEvYXRmL3Rlc3RzL2dvdmVybmFuY2Uvc3VwcG9ydC9Hb3Zlcm5hbmNlUHJvamVjdC5qYXZhIiwKICAgICAgICAiYXRmLXRlc3RzL3Rvb2xzL3dlYi1yZWxlYXNlLWRvc3NpZXIubWpzIiwKICAgICAgICAiYXRmLXRlc3RzL3Rvb2xzL3dlYi1yZWxlYXNlLWRvc3NpZXIudGVzdC5tanMiCiAgICAgIF0KICAgIH0KICB9Cn0K",
+  "checkpointSha256" : "10cc186d4fc8a206b4601f880fabbdacba3c6fbdcd20b12feba78d97f6ae3b84"
+}
