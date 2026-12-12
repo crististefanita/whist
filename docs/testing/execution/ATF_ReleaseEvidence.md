@@ -242,3 +242,32 @@ Politica de calificare citește ora UTC a observației, cu milisecunde și sufix
 | Artefacte și probe fixate prin hash | Fără termen cronologic | Când se schimbă octeții, sursa, scenariul sau identitatea cerută. APK-ul, semnătura, rapoartele, capturile și chitanța unei descărcări istorice păstrează valoarea de audit. |
 
 Verificați ferestrele în [politica executabilă](../../../release-tools/config/release-platform-rag-policy.json). RAG verifică din nou prospețimea inventarului GitHub la finalul evaluării curente și păstrează revalidarea istorică prin verdictul original și dovezile fixate.
+
+<a id="web-verdict-evidence"></a>
+
+## Dovezile verdictului Web
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    TAG["Recipisă de publicare"] -->|fixează publicarea| CHECK["Verifică legarea dovezilor"]
+    PLAN["Execuție originală și mediu"] -->|fixează observațiile| CHECK
+    CHECK -->|admite raportul| RESTORE["Verdict browser"]
+    CHECK -->|detectează diferențe| STOP["BLOCKED"]
+```
+
+<details>
+<summary><strong>Legendă — verdict și dovezi Web</strong></summary>
+
+- `OPEN` păstrează publicarea și observațiile istorice.
+- `BROWSER_QUALIFIED` cere recipisa sigilată a testului E2E principal și comparații originale reușite.
+
+</details>
+
+| Dovadă | Admitere |
+| --- | --- |
+| Publicare | Recipisă înregistrată cu `PASS`, commit sursă și rularea workflow. Verificați ID-ul buildului când există. Dovada calificată pentru browser leagă și URL-ul. |
+| Recipisă browser | `WHIST_WEB_BROWSER_EXECUTION` schema 1 leagă ID-ul raportului, verdictul, commitul validatorului, SHA-256 al raportului și SHA-256 al recipisei de publicare. |
+| Execuție originală | Sigilați pașii originali și fiecare comparație așteptată și observată. Înregistrați numele browserului, versiunea, platforma și modul. |
+
+[Validatorul dosarului](../../../atf-tests/tools/web-release-dossier.mjs) · [Dosarul Web păstrat](../../../release/WEB/README.md)

@@ -88,6 +88,34 @@ Declarația RAG-37 de mai jos rămâne acoperire de regresie întreținută; rez
 
 ```yaml
 testChanges:
+  - id: WHIST-RAG-RESTORE-WEB-EN
+    status: ACTIVE
+    base: 49434073e5247614b3041a735bf10d716fdc3c00
+    expires: 2027-01-12
+    reason: Reconstruiți intrările RAG octet cu octet din sursa publicată și cereți dovezi originale pentru verdictul Web.
+    proof: 'node --test atf-tests/tools/release-git-snapshot.test.mjs atf-tests/tools/web-release-dossier.test.mjs'
+    paths:
+      - atf-tests/tools/git-snapshot-blobs.mjs
+      - atf-tests/tools/release-git-snapshot.test.mjs
+      - atf-tests/tools/verify-release-git-snapshot.mjs
+      - atf-tests/tools/web-release-dossier.mjs
+      - atf-tests/tools/web-release-dossier.test.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-RAG-RESTORE-WEB-RO
+    status: ACTIVE
+    base: 003f8f9ee3b89d2cf8e538ff1d82501bd69ed32e
+    expires: 2027-01-12
+    reason: Reconstruiți intrările RAG octet cu octet din sursa publicată și cereți dovezi originale pentru verdictul Web.
+    proof: 'node --test atf-tests/tools/release-git-snapshot.test.mjs atf-tests/tools/web-release-dossier.test.mjs'
+    paths:
+      - atf-tests/tools/git-snapshot-blobs.mjs
+      - atf-tests/tools/release-git-snapshot.test.mjs
+      - atf-tests/tools/verify-release-git-snapshot.mjs
+      - atf-tests/tools/web-release-dossier.mjs
+      - atf-tests/tools/web-release-dossier.test.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
   - id: WHIST-0296-CATALOG-DECISIONS-EN
     status: ACTIVE
     base: eb3e203b203b68c6c929ba237b516747c96f4b2d
@@ -381,6 +409,7 @@ Separarea sursei native de validator aparține [contractului de calificare](../t
 - Lansatorul determinist: [recuperarea probelor statice](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) și [recuperarea invocărilor](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java).
 - Pilotul de rutare: [legarea încercării](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) și [reluarea din checkpointul nativ](../testing/execution/ATF_QualificationExecution.md#oprirea-și-reluarea-pilotului).
 - Pilotul de verdict Windows: [recuperarea etapelor](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) și [recuperarea după oprirea forțată](../governance/ATF_TestChangesBaseline.md#rag-21-hard-stop-proof).
+- Reluare după publicare în Windows. Reconstruiți sursa verificată din Git și admiteți dosarul păstrat. Reluați aceeași observație pentru a executa etapele de verdict rămase. [Contractul de recuperare](../testing/execution/ATF_QualificationExecution.md#restore-qualified-source-for-rag)
 
 </details>
 

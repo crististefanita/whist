@@ -123,13 +123,13 @@ flowchart LR
 
 ### SPEC-04 Legarea verdictelor de execuțiile observate
 
-Dosarul Web verifică integritatea fișierelor. Validatorul acceptă și o înregistrare de publicare absentă, o identitate a mediului de execuție absentă sau înlocuirea commitului publicat. Poate accepta `BROWSER_QUALIFIED` după eliminarea identității mediului de execuție. [Validatorul dosarului](../../atf-tests/tools/web-release-dossier.mjs) · [Indexul Web](../../release/WEB/README.md)
+Validatorul Web leagă acum publicarea de recipisa care califică rularea în browser. Dosarul Web păstrat rămâne `OPEN` pentru comparația APK/Chrome. [Contractul dovezilor Web](../testing/execution/ATF_ReleaseEvidence.md#web-verdict-evidence)
 
-Raportul opțional de reguli marchează individual drept PASS cazurile XML omise și folosește o descriere fixă a politicii seriilor. [Generatorul opțional al raportului de reguli](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java)
-
-- Cere înregistrarea originală a execuției, identitatea sursei, mediul și rezultatul pentru fiecare rol calificat. Leagă-le de octeții raportului și de publicarea calificată. Distinge în index sursa curentă, publicarea verificată și dovada reutilizată.
-- Adaugă controale de componentă pentru înregistrare absentă, commit înlocuit și calificare fără identitatea mediului de execuție. La depășirea timpului unei acțiuni, păstrează în audit pasul eșuat, ultima stare observată și cauza originală.
-- Păstrează verdictul original al invocării, inclusiv SKIP, în raportul opțional de reguli. Descrie profilul de reguli din rulare și demonstrează că rezultatele mixte PASS și SKIP se reconciliază cu totalurile suitei.
+| Criteriu | Stare |
+| --- | --- |
+| Publicare, mediu și execuție originală | Controalele au respins recipisele absente, commiturile înlocuite, rapoartele schimbate și pașii originali eșuați. |
+| Acțiune cu timp depășit | Păstrați pasul eșuat, ultima observație și cauza originală. |
+| Raportul opțional de reguli | Păstrați `SKIP` din XML și reconciliați rezultatele mixte cu totalurile suitei. Extrageți profilul de reguli din rulare. [Generatorul de reguli](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
 
 <details>
 <summary><strong>Revizuirea curentă a dovezilor pentru funcții</strong></summary>

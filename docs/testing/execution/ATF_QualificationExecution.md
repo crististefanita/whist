@@ -170,19 +170,49 @@ flowchart LR
 
 **Observație GitHub expirată.** Pentru un verdict gata de revizie care include `GITHUB_RETENTION`, reluarea verifică din nou termenul observației. Dacă a expirat, [colectați o observație proaspătă](../ATF_ReleaseQualification.md#retenția-pe-github-după-publicare) și porniți o rulare externă nouă. Fișierul de observație face parte din identitatea intrărilor rulării inițiale.
 
-<details>
-<summary><strong>Comenzi — pregătirea și reluarea pilotului Windows</strong></summary>
+<a id="restore-qualified-source-for-rag"></a>
 
-- Folosiți un checkout curat la un commit fixat, o copie externă a pilotului cu SDK-ul fixat și un director extern gol pentru fiecare probă.
-- Pentru repetarea unui experiment încheiat, folosiți o rădăcină nouă. Pentru continuare, păstrați aceeași rădăcină și transmiteți `--resume`.
-- Fixați candidatul original, copia surselor și planul de calificare. Păstrați toate argumentele de intrare la fiecare reluare.
-- Adăugați `--github-retention-file` pentru un dosar publicat și `--maven` pentru a selecta alt executabil Maven.
+#### Reconstruirea sursei publicate
+
+Folosiți dosarul păstrat pentru a relua RAG dintr-un spațiu curat. [Verificatorul instantaneului Git](../../../atf-tests/tools/verify-release-git-snapshot.mjs) restaurează fișierele calificate într-un director extern nou.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    TAG["Tag calificat"] -->|citește obiectele Git| CHECK["Verifică octeții"]
+    PLAN["Inventar și rețetă EOL"] -->|fixează octeții| CHECK
+    CHECK -->|admite toate fișierele| RESTORE["Instantaneu sursă extern"]
+    CHECK -->|detectează diferențe| STOP["BLOCKED"]
+```
+
+<details>
+<summary><strong>Legendă — reconstrucție din Git</strong></summary>
+
+- Rezolvați local tagul calificat înainte de reconstrucție. Tagul fixează commitul sursă, iar inventarul fixează fiecare fișier.
+- Rețeta EOL reface terminatorii de linie calificați. Dacă octeții diferă, destinația rămâne absentă.
+- Instantaneul alimentează pilotul de verdict. Verificarea publicării și retenției citește dosarul păstrat.
+
+</details>
+
+| Rulare | Intrări necesare |
+| --- | --- |
+| Rulare nouă | Folosiți un checkout curat și copiați pilotul din acel checkout, cu SDK-ul fixat. Verificarea octeților include terminatorii de linie. |
+| Reluare | Păstrați directorul extern al rulării și căile de intrare. Adăugați `--resume`. |
+| Dosar publicat | Adăugați `--github-retention-file` cu o observație proaspătă. Folosiți `--maven` când Maven se află în afara căii implicite. |
+
+<details>
+<summary><strong>Comenzi — reconstrucția și reluarea pilotului Windows</strong></summary>
 
 ```powershell
+$Verifier = Join-Path $ProjectRoot 'atf-tests/tools/verify-release-git-snapshot.mjs'
+node $Verifier --repo $ProjectRoot --candidate $CandidateDir `
+  --recipe (Join-Path $CandidateDir 'reports/diagnostics/source-reconstruction.json') `
+  --restore-source $SourceSnapshotDir --output $SnapshotReceipt
+
 $Recovery = Join-Path $PilotRoot 'release-recovery.mjs'
 $RagInputs = @('--run-root', $VerdictRun, '--project-root', $ProjectRoot,
   '--candidate-dir', $CandidateDir, '--source-root', $SourceSnapshotDir,
-  '--plan-file', $QualificationPlan)
+  '--plan-file', $QualificationPlan, '--github-retention-file', $RetentionReceipt)
 node $Recovery @RagInputs --stop-after admit-evidence
 node $Recovery @RagInputs --resume --stop-after evaluate
 node $Recovery @RagInputs --resume

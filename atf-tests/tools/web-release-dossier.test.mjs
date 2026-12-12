@@ -24,14 +24,25 @@ function fixture(t){
  for(const name of ['component','e2e','governance','reference','diagnostics']){fs.mkdirSync(path.join(root,name));fs.writeFileSync(path.join(root,name,'README.md'),'# Synthetic fixture index');}
  const reports=[{id:'COMPONENT',category:'component',path:'component/report.html',role:'REUSED',result:'PASS',scope:'Synthetic schema fixture, not a product execution',validatorCommit:'a'.repeat(40)},
   {id:'FLOW',category:'e2e',path:'e2e/report.html',role:'PRIMARY',result:'PASS',scope:'Synthetic schema fixture, not an actual browser journey',validatorCommit:'b'.repeat(40)}];
- const index={schemaVersion:1,kind:'WHIST_WEB_TEST_DOSSIER',state:'BROWSER_QUALIFIED',publication:{url:'https://example.invalid/game/',sourceCommit:'c'.repeat(40)},reports,integrity:[]};
+ const index={schemaVersion:1,kind:'WHIST_WEB_TEST_DOSSIER',state:'BROWSER_QUALIFIED',publication:{url:'https://example.invalid/game/',sourceCommit:'c'.repeat(40),receipt:'e2e/published.json'},reports,integrity:[]};
  const save=()=>fs.writeFileSync(path.join(root,'index.json'),JSON.stringify(index));
  const add=(name,body)=>{const bytes=Buffer.from(body);fs.writeFileSync(path.join(root,name),bytes);const row={path:name,bytes:bytes.length,sha256:hash(bytes)},old=index.integrity.findIndex(n=>n.path===name);if(old>=0)index.integrity[old]=row;else index.integrity.push(row);save();};
  add('component/report.html','<div id="dashboard-view"></div><table class="helm-validation-table"></table>');
  add('e2e/report.html','<div id="dashboard-view"></div><table class="helm-validation-table">TABLE-STEP-1 data:image/png;base64,iVBORw0KGgo=</table>');
+ const putJson=(name,value)=>add(name,JSON.stringify(value));
+ const sha=name=>index.integrity.find(row=>row.path===name).sha256;
+ const publication={status:'PASS',url:index.publication.url,sourceCommit:index.publication.sourceCommit,workflowRun:11};
+ putJson(index.publication.receipt,publication);
+ const flow=reports[1];flow.receipt='e2e/witness.json';
+ const observations=[{id:'one-hand',status:'PASS',steps:[{id:'observed-exit',status:'PASS',assertions:[{expected:'complete',observed:'complete',passed:true}]}]}];
+ putJson('e2e/original.json',observations);
+ const execution={schemaVersion:1,kind:'WHIST_WEB_BROWSER_EXECUTION',reportId:flow.id,status:'PASS',validatorCommit:flow.validatorCommit,
+  reportSha256:sha(flow.path),sourceCommit:index.publication.sourceCommit,publicationReceiptSha256:sha(index.publication.receipt),
+  runtime:{browser:'Chrome',version:'130.0',platform:'Android 15',mode:'device'},observations:'e2e/original.json',observationsSha256:sha('e2e/original.json')};
+ putJson(flow.receipt,execution);
  fs.writeFileSync(path.join(root,'README.md'),'# Synthetic fixture\n\n[Component](component/report.html)\n[Flow](e2e/report.html)');
  fs.writeFileSync(path.join(project,'release/index.json'),JSON.stringify({webDossier:'WEB/index.json'}));
- return {project,root,index,save,add};
+ return {project,root,index,save,add,putJson,sha,flow,publication,execution,observations};
 }
 test('a registered portable dossier preserves component and E2E ownership without changing Android versions',t=>{
  const f=fixture(t),actual=verifyWebDossier(f.project);assert.equal(actual.status,'PASS');assert.equal(actual.primaryE2e,1);assert.equal(actual.reports,2);
@@ -74,4 +85,30 @@ test('foreign proof identity, unknown files and unindexed reports cannot pass',t
  const f=fixture(t);f.index.reports[0].proof='component/proof.json';f.add('component/proof.json',JSON.stringify({identity:{commit:'d'.repeat(40)},reportSha256:f.index.integrity[0].sha256}));assert.throws(()=>verifyWebDossier(f.project),/PROOF/);
  const x=fixture(t);fs.writeFileSync(path.join(x.root,'unregistered.log'),'noise');assert.throws(()=>verifyWebDossier(x.project),/UNREGISTERED_FILE/);
  const y=fixture(t);y.add('reference/extra.html','unindexed');assert.throws(()=>verifyWebDossier(y.project),/UNREGISTERED_REPORT/);
+});
+
+test('the publication lookup is mandatory and binds the commit even while the dossier is open',t=>{
+ const f=fixture(t);f.index.state='OPEN';f.save();assert.equal(verifyWebDossier(f.project).state,'OPEN');
+ const original=f.index.publication.receipt;delete f.index.publication.receipt;f.save();
+ assert.throws(()=>verifyWebDossier(f.project),/PUBLICATION_RECEIPT/);
+ f.index.publication.receipt=original;f.index.publication.sourceCommit='d'.repeat(40);f.save();
+ assert.throws(()=>verifyWebDossier(f.project),/PUBLICATION_BINDING/);
+});
+
+test('browser qualification requires the sealed original execution and its runtime',t=>{
+ const f=fixture(t);assert.equal(verifyWebDossier(f.project).state,'BROWSER_QUALIFIED');
+ const original=f.flow.receipt;delete f.flow.receipt;f.save();
+ assert.throws(()=>verifyWebDossier(f.project),/EXECUTION_RECEIPT/);
+ f.flow.receipt=original;delete f.execution.runtime;f.putJson(original,f.execution);
+ assert.throws(()=>verifyWebDossier(f.project),/RUNTIME/);
+});
+
+test('re-sealing a replacement publication, report or failing run does not qualify',t=>{
+ const a=fixture(t);a.publication.workflowRun=12;a.putJson(a.index.publication.receipt,a.publication);
+ assert.throws(()=>verifyWebDossier(a.project),/EXECUTION_BINDING/);
+ const b=fixture(t);b.add(b.flow.path,fs.readFileSync(path.join(b.root,b.flow.path),'utf8')+'changed');
+ assert.throws(()=>verifyWebDossier(b.project),/EXECUTION_BINDING/);
+ const c=fixture(t);c.observations[0].steps[0].assertions[0].passed=false;c.putJson(c.execution.observations,c.observations);
+ c.execution.observationsSha256=c.sha(c.execution.observations);c.putJson(c.flow.receipt,c.execution);
+ assert.throws(()=>verifyWebDossier(c.project),/ORIGINAL_EXECUTION/);
 });

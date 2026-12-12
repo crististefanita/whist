@@ -4,7 +4,7 @@ import path from 'node:path';
 import {test} from 'node:test';
 import {inputFingerprint, strictJson} from './evaluate-release-rag.mjs';
 import {checkout} from './release-git-fixture.mjs';
-import {verifyGitSnapshot} from './verify-release-git-snapshot.mjs';
+import {restoreGitSnapshot, verifyGitSnapshot} from './verify-release-git-snapshot.mjs';
 
 test('a remote-only tag blocks before source reconstruction and resumes after local resolution', async t => {
   const f = await checkout(t, {mixed: true});
@@ -97,4 +97,29 @@ test('cleanup refuses a stale verdict or changed published report', async t => {
   const invalid = await verifyGitSnapshot(f);
   assert.equal(invalid.cleanupEligible, false);
   assert.match(invalid.problems[0].reason, /CLEANUP_GIT_PAYLOAD_HASH.*report.html/);
+});
+
+test('restores the qualified bytes from Git into a new external input directory', async t => {
+  const f = await checkout(t, {mixed: true});
+  const recipe = await verifyGitSnapshot(f);
+  const destination = path.join(path.dirname(f.repository), 'restored');
+  const inputs = {repository: f.repository, candidate: f.candidate, prior: recipe};
+  const result = await restoreGitSnapshot(inputs, destination);
+  assert.equal(result.status, 'PASS');
+  assert.equal(result.inputCount, 2);
+  assert.equal(result.cleanupEligible, false);
+  assert.deepEqual((await fs.readdir(destination)).sort(), ['README.md', 'lib.txt']);
+  assert.equal(await fs.readFile(path.join(destination, 'README.md'), 'utf8'), 'test\r\nSecond line\n');
+  assert.equal(await fs.readFile(path.join(destination, 'lib.txt'), 'utf8'), 'lib\n');
+  await assert.rejects(restoreGitSnapshot(inputs, destination), /RESTORE_TARGET_EXISTS/);
+  await assert.rejects(restoreGitSnapshot(inputs, path.join(f.repository, 'owned')), /RESTORE_PERIMETER/);
+});
+
+test('a rejected reconstruction leaves no ready source directory', async t => {
+  const f = await checkout(t, {contentChanged: true});
+  const parent = path.dirname(f.repository), destination = path.join(parent, 'restored');
+  const result = await restoreGitSnapshot({repository: f.repository, candidate: f.candidate}, destination);
+  assert.equal(result.status, 'BLOCKED');
+  assert.equal(result.problems[0].reason, 'GIT_BYTES_DIFFER');
+  assert.ok(!(await fs.readdir(parent)).some(name => name === 'restored' || name.startsWith('.whist-sources-')));
 });
