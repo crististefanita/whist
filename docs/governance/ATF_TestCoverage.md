@@ -16,9 +16,14 @@ Exception handling is outside the [JaCoCo branch counter](https://www.jacoco.org
 
 The Maven [coverage profile](../../pom.xml) follows the repository model of attaching one agent to one reused Surefire fork per module. The Gradle engine retains its own [coverage task](../../whist-lab-app/game-core/build.gradle).
 
+<details>
+<summary><strong>Measure coverage for the selected tests</strong></summary>
+
 ```powershell
 mvn -Pcoverage-audit -pl atf-tests -am "-Dtest=$testSelector" '-Dsurefire.failIfNoSpecifiedTests=false' verify
 ```
+
+</details>
 
 - Run from a fresh external source snapshot. Keep the exact selector, source identity and JUnit results with each cohort.
 - Retain `target/coverage/jacoco.exec` and `target/coverage/report` per executed Maven module. XML and CSV support comparison, and the HTML is the reader view.

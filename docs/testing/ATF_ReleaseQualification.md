@@ -298,6 +298,9 @@ The [Android delivery guide](../platform/ATF_AndroidDelivery.md#source-and-evide
 
 From any directory, with the checkout selected by its module path or `ATF_PROJECT_ROOT`, and candidate, source, plan and verdict outside the checkout:
 
+<details>
+<summary><strong>Run RAG before promotion</strong></summary>
+
 ```powershell
 pwsh -NoProfile -File .\release-tools\scripts\Invoke-ReleaseRag.ps1 `
   -ProjectRoot $ProjectRoot `
@@ -306,6 +309,8 @@ pwsh -NoProfile -File .\release-tools\scripts\Invoke-ReleaseRag.ps1 `
   -PlanFile $QualificationPlan `
   -VerdictFile $VerdictFile
 ```
+
+</details>
 
 The adapter calls the existing Node evaluator and then the independent Java `RagAdvisoryGate`. It accepts only `READY_FOR_HUMAN_REVIEW` or `BLOCKED`; qualification, signing, promotion and publication remain separate operations.
 
@@ -322,9 +327,14 @@ Before withdrawal, check [kept downloads and editions](../platform/ATF_ReleaseRe
 - Finish payload edits and push the final catalog and manifests before collection. The collector seals their bytes against local `origin/main`, requires the same remote commit and rechecks the seal after observation.
 - Use `GH_TOKEN` or `GITHUB_TOKEN` with draft access. The collector reads all release pages, including drafts, plus every tag and asset.
 
+<details>
+<summary><strong>Collect GitHub retention evidence</strong></summary>
+
 ```powershell
 node .\atf-tests\tools\collect-github-release-retention.mjs $ProjectRoot $GithubRetentionFile
 ```
+
+</details>
 
 - Pass that observation through `--github-retention-file $GithubRetentionFile`. `GITHUB_RETENTION` requires exactly the two indexed versions, tags at their declared source commits, and exact APK/checksum assets with matching name, URL, size and downloaded SHA-256.
 - The collector writes the inventory in a new external file and reports deviations as `BLOCKED`. If access or collection fails, the diagnosis identifies the step, and the evaluator asks for a full observation.
@@ -339,11 +349,16 @@ The release check expects English documentation on `main` and its Romanian count
 - Commit the two editions, fetch `main_RO`, and run the paired inspection below. After editorial review, record its `review` object in `config/documentation-editions.json`.
 - The `DOCUMENTATION_EDITIONS` check blocks qualification when a counterpart is missing or the inventories differ from the reviewed hashes. Review changes to meaning against the owning code or test.
 
+<details>
+<summary><strong>Inspect and verify the documentation editions</strong></summary>
+
 ```powershell
 git fetch origin main_RO
 node atf-tests/tools/documentation-editions.mjs inspect . HEAD origin/main_RO
 node atf-tests/tools/documentation-editions.mjs verify . HEAD
 ```
+
+</details>
 
 ### Evidence freshness
 

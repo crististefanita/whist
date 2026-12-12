@@ -156,9 +156,14 @@ The Gradle table describes default-build modules and direct dependencies between
 
 From the repository root, use Java 21, PowerShell 7 and Node.js. The quick collection prepares an isolated run and checks rules and public contexts; consult the collection guide before choosing broader regression, device or research work.
 
+<details>
+<summary><strong>Run the Quick collection</strong></summary>
+
 ```powershell
 .\scripts\run-whist-collection.ps1 -Collection quick
 ```
+
+</details>
 
 <details>
 <summary><strong>Technology stack — runtime, reporting and verification</strong></summary>

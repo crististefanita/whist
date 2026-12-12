@@ -85,9 +85,14 @@ flowchart LR
 
 Use PowerShell 7, JDK 21, Maven and Git. Choose a new external run directory and an external Maven repository dedicated to cooperating quality runs. Paths are caller configuration, not project constants.
 
+<details>
+<summary><strong>Run the isolated Maven audit</strong></summary>
+
 ```powershell
 .\scripts\run-code-quality.ps1 -RunRoot $auditRun -MavenRepository $qualityCache
 ```
+
+</details>
 
 - The [launcher](../../../scripts/run-code-quality.ps1) snapshots source inputs without private signing material, compiles once, runs focused quality components and generates native reports.
 - The [process adapter](../../../scripts/AtfCodeQualityProcess.ps1) owns each Maven JVM, UTF-8 argument transport, external temporary files, logs, heap budget and deadline; it does not set global JVM injection variables.
@@ -107,9 +112,14 @@ The native reader checks full Checkstyle and CPD file inventories, SpotBugs main
 
 Configure the Android SDK for the declared platform, an external Gradle user home and a Maven cache containing the pinned Java reader dependencies. Use a new external run directory.
 
+<details>
+<summary><strong>Run the Gradle audit without a device</strong></summary>
+
 ```powershell
 .\scripts\run-gradle-code-quality.ps1 -RunRoot $auditRun -GradleUserHome $gradleCache -MavenRepository $qualityCache -AndroidSdk $androidSdk
 ```
+
+</details>
 
 - The [Gradle launcher](../../../scripts/run-gradle-code-quality.ps1) freezes the same source inventory and compiles owned tasks with the pinned wrapper.
 - The task graph admits compilation and its prerequisites. It rejects test execution, APK packaging, installation and signing.

@@ -168,11 +168,16 @@ Claim traceability follows `claim → live source → owning document → test o
 
 [Launcher](../../scripts/run-documentation-governance.ps1) accepts the explicit root of the project and one or more documents. Omitting `-File` checks the complete inventory. API Java and suite use the same [rules](../../atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java).
 
+<details>
+<summary><strong>Check selected files with the documentation CLI</strong></summary>
+
 ```powershell
 .\scripts\run-documentation-governance.ps1 -ProjectRoot $ProjectRoot -File @(
     'README.md', 'docs/governance/ATF_Documentation.md'
 ) -Json
 ```
+
+</details>
 
 - The paths are relative to the project. The inventory includes every Markdown file outside generated directories. Explicit selection rejects external paths, indirect paths, and generated files.
 - The launcher requires JDK 21, cached Jackson/SnakeYAML dependencies and the pinned Governance Kit/Core JARs in `lib/`. `-MavenCache` selects the local repository, and `-ScratchRoot` indicates an existing external directory for compilation. The launch uses the cache for reading and compiles only the necessary CLI sources.
