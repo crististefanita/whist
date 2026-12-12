@@ -170,19 +170,49 @@ flowchart LR
 
 **Expired GitHub observation.** For a ready verdict that includes `GITHUB_RETENTION`, resume checks the observation deadline again. [Collect a fresh observation](../ATF_ReleaseQualification.md#retention-on-github-after-publication) and start a new external run if it expires. The observation file is part of the original run’s input binding.
 
-<details>
-<summary><strong>Commands — prepare and resume the Windows pilot</strong></summary>
+<a id="restore-qualified-source-for-rag"></a>
 
-- Use a clean checkout at a fixed commit, an external copy of the pilot with its pinned SDK, and an empty external run directory for each sample.
-- To repeat a completed experiment, use a new root. To continue it, keep the same root and pass `--resume`.
-- Pin the original candidate, source snapshot and qualification plan. Keep all input arguments stable across restarts.
-- Add `--github-retention-file` for a published dossier and `--maven` to select a different Maven executable.
+#### Restore a published source snapshot
+
+Use the retained release to replay RAG from a clean workspace. The [Git snapshot verifier](../../../atf-tests/tools/verify-release-git-snapshot.mjs) restores qualified files into a new external directory.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    TAG["Qualified tag"] -->|reads Git blobs| CHECK["Verify exact bytes"]
+    PLAN["Input inventory and EOL recipe"] -->|pins bytes| CHECK
+    CHECK -->|admits all files| RESTORE["External source snapshot"]
+    CHECK -->|detects mismatch| STOP["BLOCKED"]
+```
+
+<details>
+<summary><strong>Legend — reconstruction from Git</strong></summary>
+
+- Resolve the qualified tag locally before restoration. The tag pins the source commit and the inventory pins each file.
+- The EOL recipe restores qualified line endings. A mismatch leaves the destination absent.
+- The snapshot feeds the verdict pilot. The publication and retention checks still read the retained dossier.
+
+</details>
+
+| Run | Required inputs |
+| --- | --- |
+| New run | Use a clean project checkout and copy the pilot from that exact checkout with its locked SDK. Byte comparison covers line endings. |
+| Resume | Keep the external run root and all input paths. Add `--resume`. |
+| Published dossier | Add `--github-retention-file` with a fresh observation. Use `--maven` when Maven is outside the default path. |
+
+<details>
+<summary><strong>Commands — restore and resume the Windows pilot</strong></summary>
 
 ```powershell
+$Verifier = Join-Path $ProjectRoot 'atf-tests/tools/verify-release-git-snapshot.mjs'
+node $Verifier --repo $ProjectRoot --candidate $CandidateDir `
+  --recipe (Join-Path $CandidateDir 'reports/diagnostics/source-reconstruction.json') `
+  --restore-source $SourceSnapshotDir --output $SnapshotReceipt
+
 $Recovery = Join-Path $PilotRoot 'release-recovery.mjs'
 $RagInputs = @('--run-root', $VerdictRun, '--project-root', $ProjectRoot,
   '--candidate-dir', $CandidateDir, '--source-root', $SourceSnapshotDir,
-  '--plan-file', $QualificationPlan)
+  '--plan-file', $QualificationPlan, '--github-retention-file', $RetentionReceipt)
 node $Recovery @RagInputs --stop-after admit-evidence
 node $Recovery @RagInputs --resume --stop-after evaluate
 node $Recovery @RagInputs --resume

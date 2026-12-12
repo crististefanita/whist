@@ -28,7 +28,7 @@ export function trackedEntries(root, commit, prefix = '') {
     if (!prefix && name.startsWith('release/')) continue;
     const fields = /^(100644|100755) blob ([0-9a-f]{40}) +([0-9]+)$/.exec(record.slice(0, split));
     // Non-file entries remain visible in the inventory and block the verification.
-    entries.set(name, fields ? {id: fields[2], bytes: Number(fields[3])} : null);
+    entries.set(name, fields ? {mode: fields[1], id: fields[2], bytes: Number(fields[3])} : null);
   }
   return entries;
 }

@@ -242,3 +242,32 @@ Freshness policy reads UTC timestamps with milliseconds and a `Z` suffix. Expiry
 | Hash-pinned artifacts and evidence | No time-only expiry | Reverify when bytes, sources, scenario or required identity changes. APKs, signatures, reports, captures and historical download receipts retain their audit value. |
 
 The [executable policy](../../../release-tools/config/release-platform-rag-policy.json) defines these windows. RAG rechecks GitHub inventory freshness at the end of current evaluation; historical revalidation uses the original verdict and pinned evidence.
+
+<a id="web-verdict-evidence"></a>
+
+## Web verdict evidence
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    TAG["Publication receipt"] -->|pins publication| CHECK["Verify evidence binding"]
+    PLAN["Original execution and runtime"] -->|pins observations| CHECK
+    CHECK -->|admits the report| RESTORE["Browser verdict"]
+    CHECK -->|detects mismatch| STOP["BLOCKED"]
+```
+
+<details>
+<summary><strong>Legend — Web verdict and evidence</strong></summary>
+
+- `OPEN` retains the historical publication and observations.
+- `BROWSER_QUALIFIED` requires a sealed browser receipt for the primary E2E and passing original comparisons.
+
+</details>
+
+| Evidence | Admission |
+| --- | --- |
+| Publication | Registered receipt with `PASS`, source commit and workflow run. Match the build ID when present. Qualified browser evidence also binds the URL. |
+| Browser receipt | `WHIST_WEB_BROWSER_EXECUTION` schema 1 binds report ID, verdict, validator commit, report SHA-256 and publication receipt SHA-256. |
+| Original execution | Seal the original steps and each expected and observed comparison. Record browser name, version, platform and mode. |
+
+[Dossier verifier](../../../atf-tests/tools/web-release-dossier.mjs) · [Retained Web dossier](../../../release/WEB/README.md)

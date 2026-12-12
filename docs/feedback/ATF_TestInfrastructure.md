@@ -123,13 +123,13 @@ flowchart LR
 
 ### SPEC-04 Bind report verdicts to observed executions
 
-The Web dossier verifies payload integrity. Its verifier also accepts a missing publication receipt, a missing runtime identity or a substituted publication commit. It can accept `BROWSER_QUALIFIED` with the runtime identity removed. [Dossier verifier](../../atf-tests/tools/web-release-dossier.mjs) · [Web evidence index](../../release/WEB/README.md)
+The Web validator now binds the publication and the qualifying browser receipt. The retained Web dossier remains `OPEN` for the APK/Chrome comparison. [Web evidence contract](../testing/execution/ATF_ReleaseEvidence.md#web-verdict-evidence)
 
-The optional rules report maps skipped XML cases to individual PASS verdicts and still uses a fixed description of the series policy. [Optional rules publisher](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java)
-
-- Require the original execution receipt, source identity, environment and outcome for each qualifying role. Bind those to the report bytes and to the publication being qualified. Distinguish current source, verified publication and reused evidence in the index.
-- Add component controls for a missing receipt, a substituted commit and qualification without runtime identity. Preserve the failed in-flight step, its last observed state and the original cause in the audit when an action times out.
-- Preserve the original invocation verdict, including SKIP, in the optional rules report. Describe the rules profile taken from the run and prove that mixed PASS and SKIP results reconcile with the suite totals.
+| Criterion | Status |
+| --- | --- |
+| Publication, runtime and original execution | Verified by rejection controls for missing receipts, substituted commits, changed reports and failing original steps. |
+| Action timeout | Keep the failed step, last observation and original cause. |
+| Optional rules report | Preserve XML `SKIP` and reconcile mixed results with suite totals. Derive the rules profile from the run. [Rules publisher](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
 
 <details>
 <summary><strong>Current capability evidence review</strong></summary>
