@@ -28,4 +28,21 @@ jobs:
       - name: Test the comparator
         run: node --test atf-tests/tools/documentation-editions.test.mjs atf-tests/tools/check-current-documentation-editions.test.mjs
       - name: Verify the current English and Romanian pair
-        run: node atf-tests/tools/check-current-documentation-editions.mjs . origin/main origin/main_RO
+        shell: bash
+        run: |
+          evidence="$RUNNER_TEMP/whist-documentation-editions"
+          mkdir -p "$evidence"
+          status=0
+          node atf-tests/tools/check-current-documentation-editions.mjs . origin/main origin/main_RO \
+            > "$evidence/verdict.json" 2> "$evidence/diagnostics.txt" || status=$?
+          printf '%s\n' "$status" > "$evidence/exit-code.txt"
+          cat "$evidence/verdict.json"
+          cat "$evidence/diagnostics.txt" >&2
+          exit "$status"
+      - name: Retain the exact pair verdict
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: whist-documentation-editions-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/whist-documentation-editions/
+          if-no-files-found: error
