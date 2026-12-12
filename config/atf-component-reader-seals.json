@@ -198,7 +198,7 @@
     "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java": "0e61e6795d8f51a9af6617596e945837d9f8ccd50b3cf628757c9eff1519613f",
     "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java": "9d9640e0acf81e12471dfb0beb84fb61bb24192e6356a6fb39da4ccff8e22ae1",
     "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java": "9ace279fb633dde37d1479a5aabeb9922b0c8a0b009b76cec60841145405e3db",
-    "atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java": "465adc68f95db7c3bb8e74287cf256ce5e16502591de6e82c02a76ceba89e6b7",
+    "atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java": "2ff941677f6bca942b8d384672dc1fdcf8875bac75bdc2e64be2b8b39d0ec305",
     "atf-tests/src/test/java/atf/tests/governance/configuration/ConfigurationLocationComponentTest.java": "b3afc4dd24a6c0b29d4ef865a9635967a0a08386f15f539e4e5c5591be5f00cc",
     "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationAnchorGovernanceTest.java": "db6a8ae811ba345c35300f75df77b221da632b0d0cd238aa03e5fbed4346f4ac",
     "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationArchiveGovernanceTest.java": "83aa580eb5c265a4750a0e1d691c9682cd0e0b4db6622e228185c0da96995884",

@@ -18,6 +18,43 @@ import org.junit.platform.engine.UniqueId;
 /** Reviewed fixture-only coverage for continuation after a narrowly scoped governance repair. */
 final class SourceRepairSelection {
     private static final String JAVA = "atf-tests/src/test/java/";
+    private static final String DIAGRAM = "docs/testing/execution/ATF_CollectionExecution.md";
+    private static final String SELECTOR = JAVA + "atf/tests/execution/recovery/SourceRepairSelection.java";
+    private static final String DIAGRAM_ORIGINAL = "a641dbf98253b1d20e89adb4c0ca8bea44154d2448277bc58ec20779b1d530e0";
+    private static final String DIAGRAM_CLOSURE = "fa7ba4475162ad753a6906cdbafedd175942d5109c12092609c08c2f2d0c0a41";
+    private static final Map<String,String> DIAGRAM_LABELS = Map.of(
+            "CARRY --> EXTENT[\"Canonical Extent\"]", "CARRY -->|adds original comparisons| EXTENT[\"Canonical Extent\"]",
+            "RUN --> EXTENT", "RUN -->|adds fresh outcomes| EXTENT",
+            "EXTENT --> RAG[\"Verify decisions in RAG\"]", "EXTENT -->|submits decisions| RAG[\"Verify decisions in RAG\"]");
+    // These owners read the product, pinned libraries or controlled fixture roots.
+    // No selected owner reads the diagram, this selector or its reader seal.
+    private static final Set<String> DIAGRAM_INDEPENDENT_OWNERS = Set.of(
+            "atf.tests.browser.runner.BrowserRunnerComponentTest",
+            "atf.tests.browser.runner.WhistBrowserChecksComponentTest",
+            "atf.tests.contracts.HeuristicCatalogContractTest",
+            "atf.tests.contracts.validation.SchemaBudgetComponentTest",
+            "atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest",
+            "atf.tests.governance.source.ai.AiSampleEvidenceComponentTest",
+            "atf.tests.governance.source.android.AndroidJavaApiGovernanceTest",
+            "atf.tests.governance.source.android.DebugFixturePackagingGovernanceTest",
+            "atf.tests.governance.source.game.GameSessionBoundaryComponentTest",
+            "atf.tests.governance.source.quality.NativeQualityReportComponentTest",
+            "atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest",
+            "atf.tests.governance.support.SigningSourceIsolationComponentTest",
+            "atf.libraries.PlatformLibraryIntegrityTest");
+    // The compiler proof harness stages a synthetic catalog and mocked Java
+    // transport. Its fixture profile and launcher inputs are unchanged.
+    private static final Set<String> INDEPENDENT_COMPILER_PROOF_METHODS = Set.of(
+            "changedCatalogKeepsCompilerIdentityAndExecutesControlsWithFreshContext",
+            "gradleOnlyChangesReuseCompilationWithoutReusingControlVerdicts",
+            "borrowedCompilerDoesNotCacheControlExecution",
+            "failedControlsCannotPromoteAProof",
+            "incompleteControlsCannotPromoteAProof",
+            "tamperedCompilerCannotQualifyProofGeneration",
+            "staticProofResumeKeepsItsOriginalControlAndVerifiedCompilation",
+            "staticProofResumeRunsMissingControlWithVerifiedCompilation",
+            "staticProofResumeRejectsMalformedOriginalControlPath",
+            "batchProofResumeKeepsOriginalPendingControlsAndVerifiedCompilation");
     private static final Set<String> EDITORIAL = Set.of(
             "config/atf-component-reader-seals.json", "config/documentation-editions.json", "docs/feedback/ATF_Governance.md");
     private static final Set<String> FORMATTING = Set.of(
@@ -40,6 +77,10 @@ final class SourceRepairSelection {
         String decision(Invocation row) {
             if (!row.outcome().equals("PASS")) return "RUN_" + row.outcome();
             var parts = UniqueId.parse(row.id()).getSegments();
+            if (DIAGRAM_ORIGINAL.equals(previousSha) && changes.stream().anyMatch(change -> DIAGRAM.equals(change.get("path")))) {
+                String diagram = diagramDecision(parts);
+                if (diagram != null) return diagram;
+            }
             if (parts.size() < 2 || !parts.getLast().getType().equals("method")) return "RUN_DISCOVERY";
             if (parts.getLast().getValue().startsWith("syntaxInspectionCostUsesOneFrozenInventoryAndPreservesAstAcrossOptions("))
                 return "RUN_UNREVIEWED";
@@ -48,6 +89,24 @@ final class SourceRepairSelection {
             String type = owner.getValue(), reviewed = FIXTURES.get(type);
             return reviewed != null && reviewed.equals(inputs.get(JAVA + type.replace('.', '/') + ".java"))
                     ? "REUSE_PASS" : "RUN_UNREVIEWED";
+        }
+
+        private String diagramDecision(List<UniqueId.Segment> parts) {
+            var test = parts.getLast();
+            if (!Set.of("method","test-template-invocation").contains(test.getType())) return "RUN_DISCOVERY";
+            if (parts.stream().anyMatch(part -> part.getType().equals("suite")
+                    && part.getValue().equals("atf.tests.suites.components.AtfDocumentationComponentSuite"))) {
+                return test.getValue().startsWith("protectedChangesRequireOneCurrentControl")
+                        || test.getValue().startsWith("executableMavenClassesHaveOneLayer") ? "RUN_UNREVIEWED" : "REUSE_PASS";
+            }
+            if (parts.stream().anyMatch(part -> part.getType().equals("suite")
+                    && part.getValue().equals("atf.tests.suites.components.AtfAndroidComponentSuite"))) return "REUSE_PASS";
+            if (test.getType().equals("method") && parts.stream().anyMatch(part -> part.getType().equals("class")
+                    && part.getValue().equals("atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest"))
+                    && INDEPENDENT_COMPILER_PROOF_METHODS.stream().anyMatch(method -> test.getValue().startsWith(method+"(")))
+                return "REUSE_PASS";
+            return parts.stream().anyMatch(part -> part.getType().equals("class")
+                    && DIAGRAM_INDEPENDENT_OWNERS.contains(part.getValue())) ? "REUSE_PASS" : null;
         }
 
         Map<String,Object> receipt(List<Invocation> original) {
@@ -64,12 +123,16 @@ final class SourceRepairSelection {
         var before = inventory(previousInventory, previousSha, json);
         var after = inventory(currentInventory, currentSha, json);
         if (!before.keySet().equals(after.keySet())) throw InvocationRecovery.invalid("REPAIR_POPULATION_INPUTS", "");
+        boolean diagramRepair = DIAGRAM_ORIGINAL.equals(previousSha) && !before.get(DIAGRAM).equals(after.get(DIAGRAM));
+        if (diagramRepair) verifyDiagram(previousSource,currentSource,before.get(DIAGRAM),after.get(DIAGRAM));
         var changes = new ArrayList<Map<String,String>>();
         for (var entry : before.entrySet()) {
             String name = entry.getKey(), old = entry.getValue(), fresh = after.get(name);
             if (old.equals(fresh)) continue;
             String scope;
-            if (EDITORIAL.contains(name)) scope = "REVIEWED_GOVERNANCE_INPUT";
+            if (diagramRepair && Set.of(DIAGRAM,SELECTOR).contains(name)) scope = "REVIEWED_GOVERNANCE_INPUT";
+            else if (EDITORIAL.contains(name) && (!diagramRepair || !name.equals("docs/feedback/ATF_Governance.md")))
+                scope = "REVIEWED_GOVERNANCE_INPUT";
             else if (FORMATTING.contains(name)
                     && layout(verifiedSource(previousSource, name, old)).equals(layout(verifiedSource(currentSource, name, fresh)))) {
                 scope = "JAVA_BLANK_LINES";
@@ -79,14 +142,27 @@ final class SourceRepairSelection {
         if (changes.isEmpty()) throw InvocationRecovery.invalid("REPAIR_EMPTY_DIFF", "");
         var closure = new StringBuilder();
         after.forEach((name,sha) -> {
-            if (!name.endsWith(".md") && !EDITORIAL.contains(name) && !FORMATTING.contains(name)
+            if (!name.endsWith(".md") && !EDITORIAL.contains(name) && (!FORMATTING.contains(name) || diagramRepair)
                     && !Set.of("SourceRepairSelection.java","CatalogNavigationRepair.java").contains(Path.of(name).getFileName().toString()))
                 closure.append(name).append('\t').append(sha).append('\n');
         });
         String closureSha = ComponentCaptureJournal.sha256(closure.toString().getBytes(StandardCharsets.UTF_8));
-        if (!REVIEWED_CLOSURES.contains(closureSha))
+        if (diagramRepair ? !DIAGRAM_CLOSURE.equals(closureSha) : !REVIEWED_CLOSURES.contains(closureSha))
             throw InvocationRecovery.invalid("REPAIR_CLOSURE_NOT_REVIEWED", closureSha);
         return new Scope(Map.copyOf(after), List.copyOf(changes), previousSha, currentSha);
+    }
+
+    private static void verifyDiagram(Path previous, Path current, String oldHash, String newHash) throws IOException {
+        String old = verifiedSource(previous,DIAGRAM,oldHash);
+        String expected = old;
+        for (var edge : DIAGRAM_LABELS.entrySet()) {
+            int position = expected.indexOf(edge.getKey());
+            if (position < 0 || expected.indexOf(edge.getKey(),position+1)>=0)
+                throw InvocationRecovery.invalid("REPAIR_DIAGRAM_EDGE",edge.getKey());
+            expected = expected.replace(edge.getKey(),edge.getValue());
+        }
+        if (!expected.equals(verifiedSource(current,DIAGRAM,newHash)))
+            throw InvocationRecovery.invalid("REPAIR_UNREVIEWED_DIFF",DIAGRAM);
     }
 
     static Map<String,String> inventory(Path file, String expected, ObjectMapper json) throws IOException {

@@ -259,9 +259,9 @@ flowchart LR
     ORIGINAL["Published originals"] -->|verify hashes| REVIEW["Reviewed source and catalog"]
     REVIEW -->|unchanged dependencies| CARRY["Carry original PASS"]
     REVIEW -->|affected or failed| RUN["Execute selected JUnit IDs"]
-    CARRY --> EXTENT["Canonical Extent"]
-    RUN --> EXTENT
-    EXTENT --> RAG["Verify decisions in RAG"]
+    CARRY -->|adds original comparisons| EXTENT["Canonical Extent"]
+    RUN -->|adds fresh outcomes| EXTENT
+    EXTENT -->|submits decisions| RAG["Verify decisions in RAG"]
 ```
 
 <details>
