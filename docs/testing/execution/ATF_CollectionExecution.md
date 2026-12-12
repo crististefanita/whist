@@ -248,6 +248,8 @@ flowchart LR
 
 The initial profile covers ledger and review metadata plus empty-line-only corrections to the two reviewed launcher files. Live source scans and dynamic cases rerun. RAG checks the sealed `attempts/source-repair.json` against the source, original checkpoint and reconciled invocation IDs.
 
+<a id="reuse-published-documentation-observations"></a>
+
 ## Reuse published documentation observations
 
 The published component archive contains the original checkpoint, captures, execution receipt and Extent report. Check the archive against the published manifest before extracting it into an external workspace.
