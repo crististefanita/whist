@@ -82,12 +82,43 @@ The RAG-37 declaration below remains maintained regression coverage; candidate-s
 - **Closed — Windows evaluator handoff within RAG-21.** Resume preserves a verdict written before receipt 02, keeps receipt 01 and runs only evaluation and verification. [Resume contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 - **Closed — RAG-21 attempt initialization.** A missing `run.json` blocks resume before any stage command. A second initialization preserves the existing receipt chain. [Resume contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 - **RAG-21 invocation decisions.** Evidence admission binds the published checkpoint and report to the reviewed candidate. The evaluator derives each reuse, affected and failure decision from the original JUnit identity and rejects a substituted decision. [Published invocation selection](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
+- **RAG-21 checkout line endings.** The catalog comparison recognizes the LF and CRLF forms of the same ownership bytes. Source reconstruction and admission retain byte-level verification. [Recovery contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 
 <details>
 <summary><strong>Test change admission for these controls</strong></summary>
 
 ```yaml
 testChanges:
+  - id: WHIST-OWNERSHIP-METHOD-REVIEW-EN
+    status: ACTIVE
+    base: 20296bc64f664ab128fedbacde7b379f13a20597
+    expires: 2027-01-12
+    reason: Preserve ownership through LF and CRLF and review documentation methods before execution.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/atf-component-ownership.mjs
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-OWNERSHIP-METHOD-REVIEW-RO
+    status: ACTIVE
+    base: a8eb857b648cf2f15a0e524f3296de2a32de7161
+    expires: 2027-01-12
+    reason: Preserve ownership through LF and CRLF and review documentation methods before execution.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/atf-component-ownership.mjs
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
   - id: WHIST-PUBLISHED-DOCS-RECOVERY-EN
     status: ACTIVE
     base: 969fd83152aaf5eac858bd457f2480790f769130

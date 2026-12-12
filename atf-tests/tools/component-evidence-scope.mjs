@@ -1,4 +1,4 @@
-import {atfGroups, atfOwnershipCompatible, hasAtfCollections} from './atf-component-ownership.mjs';
+import {atfGroups, atfOwnershipCompatible, atfOwnershipPath, hasAtfCollections} from './atf-component-ownership.mjs';
 import {atfDependencySelection} from './atf-component-dependencies.mjs';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
@@ -164,6 +164,7 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs,
   }
   const compatible = atfOwnershipCompatible(releaseInputs, executionInputs);
   const classified = changed.map(file => {
+    if (file === atfOwnershipPath && compatible) return {file, groups: []};
     let groups = file === gameCoreBuild && rulesBaselineSha256 && executionInputs.get(file) === rulesBaselineSha256
       ? ['whist-lab-app-rules', 'atf-tests'] : affectedGroups(file);
     if (modern) {

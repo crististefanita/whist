@@ -130,6 +130,8 @@ node $Shadow --resume $Checkpoint @Inputs
 
 ### Exercise recovery on the read-only RAG verdict
 
+The component ownership catalog accepts its exact LF and CRLF checkout forms for dependency selection. Source and receipt admission still compare the original byte hashes. A catalog content change invalidates ownership reuse and the graph keeps the blocked verdict in the attempt history.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR

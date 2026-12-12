@@ -18,6 +18,20 @@ const baseline = new Map([[atfOwnershipPath, ownership], ['README.md', 'a'.repea
 const current = new Map([...baseline, ['README.md', 'b'.repeat(64)]]);
 const extent = '<html><img src="data:image/png;base64,AA=="></html>';
 
+test('checkout line endings preserve ownership while changed catalog bytes invalidate it', async () => {
+  const text = await fs.readFile(new URL('../../config/atf-component-collections.json', import.meta.url), 'utf8');
+  const lf = text.replaceAll('\r\n', '\n');
+  const withLf = new Map([...baseline, [atfOwnershipPath, digest(lf)]]);
+  const withCrlf = new Map([...current, [atfOwnershipPath, digest(lf.replaceAll('\n', '\r\n'))]]);
+  for (const [candidate, previous] of [[withLf, withCrlf], [withCrlf, withLf]]) {
+    assert.deepEqual(deriveReleaseTestScope(previous, candidate, atfGroups).runComponentGroups, ['atf-tests-documentation']);
+    assert.deepEqual(componentEvidenceScope('atf-tests-provenance', candidate, previous).changed,
+      ['README.md', atfOwnershipPath]);
+  }
+  const edited = new Map([...withLf, [atfOwnershipPath, digest(lf + '\n')]]);
+  assert.deepEqual(deriveReleaseTestScope(withCrlf, edited, atfGroups).runComponentGroups, atfGroups);
+});
+
 test('documentation-only selection runs one primary owner without replaying launcher fixtures', () => {
   const scope = deriveReleaseTestScope(baseline, current, [...atfGroups, 'atf-validation', 'atf-test-android']);
   assert.deepEqual(scope.runComponentGroups, ['atf-tests-documentation']);

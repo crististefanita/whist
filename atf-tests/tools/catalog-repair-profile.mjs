@@ -37,6 +37,22 @@ export function publishedSourceSeal(inputs) {
     .map(name=>name+'\t'+inputs.get(name)+'\n').join(''));
 }
 
+export function reviewPublishedMethods(methodInputs, before, after) {
+  const paths = [...new Set([...before.keys(), ...after.keys()])];
+  const changes = paths.filter(file => before.get(file) !== after.get(file)).sort();
+  return Object.entries(methodInputs).flatMap(([owner, methods]) => Object.entries(methods).map(([method, inputs]) => {
+    const declaration = `atf-tests/src/test/java/${owner.replaceAll('.', '/')}.java`;
+    if (!before.has(declaration) || !after.has(declaration) || !Array.isArray(inputs) || !inputs.length
+        || inputs.some(input => typeof input !== 'string' || !/^[\w./-]+(?:\/\*\*)?$/u.test(input)
+          || input.startsWith('/') || input.split('/').includes('..'))) throw Error('COMPONENT_METHOD_INPUTS: ' + owner + '#' + method);
+    const observed = [declaration, ...inputs];
+    const matches = (file, input) => input.endsWith('/**') ? file.startsWith(input.slice(0, -2)) : file === input;
+    if (observed.some(input => !paths.some(file => matches(file, input))))
+      throw Error('COMPONENT_METHOD_INPUT_MISSING: ' + owner + '#' + method);
+    return {owner, method, inputs: observed, changed: changes.filter(file => observed.some(input => matches(file, input)))};
+  }));
+}
+
 export function readPublishedRotation(bytes, original, source, checkpointSha256, reportSha256, sealBytes) {
   const profile=readCatalogRepairProfile(bytes,source.sourceSet);
   const review=profile.publishedRotation;

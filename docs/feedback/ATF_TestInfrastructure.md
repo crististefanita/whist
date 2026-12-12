@@ -52,6 +52,7 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 ## OPS-02 Preserve component evidence across continuation
 
 - **Published catalog rotation.** The 0.29.7 dossier carries all 210 documentation observations with their originals. Future candidates admit the checkpoint and compare the reviewed source and catalog before dispatch. [Published invocation selection](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
+- **Method dependencies from 0.29.8.** The earlier rotation left 36 documentation methods unreviewed. The method review binds their declarations and observed files before launch. The next dossier records which dependencies changed and which PASS observations it carried. [Method review](../testing/execution/ATF_CollectionExecution.md#review-the-unresolved-methods-before-junit)
 
 - **Catalog dependency review.** Of the 75 previously unreviewed static or parameterized PASS, 63 can carry original comparisons. Eleven read the changed catalog and one checks the live Git review. The previous failure still executes. [Reviewed catalog scope](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
 
