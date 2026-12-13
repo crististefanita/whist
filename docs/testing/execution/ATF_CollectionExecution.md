@@ -367,8 +367,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă · Corecție și reluare</strong></summary>
 
-- Domeniul verificat este corpul unei singure metode JUnit de documentație. Catalogul, bibliotecile și restul declarației rămân identice.
-- Revizia numește metoda, cititorii afectați, hash-urile inventarelor, checkpointul și raportul original. Capturile PASS trebuie să treacă admiterea.
+- Domeniul verificat este corpul unui singur test JUnit de documentație, fără parametri. Catalogul, bibliotecile și restul declarației rămân identice.
+- Revizia numește metoda, cititorii afectați, hash-urile inventarelor, checkpointul și raportul original. Capturile PASS trebuie să treacă admiterea. Sigiliile cititorilor folosesc LF pentru fișiere LF și CRLF.
 - Recipisa din directorul colecției are prioritate pentru originalele publicate. Un hash greșit sau un diff în afara domeniului oprește reluarea declarată.
 
 </details>

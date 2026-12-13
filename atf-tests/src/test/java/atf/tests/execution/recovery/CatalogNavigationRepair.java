@@ -23,6 +23,7 @@ final class CatalogNavigationRepair {
     static final String SUITE = "atf.tests.suites.components.AtfDocumentationComponentSuite";
     private static final String STRATEGY = "- [Shared testing strategy](../../../docs/testing/README.md)";
     static final String PROFILE_PATH = "config/atf-catalog-repair-profile.json";
+    static final String READER_SEALS_PATH = "config/atf-component-reader-seals.json";
 
     record Scope(String sourceSha, String beforeSha, String afterSha, String previousInventory,
                  List<Map<String,String>> changes, Profile profile) {
@@ -188,7 +189,9 @@ final class CatalogNavigationRepair {
         if (!before.containsKey(declaration) || before.get(declaration).equals(after.get(declaration)))
             throw InvocationRecovery.invalid("DRAFT_CORRECTION_DECLARATION",declaration);
 
-        String readerSeals = "config/atf-component-reader-seals.json";
+        String oldCode = SourceRepairSelection.verifiedSource(oldRoot,declaration,before.get(declaration));
+        String newCode = SourceRepairSelection.verifiedSource(newRoot,declaration,after.get(declaration));
+        String readerSeals = READER_SEALS_PATH;
         var allowed = Set.of(declaration,PROFILE_PATH,readerSeals,"config/documentation-editions.json");
         var changes = new ArrayList<Map<String,String>>();
         for (var entry : before.entrySet()) {
@@ -202,11 +205,13 @@ final class CatalogNavigationRepair {
             var newSeals = json.readTree(SourceRepairSelection.verifiedSource(newRoot,readerSeals,after.get(readerSeals)));
             if (!(oldSeals.path("readerSeals") instanceof ObjectNode known) || !known.has(declaration))
                 throw InvocationRecovery.invalid("DRAFT_CORRECTION_READERS",declaration);
-            known.put(declaration,after.get(declaration));
+            String previousReaderHash = ComponentCaptureJournal.sha256(oldCode.replace("\r\n","\n").getBytes(StandardCharsets.UTF_8));
+            String currentReaderHash = ComponentCaptureJournal.sha256(newCode.replace("\r\n","\n").getBytes(StandardCharsets.UTF_8));
+            if (!known.path(declaration).asText().equals(previousReaderHash))
+                throw InvocationRecovery.invalid("DRAFT_CORRECTION_READERS",declaration);
+            known.put(declaration,currentReaderHash);
             if (!oldSeals.equals(newSeals)) throw InvocationRecovery.invalid("DRAFT_CORRECTION_READERS",declaration);
         }
-        String oldCode = SourceRepairSelection.verifiedSource(oldRoot,declaration,before.get(declaration));
-        String newCode = SourceRepairSelection.verifiedSource(newRoot,declaration,after.get(declaration));
         if (!outsideTestBody(oldCode,owner,method).equals(outsideTestBody(newCode,owner,method)))
             throw InvocationRecovery.invalid("DRAFT_CORRECTION_BODY",declaration);
         byte[] raw = Files.readAllBytes(oldInventory);
