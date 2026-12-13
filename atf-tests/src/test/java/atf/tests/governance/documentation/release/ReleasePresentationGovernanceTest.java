@@ -37,13 +37,47 @@ class ReleasePresentationGovernanceTest {
         int releases = 0;
         for (var folder : ReleaseArtifactCatalog.folders(root)) {
             var validation = JSON.readTree(folder.resolve("release-validation.json").toFile());
-            var presentation = JSON.readTree(folder.resolve("release-presentation.json").toFile());
             String version = validation.required("release").required("versionName").asText();
             String publicationState = validation.path("publication").path("state").asText();
             boolean sitePublished = publicationState.equals("PUBLISHED_SITE");
             boolean publishedRecord = Files.isRegularFile(folder.resolve("github-release.json"))
                     || sitePublished && Files.isRegularFile(folder.resolve("reports/distribution-verification.json"));
             boolean prepared = ReleaseHandoffState.prepared(validation, publishedRecord);
+            var presentationPath = folder.resolve("release-presentation.json");
+            JsonNode presentation;
+            if (Files.exists(presentationPath)) {
+                presentation = JSON.readTree(presentationPath.toFile());
+            } else {
+                AuditedAssertions.assertEquals("PUBLISHED", publicationState,
+                        "Only the published GitHub notes format can use the sealed manifest");
+                byte[] notesBytes = Files.readAllBytes(folder.resolve("release-notes.md"));
+                String notes = new String(notesBytes,java.nio.charset.StandardCharsets.UTF_8).replace("\r\n","\n");
+                AuditedAssertions.assertTrue(notes.startsWith("# Whist Lab " + version + "\n"),
+                        "Missing presentation requires canonical publisher notes");
+                String notesSha256 = java.util.HexFormat.of().formatHex(
+                        java.security.MessageDigest.getInstance("SHA-256").digest(notesBytes));
+                AuditedAssertions.assertTrue(java.util.stream.StreamSupport.stream(
+                        validation.required("integrity").required("files").spliterator(), false)
+                        .anyMatch(row -> row.path("path").asText().equals("release-notes.md")
+                                && row.path("sha256").asText().equals(notesSha256)
+                                && row.path("bytes").asLong() == notesBytes.length),
+                        "Release notes match the sealed payload");
+                var changes = Pattern.compile("(?ms)^## (?:Changes|Schimbări)[^\n]*\n(.*?)(?=^## |\\z)").matcher(notes);
+                AuditedAssertions.assertTrue(changes.find(), "The canonical notes declare changes");
+                var canonical = JSON.createObjectNode().put("version",version).put("mode","changes")
+                        .put("evidenceUrl", validation.required("publication").required("evidenceUrl").asText());
+                var points = canonical.putArray("points");
+                changes.group(1).lines().filter(line -> line.startsWith("- ")).forEach(line -> points.add(line.substring(2)));
+                String target = validation.required("publication").required("targetUrl").asText();
+                AuditedAssertions.assertEquals(repository + "/releases/download/v" + version + "/WhistLab-" + version + ".apk",
+                        target, "The canonical target is the registered release asset");
+                var destinations = LINKS.matcher(notes).results().map(link -> link.group(2)).toList();
+                AuditedAssertions.assertTrue(destinations.contains(target)
+                        && destinations.contains(target + ".sha256")
+                        && destinations.stream().noneMatch(url -> url.endsWith(".apk") && !url.equals(target)),
+                        "The canonical notes point to this APK and its checksum");
+                presentation = canonical;
+            }
             String evidence = ReleaseHandoffState.evidence(presentation, repository, version, prepared);
             if (prepared) {
                 String asset = repository + "/releases/download/v" + version + "/WhistLab-" + version + ".apk";
@@ -249,7 +283,7 @@ class ReleasePresentationGovernanceTest {
         String result = atf.tests.governance.documentation.release.rag.scope.NodeReleaseContracts.runNode(
                 List.of("node", "--input-type=module", "-e", program,
                         root.resolve("atf-tests/tools/release-notes-layout.mjs").toUri().toString(), markdown),
-                root, java.time.Duration.ofSeconds(15));
+                root);
         AuditedAssertions.assertEquals(edition.points().size(), JSON.readTree(result).required("changeCount").asInt(),
                 "Current publication preserves the declared change count");
         AuditedAssertions.assertTrue(markdown.contains("](" + edition.evidence() + ")"),

@@ -147,9 +147,9 @@ final class CatalogNavigationRepair {
         return ComponentCaptureJournal.sha256(seal.toString().getBytes(StandardCharsets.UTF_8));
     }
 
-    record Draft(Profile profile, String previousSha, String currentSha, String previousInventory, List<Map<String,String>> changes) {
+    record Draft(Profile profile, String previousSha, String currentSha, String previousInventory, List<Map<String,String>> changes, String group) {
         Map<String,Object> receipt(List<Invocation> original) {
-            return Map.of("schemaVersion",1,"kind","COMPONENT_DRAFT_DOCUMENTATION_REUSE","previousSourceSha256",previousSha,
+            return Map.of("schemaVersion",1,"kind","COMPONENT_DRAFT_DOCUMENTATION_REUSE","group",group==null ? "" : group,"previousSourceSha256",previousSha,
                     "currentSourceSha256",currentSha,"changes",changes,"profileBase64",profile.originalBase64(),
                     "previousInventoryBase64",previousInventory,
                     "decisions",original.stream().map(row -> Map.of("id",row.id(),"decision",profile.decision(row))).toList());
@@ -165,25 +165,32 @@ final class CatalogNavigationRepair {
 
     static Draft verifyDraft(Path oldRoot, Path newRoot, Path oldRun, Path currentInventory, JsonNode previous,
                              JsonNode current, InvocationRecovery.Plan plan, ObjectMapper json) throws IOException {
+        return verifyDraft(oldRoot,newRoot,oldRun,currentInventory,previous,current,plan,json,null,null);
+    }
+
+    static Draft verifyDraft(Path oldRoot, Path newRoot, Path oldRun, Path currentInventory, JsonNode previous,
+                             JsonNode current, InvocationRecovery.Plan plan, ObjectMapper json, String suite,
+                             String group) throws IOException {
         String oldSha = previous.path("sourceFingerprint").asText(), newSha = current.path("sourceFingerprint").asText();
         Path oldInventory = oldRun.resolve("source-inputs.json");
         var before = SourceRepairSelection.inventory(oldInventory,oldSha,json);
         var after = SourceRepairSelection.inventory(currentInventory,newSha,json);
         var profile = readProfile(newRoot,after,json);
         var review = json.readTree(Base64.getDecoder().decode(profile.originalBase64())).path("draftCorrection");
-        if (review.path("schemaVersion").asInt()!=1 || oldSha.equals(newSha) || !before.keySet().equals(after.keySet())
+        var binding = group==null ? review : review.path("groups").path(group);
+        if (review.path("schemaVersion").asInt()!=1 || group!=null && !binding.path("suite").asText().equals(suite) || oldSha.equals(newSha) || !before.keySet().equals(after.keySet())
                 || !review.path("previousSourceSha256").asText().equals(oldSha)
                 || !review.path("currentSourceSeal").asText().equals(publishedSourceSeal(after))
-                || !review.path("checkpointSha256").asText().equals(plan.checkpointSha256())
-                || !review.path("reportSha256").asText().equals(plan.originalReportSha256()))
+                || !binding.path("checkpointSha256").asText().equals(plan.checkpointSha256())
+                || !binding.path("reportSha256").asText().equals(plan.originalReportSha256()))
             throw InvocationRecovery.invalid("DRAFT_CORRECTION_BINDING","");
 
         String owner = review.path("owner").asText(), method = review.path("method").asText();
-        var rules = review.path("rules");
+        var rules = binding.path("rules");
         validateRules(rules);
         if (!owner.matches("atf\\.tests\\.governance\\.documentation(?:\\.[\\w$]+)+") || !method.matches("[\\w$]+")
-                || !Profile.contains(rules.path(owner).path("affected"),method)
-                || plan.original().stream().noneMatch(row -> row.id().endsWith("/[class:"+owner+"]/[method:"+method+"()]")))
+                || !Profile.contains(review.path("rules").path(owner).path("affected"),method)
+                || group==null && plan.original().stream().noneMatch(row -> row.id().endsWith("/[class:"+owner+"]/[method:"+method+"()]")))
             throw InvocationRecovery.invalid("DRAFT_CORRECTION_OWNER",owner+"#"+method);
         String declaration = "atf-tests/src/test/java/"+owner.replace('.','/')+".java";
         if (!before.containsKey(declaration) || before.get(declaration).equals(after.get(declaration)))
@@ -192,7 +199,30 @@ final class CatalogNavigationRepair {
         String oldCode = SourceRepairSelection.verifiedSource(oldRoot,declaration,before.get(declaration));
         String newCode = SourceRepairSelection.verifiedSource(newRoot,declaration,after.get(declaration));
         String readerSeals = READER_SEALS_PATH;
-        var allowed = Set.of(declaration,PROFILE_PATH,readerSeals,"config/documentation-editions.json");
+        var allowed = new java.util.HashSet<>(Set.of(declaration,PROFILE_PATH,readerSeals,"config/documentation-editions.json"));
+        String controls = "docs/feedback/ATF_Governance.md";
+        if (review.path("addControlPath").asBoolean()) {
+            String oldControls = SourceRepairSelection.verifiedSource(oldRoot,controls,before.get(controls));
+            String newControls = SourceRepairSelection.verifiedSource(newRoot,controls,after.get(controls));
+            int first = oldControls.indexOf("  - id: WHIST-0303-DRAFT-RECOVERY-EN");
+            int end = oldControls.indexOf("\n```",first);
+            if (first < 0 || end <= first) throw InvocationRecovery.invalid("DRAFT_CORRECTION_CONTROL",controls);
+            String reviewed = oldControls.substring(first,end);
+            String insertion = "      - "+declaration+"\r\n";
+            String expected = oldControls.substring(0,first)
+                    + reviewed.replace("    paths:\r\n","    paths:\r\n"+insertion) + oldControls.substring(end);
+            if (!newControls.equals(expected) || reviewed.contains(insertion) || !reviewed.contains("    paths:\r\n"))
+                throw InvocationRecovery.invalid("DRAFT_CORRECTION_CONTROL",controls);
+            allowed.add(controls);
+        }
+        // The first deployed Windows proof predates controlled admission edits.
+        boolean firstWindowsReview = oldSha.equals("1e235fcf6f70066636555134312788c7718558127f9aa053e858b0ba9876a291");
+        String selector = "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java";
+        String validator = "atf-tests/tools/catalog-repair-profile" + ".mjs";
+        var upgradedSelectors = Set.of(selector,validator,
+                "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+                "atf-tests/tools/component-recovery-artifacts" + ".mjs");
+        if (firstWindowsReview && review.path("addControlPath").asBoolean()) allowed.addAll(upgradedSelectors);
         var changes = new ArrayList<Map<String,String>>();
         for (var entry : before.entrySet()) {
             String name = entry.getKey(), old = entry.getValue(), fresh = after.get(name);
@@ -205,6 +235,17 @@ final class CatalogNavigationRepair {
             var newSeals = json.readTree(SourceRepairSelection.verifiedSource(newRoot,readerSeals,after.get(readerSeals)));
             if (!(oldSeals.path("readerSeals") instanceof ObjectNode known) || !known.has(declaration))
                 throw InvocationRecovery.invalid("DRAFT_CORRECTION_READERS",declaration);
+            if (firstWindowsReview) {
+                for (String upgraded : upgradedSelectors) {
+                    if (before.get(upgraded).equals(after.get(upgraded))) continue;
+                    String previousText = SourceRepairSelection.verifiedSource(oldRoot,upgraded,before.get(upgraded));
+                    String currentText = SourceRepairSelection.verifiedSource(newRoot,upgraded,after.get(upgraded));
+                    String previousHash = ComponentCaptureJournal.sha256(previousText.replace("\r\n","\n").getBytes(StandardCharsets.UTF_8));
+                    if (!known.path(upgraded).asText().equals(previousHash))
+                        throw InvocationRecovery.invalid("DRAFT_CORRECTION_READERS",upgraded);
+                    known.put(upgraded,ComponentCaptureJournal.sha256(currentText.replace("\r\n","\n").getBytes(StandardCharsets.UTF_8)));
+                }
+            }
             String previousReaderHash = ComponentCaptureJournal.sha256(oldCode.replace("\r\n","\n").getBytes(StandardCharsets.UTF_8));
             String currentReaderHash = ComponentCaptureJournal.sha256(newCode.replace("\r\n","\n").getBytes(StandardCharsets.UTF_8));
             if (!known.path(declaration).asText().equals(previousReaderHash))
@@ -216,7 +257,7 @@ final class CatalogNavigationRepair {
             throw InvocationRecovery.invalid("DRAFT_CORRECTION_BODY",declaration);
         byte[] raw = Files.readAllBytes(oldInventory);
         if (!ComponentCaptureJournal.sha256(raw).equals(oldSha)) throw InvocationRecovery.invalid("DRAFT_CORRECTION_BINDING","");
-        return new Draft(new Profile(rules,profile.originalBase64()),oldSha,newSha,Base64.getEncoder().encodeToString(raw),List.copyOf(changes));
+        return new Draft(new Profile(rules,profile.originalBase64()),oldSha,newSha,Base64.getEncoder().encodeToString(raw),List.copyOf(changes),group);
     }
 
     private static List<String> outsideTestBody(String source, String owner, String method) throws IOException {

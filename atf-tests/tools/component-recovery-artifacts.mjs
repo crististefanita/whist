@@ -69,7 +69,7 @@ function verifyRepair(execution,artifacts,repair,source) {
       const report=artifacts.find(row=>row.path==='attempts/original-report.html');
       if (!report) throw Error('COMPONENT_DRAFT_CORRECTION_REPORT');
       catalogProfile=readDraftCorrection(Buffer.from(receipt.profileBase64,'base64'),original,source,checkpoint.sha256,report.sha256,
-        Buffer.from(receipt.previousInventoryBase64,'base64'),receipt.changes);
+        Buffer.from(receipt.previousInventoryBase64,'base64'),receipt.changes,receipt.group);
     }
   }
   if (!Array.isArray(decisions) || !Array.isArray(original.invocations)
