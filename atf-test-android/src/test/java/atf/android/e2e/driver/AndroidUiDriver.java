@@ -19,6 +19,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.OptionalInt;
 import java.util.function.Consumer;
 import java.util.function.LongSupplier;
 import java.util.regex.Matcher;
@@ -46,6 +47,7 @@ public final class AndroidUiDriver {
     private final LongSupplier nanoTime;
     private final Delay pause;
     private final AndroidUiActions actions;
+    private final OptionalInt applicationUser;
     private java.util.function.Supplier<? extends AutoCloseable> captureScopes = () -> () -> {};
 
     public AndroidUiDriver(AdbClient adb, Path output) throws Exception {
@@ -68,8 +70,18 @@ public final class AndroidUiDriver {
         this(adb, output, System::nanoTime, Thread::sleep);
     }
 
+    public AndroidUiDriver(Device adb, Path output, OptionalInt applicationUser) throws Exception {
+        this(adb, output, System::nanoTime, Thread::sleep, applicationUser);
+    }
+
     public AndroidUiDriver(Device adb, Path output, LongSupplier nanoTime, Delay pause) throws Exception {
+        this(adb, output, nanoTime, pause, OptionalInt.empty());
+    }
+
+    private AndroidUiDriver(Device adb, Path output, LongSupplier nanoTime, Delay pause,
+                            OptionalInt applicationUser) throws Exception {
         this.adb = Objects.requireNonNull(adb);
+        this.applicationUser = Objects.requireNonNull(applicationUser);
         this.output = output.toAbsolutePath().normalize();
         this.nanoTime = Objects.requireNonNull(nanoTime);
         this.pause = Objects.requireNonNull(pause);
@@ -410,8 +422,21 @@ public final class AndroidUiDriver {
     }
 
     public String awaitText(String expected, Duration timeout) throws Exception {
-        return waiter.await(timeout, 300, xml -> hasText(xml, expected),
-                latest -> "UI did not show text '" + expected + "' within " + timeout);
+        return awaitVisibleText(List.of(expected), timeout, "text '" + expected + "'");
+    }
+
+    public String awaitOneOfTexts(Duration timeout, String first, String second) throws Exception {
+        return awaitVisibleText(List.of(first, second), timeout, "either '" + first + "' or '" + second + "'");
+    }
+
+    private String awaitVisibleText(List<String> labels, Duration timeout, String description) throws Exception {
+        return waiter.await(timeout, 300, xml -> {
+            var systemAnr = HierarchyDocument.systemAnrTitle(xml);
+            if (systemAnr.isPresent()) {
+                throw new IllegalStateException("ANDROID_UI_SYSTEM_ANR: " + systemAnr.orElseThrow());
+            }
+            return nodes(xml).stream().anyMatch(node -> labels.contains(node.text()));
+        }, latest -> "UI did not show " + description + " within " + timeout);
     }
 
     public String awaitDescriptionContaining(String fragment, Duration timeout) throws Exception {
@@ -469,9 +494,23 @@ public final class AndroidUiDriver {
     public String restartToActivity(String packageName, String activity, String... intentArguments)
             throws Exception {
         String target = packageName + "/" + activity;
+        List<String> userArguments = List.of();
+        if (applicationUser.isPresent()) {
+            String user = Integer.toString(applicationUser.getAsInt());
+            var foreground = adb.run("shell", "am", "get-current-user");
+            foreground.requireSuccess();
+            if (!user.equals(foreground.output().strip()))
+                throw new IllegalStateException("The signed Android test lost its foreground user");
+            userArguments = List.of("--user", user);
+        }
+        List<String> stop = new ArrayList<>(List.of("shell", "am", "force-stop"));
+        stop.addAll(userArguments);
+        stop.add(packageName);
         actions.dispatch("Force-stop Android app", packageName, "The previous app process is stopped",
-                "ADB accepted force-stop", "shell", "am", "force-stop", packageName);
-        List<String> command = new ArrayList<>(List.of("shell", "am", "start", "-W", "-n", target));
+                "ADB accepted force-stop", stop.toArray(String[]::new));
+        List<String> command = new ArrayList<>(List.of("shell", "am", "start"));
+        command.addAll(userArguments);
+        command.addAll(List.of("-W", "-n", target));
         command.addAll(List.of(intentArguments));
         actions.dispatch("Launch Android activity", target, "The requested app activity opens",
                 "ADB accepted activity start", command.toArray(String[]::new));

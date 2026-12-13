@@ -117,4 +117,6 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 ## Stabilitatea scenariilor Android
 
 - [ ] Calificați pe Android notificarea de realizări care apare după scor. Componentele verifică ordinea observațiilor și gesturilor cu ADB simulat.
-- [ ] Verificați fereastra activă a profilului temporar înaintea scenariului. Izolați procesele terțe și păstrați cauza exactă dacă altă aplicație sau un ecran al sistemului întrerupe observația.
+- Scenariile de meniu și realizări pentru APK-ul semnat așteaptă un reper vizibil al meniului în RO sau EN înainte să aleagă controalele. Proba de pornire începe cu un ecran de încărcare.
+- Dialogurile ANR păstrează titlul sistemului în verdictul încercării și ierarhia originală în dosar. Pixel Launcher a întrerupt proba candidatului 0.30.0. Calificarea aplicației cere o nouă încercare nativă. [Controalele ferestrei](../../../atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java)
+- [ ] Verificați reluarea după o întrerupere externă în profilul temporar și păstrați încercarea eșuată.

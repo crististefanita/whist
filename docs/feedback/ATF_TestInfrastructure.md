@@ -145,6 +145,44 @@ Validatorul Web leagă acum publicarea de recipisa care califică rularea în br
 
 ```yaml
 testChanges:
+  - id: RELEASE-0300-VERSION-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Bind the 0.30.0 versionName and versionCode edit to the signed candidate and published baseline.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: RELEASE-0300-VERSION-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Bind the 0.30.0 versionName and versionCode edit to the signed candidate and published baseline.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: AND-NATIVE-HOME-WINDOW-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Bind signed home selection to an observed locale and preserve the original Android ANR title.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=AndroidUiDriverComponentTest$Waiting -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriver.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyDocument.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java
+  - id: AND-NATIVE-HOME-WINDOW-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Bind signed home selection to an observed locale and preserve the original Android ANR title.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=AndroidUiDriverComponentTest$Waiting -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriver.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyDocument.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java
   - id: OPS02-ACTIVITY-AI-SCOPE-EN
     status: ACTIVE
     base: 4ef74afc8a426cbb13293e303760396f87e750e4
