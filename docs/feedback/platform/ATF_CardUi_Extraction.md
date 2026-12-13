@@ -77,7 +77,7 @@ UI-04 s-a închis în Whist 0.30.0 pe Android API 28, la 1080 × 1920 și font m
 | Callback-ul vechi de desenare | Zero porniri ale colectării. Observația tabelei vechi a fost respinsă. |
 | Tabela curentă | O singură pornire a colectării pe tabela nouă. |
 
-[Recipisa randării native](../../../release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Componenta primei desenări](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
+[Recipisa randării native](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Componenta primei desenări](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
 
 <details>
 <summary><strong>Controale de test pentru prima desenare</strong></summary>

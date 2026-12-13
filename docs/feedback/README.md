@@ -47,14 +47,14 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 | WEB-11 | P2 | 78 | Califică glifele tuturor rangurilor/culorilor și accesul la toate cele 17 cărți în Android Chrome cu text mărit. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
 | WEB-15 | P2 | 77 | Încheie verificările de adoptare la consumatorii rămași, cu hash-uri identice ale JAR-urilor runtime/test și adaptoare specifice jocului. [Registru](platform/ATF_UiBrowser.md#adoptarea-pachetului-comun) |
 
-## Progres pentru 0.30.2
+## Progres verificat în 0.30.2
 
 | Criteriu | Progres verificat |
 |---|---|
-| RAG-21 | Comparația la resigilare păstrează șase colecții reutilizabile. Din checkpointul 0.30.1, planul selectează 36 invocări afectate din documentație și păstrează 174 PASS. [Guvernanță](ATF_Governance.md#pilot-langgraph-în-umbră) |
+| RAG-21 | Comparația la resigilare păstrează șase colecții reutilizabile. Din checkpointul 0.30.1, planul selectează 38 invocări afectate din documentație și păstrează 172 PASS. [Guvernanță](ATF_Governance.md#pilot-langgraph-în-umbră) |
 | OPS-02 | Proba de regresie păstrează cheia compilării când resigilarea se află în afara rădăcinilor Maven verificate. Inventarul original de calificare păstrează hash-ul profilului. [Infrastructură](ATF_TestInfrastructure.md#ops-02-păstrează-dovezile-componentelor-între-continuări) |
 
-Schimbarea selectorului cere calificarea cititorilor comuni. APK-ul semnat 0.30.2 așteaptă verdictul de livrare.
+Calificarea unică a rulat cele 6 colecții afectate de selector. Dosarul păstrează capturile lor originale și deciziile pe invocare. [Dovezi](../../release/0.30.2/reports/README.md)
 
 ## Responsabilitatea schimbării
 

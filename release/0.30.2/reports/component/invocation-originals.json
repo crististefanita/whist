@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "schemaVersion": 1,
+  "sourceCommit": "aca27fb4bde24d49c100aecb7049f2553499bcfb",
+  "archive": "invocation-originals.tar.gz",
+  "sha256": "18f517e208e3f3763a7dd66a741f88b124c43d29b3ab07162146d7b84231d1c2",
+  "files": 849,
+  "collections": [
+    {
+      "group": "atf-tests",
+      "invocations": 154,
+      "checkpointSha256": "6d3c6114611d52447a726f472b3eb039aa96c4d7a0aa535dd4c9c52c35b9cb1d",
+      "provenanceSha256": "4efff5285ced96f63a2adc05c7158d1b7961ed9dd2f6a2ca64e6bbb27553d6c7",
+      "reportSha256": "297b66a14a966bbce0933263f612acb3a1c1057c37022acdeeeacc9e37619fd6"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "invocations": 210,
+      "checkpointSha256": "2b8aaa78ef2b05eeee9e59b331fb2988a204015cc569226f09ab813209daa6a5",
+      "provenanceSha256": "561044b4a1803c69ec81d4cf9528520d90ebcfe1d75a466756ba3e43e7796dae",
+      "reportSha256": "4bb7342c71f05df55acd3d60524ada780f6788d227988a362db4dfd6b9617713"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "invocations": 125,
+      "checkpointSha256": "5975161d7351dc3f3b2a4458acb4b73b6467a183fefb88c8844c09751fb35c27",
+      "provenanceSha256": "4efff5285ced96f63a2adc05c7158d1b7961ed9dd2f6a2ca64e6bbb27553d6c7",
+      "reportSha256": "461e8b5955b4bfb061bbd058c69c7237382cc63bc2a0d8a3fde431c0c41cf45e"
+    },
+    {
+      "group": "atf-tests-android",
+      "invocations": 55,
+      "checkpointSha256": "491f22b8b32580e657feccd663b6f3ae2ae2e2ae95ad8f61bc1e3af7518a522c",
+      "provenanceSha256": "f431b9f13d3206e3db193370f6b81e326d409643c94d422450b2b8ca29b218d9",
+      "reportSha256": "cd13afabc0c56d49f333536b1a39cc45ae6b2d9858c84e325728d5eca1930027"
+    },
+    {
+      "group": "atf-tests-github",
+      "invocations": 35,
+      "checkpointSha256": "18c0de178fd486347050b64d0093e0b47f7f4c90911fd765eb901402ddd63e29",
+      "provenanceSha256": "4efff5285ced96f63a2adc05c7158d1b7961ed9dd2f6a2ca64e6bbb27553d6c7",
+      "reportSha256": "87d5ec36c9babf53f9be58822ca1b37e6e5f603ff030ec4c7d72047b4e46e3f0"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "invocations": 154,
+      "checkpointSha256": "f289f2ac82642f4cb8692d6dc0352256d0e35c951b0216302d5d9ce26aedb80b",
+      "provenanceSha256": "4efff5285ced96f63a2adc05c7158d1b7961ed9dd2f6a2ca64e6bbb27553d6c7",
+      "reportSha256": "d4829dd91d43e2f8d380d99cd239cb852dcc7f378926ee7137129fa889eb83b2"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "invocations": 85,
+      "checkpointSha256": "305860929eee2e802272bce05ec6b57427905ef702def2646ed004bd1c47089f",
+      "provenanceSha256": "4efff5285ced96f63a2adc05c7158d1b7961ed9dd2f6a2ca64e6bbb27553d6c7",
+      "reportSha256": "ba7a47ee1370c67551d229f76e4133d79f144f61444d43757203cb07311b47e4"
+    }
+  ]
+}

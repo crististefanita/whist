@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "reason": "Fixture timeout",
+  "failed": [
+    {
+      "collection": "atf-tests-android",
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:preparedAndLiveSeatsShareIntrinsicHeightWithoutBottomAnchorStretch(atf.android.evidence.component.ComponentInputs)]",
+      "outcome": "FAIL",
+      "captureSha256": "ee2d821953ba56232272e6c562fce17eb58fa611321452cbc9e648d0c686c1db"
+    }
+  ],
+  "sourceFingerprint": "347ade88afa616e73c7cfc1ef219618311aaf349da0c3e177c6dddac5e373066"
+}

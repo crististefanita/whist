@@ -13,7 +13,7 @@ Whist 0.30.0 închide ACH-01 pe Android API 28. Calibrarea cu jucători rămâne
 | Scor salvat și notificare în așteptare | Aceeași notificare a reapărut după recreare. |
 | Confirmare și recreare | Aceeași mână a revenit cu coada de notificări goală și progresul păstrat. |
 
-[Dovezile APK-ului semnat](../../release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Navigare și persistență](../game/ATF_Achievements.md#activity-owned-navigation)
+[Dovezile APK-ului semnat](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Navigare și persistență](../game/ATF_Achievements.md#activity-owned-navigation)
 
 <details>
 <summary><strong>Controale de test pentru restaurarea scorului</strong></summary>
