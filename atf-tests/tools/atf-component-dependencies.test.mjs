@@ -10,6 +10,7 @@ import {buildAtfDependencyModel, createAtfDependencySelection, dependencyDecisio
 import {atfCollections, atfOwnershipPath} from './atf-component-ownership.mjs';
 
 import {dependencyFixture as fixture, dependencyDigest as digest, liveDependencyInputs} from './atf-dependency-fixture.mjs';
+import {catalogRepairClosure, catalogRepairProfilePath, publishedSourceSeal} from './catalog-repair-profile.mjs';
 
 test('dependency graph selects actual Java, Node and PowerShell consumers through transitive edges and cycles', () => {
   const {model} = fixture();
@@ -160,6 +161,31 @@ test('live dependency inventory rejects a one-byte change in the bound source ma
   fs.writeFileSync(inputPath, manifest);
   fs.appendFileSync(stagedReceipt, ' ');
   assert.throws(() => liveDependencyInputs(root, runRoot), /LIVE_DEPENDENCY_INVENTORY_PROVENANCE/);
+});
+
+test('only the sealed catalog review belongs to the documentation collection', () => {
+  const {inputs, model} = fixture();
+  const current = inputs();
+  const prior = new Map(current).set(catalogRepairProfilePath, digest('previous review'));
+  const rules = {'atf.tests.ReviewTest': {reuse: 'all', affected: ['readsCatalog']}};
+  const profile = {schemaVersion: 1, suite: 'atf.tests.suites.components.AtfDocumentationComponentSuite',
+    closureSha256: catalogRepairClosure(current), rules,
+    publishedRotation: {schemaVersion: 1, baselineVersion: '0.30.1', rules,
+      currentSourceSeal: publishedSourceSeal(current), previousSourceSha256: digest('old source'),
+      previousReleaseSha256: digest('old release'), currentReleaseSha256: digest('new release'),
+      checkpointSha256: digest('checkpoint'), reportSha256: digest('report')}};
+  const bytes = Buffer.from(JSON.stringify(profile));
+  current.set(catalogRepairProfilePath, digest(bytes));
+  const groups = ['atf-tests', 'atf-tests-documentation'];
+  const route = (before, after, data) => dependencyDecision(catalogRepairProfilePath, after, before, model, groups, () => data);
+  assert.deepEqual(route(prior, current, bytes), {groups: ['atf-tests-documentation'], status: 'ADMITTED',
+    reason: 'PUBLISHED_CATALOG_REVIEW_DATA', reviewSha256: digest(bytes), baselineVersion: '0.30.1'});
+  assert.equal(route(prior, current, Buffer.from('{}')).reason, 'COMPONENT_CATALOG_REPAIR_PROFILE_HASH');
+  const foreign = Buffer.from(JSON.stringify({...profile, publishedRotation: {...profile.publishedRotation,
+    currentSourceSeal: digest('foreign source')}}));
+  const foreignInputs = new Map(current).set(catalogRepairProfilePath, digest(foreign));
+  assert.equal(route(prior, foreignInputs, foreign).reason, 'COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
+  assert.equal(route(inputs(), current, bytes).status, 'CONSERVATIVE');
 });
 
 test('live dependency graph admits the complete catalog and keeps unrelated documentation-rule owners reusable', t => {

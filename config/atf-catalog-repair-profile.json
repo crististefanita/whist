@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
-  "closureSha256": "55b8d5de44ef04f1d60d80e6926d9a8201eb83bc125715f166e44ef1739e0ec2",
+  "closureSha256": "3a6b79ff0aef8259d71d0c3fab314acc911eb88aa61316b2fff51788ed098c26",
   "rules": {
     "atf.tests.governance.documentation.DocumentationAnchorGovernanceTest": {
       "reuse": "all",
@@ -133,13 +133,13 @@
   },
   "publishedRotation": {
     "schemaVersion": 1,
-    "baselineVersion": "0.30.0",
-    "previousSourceSha256": "d9deff0ed50c088c3d2d140b29a6b18bb8ea5b078274f0dc52b092e35824c6c8",
-    "previousReleaseSha256": "5938ef481466c04af757fb9e650c0b04623bb52ec54f06ebdfd56718bd5d09b3",
-    "currentSourceSeal": "2bd6ef74f0487b31864e58e1dacb2ff765fde58b53282478b65f1e0224596ad4",
-    "currentReleaseSha256": "d92140028c3c9e09345fe145ae17fc66b88eee70247d4c40992f1abea2018fa3",
-    "checkpointSha256": "289abdebfdf351ff1757253596c7dea696603eaef27c73f4bac3a65b5b27f1b2",
-    "reportSha256": "75aeeb504042ef1052efdd88cdefec60564c4eca39133a4878066d4b434c9fda",
+    "baselineVersion": "0.30.1",
+    "previousSourceSha256": "5fdef062dfdf2f719a65e17c619d3e2d23232e25c05c3d8c18f2d4b4c89cc5c2",
+    "previousReleaseSha256": "d92140028c3c9e09345fe145ae17fc66b88eee70247d4c40992f1abea2018fa3",
+    "currentSourceSeal": "48034036660cae794527ca0ac9eaeee19e98574144dd9b616e6403b5bf5f4a50",
+    "currentReleaseSha256": "ddc194e74b9fc889e4f058dd3a66d62689347c8dce587e6e8e3cb83b9efe3487",
+    "checkpointSha256": "4856004e3962999b002cc76460594e7c5178591737f1841b1d89d6c68f0040f6",
+    "reportSha256": "53a0a74b6112b20dbe1978ada71c9257ce319e7a9f18aa6ff0f087387f7fe928",
     "rules": {
       "atf.tests.governance.configuration.ConfigurationLocationComponentTest": {
         "reuse": "all",
@@ -254,7 +254,9 @@
           "releaseToolsIsIncludedAsAnExecutableMavenOwner",
           "theGuideMapsEveryGovernedSourceModuleWithoutClaimingBinarySourceSuites"
         ],
-        "affected": []
+        "affected": [
+          "executableMavenClassesHaveOneLayerAndTheGuideMatchesTheirDeclarations"
+        ]
       },
       "atf.tests.governance.documentation.DocumentationStyleGovernanceTest": {
         "reuse": [],
@@ -307,7 +309,7 @@
           "bothQualificationLaunchersPrepareOnlyExternalEvidenceRoots"
         ],
         "affected": [
-          "githubPublicationRequiresBoundQualificationAndASeparateReadOnlyRotationPreflight",
+          "bothQualificationLaunchersPrepareOnlyExternalEvidenceRoots",
           "releaseTimingAndCleanupProofStayWithTheReleaseOwners",
           "releaseGuideExplainsTempQualificationBeforePromotionAndCanonicalReporting"
         ]

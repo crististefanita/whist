@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {compilerInputs} from './component-compiler-inputs.mjs';
+import {catalogRepairProfilePath} from './catalog-repair-profile.mjs';
 const row = path => ({path, sha256: 'a'.repeat(64)});
 
 test('compiler inventories omit editorial inputs and retain resource payloads and unknown dependencies', () => {
@@ -36,4 +37,16 @@ test('invalid compiler scopes cannot grant an exclusion', () => {
     {schemaVersion:1,compiledRoots:[],testRoots:['android']},
     {schemaVersion:1,compiledRoots:['../outside'],testRoots:[]},
     {schemaVersion:1,compiledRoots:['a'],testRoots:['android\\test']}])assert.throws(()=>compilerInputs([row('pom.xml')],scope));
+});
+
+test('only a compiler scope outside the catalog review preserves the key across reseals', () => {
+  const previous = [row('pom.xml'), row(catalogRepairProfilePath)];
+  const current = [previous[0], {...previous[1], sha256: 'b'.repeat(64)}];
+  const scope = {schemaVersion: 1, compiledRoots: ['module/src/main/java'], testRoots: []};
+  assert.deepEqual(compilerInputs(previous, scope), compilerInputs(current, scope));
+  for (const compiledRoots of [['CONFIG'], [catalogRepairProfilePath]]) {
+    const intersects = {...scope, compiledRoots};
+    assert.notDeepEqual(compilerInputs(previous, intersects), compilerInputs(current, intersects));
+  }
+  assert.notDeepEqual(compilerInputs(previous), compilerInputs(current));
 });

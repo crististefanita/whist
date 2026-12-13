@@ -112,6 +112,8 @@ flowchart LR
 
 [Launcher and usage](../../scripts/README.md#ops-02) · [Reuse implementation](../../atf-tests/tools/prepare-component-reuse.mjs)
 
+- **OPS-02 · catalog reseal.** The profile stays in the raw inventory and shares compilation only when the verified Maven recipe excludes its path. [Selection rule](../testing/execution/ATF_CollectionExecution.md#reseal-the-catalog-profile)
+
 ## Executable product documentation
 
 <a id="spec-01"></a>

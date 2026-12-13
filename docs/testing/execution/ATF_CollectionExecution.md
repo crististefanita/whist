@@ -101,6 +101,26 @@ flowchart LR
 Governance fixtures resolve the active release through `release/index.json` and use the same publication validator as delivery. A removed historical version or a new owner configuration must not silently change which precondition a negative control proves.
 
 
+### Reseal the catalog profile
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+flowchart LR
+    PROFILE["Resealed profile"] -->|checks| SEAL["Hash and inventory"]
+    SEAL -->|admits| DOC["Documentation"]
+    DOC -->|compares| BASE["Published checkpoint"]
+    BASE -->|selects| RUN["Affected or FAIL"]
+```
+
+<details>
+<summary><strong>Legend: selection on reseal</strong></summary>
+
+- An admitted profile binds the hash, schema and current source seal. Its change sends only atf-tests-documentation to invocation selection.
+- Unaffected PASS invocations retain their JUnit identity and original capture. An invalid profile or changed policy calls for conservative selection.
+- Approved Maven roots allow the same compiler key when the profile lies outside them. The execution inventory retains the complete profile.
+
+</details>
+
 ## Maven compiler reuse
 
 Compilation and execution have separate identities. The [compiler inventory](../../../atf-tests/tools/component-compiler-inputs.mjs) omits editorial Markdown, the bilingual review record and admitted test-only Java outside Maven roots. The execution inventory remains complete.

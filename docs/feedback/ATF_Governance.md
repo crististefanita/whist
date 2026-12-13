@@ -1305,3 +1305,46 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Reseal selection control</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0302-RESEAL-EN
+    status: ACTIVE
+    base: 7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf
+    expires: 2027-01-13
+    reason: Bind the catalog profile to documentation and preserve Maven compile provenance.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,InvocationRecoveryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/tools/atf-component-dependencies.mjs
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/component-compiler-inputs.mjs
+      - atf-tests/tools/component-compiler-inputs.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/AtfCompilerIdentity.ps1
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0302-RESEAL-RO
+    status: ACTIVE
+    base: 5ee5318b1c4e6d01f73f437e5b5d995c002a3efe
+    expires: 2027-01-13
+    reason: Bind the catalog profile to documentation and preserve Maven compile provenance.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,InvocationRecoveryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/tools/atf-component-dependencies.mjs
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/component-compiler-inputs.mjs
+      - atf-tests/tools/component-compiler-inputs.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/AtfCompilerIdentity.ps1
+      - whist-lab-app/app/build.gradle
+```
+
+</details>

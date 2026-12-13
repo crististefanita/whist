@@ -232,6 +232,11 @@ node $Recovery @RagInputs --resume
 
 </details>
 
+### Reseal before the verdict
+
+- The launcher selects against sealed inputs and admits captures from the published checkpoint.
+- The LangGraph pilot compares routes and resumes the verdict after the last accepted receipt. A completed resume verifies the chain without stage commands.
+
 ### Adoption criteria
 
 | Condition | Required proof |

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {nonBuildDocumentation} from './component-evidence-scope.mjs';
 import {componentInputMap, digest, safeRelative} from './source-input-identity.mjs';
+import {catalogRepairProfilePath} from './catalog-repair-profile.mjs';
 
 // Keep execution inventories complete. Only the compiler key drops editorial data.
 export function compilerInputs(rows, scope = null) {
@@ -11,11 +12,12 @@ export function compilerInputs(rows, scope = null) {
   const under = (file, roots) => roots.some(root => file.startsWith(root + '/'));
   // Retain case aliases conservatively on case-sensitive hosts as well as Windows.
   const compiledRoots = scope?.compiledRoots.map(root => root.toLowerCase()) ?? [];
-  const compiled = file => under(file.toLowerCase(), compiledRoots);
+  const compiled = file => compiledRoots.some(root => file.toLowerCase() === root || file.toLowerCase().startsWith(root + '/'));
   const isolated = file => scope && file.endsWith('.java') && under(file, scope.testRoots)
       && !compiled(file);
+  const catalogReviewOnly = file => scope && file === catalogRepairProfilePath && !compiled(file);
   return [...componentInputMap(rows)].filter(([file]) => !nonBuildDocumentation(file)
-      && file !== 'config/documentation-editions.json' && !isolated(file))
+      && file !== 'config/documentation-editions.json' && !isolated(file) && !catalogReviewOnly(file))
     .sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([path, sha256]) => ({path, sha256}));
 }
 

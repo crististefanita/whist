@@ -125,9 +125,16 @@ class InvocationRecoveryComponentTest {
                 + "/[test-template:rejectsKnownArtifactsInVisibleEnglish(java.lang.String)]/[test-template-invocation:#1]";
         String observer = "[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest]"
                 + "/[method:registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes()]";
-        var root = atf.tests.governance.support.GovernanceProject.locateProjectRoot();
-        var profile = new CatalogNavigationRepair.Profile(
-                JSON.readTree(root.resolve(CatalogNavigationRepair.PROFILE_PATH).toFile()).path("rules"),"");
+        var profile = new CatalogNavigationRepair.Profile(JSON.readTree("""
+                {
+                  "atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest": {
+                    "reuse": "all", "affected": []
+                  },
+                  "atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest": {
+                    "reuse": "all", "affected": ["registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes"]
+                  }
+                }
+                """), "");
         assertEquals("REUSE_PASS",profile.decision(new ComponentReportCoverage.Invocation(fixture,"PASS")));
         assertEquals("RUN_FAIL",profile.decision(new ComponentReportCoverage.Invocation(fixture,"FAIL")));
         assertEquals("RUN_AFFECTED",profile.decision(new ComponentReportCoverage.Invocation(observer,"PASS")));

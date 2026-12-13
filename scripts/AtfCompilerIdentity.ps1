@@ -44,6 +44,12 @@ function Get-AtfMavenCompilerScope([string]$Manifest, [string]$SourceRoot) {
         if ($policy.mavenModules -isnot [array] -or $modules.Count -ne $policy.mavenModules.Count -or
                 (($modules | Sort-Object) -join "`n") -cne (($policy.mavenModules | Sort-Object) -join "`n")) { throw 'COMPILER_SCOPE_UNKNOWN' }
         $compiled = [Collections.Generic.SortedSet[string]]::new([StringComparer]::Ordinal)
+        $explicitAuditPlugins = @{
+            'spotbugs-maven-plugin' = 'com.github.spotbugs'
+            'maven-pmd-plugin' = 'org.apache.maven.plugins'
+            'maven-checkstyle-plugin' = 'org.apache.maven.plugins'
+            'exec-maven-plugin' = 'org.codehaus.mojo'
+        }
         foreach ($module in @('') + $modules) {
             if ($module -and $module -cnotmatch '^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*$') { throw 'COMPILER_SCOPE_UNKNOWN' }
             $pom = if ($module) { Read-Pom "$module/pom.xml" } else { $parent }
@@ -61,9 +67,19 @@ function Get-AtfMavenCompilerScope([string]$Manifest, [string]$SourceRoot) {
             }
             if ($pom.SelectNodes('//*[local-name()="extensions"]').Count) { throw 'COMPILER_SCOPE_UNKNOWN' }
             foreach ($plugin in $pom.SelectNodes('//*[local-name()="plugin"]/*[local-name()="artifactId"]')) {
+                $group = $plugin.ParentNode.SelectSingleNode('*[local-name()="groupId"]')
+                $executions = $plugin.ParentNode.SelectNodes('*[local-name()="executions"]/*[local-name()="execution"]')
+                if ($explicitAuditPlugins.ContainsKey($plugin.InnerText) -and
+                        $group.InnerText -ceq $explicitAuditPlugins[$plugin.InnerText] -and !$executions.Count) {
+                    # These plugins are invoked by explicit goals. A lifecycle binding must be reviewed.
+                    continue
+                }
+                if ($plugin.InnerText -ceq 'jacoco-maven-plugin' -and $group.InnerText -ceq 'org.jacoco') {
+                    $goals = $plugin.ParentNode.SelectNodes('.//*[local-name()="goal"]')
+                    if ($goals.Count -and !@($goals | Where-Object InnerText -CNotIn @('prepare-agent','report')).Count) { continue }
+                }
                 if ($plugin.InnerText -cnotin @('maven-install-plugin','maven-compiler-plugin','maven-surefire-plugin',
                         'maven-enforcer-plugin','maven-resources-plugin','maven-jar-plugin','build-helper-maven-plugin')) { throw 'COMPILER_SCOPE_UNKNOWN' }
-                $group = $plugin.ParentNode.SelectSingleNode('*[local-name()="groupId"]')
                 $expected = if ($plugin.InnerText -ceq 'build-helper-maven-plugin') { 'org.codehaus.mojo' } else { 'org.apache.maven.plugins' }
                 if ($group -and $group.InnerText -cne $expected) { throw 'COMPILER_SCOPE_UNKNOWN' }
             }
