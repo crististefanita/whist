@@ -4,14 +4,22 @@
 
 ```mermaid
 flowchart LR
-  OLD[Recipise 0.29.9] --> SCOPE{Selecție și admitere}
+  OLD[Recipise 0.29.9] -->|compară sigiliile| SCOPE{Selecție și admitere}
   SCOPE -->|original admis| AI[Raportul AI păstrat]
   SCOPE -->|afectat sau invalid| COMP[Componente selectate]
-  APK[APK 0.30.0 semnat] --> NATIVE[Scenarii Android]
-  AI --> RAG[Verdict de release]
-  COMP --> RAG
-  NATIVE --> RAG
+  APK[APK 0.30.0 semnat] -->|rulează pe API 28| NATIVE[Scenarii Android]
+  AI -->|citează rezultatele originale| RAG[Verdict de release]
+  COMP -->|citează rezultatele selectate| RAG
+  NATIVE -->|citează fluxurile semnate| RAG
 ```
+
+<details>
+<summary><strong>Legendă — recipise publicate</strong></summary>
+
+- Reutilizarea păstrează raportul AI original. Execuția componentelor aduce rezultatele afectate.
+- APK-ul semnat leagă dovezile Android folosite pentru verdict.
+
+</details>
 
 | Dovadă | Recipisă |
 | --- | --- |
