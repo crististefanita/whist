@@ -51,7 +51,7 @@ flowchart LR
 
 ## Activity-owned navigation
 
-`WhistAchievementScreenOwner` restores the shared screen snapshot before rebuilding the catalog. The Bundle retains the first visible row, its top offset in pixels and the selected objective key. Localized rows resolve the key after rebuilding. Snapshots created before the offset field reopen at the row boundary.
+`WhistAchievementScreenOwner` restores the shared screen snapshot before rebuilding the catalog. The Bundle retains the first visible row, its top offset in pixels and the selected objective key used to resolve the translated row. Older Bundles reopen at the row boundary.
 
 | Owner | Responsibility |
 |---|---|
