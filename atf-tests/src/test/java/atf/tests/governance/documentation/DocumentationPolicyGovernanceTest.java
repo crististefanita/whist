@@ -79,7 +79,7 @@ class DocumentationPolicyGovernanceTest {
         var root = GovernanceProject.locateProjectRoot();
         String version = new com.fasterxml.jackson.databind.ObjectMapper().readTree(
                 root.resolve("release/index.json").toFile()).required("currentVersion").asText();
-        String reportIndex = "release/" + version + "/reports/component/README.md";
+        String reportIndex = "release/" + version + "/reports/README.md";
         var file = root.resolve(reportIndex);
         AuditedAssertions.assertTrue(DocumentationInventory.isReleaseReportIndex(root, file));
         var result = DocumentationGovernance.scanFile(root, reportIndex,

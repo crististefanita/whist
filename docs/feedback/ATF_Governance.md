@@ -1322,6 +1322,7 @@ testChanges:
     proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,InvocationRecoveryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
       - atf-tests/tools/atf-component-dependencies.mjs
       - atf-tests/tools/atf-component-dependencies.test.mjs
       - atf-tests/tools/catalog-repair-profile.mjs
@@ -1339,6 +1340,7 @@ testChanges:
     proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,InvocationRecoveryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
       - atf-tests/tools/atf-component-dependencies.mjs
       - atf-tests/tools/atf-component-dependencies.test.mjs
       - atf-tests/tools/catalog-repair-profile.mjs

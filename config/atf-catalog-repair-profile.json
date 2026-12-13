@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
-  "closureSha256": "3a6b79ff0aef8259d71d0c3fab314acc911eb88aa61316b2fff51788ed098c26",
+  "closureSha256": "4fb475db4cca370a99ea5380e300df320910b6aedfed1781bd4c25dd88d7ecd5",
   "rules": {
     "atf.tests.governance.documentation.DocumentationAnchorGovernanceTest": {
       "reuse": "all",
@@ -136,7 +136,7 @@
     "baselineVersion": "0.30.1",
     "previousSourceSha256": "5fdef062dfdf2f719a65e17c619d3e2d23232e25c05c3d8c18f2d4b4c89cc5c2",
     "previousReleaseSha256": "d92140028c3c9e09345fe145ae17fc66b88eee70247d4c40992f1abea2018fa3",
-    "currentSourceSeal": "48034036660cae794527ca0ac9eaeee19e98574144dd9b616e6403b5bf5f4a50",
+    "currentSourceSeal": "b9f8a8bbba8757be283433e6d8a3b817e01ec742af4282da049a07083db0a22b",
     "currentReleaseSha256": "ddc194e74b9fc889e4f058dd3a66d62689347c8dce587e6e8e3cb83b9efe3487",
     "checkpointSha256": "4856004e3962999b002cc76460594e7c5178591737f1841b1d89d6c68f0040f6",
     "reportSha256": "53a0a74b6112b20dbe1978ada71c9257ce319e7a9f18aa6ff0f087387f7fe928",
@@ -160,7 +160,9 @@
         "affected": [
           "theInventoryContainsAllModuleReadmesAndNoPerReleaseVerificationNotes",
           "sealedReportIndexesStayOutsideOwnerProseAndLanguageRules",
-          "feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest"
+          "feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest",
+          "capabilityEvidenceFollowsNativeTestLevelsAndCollections",
+          "canonicalLibrarySourceNotesAreNavigationInBothLanguages"
         ]
       },
       "atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest": {
