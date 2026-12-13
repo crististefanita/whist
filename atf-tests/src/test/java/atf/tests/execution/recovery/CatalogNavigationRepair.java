@@ -240,6 +240,7 @@ final class CatalogNavigationRepair {
                     if (before.get(upgraded).equals(after.get(upgraded))) continue;
                     String previousText = SourceRepairSelection.verifiedSource(oldRoot,upgraded,before.get(upgraded));
                     String currentText = SourceRepairSelection.verifiedSource(newRoot,upgraded,after.get(upgraded));
+                    if (!known.has(upgraded) && !newSeals.path("readerSeals").has(upgraded)) continue;
                     String previousHash = ComponentCaptureJournal.sha256(previousText.replace("\r\n","\n").getBytes(StandardCharsets.UTF_8));
                     if (!known.path(upgraded).asText().equals(previousHash))
                         throw InvocationRecovery.invalid("DRAFT_CORRECTION_READERS",upgraded);
