@@ -101,6 +101,26 @@ flowchart LR
 Fixture-urile de guvernanță determină release-ul activ prin `release/index.json` și folosesc același validator al publicării ca livrarea. O versiune istorică eliminată sau o configurație nouă a responsabililor nu trebuie să schimbe implicit precondiția dovedită de un control negativ.
 
 
+### Resigilarea profilului catalogului
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+flowchart LR
+    PROFILE["Profil resigilat"] -->|verifică| SEAL["Hash și inventar"]
+    SEAL -->|admite| DOC["Documentație"]
+    DOC -->|compară| BASE["Checkpoint publicat"]
+    BASE -->|selectează| RUN["Afectat sau FAIL"]
+```
+
+<details>
+<summary><strong>Legendă: selecția la resigilare</strong></summary>
+
+- Un profil admis leagă hash-ul, schema și sigiliul sursei curente. Schimbarea lui trimite doar colecția atf-tests-documentation spre selecție.
+- Invocările PASS neafectate păstrează identitatea JUnit și captura originală. Un profil invalid sau o politică schimbată cere selecție conservatoare.
+- Rădăcinile Maven aprobate permit aceeași cheie de compilare când profilul rămâne în afara lor. Inventarul execuției păstrează profilul integral.
+
+</details>
+
 ## Reutilizarea compilării Maven
 
 Compilarea și execuția au identități separate. [Inventarul compilatorului](../../../atf-tests/tools/component-compiler-inputs.mjs) omite Markdown-ul editorial, revizia bilingvă și sursele Java admise numai pentru teste din afara rădăcinilor Maven. Inventarul execuției rămâne complet.

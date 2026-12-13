@@ -232,6 +232,11 @@ node $Recovery @RagInputs --resume
 
 </details>
 
+### Resigilarea înainte de verdict
+
+- Lansatorul calculează selecția pe baza intrărilor semnate și admite capturile din checkpointul publicat.
+- Pilotul LangGraph compară rutele și reia verdictul după ultima recipisă acceptată. O reluare completă verifică lanțul fără comenzi de etapă.
+
 ### Criterii de adoptare
 
 | Condiție | Dovadă necesară |

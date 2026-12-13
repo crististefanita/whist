@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {referenceIndex, sourceReferences, opaqueReader, readerBody} from './atf-dependency-references.mjs';
 import {atfGroups, atfOwnershipPath} from './atf-component-ownership.mjs';
 import {componentInputMap} from './source-input-identity.mjs';
+import {catalogRepairProfilePath, readRotationReview} from './catalog-repair-profile.mjs';
 
 export const atfDependencyPolicyPath = 'config/atf-component-dependencies.json';
 export const atfReaderSealsPath = 'config/atf-component-reader-seals.json';
@@ -196,7 +197,7 @@ function loadModel(inputs, sourceRoot) {
   return buildAtfDependencyModel(inputs, read, policy, JSON.parse(ownership).collections);
 }
 
-export function dependencyDecision(file, current, previous, load, groups = atfGroups) {
+export function dependencyDecision(file, current, previous, load, groups = atfGroups, readReview) {
   if (!current.has(atfDependencyPolicyPath) || current.get(atfDependencyPolicyPath) !== previous.get(atfDependencyPolicyPath)) {
     return {groups, status: 'CONSERVATIVE', reason: 'DEPENDENCY_POLICY_NOT_SHARED'};
   }
@@ -223,6 +224,15 @@ export function dependencyDecision(file, current, previous, load, groups = atfGr
       changedReaders, topologySha256: model.topologySha256,
       policySha256: current.get(atfDependencyPolicyPath), readerSealsSha256: current.get(atfReaderSealsPath)};
   }
+  if (file === catalogRepairProfilePath && current.has(file) && previous.has(file) && readReview) {
+    try {
+      const {review} = readRotationReview(readReview(file), current);
+      return {groups: ['atf-tests-documentation'], status: 'ADMITTED', reason: 'PUBLISHED_CATALOG_REVIEW_DATA',
+        reviewSha256: current.get(file), baselineVersion: review.baselineVersion};
+    } catch (error) {
+      return {groups, status: 'CONSERVATIVE', reason: error.message};
+    }
+  }
   if (!model.nodes.has(file) && !model.global.has(file)) {
     return {groups, status: 'CONSERVATIVE', reason: 'DEPENDENCY_INPUT_UNQUALIFIED'};
   }
@@ -243,7 +253,7 @@ export function createAtfDependencySelection(sourceRoot) {
     const {model, error} = cache.get(current);
     if (error) throw Error(error);
     return model;
-  });
+  }, atfGroups, file => readDirect(sourceRoot, file));
 }
 
 export const atfDependencySelection = createAtfDependencySelection(root);

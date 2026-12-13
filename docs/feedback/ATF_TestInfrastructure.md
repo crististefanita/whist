@@ -114,6 +114,8 @@ flowchart LR
 
 [Lansator și utilizare](../../scripts/README.md#ops-02) · [Implementarea reutilizării](../../atf-tests/tools/prepare-component-reuse.mjs)
 
+- **OPS-02 · resigilarea catalogului.** Profilul rămâne în inventarul brut și reutilizează compilarea numai când rețeta Maven verificată îi exclude calea. [Regula de selecție](../testing/execution/ATF_CollectionExecution.md#resigilarea-profilului-catalogului)
+
 ## Documentația executabilă a produsului
 
 <a id="spec-01"></a>

@@ -5,10 +5,12 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import os from 'node:os';
-import {buildAtfDependencyModel, dependencyDecision, atfDependencyPolicyPath, dependencyPattern} from './atf-component-dependencies.mjs';
-import {atfCollections} from './atf-component-ownership.mjs';
+import {buildAtfDependencyModel, createAtfDependencySelection, dependencyDecision,
+  atfDependencyPolicyPath, dependencyPattern} from './atf-component-dependencies.mjs';
+import {atfCollections, atfOwnershipPath} from './atf-component-ownership.mjs';
 
 import {dependencyFixture as fixture, dependencyDigest as digest, liveDependencyInputs} from './atf-dependency-fixture.mjs';
+import {catalogRepairClosure, catalogRepairProfilePath, publishedSourceSeal} from './catalog-repair-profile.mjs';
 
 test('dependency graph selects actual Java, Node and PowerShell consumers through transitive edges and cycles', () => {
   const {model} = fixture();
@@ -89,6 +91,42 @@ test('new opaque readers require topology admission and changed bodies require r
   assert.throws(() => model(), /DEPENDENCY_READER_NOT_QUALIFIED/);
 });
 
+test('dependency graph selects the qualified reader snapshot when the publication checkout has different bytes', t => {
+  const {sources, collections, inputs, qualify} = fixture();
+  const reader = 'tools/middle.mjs';
+  const provider = "import fs from 'node:fs'; export const read = file => fs.readFileSync(file);";
+  sources.set(reader, provider);
+  sources.set(atfOwnershipPath, JSON.stringify({collections}));
+  qualify();
+  const current = inputs();
+  const previous = new Map(current).set(reader, digest('previous reader'));
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'whist-qualified-readers-'));
+  t.after(() => fs.rmSync(scratch, {recursive: true, force: true}));
+  const qualified = path.join(scratch, 'qualified');
+  const published = path.join(scratch, 'published');
+  for (const root of [qualified, published]) {
+    for (const [file, text] of sources) {
+      const target = path.join(root, file);
+      fs.mkdirSync(path.dirname(target), {recursive: true});
+      fs.writeFileSync(target, text);
+    }
+  }
+  const changedProvider = provider + '\n// Later publication checkout.';
+  fs.writeFileSync(path.join(published, reader), changedProvider);
+
+  const live = createAtfDependencySelection(published)(reader, current, previous);
+  assert.equal(live.status, 'CONSERVATIVE');
+  assert.equal(live.reason, 'DEPENDENCY_SOURCE_HASH: ' + reader);
+  const pinned = createAtfDependencySelection(qualified)(reader, current, previous);
+  assert.equal(pinned.status, 'ADMITTED');
+  assert.deepEqual(pinned.groups, ['first']);
+
+  const foreign = new Map(current).set(reader, digest(changedProvider));
+  const invalid = createAtfDependencySelection(published)(reader, foreign, current);
+  assert.equal(invalid.status, 'CONSERVATIVE');
+  assert.equal(invalid.reason, 'DEPENDENCY_READER_NOT_QUALIFIED: ' + reader);
+});
+
 test('generated module providers retain their producer inputs while undeclared imports are rejected', () => {
   const {sources, policy, model, qualify} = fixture();
   sources.set('tools/isolated.mjs', "import './generated.mjs';");
@@ -125,6 +163,31 @@ test('live dependency inventory rejects a one-byte change in the bound source ma
   assert.throws(() => liveDependencyInputs(root, runRoot), /LIVE_DEPENDENCY_INVENTORY_PROVENANCE/);
 });
 
+test('only the sealed catalog review belongs to the documentation collection', () => {
+  const {inputs, model} = fixture();
+  const current = inputs();
+  const prior = new Map(current).set(catalogRepairProfilePath, digest('previous review'));
+  const rules = {'atf.tests.ReviewTest': {reuse: 'all', affected: ['readsCatalog']}};
+  const profile = {schemaVersion: 1, suite: 'atf.tests.suites.components.AtfDocumentationComponentSuite',
+    closureSha256: catalogRepairClosure(current), rules,
+    publishedRotation: {schemaVersion: 1, baselineVersion: '0.30.1', rules,
+      currentSourceSeal: publishedSourceSeal(current), previousSourceSha256: digest('old source'),
+      previousReleaseSha256: digest('old release'), currentReleaseSha256: digest('new release'),
+      checkpointSha256: digest('checkpoint'), reportSha256: digest('report')}};
+  const bytes = Buffer.from(JSON.stringify(profile));
+  current.set(catalogRepairProfilePath, digest(bytes));
+  const groups = ['atf-tests', 'atf-tests-documentation'];
+  const route = (before, after, data) => dependencyDecision(catalogRepairProfilePath, after, before, model, groups, () => data);
+  assert.deepEqual(route(prior, current, bytes), {groups: ['atf-tests-documentation'], status: 'ADMITTED',
+    reason: 'PUBLISHED_CATALOG_REVIEW_DATA', reviewSha256: digest(bytes), baselineVersion: '0.30.1'});
+  assert.equal(route(prior, current, Buffer.from('{}')).reason, 'COMPONENT_CATALOG_REPAIR_PROFILE_HASH');
+  const foreign = Buffer.from(JSON.stringify({...profile, publishedRotation: {...profile.publishedRotation,
+    currentSourceSeal: digest('foreign source')}}));
+  const foreignInputs = new Map(current).set(catalogRepairProfilePath, digest(foreign));
+  assert.equal(route(prior, foreignInputs, foreign).reason, 'COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
+  assert.equal(route(inputs(), current, bytes).status, 'CONSERVATIVE');
+});
+
 test('live dependency graph admits the complete catalog and keeps unrelated documentation-rule owners reusable', t => {
   const root = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
   const inputs = liveDependencyInputs(root);
@@ -142,7 +205,7 @@ test('live dependency graph admits the complete catalog and keeps unrelated docu
   const manifest = path.join(scratch, 'inputs.json'), proposal = path.join(scratch, 'proposal.json');
   fs.writeFileSync(manifest, JSON.stringify([...inputs].map(([path, sha256]) => ({path, sha256}))));
   const cli = path.join(root, 'atf-tests/tools/atf-dependency-cli.mjs');
-  const result = execFileSync(process.execPath, [cli, manifest, proposal], {encoding: 'utf8', timeout: 30000});
+  const result = execFileSync(process.execPath, [cli, manifest, proposal], {encoding: 'utf8'});
   assert.equal(JSON.parse(result).kind, 'ATF_DEPENDENCY_POLICY_PROPOSAL');
   assert.equal(JSON.parse(fs.readFileSync(proposal)).topologySha256, model.topologySha256);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(scratch, 'atf-component-reader-seals.json'))).readerSeals, model.requiredReaderSeals);

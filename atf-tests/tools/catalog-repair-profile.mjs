@@ -53,16 +53,27 @@ export function reviewPublishedMethods(methodInputs, before, after) {
   }));
 }
 
+export function readRotationReview(bytes, inputs) {
+  const profile = readCatalogRepairProfile(bytes, inputs);
+  const review = profile.publishedRotation;
+  if (review?.schemaVersion !== 1 || !/^0\.\d+\.\d+$/u.test(review.baselineVersion ?? '')
+      || review.currentSourceSeal !== publishedSourceSeal(inputs)
+      || [review.previousSourceSha256, review.previousReleaseSha256, review.currentReleaseSha256,
+        review.checkpointSha256, review.reportSha256].some(value => !/^[a-f0-9]{64}$/u.test(value ?? ''))) {
+    throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
+  }
+  validateRules(review.rules);
+  return {suite: profile.suite, review};
+}
+
 export function readPublishedRotation(bytes, original, source, checkpointSha256, reportSha256, sealBytes) {
-  const profile=readCatalogRepairProfile(bytes,source.sourceSet);
-  const review=profile.publishedRotation;
+  const {suite, review} = readRotationReview(bytes, source.sourceSet);
   const prior=original.sourceContext;
   const current=source.provenance.value;
-  if(review?.schemaVersion!==1 || profile.suite!==original.suite
-      || !/^0\.\d+\.\d+$/u.test(review.baselineVersion??'')
+  if(suite!==original.suite
       || prior?.includeReleasePayload!==true || current.includeReleasePayload!==true
       || review.previousSourceSha256!==prior.sourceFingerprint || review.previousReleaseSha256!==prior.releaseFingerprint
-      || review.currentReleaseSha256!==current.releaseFingerprint || review.currentSourceSeal!==publishedSourceSeal(source.sourceSet)
+      || review.currentReleaseSha256!==current.releaseFingerprint
       || review.checkpointSha256!==checkpointSha256 || review.reportSha256!==reportSha256
       || typeof checkpointSha256!=='string' || typeof reportSha256!=='string')
     throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
@@ -74,8 +85,7 @@ export function readPublishedRotation(bytes, original, source, checkpointSha256,
   if(seal.status!=='PASS' || seal.schemaVersion!==1 || groups?.length!==1
       || groups[0].invocations!==original.invocations?.length || groups[0].checkpointSha256!==checkpointSha256
       || groups[0].reportSha256!==reportSha256) throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_ORIGINALS');
-  validateRules(review.rules);
-  return {suite:profile.suite,rules:review.rules};
+  return {suite,rules:review.rules};
 }
 
 export function catalogRepairDecision(profile,row) {
