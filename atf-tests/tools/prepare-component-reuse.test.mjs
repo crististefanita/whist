@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {componentEvidenceScope} from './component-evidence-scope.mjs';
+import {atfDependencyPolicyPath, atfOwnershipPath, componentEvidenceScope} from './component-evidence-scope.mjs';
 import {componentInputMap, digest, inputFingerprint, matchesPublishedComponent, publishedComponentBindings} from './evaluate-release-rag.mjs';
 import {prepareComponentReuse} from './prepare-component-reuse.mjs';
 
@@ -97,6 +97,39 @@ async function fixture(t, options = {}) {
 
 const fixtureAttempt = 'e1790d60-210c-4c3b-a595-b2e17d3afe42';
 const nextAttempt = '847f3a5a-b27b-4e31-b68d-5c096d2d6106';
+
+test('component reuse reads dependency policy and ownership from the pinned candidate', async t => {
+  const group = 'atf-tests-provenance';
+  const changed = 'atf-tests/tools/controlled-reader.mjs';
+  const policy = JSON.stringify({schemaVersion: 2, javaRoots: [], scriptRoots: []});
+  const ownership = await fs.readFile(new URL('../../' + atfOwnershipPath, import.meta.url));
+  const previousInputs = [
+    {path: atfDependencyPolicyPath, sha256: digest(policy)}, {path: atfOwnershipPath, sha256: digest(ownership)},
+    {path: changed, sha256: 'a'.repeat(64)}
+  ];
+  const candidateInputs = [...previousInputs.slice(0, 2), {path: changed, sha256: 'b'.repeat(64)}];
+  const {root, previous, target} = await fixture(t, {groups: [group], previous: previousInputs, current: candidateInputs});
+  const run = JSON.parse(await read(previous, runReceipt));
+  const receipt = run.results[0].receipt;
+  receipt.suite = JSON.parse(ownership).collections.find(row => row.group === group).suite;
+  receipt.invocations = [{id: 'pinned-dependency-control', outcome: 'PASS'}];
+  receipt.junitIdentitySha256 = digest(JSON.stringify(receipt.invocations));
+  await writeJson(previous, group + '/execution.json', receipt);
+  await writeJson(previous, runReceipt, run);
+  const sourceRoot = path.join(root, 'staged');
+  await fs.mkdir(path.join(sourceRoot, 'config'), {recursive:true});
+  await fs.writeFile(path.join(sourceRoot, atfDependencyPolicyPath), policy);
+  await fs.writeFile(path.join(sourceRoot, atfOwnershipPath), Buffer.concat([ownership, Buffer.from('\n')]));
+
+  const [decision] = await prepareComponentReuse(target, previous, [group], {sourceRoot});
+  assert.equal(decision.decision, 'RUN', decision.reason);
+  const [dependency] = decision.dependencyEvidence;
+  assert.equal(dependency.path, changed);
+  assert.equal(dependency.reason, 'DEPENDENCY_OWNERSHIP_HASH');
+  assert.equal(dependency.status, 'CONSERVATIVE');
+  assert.deepEqual((await fs.readdir(target)).sort(), [reusePlan, inputManifest]);
+  console.log('The staged policy was read; foreign staged ownership blocked copying original evidence.');
+});
 
 async function boundOrigin(t) {
   const group = 'whist-lab-app-display';

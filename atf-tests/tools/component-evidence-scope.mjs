@@ -1,5 +1,7 @@
 import {atfGroups, atfOwnershipCompatible, atfOwnershipPath, hasAtfCollections} from './atf-component-ownership.mjs';
 import {atfDependencySelection} from './atf-component-dependencies.mjs';
+export {atfDependencyPolicyPath, createAtfDependencySelection} from './atf-component-dependencies.mjs';
+export {atfOwnershipPath};
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -25,6 +27,7 @@ const standaloneGovernanceLaunchers = new Set([
 export const isStandaloneGovernanceLauncher = file => standaloneGovernanceLaunchers.has(file);
 export const androidAppBuild = 'whist-lab-app/app/build.gradle';
 export const gameCoreBuild = 'whist-lab-app/game-core/build.gradle';
+const androidAppActivity = 'whist-lab-app/app/src/main/java/ro/whistlab/app/MainActivity.java';
 
 // Reverse only the reviewed relocation of an existing document list and its Test input binding.
 export function rulesTestInputsBaseline(candidate, text, digest) {
@@ -110,6 +113,8 @@ function affectedGroups(file) {
       || ['whist-lab-app/build.gradle', 'whist-lab-app/settings.gradle', 'whist-lab-app/gradle.properties'].includes(file)
       || file.startsWith('whist-lab-app/test-audit/')) return [...gradleGroups, 'atf-tests'];
 
+  // The shared Android launcher has no input edge into the independent AI JVM artifact.
+  if (file === androidAppActivity) return allGroups.filter(group => group !== 'whist-lab-app-ai');
   if (/^whist-lab-app\/(?:app|whist-presentation)\/src\/main\/java\/ro\/whistlab\/app\//.test(file)) {
     const owner = appPackageOwner(file, 'main');
     return owner ? [owner, 'atf-tests'] : allGroups;

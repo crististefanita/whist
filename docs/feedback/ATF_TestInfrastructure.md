@@ -53,6 +53,7 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 - **Completed JUnit templates.** The 0.29.9 restart carried seven of ten saved PASS results and replayed three children from a finished parameterized method. The checkpoint now records successful method completion. [Recorded restart](https://github.com/crististefanita/whist/blob/e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10/release/0.29.9/reports/diagnostics/interrupted-reporting-continuation.json)
 - The interrupted-JVM control carries all three PASS captures. It executes the pending method and the two newly discovered children. [Recovery contract](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
+- **Independent AI after an Activity edit.** Replaying the 0.30.0 candidate against 0.29.9 admitted the original AI PASS and its byte-identical Extent. Four checked groups carried 246 cases. The Android selection still contains all seven flows. [Scope control](../../atf-tests/tools/release-test-scope.test.mjs)
 - **Published catalog rotation.** The 0.29.7 dossier carries all 210 documentation observations with their originals. Future candidates admit the checkpoint and compare the reviewed source and catalog before dispatch. [Published invocation selection](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
 - **Method dependencies from 0.29.8.** The earlier rotation left 36 documentation methods unreviewed. The method review binds their declarations and observed files before launch. The next dossier records which dependencies changed and which PASS observations it carried. [Method review](../testing/execution/ATF_CollectionExecution.md#review-the-unresolved-methods-before-junit)
 
@@ -142,6 +143,46 @@ The Web validator now binds the publication and the qualifying browser receipt. 
 
 ```yaml
 testChanges:
+  - id: OPS02-ACTIVITY-AI-SCOPE-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Preserve independent AI evidence after an Android activity edit while retaining native flows.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - config/atf-component-reader-seals.json
+  - id: OPS02-ACTIVITY-AI-SCOPE-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Preserve independent AI evidence after an Android activity edit while retaining native flows.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - config/atf-component-reader-seals.json
+  - id: RAG21-PINNED-ADMISSION-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Resolve component dependencies from the pinned candidate during evidence admission.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+  - id: RAG21-PINNED-ADMISSION-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Resolve component dependencies from the pinned candidate during evidence admission.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
   - id: SPEC04-WEB-TIMEOUT-EN
     status: ACTIVE
     base: 78339e7791d572533f55929e64aeee0232cbaa3e

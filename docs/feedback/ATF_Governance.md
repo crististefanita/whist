@@ -481,6 +481,7 @@ Native source and validator separation belongs to the [qualification contract](.
 
 - Deterministic runner: [static proof recovery](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) and [invocation recovery](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java).
 - Routing shadow: [attempt binding](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) and [native checkpoint replay](../testing/execution/ATF_QualificationExecution.md#pause-and-resume-the-shadow).
+- Component admission reads dependency policy and ownership from the pinned candidate. The controlled rejection modifies staged ownership and records the refusal before copying evidence. [Admission control](../../atf-tests/tools/prepare-component-reuse.test.mjs)
 - Windows verdict pilot: [stage recovery](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) and [forced-stop recovery](../governance/ATF_TestChangesBaseline.md#rag-21-hard-stop-proof).
 - Published replay on Windows: restore the verified source from Git and admit the retained dossier. Resume the same observation to execute pending verdict stages. [Recovery contract](../testing/execution/ATF_QualificationExecution.md#restore-qualified-source-for-rag)
 

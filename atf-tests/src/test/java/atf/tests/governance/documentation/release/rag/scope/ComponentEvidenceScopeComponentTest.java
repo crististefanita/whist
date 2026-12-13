@@ -37,6 +37,20 @@ class ComponentEvidenceScopeComponentTest {
     }
 
     @Test @ExtendWith(GameReportAudit.class)
+    void activityReuseAndPinnedDependencyAdmission(ComponentInputs inputs) throws Exception {
+        var root = GovernanceProject.locateProjectRoot();
+        String output = runNode(List.of("node", "--test", "--test-name-pattern",
+                        "the shared Android activity retains independent AI proof|component reuse reads dependency policy and ownership from the pinned candidate",
+                        root.resolve("atf-tests/tools/release-test-scope.test.mjs").toString(),
+                        root.resolve("atf-tests/tools/prepare-component-reuse.test.mjs").toString()),
+                root, value -> inputs.add("Activity and staged dependency admission observations", value));
+        AuditedAssertions.assertTrue(output.contains("the shared Android activity retains independent AI proof"),
+                "A shared Activity edit selects the Android flows and carries independent AI evidence");
+        AuditedAssertions.assertTrue(output.contains("The staged policy was read; foreign staged ownership blocked copying original evidence."),
+                "The candidate source supplies the dependency policy and tampered ownership blocks import");
+    }
+
+    @Test @ExtendWith(GameReportAudit.class)
     void modernCompilerPointersAndLegacyInputsPreserveSealsAndExplicitRefusals(ComponentInputs inputs) throws Exception {
         String output=runContracts(value->inputs.add("Original compiler admission observations",value),"component-maven-reuse.test.mjs");
         AuditedAssertions.assertTrue(output.contains("modern emitted pointer and qualified context"),"The actual pointer writer and reader agree on the current schema");

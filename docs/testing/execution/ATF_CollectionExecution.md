@@ -33,7 +33,7 @@ Repository-wide checks have explicit observer scopes, and generated imports name
 
 ```mermaid
 flowchart LR
-    INPUT[Changed source] -->|queries| GRAPH[Current dependency graph]
+    INPUT[Changed source] -->|queries| GRAPH[Pinned candidate graph]
     GRAPH -->|reachable leaf or observer scope| RUN[Execute affected owners]
     GRAPH -->|no affected dependency| ADMIT[Verify original evidence]
     ADMIT -->|admits verified bytes| REUSE[Reuse unchanged report and receipt]
@@ -46,6 +46,7 @@ flowchart LR
 - Edges describe executable dependencies at class or module granularity, not method-level runtime tracing.
 - Mixed responsibilities may therefore select more consumers than one individual execution uses.
 - Missing roots, changed policy, stale hashes, omitted sources, undeclared generated providers and unowned inputs select all ATF owners.
+- The plan and component admission read the pinned candidate graph. The admission command uses `--source-root` to select the same snapshot.
 - A historical report without this policy cannot bootstrap selective dependency reuse.
 
 </details>

@@ -2,7 +2,7 @@ import {releaseSnapshotRequired} from './atf-component-ownership.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {androidAppBuild, componentEvidenceScope, gameCoreBuild, rulesTestInputsBaseline} from './component-evidence-scope.mjs';
+import {androidAppBuild, componentEvidenceScope, createAtfDependencySelection, gameCoreBuild, rulesTestInputsBaseline} from './component-evidence-scope.mjs';
 import {sourceCheckFiles} from './component-source-check.mjs';
 import {readRecoveryArtifacts} from './component-recovery-artifacts.mjs';
 import {verifyComponentReuseBinding} from './component-reuse-binding.mjs';
@@ -37,6 +37,7 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
   if (fallback && (fallback === target || fallback === previous)) throw Error('INVALID_COMPONENT_FALLBACK_ROOT');
   const currentInputs = await strictJson(await regularFile(target, inputManifest));
   const current = componentInputMap(currentInputs.value);
+  const selectDependencies = sourceRoot ? createAtfDependencySelection(await fs.realpath(sourceRoot)) : undefined;
   const previousInputs = await strictJson(await regularFile(previous, inputManifest));
   const previousSource = componentInputMap(previousInputs.value);
   const currentRelease = await readReleaseInputs(target, '');
@@ -96,7 +97,7 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
         || originBuild === stagedBaseline?.source.get(androidAppBuild)
         || matchesPublishedComponent(stagedBaseline?.bindings[group], origin, execution, reportHash)));
       const scope = componentEvidenceScope(group, current, origin.sourceSet,
-        {androidVersionMetadataOnly: versionOnly, rulesBaselineSha256});
+        {androidVersionMetadataOnly: versionOnly, rulesBaselineSha256, selectDependencies});
       const decision = {group, decision: scope.decision, reason: scope.reason, ...fallbackDecision,
         affectedGroups: scope.affectedGroups, changedInputs: scope.changed, affectedInputs: scope.affected,
         alwaysEvaluatedRagChecks: scope.alwaysEvaluatedRagChecks,
