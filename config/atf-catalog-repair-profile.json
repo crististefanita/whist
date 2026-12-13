@@ -1798,14 +1798,7 @@
           },
           "atf.tests.governance.source.changes.TestChangeSelectorComponentTest": {
             "reuse": "all",
-            "affected": [
-              "componentScopeFollowsLocalCompositionInheritanceAndNestedContainers",
-              "importsOpaqueCompositionAndSyntaxErrorsFailClosed",
-              "admissionAndFinalReviewShareSelectorDiagnosticsAndRecheckChangedSource",
-              "unsupportedShapesCannotBorrowAnInheritedOrMainSourceMethod",
-              "staticSourceDeclarationsAdmitWithoutLoadingApplicationClasses",
-              "dynamicAndAmbiguousDeclarationsFailBeforeProofExecution"
-            ]
+            "affected": []
           },
           "atf.tests.governance.source.ai.AiSampleEvidenceComponentTest": {
             "reuse": "all",
@@ -2003,26 +1996,11 @@
           },
           "atf.tests.governance.source.changes.TestChangeEditorialProofComponentTest": {
             "reuse": "all",
-            "affected": [
-              "executableInputsControlsAndRevertedCodeCannotReuseEditorialProofs",
-              "dirtyInputsExecutableModesAndTamperedOriginalEvidenceRemainBlocked",
-              "editorialDescendantsPreserveOriginalProofBytesAndExposeProvenance",
-              "unrelatedAndMergedHistoriesDoNotAcquireOriginalProofProvenance"
-            ]
+            "affected": []
           },
           "atf.tests.governance.source.changes.TestChangeProofComponentTest": {
             "reuse": "all",
-            "affected": [
-              "admissionRechecksChangedSourcesAndSeparatesProofGeneration",
-              "proofMatchesExactGitReviewAndDeclaredCases",
-              "generatedIgnoredOutputsDoNotInvalidateProofButIgnoredProtectedSourcesDo",
-              "requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff",
-              "admissionUsesTheSameProofVerdictAndDiagnosticsAsFinalGovernance",
-              "proofRequiresTheSameIdentityAndReportBytes",
-              "verifiedControlNeedsProofAndCleanCommittedInputs",
-              "proofWithoutPassingNegativeControlIsRefused",
-              "proofFromAnotherCommitCannotBeReused"
-            ]
+            "affected": []
           },
           "atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest": {
             "reuse": "all",
@@ -2033,26 +2011,7 @@
           },
           "atf.tests.governance.source.changes.TestChangeReviewComponentTest": {
             "reuse": "all",
-            "affected": [
-              "markdownFixturesAndSelectionContractsRemainProtected",
-              "contentDigestsCannotBypassSourceChangeReview",
-              "reviewRefMustExistAndBeAnAncestorAndCiNeedsAnEarlierBase",
-              "currentDayIsInclusiveButExpiredClosedAndWrongBaseCannotCoverAGate",
-              "theSigningExportPolicyRequiresAnExplicitReview",
-              "visualScopeProofsCannotChangeWithoutReview",
-              "userRecoveryAndEnglishVocabularyRequireReviewedControls",
-              "theComponentJvmProfileCannotChangeWithoutAReviewedControl",
-              "publicationSealAndReconstructionRequireReviewedControls",
-              "signingMetadataMovesRequireReviewAtBothOldAndNewOwners",
-              "theSharedCompilerWorkspaceContractRequiresAReviewedControl",
-              "readerSealsAndCatalogContextCannotBypassSourceChangeReview",
-              "fullDiffSeesCommittedStagedUnstagedUntrackedAndIgnoredTestPaths",
-              "releasePackageNamesRemainProtectedWhileTheRootReleasePayloadIsGenerated",
-              "sourceReadmesRemainEditorialAcrossGitStates",
-              "rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments",
-              "stagedDeletionCannotBeHiddenByRestoringTheWorkingFile",
-              "nativeSourceAdmissionAndAdapterOraclesCannotBypassReview"
-            ]
+            "affected": []
           },
           "atf.libraries.PlatformLibraryIntegrityTest": {
             "reuse": "all",
@@ -2196,10 +2155,7 @@
           },
           "atf.tests.governance.documentation.release.rag.scope.AndroidUserOwnershipComponentTest": {
             "reuse": "all",
-            "affected": [
-              "durableRecoveryPreservesOriginalAndForeignUsersWithMockTransport",
-              "creationIntentAndReturnedIdentityPrecedePackageRegistration"
-            ]
+            "affected": []
           },
           "atf.tests.governance.documentation.release.rag.scope.AndroidReleasePreflightComponentTest": {
             "reuse": "all",
@@ -2388,21 +2344,7 @@
           },
           "atf.tests.governance.documentation.release.rag.scope.QualificationLauncherComponentTest": {
             "reuse": "all",
-            "affected": [
-              "governancePassesWithAnIsolatedRootAndThePinnedInputManifest",
-              "unsupportedProofSelectorsStopBothLaunchersBeforeCopyCacheOrMaven",
-              "invalidTestChangeProofStopsBothLaunchersBeforeCopyOrMaven",
-              "metadataDefectsStopBothLaunchersBeforeCopyCacheOrMaven",
-              "anEvidenceRootInsideTheCheckoutStopsBeforeMavenOrStaging",
-              "aMissingConfiguredEvidenceRootIsReadyBeforeTheMavenChildStarts",
-              "aJunctionInTempCannotHideAGitWorktree",
-              "governanceAdmissionPrecedesMavenAndComponentSelectionRejectsUnknownGroupsBeforeStaging",
-              "checkoutTmpStopsBothLaunchersBeforeStagingOrMaven",
-              "governanceLauncherAllowsTheBoundedRagSuiteAndRejectsUnknownSelectorsBeforeStaging",
-              "aBuildEditAfterPlanningStopsBothLaunchers",
-              "driftInReleaseEvidenceInvalidatesAnOtherwisePassingRun",
-              "anInvalidArtifactStopsTheRealLauncherBeforeMaven"
-            ]
+            "affected": []
           },
           "atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest": {
             "reuse": "all",
