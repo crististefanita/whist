@@ -47,6 +47,15 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 | WEB-11 | P2 | 78 | Qualify all rank/suit glyphs and access to all 17 cards in Android Chrome with enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 
+## Progress toward 0.30.2
+
+| Criterion | Verified progress |
+|---|---|
+| RAG-21 | The reseal comparison kept six collections reusable. The 0.30.1 checkpoint selects 36 affected documentation invocations and retains 174 PASS. [Governance](ATF_Governance.md#langgraph-shadow-pilot) |
+| OPS-02 | The compiler regression preserved the input key for a reseal outside verified Maven roots. The original qualification inventory retains the profile hash. [Infrastructure](ATF_TestInfrastructure.md#ops-02-preserve-component-evidence-across-continuation) |
+
+The selector change itself requires qualifying its shared readers. The signed 0.30.2 APK awaits the release verdict.
+
 ## Change ownership
 
 ```mermaid
