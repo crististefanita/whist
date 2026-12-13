@@ -137,7 +137,7 @@
     "previousSourceSha256": "d9deff0ed50c088c3d2d140b29a6b18bb8ea5b078274f0dc52b092e35824c6c8",
     "previousReleaseSha256": "5938ef481466c04af757fb9e650c0b04623bb52ec54f06ebdfd56718bd5d09b3",
     "currentSourceSeal": "2bd6ef74f0487b31864e58e1dacb2ff765fde58b53282478b65f1e0224596ad4",
-    "currentReleaseSha256": "20629e9048d3ae744ba4cf5e7b6650474d9b787619e5bc40893a4173f59485d3",
+    "currentReleaseSha256": "d92140028c3c9e09345fe145ae17fc66b88eee70247d4c40992f1abea2018fa3",
     "checkpointSha256": "289abdebfdf351ff1757253596c7dea696603eaef27c73f4bac3a65b5b27f1b2",
     "reportSha256": "75aeeb504042ef1052efdd88cdefec60564c4eca39133a4878066d4b434c9fda",
     "rules": {

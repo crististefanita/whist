@@ -4,14 +4,22 @@
 
 ```mermaid
 flowchart LR
-  OLD[0.29.9 receipts] --> SCOPE{Diff and admission}
+  OLD[0.29.9 receipts] -->|compare seals| SCOPE{Diff and admission}
   SCOPE -->|original accepted| AI[AI report preserved]
   SCOPE -->|affected or invalid| COMP[Selected component execution]
-  APK[Signed 0.30.0 APK] --> NATIVE[Android scenarios]
-  AI --> RAG[Release verdict]
-  COMP --> RAG
-  NATIVE --> RAG
+  APK[Signed 0.30.0 APK] -->|runs on API 28| NATIVE[Android scenarios]
+  AI -->|cites original results| RAG[Release verdict]
+  COMP -->|cites selected results| RAG
+  NATIVE -->|cites signed flows| RAG
 ```
+
+<details>
+<summary><strong>Legend — published receipts</strong></summary>
+
+- Reuse retains the original AI report. Component execution supplies the affected results.
+- The signed APK binds the Android evidence used for the verdict.
+
+</details>
 
 | Proof | Receipt |
 | --- | --- |
