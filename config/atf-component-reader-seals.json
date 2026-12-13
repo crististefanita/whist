@@ -203,7 +203,7 @@
     "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationAnchorGovernanceTest.java": "db6a8ae811ba345c35300f75df77b221da632b0d0cd238aa03e5fbed4346f4ac",
     "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationArchiveGovernanceTest.java": "83aa580eb5c265a4750a0e1d691c9682cd0e0b4db6622e228185c0da96995884",
     "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationDiagramGovernanceTest.java": "235d54bae6a03fd217cf6c49c3e6021d4b0b3df7007f302a0a7fa4076b32cae5",
-    "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java": "5dc6b3b2dbf64fa71d86431e65a0347aaf5044be4ca7e944eb59197ae4e80168",
+    "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java": "4527eb985aa88df7335d22f4bad74663f9a5a5987406fcf0837afca78981ddcd",
     "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationProseGovernanceTest.java": "99ec874f33864b7de069236e1d2630c2171eb77ada9a45c6770302ffdce8a9c0",
     "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java": "b233212853c0716e54008c1000587de026b54c921a0863794b959d04a0ae0cf7",
     "atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationStyleGovernanceTest.java": "dbea622aba6a36ed40fd5c2901bdf76f04358d5fd1ab0549705cae9bd7a01bd5",
