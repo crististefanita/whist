@@ -21,6 +21,22 @@ GitHub Actions a trecut verificarea edițiilor curente pentru engleză la `0d1b4
 
 ```yaml
 testChanges:
+  - id: WHIST-0310-METADATA-EN
+    status: ACTIVE
+    base: e6c3e7d9fb9aafe0a89e2a40430da27d55da2b51
+    expires: 2027-01-13
+    reason: Change the candidate APK version metadata and qualify the exact signed bytes.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0310-METADATA-RO
+    status: ACTIVE
+    base: b4dd3b941ae8353cc09e235d3da5400ff6fc91e4
+    expires: 2027-01-13
+    reason: Change the candidate APK version metadata and qualify the exact signed bytes.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
   - id: DOC-01-CURRENT-EDITIONS-EN
     status: ACTIVE
     base: 8cfafc7d3979dae6c5a61628a5817c63e7b6eca3
@@ -83,8 +99,7 @@ Declarația RAG-37 de mai jos rămâne acoperire de regresie întreținută; rez
 - **Închis — predarea evaluării Windows din RAG-21.** Reluarea păstrează verdictul scris înaintea recipisei 02, preia recipisa 01 și execută doar evaluarea și verificarea. [Contractul de reluare](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 - **Închis — inițializarea încercării RAG-21.** Lipsa fișierului `run.json` oprește reluarea înaintea oricărei etape. A doua inițializare păstrează lanțul existent de recipise. [Contractul de reluare](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 
-- **RAG-21 · decizii pe invocare.** RAG leagă originalele de candidat și recalculează fiecare decizie din rezultatul și ID-ul JUnit originale. [Selecția publicată](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
-
+- **Închis — RAG-21, decizii pe invocare.** Revizia catalogului pornește din checkpointul 0.30.0. RAG confruntă deciziile cu ID-urile și rezultatele JUnit originale și cu revizia sigilată. [Selecția publicată](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
 - **RAG-21 · terminații de linie.** Catalogul recunoaște formele LF și CRLF ale acelorași octeți de ownership. Reconstrucția sursei și admiterea dovezilor verifică hashurile originale. [Contractul de reluare](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 
 <details>

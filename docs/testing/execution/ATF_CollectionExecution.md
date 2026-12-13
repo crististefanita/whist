@@ -289,6 +289,8 @@ flowchart LR
 
 Un selector de director detectează adăugările și eliminările. Dosarul consemnează căile afectate lângă fiecare decizie, înainte de pornirea JUnit.
 
+**Rotația catalogului.** Compară cu inventarele din încercarea originală. APK-ul publicat poate apărea deja într-o altă pereche live. Folosește inventarul original al release-urilor pentru revizia dependențelor schimbate înainte de a porni JUnit.
+
 <a id="select-invocations-after-a-catalog-navigation-repair"></a>
 
 ## Selectarea invocărilor după o corecție de navigare în catalog

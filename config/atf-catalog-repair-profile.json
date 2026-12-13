@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
-  "closureSha256": "f2236434ea9eacac16eb91cd1d80113c96c449d8896e2ba9e66fffa0328971b1",
+  "closureSha256": "55b8d5de44ef04f1d60d80e6926d9a8201eb83bc125715f166e44ef1739e0ec2",
   "rules": {
     "atf.tests.governance.documentation.DocumentationAnchorGovernanceTest": {
       "reuse": "all",
@@ -133,13 +133,13 @@
   },
   "publishedRotation": {
     "schemaVersion": 1,
-    "baselineVersion": "0.29.8",
-    "previousSourceSha256": "e61cdce5615fe47086f2c942bc6e91868aa8718680446dc531fcb9838500d914",
-    "previousReleaseSha256": "641d38bb42f1a577bf75c1e6b3b041c69bb11b65aba5b71cefcf9af211c39c16",
-    "currentSourceSeal": "e82a32ac3b94840146b16d365527bc1808e01c1ff38a63e1214addd36e3d9c3a",
-    "currentReleaseSha256": "32efb38c845d68ae6d18ceb3609a5a9538058fbbd8f6da30edfc409420262e62",
-    "checkpointSha256": "10cc186d4fc8a206b4601f880fabbdacba3c6fbdcd20b12feba78d97f6ae3b84",
-    "reportSha256": "058f94af95ee9562867475524fc32332d9147dcafab4dea13843b48fe87b8920",
+    "baselineVersion": "0.30.0",
+    "previousSourceSha256": "d9deff0ed50c088c3d2d140b29a6b18bb8ea5b078274f0dc52b092e35824c6c8",
+    "previousReleaseSha256": "5938ef481466c04af757fb9e650c0b04623bb52ec54f06ebdfd56718bd5d09b3",
+    "currentSourceSeal": "f14981c35c6bf94c7e6fcca0162404b28cc65eb13fe66e3e810e26033e460c98",
+    "currentReleaseSha256": "75572de5446dc7c53d279d1b6dbb40a55b66dcff97845103bd0ea56b245be575",
+    "checkpointSha256": "289abdebfdf351ff1757253596c7dea696603eaef27c73f4bac3a65b5b27f1b2",
+    "reportSha256": "75aeeb504042ef1052efdd88cdefec60564c4eca39133a4878066d4b434c9fda",
     "rules": {
       "atf.tests.governance.configuration.ConfigurationLocationComponentTest": {
         "reuse": "all",
@@ -160,9 +160,7 @@
         "affected": [
           "theInventoryContainsAllModuleReadmesAndNoPerReleaseVerificationNotes",
           "sealedReportIndexesStayOutsideOwnerProseAndLanguageRules",
-          "feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest",
-          "capabilityEvidenceFollowsNativeTestLevelsAndCollections",
-          "canonicalLibrarySourceNotesAreNavigationInBothLanguages"
+          "feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest"
         ]
       },
       "atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest": {
@@ -176,7 +174,8 @@
         "reuse": "all",
         "affected": [
           "thePublishedApkIsFollowedByTheArchitectureMap",
-          "rootMapMatchesTheBuildDeclarations"
+          "rootMapMatchesTheBuildDeclarations",
+          "aMissingModuleAChangedScopeAndAnInvertedEdgeAreRejected"
         ]
       },
       "atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest": {
@@ -205,8 +204,7 @@
           "registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes",
           "theMainReadmeAlwaysTargetsTheCurrentVersionLocallyThenOnGitHub",
           "theMainReadmeOmitsRawApkDigestWhileTheVersionManifestRetainsIt",
-          "theGameSectionHasOnlyTheDirectApkAndTheOnlineGame",
-          "theTestingStrategyLinksTheCatalogWithoutFixingAReleaseOrItsResults"
+          "theGameSectionHasOnlyTheDirectApkAndTheOnlineGame"
         ]
       },
       "atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest": {
@@ -226,7 +224,6 @@
       "atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest": {
         "reuse": "all",
         "affected": [
-          "everyDeclaredTestRootHasAnExplanationLinkedToTheSameStrategy",
           "oneStrategyOwnerServesAllReleasesAndGenericTestingGuides"
         ]
       },
@@ -306,10 +303,11 @@
           "candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot",
           "onlyAllDeclaredPlatformsCanReachHumanReviewAndNeverPublished",
           "catalogManifestAndPublicVersionConflictBlocksHumanReview",
-          "policyKeepsAndroidAndIosArtifactsAndNativeGatesDistinct"
+          "policyKeepsAndroidAndIosArtifactsAndNativeGatesDistinct",
+          "bothQualificationLaunchersPrepareOnlyExternalEvidenceRoots"
         ],
         "affected": [
-          "bothQualificationLaunchersPrepareOnlyExternalEvidenceRoots",
+          "githubPublicationRequiresBoundQualificationAndASeparateReadOnlyRotationPreflight",
           "releaseTimingAndCleanupProofStayWithTheReleaseOwners",
           "releaseGuideExplainsTempQualificationBeforePromotionAndCanonicalReporting"
         ]
@@ -594,6 +592,126 @@
         "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
         "atf-tests/tools/web-release-dossier.mjs",
         "atf-tests/tools/web-release-dossier.test.mjs"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationDiagramGovernanceTest": {
+      "nonRootReadmeDiagramsKeepTheDocumentedVisualContract": [
+        "docs/**",
+        "README.md",
+        "release/**"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationPolicyGovernanceTest": {
+      "theInventoryContainsAllModuleReadmesAndNoPerReleaseVerificationNotes": [
+        "docs/**",
+        "README.md",
+        "release/**"
+      ],
+      "sealedReportIndexesStayOutsideOwnerProseAndLanguageRules": [
+        "release/**"
+      ],
+      "feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest": [
+        "docs/feedback/README.md"
+      ],
+      "capabilityEvidenceFollowsNativeTestLevelsAndCollections": [
+        "docs/testing/ATF_TestingGuide.md",
+        "config/test-collections.json"
+      ],
+      "canonicalLibrarySourceNotesAreNavigationInBothLanguages": [
+        "lib/**",
+        "config/atf-governance-policy.json"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest": {
+      "ownerDocumentsKeepAReadableStableShape": [
+        "docs/**",
+        "release/**"
+      ],
+      "mainGameSectionUsesTheSharedBrowserActionLabel": [
+        "README.md"
+      ]
+    },
+    "atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest": {
+      "thePublishedApkIsFollowedByTheArchitectureMap": [
+        "README.md"
+      ],
+      "rootMapMatchesTheBuildDeclarations": [
+        "README.md",
+        "pom.xml",
+        "whist-lab-app/settings.gradle"
+      ],
+      "aMissingModuleAChangedScopeAndAnInvertedEdgeAreRejected": [
+        "README.md",
+        "pom.xml",
+        "whist-lab-app/settings.gradle"
+      ]
+    },
+    "atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest": {
+      "projectFeedbackIndexHasUniqueOrderedScoresAndExistingOwnerLinks": [
+        "docs/feedback/**"
+      ]
+    },
+    "atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest": {
+      "projectMechanismsHaveOneOwnerAndDirectReturnRoutes": [
+        "docs/**",
+        "README.md"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest": {
+      "registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes": [
+        "README.md",
+        "release/**"
+      ],
+      "theMainReadmeAlwaysTargetsTheCurrentVersionLocallyThenOnGitHub": [
+        "README.md",
+        "release/**"
+      ],
+      "theMainReadmeOmitsRawApkDigestWhileTheVersionManifestRetainsIt": [
+        "README.md",
+        "release/**"
+      ],
+      "theGameSectionHasOnlyTheDirectApkAndTheOnlineGame": [
+        "README.md",
+        "release/**"
+      ],
+      "theTestingStrategyLinksTheCatalogWithoutFixingAReleaseOrItsResults": [
+        "docs/testing/ATF_TestingStrategy.md"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest": {
+      "releasePayloadDisablesGitTextConversionForEveryRegisteredFile": [
+        ".gitattributes",
+        "release/**"
+      ],
+      "activeReleasesDoNotRetainExactCopiesOfImagesAlreadyEmbeddedInTheirHtml": [
+        "release/**"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest": {
+      "currentPublisherNotesUseTheCanonicalValidatorAndRetainTheAuditLink": [
+        "release/**"
+      ],
+      "everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset": [
+        "release/**"
+      ]
+    },
+    "atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest": {
+      "everyDeclaredTestRootHasAnExplanationLinkedToTheSameStrategy": [
+        "docs/testing/README.md",
+        "config/atf-governance-policy.json",
+        "whist-lab-app/settings.gradle"
+      ],
+      "oneStrategyOwnerServesAllReleasesAndGenericTestingGuides": [
+        "docs/**",
+        "README.md",
+        "release/**"
+      ]
+    },
+    "atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest": {
+      "releaseGuidanceAndRepositoryDocumentsUseMainWithoutStaleBranchTargets": [
+        "docs/**",
+        "README.md",
+        "release/**"
       ]
     }
   }

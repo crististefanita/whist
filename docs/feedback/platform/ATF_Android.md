@@ -116,7 +116,16 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 
 ## Stabilitatea scenariilor Android
 
-- [ ] Calificați pe Android notificarea de realizări care apare după scor. Componentele verifică ordinea observațiilor și gesturilor cu ADB simulat.
+- **Închis — notificarea de realizări după scor.** Proba pe 0.30.0 semnat a observat notificarea după scor, a confirmat-o și a regăsit mâna după recreare. [Dovezile ACH-01](../ATF_Achievements.md)
 - Scenariile de meniu și realizări pentru APK-ul semnat așteaptă un reper vizibil al meniului în RO sau EN înainte să aleagă controalele. Proba de pornire începe cu un ecran de încărcare.
-- Dialogurile ANR păstrează titlul sistemului în verdictul încercării și ierarhia originală în dosar. Pixel Launcher a întrerupt proba candidatului 0.30.0. Calificarea aplicației cere o nouă încercare nativă. [Controalele ferestrei](../../../atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java)
-- [ ] Verificați reluarea după o întrerupere externă în profilul temporar și păstrați încercarea eșuată.
+- Dialogurile ANR păstrează titlul sistemului în verdictul încercării și ierarhia originală în dosar. Dosarul 0.30.0 păstrează proba întreruptă de Pixel Launcher și încercarea ulterioară cu PASS. [Controalele ferestrei](../../../atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java)
+- **Închis — recuperarea după o întrerupere externă pe API 28.** Supervizorul a oprit driverul după activarea utilizatorului temporar. O rezervare nouă a restaurat utilizatorul inițial și a eliminat doar utilizatorul din jurnal. Ambele recipise rămân în [dosarul calificării](../../../release/README.md).
+
+```mermaid
+flowchart LR
+    READY["Profil temporar activ"] --> STOP["Driver întrerupt"]
+    STOP -->|păstrează recipisa originală| RECOVER["Recuperează cu o rezervare nouă"]
+    RECOVER -->|verifică utilizatorul și pachetul| RESULT["Utilizator inițial restaurat"]
+```
+
+**Legendă.** `INTERRUPTED` descrie încercarea inițială a driverului. `RECOVERED` confirmă curățarea profilului. Verdictul aplicației rămâne `NOT_RUN`.
