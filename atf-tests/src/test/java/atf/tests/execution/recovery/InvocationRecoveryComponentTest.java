@@ -161,7 +161,7 @@ class InvocationRecoveryComponentTest {
         var failure = new ComponentReportCoverage.Invocation(rootId+"compiledRule()]","FAIL");
         var unaffected = new ComponentReportCoverage.Invocation(rootId+"fixtureComparison()]","PASS");
         var trial = List.of(changed,failure,unaffected);
-        var admitted = draftFixture(owner,declaration,old,fixed,trial);
+        var admitted = draftFixture(owner,declaration,old.replace("\n","\r\n"),fixed.replace("\n","\r\n"),trial);
         assertEquals("RUN_AFFECTED",admitted.profile().decision(changed));
         assertEquals("RUN_FAIL",admitted.profile().decision(failure));
         assertEquals("REUSE_PASS",admitted.profile().decision(unaffected));
@@ -179,19 +179,26 @@ class InvocationRecoveryComponentTest {
         writeSource(before,declaration,old);
         writeSource(after,declaration,fixed);
         String first = checksum(old), next = checksum(fixed);
+        String readers = CatalogNavigationRepair.READER_SEALS_PATH;
+        String priorReaders = JSON.writeValueAsString(Map.of("schemaVersion",1,
+                "readerSeals",Map.of(declaration,checksum(old.replace("\r\n","\n")))));
+        String nextReaders = JSON.writeValueAsString(Map.of("schemaVersion",1,
+                "readerSeals",Map.of(declaration,checksum(fixed.replace("\r\n","\n")))));
+        writeSource(before,readers,priorReaders);
+        writeSource(after,readers,nextReaders);
         String oldInputs = JSON.writeValueAsString(List.of(Map.of("path",declaration,"sha256",first),
-                Map.of("path",CatalogNavigationRepair.PROFILE_PATH,"sha256","a".repeat(64))));
+                Map.of("path",readers,"sha256",checksum(priorReaders)),Map.of("path",CatalogNavigationRepair.PROFILE_PATH,"sha256","a".repeat(64))));
         Files.writeString(run.resolve("source-inputs.json"),oldInputs);
         var origin = JSON.createObjectNode().put("sourceFingerprint",checksum(oldInputs));
         var rules = Map.of(owner,Map.of("reuse","all","affected",List.of("catalogIndex")));
         var profile = Map.of("schemaVersion",1,"suite",CatalogNavigationRepair.SUITE,"rules",rules,
                 "closureSha256",checksum(declaration+"\t"+next+"\n"),"draftCorrection",Map.of("schemaVersion",1,
-                        "previousSourceSha256",checksum(oldInputs),"currentSourceSeal",checksum(declaration+"\t"+next+"\n"),
+                        "previousSourceSha256",checksum(oldInputs),"currentSourceSeal",checksum(declaration+"\t"+next+"\n"+readers+"\t"+checksum(nextReaders)+"\n"),
                         "checkpointSha256","b".repeat(64),"reportSha256","c".repeat(64),"owner",owner,"method","catalogIndex","rules",rules));
         String bytes = JSON.writeValueAsString(profile);
         writeSource(after,CatalogNavigationRepair.PROFILE_PATH,bytes);
         String currentInputs = JSON.writeValueAsString(List.of(Map.of("path",declaration,"sha256",next),
-                Map.of("path",CatalogNavigationRepair.PROFILE_PATH,"sha256",checksum(bytes))));
+                Map.of("path",readers,"sha256",checksum(nextReaders)),Map.of("path",CatalogNavigationRepair.PROFILE_PATH,"sha256",checksum(bytes))));
         Path inventory = Files.writeString(fixture.resolve("source-inputs.json"),currentInputs);
         var current = JSON.createObjectNode().put("sourceFingerprint",checksum(currentInputs));
         var plan = new InvocationRecovery.Plan(original,List.of(),List.of(),List.of(),"b".repeat(64),"c".repeat(64),run);

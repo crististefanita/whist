@@ -367,8 +367,8 @@ flowchart LR
 <details>
 <summary><strong>Legend · Correction and recovery</strong></summary>
 
-- The reviewed scope is one JUnit documentation method body. The catalog, libraries and the rest of the declaration stay identical.
-- The review names the method, affected readers, inventory seals, checkpoint and original report. PASS captures still have to pass admission.
+- The reviewed scope is the body of one parameterless JUnit documentation test. The catalog, libraries and the rest of the declaration stay identical.
+- The review names the method, affected readers, inventory seals, checkpoint and original report. PASS captures still have to pass admission. Reader seals use LF for both LF and CRLF files.
 - The collection receipt takes priority for published originals. A mismatched digest or an out-of-scope diff stops a declared correction.
 
 </details>
