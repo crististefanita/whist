@@ -237,6 +237,11 @@ node $Recovery @RagInputs --resume
 - The launcher selects against sealed inputs and admits captures from the published checkpoint.
 - The LangGraph pilot compares routes and resumes the verdict after the last accepted receipt. A completed resume verifies the chain without stage commands.
 
+### Corrections between attempts
+
+- [Recovery after a correction](ATF_CollectionExecution.md#reviewed-draft-correction) records the invocation selection before the verdict.
+- LangGraph checks accepted stage receipts. A sealed verdict can be reopened without running stage commands.
+
 ### Adoption criteria
 
 | Condition | Required proof |

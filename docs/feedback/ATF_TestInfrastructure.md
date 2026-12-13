@@ -114,6 +114,8 @@ flowchart LR
 
 - **OPS-02 · catalog reseal.** The profile stays in the raw inventory and shares compilation only when the verified Maven recipe excludes its path. [Selection rule](../testing/execution/ATF_CollectionExecution.md#reseal-the-catalog-profile)
 
+- **OPS-02 · collection provenance.** Two runs can share their inputs and have different receipts. The 0.30.2 archive stores each collection receipt beside its checkpoint and report. Recovery checks its digest. [Recovery rule](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction)
+
 ## Executable product documentation
 
 <a id="spec-01"></a>

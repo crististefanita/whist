@@ -1,4 +1,4 @@
-import {catalogRepairDecision,catalogRepairProfilePath,readCatalogRepairProfile,readPublishedRotation} from './catalog-repair-profile.mjs';
+import {catalogRepairDecision,catalogRepairProfilePath,readCatalogRepairProfile,readDraftCorrection,readPublishedRotation} from './catalog-repair-profile.mjs';
 import {isDeepStrictEqual} from 'node:util';
 import {componentInputMap,digest} from './source-input-identity.mjs';
 
@@ -45,23 +45,32 @@ function verifyRepair(execution,artifacts,repair,source) {
   let catalogProfile;
   if (receipt.kind==='COMPONENT_CATALOG_NAVIGATION_REPAIR') {
     catalogProfile=verifyCatalogRepair(receipt,original,source);
-  } else if (receipt.kind==='COMPONENT_PUBLISHED_DOCUMENTATION_REUSE') {
+  } else if (receipt.kind==='COMPONENT_PUBLISHED_DOCUMENTATION_REUSE' || receipt.kind==='COMPONENT_PUBLISHED_GROUP_REUSE') {
     const report=artifacts.find(row=>row.path==='attempts/original-report.html');
+    const publishedGroup=receipt.kind==='COMPONENT_PUBLISHED_GROUP_REUSE' ? receipt.group : undefined;
     if(receipt.schemaVersion!==1 || receipt.checkpointSha256!==checkpoint.sha256
-        || !report || receipt.reportSha256!==report.sha256)
+        || !report || receipt.reportSha256!==report.sha256
+        || (receipt.kind==='COMPONENT_PUBLISHED_GROUP_REUSE' && typeof publishedGroup!=='string'))
       throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
     catalogProfile=readPublishedRotation(Buffer.from(receipt.profileBase64,'base64'),original,source,
-      checkpoint.sha256,report.sha256,Buffer.from(receipt.publishedSealBase64,'base64'));
-  } else if(receipt.schemaVersion!==1 || receipt.kind!=='COMPONENT_SOURCE_REPAIR'
-      || receipt.previousSourceSha256!==original.sourceContext?.sourceFingerprint
-      || receipt.currentSourceSha256!==source?.sourceFingerprint
-      || receipt.previousSourceSha256===receipt.currentSourceSha256
-      || !Array.isArray(receipt.changes) || !receipt.changes.length
-      || new Set(receipt.changes.map(row=>row.path)).size!==receipt.changes.length
-      || receipt.changes.some(row=>!hash.test(row.previousSha256) || row.previousSha256===row.currentSha256
-        || row.currentSha256!==source.sourceSet.get(row.path)
-        || !['JAVA_BLANK_LINES','REVIEWED_GOVERNANCE_INPUT'].includes(row.scope))) {
-    throw Error('COMPONENT_SOURCE_REPAIR_BINDING');
+      checkpoint.sha256,report.sha256,Buffer.from(receipt.publishedSealBase64,'base64'),publishedGroup);
+  } else {
+    if (!['COMPONENT_SOURCE_REPAIR','COMPONENT_DRAFT_DOCUMENTATION_REUSE'].includes(receipt.kind)
+        || receipt.schemaVersion!==1 || receipt.previousSourceSha256!==original.sourceContext?.sourceFingerprint
+        || receipt.currentSourceSha256!==source?.sourceFingerprint
+        || receipt.previousSourceSha256===receipt.currentSourceSha256
+        || !Array.isArray(receipt.changes) || !receipt.changes.length
+        || new Set(receipt.changes.map(row=>row.path)).size!==receipt.changes.length
+        || receipt.changes.some(row=>!hash.test(row.previousSha256) || row.previousSha256===row.currentSha256
+          || row.currentSha256!==source.sourceSet.get(row.path)
+          || !['JAVA_BLANK_LINES','REVIEWED_GOVERNANCE_INPUT'].includes(row.scope)))
+      throw Error('COMPONENT_SOURCE_REPAIR_BINDING');
+    if (receipt.kind==='COMPONENT_DRAFT_DOCUMENTATION_REUSE') {
+      const report=artifacts.find(row=>row.path==='attempts/original-report.html');
+      if (!report) throw Error('COMPONENT_DRAFT_CORRECTION_REPORT');
+      catalogProfile=readDraftCorrection(Buffer.from(receipt.profileBase64,'base64'),original,source,checkpoint.sha256,report.sha256,
+        Buffer.from(receipt.previousInventoryBase64,'base64'),receipt.changes);
+    }
   }
   if (!Array.isArray(decisions) || !Array.isArray(original.invocations)
       || decisions.length!==original.invocations.length || decisions.length!==execution.invocations.length) {

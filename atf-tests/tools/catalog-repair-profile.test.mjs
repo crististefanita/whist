@@ -20,7 +20,7 @@ test('method review binds the test declaration and observes added and removed in
 test('catalog scope admits only signed inventory bytes and decides observers independently of the checkpoint',()=>{
   const inputs=new Map([['fixture.java','a'.repeat(64)]]);
   const suite='atf.tests.suites.components.AtfDocumentationComponentSuite';
-  const owner='atf.tests.Fixture';
+  const owner='atf.tests.governance.documentation.Fixture';
   const rules={[owner]:{reuse:'all',affected:['readsCatalog']}};
   const profile={schemaVersion:1,suite,closureSha256:catalogRepairClosure(inputs),rules};
   const bytes=Buffer.from(JSON.stringify(profile));
@@ -86,6 +86,56 @@ test('a published rotation admits only original evidence and the reviewed invoca
   current.releaseFingerprint=hash('foreign catalog');
   await assert.rejects(verify(),/PUBLISHED_DOCUMENTATION_BINDING/);
   current.releaseFingerprint=hash('rotated catalog');
+  const foundationSuite='atf.tests.suites.AtfComponentSuite';
+  const foundationCheckpoint=json({suite:foundationSuite,sourceContext:previous,invocations});
+  const foundationSeal=json({status:'PASS',schemaVersion:1,collections:[{group:'atf-tests',invocations:3,
+    checkpointSha256:hash(foundationCheckpoint),reportSha256:hash(report)}]});
+  const document=JSON.parse(policy);
+  document.publishedGroups={'atf-tests':{...document.publishedRotation,suite:foundationSuite,checkpointSha256:hash(foundationCheckpoint)}};
+  const foundationPolicy=json(document);
+  files.set(catalogRepairProfilePath,hash(foundationPolicy));
+  source.releaseInputs.set('release/0.29.7/reports/component/invocation-originals.json',hash(foundationSeal));
+  artifacts.set(originalCheckpoint,foundationCheckpoint);
+  artifacts.set(proposal,json({...receipt,kind:'COMPONENT_PUBLISHED_GROUP_REUSE',group:'atf-tests',
+    checkpointSha256:hash(foundationCheckpoint),profileBase64:foundationPolicy.toString('base64'),
+    publishedSealBase64:foundationSeal.toString('base64')}));
+  assert.equal((await verify()).length,5);
+  artifacts.set(proposal,json({...JSON.parse(artifacts.get(proposal)),group:'atf-tests-android'}));
+  await assert.rejects(verify(),/PUBLISHED_DOCUMENTATION_BINDING/);
+  artifacts.set(proposal,json({...JSON.parse(artifacts.get(proposal)),group:'atf-tests'}));
   files.set('README.md',hash('unreviewed editorial content'));
   await assert.rejects(verify(),/PUBLISHED_DOCUMENTATION_BINDING/);
+  const draftOwner='atf.tests.governance.documentation.Fixture';
+  const draftInvocations=invocations.map(row=>({...row,id:row.id.replace('[class:'+owner+']','[class:'+draftOwner+']')}));
+  const declaration='atf-tests/src/test/java/'+draftOwner.replaceAll('.','/')+'.java';
+  files.set(declaration,hash('corrected test body'));
+  const draftBefore=new Map(files).set(declaration,hash('prior test body'));
+  const previousInventory=json([...draftBefore].map(([path,sha256])=>({path,sha256})));
+  const draftContext={...previous,sourceFingerprint:hash(previousInventory)};
+  const draftCheckpoint=json({suite,sourceContext:draftContext,invocations:draftInvocations});
+  const draftRules={[draftOwner]:{reuse:'all',affected:['readsCatalog']}};
+  document.closureSha256=catalogRepairClosure(files);
+  document.draftCorrection={schemaVersion:1,owner:draftOwner,method:'readsCatalog',rules:draftRules,
+    previousSourceSha256:draftContext.sourceFingerprint,currentSourceSeal:publishedSourceSeal(files),
+    checkpointSha256:hash(draftCheckpoint),reportSha256:hash(report)};
+  const draftProfile=json(document);
+  files.set(catalogRepairProfilePath,hash(draftProfile));
+  current.releaseFingerprint=previous.releaseFingerprint;
+  source.sourceFingerprint=hash('corrected candidate');
+  artifacts.set(originalCheckpoint,draftCheckpoint);
+  const draftReceipt={schemaVersion:1,kind:'COMPONENT_DRAFT_DOCUMENTATION_REUSE',profileBase64:draftProfile.toString('base64'),
+    previousSourceSha256:draftContext.sourceFingerprint,currentSourceSha256:source.sourceFingerprint,
+    previousInventoryBase64:previousInventory.toString('base64'),
+    changes:[declaration,catalogRepairProfilePath].map(path=>({path,previousSha256:draftBefore.get(path),
+      currentSha256:files.get(path),scope:'REVIEWED_GOVERNANCE_INPUT'})),
+    decisions:decisions.map((row,index)=>({...row,id:draftInvocations[index].id}))};
+  artifacts.set(proposal,json(draftReceipt));
+  const verifyDraft=(reused=[draftInvocations[0].id])=>readRecoveryArtifacts({invocations:draftInvocations,
+    recovery:{schemaVersion:1,originalCheckpointSha256:hash(draftCheckpoint),
+      artifacts:[...artifacts].map(([path,bytes])=>({path,sha256:hash(bytes)})),reusedInvocationIds:reused,
+      executedInvocationIds:draftInvocations.map(row=>row.id).filter(value=>!reused.includes(value))}},async path=>artifacts.get(path),source);
+  assert.equal((await verifyDraft()).length,5);
+  await assert.rejects(verifyDraft([draftInvocations[0].id,draftInvocations[1].id]),/SOURCE_REPAIR_DECISIONS/);
+  current.releaseFingerprint=hash('foreign catalog');
+  await assert.rejects(verifyDraft(),/DRAFT_CORRECTION_BINDING/);
 });

@@ -139,6 +139,73 @@ class InvocationRecoveryComponentTest {
         assertEquals("RUN_FAIL",profile.decision(new ComponentReportCoverage.Invocation(fixture,"FAIL")));
         assertEquals("RUN_AFFECTED",profile.decision(new ComponentReportCoverage.Invocation(observer,"PASS")));
         inputs.add("Catalog continuation guards", "Fixture parameter is reusable and a catalog observer executes. APK or report changes block admission.");
+        verifyDraftCorrection(inputs);
+    }
+
+    private void verifyDraftCorrection(ComponentInputs inputs) throws Exception {
+        String owner = "atf.tests.governance.documentation.FixtureReviewTest";
+        String declaration = "atf-tests/src/test/java/"+owner.replace('.','/')+".java";
+        String old = """
+                package atf.tests.governance.documentation;
+                import org.junit.jupiter.api.Test;
+                class FixtureReviewTest {
+                    @Test void catalogIndex() { String index = "reports/component/README.md"; }
+                    @Test void compiledRule() { int score = 1; }
+                    @Test void fixtureComparison() { int evidence = 2; }
+                }
+                """;
+        String fixed = old.replace("reports/component/README.md","reports/README.md");
+        String rootId = "[engine:junit-platform-suite]/[suite:"+CatalogNavigationRepair.SUITE+"]"
+                +"/[engine:junit-jupiter]/[class:"+owner+"]/[method:";
+        var changed = new ComponentReportCoverage.Invocation(rootId+"catalogIndex()]","PASS");
+        var failure = new ComponentReportCoverage.Invocation(rootId+"compiledRule()]","FAIL");
+        var unaffected = new ComponentReportCoverage.Invocation(rootId+"fixtureComparison()]","PASS");
+        var trial = List.of(changed,failure,unaffected);
+        var admitted = draftFixture(owner,declaration,old,fixed,trial);
+        assertEquals("RUN_AFFECTED",admitted.profile().decision(changed));
+        assertEquals("RUN_FAIL",admitted.profile().decision(failure));
+        assertEquals("REUSE_PASS",admitted.profile().decision(unaffected));
+        assertEquals("COMPONENT_DRAFT_DOCUMENTATION_REUSE",admitted.receipt(trial).get("kind"));
+        assertThrows(java.io.IOException.class,()->draftFixture(owner,declaration,old,fixed.replace("int evidence = 2","int evidence = 3"),trial));
+        inputs.add("Draft source correction", "A corrected test and a prior failure execute. The unaffected PASS is admitted. An edited sibling is refused.");
+    }
+
+    private CatalogNavigationRepair.Draft draftFixture(String owner, String declaration, String old, String fixed,
+                                                        List<ComponentReportCoverage.Invocation> original) throws Exception {
+        var fixture = Files.createTempDirectory(temporary,"draft-");
+        var before = fixture.resolve("before");
+        var after = fixture.resolve("after");
+        var run = Files.createDirectory(fixture.resolve("previous"));
+        writeSource(before,declaration,old);
+        writeSource(after,declaration,fixed);
+        String first = checksum(old), next = checksum(fixed);
+        String oldInputs = JSON.writeValueAsString(List.of(Map.of("path",declaration,"sha256",first),
+                Map.of("path",CatalogNavigationRepair.PROFILE_PATH,"sha256","a".repeat(64))));
+        Files.writeString(run.resolve("source-inputs.json"),oldInputs);
+        var origin = JSON.createObjectNode().put("sourceFingerprint",checksum(oldInputs));
+        var rules = Map.of(owner,Map.of("reuse","all","affected",List.of("catalogIndex")));
+        var profile = Map.of("schemaVersion",1,"suite",CatalogNavigationRepair.SUITE,"rules",rules,
+                "closureSha256",checksum(declaration+"\t"+next+"\n"),"draftCorrection",Map.of("schemaVersion",1,
+                        "previousSourceSha256",checksum(oldInputs),"currentSourceSeal",checksum(declaration+"\t"+next+"\n"),
+                        "checkpointSha256","b".repeat(64),"reportSha256","c".repeat(64),"owner",owner,"method","catalogIndex","rules",rules));
+        String bytes = JSON.writeValueAsString(profile);
+        writeSource(after,CatalogNavigationRepair.PROFILE_PATH,bytes);
+        String currentInputs = JSON.writeValueAsString(List.of(Map.of("path",declaration,"sha256",next),
+                Map.of("path",CatalogNavigationRepair.PROFILE_PATH,"sha256",checksum(bytes))));
+        Path inventory = Files.writeString(fixture.resolve("source-inputs.json"),currentInputs);
+        var current = JSON.createObjectNode().put("sourceFingerprint",checksum(currentInputs));
+        var plan = new InvocationRecovery.Plan(original,List.of(),List.of(),List.of(),"b".repeat(64),"c".repeat(64),run);
+        return CatalogNavigationRepair.verifyDraft(before,after,run,inventory,origin,current,plan,JSON);
+    }
+
+    private static void writeSource(Path root,String path,String text) throws Exception {
+        Path file = root.resolve(path);
+        Files.createDirectories(file.getParent());
+        Files.writeString(file,text);
+    }
+
+    private static String checksum(String value) {
+        return atf.android.evidence.component.snapshot.ComponentCaptureJournal.sha256(value.getBytes(StandardCharsets.UTF_8));
     }
     private static final class ConcurrentTestDescriptor extends AbstractTestDescriptor {
         ConcurrentTestDescriptor(String name) { super(UniqueId.forEngine("fixture").append("test",name),name); }

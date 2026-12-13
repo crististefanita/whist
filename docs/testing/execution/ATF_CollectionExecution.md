@@ -351,6 +351,28 @@ A missing capture, foreign file diff or unreviewed source profile selects the fu
 
 
 
+<a id="reviewed-draft-correction"></a>
+
+## Resume after a reviewed test correction
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+flowchart LR
+    PRIOR["Checkpoint + Extent"] -->|binds| SEAL["Inventories and provenance"]
+    SEAL -->|checks| DIFF["Method body"]
+    DIFF -->|carries| PASS["PASS with unchanged inputs"]
+    DIFF -->|executes| RUN["Affected or FAIL"]
+```
+
+<details>
+<summary><strong>Legend · Correction and recovery</strong></summary>
+
+- The reviewed scope is one JUnit documentation method body. The catalog, libraries and the rest of the declaration stay identical.
+- The review names the method, affected readers, inventory seals, checkpoint and original report. PASS captures still have to pass admission.
+- The collection receipt takes priority for published originals. A mismatched digest or an out-of-scope diff stops a declared correction.
+
+</details>
+
 ## Readmission after concurrent documentation edits
 
 A final snapshot check can reject an aggregate even when its isolated collections passed. Readmission retains that original `FAIL`; it admits each passing owner separately against the delivered inputs. It never rewrites the aggregate, invocation identities, execution receipts or Extent bytes.
