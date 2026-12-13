@@ -26,7 +26,7 @@ testChanges:
     base: 4ef74afc8a426cbb13293e303760396f87e750e4
     expires: 2027-01-13
     reason: Reproduce loss of the partly visible achievement row offset at activity recreation.
-    proof: 'gradlew.bat --offline :atf-card-table-ui:testDebugUnitTest --tests ro.cardtable.ui.achievements.AchievementScreenRowsTest'
+    proof: 'gradlew.bat --offline :card-table-android:testDebugUnitTest --tests ro.cardtable.ui.achievements.AchievementScreenRowsTest'
     paths:
       - whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java
   - id: ACH01-VIEWPORT-OFFSET-RO
@@ -34,7 +34,7 @@ testChanges:
     base: aff1f1e3b041178e60c301e071e876a98d01492e
     expires: 2027-01-13
     reason: Reproduce loss of the partly visible achievement row offset at activity recreation.
-    proof: 'gradlew.bat --offline :atf-card-table-ui:testDebugUnitTest --tests ro.cardtable.ui.achievements.AchievementScreenRowsTest'
+    proof: 'gradlew.bat --offline :card-table-android:testDebugUnitTest --tests ro.cardtable.ui.achievements.AchievementScreenRowsTest'
     paths:
       - whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java
   - id: ACH01-SETTLED-HAND-EN
