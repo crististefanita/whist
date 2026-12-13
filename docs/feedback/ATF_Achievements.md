@@ -11,6 +11,7 @@ Validarea YAML la build și compatibilitatea progresului sunt documentate în [c
 - Pe un APK identificat în RO/EN, selectează un obiectiv, derulează până la un rând, recreează activitatea și verifică aceeași poziție și selecție, inclusiv după schimbarea limbii. Păstrează aceasta drept poartă de acceptanță nativă; nu duplica în E2E matricea de limite și chei independente de limbă.
 - Componentele acoperă păstrarea cozii la închidere, reapariția notificării neconfirmate și refuzul unei confirmări depășite. Pe APK, recreează activitatea înainte și după confirmare și confruntă fiecare apariție cu starea cozii și progresul salvat. [Componentele notificării](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementNoticeCoordinatorComponentTest.java)
 - Activitatea redeschide scorul doar pentru aceeași partidă și aceeași mână încheiată. Componenta verifică partida veche, mâna veche și scorul absent. Proba APK observă în continuare notificarea înainte și după confirmare. [Controlul navigării](../../whist-lab-app/app/src/test/java/ro/whistlab/app/navigation/AppNavigationComponentTest.java)
+- Pe API 28, detaliul EN s-a redeschis pentru același obiectiv după recreare. Rândul a trecut de la y=563 la y=613 după revenirea la mărimea inițială a textului. Ecranul salvează acum decalajul primului rând vizibil. Repetați proba de poziționare pe APK-ul reconstruit. [Componenta de derulare](../../whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java)
 - Folosește checkpoint-urile existente pentru catalog și detaliu. Extinde proba cu recrearea activității în ambele limbi și verifică revenirea la același obiectiv, la aceeași poziție și cu etichetele vizibile corecte.
 
 [Adaptorul Android](../../whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/presentation/WhistAchievementsScreen.java) · [Ecranul comun](../../whist-lab-app/atf-card-table-ui/README.md#realizări) · [Acceptanța Android](../../atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java)
@@ -20,6 +21,22 @@ Validarea YAML la build și compatibilitatea progresului sunt documentate în [c
 
 ```yaml
 testChanges:
+  - id: ACH01-VIEWPORT-OFFSET-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Reproduce loss of the partly visible achievement row offset at activity recreation.
+    proof: 'gradlew.bat --offline :atf-card-table-ui:testDebugUnitTest --tests ro.cardtable.ui.achievements.AchievementScreenRowsTest'
+    paths:
+      - whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java
+  - id: ACH01-VIEWPORT-OFFSET-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Reproduce loss of the partly visible achievement row offset at activity recreation.
+    proof: 'gradlew.bat --offline :atf-card-table-ui:testDebugUnitTest --tests ro.cardtable.ui.achievements.AchievementScreenRowsTest'
+    paths:
+      - whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java
   - id: ACH01-SETTLED-HAND-EN
     status: ACTIVE
     base: 33d9470f94750e000a97b0805f4a85ac9db24623

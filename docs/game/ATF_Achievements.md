@@ -51,7 +51,7 @@ flowchart LR
 
 ## Navigarea deținută de activitate
 
-`WhistAchievementScreenOwner` păstrează câte un `AchievementScreen.State` comun pentru fiecare activitate. Activitatea îl restaurează înainte de deschiderea catalogului și salvează un snapshot Bundle imbricat prin codecul comun. Starea comună expune un snapshot independent de limbă, cu poziția primului rând vizibil și cheia stabilă selectată; după reconstruirea catalogului localizat, rândul selectat este găsit după această cheie.
+`WhistAchievementScreenOwner` restaurează snapshotul ecranului comun înainte să reconstruiască lista. Bundle-ul reține primul rând vizibil, decalajul lui superior în pixeli și cheia obiectivului selectat. Rândurile localizate regăsesc cheia după reconstrucție. Snapshoturile vechi se redeschid la marginea rândului.
 
 | Proprietar | Responsabilitate |
 |---|---|

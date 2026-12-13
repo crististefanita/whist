@@ -42,15 +42,18 @@ public class AchievementScreenRowsTest extends GradleAuditedTest {
     @Test public void restoresPositionAndStableSelectionAcrossLocalizedCatalogRebuild() {
         var saved = new AchievementScreen.State();
         saved.restore(new AchievementScreen.State.Snapshot(48, "exact_small_rate"));
+        saved.rememberViewport(48, -50);
         var reopened = new AchievementScreen.State();
         reopened.restore(saved.snapshot());
 
         var english = localizedRows("Exact contracts", "Five small-hand contracts");
         var romanian = localizedRows("Contracte exacte", "Cinci contracte cu puține cărți");
-        GradleInputs.fixture("Achievement screen recreation", "saved position", 48,
+        GradleInputs.fixture("Achievement screen recreation", "saved position", 48, "leading row offset", -50,
                 "stable selected key", "exact_small_rate", "catalog labels", "RO and EN");
 
         assertEquals("Scroll position survives state recreation", 48, reopened.positionFor(english.size()));
+        assertEquals("The leading row remains partially visible at its saved offset", -50,
+                reopened.snapshot().topOffsetPx());
         assertEquals("Selection resolves by stable key in English", "Five small-hand contracts",
                 reopened.selectedRow(english).title());
         assertEquals("Selection resolves by the same stable key in Romanian", "Cinci contracte cu puține cărți",
@@ -70,10 +73,13 @@ public class AchievementScreenRowsTest extends GradleAuditedTest {
                 state.positionFor(currentRows.size()));
         assertNull("Removed objectives cannot reopen stale detail", state.selectedRow(currentRows));
         assertNull("Missing selection is cleared from future snapshots", state.snapshot().selectedKey());
-        state.restore(new AchievementScreen.State.Snapshot(99, null));
+        state.restore(new AchievementScreen.State.Snapshot(99, -50, null));
         assertEquals("Saved positions clamp to the rebuilt catalog", currentRows.size() - 1,
                 state.positionFor(currentRows.size()));
+        assertEquals("The missing leading row's offset is discarded", 0, state.snapshot().topOffsetPx());
         assertEquals("Empty catalogs retain a safe zero position", 0, state.positionFor(0));
+        assertEquals("Older snapshots reopen at the row boundary", 0,
+                new AchievementScreen.State.Snapshot(48, "exact_small_rate").topOffsetPx());
     }
 
     private static List<AchievementScreen.Row> localizedRows(String heading, String title) {
