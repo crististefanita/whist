@@ -422,8 +422,21 @@ public final class AndroidUiDriver {
     }
 
     public String awaitText(String expected, Duration timeout) throws Exception {
-        return waiter.await(timeout, 300, xml -> hasText(xml, expected),
-                latest -> "UI did not show text '" + expected + "' within " + timeout);
+        return awaitVisibleText(List.of(expected), timeout, "text '" + expected + "'");
+    }
+
+    public String awaitOneOfTexts(Duration timeout, String first, String second) throws Exception {
+        return awaitVisibleText(List.of(first, second), timeout, "either '" + first + "' or '" + second + "'");
+    }
+
+    private String awaitVisibleText(List<String> labels, Duration timeout, String description) throws Exception {
+        return waiter.await(timeout, 300, xml -> {
+            var systemAnr = HierarchyDocument.systemAnrTitle(xml);
+            if (systemAnr.isPresent()) {
+                throw new IllegalStateException("ANDROID_UI_SYSTEM_ANR: " + systemAnr.orElseThrow());
+            }
+            return nodes(xml).stream().anyMatch(node -> labels.contains(node.text()));
+        }, latest -> "UI did not show " + description + " within " + timeout);
     }
 
     public String awaitDescriptionContaining(String fragment, Duration timeout) throws Exception {

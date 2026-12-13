@@ -117,4 +117,6 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 ## Android scenario stability
 
 - [ ] Qualify the post-score achievement notification on Android. Components verify observation and gesture order with simulated ADB.
-- [ ] Verify the active window in the temporary profile before the scenario. Isolate third-party processes and retain the exact cause if another app or system screen interrupts the observation.
+- Signed home and achievement scenarios wait for a visible RO or EN home label before choosing their controls. The controlled cold-start fixture begins with an unrelated loading screen.
+- Android ANR dialogs retain the platform title in the failure and the original hierarchy in the run. The observed 0.30.0 attempt was interrupted by Pixel Launcher. A new native attempt is required to qualify the application. [Window controls](../../../atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java)
+- [ ] Verify recovery from an external interruption in the temporary profile, with the original failing attempt retained.

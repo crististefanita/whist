@@ -81,7 +81,7 @@ class WhistReleaseHomeE2eTest {
             throw new IllegalStateException("Installed APK differs from the signed candidate");
 
         c.ui.restartToActivity(ReleaseBidContext.PACKAGE, ".MainActivity");
-        boolean ro = c.ui.hasText(c.ui.dump(), "Joc nou");
+        boolean ro = c.ui.hasText(c.ui.awaitOneOfTexts(Duration.ofSeconds(15), "Joc nou", "New game"), "Joc nou");
         String achievements = ro ? "Realizări" : "Achievements";
         String close = ro ? "ÎNCHIDE" : "CLOSE";
         String back = ro ? "Înapoi" : "Back";
@@ -116,7 +116,7 @@ class WhistReleaseHomeE2eTest {
         String hash = c.installedHash();
         if (!hash.equals(c.setup.required("requestedApkSha256").asText())) throw new IllegalStateException("Different installed APK");
         c.ui.restartToActivity(ReleaseBidContext.PACKAGE, ".MainActivity");
-        boolean ro = c.ui.hasText(c.ui.dump(), "Joc nou");
+        boolean ro = c.ui.hasText(c.ui.awaitOneOfTexts(Duration.ofSeconds(15), "Joc nou", "New game"), "Joc nou");
         c.ui.selectNamedSpinnerOption(ro ? "Limba" : "Language", "English");
         c.ui.awaitText("New game", Duration.ofSeconds(15));
         String original = profileButton(c.ui.dump(), "Your name: ");

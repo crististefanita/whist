@@ -155,6 +155,40 @@ class AndroidUiDriverComponentTest {
         }
 
         @Test
+        void localizedHomeWaitsForAnObservedLanguage(@TempDir Path output) throws Exception {
+            String home = xml("text=\"Joc nou\"");
+            var fixture = new WaitingFixture(output, xml("text=\"Loading\""), home);
+
+            assertEquals(home, fixture.driver.awaitOneOfTexts(Duration.ofSeconds(3), "Joc nou", "New game"));
+            assertEquals(2, fixture.observations);
+        }
+
+        @Test
+        void androidSystemAnrPreservesItsTitleAndStopsTheWait(@TempDir Path output) throws Exception {
+            var fixture = new WaitingFixture(output, xml(
+                    "package=\"android\" resource-id=\"android:id/alertTitle\" text=\"Pixel Launcher isn't responding\"",
+                    "package=\"android\" resource-id=\"android:id/aerr_close\"",
+                    "package=\"android\" resource-id=\"android:id/aerr_wait\""));
+
+            var blocked = assertThrows(IllegalStateException.class,
+                    () -> fixture.driver.awaitText("Achievements", Duration.ofSeconds(15)));
+            assertEquals("ANDROID_UI_SYSTEM_ANR: Pixel Launcher isn't responding", blocked.getMessage());
+            assertEquals(1, fixture.observations);
+            assertEquals(List.of(), fixture.pauses);
+        }
+
+        @Test
+        void applicationTextAndResourceIdsDoNotProveASystemAnr(@TempDir Path output) throws Exception {
+            String home = xml("text=\"Achievements\"",
+                    "package=\"ro.whistlab.app\" resource-id=\"android:id/alertTitle\" text=\"Not responding\"",
+                    "package=\"ro.whistlab.app\" resource-id=\"android:id/aerr_close\"",
+                    "package=\"ro.whistlab.app\" resource-id=\"android:id/aerr_wait\"");
+            var fixture = new WaitingFixture(output, home);
+
+            assertEquals(home, fixture.driver.awaitText("Achievements", Duration.ofSeconds(15)));
+        }
+
+        @Test
         void timeoutUsesTheLastObservationWithoutReadingTheStateAtTheDeadline(@TempDir Path output)
                 throws Exception {
             var fixture = new WaitingFixture(output, xml("content-desc=\"First\""),

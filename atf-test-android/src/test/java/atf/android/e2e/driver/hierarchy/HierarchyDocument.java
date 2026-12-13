@@ -3,6 +3,7 @@ package atf.android.e2e.driver.hierarchy;
 import atf.android.e2e.driver.AndroidUiDriver.Bounds;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.xml.XMLConstants;
@@ -37,18 +38,7 @@ public final class HierarchyDocument {
     }
 
     public static List<Node> nodes(String xml) throws Exception {
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
-        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        var document =
-                factory.newDocumentBuilder()
-                        .parse(
-                                new java.io.ByteArrayInputStream(
-                                        xml.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
-        NodeList elements = document.getElementsByTagName("node");
+        NodeList elements = elements(xml);
         List<Node> result = new ArrayList<>(elements.getLength());
         for (int index = 0; index < elements.getLength(); index++) {
             Element element = (Element) elements.item(index);
@@ -67,6 +57,40 @@ public final class HierarchyDocument {
                                     : ""));
         }
         return result;
+    }
+
+    public static Optional<String> systemAnrTitle(String xml) throws Exception {
+        if (!xml.contains("android:id/aerr_wait") || !xml.contains("android:id/aerr_close"))
+            return Optional.empty();
+        NodeList elements = elements(xml);
+        String title = "";
+        boolean wait = false;
+        boolean close = false;
+        for (int index = 0; index < elements.getLength(); index++) {
+            Element element = (Element) elements.item(index);
+            if (!element.getAttribute("package").equals("android")) continue;
+            switch (element.getAttribute("resource-id")) {
+                case "android:id/alertTitle" -> title = element.getAttribute("text");
+                case "android:id/aerr_wait" -> wait = true;
+                case "android:id/aerr_close" -> close = true;
+                default -> { }
+            }
+        }
+        return wait && close && !title.isBlank() ? Optional.of(title) : Optional.empty();
+    }
+
+    private static NodeList elements(String xml) throws Exception {
+        var factory = DocumentBuilderFactory.newInstance();
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+        return factory.newDocumentBuilder()
+                        .parse(
+                                new java.io.ByteArrayInputStream(
+                                        xml.getBytes(java.nio.charset.StandardCharsets.UTF_8)))
+                        .getElementsByTagName("node");
     }
 
     public record Node(
