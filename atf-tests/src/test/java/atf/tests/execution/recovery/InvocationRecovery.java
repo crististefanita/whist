@@ -155,8 +155,12 @@ public final class InvocationRecovery {
             var scope = CatalogNavigationRepair.verifyPublished(currentRoot,currentInventory,before,after,plan,suite,group,JSON);
             receipt = scope.receipt(plan.original());
             decision = scope.profile()::decision;
-        } else if (CatalogNavigationRepair.SUITE.equals(suite) && CatalogNavigationRepair.hasDraft(currentRoot, JSON)) {
-            var scope = CatalogNavigationRepair.verifyDraft(oldRoot,currentRoot,previous.getParent(),currentInventory,before,after,plan,JSON);
+        } else if (CatalogNavigationRepair.hasDraft(currentRoot, JSON)) {
+            String draftGroup = CatalogNavigationRepair.SUITE.equals(suite) ? null
+                    : CatalogNavigationRepair.publishedGroup(currentRoot,suite,JSON);
+            if (draftGroup==null && !CatalogNavigationRepair.SUITE.equals(suite))
+                throw invalid("DRAFT_CORRECTION_SUITE",suite);
+            var scope = CatalogNavigationRepair.verifyDraft(oldRoot,currentRoot,previous.getParent(),currentInventory,before,after,plan,JSON,suite,draftGroup);
             receipt = scope.receipt(plan.original());
             decision = scope.profile()::decision;
         } else {

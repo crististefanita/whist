@@ -1363,6 +1363,7 @@ testChanges:
     reason: Bind draft corrections to a reviewed method and preserve collection provenance in archived originals.
     proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
@@ -1379,6 +1380,7 @@ testChanges:
     reason: Bind draft corrections to a reviewed method and preserve collection provenance in archived originals.
     proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java

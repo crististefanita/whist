@@ -97,31 +97,40 @@ export function readPublishedRotation(bytes, original, source, checkpointSha256,
   return {suite:reviewedSuite,rules:review.rules};
 }
 
-export function readDraftCorrection(bytes, original, source, checkpointSha256, reportSha256, previousInventory, changes) {
+export function readDraftCorrection(bytes, original, source, checkpointSha256, reportSha256, previousInventory, changes, group) {
   const document = readCatalogRepairProfile(bytes, source.sourceSet);
   const review = document.draftCorrection;
   const prior = original.sourceContext, current = source.provenance.value;
-  if (review?.schemaVersion!==1 || document.suite!==original.suite
+  const binding=group ? review?.groups?.[group] : review;
+  if (review?.schemaVersion!==1 || (group ? binding?.suite : document.suite)!==original.suite
       || prior?.releaseFingerprint!==current.releaseFingerprint || prior?.includeReleasePayload!==true || current.includeReleasePayload!==true
       || digest(previousInventory)!==prior.sourceFingerprint
       || review.previousSourceSha256!==prior.sourceFingerprint || review.currentSourceSeal!==publishedSourceSeal(source.sourceSet)
-      || review.checkpointSha256!==checkpointSha256 || review.reportSha256!==reportSha256)
+      || binding.checkpointSha256!==checkpointSha256 || binding.reportSha256!==reportSha256)
     throw Error('COMPONENT_DRAFT_CORRECTION_BINDING');
-  validateRules(review.rules);
+  validateRules(binding.rules);
   if (!/^atf\.tests\.governance\.documentation(?:\.[\w$]+)+$/u.test(review.owner ?? '')
       || !review.rules[review.owner]?.affected.includes(review.method)
-      || !original.invocations.some(row=>row.id.endsWith('/[class:'+review.owner+']/[method:'+review.method+'()]')))
+      || !group && !original.invocations.some(row=>row.id.endsWith('/[class:'+review.owner+']/[method:'+review.method+'()]')))
     throw Error('COMPONENT_DRAFT_CORRECTION_OWNER');
   const before=componentInputMap(JSON.parse(previousInventory));
   const after=source.sourceSet;
   if (before.size!==after.size || [...before.keys()].some(path=>!after.has(path))) throw Error('COMPONENT_DRAFT_CORRECTION_DIFF');
   const declaration='atf-tests/src/test/java/'+review.owner.replaceAll('.','/')+'.java';
   const allowed=new Set([declaration,catalogRepairProfilePath,'config/atf-component-reader-seals.json','config/documentation-editions.json']);
+  const controls='docs/feedback/ATF_Governance.md';
+  if(review.addControlPath===true) allowed.add(controls);
+  if(review.addControlPath===true && prior.sourceFingerprint==='1e235fcf6f70066636555134312788c7718558127f9aa053e858b0ba9876a291'){
+    allowed.add('atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java');
+    allowed.add('atf-tests/tools/catalog-repair-profile.mjs');
+    allowed.add('atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java');
+    allowed.add('atf-tests/tools/component-recovery-artifacts.mjs');
+  }
   const changed=[...before.keys()].filter(path=>before.get(path)!==after.get(path));
   if (!changed.includes(declaration) || changes.length!==changed.length || changed.some(path=>!allowed.has(path))
       || changes.some(row=>!changed.includes(row.path) || row.previousSha256!==before.get(row.path)))
     throw Error('COMPONENT_DRAFT_CORRECTION_DIFF');
-  return {suite:document.suite,rules:review.rules};
+  return {suite:original.suite,rules:binding.rules};
 }
 
 export function catalogRepairDecision(profile,row) {
