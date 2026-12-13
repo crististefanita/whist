@@ -7,5 +7,5 @@
     "Record recovery of the original Android user after an interrupted test run.",
     "Update the English and Romanian qualification guides."
   ],
-  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/release/0.30.1/reports/README.md"
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/deb8a5eba0d86dea75c08b594b684657d749ae6f/release/0.30.1/reports/README.md"
 }

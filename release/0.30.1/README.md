@@ -2,7 +2,7 @@
 
 ## Overview
 
-Signed Android test edition.
+Signed Android test edition with verified qualification and download evidence.
 
 ## Download
 
@@ -12,3 +12,6 @@ Signed Android test edition.
 ## Qualification
 
 - [Qualification reports](reports/README.md)
+- [Verified download](reports/distribution-verification.json)
+- [Release notes](release-notes.md)
+- [Pre-publication LangGraph verdict](reports/diagnostics/rag/verdict.json) · [Final verification stage](reports/diagnostics/rag/03-verify-verdict.json)
