@@ -1,0 +1,1 @@
+{"fixture":"SCORE","hand":1,"queuedObjective":"first_exact","result":"PASS"}
