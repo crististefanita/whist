@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "version": "0.30.0",
+  "language": "en",
+  "operation": "Correct diagram edge labels and its legend in the live dossier",
+  "path": "reports/README.md",
+  "previousReportSha256": "eb4371e9728ed4c6f556e5c1411b9f252cbfff56f08a6bcff002cda623709208",
+  "correctedReportSha256": "a00519446b68e3384094ad0a18eefee7a4199899047fb0fa1927e8330aded227",
+  "previousManifestSha256": "b6e5272b187e8e731264d296bf54f01e6267f1a9205ed0298b74e497c7953bd7",
+  "correctedManifestSha256": "55704f639b6262ddfa9261477d53f61c566dfc56407bd2f2ea54304bb6ebf2e4"
+}

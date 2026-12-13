@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "observedUtc": "2026-12-13T17:08:31.561Z",
+  "authenticatedDownload": {
+    "url": "https://github.com/crististefanita/whist/releases/download/v0.30.1/WhistLab-0.30.1.apk",
+    "authenticated": true,
+    "authMode": "GITHUB_ACCOUNT",
+    "httpStatus": 200,
+    "bytes": 2264845,
+    "sha256": "4d450f9129cc38e579fc1d35f82791d2476e637e4ac6fc7344fe53ec4f4ed2d7",
+    "zipCrc": "PASS",
+    "channel": "GitHub API authenticated"
+  },
+  "zipCrcVerification": {
+    "result": "PASS",
+    "method": "Java ZIP entry CRC validation on the downloaded APK",
+    "observation": "APK ZIP CRC PASS (42 entries)"
+  }
+}

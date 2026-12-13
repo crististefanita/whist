@@ -1,0 +1,11 @@
+{
+  "status": "RECOVERED",
+  "applicationVerdict": "NOT_RUN",
+  "serial": "127.0.0.1:5555",
+  "creationLeaseId": "6be4b77a3fe64310a5b207c54da2101b",
+  "recoveryLeaseId": "d3ab1c01cf6647f3afe8dcf674907353",
+  "originalUserId": 0,
+  "removedUserId": 26,
+  "ownershipJournal": "C:\\work\\3\\wist2-rag-0301\\native-recovery-proof\\ownership.json",
+  "observedUtc": "2026-12-13T14:06:53.7599589Z"
+}
