@@ -123,9 +123,15 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 
 ```mermaid
 flowchart LR
-    READY["Profil temporar activ"] --> STOP["Driver întrerupt"]
+    READY["Profil temporar activ"] -->|oprește driverul probei| STOP["Driver întrerupt"]
     STOP -->|păstrează recipisa originală| RECOVER["Recuperează cu o rezervare nouă"]
     RECOVER -->|verifică utilizatorul și pachetul| RESULT["Utilizator inițial restaurat"]
 ```
 
-**Legendă.** `INTERRUPTED` descrie încercarea inițială a driverului. `RECOVERED` confirmă curățarea profilului. Verdictul aplicației rămâne `NOT_RUN`.
+<details>
+<summary><strong>Legendă — recipisele recuperării</strong></summary>
+
+- `INTERRUPTED` consemnează unde s-a oprit driverul inițial.
+- `RECOVERED` confirmă curățarea profilului. Verdictul aplicației rămâne `NOT_RUN`.
+
+</details>

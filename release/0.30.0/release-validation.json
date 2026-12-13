@@ -33,6 +33,7 @@
     "fingerprintFormat": "SHA-256 of UTF-8 ordinal-sorted path TAB sha256 LF records"
   },
   "qualification": {
+    "uniqueJunitInvocations": 1864,
     "state": "PASS",
     "schemaVersion": 3,
     "reportSchema": "ATF_EXTENT_HTML_INLINE_BASE64_V1",
