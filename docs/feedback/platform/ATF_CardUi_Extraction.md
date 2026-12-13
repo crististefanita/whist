@@ -77,7 +77,7 @@ UI-04 closed in Whist 0.30.0 on Android API 28 at 1080 × 1920 and font scale 1.
 | Obsolete first-draw callback | Zero collection starts. The old surface observation was rejected. |
 | Current table | One collection start on the replacement view. |
 
-[Native rendering receipt](../../../release/0.30.0/reports/diagnostics/controlled-android/index.json) · [First-draw component](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
+[Native rendering receipt](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [First-draw component](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
 
 <details>
 <summary><strong>Test change controls for first draw</strong></summary>

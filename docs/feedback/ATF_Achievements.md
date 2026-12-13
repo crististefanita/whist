@@ -13,7 +13,7 @@ Whist 0.30.0 closes ACH-01 on Android API 28. Human calibration remains open und
 | Settled score and pending notice | The same notice reappeared after recreation. |
 | Acknowledgement and recreation | The same hand returned with an empty notification queue and retained progress. |
 
-[Signed APK evidence](../../release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Navigation and persistence](../game/ATF_Achievements.md#activity-owned-navigation)
+[Signed APK evidence](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Navigation and persistence](../game/ATF_Achievements.md#activity-owned-navigation)
 
 <details>
 <summary><strong>Test change controls for score restoration</strong></summary>
