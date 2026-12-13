@@ -1,0 +1,37 @@
+{
+  "status": "FAIL",
+  "sourceCommit": "ea429213",
+  "tests": 210,
+  "outcomes": {
+    "FAIL": 3,
+    "PASS": 207
+  },
+  "evidence": [
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationProseGovernanceTest]/[method:ownerReadmesKeepRapidScanProseWithinTheDocumentedLimit()]",
+      "outcome": "FAIL",
+      "captureSha256": "71a39ee54798bdb5667273bdf3a101c65a25369a9bd038c1f5e810a09d838420",
+      "diagnostic": [
+        "org.opentest4j.AssertionFailedError: README prose density governance failed with 1 actionable violation(s).\n[DOC-PROSE-RUN] docs\\testing\\execution\\ATF_CollectionExecution.md:292\n  found: 3 consecutive dense prose paragraphs\n  rule: rapid-s…"
+      ]
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleaseIntegrityGovernanceTest]/[method:registeredReleasesKeepTheirActualApkManifestPayloadAndSuccessfulJunitPopulation()]",
+      "outcome": "FAIL",
+      "captureSha256": "a31c3d54d4f6be94a0ee06dcea7ff3378edf3fdb5664422a532e079ded270843",
+      "diagnostic": [
+        "org.opentest4j.AssertionFailedError: C:\\work\\3\\wist2-rag-0301\\temp\\whist-component-suites-9a76c1f485af4ba2b3f86515f5f00ec0\\project\\release\\0.30.0 ==> Unexpected exception thrown: java.io.IOException: RELEASE-INTEGRITY-NUMBER: uniqueJunitIn…"
+      ]
+    },
+    {
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationDiagramGovernanceTest]/[method:nonRootReadmeDiagramsKeepTheDocumentedVisualContract()]",
+      "outcome": "FAIL",
+      "captureSha256": "485e50fb8842caec6802f95206d34e83dfb5c8668631d8c46b2a0e1695a64a1d",
+      "diagnostic": [
+        "org.opentest4j.AssertionFailedError: README diagram governance failed with 4 actionable violation(s).\n[DOC-DIAG-EDGE] docs\\feedback\\platform\\ATF_Android.md:124\n  found: 1 flowchart relationship(s) have no semantic edge label; examples: [RE…"
+      ]
+    }
+  ],
+  "executionSha256": "c887f6d9249d5000095c044e93cd8349e51b80ca61b9da521d223bb3158ffb70",
+  "extentSha256": "324fe3b8e61086818b5684b45c87cdfe207b5c7395c8c135f985051f3db8e89d"
+}

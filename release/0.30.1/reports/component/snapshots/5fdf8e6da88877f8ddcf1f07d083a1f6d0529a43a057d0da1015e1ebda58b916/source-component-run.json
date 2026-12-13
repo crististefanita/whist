@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "qualificationContext": {
+    "schemaVersion": 1,
+    "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+    "sourceSha256": "d9deff0ed50c088c3d2d140b29a6b18bb8ea5b078274f0dc52b092e35824c6c8",
+    "releaseSha256": "5938ef481466c04af757fb9e650c0b04623bb52ec54f06ebdfd56718bd5d09b3",
+    "catalogSha256": "dc556058d7b3084f5d3cc218f3f91baabf4c3b07b2e0a932556d87f29fc2cf41",
+    "identitySha256": "1f2937310c724553bd7a4d9fb885fe4e1e58227e4cdc4416798592c601ba4834"
+  },
+  "kind": "live-source-components",
+  "apkQualification": false,
+  "sourceFingerprint": "d9deff0ed50c088c3d2d140b29a6b18bb8ea5b078274f0dc52b092e35824c6c8",
+  "provenanceReceiptSha256": "5fdf8e6da88877f8ddcf1f07d083a1f6d0529a43a057d0da1015e1ebda58b916",
+  "inputManifest": "source-inputs.json",
+  "sourceStable": true,
+  "status": "PASS",
+  "stage": "isolated-staging-copy",
+  "inputCount": 1748,
+  "releaseFingerprint": "5938ef481466c04af757fb9e650c0b04623bb52ec54f06ebdfd56718bd5d09b3",
+  "releaseInputManifest": "release-inputs.json",
+  "includeReleasePayload": true,
+  "snapshotDifferences": [],
+  "results": [
+    {
+      "module": "whist-lab-app-display",
+      "suite": "testDebugDisplayComponents",
+      "exitCode": 0,
+      "receipt": {
+        "schemaVersion": 1,
+        "kind": "live-source-components",
+        "apkQualification": false,
+        "selection": "testDebugDisplayComponents",
+        "tests": 108,
+        "outcomes": {
+          "PASS": 108,
+          "ERROR": 0,
+          "SKIP": 0,
+          "FAIL": 0
+        },
+        "coverageErrors": [],
+        "containerFailures": [],
+        "provenanceSha256": "5fdf8e6da88877f8ddcf1f07d083a1f6d0529a43a057d0da1015e1ebda58b916",
+        "reportSha256": "4cf13fff931bfd1233fb7bc64cd73c7773ba4b72fcbefc4fcd411b0e690b12df"
+      }
+    },
+    {
+      "module": "whist-lab-app-history",
+      "suite": "testDebugHistoryComponents",
+      "exitCode": 0,
+      "receipt": {
+        "schemaVersion": 1,
+        "kind": "live-source-components",
+        "apkQualification": false,
+        "selection": "testDebugHistoryComponents",
+        "tests": 71,
+        "outcomes": {
+          "SKIP": 0,
+          "ERROR": 0,
+          "PASS": 71,
+          "FAIL": 0
+        },
+        "coverageErrors": [],
+        "containerFailures": [],
+        "provenanceSha256": "5fdf8e6da88877f8ddcf1f07d083a1f6d0529a43a057d0da1015e1ebda58b916",
+        "reportSha256": "c2454cfce3c0f504f9d8582b529e93e7566b863f51ddc2dbd535b5f4dd8e0de0"
+      }
+    },
+    {
+      "module": "whist-lab-app-card-table-core",
+      "suite": ":card-table-core:test",
+      "exitCode": 0,
+      "receipt": {
+        "schemaVersion": 1,
+        "kind": "live-source-components",
+        "apkQualification": false,
+        "selection": ":card-table-core:test",
+        "tests": 48,
+        "outcomes": {
+          "FAIL": 0,
+          "PASS": 48,
+          "ERROR": 0,
+          "SKIP": 0
+        },
+        "coverageErrors": [],
+        "containerFailures": [],
+        "provenanceSha256": "5fdf8e6da88877f8ddcf1f07d083a1f6d0529a43a057d0da1015e1ebda58b916",
+        "reportSha256": "b3d6f4c823541664421924af760cbac0bbfef9563c7af6279f8f119abd4264b6"
+      }
+    },
+    {
+      "module": "whist-lab-app-rules",
+      "suite": ":game-core:releaseRulesComponents",
+      "exitCode": 0,
+      "receipt": {
+        "schemaVersion": 1,
+        "kind": "live-source-components",
+        "apkQualification": false,
+        "selection": ":game-core:releaseRulesComponents",
+        "tests": 40,
+        "outcomes": {
+          "SKIP": 0,
+          "FAIL": 0,
+          "PASS": 40,
+          "ERROR": 0
+        },
+        "coverageErrors": [],
+        "containerFailures": [],
+        "provenanceSha256": "5fdf8e6da88877f8ddcf1f07d083a1f6d0529a43a057d0da1015e1ebda58b916",
+        "reportSha256": "56c76b9aa1361a7a10d972dff32b5d856d146d98e8a653dfe13b8a3926068c61"
+      }
+    }
+  ],
+  "reusedGroups": [
+    "atf-validation",
+    "atf-test-android",
+    "release-tools",
+    "atf-tests",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting",
+    "whist-lab-app-achievements",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai"
+  ],
+  "gradleBatch": {
+    "tasks": [
+      ":app:testDebugDisplayComponents",
+      ":app:testDebugHistoryComponents",
+      ":card-table-core:test",
+      ":game-core:releaseRulesComponents"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 443.401,
+    "log": "gradle-components.log"
+  },
+  "androidComponentsReceipt": "source-component-run.json",
+  "componentReusePlanSha256": "4f199602a271f23e963657834543873406423687f2324093e7ec4806fcc201d1"
+}

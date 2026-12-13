@@ -1,0 +1,14 @@
+# Whist Lab 0.30.1
+
+## Overview
+
+Signed Android test edition.
+
+## Download
+
+- [Download the signed APK](https://github.com/crististefanita/whist/releases/download/v0.30.1/WhistLab-0.30.1.apk)
+- [SHA-256](https://github.com/crististefanita/whist/releases/download/v0.30.1/WhistLab-0.30.1.apk.sha256)
+
+## Qualification
+
+- [Qualification reports](reports/README.md)

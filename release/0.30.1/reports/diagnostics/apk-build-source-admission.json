@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "apkSha256": "4d450f9129cc38e579fc1d35f82791d2476e637e4ac6fc7344fe53ec4f4ed2d7",
+  "filesCompared": 833,
+  "inventorySha256": "580067751549da8021588bc539964e18ef69ce30015b1138ef6c605831191fe2",
+  "comparison": "Files in the Android Gradle build roots and collection configuration are byte-identical to the qualified source inventory."
+}
