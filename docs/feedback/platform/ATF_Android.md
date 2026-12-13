@@ -123,9 +123,15 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 
 ```mermaid
 flowchart LR
-    READY["Disposable profile active"] --> STOP["Driver interrupted"]
+    READY["Disposable profile active"] -->|stop the owned driver| STOP["Driver interrupted"]
     STOP -->|retain original receipt| RECOVER["Recover with a fresh lease"]
     RECOVER -->|verify user and package state| RESULT["Original user restored"]
 ```
 
-**Legend.** `INTERRUPTED` describes the original driver attempt. `RECOVERED` certifies profile cleanup. The application verdict stays `NOT_RUN`.
+<details>
+<summary><strong>Legend — recovery receipts</strong></summary>
+
+- `INTERRUPTED` records where the original driver stopped.
+- `RECOVERED` verifies profile cleanup. The application verdict stays `NOT_RUN`.
+
+</details>
