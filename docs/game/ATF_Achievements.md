@@ -51,7 +51,7 @@ flowchart LR
 
 ## Activity-owned navigation
 
-`WhistAchievementScreenOwner` retains one shared `AchievementScreen.State` per activity. The activity restores it before opening the catalog and saves a nested Bundle snapshot through the common codec. The shared state exposes a locale-neutral snapshot containing the first visible position and selected stable key; localized rows resolve the selection by that key after catalog reconstruction.
+`WhistAchievementScreenOwner` restores the shared screen snapshot before rebuilding the catalog. The Bundle retains the first visible row, its top offset in pixels and the selected objective key. Localized rows resolve the key after rebuilding. Snapshots created before the offset field reopen at the row boundary.
 
 | Owner | Responsibility |
 |---|---|

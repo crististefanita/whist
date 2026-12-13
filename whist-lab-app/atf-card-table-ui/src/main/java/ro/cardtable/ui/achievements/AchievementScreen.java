@@ -47,27 +47,40 @@ public final class AchievementScreen {
 
     public static final class State {
         private int position;
+        private int topOffsetPx;
         private String selected;
 
-        public record Snapshot(int firstVisiblePosition, String selectedKey) {
+        public record Snapshot(int firstVisiblePosition, int topOffsetPx, String selectedKey) {
+            public Snapshot(int firstVisiblePosition, String selectedKey) {
+                this(firstVisiblePosition, 0, selectedKey);
+            }
+
             public Snapshot {
+                if (firstVisiblePosition < 0) topOffsetPx = 0;
                 firstVisiblePosition = Math.max(0, firstVisiblePosition);
+                topOffsetPx = Math.min(0, topOffsetPx);
             }
         }
 
-        public void resetPosition() { position = 0; }
+        public void resetPosition() { rememberViewport(0, 0); }
 
-        public Snapshot snapshot() { return new Snapshot(position, selected); }
+        public Snapshot snapshot() { return new Snapshot(position, topOffsetPx, selected); }
 
         public void restore(Snapshot snapshot) {
             Objects.requireNonNull(snapshot);
-            position = snapshot.firstVisiblePosition();
+            rememberViewport(snapshot.firstVisiblePosition(), snapshot.topOffsetPx());
             selected = snapshot.selectedKey();
         }
 
         public int positionFor(int itemCount) {
-            position = Math.min(position, Math.max(0, itemCount - 1));
+            int bounded = Math.min(position, Math.max(0, itemCount - 1));
+            if (bounded != position || itemCount <= 0) rememberViewport(bounded, 0);
             return position;
+        }
+
+        void rememberViewport(int first, int offset) {
+            position = first;
+            topOffsetPx = Math.min(0, offset);
         }
 
         public Row selectedRow(List<Row> items) {
@@ -82,11 +95,13 @@ public final class AchievementScreen {
         public void save(Bundle bundle) {
             var snapshot = snapshot();
             bundle.putInt("achievementPosition", snapshot.firstVisiblePosition());
+            bundle.putInt("achievementTopOffsetPx", snapshot.topOffsetPx());
             bundle.putString("achievementSelected", snapshot.selectedKey());
         }
 
         public void restore(Bundle bundle) {
-            restore(new Snapshot(bundle.getInt("achievementPosition"), bundle.getString("achievementSelected")));
+            restore(new Snapshot(bundle.getInt("achievementPosition"), bundle.getInt("achievementTopOffsetPx"),
+                    bundle.getString("achievementSelected")));
         }
     }
 
@@ -134,7 +149,10 @@ public final class AchievementScreen {
             @Override public void onScrollStateChanged(AbsListView view, int status) { }
 
             @Override public void onScroll(AbsListView view, int first, int visible, int total) {
-                if (visible > 0) state.position = first;
+                var leadingRow = view.getChildAt(0);
+                if (visible > 0 && leadingRow != null) {
+                    state.rememberViewport(first, leadingRow.getTop() - view.getListPaddingTop());
+                }
             }
         });
         empty = views.text(copy.empty(), 15, Color.WHITE, false);
@@ -148,9 +166,10 @@ public final class AchievementScreen {
 
     public void update(List<Row> items, String summary) {
         int position = state.positionFor(items.size());
+        int topOffsetPx = state.topOffsetPx;
         rows.items = checkedRows(items);
         rows.notifyDataSetChanged();
-        list.setSelection(position);
+        list.setSelectionFromTop(position, topOffsetPx);
         empty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
         list.setVisibility(items.isEmpty() ? View.GONE : View.VISIBLE);
         filterSummary.setText(summary);

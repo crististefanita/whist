@@ -661,7 +661,7 @@
     "whist-lab-app/app/src/test/java/ro/whistlab/app/theme/GameHeaderTypographyComponentTest.java": "b612ccdae6c362d7be465b557595a2983c4a4cd9656ad9a018edbebc31dcc903",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/window/WindowPaddingComponentTest.java": "7af857c9a3ec2cced0bd884eeb37ec4df76beda376f9c88402e6197c3cc1d45f",
     "whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementNoticeStyleComponentTest.java": "b6f83188eb75efff5048d3ef88e56c0574b808e69d035b8ec77851c2f561b17f",
-    "whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java": "ce473a2d4fdb433f567e862b34b146e58e0bd87118f9c844870111b6642cae49",
+    "whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java": "f1ad74315087e72a4caf2e20908b11649647b08ba325a1b396d40c43b17b9d6b",
     "whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/boundary/UiLibraryBoundaryComponentTest.java": "48c0babbab19bc64269dd6b6fbf443ae250a79ba56634113c500c3dcc9879bf9",
     "whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/profile/PlayerNameLengthFilterComponentTest.java": "f1de320e94fe83f2b364eb23bc1bb22c1743fbcd9401559bc472529b648d06f2",
     "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/boundary/PortableSurfaceComponentTest.java": "04c928dbc52333ced485d23b9d90fec91beb9cf2770daded08ddc98bad1a0a18",
