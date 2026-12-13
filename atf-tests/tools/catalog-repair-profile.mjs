@@ -55,7 +55,10 @@ export function reviewPublishedMethods(methodInputs, before, after) {
 
 export function readRotationReview(bytes, inputs) {
   const profile = readCatalogRepairProfile(bytes, inputs);
-  const review = profile.publishedRotation;
+  return {suite: profile.suite, review: validateRotationReview(profile.publishedRotation, inputs)};
+}
+
+function validateRotationReview(review, inputs) {
   if (review?.schemaVersion !== 1 || !/^0\.\d+\.\d+$/u.test(review.baselineVersion ?? '')
       || review.currentSourceSeal !== publishedSourceSeal(inputs)
       || [review.previousSourceSha256, review.previousReleaseSha256, review.currentReleaseSha256,
@@ -63,14 +66,18 @@ export function readRotationReview(bytes, inputs) {
     throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
   }
   validateRules(review.rules);
-  return {suite: profile.suite, review};
+  return review;
 }
 
-export function readPublishedRotation(bytes, original, source, checkpointSha256, reportSha256, sealBytes) {
-  const {suite, review} = readRotationReview(bytes, source.sourceSet);
+export function readPublishedRotation(bytes, original, source, checkpointSha256, reportSha256, sealBytes, group) {
+  const document = readCatalogRepairProfile(bytes, source.sourceSet);
+  if (group !== undefined && (!/^atf-tests(?:-[a-z]+)?$/u.test(group) || group === 'atf-tests-documentation'))
+    throw Error('COMPONENT_PUBLISHED_GROUP');
+  const review = validateRotationReview(group === undefined ? document.publishedRotation : document.publishedGroups?.[group], source.sourceSet);
+  const reviewedSuite = group === undefined ? document.suite : review.suite;
   const prior=original.sourceContext;
   const current=source.provenance.value;
-  if(suite!==original.suite
+  if(typeof reviewedSuite!=='string' || reviewedSuite!==original.suite
       || prior?.includeReleasePayload!==true || current.includeReleasePayload!==true
       || review.previousSourceSha256!==prior.sourceFingerprint || review.previousReleaseSha256!==prior.releaseFingerprint
       || review.currentReleaseSha256!==current.releaseFingerprint
@@ -81,11 +88,40 @@ export function readPublishedRotation(bytes, original, source, checkpointSha256,
   const sealPath=`release/${review.baselineVersion}/reports/component/invocation-originals.json`;
   if(digest(sealBytes)!==release.get(sealPath)) throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_ORIGINALS');
   const seal=JSON.parse(sealBytes);
-  const groups=seal.collections?.filter(row=>row.group==='atf-tests-documentation');
+  const groups=seal.collections?.filter(row=>row.group===(group ?? 'atf-tests-documentation'));
   if(seal.status!=='PASS' || seal.schemaVersion!==1 || groups?.length!==1
       || groups[0].invocations!==original.invocations?.length || groups[0].checkpointSha256!==checkpointSha256
-      || groups[0].reportSha256!==reportSha256) throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_ORIGINALS');
-  return {suite,rules:review.rules};
+      || groups[0].reportSha256!==reportSha256
+      || (groups[0].provenanceSha256!==undefined && groups[0].provenanceSha256!==original.provenanceSha256))
+    throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_ORIGINALS');
+  return {suite:reviewedSuite,rules:review.rules};
+}
+
+export function readDraftCorrection(bytes, original, source, checkpointSha256, reportSha256, previousInventory, changes) {
+  const document = readCatalogRepairProfile(bytes, source.sourceSet);
+  const review = document.draftCorrection;
+  const prior = original.sourceContext, current = source.provenance.value;
+  if (review?.schemaVersion!==1 || document.suite!==original.suite
+      || prior?.releaseFingerprint!==current.releaseFingerprint || prior?.includeReleasePayload!==true || current.includeReleasePayload!==true
+      || digest(previousInventory)!==prior.sourceFingerprint
+      || review.previousSourceSha256!==prior.sourceFingerprint || review.currentSourceSeal!==publishedSourceSeal(source.sourceSet)
+      || review.checkpointSha256!==checkpointSha256 || review.reportSha256!==reportSha256)
+    throw Error('COMPONENT_DRAFT_CORRECTION_BINDING');
+  validateRules(review.rules);
+  if (!/^atf\.tests\.governance\.documentation(?:\.[\w$]+)+$/u.test(review.owner ?? '')
+      || !review.rules[review.owner]?.affected.includes(review.method)
+      || !original.invocations.some(row=>row.id.endsWith('/[class:'+review.owner+']/[method:'+review.method+'()]')))
+    throw Error('COMPONENT_DRAFT_CORRECTION_OWNER');
+  const before=componentInputMap(JSON.parse(previousInventory));
+  const after=source.sourceSet;
+  if (before.size!==after.size || [...before.keys()].some(path=>!after.has(path))) throw Error('COMPONENT_DRAFT_CORRECTION_DIFF');
+  const declaration='atf-tests/src/test/java/'+review.owner.replaceAll('.','/')+'.java';
+  const allowed=new Set([declaration,catalogRepairProfilePath,'config/atf-component-reader-seals.json','config/documentation-editions.json']);
+  const changed=[...before.keys()].filter(path=>before.get(path)!==after.get(path));
+  if (!changed.includes(declaration) || changes.length!==changed.length || changed.some(path=>!allowed.has(path))
+      || changes.some(row=>!changed.includes(row.path) || row.previousSha256!==before.get(row.path)))
+    throw Error('COMPONENT_DRAFT_CORRECTION_DIFF');
+  return {suite:document.suite,rules:review.rules};
 }
 
 export function catalogRepairDecision(profile,row) {

@@ -116,6 +116,8 @@ flowchart LR
 
 - **OPS-02 · resigilarea catalogului.** Profilul rămâne în inventarul brut și reutilizează compilarea numai când rețeta Maven verificată îi exclude calea. [Regula de selecție](../testing/execution/ATF_CollectionExecution.md#resigilarea-profilului-catalogului)
 
+- **OPS-02 · proveniența colecției.** Două execuții pot avea aceleași intrări și recipise diferite. Arhiva 0.30.2 păstrează recipisa fiecărei colecții lângă checkpoint și raport. Reluarea îi verifică hash-ul. [Regula de reluare](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction)
+
 ## Documentația executabilă a produsului
 
 <a id="spec-01"></a>

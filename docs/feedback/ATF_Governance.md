@@ -1353,3 +1353,44 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Controlul reluării după o corecție verificată</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0303-DRAFT-RECOVERY-EN
+    status: ACTIVE
+    base: 6d0e9f84466807bded895d9b16e0864a106cd54b
+    expires: 2027-01-13
+    reason: Bind draft corrections to a reviewed method and preserve collection provenance in archived originals.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0303-DRAFT-RECOVERY-RO
+    status: ACTIVE
+    base: 8e9b41271d887ca01594536b6193f0a361c8c126
+    expires: 2027-01-13
+    reason: Bind draft corrections to a reviewed method and preserve collection provenance in archived originals.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+```
+
+</details>

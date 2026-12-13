@@ -351,6 +351,28 @@ O captură lipsă, un diff străin sau un profil neverificat selectează suita c
 
 
 
+<a id="reviewed-draft-correction"></a>
+
+## Reluarea după o corecție verificată în test
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
+flowchart LR
+    PRIOR["Checkpoint + Extent"] -->|leagă| SEAL["Inventare și proveniență"]
+    SEAL -->|verifică| DIFF["Corpul metodei"]
+    DIFF -->|preia| PASS["PASS cu intrări identice"]
+    DIFF -->|execută| RUN["Afectat sau FAIL"]
+```
+
+<details>
+<summary><strong>Legendă · Corecție și reluare</strong></summary>
+
+- Domeniul verificat este corpul unei singure metode JUnit de documentație. Catalogul, bibliotecile și restul declarației rămân identice.
+- Revizia numește metoda, cititorii afectați, hash-urile inventarelor, checkpointul și raportul original. Capturile PASS trebuie să treacă admiterea.
+- Recipisa din directorul colecției are prioritate pentru originalele publicate. Un hash greșit sau un diff în afara domeniului oprește reluarea declarată.
+
+</details>
+
 ## Readmiterea după editări concurente ale documentației
 
 Verificarea finală a snapshot-ului poate respinge un agregat chiar dacă au trecut colecțiile sale izolate. Readmiterea păstrează acel `FAIL` original; admite separat fiecare responsabil promovat, pe baza intrărilor livrate. Nu rescrie agregatul, identitățile invocărilor, receipt-urile execuțiilor sau octeții Extent.

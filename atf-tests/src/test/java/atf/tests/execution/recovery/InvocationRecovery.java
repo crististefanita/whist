@@ -114,18 +114,23 @@ public final class InvocationRecovery {
     public record Repair(Plan plan, Map<String,Object> selection) { }
 
     public static boolean requiresPublishedDocumentationRepair(String suite, Path root, JsonNode provenance) throws IOException {
-        if (!suite.equals(CatalogNavigationRepair.SUITE)) return false;
         var profile = root.resolve(CatalogNavigationRepair.PROFILE_PATH);
         if (!Files.isRegularFile(profile)) return false;
         ComponentCaptureJournal.direct(profile);
-        var review = JSON.readTree(Files.readAllBytes(profile)).path("publishedRotation");
+        var document = JSON.readTree(Files.readAllBytes(profile));
+        if (!suite.equals(CatalogNavigationRepair.SUITE)) return CatalogNavigationRepair.publishedGroup(document,suite)!=null;
+        if (document.has("draftCorrection")) return true;
+        var review = document.path("publishedRotation");
         var releaseFingerprint = review.path("currentReleaseSha256");
         return releaseFingerprint.isTextual() && releaseFingerprint.equals(provenance.path("releaseFingerprint"));
     }
 
     public static Repair admitRepairSuite(Path previous, String suite, byte[] currentProvenance, Path oldRoot,
                                          Path currentRoot, Path currentInventory) throws IOException {
-        Path previousProvenance = previous.getParent().resolve("source-provenance.json");
+        // A published archive can combine selections from several attempts on the same inputs.
+        Path selectionProvenance = previous.resolve("source-provenance.json");
+        Path previousProvenance = Files.exists(selectionProvenance,LinkOption.NOFOLLOW_LINKS)
+                ? selectionProvenance : previous.getParent().resolve("source-provenance.json");
         ComponentCaptureJournal.direct(previousProvenance);
         var before = JSON.readTree(Files.readAllBytes(previousProvenance));
         var after = JSON.readTree(currentProvenance);
@@ -134,7 +139,9 @@ public final class InvocationRecovery {
         if (catalog && !CatalogNavigationRepair.SUITE.equals(suite)) throw invalid("CATALOG_REPAIR_SUITE",suite);
         boolean published = !catalog && CatalogNavigationRepair.SUITE.equals(suite)
                 && !before.path("releaseFingerprint").equals(after.path("releaseFingerprint"));
-        var mode = catalog ? RepairMode.CATALOG : published ? RepairMode.PUBLISHED_DOCUMENTATION : RepairMode.SOURCE;
+        String group = !catalog && !published && !before.path("releaseFingerprint").equals(after.path("releaseFingerprint"))
+                ? CatalogNavigationRepair.publishedGroup(currentRoot,suite,JSON) : null;
+        var mode = catalog ? RepairMode.CATALOG : published || group!=null ? RepairMode.PUBLISHED_DOCUMENTATION : RepairMode.SOURCE;
         var plan = admit(previous, suite, currentProvenance, previousProvenance, List.of(), false,
                 mode);
         if (plan.originalReportSha256().isBlank()) throw invalid("REPAIR_ORIGINAL_REPORT", "");
@@ -144,8 +151,12 @@ public final class InvocationRecovery {
             var scope = CatalogNavigationRepair.verify(oldRoot,currentRoot,previous.getParent(),currentInventory,before,after,JSON);
             receipt = scope.receipt(plan.original());
             decision = scope.profile()::decision;
-        } else if (published) {
-            var scope = CatalogNavigationRepair.verifyPublished(currentRoot,currentInventory,before,after,plan,JSON);
+        } else if (published || group!=null) {
+            var scope = CatalogNavigationRepair.verifyPublished(currentRoot,currentInventory,before,after,plan,suite,group,JSON);
+            receipt = scope.receipt(plan.original());
+            decision = scope.profile()::decision;
+        } else if (CatalogNavigationRepair.SUITE.equals(suite) && CatalogNavigationRepair.hasDraft(currentRoot, JSON)) {
+            var scope = CatalogNavigationRepair.verifyDraft(oldRoot,currentRoot,previous.getParent(),currentInventory,before,after,plan,JSON);
             receipt = scope.receipt(plan.original());
             decision = scope.profile()::decision;
         } else {

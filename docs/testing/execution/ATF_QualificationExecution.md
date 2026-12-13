@@ -237,6 +237,11 @@ node $Recovery @RagInputs --resume
 - Lansatorul calculează selecția pe baza intrărilor semnate și admite capturile din checkpointul publicat.
 - Pilotul LangGraph compară rutele și reia verdictul după ultima recipisă acceptată. O reluare completă verifică lanțul fără comenzi de etapă.
 
+### Corecții între încercări
+
+- [Reluarea după corecție](ATF_CollectionExecution.md#reviewed-draft-correction) produce recipisa selecției înainte de verdict.
+- LangGraph verifică recipisele etapelor acceptate. Un verdict sigilat se poate redeschide fără comenzi de etapă.
+
 ### Criterii de adoptare
 
 | Condiție | Dovadă necesară |
