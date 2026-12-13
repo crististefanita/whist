@@ -69,12 +69,15 @@ Tipografia acțiunilor urmează intenția, nu stilul plin sau discret. Responsab
 
 Modelele portabile, geometria, rolurile textului și efectele deterministe aparțin `card-table-core`. Proiectele Android și Web depind de acest core; `whist-presentation` păstrează proiecțiile jocului în afara Android. Pachetele Java și identitățile componentelor existente rămân stabile. [Arhitectură și matrice executabilă](../../testing/ATF_TestingGuide.md)
 
-| ID | Prioritate | Graniță rămasă | Criteriu de închidere |
-|---|---|---|---|
-| UI-04 | P1 | Acceptanța nativă a glifelor și redesenării | Calificați legăturile Whist montate pentru tăierea fonturilor, text mărit și redesenarea unui proprietar vechi pe un renderer nativ identificat. Refolosiți ca dovezi la nivelurile inferioare unitarele portabile pentru lățimea antetului și componentele cu profiluri măsurate. |
-[Observațiile măsurate ale rendererului](../../testing/components/ATF_DisplayComponents.md#observații-măsurate-ale-rendererului) definesc API-ul nativ, legăturile Whist montate, protecția epocii și oracolul independent al conținutului. Observațiile fonturilor native rămân o graniță separată de acceptanță.
+UI-04 s-a închis în Whist 0.30.0 pe Android API 28, la 1080 × 1920 și font mărit la 1,3.
 
-Componenta primei desenări livrează callback-ul depășit după înlocuirea mesei. Masa nouă își păstrează callback-ul și pornește colectarea o singură dată. Limitele glifelor și textul mărit rămân de verificat pe APK-ul identificat. [Controlul callback-ului](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
+| Verificarea randării | Rezultat observat |
+| --- | --- |
+| Legături montate și text | 26 de regiuni. Titlul, progresul, sumarul licitației și etichetele de atu se încadrează. |
+| Callback-ul vechi de desenare | Zero porniri ale colectării. Observația tabelei vechi a fost respinsă. |
+| Tabela curentă | O singură pornire a colectării pe tabela nouă. |
+
+[Recipisa randării native](../../../release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Componenta primei desenări](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
 
 <details>
 <summary><strong>Controale de test pentru prima desenare</strong></summary>

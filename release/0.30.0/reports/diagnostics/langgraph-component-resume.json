@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_LANGGRAPH_SHADOW_OBSERVATION",
+  "inputs": {
+    "reusePlanSha256": "4f199602a271f23e963657834543873406423687f2324093e7ec4806fcc201d1",
+    "runReceiptSha256": "4cd05cfef2c2bc3791974f7852bd52e0e6a46eea79bd2ae12fbfa956062a0e57",
+    "recordedSourceFingerprint": "d9deff0ed50c088c3d2d140b29a6b18bb8ea5b078274f0dc52b092e35824c6c8",
+    "componentReuseAttempt": "525def29-dc84-419a-b3e2-a3a02ea8ec3f",
+    "sourceProvenanceSha256": "5fdf8e6da88877f8ddcf1f07d083a1f6d0529a43a057d0da1015e1ebda58b916"
+  },
+  "expectedReuse": [
+    "atf-validation",
+    "atf-test-android",
+    "release-tools",
+    "atf-tests",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting",
+    "whist-lab-app-achievements",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai"
+  ],
+  "plannedRuns": [
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-card-table-core",
+    "whist-lab-app-rules"
+  ],
+  "recordedReuse": [
+    "atf-validation",
+    "atf-test-android",
+    "release-tools",
+    "atf-tests",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting",
+    "whist-lab-app-achievements",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai"
+  ],
+  "comparison": {
+    "status": "MATCH",
+    "missingReuse": [],
+    "unexpectedReuse": [],
+    "orderDiffers": false
+  }
+}

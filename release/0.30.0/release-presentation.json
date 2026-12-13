@@ -1,0 +1,11 @@
+{
+  "version": "0.30.0",
+  "mode": "changes",
+  "previousVersion": "0.29.9",
+  "points": [
+    "Restore the selected achievement and its list position after activity recreation.",
+    "Resume the score for the saved hand and keep achievement notifications pending until acknowledged.",
+    "Keep the trick animation attached to the current table when Android replaces its view."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/e4e77ce07aed6fe9ca7492e512758d7d98c7eae1/release/0.30.0/reports/README.md"
+}

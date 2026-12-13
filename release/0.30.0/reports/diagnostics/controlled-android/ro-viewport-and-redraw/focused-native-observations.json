@@ -1,0 +1,63 @@
+{
+  "serial": "127.0.0.1:5555",
+  "testUserId": 23,
+  "apkSha256": "62767ffea67747c0f0c79a02889f5ae51de69ab4708d311ea7ddf851f65ae92f",
+  "results": [
+    {
+      "id": "ACH-01-notice-controlled",
+      "status": "FAIL",
+      "reason": "Command failed: C:/tools/whist-android-sdk/platform-tools/adb.exe -H 192.168.56.1 -P 5038 -s 127.0.0.1:5555 shell run-as ro.whistlab.app --user 23 cat shared_prefs/whist_lab_achievements.xml\nrun-as: package has corrupt installation: ro.whistlab.app\r\n"
+    },
+    {
+      "id": "ACH-01-catalogue-ro",
+      "status": "PASS",
+      "objective": "exact_small_rate",
+      "initialActivity": "7c2941e",
+      "recreatedActivity": "59fb36f",
+      "scrollYBefore": 797,
+      "scrollYAfter": 797
+    },
+    {
+      "id": "UI-04-native-redraw-enlarged-font",
+      "status": "PASS",
+      "fontScale": 1.2999999523162842,
+      "regionCount": 26,
+      "owner": "hand:1/PLAYING",
+      "staleCallbackStarts": 0,
+      "replacementStarts": 1,
+      "labels": [
+        {
+          "tag": "game-title",
+          "text": "Whist · Oh Hell",
+          "bounds": "187 104 517 171",
+          "lineCount": 1
+        },
+        {
+          "tag": "game-progress",
+          "text": "Mâna 1 / 19",
+          "bounds": "187 208 868 261",
+          "lineCount": 1
+        },
+        {
+          "tag": "game-bid-summary",
+          "text": "Licitații depuse 4/4\nTotal licitat 0/10",
+          "bounds": "187 261 868 367",
+          "lineCount": 2
+        },
+        {
+          "tag": "trump-heading",
+          "text": "ATU",
+          "bounds": "938 215 999 258",
+          "lineCount": 1
+        },
+        {
+          "tag": "trump-value",
+          "text": "7♠",
+          "bounds": "901 264 1036 360",
+          "lineCount": 1
+        }
+      ],
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+  ACTIVITY ro.whistlab.app/.MainActivity a8d84a8 pid=30093
+    Local Activity d6dbe6c State:
+      mResumed=true mStopped=false mFinished=false
+      mChangingConfigurations=false
+      mCurrentConfig={1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h626dp 440dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1200, 1788) mAppBounds=Rect(0, 0 - 1080, 1788) mWindowingMode=fullscreen mActivityType=standard} s.32}
+      mLoadersStarted=true
+      FragmentManager misc state:
+        mHost=android.app.Activity$HostCallbacks@b472c35
+        mContainer=android.app.Activity$HostCallbacks@b472c35
+        mCurState=5 mStateSaved=false mDestroyed=false
+    ViewRoot:
+      mAdded=true mRemoved=false
+      mConsumeBatchedInputScheduled=false
+      mConsumeBatchedInputImmediatelyScheduled=false
+      mPendingInputEventCount=0
+      mProcessInputEventsScheduled=false
+      mTraversalScheduled=false      mIsAmbientMode=false
+      android.view.ViewRootImpl$NativePreImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$ImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$NativePostImeInputStage: mQueueLength=0
+    Choreographer:
+      mFrameScheduled=false
+      mLastFrameTime=12891250 (4783 ms ago)
+    View Hierarchy:
+      DecorView@df9a633[MainActivity]
+        android.widget.FrameLayout{98219bf V.E...... ........ 0,0-1080,1788}
+          android.widget.FrameLayout{d2b9fea V.E...... ........ 0,66-1080,1788 #1020002 android:id/content}
+            android.widget.ScrollView{c9e728f VFED.V... ........ 0,0-1080,1722}
+              android.widget.LinearLayout{d96c357 V.E...... ........ 0,0-1080,1722}
+                android.widget.TextView{e5a3df3 V.ED..... ........ 61,44-1019,88}
+                android.widget.TextView{83e9ab0 V.ED..... ........ 61,110-1019,202}
+                android.widget.TextView{9e9ad29 V.ED..... ........ 61,224-1019,314}
+                android.widget.TextView{1f768ae V.ED..... ........ 61,325-1019,384}
+                ro.whistlab.app.score.ScoreTableView{8c6f2e5 V.E...... ........ 61,417-1019,1003}
+                  android.widget.LinearLayout{16ab1dc V.E...... ........ 0,0-958,105}
+                    android.widget.TextView{cd0c64f V.ED..... ........ 22,0-368,105}
+                    android.widget.TextView{cd561ba V.ED..... ........ 368,0-503,105}
+                    android.widget.TextView{a7d786b V.ED..... ........ 503,0-638,105}
+                    android.widget.TextView{fdf0fc8 V.ED..... ........ 638,0-780,105}
+                    android.widget.TextView{578d861 V.ED..... ........ 780,0-935,105}
+                  android.widget.LinearLayout{267df86 VFE...... ........ 0,105-958,223}
+                    android.widget.TextView{3f93047 V.ED..... ........ 22,0-368,118}
+                    android.widget.TextView{bb96074 V.ED..... ........ 368,0-503,118}
+                    android.widget.TextView{709999d V.ED..... ........ 503,0-638,118}
+                    android.widget.TextView{8526e12 V.ED..... ........ 638,0-780,118}
+                    android.widget.TextView{c8e89e3 V.ED..... ........ 780,0-935,118}
+                  android.view.View{f460fe0 V.ED..... ........ 0,223-958,226}
+                  android.widget.LinearLayout{eb3299 VFE...... ........ 0,226-958,344}
+                    android.widget.TextView{8e5595e V.ED..... ........ 22,0-368,118}
+                    android.widget.TextView{795e13f V.ED..... ........ 368,0-503,118}
+                    android.widget.TextView{b2c4a0c V.ED..... ........ 503,0-638,118}
+                    android.widget.TextView{1b35f55 V.ED..... ........ 638,0-780,118}
+                    android.widget.TextView{129ad6a V.ED..... ........ 780,0-935,118}
+                  android.view.View{b91525b V.ED..... ........ 0,344-958,347}
+                  android.widget.LinearLayout{159faf8 VFE...... ........ 0,347-958,465}
+                    android.widget.TextView{1979bd1 V.ED..... ........ 22,0-368,118}
+                    android.widget.TextView{3ad3636 V.ED..... ........ 368,0-503,118}
+                    android.widget.TextView{b08b937 V.ED..... ........ 503,0-638,118}
+                    android.widget.TextView{2afcea4 V.ED..... ........ 638,0-780,118}
+                    android.widget.TextView{ca9240d V.ED..... ........ 780,0-935,118}
+                  android.view.View{c0e7fc2 V.ED..... ........ 0,465-958,468}
+                  android.widget.LinearLayout{f25b1d3 VFE...... ........ 0,468-958,586}
+                    android.widget.TextView{b6d3110 V.ED..... ........ 22,0-368,118}
+                    android.widget.TextView{4d0f409 V.ED..... ........ 368,0-503,118}
+                    android.widget.TextView{f48d60e V.ED..... ........ 503,0-638,118}
+                    android.widget.TextView{f982f V.ED..... ........ 638,0-780,118}
+                    android.widget.TextView{a5c4e3c V.ED..... ........ 780,0-935,118}
+                android.widget.Button{a2294d6 VFED..C.. ........ 61,1025-1019,1157}
+                android.widget.Button{4ffde44 VFED..C.. ........ 61,1179-1019,1311}
+                android.widget.Button{3428b2d VFED..C.. ........ 61,1319-1019,1451}
+                android.widget.Button{b8b2862 VFED..C.. ........ 61,1451-1019,1583}
+          android.view.ViewStub{2c428ca G.E...... ......I. 0,0-0,0 #102018a android:id/action_mode_bar_stub}
+        android.view.View{6938bd5 V.ED..... ........ 0,1788-1080,1920 #1020030 android:id/navigationBarBackground}
+        android.view.View{8f7588c V.ED..... ........ 0,0-1080,66 #102002f android:id/statusBarBackground}
+    Looper (main, tid 2) {82f1a3b}
+      (Total messages: 0, polling=false, quitting=false)
+    Autofill Compat Mode: false
+    AutofillManager:
+      sessionId: -2147483648
+      state: UNKNOWN
+      context: ro.whistlab.app.MainActivity@d6dbe6c
+      client: ro.whistlab.app.MainActivity@d6dbe6c
+      enabled: false
+      hasService: true
+      hasCallback: false
+      onInvisibleCalled false
+      last autofilled data: null
+      tracked views: null
+      fillable ids: null
+      entered ids: null
+      save trigger id: null
+      save on finish(): false
+      compat mode enabled: false
+      debug: false verbose: false
+    ResourcesManager:
+      cached apks: total=1 created=0 evicted=0 hit=1 miss=1 max=3
+      total apks: 1
+      resources: 3
+      resource impls: 3

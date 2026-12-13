@@ -1,0 +1,148 @@
+  ACTIVITY ro.whistlab.app/.MainActivity b8eb7ee pid=26347
+    Local Activity 5805aa5 State:
+      mResumed=false mStopped=true mFinished=false
+      mChangingConfigurations=false
+      mCurrentConfig={1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h626dp 440dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1788) mAppBounds=Rect(0, 0 - 1080, 1788) mWindowingMode=fullscreen mActivityType=standard} s.15}
+      mLoadersStarted=true
+      FragmentManager misc state:
+        mHost=android.app.Activity$HostCallbacks@f915a07
+        mContainer=android.app.Activity$HostCallbacks@f915a07
+        mCurState=3 mStateSaved=true mDestroyed=false
+    ViewRoot:
+      mAdded=true mRemoved=false
+      mConsumeBatchedInputScheduled=false
+      mConsumeBatchedInputImmediatelyScheduled=false
+      mPendingInputEventCount=0
+      mProcessInputEventsScheduled=false
+      mTraversalScheduled=false      mIsAmbientMode=false
+      android.view.ViewRootImpl$NativePreImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$ImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$NativePostImeInputStage: mQueueLength=0
+    Choreographer:
+      mFrameScheduled=false
+      mLastFrameTime=7595970 (51369 ms ago)
+    View Hierarchy:
+      DecorView@bca82c4[MainActivity]
+        android.widget.FrameLayout{bdb1ef4 V.E...... .......D 0,0-1080,1788}
+          android.widget.FrameLayout{d03a63 V.E...... .......D 0,66-1080,1788 #1020002 android:id/content}
+            android.widget.LinearLayout{49da0e2 V.E...... ......ID 0,0-1080,1722}
+              android.widget.ScrollView{a995ad VFED.V... .......D 33,6-1047,1716}
+                android.widget.LinearLayout{b2f86bd V.E...... .......D 0,0-1014,1710}
+                  android.widget.LinearLayout{da3780 V.E...... .......D 0,0-1014,268}
+                    ro.cardtable.ui.screens.GameTitleBar{f020c03 V.E...... .......D 0,0-1014,132}
+                      android.widget.FrameLayout{17824b2 VFE...C.. ......ID 0,0-132,132}
+                        android.view.View{6d2d1b9 V.ED..... ......ID 38,47-93,53}
+                        android.view.View{1bfd9fe V.ED..... ......ID 38,63-93,69}
+                        android.view.View{b8f655f V.ED..... ......ID 38,80-93,86}
+                      android.widget.TextView{36b4bac V.ED..... ........ 154,40-404,92}
+                      android.widget.CheckBox{8c5d075 VFED..C.. ......ID 779,0-1014,132}
+                    android.widget.LinearLayout{9177698 V.E...... .......D 0,132-1014,268}
+                      android.widget.LinearLayout{6ef87b V.E...... ........ 0,7-835,129}
+                        android.widget.TextView{13b980a V.ED..... ........ 154,0-835,41}
+                        android.widget.TextView{6affef1 V.ED..... ........ 154,41-835,122}
+                      ro.whistlab.app.table.TrumpIndicatorView{8032ad6 VFE...... ......ID 857,0-1014,136}
+                        android.widget.TextView{7eaa157 V.ED..... ........ 37,11-120,45}
+                        android.widget.TextView{c596444 V.ED..... ......ID 12,51-145,125}
+                  ro.whistlab.app.table.GameTablePanel{b7c4e14 V.E...... ......ID 0,279-1014,1710}
+                    ro.whistlab.app.table.GameBoardLayout{f34992d V.E...... ......ID 23,0-991,1112}
+                      ro.whistlab.app.seat.PlayerSeatView{d0dfbf3 V.E...... .......D 363,830-605,1035}
+                        android.widget.TextView{5df1e62 I.ED..... ......ID 0,0-242,33}
+                        android.widget.LinearLayout{2aa80b0 VFE...... ......ID 0,41-242,205}
+                          ro.cardtable.ui.seat.FittedSeatLine{dee9b29 V.ED..... ........ 17,26-225,68}
+                          ro.cardtable.ui.seat.FittedSeatLine{c94beae V.ED..... ........ 17,68-225,103}
+                          ro.cardtable.ui.seat.FittedSeatLine{602644f V.ED..... ........ 17,103-225,138}
+                      ro.whistlab.app.seat.PlayerSeatView{32cc0e5 V.E...... .......D 0,131-242,336}
+                        android.widget.TextView{daef7dc I.ED..... ......ID 0,0-242,33}
+                        android.widget.LinearLayout{2f217ba VFE...... ......ID 0,41-242,205}
+                          ro.cardtable.ui.seat.FittedSeatLine{82af66b V.ED..... ........ 17,26-225,68}
+                          ro.cardtable.ui.seat.FittedSeatLine{321b5c8 V.ED..... ........ 17,68-225,103}
+                          ro.cardtable.ui.seat.FittedSeatLine{b6d8661 V.ED..... ........ 17,103-225,138}
+                      ro.whistlab.app.seat.PlayerSeatView{2008e47 V.E...... .......D 363,52-605,257}
+                        android.widget.TextView{c99f586 I.ED..... ......ID 0,0-242,33}
+                        android.widget.LinearLayout{7806674 VFE...... ......ID 0,41-242,205}
+                          ro.cardtable.ui.seat.FittedSeatLine{29b279d V.ED..... ........ 17,26-225,68}
+                          ro.cardtable.ui.seat.FittedSeatLine{28fe412 V.ED..... ........ 17,68-225,103}
+                          ro.cardtable.ui.seat.FittedSeatLine{6adc7e3 V.ED..... ........ 17,103-225,138}
+                      ro.whistlab.app.seat.PlayerSeatView{f07a099 V.E...... .......D 726,131-968,336}
+                        android.widget.TextView{77775e0 I.ED..... ......ID 0,0-242,33}
+                        android.widget.LinearLayout{8842f5e VFE...... ......ID 0,41-242,205}
+                          ro.cardtable.ui.seat.FittedSeatLine{76aff3f V.ED..... ........ 17,26-225,68}
+                          ro.cardtable.ui.seat.FittedSeatLine{c0e100c V.ED..... ........ 17,68-225,103}
+                          ro.cardtable.ui.seat.FittedSeatLine{28ad55 V.ED..... ........ 17,103-225,138}
+                      android.widget.LinearLayout{adfe36a V.E...... .......D 55,339-913,747}
+                        android.widget.LinearLayout{59220f8 V.E...... .......D 0,0-858,138}
+                          android.widget.Button{69a505b VFED..C.. ......ID 3,3-135,135}
+                          android.widget.Button{d13c9d1 VFED..C.. ......ID 147,3-279,135}
+                          android.widget.Button{190cc36 VFED..C.. ......ID 291,3-423,135}
+                          android.widget.Button{a39737 VFED..C.. ..S...ID 435,3-567,135}
+                          android.widget.Button{94454a4 VFED..C.. ......ID 579,3-711,135}
+                          android.widget.Button{eba320d VFED..C.. ......ID 723,3-855,135}
+                        android.widget.LinearLayout{6906fd3 V.E...... .......D 0,138-858,276}
+                          android.widget.Button{39575c2 VFED..C.. ......ID 75,3-207,135}
+                          android.widget.Button{dc41710 VFED..C.. ......ID 219,3-351,135}
+                          android.widget.Button{1e4e209 VFED..C.. ......ID 363,3-495,135}
+                          android.widget.Button{7492c0e VFED..C.. ......ID 507,3-639,135}
+                          android.widget.Button{668362f VFED..C.. ......ID 651,3-783,135}
+                        android.widget.Button{23b943c VFED..C.. ......ID 265,276-592,408}
+                    ro.whistlab.app.hand.CenteredHandView{4a2d067 VFEDH.... .......D 22,1112-992,1431}
+                      android.widget.FrameLayout{b6ffb1a V.E...... .......D 0,0-970,319}
+                        android.widget.FrameLayout{cf095c5 VFE...... .......D 2,0-90,319}
+                          android.widget.FrameLayout{c4bb828 V.E...... ......ID 0,77-173,319}
+                            android.widget.TextView{d4c064b V.ED..... ........ 0,0-66,124}
+                        android.widget.FrameLayout{549c941 VFE...... .......D 90,0-178,319}
+                          android.widget.FrameLayout{f52bc27 V.E...... ......ID 0,77-173,319}
+                            android.widget.TextView{502aee6 V.ED..... ........ 0,0-66,124}
+                        android.widget.FrameLayout{8b82ed4 VFE...... .......D 178,0-266,319}
+                          android.widget.FrameLayout{dbad372 V.E...... ......ID 0,77-173,319}
+                            android.widget.TextView{a8b87d V.ED..... ........ 0,0-66,124}
+                        android.widget.FrameLayout{124f3c3 VFE...... .......D 266,0-354,319}
+                          android.widget.FrameLayout{e0d5f79 V.E...... ......ID 0,77-173,319}
+                            android.widget.TextView{ad36440 V.ED..... ........ 0,0-66,124}
+                        android.widget.FrameLayout{f5eb4be VFE...... .......D 354,0-442,319}
+                          android.widget.FrameLayout{6aa846c V.E...... ......ID 0,77-173,319}
+                            android.widget.TextView{f59091f V.ED..... ........ 0,0-66,124}
+                        android.widget.FrameLayout{27b7a35 VFE...... .......D 442,0-530,319}
+                          android.widget.FrameLayout{f8f183b V.E...... ......ID 0,77-173,319}
+                            android.widget.TextView{7cd5eca V.ED..... ........ 0,0-66,124}
+                        android.widget.FrameLayout{1f17b58 VFE...... .......D 530,0-618,319}
+                          android.widget.FrameLayout{1ca9d96 V.E...... ......ID 0,77-173,319}
+                            android.widget.TextView{57684b1 V.ED..... ........ 0,0-66,124}
+                        android.widget.FrameLayout{74cfd17 VFE...... .......D 618,0-706,319}
+                          android.widget.FrameLayout{93dbaed V.E...... ......ID 0,77-173,319}
+                            android.widget.TextView{7aef504 V.ED..... ........ 0,0-66,124}
+                        android.widget.FrameLayout{e8afd22 VFE...... .......D 706,0-794,319}
+                          android.widget.FrameLayout{aa85d70 V.E...... ......ID 0,77-173,319}
+                            android.widget.TextView{49a53b3 V.ED..... ........ 0,0-66,124}
+                        android.widget.FrameLayout{ac818e9 VFE...... .......D 794,0-967,319}
+                          android.widget.FrameLayout{45c780f V.E...... ......ID 0,77-173,319}
+                            android.widget.TextView{bffc96e V.ED..... ........ 0,0-66,124}
+          android.view.ViewStub{2bba734 G.E...... ......I. 0,0-0,0 #102018a android:id/action_mode_bar_stub}
+        android.view.View{fc29092 V.ED..... ......ID 0,1788-1080,1920 #1020030 android:id/navigationBarBackground}
+        android.view.View{472b61d V.ED..... ......ID 0,0-1080,66 #102002f android:id/statusBarBackground}
+    Looper (main, tid 2) {d10395d}
+      (Total messages: 0, polling=false, quitting=false)
+    Autofill Compat Mode: false
+    AutofillManager:
+      sessionId: -2147483648
+      state: UNKNOWN
+      context: ro.whistlab.app.MainActivity@5805aa5
+      client: ro.whistlab.app.MainActivity@5805aa5
+      enabled: false
+      hasService: true
+      hasCallback: false
+      onInvisibleCalled false
+      last autofilled data: null
+      tracked views: null
+      fillable ids: null
+      entered ids: null
+      save trigger id: null
+      save on finish(): false
+      compat mode enabled: false
+      debug: false verbose: false
+    ResourcesManager:
+      cached apks: total=1 created=0 evicted=0 hit=1 miss=1 max=3
+      total apks: 1
+      resources: 3
+      resource impls: 3
+
+TASK null id=1500002 userId=15

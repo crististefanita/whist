@@ -51,6 +51,8 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 ## OPS-02 Păstrează dovezile componentelor între continuări
 
+În 0.30.0, AI a păstrat recipisa și raportul Extent originale, cu zero lansări ale suitei AI. Inventarul edițiilor a invalidat recipisa grupei de documentație. Au rulat toate cele 210 invocări, iar originalele sunt disponibile pentru următoarea admitere la nivel de metodă. [Deciziile de admitere](../../release/0.30.0/reports/component/component-reuse.json) · [Originalele individuale](../../release/0.30.0/reports/component/invocation-originals.json)
+
 - **Șabloane JUnit finalizate.** Reluarea ediției 0.29.9 a preluat șapte din zece rezultate PASS salvate. A reexecutat trei cazuri ale unei metode parametrizate deja încheiate. Checkpointul înregistrează acum finalizarea cu succes a metodei. [Reluarea înregistrată](https://github.com/crististefanita/whist/blob/e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10/release/0.29.9/reports/diagnostics/interrupted-reporting-continuation.json)
 - Proba cu JVM întrerupt păstrează cele trei capturi PASS. Execută metoda rămasă și cele două cazuri redescoperite. [Contractul de reluare](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
 - **AI independent după o modificare în activitate.** Reluarea candidatului 0.30.0 pe baza ediției 0.29.9 a admis rezultatul PASS original pentru AI și raportul Extent cu aceiași octeți. Cele patru grupuri verificate au preluat 246 de cazuri. Selecția Android păstrează toate cele șapte fluxuri. [Controlul selecției](../../atf-tests/tools/release-test-scope.test.mjs)

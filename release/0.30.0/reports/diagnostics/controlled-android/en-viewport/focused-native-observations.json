@@ -1,0 +1,21 @@
+{
+  "serial": "127.0.0.1:5555",
+  "testUserId": 15,
+  "apkSha256": "62767ffea67747c0f0c79a02889f5ae51de69ab4708d311ea7ddf851f65ae92f",
+  "results": [
+    {
+      "id": "ACH-01-catalogue-en",
+      "status": "PASS",
+      "objective": "exact_small_rate",
+      "initialActivity": "907ae5a",
+      "recreatedActivity": "a0f9c71",
+      "scrollYBefore": 830,
+      "scrollYAfter": 830
+    },
+    {
+      "id": "ACH-01-notice-controlled",
+      "status": "FAIL",
+      "reason": "The first hand did not settle; Command failed: C:/tools/whist-android-sdk/platform-tools/adb.exe -H 192.168.56.1 -P 5038 -s 127.0.0.1:5555 shell cat /data/local/tmp/whist-native-45f4e982327a4e8c89b4ca47a369038f.xml\ncat: /data/local/tmp/whist-native-45f4e982327a4e8c89b4ca47a369038f.xml: No such file or directory\r\n"
+    }
+  ]
+}

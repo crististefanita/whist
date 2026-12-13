@@ -2,19 +2,18 @@
 
 ## Pe scurt
 
-Validarea YAML la build și compatibilitatea progresului sunt documentate în [contractul realizărilor](../game/ATF_Achievements.md). Componenta stării comune verifică acum selecția stabilă și poziția listei după reconstruirea cataloagelor localizate. Lucrările P1 rămase sunt recrearea nativă pe APK și reluarea notificărilor, urmate de calibrarea cu jucători umani.
+Whist 0.30.0 închide ACH-01 pe Android API 28. Calibrarea cu jucători rămâne deschisă la P2.
 
-## P1 · Restaurarea stării ecranului comun pe Android
+## Dovezi native
 
-[Contractul snapshot-ului de navigare](../game/ATF_Achievements.md#activity-owned-navigation) separă starea listei/selecției deținută de activitate de progresul persistent. Componentele Gradle acoperă limitele snapshot-ului, rezolvarea cheii stabile în rânduri RO/EN reconstruite și eliminarea cheilor expirate; componenta Bundle controlată verifică proprietarul. Aceste verificări nu certifică poziționarea nativă a listei, glifele traduse sau recrearea platformei.
+| Observație | Rezultat |
+| --- | --- |
+| Selecție și derulare EN | Același obiectiv după recreare. Rândul y830 → y830. |
+| Selecție și derulare RO | Același obiectiv după recreare. Rândul y797 → y797. |
+| Scor salvat și notificare în așteptare | Aceeași notificare a reapărut după recreare. |
+| Confirmare și recreare | Aceeași mână a revenit cu coada de notificări goală și progresul păstrat. |
 
-- Pe un APK identificat în RO/EN, selectează un obiectiv, derulează până la un rând, recreează activitatea și verifică aceeași poziție și selecție, inclusiv după schimbarea limbii. Păstrează aceasta drept poartă de acceptanță nativă; nu duplica în E2E matricea de limite și chei independente de limbă.
-- Componentele acoperă păstrarea cozii la închidere, reapariția notificării neconfirmate și refuzul unei confirmări depășite. Pe APK, recreează activitatea înainte și după confirmare și confruntă fiecare apariție cu starea cozii și progresul salvat. [Componentele notificării](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementNoticeCoordinatorComponentTest.java)
-- Activitatea redeschide scorul doar pentru aceeași partidă și aceeași mână încheiată. Componenta verifică partida veche, mâna veche și scorul absent. Proba APK observă în continuare notificarea înainte și după confirmare. [Controlul navigării](../../whist-lab-app/app/src/test/java/ro/whistlab/app/navigation/AppNavigationComponentTest.java)
-- Pe API 28, primul candidat semnat a păstrat obiectivul EN, iar rândul a trecut de la y=563 la y=613. APK-ul reconstruit a păstrat același obiectiv și rândul la y=830 după recreare. [Componenta de derulare](../../whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java)
-- Folosește checkpoint-urile existente pentru catalog și detaliu. Extinde proba cu recrearea activității în ambele limbi și verifică revenirea la același obiectiv, la aceeași poziție și cu etichetele vizibile corecte.
-
-[Adaptorul Android](../../whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/presentation/WhistAchievementsScreen.java) · [Ecranul comun](../../whist-lab-app/atf-card-table-ui/README.md#realizări) · [Acceptanța Android](../../atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java)
+[Dovezile APK-ului semnat](../../release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Navigare și persistență](../game/ATF_Achievements.md#activity-owned-navigation)
 
 <details>
 <summary><strong>Controale de test pentru restaurarea scorului</strong></summary>
