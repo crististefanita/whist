@@ -51,7 +51,7 @@ flowchart LR
 
 ## Navigarea deținută de activitate
 
-`WhistAchievementScreenOwner` restaurează snapshotul ecranului comun înainte să reconstruiască lista. Bundle-ul reține primul rând vizibil, decalajul lui superior în pixeli și cheia obiectivului selectat. Rândurile localizate regăsesc cheia după reconstrucție. Snapshoturile vechi se redeschid la marginea rândului.
+`WhistAchievementScreenOwner` restaurează snapshotul ecranului comun înainte să reconstruiască lista. Bundle-ul reține primul rând vizibil, decalajul lui în pixeli și cheia obiectivului, folosită pentru a găsi rândul tradus. Bundle-urile anterioare se redeschid la marginea rândului.
 
 | Proprietar | Responsabilitate |
 |---|---|
