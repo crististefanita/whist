@@ -51,6 +51,8 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 ## OPS-02 Preserve component evidence across continuation
 
+In 0.30.0, AI kept its original receipt and Extent with zero AI suite launches. The changed release inventory invalidated the documentation group receipt. All 210 documentation invocations ran, and their originals are available for the next method-level admission. [Admission decisions](../../release/0.30.0/reports/component/component-reuse.json) · [Individual originals](../../release/0.30.0/reports/component/invocation-originals.json)
+
 - **Completed JUnit templates.** The 0.29.9 restart carried seven of ten saved PASS results and replayed three children from a finished parameterized method. The checkpoint now records successful method completion. [Recorded restart](https://github.com/crististefanita/whist/blob/e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10/release/0.29.9/reports/diagnostics/interrupted-reporting-continuation.json)
 - The interrupted-JVM control carries all three PASS captures. It executes the pending method and the two newly discovered children. [Recovery contract](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
 - **Independent AI after an Activity edit.** Replaying the 0.30.0 candidate against 0.29.9 admitted the original AI PASS and its byte-identical Extent. Four checked groups carried 246 cases. The Android selection still contains all seven flows. [Scope control](../../atf-tests/tools/release-test-scope.test.mjs)

@@ -69,13 +69,15 @@ Action typography follows intent rather than filled/quiet styling. The portable 
 
 Portable models, geometry, text roles and deterministic effects belong to `card-table-core`. The Android and Web projects depend on that core; `whist-presentation` keeps game-owned projections outside Android. Existing Java packages and component identities remain stable. [Architecture and executable matrix](../../testing/ATF_TestingGuide.md)
 
-| ID | Priority | Remaining boundary | Closure criterion |
-|---|---|---|---|
-| UI-04 | P1 | Native glyph and repaint acceptance | Qualify the mounted Whist bindings for font clipping, enlarged text and late-owner repaint on an identified native renderer. Reuse the portable header width units and measured-profile components as lower-layer evidence. |
+UI-04 closed in Whist 0.30.0 on Android API 28 at 1080 × 1920 and font scale 1.3.
 
-[Measured renderer observations](../../testing/components/ATF_DisplayComponents.md#measured-renderer-observations) owns the native API, mounted Whist bindings, epoch guard and independent content oracle. Native font observations remain a separate acceptance boundary.
+| Renderer check | Observed result |
+| --- | --- |
+| Mounted bindings and text | 26 regions. The title, progress, bid summary and trump labels fit. |
+| Obsolete first-draw callback | Zero collection starts. The old surface observation was rejected. |
+| Current table | One collection start on the replacement view. |
 
-The first-draw component delivers the obsolete callback after a table replacement. The replacement keeps its callback and starts collection once. Native glyph bounds and enlarged text remain open on the identified APK. [Callback control](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
+[Native rendering receipt](../../../release/0.30.0/reports/diagnostics/controlled-android/index.json) · [First-draw component](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
 
 <details>
 <summary><strong>Test change controls for first draw</strong></summary>

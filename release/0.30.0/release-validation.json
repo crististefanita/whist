@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "publication": {
-    "state": "QUALIFIED",
+    "state": "PUBLISHED",
     "channel": "TEST",
     "repository": "crististefanita/whist",
     "accessMode": "AUTHENTICATED",
@@ -314,6 +314,10 @@
           "androidComponents": {
             "status": "PASS",
             "receipt": "reports/component/source-component-run.json"
+          },
+          "distributionDownload": {
+            "status": "PASS",
+            "receipt": "reports/distribution-verification.json"
           }
         }
       }
@@ -322,12 +326,12 @@
   "integrity": {
     "schemaVersion": 1,
     "kind": "OBSERVED_PAYLOAD_HASHES",
-    "observedUtc": "2026-12-13T13:24:42.512Z",
+    "observedUtc": "2026-12-13T13:32:07.830Z",
     "files": [
       {
         "path": "README.md",
-        "bytes": 493,
-        "sha256": "5ca9de18faeea178d790f67f5b8c3ec60314f92730b0b4bf37a3e55102bb874f"
+        "bytes": 665,
+        "sha256": "c5a14d227b846e52508d4cb00516664d441f697d2dd683b1117666386bacdbc2"
       },
       {
         "path": "WhistLab-0.30.0.apk",
@@ -340,14 +344,19 @@
         "sha256": "6fa53a8766d41fe4530cd523548b36c06b10c4f8c5f8185062dba5748ffc2c7f"
       },
       {
-        "path": "release-notes.template.md",
-        "bytes": 765,
-        "sha256": "fdc36ec2c5a2c45333a109480711566ed5e53f6558aba17af40b78b1387d5b1c"
+        "path": "github-release.json",
+        "bytes": 873,
+        "sha256": "5695c3308553a5bb15ef62a71d294cd8209a89a41bf04ac09192662d3947b7fc"
+      },
+      {
+        "path": "release-notes.md",
+        "bytes": 793,
+        "sha256": "89ff4787736e3e91f3989bda3134b24a486fa694509247a103e24751ae0c013a"
       },
       {
         "path": "release-presentation.json",
-        "bytes": 509,
-        "sha256": "56ae701d0b0cba8b74f64260ea14fa87da7733d03a9458982dd13168236b5c5a"
+        "bytes": 525,
+        "sha256": "c2c3058b2d531a2bc05fc861e80353b7644077d6b3afba8b55abd66243fd2274"
       },
       {
         "path": "reports/README.md",
@@ -1120,9 +1129,54 @@
         "sha256": "763efff07bc10b1430011ab4f8741b27ab4119bbf186691e6646b1162d5e49e8"
       },
       {
+        "path": "reports/diagnostics/rag/01-admit-evidence.json",
+        "bytes": 677,
+        "sha256": "a5b2eeaf44264184d83d8b4befe42b1b56406c1744e8ff948646c4f6bcbf42f6"
+      },
+      {
+        "path": "reports/diagnostics/rag/02-evaluate.json",
+        "bytes": 673,
+        "sha256": "5d8f2e76b739f30965aface4f2ea84490fda93e23c7d2f003d4ff105b91c551c"
+      },
+      {
+        "path": "reports/diagnostics/rag/03-verify-verdict.json",
+        "bytes": 683,
+        "sha256": "177af9dfea7338b1e376ed22675e529fac122b564ed6027d4e14f827b92ad87b"
+      },
+      {
+        "path": "reports/diagnostics/rag/admit-evidence-b4753aa0-a43e-4025-bd69-f152fcb95b5e.log",
+        "bytes": 124,
+        "sha256": "512e88c7003b59f577167176a84332067de32844f2077748a0f09c2258d32d85"
+      },
+      {
+        "path": "reports/diagnostics/rag/evaluate-5deba6cf-ba4a-4e78-b300-c31238e83fcf.log",
+        "bytes": 136,
+        "sha256": "2019aecb809940da3af0119c1e66ccecc949a44c0fd8dd7292e82553d735a3d0"
+      },
+      {
+        "path": "reports/diagnostics/rag/run.json",
+        "bytes": 2097,
+        "sha256": "778ac6bcddc9beddf9979bdd95225bd13aabdf058461c4d3f354d8c6a6a7507c"
+      },
+      {
+        "path": "reports/diagnostics/rag/verdict.json",
+        "bytes": 269574,
+        "sha256": "115e2c6341184d72ed6e5370414d41be7bac5227b8701d6c996b1f33e55be33f"
+      },
+      {
+        "path": "reports/diagnostics/rag/verify-verdict-5fbcaeb7-20ba-4eb9-9acb-6907399b5b9f.log",
+        "bytes": 350,
+        "sha256": "407f7ea3e13cc86ce21d1b69ab4da37c9585c9291c086c3494316904e1deed56"
+      },
+      {
         "path": "reports/diagnostics/source-reconstruction.json",
         "bytes": 528308,
         "sha256": "5f28d45fa92a3585aacc9f0f74d57bb4edb83fd38b0ba5f110131a68d52ae794"
+      },
+      {
+        "path": "reports/distribution-verification.json",
+        "bytes": 650,
+        "sha256": "7215eec5f2a4fd676870dd333c86960093eeab8d817972ff15b8b2f4e1a7c4fd"
       },
       {
         "path": "reports/e2e/history-release-sanity/execution.json",

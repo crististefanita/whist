@@ -37,8 +37,6 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 | AND-02 | P1 | 92 | Qualify active-actor visibility, fixed geometry and accessible hands through bidding, play and AutoGame for 3–6 players, both languages and enlarged text. [Register](platform/ATF_Android.md) |
 | WEB-07 | P1 | 92 | Qualify settings, resume, Play again and history in APK and Chrome on the same Android, both languages and enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on independent fresh lots; qualify posterior interpretation and playing-strength gains separately. [Register](ATF_Ai.md) |
-| UI-04 | P1 | 90 | Qualify mounted Whist bindings, native font visibility and late-owner repaint on an identified renderer. [Register](platform/ATF_CardUi_Extraction.md#ui-three-module-plan) |
-| ACH-01 | P1 | 90 | Qualify APK recreation, scroll restoration and notification resumption before and after acknowledgement. [Register](ATF_Achievements.md) |
 | RPT-03 | P1 | 90 | Qualify isolated library render/navigation peaks, generic copy reduction and consumer-process recovery beyond the bounded consumer-input profile. [Register](ATF_Reporting.md#rpt-bounded-report-heap---safe-completion-for-large-suites) |
 | WEB-16 | P1 | 90 | Qualify native-calibrated sizing and same-device APK/browser continuity; score history remains the sole vertical-scroll exception. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md) |

@@ -2,19 +2,18 @@
 
 ## Overview
 
-YAML validation at build time and progress compatibility are documented in the [achievement contract](../game/ATF_Achievements.md). The common snapshot component now verifies stable selection and list position across reconstructed localized catalogs. The remaining P1 work is native APK recreation and notification resumption, followed by calibration with human players.
+Whist 0.30.0 closes ACH-01 on Android API 28. Human calibration remains open under P2.
 
-## P1 · Restoration of the status of the common screen on Android
+## Native evidence
 
-The [navigation snapshot contract](../game/ATF_Achievements.md#activity-owned-navigation) separates activity-owned list/selection state from durable progress. Gradle components cover snapshot bounds, stable-key resolution against rebuilt RO/EN rows, and stale-key clearing; the controlled Bundle component covers owner composition. These checks do not certify native list placement, translated glyphs or platform recreation.
+| Observation | Result |
+| --- | --- |
+| EN objective selection and scroll | Same objective after recreation. Row y830 → y830. |
+| RO objective selection and scroll | Same objective after recreation. Row y797 → y797. |
+| Settled score and pending notice | The same notice reappeared after recreation. |
+| Acknowledgement and recreation | The same hand returned with an empty notification queue and retained progress. |
 
-- On an identified APK in RO/EN, select an objective, scroll to a row, recreate the activity and verify the same position and selection, including a language change. Keep this as the native acceptance gate; do not duplicate the locale-independent key and bounds matrix in E2E.
-- The components shall cover the retention of the tail upon closure, the reappearance of unconfirmed notification and the refusal of an outdated confirmation. On APK, recreate activity before and after confirmation and face each appearance with tail status and saved progress. [Components of notification](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementNoticeCoordinatorComponentTest.java)
-- The score route now reopens only for the same saved match and settled hand. The component checks stale match, stale hand and absent score. The APK check still observes the notification before and after acknowledgement. [Navigation control](../../whist-lab-app/app/src/test/java/ro/whistlab/app/navigation/AppNavigationComponentTest.java)
-- On API 28, the first signed candidate kept the EN objective while the catalog row shifted from y=563 to y=613. The rebuilt APK kept the same objective and row at y=830 after recreation. [Viewport component](../../whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java)
-- Use existing checkpoints for catalogue and detail. Extend the sample with the recreation of activity in both languages and check for the return to the same objective, the same position and with the correct visible labels.
-
-[Android adapter](../../whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/presentation/WhistAchievementsScreen.java) · [Shared screen](../../whist-lab-app/atf-card-table-ui/README.md#achievements) · [Acceptance of Android](../../atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java)
+[Signed APK evidence](../../release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Navigation and persistence](../game/ATF_Achievements.md#activity-owned-navigation)
 
 <details>
 <summary><strong>Test change controls for score restoration</strong></summary>
