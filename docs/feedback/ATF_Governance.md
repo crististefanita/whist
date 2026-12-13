@@ -21,6 +21,22 @@ GitHub Actions passed the current-editions check for English `0d1b41ec` and Roma
 
 ```yaml
 testChanges:
+  - id: WHIST-0310-METADATA-EN
+    status: ACTIVE
+    base: e6c3e7d9fb9aafe0a89e2a40430da27d55da2b51
+    expires: 2027-01-13
+    reason: Change the candidate APK version metadata and qualify the exact signed bytes.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0310-METADATA-RO
+    status: ACTIVE
+    base: b4dd3b941ae8353cc09e235d3da5400ff6fc91e4
+    expires: 2027-01-13
+    reason: Change the candidate APK version metadata and qualify the exact signed bytes.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
   - id: DOC-01-CURRENT-EDITIONS-EN
     status: ACTIVE
     base: 8cfafc7d3979dae6c5a61628a5817c63e7b6eca3
@@ -81,7 +97,7 @@ The RAG-37 declaration below remains maintained regression coverage; candidate-s
 - **Closed — interrupted atomic push.** The mocked remote covers a lost response, retry with unchanged refs and conflict. [Publication procedure](../platform/ATF_ReleaseRetention.md#reconcile-interrupted-push)
 - **Closed — Windows evaluator handoff within RAG-21.** Resume preserves a verdict written before receipt 02, keeps receipt 01 and runs only evaluation and verification. [Resume contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 - **Closed — RAG-21 attempt initialization.** A missing `run.json` blocks resume before any stage command. A second initialization preserves the existing receipt chain. [Resume contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
-- **RAG-21 invocation decisions.** Evidence admission binds the published checkpoint and report to the reviewed candidate. The evaluator derives each reuse, affected and failure decision from the original JUnit identity and rejects a substituted decision. [Published invocation selection](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
+- **Closed — RAG-21 invocation decisions.** The 0.30.0 checkpoint seeds the next catalog review. RAG checks the decisions against the original JUnit IDs, outcomes and sealed review. [Published invocation selection](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
 - **RAG-21 checkout line endings.** The catalog comparison recognizes the LF and CRLF forms of the same ownership bytes. Source reconstruction and admission retain byte-level verification. [Recovery contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
 
 <details>

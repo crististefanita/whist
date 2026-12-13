@@ -116,7 +116,16 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 
 ## Android scenario stability
 
-- [ ] Qualify the post-score achievement notification on Android. Components verify observation and gesture order with simulated ADB.
+- **Closed — post-score achievement notification.** The signed 0.30.0 case observed the notice after scoring, acknowledged it and restored the hand on recreation. [ACH-01 evidence](../ATF_Achievements.md)
 - Signed home and achievement scenarios wait for a visible RO or EN home label before choosing their controls. The controlled cold-start fixture begins with an unrelated loading screen.
-- Android ANR dialogs retain the platform title in the failure and the original hierarchy in the run. The observed 0.30.0 attempt was interrupted by Pixel Launcher. A new native attempt is required to qualify the application. [Window controls](../../../atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java)
-- [ ] Verify recovery from an external interruption in the temporary profile, with the original failing attempt retained.
+- Android ANR dialogs retain the platform title in the failure and the original hierarchy in the run. The 0.30.0 dossier retains the interrupted Pixel Launcher attempt and the later passing attempt. [Window controls](../../../atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java)
+- **Closed — recovery after external interruption on API 28.** The supervisor stopped the driver after the disposable user became active. A fresh lease restored the original user and removed only the user recorded in the journal. Both receipts remain in the [qualification dossier](../../../release/README.md).
+
+```mermaid
+flowchart LR
+    READY["Disposable profile active"] --> STOP["Driver interrupted"]
+    STOP -->|retain original receipt| RECOVER["Recover with a fresh lease"]
+    RECOVER -->|verify user and package state| RESULT["Original user restored"]
+```
+
+**Legend.** `INTERRUPTED` describes the original driver attempt. `RECOVERED` certifies profile cleanup. The application verdict stays `NOT_RUN`.

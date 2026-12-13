@@ -289,6 +289,8 @@ The [review profile](../../../config/atf-catalog-repair-profile.json) names the 
 
 A directory selector covers additions and removals. The dossier records the affected paths beside each decision, so the review can finish before JUnit starts.
 
+**Catalog rotation.** Compare against the inventories recorded in the original attempt. The published APK may already appear in a different live pair. Use the original release inventory to review changed dependencies before starting JUnit.
+
 <a id="select-invocations-after-a-catalog-navigation-repair"></a>
 
 ## Select invocations after a catalog navigation repair
