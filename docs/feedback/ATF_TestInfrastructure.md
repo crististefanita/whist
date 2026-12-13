@@ -143,6 +143,22 @@ The Web validator now binds the publication and the qualifying browser receipt. 
 
 ```yaml
 testChanges:
+  - id: RELEASE-0300-VERSION-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Bind the 0.30.0 versionName and versionCode edit to the signed candidate and published baseline.
+    proof: 'node --test atf-tests/tools/release-test-scope.test.mjs'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: RELEASE-0300-VERSION-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Bind the 0.30.0 versionName and versionCode edit to the signed candidate and published baseline.
+    proof: 'node --test atf-tests/tools/release-test-scope.test.mjs'
+    paths:
+      - whist-lab-app/app/build.gradle
   - id: OPS02-ACTIVITY-AI-SCOPE-EN
     status: ACTIVE
     base: 4ef74afc8a426cbb13293e303760396f87e750e4
