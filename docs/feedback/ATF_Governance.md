@@ -484,6 +484,7 @@ Separarea sursei native de validator aparține [contractului de calificare](../t
 
 - Lansatorul determinist: [recuperarea probelor statice](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) și [recuperarea invocărilor](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java).
 - Pilotul de rutare: [legarea încercării](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) și [reluarea din checkpointul nativ](../testing/execution/ATF_QualificationExecution.md#oprirea-și-reluarea-pilotului).
+- Admiterea componentelor citește politica și proprietarii dependențelor din instantaneul candidatului. Proba modifică proprietarii din copia pregătită și înregistrează refuzul înainte de a copia dovezile. [Controlul admiterii](../../atf-tests/tools/prepare-component-reuse.test.mjs)
 - Pilotul de verdict Windows: [recuperarea etapelor](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) și [recuperarea după oprirea forțată](../governance/ATF_TestChangesBaseline.md#rag-21-hard-stop-proof).
 - Reluare după publicare în Windows. Reconstruiți sursa verificată din Git și admiteți dosarul păstrat. Reluați aceeași observație pentru a executa etapele de verdict rămase. [Contractul de recuperare](../testing/execution/ATF_QualificationExecution.md#restore-qualified-source-for-rag)
 

@@ -33,7 +33,7 @@ Controalele întregului repository au domenii explicite de observare, iar import
 
 ```mermaid
 flowchart LR
-    INPUT[Sursa schimbată] -->|interoghează| GRAPH[Graful actual al dependențelor]
+    INPUT[Sursa schimbată] -->|interoghează| GRAPH[Graful candidatului fixat]
     GRAPH -->|clasă finală accesibilă sau domeniu observat| RUN[Execută responsabilii afectați]
     GRAPH -->|nicio dependență afectată| ADMIT[Verifică dovezile originale]
     ADMIT -->|admite octeții verificați| REUSE[Reutilizează raportul și receipt-ul neschimbate]
@@ -46,6 +46,7 @@ flowchart LR
 - Muchiile descriu dependențe executabile la nivel de clasă sau modul, nu urmărirea metodelor la execuție.
 - Responsabilitățile mixte pot selecta, așadar, mai mulți consumatori decât folosește o singură execuție.
 - Rădăcinile lipsă, politica schimbată, hash-urile învechite, sursele omise, furnizorii generați nedeclarați și intrările fără responsabil selectează toți responsabilii ATF.
+- Planul și admiterea componentelor citesc graful din instantaneul candidatului. Comanda de admitere folosește `--source-root` pentru a selecta același instantaneu.
 - Un raport istoric fără această politică nu poate inițializa reutilizarea selectivă după dependențe.
 
 </details>

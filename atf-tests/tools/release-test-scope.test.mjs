@@ -43,6 +43,24 @@ test('a change to the AI component selector requires offline proof without Andro
   assert.ok(selection.runComponentGroups.includes(group));
 });
 
+test('the shared Android activity retains independent AI proof and all native flows', () => {
+  const activity = 'whist-lab-app/app/src/main/java/ro/whistlab/app/MainActivity.java';
+  const unknown = activity.replace('MainActivity.java', 'UnknownActivity.java');
+  const aiSource = 'whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/IndependentPlayer.java';
+  const group = 'whist-lab-app-ai';
+  const selectedGroups = [...groups, group];
+  const previous = new Map([['config/atf-component-collections.json', 'catalog'], [activity, 'old']]);
+  const candidate = new Map(previous).set(activity, 'changed');
+  const scope = deriveReleaseTestScope(previous, candidate, selectedGroups);
+  assert.equal(scope.components.find(row => row.group === group).decision, 'REUSE');
+  assert.ok(scope.runComponentGroups.includes('whist-lab-app-bidding'));
+  assert.deepEqual(scope.requiredE2eGroups, [...allFlows].sort());
+  for (const additional of [unknown, aiSource]) {
+    const changed = deriveReleaseTestScope(previous, new Map(candidate).set(additional, 'changed'), selectedGroups);
+    assert.deepEqual(changed.components.find(row => row.group === group).affectedInputs, [additional]);
+  }
+});
+
 test('a change to the scoring document keeps unrelated JVM and Android selections reusable', () => {
   const scoring = 'docs/game/README.md', rules = 'whist-lab-app-rules';
   const previous = new Map([['config/atf-component-collections.json', 'catalog'], [scoring, 'old']]);

@@ -53,6 +53,7 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 - **Șabloane JUnit finalizate.** Reluarea ediției 0.29.9 a preluat șapte din zece rezultate PASS salvate. A reexecutat trei cazuri ale unei metode parametrizate deja încheiate. Checkpointul înregistrează acum finalizarea cu succes a metodei. [Reluarea înregistrată](https://github.com/crististefanita/whist/blob/e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10/release/0.29.9/reports/diagnostics/interrupted-reporting-continuation.json)
 - Proba cu JVM întrerupt păstrează cele trei capturi PASS. Execută metoda rămasă și cele două cazuri redescoperite. [Contractul de reluare](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
+- **AI independent după o modificare în activitate.** Reluarea candidatului 0.30.0 pe baza ediției 0.29.9 a admis rezultatul PASS original pentru AI și raportul Extent cu aceiași octeți. Cele patru grupuri verificate au preluat 246 de cazuri. Selecția Android păstrează toate cele șapte fluxuri. [Controlul selecției](../../atf-tests/tools/release-test-scope.test.mjs)
 
 - **Dependențele metodelor din 0.29.8.** Rotația anterioară a lăsat 36 de metode de documentație fără revizie. Profilul leagă declarațiile și fișierele observate înainte de execuție. Dosarul următor arată dependențele afectate și observațiile PASS preluate. [Revizia metodelor](../testing/execution/ATF_CollectionExecution.md#review-the-unresolved-methods-before-junit)
 
@@ -144,6 +145,46 @@ Validatorul Web leagă acum publicarea de recipisa care califică rularea în br
 
 ```yaml
 testChanges:
+  - id: OPS02-ACTIVITY-AI-SCOPE-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Preserve independent AI evidence after an Android activity edit while retaining native flows.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - config/atf-component-reader-seals.json
+  - id: OPS02-ACTIVITY-AI-SCOPE-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Preserve independent AI evidence after an Android activity edit while retaining native flows.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - config/atf-component-reader-seals.json
+  - id: RAG21-PINNED-ADMISSION-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Resolve component dependencies from the pinned candidate during evidence admission.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+  - id: RAG21-PINNED-ADMISSION-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Resolve component dependencies from the pinned candidate during evidence admission.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
   - id: SPEC04-WEB-TIMEOUT-EN
     status: ACTIVE
     base: 78339e7791d572533f55929e64aeee0232cbaa3e
