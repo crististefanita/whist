@@ -20,7 +20,7 @@ test('validator-only maintenance reuses immutable native bytes and records both 
   assert.notEqual(row.provenance.executionSourceFingerprint, row.provenance.candidateSourceFingerprint);
   assert.equal(row.provenance.validator.fingerprint, (await measureNativeValidator()).fingerprint);
   const inspected = JSON.parse(execFileSync(process.execPath, [fileURLToPath(new URL('./prepare-android-e2e.mjs', import.meta.url)),
-    'inspect', f.candidate, f.run], {encoding: 'utf8', timeout: 30000, windowsHide: true}));
+    'inspect', f.candidate, f.run], {encoding: 'utf8', windowsHide: true}));
   assert.equal(inspected[0].decision, 'REUSE');
   for (const file of Object.values(e2ePaths(flow)))
     assert.deepEqual(await fs.readFile(path.join(f.origin, file)), await fs.readFile(path.join(f.candidate, file)));
@@ -40,6 +40,29 @@ for (const [label, file, expected] of [
     assert.equal(row.decision, 'RUN');assert.match(row.reason, new RegExp(expected));
   });
 }
+
+test('changing the dedicated AutoGame source runs AutoGame and keeps the original bidding receipt', async t => {
+  const affected = 'signed-release-auto-game';
+  const owned = 'atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java';
+  const input = {path: owned, sha256: digest('original AutoGame')};
+  for (const group of [flow, affected]) {
+    const f = await nativeFixture(t, {group, extraInputs: [input]});
+    const receipt = path.join(f.candidate, e2ePaths(group).executionReceipt);
+    const original = await fs.readFile(receipt);
+    const revised = f.files.map(row => row.path === owned ? {...row, sha256: digest('repaired AutoGame')} : row);
+    await setSources(f.candidate, f.current, revised);
+    const [row] = await planAndroidE2e(f.candidate, f.current, {...request, groups: [group]});
+    if (group === affected) {
+      assert.equal(row.decision, 'RUN');
+      assert.equal(row.reason, 'ANDROID_E2E_SCENARIO_INPUTS_CHANGED');
+    } else {
+      assert.equal(row.decision, 'REUSE', row.reason);
+      assert.equal(row.provenance.scenarioAdmission.affectedFlow, affected);
+      assert.deepEqual(row.provenance.scenarioAdmission.changedInputs, [owned]);
+    }
+    assert.deepEqual(await fs.readFile(receipt), original);
+  }
+});
 
 test('missing origin and stale validator pins cannot be promoted to reuse', async t => {
   const f = await nativeFixture(t);

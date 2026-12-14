@@ -212,13 +212,15 @@ Rapoartele native păstrează APK-ul, commitul execuției, amprenta sursei, scen
 | Familie de intrări | Frontiera reutilizării |
 |---|---|
 | APK și runtime | SHA-256 identic al APK-ului și aceeași amprentă a intrărilor Android; schimbările motorului, binarelor native, resurselor ori intrărilor necunoscute cer un flux nou. |
-| Scenariu | Infrastructura nativă și intrările lansatoarelor rămân identice, împreună cu selecția fluxului, API-ul, profilul de afișare și matricea adaptivă. |
+| Scenariu | Selecția fluxului, API-ul, profilul de afișare, matricea adaptivă și intrările native comune rămân identice. O schimbare limitată la `AutoGameReleaseScenario.java` selectează AutoGame și păstrează recipisele originale ale celorlalte fluxuri pentru același APK. |
 | Validator | Modulele Node de la primul nivel al directorului uneltelor de release au o revizie observată proprie; schimbarea lor cere validare, nu execuție nativă. Câmpul opțional `validatorRevision` din cererea E2E sau plan fixează această revizie. |
 | Raport Extent | Cititorul verifică în tabelul checkpointului numele, valoarea așteptată, valoarea observată și rezultatul din celulele HTML decodate. O valoare schimbată respinge dovada. |
 | Metadate editoriale | Documentația și înregistrarea reviziei bilingve se pot schimba fără modificarea identității motorului nativ. |
 | Modul exclusiv Web | `atf-ui-browser/` nu face parte din graful build-ului Android. Modificările lui pot păstra probele APK-ului numai cu aceiași octeți APK și intrări native și de scenariu neschimbate. |
 | Intrări exclusiv de verificare | Sursele Maven `atf-tests/src/test/` și `atf-validation/src/test/`, plus politica exactă `config/atf-component-dependencies.json`, se pot schimba cu aceiași octeți APK, intrări de build nativ și scenarii neschimbate. Validatorul înregistrează separat admiterea și păstrează octeții și commitul execuției originale. Alte configurații, biblioteci, surse runtime și căi necunoscute rămân conservative. |
 | Dovezi originale | Păstrați octeții chitanței, raportului și izolării. Fiecare grup deține `source-provenance.json`; grupurile împart documentul original al intrărilor sursei sub amprenta lui. |
+
+[Contractul AutoGame](../../../atf-tests/tools/android-e2e-provenance.test.mjs) verifică selecția fluxului și octeții recipisei originale. `scenarioAdmission` consemnează calea modificată și fluxul afectat. O schimbare la lansatorul sau scenariul comun cere dovezi noi.
 
 [Contractele de componentă](../../../atf-tests/tools/android-e2e-runtime-scope.test.mjs) verifică separarea browserului de build-ul Android, adăugarea, modificarea și eliminarea intrărilor și resping schimbările native sau necunoscute combinate. Câmpurile originale de amprentă rămân intacte; validatorul curent înregistrează separat `runtimeAdmission`, cu căile schimbate și amprenta Android neschimbată. Selecția fluxurilor obligatorii calculată din diff rămâne neschimbată.
 

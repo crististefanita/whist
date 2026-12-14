@@ -52,8 +52,7 @@ public final class AutoGameReleaseScenario {
                     String xml = c.ui.dump();
                     String legal = c.ui.legalCardDescriptions(xml).stream().findFirst().orElseThrow();
                     c.ui.tapDescription(legal);
-                    c.awaitTextAndDismissAchievementNotice(labels.handComplete(), Duration.ofSeconds(45));
-                    c.sanityCheckpoint(step, "The human card reaches the score boundary", current -> List.of(
+                    captureScore(c, labels, step, "The human card reaches the score boundary", current -> List.of(
                             ReleaseBidContext.equal("Real hand reached score", true, c.ui.hasText(current, labels.handComplete()))));
                 }
                 case "manual-score" -> c.sanityCheckpoint(step, "Manual hand has no stale actor", xml -> List.of(
@@ -67,8 +66,7 @@ public final class AutoGameReleaseScenario {
                 }
                 case "auto-score" -> {
                     c.ui.tapText(labels.autoGameToggle());
-                    c.awaitTextAndDismissAchievementNotice(labels.handComplete(), Duration.ofSeconds(45));
-                    c.sanityCheckpoint(step, "AutoGame completes its one real hand", xml -> List.of(
+                    captureScore(c, labels, step, "AutoGame completes its one real hand", xml -> List.of(
                             ReleaseBidContext.equal("Automatic hand reached score", true, c.ui.hasText(xml, labels.handComplete())),
                             ReleaseBidContext.equal("Score has no stale actor", 0L, badgeCount(xml, labels.playBadge())+badgeCount(xml, labels.bidBadge()))));
                 }
@@ -81,6 +79,29 @@ public final class AutoGameReleaseScenario {
                 default -> throw new IllegalArgumentException("Unsupported paired step: " + step);
             }
         });
+    }
+
+    private static void captureScore(ReleaseBidContext context, Labels labels, String step, String title,
+            ReleaseBidContext.Comparisons comparisons) throws Exception {
+        for (int attempt = 0; ; attempt++) {
+            context.awaitTextAndDismissAchievementNotice(labels.handComplete(), Duration.ofSeconds(45));
+            try {
+                context.sanityCheckpoint(step, title, captured -> {
+                    if (!context.ui.hasText(captured, labels.handComplete())
+                            && context.dismissAchievementNoticeIfPresent(captured)) {
+                        throw new LateAchievementNotice();
+                    }
+                    return comparisons.read(captured);
+                });
+                return;
+            } catch (LateAchievementNotice interruption) {
+                if (attempt != 0) throw interruption;
+            }
+        }
+    }
+
+    private static final class LateAchievementNotice extends Exception {
+        private static final long serialVersionUID = 1L;
     }
 
     private static Map<String, Bounds> seatFrames(String xml, Labels labels) throws Exception {

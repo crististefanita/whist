@@ -90,7 +90,7 @@ export async function readE2eEvidence({manifest, name, declared, readDocument, r
     const originalSource = verifyPayload(sourcePath, await readDocument(sourcePath));
     provenance = await admitNativeSource({manifest, receipt: receipt.value, receiptSha256: receipt.sha256,
       origin: sourceProvenance.value, originalSource, currentSource: await readCurrentSource(manifest.source.inputManifest),
-      expectedValidatorFingerprint});
+      expectedFlow: name, expectedValidatorFingerprint});
     executionManifest = {...manifest, source: {...manifest.source, sourceCommit: provenance.executionSourceCommit,
       workingTreeFingerprint: provenance.executionSourceFingerprint}};
     documents.set(group.executionSource, sourceProvenance);
