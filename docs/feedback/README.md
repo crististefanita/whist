@@ -47,14 +47,18 @@ Contractele stabile aparțin ghidurilor tematice; fiecare criteriu rămâne desc
 | WEB-11 | P2 | 78 | Califică glifele tuturor rangurilor/culorilor și accesul la toate cele 17 cărți în Android Chrome cu text mărit. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
 | WEB-15 | P2 | 77 | Încheie verificările de adoptare la consumatorii rămași, cu hash-uri identice ale JAR-urilor runtime/test și adaptoare specifice jocului. [Registru](platform/ATF_UiBrowser.md#adoptarea-pachetului-comun) |
 
-## Progres pentru 0.30.3
+## Progres verificat în 0.30.3
 
 | Criteriu | Progres |
 |---|---|
 | RAG-21 | Revizia unei corecții leagă checkpointul, raportul original și inventarul corectat. Se selectează metoda corectată, cititorii afectați și rezultatele diferite de PASS. [Regula de reluare](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) |
 | OPS-02 | Arhiva 0.30.2 leagă proveniența de fiecare colecție. Reluarea verifică recipisa grupei față de checkpoint. [Infrastructură](ATF_TestInfrastructure.md#ops-02-păstrează-dovezile-componentelor-între-continuări) |
 
-Calificarea APK-ului 0.30.3 este în curs. [Dovezile versiunii 0.30.2](../../release/0.30.2/reports/README.md)
+Din 0.30.2, documentația a preluat 174 și a executat 36 invocări. După corecție a păstrat 194 rezultate și a executat 16. Au fost preluate integral 13 colecții din 0.30.2. [Dovezi](../../release/0.30.3/reports/README.md)
+
+Corecția CRLF a oprit o încercare incompletă. 99 invocări PASS din acea încercare au fost executate din nou. [Comparația încercărilor](../../release/0.30.3/reports/diagnostics/superseded-draft.json)
+
+OPS-02 rămâne deschis pentru cititorii cu arie largă. În orchestrare, verificarea corpusului a fost selectată pentru schimbările din recuperare. Intrările fixture-ului pot fi declarate direct. [Aria observată](../../release/0.30.3/reports/diagnostics/handoff-draft-review.json)
 
 ## Responsabilitatea schimbării
 

@@ -1,0 +1,2836 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceCommit": "ffe38aaf21ce214f31980e9cb47409170e11b0ce",
+  "checked": 707,
+  "files": [
+    {
+      "path": "lib/README.Console.md",
+      "sha256": "a8b06f69cbb5c64c96997aa409cef2d86b4042820e8d2968bbfaad3ed42862c0"
+    },
+    {
+      "path": "lib/README.Core.md",
+      "sha256": "5c852bb09ca80bcd6164d929dc6a06d49387b3b07541a5212bc7bdc37d690198"
+    },
+    {
+      "path": "lib/README.Governance.md",
+      "sha256": "430fd412e4093a81ec5eb6052d000e17882cfce3e22b443cb34389e05c4cca0c"
+    },
+    {
+      "path": "lib/README.Mock.md",
+      "sha256": "b16931adc7b5304c491ba33a728459e369644b91ba36ebd5c97864b097381e19"
+    },
+    {
+      "path": "lib/README.Reporting.md",
+      "sha256": "fd64b901c9f2debd3b473f991d66a7445b4efe2b383465c29701ee5a2aa9a79f"
+    },
+    {
+      "path": "lib/README.TestKit.md",
+      "sha256": "69953fc9c39da7ab9ae65856a312be92b5b883a0486743e8069db4506db788dc"
+    },
+    {
+      "path": "lib/README.md",
+      "sha256": "aece0768794bf9d4008d4af5bd8a20923cb15efda2a2047640996d972e73c00c"
+    },
+    {
+      "path": "lib/atf-console-1.0.0-c3.jar",
+      "sha256": "2f3cf922990c2f7cf518f7bcb8f40696f9dd05d2109805006228792b92e8b649"
+    },
+    {
+      "path": "lib/atf-console-1.0.0-c3.pom",
+      "sha256": "7ec87d3a3f9cb2adb720cd83f14558200460ae38cf329a9df9d47966deb8f53a"
+    },
+    {
+      "path": "lib/atf-core-1.0.0-c6.jar",
+      "sha256": "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6"
+    },
+    {
+      "path": "lib/atf-core-1.0.0-c6.pom",
+      "sha256": "8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba"
+    },
+    {
+      "path": "lib/atf-governance-kit-1.0.0-g19.jar",
+      "sha256": "1cfe8f7ed00d95f2b7c7774777999b4352700ebd5081dc2089a7c3dfa7ffd380"
+    },
+    {
+      "path": "lib/atf-governance-kit-1.0.0-g19.pom",
+      "sha256": "132016d169c57809219e34af18238e2319101f752e68c92140a274dd1de0f25f"
+    },
+    {
+      "path": "lib/atf-mock-1.0.0-m3.jar",
+      "sha256": "23e5593a62f0305be6d47d22bd8aed75e8e39b4b8f074ca62be04f4e3b84a9b3"
+    },
+    {
+      "path": "lib/atf-mock-1.0.0-m3.pom",
+      "sha256": "b05e549e4368c37425b42737da5ed01fa4271a99eaed6650c5c0a91449a285b6"
+    },
+    {
+      "path": "lib/atf-reporting-1.0.0-j27.jar",
+      "sha256": "3e9ad077928dad88a03e1d93ea2ed73a3191ae9e9fd9d6e4dba742a97975f25e"
+    },
+    {
+      "path": "lib/atf-reporting-1.0.0-j27.pom",
+      "sha256": "783601b3337829ea8fce72a1d85c81d23cd73c2df0b5db9839f0aba4b4dc501b"
+    },
+    {
+      "path": "lib/atf-test-kit-1.0.0-k6.jar",
+      "sha256": "ef8b0e38bc927fd30adaa97b1846549c5c9691c52b3eba5bd75c6d0e2cb51248"
+    },
+    {
+      "path": "lib/atf-test-kit-1.0.0-k6.pom",
+      "sha256": "b1cdb5aff8c59b597c32f4d326c2680015d26f9a50a5cf4468d547f4ce3dccfa"
+    },
+    {
+      "path": "lib/library-provenance.json",
+      "sha256": "676f019be44b370ce4478ca57d84de5ef10b8cc2fac5a87bd5a583ba91e816f6"
+    },
+    {
+      "path": "release-tools/scripts/Build-SignedReleaseApk.ps1",
+      "sha256": "44e0c3f61d7bb14286da19bac6924556d4ec7366d674b4353d6e37e559a130dc"
+    },
+    {
+      "path": "whist-lab-app/.gitignore",
+      "sha256": "c89e731931da20bb89a1e6eed7474bee04770d1c26a9cad4a75e1ae256fc3155"
+    },
+    {
+      "path": "whist-lab-app/README.md",
+      "sha256": "4efe3adda931dfabdda059fb2ba0e2d943d9d8d60c1e6b1a22afca9540d9df6e"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/README.md",
+      "sha256": "f47fd231fa4d0a6e491055e6d2a16c2fb505244af7e75ead0e897cf2ea7bd7fe"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/build.gradle",
+      "sha256": "27d8687edf8b1f92953790362bd8371cd5651b1e56cdf88775d2fdbcca484b4a"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/README.md",
+      "sha256": "c57311c5e9ba8bd435c6ea202d8745e810b73441a93750f0859ea5e9a4ba69ac"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/r15-bid-and-card/game-core/src/main/java/ro/whistlab/core/MonteCarloAi.java",
+      "sha256": "6c78f75b1274d0e3db21f296fc55c7ccaf5ffe01a90a7827beb76f830873aaf6"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/r15-bid-and-card/game-core/src/test/java/ro/whistlab/core/AcceptedBaselineViews.java",
+      "sha256": "2b8cda4bca68252d1b97c2590352462a720ba50021c6834654eaf7af4dfc5f5f"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/r15-bid-and-card/game-core/src/test/java/ro/whistlab/core/CertifiedContractRegressionTest.java",
+      "sha256": "3bc4cb1773b5b1cfb0b06b0232d1da0a05788f92401c12601ec68b84715777f1"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/r15-bid-and-card/game-core/src/test/java/ro/whistlab/core/LargeHandStrategyTest.java",
+      "sha256": "0b029d18bbd75447592900b34f3a49357f97978f80d48100541602ffd5bf836b"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/r15-bid-only-v2/game-core/src/main/java/ro/whistlab/core/MonteCarloAi.java",
+      "sha256": "40ce4cfd699e87d6d4a33b6b1cca2e0a35778c41c7e152208b2e325da4ec3b7a"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/r16-bid-forecast/game-core/src/main/java/ro/whistlab/core/BidForecast.java",
+      "sha256": "10e0485c16a6bc4f6335b3f695841510109251ccaa4ea4b46fcac0934edae6f9"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/r16-bid-forecast/game-core/src/main/java/ro/whistlab/core/MonteCarloAi.java",
+      "sha256": "88416b6432f652cd5cbbdaf8de0d17f6956c47591a0093197a193e1e77f8fe8f"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/r16-bid-forecast/game-core/src/test/java/ro/whistlab/core/ConditionedBidForecastTest.java",
+      "sha256": "9e5d1afcf4d14064ba74a23c17b2f771abd5f7161fa9f70d26183a03233d8449"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/shared/game-core/src/main/java/ro/whistlab/core/LearnedBidEvidence.java",
+      "sha256": "8f59603b1b690befa4e40dce72bd335e01181dfe7dbd9e3880ea57032745f7bd"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/shared/game-core/src/test/java/ro/whistlab/core/LearnedBidEvidenceTest.java",
+      "sha256": "ddc28b9f1f3c3fc274d559f3918b9a9e831363ddc03cf31f6b852387e119a3f1"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/shared/game-core/src/test/resources/regressions/bid-evidence/golden.json",
+      "sha256": "cf12653902fa2ed8c17122a8e54bd381f81b1c3e59ab62acf6fc637db2560efe"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/round12-rejected-information/README.md",
+      "sha256": "96549164ddbdde0f5810f0b0e7d02446ab4f28c844e5cf495022919562c01ae6"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/round5-rejected-bid-prior/README.md",
+      "sha256": "57b6a1e02a2004ad21542c0a6a8f26749f597bbdbae0c53e3eca47468ef7d73f"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/round5-rejected-bid-prior/calibration.json",
+      "sha256": "0b1566d04a2a45ab0e0f22a66651d5ae4a58b3582d96b40cf31879289970f46f"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/round5-rejected-bid-prior/engine/EstimatedBidPrior.java",
+      "sha256": "273f5a7b8b2f0b203018950fc45af314530af555022a2e2d7c3b3e8ebff027dc"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/round5-rejected-bid-prior/independent/EstimatedBidPrior.java",
+      "sha256": "f1e848a0d20d5b081d202ee925410fea00c5ac0f321b38655a2c1dd3379cd83b"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/score-artifact.gradle",
+      "sha256": "ab861a86407725273bb9d7bff5ff9f13d5f8710ec95b9a3a5ab607b8c96db06e"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/ContractGuarantee.java",
+      "sha256": "6f1921c914cff9c8f2a0431b7c5d732a557c1c1b23530121a41e14bbe82de0f3"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/IndependentContinuations.java",
+      "sha256": "398426052c7b699e53205f45126af1cf0b6a8490fc271b8423575086742ba289"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/IndependentDeals.java",
+      "sha256": "88aca599d03c387feaa6145a5076181bc0a414dcc4306d2b0a0fd4af935a12a1"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/IndependentPlayer.java",
+      "sha256": "5fbb152fe3d115f71d5b5a4e824c6232cadf9c53cbbc2327ab774ff0c1173944"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/OneCardBidBelief.java",
+      "sha256": "5b335f222bc09f52816a6e8e7decc0589547a097c086b94d21c73f75e469f974"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/PlannerControl.java",
+      "sha256": "324a99e7f07f4adb9767ac44c492f1a42ff570e39d2e830e7edfb8a9a2cbbbbe"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/RolloutPlanner.java",
+      "sha256": "a4f15e8a464efca02f936a6ec53d69e23c56c8df2b342bfb13599ac66849cbde"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/src/test/README.md",
+      "sha256": "6c7afd5d6fd77f50fa139313e0365b8903be0e0af1a11b4dbe5c8c34fca0cb17"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/src/test/java/ro/whistlab/coach/IndependentPlayerContractTest.java",
+      "sha256": "1a32ebe2f2593cae4dca15fc4c8a74a317f9e9230ff7ab14633a72ad903067c4"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/src/test/java/ro/whistlab/coach/LocalPositions.java",
+      "sha256": "bf6d530ef3dcc7076e2ec719d9a198e269a08efe906fc31f3d0fc0addaafa205"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/README.md",
+      "sha256": "5c7d41ba8680f04454a39cce8cebb28cf13e3c8927610a1cf695de4c73e5cbf8"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/bidding/learned-bid-evidence.java",
+      "sha256": "652b644f3b812c56c11afb11799ec1027156a5173c273ebad72c494efb492dce"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/bidding/whist-bid-evidence-codegen.mjs",
+      "sha256": "a97fa6a932b80dfa73314451a0fa9294c5773586281fb902f53fc1605597d6c7"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/bidding/whist-bid-evidence-diagnostics.mjs",
+      "sha256": "2b099db4b4d6828abdd4fecaab54319e8395abafb90299cd21d22ccd85063de1"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/bidding/whist-bid-evidence-diagnostics.test.mjs",
+      "sha256": "3768a9610dc9997a3cfdbec0caeb895f9e0cb9bffd4929bc72a097060d9322bf"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/bidding/whist-bid-evidence.mjs",
+      "sha256": "d613ecf13cd1695858b0c823105fea6e4be0c68f099b790248900d6a304f1411"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/bidding/whist-bid-evidence.test.mjs",
+      "sha256": "ad83209239234faa281eb4f9dc01b595a9da57da9cfa879273f3ee9c7405adf8"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/bidding/whist-bid-forecast.mjs",
+      "sha256": "7593b094e92ed3f9e6cd6e91c09f71964256d0d6557c657b2eba797a7b202884"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/bidding/whist-bid-forecast.test.mjs",
+      "sha256": "8bdc01e0b5600c012c7f05fc9d1045c7ae8bbfadfc39de7d065e59b1c7b6cf2e"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/bidding/whist-bid-model-contract.test.mjs",
+      "sha256": "d0314f9a3ee8d089bc24c30e09bcc39aeadccd5b5c8a222fcc5a40680ef254dd"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/bidding/whist-prototype-contract.test.mjs",
+      "sha256": "5cbf729e4a69e77f685d9ec44200e131866460e2f77c3d9b3186f6170834e692"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-active-analysis.mjs",
+      "sha256": "06ec7d7bf82ad18f14987f4b76341293606d094ac93f7c8b3c22bf941d409fbf"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs",
+      "sha256": "bf4315acee52ee1ccc22be4999f0b4b6eccbe4d4c1819b23e9af93ba6c46bbae"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.test.mjs",
+      "sha256": "d8f5f3b2d0eb8f550792687666af668f6fd917657ea531e97170013c9986ff9d"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-archive-replay.mjs",
+      "sha256": "edb2353e06e7ee03982fa80c8e88e21de1fddab8031b8a4b4ba51b65c35579f6"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-archive-replay.test.mjs",
+      "sha256": "b0f038c75f4934a25411b6339f743f5e53c9f0937879b31d60b7ef1e0dd7a8c4"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-casebook.mjs",
+      "sha256": "3935af5f523b5f6750d6d17ec50719f005c17d63365424abca59770ffae9fc7a"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs",
+      "sha256": "72424927755a8a27d76d916a3729a3dd256dd9b0671e4aea9481a55c3be8de00"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-corpus.mjs",
+      "sha256": "1dacc64a246fb981e96b738eda8d21879bcf4007f5aff196f41cbe84c61f73c7"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/corpus/whist-corpus.test.mjs",
+      "sha256": "2eb7101ef13e58b145460058c7bfbd7b1f8104528a6ff7bc78b7f69c98830b97"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/diagnostics/whist-policy-diagnostics.mjs",
+      "sha256": "477e1e59e3e760d43cf765a951be6090bd6e828dc4afdea436f491d5e99c969e"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/diagnostics/whist-policy-diagnostics.test.mjs",
+      "sha256": "3caf04ffb69f20db108dd3e0333339f77e4090c306fcf848fb69b05c5f184ff6"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/diagnostics/whist-pressure-casebook.mjs",
+      "sha256": "aaf9a0184631a41c074de91cff39fa2154208343e88dde6d2268136e2216f448"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/diagnostics/whist-pressure-casebook.test.mjs",
+      "sha256": "89128e7fe65f9f27de2c0ae5761f3e58db7514197e2758a02df9e528b31cd793"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/diagnostics/whist-r13-diagnose.mjs",
+      "sha256": "e7cb23a468ecc1a9083b42bd582df4d4521722620f0fb92f20b53ed9d613b31b"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/diagnostics/whist-r13-diagnose.test.mjs",
+      "sha256": "1218f5d5c68bfb0f7e752335148291ba0c12012862d8b6a5ba9b3a84a0e1b6e2"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/diagnostics/whist-response-casebook.mjs",
+      "sha256": "ab8c7d22a50d7201566ed62b4270b8c368597074bde69320b20c735417b10b10"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/diagnostics/whist-response-casebook.test.mjs",
+      "sha256": "9c3f779b7516e68d55eba4593881e75f3221812a8dd21a659b7c3945e043c700"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/learning/whist-arena-evaluate.mjs",
+      "sha256": "a567470a11a88bf20ceb35465b54f67452cfdf187b1f1f9c2c27f1d56b51ef74"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/learning/whist-arena-evaluate.test.mjs",
+      "sha256": "76e1c38d36273ea676c31043a858a785bb20bdd4cce76979249436aeea3ae6c2"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/learning/whist-learning-batches.mjs",
+      "sha256": "7d0dc0b148e5f08007cd1339cc0001825bc48d9cec78396f1d3117bc469993ce"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/learning/whist-learning-batches.test.mjs",
+      "sha256": "fc98cabf6d8137129779d0ae99251d38c5ef6102ef76df5f3b63a98d7bac1459"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/learning/whist-learning-evaluate.mjs",
+      "sha256": "cacdb0ca2b075ebfb8ef65d37ed64379622cfdfc015bfccf4fcceb4232161fc0"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/learning/whist-learning-evaluate.test.mjs",
+      "sha256": "99d77d3deb3dc28c9f342f06d97533f9d681b3fada1ffddc16660eadc15b72ba"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/patterns/whist-hand-patterns-cli.mjs",
+      "sha256": "62bb539be0b0083b4adc3955535a1c13b26cec3ff4da97b1b41f9cd1408c8cc8"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/patterns/whist-hand-patterns.mjs",
+      "sha256": "431e9890e3a927461db94dc7fc75c3bd324a67e82d326697fa49ef10e3e3956e"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/patterns/whist-hand-patterns.test.mjs",
+      "sha256": "4e727cd5b3c6a5efddc5386476ced9e781b8a2f8a886a89a4b8e83619edf0b2c"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/patterns/whist-heuristic-calibrate.mjs",
+      "sha256": "477ee554b192f45eb4320298ba3c6cc906216975a0180a1090021e6d5a3cbe42"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/patterns/whist-heuristic-calibrate.test.mjs",
+      "sha256": "5fee2e77657b935db122bb511561c1dcc611ccdfef48cd0235b6a36699983e2e"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/WhistCandidateSource.psm1",
+      "sha256": "a461ee2e2abce3759db5ff75e6981c08adb4e86765b9d05f20da9bdf11a4b829"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/WhistEvaluationInputs.psm1",
+      "sha256": "1a132511ac06c800c1939de952589494ceb3f9863fcefd7b1c5c441212a4c6e4"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/active-corpus-hard-stop-child.mjs",
+      "sha256": "2ea6be34b258f3a192f67b5acc16727602550d54a1cec68a1523879e54e33a53"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/atomic-directory-hard-stop-child.mjs",
+      "sha256": "cd0f7a1a682c9a530bf6a2740ec9ef88e634c31b953f480ee9ad96cff00ff22e"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/atomic-directory.mjs",
+      "sha256": "c87a9e75c1c216089bd4da3c56ff0392e652b72164c03109202be04d43596982"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/atomic-directory.test.mjs",
+      "sha256": "77f6bd5bf0ffb287ea9654d34e30a687ed2ac1aa267380f741ab647ea84a838d"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/candidate-source-probe.ps1",
+      "sha256": "c1b336781d34d6b62e058844fe9aaefadf6989afb00c7f23e94f1d00b2f964f4"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json",
+      "sha256": "0abc9bcb9f29523b1378737ad4f56ea7de1e0498e48ae005dec5efc3127afb84"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/half-open-interval.mjs",
+      "sha256": "196f0960ddde6b4355da06568c5196b08b780da5723b4451ed90939bcf2547ea"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/half-open-interval.test.mjs",
+      "sha256": "6d0b50babcbe9fa81b7979d7e1adacfa8b8e2adc07d6441b725e0155be0fcfc1"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/learning-batches-hard-stop-child.mjs",
+      "sha256": "37353357a831dd9590a871b035718b9f2b764eb0a3e77d513b0c30c987c7efe4"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/whist-candidate-source.test.mjs",
+      "sha256": "fa110d86c14a9d0b2a6f786ac8a7a4d361a8847606e483f3816dba6f18e6be88"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/whist-certificate-accept.mjs",
+      "sha256": "2b7795f2cfc5d07b5497bb7789c5a925a492458ebd660c99fb272e92ab794861"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/whist-certificate-accept.test.mjs",
+      "sha256": "2277364dd552d4a1516e22f9d2a2232bbfb518fec835de8f7dc89ad73ad3dd40"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/whist-collection-registry.test.mjs",
+      "sha256": "0d6ba785217dca1214316a348270e0ad54ebe510ba50e8f93b25b072b34565d7"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/whist-evaluation-registry.mjs",
+      "sha256": "1a0f1dbc352ab233e4388ad94617ddeb49f2146ded5400dfcf368e1fb6adb9e5"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/whist-evaluation-registry.test.mjs",
+      "sha256": "b3db0472b0f5039a1bf4abae6310fb469447da317c1ee4a85e468d460bda197e"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/whist-local-fix-accept.mjs",
+      "sha256": "c7600e4464591c89ab2aff24ca73cb1cf7df02e9451ab3bc5596a5e4be0aed7d"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/whist-local-fix-accept.test.mjs",
+      "sha256": "468dc6733ab84613a1627d4af07ca991401a1903c7a34855b4fcef731306414e"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/whist-salvage-feature-gate.mjs",
+      "sha256": "c23b948a67d7365b2b64a81193c2e57e9a17d0932522f9ae85e171de4811f5c7"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/qualification/whist-salvage-feature-gate.test.mjs",
+      "sha256": "2edd62d3e70ed0c2efb2cb5674bf38e09eabfe1002d6ef096ca208ab292862fa"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/testing/corpus-publication.test.mjs",
+      "sha256": "f8eebc85f0c0918d0c739a4097cb179538f42db1ff27b7c5fa30e0f2d7acc458"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/testing/corpus-workload.test.mjs",
+      "sha256": "aed874c264ee4b216b3828e244256c3e495bf5dbc868455336b54fe53fdcd077"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/testing/legal-game-fixture.mjs",
+      "sha256": "cde72047e4e5d4a04509222b9a353024beec9067106938145b17ea87a239d672"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/testing/legal-game-fixture.test.mjs",
+      "sha256": "36cc266c4f8a79ea8977ebba386cccd5799b89162bcea49f55786d9b188b4dca"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/testing/publication-fixtures.mjs",
+      "sha256": "72a7a137cb4aece7c6195a19aaa16c1c8d7e5b55b76894833ff1bb00b87b3d44"
+    },
+    {
+      "path": "whist-lab-app/algorithm-build/README.md",
+      "sha256": "c0a9249e2e510a97b309c68357c3b0e9ad4b736120658005bd0e18ba6cdb5c72"
+    },
+    {
+      "path": "whist-lab-app/algorithm-build/build.gradle",
+      "sha256": "ca654956737aa4c81415557d3d8a519a003991f03057778f372f52b56dcd1af5"
+    },
+    {
+      "path": "whist-lab-app/algorithm-build/gradle.properties",
+      "sha256": "8a2c241f26d368f3d6ec2974db02af7f6f81108a74c6b56f39a3a8aa6b53c62b"
+    },
+    {
+      "path": "whist-lab-app/algorithm-build/settings.gradle",
+      "sha256": "15baeb9a9b12f325d2fe26e88f46c244cb1c40707821c1ec44fc65bd9552e32f"
+    },
+    {
+      "path": "whist-lab-app/app/build.gradle",
+      "sha256": "bec669b5345debde6b8426ab7cce5d3ea162b00ea3030c8bc549bd009c7bae31"
+    },
+    {
+      "path": "whist-lab-app/app/src/androidTest/AndroidManifest.xml",
+      "sha256": "81f90bba9fb806fbcff791edbe8d302f28cfaafbc86e4a25d8138e32a1932493"
+    },
+    {
+      "path": "whist-lab-app/app/src/androidTest/README.md",
+      "sha256": "c0ecd6d8b5406a7f5eeb9e396e8c8cac1e2ed344049a1db6f78af5ee0502b66d"
+    },
+    {
+      "path": "whist-lab-app/app/src/androidTest/java/ro/whistlab/app/persistence/nativecomponent/NativeStorageChecks.java",
+      "sha256": "6a21f6f00ac41fd7c3b893ed5c157ca9f370526d9abf39fed7c1f54e71a283f9"
+    },
+    {
+      "path": "whist-lab-app/app/src/androidTest/java/ro/whistlab/app/persistence/nativecomponent/NativeStorageRecovery.java",
+      "sha256": "566e2707ec7b0daa908c8de6035a5a852011dd189404f419f3b763cbf991a3e2"
+    },
+    {
+      "path": "whist-lab-app/app/src/androidTest/java/ro/whistlab/app/persistence/nativecomponent/StorageRecoveryInstrumentation.java",
+      "sha256": "9206d40d9a2a4c7f86ddfe8a3093bda1ca2357b6178529ff98d2e6520cebcaa5"
+    },
+    {
+      "path": "whist-lab-app/app/src/androidTest/java/ro/whistlab/app/score/nativecomponent/HistoryMarksComponentInstrumentation.java",
+      "sha256": "1fb4a95bb0881ddd89818f381f242f16ef30594119d7516466c2144b2c4c0fde"
+    },
+    {
+      "path": "whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/DebugFixtureFactory.java",
+      "sha256": "45b6285dad49dc6430ff599e24c084fbac9f2f44d40559e97a34ded8513e4f61"
+    },
+    {
+      "path": "whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/DisplayFixtureDeals.java",
+      "sha256": "199307abfbe8f4c3dbd56726eda8554540d3461d2e5c0c651b0bf51409e90d6f"
+    },
+    {
+      "path": "whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java",
+      "sha256": "19c1eb122b371b0d7729665bc5ff6f149bbb34d849f890f32e8b0e208feaf8ac"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/AndroidManifest.xml",
+      "sha256": "ce5389e4c7459544010dd5fe59597b11e8bd67a94aed3e42af34383e297d869c"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/MainActivity.java",
+      "sha256": "aabf3bd4cc96ae90fb25e38068179856b178cdafd84365983a45a2ff156ac9a5"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/README.md",
+      "sha256": "5d9b8fb1a8a362726d4e993803a97623e34b1462438bfe094555be70c2fa39ef"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/AndroidWhistAchievementStorage.java",
+      "sha256": "4b5adfc0e61d149779884acb4638b35c4fbe2056f37dac1fb5997810a1fa44f7"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/WhistAchievementDialog.java",
+      "sha256": "220205e3d20ac2d6cc163713e2a80453629ca4fa7c94758c860b02d8b955579d"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/notice/WhistAchievementNoticeCoordinator.java",
+      "sha256": "b9f20ec140266982e3d48e41327cda30251450081c2136a0a1878616bada5eed"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/presentation/WhistAchievementScreenOwner.java",
+      "sha256": "f0a6cc9f87df506fc137511117d0d0f4cca212de11ac589e7c474bf9ac6c88e4"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/presentation/WhistAchievementsScreen.java",
+      "sha256": "8f058040c4ea6e9911836e0159db2e50a1d26aa005f3d0c7c82c6728202bc997"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/bidding/DropdownBackground.java",
+      "sha256": "0ce85a8c249e1ecba152788c3df8c2091fe1daf3ba9ec1ed47e93028e49e639f"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/cards/CardFaceBackground.java",
+      "sha256": "7d44450bd1013c95e0eb73a6e92cf29a9a507695f7632aa676573640f878ea51"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/fixtures/DebugLaunch.java",
+      "sha256": "156466be5c656cb94285f6e0163e56272a4d48dd7e6add4fdc7d5d45f55180cc"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/fixtures/DebugReplay.java",
+      "sha256": "da47d5e9f0f53b2789fb1d7ca82bdc4a6202bf030433e5cf56425ef0e505a744"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/hand/CenteredHandView.java",
+      "sha256": "19ed8c6c619b60dee211ee9e3344d039d73eb4a6352e463d3b707e461d6acc0b"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/highscores/AndroidHighScoreStorage.java",
+      "sha256": "8c920668e3d2ed70e830163a91c24576cba2b0c67342ffdd72e4e7f2f303a49c"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/highscores/HighScoresDialog.java",
+      "sha256": "b39a5cb5bbf017905323ce0dec48ca1bddaa24c991fa9be9ddb2b15b9a0283e2"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/lifecycle/AiTurnCoordinator.java",
+      "sha256": "41c1ffe980894ad1ab10cb2b826015b2a348a24bf6e7ee89c6cca16dfe27f186"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/lifecycle/AiTurnRequest.java",
+      "sha256": "d31dd9d5dcf38b918e40529a226057b8356760ac6a8eeff8e5900b683ab21f40"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/lifecycle/AutoGameHand.java",
+      "sha256": "0ba84f976b31cb9c0e88e8a0d64e31c7fff0941dc9503fe7c375e9ae48698554"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/lifecycle/CompletedTrickPause.java",
+      "sha256": "ceb47b0a00196a29317d7f24bc479bd75f869b12472bfb62c0001bf71ecbe6ee"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/lifecycle/GameCommandFlow.java",
+      "sha256": "21d5dfe1f83a8dc25c3ae40f3baadf6fd79efecaa29d44c58f5dcafe5d43a507"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/navigation/AppNavigation.java",
+      "sha256": "f584c8c03223a696daf81f587f45b843e955c21c26f5e1fcf00ec479a7a1a0e7"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/observation/WhistSurfaceObservation.java",
+      "sha256": "40848cba947ccc6a23068d17e2dbaec8ab99036c7cd9eb4b662d1d2924194f21"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/persistence/CheckpointPreferenceIntegrity.java",
+      "sha256": "14f5fcd1ce4da5978fdbed9e802fa463b7118cf622b26f0b7df31d00e18b77e4"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/persistence/GamePersistence.java",
+      "sha256": "6647151bd1f32336cf91e64832ca32cdc0065247eeb3e9fb57123affa1f336f1"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/persistence/GameSessionStore.java",
+      "sha256": "05248cdd1d59d31117c815e10bb783c428695cf071a5ac4198808474f3a7217d"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/presentation/PresentationRefresh.java",
+      "sha256": "fce1ca24efaabe578d352ae9a584c00b4409f7747f47f54f0a9c1342141edd79"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/profile/PlayerPreferences.java",
+      "sha256": "28abd4d68ad629ef3c1ea05a976b6a03dff2a1ecdc314b6143c49e86a5a57971"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/profile/PlayerProfileEdit.java",
+      "sha256": "f5dec2ae8e8c0389c8a3e6971d1c0b81ef57327cdf2afc715682b6d9c725c921"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/profile/PlayerSettingsDialog.java",
+      "sha256": "25d961f9830a6f7b0757fbe93a932ea734c18d428b3204299113e4fef5baaba1"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/HistoryBidView.java",
+      "sha256": "96bf8f099921da0d3b07d2f8d69f8598953569ab8ab5f96c357a0c66277e2d3a"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryGridMetrics.java",
+      "sha256": "5881013950c2ca014ca13c50ecdbf68a01f1c4950c39260428b26bc384c0b297"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryMeasure.java",
+      "sha256": "adc207534e9612b88d27d10ed5dde23128a8f3fd4ff9c627e9395331a6f2b474"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryView.java",
+      "sha256": "3e276dda6590f9b8837ab69e3a983e1e41aa5cdaa6a57bcacaec40ee370cc896"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreTableView.java",
+      "sha256": "3d0b20322e1f04e56c08f9eaa4544f114d9e8394dff5951dc78f2ca5c44c3289"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/award/SeriesPointsFrame.java",
+      "sha256": "48e1589ddb82d5b3fe81da5919857f61ac2d815cd6f1be8e32f0130c447c2149"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/award/SeriesPointsView.java",
+      "sha256": "3de0b95e67d1227ef8d2ab458bc5fad4801e0860d0f9f1f9421c4506933614da"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/BidStrikeGeometry.java",
+      "sha256": "51fddaa571fe4c7179febb6da331c279b3ef253c71c7a1406d7e694a96d4d34d"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryContentScroll.java",
+      "sha256": "7b1164f0d5d1484eaa026011e06b7d8c8678a7a45cde52cc3ae92f792ab0a6f9"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryDialogWindow.java",
+      "sha256": "db7622a84c4e27cc7823b3fcf1b249ce5a0802d957cfbc6eb7eec6e5588dee57"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryTypography.java",
+      "sha256": "9de8d4926b10ccc3570a234127c04308674e68019e2f420aaa7fddaa1543563a"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/score/layout/HistoryViewport.java",
+      "sha256": "7cf30ad5f2b88196cd8bffd074db1c427161978f063c93265c7f34e82f6345aa"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameMenuContent.java",
+      "sha256": "2f9c52cf434ba7bb336de8a70dc6aefa30d9d00a89f7ea6aa15ab64be5c35135"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameScreen.java",
+      "sha256": "e4b3a5bdf723b241781c149c82f3706dc466cc98a46087af7901e76372cb030e"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/MenuScreens.java",
+      "sha256": "6f6fde6640ca06389634a7297b8d681e4924b2af71f4fd2782aa46f54993a07e"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/ScoreScreens.java",
+      "sha256": "d5b55fd91656e76e86749041be45a16e2bab28c2e92b0933549f722548c5804a"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/ScreenViews.java",
+      "sha256": "3ea8e3d41f6250c1d5642b1829133e1e7142e66a2d6ad174767ed0a7908fc788"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/SetupScreen.java",
+      "sha256": "14fa675f851a0d9779361966bb6756eba6e21830e51a5ebbc36f2801ea952d6a"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/WhistMenuContent.java",
+      "sha256": "22c3aee6788ad19d7dce9e3ba49168c578347ed83c0ad8ded183e817a2117d1a"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/seat/PlayerSeatMetrics.java",
+      "sha256": "90f54b5053804da72b23e69919d429231b0f52628154efe2a53fccb6324a5e02"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/seat/PlayerSeatView.java",
+      "sha256": "4dea282239016cfa78a797347967db1c2052a5e975253276ce71de458e32962d"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameBoardLayout.java",
+      "sha256": "cace3ec9179b9ba87842c62f253da342c910f9a043aefaed9d6819edf9aaa881"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java",
+      "sha256": "a9eef1a62731dcf116261f7c5ab76b7df74119ff60d0c724caff8506646638b1"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/table/TableGeometry.java",
+      "sha256": "9b545bca205cab28eed3c894d391610127436dc52ed0766bc46385079276f9da"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/table/TableSeatLayout.java",
+      "sha256": "3e828f49089e1d49a7c73e9e69ae0ef866a02bdaaf949a43c1dc5eab6e9f0699"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/table/TableViewportPolicy.java",
+      "sha256": "cd4f46c36a43c1e4a05b681f246872e0c57e18b573e58fd9398cda6c629e2bcc"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/table/TrumpIndicatorView.java",
+      "sha256": "f913067da98f2928b7deceee170d707a567c1c3fa9d26a3cc2b29b1b2850b11a"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/theme/WhistUiPalette.java",
+      "sha256": "ff4a2cd81b197e35e213af566f645a1a82a5cfb3ac31cde2a94feb142cc09d66"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/window/WindowContent.java",
+      "sha256": "93af79d51751a8248a496603ea915ef0a3b2884751d89e974ededfdbd85e2f63"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/window/WindowPadding.java",
+      "sha256": "c6c390fc3106cc7081527b0df702100cf73b9a8abd0497c7720634f5ed2c560d"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/res/drawable-nodpi/teo_dedication.png",
+      "sha256": "5110132e0100179ff7b43ef6017e46ac3be52d3ad86b567714045a7f998d810b"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/res/values/strings.xml",
+      "sha256": "f0c7fdb8326334293ab89c6c124c0ab68dfb3894c6244a54a472d144bf44fa32"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/res/values/styles.xml",
+      "sha256": "ad8f3d6961418b163c760da2040afcd6205801f93f4777d71f69ad77e7d230ba"
+    },
+    {
+      "path": "whist-lab-app/app/src/rasterTest/README.md",
+      "sha256": "ca88f6bb6b7e652c04ea79e789b03a4f4693cd9af29f2f0b2256ced9c197308b"
+    },
+    {
+      "path": "whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/HistoryRasterProjection.java",
+      "sha256": "5f492b22ea067828d1efb96492deaaa4e2579d26313117b5c97d307807a28275"
+    },
+    {
+      "path": "whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/HistoryRaster.java",
+      "sha256": "d76d1814f91e44ebda28a66a09896db58d8f014a045ab57b931f84e83e672514"
+    },
+    {
+      "path": "whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/HistoryRasterAudit.java",
+      "sha256": "00dbe4bcc8d882ab723ed9bc1171cbf4f11ac77c5fe589cb641d0b8f59392a8e"
+    },
+    {
+      "path": "whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/HistoryRecoveryProof.java",
+      "sha256": "d292419fa06a7a47e4326ce1669f5ba87d0c1f641bd3a11a720f6b45279a963b"
+    },
+    {
+      "path": "whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/HistoryViewportRaster.java",
+      "sha256": "cb0cf59f17f8d20796a884bd4cdb5b84393518eb02c8737c9eaa93dcce37a9c3"
+    },
+    {
+      "path": "whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/ScoreHistoryCumulativeComponentTest.java",
+      "sha256": "718ac9b78faa808af3e1043ed4ec2d3febf3d516fb6ac27a343fa463e3e7417b"
+    },
+    {
+      "path": "whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/ScoreHistoryPhoneRasterComponentTest.java",
+      "sha256": "846979e1dfdcb82089ecb0846a7f9323993eb5f018dc6b67a2e8c5c8dc1007a8"
+    },
+    {
+      "path": "whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/ScoreHistoryRecoveryRasterComponentTest.java",
+      "sha256": "4200f50ac2610f0dd5af3bafb1269ca8e76f929e6166bede2e05f525baa5ce0f"
+    },
+    {
+      "path": "whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/ScoreHistoryResponsiveRasterComponentTest.java",
+      "sha256": "8593051c0bf0118246ace8a1b9e6c24569d471e3a5bcc0ab1e4466d264be6da4"
+    },
+    {
+      "path": "whist-lab-app/app/src/release/java/ro/whistlab/app/fixtures/DebugFixtureFactory.java",
+      "sha256": "58ef761f82f3b1a7b65b0cb4f5a65793d3dafe60c2522e11593792125a9ad981"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/README.md",
+      "sha256": "ebb7c42f359122c359cae1589462e6cf96869bb8a4fb9b58f625032a2e09f280"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementComponentTest.java",
+      "sha256": "b4f01d09e43c747f5678656f73002f4f009af817b8c60f24fbcc1759300bd62b"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementNoticeCoordinatorComponentTest.java",
+      "sha256": "cbad5c6972fc8987a7c4f999bc742b5bc1d0c6564ab787583896be3b2243b5f3"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementOfflineCalibrationTest.java",
+      "sha256": "cc510740df668f956ac23f81d5f408c3a1a6c4055b6db7f313039cb11cd3f30f"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementPresentationComponentTest.java",
+      "sha256": "39e03b9ac819259768d3c645239a1a07f6520835dfe46881d8c72afeefa5f56c"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistContractAchievementsComponentTest.java",
+      "sha256": "aae7ca7ae5c194ab926fe44137b56abb9cb5293cc57bec88d5afd01c0905aba6"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/animation/CollectionFixtures.java",
+      "sha256": "aa146e3decf598ae510c54e6759d839ed689b4cbc44a91b139a576369e4af5fc"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/animation/ControlledCollectionSurface.java",
+      "sha256": "335da3a9f8d46632fb0e9f0858137e1a73be2051c7b883da45e8b06e7c3d404d"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/animation/TrickCollectionCleanupComponentTest.java",
+      "sha256": "ad9b5fb30f1474de56cb8f85af53102f5e98146c43bf7b8cbab14b4013e7f932"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/animation/TrickCollectionFlowComponentTest.java",
+      "sha256": "f06b225fab28b9c5ce098fd311114dac4493ad9c8a9b99b0039ecff530640865"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/animation/TrickCollectionMotionComponentTest.java",
+      "sha256": "c221ebef75200a47c84f630dc83a1692916a9786bd9258bd5f296ff69f14b7e3"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/animation/TrickCollectionRequestComponentTest.java",
+      "sha256": "78144fa755aabc89a187a3bf9eda7b6e1e25adeb53301e0fde9f909e99d642c2"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/animation/TrickCollectionResizeComponentTest.java",
+      "sha256": "1e19465c64857c1262d44cfa4cf3dba67e35722978787562f72c9d9775353ec9"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/animation/TrickCollectionRunComponentTest.java",
+      "sha256": "d62b32955a5b879dc9b6ca00a71dc6fe150300012332831e5702f895839d8adf"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/AutoGameBidActionComponentTest.java",
+      "sha256": "d3f1c4f09ae5e5385b0e0fb5e0cbeda6e27cbd1ae9637a27c84ba6755cf8568f"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/BidSelectionFixtures.java",
+      "sha256": "3c940d07e783d581057c88916fbbce9c4b076de6e2c7c58478de259921702ad0"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/BiddingMatrixFixtures.java",
+      "sha256": "fba126d02561aa5e45da3de8c23fe59283cfd911a285a626cebad098fd2110a5"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/HumanBidContextComponentTest.java",
+      "sha256": "d99153c4f0c2360a559ed60583e4b5798958ee534146ba3839d67232013e39b5"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/HumanBidMatrixComponentTest.java",
+      "sha256": "e52eb775c5c4e584df03ed3d934280a891344140069bc43a22ccd842036ac5bd"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/HumanBidResumeComponentTest.java",
+      "sha256": "506b961f06e89e33fd8f014b0f84acf025dfef441e01dc198bd6b12e9bed39d2"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/HumanBidSelectionComponentTest.java",
+      "sha256": "e949c0983cfa346c2d55766c5455609bbe8d8c9e6d41a7164e46e11ac79dd570"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/HumanUncertainBidComponentTest.java",
+      "sha256": "9f2747795c1b61a0d6b2446c3208d995eea282c2e9617418292260470cc57f0c"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/cards/WhistCardFaceComponentTest.java",
+      "sha256": "4e25f511a1563ac00e59b92232a7f85ab184d4ade1decd232bcc185c083d6b35"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/fixtures/DebugFixtureFactoryComponentTest.java",
+      "sha256": "ac7e5434331d8dd65e698e46722fb449c702caa10b0bf467b39af007633d9aa1"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/fixtures/DisplayFixtureDealsTest.java",
+      "sha256": "70f27a0424b2ea6ab9fa7b03f55eb5944bfe3d94821cf00285d5683123c6c83c"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/highscores/HighScoreRepositoryComponentTest.java",
+      "sha256": "ad8469a04fdc6a54af8c732e0a8146ac1a9533adbc3e5ea408a6819c45a0d4ee"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/AiTurnCoordinatorComponentTest.java",
+      "sha256": "f7501d98a55e377a93a176b9096d8d897f2772b45f9735f47860040e8f058cd2"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/AiTurnRequestComponentTest.java",
+      "sha256": "51ffe4715bae3c7f0cc1b9ad63f03f6343c8829765123423de53d69c809ae04b"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/AutoGameHandComponentTest.java",
+      "sha256": "a046c5ffb818bc46d35d52933fcad78f04a7dfc98e751275094bf36d44ce11e5"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/CompletedTrickOwnershipComponentTest.java",
+      "sha256": "b1403cd792d08aee03ef574f22310ee5d080b53690f4bf9c1a870ea0eeadf4e0"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/CompletedTrickPauseComponentTest.java",
+      "sha256": "0c85601f845a43200f9c1dc723800c5439143f5e9ea58ebd6e52ab96f88f5064"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/CompletedTrickPauseResumeComponentTest.java",
+      "sha256": "ff427f40fd5fd31553d2fa1dc40a35b8430db3d194315bd2fb2f6967f06b3a91"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/GameCommandFlowComponentTest.java",
+      "sha256": "209a4cb3b4df08864aa5f9147337557d2470e38706402176f4204cf8f567c8ec"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/localization/WhistUiTextTest.java",
+      "sha256": "c0a0b1d7ca27f2825f5c62e7c567dc85503f2758cded2c86d798d1a74fd9f4fa"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/navigation/AppNavigationComponentTest.java",
+      "sha256": "391de10dbeb509aa6c5237eb1d7e20d7368e28c032466cbb3d37ca94f864b2f2"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/persistence/CheckpointPreferenceIntegrityComponentTest.java",
+      "sha256": "0cfa3e6947073ec22e7e572932e4cd3938b7688a4287082f9b74d83f25ebbc1c"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/persistence/GamePersistenceComponentTest.java",
+      "sha256": "014dde6e607dcad2f0353a5db8811599e4ea5f5825988dc75f9085cfbbe08f2c"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/persistence/GamePersistenceRankingComponentTest.java",
+      "sha256": "792ac9cb6752ee4fb5596ff3fd6f908208cc9c080e615aace77efde64370a826"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/persistence/GameSessionNumbersComponentTest.java",
+      "sha256": "3e293b0e92aabcfaf47e7bd000b39296cca0d69e5097da0acecc7c8d62cf2965"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/presentation/PresentationRefreshComponentTest.java",
+      "sha256": "10aa55440739a6a07c98adfc1d2e28364c828b4890f66ad2f0abf5d249bce051"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/profile/PlayerNameInputComponentTest.java",
+      "sha256": "cd678466866071275209c5b8c979c63f0bf668b65d60145b445d0f14e1baa247"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/profile/PlayerProfileEditComponentTest.java",
+      "sha256": "d70e5a1c33975874024eeb1a917258ec3448093617b42405966de686362371d3"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/ArchivedScoreHistoryReplayTest.java",
+      "sha256": "b35bfc50923f229a1f3a8afb69b162ad721e2f73efc650abbf3b719135082764"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryCheckpointTest.java",
+      "sha256": "dc2ab75de085a1bffd3a00dde37e5269023330219906d2b8bb9b67f0a9b6a7d8"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryGridMetricsComponentTest.java",
+      "sha256": "562ee042205fcfe4a2c7eb18c86f298d4a147e9f6e7c44762f3c082f3d05e0f3"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryMeasureComponentTest.java",
+      "sha256": "7e96705fd0fc8e4318144ff87f7f69363ebc6e4f296ca69150f398c7f621a829"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryOutcomeComponentTest.java",
+      "sha256": "def6de4f2bf5dac1e7bd8a7d391eb4d2e3fda86268bd65372fd1a89fefd14f1d"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistorySeriesComponentTest.java",
+      "sha256": "e54f5c123fec5ab42f08bfb930e3247fcbb599cb9438a48af82eb3dfc4325e3f"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryTableComponentTest.java",
+      "sha256": "8726b1a2047acf0f4a9acbf7847281259a46bcd75dbb9837bc99566956f7ef67"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/award/SeriesPointsFrameComponentTest.java",
+      "sha256": "591fc2372ee8a3e95b2314ce6eee4d6cbe55d3e60cc15a72033aec43dfdd05d3"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/layout/HistoryViewportComponentTest.java",
+      "sha256": "43a5ac1775e0e68a8497757c7940d56e8d8c56ca5961dc69dc1d204f636e63ff"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/series/AwardRasterFixture.java",
+      "sha256": "c1b4d29566e6dfb9539067b2b327ebc341146e47f5de37342140c10a2932159f"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/score/series/ScoredHandFixture.java",
+      "sha256": "fa4393399580012dd0e8bdc6b79e8c2af23e3ea79ebd0903c4448f635a9f042e"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java",
+      "sha256": "28daaa5cd803f4b25bb5b3ec35da38086f5e7d779c14cf0449eb1528b5fb573a"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/GameMenuContentComponentTest.java",
+      "sha256": "e4b6d33dea37c53e796fbf540b04c4e255161cd45cfe185d8e7a3387b2c54513"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/MatchSetupComponentTest.java",
+      "sha256": "1eee91ccfedf754eb8446e461264e41c8e8a24b73055c35a2040a9c37f43ab48"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/WhistMenuContentComponentTest.java",
+      "sha256": "b9490eebd2cb0dee7d36768bc9efd63c5c349d79475c3c72b0ea5b837780de37"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/seat/PlayerSeatMetricsComponentTest.java",
+      "sha256": "414fb321b60cba2f85dd5ca4754e9522c6603b29b3807bec4847ef37283a660a"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+      "sha256": "5a050ce94d73d8a3c10e8a880d1a36239e1131b06b65c9e248f14ec4a5192ec6"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java",
+      "sha256": "4c8042a16bd7bd15e30f2febe67c9fffc102de76c47bd2666fba6c72f47e7118"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/NativePhaseAdapter.java",
+      "sha256": "34e8503894cb044149e70e91982844d4232395f40102c27168ac13b116cca0f8"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TablePhaseContract.java",
+      "sha256": "f85ac1359fb9dc6f27defc6f737204e18bc0dba24bfc722ea552df3225c6307a"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableSeatOrderComponentTest.java",
+      "sha256": "46fe0b642f3fe7002e24bae86596cf047205e3dd32190171e06975dbc3da6b0e"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TableViewportPolicyTest.java",
+      "sha256": "37d2fabebc515a959483f849a8f465b2841dc7a5b4a2fe28be8d95b076d80e10"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrickCardMetricsComponentTest.java",
+      "sha256": "44a7dcb47245b5a09423bec9f199ceea556922a83cead0ce5a7c1d3553c95f23"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/TrumpIndicatorComponentTest.java",
+      "sha256": "f9c4846fd530a7451b5272ad9163cc3df3ea2b40d2353920a1c8cadaca36af99"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/content/WhistTableContentComponentTest.java",
+      "sha256": "5243c94a0a56c353f1a7f46de02b4b86f71bef4141447b7eb796685337153349"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/theme/GameHeaderTypographyComponentTest.java",
+      "sha256": "b840d40ce11e994c0fe4c6274fef310bf47b10e83965ed8f575c6f897f3df35d"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/window/WindowPaddingComponentTest.java",
+      "sha256": "a73143a2e6b4cc53215e2e17a2c6fe6de01d18c6c5c2ccb32d3eecd05551fcc0"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/resources/whist-header-presentation.properties",
+      "sha256": "48f0bb5e2dc8fcaf6d8d69b732d32a31f5339c49a343c7f8ecf0f66d2b7f9823"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/resources/whist-trump-palette.properties",
+      "sha256": "a1a86e690f6b2a090b59c74f437623fe779ae8cabae5ef59151604a9199014df"
+    },
+    {
+      "path": "whist-lab-app/app/src/test/resources/whist-trump-text-fit.tsv",
+      "sha256": "f5b66bf7fe9a42a00c55340cec77786294dd2d77f3d1fc0dd99005b856534842"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/README.md",
+      "sha256": "1826a85b9c52d90d0fdda433855614e26541699598ffd399a1020057eca1ee13"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/build.gradle",
+      "sha256": "fc218549d5cbdad27478d91438bc77ccd62e75ae241905387c200d55dfba4a49"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/androidTest/README.md",
+      "sha256": "e13229c396e6b08cc3e0d8d1d24774261e019051fa2c7ef5102d44d5d7d13bcd"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/androidTest/java/ro/cardtable/ui/cards/CardTypographyMeasurement.java",
+      "sha256": "0b85bc0332918221ede42c6a8798c685f1e9043ffdac9325d371e766d01c6de7"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/androidTest/java/ro/cardtable/ui/hand/HandHighlightMeasurement.java",
+      "sha256": "7a00e9a06c58e7a82dfe3c080d8f1756a86d8e54aff8a70f9e07f7b0abc2c84e"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/androidTest/java/ro/cardtable/ui/seat/SeatFrameComponentInstrumentation.java",
+      "sha256": "37610a6fb7731db26d09e231c299f386e60aaf0b1a692ac3ef9773aed0dde869"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/AndroidManifest.xml",
+      "sha256": "a39f2408db4c26b383b69e5b705580e63a70567317b166f4663078ab0912ad0c"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/achievements/AchievementNoticeView.java",
+      "sha256": "79d07b0845b921798b6e5a66c4d3fe5a05837d99f6e82f56d0649de14c6d7b3c"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/achievements/AchievementScreen.java",
+      "sha256": "03ed3f8a834c3fde0ab686c9278543a23817cd66857595c55719951ca991bd2c"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/animation/AndroidCollectionSurface.java",
+      "sha256": "4dfb389c37653b3c8d16ac71d7794e1330ab6c328f18973cb4faf8d493f1242d"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/animation/TrickCollectionAnimator.java",
+      "sha256": "b15f5b2a868154a5e465e577b9b46be142bff1916fa6b98d9187c2d94d42b54f"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceDrawable.java",
+      "sha256": "04d7f93a741ff444dd9cabc3c84cdc48452b92ce35bc1203d562cde67bbdb442"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+      "sha256": "fc07b084a1c0344677e25ee3887bf7e15a42469d9ddb48d0e76cf11b88d83bca"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardHighlightView.java",
+      "sha256": "4e1c2e813cb9737bbbf690355a61c70cece23c3c0e737a8dfcf9de98488a4163"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/CenteredHandView.java",
+      "sha256": "6b4e2f6d69dfcd73f27d5572fa9480a3599cb96eed44dda21466a6d0b25f9eb3"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+      "sha256": "1ad95e6c6d3df0b424a7d50030ffbf43ca63d19c943bd2b7efbb521644ee59e7"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java",
+      "sha256": "31b59ac776c7f3b7e809aa03d817fddd6fdd8073a1402c139f5cd4ac2e6ebb9d"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/observation/AndroidSurfaceObservation.java",
+      "sha256": "3fdd078cd6597562be53bbe6b920efd8a3ebf5206672f24d6e780da6f3a473a4"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/profile/PlayerNameDialog.java",
+      "sha256": "bef733458d741b75b3c935bea8dde9c485c129bcd9638cb085a1067a576c1730"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/profile/PlayerNameLengthFilter.java",
+      "sha256": "9bb24b85e9ec1a4c863e20ee2d331305b0e6b89427f1cc4e1a87b4e438744b16"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/README.md",
+      "sha256": "1c1245fc2d118ed7f7a9fa8cf96f814be7cc77d9861b4eb2f9b0d4e91c4e9d8b"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/ScoreHistoryView.java",
+      "sha256": "dfec8def7a607ad6aa0abbca62ad32e7163be708cf0cf82f86ef69bffddd7cc4"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/ScoreTableView.java",
+      "sha256": "288fcbee23318530936d8aeec1e16ae6f4b248d26da538cf1915422ec7526395"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/screens/GameTitleBar.java",
+      "sha256": "5952d591663d127c8c1ce008f2d7b4880ddd9b0c873982bcf4a94f712f93a0c7"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/screens/ScreenViews.java",
+      "sha256": "0dc26f80f6ca164ac25134582427e43f9c4bb250752d5549a972da3751cfa6aa"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/seat/FittedSeatLine.java",
+      "sha256": "6e6bb80ae96806209e414893d8a87733a5268ac7dd0b73127e58b4e49d17c6af"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/seat/PlayerSeatFrame.java",
+      "sha256": "f1369911d52ac0919ff19f5dde4e37d8ac3e6c1a3e45db54da97bcbbdd12d066"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/seat/PlayerSeatView.java",
+      "sha256": "7586ea53cacd83fbd9edce4c4e3725bef73723d325fa3782af266ed55603b588"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/seat/SeatFactRow.java",
+      "sha256": "93d7537f638dbcd71023fd0e9cda5b1e84f11d01edab7c3a04383189bba1bea6"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/table/android/BoardLayout.java",
+      "sha256": "85cef0c4a7e7c345f0080e265d465f7f11a4ab293312b3976a7c36538ea04827"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/table/android/PlayedCardsView.java",
+      "sha256": "38f3a4912efe1f0d3e8af84bc610ee7dfdf6f7a7dd72971420dd858c8013cdb6"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/theme/TablePalette.java",
+      "sha256": "5e23908442b73eae2cd89b918616247314423e31d76a3424a130c4e73a435064"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/widgets/DropdownBackground.java",
+      "sha256": "d2f75ec0256b4d516475aef0a14fcae0bf6c4b36297cc223a9291d50352ab314"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/res/values-v27/styles.xml",
+      "sha256": "75024b1c685d4459af7621aeebda7f3a3379ffdbb557f85c9768770d5fd66375"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/main/res/values/styles.xml",
+      "sha256": "32e447e231a2d9c1b4e887fd4d7eea07562fcbf26ba31f063096a83b067c1faf"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/test/README.md",
+      "sha256": "23b34491c4517a8f3b53ddeda73eb62bea14d39c09dbabac97c253de26ed407c"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementNoticeStyleComponentTest.java",
+      "sha256": "86754ff0d8f51345d780531806ade8fe02777f7b0a5f558a6b285dabbfa12772"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java",
+      "sha256": "ed85222b67cc1addd156c2805dd6e46bfa9939845c50c9ae65657de6ca17b2e5"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/boundary/UiLibraryBoundaryComponentTest.java",
+      "sha256": "21ad2289ddaa1dff46e55b87c7812c09861a50913b299e6c4e76e76d09ec0df9"
+    },
+    {
+      "path": "whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/profile/PlayerNameLengthFilterComponentTest.java",
+      "sha256": "53ad4c092bcc53913e7df67131dbd00255316dd62998e69caf5346a748da4567"
+    },
+    {
+      "path": "whist-lab-app/build.gradle",
+      "sha256": "d50191a35817133403465c3ef29c5595076abb241f86e989ebb08edfa0435479"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/README.md",
+      "sha256": "845505d8de31eb44e9356f6292b83d1b4dd203763a1311da8936d8a4b8be26e2"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/build.gradle",
+      "sha256": "221671c2fc38682052c8baaddee4867854a676f232ee222c7b95eb03626067cb"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/animation/CollectionTarget.java",
+      "sha256": "b278d27ac5abc566a79286746d9c082884db1d17069d34a59cff9170efe56057"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/animation/TrickCollectionMotion.java",
+      "sha256": "e483eec1c3991648f26d55e18cbb69de341561b3a6537ad29bd8830a5b2c5788"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/animation/TrickCollectionRun.java",
+      "sha256": "17b5fbb88be493a6e2c3b6b26bc70fd5d678e928403a186c75664add79d4b2f7"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/cards/CardFace.java",
+      "sha256": "fd4d34c51549c5585e2d69eb5e6b492bcf1c5f0ef45934756c1b931d3f7981bb"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/cards/CardFaceInk.java",
+      "sha256": "a31779c744d9fd3cd5117274c5e29244afe5781811dfcac8c808732d81e501b7"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/cards/CardFaceMetrics.java",
+      "sha256": "77aea9ba7521da689c46814cba137008fdf3d0375b13dd5d435f841fa9871599"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/cards/CardHighlight.java",
+      "sha256": "f9f06f5b3ba58e5aeabb80dd497036f7136a3874dd412377cd9a52eaa9283507"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/hand/HandCard.java",
+      "sha256": "642d7f9db83295177865a08ed8d901e0268fa11b9b6d11675595142338c35a9e"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/hand/HandInput.java",
+      "sha256": "012653183f412a35d611f2b67b7f3a9699af9d22e3d2313231590c570106d05f"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/hand/HandLayoutMetrics.java",
+      "sha256": "ae8d40c40c05fb826c8759c65a89837e8173a4ca743e095a345d62ef315572cc"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/ActionTypography.java",
+      "sha256": "d06dcbd7e7a9c43e58b88bb6e49d2dac25f4cd1c47e55754810d5c1c94ba630b"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/HomeMenuContent.java",
+      "sha256": "702f911a56c8f6ea38998e5cd17c73c5f0b467e862c38f120ca92ab4f0e424fd"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/MenuTypography.java",
+      "sha256": "080737b82792dfed06db168b9d63146cb230dcdb79ae4c2c0cc943888d04b977"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/TableMenuContent.java",
+      "sha256": "5b89b77db6ae80efe0927dedd22cab31f95dad8b6facefea474188dadc21834c"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/observation/RenderedSurface.java",
+      "sha256": "97f67dca48bdf7876e80378f363d5a72e6562765c3ed6c65de295adb736f83c3"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/observation/SurfaceEpoch.java",
+      "sha256": "7e5ae6919b64b1a8a4a4f4ef11740ddecc308a08538bc7569ed8ff00a836cf0a"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/profile/NameEdit.java",
+      "sha256": "8cb18d3b89483d42d4cd58377f26e85370d918c388c56bf1c789c8a150c7ab30"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryAppearance.java",
+      "sha256": "2fdf0bbecd4a667763a583ddc653d89fa149e8b16419a092e04496bd4c006ec4"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryContent.java",
+      "sha256": "c804f977bf7229d22808cc2594ab335bd3bcdfcd327da748afda79b41d4574b4"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryGridMetrics.java",
+      "sha256": "f49c6a878823ce3d31e170d38538ec5ef9e341de6df3930953223f20f130388c"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryScrollSync.java",
+      "sha256": "01e51c902c386d10aa192e70cfa8225063d4813afd8d2c3ff76609d5bd7b034e"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/ScoreTableContent.java",
+      "sha256": "f397afa545849a8d9dac9af26d8cda5ad45c1983aa0b86de4039d1dff6871e8d"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/ScoreTypography.java",
+      "sha256": "041bdac1f0ace61b94e1c24e9441e4f06963a8cd976810d46ee251d1dec96a15"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/screens/GameTitleLayout.java",
+      "sha256": "bb8c0962e907e24a04f5c28135d5c1cf6f677b89df7a4dac5c73ae5010b43cc4"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/PlayerSeatMetrics.java",
+      "sha256": "4cc78289edd53368c15c45aa48683d9490ba0f8682ced472cdec7cd4700df5a9"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/SeatContent.java",
+      "sha256": "84aa8ba39d37e94c49beb25eb9c87954ce2e1f744c5f7f93239df422e1e44df3"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/SeatFactLayout.java",
+      "sha256": "3dd8ad40528b0269729eff96226af4badb18e6de83cb81acf70f03d94d6cab89"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/SeatTypography.java",
+      "sha256": "99a2a8c2c4dda652245d54f67558d1076171bf1c1c8d221db8061c09783fd15f"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/PlayedCardContent.java",
+      "sha256": "eaeaf66ea5641e8355ec16c223004a66b4ab268d0a70da58aa140b306a356eca"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/PlayedCardMetrics.java",
+      "sha256": "02a89a2a48af2f14711be41c11a725702c24e79be7c8d2534d66cac9e0334279"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/PlayedCardStyle.java",
+      "sha256": "696f8a987afa46f13436404075347165d79e8c150fd6ae0baf5cc74298b7e296"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/ScoreGridStyle.java",
+      "sha256": "acef538ce04f0968f0c1ab15850f739e8977345282123d265a4933d60e5789d5"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/TableGeometry.java",
+      "sha256": "7c2a68740f53b00fa524fca0f35d879031d28bb547d2086d5cbef3f7d633565c"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/TableSeatLayout.java",
+      "sha256": "e9f54a0abd4286ff5e9549f2ca3fd65795057cfdaf853202ac1a2c42772b4991"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/TableSizing.java",
+      "sha256": "e0c195214ce6afc4757c70da2b936b047efebefa1e0fc9f93093a9dd7486423b"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/TableViewportPolicy.java",
+      "sha256": "f804c95e754fd9f157cf552a696551874cb51bbd01f7570cd63995aee1bdacdb"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/trump/TrumpTileMetrics.java",
+      "sha256": "ce2a07dee3e303c874854f5b56e6631871ff3151906d3f9af3b506658dab80ac"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/theme/TableColors.java",
+      "sha256": "5b1f679ef70b7b9da2bf923714ac268c0020a83860478435563b32b1dbbe6d78"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/turn/TurnPacing.java",
+      "sha256": "b611bb503412a81de44f877b3dcf0210d88f05caa2a908102d793c06d0b32bf5"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/README.md",
+      "sha256": "3dbe399436248e36c50dad8a211c9c2e7e7a818f49c0ec6c1a1d8b45c3470ff8"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/boundary/PortableSurfaceComponentTest.java",
+      "sha256": "f8c1b83871015bd5b44fbf8e2357c0b8116dd46daddee0d6291f6ddb6b3da70c"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/cards/CardFaceInkComponentTest.java",
+      "sha256": "45a02caaa60c524d7465d2096aa5ee87d544d3bab6e2848253ec996500063280"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/cards/CardHighlightComponentTest.java",
+      "sha256": "d0f09419eb29abfb937fb48a2d847964cceb6e39752ca17ab186a8b0b769c84f"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/cards/CardTypographyComponentTest.java",
+      "sha256": "c031d94bfee97949ead8a4a7cbfde32d0db67df505dca0f3be109aca6b2c0c0e"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/hand/HandGeometryComponentTest.java",
+      "sha256": "f94c385eb101ab3a4a4dc6b925e60b6f24e6e2f2c34d6614814bc61739dd4538"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/hand/HandInputTest.java",
+      "sha256": "9f9e8dcbf176f8115d385f306f19b1425d8d5f2910fbfd6481e8811078dedce6"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/menu/HomeMenuContentComponentTest.java",
+      "sha256": "443f583ae8e631f9999e8ed572cd5db3b443ddad31b5e5f66d6bba03096cb50f"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/menu/TableMenuContentComponentTest.java",
+      "sha256": "d9f7c3eebf5e9e571f85d96adb0e938bfbf1e36a58caecdf7694e4c508a136ce"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/profile/NameEditComponentTest.java",
+      "sha256": "e3af61402a83be0b67518cc01c8e8a631eb36a1779fa0ee2cc0d7816b249c1ef"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/score/HistoryAppearanceComponentTest.java",
+      "sha256": "85e8418496c80eabd1b9fc83df20f6e7e9e01d6487f1cd0b9b21349e4557e202"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/score/HistoryGridComponentTest.java",
+      "sha256": "729486936f908a84a65c1b443eff0eae8fc0da05df8b636584f92320562ac417"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/score/ScoreContentComponentTest.java",
+      "sha256": "c141aeff5c948be9cc477c1f54cd1693d19038933c8f8ff8854f9cccdbca937c"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/score/ScoreTypographyComponentTest.java",
+      "sha256": "45dbae75143ed721ccabd805f2f322c9ac94ee8f7f1d0911d64b66573672a7ed"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/screens/GameTitleLayoutComponentTest.java",
+      "sha256": "e30ed2389d168fd99afc03dc70645cf29a3638ad1fb36a4c7696d984ca0b4493"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/seat/PlayerSeatMetricsComponentTest.java",
+      "sha256": "c106d21998e869d61782cedb0a88fced54b1d2ad4690a3e85d01b88f1ffa8cda"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/seat/SeatContentComponentTest.java",
+      "sha256": "53c722402efca5d5673f73c301333ca48cbee76cb5c5902fc2e9d478163e403c"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/seat/SeatFactLayoutComponentTest.java",
+      "sha256": "9a7e85f474713e122cae55d0db2430fb1d64fc9dd40522d28f7a6d37e6993de8"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/table/TablePresentationComponentTest.java",
+      "sha256": "fcf9dfbe5682f240f74216ea028ba19e0e027c175752caab3d546f2fcb356835"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/turn/TurnPacingComponentTest.java",
+      "sha256": "74f3ecbb2cf0d135117a6cc3e019ae5d2e0e1a4bde0c489c2e42483e0000ba7b"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/resources/card-typography.tsv",
+      "sha256": "f6d58f3eae26c1d8d574ec700561e6bde3782e8febd427a7469d93c25ad334cb"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/test/resources/hand-feedback.tsv",
+      "sha256": "3d0c74d0df5498c612245d97af96835f8de8df198bfe16809b856ab5494840a1"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/testFixtures/README.md",
+      "sha256": "8f32cc9bcaf3a435cc8d8c87ccdd434c420d19f8204cdecd74dd2b8bcecbe0a9"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/RenderedSurfaceAudit.java",
+      "sha256": "e56ab5dc8d176268a46668bd8957e3ff3adf199bc3cd4501fa819239e2088c59"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceContinuity.java",
+      "sha256": "896d84d125382047d1fbb6a8a7c64bb91c25f2221d3f46fb0febadeaba3a3565"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceObservation.java",
+      "sha256": "619a79ee5d8263bc1a69e9f022695bcc90eb9fd219780451f5e01268469b4b67"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/unitTest/README.md",
+      "sha256": "f2cdd6c5a3d153cc80bff0f9ce4505ef40e5bd6d263d5c8f9413b955c3b629fa"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/testing/RenderedSurfaceUnitTest.java",
+      "sha256": "08a355fa0b5716971811ce31f9233a410142c06eaeaaceb6a043845b0e8bd22c"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/testing/SurfaceObservationTest.java",
+      "sha256": "a37c40278296948512159148a513105d1ee8bd5a231ee8ea12ce7a8bc7ca8a39"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/screens/GameTitleLayoutTest.java",
+      "sha256": "ef114794af722282ddb568ba13ad644e3c7e4c5621fdf001f7007747c1bc914e"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/seat/SeatFactLayoutTest.java",
+      "sha256": "631a23ccb550c93ede58386e6cfd38337e08824a159c52b968f60e00edbc372f"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TableViewportPolicyTest.java",
+      "sha256": "21e41a67d73f514c613c0ff4c7de5a60b53fdfbae3e973fed8a095e5aee89ea1"
+    },
+    {
+      "path": "whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/ui/table/TrumpTileTextFitTest.java",
+      "sha256": "37bc14e6e67bea6afb6e20c8ae6c20eff10673d8f005e7376afdc0bda96521ba"
+    },
+    {
+      "path": "whist-lab-app/card-table-names/README.md",
+      "sha256": "813f8fe578d7d1a714e4871ec2b54ff1052dc94fb19a8954bdae8953c62422ea"
+    },
+    {
+      "path": "whist-lab-app/card-table-names/build.gradle",
+      "sha256": "1185f7c44d68e0c622963ff1331a7424caa715cc976eef73888d78c8b2430336"
+    },
+    {
+      "path": "whist-lab-app/card-table-names/src/main/java/ro/cardtable/names/PlayerNames.java",
+      "sha256": "ae765ba9f6bce2932a15255d1ba0e52c7231f4a6ab6ecd9faaa45bfe8dfbb173"
+    },
+    {
+      "path": "whist-lab-app/game-core/README.md",
+      "sha256": "d3e54ec40e3e605848b65d7ae299e671711ccba17b215c57d0a66a68a8b030c0"
+    },
+    {
+      "path": "whist-lab-app/game-core/build.gradle",
+      "sha256": "53b10087ffd3801cec884be142a1268cb837890f4b7a12605e942be110d6a8fe"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/ContractEndgame.java",
+      "sha256": "cf072ab3bcccc5060877cac018afa5e4c830e47318e1570f55c241d4fe62e7c0"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/ContractGuarantee.java",
+      "sha256": "1c541433ab209f723e4a29d2c7d5e0df5d1bfa0123a8f88a1946bd08be0c50d9"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/DecisionEvaluation.java",
+      "sha256": "cc607a88a96fb5c1c32d8dbbfcfa60a41ec8529bcf6f8dbe43c6b9af703825b0"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/DecisionOrdering.java",
+      "sha256": "d1c4f0d417374cf3e52e3c2e02f8f48d8cc0ef73e4fa16b91c2003dc745e86b8"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/LateDiscard.java",
+      "sha256": "74a3850063c8722f7cf5527d912a6b819cf9ad37b12d2fd349e09f01eff0c097"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/MonteCarloAi.java",
+      "sha256": "989f258ecf1fb774ed6109cf536ac466bd8d4d1355706797b5dc819f6b121a01"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/OneCardBidBelief.java",
+      "sha256": "38ec70170786c55feeb23e2d71160f36664b0b840d3246115b05cbbfe962564f"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/PublicSalvage.java",
+      "sha256": "432f8dce23f97e52e1a6a1bb233a85e013ac4d311d94d84db2d59fff3c2c3523"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/inference/BidConditioning.java",
+      "sha256": "3cdc10cfd592ef69dda322bad3bb4f4b7565a81e2f57d4bed09a8edfe5f020bb"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/inference/BidSampleEvidence.java",
+      "sha256": "434150ed3702dcd6d3478d19253ba245ab5cbafe14a9bd1d69fcdf3fdcd59ad9"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/forecast/ExactContractRates.java",
+      "sha256": "25aa0e1f70dddab23b2b8ea59063170d96107ce87d6bef6602e359c1bac5a393"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/forecast/StreakForecast.java",
+      "sha256": "0427a221bfdb1730a36a785b610c6b522ac0196f8093cfe174865932f0497a6a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/policy/AiPolicy.java",
+      "sha256": "df222ac3cfe290ec513cf3b45950897858db9b24367939a5f569f2531cfd7aeb"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/policy/HandTrickPotential.java",
+      "sha256": "bc1316e3d3ea7620dac2930941c523d6a16b17acaf9876ece43322f5ca52159c"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/policy/NormalBidPolicy.java",
+      "sha256": "53804290b5dbef9ce6d0bad825b7e06d281df71e8dab45d76cb8a5270f3cdb46"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/policy/NormalPlayPolicy.java",
+      "sha256": "2b9baf9d9f117ec95f93415bdb5694c805439bbc485d703b13cae70232ea2eff"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/profile/HardStrategyProfile.java",
+      "sha256": "6ba851ab7c334e8d4525ef1edee7af20d97cff09bdbf9b95c0c5fb1af0c5a05e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/PossibleDeals.java",
+      "sha256": "357de0d4be3fab841c2c0128440e5c966f246abc0cb3fd26eed19570e8c809b0"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/RolloutPolicy.java",
+      "sha256": "f61f1bdd00f36a73c0588af52e1f7844d91ed701ddf0cbc5bf4c3511accdf910"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchCancellation.java",
+      "sha256": "b7ca8bedbd020a4b2124b0d357a16519ce23c66348dfa4bc623dbc1ce00c5e86"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchWork.java",
+      "sha256": "3dbe0c291cfc6aa163f3b8e3c100ed9a4471e18e42617ad46c9d1aaa292eea59"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/zero/ZeroMatchObjective.java",
+      "sha256": "b6d6137b5479b88dbec82935e9cfb304e39872bd4f97277d32ff763a9710f954"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/zero/ZeroMatchReserve.java",
+      "sha256": "f8d6984080a5bfc3408336193c9d823789f768c7b4e54f674c03d712dfded9a8"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/zero/ZeroMatchSearch.java",
+      "sha256": "4b79c4d281b1849e371d9229ab9d6843177015b2729ef930e0ac906e2415df8a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/config/AiDifficulty.java",
+      "sha256": "5bae33d0da148d6c64ddb27d52665497c03afe727898cd38df6d2832f5103801"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/config/GameConfig.java",
+      "sha256": "3aad63ad419fb0b09ec748c13a8de444770bbc14c7d6be613bdb889af0907b88"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/model/Card.java",
+      "sha256": "cfb31f65b574b47eac19aed010f44612717653d3742db3614c2c8c89d80c29ea"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/model/ImmutableLists.java",
+      "sha256": "7675013178d94a9a81e1540d780ef9e5222cc7259cfea0c3fc271caa5be890d8"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/model/PlayedCard.java",
+      "sha256": "d0b6e38fdf54a2389775676e50a9901a6f291aa944956a422d1af51dd14f9184"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/model/Suit.java",
+      "sha256": "8626fb901a6521e0de90804cb56e47539cf8a46e35df80b35553f02916a1895e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/model/Trump.java",
+      "sha256": "6e5f306244fbd6e3929d6583cf70fdf2fa12f67f2fda1cbd6b8246e259a5fa21"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/player/PlayerNames.java",
+      "sha256": "7b170399a4835db8ba15a56047d4ad24c762f1185604acfc4c72faa53382ad29"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/rules/GameMode.java",
+      "sha256": "c0fb2bd0cd9aa5eec4ef0ed44769d936ff954e4f3778858fc57d0b8c0458568f"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/rules/GameRules.java",
+      "sha256": "9835d489da7ba937e6e016c2c5a47bd5c62694ed8a10bf3fda634f851ee27f99"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/rules/HowToPlay.java",
+      "sha256": "ddaea7e592362e08ea55187617a87f58360bdb49f2696156fb8ee210812e9683"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/rules/RomanianScoring.java",
+      "sha256": "918788c8a915d637aab29e6f101b0da5f4cbd7ab0d25a6874df58999a2931778"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/CheckpointScores.java",
+      "sha256": "9323e96542e9b8aa703ad75871bc2f206b34fab043fccc02c220b0a4a51f833d"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/CheckpointValidation.java",
+      "sha256": "00cb6333a4dd89e480a5a02eeeab554588ba565e443d6ed8c7fc0ae5b38a49f4"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/GamePhase.java",
+      "sha256": "32a67cb75e30a2009b8977d00b26f762ed72545dbde189863da35f3580d2f6f4"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/GameSession.java",
+      "sha256": "dbaf4fdb017d4f4ff4d95763ffa0ca8c75406ff60e915565de845c183b028b30"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/HandPlay.java",
+      "sha256": "f8222c45711c402a7dea835d6bcce41e5ac74f7c30104f54459e48afbc3fe01f"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/MatchSummary.java",
+      "sha256": "1bd302af44e48f7717c8dd458d3b3fd89c666e4c809b02f6fddad18159ccad98"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java",
+      "sha256": "52739bae2d3a731b9cbac4f3a39ec7353b54d74c9c67080f33e78325f8b88c05"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/SessionCheckpoint.java",
+      "sha256": "2009f319176f8e5605a0c47a8fe2bee611454e84528b411e93e16d09d9d98495"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/scoring/PlayerScore.java",
+      "sha256": "1710f078cd8fdb86a01efd743530c8c263dfaf3ea0a3e1c9e70546974bfd0328"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/README.md",
+      "sha256": "61c5b5cd420593647a583c0e465e3d302f403b088dc57378c0a3fd6a2dfcbf4b"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/IndependentPlayerModelTest.java",
+      "sha256": "e8c34ea7df6f422b26a925bf510691f8cfdf5d8e22fd99ffe3ea15ff6e0fb6fd"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/WorldEnumerationProbe.java",
+      "sha256": "36714d0de20f5fe9199e0bc1c7efe91912aeeb5fd0d91c7739be1a1b6509b6e2"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/PreviousIndependentPlayer.java",
+      "sha256": "c3decaa3a90e7b61cea8ff93b4dd087bbf342bea7062dee5ec2f95ad390894b9"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/RoundFourIndependentOneCardBidBelief.java",
+      "sha256": "5be8ceb38aa2defe2736f7a46f633785c7f4f6be9d22af4a89ae2f6577007a5a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/RoundFourIndependentPlayer.java",
+      "sha256": "bbc02bb2e6ed60c2fce2e42b223b38482bd98584ad66c636f2fdb36a2e0f0fa6"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/RoundThreeIndependentPlayer.java",
+      "sha256": "6f8ffea9c7cf6b476e6a1c47c8491622a722e0efd304ca1d8e4122f6a1607a10"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v11/RoundElevenContractGuarantee.java",
+      "sha256": "8a33ef580e3643431e6ad71c2e8d03411641a430affa7187b4981a8c49393c66"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v11/RoundElevenIndependentPlayer.java",
+      "sha256": "ffbcb2aa8884ce6ef10ad7a83e22771eceb7bc3119ed840bae969cd885361a2c"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v11/RoundElevenOneCardBidBelief.java",
+      "sha256": "c9fab2d5b4198a9feb956cff46c1e69042cc5e49c19abc613044f1ebcad426ab"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v11/RoundElevenRolloutPlanner.java",
+      "sha256": "2580c3a44bbf67c1ba7b97a6ff129b62336fe7e34c8e9f55312b30cebcf7e465"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v6/RoundSixIndependentOneCardBidBelief.java",
+      "sha256": "13cbc5d0840ff2fcff42ebd1def89edf190c66e5e46b17a1b8225052f975a049"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v6/RoundSixIndependentPlayer.java",
+      "sha256": "76dfa0fd4bc212d7f5ab50d7ed291e9ffc940e3fed7e1b2827350fc50dfc6f1a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v8/RoundEightIndependentPlayer.java",
+      "sha256": "a40972430cc80838e9c7e77f8f1ef089a596e5d54b14c50c3acbb414ca105197"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v8/RoundEightOneCardBidBelief.java",
+      "sha256": "175561004b1484a4d4b1f8bb8c6c87a6b42bda16ff6da949b45f0e1fdae6f029"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v8/RoundEightRolloutPlanner.java",
+      "sha256": "4613257ff9e97ea55b46aaf59b920542e030065353f3de97caaf769daa382636"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/research/bidding/BidEvidence.java",
+      "sha256": "ae3577389a2d00f0785b926b5fa9ee41f20615ac82b83d75f6c9e5dc4f59ff3e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/research/bidding/OpeningBidEvidence.java",
+      "sha256": "ee05b74025c4ddb520f900d45698924bcd20bac388ae3870d997198e8e2426ee"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/research/bidding/OpeningBidEvidenceProbe.java",
+      "sha256": "b3a036e9be5f32610ca669e4d9410bea2bf84b9ee94375e75b0cc34613e68ff5"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/research/publictail/PublicTailPlanner.java",
+      "sha256": "a1851984fc3071b3d120b6b39a48200d325a3e28e50ba24938a4d513e353f82a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/research/publictail/PublicTailPlannerProbe.java",
+      "sha256": "a5d3fc38d06f712a9dd5d459a0cea758beae83f3bc1db33e7b88a512ea9dc511"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/strategy/SafetyCoversPlayer.java",
+      "sha256": "7399561431eaa0da4d0316f8fc001f8fc2682b444f06f87b9eb9cd2cd811c2cd"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/coach/strategy/SafetyGreedyPlayer.java",
+      "sha256": "e8b2afc7b684d3f96dc474bf458dd98552c7e1957dc32e8da7bb2d15b6b8145b"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/contract/HardSalvageObjectiveTest.java",
+      "sha256": "c27368d55761b4e0cd6dc45494f1e5f396b9db056aadeda5b3c3cca7f01f259f"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/contract/ObservedLateMissRegressionTest.java",
+      "sha256": "569d0cf31246c7c89fafc90b9e8a1741700acaa8a45e3b1c269bef35f24145e7"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/AiCostQualificationTest.java",
+      "sha256": "cb3aac51682b640361a7be0ec72f0192f58c6fea4a971d16c461ef8f87586da4"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostChecks.java",
+      "sha256": "af0274f32058008a82d7134dfbe870cf518c32680b144699f2b7049fec82b036"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostPlayer.java",
+      "sha256": "0713da85ca35c86d53cb4acefa3d6a6cd958f2a04a35c7b72fca82111f45c3eb"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostPositions.java",
+      "sha256": "bd7872dcd29f7d691b36647147c8d1ab13e9130fa6cdcea1e5a7fe608d060c27"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostProfile.java",
+      "sha256": "ef39239f9d5360d1630fc5f2f5a1d0d8c6a65eb081615e205e89af518aa90cf0"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostProfileTest.java",
+      "sha256": "dfa67810ec4b55b6dc17785edb3454cdde2f07ed781cccef3d6ad36e1b1e4c4c"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/BidConditioningTest.java",
+      "sha256": "ee33cf0ecaa2bca1e390970ff4081c09996f4ffe424f759c0cb17644ea14124d"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/CertifiedContractRegressionTest.java",
+      "sha256": "f062d5baf01e52ef12e845e08ea8501c61659850e61d3d1f4f3e5b813bb389f8"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/ContextualHonorDiscardTest.java",
+      "sha256": "8b722bf0ccc7123996833a1ba369c1ce88820228a5a90841b07148446f2ca3b1"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/ContractEndgameTest.java",
+      "sha256": "5adf63a3acc1b63e9b3816283b54cd964ffff7d369bd7a8e1a782b9d308ad2d1"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/LateDiscardBoundaryTest.java",
+      "sha256": "dcc3faa2839d70dae2bb773791fcbf0deaa2c9843425394936624ea519c7780b"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/MonteCarloAiTest.java",
+      "sha256": "0cd6d97fa6cb42d2ebe3988d7eb9adea64334bcb22b5113a427fa9f6e970bbc7"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/OneCardBidBeliefTest.java",
+      "sha256": "617b56304d4d28af5ee57292dfa17b43983e2ebc59f0628eb1d120538f8e4b07"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/PublicSalvageTest.java",
+      "sha256": "f717504dfecd4bf12c47b40351ee2cc385b8b151168a63510612d8ec2d389aae"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/inference/ContextualHonorGuaranteeTest.java",
+      "sha256": "041299534170e3a33cf8bb9377cff9a6f3a71a1cc473bfd802698051e8e0d0e6"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/forecast/BidForecastContractTest.java",
+      "sha256": "1a690392426f19d24ba2ba950bc32db751fd2d6362517514b7a6f4e21c205ccf"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/forecast/DominantBidContractTest.java",
+      "sha256": "3bdd32a1ef9ec03cb9b8aacd5b5cdc6ed29256bd55d5d97f837894bdf943d419"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/forecast/ExactBeliefTest.java",
+      "sha256": "d582701da2f9695d8c98adea00f3eae5fc04d3fdb807df0c26e63b0cbae692f2"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/forecast/StreakForecastTest.java",
+      "sha256": "76ceedceb7955c3b1e9a8aadaccce4497bdb1328f111bff5aadb147222408ecf"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/BlindPolicyObservationTest.java",
+      "sha256": "3dc44aaf984a2984c84524b23cf7fa422381a77cd65b0ba096f55e32d9018d7a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/EnumerationBudgetTest.java",
+      "sha256": "f5b25f828095c63719b466385d61e8bc549314462d09169ffd040587d3064187"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/OpeningBidEvidenceTest.java",
+      "sha256": "592b09b5ce080d12e77ded1367167f54cde049c4eac3265bbdce2b5c1669e6cd"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/PublicTailInformationTest.java",
+      "sha256": "caace2bd0761e34c67f401201f9f783d76d8167e10ceac44a4630e3cffb7b55c"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/RolloutBoundsOracleTest.java",
+      "sha256": "b50e82b3e9001c464ed8f1c24fcfb47726341a3c44afcb1d23b194a7b84ee8c2"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/SmallWorldEnumerationTest.java",
+      "sha256": "5b29521e8750106ed6b12dac62483ebb210f1531ffe79eb6f5b54a4539a5c4df"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/AiStrategyRegressionTest.java",
+      "sha256": "3f13403e3603073ea539fdf7c2f6633f20e37ea199e1c5356a8acd5ea1f49dc8"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/DifficultyContractTest.java",
+      "sha256": "2406cb02fb72d88dc44af8403eb893473378d23eaa715d334494c9b753031e99"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/LargeHandStrategyTest.java",
+      "sha256": "ba64744e86b94128ccc3661b69eca1599cb5143a8a4e55f18be8d4933b273e59"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/LostGameContractRegressionTest.java",
+      "sha256": "282975721eae15f82a56cbdc0d4ae5cdf070419313a393a43a9cd83a0d78eebf"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/NormalContractPursuitTest.java",
+      "sha256": "5f2fc98c541825c9792dc8e193a6b0db75388dcca35a945b406fd4c0a8791b45"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/PromotedMasterLossTest.java",
+      "sha256": "67919ec25ac470f667e2cd3b2237e7946e41c384126d65829e734e4873a6fe66"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/SafetyPreferenceTest.java",
+      "sha256": "bf1b4e8d38df195f4b2815e85fca78a34c31d9806f94d25a3816b94725449ce7"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/profile/HardStrategyProfileTest.java",
+      "sha256": "13ccda6bb5bfd03f52c0dfe62bafd2781714238e9f14edc2b658e641fe81e421"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/simulation/SearchCancellationComponentTest.java",
+      "sha256": "faeceeed0f5197726f61385ac1bc78fc6f59866a5ad9c7cc3504f61dbfae5698"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/simulation/SearchWorkComponentTest.java",
+      "sha256": "9184f51774371436e45eac6c8c0b478ef41325d3933a8049bb9b58b0f8b4e3e5"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/simulation/SearchWorkUnitTest.java",
+      "sha256": "e444f0e3082d2093c48439fba32b9014019e453aa28f3d34e41010fadde4989e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchBoundsComponentTest.java",
+      "sha256": "94f11e0f02730e9570437ff1650ce7fa3a9435e4ddfbb720eb6ad5406a6dc903"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchFinalLossComponentTest.java",
+      "sha256": "79ea71ea0d32a5d6970dca772392071e9b72cae273625d654fdec143474b9d0f"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchFinishingOptionsComponentTest.java",
+      "sha256": "436b83089628394d42529002c8fbec1213d39b7c74eb46359507186602c8b940"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPair.java",
+      "sha256": "aa088653e09a9eda1df196dfd6b3ddaf0060813c24993d505af76ae4ddd5d6dd"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java",
+      "sha256": "f1354bbc91c10e9550a7fb8c978ff20be1516e548df332b7cc1f075fb4c50a88"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPolicyComponentTest.java",
+      "sha256": "34b0882754620fb97c3d3bba6631f5977b55f9db6cba408d0857158161e9f439"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/legacy/LegacyAiPolicy.java",
+      "sha256": "e672eecf1c2583eaa7b0bcddb1323d11b6b9dbdd4ea1e493e6654afa31931b5f"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/legacy/LegacyMonteCarloAi.java",
+      "sha256": "456c6111549423858114bd101ea2865854bc96a2f25165fecb2a5130b88df4ae"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v10/RoundTenAiPolicy.java",
+      "sha256": "7affbdb93d222e68ace2a407c1efe180d59dd6a9bf56a6c6e681fb23391e439e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v10/RoundTenContractEndgame.java",
+      "sha256": "c267778a2ecef9281cd61c3cfc015ac70c2e748a4944cda7c03fbc8252ff4abe"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v10/RoundTenLateDiscard.java",
+      "sha256": "0af9ad59798436adb66e395a7618e386c7b1123830bac76c5eacfdb03d06644a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v10/RoundTenMonteCarloAi.java",
+      "sha256": "9c93e9e49bd402a9af0547364ea76fc6ffab8085478d5e3c250a240fede4cf31"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v10/RoundTenOneCardBidBelief.java",
+      "sha256": "520f0fa7e24de45eb1045438dc8064ea8d888e3e592e4c1782bf5e99ad4aabfd"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v11/RoundElevenAiPolicy.java",
+      "sha256": "ca637c27cad08b910e818ad8bc7bdfbabf49aee7ea35e2093f9079bd703bda0b"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v11/RoundElevenContractEndgame.java",
+      "sha256": "dd86dd47deb78dcc9bd885d15a4c5cc24e519b6ffa5ab11f19ca6eac1785f600"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v11/RoundElevenContractGuarantee.java",
+      "sha256": "3f4f3cce1138de178ffbbb87b7983e91c330886580b27cd75337ad97628b59a9"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v11/RoundElevenLateDiscard.java",
+      "sha256": "9f426c3310404223c6c67a9d18a2140c77cb3142b5492f97c006c68013dabea3"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v11/RoundElevenMonteCarloAi.java",
+      "sha256": "40231e832230c2fffdc8996f362fb00d1c4a38031e1fe74c923f93c664adccf4"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v11/RoundElevenOneCardBidBelief.java",
+      "sha256": "71022faa4a76d74f2425cc7312b2c1ea6983f232a90df7817cb51d8d3adf96a1"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenAiPolicy.java",
+      "sha256": "8ec36bc4d011aed795b777162c79828233e77fe9a23de178a2a73612dc4a02d4"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenContractEndgame.java",
+      "sha256": "fc97bb13843b6f8ae414a3fa1c6325ed466cc160010a04c02e49f3dff1915548"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenContractGuarantee.java",
+      "sha256": "fab074581e29063159845ef5855e16fccbd2f9984d43202f187c6f9f094f0160"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenLateDiscard.java",
+      "sha256": "3c25cd6edc41c2fbeba818f7b0622853d40af8a7380b63449de196cae7628da9"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenMonteCarloAi.java",
+      "sha256": "58c6203d3107e67a69c53e37a5c74f6698fced13be36d1d0b0355bb1e09e17a0"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenOneCardBidBelief.java",
+      "sha256": "4e874ba82790206ddd904ef9aac46665317b88b63deae96b09775e50a291d375"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenPublicSalvage.java",
+      "sha256": "427851a1ba1c16839489d530efa26dccadcad79a0b2af1e4e6240d90ae9ab300"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenAiPolicy.java",
+      "sha256": "cf23655654b333c9ffcd500cbb8e33cb12fbfdeac3ecf22d04824ba6122a59db"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenContractEndgame.java",
+      "sha256": "af23c7834e07b3df35226c50c4ce3595486e4d1908c686009d05b2c2f363236a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenContractGuarantee.java",
+      "sha256": "67bc1af2af1daa8af1c88e19d43ca28712c9b123e72e899a84c2ddadae22da37"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenLateDiscard.java",
+      "sha256": "6199301068f3982123cf569c3d797f8d98d240faecba6be1bcaeb4b1e39c681e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenMonteCarloAi.java",
+      "sha256": "0738e6261851b3b91d155bcd111b278b80cc1a5c939b13cc3cbd9a690dafe480"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenOneCardBidBelief.java",
+      "sha256": "5fd98399703be15f70ccfc6465a4ee34b563b5acd026c9f529228af7005b670e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenPublicSalvage.java",
+      "sha256": "b712ce929012f938623efb3ba7ba4a68c4176e93c79c4b4d3b4915a212bef315"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v2/RoundTwoAiPolicy.java",
+      "sha256": "a569300065c8219bb30fa73eb8edae05388925ced70cc532fd642883cb58738d"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v2/RoundTwoContractEndgame.java",
+      "sha256": "c97ff45a3871a57f427e690c974e90d16f9e4afde6814c7b01fad48819f74a2e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v2/RoundTwoMonteCarloAi.java",
+      "sha256": "1c004768c7b3ff72971d6864aa222d5f0a3d5e77ffcdbfe90888f787a4fe637a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v3/RoundThreeAiPolicy.java",
+      "sha256": "aaa0bda4b98225660119950339d021f24f1c956aa39b397839ca353e7568b29d"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v3/RoundThreeContractEndgame.java",
+      "sha256": "d587b9e19ec7a3dcb92f09ba179056c4dac9f1936f2dda61d09a2915da5e1333"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v3/RoundThreeMonteCarloAi.java",
+      "sha256": "1826202a2e90387ce6d2c0c61f8b2b367e5b93b79a3298a4894d2cc8d0383991"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v4/RoundFourAiPolicy.java",
+      "sha256": "6e1fb7d0f105b8579a0f7b4295d0b3abcd9c987eafd7d7f77bfd0e5cfcef3085"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v4/RoundFourContractEndgame.java",
+      "sha256": "1fb701ceca329674510822abac117ddf693ab9d009b6b424866509d69f66a991"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v4/RoundFourMonteCarloAi.java",
+      "sha256": "e133e12746f5d94eeb123583407d0eba0df045562bb1ca62c0c3af7696b92780"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v4/RoundFourOneCardBidBelief.java",
+      "sha256": "322fe9347f3e3c80f652ba49477a8029f5565571fad85379594923283ee2bc9e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v6/RoundSixAiPolicy.java",
+      "sha256": "b73b1444e52084907c2d6d5ac7584bbd8057b9f34f41f597449b46f4430f30fd"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v6/RoundSixContractEndgame.java",
+      "sha256": "5cb3a9e813d081a8b41290b7b115d392b900b666abc26841d0638cf5fd707144"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v6/RoundSixLateDiscard.java",
+      "sha256": "6862ae87b2fd1937477d3fe62a000b6fb659da1180699de20d2ae5a5a7ba709c"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v6/RoundSixMonteCarloAi.java",
+      "sha256": "4571c0d4c5fcb5d4d975bd02a95ee322faf365a649f871fec728aae4c85122de"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v6/RoundSixOneCardBidBelief.java",
+      "sha256": "4e2ace1519f90f67aeadfe24b731107e55645e4d54e471d7e403dcc77f8ee71e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/ArenaProfileReplayTest.java",
+      "sha256": "ec3a5d9711886c61e064308528c85460475153438176761e11dcc246500adc8d"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/RoundEighteenTournamentTest.java",
+      "sha256": "c15444abcd92c99ed1a36c99f7d72838ddf54fb6cefa8987a70be64e57076693"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/RoundElevenTournamentTest.java",
+      "sha256": "30fd552e371d6baa401293c1e0dd7e69bd53a5c1d2ef947faa65128dabd228e3"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/RoundFifteenTournamentTest.java",
+      "sha256": "0b67068e429cb190f34f9055bcb52475c4d3264032e99e0de97ed314ce6ad5ea"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/RoundFourGameOracleTest.java",
+      "sha256": "bc35251e08d18f2ad7f243b965daeb4ddcfa6f57bd997b129d5f2abcd93d8c04"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/RoundTwelveTournamentTest.java",
+      "sha256": "efc1c7a386f8c9ec7139b96f181a39da70ae0ddc30a335d430fae5b1ca7fe9e2"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/StrategyArenaTest.java",
+      "sha256": "78d92943ea6f2669f7a6a1715115e89a145a2bf74669f3c2aba6f4b7f91bf701"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/mining/ArenaLossMiningTest.java",
+      "sha256": "3c5a87a5d6ba3209d561d90289a7443742388f4fc7adc88dc1080825c00350cc"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/mining/ComponentCorpusCollectorTest.java",
+      "sha256": "49d1a6e5ac9eba618e62635c0aae3e254afc9ee87a313838d7f3867b1089e095"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/mining/LossMiningTest.java",
+      "sha256": "bab60df3cd24b439c0ff9268a54abefdbb0fa5238c60804d00a8176a3fdf62d0"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/reference/AcceptedBaselineViews.java",
+      "sha256": "935165d75779e249bcd15caf63b202bbb7d9b9af3ea8428f1967a4982e6ce062"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/reference/FrozenContinuationContractTest.java",
+      "sha256": "542e1a2d4e36067d92b767135b737866933e36df7e98f981095d2549b7d02e5d"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/reference/FrozenV8ParityTest.java",
+      "sha256": "f577f7278fc4b08e7a522aa4290ad5ae600e9f8bbd2dd8086605915f9e969605"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/reference/LearningBaselineOptionTest.java",
+      "sha256": "9ce9f26605cb9ca326a02586ae15c2c2e36c1952618ae94b75642ad5b4ec50d1"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/reference/LegacySimpleHardReference.java",
+      "sha256": "d4f8e90ddbdccaee8923b7d94311bd3b7ff25f0716ffd60e7a7767a39724e07d"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/reference/RolloutPolicy.java",
+      "sha256": "fb188db549ed441eec748d329a17ae2d6d02753bdfcaad963625c982af12962c"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/reference/RoundThreeBaselineParityTest.java",
+      "sha256": "1d6f3ec3f6d3f0134d31bf5f9e7e6d0d660b0e242dd27ea9ae78ea13e41f6bfb"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/reference/RoundTwoFreezeParityTest.java",
+      "sha256": "ff9f1804d14aedce36d841378a94156edfdfb616b43d1735501ec3facda9c68e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/regression/RolloutPolicyRegressionTest.java",
+      "sha256": "2faa9e38faf74be7e5d53b20bd3a1250173cbf37ac0f83e99120028607fad554"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/regression/SafetyPlanningCasesTest.java",
+      "sha256": "32851b1a02d7094678b97108246e1a83a4d7e19077833f522a97a79905d1e583"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/AiTournamentTest.java",
+      "sha256": "8d155ce3e78601637f3cd9b311f86fbbb2b8126c52869d5fa107871e41a83531"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/AiTrainingTournamentTest.java",
+      "sha256": "7c0d0f67139d9cb89e78ba8d70094b31a0e1fa787fd50a2a389edb40e69e0fda"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/DualLearningTournamentTest.java",
+      "sha256": "1c9827ddb5db0667eb33467969377cceca0cb524bbb9a85f362c6b5ff5e01215"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/RoundFiveTournamentTest.java",
+      "sha256": "2f692cd6d5cc4dd7d28d1a4bab1d10de327ceb75a6cdcedcafc0da8579e158ce"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/RoundFourTournamentTest.java",
+      "sha256": "c113be84e87b09003915489bdc124dfe5fc952a9b3c59debbfd663a9fe55d0df"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/RoundSevenTournamentTest.java",
+      "sha256": "302d8de7c7e0a14c79fbabfd68db2237c795b6c5bb23314a057d8af6d85fc7b9"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/RoundSixTournamentTest.java",
+      "sha256": "9ddfa2b9139d2578ac2f2447b47ec8f2cc62acfedc49a34565e841da52f9babc"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/match/ObservedOriginalReplayTest.java",
+      "sha256": "9d6d38ad1fd3bfc97ec692eaa24998a997b7105da2105fae2abbfc818eccaf3e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/match/OfflineAbcModeMatchTest.java",
+      "sha256": "a39f11fcfb32edcfaa5119bc957352fd47999599b967f94409c54b7344adfc1c"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/match/OfflineMockMatchTest.java",
+      "sha256": "8244f0f0269af3f5d1a4ccf9adfe35414a94fd5b2b67c9c6770d80dcc3c2a2ea"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/match/OfflinePerspectiveMatchTest.java",
+      "sha256": "a0a4ec24df23e57b5c4826083c6cf42672d14653f1e9f4777786b3f457dc0fef"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/match/OfflineStrategyProfileMatchTest.java",
+      "sha256": "b79228c41617c44d7505ac7e1c8ee86ca33565660ce32b9aedbef246c2c7cd8a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/model/CardPresentationTest.java",
+      "sha256": "75db03b3b1a3d1220710fe47acbac359e09fe7f0744fc52e0c8da23efe43cfc2"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/model/RomanianStreakContractTest.java",
+      "sha256": "6975b8828f6c3937de6dd27707822b301f1457edb350724f8c421c715c228ac3"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/player/PlayerNamesComponentTest.java",
+      "sha256": "2b7e71b728234aea5c98bee61bc01e2c9f436bbca1b6747b5a973bf1d1ccba3e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/research/bidding/BidEvidence.java",
+      "sha256": "6d3ba6a94405168d22e78cb539b406332ce7a50846019c54229a9eacdc995cee"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/research/bidding/BidEvidenceTest.java",
+      "sha256": "e1e18b7bc8f71992971f3e352c255e1b7044d5782702ace23e632aa991b73dcd"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/research/bidding/ContractPressure.java",
+      "sha256": "bb02a37775f2ed1b4784f4b0dd0fa053f87d73861970e8fa0d146910a3cad754"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/research/bidding/ContractPressureTest.java",
+      "sha256": "c7aeaf9cd2e1da491b81a81a02ca936b5c57135b89df3f5f75e9e48507489b23"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/research/bidding/OpeningBidEvidence.java",
+      "sha256": "487c8801d1bc9bfd3adcf91b600661f1f5b7508bc83c9e00c289f121f86892dc"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/GameRulesBoundaryTest.java",
+      "sha256": "08fc0e56b00cf7dd504c923cf7aba17c3f57e2a6e5a241a80e97452bd6ea11f8"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/GameRulesTest.java",
+      "sha256": "e3f534f0b0af90fc5bc45a4f23e63bc52ad4342ce29739b1c91f6da18180f6da"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/HowToPlayDocumentationTest.java",
+      "sha256": "2410e8511b51a3243ef78d916309126ddce1510e75e951ad569d9f597da0154d"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/OriginalInstructionsContractTest.java",
+      "sha256": "7e22ddf5ad1ece3b3b68c26bb34a3311f4e4791d62fb80fc3c77bec32b50121f"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/OriginalVariantContractTest.java",
+      "sha256": "4be4b8c25b4e970ad3a0d3da3d77a6cad3dbe77f227760c2dc5d6431cb6be405"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistExhaustiveTest.java",
+      "sha256": "92013ce169cac10f3126b03fd11c0118389a1aa161873116c7d98cec960feb4a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistModelTest.java",
+      "sha256": "e782fec1923fb89cd6f5504693da4fc1409d3df3900b52eb6dbea2a9752c1e90"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistRulesTest.java",
+      "sha256": "2ce784bfcbd457923e3979b52854542de3866371a2426800030001cc31697b68"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/DocumentedDealComponentTest.java",
+      "sha256": "6f41999a6c91748f249e3cd365b01739366b114834dedac40520543a40133bb8"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/DocumentedScoringComponentTest.java",
+      "sha256": "e1a97404b3864f8abc7aaf1cc85d3d1bda4bd4efa8ab0ad9c8906742f59ff95e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/DocumentedSessionComponentTest.java",
+      "sha256": "2f2bac66abe93c62e1ec4e90f3d82b2be407bf35fb244d24f2b1cedc86b8c390"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java",
+      "sha256": "df6320be21a01564a29a3d4a839508057b5955c1d001e87cd2fadb9c44e5da9a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/scoring/RomanianScoringUnitTest.java",
+      "sha256": "3c8ebb0c20bf10e1f6d4e7daa6fb08058baa85549f1a5b7e9f769f61ea500a7d"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/scoring/SymmetricSeriesComponentTest.java",
+      "sha256": "23a67f45b0f2176a8ae6cb6be63fda94d79dc875d5b38f30782b6d9ddd6df9af"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/scoring/ZeroMatchScoringComponentTest.java",
+      "sha256": "900051cbb97c376da1fa94950f0035d32dd2f11f529be4e011bad36be3072926"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/CheckpointHistoryAuditTest.java",
+      "sha256": "d88d654a69df284fb79f6af072fa2c1d2d4557f68a8ad2709572486943e0cef2"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/GameCheckpointIntegrityTest.java",
+      "sha256": "0cfa79a34a437e09d09246dd9978ac02891cb358623edc4bf4b026d3f994d4c4"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/GameCheckpointRejectionTest.java",
+      "sha256": "20b82aff81db969bdb6ea0f5d78dd4077d868c294ac7915179ad8b59250612c3"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/GameSessionTest.java",
+      "sha256": "5f7583995fcfdccf599736ec16398092d3c00ecd6390b97345a8c1a9f3002f51"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/MatchSummaryTest.java",
+      "sha256": "e1dfc004de28a83624fc4e3686c305dfc1d38af30f287cfcc5aba727d7f9eca0"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/RomanianWhistSessionTest.java",
+      "sha256": "94c6bfc5dbd09206b323978e580cd9574bb7155aaa74f823b681dae77075fb54"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/ScoreHistoryInvariantTest.java",
+      "sha256": "c40f8aca0360cf0da3641c4ef09cc0116e5e1bdcbeae4545993df456ec96c9d7"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/ScoreTranslationRegressionTest.java",
+      "sha256": "56b0f0e3974c504cb6a415f2101ed6492cff4e24da35f22ce248e8ab20527129"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/CapturedRegression.java",
+      "sha256": "fab2b40c0240e2b7c17fbb0fb88c88de6f8f56ecac5c8bc884f3593d1609729e"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/ForcedContract.java",
+      "sha256": "d0570477d51b2ade7bc9d228b2ae608fc716b399d8a078c0a2684c0171df0ad8"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/OriginalVariantModelTest.java",
+      "sha256": "dd64227cde9dd6252908eea1bda3ab489958e37c02c91f870910b2740bd86dc7"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/PublicEndgameOracle.java",
+      "sha256": "a311224810c686e6a8bf3d3ad364d6bb3b962d10a907bf788d4c1f327d7f823b"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/RoundFourGameOracle.java",
+      "sha256": "4876ee0837bcf326958beb518cf57dbce8128d3dad815b3862fc6626a4febe60"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/codec/ObservedPositionJson.java",
+      "sha256": "2b1e73371795bf2362a8e70896309426ad9887afb017903e2753fea3095b4d72"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/codec/ObservedPositionJsonComponentTest.java",
+      "sha256": "2149a19529b1149c8599cf38d4afda8da9ae6b0d76bc4465d6ffcbcf9354f39c"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/match/OfflineMatchHarness.java",
+      "sha256": "922ae2b61317be4305f7733c5041ce8193e460a04e4265c2e59c7529d8887e7a"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/match/PlayerObservations.java",
+      "sha256": "71b2fb4d5d2c88697d2e301b70bf4ce3141062c8729f98c7546c9bfd54317e1b"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/app-help/romanian.txt",
+      "sha256": "3df29c4d66124b120281bb8c03d8ceab580b70bb8e67381d504455e19c7ddbf7"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/arena-replay/factorial.json",
+      "sha256": "1de0c8b968301d6ec8ae3fb4ed86e3cdda51ccfd8436311a146c65ba7dda128b"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/arena-replay/mixed.json",
+      "sha256": "796df855919c55b0b2168faf6be9a106e123a08e7c2bb18cd0288785789005bb"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/baseline-v8/snapshot-seed6700-seat0.json",
+      "sha256": "a137f4843eb72621228a85ccafffae617bb4fe0e4fada8db49b3a1bb83ece85b"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/bid-forecast/promoted-master-losses.json",
+      "sha256": "c94796def0e5b20017e0f9dab2d3c2d94757f0389c3e181c33d4fb0f566e855b"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/contract-certificate/cases.json",
+      "sha256": "dcbd8a224e7c9db30211a8f24899ea0b31d9e65c681b7866f459683012b37252"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/forced-contract/mistake-001.json",
+      "sha256": "128c02b7ca9e9664966a4297de0850111bde707317ab1d1d17c6a7b2d7c0fbd1"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/forced-contract/mistake-002.json",
+      "sha256": "c9ab13978b2cafde2388ae1f4852a4440fc3528870e03350fa3bb5df6017c51c"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/forced-contract/mistake-003.json",
+      "sha256": "d777651dfe16026e81cc5909d916e83498b259eac23e88b002187c6fe0d4c978"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/forced-contract/mistake-004.json",
+      "sha256": "aac47086bb8791e994ed5b31f9ffe5d748ce549fa8225f5c3754b62c92f80830"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/observed-late/observed-miss-006.json",
+      "sha256": "eec4d8ebf7c517f04871a38e4993d6124670eaafd8f0715b7ff7e96a2d41b93d"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/observed-late/observed-miss-019.json",
+      "sha256": "6daa2376c99a76511d86ac3682a1806b8fc516ac23225f439f8a7aa5aba3e0fa"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/rollout-guide/forced-loss-retained-trump.json",
+      "sha256": "68b13d3eea830c3b3b334cabe555ef61392968271a0a6dc4843b950ecab1dacd"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/rollout-guide/low-card-covers.json",
+      "sha256": "997c4515086ea2caef00d80ae85c5e629fe5ad27ec0e0615a67dca2b9ecc9041"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/rollout-guide/two-trick-zero-contract.json",
+      "sha256": "27d27b958188abfad131833b2fa6a3f85e90baa35d3952af89d8d8c0a5bd91a5"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/score-invariance/cases.json",
+      "sha256": "b45a56420eae03a889f251ab6110be6b104926b41d1f78a31f901580716a2757"
+    },
+    {
+      "path": "whist-lab-app/game-core/src/test/resources/regressions/small-worlds/cases.json",
+      "sha256": "ec246242d4c2351bff5dca26a1de60059660904ba947434e5177c9bbfcafc46e"
+    },
+    {
+      "path": "whist-lab-app/gradle.properties",
+      "sha256": "5a7e0fd5a51720a4a83628eb49d9b942c11c885cd29f5302a03a7c5819c4dcaa"
+    },
+    {
+      "path": "whist-lab-app/gradle/app-component-collections.gradle",
+      "sha256": "1fbb0a27d3306cdf6cc6ee0883e2bf5065d3b62a2fc429c7749079da6eff7f36"
+    },
+    {
+      "path": "whist-lab-app/gradle/component-audit.gradle",
+      "sha256": "1a37523f1c6a39f2c990e2596d7b8a1c9767c93f6ee1a067c35216689a9e0543"
+    },
+    {
+      "path": "whist-lab-app/gradle/quality-inventory.init.gradle",
+      "sha256": "5f91592a7000c66752f2a2ce3b9b914e1c324e0bbb6a22a48e5a82b520b4cc1b"
+    },
+    {
+      "path": "whist-lab-app/gradle/quality-tool-classpaths.init.gradle",
+      "sha256": "768ddf9aee2be612e0c87e339b0c441b5a74a01867b2dcca9cbe2442c3eb751d"
+    },
+    {
+      "path": "whist-lab-app/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7"
+    },
+    {
+      "path": "whist-lab-app/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "5c0c1bb89c2c1dbefd1494435dd493cc5c73f07383ea0ff85dd7ed14378d5838"
+    },
+    {
+      "path": "whist-lab-app/gradlew",
+      "sha256": "0367e8c7d789376a26af723e17b3f05cb09f07361da0ac0aef75d4693c42b001"
+    },
+    {
+      "path": "whist-lab-app/gradlew.bat",
+      "sha256": "d539676c48b596afda64c963ec8f7ee56c7b3fe7e3b81d1dbe2d1a1e3dd9e9f8"
+    },
+    {
+      "path": "whist-lab-app/ios-bridge/build.gradle",
+      "sha256": "2ee956bbb78b28abcb9ac45276a1956e8719d2ad63f8055409bb4df96900da03"
+    },
+    {
+      "path": "whist-lab-app/ios-bridge/src/main/java/ro/whistlab/ios/WhistGameBridge.java",
+      "sha256": "40ce4ed02f3d16404ebfb207b1f0b4885aa2696cb820700832279d1240b35bbb"
+    },
+    {
+      "path": "whist-lab-app/ios-bridge/src/test/README.md",
+      "sha256": "8d0519182b0f455922874efd5606f72441f1da998d355360f5b772de1cabc92c"
+    },
+    {
+      "path": "whist-lab-app/ios-bridge/src/test/java/ro/whistlab/ios/WhistGameBridgeComponentTest.java",
+      "sha256": "3a5ff0b2a6a0c2c015a47d0f9c0569930f161c4fa0a443267f1f736d187b2d34"
+    },
+    {
+      "path": "whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json",
+      "sha256": "93a15a6f2ba7af91427630efe69b3d8a9b704eb132976760a177c7aa37595e23"
+    },
+    {
+      "path": "whist-lab-app/settings.gradle",
+      "sha256": "147a4dc87a91ea8251466eb09833a637e5200363dd85d3e6a18adf061db985ff"
+    },
+    {
+      "path": "whist-lab-app/test-audit/README.md",
+      "sha256": "63b02f9f481c5363159fe065525d5e52444f553cb9c0a03e800d3319b0858c24"
+    },
+    {
+      "path": "whist-lab-app/test-audit/build.gradle",
+      "sha256": "52819104256fdea79985c5fee9d01b3a30d08932d91fa1430f384441dceac542"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/test/README.md",
+      "sha256": "13b43a68d4870e559b00e9b57f6301feec5ae1155aab991e9d2c68a7e2148ffb"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/test/java/atf/gradle/audit/BridgeCases.java",
+      "sha256": "4727cddfc09f9d080635aca7ab8b3f27bb88bd91d102fd66854f1e4c9a5344cf"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/test/java/atf/gradle/audit/GradleAuditBridgeComponentTest.java",
+      "sha256": "8032013b67aa84b5140a3338ff1047ab9b719064f85b0079346a5f2f582fb17f"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/test/java/atf/gradle/audit/matrix/ExhaustiveMatrixChecksComponentTest.java",
+      "sha256": "7e7da7a25a0d702847bd5bada88264beb6e2b2f3bed2c1c765d7687accd9ce55"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/README.md",
+      "sha256": "8b6474840d044f71ae89f0198d4f6c75238197805e840e6fcd74dfc76e74ce40"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleAuditRule.java",
+      "sha256": "7f5980f44ebf3e34ee25a4e789d4c13e153b407fa47750956a03cd2428e1e978"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleAuditedTest.java",
+      "sha256": "719f21055cb38d71a3f522fdbc0b40910606e09318dd99a6e07aac94c4e2565c"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleInputs.java",
+      "sha256": "b7853eb44dd2e616dfc825cbf41352491e7a44002d948b698d34e3955d8ce192"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleIntent.java",
+      "sha256": "6669282a156990c85c8edc9ec3316bb21972d2feefbc9598878cb3824b14d0b9"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradlePublication.java",
+      "sha256": "b15e14d7db4b9e65819a3b659b722badb641a0b9e1d66f6fb9e776033b7775f9"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleReport.java",
+      "sha256": "84aaa08cbf9a6a418e832572817c904adf75e7100593eaddfb7f4bdc2c175f10"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/assertions/GradleAssertions.java",
+      "sha256": "9511423ba1e1e35b18d00aba7538a0d445faa708e34aec5f8d3344675c3c04e7"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/input/CapturedValue.java",
+      "sha256": "97d7e9d9c37a6a5a14c44a0b89cd29e2af177ffc13b445abaea0b85a6f2f4947"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/matrix/ExhaustiveMatrixChecks.java",
+      "sha256": "ac3effeac54b30df096bb82edd5a94dafc60428fa479957901114ca7a5d433b9"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/verification/CapturedPngVerifier.java",
+      "sha256": "f8e7f2a74adefb446f180d2c8798acd40e66f3fd0c5bb18119062bcad3d6e7c1"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/verification/GradleReportVerifier.java",
+      "sha256": "f11c81a0682f8fd23b2f0be9655bd63d55960642348d105a9731cf445545dcc5"
+    },
+    {
+      "path": "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/verification/GradleTaskCheckpoint.java",
+      "sha256": "e0cdff1a11ccfbe1422b57a51818a0e879e6c08fdd09557bde01578f9215c7f9"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/README.md",
+      "sha256": "161f9a8a235083eae98013c2d1313a2b8fbcdd79444aaf5a612a058489d968d0"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/achievement-catalog.gradle",
+      "sha256": "c84354a550f956d281d14c9e49e5efff41b27a656e1f132a080cdfc4e5b98291"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/build.gradle",
+      "sha256": "fe1fddc16918dd1e3b8f0cd70c5b6a9c9da434803669b34d64649f5580735530"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/achievement-rules/whist-achievements.yaml",
+      "sha256": "5f79e90faddd7c5919af68888fe7d66968a7ece8f4de11112734e2f16426009e"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/WhistAchievementCatalog.java",
+      "sha256": "cd8eb9dde3e41a864816466607505b240a0923fdf3d28da9490bdf6f5120dc81"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/WhistAchievementCodec.java",
+      "sha256": "5d67b15a54306852974aa5aff798a0fde1a94478e53826cc6c3e37324724fb0d"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/WhistAchievementRepository.java",
+      "sha256": "89986adc6ecc89be1d77e8622045f7550589d7966871fb911a0da3db2bf114ee"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/WhistAchievementState.java",
+      "sha256": "57a8edb629ca181c89640b140dc6f3dd2955202a211119776299db688102eec8"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/WhistHandFacts.java",
+      "sha256": "7376690ffe08afa9450f1e72a2660a24b9bacffaf351f8617de3d2aa7acc1b3a"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/WhistMatchFacts.java",
+      "sha256": "ddc324f3f766d48c0aa6d66b1c90bd8759c0b9bd9bf75fcea32d332724256236"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/presentation/WhistAchievementPresentation.java",
+      "sha256": "3715a77e88cb41d8a0ad16e38d834bcb62c657b4dddf414f9c2b08df31e17cbd"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/animation/TrickCollectionRequest.java",
+      "sha256": "85f5afff96a80f0fdba76c996635b9cd21fbc3b2c2679ded353bc6c38931cb88"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/bidding/BidGridMetrics.java",
+      "sha256": "5c4a60de054a9ab171e4defacca7717581a1b51394c9b119be77aae8fba97dea"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/bidding/HumanBidSelection.java",
+      "sha256": "628d0feb47491afe7cd12b678ad4edaeb1090ed4d6b99281d1706b738c214a3d"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/cards/CardFaceMetrics.java",
+      "sha256": "e58a1c5a950b26f3eccf215bbe9c92ca038c93504e71d6612e53527eb2f77f9d"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/cards/WhistCardFace.java",
+      "sha256": "7f990edce63c56b9828c82f50d6efe38a4d3c916e2b2e32f1de9060635b8b6c8"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/hand/HandLayoutMetrics.java",
+      "sha256": "f012ca123763d021eed2ec596a8cf10d9a78f78ae04388a14dec80a243c833df"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/highscores/HighScoreCodec.java",
+      "sha256": "66da0129b0863c8a3d3b54ad25130330f6d750d42a10b24795667a5cd9cd728b"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/highscores/HighScorePresentation.java",
+      "sha256": "862f63d2556b6967afd8e1685eaabec9afaf3817cb64aa7e101a6cf0c5ca2a67"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/highscores/HighScoreRepository.java",
+      "sha256": "25417ea1e5cf106fe99375f6c46016498615e091b986ebb4c2d4377d7253bbea"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/highscores/HighScores.java",
+      "sha256": "0d913e3acea96e16cb9514c9aef4607306464466d194634edb20467a46ce810e"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/localization/WhistUiText.java",
+      "sha256": "c09f364faf63d5dd4bd0fd0fe27b7b833ddbf1c075bdbf1f97e9bc7599b9bfb9"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/persistence/GameCheckpointCodec.java",
+      "sha256": "b6c12e257ff356731ff3bcecf6ba93d051b9d3f27c522221f0e7212380e2b70a"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/persistence/SavedNumbers.java",
+      "sha256": "d024283260ada1e630d6c119ab7e1998e827dac3daac86e714cbaa0a2ca3159b"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/score/ScoreHistoryColumn.java",
+      "sha256": "a905c638b2590f0a1fa4558a8d094d87afb5b3aa969d2922beef3e291a8a641b"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/score/ScoreHistoryTable.java",
+      "sha256": "85349853058bbb1cfd58304e0c68bfd739525c91130cf0e71c000e143e009108"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/score/ScoreRows.java",
+      "sha256": "84ef01dd2116424f261ba9ee3ab76de6213c968407d2fb8af4ea8ef0d7339c88"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/screens/MatchSetup.java",
+      "sha256": "8491584435ad53af395429bb7a5e9f0eba90a83d705ba642cb082656ac749433"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TableLayoutMetrics.java",
+      "sha256": "6f5a3da88d50cab99c4cbbcdeef812aef8858b4985d961e2dc10803e85ccdfe1"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TrickCardMetrics.java",
+      "sha256": "56e26b9d4358cc4ecddf97f91e947da2d1073d14245626d4f2ae37e3d5625be0"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/content/WhistTableContent.java",
+      "sha256": "f9aabffdcd137fd032a6006bbd179bfc028cc451750752ad5a446da99d704672"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/theme/GameHeaderTypography.java",
+      "sha256": "614e5def04a456233908eaf819632cf87bd4b3250fe4792e06075b7816e2fbb5"
+    },
+    {
+      "path": "whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/theme/TrumpTileStyle.java",
+      "sha256": "0011ab1acb1f619bf652a5cd0596a3c5d68f01cd3f9e07e193416420e0af1f56"
+    }
+  ]
+}

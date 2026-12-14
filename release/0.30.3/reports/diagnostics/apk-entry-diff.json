@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "baselineVersion": "0.30.2",
+  "candidateVersion": "0.30.3",
+  "comparedEntries": 42,
+  "changedEntries": [
+    {
+      "entry": "AndroidManifest.xml",
+      "previousSha256": "2842732231b1b0daf4718c8b07ebb09b7cb9109000d380c098e8f6cabf40369a",
+      "candidateSha256": "dbc2fd520338f144613fb85902574f28032d1a60b387e129535162ce1dbc93a8"
+    },
+    {
+      "entry": "classes21.dex",
+      "previousSha256": "e562aea23f1416a1b8a6d8e78bc966b219deaccce4faffaef68efe4d3f95405b",
+      "candidateSha256": "ec7017be38175bfafbd98e67c7f5d311d49e7d0b8d02a862acab9d419abddec4"
+    }
+  ]
+}
