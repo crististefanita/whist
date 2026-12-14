@@ -409,7 +409,7 @@
     "atf-tests/tools/prepare-android-e2e.test.mjs": "ac79b21d0b3ff2af154c6c317b14b3686f6ddb60db7f94f934e3dcd0c29e0530",
     "atf-tests/tools/prepare-component-reuse.mjs": "6802dba90bd5a6c0eb4084e7ac6b45341839a210150579269443662b8881c124",
     "atf-tests/tools/prepare-component-reuse.test.mjs": "43569b0deea7343939babf37c67b4392f9f62b897c41ab642a49dbc240bf40cf",
-    "atf-tests/tools/publication-audit.test.mjs": "c954f3c56d4b74f0cbf9e7291ffff0e7d20c5db6aa62d1321f2fec4af6187eb9",
+    "atf-tests/tools/publication-audit.test.mjs": "7f7e3e70af7cc7fac7774ff7102eb5b66f2f2c88147bb59868bd993889b8c88c",
     "atf-tests/tools/publish-github-release.mjs": "fbac38b935d763086e69bb91927d0d638eae1b232b0d0cf16582aa0dee30b0fa",
     "atf-tests/tools/publish-github-release.test.mjs": "814ffed23cb6d6b46178c0a03ab3256a5845cae809fc000565bd89a1d7071f79",
     "atf-tests/tools/qualification-costs.test.mjs": "1fcadec702bfcb2a85af072ce68f5e48ea0133bea45dbd082f270b074210ace2",
