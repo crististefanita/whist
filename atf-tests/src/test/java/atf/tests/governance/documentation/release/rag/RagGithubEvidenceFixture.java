@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -126,7 +127,7 @@ final class RagGithubEvidenceFixture {
         var command = new ArrayList<>(List.of("git", "-c", "core.autocrlf=false", "-c", "user.name=RAG fixture",
                 "-c", "user.email=fixture@example.invalid"));
         command.addAll(List.of(arguments));
-        var result = CommandProcess.execute(command, project, Map.of(), true);
+        var result = CommandProcess.execute(command, project, Map.of(), Duration.ofMinutes(2), true);
         if (result.exitCode() != 0) throw new IOException("Git fixture failed: " + result.stderr());
         return new String(result.stdout(), StandardCharsets.UTF_8).trim();
     }
