@@ -4,18 +4,19 @@ import {parseArgs} from 'node:util';
 import {androidExecutionProfile, e2ePaths, scenarioFor} from './android-e2e-contract.mjs';
 import {readE2eEvidence} from './android-e2e-evidence.mjs';
 import {verifyNativeSourceDocument} from './android-e2e-provenance.mjs';
-import {assertAncestor, commitId, gitBlob} from './git-snapshot-blobs.mjs';
+import {assertAncestor, catalogPrefix, commitId, gitBlob, gitCatalogPath} from './git-snapshot-blobs.mjs';
 import {catalogVersions} from './github-release-retention.mjs';
 import {verifyReleaseGitPayload} from './release-git-payload.mjs';
 import {digest} from './source-input-identity.mjs';
 
 export async function auditRetainedRelease({repository, reference, version, flow}) {
   const retainedCommit = commitId(repository, reference);
-  const catalog = catalogVersions(JSON.parse(gitBlob(repository, retainedCommit, 'release/index.json')));
+  const catalogPath = gitCatalogPath(repository, retainedCommit);
+  const catalog = catalogVersions(JSON.parse(gitBlob(repository, retainedCommit, catalogPath)));
   const selected = version ?? catalog[0];
   if (!catalog.includes(selected)) throw Error('RETAINED_RELEASE_NOT_IN_CATALOG:' + selected);
 
-  const root = 'release/' + selected + '/';
+  const root = catalogPrefix(catalogPath) + selected + '/';
   const manifestBytes = gitBlob(repository, retainedCommit, root + 'release-validation.json');
   const manifest = JSON.parse(manifestBytes);
   const release = manifest.release;

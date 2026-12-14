@@ -50,7 +50,7 @@ $receiptFile=Join-Path $build 'component-maven.json';Write-AtfComponentJson $rec
 function Point($Directory,$Workspace) {
  if(!$Modern){Write-AtfComponentJson (Join-Path $Directory 'component-workspace.json') @{schemaVersion=1;path=$Workspace};return}
  Copy-Item $manifest (Join-Path $Directory 'source-inputs.json')
- Write-Fixture (Join-Path $Directory 'release-inputs.json') (ConvertTo-Json -InputObject @(@{path='release/index.json';sha256=('f'*64)}))
+ Write-Fixture (Join-Path $Directory 'release-inputs.json') (ConvertTo-Json -InputObject @(@{path='artifacts/index.json';sha256=('f'*64)}))
  $snapshot=[pscustomobject]@{source=[IO.File]::ReadAllText((Join-Path $Directory 'source-inputs.json'));release=[IO.File]::ReadAllText((Join-Path $Directory 'release-inputs.json'))}
  Write-AtfComponentWorkspace $Directory $Workspace $snapshot
 }

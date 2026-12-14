@@ -47,7 +47,7 @@ export async function inspectCheckout(project) {
   const ignored=gitFiles(['--others','--ignored','--exclude-standard']).filter(name => !deleted.has(name));
   // Ignore rules cannot hide implementation within a declared source owner.
   names.push(...ignored.filter(name=>declared.some(prefix=>name.startsWith(prefix))));
-  const files = [...new Set(names)].filter(name => !name.startsWith('release/')
+  const files = [...new Set(names)].filter(name => !name.startsWith('artifacts/') && !name.startsWith('release/')
     && (extensions.test(name) || name === '.gitignore')).sort();
   const diagnostics = [];
   for (let start = 0; start < files.length; start += 16) {

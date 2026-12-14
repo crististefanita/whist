@@ -18,7 +18,7 @@ public record ReleaseFixture(Path project, Path folder, ObjectNode manifest) {
     public static final String VERSION = "1.2.0", CASE_FILE = "TEST-example.Game.xml";
     private static final ObjectMapper JSON = new ObjectMapper();
     public static ReleaseFixture create(Path project) throws Exception {
-        Path folder = Files.createDirectories(project.resolve("release/" + VERSION));
+        Path folder = Files.createDirectories(project.resolve("artifacts/" + VERSION));
         var manifest = JSON.createObjectNode();
         manifest.putObject("release").put("versionName", VERSION).put("apkName", "WhistLab-" + VERSION + ".apk")
                 .put("apkRelativePath", "WhistLab-" + VERSION + ".apk");

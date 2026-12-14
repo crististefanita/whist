@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 import {componentInputMap, digest, inputFingerprint, readApkArtifact, regularFile, strictJson} from './evaluate-release-rag.mjs';
-import {assertAncestor, commitId, gitBlob, readGitBlobs, trackedEntries} from './git-snapshot-blobs.mjs';
+import {assertAncestor, catalogPrefix, commitId, gitBlob, gitCatalogPath, readGitBlobs, trackedEntries} from './git-snapshot-blobs.mjs';
 import {verifyReleaseGitPayload} from './release-git-payload.mjs';
 import {applyEol, eolRecipe} from './git-snapshot-eol.mjs';
 import {syncLocalRelease} from './local-release-sync.mjs';
@@ -97,7 +97,7 @@ async function verifyPublication(repository, candidate, manifestDoc, verdictDoc,
   assertAncestor(repository, manifest.source.sourceCommit, evidenceCommit);
   const qualifiedTag = manifest.publication.state === 'PUBLISHED'
     ? qualifiedLocalTag(repository, version, manifest.source.sourceCommit) : null;
-  const releasePath = 'release/' + version + '/';
+  const releasePath = catalogPrefix(gitCatalogPath(repository, evidenceCommit)) + version + '/';
   if (digest(gitBlob(repository, evidenceCommit, releasePath + 'release-validation.json')) !== manifestDoc.sha256)
     throw Error('CLEANUP_MANIFEST_ABSENT_FROM_PUBLISHED_GIT');
   const {apk, sidecar} = await readApkArtifact(candidate, manifest.release);

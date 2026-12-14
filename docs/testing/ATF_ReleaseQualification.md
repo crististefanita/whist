@@ -53,7 +53,7 @@ flowchart LR
 
 ## Qualified catalog context
 
-Before execution, modern receipts pin `qualificationContext` in provenance, checkpoint and root run. Its identity is reconstructed from the source-manifest SHA-256, complete release-inventory SHA-256 and recorded hash of `release/index.json`. Restart rejects missing or foreign context before reusing results.
+Before execution, modern receipts pin `qualificationContext` in provenance, checkpoint and root run. Its identity is reconstructed from the source-manifest SHA-256, complete release-inventory SHA-256 and recorded hash of `artifacts/index.json`. Restart rejects missing or foreign context before reusing results.
 
 Seal the candidate manifest, release notes and immutable audit commit before advancing the published branch. Evaluate the original qualification context first; after publication, observe the live catalog and downloads separately. Reconstruct the qualified source from Git and repeat the check from its saved recipe before deleting staging data.
 
@@ -131,7 +131,7 @@ Start with the main report and qualification status. Keep details schematic, wit
 ## Public README contract
 
 - **Public README:** the main page advertises the current version and direct download. SHA-256 stays in manifests and evidence; RAG separately verifies that the link identifies the binary.
-- **Candidate:** `release/index.json` retains published editions and may declare `candidateVersion`. Check README consistency with `release/candidate.json` in `PREPARED`; use the [branch test channel](../platform/ATF_AndroidDelivery.md#distribution-through-github) for access before qualification.
+- **Candidate:** `artifacts/index.json` retains published editions and may declare `candidateVersion`. Check README consistency with `artifacts/candidate.json` in `PREPARED`; use the [branch test channel](../platform/ATF_AndroidDelivery.md#distribution-through-github) for access before qualification.
 - **Promotion:** after qualification, move manifest and evidence into `release/{version}/`, update `currentVersion` and `versions`, and remove `candidateVersion`. The README belongs to the source fingerprint; a later link change requires reevaluation.
 
 - **Status:** `PENDING` means unexecuted; `SKIP` or abort records an actual invocation outcome. Preserve `FAIL` and publication errors with their qualification impact.
@@ -290,7 +290,7 @@ The read-only verdict neither commits nor publishes. After `READY_FOR_HUMAN_REVI
 
 1. Compare candidate inventory with qualified snapshots, including new files and exclusions; confirm same fingerprint and a clean Git tree containing exactly qualified sources.
 2. Commit the sources and push the commit to `main`. Create the version tag on the verified commit. The build and the manifest must identify that commit and the same qualified APK.
-3. Publish APK and checksum through the declared channel. For GitHub, use [resumable publication](../platform/ATF_AndroidDelivery.md#resumable-publishing-on-github) and retain its run journal. Update `release/index.json`, catalog and main README so version and direct link identify the same artifact.
+3. Publish APK and checksum through the declared channel. For GitHub, use [resumable publication](../platform/ATF_AndroidDelivery.md#resumable-publishing-on-github) and retain its run journal. Update `artifacts/index.json`, catalog and main README so version and direct link identify the same artifact.
 4. After the push, read the README from the repository, extract the link shown there and download the URL in the mode declared by `publication.accessMode`. For `AUTHENTICATED`, use a GitHub account with access and record only the fact that the download was authenticated, the URL, HTTP 200, byte count, SHA-256 and CRC. Do not retain the token or headers. For `ANONYMOUS`, download without cookies or authorization and record verification of the page and checksum separately.
 5. Record publication and download evidence in the release dossier, commit and push the evidence, then read the README again and download from that exact link using the same declared access mode.
 

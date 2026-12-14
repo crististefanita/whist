@@ -8,7 +8,7 @@ This register tracks local test infrastructure and component evidence. The [Test
 
 ## OPS-01 Release identity in the live checkout
 
-Closed. Both live branches and the downloaded 0.30.3 APK agree with the catalog and signed digest. [Download evidence](../../release/0.30.3/reports/distribution-verification.json) · [Recurring verification](../platform/ATF_ReleaseRetention.md)
+Closed. Both live branches and the downloaded 0.30.3 APK agree with the catalog and signed digest. [Download evidence](../../artifacts/0.30.3/reports/distribution-verification.json) · [Recurring verification](../platform/ATF_ReleaseRetention.md)
 
 ## Test kit concurrency
 
@@ -51,11 +51,13 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 | Observation in 0.30.3 | Evidence |
 |---|---|
-| Published evidence | 13 collections carried from 0.30.2. The archive retains the checkpoint, report and provenance for each of the six selected collections. [Originals](../../release/0.30.3/reports/component/invocation-originals.json) |
-| Recovery | 405 individual results retained. 328 invocations executed, including two prior FAIL. A superseded incomplete draft separately repeated 99 PASS. [Selection](../../release/0.30.3/reports/diagnostics/selection-totals.json) · [Interrupted draft](../../release/0.30.3/reports/diagnostics/superseded-draft.json) |
-| Residual scope | The broad orchestration reader selected the corpus fixture for recovery-tool changes. [Reviewed inputs](../../release/0.30.3/reports/diagnostics/handoff-draft-review.json) |
+| Published evidence | 13 collections carried from 0.30.2. The archive retains the checkpoint, report and provenance for each of the six selected collections. [Originals](../../artifacts/0.30.3/reports/component/invocation-originals.json) |
+| Recovery | 405 individual results retained. 328 invocations executed, including two prior FAIL. A superseded incomplete draft separately repeated 99 PASS. [Selection](../../artifacts/0.30.3/reports/diagnostics/selection-totals.json) · [Interrupted draft](../../artifacts/0.30.3/reports/diagnostics/superseded-draft.json) |
+| Residual scope | The broad orchestration reader selected the corpus fixture for recovery-tool changes. [Reviewed inputs](../../artifacts/0.30.3/reports/diagnostics/handoff-draft-review.json) |
 
-To close the corpus criterion, bind the fixture scripts, workload profile and source dependencies. Prove an unrelated recovery edit carries its checkpoint and a changed fixture input or recorded FAIL dispatches the affected invocations. Compare test execution, evidence admission and compilation separately.
+The [corpus invocation review](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) binds the eight named methods to executable inputs. An unrelated recovery diff preserves the eight eligible PASS results. An edit to the workload profile selects its one method.
+
+The next publication must still admit the original captured results and record the per-invocation decisions.
 
 [Recovery rules](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) · [Historical investigations](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
 

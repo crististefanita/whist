@@ -1,12 +1,17 @@
 import {componentInputMap, digest} from './source-input-identity.mjs';
 
+import {catalogPathOf, catalogPrefix} from './git-snapshot-blobs.mjs';
+
 // Catalog outputs can change at publication. This identity describes exactly
 // what the component execution observed, independently of later live checks.
 export function qualificationContext(sourceSha256, releaseSha256, rows) {
   const files = componentInputMap(rows);
-  const catalogSha256 = files.get('release/index.json');
+  let catalog;
+  try { catalog = catalogPathOf(files); }
+  catch { throw Error('COMPONENT_CONTEXT_INPUTS'); }
+  const catalogSha256 = files.get(catalog);
   if (![sourceSha256, releaseSha256, catalogSha256].every(value => /^[a-f\d]{64}$/.test(value ?? ''))
-      || [...files.keys()].some(file => !file.startsWith('release/'))) throw Error('COMPONENT_CONTEXT_INPUTS');
+      || [...files.keys()].some(file => !file.startsWith(catalogPrefix(catalog)))) throw Error('COMPONENT_CONTEXT_INPUTS');
   return {schemaVersion: 1, kind: 'QUALIFIED_SOURCE_AND_CATALOG', sourceSha256, releaseSha256, catalogSha256,
     identitySha256: digest([sourceSha256, releaseSha256, catalogSha256].join('\n'))};
 }

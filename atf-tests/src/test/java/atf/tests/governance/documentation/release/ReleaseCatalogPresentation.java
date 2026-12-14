@@ -97,12 +97,12 @@ final class ReleaseCatalogPresentation {
 
     static String releaseDownload(String repository, String version, boolean published) {
         String apk = "WhistLab-" + version + ".apk";
-        return published ? repository + "/releases/download/v" + version + "/" + apk : "release/" + version + "/" + apk;
+        return published ? repository + "/releases/download/v" + version + "/" + apk : "artifacts/" + version + "/" + apk;
     }
 
     static void projectLinks(Path file, String guide, JsonNode index, String repository, String expected) throws IOException {
         String advertised = index.path("candidateVersion").asText(index.path("currentVersion").asText());
-        require(guide.contains("(release/README.md)"), "CATALOG", file);
+        require(guide.contains("(artifacts/README.md)"), "CATALOG", file);
         require(!guide.contains("](" + repository + "/releases/latest)"), "UNPINNED", file);
         require(ReleaseVersion.isValid(advertised), "VERSION", file);
 

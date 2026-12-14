@@ -48,7 +48,7 @@ class ComponentAggregateAcceptanceTest {
         AuditedAssertions.assertTrue(org.jsoup.Jsoup.parse(html).select("pre").stream()
                 .anyMatch(body -> body.wholeText().contains("label-value\n" + "x".repeat(320))), "Visible label normalization must not alter full comparison data");
         var document = org.jsoup.Jsoup.parse(html);
-        AuditedAssertions.assertTrue(document.select("pre").stream().anyMatch(body -> body.wholeText().contains("release/<version>/reports/")),
+        AuditedAssertions.assertTrue(document.select("pre").stream().anyMatch(body -> body.wholeText().contains("artifacts/<version>/reports/")),
                 "The original JUnit display name remains literal input");
         AuditedAssertions.assertTrue(document.select("version,#j4-display-canary").isEmpty(), "Argument text must not become report metadata markup");
     }
@@ -97,7 +97,7 @@ class ComponentAggregateAcceptanceTest {
         void methodRegistrationIsNotDuplicated(){AuditedAssertions.assertTrue(true,"The method registration owns this invocation");}
     }
     @AtfComponentTest static class MultilineLabels {
-        @Test @org.junit.jupiter.api.DisplayName("  Input\nlabel\t release/<version>/reports/ & </pre><script id=\"j4-display-canary\">unexpected</script> ")
+        @Test @org.junit.jupiter.api.DisplayName("  Input\nlabel\t artifacts/<version>/reports/ & </pre><script id=\"j4-display-canary\">unexpected</script> ")
         void labelsAndValuesKeepDifferentWhitespaceContracts() {
             String value = "label-value\n" + "x".repeat(320);
             AuditedAssertions.assertEquals(value, value, "  Assertion\nlabel\t ");

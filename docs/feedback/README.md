@@ -2,7 +2,7 @@
 
 ## Overview
 
-Use this index to find open work and its acceptance evidence. [Current release dossier](../../release/README.md)
+Use this index to find open work and its acceptance evidence. [Current release dossier](../../artifacts/README.md)
 
 ## Active registers
 
@@ -26,7 +26,7 @@ Scores from 1–100 express priority. Each row links to the register that holds 
 
 | ID | Priority | Score | ToDo remaining and short closing criterion |
 |---|---:|---:|---|
-| OPS-02 | P1 | 94 | Bind the corpus fixture to its exact inputs. Prove an unrelated recovery edit keeps its PASS results and a fixture input change selects its cases. [Register](ATF_TestInfrastructure.md#ops-02-component-evidence-continuation) |
+| OPS-02 | P1 | 94 | Admit the original corpus captures in qualification using the reviewed eight-method input map. Record decisions for affected cases and prior failures. [Register](ATF_TestInfrastructure.md#ops-02-component-evidence-continuation) |
 
 ### Acceptance and research gates
 
@@ -49,7 +49,7 @@ Scores from 1–100 express priority. Each row links to the register that holds 
 
 ## Verified progress in 0.30.3
 
-13 collections retained their published evidence. The documentation correction retained 194 of 210 results. LangGraph resumed a completed verdict with zero stage commands. [Qualification dossier](../../release/0.30.3/reports/README.md)
+13 collections retained their published evidence. The documentation correction retained 194 of 210 results. LangGraph resumed a completed verdict with zero stage commands. [Qualification dossier](../../artifacts/0.30.3/reports/README.md)
 
 ## Change ownership
 

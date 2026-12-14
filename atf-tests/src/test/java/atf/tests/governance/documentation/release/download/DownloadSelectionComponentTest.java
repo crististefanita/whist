@@ -35,7 +35,7 @@ class DownloadSelectionComponentTest {
         manifest.putObject("release").put("versionName", "1.3.0").put("apkBytes", 43).put("apkSha256", "b".repeat(64));
 
         var target = ReleaseDownloadSelection.select("advertised", "example/game", index, manifest);
-        assertEquals("https://raw.githubusercontent.com/example/game/refs/heads/main/release/1.3.0/WhistLab-1.3.0.apk",
+        assertEquals("https://raw.githubusercontent.com/example/game/refs/heads/main/artifacts/1.3.0/WhistLab-1.3.0.apk",
                 target.publicUrl());
         assertThrows(IOException.class, () -> ReleaseDownloadSelection.select("current", "example/game", index, manifest));
         publication.put("targetUrl", target.publicUrl());

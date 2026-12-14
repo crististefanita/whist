@@ -15,7 +15,7 @@ The display profiles guide holds geometry and text. The common interface registr
 
 | Existing evidence | Scope |
 |---|---|
-| Archived compact sample | 13 cards and rank legibility, plus four-seat, one-card examples of manual and automatic play and the score screen. [Release catalog](../../../release/README.md) |
+| Archived compact sample | 13 cards and rank legibility, plus four-seat, one-card examples of manual and automatic play and the score screen. [Release catalog](../../../artifacts/README.md) |
 | Archived APK 0.27.0 | The three-seat Down & Up scenario passed on API 28 at `1080×1920@440`. It checks access to all 17 cards and unchanged seat frames from bidding to play. [Original receipt](https://github.com/crististefanita/whist/blob/cae48f0066938c380650195c3520ee4801522fa9/release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
 
 Components verify projection and geometry. To close the remaining native rows, keep the APK hash, original capture and hierarchy XML for the focused scenario on each profile. The fast AutoGame badge and enlarged-text matrix remain open.
@@ -80,7 +80,7 @@ A change of geometry or style is linked to the sources and APK inspected. The de
 
 **AND-03 · P1 · 89/100.** Qualify the actual window, resume and memory behavior on an identified API 37 device. Exercise gesture and three-button navigation, cutouts, keyboard and several hands. Capture the APK hash, memory use and process exit reason. [Android delivery contract](../../platform/ATF_AndroidDelivery.md)
 
-The [debug replay fixture](../../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) still uses API 26 file operations at a declared minimum of API 24. Fix that boundary and verify predictive Back for target API 36+ before claiming full Lint acceptance.
+The [debug replay export](../../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) replaces its observation atomically through the Android file API available at minSdk 24. Predictive Back for target API 36+ remains part of native acceptance.
 
 ## Adapter memory
 
@@ -106,7 +106,7 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 
 ## AND-02 · A 17-card hand on a compact screen
 
-- Extend [APK's responsive evidence](../../../release/README.md) at the remaining combinations of the matrix 3–6 places, RO/EN, text enlarged and AutoGame. Watch for access to the cards in the scrollable area, the actor's signaling and fixed positions between bid, game and collection. [Display strategy](../../testing/reporting/ATF_Display.md)
+- Extend [APK's responsive evidence](../../../artifacts/README.md) at the remaining combinations of the matrix 3–6 places, RO/EN, text enlarged and AutoGame. Watch for access to the cards in the scrollable area, the actor's signaling and fixed positions between bid, game and collection. [Display strategy](../../testing/reporting/ATF_Display.md)
 
 ## Android scenario stability
 

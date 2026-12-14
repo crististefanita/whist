@@ -23,7 +23,7 @@ class WorkspaceHygieneGovernanceTest {
         AuditedAssertions.assertEquals(java.util.List.of(), findings, "WORKSPACE-HYGIENE: remove generated work after verifying its ownership and destination");
     }
 
-    @ParameterizedTest @ValueSource(strings = {"UsersSomeoneAppDataLocalTempwhist-screen-compile-example", "CUsersSomeoneAppDataLocalTempcompile", "whist-screen-compile-example", "unknown-module", "dist", "artifacts"})
+    @ParameterizedTest @ValueSource(strings = {"UsersSomeoneAppDataLocalTempwhist-screen-compile-example", "CUsersSomeoneAppDataLocalTempcompile", "whist-screen-compile-example", "unknown-module", "dist", "release"})
     void evenAnEmptyUnregisteredOrTemporaryDirectoryIsReported(String name) throws Exception {
         Path directory = Files.createDirectory(temporary.resolve(name));
         var findings = WorkspaceHygieneRules.inspect(temporary, Set.of("module"));

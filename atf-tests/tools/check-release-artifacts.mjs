@@ -9,7 +9,7 @@ import {digest} from './source-input-identity.mjs';
 
 export async function checkReleaseArtifacts(projectRoot) {
   const root = await fs.realpath(projectRoot);
-  const {value: catalog} = await strictJson(await regularFile(root, 'release/index.json'));
+  const {value: catalog} = await strictJson(await regularFile(root, 'artifacts/index.json'));
   const versions = catalog.versions;
   if (catalog.schemaVersion !== 2 || !Array.isArray(versions) || !versions.length
       || catalog.currentVersion !== versions[0] || new Set(versions).size !== versions.length
@@ -19,19 +19,19 @@ export async function checkReleaseArtifacts(projectRoot) {
 
   const artifacts = [];
   for (const version of versions) {
-    const file = await regularFile(root, 'release/' + version + '/release-validation.json');
+    const file = await regularFile(root, 'artifacts/' + version + '/release-validation.json');
     artifacts.push(await verifyArtifact(version, path.dirname(file), await strictJson(file)));
   }
   if (catalog.candidateVersion !== undefined) {
     const version = catalog.candidateVersion;
     if (typeof version !== 'string' || !versionPattern.test(version) || versions.includes(version))
       throw Error('RELEASE-PREFLIGHT-CANDIDATE');
-    const manifest = await strictJson(await regularFile(root, 'release/candidate.json'));
+    const manifest = await strictJson(await regularFile(root, 'artifacts/candidate.json'));
     const publication = manifest.value.publication;
     if (publication?.artifactSource === 'MAIN_BRANCH') {
       if (publication.state !== 'PREPARED' || publication.accessMode !== 'ANONYMOUS'
           || publication.targetUrl !== undefined) throw Error('RELEASE-PREFLIGHT-CANDIDATE');
-      const guide = await regularFile(root, 'release/' + version + '/README.md');
+      const guide = await regularFile(root, 'artifacts/' + version + '/README.md');
       artifacts.push({ ...await verifyArtifact(version, path.dirname(guide), manifest), candidate: true });
     }
   }

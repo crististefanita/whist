@@ -118,12 +118,12 @@ Whist uses the same native table policy through [WhistBoardAdapter](../../atf-ui
 
 ## Verification
 
-Use the [Web evidence index](../../release/WEB/README.md) to read the original browser and component reports. Use the [Android dossier](../../release/README.md) to identify the separately qualified APK.
+Use the [Web evidence index](../../artifacts/WEB/README.md) to read the original browser and component reports. Use the [Android dossier](../../artifacts/README.md) to identify the separately qualified APK.
 
 | Evidence | What it establishes |
 |---|---|
 | Controlled components | [Seat handoff](../../atf-ui-browser/tests/seat-handoff.test.mjs) isolates intrinsic demand across text scales, widths and prior frames. [Phase continuity](../../atf-ui-browser/tests/table-continuity.test.mjs) rejects seat drift across bidding, handoff, deposit and collection. |
-| Recorded browser journey | The [Web E2E index](../../release/WEB/e2e/README.md) binds the manual and AutoGame observations to their original profile and captures. |
+| Recorded browser journey | The [Web E2E index](../../artifacts/WEB/e2e/README.md) binds the manual and AutoGame observations to their original profile and captures. |
 | Native comparison | The [open parity criteria](../feedback/platform/ATF_UiBrowser.md) require the APK and Chrome on the same Android device. The native APK dossier and the recorded browser journey each establish their own scope. |
 
 | Surface | Component observations |
@@ -148,8 +148,8 @@ flowchart LR
 <summary><strong>Legend — recorded evidence and paired acceptance</strong></summary>
 
 - The Web dossier distinguishes controlled components, a primary table sanity and supplemental delivery journeys.
-- The [offline report](../../release/WEB/e2e/offline/extent.html) records a scored hand, online repair after asset-cache eviction and a fresh document offline with the same profile and score.
-- The [Safari report](../../release/WEB/e2e/safari/extent.html) records a simulator restart and resume. Physical-device and installed-app lifecycle acceptance need separate evidence.
+- The [offline report](../../artifacts/WEB/e2e/offline/extent.html) records a scored hand, online repair after asset-cache eviction and a fresh document offline with the same profile and score.
+- The [Safari report](../../artifacts/WEB/e2e/safari/extent.html) records a simulator restart and resume. Physical-device and installed-app lifecycle acceptance need separate evidence.
 - The evidence index retains each report's original publication identity. Read that identity before comparing it with the current source checkout.
 
 </details>

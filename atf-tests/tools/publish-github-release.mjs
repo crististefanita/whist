@@ -164,7 +164,7 @@ async function verifyRotation(api, identity, current, save, publicRepository, no
   if (release.draft || !release.published_at || latest?.id !== release.id) throw Error('GITHUB_LATEST_MISMATCH');
   const observedMain = await mainCommit(api);
   const [readme, catalog] = await Promise.all([
-    api.content('README.md', observedMain), api.content('release/index.json', observedMain)
+    api.content('README.md', observedMain), api.content('artifacts/index.json', observedMain)
   ]);
   const versions = catalogVersions(JSON.parse(catalog.toString('utf8')));
   if ('v' + versions[0] !== identity.tag) throw Error('GITHUB_ROTATION_CATALOG');
@@ -175,7 +175,7 @@ async function verifyRotation(api, identity, current, save, publicRepository, no
   if (links.length === 0 || links.some(url => url !== apkUrl)) throw Error('GITHUB_README_APK_LINK');
 
   const manifests = await Promise.all(versions.map(async version => {
-    const raw = await api.content('release/' + version + '/release-validation.json', observedMain);
+    const raw = await api.content('artifacts/' + version + '/release-validation.json', observedMain);
     const manifest = JSON.parse(raw.toString('utf8'));
     return {edition: expectedEdition(version, manifest), accessMode: manifest.publication.accessMode};
   }));

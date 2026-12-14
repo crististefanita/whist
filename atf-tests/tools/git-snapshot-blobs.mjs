@@ -1,5 +1,18 @@
 import {execFileSync} from 'node:child_process';
 
+export const artifactCatalogPath = 'artifacts/index.json';
+export const legacyCatalogPath = 'release/index.json';
+
+export function catalogPathOf(paths) {
+  const catalogs = [artifactCatalogPath, legacyCatalogPath].filter(file => paths.has(file));
+  if (catalogs.length !== 1) throw Error('ARTIFACT_CATALOG_LAYOUT');
+  return catalogs[0];
+}
+
+export function catalogPrefix(catalog) {
+  return catalog.slice(0, -'index.json'.length);
+}
+
 const objectId = /^[0-9a-f]{40}$/;
 const git = (root, args, options = {}) =>
   execFileSync('git', ['--no-replace-objects', '-C', root, ...args], options);
@@ -18,6 +31,14 @@ export function gitBlob(root, commit, name) {
   return git(root, ['cat-file', 'blob', commit + ':' + name], {maxBuffer: 32 * 1024 * 1024});
 }
 
+export function gitCatalogPath(root, commit) {
+  const result = git(root, ['ls-tree', '-z', commit, '--', artifactCatalogPath, legacyCatalogPath], {encoding: 'utf8'});
+  return catalogPathOf(new Set(result.split('\0').flatMap(row => {
+    const entry = /^100(?:644|755) blob [0-9a-f]{40}\t(.+)$/.exec(row);
+    return entry ? [entry[1]] : [];
+  })));
+}
+
 export function trackedEntries(root, commit, prefix = '') {
   const entries = new Map();
   const listing = git(root, ['ls-tree', '-rlz', '--full-tree', commit, ...(prefix ? ['--', prefix] : [])], {encoding: 'utf8', maxBuffer: 16 * 1024 * 1024});
@@ -25,7 +46,7 @@ export function trackedEntries(root, commit, prefix = '') {
     if (!record) continue;
     const split = record.indexOf('\t');
     const name = record.slice(split + 1);
-    if (!prefix && name.startsWith('release/')) continue;
+    if (!prefix && (name.startsWith('artifacts/') || name.startsWith('release/'))) continue;
     const fields = /^(100644|100755) blob ([0-9a-f]{40}) +([0-9]+)$/.exec(record.slice(0, split));
     // Non-file entries remain visible in the inventory and block the verification.
     entries.set(name, fields ? {mode: fields[1], id: fields[2], bytes: Number(fields[3])} : null);

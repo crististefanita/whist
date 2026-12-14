@@ -120,7 +120,7 @@ flowchart LR
 - [Comparison](../../../atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java) refuses missing, additional or duplicate identities and different verdicts; equal totals are not sufficient.
 - Each primary component owner has canonical HTML, its own receipt and the shared source inventory.
 - The source-component receipt declares separately `apkQualification`; association with APK requires candidate qualification.
-- [Active version index](../../../release/README.md) keeps the reports and the identities concrete.
+- [Active version index](../../../artifacts/README.md) keeps the reports and the identities concrete.
 
 </details>
 

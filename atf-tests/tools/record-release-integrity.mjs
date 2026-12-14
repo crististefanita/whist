@@ -8,7 +8,7 @@ import {releaseVersionPattern} from './release-version.mjs';
 export async function recordIntegrity(project, version) {
   const root = await fs.realpath(project);
   if (!releaseVersionPattern.test(version)) throw Error('Invalid release version');
-  const folder = path.join(root, 'release', version);
+  const folder = path.join(root, 'artifacts', version);
   if (await fs.realpath(folder) !== folder) throw Error('Release directory must have its canonical location');
   const manifest = path.join(folder, 'release-validation.json'), original = await fs.readFile(manifest);
   const value = JSON.parse(original);
@@ -53,7 +53,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       options.set(key, value);
     }
     const root = path.resolve(options.get('--project') ?? fileURLToPath(new URL('../../', import.meta.url)));
-    const version = options.get('--version') ?? JSON.parse(await fs.readFile(path.join(root, 'release/index.json'))).currentVersion;
+    const version = options.get('--version') ?? JSON.parse(await fs.readFile(path.join(root, 'artifacts/index.json'))).currentVersion;
     console.log(JSON.stringify(await recordIntegrity(root, version)));
   } catch (error) { console.error(error.message);process.exitCode = 1; }
 }

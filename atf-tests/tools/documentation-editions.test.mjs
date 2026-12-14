@@ -24,17 +24,17 @@ const english = () => files(['README.md', markdown('Overview', 'Rules')], ['docs
 const romanian = () => files(['README.md', markdown('Pe scurt', 'Reguli')], ['docs/rules.md', '# Reguli\n']);
 
 test('compares linked documents and counts the English companion of a retained original once', () => {
-  const en = english(), ro = romanian(), path = 'release/0.21.9/README.md';
+  const en = english(), ro = romanian(), path = 'artifacts/0.21.9/README.md';
   en.set(path, Buffer.from('# Dovezi\n'));
   ro.set(path, en.get(path));
-  en.set('release/0.21.9/README.en.md', Buffer.from('# Evidence\n'));
+  en.set('artifacts/0.21.9/README.en.md', Buffer.from('# Evidence\n'));
   const audit = compareDocumentationEditions(en, ro);
   assert.deepEqual(audit.problems, []);
   assert.equal(audit.review.documents, 3);
 });
 
 test('canonical release guides can be translated without retaining duplicate language Markdown files', () => {
-  const en = english(), ro = romanian(), path = 'release/0.21.9/README.md';
+  const en = english(), ro = romanian(), path = 'artifacts/0.21.9/README.md';
   en.set(path, Buffer.from('# Release\n\n## Overview\n\nPublished evidence.\n'));
   ro.set(path, Buffer.from('# Ediție\n\n## Pe scurt\n\nDovezi publicate.\n'));
   assert.deepEqual(compareDocumentationEditions(en, ro).problems, []);

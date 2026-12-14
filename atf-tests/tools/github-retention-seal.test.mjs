@@ -23,7 +23,7 @@ async function published(t) {
   }
   for (const edition of f.expected.editions) {
     for (const asset of edition.assets) {
-      await fs.writeFile(path.join(root, 'release', edition.tag.slice(1), asset.name), f.bytes.get(asset.id));
+      await fs.writeFile(path.join(root, 'artifacts', edition.tag.slice(1), asset.name), f.bytes.get(asset.id));
     }
   }
   f.git('add', '.'); f.git('commit', '-qm', 'sealed publication');
@@ -52,7 +52,7 @@ test('publication is sealed in Git before inventory and can resume without rebui
 test('uncommitted or unpushed manifest edits stop before any GitHub request', async t => {
   for (const commit of [false, true]) {
     const f = await published(t);
-    await fs.appendFile(path.join(f.root, 'release/1.2.0/release-validation.json'), '\n');
+    await fs.appendFile(path.join(f.root, 'artifacts/1.2.0/release-validation.json'), '\n');
     if (commit) { f.git('add', '.'); f.git('commit', '-qm', 'not pushed'); }
     await assert.rejects(collectGithubRetention(f.root, 'fixture', f.fetchResponse), /GITHUB_PAYLOAD_NOT_SEALED/);
     assert.deepEqual(f.calls, []);
@@ -61,9 +61,9 @@ test('uncommitted or unpushed manifest edits stop before any GitHub request', as
 
 test('tracked files outside or different from the published seal stop before any GitHub request', async t => {
   for (const [file, operation, reason] of [
-    ['release/1.2.0/release-notes.template.md', file => fs.writeFile(file, 'stale audit template'), 'INVENTORY'],
-    ['release/1.2.0/WhistLab-1.2.0.apk.sha256', file => fs.unlink(file), 'INVENTORY'],
-    ['release/1.1.0/WhistLab-1.1.0.apk', file => fs.writeFile(file, 'changed published bytes'), 'HASH']
+    ['artifacts/1.2.0/release-notes.template.md', file => fs.writeFile(file, 'stale audit template'), 'INVENTORY'],
+    ['artifacts/1.2.0/WhistLab-1.2.0.apk.sha256', file => fs.unlink(file), 'INVENTORY'],
+    ['artifacts/1.1.0/WhistLab-1.1.0.apk', file => fs.writeFile(file, 'changed published bytes'), 'HASH']
   ]) {
     const f = await published(t);
     await operation(path.join(f.root, file));
@@ -90,12 +90,12 @@ test('a changed local manifest during observation cannot become accepted evidenc
   const fetchMock = async (url, options) => {
     if (!changed && url.includes('/releases/assets/')) {
       changed = true;
-      await fs.appendFile(path.join(f.root, 'release/1.2.0/release-validation.json'), '\n');
+      await fs.appendFile(path.join(f.root, 'artifacts/1.2.0/release-validation.json'), '\n');
     }
     return f.fetchResponse(url, options);
   };
   await assert.rejects(collectGithubRetention(f.root, 'fixture', fetchMock), /GITHUB_SEAL_CHANGED/);
-  await fs.writeFile(path.join(f.root, 'release/1.2.0/release-validation.json'), f.files.get('release/1.2.0/release-validation.json'));
+  await fs.writeFile(path.join(f.root, 'artifacts/1.2.0/release-validation.json'), f.files.get('artifacts/1.2.0/release-validation.json'));
   const resumed = await collectGithubRetention(f.root, 'fixture', f.fetchResponse);
   assert.deepEqual(githubRetentionProblems(resumed.expected, resumed.observed), []);
 });
@@ -110,7 +110,7 @@ test('a newer remote commit requires a refreshed seal before inventory', async t
 test('a resealed manifest invalidates the old observation and preserves asset identity', async t => {
   const f = await published(t);
   const first = await collectGithubRetention(f.root, 'fixture', f.fetchResponse);
-  const name = 'release/1.2.0/release-validation.json';
+  const name = 'artifacts/1.2.0/release-validation.json';
   f.files.set(name, f.files.get(name) + '\n');
   await fs.writeFile(path.join(f.root, name), f.files.get(name));
   f.git('add', '.'); f.git('commit', '-qm', 'final manifest');

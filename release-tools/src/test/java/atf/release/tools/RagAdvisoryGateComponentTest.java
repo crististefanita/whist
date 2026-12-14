@@ -64,10 +64,10 @@ class RagAdvisoryGateComponentTest {
         Path candidate = Files.createDirectories(base.resolve("candidate"));
         Path source = Files.createDirectories(base.resolve("source"));
         Files.createDirectories(project.resolve("release-tools/config"));
-        Files.createDirectories(project.resolve("release"));
+        Files.createDirectories(project.resolve("artifacts"));
         Files.writeString(project.resolve("pom.xml"), "<project/>");
         Files.writeString(project.resolve("release-tools/config/release-platform-rag-policy.json"), "{}");
-        Files.writeString(project.resolve("release/index.json"), "{}");
+        Files.writeString(project.resolve("artifacts/index.json"), "{}");
         Files.writeString(source.resolve("source.txt"), "pinned source");
 
         ObjectNode manifest = JSON.createObjectNode();

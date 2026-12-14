@@ -1,4 +1,4 @@
-import {gitBlob, readGitBlobs, trackedEntries} from './git-snapshot-blobs.mjs';
+import {gitBlob, readGitBlobs, trackedEntries, artifactCatalogPath, legacyCatalogPath} from './git-snapshot-blobs.mjs';
 import {digest, safeRelative} from './source-input-identity.mjs';
 
 const manifestName = 'release-validation.json';
@@ -37,7 +37,7 @@ export function verifyPublishedGithubDossiers(project, commit, evidence) {
     try { bytes = gitBlob(project, commit, file.path); }
     catch { throw Error('GITHUB_PAYLOAD_NOT_SEALED: ' + file.path); }
     if (digest(bytes) !== file.sha256) throw Error('GITHUB_PAYLOAD_NOT_SEALED: ' + file.path);
-    if (file.path === 'release/index.json') continue;
+    if (file.path === artifactCatalogPath || file.path === legacyCatalogPath) continue;
 
     const releasePath = file.path.slice(0, -manifestName.length);
     const manifest = JSON.parse(bytes);

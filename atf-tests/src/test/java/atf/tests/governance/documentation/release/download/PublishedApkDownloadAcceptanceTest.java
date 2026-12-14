@@ -31,8 +31,8 @@ class PublishedApkDownloadAcceptanceTest {
     @TempDir Path temporary;
     @Test @Timeout(90) void theDeclaredPublishedApkCanBeDownloadedCompletely() throws Exception {
         Path root = GovernanceProject.locateProjectRoot();var json = new ObjectMapper();
-        var index = json.readTree(root.resolve("release/index.json").toFile());String current = index.required("currentVersion").asText();
-        var manifest = json.readTree(root.resolve("release/" + current + "/release-validation.json").toFile());
+        var index = json.readTree(root.resolve("artifacts/index.json").toFile());String current = index.required("currentVersion").asText();
+        var manifest = json.readTree(root.resolve("artifacts/" + current + "/release-validation.json").toFile());
         String scope = System.getProperty("atf.release.download.scope", "current");
         Path directory = Path.of(System.getProperty("atf.release.download.report-directory",
                 Path.of(System.getProperty("java.io.tmpdir"), "whist-release-download").toString()));

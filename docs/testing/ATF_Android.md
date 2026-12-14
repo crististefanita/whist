@@ -74,7 +74,7 @@ flowchart LR
 | Runner | Selection |
 |---|---|
 | [Responsive sanity](../../scripts/run-whist-responsive-sanity.ps1) | Checks display on the selected profiles. The optional game flow runs only on the first profile. |
-| [Signed APK sanity](../../release/README.md) | Checks essential app transitions, including a manual hand and an AutoGame hand when selected. |
+| [Signed APK sanity](../../artifacts/README.md) | Checks essential app transitions, including a manual hand and an AutoGame hand when selected. |
 | [Responsive display contract](reporting/ATF_Display.md) | Defines profile boundaries and configuration for display evidence. |
 
 - Select a legal checkpoint to reach closing scores or final standings. Rules, scoring and recovery matrices stay in offline checks. Audit historical matches with their original provenance.
@@ -120,5 +120,5 @@ Restore the prior `font_scale` value exactly. Use `settings delete` when the set
 ## Retention of results
 
 - Use the device serial, exclusive lease and dedicated runner for native work. Only an executed, passing check qualifies the selected behavior.
-- Start at the current version in the [release catalog](../../release/README.md). Open its Android E2E index and read the flow, APK hash, API, display profile and execution receipt together.
+- Start at the current version in the [release catalog](../../artifacts/README.md). Open its Android E2E index and read the flow, APK hash, API, display profile and execution receipt together.
 - Store raw runs externally and retain only the selected evidence in the dossier. Report shared rendering issues in [reporting feedback](../feedback/README.md).

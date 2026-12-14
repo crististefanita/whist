@@ -17,7 +17,7 @@ class ReleaseToolsScriptBoundaryComponentTest {
         String signer = Files.readString(module.resolve("scripts/Build-SignedReleaseApk.ps1"));
         AuditedAssertions.assertTrue(resolver.contains("$scriptProjectRoot") && resolver.contains("$moduleRoot"),
                 "Root resolution must distinguish checkout and module directories");
-        AuditedAssertions.assertTrue(resolver.contains("release/index.json")
+        AuditedAssertions.assertTrue(resolver.contains("artifacts/index.json")
                         && resolver.contains("release-tools/config/release-platform-rag-policy.json"),
                 "The selected checkout is anchored to stable project markers");
         AuditedAssertions.assertTrue(signer.contains("Join-Path $root 'release-tools/.atf-signing'"),

@@ -125,12 +125,12 @@ class ReleaseRagPlatformGovernanceTest {
         assertEquals("ATF_RELEASE_RAG_VERDICT", evaluator.path("outputSchema").asText());
         JsonNode retention = evaluator.path("githubRetention");
         assertEquals("atf-tests/tools/collect-github-release-retention.mjs", retention.path("collector").asText());
-        assertEquals("release/index.json", retention.path("catalog").asText());
+        assertEquals("artifacts/index.json", retention.path("catalog").asText());
         assertEquals(2, retention.path("retainedReleaseCount").asInt());
         assertTrue(retention.path("requiredAfterGithubPublication").asBoolean());
         JsonNode selection = evaluator.path("testScope");
         assertEquals("atf-tests/tools/plan-release-tests.mjs", selection.path("selectionEntrypoint").asText());
-        assertEquals("release/index.json", selection.path("baseline").asText());
+        assertEquals("artifacts/index.json", selection.path("baseline").asText());
         assertEquals("sha256-path-inventory", selection.path("sourceDiff").asText());
         assertTrue(selection.path("recomputedAtEvaluation").asBoolean());
         assertTrue(selection.path("changedFlowRequiresSelectedE2e").asBoolean());

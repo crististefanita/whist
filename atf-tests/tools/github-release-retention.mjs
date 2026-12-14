@@ -7,7 +7,7 @@ const repositoryPattern = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
 export const githubRetentionPolicy = {
   collector: 'atf-tests/tools/collect-github-release-retention.mjs',
-  catalog: 'release/index.json',
+  catalog: 'artifacts/index.json',
   retainedReleaseCount: 2,
   requiredAfterGithubPublication: true
 };

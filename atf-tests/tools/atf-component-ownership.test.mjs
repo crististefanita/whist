@@ -114,9 +114,9 @@ async function fixture(t, {payload = false, sourceInputs = baseline, targetInput
   const rows = [...sourceInputs].map(([path, sha256]) => ({path, sha256}));
   await write(previous, 'source-inputs.json', rows);
   await write(target, 'source-inputs.json', [...targetInputs].map(([path, sha256]) => ({path, sha256})));
-  const release = [{path: 'release/index.json', sha256: 'd'.repeat(64)}];
+  const release = [{path: 'artifacts/index.json', sha256: 'd'.repeat(64)}];
   await write(previous, 'release-inputs.json', release);
-  await write(target, 'release-inputs.json', payload ? [...release, {path: 'release/extra.json', sha256: 'e'.repeat(64)}] : release);
+  await write(target, 'release-inputs.json', payload ? [...release, {path: 'artifacts/extra.json', sha256: 'e'.repeat(64)}] : release);
   const provenance = {kind: 'live-source-components', apkQualification: false, sourceFingerprint: digest(JSON.stringify(rows)),
     inputCount: rows.length, inputManifest: 'source-inputs.json', releaseInputManifest: 'release-inputs.json', releaseFingerprint: digest(JSON.stringify(release))};
   await write(previous, 'source-provenance.json', provenance);

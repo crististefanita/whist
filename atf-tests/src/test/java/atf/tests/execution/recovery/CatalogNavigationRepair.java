@@ -116,12 +116,12 @@ final class CatalogNavigationRepair {
         validateRules(rules);
         var releaseInputs = SourceRepairSelection.inventory(inventory.resolveSibling("release-inputs.json"),
                 current.path("releaseFingerprint").asText(),json);
-        String catalog = SourceRepairSelection.verifiedSource(root,"release/index.json",releaseInputs.get("release/index.json"));
+        String catalog = SourceRepairSelection.verifiedSource(root,"artifacts/index.json",releaseInputs.get("artifacts/index.json"));
         String version = review.path("baselineVersion").asText();
         if (!version.matches("0\\.\\d+\\.\\d+") || !json.readTree(catalog).path("currentVersion").asText().equals(version)) {
             throw InvocationRecovery.invalid("PUBLISHED_DOCUMENTATION_BASELINE",version);
         }
-        String releaseSeal = "release/"+version+"/reports/component/invocation-originals.json";
+        String releaseSeal = "artifacts/"+version+"/reports/component/invocation-originals.json";
         String seal = SourceRepairSelection.verifiedSource(root,releaseSeal,releaseInputs.get(releaseSeal));
         var receipt = json.readTree(seal);
         String name = group==null ? "atf-tests-documentation" : group;
@@ -327,12 +327,12 @@ final class CatalogNavigationRepair {
         var after = SourceRepairSelection.inventory(currentSourceInputs.resolveSibling("release-inputs.json"),afterSha,json);
         if (!before.keySet().equals(after.keySet())) throw InvocationRecovery.invalid("CATALOG_REPAIR_POPULATION","");
         var changed = before.keySet().stream().filter(file -> !before.get(file).equals(after.get(file))).toList();
-        if (changed.size()!=2 || !changed.getFirst().matches("release/0\\.[0-9]+(?:\\.[0-9]+)?/release-validation\\.json"))
+        if (changed.size()!=2 || !changed.getFirst().matches("artifacts/0\\.[0-9]+(?:\\.[0-9]+)?/release-validation\\.json"))
             throw InvocationRecovery.invalid("CATALOG_REPAIR_SCOPE",changed.toString());
         String manifest = changed.getFirst(), index = changed.getLast();
         if (!index.equals(manifest.replace("release-validation.json","reports/README.md")))
             throw InvocationRecovery.invalid("CATALOG_REPAIR_SCOPE",changed.toString());
-        String catalog = SourceRepairSelection.verifiedSource(newRoot,"release/index.json",after.get("release/index.json"));
+        String catalog = SourceRepairSelection.verifiedSource(newRoot,"artifacts/index.json",after.get("artifacts/index.json"));
         String version = manifest.split("/")[1];
         if (!json.readTree(catalog).path("currentVersion").asText().equals(version))
             throw InvocationRecovery.invalid("CATALOG_REPAIR_ACTIVE_VERSION",version);

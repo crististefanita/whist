@@ -97,7 +97,7 @@ Full offline games and combinatorial rule checks belong to component collections
 
 Use an external build/cache directory. `whist.auditOutput` selects the evidence location and `whist.auditSource` identifies the source context. Group affected tasks in one Gradle invocation and retain task-level checkpoints.
 
-[Testing strategy](../README.md) · [Module × level matrix](../ATF_TestingGuide.md) · [Shared table continuity](ATF_TableContinuity.md) · [Current Web suites](../../../release/WEB/README.md)
+[Testing strategy](../README.md) · [Module × level matrix](../ATF_TestingGuide.md) · [Shared table continuity](ATF_TableContinuity.md) · [Current Web suites](../../../artifacts/WEB/README.md)
 
 <a id="bounded-matrix-inputs"></a>
 

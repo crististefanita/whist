@@ -9,7 +9,7 @@
 ## Qualification on the same device
 
 - **Fractional viewport height.** The display contract defines integer normalization and visible viewport coordinates. [Display contract](../../testing/components/ATF_DisplayComponents.md)
-- **Recorded browser sanity.** Edge mobile emulation passed two hands in RO at 393 × 819, with a 16 px root font and visual viewport scale 1.25. The receipt identifies the original source and browser. [Original receipt](../../../release/WEB/e2e/table-sanity/execution.json)
+- **Recorded browser sanity.** Edge mobile emulation passed two hands in RO at 393 × 819, with a 16 px root font and visual viewport scale 1.25. The receipt identifies the original source and browser. [Original receipt](../../../artifacts/WEB/e2e/table-sanity/execution.json)
 
 Same-device Android Chrome acceptance remains open; desktop mobile emulation does not close that boundary.
 
@@ -22,7 +22,7 @@ Same-device Android Chrome acceptance remains open; desktop mobile emulation doe
 
 | Step | Evidence to keep |
 |---|---|
-| Verify inputs | The archived 0.27.0 APK matches its manifest hash. Reuse its signed Android flows and the archived browser sanity for their original scopes. [APK dossier](https://github.com/crististefanita/whist/blob/cae48f0066938c380650195c3520ee4801522fa9/release/0.27.0/README.md) · [Web dossier](../../../release/WEB/README.md) |
+| Verify inputs | The archived 0.27.0 APK matches its manifest hash. Reuse its signed Android flows and the archived browser sanity for their original scopes. [APK dossier](https://github.com/crististefanita/whist/blob/cae48f0066938c380650195c3520ee4801522fa9/release/0.27.0/README.md) · [Web dossier](../../../artifacts/WEB/README.md) |
 | Admit the device | Confirm the server route from the runner, the expected serial in state `device`, boot completion and API 28. Record the display profile and use the same disposable user for both clients. [Android preflight](../../../scripts/check-android-release-device.ps1) |
 | Compare only the missing paths | Load the same legal checkpoint into both clients. Reuse the ordered bidding, play, score and return-to-control roles. Measure the actual viewport and enlarged text in RO and EN. Use the legal long-hand fixture for the distinct 17-card check. [Sanity plan](../../../config/table-sanity-plan.json) · [Checkpoint fixtures](../../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
 | Publish the paired observation | Record the same checkpoint hash, device and display profile for both sides. Retain the APK digest, Chrome version, language, text scale, ordered comparisons and their owned captures in `paired-android.json` and Extent. [Publisher](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
@@ -37,7 +37,7 @@ The [display matrix](../../testing/reporting/ATF_Display.md) owns profiles and n
 
 ## WEB-16 Responsive game surface and menu typography
 
-**P1 · 90/100.** [Browser presentation](../../platform/ATF_BrowserPresentation.md) owns single-fit geometry, typography, paging and component evidence. Use the same legal checkpoint and compare the actual Android APK and Chrome renderers. [Retained Web observations](../../../release/WEB/README.md)
+**P1 · 90/100.** [Browser presentation](../../platform/ATF_BrowserPresentation.md) owns single-fit geometry, typography, paging and component evidence. Use the same legal checkpoint and compare the actual Android APK and Chrome renderers. [Retained Web observations](../../../artifacts/WEB/README.md)
 
 **Remaining acceptance**
 

@@ -49,11 +49,11 @@ final class RagGithubEvidenceFixture {
     }
 
     private static void writeGithubRetention(RagCandidateFixture fixture) throws Exception {
-        Path catalog = fixture.project().resolve("release/index.json");
+        Path catalog = fixture.project().resolve("artifacts/index.json");
         ObjectNode index = (ObjectNode) JSON.readTree(catalog.toFile());
         index.put("currentVersion", VERSION).putArray("versions").add(VERSION).add(BASELINE);
         JSON.writeValue(catalog.toFile(), index);
-        Path currentDir = Files.createDirectories(fixture.project().resolve("release/" + VERSION));
+        Path currentDir = Files.createDirectories(fixture.project().resolve("artifacts/" + VERSION));
         Path currentManifest = currentDir.resolve("release-validation.json");
         Files.copy(fixture.candidate().resolve("release-validation.json"), currentManifest);
         JsonNode current = JSON.readTree(currentManifest.toFile());
@@ -64,7 +64,7 @@ final class RagGithubEvidenceFixture {
             Files.copy(fixture.candidate().resolve(name), file);
         }
 
-        Path previousManifest = fixture.project().resolve("release/" + BASELINE + "/release-validation.json");
+        Path previousManifest = fixture.project().resolve("artifacts/" + BASELINE + "/release-validation.json");
         var previous = (ObjectNode) JSON.readTree(previousManifest.toFile());
         String apk = "WhistLab-" + BASELINE + ".apk";
         Path previousApk = Files.writeString(previousManifest.resolveSibling(apk), "previous APK fixture");
@@ -85,7 +85,7 @@ final class RagGithubEvidenceFixture {
                         .format(java.time.Instant.now()))
                 .put("repository", "example/game").put("catalogSha256", hash(catalog))
                 .put("mainCommit", publishedCommit).put("releaseListAccess", "AUTHENTICATED_WRITE");
-        var mainFiles = observation.putObject("mainFileSha256").put("release/index.json", hash(catalog));
+        var mainFiles = observation.putObject("mainFileSha256").put("artifacts/index.json", hash(catalog));
         for (Path file : List.of(currentManifest, previousManifest)) {
             mainFiles.put(fixture.project().relativize(file).toString().replace('\\', '/'), hash(file));
         }
@@ -115,7 +115,7 @@ final class RagGithubEvidenceFixture {
     }
 
     static String commitPublishedDossiers(Path project) throws Exception {
-        git(project, "add", "--", "release");
+        git(project, "add", "--", "artifacts");
         git(project, "commit", "-qm", "Published dossier fixture");
         String commit = git(project, "rev-parse", "HEAD");
         git(project, "update-ref", "refs/remotes/origin/main", commit);

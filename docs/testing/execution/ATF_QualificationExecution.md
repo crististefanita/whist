@@ -272,7 +272,7 @@ The component launcher composes these checks. A valid compilation survives an in
 
 After source-control admission, both qualification entry points check metadata before source inventory, copying or Maven. [Metadata inspection](../../../atf-tests/tools/release-metadata-preflight.mjs) verifies catalog identities and guide destinations, the active E2E decision, canonical flow inventory, paths, counts and execution-profile shape without opening APKs or report HTML.
 
-- The existing documentation CLI applies the same editorial rules as governance to `release/README.md`; original diagnostics are retained in `release-editorial.json`. Full document and publication-note governance remains mandatory later.
+- The existing documentation CLI applies the same editorial rules as governance to `artifacts/README.md`; original diagnostics are retained in `release-editorial.json`. Full document and publication-note governance remains mandatory later.
 - `release-metadata.json` binds JSON inputs and release-index bytes. A staged recheck rejects changed metadata before Maven, including a valid but different release index.
 - Metadata `PASS` is explicitly not qualification. Original component results, report hashes, payload bytes and final RAG admission remain authoritative; a focused diagnostic cannot replace a failed primary group.
 
@@ -288,13 +288,13 @@ The [component launcher](../../../scripts/run-component-suites.ps1) and [governa
 
 | Moment | Control and proof |
 | --- | --- |
-| Pinning | `source-inputs.json` identifies build sources. `release-inputs.json` separately inventories every retained `release/` file, including catalog and dossiers. |
+| Pinning | `source-inputs.json` identifies build sources. `release-inputs.json` separately inventories every retained `artifacts/` file, including catalog and dossiers. |
 | Before Maven | [Artifact preflight](../../../atf-tests/tools/check-release-artifacts.mjs) compares APK names, bytes and SHA-256 with catalog and `.sha256` files. `release-preflight.log` records observed identities or rejection causes. |
 | Closure | Compare copy and checkout inventories again. Any added, changed or deleted input invalidates the result; the receipt names its location and path. |
 
 Registered release dossiers are immutable inputs: do not edit a published version's report index to add current navigation. Add links to the root release catalog or the new candidate dossier, then qualify that candidate's exact bytes.
 
-`-PinnedSourceInputs` links the launch to the list used for selection. A change between plan and execution stops the process before Maven. The `release/` fingerprint shall be kept separately so that the evidence file does not fall into the APK source's fingerprint.
+`-PinnedSourceInputs` links the launch to the list used for selection. A change between plan and execution stops the process before Maven. The `artifacts/` fingerprint shall be kept separately so that the evidence file does not fall into the APK source's fingerprint.
 
 - The [signing source boundary](../../../release-tools/.atf-signing/README.md) excludes local private material from source identity and staging. The same Git revision must reconstruct with identical inputs with or without a local key.
 - Public certificate identity remains source input. Unrelated additions stay visible and invalidate a pinned source list.

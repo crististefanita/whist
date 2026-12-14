@@ -41,7 +41,7 @@ flowchart LR
 | Shared suite, source and governance ownership | [config](../config) at project root |
 | Shared diff selector, evidence engines and test/report tooling | [atf-tests/tools](../atf-tests/tools/README.md) |
 | Cross-module suite, governance and Android launchers | [root scripts](../scripts/README.md) |
-| Delivered APK and release evidence | [release](../release/README.md) |
+| Delivered APK and release evidence | [release](../artifacts/README.md) |
 
 - The release policy has one owner under this module; Android preflight and qualification read that same file.
 - `release-tools/` owns release-specific decisions and operator commands. Root `scripts/` owns runners used across modules, `atf-tests/tools/` owns reusable test/evidence engines, and root `config/` owns shared suite and source governance.

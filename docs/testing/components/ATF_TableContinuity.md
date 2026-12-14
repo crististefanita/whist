@@ -80,8 +80,8 @@ flowchart LR
 
 | Existing evidence | What it qualifies |
 |---|---|
-| [Web E2E index](../../../release/WEB/e2e/README.md) | The table sanity flow records manual play and AutoGame. Its receipt identifies the browser, viewport, page scale, frame measurements and inline captures. |
-| [Release audit](../../../release/README.md#reading-the-audit) | The Android E2E index links signed APK flows. Each receipt identifies the scenario and device profile. |
+| [Web E2E index](../../../artifacts/WEB/e2e/README.md) | The table sanity flow records manual play and AutoGame. Its receipt identifies the browser, viewport, page scale, frame measurements and inline captures. |
+| [Release audit](../../../artifacts/README.md#reading-the-audit) | The Android E2E index links signed APK flows. Each receipt identifies the scenario and device profile. |
 | [Same-device APK/Chrome acceptance](../../feedback/platform/ATF_UiBrowser.md) | A separate comparison from the same legal checkpoint remains open. Use the same device, compare actual usable bounds and retain the original renderer and capture identities. |
 
 ## E2E budget and suite ownership
@@ -94,7 +94,7 @@ Delivery policy requires one or two hands per E2E game at one readable viewport.
 |---|---|
 | Shared scenario | The same IDs, preconditions, outcomes and Given/When/Then steps execute through APK/Web drivers. |
 | Match completion | Use a legal near-final checkpoint validated in components, then play the real last hand. |
-| Suite delivery | The current `release/` index links canonical component, renderer, governance and E2E reports by relative path, with explicit selection and provenance. |
+| Suite delivery | The current `artifacts/` index links canonical component, renderer, governance and E2E reports by relative path, with explicit selection and provenance. |
 | Historical references | Preserve original outcomes and bytes; an older over-budget journey does not become current primary qualification. |
 | Image selection | Both adapters and publishers enforce at most four normal captures and one terminal failure image. Semantic checkpoints retain original actions, observations and assertions without adding an image. |
 | Shared executable intent | [Sanity plan](../../../config/table-sanity-plan.json) supplies the scenario ID, ordered roles, two one-card hands and image ownership to the Java and Web drivers. Admission precedes device or browser interaction. |

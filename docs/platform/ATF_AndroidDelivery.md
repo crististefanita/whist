@@ -73,7 +73,7 @@ flowchart LR
 - Build an isolated external copy with identified dependencies.
 - Check Java API availability on supported Android levels; `sourceCompatibility` does not provide missing platform methods. For newer APIs, declare `coreLibraryDesugaringEnabled` and pin `desugar_jdk_libs` in each module requiring isolated verification. Governance compares API usage with that configuration.
 - Check integrity, signature, alignment and key compatibility for upgrade.
-- Keep APK and checksum in `release/<versionName>/`, next to the manifest and README. Store the evidence in the `reports` subdirectory. [Release catalog](../../release/README.md) identifies the current version. Keep intermediate runs outside the checkout.
+- Keep APK and checksum in `artifacts/<versionName>/`, next to the manifest and README. Store the evidence in the `reports` subdirectory. [Release catalog](../../artifacts/README.md) identifies the current version. Keep intermediate runs outside the checkout.
 - Verify the installed binary before attributing scenario behavior to that delivery.
 - Separate local builds from store distribution and distribution-key management.
 
@@ -159,8 +159,8 @@ flowchart LR
 <summary><strong>Legend — the version, channel and received bytes</strong></summary>
 
 - `currentVersion` selects the published edition. `candidateVersion` selects the announced test candidate. The main README exposes one APK link.
-- The branch candidate uses `release/candidate.json` with `PREPARED`, `artifactSource: MAIN_BRANCH` and anonymous access. Its guide, APK and checksum remain separate from published editions in the [release catalog](../../release/README.md).
-- A published GitHub asset or verified public copy has its own channel receipt. The README is the navigation entry point. The [release register](../../release/README.md) binds the version, URL and integrity evidence.
+- The branch candidate uses `artifacts/candidate.json` with `PREPARED`, `artifactSource: MAIN_BRANCH` and anonymous access. Its guide, APK and checksum remain separate from published editions in the [release catalog](../../artifacts/README.md).
+- A published GitHub asset or verified public copy has its own channel receipt. The README is the navigation entry point. The [release register](../../artifacts/README.md) binds the version, URL and integrity evidence.
 - Check authenticated and anonymous access independently. A channel outcome applies to that channel only.
 
 </details>
@@ -227,9 +227,9 @@ Selected tests must pass; a relevant failure blocks publication. Record missing 
 ### Hand over the patch
 
 1. Update `versionName` and increment `versionCode` in Gradle; pin the built commit. Compare relevant parallel source changes before publication.
-2. Run the selected checks in external staging; prepare commands, JUnit results and logs for `release/<versionName>/reports/`, with a short reading guide. Extent reports derive from actual executions; label historical references explicitly.
-3. Place the audit copy of the signed APK `WhistLab-<versionName>.apk` and checksum in `release/<versionName>/`; keep the current and immediately preceding edition. Archive older editions outside the active catalogue only after verifying their identities and hashes. The README links to the GitHub release asset. Use the retained copy to verify integrity.
-4. Update the new version's manifest and README, `release/index.json`, catalog and bullet-point notes against the previous version. Change generic guides only when their process or contract changes.
+2. Run the selected checks in external staging; prepare commands, JUnit results and logs for `artifacts/<versionName>/reports/`, with a short reading guide. Extent reports derive from actual executions; label historical references explicitly.
+3. Place the audit copy of the signed APK `WhistLab-<versionName>.apk` and checksum in `artifacts/<versionName>/`; keep the current and immediately preceding edition. Archive older editions outside the active catalogue only after verifying their identities and hashes. The README links to the GitHub release asset. Use the retained copy to verify integrity.
+4. Update the new version's manifest and README, `artifacts/index.json`, catalog and bullet-point notes against the previous version. Change generic guides only when their process or contract changes.
 5. Run governance checks before publishing the tag and verified assets. Download the full APK from the advertised channel. Update the README links after verifying the version, size, SHA-256 and CRC. A versioned link identifies the qualified APK, while `releases/latest` does not pin its identity.
 
 Keep draft metadata separately in `github-release-draft.json`; `github-release.json` describes actual publication. Draft URLs may contain `untagged`, so recheck published note links against canonical asset URLs after publication. Supply the tag and source commit explicitly and compare the response with APK identity.
@@ -272,21 +272,21 @@ Preserve the `atf-publication` HTML marker when adding the commit-pinned audit l
 
 ## Folder of a version
 
-[Release catalog](../../release/README.md) retains the current and immediately previous editions in `release/<versionName>/`. Each version's presentation and metadata link to `reports/`. [Retention policy](ATF_ReleaseRetention.md) defines replacement, archiving and explicitly requested GitHub reset.
+[Release catalog](../../artifacts/README.md) retains the current and immediately previous editions in `artifacts/<versionName>/`. Each version's presentation and metadata link to `reports/`. [Retention policy](ATF_ReleaseRetention.md) defines replacement, archiving and explicitly requested GitHub reset.
 
 | Entry point | Responsibility |
 |---|---|
-| `release/index.json` | Schema 2 declares `currentVersion` and at most two `versions`, current first; primary links identify that version. |
-| `release/README.md` | Stable catalog and entry point to active delivery. |
-| `release/<versionName>/README.md` | Presents the edition, identified APK, state of handoff and links to metadata and reports. |
-| `release/<versionName>/reports/README.md` | Explains selected tests, reports, results and qualification limits. |
+| `artifacts/index.json` | Schema 2 declares `currentVersion` and at most two `versions`, current first; primary links identify that version. |
+| `artifacts/README.md` | Stable catalog and entry point to active delivery. |
+| `artifacts/<versionName>/README.md` | Presents the edition, identified APK, state of handoff and links to metadata and reports. |
+| `artifacts/<versionName>/reports/README.md` | Explains selected tests, reports, results and qualification limits. |
 | Manifest and directory metadata | Bind `versionName`, tag, assets, checksums and notes; relative paths start at the version directory. |
 | Reports, captures, results and logs in `reports/` | Retain identified executions, negative diagnostics and labeled copies; local links start at that subdirectory. |
 | [Test strategy](../testing/ATF_TestingStrategy.md) | Owns shared selection principles independently of release versions. |
 
-- Qualify the new external candidate before retiring editions older than the immediate predecessor. Update catalog and index after identity verification; canonical `release/` retains both editions and their APKs.
+- Qualify the new external candidate before retiring editions older than the immediate predecessor. Update catalog and index after identity verification; canonical `artifacts/` retains both editions and their APKs.
 - Move reports and supporting files together, compare hashes and repair active references. Preserve the meaning of captured absolute paths and historical commit URLs.
-- `artifacts/` and `dist/` are retired root directories. After preserving unique data, remove them, including empty directories; governance rejects their return.
+- The [artifacts catalog](../../artifacts/README.md) holds qualified dossiers. Keep builds and intermediate proof in the external run directory. [Retention](ATF_ReleaseRetention.md)
 - Start release descriptions with a short summary and separate change bullets. Review them before sealing the manifest.
 - GitHub Release notes link to the version README at an identified commit. Navigation updates neither move the tag nor replace the binary asset.
 
@@ -296,7 +296,7 @@ Preserve the `atf-publication` HTML marker when adding the commit-pinned audit l
 
 | Situation | Presentation and verification |
 |---|---|
-| Local candidate | Exact `release/<versionName>/` directory link, `PREPARED` state and local APK; no claim of GitHub publication. |
+| Local candidate | Exact `artifacts/<versionName>/` directory link, `PREPARED` state and local APK; no claim of GitHub publication. |
 | Asset published | Direct link `releases/download/<tag>/<apkName>`. The label, tag and file identify the same version. |
 | Authenticated GitHub asset | `PUBLISHED` with `accessMode=AUTHENTICATED`; `authenticatedDownload` proves an account session through a RAG-approved channel. The API records HTTP 200; Browser MCP records completed download. Both verify URL, bytes, SHA-256 and CRC without retaining credentials. |
 | Verified public copy | `PUBLISHED_SITE` with `accessMode=ANONYMOUS`; `publicDownload` verifies page, APK and checksum over HTTPS without credentials. |
@@ -311,13 +311,13 @@ Download under a temporary name and assign the final extension only after verifi
 1. After publishing, open the delivered README in a signed-out browser. Follow its APK link and download the APK and checksum without cookies, an Authorization header or a token. Compare the size and SHA-256 with `release-validation.json` and the published checksum.
 2. On HTTP 404, check repository, README, release page and asset separately. Compare anonymous and owner-session responses. If the profile or other public repositories are also inaccessible, retain URLs, UTC time, HTTP status and request IDs for [GitHub Support](https://docs.github.com/en/support/contacting-github-support/creating-a-support-ticket). One anonymous 404 does not establish the cause.
 3. If GitHub remains inaccessible without signing in, publish the signed APK and checksum on a public HTTPS host controlled by the project. The stable APK URL ends in `/v<versionName>/WhistLab-<versionName>.apk` and contains no query string or fragment. If the GitHub README is also inaccessible, publish an identified copy on the public site and verify its link. Republish the copy when the download version or destination changes.
-4. Record the declared mode in `release/<versionName>/reports/distribution-verification.json`: `authenticatedDownload` for authenticated GitHub downloads or `publicDownload` for an anonymous site. The authenticated channel and its proof must match `release-tools/config/release-platform-rag-policy.json`. The API records `httpStatus=200`, and Browser MCP records `downloadCompleted=true` after the download completes. Compare the resulting file. Do not store cookies or authorization headers. Retain only verifiable metadata. Update the main link, regenerate the dossier integrity record and run governance. After the push, read the README again and download from that exact link again using the same access mode.
+4. Record the declared mode in `artifacts/<versionName>/reports/distribution-verification.json`: `authenticatedDownload` for authenticated GitHub downloads or `publicDownload` for an anonymous site. The authenticated channel and its proof must match `release-tools/config/release-platform-rag-policy.json`. The API records `httpStatus=200`, and Browser MCP records `downloadCompleted=true` after the download completes. Compare the resulting file. Do not store cookies or authorization headers. Retain only verifiable metadata. Update the main link, regenerate the dossier integrity record and run governance. After the push, read the README again and download from that exact link again using the same access mode.
 
 Run from the project root and supply the direct URL copied from the published README.
 
 ```powershell
-$version = (Get-Content release/index.json -Raw | ConvertFrom-Json).currentVersion
-$expected = (Get-Content "release/$version/release-validation.json" -Raw | ConvertFrom-Json).release
+$version = (Get-Content artifacts/index.json -Raw | ConvertFrom-Json).currentVersion
+$expected = (Get-Content "artifacts/$version/release-validation.json" -Raw | ConvertFrom-Json).release
 $downloadUrl = Read-Host 'URL-ul direct din README'
 $payload = [IO.Path]::GetTempFileName()
 try {

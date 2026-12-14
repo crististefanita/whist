@@ -82,7 +82,7 @@ class TestChangeReviewComponentTest {
         var repo = new TestChangeGitFixture(root);
         String source = "release-tools/src/main/java/atf/release/tools/ReleaseToolsCli.java";
         repo.put(source, "package atf.release.tools;\nclass ReleaseToolsCli {}\n");
-        repo.put("release/0.26.0/reports/index.html", "generated release payload\n");
+        repo.put("artifacts/0.26.0/reports/index.html", "generated release payload\n");
 
         AuditedAssertions.assertEquals(List.of(uncovered("A", source, repo.base)), check(repo).diagnostics(),
                 "Output directory names inside Java package paths must not hide new release-tools code");

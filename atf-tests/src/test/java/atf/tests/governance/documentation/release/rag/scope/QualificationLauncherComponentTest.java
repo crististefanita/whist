@@ -29,7 +29,7 @@ class QualificationLauncherComponentTest {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final String VERSION = "1.2.3";
     private static final String APK = "WhistLab-" + VERSION + ".apk";
-    private static final String RELEASE = "release/" + VERSION + "/";
+    private static final String RELEASE = "artifacts/" + VERSION + "/";
     private static final String GOVERNANCE = "run-atf-governance.ps1";
     private static final String COMPONENTS = "run-component-suites.ps1";
 
@@ -48,7 +48,7 @@ class QualificationLauncherComponentTest {
         Path source = fixture();
         Path manifest = source.resolve(RELEASE + "release-validation.json");
         String original = Files.readString(manifest);
-        Path guide = source.resolve("release/README.md");
+        Path guide = source.resolve("artifacts/README.md");
         String originalGuide = Files.readString(guide);
         for (String defect : List.of("inventory", "editorial")) {
             Files.writeString(manifest, original);
@@ -334,8 +334,8 @@ class QualificationLauncherComponentTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"live-add, LIVE-RELEASE: release/added.json", "live-delete, LIVE-RELEASE: release/index.json",
-            "stage-change, STAGED-RELEASE: release/index.json"})
+    @CsvSource({"live-add, LIVE-RELEASE: artifacts/added.json", "live-delete, LIVE-RELEASE: artifacts/index.json",
+            "stage-change, STAGED-RELEASE: artifacts/index.json"})
     void driftInReleaseEvidenceInvalidatesAnOtherwisePassingRun(String mutation, String diagnostic) throws Exception {
         Path source = fixture(), output = scratch.resolve("drift");
         var run = launch(GOVERNANCE, source, output, mutation, null);
@@ -378,8 +378,8 @@ class QualificationLauncherComponentTest {
                 }
             }
         }
-        write(source, "release/index.json", "{\"schemaVersion\":2,\"currentVersion\":\"" + VERSION + "\",\"versions\":[\"" + VERSION + "\"]}");
-        for (String guide : List.of("release/README.md", RELEASE + "README.md", RELEASE + "reports/README.md"))
+        write(source, "artifacts/index.json", "{\"schemaVersion\":2,\"currentVersion\":\"" + VERSION + "\",\"versions\":[\"" + VERSION + "\"]}");
+        for (String guide : List.of("artifacts/README.md", RELEASE + "README.md", RELEASE + "reports/README.md"))
             write(source, guide, "# Release guide\n\n## Overview\n\nControlled metadata fixture.\n");
         Path apk = write(source, RELEASE + APK, "apk fixture");
         Path checksum = write(source, RELEASE + APK + ".sha256", hash(apk) + "  " + APK + "\n");
@@ -433,7 +433,7 @@ class QualificationLauncherComponentTest {
                 )
                 if not exist "%ATF_FIXTURE_RUN_ROOT%\\test-change-admission-recheck.json" exit /b 21
                 if /I "%CD%"=="%ATF_FIXTURE_SOURCE%" exit /b 19
-                if not exist "release\\index.json" exit /b 19
+                if not exist "artifacts\\index.json" exit /b 19
                 if defined ATF_FIXTURE_EVIDENCE_ROOT if not exist "%ATF_FIXTURE_EVIDENCE_ROOT%" exit /b 20
                 >"%ATF_FIXTURE_ENTERED%" echo %CD%
                 >"%ATF_FIXTURE_TEMP_ROOTS%" echo %TEMP%
@@ -444,8 +444,8 @@ class QualificationLauncherComponentTest {
                   >"%TEMP%\\whist-component-reports\\fixture.html" echo ^<!doctype html^>^<html^>^<body^>^<img src="data:image/png;base64,aW1hZ2U="^>^</body^>^</html^>
                 )
                 if /I "%ATF_FIXTURE_MUTATION%"=="live-add" >"%ATF_FIXTURE_SOURCE%\\release\\added.json" echo {}
-                if /I "%ATF_FIXTURE_MUTATION%"=="live-delete" del "%ATF_FIXTURE_SOURCE%\\release\\index.json"
-                if /I "%ATF_FIXTURE_MUTATION%"=="stage-change" >>"%CD%\\release\\index.json" echo.
+                if /I "%ATF_FIXTURE_MUTATION%"=="live-delete" del "%ATF_FIXTURE_SOURCE%\\artifacts\\index.json"
+                if /I "%ATF_FIXTURE_MUTATION%"=="stage-change" >>"%CD%\\artifacts\\index.json" echo.
                 exit /b 0
                 """);
         var command = new ArrayList<>(List.of("pwsh", "-NoProfile", "-NonInteractive", "-File",

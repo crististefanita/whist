@@ -24,9 +24,9 @@ The [paired APK/Web plan](../../../../../../../../config/table-sanity-plan.json)
 
 ## Artifacts
 
-[APK catalog and status](../../../../../../../../release/README.md)
+[APK catalog and status](../../../../../../../../artifacts/README.md)
 
-[Web dossier and shared components](../../../../../../../../release/WEB/README.md)
+[Web dossier and shared components](../../../../../../../../artifacts/WEB/README.md)
 
 ## Limits
 

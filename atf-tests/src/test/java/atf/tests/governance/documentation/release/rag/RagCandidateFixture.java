@@ -16,12 +16,12 @@ record RagCandidateFixture(Path candidate, Path source, Path plan, Path output, 
     static final String BASELINE_COMMIT = "c".repeat(40);
 
     static RagCandidateFixture create(Path temporary) throws Exception {
-        return create(temporary, "# Whist Lab\n\n[Descarcă](release/0.21.4/WhistLab-0.21.4.apk)\n");
+        return create(temporary, "# Whist Lab\n\n[Descarcă](artifacts/0.21.4/WhistLab-0.21.4.apk)\n");
     }
 
     static RagCandidateFixture create(Path temporary, String readmeText) throws Exception {
         Path project = Files.createDirectories(temporary.resolve("project"));
-        Path candidate = Files.createDirectories(temporary.resolve("candidate/release/" + VERSION));
+        Path candidate = Files.createDirectories(temporary.resolve("candidate/artifacts/" + VERSION));
         Path source = Files.createDirectories(temporary.resolve("source"));
         Path sourceFile = Files.createDirectories(source.resolve("src")).resolve("Game.java"); Files.writeString(sourceFile, "class Game {}\n");
         Path readmeFile = source.resolve("README.md"); Files.writeString(readmeFile, readmeText);
@@ -91,10 +91,10 @@ record RagCandidateFixture(Path candidate, Path source, Path plan, Path output, 
     private static String createBaseline(Path project, String sourceHash) throws Exception {
         Path config = Files.createDirectories(project.resolve("release-tools/config")).resolve("release-platform-rag-policy.json");
         Files.copy(GovernanceProject.locateProjectRoot().resolve("release-tools/config").resolve(config.getFileName()), config);
-        Path baseline = Files.createDirectories(project.resolve("release/" + BASELINE));
+        Path baseline = Files.createDirectories(project.resolve("artifacts/" + BASELINE));
         ObjectNode index = JSON.createObjectNode().put("schemaVersion", 2).put("currentVersion", BASELINE);
         index.putArray("versions").add(BASELINE);
-        JSON.writeValue(project.resolve("release/index.json").toFile(), index);
+        JSON.writeValue(project.resolve("artifacts/index.json").toFile(), index);
         String readmeHash = hashText("# Published fixture\n");
         String fingerprint = hashText("README.md\t" + readmeHash + "\nsrc/Game.java\t" + sourceHash + "\n");
         ObjectNode inputs = JSON.createObjectNode().put("sourceCommit", BASELINE_COMMIT).put("fingerprint", fingerprint);

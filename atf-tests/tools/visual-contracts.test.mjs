@@ -86,10 +86,10 @@ async function planner(t) {
   const commit = git('rev-parse', 'HEAD'), fingerprint = inputFingerprint(new Map([[header, hash(headerText)]]));
   const input = {sourceCommit: commit, fingerprint, files: [{path: header, sha256: hash(headerText)}]};
   await write(repository, 'release-tools/config/release-platform-rag-policy.json', await fs.readFile(path.join(project, 'release-tools/config/release-platform-rag-policy.json')));
-  await write(repository, 'release/index.json', JSON.stringify({schemaVersion: 2, currentVersion: '0.21.11', versions: ['0.21.11', '0.21.10']}));
+  await write(repository, 'artifacts/index.json', JSON.stringify({schemaVersion: 2, currentVersion: '0.21.11', versions: ['0.21.11', '0.21.10']}));
   const manifest = {release: {versionName: '0.21.11'}, qualification: {state: 'PASS'}, publication: {state: 'PUBLISHED'},
     source: {sourceCommit: commit, workingTreeFingerprint: fingerprint, inputManifest: 'reports/apk-inputs.json'}};
-  const baseline = 'release/0.21.11/';
+  const baseline = 'artifacts/0.21.11/';
   const saveBaseline = async () => {
     const bytes = Buffer.from(JSON.stringify(input));
     manifest.integrity = {files: [{path: 'reports/apk-inputs.json', bytes: bytes.length, sha256: hash(bytes)}]};

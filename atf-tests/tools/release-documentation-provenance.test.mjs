@@ -9,14 +9,14 @@ import {verifyDocumentationProvenance} from './release-documentation-provenance.
 async function fixture(exercise) {
   const parent = await fs.realpath(os.tmpdir());
   const root = await fs.mkdtemp(path.join(parent, 'whist-doc-provenance-'));
-  const folder = path.join(root, 'release/1.2.3');
+  const folder = path.join(root, 'artifacts/1.2.3');
   try {
     await fs.mkdir(path.join(folder, 'reports'), {recursive: true});
     const originals = new Map();
     const files = [];
     for (const name of ['README.md', 'release-notes.md', 'reports/README.md']) {
       const original = Buffer.from('Original document: ' + name);
-      originals.set('release/1.2.3/' + name, original);
+      originals.set('artifacts/1.2.3/' + name, original);
       files.push({path: name, bytes: original.length, sha256: digest(original)});
       await fs.writeFile(path.join(folder, name), 'Translated presentation');
     }
@@ -41,7 +41,7 @@ test('translation preserves independently verified Git originals', () => fixture
 }));
 
 test('a changed original or false size cannot be relabelled as the same publication', () => fixture(async f => {
-  f.originals.set('release/1.2.3/README.md', Buffer.from('changed'));
+  f.originals.set('artifacts/1.2.3/README.md', Buffer.from('changed'));
   await assert.rejects(verifyDocumentationProvenance(f.root, '1.2.3', f.options), /ORIGINAL-MISMATCH/);
 }));
 

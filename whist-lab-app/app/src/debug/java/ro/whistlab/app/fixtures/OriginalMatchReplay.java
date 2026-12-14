@@ -1,5 +1,8 @@
 package ro.whistlab.app.fixtures;
 
+import android.system.ErrnoException;
+import android.system.Os;
+
 import ro.whistlab.core.config.AiDifficulty;
 import ro.whistlab.core.model.Card;
 import ro.whistlab.core.config.GameConfig;
@@ -63,9 +66,10 @@ public final class OriginalMatchReplay implements DebugReplay {
         File pending=new File(observedFile.getParentFile(),observedFile.getName()+".pending");
         try {
             try(OutputStream out=new FileOutputStream(pending)){p.store(out,"Actual Whist Lab debug observations");}
-            java.nio.file.Files.move(pending.toPath(),observedFile.toPath(),
-                    java.nio.file.StandardCopyOption.REPLACE_EXISTING,java.nio.file.StandardCopyOption.ATOMIC_MOVE);
-        } catch(IOException e){throw new IllegalStateException("Cannot export replay observation",e);}
+            Os.rename(pending.getAbsolutePath(), observedFile.getAbsolutePath());
+        } catch (IOException | ErrnoException e) {
+            throw new IllegalStateException("Cannot export replay observation", e);
+        }
     }
 
     private int number(String key){return Integer.parseInt(recorded.getProperty("hand."+hand+"."+key));}

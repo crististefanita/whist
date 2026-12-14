@@ -24,7 +24,7 @@ public final class DocumentationInventory {
         var files = new ArrayList<Path>();
         Files.walkFileTree(root, new SimpleFileVisitor<>() {
             @Override public FileVisitResult preVisitDirectory(Path directory, BasicFileAttributes attributes) throws IOException {
-                if (!directory.equals(root) && (excluded(directory.getFileName().toString())
+                if (!directory.equals(root) && (excluded(root, directory)
                         || !directory.toRealPath().equals(directory))) return FileVisitResult.SKIP_SUBTREE;
                 return FileVisitResult.CONTINUE;
             }
@@ -44,7 +44,7 @@ public final class DocumentationInventory {
         Path file = root;
         for (String part : relative.split("/", -1)) {
             file = file.resolve(part);
-            if (excluded(part) || Files.isSymbolicLink(file))
+            if (excluded(root, file) || Files.isSymbolicLink(file))
                 throw new IllegalArgumentException("DOC-TARGET-SCOPE: outside the document inventory: " + input);
         }
         if (!Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS))
@@ -69,7 +69,7 @@ public final class DocumentationInventory {
 
     public static boolean isReleaseEvidence(Path root, Path file) throws IOException {
         Path relative = root.relativize(file);
-        if (relative.getNameCount() < 3 || !relative.getName(0).toString().equals("release")) return false;
+        if (relative.getNameCount() < 3 || !relative.getName(0).toString().equals("artifacts")) return false;
         Path manifest = root.resolve(relative.subpath(0, 2)).resolve("release-validation.json");
         if (!Files.isRegularFile(manifest)) return false;
         String artifact = relative.subpath(2, relative.getNameCount()).toString().replace('\\', '/');
@@ -82,7 +82,7 @@ public final class DocumentationInventory {
     public static boolean isReleaseReportIndex(Path root, Path file) throws IOException {
         Path relative = root.relativize(file);
         return relative.getNameCount() >= 4
-                && relative.getName(0).toString().equals("release")
+                && relative.getName(0).toString().equals("artifacts")
                 && relative.getName(2).toString().equals("reports")
                 && isReadme(file)
                 && isReleaseEvidence(root, file);
@@ -92,8 +92,17 @@ public final class DocumentationInventory {
         return file.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".md");
     }
 
-    private static boolean excluded(String part) {
-        return EXCLUDED.contains(part.toLowerCase(java.util.Locale.ROOT));
+    private static boolean excluded(Path root, Path entry) {
+        Path relative = root.relativize(entry);
+        String name = entry.getFileName().toString();
+        if (relative.getName(0).toString().equals("artifacts")) {
+            if (relative.getNameCount() == 1) return false;
+            if (relative.getNameCount() == 2) {
+                return !Set.of("README.md", "WEB").contains(name)
+                        && !name.matches("[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:-[\\w.-]+)?");
+            }
+        }
+        return EXCLUDED.contains(name.toLowerCase(java.util.Locale.ROOT));
     }
 
     private DocumentationInventory() { }

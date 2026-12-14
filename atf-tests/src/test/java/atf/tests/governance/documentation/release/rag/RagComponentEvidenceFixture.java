@@ -24,8 +24,8 @@ final class RagComponentEvidenceFixture {
         String componentFingerprint = hash(componentInputs);
         Path releaseInputs = componentInputs.resolveSibling("release-inputs.json");
         var releaseRows = JSON.createArrayNode();
-        for (String relative : List.of("release/" + BASELINE + "/release-validation.json",
-                "release/" + BASELINE + "/reports/apk-inputs.json", "release/index.json")) {
+        for (String relative : List.of("artifacts/" + BASELINE + "/release-validation.json",
+                "artifacts/" + BASELINE + "/reports/apk-inputs.json", "artifacts/index.json")) {
             releaseRows.addObject().put("path", relative).put("sha256", hash(project.resolve(relative)));
         }
         JSON.writeValue(releaseInputs.toFile(), releaseRows);

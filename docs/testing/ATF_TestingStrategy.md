@@ -88,8 +88,8 @@ The [audit contract](reporting/ATF_Audit.md) owns these checks. Each run verdict
 |---|---|
 | Strategy and matrix | Minimum level, risk selection, owner and acceptance conditions. |
 | Test README | Selected classes or suites, prerequisites, controls and interpretation of the result. |
-| [Published Android release](../../release/README.md#reading-the-audit) | Candidate APK, qualified component selections, real Android flows and original or reused execution receipts. |
-| [Web dossier](../../release/WEB/README.md) | Browser components, short delivery observations and the separate status of platform parity. |
+| [Published Android release](../../artifacts/README.md#reading-the-audit) | Candidate APK, qualified component selections, real Android flows and original or reused execution receipts. |
+| [Web dossier](../../artifacts/WEB/README.md) | Browser components, short delivery observations and the separate status of platform parity. |
 | Live-source run | Results for the tested commit, fixture and adapter. The run receipt identifies its scope independently of the published release. |
 
 A canonical report is an identified selection. Focused suites are declared subsets of primary selection; the same invocation executed through multiple entries is counted once in the single population.
@@ -98,9 +98,9 @@ A canonical report is an identified selection. Focused suites are declared subse
 - **Content:** unit results use JUnit. Component Extent keeps inputs and expected/observed values without screenshots. Short E2E uses inline Base64 captures for the selected observation points. Audit data retains its identity and provenance.
 - **Retention:** remove separate copies after data reconciliation and detached-HTML verification. Unique unmigrated data blocks final acceptance and remains explicitly identified.
 
-- **Version:** [Release catalog](../../release/README.md) links results, captures and limits; this guide keeps the generic strategy. History follows [retention policy](../platform/ATF_ReleaseRetention.md).
+- **Version:** [Release catalog](../../artifacts/README.md) links results, captures and limits; this guide keeps the generic strategy. History follows [retention policy](../platform/ATF_ReleaseRetention.md).
 
-- **Process:** [delivery index](../../release/index.json) selects the active dossier. The [delivery contract](../platform/ATF_AndroidDelivery.md#folder-of-a-version) owns its structure and publication.
+- **Process:** [delivery index](../../artifacts/index.json) selects the active dossier. The [delivery contract](../platform/ATF_AndroidDelivery.md#folder-of-a-version) owns its structure and publication.
 
 ## Shared presentation and test ownership
 

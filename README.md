@@ -62,7 +62,7 @@ flowchart LR
 | Shared presentation | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Portable table contracts with platform-specific Android and Web rendering adapters. |
 | Applications | `app`, `ios/` | Android client and a local iOS WebKit host; the browser renderer and bundled iOS interface come from `card-table-web`. |
 | Verification | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Rule validation, Android scenarios, component evidence and project governance. |
-| Release | `release-tools`, `scripts/`, `release/` | RAG qualification, build orchestration and the current delivery dossier. |
+| Release | `release-tools`, `scripts/`, `artifacts/` | RAG qualification, build orchestration and the current delivery dossier. |
 
 The local iOS app reuses the bundled browser interface; `ios-bridge` supports independent translated-engine reference tests. iOS release qualification remains parked, and Android–iOS feature and display parity is not established. [iOS scope](docs/platform/ATF_iOSDelivery.md)
 
@@ -109,7 +109,7 @@ flowchart LR
 | Interfaces and local adapters | [Android](whist-lab-app/app/src/main/java/ro/whistlab/app/README.md) · [Core](whist-lab-app/card-table-core/README.md) · [Android table adapter](whist-lab-app/atf-card-table-ui/README.md) · [Web](atf-ui-browser/README.md) · [Local iOS](ios/README.md) |
 | Validation and device scenarios | [atf-validation](atf-validation/README.md) · [atf-test-android](atf-test-android/README.md) |
 | Verification and audit | [atf-tests](atf-tests/README.md) · [test-audit](whist-lab-app/test-audit/README.md) · [JVM build](whist-lab-app/algorithm-build/README.md) |
-| Execution and delivery | [Scripts](scripts/README.md) · [Release tools](release-tools/README.md) · [Release catalog](release/README.md) |
+| Execution and delivery | [Scripts](scripts/README.md) · [Release tools](release-tools/README.md) · [Release catalog](artifacts/README.md) |
 
 <details>
 <summary><strong>Verified Maven and Gradle declarations</strong></summary>
@@ -224,7 +224,7 @@ flowchart LR
 | Question | Guide |
 |---|---|
 | Which checks should run? | [Test strategy](docs/testing/ATF_TestingStrategy.md) · [Module × level matrix](docs/testing/ATF_TestingGuide.md#detailed-module--test-level-matrix) · [Collections](docs/testing/execution/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
-| Where is the evidence for the latest delivery? | [Android release audit](release/README.md#reading-the-audit) · [Web test dossier](release/WEB/README.md) |
+| Where is the evidence for the latest delivery? | [Android release audit](artifacts/README.md#reading-the-audit) · [Web test dossier](artifacts/WEB/README.md) |
 | What protects code and documentation? | [Quality governance](docs/governance/README.md) · [Documentation standard](docs/governance/ATF_Documentation.md) |
 | Where do configuration and generated paths belong? | [Project configuration](config/README.md) · [Execution and reuse](docs/testing/execution/ATF_CollectionExecution.md) |
 | How are play and policy evaluation defined? | [Rules](docs/game/README.md) · [AI architecture](docs/ai/README.md) |

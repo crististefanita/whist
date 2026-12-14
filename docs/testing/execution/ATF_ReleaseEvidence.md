@@ -10,11 +10,11 @@ Select the required owners from the protected diff, then admit original evidence
 
 Calculate the selection before the build, from the snapshots copied by the inventory launchers.
 
-- For a new version, the base is the current edition of `release/index.json`.
+- For a new version, the base is the current edition of `artifacts/index.json`.
 - When reassessing a retained version, the base is the previous edition of the same catalogue.
 - The base shall be published and qualified, with the inventory of sources linked by hash to the manifest.
 
-The checked-in `main` snapshot is the release source of truth. Selection compares its pinned files with the latest published source inventory in `release/index.json`; ownership is derived from declared module boundaries, not release labels or a manually chosen list.
+The checked-in `main` snapshot is the release source of truth. Selection compares its pinned files with the latest published source inventory in `artifacts/index.json`; ownership is derived from declared module boundaries, not release labels or a manually chosen list.
 
 ### Component ownership and evidence reuse
 
@@ -281,4 +281,4 @@ flowchart LR
 | Browser receipt | `WHIST_WEB_BROWSER_EXECUTION` schema 1 binds report ID, verdict, validator commit, report SHA-256 and publication receipt SHA-256. |
 | Original execution | Seal the original steps and each expected and observed comparison. Record browser name, version, platform and mode. |
 
-[Dossier verifier](../../../atf-tests/tools/web-release-dossier.mjs) · [Retained Web dossier](../../../release/WEB/README.md)
+[Dossier verifier](../../../atf-tests/tools/web-release-dossier.mjs) · [Retained Web dossier](../../../artifacts/WEB/README.md)

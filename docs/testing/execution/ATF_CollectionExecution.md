@@ -98,7 +98,7 @@ flowchart LR
 
 </details>
 
-Governance fixtures resolve the active release through `release/index.json` and use the same publication validator as delivery. A removed historical version or a new owner configuration must not silently change which precondition a negative control proves.
+Governance fixtures resolve the active release through `artifacts/index.json` and use the same publication validator as delivery. A removed historical version or a new owner configuration must not silently change which precondition a negative control proves.
 
 
 ### Reseal the catalog profile
@@ -191,7 +191,7 @@ Historical runs without invocation checkpoints retain whole-selection recovery. 
 | Bounded batch | At most four copy workers recheck each source/destination path at use and independently hash written bytes. Windows uses buffered streams while preserving modification times and attributes; other platforms retain native copy semantics. |
 | Fresh validation | Re-inventory staged and live source/release trees after copying and after compilation; additions, deletions, same-metadata changes and indirect paths remain refusals. |
 | Selection and release copy | [`AtfComponentSelection.ps1`](../../../scripts/AtfComponentSelection.ps1) validates the requested groups and hashes the suite, Gradle and ownership catalogs before the run directory or source stage is created. Default/all and legacy `atf-tests` selections remain conservative. A group with `releaseSnapshot: true` receives the full release tree; other explicit groups omit its payload copy but keep the complete `release-inputs.json` inventory and source/catalog context. |
-| Omitted release payload | The source stage must contain no `release/` directory. The runner still hashes the full live release inventory before and after the run and invokes artifact preflight against it. A selector/catalog hash mismatch, release drift or an omitted-payload stage resumed for a release-owning group is rejected. Older workspace receipts without the selection flag retain the full-copy interpretation. |
+| Omitted release payload | The source stage must contain no `artifacts/` directory. The runner still hashes the full live release inventory before and after the run and invokes artifact preflight against it. A selector/catalog hash mismatch, release drift or an omitted-payload stage resumed for a release-owning group is rejected. Older workspace receipts without the selection flag retain the full-copy interpretation. |
 | Compiler seal | Sort the same class, resource and dependency records ordinally and hash their exact content; no metadata cache substitutes for a read. |
 | Observability | Record selector admission and `snapshot.inventory`, `snapshot.copy`, `snapshot.verify`, `snapshot.artifact-preflight` and `components.post-compile-snapshot` separately. Snapshot child stages overlap their parent duration and must not be added twice. |
 | Measurement | Compare identical manifests and compiler seals, disclose first-pass versus warm observations and OS-cache limits, and retain raw timings. A local I/O improvement is distinct from an end-to-end release speed claim. |
@@ -350,6 +350,19 @@ The [profile](../../../config/atf-catalog-repair-profile.json) records the revie
 A missing capture, foreign file diff or unreviewed source profile selects the full suite. The [qualification flow](ATF_QualificationExecution.md#rag-verdict-recovery) consumes the reconciled receipt.
 
 
+
+<a id="corpus-invocation-review"></a>
+
+### Corpus invocation review
+
+| Input diff | Dispatch |
+|---|---|
+| Independent recovery reader | Retain eligible corpus PASS results and their original captures. |
+| Workload profile | Select the workload method. |
+| Shared fixture, launcher or Java declaration | Select the methods that read those inputs. |
+| Prior FAIL or missing original | Execute the affected invocation under the existing recovery rules. |
+
+Run the [corpus scope review](../../../atf-tests/tools/corpus-invocation-scope.mjs) with the archived and candidate source inventories. Apply its rule to the corpus owner in the published orchestration review. Qualification checks the reviewed source, checkpoint, original HTML and observed decisions before admission.
 
 <a id="reviewed-draft-correction"></a>
 

@@ -75,7 +75,7 @@ const ruleDocument = file => /^docs\/game\/(?:README|ATF_Rules(?:Ro|En))\.md$/.t
 const governanceWorkflow = file => file === '.github/workflows/whist-components.yml'
     || file === '.github/workflows/whist-documentation-editions.yml';
 const frameworkOnly = file => nonBuildDocumentation(file)
-    || file.startsWith('atf-tests/') || file.startsWith('docs/') || file.startsWith('release/')
+    || file.startsWith('atf-tests/') || file.startsWith('docs/') || file.startsWith('artifacts/')
     || file.startsWith('atf-ui-browser/') || governanceWorkflow(file)
     || file === 'config/documentation-editions.json'
     || file.startsWith('release-tools/config/release-platform-rag-policy.')

@@ -1,13 +1,15 @@
 import {digest} from './source-input-identity.mjs';
-import {assertAncestor, gitBlob} from './git-snapshot-blobs.mjs';
+import {artifactCatalogPath, assertAncestor, catalogPrefix, gitBlob, legacyCatalogPath} from './git-snapshot-blobs.mjs';
 
 /** Read-only admission, before journal creation or any GitHub mutation. */
 export function verifyPublicationAudit(repository, {identity, manifest, notes}) {
-  const version = identity.tag.slice(1), prefix = 'release/' + version + '/';
+  const version = identity.tag.slice(1);
+  const prefixes = [artifactCatalogPath, legacyCatalogPath].map(catalog => catalogPrefix(catalog) + version + '/');
   const links = [...notes.matchAll(/\]\((https:\/\/[^\s()]+)\)/g)].map(match => match[1]);
-  const auditLinks = links.filter(value => new URL(value).pathname.endsWith('/' + prefix + 'reports/README.md'));
+  const auditLinks = links.filter(value => prefixes.some(prefix => new URL(value).pathname.endsWith('/' + prefix + 'reports/README.md')));
   if (auditLinks.length !== 1) throw Error('GITHUB_AUDIT_LINK');
   const url = new URL(auditLinks[0]);
+  const prefix = prefixes.find(value => url.pathname.endsWith('/' + value + 'reports/README.md'));
   const expectedPrefix = '/' + identity.repository + '/blob/';
   const commit = url.pathname.slice(expectedPrefix.length).split('/')[0];
   if (url.origin !== 'https://github.com' || url.username || url.password || url.search || url.hash

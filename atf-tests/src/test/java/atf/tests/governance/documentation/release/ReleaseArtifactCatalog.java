@@ -18,8 +18,8 @@ final class ReleaseArtifactCatalog {
 
     static List<Path> folders(Path project) throws IOException {
         require(!Files.exists(project.resolve("dist")), "LEGACY-DIST", project.resolve("dist"));
-        require(!Files.exists(project.resolve("artifacts")), "LEGACY-ARTIFACTS", project.resolve("artifacts"));
-        Path root = project.resolve("release");
+        require(!Files.exists(project.resolve("release")), "LEGACY-RELEASE", project.resolve("release"));
+        Path root = project.resolve("artifacts");
         require(Files.isDirectory(root) && root.toRealPath().startsWith(project.toRealPath()), "ROOT", root);
         var index = JSON.readTree(root.resolve("index.json").toFile());
         require(index.path("schemaVersion").isIntegralNumber() && index.path("schemaVersion").asInt() == 2, "SCHEMA", root);

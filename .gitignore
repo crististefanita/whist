@@ -26,7 +26,14 @@ __pycache__/
 .settings/
 
 # Keep the current and previous versions; intermediate runs stay outside the checkout.
-!/release/
-!/release/**
+!/artifacts/
+/artifacts/*
+!/artifacts/README.md
+!/artifacts/index.json
+!/artifacts/candidate.json
+!/artifacts/[0-9]*/
+!/artifacts/[0-9]*/**
+!/artifacts/WEB/
+!/artifacts/WEB/**
 
 # APK and checksum payloads are versioned and verified against the manifest.

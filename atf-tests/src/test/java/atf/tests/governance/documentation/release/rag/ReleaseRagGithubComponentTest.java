@@ -62,7 +62,7 @@ class ReleaseRagGithubComponentTest {
     @Test void publishedDossierRejectsAnUnsealedGitFileEvenWithMatchingCatalogAndObservation() throws Exception {
         RagCandidateFixture fixture = create(temporary);
         selectAuthenticatedPublication(fixture);
-        String relative = "release/" + VERSION + "/release-notes.template.md";
+        String relative = "artifacts/" + VERSION + "/release-notes.template.md";
         Files.writeString(fixture.project().resolve(relative), "stale audit template");
         String newCommit = commitPublishedDossiers(fixture.project());
 

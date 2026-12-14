@@ -60,7 +60,7 @@ class PrimaryBranchGovernanceTest {
 
     private static List<String> legacyReferences(Path root) throws IOException {
         List<Path> scopes = List.of(root.resolve("README.md"), root.resolve(".github"), root.resolve("docs"),
-                root.resolve("release"), root.resolve("scripts"));
+                root.resolve("artifacts"), root.resolve("scripts"));
         List<String> findings = new ArrayList<>();
         for (Path scope : scopes) {
             if (!Files.exists(scope)) continue;

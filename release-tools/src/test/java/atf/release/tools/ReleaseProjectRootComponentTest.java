@@ -37,10 +37,10 @@ class ReleaseProjectRootComponentTest {
 
     private static Path project(Path root) throws Exception {
         Files.createDirectories(root.resolve("release-tools/config"));
-        Files.createDirectories(root.resolve("release"));
+        Files.createDirectories(root.resolve("artifacts"));
         Files.writeString(root.resolve("pom.xml"), "<project/>");
         Files.writeString(root.resolve("release-tools/config/release-platform-rag-policy.json"), "{}");
-        Files.writeString(root.resolve("release/index.json"), "{}");
+        Files.writeString(root.resolve("artifacts/index.json"), "{}");
         return root;
     }
 }

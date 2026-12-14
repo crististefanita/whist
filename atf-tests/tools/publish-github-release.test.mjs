@@ -76,10 +76,10 @@ function mockGithub(active, previous) {
   const prior = {id: 19, tag_name: previous.tag, target_commitish: previousSource, draft: false, prerelease: false, published_at: stamp};
   remote.releases.set(prior.id, prior);
   remote.contents.set('README.md', '[Descarcă APK](' + active.manifest.publication.targetUrl + ')\n');
-  remote.contents.set('release/index.json', JSON.stringify({schemaVersion: 2, currentVersion: active.versionName,
+  remote.contents.set('artifacts/index.json', JSON.stringify({schemaVersion: 2, currentVersion: active.versionName,
     versions: [active.versionName, previous.versionName]}));
   for (const record of [active, previous]) {
-    remote.contents.set('release/' + record.versionName + '/release-validation.json', JSON.stringify(record.manifest));
+    remote.contents.set('artifacts/' + record.versionName + '/release-validation.json', JSON.stringify(record.manifest));
   }
 
   function putAsset(id, name, bytes, state = 'uploaded') {

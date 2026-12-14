@@ -15,8 +15,8 @@ async function fixture(t) {
   const manifest={release:{versionName:'0.25.0'},qualification:{e2e:{status:'PASS',groups:Object.keys(groups),executionProfile:{api:28,displayProfile:'1080x1920@440',responsiveProfiles:'1080x1920@440'}},e2eGroups:groups,
     auditedGroups:{'failed-primary':{failures:1,report:'absent-primary.html'}}}};
   const catalog={schemaVersion:2,currentVersion:'0.25.0',versions:['0.25.0']};
-  for(const file of ['release/README.md','release/0.25.0/README.md','release/0.25.0/reports/README.md'])await write(file,'# Fixture\n\n## Overview\n\nControlled metadata.\n');
-  const save=async()=>{await write('release/index.json',catalog);await write('release/0.25.0/release-validation.json',manifest);};
+  for(const file of ['artifacts/README.md','artifacts/0.25.0/README.md','artifacts/0.25.0/reports/README.md'])await write(file,'# Fixture\n\n## Overview\n\nControlled metadata.\n');
+  const save=async()=>{await write('artifacts/index.json',catalog);await write('artifacts/0.25.0/release-validation.json',manifest);};
   await save();return{root,manifest,catalog,save,write};
 }
 
@@ -27,12 +27,12 @@ test('metadata admission reads declared identity without reading artifacts or qu
   assert.equal(observed.e2eGroups.length,7);assert.equal(observed.inputs.length,3);
   assert.equal(JSON.stringify(f.manifest),original);
   assert.equal(f.manifest.qualification.auditedGroups['failed-primary'].failures,1);
-  assert.deepEqual(observed.editorialFiles,['release/README.md']);
+  assert.deepEqual(observed.editorialFiles,['artifacts/README.md']);
   // All named HTML and execution files are absent: byte qualification must remain a later gate.
   await assert.rejects(fs.access(path.join(f.root,e2ePaths('signed-release-smoke').report)));
   console.log('metadata-only; groups=7; primary-failure=preserved; artifacts=unread');
   assert.deepEqual(verifyMetadataSnapshot(observed,await inspectReleaseMetadata(f.root)),observed);
-  await f.write('release/README.md','# Changed but structurally readable\n');
+  await f.write('artifacts/README.md','# Changed but structurally readable\n');
   assert.throws(()=>verifyMetadataSnapshot(observed,{...observed,inputs:[]}),/SNAPSHOT-CHANGED/);
   const changed=await inspectReleaseMetadata(f.root);
   assert.throws(()=>verifyMetadataSnapshot(observed,changed),/SNAPSHOT-CHANGED/);
@@ -52,7 +52,7 @@ test('metadata rejections cover inventory aliasing unsupported decisions missing
     if(defect==='wrong-receipt')q.e2eGroups[first].executionReceipt='../foreign.json';
     if(defect==='failed-e2e')q.e2eGroups[first].failures=1;
     if(defect==='no-rationale'){q.e2e={status:'NOT_RUN'};q.e2eGroups={};}
-    await f.save();if(defect==='missing-guide')await fs.rm(path.join(f.root,'release/0.25.0/README.md'));
+    await f.save();if(defect==='missing-guide')await fs.rm(path.join(f.root,'artifacts/0.25.0/README.md'));
     let observed;
     await assert.rejects(inspectReleaseMetadata(f.root),error=>{observed=error.code??error.message;return true;},defect);
     console.log(JSON.stringify({defect,expected:'Rejected before collection',observed}));cases++;

@@ -56,4 +56,4 @@ flowchart LR
 | Mechanism guide | Contracts, configuration, verification and explicit limits | Follow links to current code and tests. |
 | [Feedback index](feedback/README.md) | Open gaps and observable closure criteria | Promote completed rules into the owning guide. |
 
-[Documentation practices](governance/ATF_Documentation.md) govern this hierarchy and schematic legends. Execution results and editorial scores belong to the audit, with delivered evidence indexed under `release/`.
+[Documentation practices](governance/ATF_Documentation.md) govern this hierarchy and schematic legends. Execution results and editorial scores belong to the audit, with delivered evidence indexed under `artifacts/`.

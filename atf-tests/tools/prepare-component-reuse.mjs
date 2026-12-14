@@ -153,11 +153,11 @@ async function publishComponentReusePlan(runRoot, previousRoot, groups, {resume 
 async function readStagedPublishedBaseline(sourceRoot, current) {
   if (!sourceRoot) return null;
   const root = await fs.realpath(sourceRoot);
-  const catalog = await optionalEvidence(root, 'release/index.json');
+  const catalog = await optionalEvidence(root, 'artifacts/index.json');
   if (!catalog || catalog.value.schemaVersion !== 2
       || catalog.value.versions?.[0] !== catalog.value.currentVersion
       || !/^0\.\d+(?:\.\d+)?$/.test(catalog.value.currentVersion ?? '')) return null;
-  const release = 'release/' + catalog.value.currentVersion + '/';
+  const release = 'artifacts/' + catalog.value.currentVersion + '/';
   const manifest = (await optionalEvidence(root, release + 'release-validation.json'))?.value;
   const name = 'reports/apk-inputs.json';
   if (manifest?.release?.versionName !== catalog.value.currentVersion || manifest.qualification?.state !== 'PASS'

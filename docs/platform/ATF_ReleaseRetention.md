@@ -17,7 +17,7 @@ New application releases use `0.<minor>.<patch>` for the Android name, dossier, 
 | Recovery | Publication, Git reconstruction and the local projection accept the same identity while retaining historical manifests and hashes. |
 
 ```text
-release/
+artifacts/
   README.md
   index.json
   <versionName>/
@@ -49,7 +49,7 @@ release/
 | Input | Read from |
 | --- | --- |
 | Source, bilingual editions and release tags | Fetch `main`, `main_RO` and the retained release tags from `origin`. Check the live checkout against those refs before staging the candidate. |
-| Reusable component results | Pass the published `release/<version>/reports/component` to `-ReuseFrom`. Its receipts, provenance and report bytes determine admission. |
+| Reusable component results | Pass the published `artifacts/<version>/reports/component` to `-ReuseFrom`. Its receipts, provenance and report bytes determine admission. |
 | Signing identity and toolchain | Use the retained signing identity in the live checkout and the configured SDK and build tools. Keep key material out of Git and external staging. |
 | Unfinished qualification | Use `-ResumeFrom` only with the original attempt and its pinned inputs. An empty workspace can start a new qualification from the published baseline. |
 
@@ -59,7 +59,7 @@ release/
 
 ### Independent Web evidence
 
-The catalog registers exactly `WEB/index.json` for the [current Web dossier](../../release/WEB/README.md). This typed directory has its own immutable report inventory; it does not change Android retention or claim APK qualification.
+The catalog registers exactly `WEB/index.json` for the [current Web dossier](../../artifacts/WEB/README.md). This typed directory has its own immutable report inventory; it does not change Android retention or claim APK qualification.
 
 | Category | Retention contract |
 |---|---|
@@ -78,7 +78,7 @@ Run `node atf-tests/tools/web-release-dossier.mjs $ProjectRoot` after updating l
 4. Add the qualified edition and retain the previous current version. Retire older editions only after verifying the retained copy; update the catalog, index, presentation and report index. Reject an empty catalog, more than two versions, unknown files or relabeled historical reports.
 5. Retain the rotation journal, archive identity and original hashes. On failure, restore the complete previous directory and index.
 
-- **Retired directories:** `artifacts/` and `dist/` do not belong at the active project root. Inventory unique data before disposal and compare hashes and references moved into `release`.
+- **Catalog relocation.** [Artifacts](../../artifacts/README.md) contains the two Android editions and the Web dossier. Verify every file during relocation. Reports, manifests and digests retain the original execution bytes. Pinned links use the catalog path of their historical commit.
 - **Identity:** moving reports neither publishes a GitHub Release nor turns a Git-file link into a downloadable asset. [Download process](ATF_AndroidDelivery.md#main-link-and-download-test) owns that verification.
 
 Do not rewrite captures, HTML or raw traces to alter provenance. Active links and navigation metadata can change with the layout; preserve original evidence in the retained copy and Git history.
@@ -221,7 +221,7 @@ flowchart LR
 
 | Check | Evidence |
 | --- | --- |
-| Public download | The README label and direct URL agree with `release/index.json` and the published tag. The downloaded APK matches the dossier’s size and SHA-256. |
+| Public download | The README label and direct URL agree with `artifacts/index.json` and the published tag. The downloaded APK matches the dossier’s size and SHA-256. |
 | Live checkout | Local `main` resolves to the same commit as `origin/main`. Run the [artifact preflight](../../atf-tests/tools/check-release-artifacts.mjs) against the checkout to check both retained editions. |
 | Delivery directory | The current edition, manifest SHA-256 and every payload file match the canonical commit. The tool rejects missing or extra files and changed bytes. |
 | Cleanup of staging | For releases from 0.21.10, the Git proof requires a passing `--local-release` verification before it reports `cleanupEligible: true`. |
@@ -234,12 +234,12 @@ Use the post-publication verdict and the reconstructed source proof. Set `$Deliv
 ```powershell
 node .\atf-tests\tools\verify-release-git-snapshot.mjs --repo $ProjectRoot --candidate $PublishedEdition `
   --published-verdict $PublishedVerdict --recipe $GitProof `
-  --local-release (Join-Path $DeliveryRoot 'release') --output $LocalSyncProof
+  --local-release (Join-Path $DeliveryRoot 'artifacts') --output $LocalSyncProof
 ```
 
 - Omit `--recipe` when Git reconstructs the exact source bytes directly.
 - The copier validates the payload before replacement and checks the target again for concurrent changes. A failure during preparation preserves the existing copy.
-- Keep the delivery directory out of source commits. When a historical checkout hosts it, Git can show differences under `release/`. [Projection implementation](../../atf-tests/tools/local-release-sync.mjs) · [Resume profiles](../testing/execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
+- Keep the delivery directory out of source commits. When a historical checkout hosts it, Git can show differences under `artifacts/`. [Projection implementation](../../atf-tests/tools/local-release-sync.mjs) · [Resume profiles](../testing/execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
 
 </details>
 

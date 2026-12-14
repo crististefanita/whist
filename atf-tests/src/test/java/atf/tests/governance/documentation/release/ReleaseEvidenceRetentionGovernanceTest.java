@@ -71,14 +71,14 @@ class ReleaseEvidenceRetentionGovernanceTest {
     @Test void missingAutomaticForcedAndNestedTextRulesAreRejected() throws Exception {
         Path fixture = Files.createDirectory(temporary.resolve("repository with spaces"));
         AuditedAssertions.assertFalse(Files.exists(fixture.resolve(".git")), "TMP source copies do not require repository metadata");
-        String evidence = "release/1.2.0/reports/report.html";
-        for (String policy : List.of("", "release/** text=auto\n", "release/** text eol=crlf\n",
-                "release/** -text\nrelease/1.2.0/reports/*.html text\n")) {
+        String evidence = "artifacts/1.2.0/reports/report.html";
+        for (String policy : List.of("", "artifacts/** text=auto\n", "artifacts/** text eol=crlf\n",
+                "artifacts/** -text\nartifacts/1.2.0/reports/*.html text\n")) {
             Files.writeString(fixture.resolve(".gitattributes"), policy);
             AuditedAssertions.assertFalse(textConversions(fixture, List.of(evidence)).isEmpty(),
                     "Missing or overriding attributes must not qualify immutable evidence");
         }
-        Files.writeString(fixture.resolve(".gitattributes"), "release/** -text\n");
+        Files.writeString(fixture.resolve(".gitattributes"), "artifacts/** -text\n");
         AuditedAssertions.assertEquals(List.of(), textConversions(fixture, List.of(evidence)),
                 "The healthy neighboring policy preserves evidence bytes");
     }

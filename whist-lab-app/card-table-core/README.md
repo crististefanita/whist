@@ -45,4 +45,4 @@ Run `:card-table-core:test` for components and `:card-table-core:unitTest` for u
 - Adapters reuse these public contracts rather than duplicating their pure calculations.
 - Platform E2E retains only short navigation and interaction sanity flows.
 
-[Module × level matrix](../../docs/testing/ATF_TestingGuide.md) · [Shared table contract](../../docs/testing/components/ATF_TableContinuity.md) · [Current Web evidence](../../release/WEB/README.md)
+[Module × level matrix](../../docs/testing/ATF_TestingGuide.md) · [Shared table contract](../../docs/testing/components/ATF_TableContinuity.md) · [Current Web evidence](../../artifacts/WEB/README.md)
