@@ -99,7 +99,8 @@ public final class DocumentationInventory {
             if (relative.getNameCount() == 1) return false;
             if (relative.getNameCount() == 2) {
                 return !Set.of("README.md", "WEB").contains(name)
-                        && !name.matches("[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:-[\\w.-]+)?");
+                        && !name.matches("[0-9]+\\.[0-9]+(?:\\.[0-9]+)?(?:-[\\w.-]+)?")
+                        && !name.matches("[a-z][a-z0-9-]*-j[0-9]+");
             }
         }
         return EXCLUDED.contains(name.toLowerCase(java.util.Locale.ROOT));

@@ -38,6 +38,10 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 
 [Auditul offline al unei versiuni păstrate](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifică dosarul arhivat și găsește selectorul și raportul original al unui flux Android indicat.
 
+## Adoptarea bibliotecilor
+
+[Reporting j34](reporting-j34/README.md) păstrează verificarea pachetului folosit de Whist, cu sursa și hash-urile originale.
+
 ## Rapoarte CI
 
 [Fluxul de componente](../.github/workflows/whist-components.yml) păstrează împreună raportul Extent și recipisa rulării în `artifacts/runs`.

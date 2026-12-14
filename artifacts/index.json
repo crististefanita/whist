@@ -5,5 +5,8 @@
     "0.30.3",
     "0.30.2"
   ],
-  "webDossier": "WEB/index.json"
+  "webDossier": "WEB/index.json",
+  "libraryAdoptions": [
+    "reporting-j34"
+  ]
 }
