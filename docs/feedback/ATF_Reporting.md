@@ -59,7 +59,7 @@ Measurement justifies investigating the reduction of redundancy; it does not pro
 testChanges:
   - id: WHIST-REPORTING-J34-EN
     status: ACTIVE
-    base: 7a9b3cbad790acd135e428d9f04ff19e274fea2e
+    base: 61c42f6d3fe8e6e9d8749056d35172ce5112fda4
     expires: 2027-01-13
     reason: Verify the physical producer package selected by Whist.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
