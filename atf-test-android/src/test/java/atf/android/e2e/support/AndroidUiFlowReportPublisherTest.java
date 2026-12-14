@@ -178,7 +178,7 @@ class AndroidUiFlowReportPublisherTest {
                 List.of(new AtfUiActionRecord(3, "Inspect setup state", "New game setup",
                         "Players = 6", completeObservation, 0,
                         AtfReportStatus.PASS, AtfUiEvidenceSource.OBSERVE)),
-                List.of(new AtfAssertion("Selected player count is six", "6", "6", true)),
+                List.of(new AtfAssertion("The game's selected player count is six", "6", "6", true)),
                 AtfReportStatus.PASS, List.of(hierarchy));
         trace.finish(AtfReportStatus.PASS);
 
@@ -206,7 +206,8 @@ class AndroidUiFlowReportPublisherTest {
             assertTrue(actions.text().contains("text=New game"));
             var comparisons = document.selectFirst(".atf-ui-assertions");
             assertNotNull(comparisons);
-            assertTrue(comparisons.text().contains("Selected player count is six"));
+            assertEquals(List.of("The game's selected player count is six", "6", "6", AtfReportStatus.PASS.marker()),
+                    comparisons.select("tbody > tr > td").eachText());
             var headers = comparisons.select("thead th").eachText();
             assertTrue(headers.size() >= 3, "The comparison must retain its three result columns");
             assertEquals(List.of("EXPECTED", "ACTUAL", "RESULT"),
@@ -229,6 +230,12 @@ class AndroidUiFlowReportPublisherTest {
             assertNotNull(fullObservation, "Long observations must retain their complete value");
             assertEquals(completeObservation, fullObservation.wholeText());
         }
+        String changedComparison = html.replace("<td>6</td><td>6</td>", "<td>6</td><td>7</td>");
+        assertNotEquals(html, changedComparison);
+        Files.writeString(report, changedComparison);
+        var rejected = assertThrows(IllegalStateException.class, () -> AndroidUiFlowReportPublisher.auditPublishedReport(
+                report, trace, AtfReportConfigurationLoader.load().reportingSettings()));
+        assertTrue(rejected.getMessage().contains("changed the evaluated assertion row"));
         Files.writeString(report, html.replace("final-boundary-retained", "final-boundary-corrupted"));
         assertThrows(IllegalStateException.class, () -> AndroidUiFlowReportPublisher.auditPublishedReport(
                 report, trace, AtfReportConfigurationLoader.load().reportingSettings()));

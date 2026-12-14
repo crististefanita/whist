@@ -214,6 +214,7 @@ Native reports retain their original APK, execution commit, source fingerprint, 
 | APK and runtime | Identical APK SHA-256 and Android runtime input fingerprint; changed game sources, native binaries, resources or unknown inputs require a new flow. |
 | Scenario | Native infrastructure and launcher inputs remain identical, along with flow selection, API, display profile and responsive matrix. |
 | Validator | Top-level Node modules under the release-tool directory have their own observed revision; changing them triggers validation, not native execution. An optional `validatorRevision` in the E2E request or plan pins that revision. |
+| Extent report | The audit checks the name, expected value, observed value and outcome in the decoded HTML cells of the owning checkpoint. A changed value fails evidence admission. |
 | Editorial metadata | Documentation and the bilingual review record can change without changing native runtime identity. |
 | Web-only module | `atf-ui-browser/` stays outside the Android build graph. Its changes may preserve APK evidence only with identical APK bytes and unchanged native and scenario inputs. |
 | Verification-only inputs | Maven `atf-tests/src/test/` and `atf-validation/src/test/`, plus the exact `config/atf-component-dependencies.json` reader policy, may change with identical APK bytes, unchanged native build inputs and unchanged scenarios. The validator records a separate admission and preserves original execution bytes and commit. Other configuration, binaries, runtime and unknown paths remain conservative. |

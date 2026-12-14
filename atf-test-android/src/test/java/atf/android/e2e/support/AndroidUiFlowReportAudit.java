@@ -134,10 +134,16 @@ final class AndroidUiFlowReportAudit {
                                 + ", expected=" + expectedVisible + ", observed=" + observedVisible
                                 + ", status=" + statusVisible + ", duration=" + measuredDispatchIsVisible + "]");
             }
-            for (var assertion : checkpoint.assertions()) {
-                String row = assertionRow(assertion, settings, redactor);
-                require(ownerHtml.contains(row),
-                        "Extent omitted or detached the complete evaluated assertion row from "
+            Element assertionDisclosure = Jsoup.parseBodyFragment(ownerHtml).selectFirst(".atf-ui-assertions");
+            require(assertionDisclosure != null, "Assertion evidence is detached from " + checkpoint.title());
+            var assertionRows = assertionDisclosure.select("table > tbody > tr");
+            var assertions = checkpoint.assertions();
+            require(assertionRows.size() == assertions.size(),
+                    "Extent assertion-row count differs from the comparisons captured at " + checkpoint.title());
+            for (int assertionIndex = 0; assertionIndex < assertions.size(); assertionIndex++) {
+                var assertion = assertions.get(assertionIndex);
+                require(assertionRowMatches(assertionRows.get(assertionIndex), assertion, settings, redactor),
+                        "Extent omitted or changed the evaluated assertion row from "
                                 + checkpoint.title() + ": " + assertion.name());
             }
             if (checkpoint.screenshot() != null) {
@@ -210,17 +216,16 @@ final class AndroidUiFlowReportAudit {
         return Jsoup.parseBodyFragment(ownerHtml).selectFirst("details." + className);
     }
 
-    private static String assertionRow(atf.reporting.contract.AtfAssertion assertion,
+    private static boolean assertionRowMatches(Element row, atf.reporting.contract.AtfAssertion assertion,
             ReportingSettings settings, SensitiveDataRedactor redactor) {
         String name = redactor.redactText(assertion.name());
         String expected = ExtentReportNodeSupport.display(
                 redactor.redactField(assertion.name(), assertion.expected()), settings);
         String actual = ExtentReportNodeSupport.display(
                 redactor.redactField(assertion.name(), assertion.actual()), settings);
-        return "<tr><td>" + AtfReportHtmlVocabulary.escapeHtml(name) + "</td><td>"
-                + AtfReportHtmlVocabulary.escapeHtml(expected) + "</td><td>"
-                + AtfReportHtmlVocabulary.escapeHtml(actual) + "</td><td>"
-                + assertion.resultStatus().marker() + "</td></tr>";
+        return row.childrenSize() == 4 && row.children().stream().allMatch(cell -> cell.normalName().equals("td"))
+                && row.children().stream().map(Element::wholeText).toList().equals(
+                        List.of(name, expected, actual, assertion.resultStatus().marker()));
     }
 
     static int checkpointCount(AndroidUiFlowEvidence trace) {
