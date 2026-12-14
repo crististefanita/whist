@@ -258,7 +258,7 @@
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidencePortabilityComponentTest.java": "589c6de43f0f0d4ce79a1ad95c65ddd168772961777893bdc4498a55a35c3a47",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java": "fe10c2118dae99ec102bc0e348b17f02962745a1cfd7349f92fd3a5bd0f19cb9",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java": "29c04971f3b3284a8f9c47925ac32e971a83afd001fe61172399b0d959cf0f08",
-    "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java": "513cc6ecc2b26f4b6016b7f1e5f377cdb61cc1eca02eee28e134f6c02a7e4933",
+    "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java": "54877cf5182975f3b4eb23b65e5e1c690c62164055304906cf69cd9157e11190",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ReleasePublicationSealComponentTest.java": "c03ef34a9088ddf7225f8347e72b88d6a8806e2cc2453dc3b48127ab3a36f32b",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/VisualContractScopeComponentTest.java": "e265f2d8f4962d0423344ea35e6421c3d2870de04d22973d60f5645df029c920",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/context/QualifiedCatalogContextComponentTest.java": "a6fce781e25305670c5045ef87feacba1ff28d30c043cc12dbe3d58406df122d",
