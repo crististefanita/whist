@@ -506,6 +506,22 @@ testChanges:
       - atf-tests/tools/android-e2e-provenance-fixture.mjs
       - atf-tests/tools/android-e2e-provenance.mjs
       - atf-tests/tools/android-e2e-provenance.test.mjs
+  - id: WHIST-0310-ARTIFACT-CONTRACT-EN
+    status: ACTIVE
+    base: 84f6116d0461c9397836ace6e0cc298624d4d97a
+    expires: 2027-01-13
+    reason: Reject version-specific artifact links in reusable testing guidance.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=TestingStrategyGovernanceTest#variableResultsAndConcreteReleaseLinksAreRefused -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyRules.java
+  - id: WHIST-0310-ARTIFACT-CONTRACT-RO
+    status: ACTIVE
+    base: 1a7a26dfa30631a046e2df078d33945072cbcf04
+    expires: 2027-01-13
+    reason: Reject version-specific artifact links in reusable testing guidance.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=TestingStrategyGovernanceTest#variableResultsAndConcreteReleaseLinksAreRefused -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyRules.java
 ```
 
 </details>

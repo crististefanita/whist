@@ -61,7 +61,7 @@ class ReleaseRagPlatformGovernanceTest {
         var local = policy().path("localReleaseProjection");
         assertEquals("AFTER_PUBLICATION_VERIFICATION", local.path("phase").asText());
         assertEquals("--local-release", local.path("requiredOption").asText());
-        assertEquals("release", local.path("directory").asText());
+        assertEquals("artifacts", local.path("directory").asText());
         assertTrue(local.path("onlyCurrentPublishedVersion").asBoolean());
         assertTrue(local.path("cleanupRequiresVerifiedProjection").asBoolean());
     }

@@ -222,7 +222,7 @@ Native reports retain their original APK, execution commit, source fingerprint, 
 
 [Component contracts](../../../atf-tests/tools/android-e2e-runtime-scope.test.mjs) check the browser build boundary, input addition, modification and removal, and reject mixed native or unknown changes. Original fingerprint fields remain intact; the current validator records a separate `runtimeAdmission` with changed paths and the unchanged Android fingerprint. Diff-derived mandatory flow selection remains unchanged.
 
-The [AutoGame contract](../../../atf-tests/tools/android-e2e-provenance.test.mjs) checks the selected flow and matches the original receipt bytes. `scenarioAdmission` records the changed path and affected flow. A shared launcher or scenario change requires fresh evidence.
+- The [AutoGame contract](../../../atf-tests/tools/android-e2e-provenance.test.mjs) checks the selected flow and original receipt bytes. `scenarioAdmission` records the changed path and affected flow.
 
 New executions record that provenance automatically. For older schema-2 evidence, export from the original qualified directory into a fresh external run containing `e2e-request.json`, then import into the prepared candidate. The export preserves original bytes and flattens prior reuse to the first execution snapshot.
 
