@@ -511,9 +511,10 @@ testChanges:
     base: 84f6116d0461c9397836ace6e0cc298624d4d97a
     expires: 2027-01-13
     reason: Reject version-specific artifact links in reusable testing guidance.
-    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=TestingStrategyGovernanceTest#variableResultsAndConcreteReleaseLinksAreRefused,ReleaseRagPlatformGovernanceTest#candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot,ReleaseVersionComponentTest#releaseAdaptersKeepLegacyTwoPartNamesAndPublishThePatchIdentity -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=TestingStrategyGovernanceTest#variableResultsAndConcreteReleaseLinksAreRefused,ReleaseRagPlatformGovernanceTest#candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot,ReleaseVersionComponentTest#releaseAdaptersKeepLegacyTwoPartNamesAndPublishThePatchIdentity,QualificationLauncherComponentTest#driftInReleaseEvidenceInvalidatesAnOtherwisePassingRun -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/tools/publication-audit.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyRules.java
   - id: WHIST-0310-ARTIFACT-CONTRACT-RO
@@ -521,9 +522,10 @@ testChanges:
     base: 1a7a26dfa30631a046e2df078d33945072cbcf04
     expires: 2027-01-13
     reason: Reject version-specific artifact links in reusable testing guidance.
-    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=TestingStrategyGovernanceTest#variableResultsAndConcreteReleaseLinksAreRefused,ReleaseRagPlatformGovernanceTest#candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot,ReleaseVersionComponentTest#releaseAdaptersKeepLegacyTwoPartNamesAndPublishThePatchIdentity -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=TestingStrategyGovernanceTest#variableResultsAndConcreteReleaseLinksAreRefused,ReleaseRagPlatformGovernanceTest#candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot,ReleaseVersionComponentTest#releaseAdaptersKeepLegacyTwoPartNamesAndPublishThePatchIdentity,QualificationLauncherComponentTest#driftInReleaseEvidenceInvalidatesAnOtherwisePassingRun -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/tools/publication-audit.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyRules.java
 ```

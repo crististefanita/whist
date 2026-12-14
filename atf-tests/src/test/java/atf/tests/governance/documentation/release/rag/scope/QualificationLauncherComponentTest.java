@@ -443,7 +443,7 @@ class QualificationLauncherComponentTest {
                   if not exist "%TEMP%\\whist-component-reports" mkdir "%TEMP%\\whist-component-reports"
                   >"%TEMP%\\whist-component-reports\\fixture.html" echo ^<!doctype html^>^<html^>^<body^>^<img src="data:image/png;base64,aW1hZ2U="^>^</body^>^</html^>
                 )
-                if /I "%ATF_FIXTURE_MUTATION%"=="live-add" >"%ATF_FIXTURE_SOURCE%\\release\\added.json" echo {}
+                if /I "%ATF_FIXTURE_MUTATION%"=="live-add" >"%ATF_FIXTURE_SOURCE%\\artifacts\\added.json" echo {}
                 if /I "%ATF_FIXTURE_MUTATION%"=="live-delete" del "%ATF_FIXTURE_SOURCE%\\artifacts\\index.json"
                 if /I "%ATF_FIXTURE_MUTATION%"=="stage-change" >>"%CD%\\artifacts\\index.json" echo.
                 exit /b 0
