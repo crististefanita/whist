@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "scope": "USER_FLOW",
+  "sourceCommit": "9a984bcce96185a5174f3b5725803cccf79b12f1",
+  "baseline": "0.30.3",
+  "groups": [
+    "history-release-sanity",
+    "responsive-ui-sanity",
+    "signed-release-achievements",
+    "signed-release-auto-game",
+    "signed-release-bidding",
+    "signed-release-home-profile",
+    "signed-release-smoke"
+  ],
+  "changes": [
+    {
+      "path": ".gitattributes",
+      "kind": "MODIFIED",
+      "rule": "unclassified-or-shared-runtime",
+      "e2eGroups": [
+        "signed-release-smoke",
+        "signed-release-bidding",
+        "signed-release-auto-game",
+        "history-release-sanity",
+        "signed-release-achievements",
+        "signed-release-home-profile",
+        "responsive-ui-sanity"
+      ]
+    },
+    {
+      "path": ".gitignore",
+      "kind": "MODIFIED",
+      "rule": "unclassified-or-shared-runtime",
+      "e2eGroups": [
+        "signed-release-smoke",
+        "signed-release-bidding",
+        "signed-release-auto-game",
+        "history-release-sanity",
+        "signed-release-achievements",
+        "signed-release-home-profile",
+        "responsive-ui-sanity"
+      ]
+    },
+    {
+      "path": "config/atf-report-artifacts.json",
+      "kind": "ADDED",
+      "rule": "unclassified-or-shared-runtime",
+      "e2eGroups": [
+        "signed-release-smoke",
+        "signed-release-bidding",
+        "signed-release-auto-game",
+        "history-release-sanity",
+        "signed-release-achievements",
+        "signed-release-home-profile",
+        "responsive-ui-sanity"
+      ]
+    },
+    {
+      "path": "lib/atf-reporting-1.0.0-j27.jar",
+      "kind": "DELETED",
+      "rule": "unclassified-or-shared-runtime",
+      "e2eGroups": [
+        "signed-release-smoke",
+        "signed-release-bidding",
+        "signed-release-auto-game",
+        "history-release-sanity",
+        "signed-release-achievements",
+        "signed-release-home-profile",
+        "responsive-ui-sanity"
+      ]
+    },
+    {
+      "path": "lib/atf-reporting-1.0.0-j27.pom",
+      "kind": "DELETED",
+      "rule": "unclassified-or-shared-runtime",
+      "e2eGroups": [
+        "signed-release-smoke",
+        "signed-release-bidding",
+        "signed-release-auto-game",
+        "history-release-sanity",
+        "signed-release-achievements",
+        "signed-release-home-profile",
+        "responsive-ui-sanity"
+      ]
+    },
+    {
+      "path": "lib/atf-reporting-1.0.0-j34.jar",
+      "kind": "ADDED",
+      "rule": "unclassified-or-shared-runtime",
+      "e2eGroups": [
+        "signed-release-smoke",
+        "signed-release-bidding",
+        "signed-release-auto-game",
+        "history-release-sanity",
+        "signed-release-achievements",
+        "signed-release-home-profile",
+        "responsive-ui-sanity"
+      ]
+    },
+    {
+      "path": "lib/atf-reporting-1.0.0-j34.pom",
+      "kind": "ADDED",
+      "rule": "unclassified-or-shared-runtime",
+      "e2eGroups": [
+        "signed-release-smoke",
+        "signed-release-bidding",
+        "signed-release-auto-game",
+        "history-release-sanity",
+        "signed-release-achievements",
+        "signed-release-home-profile",
+        "responsive-ui-sanity"
+      ]
+    },
+    {
+      "path": "lib/library-provenance.json",
+      "kind": "MODIFIED",
+      "rule": "unclassified-or-shared-runtime",
+      "e2eGroups": [
+        "signed-release-smoke",
+        "signed-release-bidding",
+        "signed-release-auto-game",
+        "history-release-sanity",
+        "signed-release-achievements",
+        "signed-release-home-profile",
+        "responsive-ui-sanity"
+      ]
+    },
+    {
+      "path": "whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java",
+      "kind": "MODIFIED",
+      "rule": "unclassified-or-shared-runtime",
+      "e2eGroups": [
+        "signed-release-smoke",
+        "signed-release-bidding",
+        "signed-release-auto-game",
+        "history-release-sanity",
+        "signed-release-achievements",
+        "signed-release-home-profile",
+        "responsive-ui-sanity"
+      ]
+    }
+  ],
+  "componentDecisions": [
+    {
+      "group": "atf-validation",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "atf-test-android",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "atf-tests",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS"
+    },
+    {
+      "group": "whist-lab-app-bidding",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "whist-lab-app-commands",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "whist-lab-app-display",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "whist-lab-app-history",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "whist-lab-app-achievements",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "whist-lab-app-atf-card-table-ui",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "whist-lab-app-ai",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "whist-lab-app-rules",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "whist-lab-app-card-table-core",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "release-tools",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS"
+    },
+    {
+      "group": "atf-tests-android",
+      "decision": "INVALID",
+      "reason": "ATF_COLLECTION_IDENTITY_MISMATCH"
+    },
+    {
+      "group": "atf-tests-github",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY"
+    }
+  ]
+}

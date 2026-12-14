@@ -1,0 +1,72 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24878 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Whist Android                                                      [pom]
+[INFO] ATF Android infrastructure and acceptance                          [jar]
+[INFO] 
+[INFO] ----------------------------< atf.api:atf >-----------------------------
+[INFO] Building Whist Android 1.0.0-SNAPSHOT                              [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-governance-kit-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-governance-kit-1.0.0-g19.jar to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-governance-kit\1.0.0-g19\atf-governance-kit-1.0.0-g19.jar
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-governance-kit-1.0.0-g19.pom to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-governance-kit\1.0.0-g19\atf-governance-kit-1.0.0-g19.pom
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-core-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-core-1.0.0-c6.jar to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-core\1.0.0-c6\atf-core-1.0.0-c6.jar
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-core-1.0.0-c6.pom to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-core\1.0.0-c6\atf-core-1.0.0-c6.pom
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-reporting-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-reporting-1.0.0-j34.jar to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-reporting\1.0.0-j34\atf-reporting-1.0.0-j34.jar
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-reporting-1.0.0-j34.pom to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-reporting\1.0.0-j34\atf-reporting-1.0.0-j34.pom
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-console-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-console-1.0.0-c3.jar to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-console\1.0.0-c3\atf-console-1.0.0-c3.jar
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-console-1.0.0-c3.pom to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-console\1.0.0-c3\atf-console-1.0.0-c3.pom
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-mock-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-mock-1.0.0-m3.jar to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-mock\1.0.0-m3\atf-mock-1.0.0-m3.jar
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-mock-1.0.0-m3.pom to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-mock\1.0.0-m3\atf-mock-1.0.0-m3.pom
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-test-kit-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-test-kit-1.0.0-k6.jar to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-test-kit\1.0.0-k6\atf-test-kit-1.0.0-k6.jar
+[INFO] Installing C:\work\2\whist\rag-0304\native-prepared-livebase\work\lib\atf-test-kit-1.0.0-k6.pom to C:\work\2\whist\rag-0304\native-prepared-livebase\maven-repository\atf\api\atf-test-kit\1.0.0-k6\atf-test-kit-1.0.0-k6.pom
+[INFO] 
+[INFO] ----------------------< atf.api:atf-test-android >----------------------
+[INFO] Building ATF Android infrastructure and acceptance 1.0.0-SNAPSHOT  [2/2]
+[INFO]   from atf-test-android\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ atf-test-android ---
+[INFO] skip non existing resourceDirectory C:\work\2\whist\rag-0304\native-prepared-livebase\work\atf-test-android\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ atf-test-android ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-test-source (independent-whist-player) @ atf-test-android ---
+[INFO] Test Source directory: C:\work\2\whist\rag-0304\native-prepared-livebase\work\atf-test-android\..\whist-lab-app\ai-lab\src\main\java added.
+[INFO] Test Source directory: C:\work\2\whist\rag-0304\native-prepared-livebase\work\atf-test-android\..\whist-lab-app\game-core\src\main\java added.
+[INFO] Test Source directory: C:\work\2\whist\rag-0304\native-prepared-livebase\work\atf-test-android\..\whist-lab-app\card-table-names\src\main\java added.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-test-android ---
+[INFO] Copying 4 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-test-android ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 208 source files with javac [debug release 21] to target\test-classes
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Whist Android 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Whist Android ...................................... SUCCESS [ 19.813 s]
+[INFO] ATF Android infrastructure and acceptance .......... SUCCESS [02:04 min]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:44 min
+[INFO] Finished at: 2026-12-14T14:45:15+02:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 3,
+  "attempt": {
+    "id": "79731383-4506-45e6-aa0a-280225277691",
+    "provenanceSha256": "66731c9968c3d484a5c578cdb67db984048c739552c374daeb85301c6b75e8cc"
+  },
+  "comparison": {
+    "baselineRelease": null,
+    "androidVersionMetadataOnly": false
+  },
+  "decisions": [
+    {
+      "group": "atf-validation",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "atf-test-android",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "release-tools",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "atf-tests",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "atf-tests-android",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "atf-tests-github",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "whist-lab-app-achievements",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "whist-lab-app-bidding",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "whist-lab-app-commands",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "whist-lab-app-display",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "whist-lab-app-history",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "whist-lab-app-atf-card-table-ui",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "whist-lab-app-card-table-core",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "whist-lab-app-rules",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    },
+    {
+      "group": "whist-lab-app-ai",
+      "decision": "INVALID",
+      "reason": "COMPONENT_SOURCE_DRIFT_NOT_DOCUMENTATION"
+    }
+  ]
+}

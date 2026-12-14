@@ -1,0 +1,14 @@
+{
+  "serial": "127.0.0.1:5555",
+  "server": "tcp:192.168.56.1:5038",
+  "status": "PASS",
+  "beforeUtc": "2026-12-14T13:19:09.2299831+00:00",
+  "purpose": "Recover the same Android API 28 target after three System UI ANR verdicts",
+  "beforeBootId": "825f9cb8-8079-4fdc-a935-c04e43f87b6c",
+  "originalUser": 0,
+  "action": "adb reboot (no wipe)",
+  "lastProbeError": "ADB command timed out after 12s: -s 127.0.0.1:5555 shell getprop sys.boot_completed",
+  "afterBootId": "ec81e314-6c15-4e5a-bb30-c0045828a12b",
+  "systemUiPid": "2029",
+  "afterUtc": "2026-12-14T13:21:04.5669084+00:00"
+}

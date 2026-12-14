@@ -1,0 +1,11 @@
+{
+  "version": "0.31.0",
+  "mode": "changes",
+  "previousVersion": "0.30.3",
+  "points": [
+    "Bind the original corpus checkpoints and dispatch only methods with changed inputs or failed evidence.",
+    "Reopen an accepted LangGraph verdict without starting the graph or repeating stage commands.",
+    "Keep release notes linked to the exact APK, checksum and qualification evidence."
+  ],
+  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.31.0/reports/README.md"
+}

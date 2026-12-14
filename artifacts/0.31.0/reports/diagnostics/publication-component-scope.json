@@ -1,0 +1,3917 @@
+[
+  {
+    "group": "atf-validation",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "atf-test-android",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-component-reader-seals.json"
+    ],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-bidding",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-commands",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-display",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-history",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-achievements",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-atf-card-table-ui",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-ai",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-rules",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-card-table-core",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "release-tools",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-documentation",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-provenance",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-component-reader-seals.json"
+    ],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-android",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-component-reader-seals.json"
+    ],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-github",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-orchestration",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-component-reader-seals.json"
+    ],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-reporting",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+      "atf-tests/tools/publication-audit.test.mjs",
+      "config/atf-catalog-repair-profile.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/feedback/ATF_Governance.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ]
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "atf-tests/tools/publication-audit.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-orchestration"
+        ],
+        "status": "ADMITTED",
+        "reason": "TRANSITIVE_SOURCE_DEPENDENCIES",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ]
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$"
+          }
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "groups": [
+          "atf-tests-documentation"
+        ],
+        "status": "ADMITTED",
+        "reason": "PUBLISHED_CATALOG_REVIEW_DATA",
+        "reviewSha256": "b20baa839e1e5bced12278f5406d99cedb3edec390c085ae7df5c232f207da42",
+        "baselineVersion": "0.30.3"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-android"
+        ],
+        "status": "ADMITTED",
+        "reason": "REVIEWED_READER_SEAL_CONSUMERS",
+        "evidence": [
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.java$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^(?:.*\\/)?src\\/test\\/.*$",
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+            ],
+            "reader": "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java"
+          },
+          {
+            "group": "atf-tests",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageGovernanceTest.java",
+              "atf-tests/tools/source-language.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-documentation",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGovernanceTest.java"
+            ],
+            "observer": "^atf-tests\\/tools\\/.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-provenance",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java",
+              "atf-tests/tools/publication-audit.test.mjs"
+            ],
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-android",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java",
+              "atf-ui-browser/tests/menu-history.test.mjs"
+            ],
+            "observer": "^(?:.*\\/)?[^/]*\\.mjs$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          },
+          {
+            "group": "atf-tests-orchestration",
+            "chain": [
+              "atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java",
+              "atf-tests/src/test/resources/toolchain/browser-toolchain-contract.ps1"
+            ],
+            "observer": "^.*$",
+            "reader": "atf-tests/tools/publication-audit.test.mjs"
+          }
+        ],
+        "changedReaders": [
+          "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java",
+          "atf-tests/tools/publication-audit.test.mjs"
+        ],
+        "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0",
+        "policySha256": "00e5bd154b51396bd8044269d7a4054d13daeb7d26a1485a6d1efe6f2c3621dc",
+        "readerSealsSha256": "fcd37c5bfd379a62700f810ca6d264949d999bb67bcdcd0d07a6faed882a85ef"
+      }
+    ]
+  }
+]
