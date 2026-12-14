@@ -32,9 +32,7 @@ The bounded local journey covers manual and AutoGame play, score/history and pro
 
 ## Closure and ownership
 
-- Keep both parent IDs open while required Android–iOS observations are missing or mismatching; remove only demonstrated subcriteria.
-- Retain source commit, owned-input fingerprint, native toolchain and original outcome with each result. A reused journey retains its original identity.
-- Update the owning guide with lasting mechanisms; keep concrete runs, captures and investigation history in the external dossier.
-- Simulator qualification does not establish physical-device installation, signing or distribution.
+- Keep each parent criterion open while required pairs are missing or mismatched.
+- Record the source commit, owned-input fingerprint, native toolchain and original verdict for each pair. The simulator covers local acceptance. Physical-device delivery has its own policy.
 
 [Native implementation and test selection](../../../ios/README.md) · [Platform policy](../../platform/ATF_iOSDelivery.md) · [Shared test strategy](../../testing/ATF_TestingGuide.md)

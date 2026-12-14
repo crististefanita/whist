@@ -34,7 +34,7 @@ Use `component-reuse.json` for every group’s decision and `timing.json` for th
 | `RUN` | Read `affectedInputs` to identify the changed inputs that belong to this group. |
 | `INVALID` | Read the recorded error and the prior evidence path. A missing original requires a fresh run for that group. |
 
-Before passing a continuation to `-ReuseFrom`, check the originals for the groups you expect to carry forward. Keep their source and dependency identities with the report. [Evidence contract](../docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence) · [Whist 0.28.0 findings](../docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
+Before passing a continuation to `-ReuseFrom`, check the originals for the groups you expect to carry forward. Keep their source and dependency identities with the report. [Evidence contract](../docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence) · [Remaining reuse criteria](../docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
 
 On an identical candidate snapshot, combine `-ResumeFrom` with `-ReuseFrom` to recover failed invocations and fill groups absent from the attempt using the previous release. The plan marks that second source as `FALLBACK`. [Recovery decision](../docs/testing/execution/ATF_ReleaseEvidence.md#resume-with-the-published-baseline)
 

@@ -2,21 +2,17 @@
 
 ## Overview
 
-The consumer owns API validation, process checks and local adoption; the [ownership register](README.md#common-test-support) routes generic Kit primitives. Module READMEs define implemented contracts; binary-library and native Android acceptance remain separate.
+This register tracks local test infrastructure and component evidence. The [Test Kit contract](../../lib/README.TestKit.md) owns reusable test primitives.
 
 <a id="ops-01-live-release-identity"></a>
 
 ## OPS-01 Release identity in the live checkout
 
-**Closed · P1 · 93/100.**
-
-The live checkout and `origin/main` agreed at `0d1b41ec`. The README link, Android build declaration, catalog, and APK badging agreed on `0.27.0` with `versionCode 55`. The artifact preflight passed in live, and the published download matched the dossier SHA-256.
-
-[Verified commit](https://github.com/crististefanita/whist/commit/0d1b41ec53465c6f6be2b137abf67ac942534210) · [Recurring live verification](../platform/ATF_ReleaseRetention.md#synchronisation-of-local-file-with-current-version)
+Closed. Both live branches and the downloaded 0.30.3 APK agree with the catalog and signed digest. [Download evidence](../../release/0.30.3/reports/distribution-verification.json) · [Recurring verification](../platform/ATF_ReleaseRetention.md)
 
 ## Test kit concurrency
 
-[Shared support](README.md#common-test-support) owns generic primitives and controlled tests. The consumer retains Android-adapter acceptance; transferring code does not qualify concurrency or close that criterion.
+[Shared support](../../lib/README.TestKit.md#purpose-and-integration) owns generic primitives and controlled tests. The consumer retains Android-adapter acceptance; transferring code does not qualify concurrency or close that criterion.
 
 ## Cost of validating API
 
@@ -51,98 +47,35 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 ## OPS-02 Preserve component evidence across continuation
 
-In 0.30.0, AI kept its original receipt and Extent with zero AI suite launches. The changed release inventory invalidated the documentation group receipt. All 210 documentation invocations ran, and their originals are available for the next method-level admission. [Admission decisions](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/component/component-reuse.json) · [Individual originals](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/component/invocation-originals.json)
+**Open · P1 · 94/100.** Package identity, per-collection provenance and selective recovery are verified. The remaining gap is input ownership for readers that select more cases than their actual dependencies require.
 
-- **Completed JUnit templates.** The 0.29.9 restart carried seven of ten saved PASS results and replayed three children from a finished parameterized method. The checkpoint now records successful method completion. [Recorded restart](https://github.com/crististefanita/whist/blob/e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10/release/0.29.9/reports/diagnostics/interrupted-reporting-continuation.json)
-- The interrupted-JVM control carries all three PASS captures. It executes the pending method and the two newly discovered children. [Recovery contract](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
-- **Independent AI after an Activity edit.** Replaying the 0.30.0 candidate against 0.29.9 admitted the original AI PASS and its byte-identical Extent. Four checked groups carried 246 cases. The Android selection still contains all seven flows. [Scope control](../../atf-tests/tools/release-test-scope.test.mjs)
-- **Published catalog rotation.** The 0.29.7 dossier carries all 210 documentation observations with their originals. Future candidates admit the checkpoint and compare the reviewed source and catalog before dispatch. [Published invocation selection](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
-- **Method dependencies from 0.29.8.** The earlier rotation left 36 documentation methods unreviewed. The method review binds their declarations and observed files before launch. The next dossier records which dependencies changed and which PASS observations it carried. [Method review](../testing/execution/ATF_CollectionExecution.md#review-the-unresolved-methods-before-junit)
-
-- **Catalog dependency review.** Of the 75 previously unreviewed static or parameterized PASS, 63 can carry original comparisons. Eleven read the changed catalog and one checks the live Git review. The previous failure still executes. [Reviewed catalog scope](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
-
-- **Catalog continuation.** In 0.29.4, a missing strategy link selected the documentation owner again. Its 209 PASS observations and one FAIL show where test-level scope matters. The guarded correction verifies the active index and its own inventory entry. [Catalog repair](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
-
-- **Invocation-level continuation.** In 0.29.3, the source repair selected 514 invocations across three owners. Four had failed, and 510 had passed.
-- A later restart on the corrected snapshot executed zero invocations. Replaying the original manifests and JUnit IDs against the new selector classified 39 for reuse, 370 for execution without a reviewed dependency scope, 101 for runtime discovery and four for failure.
-- This historical comparison used published receipts. Carrying comparisons on a live run also requires the original captures. [Per-invocation rules](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-reviewed-source-repair)
-
-**Closed · P1 · 94/100 priority.**
-
-A focused continuation carries every admitted original from its named baseline. Only selected groups can execute. A missing original invalidates its group and stays visible in the reuse plan.
-
-| Whist 0.28.0 evidence | Observed cost |
+| Observation in 0.30.3 | Evidence |
 |---|---|
-| Editorial attempt | Reused 15 groups and 1,338 tests. The Gradle batch from the preceding continuation took 25 min 39 s. |
-| Editorial attempt to OPS-02 run | Repeated 498 successful invocation identities across 3 groups. For 490, the declaring test class also had identical bytes. Shared inputs still determine whether the evidence is reusable. |
-| Independent score case in orchestration | Four recorded invocations in distinct attempts took 15 min 11 s in total. Two passed and two timed out. |
-| Final continuation on fixed source | Reused 17 groups and 152 cases of the remaining group. Replayed two failed cases in 4 min 35 s. The aggregate passed. |
+| Published evidence | 13 collections carried from 0.30.2. The archive retains the checkpoint, report and provenance for each of the six selected collections. [Originals](../../release/0.30.3/reports/component/invocation-originals.json) |
+| Recovery | 405 individual results retained. 328 invocations executed, including two prior FAIL. A superseded incomplete draft separately repeated 99 PASS. [Selection](../../release/0.30.3/reports/diagnostics/selection-totals.json) · [Interrupted draft](../../release/0.30.3/reports/diagnostics/superseded-draft.json) |
+| Residual scope | The broad orchestration reader selected the corpus fixture for recovery-tool changes. [Reviewed inputs](../../release/0.30.3/reports/diagnostics/handoff-draft-review.json) |
 
-The historical measurements use the original invocation receipts and timing from the 0.28.0 qualification. Compare group execution, evidence admission and Gradle launches separately.
+To close the corpus criterion, bind the fixture scripts, workload profile and source dependencies. Prove an unrelated recovery edit carries its checkpoint and a changed fixture input or recorded FAIL dispatches the affected invocations. Compare test execution, evidence admission and compilation separately.
 
-```mermaid
-flowchart LR
-    OLD["Original receipt + Extent"] -->|seal and scope| PLAN["Reuse plan"]
-    PLAN -->|admitted| KEEP["Carry original"]
-    PLAN -->|missing or affected| SELECT["Run selected group"]
-    SELECT -->|AI owner| GRADLE["Gradle · :ai-lab:test"]
-    GRADLE -->|one selector| REPORT["Original HTML and digest"]
-```
-
-<details>
-<summary><strong>Legend — Scope and evidence</strong></summary>
-
-- Editorial input with an admitted AI original retains its report and starts zero AI launches.
-- AI, launcher or reporting input changes select the independent score case.
-- A missing receipt produces `INVALID` with its relative path. Other admitted groups retain their original bytes.
-
-</details>
-
-| Closure criterion | Verification |
-|---|---|
-| Complete handoff | The plan binds each accepted Extent report, execution receipt and origin. A selected group determines execution and each accepted group remains available for the next run. |
-| Exact AI selection | `whist-lab-app-ai` selects one case via `:ai-lab:test`. The Gradle audit compares JUnit with Extent and emits the same receipt format used by the other Gradle groups. |
-| Versioned packaging | The score component consumes a JAR/POM only after checking its source-derived version and the hashes of both files and the original producer report. Measure producer time, consumer compilation and evidence admission separately. |
-
-| Measured verification | Result |
-|---|---|
-| Scoped launcher | A missing AI receipt selected one case and one Gradle launch. Nine original groups were carried. The Gradle batch took 63.89 s. |
-| Editorial continuation | One Markdown file changed. Ten admitted groups carried 981 cases, including the byte-identical AI report, receipt and provenance. Admission took 2.19 s. Gradle launches and AI test invocations were both zero. |
-| Versioned JAR | With task caching bypassed, publication took 93.59 s. The binary consumer took 81.72 s and executed the same test. The main AI compile step went from 6.11 s with compilation to 0.24 s with no compilation. |
-
-[Launcher and usage](../../scripts/README.md#ops-02) · [Reuse implementation](../../atf-tests/tools/prepare-component-reuse.mjs)
-
-- **OPS-02 · catalog reseal.** The profile stays in the raw inventory and shares compilation only when the verified Maven recipe excludes its path. [Selection rule](../testing/execution/ATF_CollectionExecution.md#reseal-the-catalog-profile)
-
-- **OPS-02 · collection provenance.** Two runs can share their inputs and have different receipts. The 0.30.2 archive stores each collection receipt beside its checkpoint and report. Recovery checks its digest. [Recovery rule](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction)
+[Recovery rules](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) · [Historical investigations](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
 
 ## Executable product documentation
 
 <a id="spec-01"></a>
 
-[Capability evidence](../testing/ATF_TestingGuide.md#capability-evidence).
+[Capability evidence](../testing/ATF_TestingGuide.md#capability-evidence) owns the required test levels.
 
 <a id="spec-03"></a>
 
 ### SPEC-03 Qualify the published Romanian rules
 
-**Closed · P2 · 85/100 priority.** The RAG edition check reads the Romanian guide at the reviewed Git commit, compares it with the qualified app-help fixture and records both hashes and differing line numbers. [Edition check](../../atf-tests/tools/documentation-editions.mjs) · [App-help component](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java)
-
-- Controlled Git changes to the trump rule and 500-point award each fail the comparison while the fixture keeps its original hash.
-- The [scoring document](../game/README.md) selects the rules and documentation owners. A controlled scoring edit invalidated `releaseRulesComponents` and failed the table test. An unchanged run reused its task outputs.
+Closed. The [edition check](../../atf-tests/tools/documentation-editions.mjs) compares the reviewed Romanian guide with the qualified app-help fixture and records both hashes and differing lines.
 
 <a id="spec-04"></a>
 
 ### SPEC-04 Bind report verdicts to observed executions
 
-The Web validator now binds the publication and the qualifying browser receipt. The retained Web dossier remains `OPEN` for the APK/Chrome comparison. [Web evidence contract](../testing/execution/ATF_ReleaseEvidence.md#web-verdict-evidence)
-
-| Criterion | Status |
-| --- | --- |
-| Publication, runtime and original execution | Verified by rejection controls for missing receipts, substituted commits, changed reports and failing original steps. |
-| Action timeout | The controlled Web timeout retains the failed role, last available browser state and original cause. The step stays `FAIL` in Extent. [Sanity control](../../atf-ui-browser/tests/sanity-plan.test.mjs) |
-| Optional rules report outcomes | The mixed XML control preserves `PASS`, `SKIP`, `FAIL` and `ERROR` along with their original diagnostics. The publisher rejects declared counts that differ from the cases. [Rules publisher](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
-| Optional rules profile | The recorded configuration and match totals supply the profile and trace SHA-256. Component publication rejects missing inputs and inconsistent totals. [Rules publisher](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
+Closed for publication, original execution, timeouts and optional rules-report data. The [Web evidence contract](../testing/execution/ATF_ReleaseEvidence.md#web-verdict-evidence) owns these checks. The native [APK and Chrome comparison](platform/ATF_UiBrowser.md) remains open.
 
 <details>
 <summary><strong>Current capability evidence review</strong></summary>

@@ -10,11 +10,7 @@ Open governance and release-integration gaps are listed here. Stable mechanisms 
 
 ## DOC-01 Hosted verification of documentation editions
 
-**Closed · P1 · 91/100.**
-
-GitHub Actions passed the current-editions check for English `0d1b41ec` and Romanian `ac937a14`. The workflow reads both published branches and checks the sealed documentation pair. The [local check](../../atf-tests/tools/check-current-documentation-editions.mjs) exercises the same gate.
-
-[Passing GitHub Actions run](https://github.com/crististefanita/whist/actions/runs/48273632093) · [Workflow](../../.github/workflows/whist-documentation-editions.yml)
+Closed. The [edition workflow](../../.github/workflows/whist-documentation-editions.yml) checks the current EN and RO branches against their shared review. [Qualifying run](https://github.com/crististefanita/whist/actions/runs/48273632093) · [Local checker](../../atf-tests/tools/check-current-documentation-editions.mjs)
 
 <details>
 <summary><strong>Test change admission for the documentation workflow</strong></summary>
@@ -75,32 +71,13 @@ The [implementation-language contract](../governance/source/ATF_SourceLanguage.m
 
 ## Qualification of claims and launchers
 
-[Proof admission](../governance/ATF_TestChanges.md#independent-proof-domains), [collection execution](../testing/execution/ATF_CollectionExecution.md) and [evidence selection](../testing/execution/ATF_ReleaseEvidence.md) own the stable rules.
-
-- [Single-control recovery](../governance/ATF_TestChanges.md#resume-one-static-proof-control) covers interruption before the control directory exists, qualified compilation reuse and admission of original evidence.
-- [Batch recovery](../governance/ATF_TestChanges.md#resume-a-proof-batch) covers per-control reuse, original evidence and conservative fallback after source changes.
-- The [reader baseline control](../governance/ATF_TestChangesBaseline.md#rag-reader-baseline-proof) covers live topology admission, reuse scoped to consumers, and conservative selection across policy changes.
-
-- **Closed — real reader diff.** Qualification starts from the published 0.29.0 dossier under the same topology. The new dossier records the changed owners and the hashes of carried receipts and reports. [Evidence and selection](../../release/README.md)
-- **Closed — Windows launcher paths.** The invocation checkpoint retries a transient rename lock with the same atomic replacement. A persistent lock keeps the last checkpoint. The compact Windows run checks the original fixture hash, the report and the exact retry identities. [Candidate evidence](../../release/README.md)
-- **Closed — static PASS after interrupted discovery.** A child JVM stops after seven static PASS and before the parameterized population is known. The retry keeps the seven captures and executes the failed, interrupted and newly discovered cases. [Recovery contract](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
-
-- **Component recovery before dispatch.** The first bound checkpoint carries admitted owners even when compilation or execution has not started. The LangGraph comparison accepts completed attempts; the component launcher owns this early checkpoint. [Run boundary](../testing/execution/ATF_QualificationExecution.md#bind-component-reuse-to-an-attempt)
+- [Proof admission](../governance/ATF_TestChanges.md#independent-proof-domains) owns source-bound controls and proof recovery.
+- [Collection execution](../testing/execution/ATF_CollectionExecution.md) owns consumption of original captures, discovery and reader selection.
+- [Qualification execution](../testing/execution/ATF_QualificationExecution.md) owns preparation, preflight and timing receipts.
 
 ## Release-tool ownership and local signing
 
-[Release tools](../../release-tools/README.md) own release-only policy, signing and publication adapters. [Qualification execution](../testing/execution/ATF_QualificationExecution.md) owns staging, preflight and journal failures; these are implemented contracts rather than open work.
-
-The RAG-37 declaration below remains maintained regression coverage; candidate-specific results belong to the release dossier.
-
-- **Closed — RAG-42.** [Component provenance after publication](../testing/execution/ATF_ReleaseEvidence.md#post-publication-component-provenance) and the [published dossier seal](../platform/ATF_ReleaseRetention.md#sealing-publication-before-inventory) define the maintained checks for reuse and the released payload.
-- **Closed — interrupted atomic push.** The mocked remote covers a lost response, retry with unchanged refs and conflict. [Publication procedure](../platform/ATF_ReleaseRetention.md#reconcile-interrupted-push)
-- **Closed — Windows evaluator handoff within RAG-21.** Resume preserves a verdict written before receipt 02, keeps receipt 01 and runs only evaluation and verification. [Resume contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
-- **Closed — RAG-21 attempt initialization.** A missing `run.json` blocks resume before any stage command. A second initialization preserves the existing receipt chain. [Resume contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
-- **Closed — RAG-21 invocation decisions.** The 0.30.0 checkpoint seeds the next catalog review. RAG checks the decisions against the original JUnit IDs, outcomes and sealed review. [Published invocation selection](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
-- **Closed — catalog corrections.** The 0.30.0 total now reconciles 1,864 component invocations with the retained reports. Its qualification diagram has labeled edges and a collapsed legend. Run the [editorial preflight](../../scripts/run-documentation-governance.ps1) over the active catalog before Maven.
-- **Closed — catalog review profile routing in RAG-21.** A verified reseal retains six collections and the compiler key. Documentation selects invocations from the 0.30.1 checkpoint. [Evidence](../../release/0.30.2/reports/README.md)
-- **RAG-21 checkout line endings.** The catalog comparison recognizes the LF and CRLF forms of the same ownership bytes. Source reconstruction and admission retain byte-level verification. [Recovery contract](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
+[Release tools](../../release-tools/README.md) own release-only policy, signing and publication adapters. [Release evidence](../testing/execution/ATF_ReleaseEvidence.md) owns reuse of qualified artifacts and publication checks.
 
 <details>
 <summary><strong>Test change admission for these controls</strong></summary>
@@ -494,16 +471,7 @@ Native source and validator separation belongs to the [qualification contract](.
 | Identity and parity | Reuse accepted stages, preserve original report and JUnit identities, match the verdict and detect repeated side effects. |
 | Performance | Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |
 
-<details>
-<summary><strong>Verified controls — current scope</strong></summary>
-
-- Deterministic runner: [static proof recovery](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) and [invocation recovery](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java).
-- Routing shadow: [attempt binding](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) and [native checkpoint replay](../testing/execution/ATF_QualificationExecution.md#pause-and-resume-the-shadow).
-- Component admission reads dependency policy and ownership from the pinned candidate. The controlled rejection modifies staged ownership and records the refusal before copying evidence. [Admission control](../../atf-tests/tools/prepare-component-reuse.test.mjs)
-- Windows verdict pilot: [stage recovery](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) and [forced-stop recovery](../governance/ATF_TestChangesBaseline.md#rag-21-hard-stop-proof).
-- Published replay on Windows: restore the verified source from Git and admit the retained dossier. Resume the same observation to execute pending verdict stages. [Recovery contract](../testing/execution/ATF_QualificationExecution.md#restore-qualified-source-for-rag)
-
-</details>
+In 0.30.3, the Windows pilot matched recorded component routing and reused all three accepted verdict stages on the final replay. The remaining coverage and thresholds stay in the table above. [Routing comparison](../../release/0.30.3/reports/diagnostics/langgraph-component-resume.json) · [Verdict receipts](../../release/0.30.3/reports/diagnostics/rag/verdict.json)
 
 <a id="testchanges-admission-before-collection-preparation"></a>
 
@@ -1207,79 +1175,13 @@ testChanges:
 
 ## Shared governance and native ownership
 
-The portable implementation is owned by the pinned Governance Kit. [The integration contract](../governance/ATF_Governance_Library.md) defines shared algorithms and documented local policy; retained native wrappers and regression fixtures keep Whist acceptance local.
-
-The integration preserves local `GOV-METHOD-SPACING`, its explicit native suite admission and all nine regression cases. The `ParsedSource` adapter reuses syntax positions from the pinned publication; all 21 native checks and the three original acceptance cases passed on the integrated source.
-
-<details>
-<summary><strong>Original acceptance authority</strong></summary>
-
-- Generation source: `2e13927a71ad272d97909fbb65754fee827498e0`.
-- Review base: `1234d98078bacc0d64f202c8e4d6b852efd3d9d2`.
-- Original HTML SHA-256: `57ab980c1fbacfd291f285b15c50cb7703f91ac0c914b4a3e0e0009700964279`.
-- Portable authority: `ATF_TEST_CHANGE_PROOF_ROOT/GOV-SHARED-LIBRARY-EXTRACTION/proof.json`.
-
-Keep `component-report.html` beside the original receipt. No library-adoption action remains open; product acceptance and historical controls retain their own scope.
-
-</details>
+[Governance Kit integration](../governance/ATF_Governance_Library.md) owns portable analysis and local acceptance boundaries. [Test-change baseline](../governance/ATF_TestChangesBaseline.md) holds verified controls.
 
 <a id="shared-source-analysis-qualification"></a>
 
 ## Shared source analysis qualification
 
-The implementation moves inventory, Java rules, spacing, cohesion and annotation facts into the shared library. Whist retains its profile, native oracles and original proof protocol. This reviewed change is qualified against its own source-bound evidence; the historical results above retain their original scope.
-
-The reviewed control is in the [verified register](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). Pre-integration qualification covered both editions.
-
-| Evidence | Original scope |
-|---|---|
-| Native governance | 138 bounded cases and 3 original controlled checks per edition |
-| Test preservation | All 693 upstream test files and all original native declarations in the changed files |
-| Java inventory | 1,067 files at that revision |
-
-<details>
-<summary><strong>Original source-bound acceptance</strong></summary>
-
-- Generation source: `c1d024f174cce6cfe80f3a7b0efab8e0553b4339`.
-- Review base: `2157d057095326bc3c60b8a4ebf862dd1afc17d2`.
-- Original Extent HTML SHA-256: `f80534b47e88f459c872007e7eaf59ca26fae5b22797d08f30d03d4b33abd4c6`.
-- Portable authority: `ATF_TEST_CHANGE_PROOF_ROOT/GOV-SHARED-SOURCE-HARDENING/proof.json`.
-
-Keep the original report beside its receipt. Further protected changes still require normal source-bound admission; this evidence does not qualify product journeys or native rendering.
-
-</details>
-
-The integration review found that moving readers into the library invalidated the recorded topology.
-
-- All 1,711 inputs present in both inventories kept the same consumers.
-- For the new topology, the register requires separate checks for exact selection and for rejection of unreviewed dependencies. [Qualification procedure](../testing/execution/ATF_CollectionExecution.md).
-- The module map includes the test module’s compile dependency on the Governance Kit.
-- The web control admits the class that owns table continuity and rejects a reporting selector from another domain.
-- Release qualification requires original evidence for every collection selected by the source policy.
-
-The initial component run on Windows also exposed two fixture limits.
-
-- Git could not index deeply nested fixture files. A process-local long-path setting admitted the same file in isolation.
-- Some Android presentation checks reached their browser or process deadline. Their original reports remain open for release qualification.
-
-## GOV-QUALITY-DECODER-20261203 — native report decoding
-
-Whist uses the Governance Kit G6 model for native reports. The project owns the class inventory, CPD threshold and mapping of findings to files.
-
-- Six positive cases and three negative controls passed in the component launcher.
-- All 1709 shared paths kept their consumers. Simulating changes to five publication inputs selected all seven collections.
-- The qualified source is `57cbff14665482053102d15ad43a51dc918ac9bb`. The Extent report SHA-256 is `6ec9b75ac203be44502e1211c96c4eaa649714bb10abd6b6c0ef193a3438bbec`.
-
-In the earlier EN review, report reuse exceeded its 45-second bound. The launcher verified eight original captures and reran the remaining case on the same source.
-
-## GOV-RECORDS-HISTORY-20261204 — reading score history cells
-
-The component checks and release scenario share the reader in `records.history`. The `records` package has eight direct files and meets the project limit.
-
-- Three positive cases and two negative controls check both locales, invalid scores and the package limit.
-- All six `RecordsFixturesComponentTest` methods also passed in the Android module. The static analysis guide now separates the PMD package choice from the verification steps.
-
-The control’s Extent report SHA-256 is `c12e5f23c60697f6f3131d1c776fbae25fc46b13fc92b412c285ea8b5c0542ee`. The [technical register](../governance/ATF_TestChangesBaseline.md) identifies the selected checks and protected sources.
+[Original integration records](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_Governance.md#shared-source-analysis-qualification) retain the source identities, measurements and original report hashes.
 
 <details>
 <summary><strong>Governance Kit publication control</strong></summary>

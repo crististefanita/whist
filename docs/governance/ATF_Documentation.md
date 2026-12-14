@@ -43,6 +43,19 @@ The orientation name is `README.md`. Descriptive guides use `ATF_<PascalCase>.md
 
 A completed backlog has no minimum row quota. Declare a fully empty register with `<!-- feedback:empty -->`; the marker cannot coexist with active rows or come from a fenced example. Select named IDs before work, retain exact closure evidence externally, and remove a parent gate only when its required verification level is met.
 
+<a id="feedback-and-closure"></a>
+
+## Feedback and closure
+
+| Record | What it holds |
+|---|---|
+| [Feedback](../feedback/README.md) | Owner, priority, remaining gap and acceptance level. Identify whether the item is a demonstrated defect, a qualification gap or a research hypothesis. |
+| Owning guide | Stable behavior or procedure, source references and verification boundary. Consolidate duplicate rules and update incoming links. |
+| Release or run dossier | Exact source, test or device profile, original result and relevant rejection cases. |
+| [Test-change controls](ATF_TestChanges.md) | Source-bound control IDs, reviewed bases, required proof and reconciliation. Keep these records until the control has been reconciled. |
+
+Close the criterion when the expected behavior and relevant rejection cases meet the declared level on the identified source. Keep any open criteria in their owning register.
+
 ## Single contract and explicit stage
 
 Each mechanism has only one guide responsible for definitions and full procedure. An index or neighbouring guide may provide a brief overview linked to the contract; formulas, inventories, and procedures stay with their owner.
