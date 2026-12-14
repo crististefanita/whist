@@ -220,9 +220,9 @@ Rapoartele native păstrează APK-ul, commitul execuției, amprenta sursei, scen
 | Intrări exclusiv de verificare | Sursele Maven `atf-tests/src/test/` și `atf-validation/src/test/`, plus politica exactă `config/atf-component-dependencies.json`, se pot schimba cu aceiași octeți APK, intrări de build nativ și scenarii neschimbate. Validatorul înregistrează separat admiterea și păstrează octeții și commitul execuției originale. Alte configurații, biblioteci, surse runtime și căi necunoscute rămân conservative. |
 | Dovezi originale | Păstrați octeții chitanței, raportului și izolării. Fiecare grup deține `source-provenance.json`; grupurile împart documentul original al intrărilor sursei sub amprenta lui. |
 
-[Contractul AutoGame](../../../atf-tests/tools/android-e2e-provenance.test.mjs) verifică selecția fluxului și octeții recipisei originale. `scenarioAdmission` consemnează calea modificată și fluxul afectat. O schimbare la lansatorul sau scenariul comun cere dovezi noi.
-
 [Contractele de componentă](../../../atf-tests/tools/android-e2e-runtime-scope.test.mjs) verifică separarea browserului de build-ul Android, adăugarea, modificarea și eliminarea intrărilor și resping schimbările native sau necunoscute combinate. Câmpurile originale de amprentă rămân intacte; validatorul curent înregistrează separat `runtimeAdmission`, cu căile schimbate și amprenta Android neschimbată. Selecția fluxurilor obligatorii calculată din diff rămâne neschimbată.
+
+[Contractul AutoGame](../../../atf-tests/tools/android-e2e-provenance.test.mjs) verifică selecția fluxului și octeții recipisei originale. `scenarioAdmission` consemnează calea modificată și fluxul afectat. O schimbare la lansatorul sau scenariul comun cere dovezi noi.
 
 Execuțiile noi înregistrează automat această proveniență. Pentru dovezile mai vechi cu schema 2, exportați din directorul calificat original într-o rulare externă nouă ce conține `e2e-request.json`, apoi importați în candidat. Exportul păstrează octeții originali și reduce reutilizările succesive la snapshot-ul primei execuții.
 
