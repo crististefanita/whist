@@ -40,7 +40,7 @@ The [test strategy](../docs/testing/README.md) applies to every edition. This do
 
 ## Library adoption
 
-[Reporting j34](reporting-j34/README.md) retains the verification of the package Whist consumes, with its original source and digests.
+[Reporting adoption](reporting-adoption/README.md) retains the verification of the package Whist consumes, with its original source and digests.
 
 ## CI reports
 

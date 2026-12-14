@@ -35,8 +35,8 @@ __pycache__/
 !/artifacts/[0-9]*/**
 !/artifacts/WEB/
 !/artifacts/WEB/**
-!/artifacts/*-j[0-9]*/
-!/artifacts/*-j[0-9]*/README.md
-!/artifacts/*-j[0-9]*/verification.json
+!/artifacts/*-adoption/
+!/artifacts/*-adoption/README.md
+!/artifacts/*-adoption/verification.json
 
 # APK and checksum payloads are versioned and verified against the manifest.

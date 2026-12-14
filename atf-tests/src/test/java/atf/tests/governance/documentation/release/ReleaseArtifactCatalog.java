@@ -63,7 +63,7 @@ final class ReleaseArtifactCatalog {
         require(adoptions.isMissingNode() || adoptions.isArray(), "LIBRARY-REGISTRATION", root);
         for (var entry : adoptions) {
             String name = entry.asText();
-            require(entry.isTextual() && name.matches("[a-z][a-z0-9-]*-j[0-9]+") && expected.add(name),
+            require(entry.isTextual() && name.matches("[a-z][a-z0-9-]*-adoption") && expected.add(name),
                     "LIBRARY-REGISTRATION", root);
             Path folder = root.resolve(name);
             require(Files.isDirectory(folder, java.nio.file.LinkOption.NOFOLLOW_LINKS), "LIBRARY-FOLDER", folder);

@@ -14,9 +14,9 @@ Reporting publishes the caller's data, comparisons, and verdict to Extent/fallba
 
 ## Reporting package adopted here
 
-[JAR](atf-reporting-1.0.0-j34.jar) and [POM](atf-reporting-1.0.0-j34.pom) ship together. The [producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j34/README.md) binds the pair to source and native tests.
+The JAR and POM ship together. The [consumer receipt](../artifacts/reporting-adoption/verification.json) records the version, source, digests and checks against the package.
 
-The project build selects this version. See the [consumer verification](../artifacts/reporting-j34/README.md).
+The [adoption dossier](../artifacts/reporting-adoption/README.md) describes the verification scope.
 
 ## Minimal example
 
