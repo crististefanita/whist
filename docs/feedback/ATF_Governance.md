@@ -10,11 +10,7 @@ Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanisme
 
 ## DOC-01 Verificarea edițiilor în GitHub Actions
 
-**Închis · P1 · 91/100.**
-
-GitHub Actions a trecut verificarea edițiilor curente pentru engleză la `0d1b41ec` și română la `ac937a14`. Workflow-ul citește ambele ramuri publicate și verifică perechea de documentație sigilată. [Verificarea locală](../../atf-tests/tools/check-current-documentation-editions.mjs) folosește aceeași poartă.
-
-[Rularea GitHub Actions trecută](https://github.com/crististefanita/whist/actions/runs/48273632093) · [Workflow](../../.github/workflows/whist-documentation-editions.yml)
+Închis. [Fluxul edițiilor](../../.github/workflows/whist-documentation-editions.yml) verifică ramurile EN și RO curente față de revizia comună. [Rularea de calificare](https://github.com/crististefanita/whist/actions/runs/48273632093) · [Verificarea locală](../../atf-tests/tools/check-current-documentation-editions.mjs)
 
 <details>
 <summary><strong>Admiterea schimbării testelor pentru workflow-ul de documentație</strong></summary>
@@ -75,34 +71,13 @@ testChanges:
 
 ## Calificarea afirmațiilor și lansatoarelor
 
-[Admiterea probelor](../governance/ATF_TestChanges.md#domenii-independente-ale-probelor), [executarea colecțiilor](../testing/execution/ATF_CollectionExecution.md) și [selectarea dovezilor](../testing/execution/ATF_ReleaseEvidence.md) dețin regulile stabile.
-
-- [Reluarea unui control](../governance/ATF_TestChanges.md#reluarea-unui-control-static-al-probei) acoperă întreruperea înaintea creării directorului controlului, reutilizarea compilării calificate și admiterea dovezilor originale.
-- [Recuperarea lotului](../governance/ATF_TestChanges.md#reluarea-unui-lot-de-probe) acoperă reutilizarea pe control, dovezile originale și reluarea conservatoare după schimbarea sursei.
-- [Controlul bazei cititorilor](../governance/ATF_TestChangesBaseline.md#rag-reader-baseline-proof) acoperă admiterea topologiei curente, reutilizarea limitată la consumatori și selecția conservatoare la schimbarea politicii.
-
-- **Închis — diferență Git reală pentru un cititor.** Calificarea pleacă de la dosarul publicat 0.29.0, sub aceeași topologie. Registrul noii ediții arată responsabilii atinși de diff și hash-urile recipiselor și rapoartelor preluate. [Dovezi și selecție](../../release/README.md)
-- **Închis — căile lansatorului pe Windows.** Checkpointul reîncearcă aceeași înlocuire atomică la o blocare tranzitorie. Blocarea persistentă păstrează ultimul checkpoint. Rularea din rădăcina Windows compactă verifică hash-ul fixture-ului original, raportul și identitățile reluate. [Dovezile candidatului](../../release/README.md)
-
-- **Închis — PASS statice după întreruperea descoperirii.** Un JVM copil se oprește după șapte PASS statice, înainte de descoperirea cazurilor parametrizate. Reluarea păstrează cele șapte capturi și execută cazurile eșuate, întrerupte și nou descoperite. [Contractul de reluare](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
-
-- **Reluarea înainte de execuție.** Primul checkpoint asociat reține colecțiile admise chiar dacă pregătirea sau execuția încă nu a început. Comparația LangGraph citește încercări încheiate. Lansatorul de componente deține acest checkpoint timpuriu. [Limita rulării](../testing/execution/ATF_QualificationExecution.md#legarea-reutilizării-componentelor-de-o-încercare)
+- [Admiterea dovezilor](../governance/ATF_TestChanges.md#domenii-independente-ale-probelor) deține controalele legate de sursă și reluarea lor.
+- [Executarea colecțiilor](../testing/execution/ATF_CollectionExecution.md) deține admiterea capturilor, descoperirea testelor și selecția cititorilor.
+- [Execuția calificării](../testing/execution/ATF_QualificationExecution.md) deține pregătirea, verificările preliminare și recipisele de timp.
 
 ## Proprietatea uneltelor de release și semnarea locală
 
-[Uneltele de livrare](../../release-tools/README.md) dețin politica de livrare, semnarea și adaptoarele de publicare. [Executarea calificării](../testing/execution/ATF_QualificationExecution.md) deține pregătirea izolată, preflight-ul și erorile jurnalului; acestea sunt contracte implementate, nu lucrări deschise.
-
-Declarația RAG-37 de mai jos rămâne acoperire de regresie întreținută; rezultatele specifice candidatului aparțin dosarului livrării.
-
-- **Închis — RAG-42.** [Proveniența componentelor după publicare](../testing/execution/ATF_ReleaseEvidence.md#post-publication-component-provenance) și [sigiliul dosarului publicat](../platform/ATF_ReleaseRetention.md#sigilarea-publicării-înaintea-inventarului) definesc verificările menținute pentru reutilizare și conținutul publicat.
-- **Închis — întreruperea push-ului atomic.** Proba cu server Git simulat acoperă răspunsul pierdut, reluarea cu referințe neschimbate și conflictul. [Procedura de publicare](../platform/ATF_ReleaseRetention.md#reconcile-interrupted-push)
-- **Închis — predarea evaluării Windows din RAG-21.** Reluarea păstrează verdictul scris înaintea recipisei 02, preia recipisa 01 și execută doar evaluarea și verificarea. [Contractul de reluare](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
-- **Închis — inițializarea încercării RAG-21.** Lipsa fișierului `run.json` oprește reluarea înaintea oricărei etape. A doua inițializare păstrează lanțul existent de recipise. [Contractul de reluare](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
-
-- **Închis — RAG-21, decizii pe invocare.** Revizia catalogului pornește din checkpointul 0.30.0. RAG confruntă deciziile cu ID-urile și rezultatele JUnit originale și cu revizia sigilată. [Selecția publicată](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
-- **Închis — corecții ale catalogului.** Totalul 0.30.0 confruntă acum cele 1.864 de invocări de componentă cu rapoartele păstrate. Diagrama calificării are săgeți etichetate și o legendă pliabilă. Rulează [verificarea editorială](../../scripts/run-documentation-governance.ps1) pe catalogul activ înainte de Maven.
-- **Închis — aria profilului din RAG-21.** Resigilarea validă păstrează șase colecții și cheia compilării. Documentația folosește checkpointul 0.30.1 pentru selecția pe invocare. [Dovezi](../../release/0.30.2/reports/README.md)
-- **RAG-21 · terminații de linie.** Catalogul recunoaște formele LF și CRLF ale acelorași octeți de ownership. Reconstrucția sursei și admiterea dovezilor verifică hashurile originale. [Contractul de reluare](../testing/execution/ATF_QualificationExecution.md#rag-verdict-recovery)
+[Uneltele de release](../../release-tools/README.md) dețin politica de livrare, semnarea și adaptoarele de publicare. [Dovezile release-ului](../testing/execution/ATF_ReleaseEvidence.md) dețin reutilizarea artefactelor calificate și verificările de publicare.
 
 <details>
 <summary><strong>Admiterea schimbărilor pentru aceste controale</strong></summary>
@@ -496,16 +471,7 @@ Separarea sursei native de validator aparține [contractului de calificare](../t
 | Identitate și paritate | Reutilizați etapele admise, păstrați identitățile originale ale rapoartelor și ale rezultatelor JUnit, obțineți același verdict și detectați repetarea efectelor secundare. |
 | Performanță | Atingeți [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |
 
-<details>
-<summary><strong>Controale verificate — aria actuală</strong></summary>
-
-- Lansatorul determinist: [recuperarea probelor statice](../../atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java) și [recuperarea invocărilor](../../atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java).
-- Pilotul de rutare: [legarea încercării](../governance/ATF_TestChangesBaseline.md#rag-21-attempt-proof) și [reluarea din checkpointul nativ](../testing/execution/ATF_QualificationExecution.md#oprirea-și-reluarea-pilotului).
-- Admiterea componentelor citește politica și proprietarii dependențelor din instantaneul candidatului. Proba modifică proprietarii din copia pregătită și înregistrează refuzul înainte de a copia dovezile. [Controlul admiterii](../../atf-tests/tools/prepare-component-reuse.test.mjs)
-- Pilotul de verdict Windows: [recuperarea etapelor](../governance/ATF_TestChangesBaseline.md#rag-21-verdict-recovery-proof) și [recuperarea după oprirea forțată](../governance/ATF_TestChangesBaseline.md#rag-21-hard-stop-proof).
-- Reluare după publicare în Windows. Reconstruiți sursa verificată din Git și admiteți dosarul păstrat. Reluați aceeași observație pentru a executa etapele de verdict rămase. [Contractul de recuperare](../testing/execution/ATF_QualificationExecution.md#restore-qualified-source-for-rag)
-
-</details>
+În 0.30.3, pilotul Windows a reprodus rutarea componentelor și a preluat toate cele trei etape ale verdictului la reluarea finală. Acoperirea și pragurile rămase sunt în tabelul de mai sus. [Comparația rutelor](../../release/0.30.3/reports/diagnostics/langgraph-component-resume.json) · [Recipisele verdictului](../../release/0.30.3/reports/diagnostics/rag/verdict.json)
 
 <a id="testchanges-admission-before-collection-preparation"></a>
 
@@ -1210,79 +1176,13 @@ testChanges:
 
 ## Guvernanță comună și responsabilitate nativă
 
-Implementarea portabilă aparține Governance Kit fixat. [Contractul de integrare](../governance/ATF_Governance_Library.md) definește algoritmii comuni și politica locală documentată; adaptoarele native și exemplele de regresie păstrate mențin acceptanța Whist în proiect.
-
-Integrarea păstrează regula locală `GOV-METHOD-SPACING`, selecția explicită în suita nativă și cele nouă exemple de regresie ale acesteia. Adaptorul `ParsedSource` reutilizează pozițiile sintactice din publicația fixată; cele 21 de verificări native și toate cele trei cazuri ale acceptanței originale au trecut pe sursa integrată.
-
-<details>
-<summary><strong>Autoritatea originală a acceptanței</strong></summary>
-
-- Sursa generației: `798a12172fdaca9412894ef5fae1fd8e1c758d25`.
-- Baza reviziei: `d3f4df3ea1877cd3121869b8e8caaa2fbe0204fa`.
-- SHA-256 al raportului HTML original: `70a8ae1cd200fdb9f8a84b39a64cbe7bc0e71f116a0a0a7247c6b8f5f238ea6a`.
-- Autoritate portabilă: `ATF_TEST_CHANGE_PROOF_ROOT/GOV-SHARED-LIBRARY-EXTRACTION/proof.json`.
-
-Păstrează raportul `component-report.html` lângă chitanța originală. Nu mai există acțiuni deschise pentru adoptarea bibliotecii; acceptanța produsului și controalele istorice păstrează propriul domeniu.
-
-</details>
+[Integrarea Governance Kit](../governance/ATF_Governance_Library.md) deține analiza portabilă și limitele acceptanței locale. [Registrul verificat](../governance/ATF_TestChangesBaseline.md) păstrează controalele calificate.
 
 <a id="shared-source-analysis-qualification"></a>
 
 ## Calificarea analizei comune a surselor
 
-Implementarea mută inventarul, regulile Java, spațierea, coeziunea și faptele adnotărilor în biblioteca comună. Whist păstrează profilul, oracolele native și protocolul probelor originale. Schimbarea revizuită este calificată prin propriile dovezi legate de surse; rezultatele istorice de mai sus își păstrează domeniul original.
-
-Controlul revizuit este în [registrul verificat](../governance/ATF_TestChangesBaseline.md#gov-shared-source-hardening). Calificarea anterioară integrării a acoperit ambele ediții.
-
-| Dovadă | Domeniu original |
-|---|---|
-| Guvernanță nativă | 138 de cazuri delimitate și 3 verificări originale controlate pentru fiecare ediție |
-| Păstrarea testelor | Toate cele 693 de fișiere de test din amonte și toate declarațiile native originale din fișierele modificate |
-| Inventar Java | 1.067 de fișiere la acea revizie |
-
-<details>
-<summary><strong>Acceptanța originală legată de surse</strong></summary>
-
-- Sursa generației: `d84b841fb87f8c300ff982d86a31f4a7e4956cee`.
-- Baza reviziei: `3ff470d1a89370dbb6ed977ffcc291d1db360123`.
-- SHA-256 al raportului HTML Extent original: `3766430de6ef9e7347d0422038e0d86366de16c4739c55a424a45aed61558111`.
-- Autoritate portabilă: `ATF_TEST_CHANGE_PROOF_ROOT/GOV-SHARED-SOURCE-HARDENING/proof.json`.
-
-Păstrează raportul original lângă chitanța sa. Schimbările protejate ulterioare cer în continuare admiterea normală legată de surse; aceste dovezi nu califică fluxuri de produs sau randarea nativă.
-
-</details>
-
-Verificarea integrării a constatat că mutarea cititorilor în biblioteca comună a invalidat topologia înregistrată.
-
-- Cele 1.711 intrări prezente în ambele inventare au păstrat aceiași consumatori.
-- Pentru topologia nouă, registrul cere probe distincte pentru selecția exactă și pentru respingerea dependențelor neverificate. [Procedura de calificare](../testing/execution/ATF_CollectionExecution.md).
-- Harta modulelor include dependența de compilare a modulului de teste față de biblioteca de guvernanță.
-- Controlul web admite clasa responsabilă de continuitatea mesei de joc și respinge un selector din alt domeniu de raportare.
-- Decizia de release necesită dovezi originale pentru toate colecțiile cerute de politica sursei.
-
-Prima rulare a componentelor pe Windows a evidențiat și două limite ale mediului de verificare.
-
-- Git nu a putut indexa unele fișiere de test aflate pe căi lungi. Activarea căilor lungi pentru procesul Git a permis indexarea aceluiași fișier în izolare.
-- Unele verificări ale prezentării Android au depășit limita de așteptare a browserului sau a procesului. Calificarea pentru release rămâne deschisă pentru aceste rapoarte originale.
-
-## GOV-QUALITY-DECODER-20261203 — decodarea rapoartelor native
-
-Whist folosește modelul Governance Kit G6 pentru rapoartele native. Inventarul claselor, pragul CPD și asocierea constatărilor cu fișierele aparțin proiectului.
-
-- Cele șase probe pozitive și cele trei controale negative au trecut în lansatorul de componente.
-- Cele 1709 căi comune și-au păstrat consumatorii. Modificările simulate ale celor cinci intrări de publicare au selectat toate cele șapte colecții.
-- Sursa verificată este `e0b6ed8ef924ebceb5bfdaf11555e571cb041c37`. Raportul Extent are SHA-256 `3282412249a746dbd2a364f28b16d26fd1a688224fb3854394fd92fabc812485`.
-
-În revizia EN anterioară, proba de reutilizare a depășit limita de 45 s. Lansatorul a verificat opt capturi originale și a reexecutat cazul rămas pe aceeași sursă.
-
-## GOV-RECORDS-HISTORY-20261204 — observarea istoricului scorului
-
-Verificările de componente și scenariul de lansare folosesc același cititor din `records.history`. Pachetul `records` are opt fișiere directe și respectă limita proiectului.
-
-- Trei probe pozitive și două controale negative verifică citirea în ambele limbi, scorurile nevalide și limita pachetului.
-- Cele șase metode din `RecordsFixturesComponentTest` au trecut și în modulul Android. Ghidul de analiză statică separă acum pachetul PMD de pașii de verificare.
-
-Raportul Extent al controlului are SHA-256 `f673831f2a7b3d0670053602aa7d62e97667a30b2ed503e324b94676131eb0ac`. [Registrul tehnic](../governance/ATF_TestChangesBaseline.md) identifică selecțiile și sursele protejate.
+[Înregistrările originale ale integrării](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_Governance.md#shared-source-analysis-qualification) păstrează identitățile surselor, măsurătorile și hash-urile rapoartelor originale.
 
 <details>
 <summary><strong>Controlul publicării Governance Kit</strong></summary>

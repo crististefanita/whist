@@ -23,20 +23,14 @@ Consumatorul deține înregistrările jocului, selecția, oracolul și indexarea
 
 ## RPT-BOUNDED-REPORT-HEAP — finalizare sigură pentru suite mari
 
-**P1 · responsabil biblioteci: publicarea și verificarea HTML; consumatorul: dimensiunea intrărilor.** O suită poate avea teste JUnit verzi și totuși să nu producă raportul canonic dacă injecția navigării ori verificarea DOM epuizează heap-ul. Eroarea de publicare nu trebuie să ascundă rezultatul testelor sau să lase un raport parțial prezentat ca acceptat.
+**RPT-03 · P1 · 90/100.** Recipisele consumatorului acoperă faza comună de randare și navigare. Biblioteca mai are nevoie de măsurători izolate și de o probă delimitată de recuperare.
 
-- [ ] Expuneți în bibliotecă măsurători independente ale vârfurilor pentru randare și navigație. Chitanțele consumatorului observă acum granița lor comună; vârfurile cumulative din pool-uri nu substituie vârfurile izolate pe etapă.
-- [ ] Reduceți copiile integrale repetate din randarea generică și verificarea DOM. Sigiliile incrementale ale consumatorului evită o copie locală suplimentară, dar nu stabilesc alocările bibliotecii.
-- [ ] Calificați domeniul de resurse rămas în biblioteca generică. Componenta consumatorului variază independent numărul comparațiilor, dimensiunea corpurilor, densitatea eșecurilor și volumul capturilor inline, apoi rulează un profil combinat al celor patru dimensiuni. Păstrează toate eșecurile deliberate, corpul complet și capturile declarate și verifică limita artefactului; nu califică orice raport aflat sub această limită.
+| Responsabil | Criteriu de închidere |
+|---|---|
+| Biblioteca Reporting | Măsoară separat vârfurile de memorie la randare și navigare și demonstrează reducerea copierilor integrale repetate. |
+| Consumator | Variază comparațiile, lungimea corpurilor, densitatea eșecurilor și capturile incluse. La epuizarea memoriei sau întrerupere, păstrează JUnit și HTML-ul canonic și califică o încercare nouă înainte de promovare. |
 
-Componenta consumatorului leagă șase profiluri izolate de recipisa bibliotecii de raportare fixate și verifică etapele denumite de randare/finalizare, verificare și promovare, duratele lor și limitele cumulative ale pool-urilor. Randarea/navigarea sunt raportate intenționat ca o singură etapă opacă a bibliotecii; acest contract al consumatorului nu satisface criteriile pentru vârfuri independente sau reducerea copiilor.
-
-[Publicarea verificată a componentelor](../testing/reporting/ATF_Audit.md#publicarea-verificată-a-componentelor) deține pregătirea privată, inspecția înainte de promovare, înlocuirea atomică și diagnosticele cu cauza originală. Păstrați aceste granițe de regresie active; criteriile rămase țin de resursele native și alocările bibliotecii.
-
-- Protocolul de eșec al consumatorului folosește JVM-uri izolate și limitate pentru a verifica epuizarea reală a heap-ului și terminarea abruptă în timpul randării sau verificării. Jurnalul persistent păstrează ultima etapă începută; HTML-ul canonic și JUnit original rămân neschimbate.
-- O nouă încercare trebuie calificată înainte de promovare. Operațiile controlate verifică această graniță de proces; nu măsoară alocările interne ale rendererului generic și nu dovedesc recuperarea după orice eșec al sistemului de operare.
-
-Calificarea este comună producătorului și verificatorului: mărirea heap-ului unui singur proces nu închide criteriul și nu demonstrează că raportul rămâne publicabil în mediul standard.
+[Contractul publicării verificate](../testing/reporting/ATF_Audit.md#publicarea-verificată-a-componentelor)
 
 ## RPT-EXTENT-REPEATED-PAYLOAD — compactare fără pierderea auditului
 
@@ -56,4 +50,4 @@ Măsurarea justifică investigarea reducerii redundanței; nu dovedește că toa
 - [Auditul publicării](../testing/reporting/ATF_Audit.md#calificarea-unui-producător) deține calificarea fiecărui producător, comparațiile originale, ultima valoare, capturile și controalele negative.
 - [Contractul Android](../testing/reporting/ATF_Android.md) deține asocierea acțiune–observație–comparație și distincția dintre rezultatul funcțional și publicare.
 
-[Contractul Android](../testing/reporting/ATF_Android.md) · [Auditul publicării](../testing/reporting/ATF_Audit.md) · [Retenție](../learning/ATF_Retention.md)
+[Retenție](../learning/ATF_Retention.md)
