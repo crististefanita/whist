@@ -1,0 +1,10 @@
+{
+  "schema": "atf.governance.legend-markup.v1",
+  "package": {
+    "coordinate": "atf.api:atf-governance-kit:1.0.0-g20",
+    "jar": "lib/atf-governance-kit-1.0.0-g20.jar",
+    "pom": "lib/atf-governance-kit-1.0.0-g20.pom",
+    "jarSha256": "0c978ff5669a9fa5fb03ba73f8bfb6ade720557e98f40029133a4a5c2a429f46",
+    "pomSha256": "d9f203e0ae82534d79065e8c1f5c0b310e8524a51ff3bc2829a671e1d9c651fd"
+  }
+}

@@ -1459,3 +1459,32 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Control tehnic pentru marcajul legendelor Governance Kit</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-GOV-BOLD-LEGEND-EN
+    status: ACTIVE
+    base: b05e4ac03bf4a5e0f4c5970bad69dec715db39ed
+    expires: 2027-01-04
+    reason: Verify native legend acceptance, negative controls and admission of the selected Maven pair.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationLegendRulesUnitTest,DocumentationDiagramGovernanceTest,GovernanceLibraryAdoptionTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/diagram/DocumentationLegendRulesUnitTest.java
+      - pom.xml
+  - id: WHIST-GOV-BOLD-LEGEND-RO
+    status: ACTIVE
+    base: f33f4e9d61a116c911ea571dfc4355a47da0a624
+    expires: 2027-01-04
+    reason: Verify native legend acceptance, negative controls and admission of the selected Maven pair.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationLegendRulesUnitTest,DocumentationDiagramGovernanceTest,GovernanceLibraryAdoptionTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/diagram/DocumentationLegendRulesUnitTest.java
+      - pom.xml
+```
+
+</details>
