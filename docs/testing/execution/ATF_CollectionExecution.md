@@ -357,12 +357,17 @@ A missing capture, foreign file diff or unreviewed source profile selects the fu
 
 | Input diff | Dispatch |
 |---|---|
-| Independent recovery reader | Retain eligible corpus PASS results and their original captures. |
+| Independent recovery reader or library guide | Retain eligible corpus PASS results and their original captures. |
 | Workload profile | Select the workload method. |
-| Shared fixture, launcher or Java declaration | Select the methods that read those inputs. |
+| Shared fixture, launcher, Java declaration or Reporting package | Select the methods that read those inputs. |
 | Prior FAIL or missing original | Execute the affected invocation under the existing recovery rules. |
 
-Run the [corpus scope review](../../../atf-tests/tools/corpus-invocation-scope.mjs) with the archived and candidate source inventories. Apply its rule to the corpus owner in the published orchestration review. Qualification checks the reviewed source, checkpoint, original HTML and observed decisions before admission.
+```powershell
+node atf-tests/tools/corpus-invocation-scope.mjs --published $BaselineVersion `
+  $ExtractedOriginals $CandidateSourceInputs $CandidateCatalogInputs
+```
+
+Merge `review.rules` into `publishedGroups.atf-tests-orchestration.rules` only when both reviews bind the same candidate and original. Keep `decisions` in the qualification evidence. The [review command](../../../atf-tests/tools/corpus-invocation-scope.mjs) checks the published archive seal, checkpoint, HTML, provenance and exact JUnit method IDs.
 
 <a id="reviewed-draft-correction"></a>
 

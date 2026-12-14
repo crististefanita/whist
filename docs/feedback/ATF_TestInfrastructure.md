@@ -47,7 +47,7 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 ## OPS-02 Preserve component evidence across continuation
 
-**Open · P1 · 94/100.** Package identity, per-collection provenance and selective recovery are verified. The remaining gap is input ownership for readers that select more cases than their actual dependencies require.
+**Closed.** The orchestration review binds the original checkpoint, HTML and provenance to the eight corpus methods. The qualified dossier records the decision for each invocation.
 
 | Observation in 0.30.3 | Evidence |
 |---|---|
@@ -57,7 +57,7 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 The [corpus invocation review](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) binds the eight named methods to executable inputs. An unrelated recovery diff preserves the eight eligible PASS results. An edit to the workload profile selects its one method.
 
-The next publication must still admit the original captured results and record the per-invocation decisions.
+A Reporting JAR or POM change affects every method because each uses the shared audited assertions. A change to the library guide alone leaves all eight eligible for reuse.
 
 [Recovery rules](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) · [Historical investigations](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
 

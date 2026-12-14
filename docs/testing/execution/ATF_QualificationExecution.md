@@ -140,7 +140,7 @@ flowchart LR
     CHAIN -->|rejects drift or gaps| STOP
     CHAIN -->|schedules missing stages| PENDING["Pending stages"]
     PENDING -->|admits verdict| END["Advisory verdict"]
-    CHAIN -->|reuses full chain| END
+    CHAIN -->|full chain, zero graph dispatch| END
     PENDING -->|preserves output without receipt 02| OLD["Unadmitted verdict"]
 ```
 
@@ -150,7 +150,7 @@ flowchart LR
 - The chain starts at stage 01. Each receipt binds its stage, the run ID and the preceding record’s hash, starting with `run.json`.
 - Initialize a fresh external root explicitly. `--resume` requires `run.json` and refuses a missing or deleted attempt before dispatch. Initialization refuses an existing identity and leaves it unchanged.
 - Resume rechecks the input identities, stage logs (stdout and stderr), and the exact SHA-256 of `verdict.json` once evaluation has been accepted.
-- LangGraph schedules from the first stage without a receipt. A complete valid chain returns the admitted verdict with zero stage commands.
+- The chain hashes the same bytes it validates. LangGraph starts at the first missing receipt. A complete chain returns the admitted verdict with zero graph dispatches and zero stage commands.
 - If an interruption leaves `verdict.json` before receipt 02, resume keeps those bytes as `unadmitted-verdict-*.json` and runs the evaluator. Receipt 02 and its exact verdict hash govern reuse.
 - The Windows supervisor serializes recovery and drains the previous process tree before retry. The release owners control suite execution, signing, promotion and publication.
 

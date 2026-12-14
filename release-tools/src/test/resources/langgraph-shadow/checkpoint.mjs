@@ -84,12 +84,17 @@ export async function publishCheckpoint(path, binding, tuple) {
 }
 
 export async function readCheckpoint(path, expectedBinding) {
+    return (await readCheckpointIdentity(path, expectedBinding)).tuple;
+}
+
+export async function readCheckpointIdentity(path, expectedBinding) {
     const file = await checkpointPath(path);
     if (!(await lstat(file)).isFile()) throw new Error('Expected a regular shadow checkpoint file.');
-    let envelope;
+    let bytes;
     let payload;
     try {
-        envelope = JSON.parse(await readFile(file, 'utf8'));
+        bytes = await readFile(file);
+        const envelope = JSON.parse(bytes.toString('utf8'));
         if (envelope?.schemaVersion !== schemaVersion || envelope.kind !== kind
             || typeof envelope.payload !== 'string' || sha256Of(envelope.payload) !== envelope.payloadSha256) {
             throw new Error('Unexpected shadow checkpoint schema or checksum.');
@@ -101,5 +106,5 @@ export async function readCheckpoint(path, expectedBinding) {
     if (!isDeepStrictEqual(payload?.binding, expectedBinding)) {
         throw new Error('The shadow checkpoint belongs to different inputs or pilot code.');
     }
-    return payload.tuple;
+    return { tuple: payload.tuple, sha256: sha256Of(bytes) };
 }

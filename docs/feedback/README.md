@@ -26,7 +26,6 @@ Scores from 1–100 express priority. Each row links to the register that holds 
 
 | ID | Priority | Score | ToDo remaining and short closing criterion |
 |---|---:|---:|---|
-| OPS-02 | P1 | 94 | Admit the original corpus captures in qualification using the reviewed eight-method input map. Record decisions for affected cases and prior failures. [Register](ATF_TestInfrastructure.md#ops-02-component-evidence-continuation) |
 
 ### Acceptance and research gates
 
