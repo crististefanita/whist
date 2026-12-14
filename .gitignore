@@ -25,7 +25,7 @@ __pycache__/
 .project
 .settings/
 
-# Keep the current and previous versions; intermediate runs stay outside the checkout.
+# Keep qualified Android editions and the Web dossier. Generated CI runs stay ignored.
 !/artifacts/
 /artifacts/*
 !/artifacts/README.md
