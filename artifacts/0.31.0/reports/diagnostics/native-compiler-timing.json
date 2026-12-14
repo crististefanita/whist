@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATF_RELEASE_TIMING",
+  "owner": "signed-e2e",
+  "stages": [
+    {
+      "stage": "e2e.source-inventory",
+      "status": "PASS",
+      "startedUtc": "2026-12-14T12:32:56.4162635+00:00",
+      "endedUtc": "2026-12-14T12:37:08.5557603+00:00",
+      "elapsedMs": 252130
+    },
+    {
+      "stage": "e2e.reuse-check",
+      "status": "PASS",
+      "startedUtc": "2026-12-14T12:37:08.7136944+00:00",
+      "endedUtc": "2026-12-14T12:37:12.0312403+00:00",
+      "elapsedMs": 3318
+    },
+    {
+      "stage": "e2e.maven-cache",
+      "status": "PASS",
+      "startedUtc": "2026-12-14T12:39:32.5872172+00:00",
+      "endedUtc": "2026-12-14T12:41:30.1085595+00:00",
+      "elapsedMs": 117521
+    },
+    {
+      "stage": "e2e.maven-compile",
+      "status": "PASS",
+      "startedUtc": "2026-12-14T12:41:30.1477579+00:00",
+      "endedUtc": "2026-12-14T12:45:18.4380930+00:00",
+      "elapsedMs": 228492
+    },
+    {
+      "stage": "e2e.run.history-release-sanity",
+      "status": "NOT_RUN",
+      "startedUtc": "2026-12-14T12:45:59.2428590+00:00",
+      "endedUtc": "2026-12-14T12:45:59.2428590+00:00",
+      "elapsedMs": 0,
+      "reason": "PrepareOnly ends before obtaining an Android lease."
+    }
+  ]
+}

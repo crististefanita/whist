@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "applicationId": "ro.whistlab.app",
+  "versionCode": 71,
+  "versionName": "0.31.0",
+  "minSdk": 24,
+  "targetSdk": 36,
+  "apkSha256": "4794745ab1da0e49b0c1bcf03ad9e2470afeeba4fb215eece67cf2c8b9b3ff51",
+  "apkBytes": 2264777,
+  "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+  "alignment": "PASS"
+}

@@ -1,0 +1,2576 @@
+[
+  {
+    "group": "atf-validation",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "atf-test-android",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java"
+    ],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json"
+    ],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-bidding",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-commands",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-display",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-history",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-achievements",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-atf-card-table-ui",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-ai",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-rules",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "whist-lab-app-card-table-core",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "release-tools",
+    "decision": "REUSE",
+    "reason": "RAG_GATE_ONLY",
+    "affected": [],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-documentation",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-provenance",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json"
+    ],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-android",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json"
+    ],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-github",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json"
+    ],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-orchestration",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json"
+    ],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  },
+  {
+    "group": "atf-tests-reporting",
+    "decision": "RUN",
+    "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+    "affected": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json"
+    ],
+    "changed": [
+      "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+      "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+      "atf-tests/tools/android-e2e-evidence.mjs",
+      "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+      "atf-tests/tools/android-e2e-provenance.mjs",
+      "atf-tests/tools/android-e2e-provenance.test.mjs",
+      "config/atf-component-dependencies.json",
+      "config/atf-component-reader-seals.json",
+      "config/documentation-editions.json",
+      "docs/testing/execution/ATF_ReleaseEvidence.md"
+    ],
+    "dependencyEvidence": [
+      {
+        "path": "atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-evidence.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance-fixture.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "atf-tests/tools/android-e2e-provenance.test.mjs",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-dependencies.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "groups": [
+          "atf-tests",
+          "atf-tests-documentation",
+          "atf-tests-provenance",
+          "atf-tests-android",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-reporting"
+        ],
+        "status": "CONSERVATIVE",
+        "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+      }
+    ]
+  }
+]

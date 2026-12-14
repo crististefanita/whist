@@ -1,0 +1,9 @@
+{
+  "status": "BASELINE_METHOD_REUSE_REFUSED",
+  "baselineVersion": "0.30.3",
+  "reason": "COMPONENT_INVOCATION_RECOVERY_SOURCE: libraries",
+  "oldReporting": "1.0.0-j27",
+  "newReporting": "1.0.0-j34",
+  "observedAttemptLogSha256": "3d389df3538e7f70db5b02f2fdecb3e1d3d95e3d238346e6c4b7328c078ecd89",
+  "decision": "Fresh execution for affected collections whose original library inventory differs. Previously admitted component and native evidence stays immutable."
+}

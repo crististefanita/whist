@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "qualificationContext": {
+    "schemaVersion": 1,
+    "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+    "sourceSha256": "7285915738002364fa4247fa68166d20b7140efee7546ebe2c28bb61f224b21f",
+    "releaseSha256": "6063accc17ca789a14a1f65b2fe02eaa0b1e2580f8d68c03426d888133481835",
+    "catalogSha256": "d9ff1d9b722e2abc0a31b77ecc1f3e389d780962b3c8729ea19127fc376cd9ba",
+    "identitySha256": "21526689e8dc8d515374caf2495b862e29d01b5d816bf34a8f6e6dea93c4edb0"
+  },
+  "kind": "live-source-components",
+  "apkQualification": false,
+  "androidExecution": false,
+  "observedUtc": "2026-12-14T18:13:57.6288971Z",
+  "sourceFingerprint": "7285915738002364fa4247fa68166d20b7140efee7546ebe2c28bb61f224b21f",
+  "inputCount": 1751,
+  "inputManifest": "source-inputs.json",
+  "inputPartCharacters": 16384,
+  "libraries": [
+    {
+      "path": "lib/atf-console-1.0.0-c3.jar",
+      "sha256": "2f3cf922990c2f7cf518f7bcb8f40696f9dd05d2109805006228792b92e8b649"
+    },
+    {
+      "path": "lib/atf-core-1.0.0-c6.jar",
+      "sha256": "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6"
+    },
+    {
+      "path": "lib/atf-governance-kit-1.0.0-g19.jar",
+      "sha256": "1cfe8f7ed00d95f2b7c7774777999b4352700ebd5081dc2089a7c3dfa7ffd380"
+    },
+    {
+      "path": "lib/atf-mock-1.0.0-m3.jar",
+      "sha256": "23e5593a62f0305be6d47d22bd8aed75e8e39b4b8f074ca62be04f4e3b84a9b3"
+    },
+    {
+      "path": "lib/atf-reporting-1.0.0-j34.jar",
+      "sha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4"
+    },
+    {
+      "path": "lib/atf-test-kit-1.0.0-k6.jar",
+      "sha256": "ef8b0e38bc927fd30adaa97b1846549c5c9691c52b3eba5bd75c6d0e2cb51248"
+    }
+  ],
+  "releaseFingerprint": "6063accc17ca789a14a1f65b2fe02eaa0b1e2580f8d68c03426d888133481835",
+  "releaseInputManifest": "release-inputs.json",
+  "includeReleasePayload": true,
+  "componentReuseAttempt": "35e732c2-66ed-4472-ac04-eb344d05bd37"
+}

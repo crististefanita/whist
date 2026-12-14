@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "kind": "CORPUS_SELECTOR_PROOF",
+  "baselineVersion": "0.30.3",
+  "status": "PASS",
+  "mode": "counterfactual selection over verified captured IDs",
+  "cases": {
+    "editorial": {
+      "file": "lib/README.Reporting.md",
+      "decisions": [
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:curatorSelectionScalesAcrossDeclaredVolumesWithinTheBoundedNodeHeap(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:declaredDistinctWorkloadQualifiesPublicationAndRecoveryWithinOneBudget(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:composerHardStopPreservesPairsAndRecoversByExactClaimIdentity(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:completeCorpusAndPairedBatchesKeepIndependentOriginalByteHashes(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        }
+      ]
+    },
+    "workload": {
+      "file": "whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json",
+      "decisions": [
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:curatorSelectionScalesAcrossDeclaredVolumesWithinTheBoundedNodeHeap(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:declaredDistinctWorkloadQualifiesPublicationAndRecoveryWithinOneBudget(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "RUN_AFFECTED"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:composerHardStopPreservesPairsAndRecoversByExactClaimIdentity(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:completeCorpusAndPairedBatchesKeepIndependentOriginalByteHashes(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        }
+      ]
+    },
+    "priorFail": {
+      "decisions": [
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:curatorSelectionScalesAcrossDeclaredVolumesWithinTheBoundedNodeHeap(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "RUN_FAIL"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:declaredDistinctWorkloadQualifiesPublicationAndRecoveryWithinOneBudget(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:composerHardStopPreservesPairsAndRecoversByExactClaimIdentity(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:completeCorpusAndPairedBatchesKeepIndependentOriginalByteHashes(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.publication.CorpusPublicationComponentTest]/[method:curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity(atf.android.evidence.component.ComponentInputs)]",
+          "decision": "REUSE_PASS"
+        }
+      ]
+    }
+  }
+}

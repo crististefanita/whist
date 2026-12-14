@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "kind": "android-signed-release-e2e",
+  "flow": "signed-release-bidding",
+  "status": "PASS",
+  "protocol": "ATF_J24_ANDROID_SIGNED_RELEASE_E2E",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scenario": {
+    "selection": "WhistReleaseBidE2eTest#signedRecommendationManualChoiceAndSavedContractFollowTheRealRomanianFlow",
+    "api": 28,
+    "displayProfile": "1080x1920@440",
+    "responsiveProfiles": ""
+  },
+  "compilationReceiptSha256": "5115074a6ed67798011b5fdfde70b17cf456f385c4938379088470b69815b67c",
+  "releaseVersion": "0.31.0",
+  "installedApkSha256": "4794745ab1da0e49b0c1bcf03ad9e2470afeeba4fb215eece67cf2c8b9b3ff51",
+  "sourceCommit": "961784ef8587eada9bca4b2dd430da9adc482745",
+  "sourceFingerprint": "84778cd40f88a5a21c27afe3cea75567370794cd1d3efa365a626c1a2275ebb0",
+  "reportSha256": "ce6fd929f2558a466752aa127490a0920877bde8ea637bcc44f216a5e6a8d231",
+  "inlinePngCount": 11,
+  "checkpointPngCount": 8,
+  "dataBoundary": {
+    "mode": "DISPOSABLE_SECONDARY_USER",
+    "leaseId": "8d1a8d6d589647cea52e2169d6b4949c",
+    "testUserId": 12,
+    "readyReceipt": "reports/e2e/isolation/8d1a8d6d589647cea52e2169d6b4949c/data-isolation-ready.json",
+    "cleanupReceipt": "reports/e2e/isolation/8d1a8d6d589647cea52e2169d6b4949c/data-isolation-cleanup.json",
+    "readyReceiptSha256": "0068b5e340397d40fb2837f5f8328650ece3f2fa0b1981a9e55f9a59c27278b2",
+    "cleanupReceiptSha256": "443a2e87c813f26b7ab2811c37cf721ee79fe72dbd25d510ec99840f09e71e1f"
+  }
+}

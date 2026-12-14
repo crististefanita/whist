@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceCommit": "9a984bcce96185a5174f3b5725803cccf79b12f1",
+  "checked": 708,
+  "binaryReuse": "IDENTICAL_EXECUTABLE_BUILD_INPUTS",
+  "catalogMetadataChanges": [
+    {
+      "qualifiedSnapshotSha256": "4ba42060b8954e923892c5d315c7bcd41c3cb1cbec65972a4911a0a51936c4fb",
+      "path": "lib/library-provenance.json",
+      "builtSnapshotSha256": "bb1f0c407f127cf7299a8a72aa83bda5fafc8d41b42f000bf47d0f02569c2ddd"
+    }
+  ],
+  "originalQualifiedSource": "961784ef8587eada9bca4b2dd430da9adc482745"
+}

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "supersededAttempt": "C:/work/2/whist/rag-0304/components-0310-continuation-02",
+  "retainedGroups": [
+    "atf-validation",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "release-tools"
+  ],
+  "deferredToCorrectedSource": [
+    "atf-test-android",
+    "atf-tests",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "lastCompletedGroup": "release-tools",
+  "stoppedOwnedWorker": 7988,
+  "stoppedOwnedSuite": 3184
+}
