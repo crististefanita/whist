@@ -5,6 +5,7 @@ export {atfOwnershipPath};
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {digest} from './source-input-identity.mjs';
 
 export const nonBuildDocumentation = file => file === 'README.md'
     || (/^(?:docs\/|lib\/README\.)/.test(file) && file.endsWith('.md'))
@@ -57,6 +58,22 @@ export function rulesTestInputsBaseline(candidate, text, digest) {
 }
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+export const governanceKitPackage = file => /^lib\/atf-governance-kit-1\.0\.0-g\d+\.(?:jar|pom)$/u.test(file);
+export const libraryProvenanceInventory = 'lib/library-provenance.json';
+
+function governanceKitPinOnly(candidate, previous) {
+  const oldPom = previous.get('pom.xml');
+  if (!oldPom || oldPom === candidate.get('pom.xml')) return false;
+  const pin = inputs => [...inputs.keys()].filter(file => governanceKitPackage(file) && file.endsWith('.jar'));
+  const before = pin(previous);
+  const after = pin(candidate);
+  if (before.length !== 1 || after.length !== 1 || before[0] === after[0]) return false;
+  const version = file => file.slice('lib/atf-governance-kit-'.length, -'.jar'.length);
+  const token = value => `<atf.governancekit.version>${version(value)}</atf.governancekit.version>`;
+  const current = readFileSync(path.join(projectRoot, 'pom.xml'), 'utf8');
+  return digest(current) === candidate.get('pom.xml') && current.split(token(after[0])).length === 2
+    && digest(current.replace(token(after[0]), token(before[0]))) === oldPom;
+}
 const collectionOwners = readFileSync(path.join(projectRoot, 'config/gradle-app-collections.properties'), 'utf8')
   .split(/\r?\n/).map(line => line.trim()).filter(line => line && !line.startsWith('#'))
   .map(line => line.split('=', 2));
@@ -170,6 +187,11 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs,
   const compatible = atfOwnershipCompatible(releaseInputs, executionInputs);
   const classified = changed.map(file => {
     if (file === atfOwnershipPath && compatible) return {file, groups: []};
+    if (modern && compatible && (governanceKitPackage(file)
+        || file === 'pom.xml' && governanceKitPinOnly(releaseInputs, executionInputs))) {
+      return {file, groups: [...atfGroups]};
+    }
+    if (modern && compatible && file === libraryProvenanceInventory) return {file, groups: ['atf-tests', 'atf-tests-documentation']};
     let groups = file === gameCoreBuild && rulesBaselineSha256 && executionInputs.get(file) === rulesBaselineSha256
       ? ['whist-lab-app-rules', 'atf-tests'] : affectedGroups(file);
     if (modern) {

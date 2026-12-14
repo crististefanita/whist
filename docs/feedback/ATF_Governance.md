@@ -528,6 +528,40 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyRules.java
+  - id: WHIST-0311-CHECKPOINT-REPLAY-EN
+    status: ACTIVE
+    base: ff788a24e9c330170e17748db29edcf77770c4b3
+    expires: 2027-01-13
+    reason: Bind published invocation originals across a verified Governance Kit update and publish the completed LangGraph handoff atomically.
+    proof: 'mvn -o -B -ntp -pl atf-tests,release-tools -am -Dtest=InvocationRecoveryComponentTest,LangGraphReleaseRecoveryComponentTest#publishesOnlyAnAlreadyCompletedReplay -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/plan-published-repair.mjs
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0311-CHECKPOINT-REPLAY-RO
+    status: ACTIVE
+    base: 3ea5b0daa663ebd010eff52b2d905947d7d77c73
+    expires: 2027-01-13
+    reason: Bind published invocation originals across a verified Governance Kit update and publish the completed LangGraph handoff atomically.
+    proof: 'mvn -o -B -ntp -pl atf-tests,release-tools -am -Dtest=InvocationRecoveryComponentTest,LangGraphReleaseRecoveryComponentTest#publishesOnlyAnAlreadyCompletedReplay -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/plan-published-repair.mjs
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - whist-lab-app/app/build.gradle
 ```
 
 </details>
@@ -567,7 +601,7 @@ Separarea sursei native de validator aparține [contractului de calificare](../t
 | Identitate și paritate | Reutilizați etapele admise, păstrați identitățile originale ale rapoartelor și ale rezultatelor JUnit, obțineți același verdict și detectați repetarea efectelor secundare. |
 | Performanță | Atingeți [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |
 
-În 0.30.3, pilotul Windows a reprodus rutarea componentelor și a preluat toate cele trei etape ale verdictului la reluarea finală. Acoperirea și pragurile rămase sunt în tabelul de mai sus. [Comparația rutelor](../../artifacts/0.30.3/reports/diagnostics/langgraph-component-resume.json) · [Recipisele verdictului](../../artifacts/0.30.3/reports/diagnostics/rag/verdict.json)
+Reluarea completă publică atomic recipisa pentru predare. Dosarul 0.31.0 consemnează cele trei etape preluate. [Recipisa reluării](../../artifacts/0.31.0/reports/diagnostics/rag/complete-recheck.json)
 
 <a id="testchanges-admission-before-collection-preparation"></a>
 

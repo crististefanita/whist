@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {catalogRepairClosure,catalogRepairDecision,catalogRepairProfilePath,publishedSourceSeal,readCatalogRepairProfile,reviewPublishedMethods} from './catalog-repair-profile.mjs';
+import {catalogRepairClosure,catalogRepairDecision,catalogRepairProfilePath,publishedSourceSeal,readCatalogRepairProfile,readPublishedRotation,reviewPublishedMethods} from './catalog-repair-profile.mjs';
 import {readRecoveryArtifacts} from './component-recovery-artifacts.mjs';
 import {digest} from './source-input-identity.mjs';
 
@@ -32,6 +32,41 @@ test('catalog scope admits only signed inventory bytes and decides observers ind
   assert.equal(catalogRepairDecision(read,{id:identity('fixture'),outcome:'FAIL'}),'RUN_FAIL');
   assert.throws(()=>readCatalogRepairProfile(Buffer.from(JSON.stringify({...profile,rules:{}})),inputs),/PROFILE_HASH/);
   assert.throws(()=>readCatalogRepairProfile(bytes,new Map([...inputs,['fixture.java','b'.repeat(64)]])),/COMPONENT_CATALOG_REPAIR_PROFILE/);
+});
+
+test('a published origin admits the verified governance kit adoption and rejects any other library change',()=>{
+  const json=value=>Buffer.from(JSON.stringify(value));
+  const row=version=>({path:`lib/atf-governance-kit-1.0.0-g${version}.jar`,sha256:digest(`g${version}`)});
+  const [before,after]=[row(19),row(20)];
+  const extra={path:'lib/atf-reporting-1.0.0-j34.jar',sha256:digest('reporting')};
+  const pom=after.path.replace('.jar','.pom');
+  const sourceSet=new Map([[after.path,after.sha256],[pom,digest('pom')]]);
+  const suite='atf.tests.suites.components.AtfDocumentationComponentSuite';
+  const prior={sourceFingerprint:digest('source'),releaseFingerprint:digest('release'),includeReleasePayload:true,libraries:[before,extra]};
+  const current={releaseFingerprint:digest('candidate'),includeReleasePayload:true,libraries:[after,extra]};
+  const rules={'atf.tests.Fixture':{reuse:['isolated'],affected:['legend']}};
+  const checkpoint={suite,sourceContext:prior,invocations:[{id:'one',outcome:'PASS'}]};
+  const checkpointSha256=digest(json(checkpoint)),reportSha256=digest('report');
+  const seal=json({status:'PASS',schemaVersion:1,collections:[{group:'atf-tests-documentation',invocations:1,
+    checkpointSha256,reportSha256,sourceFingerprint:prior.sourceFingerprint,releaseFingerprint:prior.releaseFingerprint}]});
+  const proof=json({schema:'atf.governance.legend-markup.v1',editions:{main:{cases:31},main_RO:{cases:31}},
+    package:{jar:after.path,pom,jarSha256:after.sha256,pomSha256:sourceSet.get(pom)}});
+  const adoption='artifacts/governance-legend-adoption/verification.json';
+  const releaseInputs=new Map([['artifacts/index.json',digest('index')],
+    ['artifacts/0.31.0/reports/component/invocation-inherited.json',digest(seal)],[adoption,digest(proof)]]);
+  const review={schemaVersion:1,baselineVersion:'0.31.0',originals:'invocation-inherited',previousSourceSha256:prior.sourceFingerprint,
+    previousReleaseSha256:prior.releaseFingerprint,currentReleaseSha256:current.releaseFingerprint,
+    currentSourceSeal:publishedSourceSeal(sourceSet),checkpointSha256,reportSha256,rules};
+  const bytes=json({schemaVersion:1,suite,rules,closureSha256:catalogRepairClosure(sourceSet),publishedRotation:review,
+    governanceAdoption:proof.toString('base64')});
+  sourceSet.set(catalogRepairProfilePath,digest(bytes));
+  const verify=()=>readPublishedRotation(bytes,checkpoint,{sourceSet,releaseInputs,provenance:{value:current}},checkpointSha256,reportSha256,seal);
+  assert.deepEqual(verify().rules,rules);
+  current.libraries=[after,{...extra,sha256:digest('other Reporting')}];
+  assert.throws(verify,/PUBLISHED_LIBRARIES/);
+  current.libraries=[after,extra];
+  releaseInputs.set(adoption,digest('other receipt'));
+  assert.throws(verify,/PUBLISHED_GOVERNANCE_ADOPTION/);
 });
 
 test('a published rotation admits only original evidence and the reviewed invocation decisions',async ()=>{

@@ -24,6 +24,7 @@ final class CatalogNavigationRepair {
     private static final String STRATEGY = "- [Shared testing strategy](../../../docs/testing/README.md)";
     static final String PROFILE_PATH = "config/atf-catalog-repair-profile.json";
     static final String READER_SEALS_PATH = "config/atf-component-reader-seals.json";
+    private static final String GOVERNANCE_ADOPTION = "artifacts/governance-legend-adoption/verification.json";
 
     record Scope(String sourceSha, String beforeSha, String afterSha, String previousInventory,
                  List<Map<String,String>> changes, Profile profile) {
@@ -116,12 +117,16 @@ final class CatalogNavigationRepair {
         validateRules(rules);
         var releaseInputs = SourceRepairSelection.inventory(inventory.resolveSibling("release-inputs.json"),
                 current.path("releaseFingerprint").asText(),json);
+        verifyPublishedLibraries(previous,current,document,inputs,releaseInputs,json);
         String catalog = SourceRepairSelection.verifiedSource(root,"artifacts/index.json",releaseInputs.get("artifacts/index.json"));
         String version = review.path("baselineVersion").asText();
         if (!version.matches("0\\.\\d+\\.\\d+") || !json.readTree(catalog).path("currentVersion").asText().equals(version)) {
             throw InvocationRecovery.invalid("PUBLISHED_DOCUMENTATION_BASELINE",version);
         }
-        String releaseSeal = "artifacts/"+version+"/reports/component/invocation-originals.json";
+        String originals = review.path("originals").asText("invocation-originals");
+        if (!Set.of("invocation-originals","invocation-inherited").contains(originals))
+            throw InvocationRecovery.invalid("PUBLISHED_ORIGINALS_KIND", originals);
+        String releaseSeal = "artifacts/"+version+"/reports/component/"+originals+".json";
         String seal = SourceRepairSelection.verifiedSource(root,releaseSeal,releaseInputs.get(releaseSeal));
         var receipt = json.readTree(seal);
         String name = group==null ? "atf-tests-documentation" : group;
@@ -130,10 +135,47 @@ final class CatalogNavigationRepair {
         if (!receipt.path("status").asText().equals("PASS") || receipt.path("schemaVersion").asInt()!=1
                 || originalGroup.size()!=1 || originalGroup.getFirst().path("invocations").asInt()!=plan.original().size()
                 || !originalGroup.getFirst().path("checkpointSha256").asText().equals(plan.checkpointSha256())
-                || !originalGroup.getFirst().path("reportSha256").asText().equals(plan.originalReportSha256())) {
+                || !originalGroup.getFirst().path("reportSha256").asText().equals(plan.originalReportSha256())
+                || originalGroup.getFirst().has("sourceFingerprint") && !originalGroup.getFirst().path("sourceFingerprint").equals(previous.path("sourceFingerprint"))
+                || originalGroup.getFirst().has("releaseFingerprint") && !originalGroup.getFirst().path("releaseFingerprint").equals(previous.path("releaseFingerprint"))) {
             throw InvocationRecovery.invalid("PUBLISHED_DOCUMENTATION_ORIGINALS",version);
         }
         return new Published(new Profile(rules,profile.originalBase64()),plan.checkpointSha256(),plan.originalReportSha256(),encoded(seal),group);
+    }
+
+    private static void verifyPublishedLibraries(JsonNode previous, JsonNode current, JsonNode profile,
+            Map<String,String> inputs, Map<String,String> releaseInputs, ObjectMapper json) throws IOException {
+        var old = previous.path("libraries");
+        var fresh = current.path("libraries");
+        if (!old.isArray() || !fresh.isArray()) throw InvocationRecovery.invalid("SOURCE", "libraries");
+        if (old.equals(fresh)) return;
+        var olderKit = new ArrayList<JsonNode>(); var newerKit = new ArrayList<JsonNode>();
+        var olderOthers = new ArrayList<JsonNode>(); var newerOthers = new ArrayList<JsonNode>();
+        old.forEach(library -> (isGovernanceKit(library) ? olderKit : olderOthers).add(library));
+        fresh.forEach(library -> (isGovernanceKit(library) ? newerKit : newerOthers).add(library));
+        if (olderKit.size() != 1 || newerKit.size() != 1 || !olderOthers.equals(newerOthers))
+            throw InvocationRecovery.invalid("SOURCE", "libraries");
+        byte[] receipt;
+        try { receipt = Base64.getDecoder().decode(profile.path("governanceAdoption").asText()); }
+        catch (IllegalArgumentException ex) { throw InvocationRecovery.invalid("PUBLISHED_GOVERNANCE_ADOPTION", "base64"); }
+        if (!ComponentCaptureJournal.sha256(receipt).equals(releaseInputs.get(GOVERNANCE_ADOPTION)))
+            throw InvocationRecovery.invalid("PUBLISHED_GOVERNANCE_ADOPTION", "receipt");
+        var adoption = json.readTree(receipt);
+        var kit = adoption.path("package");
+        var selected = newerKit.getFirst();
+        String jar = selected.path("path").asText(), pom = jar.replaceFirst("\\.jar$", ".pom");
+        if (!adoption.path("schema").asText().equals("atf.governance.legend-markup.v1")
+                || adoption.path("editions").path("main").path("cases").asInt() <= 0
+                || adoption.path("editions").path("main_RO").path("cases").asInt() <= 0
+                || !kit.path("jar").asText().equals(jar) || !kit.path("pom").asText().equals(pom)
+                || !kit.path("jarSha256").equals(selected.path("sha256"))
+                || !kit.path("jarSha256").asText().equals(inputs.get(jar))
+                || !kit.path("pomSha256").asText().equals(inputs.get(pom)))
+            throw InvocationRecovery.invalid("PUBLISHED_GOVERNANCE_ADOPTION", "package");
+    }
+
+    private static boolean isGovernanceKit(JsonNode library) {
+        return library.path("path").asText().matches("lib/atf-governance-kit-1\\.0\\.0-g\\d+\\.jar");
     }
 
     static String publishedSourceSeal(Map<String,String> inputs) {

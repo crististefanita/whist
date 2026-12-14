@@ -218,9 +218,12 @@ $RagInputs = @('--run-root', $VerdictRun, '--project-root', $ProjectRoot,
 node $Recovery @RagInputs --stop-after admit-evidence
 node $Recovery @RagInputs --resume --stop-after evaluate
 node $Recovery @RagInputs --resume
+node $Recovery @RagInputs --resume --publish-completion
 ```
 
 </details>
+
+După reluarea completă, `--publish-completion` publică atomic `completed-replay.json`. Opțiunea cere toate recipisele, verifică lanțul și refuză suprascrierea.
 
 <details>
 <summary><strong>Controale — intrări fixate și recuperarea proceselor</strong></summary>

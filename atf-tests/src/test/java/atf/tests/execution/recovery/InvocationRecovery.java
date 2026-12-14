@@ -195,7 +195,7 @@ public final class InvocationRecovery {
             case NONE -> List.of("sourceFingerprint","releaseFingerprint","qualificationContext","inputPartCharacters");
             case SOURCE -> List.of("releaseFingerprint","inputPartCharacters","libraries","includeReleasePayload");
             case CATALOG -> List.of("sourceFingerprint","inputPartCharacters","libraries","includeReleasePayload");
-            case PUBLISHED_DOCUMENTATION -> List.of("inputPartCharacters","libraries","includeReleasePayload");
+            case PUBLISHED_DOCUMENTATION -> List.of("inputPartCharacters","includeReleasePayload");
         };
         if ((repair == RepairMode.CATALOG || repair == RepairMode.PUBLISHED_DOCUMENTATION)
                 && !source.path("includeReleasePayload").asBoolean())

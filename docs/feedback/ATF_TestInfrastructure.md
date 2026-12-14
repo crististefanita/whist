@@ -49,15 +49,9 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 **Închis.** Revizia de orchestrare leagă checkpointul original, raportul HTML și proveniența de cele opt metode ale corpusului. Dosarul de calificare consemnează decizia pentru fiecare invocare.
 
-| Observație în 0.30.3 | Dovadă |
-|---|---|
-| Dovezi publicate | 13 colecții preluate din 0.30.2. Arhiva păstrează checkpointul, raportul și proveniența fiecăreia dintre cele șase colecții selectate. [Originalele](../../artifacts/0.30.3/reports/component/invocation-originals.json) |
-| Reluare | 405 rezultate individuale preluate. Au rulat 328 de invocări, inclusiv două FAIL anterioare. Încercarea incompletă înlocuită a dus separat la repetarea a 99 de PASS. [Selecția](../../artifacts/0.30.3/reports/diagnostics/selection-totals.json) · [Încercarea întreruptă](../../artifacts/0.30.3/reports/diagnostics/superseded-draft.json) |
-| Arie rămasă | Cititorul larg din orchestrare a selectat proba corpusului la modificarea uneltelor de recuperare. [Intrările revizuite](../../artifacts/0.30.3/reports/diagnostics/handoff-draft-review.json) |
+[Revizia corpusului](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) leagă opt metode de intrările lor. Schimbarea pachetului Reporting le selectează pe toate opt. Editarea profilului selectează metoda lui. Editarea ghidului preia originalele.
 
-[Revizia invocărilor corpusului](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) leagă cele opt metode de intrările executate. Un diff independent din recuperare păstrează cele opt rezultate PASS eligibile. O schimbare a profilului de lucru selectează metoda lui.
-
-O schimbare în JAR-ul sau POM-ul Reporting afectează toate metodele, fiindcă toate folosesc aserțiunile auditate comune. O schimbare în ghidul bibliotecii lasă toate cele opt metode eligibile pentru reutilizare.
+Auditul 0.31.0 consemnează 693 de PASS repetate după corecția fixturelor. Reluarea publicată verifică fiecare ID JUnit față de inventarul lui original. [Auditul relansărilor](../../artifacts/0.31.0/reports/diagnostics/repeat-execution-audit.json)
 
 [Regulile de reluare](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) · [Investigațiile istorice](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
 

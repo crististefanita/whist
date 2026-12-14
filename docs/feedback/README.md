@@ -54,9 +54,7 @@ Inventarul Reporting schimbat a blocat preluarea individuală din 0.30.3. Corec�
 
 [Dosarul calificării](../../artifacts/0.31.0/reports/README.md)
 
-
 [Dovezile din ediția 0.30.3](../../artifacts/0.30.3/reports/README.md)
-
 
 ## Responsabilitatea schimbării
 

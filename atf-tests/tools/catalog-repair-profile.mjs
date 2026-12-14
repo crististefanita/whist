@@ -1,5 +1,6 @@
 import {componentInputMap,digest} from './source-input-identity.mjs';
 import {catalogPathOf, catalogPrefix} from './git-snapshot-blobs.mjs';
+import {isDeepStrictEqual} from 'node:util';
 
 export const catalogRepairProfilePath = 'config/atf-catalog-repair-profile.json';
 const suite = 'atf.tests.suites.components.AtfDocumentationComponentSuite';
@@ -86,16 +87,38 @@ export function readPublishedRotation(bytes, original, source, checkpointSha256,
       || typeof checkpointSha256!=='string' || typeof reportSha256!=='string')
     throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
   const release=source.releaseInputs instanceof Map ? source.releaseInputs : componentInputMap(source.releaseInputs?.value);
-  const sealPath=catalogPrefix(catalogPathOf(release))+review.baselineVersion+'/reports/component/invocation-originals.json';
+  verifyPublishedLibraries(prior.libraries,current.libraries,document.governanceAdoption,source.sourceSet,release);
+  const originals=review.originals??'invocation-originals';
+  if(!['invocation-originals','invocation-inherited'].includes(originals)) throw Error('COMPONENT_PUBLISHED_ORIGINALS_KIND');
+  const sealPath=catalogPrefix(catalogPathOf(release))+review.baselineVersion+'/reports/component/'+originals+'.json';
   if(digest(sealBytes)!==release.get(sealPath)) throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_ORIGINALS');
   const seal=JSON.parse(sealBytes);
   const groups=seal.collections?.filter(row=>row.group===(group ?? 'atf-tests-documentation'));
   if(seal.status!=='PASS' || seal.schemaVersion!==1 || groups?.length!==1
       || groups[0].invocations!==original.invocations?.length || groups[0].checkpointSha256!==checkpointSha256
       || groups[0].reportSha256!==reportSha256
+      || (groups[0].sourceFingerprint!==undefined && groups[0].sourceFingerprint!==prior.sourceFingerprint)
+      || (groups[0].releaseFingerprint!==undefined && groups[0].releaseFingerprint!==prior.releaseFingerprint)
       || (groups[0].provenanceSha256!==undefined && groups[0].provenanceSha256!==original.provenanceSha256))
     throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_ORIGINALS');
   return {suite:reviewedSuite,rules:review.rules};
+}
+
+function verifyPublishedLibraries(before,after,encoded,inputs,release) {
+  if(isDeepStrictEqual(before,after)) return;
+  const kit=row=>/^lib\/atf-governance-kit-1\.0\.0-g\d+\.jar$/u.test(row?.path??'');
+  if(!Array.isArray(before) || !Array.isArray(after) || before.filter(kit).length!==1 || after.filter(kit).length!==1
+      || !isDeepStrictEqual(before.filter(row=>!kit(row)),after.filter(row=>!kit(row))))
+    throw Error('COMPONENT_PUBLISHED_LIBRARIES');
+  const proof=Buffer.from(encoded??'','base64');
+  if(digest(proof)!==release.get('artifacts/governance-legend-adoption/verification.json'))
+    throw Error('COMPONENT_PUBLISHED_GOVERNANCE_ADOPTION');
+  const adoption=JSON.parse(proof), selected=after.find(kit);
+  const {path:jar,sha256}=selected, pom=jar.replace(/\.jar$/u,'.pom');
+  if(adoption.schema!=='atf.governance.legend-markup.v1' || !(adoption.editions?.main?.cases>0)
+      || !(adoption.editions?.main_RO?.cases>0) || adoption.package?.jar!==jar || adoption.package?.pom!==pom
+      || adoption.package.jarSha256!==sha256 || inputs.get(jar)!==sha256 || adoption.package.pomSha256!==inputs.get(pom))
+    throw Error('COMPONENT_PUBLISHED_GOVERNANCE_ADOPTION');
 }
 
 export function readDraftCorrection(bytes, original, source, checkpointSha256, reportSha256, previousInventory, changes, group) {
