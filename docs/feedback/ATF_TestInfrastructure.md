@@ -47,9 +47,13 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 ## OPS-02 Preserve component evidence across continuation
 
-**Closed.** The orchestration review binds the original checkpoint, HTML and provenance to the eight corpus methods. The qualified dossier records the decision for each invocation.
+- **Closed.** The orchestration review binds the original checkpoint, HTML and provenance to the eight corpus methods.
+- The qualified dossier records the decision for each invocation.
 
-[Corpus review](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) binds eight methods to their inputs. A Reporting package change selects all eight. A workload edit selects its method. A guide edit carries the originals.
+- [Corpus review](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) binds eight methods to their inputs.
+- A Reporting package change selects all eight.
+- A workload edit selects its method.
+- A guide edit carries the originals.
 
 The 0.31.0 audit records 693 PASS observations repeated after fixture corrections. Published repair evaluates each JUnit ID against its original inventory. [Repeated execution audit](../../artifacts/0.31.0/reports/diagnostics/repeat-execution-audit.json)
 

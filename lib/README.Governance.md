@@ -24,7 +24,8 @@ Whist passes the original diagram and legend to Governance Kit. A plain title or
 
 A wrong root, empty required inventory or unexecuted mandatory rule ID must stop verification. Findings retain the rule code, path, line, observation, requirement and repair hint.
 
-Local tests invoke shared rules and retain their negative fixtures. Add a project-specific rule explicitly; it must not replace the required shared rule set.
+- Local tests invoke shared rules and retain their negative fixtures.
+- Add a project-specific rule explicitly; it must not replace the required shared rule set.
 
 ## Maintenance
 

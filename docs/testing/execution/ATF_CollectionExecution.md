@@ -309,9 +309,13 @@ The [review profile](../../../config/atf-catalog-repair-profile.json) names the 
 
 A directory selector covers additions and removals. The dossier records the affected paths beside each decision, so the review can finish before JUnit starts.
 
-Run the [published invocation planner](../../../atf-tests/tools/plan-published-repair.mjs) with current source and catalog inventories, the two extracted archives and an external output directory. Review each invocation decision before adopting the proposed profile.
+- Run the [published invocation planner](../../../atf-tests/tools/plan-published-repair.mjs) with current source and catalog inventories, the two extracted archives and an external output directory.
+- Review each invocation decision before adopting the proposed profile.
 
-A carried collection keeps its original fingerprints. The profile identifies the archive that owns its checkpoint. A Governance Kit transition requires both edition receipts and exact JAR and POM hashes. Other library changes block this repair.
+- A carried collection keeps its original fingerprints.
+- The profile identifies the archive that owns its checkpoint.
+- A Governance Kit transition requires both edition receipts and exact JAR and POM hashes.
+- Other library changes block this repair.
 
 <a id="select-invocations-after-a-catalog-navigation-repair"></a>
 
