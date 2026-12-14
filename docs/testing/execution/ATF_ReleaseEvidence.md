@@ -222,7 +222,7 @@ Rapoartele native păstrează APK-ul, commitul execuției, amprenta sursei, scen
 
 [Contractele de componentă](../../../atf-tests/tools/android-e2e-runtime-scope.test.mjs) verifică separarea browserului de build-ul Android, adăugarea, modificarea și eliminarea intrărilor și resping schimbările native sau necunoscute combinate. Câmpurile originale de amprentă rămân intacte; validatorul curent înregistrează separat `runtimeAdmission`, cu căile schimbate și amprenta Android neschimbată. Selecția fluxurilor obligatorii calculată din diff rămâne neschimbată.
 
-[Contractul AutoGame](../../../atf-tests/tools/android-e2e-provenance.test.mjs) verifică selecția fluxului și octeții recipisei originale. `scenarioAdmission` consemnează calea modificată și fluxul afectat. O schimbare la lansatorul sau scenariul comun cere dovezi noi.
+- [Contractul AutoGame](../../../atf-tests/tools/android-e2e-provenance.test.mjs) verifică selecția fluxului și octeții recipisei originale. `scenarioAdmission` consemnează calea modificată și fluxul afectat.
 
 Execuțiile noi înregistrează automat această proveniență. Pentru dovezile mai vechi cu schema 2, exportați din directorul calificat original într-o rulare externă nouă ce conține `e2e-request.json`, apoi importați în candidat. Exportul păstrează octeții originali și reduce reutilizările succesive la snapshot-ul primei execuții.
 
