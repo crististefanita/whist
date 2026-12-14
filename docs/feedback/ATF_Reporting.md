@@ -79,3 +79,20 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Control tehnic pentru fixture-ul Git</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-REPORTING-RO-GIT-FIXTURE
+    status: ACTIVE
+    base: 1a7a26dfa30631a046e2df078d33945072cbcf04
+    expires: 2027-01-13
+    reason: Use the bounded fixture process overload available in the Romanian checkout.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseRagGithubComponentTest#publishedDossierRejectsAnUnsealedGitFileEvenWithMatchingCatalogAndObservation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagGithubEvidenceFixture.java
+```
+
+</details>
