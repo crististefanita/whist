@@ -51,3 +51,20 @@ Measurement justifies investigating the reduction of redundancy; it does not pro
 - [Android contract](../testing/reporting/ATF_Android.md) holds the association of action-observation-comparison and the distinction between the functional result and publication.
 
 [Retention](../learning/ATF_Retention.md)
+
+<details>
+<summary><strong>Technical control for the adopted Reporting package</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-REPORTING-J34-EN
+    status: ACTIVE
+    base: 7a9b3cbad790acd135e428d9f04ff19e274fea2e
+    expires: 2027-01-13
+    reason: Verify the physical producer package selected by Whist.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+```
+
+</details>
