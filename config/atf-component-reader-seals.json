@@ -225,7 +225,7 @@
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java": "f9ce730b754bc41d38ca0acea524c45d8785fe09f54c26703bb269f566a9e2f2",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseIntegrityGovernanceTest.java": "691a59dc3c91505459f8b58259122c04f14072fb1cbeafd89ef1c76b37c26f89",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java": "baf7589c4e1f5550d75ab768fbbc109d3d0823481d7fb9c8fb3756acba19086a",
-    "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java": "6b89c5e45c0a18c6dcd919fadce6e08bd09a6d4bb6c4fb1791b9564baec192d5",
+    "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java": "d9fe4ce9852f2e131902134ed7433faa74a84967dabaacced31b2e341f9d03e8",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/download/ApkDownloadComponentTest.java": "93e47a6b71a99254aaae91fa20bfd8b048c25672cbf71fbf6d47d1243f313b96",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/download/DownloadSelectionComponentTest.java": "a9c9b08dcb1e28e49c007c8320c21a025c7210569d64b499588c444b7256ac9d",
     "atf-tests/src/test/java/atf/tests/governance/documentation/release/download/PublishedApkDownloadAcceptanceTest.java": "b342c593728be8f1b1ef496e4c458274b69eee0715d8e7d51724d7c298b50366",

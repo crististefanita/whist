@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
-  "closureSha256": "8cce84bd80f495789413541b380f13ab173335e0cf7ea4419d994da6c4badd5e",
+  "closureSha256": "a101d94cec1c733c903fd50b3b0931691e07b2d5ba6daa2dd0199708ab9afe6c",
   "rules": {
     "atf.tests.governance.documentation.DocumentationAnchorGovernanceTest": {
       "reuse": "all",
@@ -137,8 +137,8 @@
     "baselineVersion": "0.30.3",
     "previousSourceSha256": "4be8905d49c294f61c83da972b0e0a1aea554b9026740ca7ee9e6234f1b33122",
     "previousReleaseSha256": "c79b0fa8fefcb2d0b4abc5f0dffba385ad6635e097c6932bd3a04dd7c9f25bc5",
-    "currentReleaseSha256": "cd232993ccdabfa404242ac3041ee2e2492db7124b7b90709529d4d96b447f31",
-    "currentSourceSeal": "7cbafcbfd17f00171a180d81d5a546a0bd39b2682b3879acbc678e99d0d603a2",
+    "currentReleaseSha256": "6063accc17ca789a14a1f65b2fe02eaa0b1e2580f8d68c03426d888133481835",
+    "currentSourceSeal": "81333ccd3f054d6f2f22a901ca7656da9eab1481d05e1619e14cbdff50cde889",
     "checkpointSha256": "08fb00d7a3e414c8ed7312fc41e61633706065cd6bc91aaa34e96f957146ffc2",
     "reportSha256": "a3e65339ca0c664ee84731cbbcda2ec4bb3eb3ba8effded8937e52528f67b65f",
     "rules": {
@@ -824,8 +824,8 @@
       "baselineVersion": "0.30.3",
       "previousSourceSha256": "4be8905d49c294f61c83da972b0e0a1aea554b9026740ca7ee9e6234f1b33122",
       "previousReleaseSha256": "c79b0fa8fefcb2d0b4abc5f0dffba385ad6635e097c6932bd3a04dd7c9f25bc5",
-      "currentReleaseSha256": "cd232993ccdabfa404242ac3041ee2e2492db7124b7b90709529d4d96b447f31",
-      "currentSourceSeal": "7cbafcbfd17f00171a180d81d5a546a0bd39b2682b3879acbc678e99d0d603a2",
+      "currentReleaseSha256": "6063accc17ca789a14a1f65b2fe02eaa0b1e2580f8d68c03426d888133481835",
+      "currentSourceSeal": "81333ccd3f054d6f2f22a901ca7656da9eab1481d05e1619e14cbdff50cde889",
       "checkpointSha256": "f7f26680736a99fe6374a19d91767d64e508545b6f1fb1ca569c172e8f289233",
       "reportSha256": "c28844f0ceaec717307a90ab7dac7e3fc27221b554029f5940cbdcefa4742e46",
       "rules": {
@@ -1135,8 +1135,8 @@
       "baselineVersion": "0.30.3",
       "previousSourceSha256": "4be8905d49c294f61c83da972b0e0a1aea554b9026740ca7ee9e6234f1b33122",
       "previousReleaseSha256": "c79b0fa8fefcb2d0b4abc5f0dffba385ad6635e097c6932bd3a04dd7c9f25bc5",
-      "currentReleaseSha256": "cd232993ccdabfa404242ac3041ee2e2492db7124b7b90709529d4d96b447f31",
-      "currentSourceSeal": "7cbafcbfd17f00171a180d81d5a546a0bd39b2682b3879acbc678e99d0d603a2",
+      "currentReleaseSha256": "6063accc17ca789a14a1f65b2fe02eaa0b1e2580f8d68c03426d888133481835",
+      "currentSourceSeal": "81333ccd3f054d6f2f22a901ca7656da9eab1481d05e1619e14cbdff50cde889",
       "checkpointSha256": "88cc589f82c0efd52b3c84d440d78772dea6cc7bb37b1f8af077d76a63246085",
       "reportSha256": "c65dd2ec9e7c26c8e5e2cc05ecbcbc5df8ffe542b4c879d5d6682b79a814b197",
       "rules": {
@@ -1256,8 +1256,8 @@
       "baselineVersion": "0.30.3",
       "previousSourceSha256": "4be8905d49c294f61c83da972b0e0a1aea554b9026740ca7ee9e6234f1b33122",
       "previousReleaseSha256": "c79b0fa8fefcb2d0b4abc5f0dffba385ad6635e097c6932bd3a04dd7c9f25bc5",
-      "currentReleaseSha256": "cd232993ccdabfa404242ac3041ee2e2492db7124b7b90709529d4d96b447f31",
-      "currentSourceSeal": "7cbafcbfd17f00171a180d81d5a546a0bd39b2682b3879acbc678e99d0d603a2",
+      "currentReleaseSha256": "6063accc17ca789a14a1f65b2fe02eaa0b1e2580f8d68c03426d888133481835",
+      "currentSourceSeal": "81333ccd3f054d6f2f22a901ca7656da9eab1481d05e1619e14cbdff50cde889",
       "checkpointSha256": "2535b9110a5359dfa32cced7cf48bb12696e84f2acde2f4b995df3c3dc50a584",
       "reportSha256": "8221d4339bffc88579cc6da4fe1f8b69e1576063955feb69a67aa02fce7060ea",
       "rules": {
@@ -1359,8 +1359,8 @@
       "baselineVersion": "0.30.3",
       "previousSourceSha256": "4be8905d49c294f61c83da972b0e0a1aea554b9026740ca7ee9e6234f1b33122",
       "previousReleaseSha256": "c79b0fa8fefcb2d0b4abc5f0dffba385ad6635e097c6932bd3a04dd7c9f25bc5",
-      "currentReleaseSha256": "cd232993ccdabfa404242ac3041ee2e2492db7124b7b90709529d4d96b447f31",
-      "currentSourceSeal": "7cbafcbfd17f00171a180d81d5a546a0bd39b2682b3879acbc678e99d0d603a2",
+      "currentReleaseSha256": "6063accc17ca789a14a1f65b2fe02eaa0b1e2580f8d68c03426d888133481835",
+      "currentSourceSeal": "81333ccd3f054d6f2f22a901ca7656da9eab1481d05e1619e14cbdff50cde889",
       "checkpointSha256": "a0d2a4340f4b27e4766b1d9cf9058b39d2d64c8b139a7cd42a433dcfef87f2ed",
       "reportSha256": "e7622aa108c4192122eec1a92ec951c4498341adfdaf0b83e09a65475c950f08",
       "rules": {
@@ -1408,8 +1408,8 @@
       "baselineVersion": "0.30.3",
       "previousSourceSha256": "4be8905d49c294f61c83da972b0e0a1aea554b9026740ca7ee9e6234f1b33122",
       "previousReleaseSha256": "c79b0fa8fefcb2d0b4abc5f0dffba385ad6635e097c6932bd3a04dd7c9f25bc5",
-      "currentReleaseSha256": "cd232993ccdabfa404242ac3041ee2e2492db7124b7b90709529d4d96b447f31",
-      "currentSourceSeal": "7cbafcbfd17f00171a180d81d5a546a0bd39b2682b3879acbc678e99d0d603a2",
+      "currentReleaseSha256": "6063accc17ca789a14a1f65b2fe02eaa0b1e2580f8d68c03426d888133481835",
+      "currentSourceSeal": "81333ccd3f054d6f2f22a901ca7656da9eab1481d05e1619e14cbdff50cde889",
       "checkpointSha256": "7122b0a46be30a3fe31dc1190cba2d9cc3692111a219232358d65242aef6a3e4",
       "reportSha256": "dfcc23946b7388da1054b1e283e3342ca37eb275b94c35b1b3ca0e7174b74840",
       "rules": {
