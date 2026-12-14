@@ -24,32 +24,7 @@ For UIX06, record each consumer's AAR coordinate and native verdict for the head
 
 ## Regression and delivery
 
-```mermaid
-flowchart LR
-    Source["Pinned shared sources"] -->|qualify| Regression["Whist component regression"]
-    Regression -->|identify| Inputs["Input manifest and hashes"]
-    Inputs -->|bind| Android["Android AAR"]
-    Inputs -->|bind| Web["Browser JAR and tests JAR"]
-    Android -->|supply| Adapter["Rentz adapters"]
-    Web -->|supply| Adapter
-    Adapter -->|verify| Consumer["Consumer components"]
-    Consumer -->|prepare| Native["Focused native acceptance"]
-```
-
-<details>
-<summary><strong>Legend</strong></summary>
-
-- Sources and manifests identify the reusable library independently of each game adapter.
-- Consumer components verify integration; native acceptance observes platform rendering and input.
-
-</details>
-
-- Run the UI library and Whist display, command, bidding, history and achievement components in one Gradle launch; verify each Extent report against JUnit. Keep rule and documentation checks as a distinct selection. [Component process](../../testing/README.md)
-- Reuse a passed selection only when its relevant production inputs, tests and evidence are unchanged. A failed documentation control requires a corrected rerun of that selection without repeating unrelated display tests.
-- Compare production manifests and artifacts before building: unchanged inputs reuse the same AAR/JAR bytes, while changed inputs require a new version. Deliver runtime, tests, checksums and provenance receipts together.
-- Rentz verifies binary adoption, the shared viewport contract and its public projections. Keep sequence layout, scoring and rules in game adapters; require consumer evidence before closing UIX06.
-
-The shared matrix covers 3–6 seats, compact and tall windows, enlarged fonts and anchors that remain fixed across phases. Browser components cover the 414 × 896 reference frame, phone viewports and desktop height/width constraints; browser checks measure the actual DOM and scaling. [Display strategy](../../testing/components/ATF_DisplayComponents.md)
+For UIX06, retain the exact AAR or JAR and its manifest for each consumer. Compare source-build and packaged behavior on the same inputs and attach the consumer’s native result. [Packaging contract](../../../whist-lab-app/atf-card-table-ui/README.md#packaging-and-consumption) · [Display matrix](../../testing/components/ATF_DisplayComponents.md)
 
 ## Result action acceptance
 
@@ -67,17 +42,7 @@ Action typography follows intent rather than filled/quiet styling. The portable 
 
 <a id="ui-three-module-plan"></a>
 
-Portable models, geometry, text roles and deterministic effects belong to `card-table-core`. The Android and Web projects depend on that core; `whist-presentation` keeps game-owned projections outside Android. Existing Java packages and component identities remain stable. [Architecture and executable matrix](../../testing/ATF_TestingGuide.md)
-
-UI-04 closed in Whist 0.30.0 on Android API 28 at 1080 × 1920 and font scale 1.3.
-
-| Renderer check | Observed result |
-| --- | --- |
-| Mounted bindings and text | 26 regions. The title, progress, bid summary and trump labels fit. |
-| Obsolete first-draw callback | Zero collection starts. The old surface observation was rejected. |
-| Current table | One collection start on the replacement view. |
-
-[Native rendering receipt](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [First-draw component](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
+[Architecture and executable matrix](../../testing/ATF_TestingGuide.md) own the three-module boundary. UI-04 closed on the signed Whist 0.30.0 APK. The retained probe rejected the obsolete first-draw callback and started collection once on the current table. [Original native receipt](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [First-draw component](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
 
 <details>
 <summary><strong>Test change controls for first draw</strong></summary>

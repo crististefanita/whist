@@ -78,15 +78,9 @@ A change of geometry or style is linked to the sources and APK inspected. The de
 
 ## Native acceptance on Android 17
 
-- **Lint prerequisite:** remove inherited API-26 file operations from the API-24 debug replay fixture and qualify predictive-back handling for target API 36+. Do not waive these errors or claim a passing full Lint run; the checkpoint reader uses APIs available at the declared minimum.
+**AND-03 · P1 · 89/100.** Qualify the actual window, resume and memory behavior on an identified API 37 device. Exercise gesture and three-button navigation, cutouts, keyboard and several hands. Capture the APK hash, memory use and process exit reason. [Android delivery contract](../../platform/ATF_AndroidDelivery.md)
 
-Window protection and calculation of useful space are implemented; the acceptance on API 37 remains distinct from the components and verification on another Android system. The comparison between versions requires the identity of both APKs and the device.
-
-| Priority | Remaining requirement | Closure criterion |
-|---|---|---|
-| P1 | API 37: window, resume and memory | On an identified device: navigation through gestures and three buttons, clipping, keyboard, restart and some hands; record memory, exit reason and APK hash without changing system boundaries. |
-
-[Delivery contract](../../platform/ATF_AndroidDelivery.md) distinguishes insets with the IME from the measurement of the window without the IME and defines the restoration and diagnosis of memory. Components shall verify the model and the native criterion shall remain open until the callbacks and scenario are executed on the target system.
+The [debug replay fixture](../../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) still uses API 26 file operations at a declared minimum of API 24. Fix that boundary and verify predictive Back for target API 36+ before claiming full Lint acceptance.
 
 ## Adapter memory
 
@@ -116,22 +110,6 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 
 ## Android scenario stability
 
-- **Closed — post-score achievement notification.** The signed 0.30.0 case observed the notice after scoring, acknowledged it and restored the hand on recreation. [ACH-01 evidence](../ATF_Achievements.md)
-- Signed home and achievement scenarios wait for a visible RO or EN home label before choosing their controls. The controlled cold-start fixture begins with an unrelated loading screen.
-- Android ANR dialogs retain the platform title in the failure and the original hierarchy in the run. The 0.30.0 dossier retains the interrupted Pixel Launcher attempt and the later passing attempt. [Window controls](../../../atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java)
-- **Closed — recovery after external interruption on API 28.** The supervisor stopped the driver after the disposable user became active. A fresh lease restored the original user and removed only the user recorded in the journal. Both receipts remain in the [qualification dossier](../../../release/README.md).
+For a signed scenario interrupted at launch, retain the original hierarchy and identify the foreground window before attributing the failure. Follow the [Android recovery contract](../../testing/execution/ATF_QualificationExecution.md) for a disposable profile.
 
-```mermaid
-flowchart LR
-    READY["Disposable profile active"] -->|stop the owned driver| STOP["Driver interrupted"]
-    STOP -->|retain original receipt| RECOVER["Recover with a fresh lease"]
-    RECOVER -->|verify user and package state| RESULT["Original user restored"]
-```
-
-<details>
-<summary><strong>Legend — recovery receipts</strong></summary>
-
-- `INTERRUPTED` records where the original driver stopped.
-- `RECOVERED` verifies profile cleanup. The application verdict stays `NOT_RUN`.
-
-</details>
+[Original Android 0.30.0 dossier](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/README.md) · [Achievement restoration](../ATF_Achievements.md)

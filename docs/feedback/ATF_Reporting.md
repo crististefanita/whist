@@ -23,20 +23,14 @@ The [Gradle component guide](../testing/components/ATF_GradleComponents.md#bound
 
 ## RPT-BOUNDED-REPORT-HEAP - Safe completion for large suites
 
-**P1 · library owner: HTML publication and verification; consumer: input size.** Passing JUnit tests do not guarantee a canonical report when navigation injection or DOM verification exhausts the heap. Publication failure must preserve test outcomes and must never qualify partial HTML.
+**RPT-03 · P1 · 90/100.** The current consumer receipts cover the combined render and navigation phase. The generic renderer still needs isolated measurements and a bounded recovery test.
 
-- [ ] Expose independent rendering and navigation peak measurements in the library. Consumer receipts currently observe their combined boundary; cumulative pool peaks cannot substitute isolated phase peaks.
-- [ ] Reduce repeated full-document copies inside generic rendering and DOM verification. Streaming consumer seals avoid an extra local copy but do not establish the library's allocation behavior.
-- [ ] Qualify the remaining resource envelope inside the generic library. The consumer component now varies comparison count, body size, failure density and inline capture volume independently, then runs a combined envelope of all four. It retains every deliberate failure, full body and declared capture and verifies the artifact guard; it does not qualify every report below that guard.
+| Owner | Closure criterion |
+|---|---|
+| Reporting library | Measure render and navigation peaks separately and demonstrate the reduction of repeated full-document copies. |
+| Consumer | Vary comparisons, body size, failure density and inline captures. On exhaustion or interruption, keep JUnit and canonical HTML intact and qualify a fresh attempt before promotion. |
 
-The consumer component binds six isolated profiles to the pinned reporting-library receipt and verifies the named render/finalize, verify and promote stages, their durations and cumulative pool bounds. It deliberately reports rendering/navigation as one combined library phase; this consumer contract does not satisfy the independent peak or copy-reduction criteria above.
-
-[Verified component publication](../testing/reporting/ATF_Audit.md#verified-component-publication) owns private staging, pre-promotion inspection, atomic replacement and original-cause diagnostics. Keep those regression boundaries active; the remaining criteria concern native resource behavior and library allocation.
-
-- The consumer failure protocol uses isolated bounded JVMs to verify actual heap exhaustion and abrupt termination during rendering or verification. The durable journal retains the last started stage; canonical HTML and original JUnit remain unchanged.
-- A fresh attempt must qualify before promotion. Controlled operations exercise this process boundary; they do not measure allocation inside the generic renderer or prove recovery from every operating-system failure.
-
-Both producer and verifier need qualification. Increasing one process's heap limit does not close the criterion or prove that the report is publishable in the standard environment.
+[Verified publication contract](../testing/reporting/ATF_Audit.md#verified-component-publication)
 
 ## RPT-EXTENT-REPEATED-PAYLOAD - Compaction without audit loss
 
@@ -56,4 +50,4 @@ Measurement justifies investigating the reduction of redundancy; it does not pro
 - [Publication audit](../testing/reporting/ATF_Audit.md#qualification-of-a-producer) holds the qualification of each producer, the original comparisons, the last value, captures and negative controls.
 - [Android contract](../testing/reporting/ATF_Android.md) holds the association of action-observation-comparison and the distinction between the functional result and publication.
 
-[Android contract](../testing/reporting/ATF_Android.md) · [Publication audit](../testing/reporting/ATF_Audit.md) · [Retention](../learning/ATF_Retention.md)
+[Retention](../learning/ATF_Retention.md)

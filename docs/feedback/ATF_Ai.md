@@ -24,9 +24,7 @@ The contracts implemented are explained in [decision model](../ai/ATF_DecisionMo
 
 ## Autonomous laboratory verification
 
-[The corpus contract](../learning/ATF_Corpus.md) owns generated legal fixtures, atomic publication and hard-stop recovery.
-
-The [declared-workload qualification](../learning/ATF_Corpus.md#declared-workload-qualification) binds complete validation, selection, copy, publication and hard-stop recovery to one versioned workload and its resource limits. A different archive size or semantic profile requires its own qualification; this contract does not extrapolate cost or strategic strength.
+[The corpus contract](../learning/ATF_Corpus.md#declared-workload-qualification) owns the qualified workload and exact-claim recovery. A new archive volume or semantic profile requires its own qualification.
 
 ## Re-use of mechanisms
 
@@ -56,18 +54,11 @@ The [declared-workload qualification](../learning/ATF_Corpus.md#declared-workloa
 
 ## Qualification contracts
 
-The above open works are verified by responsible contracts; a change of documentation does not qualify the policy.
-
-| Criterion required | contract and border |
+| Question | Owning contract |
 |---|---|
-| Information and model | [Behavior inference](../ai/ATF_RulesConfiguration.md#behavior-inference): reconstruction without duplication, without future information, with potentially undealt cards and missing, neutral or concentrated observation support. Individual factors do not certify the common distribution of opponents. |
-| Independence of mechanisms | [Decision model](../ai/ATF_DecisionModel.md): separate legal restriction, voluntary plausible, continuation and utility; a sample of the helper remains limited to that API. |
-| Guarantee and reserve | [AI components](../testing/components/ATF_AiComponents.md): allowed observation, independent quantifiers and explicit behaviour outside the area or budget exhausted. |
-| Promotion and data | [Protocol offline](../learning/README.md#the-improvement-cycle): freezing, separation of the valuation adjustment and all the criteria declared; results and decision kept externally. |
-
-Catalogue of honors and descriptive calibration have [units and preconditions](../ai/ATF_HandPatternsRo.md). Their documentary consistency and group mediation do not close the criteria of calibrated probabilities or strategic progress.
-
-[Rules and weightings](../ai/ATF_RulesConfiguration.md) · [Test of AI components](../testing/components/ATF_AiComponents.md) · [Rerouting of responsibilities](README.md)
+| Observation and legal support | [Behavior inference](../ai/ATF_RulesConfiguration.md#behavior-inference) |
+| Model, fallback and decision roles | [Decision model](../ai/ATF_DecisionModel.md) · [AI components](../testing/components/ATF_AiComponents.md) |
+| Admitted cohorts and promotion | [Offline protocol](../learning/README.md) |
 
 ## Maintained corpus workload control
 
