@@ -24,32 +24,7 @@ Pentru fiecare consumator, atașați la UIX06 coordonata AAR și verdictul nativ
 
 ## Regresie și livrare
 
-```mermaid
-flowchart LR
-    Source["Surse comune fixate"] -->|califică| Regression["Regresie componente Whist"]
-    Regression -->|identifică| Inputs["Manifest intrări și hash-uri"]
-    Inputs -->|leagă| Android["AAR Android"]
-    Inputs -->|leagă| Web["JAR Browser și JAR teste"]
-    Android -->|furnizează| Adapter["Adaptoare Rentz"]
-    Web -->|furnizează| Adapter
-    Adapter -->|verifică| Consumer["Componente consumator"]
-    Consumer -->|pregătesc| Native["Acceptanță nativă focalizată"]
-```
-
-<details>
-<summary><strong>Legendă</strong></summary>
-
-- Sursele și manifestele identifică biblioteca reutilizabilă independent de adaptorul fiecărui joc.
-- Componentele consumatorului verifică integrarea; acceptanța nativă observă randarea și intrarea platformei.
-
-</details>
-
-- Rulați componentele bibliotecii UI și colecțiile Whist de afișaj, comenzi, licitare, istoric și realizări într-o singură lansare Gradle; confruntați fiecare raport Extent cu JUnit. Păstrați regulile și documentația ca selecție distinctă. [Procesul componentelor](../../testing/README.md)
-- Refolosiți o selecție trecută numai când intrările sale relevante de producție, testele și dovezile sunt neschimbate. Un control documentar eșuat cere rerularea corectată a selecției respective fără repetarea testelor de afișaj neafectate.
-- Comparați manifestele de producție și artefactele înaintea construirii: intrările neschimbate reutilizează aceiași octeți AAR/JAR, iar intrările schimbate cer versiune nouă. Livrați împreună runtime-ul, testele, checksum-urile și receipt-urile de proveniență.
-- Rentz verifică adopția binară, contractul comun de viewport și proiecțiile sale publice. Păstrați dispunerea secvențelor, punctajul și regulile în adaptoarele jocurilor; cereți dovada consumatorului înaintea închiderii UIX06.
-
-Matricea comună acoperă 3–6 locuri, ferestre compacte și înalte, font mărit și ancore fixe între faze. Componentele Browser acoperă cadrul de referință 414 × 896, viewport-uri de telefon și constrângerile desktop de înălțime/lățime; verificările de browser măsoară DOM-ul și scalarea efectivă. [Strategia afișajului](../../testing/components/ATF_DisplayComponents.md)
+Pentru UIX06, păstrează AAR-ul ori JAR-ul exact și manifestul fiecărui consumator. Compară pe aceleași intrări comportamentul variantei construite din sursă cu cel al pachetului. Atașează verdictul nativ al consumatorului. [Contractul de împachetare](../../../whist-lab-app/atf-card-table-ui/README.md) · [Matricea afișajului](../../testing/components/ATF_DisplayComponents.md)
 
 ## Acceptanța acțiunilor de rezultat
 
@@ -67,17 +42,7 @@ Tipografia acțiunilor urmează intenția, nu stilul plin sau discret. Responsab
 
 <a id="ui-three-module-plan"></a>
 
-Modelele portabile, geometria, rolurile textului și efectele deterministe aparțin `card-table-core`. Proiectele Android și Web depind de acest core; `whist-presentation` păstrează proiecțiile jocului în afara Android. Pachetele Java și identitățile componentelor existente rămân stabile. [Arhitectură și matrice executabilă](../../testing/ATF_TestingGuide.md)
-
-UI-04 s-a închis în Whist 0.30.0 pe Android API 28, la 1080 × 1920 și font mărit la 1,3.
-
-| Verificarea randării | Rezultat observat |
-| --- | --- |
-| Legături montate și text | 26 de regiuni. Titlul, progresul, sumarul licitației și etichetele de atu se încadrează. |
-| Callback-ul vechi de desenare | Zero porniri ale colectării. Observația tabelei vechi a fost respinsă. |
-| Tabela curentă | O singură pornire a colectării pe tabela nouă. |
-
-[Recipisa randării native](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Componenta primei desenări](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
+[Arhitectura și matricea executabilă](../../testing/ATF_TestingGuide.md) definesc separarea celor trei module. UI-04 s-a închis pe APK-ul semnat Whist 0.30.0. Proba păstrată a respins callback-ul vechi și a pornit o singură colectare pe tabla curentă. [Recipisa nativă originală](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Componenta primei desenări](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
 
 <details>
 <summary><strong>Controale de test pentru prima desenare</strong></summary>

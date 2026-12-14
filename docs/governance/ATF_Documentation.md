@@ -43,6 +43,19 @@ Numele de orientare este `README.md`. Ghidurile descriptive folosesc `ATF_<Pasca
 
 Un backlog finalizat nu are un număr minim obligatoriu de rânduri. Declarați un registru complet gol prin `<!-- feedback:empty -->`; marcajul nu poate coexista cu rânduri active și nu poate proveni dintr-un exemplu delimitat. Selectați ID-urile înainte de lucru, păstrați extern dovezile exacte ale închiderii și eliminați un prag părinte numai după atingerea nivelului său de verificare.
 
+<a id="feedback-and-closure"></a>
+
+## Feedback și închidere
+
+| Înregistrare | Ce păstrează |
+|---|---|
+| [Feedback](../feedback/README.md) | Responsabilul, prioritatea, lacuna și nivelul de acceptanță. Precizează dacă este un defect demonstrat, o calificare lipsă sau o ipoteză de cercetare. |
+| Ghidul responsabil | Comportamentul sau procedura stabilă, referințele la surse și limita verificării. Consolidează regulile duplicate și actualizează linkurile existente. |
+| Dosarul rulării sau al versiunii | Sursa exactă, profilul de test ori de dispozitiv, verdictul original și cazurile de refuz relevante. |
+| [Controalele schimbării testelor](ATF_TestChanges.md) | ID-urile controalelor, bazele revizuite, dovezile cerute și reconcilierea. Păstrează înregistrările până la reconcilierea controlului. |
+
+Închide criteriul când verificarea nominală și refuzurile relevante ating nivelul declarat pe sursa identificată. Păstrează criteriile încă deschise în registrul responsabil.
+
 ## Contract unic și stadiu explicit
 
 Fiecare mecanism are un singur ghid responsabil pentru definiții și procedura completă. Un index sau un ghid vecin poate păstra sinteza necesară orientării, cu link către contract; formulele, inventarele și pașii se întrețin la proprietar.

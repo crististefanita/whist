@@ -2,21 +2,17 @@
 
 ## Pe scurt
 
-Consumatorul deține validarea API, procesele și adopția locală; [registrul responsabilităților](README.md#suportul-comun-al-testelor) rutează primitivele Kit. Contractele implementate rămân în README-urile modulelor; biblioteca binară și acceptanța Android au verificări separate.
+Registrul urmărește infrastructura locală și dovezile componentelor. [Contractul Kitului de testare](../../lib/README.TestKit.md) deține primitivele reutilizabile.
 
 <a id="ops-01-live-release-identity"></a>
 
 ## OPS-01 Identitatea versiunii în checkout-ul live
 
-**Închis · P1 · 93/100.**
-
-Checkout-ul live și `origin/main` au coincis la `0d1b41ec`. Linkul din README, declarația Android, catalogul și metadatele APK au indicat `0.27.0` cu `versionCode 55`. Verificarea artefactelor a trecut în live, iar descărcarea publicată a avut SHA-256 din dosar.
-
-[Commitul verificat](https://github.com/crististefanita/whist/commit/0d1b41ec53465c6f6be2b137abf67ac942534210) · [Verificarea recurentă în live](../platform/ATF_ReleaseRetention.md#sincronizarea-dosarului-local-cu-versiunea-curentă)
+Închis. Ambele ramuri live și APK-ul 0.30.3 descărcat coincid cu identitatea din catalog și suma verificată. [Dovada descărcării](../../release/0.30.3/reports/distribution-verification.json) · [Verificarea recurentă](../platform/ATF_ReleaseRetention.md)
 
 ## Concurența Kitului
 
-[Suportul comun](README.md#suportul-comun-al-testelor) deține primitivele și probele generice. Consumatorul păstrează acceptanța adaptorului Android; transferul nu califică paralelismul și nu închide criteriul.
+[Suportul comun](../../lib/README.TestKit.md#scope-și-integrare) deține primitivele și probele generice. Consumatorul păstrează acceptanța adaptorului Android; transferul nu califică paralelismul și nu închide criteriul.
 
 ## Costul validării API
 
@@ -51,100 +47,35 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 ## OPS-02 Păstrează dovezile componentelor între continuări
 
-În 0.30.0, AI a păstrat recipisa și raportul Extent originale, cu zero lansări ale suitei AI. Inventarul edițiilor a invalidat recipisa grupei de documentație. Au rulat toate cele 210 invocări, iar originalele sunt disponibile pentru următoarea admitere la nivel de metodă. [Deciziile de admitere](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/component/component-reuse.json) · [Originalele individuale](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/component/invocation-originals.json)
+**Deschis · P1 · 94/100.** Identitatea pachetului, proveniența pe colecție și reluarea selectivă sunt verificate. Rămâne de restrâns aria cititorilor care selectează mai multe cazuri decât cer dependențele lor efective.
 
-- **Șabloane JUnit finalizate.** Reluarea ediției 0.29.9 a preluat șapte din zece rezultate PASS salvate. A reexecutat trei cazuri ale unei metode parametrizate deja încheiate. Checkpointul înregistrează acum finalizarea cu succes a metodei. [Reluarea înregistrată](https://github.com/crististefanita/whist/blob/e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10/release/0.29.9/reports/diagnostics/interrupted-reporting-continuation.json)
-- Proba cu JVM întrerupt păstrează cele trei capturi PASS. Execută metoda rămasă și cele două cazuri redescoperite. [Contractul de reluare](../testing/execution/ATF_CollectionExecution.md#invocation-recovery)
-- **AI independent după o modificare în activitate.** Reluarea candidatului 0.30.0 pe baza ediției 0.29.9 a admis rezultatul PASS original pentru AI și raportul Extent cu aceiași octeți. Cele patru grupuri verificate au preluat 246 de cazuri. Selecția Android păstrează toate cele șapte fluxuri. [Controlul selecției](../../atf-tests/tools/release-test-scope.test.mjs)
-
-- **Dependențele metodelor din 0.29.8.** Rotația anterioară a lăsat 36 de metode de documentație fără revizie. Profilul leagă declarațiile și fișierele observate înainte de execuție. Dosarul următor arată dependențele afectate și observațiile PASS preluate. [Revizia metodelor](../testing/execution/ATF_CollectionExecution.md#review-the-unresolved-methods-before-junit)
-
-- **Rotația catalogului.** Dosarul 0.29.7 conține originalele celor 210 observații. Candidatul verifică checkpointul și profilul sursei și catalogului înainte de execuție. [Selecția pe invocare](../testing/execution/ATF_CollectionExecution.md#reuse-published-documentation-observations)
-
-- **Revizuirea dependențelor catalogului.** Dintre cele 75 PASS statice sau parametrizate rămase, 63 pot păstra comparațiile originale. Unsprezece citesc catalogul modificat, iar una verifică revizia Git live. Cazul eșuat se execută. [Domeniul verificat al catalogului](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
-
-- **Continuare după corecția catalogului.** În 0.29.4, legătura lipsă către strategie a selectat din nou documentația. Cele 209 PASS și un FAIL arată unde contează selecția pe test. Corecția verifică indexul activ și propria intrare din inventar. [Corecția de catalog](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-catalog-navigation-repair)
-
-- **Continuare la nivel de invocare.** În 0.29.3, corecția surselor a selectat 514 invocări din trei colecții. Patru eșuaseră și 510 trecuseră.
-- O repornire ulterioară pe snapshotul corectat a executat zero invocări. Pe inventarele și ID-urile JUnit originale, noua selecție indică 39 pentru reutilizare, 370 pentru execuție fără domeniu de dependențe verificat, 101 pentru descoperire dinamică și patru pentru eșec.
-- Comparația istorică folosește recipisele publicate. Păstrarea comparațiilor într-o rulare cere și capturile originale. [Regulile pe invocări](../testing/execution/ATF_CollectionExecution.md#select-invocations-after-a-reviewed-source-repair)
-
-**Închis · P1 · prioritate 94/100.**
-
-O continuare cu selecție restrânsă preia fiecare original admis din dosarul indicat. Doar grupurile selectate pot rula. Un original lipsă invalidează grupul aferent și rămâne vizibil în plan.
-
-| Dovezi Whist 0.28.0 | Cost observat |
+| Observație în 0.30.3 | Dovadă |
 |---|---|
-| Încercarea editorială | A reutilizat 15 grupuri și 1.338 de teste. Lotul Gradle din continuarea precedentă a durat 25 min 39 s. |
-| Încercarea editorială și rularea OPS-02 | S-au repetat 498 de invocări reușite în 3 grupuri. Pentru 490, clasa care declară testul avea aceiași octeți. Intrările comune decid dacă dovada se poate reutiliza. |
-| Cazul de scor independent în orchestrare | Patru invocări în încercări distincte au însumat 15 min 11 s. Două au trecut, iar două au depășit limita de timp. |
-| Continuarea finală pe aceeași sursă | A reutilizat 17 grupuri și 152 de cazuri din grupul rămas. A reluat cele două cazuri eșuate în 4 min 35 s. Verificarea agregată a trecut. |
+| Dovezi publicate | 13 colecții preluate din 0.30.2. Arhiva păstrează checkpointul, raportul și proveniența fiecăreia dintre cele șase colecții selectate. [Originalele](../../release/0.30.3/reports/component/invocation-originals.json) |
+| Reluare | 405 rezultate individuale preluate. Au rulat 328 de invocări, inclusiv două FAIL anterioare. Încercarea incompletă înlocuită a dus separat la repetarea a 99 de PASS. [Selecția](../../release/0.30.3/reports/diagnostics/selection-totals.json) · [Încercarea întreruptă](../../release/0.30.3/reports/diagnostics/superseded-draft.json) |
+| Arie rămasă | Cititorul larg din orchestrare a selectat proba corpusului la modificarea uneltelor de recuperare. [Intrările revizuite](../../release/0.30.3/reports/diagnostics/handoff-draft-review.json) |
 
-Măsurătorile istorice provin din recipisele originale și cronometrarea calificării 0.28.0. Compară separat execuția grupurilor, admiterea dovezilor și lansările Gradle.
+Pentru închiderea criteriului corpusului, leagă scripturile probei, profilul de lucru și dependențele surselor. Demonstrează că o editare independentă a recuperării preia checkpointul, iar modificarea unei intrări sau un FAIL înregistrat selectează invocările afectate. Măsoară separat execuția, admiterea dovezilor și compilarea.
 
-```mermaid
-flowchart LR
-    OLD["Recipisă originală + Extent"] -->|sigiliu și perimetru| PLAN["Plan de reutilizare"]
-    PLAN -->|admis| KEEP["Preia originalul"]
-    PLAN -->|lipsă sau afectat| SELECT["Rulează grupul selectat"]
-    SELECT -->|responsabil AI| GRADLE["Gradle · :ai-lab:test"]
-    GRADLE -->|un selector| REPORT["HTML original și amprentă"]
-```
-
-<details>
-<summary><strong>Legendă — Perimetru și dovezi</strong></summary>
-
-- O schimbare editorială cu dovada AI admisă păstrează raportul și pornește zero lansări AI.
-- Intrările schimbate din AI, lansator sau raportare selectează cazul de scor independent.
-- O recipisă lipsă produce `INVALID` cu calea relativă. Celelalte grupuri admise își păstrează octeții originali.
-
-</details>
-
-| Criteriu de închidere | Verificare |
-|---|---|
-| Predare completă | Planul leagă raportul Extent, recipisa și originea fiecărui grup admis. Selecția decide ce rulează. Toate grupurile admise rămân disponibile continuării. |
-| Selecție AI exactă | `whist-lab-app-ai` selectează un caz prin `:ai-lab:test`. Auditul Gradle compară JUnit cu Extent și emite formatul de recipisă folosit de celelalte grupuri Gradle. |
-| Împachetare versionată | Componenta de scor consumă perechea JAR/POM după verificarea versiunii derivate din sursă și a hash-urilor celor două fișiere și ale raportului original al producătorului. Măsoară separat producerea, compilarea consumatorului și admiterea dovezilor. |
-
-| Verificare măsurată | Rezultat |
-|---|---|
-| Lansator cu selecție restrânsă | Lipsa recipisei AI a selectat un caz și o lansare Gradle. S-au preluat nouă grupuri originale. Lotul Gradle a durat 63,89 s. |
-| Continuare editorială | S-a schimbat un fișier Markdown. Zece grupuri admise au păstrat 981 de cazuri, inclusiv raportul, recipisa și proveniența AI, identice octet cu octet. Admiterea a durat 2,19 s. Zero lansări Gradle și zero invocări ale testului AI. |
-| JAR versionat | Cu cache-ul de task-uri ocolit, publicarea a durat 93,59 s. Consumatorul binar a rulat același test în 81,72 s. Pasul de compilare a codului principal AI a scăzut de la 6,11 s cu compilare la 0,24 s fără compilare. |
-
-[Lansator și utilizare](../../scripts/README.md#ops-02) · [Implementarea reutilizării](../../atf-tests/tools/prepare-component-reuse.mjs)
-
-- **OPS-02 · resigilarea catalogului.** Profilul rămâne în inventarul brut și reutilizează compilarea numai când rețeta Maven verificată îi exclude calea. [Regula de selecție](../testing/execution/ATF_CollectionExecution.md#resigilarea-profilului-catalogului)
-
-- **OPS-02 · proveniența colecției.** Două execuții pot avea aceleași intrări și recipise diferite. Arhiva 0.30.2 păstrează recipisa fiecărei colecții lângă checkpoint și raport. Reluarea îi verifică hash-ul. [Regula de reluare](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction)
+[Regulile de reluare](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) · [Investigațiile istorice](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
 
 ## Documentația executabilă a produsului
 
 <a id="spec-01"></a>
 
-[Dovezi pentru funcțiile jocului](../testing/ATF_TestingGuide.md#capability-evidence).
+[Verificarea capabilităților](../testing/ATF_TestingGuide.md#capability-evidence) definește nivelurile de testare cerute.
 
 <a id="spec-03"></a>
 
 ### SPEC-03 Calificarea regulilor publicate în română
 
-**Închis · P2 · prioritate 85/100.** Verificarea edițiilor din RAG citește ghidul românesc de la commitul Git revizuit, îl compară cu fișierul de test calificat pentru ajutorul aplicației și consemnează cele două amprente și liniile diferite. [Verificarea edițiilor](../../atf-tests/tools/documentation-editions.mjs) · [Componenta de ajutor](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java)
-
-- Modificările Git controlate ale obligației de a pune atu și ale premiului de 500 de puncte produc fiecare un eșec al comparației, iar fișierul de test își păstrează amprenta originală.
-- [Documentul de punctaj](../game/README.md) selectează responsabilii pentru reguli și documentație. O editare controlată a punctajului a invalidat `releaseRulesComponents` și a făcut să eșueze testul tabelului. Rularea cu intrări identice a reutilizat ieșirile taskului.
+Închis. [Verificarea edițiilor](../../atf-tests/tools/documentation-editions.mjs) compară ghidul românesc revizuit cu ajutorul calificat al aplicației și consemnează hash-urile și liniile diferite.
 
 <a id="spec-04"></a>
 
 ### SPEC-04 Legarea verdictelor de execuțiile observate
 
-Validatorul Web leagă acum publicarea de recipisa care califică rularea în browser. Dosarul Web păstrat rămâne `OPEN` pentru comparația APK/Chrome. [Contractul dovezilor Web](../testing/execution/ATF_ReleaseEvidence.md#web-verdict-evidence)
-
-| Criteriu | Stare |
-| --- | --- |
-| Publicare, mediu și execuție originală | Controalele au respins recipisele absente, commiturile înlocuite, rapoartele schimbate și pașii originali eșuați. |
-| Acțiune cu timp depășit | Proba Web controlată păstrează pasul eșuat, ultima stare disponibilă din browser și cauza originală. Pasul rămâne `FAIL` în Extent. [Proba fluxului scurt](../../atf-ui-browser/tests/sanity-plan.test.mjs) |
-| Rezultatele raportului opțional de reguli | Proba XML mixtă păstrează `PASS`, `SKIP`, `FAIL` și `ERROR` împreună cu diagnosticele originale. Publicatorul respinge totalurile declarate care diferă de cazuri. [Generatorul de reguli](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
-| Profilul opțional de reguli | Configurația înregistrată și totalurile meciului furnizează profilul și amprenta SHA-256 a trasei. Publicarea componentei respinge intrările lipsă și totalurile incoerente. [Generatorul de reguli](../../atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java) |
+Închis pentru publicare, execuția originală, depășirea timpului și datele opționale de raportare a regulilor. [Contractul dovezilor Web](../testing/execution/ATF_ReleaseEvidence.md#web-verdict-evidence) deține verificările. [Comparația nativă APK și Chrome](platform/ATF_UiBrowser.md) rămâne deschisă.
 
 <details>
 <summary><strong>Revizuirea curentă a dovezilor pentru funcții</strong></summary>

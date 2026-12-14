@@ -78,15 +78,9 @@ O schimbare de geometrie sau stil se leagă de sursele și APK-ul inspectate. Ca
 
 ## Acceptanță nativă Android 17
 
-- **Precondiție Lint:** eliminați operațiile de fișier API 26 moștenite în fixture-ul de replay pentru API 24 și calificați navigarea predictivă înapoi la target API 36+. Nu exceptați aceste erori și nu declarați Lint integral trecut; cititorul checkpoint-ului folosește API-uri disponibile la minimul declarat.
+**AND-03 · P1 · 89/100.** Califică fereastra, reluarea și memoria pe un dispozitiv API 37 identificat. Verifică navigarea prin gesturi și trei butoane, decupajul, tastatura și câteva mâini. Păstrează hash-ul APK-ului, memoria și motivul terminării procesului. [Contractul livrării Android](../../platform/ATF_AndroidDelivery.md)
 
-Protecția ferestrei și calculul spațiului util sunt implementate; acceptanța pe API 37 rămâne distinctă de componente și de verificarea pe un alt sistem Android. Comparația între versiuni cere identitatea ambelor APK-uri și a dispozitivului.
-
-| Prioritate | Cerință rămasă | Criteriu de închidere |
-|---|---|---|
-| P1 | API 37: fereastră, reluare și memorie | Pe un dispozitiv identificat: navigare prin gesturi și trei butoane, decupaj, tastatură, reluare și câteva mâini; înregistrați memoria, motivul ieșirii și hash-ul APK-ului, fără modificarea limitelor sistemului. |
-
-[Contractul livrării](../../platform/ATF_AndroidDelivery.md) distinge padding-ul cu IME de măsurarea ferestrei fără IME și definește restaurarea și diagnosticul de memorie. Componentele verifică modelul, iar criteriul nativ rămâne deschis până la execuția callback-urilor și a scenariului pe sistemul țintă.
+[Proba de replay din buildul de depanare](../../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) folosește încă operații de fișier din API 26, iar minimul declarat este API 24. Corectează compatibilitatea și verifică gestul predictiv Înapoi la target API 36+ înaintea acceptanței Lint integrale.
 
 ## Memoria adaptorului
 
@@ -116,22 +110,6 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 
 ## Stabilitatea scenariilor Android
 
-- **Închis — notificarea de realizări după scor.** Proba pe 0.30.0 semnat a observat notificarea după scor, a confirmat-o și a regăsit mâna după recreare. [Dovezile ACH-01](../ATF_Achievements.md)
-- Scenariile de meniu și realizări pentru APK-ul semnat așteaptă un reper vizibil al meniului în RO sau EN înainte să aleagă controalele. Proba de pornire începe cu un ecran de încărcare.
-- Dialogurile ANR păstrează titlul sistemului în verdictul încercării și ierarhia originală în dosar. Dosarul 0.30.0 păstrează proba întreruptă de Pixel Launcher și încercarea ulterioară cu PASS. [Controalele ferestrei](../../../atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java)
-- **Închis — recuperarea după o întrerupere externă pe API 28.** Supervizorul a oprit driverul după activarea utilizatorului temporar. O rezervare nouă a restaurat utilizatorul inițial și a eliminat doar utilizatorul din jurnal. Ambele recipise rămân în [dosarul calificării](../../../release/README.md).
+La întreruperea unui scenariu pe APK semnat, păstrează ierarhia originală și identifică fereastra activă înainte de atribuirea erorii. Pentru profilul temporar, urmează [contractul de recuperare Android](../../testing/execution/ATF_QualificationExecution.md).
 
-```mermaid
-flowchart LR
-    READY["Profil temporar activ"] -->|oprește driverul probei| STOP["Driver întrerupt"]
-    STOP -->|păstrează recipisa originală| RECOVER["Recuperează cu o rezervare nouă"]
-    RECOVER -->|verifică utilizatorul și pachetul| RESULT["Utilizator inițial restaurat"]
-```
-
-<details>
-<summary><strong>Legendă — recipisele recuperării</strong></summary>
-
-- `INTERRUPTED` consemnează unde s-a oprit driverul inițial.
-- `RECOVERED` confirmă curățarea profilului. Verdictul aplicației rămâne `NOT_RUN`.
-
-</details>
+[Dosarul Android original 0.30.0](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/README.md) · [Restaurarea realizărilor](../ATF_Achievements.md)

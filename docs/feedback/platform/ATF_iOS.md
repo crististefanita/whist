@@ -32,9 +32,7 @@ Parcursul local limitat acoperă jocul manual și AutoGame, scorul/istoricul și
 
 ## Închidere și responsabilitate
 
-- Păstrați ambele ID-uri părinte deschise cât lipsesc observații Android–iOS necesare sau există diferențe; eliminați numai subcriteriile demonstrate.
-- Păstrați commitul sursă, amprenta intrărilor deținute, toolchain-ul nativ și rezultatul original pentru fiecare rezultat. Un parcurs reutilizat își păstrează identitatea originală.
-- Actualizați ghidul responsabil cu mecanisme durabile; păstrați rulările, capturile și istoricul investigației în dosarul extern.
-- Calificarea în simulator nu demonstrează instalarea pe dispozitiv fizic, semnarea sau distribuția.
+- Păstrează criteriul părinte deschis cât lipsesc perechi obligatorii sau observațiile diferă.
+- Consemnează commitul sursă, amprenta intrărilor, uneltele native și verdictul original pentru fiecare pereche. Simulatorul acoperă acceptanța locală. Livrarea pe dispozitive fizice are politica ei.
 
 [Implementare nativă și selecția testelor](../../../ios/README.md) · [Politica platformei](../../platform/ATF_iOSDelivery.md) · [Strategia comună de testare](../../testing/ATF_TestingGuide.md)

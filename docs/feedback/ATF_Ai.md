@@ -24,9 +24,7 @@ Contractele implementate sunt explicate în [modelul deciziei](../ai/ATF_Decisio
 
 ## Verificarea autonomă a laboratorului
 
-[Contractul corpusului](../learning/ATF_Corpus.md) deține fixture-urile legale generate, publicarea atomică și recuperarea după oprire forțată.
-
-[Calificarea sarcinii declarate](../learning/ATF_Corpus.md#calificarea-sarcinii-declarate) leagă validarea completă, selecția, copierea, publicarea și recuperarea după oprire forțată de aceeași sarcină versionată și de limitele ei de resurse. O altă dimensiune a arhivei sau un alt profil semantic cere propria calificare; contractul nu extrapolează costul ori puterea strategică.
+[Contractul corpusului](../learning/ATF_Corpus.md#calificarea-sarcinii-declarate) deține sarcina calificată și recuperarea pe baza revendicării exacte. Un alt volum al arhivei ori profil semantic cere calificare proprie.
 
 ## Reutilizarea mecanismelor
 
@@ -56,18 +54,11 @@ Contractele implementate sunt explicate în [modelul deciziei](../ai/ATF_Decisio
 
 ## Contractele calificării
 
-Lucrările deschise de mai sus se verifică prin contractele responsabile; o schimbare de documentație nu califică politica.
-
-| Criteriu obligatoriu | Contract și frontieră |
+| Întrebare | Contract responsabil |
 |---|---|
-| Informație și model | [Inferența comportamentului](../ai/ATF_RulesConfiguration.md#inferența-comportamentului): reconstrucție fără dublare, fără viitor, cărți neîmpărțite posibile și suport fără observații, constant sau concentrat. Factorii individuali nu certifică distribuția comună a adversarilor. |
-| Independența mecanismelor | [Modelul deciziei](../ai/ATF_DecisionModel.md): separați restricția legală, plauzibilitatea voluntară, continuarea și utilitatea; o probă a helperului rămâne limitată la acel API. |
-| Garanție și rezervă | [Componentele AI](../testing/components/ATF_AiComponents.md): observație permisă, cuantificatori independenți și comportament explicit în afara domeniului ori la buget epuizat. |
-| Promovare și date | [Protocolul offline](../learning/README.md#ciclul-de-îmbunătățire): înghețare, separarea ajustării de evaluare și toate criteriile declarate; rezultate și decizie păstrate extern. |
-
-Catalogul de onoruri și calibrarea descriptivă au [unități și precondiții proprii](../ai/ATF_HandPatternsRo.md). Coerența lor documentară și medierea grupurilor nu închid criteriul probabilităților calibrate sau progresul strategic.
-
-[Reguli și ponderi](../ai/ATF_RulesConfiguration.md) · [Testarea componentelor AI](../testing/components/ATF_AiComponents.md) · [Rutarea responsabilităților](README.md)
+| Observație și suport legal | [Inferența comportamentului](../ai/ATF_RulesConfiguration.md#inferența-comportamentului) |
+| Model, rezervă și roluri de decizie | [Modelul deciziei](../ai/ATF_DecisionModel.md) · [Componentele AI](../testing/components/ATF_AiComponents.md) |
+| Loturi admise și promovare | [Protocolul offline](../learning/README.md) |
 
 ## Control menținut pentru sarcina corpusului
 

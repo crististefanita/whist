@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Alege ghidul care deține regula sau verificarea căutată.
+Registrele de aici păstrează acceptanța rămasă pe platforme. [Ghidurile platformelor](../../platform/README.md) descriu contractele implementate de livrare și prezentare.
 
 - [Istoricul partidei și calificarea interfeței](ATF_Android.md)
 - [Interfața comună pentru jocuri de cărți](ATF_CardUi_Extraction.md)
