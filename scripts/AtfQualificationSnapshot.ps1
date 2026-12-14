@@ -73,6 +73,7 @@ function Get-AtfReleaseInputs([string]$Root) {
         foreach ($entry in $directory.EnumerateFileSystemInfos()) {
             $relative = [IO.Path]::GetRelativePath($Root, $entry.FullName).Replace('\', '/')
             if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "RELEASE-SNAPSHOT-INDIRECT: $relative" }
+            if ($relative -ceq 'artifacts/runs' -and ($entry.Attributes -band [IO.FileAttributes]::Directory)) { continue }
             if ($entry.Attributes -band [IO.FileAttributes]::Directory) { Visit-ReleaseDirectory $entry.FullName }
             else {
                 $rows.Add([pscustomobject]@{path=$relative;sha256=(Get-AtfFileSha256 $entry.FullName)})

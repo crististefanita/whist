@@ -89,7 +89,9 @@ final class ReleaseArtifactCatalog {
             }
         }
         try (var files = Files.list(root)) {
-            var actual = files.map(path -> path.getFileName().toString()).collect(java.util.stream.Collectors.toSet());
+            var actual = files.filter(path -> !path.getFileName().toString().equals("runs")
+                            || !Files.isDirectory(path, java.nio.file.LinkOption.NOFOLLOW_LINKS))
+                    .map(path -> path.getFileName().toString()).collect(java.util.stream.Collectors.toSet());
             require(expected.equals(actual), "UNREGISTERED", root);
         }
         return List.copyOf(result);

@@ -251,13 +251,15 @@ export async function readApkArtifact(root, release) {
     sidecar: {path: sidecarPath, bytes: sidecar.length, sha256: digest(sidecar)}};
 }
 
-async function inventory(root) {
+async function inventory(root, ignoredDirectory) {
   const found = [];
   async function visit(directory) {
     for (const entry of await fs.readdir(directory, {withFileTypes: true})) {
       const file = path.join(directory, entry.name);
       if (entry.isSymbolicLink()) throw Error('SYMLINK:' + posix(path.relative(root, file)));
-      if (entry.isDirectory()) await visit(file);
+      if (entry.isDirectory()) {
+        if (directory !== root || entry.name !== ignoredDirectory) await visit(file);
+      }
       else if (entry.isFile()) found.push(posix(path.relative(root, file)));
       else throw Error('NON_REGULAR_ENTRY:' + posix(path.relative(root, file)));
     }
@@ -311,7 +313,7 @@ const scopePolicy = {
 export async function verifyGovernanceReleaseSnapshot(project, inputs) {
   if (!inputs) throw Error('COMPONENT_RELEASE_SNAPSHOT_REQUIRED');
   const releaseRoot = path.dirname(await regularFile(project, 'artifacts/index.json'));
-  const paths = (await inventory(releaseRoot)).map(file => 'artifacts/' + file);
+  const paths = (await inventory(releaseRoot, 'runs')).map(file => 'artifacts/' + file);
   const differences = summarizeListDiff([...inputs.keys()], paths, 'receipt', 'catalog');
   if (differences.length) throw Error('COMPONENT_RELEASE_SNAPSHOT_CHANGED: ' + differences.join(', '));
   for (const [file, expected] of inputs) {

@@ -37,3 +37,9 @@ Preparation, qualification and publication follow the [RAG process](../docs/test
 The [test strategy](../docs/testing/README.md) applies to every edition. This dossier records the signed build and its admitted evidence. Later source checks have their own execution receipts.
 
 [Offline audit of a retained release](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifies the archived dossier and resolves a named Android flow to its original selector and report.
+
+## CI reports
+
+The [component workflow](../.github/workflows/whist-components.yml) retains the Extent report and its execution receipt together in `artifacts/runs`.
+
+The [shared report storage check](../.github/workflows/report-artifacts.yml) verifies the destinations in the [project profile](../config/atf-report-artifacts.json).
