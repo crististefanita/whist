@@ -57,6 +57,14 @@ Măsurarea justifică investigarea reducerii redundanței; nu dovedește că toa
 
 ```yaml
 testChanges:
+  - id: WHIST-REPORTING-J34-EN
+    status: ACTIVE
+    base: 61c42f6d3fe8e6e9d8749056d35172ce5112fda4
+    expires: 2027-01-13
+    reason: Verify the physical producer package selected by Whist.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
   - id: WHIST-REPORTING-J34-RO
     status: ACTIVE
     base: 32890c22684ef37ca1cd9440b2931d69dc094a83
