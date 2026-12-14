@@ -65,6 +65,15 @@ testChanges:
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - pom.xml
+  - id: WHIST-REPORTING-J34-RO
+    status: ACTIVE
+    base: 32890c22684ef37ca1cd9440b2931d69dc094a83
+    expires: 2027-01-13
+    reason: Verifică perechea distribuită și compatibilitatea lansatorului care probează ediția română.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest,ReleasePresentationGovernanceTest#currentPublisherNotesUseTheCanonicalValidatorAndRetainTheAuditLink -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java
 ```
 
 </details>
