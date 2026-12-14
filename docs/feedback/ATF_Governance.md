@@ -542,6 +542,8 @@ testChanges:
       - atf-tests/tools/component-evidence-scope.mjs
       - atf-tests/tools/release-test-scope.mjs
       - atf-tests/tools/plan-published-repair.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
       - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
       - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
       - whist-lab-app/app/build.gradle
@@ -559,6 +561,8 @@ testChanges:
       - atf-tests/tools/component-evidence-scope.mjs
       - atf-tests/tools/release-test-scope.mjs
       - atf-tests/tools/plan-published-repair.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
       - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
       - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
       - whist-lab-app/app/build.gradle
