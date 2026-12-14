@@ -432,6 +432,38 @@ testChanges:
     paths:
       - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
       - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+  - id: WHIST-0304-QUALIFIED-REPLAY-EN
+    status: ACTIVE
+    base: 84f6116d0461c9397836ace6e0cc298624d4d97a
+    expires: 2027-01-13
+    reason: Bind authentic corpus captures and reopen a complete LangGraph receipt chain without dispatch.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/corpus-invocation-scope.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
+      - config/documentation-editions.json
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0304-QUALIFIED-REPLAY-RO
+    status: ACTIVE
+    base: 1a7a26dfa30631a046e2df078d33945072cbcf04
+    expires: 2027-01-13
+    reason: Bind authentic corpus captures and reopen a complete LangGraph receipt chain without dispatch.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/corpus-invocation-scope.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
+      - config/documentation-editions.json
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - whist-lab-app/app/build.gradle
 ```
 
 </details>
@@ -463,7 +495,7 @@ Separarea sursei native de validator aparține [contractului de calificare](../t
 
 ## Pilot LangGraph în umbră
 
-**RAG-21 · P2 · 84/100.** Acoperirea gazdelor, recuperarea altor etape de livrare și măsurarea performanței rămân deschise. [Fluxurile de execuție](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
+**RAG-21 · P2 · 84/100.** Redeschiderea unui verdict sigilat verifică toate cele trei recipise și returnează verdictul admis, fără să lanseze graful sau să repete etapele. Acoperirea gazdelor, celelalte etape de livrare și pragurile de producție rămân deschise. [Fluxurile de execuție](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
 
 | Pentru închidere | Dovezi de acceptare |
 | --- | --- |

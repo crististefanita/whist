@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
-import { lstat, readFile, realpath, rename } from 'node:fs/promises';
+import { lstat, realpath, rename } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { publishCheckpoint, readCheckpoint, sha256Of } from './checkpoint.mjs';
+import { publishCheckpoint, readCheckpointIdentity } from './checkpoint.mjs';
 import { assertExternalRunRoot, releaseRecoveryInputs, runReleaseStage, verifyReleaseStageReceipt } from './release-recovery-inputs.mjs';
 import { runSupervisedWorker } from './release-recovery-supervision.mjs';
 
@@ -33,7 +33,6 @@ function validateStage(stage, outcome, evaluation) {
 }
 
 async function runLangGraph({ pending, dispatch }) {
-  if (!pending.length) return;
   const { Annotation, END, START, StateGraph } = await import('@langchain/langgraph');
   const graph = new StateGraph(Annotation.Root({ completed: Annotation() }));
   for (const stage of pending) {
@@ -65,16 +64,15 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
     }
     await publishCheckpoint(runFile, runBinding, { runId: randomUUID() });
   }
-  const { runId } = await readCheckpoint(runFile, runBinding);
+  const { tuple: { runId }, sha256: runSha256 } = await readCheckpointIdentity(runFile, runBinding);
   const receipts = [];
-  let previousSha256 = sha256Of(await readFile(runFile));
+  let previousSha256 = runSha256;
   const receiptBinding = stage => ({ runId, stage, previousSha256 });
   const readAccepted = async (stage, file) => {
-    const { outcome, elapsedMs } = await readCheckpoint(file, receiptBinding(stage));
+    const { tuple: { outcome, elapsedMs }, sha256 } = await readCheckpointIdentity(file, receiptBinding(stage));
     validateStage(stage, outcome, receipts[1]?.outcome);
     if (!Number.isFinite(elapsedMs) || elapsedMs < 0) throw new Error('RELEASE_RECOVERY_STAGE_TIME');
     await verifyReceipt(stage, outcome);
-    const sha256 = sha256Of(await readFile(file));
     receipts.push({ stage, outcome, elapsedMs, sha256 });
     previousSha256 = sha256;
   };
@@ -88,7 +86,7 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
   const end = stopAfter === undefined ? stages.length : stages.indexOf(stopAfter) + 1;
   if (stopAfter && end <= reused.length) throw new Error('RELEASE_RECOVERY_STOP_ALREADY_ACCEPTED');
   const pending = stages.slice(reused.length, end);
-  await graphRunner({ pending, dispatch: async stage => {
+  const dispatch = async stage => {
     const index = receipts.length;
     if (stage !== stages[index] || index >= end) throw new Error('RELEASE_RECOVERY_STAGE_ORDER');
     const verdictFile = join(root, 'verdict.json');
@@ -103,7 +101,8 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
     const file = join(root, stageFilename(index, stage));
     await publishCheckpoint(file, receiptBinding(stage), { outcome, elapsedMs: performance.now() - started });
     await readAccepted(stage, file);
-  } });
+  };
+  if (pending.length) await graphRunner({ pending, dispatch });
   if (receipts.length !== end) throw new Error('RELEASE_RECOVERY_INCOMPLETE');
   return { status: end === stages.length ? 'COMPLETE' : 'PAUSED', runId,
     reused, executed: receipts.slice(reused.length).map(row => row.stage), receipts,

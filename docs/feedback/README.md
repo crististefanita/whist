@@ -26,7 +26,6 @@ Scorurile 1–100 exprimă prioritatea. Fiecare rând trimite la registrul care 
 
 | ID | Prioritate | Scor | ToDo rămas și criteriul scurt de închidere |
 |---|---:|---:|---|
-| OPS-02 | P1 | 94 | Admite capturile originale ale corpusului la calificare pe baza reviziei celor opt metode. Consemnează deciziile pentru cazurile afectate și FAIL-urile anterioare. [Registru](ATF_TestInfrastructure.md#ops-02-component-evidence-continuation) |
 
 ### Praguri de acceptanță și cercetare
 

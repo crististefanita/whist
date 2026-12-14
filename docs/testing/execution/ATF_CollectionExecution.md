@@ -357,12 +357,17 @@ O captură lipsă, un diff străin sau un profil neverificat selectează suita c
 
 | Diferență de intrări | Selecție |
 |---|---|
-| Cititor independent din recuperare | Păstrează rezultatele PASS eligibile ale corpusului și capturile originale. |
+| Cititor independent din recuperare sau ghidul bibliotecii | Păstrează rezultatele PASS eligibile ale corpusului și capturile originale. |
 | Profil de lucru | Selectează metoda profilului. |
-| Probă comună, lansator sau declarație Java | Selectează metodele care citesc aceste intrări. |
+| Probă comună, lansator, declarație Java sau pachet Reporting | Selectează metodele care citesc aceste intrări. |
 | FAIL anterior sau original lipsă | Execută invocarea afectată după regulile de recuperare. |
 
-Rulează [revizia ariei corpusului](../../../atf-tests/tools/corpus-invocation-scope.mjs) cu inventarul arhivat și cel al candidatului. Aplică regula proprietarului probei în revizia de orchestrare pentru publicare. Calificarea verifică sursa revizuită, checkpointul, HTML-ul original și deciziile observate înainte de admitere.
+```powershell
+node atf-tests/tools/corpus-invocation-scope.mjs --published $BaselineVersion `
+  $ExtractedOriginals $CandidateSourceInputs $CandidateCatalogInputs
+```
+
+Integrează `review.rules` în `publishedGroups.atf-tests-orchestration.rules` când ambele revizii leagă același candidat și același original. Păstrează `decisions` în dosarul de calificare. [Comanda de revizie](../../../atf-tests/tools/corpus-invocation-scope.mjs) verifică sigiliul arhivei publicate, checkpointul, raportul HTML, proveniența și ID-urile exacte ale metodelor JUnit.
 
 <a id="reviewed-draft-correction"></a>
 

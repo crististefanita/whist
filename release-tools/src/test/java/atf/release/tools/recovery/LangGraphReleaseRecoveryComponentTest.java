@@ -34,6 +34,7 @@ class LangGraphReleaseRecoveryComponentTest {
               return stage === 'admit-evidence' ? { exitCode: 0 } : verdict;
             };
             const graphRunner = async ({pending, dispatch}) => {
+              if (!pending.length) throw new Error('Empty graph was dispatched');
               for (const stage of pending) await dispatch(stage);
             };
             try {
@@ -77,6 +78,11 @@ class LangGraphReleaseRecoveryComponentTest {
         assertEquals(evidenceHash, digest(evidenceReceipt), "Recovery keeps the original evidence receipt bytes");
         assertEquals(evaluatorHash, digest(evaluatorReceipt), "Recovery keeps the original evaluator receipt bytes");
         assertEquals(List.of(EVIDENCE, EVALUATE, VERIFY), Files.readAllLines(directLog), "The direct run calls each command once in order");
+        JsonNode reopened = result(run(interrupted, resumedLog, "source", true, ""));
+        assertEquals(resumed.path("receipts"), reopened.path("receipts"), "Reopening preserves every accepted receipt and its timing");
+        assertEquals(resumed.path("verdict"), reopened.path("verdict"), "Reopening returns the accepted verdict");
+        assertStages(List.of(EVIDENCE, EVALUATE, VERIFY), reopened.path("reused"), "The complete prefix is reused");
+        assertStages(List.of(), reopened.path("executed"), "A completed replay schedules no graph work");
         assertEquals(Files.readAllLines(directLog), Files.readAllLines(resumedLog), "Across processes, no command is repeated or lost");
     }
 

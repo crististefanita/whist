@@ -194,5 +194,5 @@
     }
   ],
   "readerSealsPath": "config/atf-component-reader-seals.json",
-  "topologySha256": "09d0f35916c74c270395f0b6a0d855f433423ee89e909b0675e7b48eafde32da"
+  "topologySha256": "d56ceac8dc1ba2143ba17911addcb792edfbd81d246a35eb4dc5f0ab255889f0"
 }

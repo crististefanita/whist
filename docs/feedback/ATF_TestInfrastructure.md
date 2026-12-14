@@ -47,7 +47,7 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 ## OPS-02 Păstrează dovezile componentelor între continuări
 
-**Deschis · P1 · 94/100.** Identitatea pachetului, proveniența pe colecție și reluarea selectivă sunt verificate. Rămâne de restrâns aria cititorilor care selectează mai multe cazuri decât cer dependențele lor efective.
+**Închis.** Revizia de orchestrare leagă checkpointul original, raportul HTML și proveniența de cele opt metode ale corpusului. Dosarul de calificare consemnează decizia pentru fiecare invocare.
 
 | Observație în 0.30.3 | Dovadă |
 |---|---|
@@ -57,7 +57,7 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 [Revizia invocărilor corpusului](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) leagă cele opt metode de intrările executate. Un diff independent din recuperare păstrează cele opt rezultate PASS eligibile. O schimbare a profilului de lucru selectează metoda lui.
 
-Următoarea publicare trebuie să admită capturile originale și să consemneze deciziile pe invocare.
+O schimbare în JAR-ul sau POM-ul Reporting afectează toate metodele, fiindcă toate folosesc aserțiunile auditate comune. O schimbare în ghidul bibliotecii lasă toate cele opt metode eligibile pentru reutilizare.
 
 [Regulile de reluare](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) · [Investigațiile istorice](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
 

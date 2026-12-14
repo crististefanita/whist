@@ -140,7 +140,7 @@ flowchart LR
     CHAIN -->|respinge modificări sau goluri| STOP
     CHAIN -->|programează etapele lipsă| PENDING["Etape rămase"]
     PENDING -->|admite verdictul| END["Verdict consultativ"]
-    CHAIN -->|reutilizează lanțul complet| END
+    CHAIN -->|lanț complet, graful rămâne inactiv| END
     PENDING -->|păstrează ieșirea fără recipisa 02| OLD["Verdict neadmis"]
 ```
 
@@ -150,7 +150,7 @@ flowchart LR
 - Lanțul începe la etapa 01. Fiecare recipisă leagă etapa ei, ID-ul rulării și hash-ul înregistrării precedente, pornind de la `run.json`.
 - Inițializați explicit o rădăcină externă nouă. `--resume` cere `run.json` și oprește înainte de execuție o încercare lipsă sau ștearsă. Inițializarea refuză o identitate existentă și o păstrează intactă.
 - Reluarea verifică identitatea intrărilor, jurnalele etapelor (stdout și stderr) și SHA-256 exact al fișierului `verdict.json` după admiterea etapei de evaluare.
-- LangGraph programează începând cu prima etapă fără recipisă. Un lanț complet și valid returnează verdictul admis fără să execute comenzi de etapă.
+- Lanțul calculează hash-ul acelorași octeți pe care îi validează. LangGraph pornește de la prima recipisă lipsă. Lanțul complet returnează verdictul admis fără lansarea grafului sau execuția comenzilor.
 - Dacă o întrerupere lasă `verdict.json` înaintea recipisei 02, reluarea păstrează acei octeți în `unadmitted-verdict-*.json` și execută evaluatorul. Recipisa 02 și hash-ul exact al verdictului guvernează reutilizarea.
 - Supervizorul Windows permite o singură reluare simultană și închide arborele anterior de procese înainte de reîncercare. Responsabilii livrării controlează execuția suitelor, semnarea, promovarea și publicarea.
 
