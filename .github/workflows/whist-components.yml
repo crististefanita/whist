@@ -190,6 +190,20 @@ jobs:
           }
           & ./scripts/run-component-suites.ps1 -RunRoot C:/wq/framework -Groups atf-tests *> C:/wq/framework.log
           if ($LASTEXITCODE) { Get-Content C:/wq/framework.log -Tail 80; throw 'Framework component qualification failed' }
+      - name: Retain the report catalog
+        if: ${{ hashFiles('config/atf-report-artifacts.json') != '' }}
+        uses: crististefanita/atf_j0/.github/actions/report-artifacts@ffa420a92ad5d044d44020dee563414e7e66bc1c
+        with:
+          mode: retain
+          run-id: whist-components-${{ github.run_id }}-${{ github.run_attempt }}
+          run-root: C:/wq/framework
+      - name: Upload the report catalog
+        if: ${{ hashFiles('config/atf-report-artifacts.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: whist-components-${{ github.run_id }}-${{ github.run_attempt }}-reports
+          path: artifacts/runs/whist-components-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
       - name: Preserve full publication failure diagnostics
         if: failure()
         shell: pwsh
