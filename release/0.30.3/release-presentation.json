@@ -1,0 +1,11 @@
+{
+  "version": "0.30.3",
+  "mode": "changes",
+  "previousVersion": "0.30.2",
+  "points": [
+    "Preserve reviewed PASS observations after a bounded test correction.",
+    "Bind archived invocation captures to the receipt of their collection.",
+    "Keep release notes linked to the exact APK, checksum and qualification evidence."
+  ],
+  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/release/0.30.3/reports/README.md"
+}

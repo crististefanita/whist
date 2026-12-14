@@ -1,0 +1,26 @@
+{
+  "identity" : {
+    "testClass" : "ReleasePresentationGovernanceTest",
+    "testPackage" : "atf.tests.governance.documentation.release",
+    "scenario" : "everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset()",
+    "method" : "everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest]/[method:everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ ],
+    "outcome" : "FAIL",
+    "diagnostic" : "java.io.FileNotFoundException: C:\\work\\3\\wist2-rag-0303\\temp\\whist-component-suites-d7f091a89af047b49ea6eed606655308\\project\\release\\0.30.2\\release-presentation.json (The system cannot find the file specified)",
+    "elapsedNanos" : 38965500,
+    "intervals" : 1
+  } ],
+  "outcome" : "FAIL"
+}
