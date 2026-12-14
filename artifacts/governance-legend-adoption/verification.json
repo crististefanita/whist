@@ -1,0 +1,66 @@
+{
+  "schema": "atf.governance.legend-markup.v1",
+  "package": {
+    "coordinate": "atf.api:atf-governance-kit:1.0.0-g20",
+    "jar": "lib/atf-governance-kit-1.0.0-g20.jar",
+    "pom": "lib/atf-governance-kit-1.0.0-g20.pom",
+    "jarSha256": "0c978ff5669a9fa5fb03ba73f8bfb6ade720557e98f40029133a4a5c2a429f46",
+    "pomSha256": "d9f203e0ae82534d79065e8c1f5c0b310e8524a51ff3bc2829a671e1d9c651fd"
+  },
+  "editions": {
+    "main": {
+      "revision": "bac9c3ee8d4541f13b146fec8e0733128e7b0b8a",
+      "selector": "DocumentationLegendRulesUnitTest,DocumentationDiagramGovernanceTest,GovernanceLibraryAdoptionTest#loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance+nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair,TestChangeGovernanceTest",
+      "suites": [
+        {
+          "suite": "atf.tests.governance.documentation.diagram.DocumentationLegendRulesUnitTest",
+          "cases": 26,
+          "originalXmlSha256": "e0661f38fcc9af4caec51de4f19c014996ca2692f3bdc8c858392916aa01f867"
+        },
+        {
+          "suite": "atf.tests.governance.documentation.DocumentationDiagramGovernanceTest",
+          "cases": 2,
+          "originalXmlSha256": "5a7c0a07d9348a39913c201f9744186aae90dfa6dcfe728364a86246f0824e02"
+        },
+        {
+          "suite": "atf.tests.governance.library.GovernanceLibraryAdoptionTest",
+          "cases": 2,
+          "originalXmlSha256": "f9fe6e5f5a110f3980e9fb79cd0e758a291123bd852899e2c59e85bb86db5e70"
+        },
+        {
+          "suite": "atf.tests.governance.source.changes.TestChangeGovernanceTest",
+          "cases": 1,
+          "originalXmlSha256": "1e2df7685fae7680be23fab92da078f7c14394fbaaf4d86cd568ab52f1dd2289"
+        }
+      ],
+      "cases": 31
+    },
+    "main_RO": {
+      "revision": "88cc1b8525a2797f6209688dfa264d7b99ddc6cc",
+      "selector": "DocumentationLegendRulesUnitTest,DocumentationDiagramGovernanceTest,GovernanceLibraryAdoptionTest#loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance+nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair,TestChangeGovernanceTest",
+      "suites": [
+        {
+          "suite": "atf.tests.governance.documentation.diagram.DocumentationLegendRulesUnitTest",
+          "cases": 26,
+          "originalXmlSha256": "1affe42904fd235dc4096371e9ddda05a4167a8ba5f60c310478683d9527f7cb"
+        },
+        {
+          "suite": "atf.tests.governance.documentation.DocumentationDiagramGovernanceTest",
+          "cases": 2,
+          "originalXmlSha256": "3397341cf3f98b723e00fba01e6ead31447d587bc588e5ea0ff28064f4ae04f9"
+        },
+        {
+          "suite": "atf.tests.governance.library.GovernanceLibraryAdoptionTest",
+          "cases": 2,
+          "originalXmlSha256": "18b45fed1e416cf6d7734cd5157754532dedf1268cd3514d1038f9b1be9bf7eb"
+        },
+        {
+          "suite": "atf.tests.governance.source.changes.TestChangeGovernanceTest",
+          "cases": 1,
+          "originalXmlSha256": "31d780d49208ca80577f78c25ef9844dd439078ddb6403b1dd7592dfa4916d94"
+        }
+      ],
+      "cases": 31
+    }
+  }
+}
