@@ -78,7 +78,7 @@ async function bindRagCandidate(candidate, sourceRoot, planFile) {
 if (process.argv[2] === 'bind-rag' && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))
   await bindRagCandidate(...process.argv.slice(3));
 
-export async function nativeFixture(t, {exported = true, extraInputs = []} = {}) {
+export async function nativeFixture(t, {exported = true, extraInputs = [], group = flow} = {}) {
   const base = await fs.mkdtemp(path.join(os.tmpdir(), 'native-origin-'));
   t.after(() => fs.rm(base, {recursive: true, force: true}));
   const origin = path.join(base, 'origin', request.releaseVersion), candidate = path.join(base, 'candidate', request.releaseVersion);
@@ -88,7 +88,7 @@ export async function nativeFixture(t, {exported = true, extraInputs = []} = {})
     publication: {state: 'PREPARED'}, qualification: {e2eGroups: {}}, integrity: {files: []}};
   const sourceInputs = inputs.concat(extraInputs);
   await setSources(origin, manifest, sourceInputs, 'c'.repeat(40));
-  const paths = e2ePaths(flow), leaseId = 'd'.repeat(32), isolation = disposablePaths(leaseId);
+  const paths = e2ePaths(group), leaseId = 'd'.repeat(32), isolation = disposablePaths(leaseId);
   const common = {scope: 'ANDROID_SECONDARY_USER', applicationId: manifest.release.applicationId,
     originalUserId: 0, originalPackageWasInstalledBefore: true};
   const readyReceiptSha256 = await writePayload(origin, manifest, isolation.readyReceipt, {...common, status: 'READY',
@@ -100,11 +100,11 @@ export async function nativeFixture(t, {exported = true, extraInputs = []} = {})
   const reportSha256 = await writePayload(origin, manifest, paths.report,
     '<html><a data-atf-screenshot="base64" href="data:image/png;base64,' + png + '">Capture</a></html>');
   const counts = {tests: 1, failures: 0, errors: 0, skipped: 0};
-  manifest.qualification.e2eGroups[flow] = {protocol: signedE2eProtocol, ...counts, ...paths};
+  manifest.qualification.e2eGroups[group] = {protocol: signedE2eProtocol, ...counts, ...paths};
   await writePayload(origin, manifest, paths.executionReceipt, {schemaVersion: 2, kind: 'android-signed-release-e2e',
     status: 'PASS', releaseVersion: request.releaseVersion, installedApkSha256: manifest.release.apkSha256,
     sourceCommit: manifest.source.sourceCommit, sourceFingerprint: manifest.source.workingTreeFingerprint,
-    protocol: signedE2eProtocol, ...counts, flow, scenario: scenarioFor(flow, profile), reportSha256,
+    protocol: signedE2eProtocol, ...counts, flow: group, scenario: scenarioFor(group, profile), reportSha256,
     inlinePngCount: 1, checkpointPngCount: 1, compilationReceiptSha256: 'e'.repeat(64),
     dataBoundary: {mode: 'DISPOSABLE_SECONDARY_USER', leaseId, testUserId: 12, ...isolation, readyReceiptSha256, cleanupReceiptSha256}});
   await fs.writeFile(path.join(origin, 'release-validation.json'), JSON.stringify(manifest));
@@ -113,9 +113,10 @@ export async function nativeFixture(t, {exported = true, extraInputs = []} = {})
   current.integrity.files = [];
   const files = sourceInputs.map(row => [validatorFile, 'docs/Guide.md'].includes(row.path) ? {...row, sha256: digest('new ' + row.path)} : {...row});
   await setSources(candidate, current, files);
-  await fs.writeFile(path.join(run, 'e2e-request.json'), JSON.stringify(request));
+  const selection = {...request, groups: [group]};
+  await fs.writeFile(path.join(run, 'e2e-request.json'), JSON.stringify(selection));
   if (exported) {
-    await exportAndroidEvidence(origin, manifest, request, run, flow);
+    await exportAndroidEvidence(origin, manifest, selection, run, group);
     await applyAndroidEvidence(candidate, run);
   }
   return {base, origin, candidate, run, manifest, current: JSON.parse(await fs.readFile(path.join(candidate, 'release-validation.json'))), files};

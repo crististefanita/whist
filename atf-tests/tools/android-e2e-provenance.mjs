@@ -9,6 +9,7 @@ const validatorInput = file => /^atf-tests\/tools\/[^/]+\.mjs$/.test(file);
 const editorial = file => /^docs\/.+\.md$/.test(file) || /(?:^|\/)README(?:\.[\w-]+)?\.md$/.test(file)
   || file === 'config/documentation-editions.json';
 const scenarioInput = file => /^(?:atf-test-android|scripts)\//.test(file);
+const autoGameScenario = 'atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java';
 const select = (inputs, predicate) => new Map([...inputs].filter(([file]) => predicate(file)));
 const runtimeInput = file => !editorial(file) && !validatorInput(file) && !scenarioInput(file);
 const browserOnly = file => file.startsWith('atf-ui-browser/');
@@ -68,6 +69,19 @@ export function nativeSourceIdentity(files) {
     snapshotValidatorFingerprint: inputFingerprint(validators)};
 }
 
+function admitOwnedScenarioChange(before, after, flow) {
+  const original = select(componentInputMap(before), file => !editorial(file) && scenarioInput(file));
+  const current = select(componentInputMap(after), file => !editorial(file) && scenarioInput(file));
+  const changes = [...new Set([...original.keys(), ...current.keys()])]
+    .filter(file => original.get(file) !== current.get(file));
+  if (!flow || flow === 'signed-release-auto-game' || changes.length !== 1 || changes[0] !== autoGameScenario
+      || !original.has(autoGameScenario) || !current.has(autoGameScenario)) {
+    throw Error('ANDROID_E2E_SCENARIO_INPUTS_CHANGED');
+  }
+  return {kind: 'UNCHANGED_FLOW_WITH_AUTOGAME_SCENARIO_UPDATE', changedInputs: changes,
+    affectedFlow: 'signed-release-auto-game', unchangedFlow: flow};
+}
+
 export function verifyNativeSourceDocument(manifest, document) {
   const value = document.value;
   const entry = manifest.integrity?.files?.filter(row => row.path === manifest.source?.inputManifest);
@@ -113,7 +127,7 @@ export function captureNativeSource(manifest, sourceDocument, receipt, receiptSh
 }
 
 export async function admitNativeSource({manifest, receipt, receiptSha256, origin, originalSource, currentSource,
-  expectedValidatorFingerprint}) {
+  expectedFlow, expectedValidatorFingerprint}) {
   const source = verifyNativeSourceDocument(manifest, currentSource);
   if (origin.schemaVersion !== 1 || origin.kind !== 'android-e2e-execution-source'
       || origin.releaseVersion !== manifest.release?.versionName || origin.releaseVersion !== receipt.releaseVersion
@@ -131,11 +145,12 @@ export async function admitNativeSource({manifest, receipt, receiptSha256, origi
     throw Error('ANDROID_E2E_EXECUTION_VALIDATOR_PROVENANCE');
   const runtimeAdmission = original.runtimeFingerprint === current.runtimeFingerprint ? undefined
     : admitVerificationRuntimeChanges(originalSource.value.files, source.files);
-  if (original.scenarioFingerprint !== current.scenarioFingerprint) throw Error('ANDROID_E2E_SCENARIO_INPUTS_CHANGED');
+  const scenarioAdmission = original.scenarioFingerprint === current.scenarioFingerprint ? undefined
+    : admitOwnedScenarioChange(originalSource.value.files, source.files, receipt.flow === expectedFlow ? expectedFlow : null);
   const validator = await verifyNativeValidator(expectedValidatorFingerprint);
   return {executionSourceCommit: origin.sourceCommit, executionSourceFingerprint: origin.sourceFingerprint,
     candidateSourceCommit: source.sourceCommit, candidateSourceFingerprint: source.fingerprint,
     runtimeFingerprint: current.runtimeFingerprint, scenarioFingerprint: current.scenarioFingerprint,
     executionSnapshotValidatorFingerprint: original.snapshotValidatorFingerprint,
-    ...(runtimeAdmission ? {runtimeAdmission} : {}), validator};
+    ...(runtimeAdmission ? {runtimeAdmission} : {}), ...(scenarioAdmission ? {scenarioAdmission} : {}), validator};
 }
