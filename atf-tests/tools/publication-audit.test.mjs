@@ -17,7 +17,8 @@ async function fixture(t, mutate = async () => {}) {
   await fs.writeFile(file, JSON.stringify(manifest));
   f.git('add', '.'); f.git('commit', '-qm', 'source-bound qualified audit');
   const commit = f.git('rev-parse', 'HEAD');
-  const url = 'https://github.com/example/game/blob/' + commit + '/release/0.22/reports/README.md';
+  const auditPath = path.relative(f.repository, path.join(f.candidate, 'reports/README.md')).split(path.sep).join('/');
+  const url = 'https://github.com/example/game/blob/' + commit + '/' + auditPath;
   return {...f, commit, candidateData: {identity: {tag: 'v0.22', repository: 'example/game', commit: original.source.sourceCommit},
     manifest: original, notes: '[Extent](' + url + ')\n'}};
 }
