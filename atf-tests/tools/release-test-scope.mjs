@@ -1,4 +1,5 @@
-import {componentEvidenceScope, changedInputs, gameCoreBuild, nonBuildDocumentation, isStandaloneGovernanceLauncher} from './component-evidence-scope.mjs';
+import {componentEvidenceScope, changedInputs, gameCoreBuild, nonBuildDocumentation, isStandaloneGovernanceLauncher,
+  governanceKitPackage, libraryProvenanceInventory} from './component-evidence-scope.mjs';
 
 import {androidFlows} from './android-e2e-contract.mjs';
 import {visualChangeContract} from './visual-change-contracts.mjs';
@@ -41,7 +42,8 @@ function classify(file, metadataOnly, hasRulesComponents) {
     const projected = file.replace(/^whist-lab-app\/whist-presentation\//, 'whist-lab-app/app/');
     if (pattern.test(projected)) return {rule, e2eGroups};
   }
-  if (file === 'pom.xml' || nonProduct.test(file) || testConfiguration.test(file) || testLaunchers.test(file)
+  if (file === 'pom.xml' || governanceKitPackage(file) || file === libraryProvenanceInventory
+      || nonProduct.test(file) || testConfiguration.test(file) || testLaunchers.test(file)
       || file === 'scripts/AtfLauncherCapabilities.ps1' || file === 'scripts/AtfComponentSelection.ps1'
       || file === android + 'gradle/component-audit.gradle'
       || file === android + 'gradle/app-component-collections.gradle' || isStandaloneGovernanceLauncher(file)) {

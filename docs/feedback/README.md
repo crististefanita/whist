@@ -54,9 +54,7 @@ The changed Reporting inventory blocked invocation-level reuse from 0.30.3. The 
 
 [Qualification dossier](../../artifacts/0.31.0/reports/README.md)
 
-
 [Evidence from 0.30.3](../../artifacts/0.30.3/reports/README.md)
-
 
 ## Change ownership
 

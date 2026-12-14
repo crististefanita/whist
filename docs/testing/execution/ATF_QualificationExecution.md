@@ -218,9 +218,12 @@ $RagInputs = @('--run-root', $VerdictRun, '--project-root', $ProjectRoot,
 node $Recovery @RagInputs --stop-after admit-evidence
 node $Recovery @RagInputs --resume --stop-after evaluate
 node $Recovery @RagInputs --resume
+node $Recovery @RagInputs --resume --publish-completion
 ```
 
 </details>
+
+After a completed replay, `--publish-completion` atomically publishes `completed-replay.json`. It requires the complete receipt chain and refuses an existing output.
 
 <details>
 <summary><strong>Controls — pinned inputs and process recovery</strong></summary>

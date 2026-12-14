@@ -47,11 +47,12 @@ async function runLangGraph({ pending, dispatch }) {
   if (state.completed !== pending.length) throw new Error('RELEASE_RECOVERY_GRAPH_INCOMPLETE');
 }
 
-export async function executeReleaseFlow({ root, binding, resume = false, stopAfter, execute,
+export async function executeReleaseFlow({ root, binding, resume = false, stopAfter, publishCompletion = false, execute,
   verifyReceipt = async () => {}, graphRunner = runLangGraph }) {
   root = await realpath(root);
   await assertExternalRunRoot(root);
   if (stopAfter !== undefined && !stages.slice(0, -1).includes(stopAfter)) throw new Error('RELEASE_RECOVERY_STOP_BOUNDARY');
+  if (publishCompletion && (!resume || stopAfter !== undefined)) throw new Error('RELEASE_RECOVERY_COMPLETION_REQUIRES_REPLAY');
   const runFile = join(root, 'run.json');
   const runBinding = { kind: 'WHIST_LANGGRAPH_RELEASE_FLOW', root, binding };
   const initialized = await exists(runFile);
@@ -86,6 +87,7 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
   const end = stopAfter === undefined ? stages.length : stages.indexOf(stopAfter) + 1;
   if (stopAfter && end <= reused.length) throw new Error('RELEASE_RECOVERY_STOP_ALREADY_ACCEPTED');
   const pending = stages.slice(reused.length, end);
+  if (publishCompletion && pending.length) throw new Error('RELEASE_RECOVERY_COMPLETION_REQUIRES_REPLAY');
   const dispatch = async stage => {
     const index = receipts.length;
     if (stage !== stages[index] || index >= end) throw new Error('RELEASE_RECOVERY_STAGE_ORDER');
@@ -104,22 +106,26 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
   };
   if (pending.length) await graphRunner({ pending, dispatch });
   if (receipts.length !== end) throw new Error('RELEASE_RECOVERY_INCOMPLETE');
-  return { status: end === stages.length ? 'COMPLETE' : 'PAUSED', runId,
+  const result = { status: end === stages.length ? 'COMPLETE' : 'PAUSED', runId,
     reused, executed: receipts.slice(reused.length).map(row => row.stage), receipts,
     verdict: receipts[1]?.outcome.verdict ?? null };
+  if (publishCompletion) await publishCheckpoint(join(root, 'completed-replay.json'),
+    { kind: 'WHIST_LANGGRAPH_COMPLETED_REPLAY', runId, lastReceiptSha256: previousSha256 }, result);
+  return result;
 }
 
 function parseArgs(args) {
   const optionNames = new Map([
     ['--run-root', 'root'], ['--project-root', 'project'], ['--candidate-dir', 'candidate'],
     ['--source-root', 'source'], ['--plan-file', 'plan'], ['--github-retention-file', 'retention'],
-    ['--maven', 'maven'], ['--stop-after', 'stopAfter'], ['--resume', 'resume']
+    ['--maven', 'maven'], ['--stop-after', 'stopAfter'], ['--resume', 'resume'],
+    ['--publish-completion', 'publishCompletion']
   ]);
   const options = {};
   for (let index = 0; index < args.length; index += 1) {
     const option = optionNames.get(args[index]);
     if (!option || Object.hasOwn(options, option)) throw new Error('RELEASE_RECOVERY_ARGUMENTS');
-    const value = option === 'resume' ? true : args[++index];
+    const value = option === 'resume' || option === 'publishCompletion' ? true : args[++index];
     if (!value || value.startsWith?.('--')) throw new Error('RELEASE_RECOVERY_ARGUMENTS');
     options[option] = value;
   }

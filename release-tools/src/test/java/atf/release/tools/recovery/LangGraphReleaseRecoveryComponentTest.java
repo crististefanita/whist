@@ -26,7 +26,7 @@ class LangGraphReleaseRecoveryComponentTest {
     private static final String READY = "READY_FOR_HUMAN_REVIEW";
     private static final String SUBPROCESS = """
             import { appendFile } from 'node:fs/promises';
-            const [moduleUrl, root, commandLog, source, resume, stopAfter] = process.argv.slice(1);
+            const [moduleUrl, root, commandLog, source, resume, stopAfter, publishCompletion] = process.argv.slice(1);
             const { executeReleaseFlow } = await import(moduleUrl);
             const verdict = { exitCode: 0, verdict: 'READY_FOR_HUMAN_REVIEW', verdictSha256: 'a'.repeat(64) };
             const execute = async stage => {
@@ -39,7 +39,8 @@ class LangGraphReleaseRecoveryComponentTest {
             };
             try {
               const result = await executeReleaseFlow({
-                root, binding: {source}, resume: resume === 'true', stopAfter: stopAfter || undefined, execute, graphRunner
+                root, binding: {source}, resume: resume === 'true', stopAfter: stopAfter || undefined,
+                publishCompletion: publishCompletion === 'true', execute, graphRunner
               });
               console.log(JSON.stringify({result}));
             } catch (error) {
@@ -84,6 +85,26 @@ class LangGraphReleaseRecoveryComponentTest {
         assertStages(List.of(EVIDENCE, EVALUATE, VERIFY), reopened.path("reused"), "The complete prefix is reused");
         assertStages(List.of(), reopened.path("executed"), "A completed replay schedules no graph work");
         assertEquals(Files.readAllLines(directLog), Files.readAllLines(resumedLog), "Across processes, no command is repeated or lost");
+    }
+
+    @Test
+    void publishesOnlyAnAlreadyCompletedReplay(@TempDir Path scratch) throws Exception {
+        Path root = Files.createDirectory(scratch.resolve("attempt"));
+        Path commands = scratch.resolve("commands.log");
+        Path publication = root.resolve("completed-replay.json");
+        result(run(root, commands, "source", false, EVIDENCE));
+        JsonNode pending = run(root, commands, "source", true, "", true);
+        assertEquals("RELEASE_RECOVERY_COMPLETION_REQUIRES_REPLAY", pending.path("error").asText());
+        assertTrue(Files.notExists(publication), "A partial run publishes no completion file");
+        assertEquals(List.of(EVIDENCE), Files.readAllLines(commands), "Publication cannot dispatch pending work");
+        JsonNode accepted = result(run(root, commands, "source", true, ""));
+        JsonNode replay = result(run(root, commands, "source", true, "", true));
+        JsonNode envelope = JSON.readTree(Files.readAllBytes(publication));
+        JsonNode bound = JSON.readTree(envelope.path("payload").asText());
+        assertEquals(replay, bound.path("tuple"), "The complete result is published with the checkpoint envelope");
+        assertEquals(accepted.path("receipts").get(2).path("sha256"), bound.at("/binding/lastReceiptSha256"));
+        assertStages(List.of(), replay.path("executed"), "Publishing the replay repeats no commands");
+        assertEquals(List.of(EVIDENCE, EVALUATE, VERIFY), Files.readAllLines(commands));
     }
 
     @Test
@@ -156,11 +177,15 @@ class LangGraphReleaseRecoveryComponentTest {
     }
 
     private static JsonNode run(Path root, Path commands, String source, boolean resume, String stopAfter) throws Exception {
+        return run(root, commands, source, resume, stopAfter, false);
+    }
+
+    private static JsonNode run(Path root, Path commands, String source, boolean resume, String stopAfter, boolean publishCompletion) throws Exception {
         String module = Objects.requireNonNull(LangGraphReleaseRecoveryComponentTest.class
                 .getResource("/langgraph-shadow/release-recovery.mjs"), "Release recovery module").toExternalForm();
         Path output = Files.createTempFile(root.getParent(), "release-recovery-node-", ".log");
         Process child = new ProcessBuilder("node", "--input-type=module", "-e", SUBPROCESS, module,
-                root.toString(), commands.toString(), source, Boolean.toString(resume), stopAfter)
+                root.toString(), commands.toString(), source, Boolean.toString(resume), stopAfter, Boolean.toString(publishCompletion))
                 .directory(root.getParent().toFile()).redirectErrorStream(true).redirectOutput(output.toFile()).start();
         try {
             child.waitFor();

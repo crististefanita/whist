@@ -528,6 +528,40 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
       - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyRules.java
+  - id: WHIST-0311-CHECKPOINT-REPLAY-EN
+    status: ACTIVE
+    base: ff788a24e9c330170e17748db29edcf77770c4b3
+    expires: 2027-01-13
+    reason: Bind published invocation originals across a verified Governance Kit update and publish the completed LangGraph handoff atomically.
+    proof: 'mvn -o -B -ntp -pl atf-tests,release-tools -am -Dtest=InvocationRecoveryComponentTest,LangGraphReleaseRecoveryComponentTest#publishesOnlyAnAlreadyCompletedReplay -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/plan-published-repair.mjs
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0311-CHECKPOINT-REPLAY-RO
+    status: ACTIVE
+    base: 3ea5b0daa663ebd010eff52b2d905947d7d77c73
+    expires: 2027-01-13
+    reason: Bind published invocation originals across a verified Governance Kit update and publish the completed LangGraph handoff atomically.
+    proof: 'mvn -o -B -ntp -pl atf-tests,release-tools -am -Dtest=InvocationRecoveryComponentTest,LangGraphReleaseRecoveryComponentTest#publishesOnlyAnAlreadyCompletedReplay -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/plan-published-repair.mjs
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - whist-lab-app/app/build.gradle
 ```
 
 </details>
@@ -567,7 +601,7 @@ Native source and validator separation belongs to the [qualification contract](.
 | Identity and parity | Reuse accepted stages, preserve original report and JUnit identities, match the verdict and detect repeated side effects. |
 | Performance | Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |
 
-In 0.30.3, the Windows pilot matched recorded component routing and reused all three accepted verdict stages on the final replay. The remaining coverage and thresholds stay in the table above. [Routing comparison](../../artifacts/0.30.3/reports/diagnostics/langgraph-component-resume.json) · [Verdict receipts](../../artifacts/0.30.3/reports/diagnostics/rag/verdict.json)
+Completed replay publishes an atomic handoff receipt. The 0.31.0 dossier records the three reused stages. [Replay receipt](../../artifacts/0.31.0/reports/diagnostics/rag/complete-recheck.json)
 
 <a id="testchanges-admission-before-collection-preparation"></a>
 

@@ -49,15 +49,9 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 
 **Closed.** The orchestration review binds the original checkpoint, HTML and provenance to the eight corpus methods. The qualified dossier records the decision for each invocation.
 
-| Observation in 0.30.3 | Evidence |
-|---|---|
-| Published evidence | 13 collections carried from 0.30.2. The archive retains the checkpoint, report and provenance for each of the six selected collections. [Originals](../../artifacts/0.30.3/reports/component/invocation-originals.json) |
-| Recovery | 405 individual results retained. 328 invocations executed, including two prior FAIL. A superseded incomplete draft separately repeated 99 PASS. [Selection](../../artifacts/0.30.3/reports/diagnostics/selection-totals.json) · [Interrupted draft](../../artifacts/0.30.3/reports/diagnostics/superseded-draft.json) |
-| Residual scope | The broad orchestration reader selected the corpus fixture for recovery-tool changes. [Reviewed inputs](../../artifacts/0.30.3/reports/diagnostics/handoff-draft-review.json) |
+[Corpus review](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) binds eight methods to their inputs. A Reporting package change selects all eight. A workload edit selects its method. A guide edit carries the originals.
 
-The [corpus invocation review](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) binds the eight named methods to executable inputs. An unrelated recovery diff preserves the eight eligible PASS results. An edit to the workload profile selects its one method.
-
-A Reporting JAR or POM change affects every method because each uses the shared audited assertions. A change to the library guide alone leaves all eight eligible for reuse.
+The 0.31.0 audit records 693 PASS observations repeated after fixture corrections. Published repair evaluates each JUnit ID against its original inventory. [Repeated execution audit](../../artifacts/0.31.0/reports/diagnostics/repeat-execution-audit.json)
 
 [Recovery rules](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) · [Historical investigations](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
 
