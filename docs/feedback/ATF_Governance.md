@@ -464,6 +464,24 @@ testChanges:
       - release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs
       - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
       - whist-lab-app/app/build.gradle
+  - id: WHIST-0304-ASSERTION-CELLS-EN
+    status: ACTIVE
+    base: 84f6116d0461c9397836ace6e0cc298624d4d97a
+    expires: 2027-01-13
+    reason: Qualify apostrophe serialization and preserve the original assertion values in their native checkpoint.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=AndroidUiFlowReportPublisherTest#publishesEachAndroidCheckpointWithStandardUiTablesAndInlineScreenshot -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportAudit.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java
+  - id: WHIST-0304-ASSERTION-CELLS-RO
+    status: ACTIVE
+    base: 1a7a26dfa30631a046e2df078d33945072cbcf04
+    expires: 2027-01-13
+    reason: Qualify apostrophe serialization and preserve the original assertion values in their native checkpoint.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=AndroidUiFlowReportPublisherTest#publishesEachAndroidCheckpointWithStandardUiTablesAndInlineScreenshot -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportAudit.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java
 ```
 
 </details>
