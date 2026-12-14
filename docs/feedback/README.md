@@ -47,14 +47,18 @@ Stable contracts belong to thematic guidelines; each criterion remains open unti
 | WEB-11 | P2 | 78 | Qualify all rank/suit glyphs and access to all 17 cards in Android Chrome with enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 
-## Progress toward 0.30.3
+## Verified progress in 0.30.3
 
 | Criterion | Progress |
 |---|---|
 | RAG-21 | A correction review binds the checkpoint, original report and corrected inventory. Selection covers the corrected method, affected readers and outcomes other than PASS. [Recovery rule](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) |
 | OPS-02 | The 0.30.2 archive binds provenance per collection. Recovery checks the collection receipt against its checkpoint. [Infrastructure](ATF_TestInfrastructure.md#ops-02-preserve-component-evidence-across-continuation) |
 
-APK 0.30.3 qualification is in progress. [Evidence for 0.30.2](../../release/0.30.2/reports/README.md)
+Documentation carried 174 invocations from 0.30.2 and executed 36. After the correction it retained 194 results and executed 16. The qualification carried 13 complete collections from 0.30.2. [Evidence](../../release/0.30.3/reports/README.md)
+
+The CRLF correction stopped an incomplete attempt. Qualification executed 99 PASS invocations from that attempt again. [Attempt comparison](../../release/0.30.3/reports/diagnostics/superseded-draft.json)
+
+OPS-02 remains open for readers with broad input scopes. The orchestration corpus check was selected by recovery changes. Its fixture inputs can be declared directly. [Observed scope](../../release/0.30.3/reports/diagnostics/handoff-draft-review.json)
 
 ## Change ownership
 

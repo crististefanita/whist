@@ -8,7 +8,7 @@ A turn begins with the player’s hand and public plays. The player follows suit
 
 ## Game
 
-- **[Download APK 0.30.2](https://github.com/crististefanita/whist/releases/download/v0.30.2/WhistLab-0.30.2.apk)**
+- **[Download APK 0.30.3](https://github.com/crististefanita/whist/releases/download/v0.30.3/WhistLab-0.30.3.apk)**
 - **[Play on iPhone, Android or desktop](https://crististefanita.github.io/whist/)**
 
 ## Module map

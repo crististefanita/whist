@@ -7,5 +7,5 @@
     "Bind archived invocation captures to the receipt of their collection.",
     "Keep release notes linked to the exact APK, checksum and qualification evidence."
   ],
-  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/release/0.30.3/reports/README.md"
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/b59b8621634a86b3b7457b5d4c8c6d12f96115cc/release/0.30.3/reports/README.md"
 }

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
   "publication": {
-    "state": "QUALIFIED",
+    "state": "PUBLISHED",
     "channel": "TEST",
     "repository": "crististefanita/whist",
     "accessMode": "AUTHENTICATED",
     "targetUrl": "https://github.com/crististefanita/whist/releases/download/v0.30.3/WhistLab-0.30.3.apk",
-    "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/release/0.30.3/reports/README.md"
+    "evidenceUrl": "https://github.com/crististefanita/whist/blob/b59b8621634a86b3b7457b5d4c8c6d12f96115cc/release/0.30.3/reports/README.md"
   },
   "release": {
     "applicationId": "ro.whistlab.app",
@@ -236,6 +236,10 @@
           "androidComponents": {
             "status": "PASS",
             "receipt": "reports/component/source-component-run.json"
+          },
+          "distributionDownload": {
+            "status": "PASS",
+            "receipt": "reports/distribution-verification.json"
           }
         }
       }
@@ -248,12 +252,12 @@
   "integrity": {
     "schemaVersion": 1,
     "kind": "OBSERVED_PAYLOAD_HASHES",
-    "observedUtc": "2026-12-14T07:39:03.498Z",
+    "observedUtc": "2026-12-14T07:43:24.358Z",
     "files": [
       {
         "path": "README.md",
-        "bytes": 263,
-        "sha256": "f86f231d483b6510722cffb0537c0240cf23fed83f9ed36fc7591d17faf3b5f3"
+        "bytes": 654,
+        "sha256": "c6d00679fc637ea45e099046337c39a9e3c2d91a8935e093c81fc45023128c04"
       },
       {
         "path": "WhistLab-0.30.3.apk",
@@ -266,14 +270,19 @@
         "sha256": "52d5369d38ed58a9e9a83407834fb1ee2e1d027e0eedcd57c4d4fbd4bb701d07"
       },
       {
-        "path": "release-notes.template.md",
-        "bytes": 696,
-        "sha256": "6ca805f5befce0a03d0df84c5b6a808cef4e22ffb6052b1a18a98c5cd2f50522"
+        "path": "github-release.json",
+        "bytes": 873,
+        "sha256": "d1926dd41df4f6cf8bc149478a76633106650c927fa9b540815d803304e89745"
+      },
+      {
+        "path": "release-notes.md",
+        "bytes": 720,
+        "sha256": "0f00c5e2b228095131301f9af39191c72b0301b2ce426c596643e77265132ebc"
       },
       {
         "path": "release-presentation.json",
-        "bytes": 461,
-        "sha256": "6323f294a7177b517988a18a6b89ac5916d9a7e0813b0fc8bc0d66c0f9960436"
+        "bytes": 477,
+        "sha256": "e2c7413373ef8d533e14cfbd2aa35d40320c1fa4068fddd348d0d886076ced34"
       },
       {
         "path": "reports/README.md",
@@ -806,6 +815,11 @@
         "sha256": "25b0a20724b62205bfa6e047f72b8b502d2b19fcf21b0661cf5d6ded46b1070e"
       },
       {
+        "path": "reports/diagnostics/apk-crc.txt",
+        "bytes": 29,
+        "sha256": "24978b8b00ee6941439218bf74c362d2a411e2a5a94e746f0ae1b52d30a82de4"
+      },
+      {
         "path": "reports/diagnostics/apk-entry-diff.json",
         "bytes": 621,
         "sha256": "becfc13addf5f0d6bc8ed391bd7ebaf693eeda01963827541db34f625d09a615"
@@ -871,6 +885,26 @@
         "sha256": "319ab4bf591334c58a1c8f6fd81be9371bcb6ef59a03ff7ac2155bb770bfdacf"
       },
       {
+        "path": "reports/diagnostics/rag/01-admit-evidence.json",
+        "bytes": 669,
+        "sha256": "79189b5763b2ced49e4aea33ef0e7fd403c0a7a0c14992394555e8604f1ddbfa"
+      },
+      {
+        "path": "reports/diagnostics/rag/02-evaluate.json",
+        "bytes": 681,
+        "sha256": "bd899495d4e9e4dcad674ba452c59c4732500695aacf829a95f1a2c22fbcfe47"
+      },
+      {
+        "path": "reports/diagnostics/rag/03-verify-verdict.json",
+        "bytes": 693,
+        "sha256": "0806f8f18de27ede83267b94bf752d3ba5c197ee5573b9e6b73082db215a9957"
+      },
+      {
+        "path": "reports/diagnostics/rag/verdict.json",
+        "bytes": 93437,
+        "sha256": "d335caee75be48fa5afbc579d6e2d091cf57d37355bfc0c937f906c802da3169"
+      },
+      {
         "path": "reports/diagnostics/selection-totals.json",
         "bytes": 202872,
         "sha256": "9cd5104f7f17fb2ea773df3cd17490920471b9988e854dffd81b142b71316da6"
@@ -884,6 +918,11 @@
         "path": "reports/diagnostics/superseded-draft.json",
         "bytes": 26495,
         "sha256": "d48df2883d320a92715ced700950302f415e4839dfcf7c8a5295cd30f5f1f479"
+      },
+      {
+        "path": "reports/distribution-verification.json",
+        "bytes": 709,
+        "sha256": "6660bfafee3731b74a7801dc7af82be30cfe4a8fd00ed4d38822be7c785bcdaa"
       },
       {
         "path": "reports/qualification-plan.json",
