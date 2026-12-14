@@ -24,7 +24,8 @@ Whist transmite diagrama și legenda originale către Governance Kit. Titlul poa
 
 Un root greșit, un inventar obligatoriu gol sau un ID obligatoriu neexecutat trebuie să oprească verificarea. O constatare păstrează codul regulii, calea, linia, observația, cerința și remedierea.
 
-Testele locale invocă regulile comune și își păstrează fixture-urile negative. O regulă specifică se adaugă explicit; nu înlocuiește lista obligatorie de reguli comune.
+- Testele locale invocă regulile comune și își păstrează fixture-urile negative.
+- O regulă specifică se adaugă explicit; nu înlocuiește lista obligatorie de reguli comune.
 
 ## Mentenanță
 

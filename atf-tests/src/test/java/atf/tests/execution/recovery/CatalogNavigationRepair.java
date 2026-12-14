@@ -25,6 +25,9 @@ final class CatalogNavigationRepair {
     static final String PROFILE_PATH = "config/atf-catalog-repair-profile.json";
     static final String READER_SEALS_PATH = "config/atf-component-reader-seals.json";
     private static final String GOVERNANCE_ADOPTION = "artifacts/governance-legend-adoption/verification.json";
+    private static final Set<String> DRAFT_LAYOUT_SELECTORS = Set.of(
+            "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+            "atf-tests/tools/catalog-repair-profile.mjs");
 
     record Scope(String sourceSha, String beforeSha, String afterSha, String previousInventory,
                  List<Map<String,String>> changes, Profile profile) {
@@ -220,7 +223,8 @@ final class CatalogNavigationRepair {
         var profile = readProfile(newRoot,after,json);
         var review = json.readTree(Base64.getDecoder().decode(profile.originalBase64())).path("draftCorrection");
         var binding = group==null ? review : review.path("groups").path(group);
-        if (review.path("schemaVersion").asInt()!=1 || group!=null && !binding.path("suite").asText().equals(suite) || oldSha.equals(newSha) || !before.keySet().equals(after.keySet())
+        int schema = review.path("schemaVersion").asInt();
+        if (!Set.of(1,2).contains(schema) || group!=null && !binding.path("suite").asText().equals(suite) || oldSha.equals(newSha) || !before.keySet().equals(after.keySet())
                 || !review.path("previousSourceSha256").asText().equals(oldSha)
                 || !review.path("currentSourceSeal").asText().equals(publishedSourceSeal(after))
                 || !binding.path("checkpointSha256").asText().equals(plan.checkpointSha256())
@@ -230,6 +234,13 @@ final class CatalogNavigationRepair {
         String owner = review.path("owner").asText(), method = review.path("method").asText();
         var rules = binding.path("rules");
         validateRules(rules);
+        if (schema==2) {
+            var changes = layoutChanges(oldRoot,newRoot,before,after,review);
+            byte[] raw = Files.readAllBytes(oldInventory);
+            if (!ComponentCaptureJournal.sha256(raw).equals(oldSha)) throw InvocationRecovery.invalid("DRAFT_CORRECTION_BINDING","");
+            return new Draft(new Profile(rules,profile.originalBase64()),oldSha,newSha,
+                    Base64.getEncoder().encodeToString(raw),changes,group);
+        }
         if (!owner.matches("atf\\.tests\\.governance\\.documentation(?:\\.[\\w$]+)+") || !method.matches("[\\w$]+")
                 || !Profile.contains(review.path("rules").path(owner).path("affected"),method)
                 || group==null && plan.original().stream().noneMatch(row -> row.id().endsWith("/[class:"+owner+"]/[method:"+method+"()]")))
@@ -301,6 +312,68 @@ final class CatalogNavigationRepair {
         byte[] raw = Files.readAllBytes(oldInventory);
         if (!ComponentCaptureJournal.sha256(raw).equals(oldSha)) throw InvocationRecovery.invalid("DRAFT_CORRECTION_BINDING","");
         return new Draft(new Profile(rules,profile.originalBase64()),oldSha,newSha,Base64.getEncoder().encodeToString(raw),List.copyOf(changes),group);
+    }
+
+    private static List<Map<String,String>> layoutChanges(Path oldRoot, Path newRoot, Map<String,String> before,
+                                                            Map<String,String> after, JsonNode review) throws IOException {
+        var documents = review.path("layoutEdits");
+        var updates = review.path("selectorUpdates");
+        if (!documents.isObject() || documents.isEmpty() || !updates.isObject())
+            throw InvocationRecovery.invalid("DRAFT_LAYOUT_SCOPE","");
+        var changed = new java.util.HashSet<String>();
+        var changes = new ArrayList<Map<String,String>>();
+        for (var entry : before.entrySet()) {
+            String name = entry.getKey(), old = entry.getValue(), fresh = after.get(name);
+            if (old.equals(fresh)) continue;
+            changed.add(name);
+            var change = new java.util.LinkedHashMap<>(Map.of("path",name,"previousSha256",old,
+                    "currentSha256",fresh,"scope","REVIEWED_GOVERNANCE_INPUT"));
+            if (documents.has(name) && name.matches("(?:docs|lib)/[\\w./-]+\\.md")) {
+                String source = SourceRepairSelection.verifiedSource(oldRoot,name,old);
+                String target = SourceRepairSelection.verifiedSource(newRoot,name,fresh);
+                if (!reflow(source,documents.path(name)).equals(target))
+                    throw InvocationRecovery.invalid("DRAFT_LAYOUT_CONTENT",name);
+                change.put("beforeBase64",Base64.getEncoder().encodeToString(source.getBytes(StandardCharsets.UTF_8)));
+            } else if (DRAFT_LAYOUT_SELECTORS.contains(name)) {
+                var update = updates.path(name);
+                if (!update.path("previousSha256").asText().equals(old) || !update.path("currentSha256").asText().equals(fresh))
+                    throw InvocationRecovery.invalid("DRAFT_LAYOUT_SELECTOR",name);
+            } else if (!Set.of(PROFILE_PATH,READER_SEALS_PATH,"config/documentation-editions.json").contains(name)) {
+                throw InvocationRecovery.invalid("DRAFT_LAYOUT_SCOPE",name);
+            }
+            changes.add(Map.copyOf(change));
+        }
+        for (var declarations : List.of(documents,updates))
+            for (var names = declarations.fieldNames(); names.hasNext();) {
+                String name = names.next();
+                if (!changed.contains(name)) throw InvocationRecovery.invalid("DRAFT_LAYOUT_SCOPE",name);
+            }
+        return List.copyOf(changes);
+    }
+
+    private static String reflow(String source, JsonNode edits) throws IOException {
+        if (!edits.isArray() || edits.isEmpty()) throw InvocationRecovery.invalid("DRAFT_LAYOUT_EDITS","");
+        String newline = source.contains("\r\n") ? "\r\n" : "\n";
+        var lines = new ArrayList<>(List.of(source.split(java.util.regex.Pattern.quote(newline),-1)));
+        for (var edit : edits) {
+            var previous = edit.path("line");
+            var items = edit.path("items");
+            var points = new ArrayList<String>();
+            if (!previous.isTextual() || !items.isArray() || items.size()<2)
+                throw InvocationRecovery.invalid("DRAFT_LAYOUT_EDITS","");
+            for (var item : items) {
+                if (!item.isTextual() || !item.asText().matches("\\S(?:[^\\r\\n]*\\S)?"))
+                    throw InvocationRecovery.invalid("DRAFT_LAYOUT_EDITS","");
+                points.add(item.asText());
+            }
+            String line = previous.asText();
+            int position = lines.indexOf(line);
+            if (position<0 || position!=lines.lastIndexOf(line) || !line.equals(String.join(" ",points))
+                    || line.matches("^[#>|-].*") || line.contains("`"))
+                throw InvocationRecovery.invalid("DRAFT_LAYOUT_EDITS","");
+            lines.set(position,String.join(newline,points.stream().map(point -> "- "+point).toList()));
+        }
+        return String.join(newline,lines);
     }
 
     private static List<String> outsideTestBody(String source, String owner, String method) throws IOException {

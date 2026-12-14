@@ -309,9 +309,12 @@ flowchart LR
 
 Un selector de director detectează adăugările și eliminările. Dosarul consemnează căile afectate lângă fiecare decizie, înainte de pornirea JUnit.
 
-Rulează [planificatorul invocărilor publicate](../../../atf-tests/tools/plan-published-repair.mjs) cu inventarele sursei și catalogului, cele două arhive extrase și un director extern de ieșire. Revizuiește deciziile pe invocare înainte de a adopta profilul propus.
+- Rulează [planificatorul invocărilor publicate](../../../atf-tests/tools/plan-published-repair.mjs) cu inventarele sursei și catalogului, cele două arhive extrase și un director extern de ieșire.
+- Revizuiește deciziile pe invocare înainte de a adopta profilul propus.
 
-O colecție preluată își păstrează amprentele originale. Profilul indică arhiva care deține checkpointul. Trecerea Governance Kit cere recipisa ambelor ediții și hash-urile JAR/POM. Alte schimbări de biblioteci blochează această reluare.
+- O colecție preluată își păstrează amprentele originale.
+- Profilul indică arhiva care deține checkpointul.
+- Trecerea Governance Kit cere recipisa ambelor ediții și hash-urile JAR/POM. Alte schimbări de biblioteci blochează această reluare.
 
 <a id="select-invocations-after-a-catalog-navigation-repair"></a>
 

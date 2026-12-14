@@ -6,6 +6,10 @@ export const catalogRepairProfilePath = 'config/atf-catalog-repair-profile.json'
 const suite = 'atf.tests.suites.components.AtfDocumentationComponentSuite';
 const excluded = new Set([catalogRepairProfilePath,'config/documentation-editions.json','config/atf-component-reader-seals.json']);
 const repairSources = new Set(['SourceRepairSelection.java','CatalogNavigationRepair.java']);
+const draftLayoutSelectors = new Set([
+  'atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java',
+  'atf-tests/tools/catalog-repair-profile.mjs'
+]);
 const validNames = values => Array.isArray(values) && values.every(value=>typeof value==='string' && /^[\w$]+$/u.test(value))
   && new Set(values).size===values.length;
 
@@ -126,20 +130,24 @@ export function readDraftCorrection(bytes, original, source, checkpointSha256, r
   const review = document.draftCorrection;
   const prior = original.sourceContext, current = source.provenance.value;
   const binding=group ? review?.groups?.[group] : review;
-  if (review?.schemaVersion!==1 || (group ? binding?.suite : document.suite)!==original.suite
+  if (![1,2].includes(review?.schemaVersion) || (group ? binding?.suite : document.suite)!==original.suite
       || prior?.releaseFingerprint!==current.releaseFingerprint || prior?.includeReleasePayload!==true || current.includeReleasePayload!==true
       || digest(previousInventory)!==prior.sourceFingerprint
       || review.previousSourceSha256!==prior.sourceFingerprint || review.currentSourceSeal!==publishedSourceSeal(source.sourceSet)
       || binding.checkpointSha256!==checkpointSha256 || binding.reportSha256!==reportSha256)
     throw Error('COMPONENT_DRAFT_CORRECTION_BINDING');
   validateRules(binding.rules);
+  const before=componentInputMap(JSON.parse(previousInventory));
+  const after=source.sourceSet;
+  if (before.size!==after.size || [...before.keys()].some(path=>!after.has(path))) throw Error('COMPONENT_DRAFT_CORRECTION_DIFF');
+  if (review.schemaVersion===2) {
+    verifyLayoutChanges(review,changes,before,after);
+    return {suite:original.suite,rules:binding.rules};
+  }
   if (!/^atf\.tests\.governance\.documentation(?:\.[\w$]+)+$/u.test(review.owner ?? '')
       || !review.rules[review.owner]?.affected.includes(review.method)
       || !group && !original.invocations.some(row=>row.id.endsWith('/[class:'+review.owner+']/[method:'+review.method+'()]')))
     throw Error('COMPONENT_DRAFT_CORRECTION_OWNER');
-  const before=componentInputMap(JSON.parse(previousInventory));
-  const after=source.sourceSet;
-  if (before.size!==after.size || [...before.keys()].some(path=>!after.has(path))) throw Error('COMPONENT_DRAFT_CORRECTION_DIFF');
   const declaration='atf-tests/src/test/java/'+review.owner.replaceAll('.','/')+'.java';
   const allowed=new Set([declaration,catalogRepairProfilePath,'config/atf-component-reader-seals.json','config/documentation-editions.json']);
   const controls='docs/feedback/ATF_Governance.md';
@@ -155,6 +163,41 @@ export function readDraftCorrection(bytes, original, source, checkpointSha256, r
       || changes.some(row=>!changed.includes(row.path) || row.previousSha256!==before.get(row.path)))
     throw Error('COMPONENT_DRAFT_CORRECTION_DIFF');
   return {suite:original.suite,rules:binding.rules};
+}
+
+function verifyLayoutChanges(review, changes, before, after) {
+  const bad=path=>{throw Error('COMPONENT_DRAFT_LAYOUT: '+path);};
+  const {layoutEdits,selectorUpdates}=review;
+  const record=value=>value && typeof value==='object' && !Array.isArray(value);
+  if(!record(layoutEdits) || !Object.keys(layoutEdits).length || !record(selectorUpdates)) bad('scope');
+  const exact=[...before.keys()].filter(path=>before.get(path)!==after.get(path));
+  const paths=new Map(changes.map(row=>[row.path,row]));
+  if(paths.size!==changes.length || paths.size!==exact.length
+      || [...Object.keys(layoutEdits),...Object.keys(selectorUpdates)].some(path=>!paths.has(path))) bad('scope');
+  for(const path of exact) {
+    const row=paths.get(path);
+    if(row?.previousSha256!==before.get(path) || row?.currentSha256!==after.get(path)) bad(path);
+    if(Object.hasOwn(layoutEdits,path) && /^(?:docs|lib)\/[\w./-]+\.md$/u.test(path)) {
+      const original=Buffer.from(row.beforeBase64??'','base64');
+      if(digest(original)!==row.previousSha256) bad(path);
+      const source=original.toString('utf8');
+      const newline=source.includes('\r\n')?'\r\n':'\n';
+      const lines=source.split(newline);
+      const edits=layoutEdits[path];
+      if(!Array.isArray(edits)||!edits.length) bad(path);
+      for(const {line,items} of edits) {
+        const index=lines.indexOf(line);
+        if(index<0 || index!==lines.lastIndexOf(line) || !Array.isArray(items) || items.length<2
+            || items.some(item=>typeof item!=='string' || !/^\S(?:[^\r\n]*\S)?$/u.test(item))
+            || line!==items.join(' ') || /^[#>|-]/u.test(line) || line.includes('`')) bad(path);
+        lines[index]=items.map(item=>'- '+item).join(newline);
+      }
+      if(digest(lines.join(newline))!==row.currentSha256) bad(path);
+    } else if(draftLayoutSelectors.has(path)) {
+      const update=selectorUpdates[path];
+      if(update?.previousSha256!==row.previousSha256 || update?.currentSha256!==row.currentSha256) bad(path);
+    } else if(!excluded.has(path)) bad(path);
+  }
 }
 
 export function catalogRepairDecision(profile,row) {

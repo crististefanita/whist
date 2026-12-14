@@ -47,9 +47,13 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 ## OPS-02 Păstrează dovezile componentelor între continuări
 
-**Închis.** Revizia de orchestrare leagă checkpointul original, raportul HTML și proveniența de cele opt metode ale corpusului. Dosarul de calificare consemnează decizia pentru fiecare invocare.
+- **Închis.** Revizia de orchestrare leagă checkpointul original, raportul HTML și proveniența de cele opt metode ale corpusului.
+- Dosarul de calificare consemnează decizia pentru fiecare invocare.
 
-[Revizia corpusului](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) leagă opt metode de intrările lor. Schimbarea pachetului Reporting le selectează pe toate opt. Editarea profilului selectează metoda lui. Editarea ghidului preia originalele.
+- [Revizia corpusului](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) leagă opt metode de intrările lor.
+- Schimbarea pachetului Reporting le selectează pe toate opt.
+- Editarea profilului selectează metoda lui.
+- Editarea ghidului preia originalele.
 
 Auditul 0.31.0 consemnează 693 de PASS repetate după corecția fixturelor. Reluarea publicată verifică fiecare ID JUnit față de inventarul lui original. [Auditul relansărilor](../../artifacts/0.31.0/reports/diagnostics/repeat-execution-audit.json)
 
