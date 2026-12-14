@@ -61,7 +61,8 @@ testChanges:
     status: ACTIVE
     base: 61c42f6d3fe8e6e9d8749056d35172ce5112fda4
     expires: 2027-01-13
-    reason: Verify the physical producer package selected by Whist.
+    reason: >-
+      Verifică pachetul distribuit pe care îl selectează Whist.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - pom.xml
@@ -69,7 +70,8 @@ testChanges:
     status: ACTIVE
     base: 32890c22684ef37ca1cd9440b2931d69dc094a83
     expires: 2027-01-13
-    reason: Verifică perechea distribuită și compatibilitatea lansatorului care probează ediția română.
+    reason: >-
+      Verifică perechea distribuită și compatibilitatea lansatorului care probează ediția română.
     proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest,ReleasePresentationGovernanceTest#currentPublisherNotesUseTheCanonicalValidatorAndRetainTheAuditLink -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - pom.xml

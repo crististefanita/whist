@@ -14,9 +14,9 @@ Reporting publică datele, comparațiile și verdictul callerului în Extent/fal
 
 ## Pachetul Reporting adoptat
 
-[JAR-ul](atf-reporting-1.0.0-j34.jar) și [POM-ul](atf-reporting-1.0.0-j34.pom) se distribuie împreună. [Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j34/README.md) le leagă de sursă și de testele native.
+JAR-ul și POM-ul se distribuie împreună. [Recipisa consumatorului](../artifacts/reporting-adoption/verification.json) identifică versiunea, sursa, hash-urile și verificările pe pachet.
 
-Build-ul proiectului selectează această versiune. Vezi [verificarea consumatorului](../artifacts/reporting-j34/README.md).
+[Dosarul adoptării](../artifacts/reporting-adoption/README.md) descrie aria verificată.
 
 ## Exemplu minim
 

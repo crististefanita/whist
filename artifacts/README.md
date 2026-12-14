@@ -40,7 +40,7 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 
 ## Adoptarea bibliotecilor
 
-[Reporting j34](reporting-j34/README.md) păstrează verificarea pachetului folosit de Whist, cu sursa și hash-urile originale.
+[Adoptarea Reporting](reporting-adoption/README.md) păstrează verificarea pachetului folosit de Whist, cu sursa și hash-urile originale.
 
 ## Rapoarte CI
 
