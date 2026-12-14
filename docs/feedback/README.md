@@ -22,11 +22,6 @@ Use this index to find open work and its acceptance evidence. [Current release d
 
 Scores from 1–100 express priority. Each row links to the register that holds its closure criterion.
 
-### Offline work
-
-| ID | Priority | Score | ToDo remaining and short closing criterion |
-|---|---:|---:|---|
-
 ### Acceptance and research gates
 
 | ID | Priority | Score | ToDo remaining and short closing criterion |
@@ -46,9 +41,22 @@ Scores from 1–100 express priority. Each row links to the register that holds 
 | WEB-11 | P2 | 78 | Qualify all rank/suit glyphs and access to all 17 cards in Android Chrome with enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 
-## Verified progress in 0.30.3
+## Verified progress in 0.31.0
 
-13 collections retained their published evidence. The documentation correction retained 194 of 210 results. LangGraph resumed a completed verdict with zero stage commands. [Qualification dossier](../../artifacts/0.30.3/reports/README.md)
+| Evidence | Result |
+| --- | --- |
+| OPS-02 | 8 methods affected by the Reporting upgrade. The editorial probe selects zero AI launches. [Decisions](../../artifacts/0.31.0/reports/diagnostics/corpus-invocation-review.json) · [Editorial probe](../../artifacts/0.31.0/reports/diagnostics/corpus-selector-proof.json) |
+| Documentation | 0 observations carried, 210 invocations executed. [Selection](../../artifacts/0.31.0/reports/diagnostics/selection-totals.json) |
+| Android | 7 native receipts readmitted after qualification corrections. [Readmission](../../artifacts/0.31.0/reports/diagnostics/e2e-readmission-proof-current.json) |
+| RAG-21 | 3 receipts carried with zero stage commands on completed replay. [Replay](../../artifacts/0.31.0/reports/diagnostics/rag/complete-recheck.json) |
+
+The changed Reporting inventory blocked invocation-level reuse from 0.30.3. The fixture correction reselected 693 PASS results from the preceding batch. [Repeated execution audit](../../artifacts/0.31.0/reports/diagnostics/repeat-execution-audit.json)
+
+[Qualification dossier](../../artifacts/0.31.0/reports/README.md)
+
+
+[Evidence from 0.30.3](../../artifacts/0.30.3/reports/README.md)
+
 
 ## Change ownership
 

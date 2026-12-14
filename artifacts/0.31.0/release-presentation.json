@@ -7,5 +7,5 @@
     "Reopen an accepted LangGraph verdict without starting the graph or repeating stage commands.",
     "Keep release notes linked to the exact APK, checksum and qualification evidence."
   ],
-  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.31.0/reports/README.md"
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/75ba01928b6ed4752b3201eb1429c73583113a9c/artifacts/0.31.0/reports/README.md"
 }

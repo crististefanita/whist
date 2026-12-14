@@ -8,18 +8,18 @@ The [Web test dossier](WEB/README.md) has its own reports, publication snapshot 
 
 ## Current version
 
-[0.30.3 — Android release](0.30.3/README.md) is published; the APK download and checksum passed complete verification.
+[0.31.0 — Android release](0.31.0/README.md) is published; the APK download and checksum passed complete verification.
 
 ## Previous version
 
-[0.30.2 — Android release and evidence](0.30.2/README.md) is the immediately preceding published edition.
+[0.30.3 — Android release and evidence](0.30.3/README.md) is the immediately preceding published edition.
 
 ## Available versions
 
 | Version | State | Dossier |
 |---|---|---|
-| 0.30.3 | Published; APK and checksum verified | [APK and evidence](0.30.3/README.md) |
-| 0.30.2 | Previous published edition | [APK and evidence](0.30.2/README.md) |
+| 0.31.0 | Published; APK and checksum verified | [APK and evidence](0.31.0/README.md) |
+| 0.30.3 | Previous published edition | [APK and evidence](0.30.3/README.md) |
 
 ## Publication and verification
 
@@ -29,10 +29,10 @@ Preparation, qualification and publication follow the [RAG process](../docs/test
 
 | What to verify | Evidence for the current Android release |
 |---|---|
-| Download and identity | [Signed APK and release notes](0.30.3/README.md) · [SHA-256](0.30.3/WhistLab-0.30.3.apk.sha256) · [Download receipt](0.30.3/reports/distribution-verification.json) · [Release manifest](0.30.3/release-validation.json) |
-| Component behavior | [Component collection table](0.30.3/reports/README.md#component-collections) records the route, invocation count and Extent report for each suite. |
-| Actual Android interaction | [Profile recovery](https://github.com/crististefanita/whist/blob/6d0e9f84466807bded895d9b16e0864a106cd54b/release/0.30.1/reports/README.md) · [Seven signed flows](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/README.md). |
-| What qualified the release | [Full audit index](0.30.3/reports/README.md) · [RAG plan](0.30.3/reports/qualification-plan.json) · [Source input manifest](0.30.3/reports/apk-inputs.json) |
+| Download and identity | [Signed APK and release notes](0.31.0/README.md) · [SHA-256](0.31.0/WhistLab-0.31.0.apk.sha256) · [Download receipt](0.31.0/reports/distribution-verification.json) · [Release manifest](0.31.0/release-validation.json) |
+| Component behavior | [Component collection table](0.31.0/reports/README.md#component-collections) records the route, invocation count and Extent report for each suite. |
+| Actual Android interaction | [7 flows on the signed APK](0.31.0/reports/qualification-plan.json) on API 28. |
+| What qualified the release | [Full audit index](0.31.0/reports/README.md) · [RAG plan](0.31.0/reports/qualification-plan.json) · [Source input manifest](0.31.0/reports/apk-inputs.json) |
 
 The [test strategy](../docs/testing/README.md) applies to every edition. This dossier records the signed build and its admitted evidence. Later source checks have their own execution receipts.
 
@@ -41,6 +41,8 @@ The [test strategy](../docs/testing/README.md) applies to every edition. This do
 ## Library adoption
 
 [Reporting adoption](reporting-adoption/README.md) retains the verification of the package Whist consumes, with its original source and digests.
+
+[Governance Kit adoption](governance-legend-adoption/README.md) preserves the legend verification and g20 package identity.
 
 ## CI reports
 
