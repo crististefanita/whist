@@ -314,7 +314,8 @@ Un selector de director detectează adăugările și eliminările. Dosarul conse
 
 - O colecție preluată își păstrează amprentele originale.
 - Profilul indică arhiva care deține checkpointul.
-- Trecerea Governance Kit cere recipisa ambelor ediții și hash-urile JAR/POM. Alte schimbări de biblioteci blochează această reluare.
+- Trecerea Governance Kit cere recipisa ambelor ediții și hash-urile JAR/POM.
+- Alte schimbări de biblioteci blochează această reluare.
 
 <a id="select-invocations-after-a-catalog-navigation-repair"></a>
 
