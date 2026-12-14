@@ -439,7 +439,7 @@ testChanges:
 
 ## Descărcarea prin browser
 
-[Contractul distribuției](../platform/ATF_AndroidDelivery.md#verificări-automate-ale-distribuției) separă proba API, descărcarea efectivă din browser și accesul anonim. Verificarea browserului și hash-ul fișierului primit se consemnează în [dosarul versiunii active](../../release/README.md).
+[Contractul distribuției](../platform/ATF_AndroidDelivery.md#verificări-automate-ale-distribuției) separă proba API, descărcarea efectivă din browser și accesul anonim. Verificarea browserului și hash-ul fișierului primit se consemnează în [dosarul versiunii active](../../artifacts/README.md).
 
 | Prioritate | Lacună delimitată | Criteriu de închidere |
 |---|---|---|
@@ -471,7 +471,7 @@ Separarea sursei native de validator aparține [contractului de calificare](../t
 | Identitate și paritate | Reutilizați etapele admise, păstrați identitățile originale ale rapoartelor și ale rezultatelor JUnit, obțineți același verdict și detectați repetarea efectelor secundare. |
 | Performanță | Atingeți [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |
 
-În 0.30.3, pilotul Windows a reprodus rutarea componentelor și a preluat toate cele trei etape ale verdictului la reluarea finală. Acoperirea și pragurile rămase sunt în tabelul de mai sus. [Comparația rutelor](../../release/0.30.3/reports/diagnostics/langgraph-component-resume.json) · [Recipisele verdictului](../../release/0.30.3/reports/diagnostics/rag/verdict.json)
+În 0.30.3, pilotul Windows a reprodus rutarea componentelor și a preluat toate cele trei etape ale verdictului la reluarea finală. Acoperirea și pragurile rămase sunt în tabelul de mai sus. [Comparația rutelor](../../artifacts/0.30.3/reports/diagnostics/langgraph-component-resume.json) · [Recipisele verdictului](../../artifacts/0.30.3/reports/diagnostics/rag/verdict.json)
 
 <a id="testchanges-admission-before-collection-preparation"></a>
 
@@ -1293,6 +1293,169 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - whist-lab-app/app/build.gradle
+```
+
+</details>
+
+## Controlul mutării catalogului
+
+<details>
+<summary><strong>Dovada tehnică pe baza revizuită</strong></summary>
+
+```yaml
+testChanges:
+  - id: ARTIFACT-CATALOG-20261214-EN
+    status: ACTIVE
+    base: 9acefb17612476581c40e575a9aec61b09dc9af0
+    expires: 2027-01-13
+    reason: >-
+      Align the published catalog path with the artifacts perimeter. Verify the current catalog and preserve hash-bound evidence reached through historical Git references. Update the qualification snapshot and reader policy for the relocated catalog.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes+theOldCatalogDirectoryCannotReappearEvenWhenEmpty,ReleaseCommitEvidenceComponentTest#gitLinkBindsTheIndexManifestAndExactReportBytes -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes
+        - atf.tests.governance.documentation.release.handoff.ReleaseCommitEvidenceComponentTest#gitLinkBindsTheIndexManifestAndExactReportBytes
+      negative:
+        - atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest#theOldCatalogDirectoryCannotReappearEvenWhenEmpty
+    paths:
+      - atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentAggregateAcceptanceTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactCatalog.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactLayoutGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseCatalogPresentation.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseHandoffState.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/download/DownloadSelectionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/download/PublishedApkDownloadAcceptanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidenceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/ApkIntegrity.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/fixture/ReleaseFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagCandidateFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagComponentEvidenceFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagGithubEvidenceFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagGithubComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/reporting/ReleaseSuiteReportingGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeReviewComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/PrimaryBranchGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneRules.java
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/component-maven-reuse.test.mjs
+      - atf-tests/tools/component-proof-compiler-reuse.test.mjs
+      - atf-tests/tools/component-qualification-context.mjs
+      - atf-tests/tools/component-qualification-context.test.mjs
+      - atf-tests/tools/component-source-check.test.mjs
+      - atf-tests/tools/documentation-editions.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/github-retention-seal.test.mjs
+      - atf-tests/tools/local-release-sync.test.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/publish-github-release.test.mjs
+      - atf-tests/tools/release-documentation-provenance.test.mjs
+      - atf-tests/tools/release-metadata-preflight.test.mjs
+      - atf-tests/tools/release-version.test.mjs
+      - atf-tests/tools/snapshot-io.test.mjs
+      - atf-tests/tools/source-language.mjs
+      - atf-tests/tools/verify-release-git-snapshot.mjs
+      - atf-tests/tools/visual-contracts.test.mjs
+      - atf-tests/tools/web-release-dossier.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/config/release-platform-rag-policy.json
+      - release-tools/scripts/Resolve-ReleaseToolsProject.ps1
+      - release-tools/src/main/java/atf/release/tools/ReleaseProjectRoot.java
+      - release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseProjectRootComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseToolsScriptBoundaryComponentTest.java
+      - scripts/AtfQualificationSnapshot.ps1
+  - id: ARTIFACT-CATALOG-20261214-RO
+    status: ACTIVE
+    base: cab1c9bfda0f131b56eb9a9d588070819394f1b2
+    expires: 2027-01-13
+    reason: >-
+      Align the published catalog path with the artifacts perimeter. Verify the current catalog and preserve hash-bound evidence reached through historical Git references. Update the qualification snapshot and reader policy for the relocated catalog.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes+theOldCatalogDirectoryCannotReappearEvenWhenEmpty,ReleaseCommitEvidenceComponentTest#gitLinkBindsTheIndexManifestAndExactReportBytes -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes
+        - atf.tests.governance.documentation.release.handoff.ReleaseCommitEvidenceComponentTest#gitLinkBindsTheIndexManifestAndExactReportBytes
+      negative:
+        - atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest#theOldCatalogDirectoryCannotReappearEvenWhenEmpty
+    paths:
+      - atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentAggregateAcceptanceTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactCatalog.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactLayoutGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseCatalogPresentation.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseHandoffState.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/download/DownloadSelectionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/download/PublishedApkDownloadAcceptanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidenceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/ApkIntegrity.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/fixture/ReleaseFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagCandidateFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagComponentEvidenceFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagGithubEvidenceFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagGithubComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/reporting/ReleaseSuiteReportingGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeReviewComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/PrimaryBranchGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneRules.java
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/component-maven-reuse.test.mjs
+      - atf-tests/tools/component-proof-compiler-reuse.test.mjs
+      - atf-tests/tools/component-qualification-context.mjs
+      - atf-tests/tools/component-qualification-context.test.mjs
+      - atf-tests/tools/component-source-check.test.mjs
+      - atf-tests/tools/documentation-editions.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/github-retention-seal.test.mjs
+      - atf-tests/tools/local-release-sync.test.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/publish-github-release.test.mjs
+      - atf-tests/tools/release-documentation-provenance.test.mjs
+      - atf-tests/tools/release-metadata-preflight.test.mjs
+      - atf-tests/tools/release-version.test.mjs
+      - atf-tests/tools/snapshot-io.test.mjs
+      - atf-tests/tools/source-language.mjs
+      - atf-tests/tools/verify-release-git-snapshot.mjs
+      - atf-tests/tools/visual-contracts.test.mjs
+      - atf-tests/tools/web-release-dossier.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/config/release-platform-rag-policy.json
+      - release-tools/scripts/Resolve-ReleaseToolsProject.ps1
+      - release-tools/src/main/java/atf/release/tools/ReleaseProjectRoot.java
+      - release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseProjectRootComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseToolsScriptBoundaryComponentTest.java
+      - scripts/AtfQualificationSnapshot.ps1
 ```
 
 </details>

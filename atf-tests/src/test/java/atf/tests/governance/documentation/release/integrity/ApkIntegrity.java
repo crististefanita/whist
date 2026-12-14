@@ -16,7 +16,7 @@ final class ApkIntegrity {
         Path apk = folder.resolve(name);
         require(Files.isRegularFile(apk) && !Files.isSymbolicLink(apk)
                 && apk.toRealPath().getParent().equals(folder.toRealPath())
-                && folder.toRealPath().startsWith(project.resolve("release").toRealPath()), "APK-FILE", apk);
+                && folder.toRealPath().startsWith(project.resolve("artifacts").toRealPath()), "APK-FILE", apk);
         long bytes = integer(release, "apkBytes");String expected = digest(release, "apkSha256");
         try { ApkPayload.verify(apk, bytes, expected); }
         catch (IOException invalid) { throw new IOException("RELEASE-INTEGRITY-" + invalid.getMessage(), invalid); }

@@ -445,7 +445,7 @@ class ReleaseRagProvenanceComponentTest {
 
     @Test void aNewCandidateCannotReuseGovernanceFromADifferentReleaseInventory() throws Exception {
         RagCandidateFixture fixture = create(temporary);
-        Path added = fixture.project().resolve("release/added.json");
+        Path added = fixture.project().resolve("artifacts/added.json");
         Files.writeString(added, "{}");
         AuditedAssertions.assertEquals(2, evaluate(fixture, fixture.output()));
         JsonNode verdict = JSON.readTree(fixture.output().toFile());
@@ -454,7 +454,7 @@ class ReleaseRagProvenanceComponentTest {
         AuditedAssertions.assertEquals("INVALID", componentDecision(verdict, "atf-tests"));
         AuditedAssertions.assertEquals("MATCH", componentDecision(verdict, "atf-validation"));
         AuditedAssertions.assertTrue(details(verdict, "COMPONENT_SOURCE_BINDING").stream()
-                .anyMatch(value -> value.contains("COMPONENT_RELEASE_SNAPSHOT_CHANGED") && value.contains("release/added.json")));
+                .anyMatch(value -> value.contains("COMPONENT_RELEASE_SNAPSHOT_CHANGED") && value.contains("artifacts/added.json")));
     }
 
     @Test void aMissingApplicationExtentGroupCannotBeReplacedByTheGovernanceSuite() throws Exception {

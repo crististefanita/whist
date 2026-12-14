@@ -75,7 +75,7 @@ test('two-part local delivery reconstructs Git and projects only the current ver
   const f = await checkout(t, {version: '0.22'});
   const proof = await verifyGitSnapshot(f);
   assert.equal(proof.status, 'PASS');
-  const stagingParent = path.dirname(f.repository), destination = path.join(stagingParent, 'release');
+  const stagingParent = path.dirname(f.repository), destination = path.join(stagingParent, 'artifacts');
   const result = await syncLocalRelease({...f, proof, stagingParent, destination});
   assert.equal(result.status, 'SYNCED');
   assert.deepEqual((await fs.readdir(destination)).sort(), ['0.22', 'README.md', 'index.json']);

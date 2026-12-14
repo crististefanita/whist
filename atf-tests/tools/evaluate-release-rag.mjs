@@ -19,7 +19,7 @@ import {sourceCheckFiles, verifyDocumentationDrift} from './component-source-che
 import {deriveReleaseTestScope, isOnlyAndroidVersionChange} from './release-test-scope.mjs';
 import {readVisualContractSources} from './visual-contract-sources.mjs';
 import {catalogVersions, expectedEdition, githubRetentionPolicy, githubRetentionProblems} from './github-release-retention.mjs';
-import {commitId} from './git-snapshot-blobs.mjs';
+import {catalogPathOf, catalogPrefix, commitId} from './git-snapshot-blobs.mjs';
 import {verifyPublishedGithubDossiers} from './release-git-payload.mjs';
 import {documentationEditionsPolicy, matchesDocumentationEditionsPolicy, verifyReviewedDocumentation} from './documentation-editions.mjs';
 
@@ -79,7 +79,10 @@ export function verifyReleaseInputs(origin, document) {
     throw Error('COMPONENT_RELEASE_SNAPSHOT_BINDING');
   }
   const files = componentInputMap(document.value);
-  if (!files.has('release/index.json') || [...files.keys()].some(file => !file.startsWith('release/'))) {
+  let catalog;
+  try { catalog = catalogPathOf(files); }
+  catch { throw Error('COMPONENT_RELEASE_SNAPSHOT_INVENTORY'); }
+  if ([...files.keys()].some(file => !file.startsWith(catalogPrefix(catalog)))) {
     throw Error('COMPONENT_RELEASE_SNAPSHOT_INVENTORY');
   }
   origin.qualificationContext = verifyQualificationContext(origin, document);
@@ -294,7 +297,7 @@ function citation(file, sha256, jsonPointer = null, line = null) {
 
 const scopePolicy = {
   selectionEntrypoint: 'atf-tests/tools/plan-release-tests.mjs',
-  baseline: 'release/index.json',
+  baseline: 'artifacts/index.json',
   sourceDiff: 'sha256-path-inventory',
   recomputedAtEvaluation: true,
   changedFlowRequiresSelectedE2e: true,
@@ -307,8 +310,8 @@ const scopePolicy = {
 
 export async function verifyGovernanceReleaseSnapshot(project, inputs) {
   if (!inputs) throw Error('COMPONENT_RELEASE_SNAPSHOT_REQUIRED');
-  const releaseRoot = path.dirname(await regularFile(project, 'release/index.json'));
-  const paths = (await inventory(releaseRoot)).map(file => 'release/' + file);
+  const releaseRoot = path.dirname(await regularFile(project, 'artifacts/index.json'));
+  const paths = (await inventory(releaseRoot)).map(file => 'artifacts/' + file);
   const differences = summarizeListDiff([...inputs.keys()], paths, 'receipt', 'catalog');
   if (differences.length) throw Error('COMPONENT_RELEASE_SNAPSHOT_CHANGED: ' + differences.join(', '));
   for (const [file, expected] of inputs) {
@@ -336,7 +339,7 @@ async function readTestScope(project, source, version, candidateInputs, policy, 
   const baselineVersion = index >= 0 ? versions[index + 1] : newer ? currentVersion : undefined;
   if (!baselineVersion) throw Error('MISSING_BASELINE_FOR_VERSION:' + version);
 
-  const directory = `release/${baselineVersion}/`;
+  const directory = `artifacts/${baselineVersion}/`;
   const baselineFile = directory + 'release-validation.json';
   const baselineDoc = await strictJson(await regularFile(project, baselineFile));
   const baseline = baselineDoc.value;
@@ -401,7 +404,7 @@ export async function loadGithubRetentionCatalog(project) {
   const versions = catalogVersions(catalog.value);
   const editions = [], evidence = [catalog.citation];
   for (const version of versions) {
-    const manifest = await read('release/' + version + '/release-validation.json');
+    const manifest = await read('artifacts/' + version + '/release-validation.json');
     editions.push(expectedEdition(version, manifest.value));
     evidence.push(manifest.citation);
   }
@@ -461,7 +464,7 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
       && (!releaseVersionAtLeast(manifest.release?.versionName ?? '0.0.0', '0.21.10')
         || policy.localReleaseProjection?.entrypoint === 'atf-tests/tools/verify-release-git-snapshot.mjs'
           && policy.localReleaseProjection?.requiredOption === '--local-release'
-          && policy.localReleaseProjection?.directory === 'release'
+          && policy.localReleaseProjection?.directory === 'artifacts'
           && policy.localReleaseProjection?.onlyCurrentPublishedVersion === true
           && policy.localReleaseProjection?.cleanupRequiresVerifiedProjection === true)
       && policy.ragEvaluator?.entrypoint === 'atf-tests/tools/evaluate-release-rag.mjs'

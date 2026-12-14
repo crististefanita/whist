@@ -105,7 +105,7 @@ function verifyCatalogRepair(receipt,original,source) {
   const changes=[...before.keys()].filter(path=>before.get(path)!==after.get(path)).sort();
   const [manifest,index]=receipt.changes;
   if (changes.length!==2 || manifest.path!==changes[0] || index.path!==changes[1]
-      || !/^release\/0\.\d+(?:\.\d+)?\/release-validation\.json$/u.test(manifest.path)
+      || !/^(?:artifacts|release)\/0\.\d+(?:\.\d+)?\/release-validation\.json$/u.test(manifest.path)
       || index.path!==manifest.path.replace('release-validation.json','reports/README.md')) bad();
   const exact=(row,side,inputs)=>{
     const bytes=Buffer.from(row[side+'Base64'],'base64');

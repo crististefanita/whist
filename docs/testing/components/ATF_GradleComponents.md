@@ -97,7 +97,7 @@ Partidele offline complete și verificările combinatorii ale regulilor aparțin
 
 Folosiți un director extern pentru build și cache. `whist.auditOutput` selectează locul dovezilor, iar `whist.auditSource` identifică contextul sursei. Grupați taskurile afectate într-o singură invocare Gradle și păstrați checkpointuri la nivel de task.
 
-[Strategia de testare](../README.md) · [Matrice modul × nivel](../ATF_TestingGuide.md) · [Continuitatea comună a mesei](ATF_TableContinuity.md) · [Suite Web curente](../../../release/WEB/README.md)
+[Strategia de testare](../README.md) · [Matrice modul × nivel](../ATF_TestingGuide.md) · [Continuitatea comună a mesei](ATF_TableContinuity.md) · [Suite Web curente](../../../artifacts/WEB/README.md)
 
 <a id="bounded-matrix-inputs"></a>
 

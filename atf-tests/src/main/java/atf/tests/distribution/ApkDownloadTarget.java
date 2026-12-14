@@ -17,11 +17,11 @@ public record ApkDownloadTarget(String repository, String version, long bytes, S
 
     public String releasePageUrl() {
         String url = "https://github.com/" + repository;
-        return mainBranch ? url + "/blob/main/release/" + version + "/README.md" : url + "/releases/tag/v" + version;
+        return mainBranch ? url + "/blob/main/artifacts/" + version + "/README.md" : url + "/releases/tag/v" + version;
     }
 
     public String publicUrl() {
-        if (mainBranch) return "https://raw.githubusercontent.com/" + repository + "/refs/heads/main/release/"
+        if (mainBranch) return "https://raw.githubusercontent.com/" + repository + "/refs/heads/main/artifacts/"
                 + version + "/" + fileName();
         return "https://github.com/" + repository + "/releases/download/v" + version + "/" + fileName();
     }

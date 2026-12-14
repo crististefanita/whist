@@ -32,10 +32,10 @@ public final class DocumentationContentPolicy {
             if (repository.isEmpty()) return new Context("", null, language);
             if (!repository.matches("https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"))
                 throw new IOException("DOC-CONTENT-CONFIG: repository must be a GitHub URL");
-            var index = mapper.readTree(root.resolve("release/index.json").toFile());
+            var index = mapper.readTree(root.resolve("artifacts/index.json").toFile());
             String version = ReleasePaths.relative(index.path("candidateVersion").asText(index.path("currentVersion").asText()));
-            Path manifest = index.path("candidateVersion").isTextual() ? root.resolve("release/candidate.json")
-                    : root.resolve("release").resolve(version).resolve("release-validation.json");
+            Path manifest = index.path("candidateVersion").isTextual() ? root.resolve("artifacts/candidate.json")
+                    : root.resolve("artifacts").resolve(version).resolve("release-validation.json");
             return new Context(repository, ReleaseDownloadSelection.select("advertised",
                     repository.substring("https://github.com/".length()), index, mapper.readTree(manifest.toFile())), language);
         }
@@ -110,7 +110,7 @@ public final class DocumentationContentPolicy {
     /** Historical release READMEs may link to their own tagged asset; visible labels remain governed prose. */
     public static String historicalReleaseProse(String relative, String source, String repository) {
         var archive = java.util.regex.Pattern.compile(
-                "^release/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)/README\\.md$").matcher(relative.replace('\\', '/'));
+                "^artifacts/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)/README\\.md$").matcher(relative.replace('\\', '/'));
         if (!archive.matches() || repository.isEmpty()) return source;
         String version = archive.group(1);
         String page = repository + "/releases/tag/v" + version;

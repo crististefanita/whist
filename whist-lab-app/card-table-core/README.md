@@ -45,4 +45,4 @@ Rulați `:card-table-core:test` pentru componente și `:card-table-core:unitTest
 - Adaptoarele refolosesc aceste contracte publice, fără să dubleze calculele pure.
 - E2E de platformă păstrează doar parcursuri scurte de navigare și interacțiune.
 
-[Matrice modul × nivel](../../docs/testing/ATF_TestingGuide.md) · [Contractul comun al mesei](../../docs/testing/components/ATF_TableContinuity.md) · [Dovezi Web curente](../../release/WEB/README.md)
+[Matrice modul × nivel](../../docs/testing/ATF_TestingGuide.md) · [Contractul comun al mesei](../../docs/testing/components/ATF_TableContinuity.md) · [Dovezi Web curente](../../artifacts/WEB/README.md)

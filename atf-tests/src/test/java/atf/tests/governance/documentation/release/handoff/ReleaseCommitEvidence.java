@@ -30,13 +30,13 @@ public final class ReleaseCommitEvidence {
 
     public static String publishedNotes(Path root, String version, String commit) throws Exception {
         require(commit.matches("[0-9a-f]{40}") && ReleaseVersion.isValid(version), "IDENTITY", commit);
-        return text(blob(root, commit, "release/" + version + "/release-notes.md"));
+        return text(blob(root, commit, dossier(root, commit, version) + "release-notes.md"));
     }
 
     public static String verify(Path root, String version, String commit, JsonNode published) throws Exception {
         require(commit.matches("[0-9a-f]{40}") && ReleaseVersion.isValid(version), "IDENTITY", commit);
         require(text(git(root, "cat-file", "-t", commit)).strip().equals("commit"), "COMMIT", commit);
-        String prefix = "release/" + version + "/";
+        String prefix = dossier(root, commit, version);
         String index = text(blob(root, commit, prefix + "reports/README.md"));
         JsonNode pinned = JSON.readTree(blob(root, commit, prefix + "release-validation.json"));
 
@@ -61,6 +61,18 @@ public final class ReleaseCommitEvidence {
         String retained = published.at("/evidenceRetention/canonicalReportSha256").asText();
         require(actual.equals(retained), "RETAINED-HASH", commit + " expected=" + retained + " actual=" + actual);
         return actual;
+    }
+
+    private static String dossier(Path root, String commit, String version) throws Exception {
+        String current = "artifacts/" + version + "/";
+        String legacy = "release/" + version + "/";
+        String name = "release-validation.json";
+        String tree = text(git(root, "ls-tree", "-z", commit, "--", current + name, legacy + name));
+        boolean currentFound = tree.endsWith("\t" + current + name + "\0");
+        boolean legacyFound = tree.contains("\t" + legacy + name + "\0");
+        require(currentFound || legacyFound, "BLOB", commit + ":" + current + name);
+        require(tree.indexOf(0) == tree.length() - 1, "DOSSIER", commit);
+        return currentFound ? current : legacy;
     }
 
     private static boolean sameField(JsonNode pinned, JsonNode published, String pointer) {

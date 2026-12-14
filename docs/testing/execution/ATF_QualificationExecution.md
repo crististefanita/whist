@@ -272,7 +272,7 @@ Lansatorul componentelor compune aceste verificări. Compilarea validă supravie
 
 După admiterea controlului sursei, ambele lansatoare verifică metadatele înainte de inventarul surselor, copiere sau Maven. [Inspecția metadatelor](../../../atf-tests/tools/release-metadata-preflight.mjs) verifică identitățile catalogului și destinațiile ghidurilor, decizia E2E activă, inventarul canonic al fluxurilor, căile, contoarele și forma profilului, fără a deschide APK-uri sau rapoarte HTML.
 
-- CLI-ul existent al documentației aplică aceleași reguli editoriale ca guvernanța pentru `release/README.md`; diagnosticele originale rămân în `release-editorial.json`. Guvernanța tuturor documentelor și a notelor publicării rămâne obligatorie ulterior.
+- CLI-ul existent al documentației aplică aceleași reguli editoriale ca guvernanța pentru `artifacts/README.md`; diagnosticele originale rămân în `release-editorial.json`. Guvernanța tuturor documentelor și a notelor publicării rămâne obligatorie ulterior.
 - `release-metadata.json` leagă intrările JSON și octeții indexului release-ului. Reverificarea copiei respinge metadatele schimbate înainte de Maven, inclusiv un index valid, dar diferit.
 - `PASS` pentru metadate nu reprezintă calificare. Rezultatele originale ale componentelor, hash-urile rapoartelor, octeții livrării și admiterea RAG finală rămân autoritare; diagnosticul focalizat nu poate înlocui un grup primar eșuat.
 
@@ -288,13 +288,13 @@ După admiterea controlului sursei, ambele lansatoare verifică metadatele înai
 
 | Moment | Control și dovadă |
 | --- | --- |
-| Fixarea | `source-inputs.json` descrie sursele de build. `release-inputs.json` fixează separat toate fișierele din `release/`, inclusiv catalogul și dosarele păstrate. |
+| Fixarea | `source-inputs.json` descrie sursele de build. `release-inputs.json` fixează separat toate fișierele din `artifacts/`, inclusiv catalogul și dosarele păstrate. |
 | Înainte de Maven | [Preflight-ul](../../../atf-tests/tools/check-release-artifacts.mjs) confruntă numele, octeții și SHA-256 pentru APK-urile din catalog și fișierele lor `.sha256`. `release-preflight.log` păstrează identitățile observate sau cauza refuzului. |
 | Închiderea | Inventarul copiei și al checkout-ului se confruntă din nou. Orice fișier adăugat, modificat sau șters invalidează rezultatul, iar receipt-ul indică locul și calea. |
 
 Dosarele release-urilor înregistrate sunt intrări imuabile: nu modificați indexul rapoartelor unei versiuni publicate pentru a adăuga navigare curentă. Adăugați legăturile în catalogul rădăcină sau în dosarul noului candidat, apoi calificați octeții exacți ai candidatului.
 
-`-PinnedSourceInputs` leagă lansarea de lista folosită la selecție. O modificare între plan și execuție oprește procesul înainte de Maven. Amprenta `release/` se păstrează separat, astfel încât dosarul de dovezi să nu intre în amprenta sursei APK.
+`-PinnedSourceInputs` leagă lansarea de lista folosită la selecție. O modificare între plan și execuție oprește procesul înainte de Maven. Amprenta `artifacts/` se păstrează separat, astfel încât dosarul de dovezi să nu intre în amprenta sursei APK.
 
 - [Limita surselor de semnare](../../../release-tools/.atf-signing/README.md) exclude materialul privat local din identitatea surselor și din staging. Aceeași revizie Git trebuie reconstruită cu intrări identice cu sau fără cheie locală.
 - Identitatea certificatului public rămâne intrare sursă. Adăugările fără legătură rămân vizibile și invalidează o listă sursă fixată.

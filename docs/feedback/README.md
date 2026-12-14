@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Folosește indexul pentru lucrările deschise și dovezile cerute la închidere. [Dosarul versiunii curente](../../release/README.md)
+Folosește indexul pentru lucrările deschise și dovezile cerute la închidere. [Dosarul versiunii curente](../../artifacts/README.md)
 
 ## Registre active
 
@@ -26,7 +26,7 @@ Scorurile 1–100 exprimă prioritatea. Fiecare rând trimite la registrul care 
 
 | ID | Prioritate | Scor | ToDo rămas și criteriul scurt de închidere |
 |---|---:|---:|---|
-| OPS-02 | P1 | 94 | Leagă proba corpusului de intrările ei exacte. Demonstrează că o editare a recuperării păstrează rezultatele PASS, iar modificarea intrărilor probei selectează cazurile afectate. [Registru](ATF_TestInfrastructure.md#ops-02-component-evidence-continuation) |
+| OPS-02 | P1 | 94 | Admite capturile originale ale corpusului la calificare pe baza reviziei celor opt metode. Consemnează deciziile pentru cazurile afectate și FAIL-urile anterioare. [Registru](ATF_TestInfrastructure.md#ops-02-component-evidence-continuation) |
 
 ### Praguri de acceptanță și cercetare
 
@@ -49,7 +49,7 @@ Scorurile 1–100 exprimă prioritatea. Fiecare rând trimite la registrul care 
 
 ## Progres verificat în 0.30.3
 
-13 colecții și-au păstrat dovezile publicate. Corecția de documentație a păstrat 194 din 210 rezultate. LangGraph a reluat verdictul final cu zero comenzi de etapă. [Dosarul de calificare](../../release/0.30.3/reports/README.md)
+13 colecții și-au păstrat dovezile publicate. Corecția de documentație a păstrat 194 din 210 rezultate. LangGraph a reluat verdictul final cu zero comenzi de etapă. [Dosarul de calificare](../../artifacts/0.30.3/reports/README.md)
 
 ## Responsabilitatea schimbării
 

@@ -53,7 +53,7 @@ flowchart LR
 
 ## Contextul catalogului calificat
 
-Înaintea execuției, receipt-urile moderne fixează `qualificationContext` în proveniență, checkpoint și rularea rădăcină. Identitatea se reconstruiește din SHA-256 al manifestului sursei, SHA-256 al inventarului complet al release-ului și hash-ul înregistrat pentru `release/index.json`. Reluarea refuză un context lipsă sau străin înaintea reutilizării rezultatelor.
+Înaintea execuției, receipt-urile moderne fixează `qualificationContext` în proveniență, checkpoint și rularea rădăcină. Identitatea se reconstruiește din SHA-256 al manifestului sursei, SHA-256 al inventarului complet al release-ului și hash-ul înregistrat pentru `artifacts/index.json`. Reluarea refuză un context lipsă sau străin înaintea reutilizării rezultatelor.
 
 Sigilați manifestul candidatului, notele ediției și commitul imuabil de audit înaintea avansării ramurii publicate. Evaluați mai întâi contextul original al calificării; după publicare, observați separat catalogul live și descărcările. Reconstruiți sursa calificată din Git și repetați verificarea din rețeta salvată înaintea ștergerii datelor intermediare.
 
@@ -131,7 +131,7 @@ Prima parte oferă raportul principal și starea calificării. Detaliile rămân
 ## Suprafața README-ului public
 
 - **README public:** pagina principală oferă versiunea curentă și descărcarea directă. SHA-256 rămâne în manifest și în dovezi; RAG verifică separat că linkul corespunde binarului.
-- **Candidat:** `release/index.json` păstrează edițiile publicate și poate declara `candidateVersion`. README-ul se confruntă cu `release/candidate.json`, în starea `PREPARED`. Folosiți [canalul de test din ramură](../platform/ATF_AndroidDelivery.md#distribuția-prin-github) când se cere acces înainte de calificare.
+- **Candidat:** `artifacts/index.json` păstrează edițiile publicate și poate declara `candidateVersion`. README-ul se confruntă cu `artifacts/candidate.json`, în starea `PREPARED`. Folosiți [canalul de test din ramură](../platform/ATF_AndroidDelivery.md#distribuția-prin-github) când se cere acces înainte de calificare.
 - **Promovare:** după calificare, mutați manifestul și dovezile în `release/{version}/`, actualizați `currentVersion` și `versions`, apoi eliminați `candidateVersion`. README-ul face parte din amprenta surselor; orice schimbare a linkului după selecții cere reluarea calificării.
 
 - **Stări:** `PENDING` exprimă un pas neexecutat; `SKIP`/abort exprimă rezultatul invocării. Un rezultat `FAIL` sau o eroare de publicare se păstrează, împreună cu impactul asupra calificării.
@@ -290,7 +290,7 @@ Verdictul read-only nu comite, nu împinge și nu publică artefacte. După `REA
 
 1. Compară inventarul candidatului cu snapshot-ul calificat, inclusiv fișiere noi și excluderi; confirmă același fingerprint și un arbore Git curat care conține exact sursele calificate.
 2. Comite sursele, împinge commit-ul pe `main` și creează tag-ul versiunii numai pe commit-ul verificat. Build-ul și manifestul trebuie să identifice acel commit și același APK calificat.
-3. Publică APK-ul și checksum-ul pe canalul declarat. Pentru GitHub folosește [publicarea reluabilă](../platform/ATF_AndroidDelivery.md#publicarea-reluabilă-pe-github) și păstrează jurnalul în directorul rulării. Actualizează `release/index.json`, catalogul și README-ul principal astfel încât versiunea curentă și linkul direct să indice același artefact.
+3. Publică APK-ul și checksum-ul pe canalul declarat. Pentru GitHub folosește [publicarea reluabilă](../platform/ATF_AndroidDelivery.md#publicarea-reluabilă-pe-github) și păstrează jurnalul în directorul rulării. Actualizează `artifacts/index.json`, catalogul și README-ul principal astfel încât versiunea curentă și linkul direct să indice același artefact.
 4. După push, citește README-ul din repository, extrage linkul afișat efectiv și descarcă URL-ul în modul declarat de `publication.accessMode`. Pentru `AUTHENTICATED`, folosește contul GitHub care are acces și păstrează în receipt numai faptul autentificării, URL-ul, HTTP 200, numărul de octeți, SHA-256 și CRC; tokenul și antetele nu se salvează. Pentru `ANONYMOUS`, descarcă fără cookie-uri sau autorizare și păstrează separat confirmarea paginii și a checksum-ului.
 5. Înregistrează probele de publicare și descărcare în dosarul versiunii, comite și împinge dovezile, apoi repetă citirea README-ului și descărcarea folosind exact acel link și același mod de acces declarat.
 
@@ -335,7 +335,7 @@ node .\atf-tests\tools\collect-github-release-retention.mjs $ProjectRoot $Github
 
 </details>
 
-- Evaluatorul post-publicare primește aceeași observație prin `--github-retention-file $GithubRetentionFile`. Poarta `GITHUB_RETENTION` cere exact cele două versiuni din `release/index.json`, cu tagurile la commiturile sursă declarate. Fiecare release trebuie să aibă exact APK-ul și checksum-ul, cu numele, URL-ul, dimensiunea și SHA-256 confruntate inclusiv după descărcare.
+- Evaluatorul post-publicare primește aceeași observație prin `--github-retention-file $GithubRetentionFile`. Poarta `GITHUB_RETENTION` cere exact cele două versiuni din `artifacts/index.json`, cu tagurile la commiturile sursă declarate. Fiecare release trebuie să aibă exact APK-ul și checksum-ul, cu numele, URL-ul, dimensiunea și SHA-256 confruntate inclusiv după descărcare.
 - Colectorul scrie inventarul într-un fișier extern nou și semnalează abaterile prin `BLOCKED`. Dacă accesul sau colectarea eșuează, diagnosticul identifică pasul, iar evaluatorul cere o observație completă.
 - După retragerea autorizată, colectați o observație nouă și repetați evaluarea directă. Pentru pilotul Windows, urmați [regula pentru o rulare nouă](execution/ATF_QualificationExecution.md#rag-verdict-recovery). [Procesul de retenție](../platform/ATF_ReleaseRetention.md#resetarea-github)
 

@@ -56,4 +56,4 @@ flowchart LR
 | Ghidul mecanismului | Contracte, configurare, verificare și limite explicite | Urmează legăturile spre codul și testele curente. |
 | [Indexul de feedback](feedback/README.md) | Lacune deschise și criterii observabile de închidere | Mută regulile finalizate în ghidul responsabil. |
 
-[Bunele practici documentare](governance/ATF_Documentation.md) guvernează această ierarhie și legendele schematice. Rezultatele rulărilor și notele editoriale aparțin auditului, cu dovezile livrate indexate în `release/`.
+[Bunele practici documentare](governance/ATF_Documentation.md) guvernează această ierarhie și legendele schematice. Rezultatele rulărilor și notele editoriale aparțin auditului, cu dovezile livrate indexate în `artifacts/`.

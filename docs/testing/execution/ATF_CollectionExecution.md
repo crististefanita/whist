@@ -98,7 +98,7 @@ flowchart LR
 
 </details>
 
-Fixture-urile de guvernanță determină release-ul activ prin `release/index.json` și folosesc același validator al publicării ca livrarea. O versiune istorică eliminată sau o configurație nouă a responsabililor nu trebuie să schimbe implicit precondiția dovedită de un control negativ.
+Fixture-urile de guvernanță determină release-ul activ prin `artifacts/index.json` și folosesc același validator al publicării ca livrarea. O versiune istorică eliminată sau o configurație nouă a responsabililor nu trebuie să schimbe implicit precondiția dovedită de un control negativ.
 
 
 ### Resigilarea profilului catalogului
@@ -191,7 +191,7 @@ Rulările istorice fără checkpoint-uri de invocare păstrează reluarea selec�
 | Lot limitat | Cel mult patru lucrători reverifică sursa/destinația la utilizare și calculează independent hash-ul octeților scriși. Windows folosește fluxuri cu buffer, păstrând data modificării și atributele; celelalte platforme păstrează copierea nativă. |
 | Validare nouă | Reinventariați sursele/release-urile din staging și live după copiere și după compilare; adăugările, ștergerile, schimbările cu metadate identice și căile indirecte rămân refuzuri. |
 | Selecție și copiere release | [`AtfComponentSelection.ps1`](../../../scripts/AtfComponentSelection.ps1) validează grupurile cerute și calculează hash-urile cataloagelor de suite, Gradle și ownership înainte de crearea dosarului de rulare sau a staging-ului. Selecțiile implicite/toate și grupul legacy `atf-tests` rămân conservatoare. Un grup cu `releaseSnapshot: true` primește întregul arbore release; celelalte grupuri explicite omit copierea payload-ului, păstrând inventarul complet `release-inputs.json` și contextul sursă/catalog. |
-| Payload release omis | Staging-ul sursei nu trebuie să conțină directorul `release/`. Runnerul calculează hash-ul inventarului live complet înainte și după rulare și execută preflight-ul artefactelor asupra lui. Neconcordanța hash-ului selector/catalog, deriva release-ului sau reluarea unui grup proprietar al release-ului dintr-un staging fără payload sunt refuzate. Recipisele vechi de workspace fără indicatorul payload-ului păstrează interpretarea de copiere completă. |
+| Payload release omis | Staging-ul sursei nu trebuie să conțină directorul `artifacts/`. Runnerul calculează hash-ul inventarului live complet înainte și după rulare și execută preflight-ul artefactelor asupra lui. Neconcordanța hash-ului selector/catalog, deriva release-ului sau reluarea unui grup proprietar al release-ului dintr-un staging fără payload sunt refuzate. Recipisele vechi de workspace fără indicatorul payload-ului păstrează interpretarea de copiere completă. |
 | Sigiliul compilării | Sortați ordinal aceleași înregistrări de clase, resurse și dependențe și calculați hash-ul conținutului exact; un cache de metadate nu înlocuiește citirea. |
 | Observabilitate | Înregistrați separat admiterea selectorilor, `snapshot.inventory`, `snapshot.copy`, `snapshot.verify`, `snapshot.artifact-preflight` și `components.post-compile-snapshot`. Etapele copil ale snapshotului se suprapun cu durata părintelui și nu se adună de două ori. |
 | Măsurare | Comparați manifeste și sigilii identice, declarați prima trecere față de citirile repetate și limitele cache-ului OS, păstrând timpii originali. Un câștig I/O local este distinct de accelerarea întregului release. |
@@ -350,6 +350,19 @@ flowchart LR
 O captură lipsă, un diff străin sau un profil neverificat selectează suita completă. [Fluxul de calificare](ATF_QualificationExecution.md#rag-verdict-recovery) consumă recipisa reconciliată.
 
 
+
+<a id="corpus-invocation-review"></a>
+
+### Revizia invocărilor corpusului
+
+| Diferență de intrări | Selecție |
+|---|---|
+| Cititor independent din recuperare | Păstrează rezultatele PASS eligibile ale corpusului și capturile originale. |
+| Profil de lucru | Selectează metoda profilului. |
+| Probă comună, lansator sau declarație Java | Selectează metodele care citesc aceste intrări. |
+| FAIL anterior sau original lipsă | Execută invocarea afectată după regulile de recuperare. |
+
+Rulează [revizia ariei corpusului](../../../atf-tests/tools/corpus-invocation-scope.mjs) cu inventarul arhivat și cel al candidatului. Aplică regula proprietarului probei în revizia de orchestrare pentru publicare. Calificarea verifică sursa revizuită, checkpointul, HTML-ul original și deciziile observate înainte de admitere.
 
 <a id="reviewed-draft-correction"></a>
 

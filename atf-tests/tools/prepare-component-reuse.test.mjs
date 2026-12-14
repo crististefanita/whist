@@ -72,10 +72,10 @@ async function fixture(t, options = {}) {
   const original = {...componentRun, sourceFingerprint: digest(await read(previous, inputManifest)),
     inputCount: previousInputs.length, inputManifest};
   if (options.release) {
-    const rows = [{path: 'release/index.json', sha256: 'd'.repeat(64)}];
+    const rows = [{path: 'artifacts/index.json', sha256: 'd'.repeat(64)}];
     await writeJson(previous, 'release-inputs.json', rows);
     await writeJson(target, 'release-inputs.json', options.release === 'changed'
-      ? [...rows, {path: 'release/extra.json', sha256: 'e'.repeat(64)}] : rows);
+      ? [...rows, {path: 'artifacts/extra.json', sha256: 'e'.repeat(64)}] : rows);
     original.releaseInputManifest = 'release-inputs.json';
     original.releaseFingerprint = digest(await read(previous, original.releaseInputManifest));
   }
@@ -228,7 +228,7 @@ test('identical inputs preserve the original bytes and a single snapshot across 
 test('the current published release admits reuse for an exact Android version-only build edit', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'whist-version-reuse-test-'));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
-  const previous = path.join(root, 'release', '0.22', 'reports', 'component');
+  const previous = path.join(root, 'artifacts', '0.22', 'reports', 'component');
   const target = path.join(root, 'next-run');
   const source = path.join(root, 'pinned-source');
   const build = 'whist-lab-app/app/build.gradle';
@@ -245,7 +245,7 @@ test('the current published release admits reuse for an exact Android version-on
   await fs.writeFile(path.join(source, build), candidateText);
   await writeJson(previous, inputManifest, oldRows);
   await writeJson(target, inputManifest, currentRows);
-  await writeJson(path.join(root, 'release', '0.22'), 'release-validation.json', {
+  await writeJson(path.join(root, 'artifacts', '0.22'), 'release-validation.json', {
     release: {versionName: '0.22', versionCode: 45}, qualification: {state: 'PASS'}, publication: {state: 'PUBLISHED'}
   });
   const original = {...componentRun, sourceFingerprint: digest(await read(previous, inputManifest)),
@@ -296,11 +296,11 @@ test('a later candidate retains an admitted Android receipt from the staged publ
   const nextRows = [{path: build, sha256: digest(nextBuild)}, {path: docs, sha256: 'b'.repeat(64)}];
   const {root, previous, target} = await fixture(t, {groups: [group], previous: oldRows, current: nextRows});
   const source = path.join(root, 'staged');
-  const published = path.join(source, 'release', '0.22');
+  const published = path.join(source, 'artifacts', '0.22');
   await fs.mkdir(path.join(source, path.dirname(build)), {recursive: true});
   await fs.mkdir(path.join(published, 'reports'), {recursive: true});
   await fs.writeFile(path.join(source, build), nextBuild);
-  await writeJson(source, 'release/index.json', {schemaVersion: 2, currentVersion: '0.22', versions: ['0.22', '0.21']});
+  await writeJson(source, 'artifacts/index.json', {schemaVersion: 2, currentVersion: '0.22', versions: ['0.22', '0.21']});
   const sourceCommit = 'a'.repeat(40), input = 'reports/apk-inputs.json';
   const fingerprint = inputFingerprint(componentInputMap(oldRows));
   await writeJson(published, input, {sourceCommit, fingerprint, files: oldRows});
@@ -360,7 +360,7 @@ test('a later version inherits an archived execution only through its published 
 test('a build configuration edit cannot borrow the version-only reuse exception', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'whist-nonmetadata-reuse-test-'));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
-  const previous = path.join(root, 'release', '0.22', 'reports', 'component');
+  const previous = path.join(root, 'artifacts', '0.22', 'reports', 'component');
   const target = path.join(root, 'next-run');
   const source = path.join(root, 'pinned-source');
   const build = 'whist-lab-app/app/build.gradle';
@@ -375,7 +375,7 @@ test('a build configuration edit cannot borrow the version-only reuse exception'
   await fs.writeFile(path.join(source, build), candidateText);
   await writeJson(previous, inputManifest, oldRows);
   await writeJson(target, inputManifest, currentRows);
-  await writeJson(path.join(root, 'release', '0.22'), 'release-validation.json', {
+  await writeJson(path.join(root, 'artifacts', '0.22'), 'release-validation.json', {
     release: {versionName: '0.22', versionCode: 45}, qualification: {state: 'PASS'}, publication: {state: 'PUBLISHED'}
   });
   const original = {...componentRun, sourceFingerprint: digest(await read(previous, inputManifest)),
@@ -485,7 +485,7 @@ test('documentation and separate test-harness changes reuse unaffected Gradle ga
   const baseline = new Map([['whist-lab-app/app/src/main/GameScreen.java', 'unchanged']]);
   const unrelatedChanges = [
     'atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseBidE2eTest.java',
-    'docs/testing/ATF_ReleaseQualification.md', 'release/0.21.2/README.md', 'lib/README.Reporting.md',
+    'docs/testing/ATF_ReleaseQualification.md', 'artifacts/0.21.2/README.md', 'lib/README.Reporting.md',
     'atf-tests/tools/component-evidence-scope.mjs'
   ];
   for (const file of unrelatedChanges) {

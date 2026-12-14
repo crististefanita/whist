@@ -8,7 +8,7 @@ Registrul urmărește infrastructura locală și dovezile componentelor. [Contra
 
 ## OPS-01 Identitatea versiunii în checkout-ul live
 
-Închis. Ambele ramuri live și APK-ul 0.30.3 descărcat coincid cu identitatea din catalog și suma verificată. [Dovada descărcării](../../release/0.30.3/reports/distribution-verification.json) · [Verificarea recurentă](../platform/ATF_ReleaseRetention.md)
+Închis. Ambele ramuri live și APK-ul 0.30.3 descărcat coincid cu identitatea din catalog și suma verificată. [Dovada descărcării](../../artifacts/0.30.3/reports/distribution-verification.json) · [Verificarea recurentă](../platform/ATF_ReleaseRetention.md)
 
 ## Concurența Kitului
 
@@ -51,11 +51,13 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 | Observație în 0.30.3 | Dovadă |
 |---|---|
-| Dovezi publicate | 13 colecții preluate din 0.30.2. Arhiva păstrează checkpointul, raportul și proveniența fiecăreia dintre cele șase colecții selectate. [Originalele](../../release/0.30.3/reports/component/invocation-originals.json) |
-| Reluare | 405 rezultate individuale preluate. Au rulat 328 de invocări, inclusiv două FAIL anterioare. Încercarea incompletă înlocuită a dus separat la repetarea a 99 de PASS. [Selecția](../../release/0.30.3/reports/diagnostics/selection-totals.json) · [Încercarea întreruptă](../../release/0.30.3/reports/diagnostics/superseded-draft.json) |
-| Arie rămasă | Cititorul larg din orchestrare a selectat proba corpusului la modificarea uneltelor de recuperare. [Intrările revizuite](../../release/0.30.3/reports/diagnostics/handoff-draft-review.json) |
+| Dovezi publicate | 13 colecții preluate din 0.30.2. Arhiva păstrează checkpointul, raportul și proveniența fiecăreia dintre cele șase colecții selectate. [Originalele](../../artifacts/0.30.3/reports/component/invocation-originals.json) |
+| Reluare | 405 rezultate individuale preluate. Au rulat 328 de invocări, inclusiv două FAIL anterioare. Încercarea incompletă înlocuită a dus separat la repetarea a 99 de PASS. [Selecția](../../artifacts/0.30.3/reports/diagnostics/selection-totals.json) · [Încercarea întreruptă](../../artifacts/0.30.3/reports/diagnostics/superseded-draft.json) |
+| Arie rămasă | Cititorul larg din orchestrare a selectat proba corpusului la modificarea uneltelor de recuperare. [Intrările revizuite](../../artifacts/0.30.3/reports/diagnostics/handoff-draft-review.json) |
 
-Pentru închiderea criteriului corpusului, leagă scripturile probei, profilul de lucru și dependențele surselor. Demonstrează că o editare independentă a recuperării preia checkpointul, iar modificarea unei intrări sau un FAIL înregistrat selectează invocările afectate. Măsoară separat execuția, admiterea dovezilor și compilarea.
+[Revizia invocărilor corpusului](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) leagă cele opt metode de intrările executate. Un diff independent din recuperare păstrează cele opt rezultate PASS eligibile. O schimbare a profilului de lucru selectează metoda lui.
+
+Următoarea publicare trebuie să admită capturile originale și să consemneze deciziile pe invocare.
 
 [Regulile de reluare](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) · [Investigațiile istorice](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
 

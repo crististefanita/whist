@@ -74,7 +74,7 @@ flowchart LR
 | Runner | Selecție |
 |---|---|
 | [Sanity responsive](../../scripts/run-whist-responsive-sanity.ps1) | Verifică afișarea pe profilele selectate. Fluxul de joc opțional rulează numai pe primul profil. |
-| [Sanity APK semnat](../../release/README.md) | Verifică tranzițiile esențiale din aplicație, inclusiv o mână manuală și una AutoGame când sunt selectate. |
+| [Sanity APK semnat](../../artifacts/README.md) | Verifică tranzițiile esențiale din aplicație, inclusiv o mână manuală și una AutoGame când sunt selectate. |
 | [Contractul responsive](reporting/ATF_Display.md) | Definește limitele profilului și configurarea probelor de afișare. |
 
 - Selectează un checkpoint legal pentru a ajunge la scorul final sau la clasament. Matricele de reguli, scor și recuperare rămân în verificările offline. Auditează partidele istorice cu proveniența originală.
@@ -120,5 +120,5 @@ Restaurează exact valoarea anterioară a `font_scale`. Folosește `settings del
 ## Păstrarea rezultatelor
 
 - Folosește serialul, rezervarea exclusivă și runnerul dedicat pentru verificările native. Doar o verificare executată și trecută califică comportamentul selectat.
-- Pornește de la versiunea curentă din [catalogul release-urilor](../../release/README.md). Deschide indexul E2E Android și citește împreună fluxul, hash-ul APK-ului, API-ul, profilul de afișare și recipisa execuției.
+- Pornește de la versiunea curentă din [catalogul release-urilor](../../artifacts/README.md). Deschide indexul E2E Android și citește împreună fluxul, hash-ul APK-ului, API-ul, profilul de afișare și recipisa execuției.
 - Păstrează rulările brute extern și reține în dosar doar dovezile selectate. Înregistrează problemele rendererului comun în [feedback-ul de raportare](../feedback/README.md).

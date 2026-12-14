@@ -8,7 +8,7 @@ export async function checkout(t, {mixed = false, sourceOnly = false, contentCha
   const fixture = await fs.mkdtemp(path.join(os.tmpdir(), 'release-git-'));
   t.after(() => fs.rm(fixture, {recursive: true, force: true}));
   const repository = path.join(fixture, 'repo'), qualifiedRoot = path.join(fixture, 'qualified');
-  const candidate = path.join(repository, 'release', version);
+  const candidate = path.join(repository, 'artifacts', version);
   const write = async (file, content) => {
     await fs.mkdir(path.dirname(file), {recursive: true});
     await fs.writeFile(file, typeof content === 'string' ? content : JSON.stringify(content));
@@ -33,7 +33,7 @@ export async function checkout(t, {mixed = false, sourceOnly = false, contentCha
   const input = {sourceCommit, fingerprint: sourceFingerprint, files: rows};
   const releaseFiles = [[apkName, apk], [apkName + '.sha256', checksum], ['reports/apk-inputs.json', input],
     ['reports/report.html', '<html></html>'], ['README.md', '# Edition'], ['reports/README.md', '# Audit']];
-  await write(path.join(repository, 'release', 'index.json'), {
+  await write(path.join(repository, 'artifacts', 'index.json'), {
     schemaVersion: 2, currentVersion: version, versions: [version, '0.21.3']
   });
   for (const [file, bytes] of releaseFiles) await write(path.join(candidate, file), bytes);

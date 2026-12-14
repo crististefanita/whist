@@ -1,8 +1,8 @@
 # Release evidence is hashed byte for byte; checkout must not convert line endings.
-release/** -text
+artifacts/** -text
 
 # Release dossiers are RAG evidence, not implementation sources for GitHub language statistics.
-release/** -linguist-detectable
+artifacts/** -linguist-detectable
 
 # Published POM bytes must match their producer hash and the copy inside the JAR.
 lib/*.pom -text

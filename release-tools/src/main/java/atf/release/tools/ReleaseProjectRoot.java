@@ -11,7 +11,7 @@ import java.util.Objects;
 public final class ReleaseProjectRoot {
     private static final String PROJECT_POM = "pom.xml";
     private static final String RELEASE_POLICY = "release-tools/config/release-platform-rag-policy.json";
-    private static final String RELEASE_CATALOG = "release/index.json";
+    private static final String RELEASE_CATALOG = "artifacts/index.json";
 
     private ReleaseProjectRoot() { }
 

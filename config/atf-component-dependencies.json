@@ -100,8 +100,8 @@
     {
       "source": "atf-tests/tools/web-release-dossier.mjs",
       "inputs": [
-        "release/WEB/**",
-        "release/index.json"
+        "artifacts/WEB/**",
+        "artifacts/index.json"
       ]
     },
     {
@@ -194,5 +194,5 @@
     }
   ],
   "readerSealsPath": "config/atf-component-reader-seals.json",
-  "topologySha256": "116f1bc3cba91fecffc7ab1ed797cd8eab404d72f6d6b56e6b5fee1719700c6a"
+  "topologySha256": "09d0f35916c74c270395f0b6a0d855f433423ee89e909b0675e7b48eafde32da"
 }

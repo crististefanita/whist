@@ -6,7 +6,7 @@ const repository = 'example/game';
 
 
 export function fixture() {
-  const files = new Map([['release/index.json', JSON.stringify({schemaVersion: 2, currentVersion: '1.2.0', versions: ['1.2.0', '1.1.0']})]]);
+  const files = new Map([['artifacts/index.json', JSON.stringify({schemaVersion: 2, currentVersion: '1.2.0', versions: ['1.2.0', '1.1.0']})]]);
   const bytes = new Map();
   const assetLists = new Map();
   const editions = ['1.2.0', '1.1.0'].map((version, index) => {
@@ -21,7 +21,7 @@ export function fixture() {
     assetLists.set(index + 1, assets.map(asset => ({id: asset.id, name: asset.name, size: asset.size,
       digest: 'sha256:' + asset.sha256, browser_download_url: asset.url, state: 'uploaded'})));
     const commit = String(index + 1).repeat(40);
-    files.set('release/' + version + '/release-validation.json', JSON.stringify({
+    files.set('artifacts/' + version + '/release-validation.json', JSON.stringify({
       release: {versionName: version, apkName: apk, apkRelativePath: apk, apkBytes: assets[0].size, apkSha256: assets[0].sha256},
       source: {sourceCommit: commit},
       publication: {repository, state: 'PUBLISHED', targetUrl: assets[0].url},
@@ -32,7 +32,7 @@ export function fixture() {
   const githubReleases = editions.map((edition, index) => ({id: index + 1, tag_name: edition.tag,
     draft: false, published_at: '2026-11-13T00:00:00Z'}));
   const githubTags = editions.map(edition => ({name: edition.tag, commit: {sha: edition.commit}}));
-  const expected = {repository, publishedCommit: main, catalogSha256: digest(files.get('release/index.json')), editions,
+  const expected = {repository, publishedCommit: main, catalogSha256: digest(files.get('artifacts/index.json')), editions,
     evidence: [...files].map(([path, content]) => ({path, sha256: digest(content)}))};
   const calls = [];
   const fetchResponse = async (input, options) => {

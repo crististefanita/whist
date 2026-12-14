@@ -23,7 +23,7 @@ class ReleaseCommitEvidenceComponentTest {
     @Test void gitLinkBindsTheIndexManifestAndExactReportBytes(@TempDir Path root) throws Exception {
         git(root, "init", "-q");
         String source = commit(root, "source");
-        Path dossier = Files.createDirectories(root.resolve("release/1.2.3/reports")).getParent();
+        Path dossier = Files.createDirectories(root.resolve("artifacts/1.2.3/reports")).getParent();
         Path report = dossier.resolve("reports/extent.html");
         Path index = dossier.resolve("reports/README.md");
         Path manifest = dossier.resolve("release-validation.json");

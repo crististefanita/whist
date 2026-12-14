@@ -27,10 +27,10 @@ $rows=@(foreach($mode in @('stable','documentation','staged','code','release','r
   $work=Join-Path $Root $mode
   $stage=Join-Path $work 'stage';$live=Join-Path $work 'live';$capture=Join-Path $work 'capture'
   foreach($dir in @($stage,$live)) {
-    New-Item -ItemType Directory -Path (Join-Path $dir 'module/src/main'),(Join-Path $dir 'release') -Force | Out-Null
+    New-Item -ItemType Directory -Path (Join-Path $dir 'module/src/main'),(Join-Path $dir 'artifacts') -Force | Out-Null
     [IO.File]::WriteAllText((Join-Path $dir 'README.md'),'Original guide')
     [IO.File]::WriteAllText((Join-Path $dir 'module/src/main/Example.java'),'class Example {}')
-    [IO.File]::WriteAllText((Join-Path $dir 'release/index.json'),'{}')
+    [IO.File]::WriteAllText((Join-Path $dir 'artifacts/index.json'),'{}')
   }
   New-Item -ItemType Directory -Path $capture | Out-Null
   $snapshot=@{source=(ConvertTo-AtfInputJson @(& (Join-Path $PSScriptRoot 'Get-AtfSourceInputs.ps1') -SourceRoot $stage));release=(ConvertTo-AtfInputJson @(Get-AtfReleaseInputs $stage))}
@@ -40,7 +40,7 @@ $rows=@(foreach($mode in @('stable','documentation','staged','code','release','r
     'documentation' {[IO.File]::WriteAllText((Join-Path $live 'README.md'),'Revised guide')}
     'staged' {[IO.File]::WriteAllText((Join-Path $stage 'module/src/main/Example.java'),'class Changed {}')}
     'code' {[IO.File]::WriteAllText((Join-Path $live 'module/src/main/Example.java'),'class Changed {}')}
-    'release' {[IO.File]::WriteAllText((Join-Path $live 'release/index.json'),'changed')}
+    'release' {[IO.File]::WriteAllText((Join-Path $live 'artifacts/index.json'),'changed')}
     'reader-error' {[IO.File]::WriteAllText((Join-Path $live 'reader-error'),'controlled')}
   }
   $differences=@(Get-AtfSnapshotDifferences $snapshot $stage $live -CaptureRoot $capture)

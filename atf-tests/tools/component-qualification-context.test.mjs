@@ -12,8 +12,8 @@ import {verifyComponentOrigin, verifyReleaseInputs, verifyGovernanceReleaseSnaps
 const document = value => { const bytes = Buffer.from(JSON.stringify(value)); return {value, bytes, sha256: digest(bytes)}; };
 function fixture() {
   const source = document([{path: 'README.md', sha256: digest('source')}]);
-  const release = document([{path: 'release/index.json', sha256: digest('catalog')},
-    {path: 'release/current/game.apk', sha256: digest('apk')}]);
+  const release = document([{path: 'artifacts/index.json', sha256: digest('catalog')},
+    {path: 'artifacts/current/game.apk', sha256: digest('apk')}]);
   const context = qualificationContext(source.sha256, release.sha256, release.value);
   const fields = {schemaVersion: 2, kind: 'live-source-components', sourceFingerprint: source.sha256,
     inputCount: source.value.length, inputManifest: 'source-inputs.json', releaseInputManifest: 'release-inputs.json',
@@ -29,7 +29,7 @@ test('qualified source and catalog context reconstructs exactly while later publ
   const f = fixture(), origin = f.origin();
   verifyReleaseInputs(origin, f.release);
   assert.deepEqual(origin.qualificationContext, f.context);
-  const published = document([...f.release.value, {path: 'release/current/new-audit.html', sha256: digest('later output')}]);
+  const published = document([...f.release.value, {path: 'artifacts/current/new-audit.html', sha256: digest('later output')}]);
   assert.notDeepEqual(qualificationContext(f.source.sha256, published.sha256, published.value), f.context);
   assert.throws(() => verifyReleaseInputs(origin, published), /COMPONENT_RELEASE_SNAPSHOT_BINDING/);
   assert.deepEqual(f.provenance.value.qualificationContext, f.context);
@@ -68,17 +68,17 @@ test('live catalog drift missing files and corrupt APK bytes are rejected indepe
   t.after(() => fs.rm(root, {recursive: true, force: true}));
   const f = fixture(), origin = f.origin();
   verifyReleaseInputs(origin, f.release);
-  await fs.mkdir(path.join(root, 'release/current'), {recursive: true});
-  await fs.writeFile(path.join(root, 'release/index.json'), 'catalog');
-  await fs.writeFile(path.join(root, 'release/current/game.apk'), 'apk');
+  await fs.mkdir(path.join(root, 'artifacts/current'), {recursive: true});
+  await fs.writeFile(path.join(root, 'artifacts/index.json'), 'catalog');
+  await fs.writeFile(path.join(root, 'artifacts/current/game.apk'), 'apk');
   const files = verifyReleaseInputs(origin, f.release);
   await verifyGovernanceReleaseSnapshot(root, files);
-  for (const [file, text] of [['release/index.json', 'changed'], ['release/current/game.apk', 'bad']]) {
+  for (const [file, text] of [['artifacts/index.json', 'changed'], ['artifacts/current/game.apk', 'bad']]) {
     await fs.writeFile(path.join(root, file), text);
     await assert.rejects(verifyGovernanceReleaseSnapshot(root, files), /COMPONENT_RELEASE_SNAPSHOT_CHANGED/);
     await fs.writeFile(path.join(root, file), file.endsWith('.apk') ? 'apk' : 'catalog');
   }
-  await fs.unlink(path.join(root, 'release/current/game.apk'));
+  await fs.unlink(path.join(root, 'artifacts/current/game.apk'));
   await assert.rejects(verifyGovernanceReleaseSnapshot(root, files), /COMPONENT_RELEASE_SNAPSHOT_CHANGED/);
   assert.deepEqual(origin.qualificationContext, f.context);
 });

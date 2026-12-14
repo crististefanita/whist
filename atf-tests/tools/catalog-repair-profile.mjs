@@ -1,4 +1,5 @@
 import {componentInputMap,digest} from './source-input-identity.mjs';
+import {catalogPathOf, catalogPrefix} from './git-snapshot-blobs.mjs';
 
 export const catalogRepairProfilePath = 'config/atf-catalog-repair-profile.json';
 const suite = 'atf.tests.suites.components.AtfDocumentationComponentSuite';
@@ -85,7 +86,7 @@ export function readPublishedRotation(bytes, original, source, checkpointSha256,
       || typeof checkpointSha256!=='string' || typeof reportSha256!=='string')
     throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
   const release=source.releaseInputs instanceof Map ? source.releaseInputs : componentInputMap(source.releaseInputs?.value);
-  const sealPath=`release/${review.baselineVersion}/reports/component/invocation-originals.json`;
+  const sealPath=catalogPrefix(catalogPathOf(release))+review.baselineVersion+'/reports/component/invocation-originals.json';
   if(digest(sealBytes)!==release.get(sealPath)) throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_ORIGINALS');
   const seal=JSON.parse(sealBytes);
   const groups=seal.collections?.filter(row=>row.group===(group ?? 'atf-tests-documentation'));

@@ -56,7 +56,7 @@
     "phase": "AFTER_PUBLICATION_VERIFICATION",
     "entrypoint": "atf-tests/tools/verify-release-git-snapshot.mjs",
     "requiredOption": "--local-release",
-    "directory": "release",
+    "directory": "artifacts",
     "onlyCurrentPublishedVersion": true,
     "cleanupRequiresVerifiedProjection": true
   },
@@ -96,7 +96,7 @@
     "sourceVerification": "exact pinned source inventory, every source file hash and input-manifest fingerprint",
     "testScope": {
       "selectionEntrypoint": "atf-tests/tools/plan-release-tests.mjs",
-      "baseline": "release/index.json",
+      "baseline": "artifacts/index.json",
       "sourceDiff": "sha256-path-inventory",
       "recomputedAtEvaluation": true,
       "changedFlowRequiresSelectedE2e": true,
@@ -159,7 +159,7 @@
     },
     "githubRetention": {
       "collector": "atf-tests/tools/collect-github-release-retention.mjs",
-      "catalog": "release/index.json",
+      "catalog": "artifacts/index.json",
       "retainedReleaseCount": 2,
       "requiredAfterGithubPublication": true
     },

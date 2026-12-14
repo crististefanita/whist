@@ -18,10 +18,10 @@ function requirePublication(proof) {
 
 export async function verifyLocalRelease({repository, proof, destination}) {
   requirePublication(proof);
-  const current = catalogVersions(JSON.parse(gitBlob(repository, proof.publication.checkedOriginMain, 'release/index.json')))[0];
+  const current = catalogVersions(JSON.parse(gitBlob(repository, proof.publication.checkedOriginMain, 'artifacts/index.json')))[0];
   if (current !== proof.releaseVersion) throw Error('LOCAL_RELEASE_NOT_CURRENT');
   const target = path.join(await fs.realpath(path.dirname(destination)), path.basename(destination));
-  if (path.basename(target) !== 'release' || within(repository, target) || within(target, repository)) throw Error('LOCAL_RELEASE_PERIMETER');
+  if (path.basename(target) !== 'artifacts' || within(repository, target) || within(target, repository)) throw Error('LOCAL_RELEASE_PERIMETER');
   const observed = await inspectTarget(target);
   if (observed !== proof.manifestSha256) throw Error('LOCAL_RELEASE_NOT_CURRENT');
   return {status:'PASS', kind:'ATF_LOCAL_RELEASE_VERIFICATION', version:current, destination:target,
@@ -100,20 +100,20 @@ async function inspectTarget(target) {
   if (!trackedCheckout) throw Error('LOCAL_RELEASE_EXISTING_CHANGES');
   const git = (...args) => execFileSync('git', ['--no-replace-objects', '-C', cwd, ...args], {encoding: 'utf8', timeout: 30000});
   const checkout = await fs.realpath(git('rev-parse', '--show-toplevel').trim());
-  const changes = git('status', '--porcelain=v1', '-z', '--untracked-files=all', '--', 'release/').split('\0').filter(Boolean);
-  const tracked = new Set(git('ls-files', '-z', '--', 'release/').split('\0'));
-  if (checkout !== cwd || changes.some(record => !record.startsWith(' D release/'))
-      || files.some(name => !tracked.has('release/' + name))) throw Error('LOCAL_RELEASE_EXISTING_CHANGES');
+  const changes = git('status', '--porcelain=v1', '-z', '--untracked-files=all', '--', 'artifacts/').split('\0').filter(Boolean);
+  const tracked = new Set(git('ls-files', '-z', '--', 'artifacts/').split('\0'));
+  if (checkout !== cwd || changes.some(record => !record.startsWith(' D artifacts/'))
+      || files.some(name => !tracked.has('artifacts/' + name))) throw Error('LOCAL_RELEASE_EXISTING_CHANGES');
   return 'TRACKED';
 }
 
 export async function syncLocalRelease({repository, candidate, proof, destination, stagingParent}) {
   requirePublication(proof);
-  const current = catalogVersions(JSON.parse(gitBlob(repository, proof.publication.checkedOriginMain, 'release/index.json')))[0];
+  const current = catalogVersions(JSON.parse(gitBlob(repository, proof.publication.checkedOriginMain, 'artifacts/index.json')))[0];
   if (current !== proof.releaseVersion) throw Error('LOCAL_RELEASE_NOT_CURRENT');
   const target = path.join(await fs.realpath(path.dirname(destination)), path.basename(destination));
   const stageRoot = await fs.realpath(stagingParent);
-  if (path.basename(target) !== 'release' || within(repository, target) || within(target, repository)
+  if (path.basename(target) !== 'artifacts' || within(repository, target) || within(target, repository)
       || within(target, stageRoot) || stageRoot === target || within(repository, stageRoot)
       || within(candidate, target) || within(target, candidate)) throw Error('LOCAL_RELEASE_PERIMETER');
 

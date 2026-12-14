@@ -14,13 +14,13 @@ test('APK and Web indexes share the contract, audit roles and relative artifact 
   const text=fs.readFileSync(path.join(project,file),'utf8');
   for(const marker of ['table-audit-contract: TABLE-PHASE-CONTINUITY','table-audit-levels: component,e2e','table-audit-steps: GIVEN,WHEN,THEN'])assert.ok(text.includes(marker),file+' '+marker);
   const destinations=[...text.matchAll(/\]\(([^)]+)\)/g)].map(n=>{assert.ok(!/^(?:[a-z]+:|\/)/i.test(n[1]),'Index links are relative');return path.resolve(project,path.dirname(file),n[1]);});
-  for(const target of ['docs/testing/components/ATF_TableContinuity.md','release/README.md','release/WEB/README.md'])assert.ok(destinations.includes(path.resolve(project,target)),file+' owns '+target);
+  for(const target of ['docs/testing/components/ATF_TableContinuity.md','artifacts/README.md','artifacts/WEB/README.md'])assert.ok(destinations.includes(path.resolve(project,target)),file+' owns '+target);
   for(const target of destinations)assert.ok(fs.statSync(target).isFile());
  }
 });
 function fixture(t){
  const project=fs.mkdtempSync(path.join(os.tmpdir(),'web-dossier-'));t.after(()=>fs.rmSync(project,{recursive:true,force:true}));
- const root=path.join(project,'release/WEB');fs.mkdirSync(root,{recursive:true});
+ const root=path.join(project,'artifacts/WEB');fs.mkdirSync(root,{recursive:true});
  for(const name of ['component','e2e','governance','reference','diagnostics']){fs.mkdirSync(path.join(root,name));fs.writeFileSync(path.join(root,name,'README.md'),'# Synthetic fixture index');}
  const reports=[{id:'COMPONENT',category:'component',path:'component/report.html',role:'REUSED',result:'PASS',scope:'Synthetic schema fixture, not a product execution',validatorCommit:'a'.repeat(40)},
   {id:'FLOW',category:'e2e',path:'e2e/report.html',role:'PRIMARY',result:'PASS',scope:'Synthetic schema fixture, not an actual browser journey',validatorCommit:'b'.repeat(40)}];
@@ -41,7 +41,7 @@ function fixture(t){
   runtime:{browser:'Chrome',version:'130.0',platform:'Android 15',mode:'device'},observations:'e2e/original.json',observationsSha256:sha('e2e/original.json')};
  putJson(flow.receipt,execution);
  fs.writeFileSync(path.join(root,'README.md'),'# Synthetic fixture\n\n[Component](component/report.html)\n[Flow](e2e/report.html)');
- fs.writeFileSync(path.join(project,'release/index.json'),JSON.stringify({webDossier:'WEB/index.json'}));
+ fs.writeFileSync(path.join(project,'artifacts/index.json'),JSON.stringify({webDossier:'WEB/index.json'}));
  return {project,root,index,save,add,putJson,sha,flow,publication,execution,observations};
 }
 test('a registered portable dossier preserves component and E2E ownership without changing Android versions',t=>{

@@ -73,9 +73,9 @@ Selectați un parcurs scurt explicit, cu Given/When/Then, comparații înainte/d
 
 ## Artefacte
 
-[Catalogul APK și starea](../../release/README.md)
+[Catalogul APK și starea](../../artifacts/README.md)
 
-[Dosarul Web și componentele comune](../../release/WEB/README.md)
+[Dosarul Web și componentele comune](../../artifacts/WEB/README.md)
 
 ## Limite
 

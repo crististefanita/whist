@@ -169,24 +169,24 @@ public class DocumentationReadmeStructureGovernanceTest {
 
     @Test
     void declaredReleaseReportIndexKeepsItsOriginalShape(@org.junit.jupiter.api.io.TempDir Path root) throws Exception {
-        Path release = Files.createDirectories(root.resolve("release/1.2.3/reports/component"));
+        Path release = Files.createDirectories(root.resolve("artifacts/1.2.3/reports/component"));
         Path evidence = Files.writeString(release.resolve("README.md"), "# Component report index\n");
         Path manifest = release.getParent().getParent().resolve("release-validation.json");
         Files.writeString(manifest, """
                 {"integrity":{"files":[{"path":"reports/component/README.md"}]}}
                 """);
         var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
-        violations.addAll(DocumentationGovernance.scanFile(root, "release/1.2.3/reports/component/README.md",
+        violations.addAll(DocumentationGovernance.scanFile(root, "artifacts/1.2.3/reports/component/README.md",
                 DocumentationGovernance.Rule.STRUCTURE).violations());
         DocumentationAssertions.assertNoViolations("Release evidence index", violations);
 
         Files.writeString(release.getParent().getParent().resolve("README.md"), "# Release owner\n");
-        violations.addAll(DocumentationGovernance.scanFile(root, "release/1.2.3/README.md",
+        violations.addAll(DocumentationGovernance.scanFile(root, "artifacts/1.2.3/README.md",
                 DocumentationGovernance.Rule.STRUCTURE).violations());
         Files.writeString(manifest, """
                 {"integrity":{"files":[]}}
                 """);
-        violations.addAll(DocumentationGovernance.scanFile(root, "release/1.2.3/reports/component/README.md",
+        violations.addAll(DocumentationGovernance.scanFile(root, "artifacts/1.2.3/reports/component/README.md",
                 DocumentationGovernance.Rule.STRUCTURE).violations());
         atf.testkit.assertions.AuditedAssertions.assertEquals(
                 List.of("DOC-README-OVERALL", "DOC-README-OVERALL"),

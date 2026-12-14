@@ -53,7 +53,7 @@ test('a published rotation admits only original evidence and the reviewed invoca
   const rules={[owner]:{reuse:'all',affected:['readsCatalog']}};
   const seal=json({status:'PASS',schemaVersion:1,collections:[{group:'atf-tests-documentation',invocations:3,
     checkpointSha256:hash(checkpoint),reportSha256:hash(report)}]});
-  source.releaseInputs=new Map([['release/0.29.7/reports/component/invocation-originals.json',hash(seal)]]);
+  source.releaseInputs=new Map([['artifacts/index.json',hash('catalog')], ['artifacts/0.29.7/reports/component/invocation-originals.json',hash(seal)]]);
   const policy=json({schemaVersion:1,suite,closureSha256:catalogRepairClosure(files),rules,
     publishedRotation:{schemaVersion:1,baselineVersion:'0.29.7',previousSourceSha256:previous.sourceFingerprint,
       previousReleaseSha256:previous.releaseFingerprint,currentReleaseSha256:current.releaseFingerprint,
@@ -94,7 +94,7 @@ test('a published rotation admits only original evidence and the reviewed invoca
   document.publishedGroups={'atf-tests':{...document.publishedRotation,suite:foundationSuite,checkpointSha256:hash(foundationCheckpoint)}};
   const foundationPolicy=json(document);
   files.set(catalogRepairProfilePath,hash(foundationPolicy));
-  source.releaseInputs.set('release/0.29.7/reports/component/invocation-originals.json',hash(foundationSeal));
+  source.releaseInputs.set('artifacts/0.29.7/reports/component/invocation-originals.json',hash(foundationSeal));
   artifacts.set(originalCheckpoint,foundationCheckpoint);
   artifacts.set(proposal,json({...receipt,kind:'COMPONENT_PUBLISHED_GROUP_REUSE',group:'atf-tests',
     checkpointSha256:hash(foundationCheckpoint),profileBase64:foundationPolicy.toString('base64'),

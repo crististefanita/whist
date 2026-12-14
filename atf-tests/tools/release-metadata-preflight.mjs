@@ -15,16 +15,16 @@ export async function inspectReleaseMetadata(project) {
     inputs.push({path:name,sha256:document.sha256});
     return document.value;
   };
-  const catalog = await read('release/index.json');
+  const catalog = await read('artifacts/index.json');
   const versions = catalog.versions;
   if(catalog.schemaVersion !== 2 || !Array.isArray(versions) || versions.length < 1 || versions.length > 2
       || versions.some(version => typeof version !== 'string' || !releaseVersionPattern.test(version))
       || new Set(versions).size !== versions.length || catalog.currentVersion !== versions[0]) throw Error('RELEASE-METADATA-CATALOG');
-  inputs.push({path:'release/README.md',sha256:digest(await fs.readFile(await regularFile(root,'release/README.md')))});
+  inputs.push({path:'artifacts/README.md',sha256:digest(await fs.readFile(await regularFile(root,'artifacts/README.md')))});
   let active;
   for(const version of versions) {
-    for(const name of ['README.md','reports/README.md']) await regularFile(root,`release/${version}/${name}`);
-    const manifest = await read(`release/${version}/release-validation.json`);
+    for(const name of ['README.md','reports/README.md']) await regularFile(root,`artifacts/${version}/${name}`);
+    const manifest = await read(`artifacts/${version}/release-validation.json`);
     if(manifest.release?.versionName !== version) throw Error('RELEASE-METADATA-VERSION:' + version);
     if(version === catalog.currentVersion) active = manifest;
   }
@@ -48,7 +48,7 @@ export async function inspectReleaseMetadata(project) {
   } else if(groups.length || decision.groups !== undefined && (!Array.isArray(decision.groups) || decision.groups.length)
       || typeof decision.rationale !== 'string' || decision.rationale.trim().length < 12) throw Error('RELEASE-METADATA-E2E-RATIONALE');
   return {schemaVersion:1,kind:'ATF_RELEASE_METADATA_PREFLIGHT',status:'PASS',releaseVersion:catalog.currentVersion,
-    inputs,e2eGroups:groups,editorialFiles:['release/README.md'],qualification:false,
+    inputs,e2eGroups:groups,editorialFiles:['artifacts/README.md'],qualification:false,
     limit:'Metadata only. APK/report bytes, original outcomes, full editorial governance and final qualification remain mandatory.'};
 }
 

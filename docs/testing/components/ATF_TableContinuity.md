@@ -80,8 +80,8 @@ flowchart LR
 
 | Dovadă existentă | Ce califică |
 |---|---|
-| [Indexul Web E2E](../../../release/WEB/e2e/README.md) | Scenariul de verificare la masă consemnează jocul manual și AutoGame. Recipisa identifică browserul, viewportul, scara paginii, măsurătorile chenarelor și capturile inline. |
-| [Auditul livrării](../../../release/README.md#parcurgerea-auditului) | Indexul Android E2E trimite la fluxurile pe APK-ul semnat. Fiecare recipisă identifică scenariul și profilul dispozitivului. |
+| [Indexul Web E2E](../../../artifacts/WEB/e2e/README.md) | Scenariul de verificare la masă consemnează jocul manual și AutoGame. Recipisa identifică browserul, viewportul, scara paginii, măsurătorile chenarelor și capturile inline. |
+| [Auditul livrării](../../../artifacts/README.md#parcurgerea-auditului) | Indexul Android E2E trimite la fluxurile pe APK-ul semnat. Fiecare recipisă identifică scenariul și profilul dispozitivului. |
 | [Acceptanța APK/Chrome pe același dispozitiv](../../feedback/platform/ATF_UiBrowser.md) | Comparația separată de la același checkpoint legal rămâne deschisă. Folosește același dispozitiv, compară limitele utile măsurate și păstrează identitățile rendererelor și capturilor originale. |
 
 ## Bugetul E2E și proprietatea suitei
@@ -94,7 +94,7 @@ Politica de livrare cere una sau două mâini per joc E2E, la un singur viewport
 |---|---|
 | Scenariu comun | Aceleași ID-uri, precondiții, rezultate și pași Given/When/Then sunt executate prin drivere APK/Web. |
 | Final de partidă | Folosiți un checkpoint legal aproape de final, validat în componente, apoi jucați mâna finală reală. |
-| Livrarea suitei | Indexul curent din `release/` leagă prin căi relative rapoartele canonice ale componentelor, rendererelor, guvernanței și E2E, cu selecție și proveniență explicite. |
+| Livrarea suitei | Indexul curent din `artifacts/` leagă prin căi relative rapoartele canonice ale componentelor, rendererelor, guvernanței și E2E, cu selecție și proveniență explicite. |
 | Referințe istorice | Păstrați verdictele și octeții originali; un parcurs vechi peste buget nu devine o calificare primară curentă. |
 | Selecția imaginilor | Ambele adaptoare și publicatoare impun cel mult patru capturi normale și o imagine terminală de eșec. Checkpoint-urile semantice păstrează acțiunile, observațiile și aserțiunile originale fără o imagine suplimentară. |
 | Intenție executabilă comună | [Planul sanity](../../../config/table-sanity-plan.json) furnizează ID-ul scenariului, rolurile ordonate, două mâini de câte o carte și proprietatea imaginilor pentru driverele Java și Web. Admiterea precedă interacțiunea cu dispozitivul sau browserul. |

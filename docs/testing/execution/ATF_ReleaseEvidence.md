@@ -10,11 +10,11 @@ Selectează responsabilii necesari din diff-ul protejat, apoi admite dovezile or
 
 Calculați selecția înainte de build, din snapshot-ul copiat de lansatoarele de inventariere.
 
-- Pentru o versiune nouă, baza este ediția curentă din `release/index.json`.
+- Pentru o versiune nouă, baza este ediția curentă din `artifacts/index.json`.
 - La reevaluarea unei versiuni reținute, baza este ediția anterioară din același catalog.
 - Baza trebuie să fie publicată și calificată, cu inventarul surselor legat prin hash de manifest.
 
-Snapshot-ul `main` versionat în Git este sursa adevărului pentru release. Selecția compară fișierele lui fixate cu inventarul ultimei surse publicate din `release/index.json`; ownership-ul derivă din limitele declarate ale modulelor, nu din numele release-ului sau dintr-o listă aleasă manual.
+Snapshot-ul `main` versionat în Git este sursa adevărului pentru release. Selecția compară fișierele lui fixate cu inventarul ultimei surse publicate din `artifacts/index.json`; ownership-ul derivă din limitele declarate ale modulelor, nu din numele release-ului sau dintr-o listă aleasă manual.
 
 ### Ownership-ul componentelor și reutilizarea dovezilor
 
@@ -281,4 +281,4 @@ flowchart LR
 | Recipisă browser | `WHIST_WEB_BROWSER_EXECUTION` schema 1 leagă ID-ul raportului, verdictul, commitul validatorului, SHA-256 al raportului și SHA-256 al recipisei de publicare. |
 | Execuție originală | Sigilați pașii originali și fiecare comparație așteptată și observată. Înregistrați numele browserului, versiunea, platforma și modul. |
 
-[Validatorul dosarului](../../../atf-tests/tools/web-release-dossier.mjs) · [Dosarul Web păstrat](../../../release/WEB/README.md)
+[Validatorul dosarului](../../../atf-tests/tools/web-release-dossier.mjs) · [Dosarul Web păstrat](../../../artifacts/WEB/README.md)

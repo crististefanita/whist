@@ -12,7 +12,7 @@ test('materializes only the current published release and preserves bytes', asyn
   const proof = await verifyGitSnapshot(f);
   const stagingParent = path.dirname(f.repository);
   const home = path.join(stagingParent, 'legacy with spaces');
-  const destination = path.join(home, 'release');
+  const destination = path.join(home, 'artifacts');
   await fs.mkdir(destination, {recursive: true});
   const git = (...args) => execFileSync('git', ['-c', 'user.name=Local release fixture',
     '-c', 'user.email=fixture@example.invalid', ...args], {cwd: home, stdio: 'pipe'});
@@ -39,7 +39,7 @@ test('refuses unpublished proof, a modified candidate, and unknown local data', 
   const f = await checkout(t);
   const proof = await verifyGitSnapshot(f);
   const stagingParent = path.dirname(f.repository);
-  const destination = path.join(stagingParent, 'release');
+  const destination = path.join(stagingParent, 'artifacts');
   await fs.mkdir(destination);
   const options = {...f, proof, destination, stagingParent};
   await assert.rejects(syncLocalRelease({...options, proof: {...proof, cleanupEligible: false}}), /LOCAL_RELEASE_PUBLICATION_REQUIRED/);
@@ -56,7 +56,7 @@ test('rotates the local copy to the next current edition', async t => {
   const old = await checkout(t);
   const next = await checkout(t, {version: '0.21.5'});
   const stagingParent = path.dirname(old.repository);
-  const destination = path.join(stagingParent, 'release');
+  const destination = path.join(stagingParent, 'artifacts');
   await syncLocalRelease({...old, proof: await verifyGitSnapshot(old), destination, stagingParent});
   const proof = await verifyGitSnapshot(next);
   assert.equal((await syncLocalRelease({...next, proof, destination, stagingParent})).status, 'SYNCED');
@@ -65,7 +65,7 @@ test('rotates the local copy to the next current edition', async t => {
 
 test('delivery completion requires the newest local edition, exact bytes and no extra version', async t => {
   const old=await checkout(t), next=await checkout(t,{version:'0.21.10'});
-  const stagingParent=path.dirname(old.repository), destination=path.join(stagingParent,'release');
+  const stagingParent=path.dirname(old.repository), destination=path.join(stagingParent,'artifacts');
   const prior=await verifyGitSnapshot(old), proof=await verifyGitSnapshot(next);
   assert.equal(proof.localReleaseRequired,true);assert.equal(proof.cleanupEligible,false);
   await syncLocalRelease({...old,proof:prior,destination,stagingParent});

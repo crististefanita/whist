@@ -118,12 +118,12 @@ Whist folosește aceeași politică nativă a mesei prin [WhistBoardAdapter](../
 
 ## Verificare
 
-Folosește [indexul dovezilor Web](../../release/WEB/README.md) pentru rapoartele originale de browser și componente. Folosește [dosarul Android](../../release/README.md) pentru a identifica APK-ul calificat separat.
+Folosește [indexul dovezilor Web](../../artifacts/WEB/README.md) pentru rapoartele originale de browser și componente. Folosește [dosarul Android](../../artifacts/README.md) pentru a identifica APK-ul calificat separat.
 
 | Dovadă | Ce stabilește |
 |---|---|
 | Componente controlate | [Trecerea între jucători](../../atf-ui-browser/tests/seat-handoff.test.mjs) izolează necesarul intrinsec pentru diferite scări ale textului, lățimi și chenare anterioare. [Continuitatea fazelor](../../atf-ui-browser/tests/table-continuity.test.mjs) respinge deplasarea locurilor la licitare, trecere, depunere și colectare. |
-| Parcurs browser înregistrat | [Indexul E2E Web](../../release/WEB/e2e/README.md) leagă observațiile manuale și AutoGame de profilul și capturile originale. |
+| Parcurs browser înregistrat | [Indexul E2E Web](../../artifacts/WEB/e2e/README.md) leagă observațiile manuale și AutoGame de profilul și capturile originale. |
 | Comparație nativă | [Criteriile de paritate deschise](../feedback/platform/ATF_UiBrowser.md) cer APK și Chrome pe același dispozitiv Android. Dosarul APK nativ și parcursul browser înregistrat își stabilesc fiecare propriul domeniu. |
 
 | Suprafață | Observații de componentă |
@@ -148,8 +148,8 @@ flowchart LR
 <summary><strong>Legendă — dovezi înregistrate și acceptanță pereche</strong></summary>
 
 - Dosarul Web distinge componentele controlate, proba principală a mesei și parcursurile suplimentare de livrare.
-- [Raportul offline](../../release/WEB/e2e/offline/extent.html) consemnează o mână cu punctaj, repararea online după evacuarea cache-ului de resurse și un document nou offline cu același profil și scor.
-- [Raportul Safari](../../release/WEB/e2e/safari/extent.html) consemnează repornirea și reluarea pe simulator. Acceptanța pe dispozitiv fizic și a ciclului de viață al aplicației instalate necesită dovezi separate.
+- [Raportul offline](../../artifacts/WEB/e2e/offline/extent.html) consemnează o mână cu punctaj, repararea online după evacuarea cache-ului de resurse și un document nou offline cu același profil și scor.
+- [Raportul Safari](../../artifacts/WEB/e2e/safari/extent.html) consemnează repornirea și reluarea pe simulator. Acceptanța pe dispozitiv fizic și a ciclului de viață al aplicației instalate necesită dovezi separate.
 - Indexul dovezilor păstrează identitatea publicării originale pentru fiecare raport. Consultă acea identitate înainte de a compara cu sursa curentă.
 
 </details>

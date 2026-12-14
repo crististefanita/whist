@@ -17,7 +17,7 @@ Edițiile noi ale aplicației folosesc `0.<minor>.<patch>` pentru numele Android
 | Recuperare | Publicarea, reconstrucția Git și proiecția locală acceptă aceeași identitate, păstrând manifestele și hash-urile istorice. |
 
 ```text
-release/
+artifacts/
   README.md
   index.json
   <versionName>/
@@ -49,7 +49,7 @@ release/
 | Intrare | Sursă |
 | --- | --- |
 | Cod, ediții de documentație și taguri | Preluați `main`, `main_RO` și tagurile edițiilor păstrate din `origin`. Verificați checkout-ul live față de aceste referințe înainte de pregătirea candidatului. |
-| Rezultate de componentă reutilizabile | Transmiteți dosarul publicat `release/<version>/reports/component` la `-ReuseFrom`. Admiterea verifică recipisele, proveniența și octeții rapoartelor. |
+| Rezultate de componentă reutilizabile | Transmiteți dosarul publicat `artifacts/<version>/reports/component` la `-ReuseFrom`. Admiterea verifică recipisele, proveniența și octeții rapoartelor. |
 | Identitate de semnare și unelte | Folosiți identitatea de semnare păstrată în checkout-ul live, SDK-ul și uneltele configurate. Cheile rămân în afara Git și a spațiului de pregătire. |
 | Calificare întreruptă | Folosiți `-ResumeFrom` cu încercarea originală și intrările fixate. Un spațiu gol permite o calificare nouă, pornind de la ediția publicată. |
 
@@ -59,7 +59,7 @@ release/
 
 ### Dovezi Web independente
 
-Catalogul înregistrează exact `WEB/index.json` pentru [dosarul Web curent](../../release/WEB/README.md). Acest director tipizat are propriul inventar imuabil de rapoarte; nu schimbă retenția Android și nu pretinde calificarea APK-ului.
+Catalogul înregistrează exact `WEB/index.json` pentru [dosarul Web curent](../../artifacts/WEB/README.md). Acest director tipizat are propriul inventar imuabil de rapoarte; nu schimbă retenția Android și nu pretinde calificarea APK-ului.
 
 | Categorie | Contract de retenție |
 |---|---|
@@ -78,7 +78,7 @@ Rulați `node atf-tests/tools/web-release-dossier.mjs $ProjectRoot` după actual
 4. Adăugați ediția calificată, păstrați versiunea curentă precedentă drept reper și arhivați numai edițiile mai vechi după verificarea arhivei. Actualizați catalogul, indexul, prezentarea versiunii și indexul rapoartelor. Refuzați o populație goală, mai mult de două versiuni, dosare nerecunoscute sau redenumirea unui raport vechi drept versiune nouă.
 5. Păstrați jurnalul de retenție, identitatea arhivei externe și hash-urile originale. La eșec, restaurați întregul dosar și indexul anterior.
 
-- **Directoare retrase:** `artifacts/` și `dist/` nu mai apar în rădăcina activă. Înaintea eliminării, inventariați și arhivați datele unice; confruntați hash-urile și referințele mutate în `release`.
+- **Catalogul mutat.** Consultă [artifacts](../../artifacts/README.md) pentru cele două ediții Android și dosarul Web. Verifică fiecare fișier la mutare. Rapoartele, manifestele și sumele rămân cele din execuția originală. Linkurile fixate la un commit istoric păstrează calea acelui commit.
 - **Identitate:** mutarea rapoartelor nu publică un GitHub Release și nu transformă un link către un fișier Git într-un asset descărcabil. [Procesul descărcării](ATF_AndroidDelivery.md#linkul-principal-și-proba-descărcării) deține această verificare.
 
 Nu rescrieți capturile, HTML-ul sau trace-ul brut pentru a modifica proveniența. Legăturile active și metadatele de navigare pot fi adaptate la noua structură; copia originală rămâne în arhivă și în istoricul Git.
@@ -221,7 +221,7 @@ flowchart LR
 
 | Verificare | Dovadă |
 | --- | --- |
-| Descărcare publică | Eticheta și URL-ul direct din README corespund cu `release/index.json` și tagul publicat. APK-ul descărcat are aceeași dimensiune și același SHA-256 ca în dosar. |
+| Descărcare publică | Eticheta și URL-ul direct din README corespund cu `artifacts/index.json` și tagul publicat. APK-ul descărcat are aceeași dimensiune și același SHA-256 ca în dosar. |
 | Checkout live | `main` local indică același commit ca `origin/main`. Rulați [verificarea artefactelor](../../atf-tests/tools/check-release-artifacts.mjs) pe checkout pentru a verifica ambele ediții păstrate. |
 | Director de livrare | Ediția curentă, SHA-256 al manifestului și fiecare fișier corespund cu commitul canonic. Instrumentul respinge fișierele lipsă sau suplimentare și octeții modificați. |
 | Curățarea zonei de lucru | Pentru livrările de la 0.21.10, dovada Git cere o verificare `--local-release` reușită înainte de a raporta `cleanupEligible: true`. |
@@ -234,12 +234,12 @@ Folosiți verdictul postpublicare și dovada reconstrucției sursei. Setați `$D
 ```powershell
 node .\atf-tests\tools\verify-release-git-snapshot.mjs --repo $ProjectRoot --candidate $PublishedEdition `
   --published-verdict $PublishedVerdict --recipe $GitProof `
-  --local-release (Join-Path $DeliveryRoot 'release') --output $LocalSyncProof
+  --local-release (Join-Path $DeliveryRoot 'artifacts') --output $LocalSyncProof
 ```
 
 - Omiteți `--recipe` dacă Git reconstruiește direct octeții exacți ai sursei.
 - Instrumentul verifică toate fișierele înainte de înlocuire și verifică din nou destinația pentru schimbări concurente. Un eșec la pregătire păstrează copia existentă.
-- Păstrați directorul de livrare în afara commiturilor de sursă. Dacă se află într-un checkout istoric, Git poate afișa diferențe în `release/`. [Implementarea proiecției](../../atf-tests/tools/local-release-sync.mjs) · [Profiluri de reluare](../testing/execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
+- Păstrați directorul de livrare în afara commiturilor de sursă. Dacă se află într-un checkout istoric, Git poate afișa diferențe în `artifacts/`. [Implementarea proiecției](../../atf-tests/tools/local-release-sync.mjs) · [Profiluri de reluare](../testing/execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
 
 </details>
 

@@ -27,8 +27,8 @@ class ReleaseSuiteReportingGovernanceTest {
 
     @Test void activeComponentAndE2eSuitesOwnDistinctHashBoundExtentReports(@org.junit.jupiter.api.io.TempDir Path work) throws Exception {
         Path root = GovernanceProject.locateProjectRoot();
-        String version = JSON.readTree(root.resolve("release/index.json").toFile()).required("currentVersion").asText();
-        Path release = root.resolve("release").resolve(version);
+        String version = JSON.readTree(root.resolve("artifacts/index.json").toFile()).required("currentVersion").asText();
+        Path release = root.resolve("artifacts").resolve(version);
         JsonNode manifest = JSON.readTree(release.resolve("release-validation.json").toFile());
         JsonNode policy = JSON.readTree(root.resolve("release-tools/config/release-platform-rag-policy.json").toFile());
         JsonNode rag = policy.required("ragEvaluator"), reporting = policy.required("reportingContract");

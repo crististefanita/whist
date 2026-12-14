@@ -24,9 +24,9 @@ Selectați puține parcursuri reprezentative, cu Given/When/Then, comparații î
 
 ## Artefacte
 
-[Catalogul și starea APK](../../../../../../../../release/README.md)
+[Catalogul și starea APK](../../../../../../../../artifacts/README.md)
 
-[Dosarul Web și componentele comune](../../../../../../../../release/WEB/README.md)
+[Dosarul Web și componentele comune](../../../../../../../../artifacts/WEB/README.md)
 
 ## Limite
 

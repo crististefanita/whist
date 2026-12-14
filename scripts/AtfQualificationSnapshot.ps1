@@ -9,7 +9,7 @@ function Assert-AtfMetadataEditorial([string]$SourceRoot, [string]$TempRoot, [st
     $exit = 1
     $diagnostics = @(Invoke-AtfJvmCli -ToolRoot $tools -ProjectRoot $SourceRoot -ScratchRoot $TempRoot `
         -JavaHome $JavaHome -ClassPath $classpath -MainClass 'atf.tests.documentation.cli.DocumentationGovernanceCli' `
-        -Arguments @('--file','release/README.md','--json') -Result ([ref]$exit) `
+        -Arguments @('--file','artifacts/README.md','--json') -Result ([ref]$exit) `
         -AdditionalSourcePaths @((Join-Path $tools 'atf-test-android/src/main/java')) 2>&1)
     [IO.File]::WriteAllText($Receipt,($diagnostics -join [Environment]::NewLine))
     if ($exit -ne 0) { throw "RELEASE-METADATA-EDITORIAL: $Receipt" }
@@ -54,7 +54,7 @@ function Get-AtfQualifiedCatalogContext($Snapshot) {
     $sourceHash = Get-AtfInputFingerprint $Snapshot.source
     $releaseHash = Get-AtfInputFingerprint $Snapshot.release
     $rows = ConvertFrom-Json -InputObject $Snapshot.release -NoEnumerate
-    $catalogHashes = @($rows | Where-Object path -ceq 'release/index.json' | Select-Object -ExpandProperty sha256)
+    $catalogHashes = @($rows | Where-Object path -ceq 'artifacts/index.json' | Select-Object -ExpandProperty sha256)
     if ($catalogHashes.Count -ne 1) { throw 'COMPONENT_CONTEXT_CATALOG' }
     $identity = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData(
         [Text.Encoding]::UTF8.GetBytes((@($sourceHash,$releaseHash,$catalogHashes[0]) -join "`n")))).ToLowerInvariant()
@@ -63,7 +63,7 @@ function Get-AtfQualifiedCatalogContext($Snapshot) {
 }
 
 function Get-AtfReleaseInputs([string]$Root) {
-    $release = Join-Path $Root 'release'
+    $release = Join-Path $Root 'artifacts'
     $rows = [Collections.Generic.List[object]]::new()
     function Visit-ReleaseDirectory([string]$Path) {
         $directory = [IO.DirectoryInfo]::new($Path)
@@ -125,7 +125,7 @@ function Get-AtfSnapshotDifferences($Snapshot, [string]$Stage, [string]$SourceRo
         foreach ($scope in @('SOURCE','RELEASE')) {
             if ($location.name -eq 'STAGED' -and $scope -eq 'RELEASE' -and !$includeReleasePayload) {
                 $observations.Add(@{path='observed-staged-release.json';json='{"releasePayloadIncluded":false}'})
-                if ([IO.Directory]::Exists((Join-Path $Stage 'release'))) { $differences.Add('STAGED-RELEASE: unexpected payload') }
+                if ([IO.Directory]::Exists((Join-Path $Stage 'artifacts'))) { $differences.Add('STAGED-RELEASE: unexpected payload') }
                 continue
             }
             try {

@@ -33,8 +33,8 @@ Put (Join-Path $live 'unicode/cards-ș.txt') 'ș ț â î'
 Put (Join-Path $live 'payload/data.bin') (('A'*4096)+'B')
 Put (Join-Path $live 'payload/readonly.bin') 'read-only'
 $readonly=Join-Path $live 'payload/readonly.bin';[IO.File]::SetLastWriteTimeUtc($readonly,[DateTime]::Parse('2001-02-03T04:05:06Z').ToUniversalTime());[IO.File]::SetAttributes($readonly,[IO.FileAttributes]::ReadOnly)
-Put (Join-Path $live 'release/index.json') '{}'
-Put (Join-Path $live 'release/payload.bin') 'release payload'
+Put (Join-Path $live 'artifacts/index.json') '{}'
+Put (Join-Path $live 'artifacts/payload.bin') 'release payload'
 Put (Join-Path $live 'atf-tests/tools/check-release-artifacts.mjs') 'console.log("Controlled artifact-preflight neighbour");'
 $timing=New-AtfQualificationTiming 'fixture' (Join-Path $run 'timing.json')
 $snapshot=New-AtfQualificationSnapshot $live $stage $run '' $timing ([bool]::Parse($IncludeReleasePayload))
@@ -49,15 +49,15 @@ if($Negative -eq 'false' -and $snapshot.includeReleasePayload){
 }elseif($Negative -eq 'false'){
  $sources=@($snapshot.source|ConvertFrom-Json);$releases=@($snapshot.release|ConvertFrom-Json)
  $observed=@(Get-ChildItem -LiteralPath $stage -Recurse -Force -File|ForEach-Object{[IO.Path]::GetRelativePath($stage,$_.FullName).Replace('\\','/')})
- Expect (!(Test-Path -LiteralPath (Join-Path $stage 'release'))) 'Unselected release payload must not enter source staging'
+ Expect (!(Test-Path -LiteralPath (Join-Path $stage 'artifacts'))) 'Unselected release payload must not enter source staging'
  Expect ($observed.Count -eq $sources.Count) 'Only the admitted source population is staged'
- Expect (@($releases|Where-Object path -like 'release/*').Count -eq 2) 'Complete release inventory remains bound separately'
+ Expect (@($releases|Where-Object path -like 'artifacts/*').Count -eq 2) 'Complete release inventory remains bound separately'
  Expect (@(Get-AtfSnapshotDifferences $snapshot $stage $live).Count -eq 0) 'Source stage and complete live release inventory pass'
- $releaseFile=Join-Path $live 'release/payload.bin';$original=[IO.File]::ReadAllText($releaseFile);Put $releaseFile 'changed release payload'
+ $releaseFile=Join-Path $live 'artifacts/payload.bin';$original=[IO.File]::ReadAllText($releaseFile);Put $releaseFile 'changed release payload'
  $capture=Join-Path $Root 'drift-capture';$null=[IO.Directory]::CreateDirectory($capture)
  try {
   $differences=@(Get-AtfSnapshotDifferences $snapshot $stage $live -CaptureRoot $capture)
-  Expect ($differences.Count -eq 1 -and $differences[0] -eq 'LIVE-RELEASE: release/payload.bin') 'Unstaged release drift still blocks the source qualification'
+  Expect ($differences.Count -eq 1 -and $differences[0] -eq 'LIVE-RELEASE: artifacts/payload.bin') 'Unstaged release drift still blocks the source qualification'
   $receipt=Get-Content (Join-Path $capture 'source-snapshot-check.json') -Raw|ConvertFrom-Json
   Expect ($receipt.observations.Count -eq 4) 'Drift receipt retains staged-source, staged-release decision and both live inventories'
  } finally { Put $releaseFile $original }
@@ -88,7 +88,7 @@ if($Negative -eq 'false' -and $snapshot.includeReleasePayload){
    'duplicate' {$rows+=@{path='README.md';sha256=$hash}}
    'source-link' {$link=Join-Path $live 'linked';$null=New-Item -ItemType Junction -Path $link -Target $run;$links+= $link;$rows+=@{path='linked/file';sha256=$hash}}
    'target-link' {$null=[IO.Directory]::CreateDirectory($destination);$link=Join-Path $destination 'linked';$null=New-Item -ItemType Junction -Path $link -Target $run;$links+=$link;Put (Join-Path $live 'linked/file') 'input';$rows+=@{path='linked/file';sha256=$hash}}
-   'release-link' {$link=Join-Path $live 'release/linked';$null=New-Item -ItemType Junction -Path $link -Target $run;$links+=$link}
+   'release-link' {$link=Join-Path $live 'artifacts/linked';$null=New-Item -ItemType Junction -Path $link -Target $run;$links+=$link}
   }
   [IO.File]::WriteAllText($manifest,(ConvertTo-AtfInputJson $rows))
   $caught=''
@@ -126,7 +126,7 @@ if($Negative -eq 'false' -and $snapshot.includeReleasePayload){
 test('native snapshot I/O preserves independent bytes inventory and child timing identities',async t=>{
  const result=await exercise(t,false),seen=new Map([...result.source,...result.release].map(row=>[row.path,row.sha256]));
  const expected={'README.md':'guide','.hidden':'hidden','module/src/test/resources/README.md':'resource',
-  'unicode/cards-ș.txt':'ș ț â î','payload/data.bin':'A'.repeat(4096)+'B','payload/readonly.bin':'read-only','release/index.json':'{}','release/payload.bin':'release payload'};
+  'unicode/cards-ș.txt':'ș ț â î','payload/data.bin':'A'.repeat(4096)+'B','payload/readonly.bin':'read-only','artifacts/index.json':'{}','artifacts/payload.bin':'release payload'};
  for(const[name,bytes]of Object.entries(expected))assert.equal(seen.get(name),createHash('sha256').update(bytes).digest('hex'),name);
  assert.equal(result.files.length,11);assert.equal(seen.has('.git'),false);assert.equal(result.attributesPreserved,true);
  assert.deepEqual(result.timing.map(row=>[row.stage,row.status]),['snapshot.inventory','snapshot.copy','snapshot.verify','snapshot.artifact-preflight'].map(name=>[name,'PASS']));

@@ -9,7 +9,7 @@
 ## Calificarea pe același dispozitiv
 
 - **Înălțimea fracționară a viewport-ului.** Contractul de afișare definește normalizarea la întregi și coordonatele viewport-ului vizibil. [Contractul de afișare](../../testing/components/ATF_DisplayComponents.md)
-- **Sanity înregistrat în browser.** Emularea mobilă Edge a trecut două mâini în RO la 393 × 819, cu font rădăcină de 16 px și scara viewport-ului vizual de 1,25. Recipisa identifică sursa și browserul originale. [Recipisa originală](../../../release/WEB/e2e/table-sanity/execution.json)
+- **Sanity înregistrat în browser.** Emularea mobilă Edge a trecut două mâini în RO la 393 × 819, cu font rădăcină de 16 px și scara viewport-ului vizual de 1,25. Recipisa identifică sursa și browserul originale. [Recipisa originală](../../../artifacts/WEB/e2e/table-sanity/execution.json)
 
 Acceptanța în Chrome Android pe același dispozitiv rămâne deschisă; emularea mobilă pe desktop nu închide această limită.
 
@@ -22,7 +22,7 @@ Acceptanța în Chrome Android pe același dispozitiv rămâne deschisă; emular
 
 | Pas | Dovadă de păstrat |
 |---|---|
-| Verificarea intrărilor | APK-ul 0.27.0 arhivat corespunde hash-ului din manifest. Refolosește fluxurile Android pe APK-ul semnat și proba Web arhivată în domeniile lor originale. [Dosar APK](https://github.com/crististefanita/whist/blob/cae48f0066938c380650195c3520ee4801522fa9/release/0.27.0/README.md) · [Dosar Web](../../../release/WEB/README.md) |
+| Verificarea intrărilor | APK-ul 0.27.0 arhivat corespunde hash-ului din manifest. Refolosește fluxurile Android pe APK-ul semnat și proba Web arhivată în domeniile lor originale. [Dosar APK](https://github.com/crististefanita/whist/blob/cae48f0066938c380650195c3520ee4801522fa9/release/0.27.0/README.md) · [Dosar Web](../../../artifacts/WEB/README.md) |
 | Admiterea dispozitivului | Confirmă ruta serverului de la runner, serialul așteptat în starea `device`, pornirea completă și API 28. Consemnează profilul de afișaj și folosește același utilizator temporar pentru ambii clienți. [Preflight Android](../../../scripts/check-android-release-device.ps1) |
 | Compararea traseelor lipsă | Încarcă același checkpoint legal în ambii clienți. Refolosește rolurile ordonate pentru licitație, joc, scor și revenirea controlului. Măsoară viewport-ul real și textul mărit în RO și EN. Folosește cazul legal de mână lungă pentru verificarea distinctă cu 17 cărți. [Planul sanity](../../../config/table-sanity-plan.json) · [Checkpoint-uri de test](../../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
 | Publicarea observației pereche | Înregistrează același hash de checkpoint, dispozitiv și profil de afișaj pentru ambele părți. Păstrează hash-ul APK-ului, versiunea Chrome, limba, scara textului, comparațiile ordonate și capturile aferente în `paired-android.json` și Extent. [Publicator](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
@@ -37,7 +37,7 @@ Acceptanța în Chrome Android pe același dispozitiv rămâne deschisă; emular
 
 ## WEB-16 Suprafața de joc responsivă și tipografia meniurilor
 
-**P1 · 90/100.** [Prezentarea Browser](../../platform/ATF_BrowserPresentation.md) deține încadrarea unică, tipografia, paginarea și dovezile de componentă. Folosește același checkpoint legal și compară randarea efectivă în APK și Chrome pe Android. [Observațiile Web păstrate](../../../release/WEB/README.md)
+**P1 · 90/100.** [Prezentarea Browser](../../platform/ATF_BrowserPresentation.md) deține încadrarea unică, tipografia, paginarea și dovezile de componentă. Folosește același checkpoint legal și compară randarea efectivă în APK și Chrome pe Android. [Observațiile Web păstrate](../../../artifacts/WEB/README.md)
 
 **Acceptanță rămasă**
 

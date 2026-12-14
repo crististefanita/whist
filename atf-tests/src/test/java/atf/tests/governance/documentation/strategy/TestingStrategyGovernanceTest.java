@@ -59,12 +59,12 @@ class TestingStrategyGovernanceTest {
         return (source.getFileName().toString().equals("java") ? source.getParent() : source).resolve("README.md");
     }
 
-    @ParameterizedTest @ValueSource(strings = {"203 teste fără erori", "159/159 trecute", "72 tests PASS", "[Probe](../../release/1.2.0/reports/README.md)"})
+    @ParameterizedTest @ValueSource(strings = {"203 teste fără erori", "159/159 trecute", "72 tests PASS", "[Probe](../../artifacts/1.2.0/reports/README.md)"})
     void variableResultsAndConcreteReleaseLinksAreRefused(String source) {
         AuditedAssertions.assertFalse(TestingStrategyRules.violations(source).isEmpty());
     }
 
-    @ParameterizedTest @ValueSource(strings = {"Un rezultat FAIL rămâne vizibil.", "Componenta refuză zero comparații.", "[Catalog](../../release/README.md)", "Datele sunt în release/<version>/reports/."})
+    @ParameterizedTest @ValueSource(strings = {"Un rezultat FAIL rămâne vizibil.", "Componenta refuză zero comparații.", "[Catalog](../../artifacts/README.md)", "Datele sunt în artifacts/<version>/reports/."})
     void genericContractsAndStableNavigationRemainAllowed(String source) {
         AuditedAssertions.assertTrue(TestingStrategyRules.violations(source).isEmpty());
     }

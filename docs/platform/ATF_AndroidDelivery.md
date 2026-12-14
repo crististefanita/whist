@@ -73,7 +73,7 @@ flowchart LR
 - Construiți într-o copie temporară proprie, cu dependențe identificate.
 - Verificați API-urile Java disponibile pe platforma Android vizată; nivelul `sourceCompatibility` nu adaugă metode absente din sistem. Pentru API-uri Java mai noi decât `minSdk`, declarați `coreLibraryDesugaringEnabled` și o versiune fixată `desugar_jdk_libs` în aplicație și în modulele Android care necesită verificare izolată. Guvernanța trebuie să confrunte folosirea acestor API-uri cu configurația de desugaring.
 - Verificați integritatea, semnătura, alinierea și compatibilitatea cheii pentru upgrade.
-- Păstrați APK-ul și checksum-ul în `release/<versionName>/`, lângă manifest și README; dovezile aparțin subdirectorului `reports`. [Catalogul livrărilor](../../release/README.md) identifică versiunea curentă, iar rulările intermediare rămân externe.
+- Păstrați APK-ul și checksum-ul în `artifacts/<versionName>/`, lângă manifest și README; dovezile aparțin subdirectorului `reports`. [Catalogul livrărilor](../../artifacts/README.md) identifică versiunea curentă, iar rulările intermediare rămân externe.
 - Verificați binarul instalat înainte de a atribui unui scenariu comportamentul acelei livrări.
 - Distingeți build-ul local de distribuția prin magazin și de gestionarea cheilor de distribuție.
 
@@ -159,8 +159,8 @@ flowchart LR
 <summary><strong>Legendă — versiunea, canalul și octeții primiți</strong></summary>
 
 - `currentVersion` selectează ediția publicată. `candidateVersion` selectează candidatul de test anunțat. README-ul principal prezintă un singur link APK.
-- Candidatul de branch folosește `release/candidate.json` cu `PREPARED`, `artifactSource: MAIN_BRANCH` și acces anonim. Ghidul, APK-ul și checksum-ul sunt separate de edițiile publicate din [catalogul release-urilor](../../release/README.md).
-- Asset-ul publicat pe GitHub sau copia publică verificată are recipisa propriului canal. README-ul este intrarea de navigare. [Registrul release-urilor](../../release/README.md) leagă versiunea, URL-ul și dovada integrității.
+- Candidatul de branch folosește `artifacts/candidate.json` cu `PREPARED`, `artifactSource: MAIN_BRANCH` și acces anonim. Ghidul, APK-ul și checksum-ul sunt separate de edițiile publicate din [catalogul release-urilor](../../artifacts/README.md).
+- Asset-ul publicat pe GitHub sau copia publică verificată are recipisa propriului canal. README-ul este intrarea de navigare. [Registrul release-urilor](../../artifacts/README.md) leagă versiunea, URL-ul și dovada integrității.
 - Verifică independent accesul autentificat și anonim. Verdictul unui canal se aplică doar canalului respectiv.
 
 </details>
@@ -227,9 +227,9 @@ Selecțiile executate trebuie să treacă; un eșec relevant blochează publicar
 ### Predarea patch-ului
 
 1. Actualizați `versionName` și incrementați `versionCode` în Gradle; fixați commit-ul construit. Sursele relevante schimbate în paralel se confruntă înainte de publicare.
-2. Rulați selecția de mai sus în TMP; pregătiți comenzile, rezultatele JUnit și jurnalele pentru `release/<versionName>/reports/`, cu un README scurt al verificării. Rapoartele Extent provin numai din execuțiile efective ale versiunii; un reper anterior este etichetat explicit.
-3. Puneți copia de audit a APK-ului semnat `WhistLab-<versionName>.apk` și checksum-ul în `release/<versionName>/`; păstrați ediția curentă și imediat anterioară. Arhivați edițiile mai vechi în afara catalogului activ numai după confruntarea identității și a hash-urilor. Canalul de descărcare din README este asset-ul GitHub Release; copia din dosar servește verificării integrității.
-4. Actualizați manifestul și README-ul noii versiuni, `release/index.json`, catalogul și notele în bullets față de versiunea precedentă. Ghidurile generice se modifică numai dacă s-a schimbat procesul ori contractul.
+2. Rulați selecția de mai sus în TMP; pregătiți comenzile, rezultatele JUnit și jurnalele pentru `artifacts/<versionName>/reports/`, cu un README scurt al verificării. Rapoartele Extent provin numai din execuțiile efective ale versiunii; un reper anterior este etichetat explicit.
+3. Puneți copia de audit a APK-ului semnat `WhistLab-<versionName>.apk` și checksum-ul în `artifacts/<versionName>/`; păstrați ediția curentă și imediat anterioară. Arhivați edițiile mai vechi în afara catalogului activ numai după confruntarea identității și a hash-urilor. Canalul de descărcare din README este asset-ul GitHub Release; copia din dosar servește verificării integrității.
+4. Actualizați manifestul și README-ul noii versiuni, `artifacts/index.json`, catalogul și notele în bullets față de versiunea precedentă. Ghidurile generice se modifică numai dacă s-a schimbat procesul ori contractul.
 5. Confruntați guvernanța înainte de publicare, publicați tag-ul și asset-urile verificate, apoi descărcați asset-ul complet în canalul declarat. Actualizați dovada descărcării și linkul direct din README numai după confruntarea versiunii curente, mărimii, SHA-256 și CRC; portalul `releases/latest` nu fixează identitatea APK-ului.
 
 Metadatele draftului se păstrează separat în `github-release-draft.json`; `github-release.json` descrie publicarea efectivă. GitHub poate folosi adrese temporare `untagged` în draft, astfel că testul notelor legate de asset-urile publicate se execută din nou după publicare, pe adresele canonice observate. La publicare, trimiteți explicit tag-ul și commit-ul surselor și confruntați răspunsul cu identitatea APK-ului.
@@ -272,21 +272,21 @@ La reluare, folosiți manifestul calificat, verdictul și directorul rulării in
 
 ## Dosarul unei versiuni
 
-[Catalogul livrărilor](../../release/README.md) păstrează ediția curentă și imediat anterioară, fiecare în `release/<versionName>/`. Prezentarea versiunii și metadatele ei trimit la dovezile din `reports/`. [Politica de retenție](ATF_ReleaseRetention.md) definește arhivarea edițiilor mai vechi, înlocuirea și resetarea GitHub cerută explicit.
+[Catalogul livrărilor](../../artifacts/README.md) păstrează ediția curentă și imediat anterioară, fiecare în `artifacts/<versionName>/`. Prezentarea versiunii și metadatele ei trimit la dovezile din `reports/`. [Politica de retenție](ATF_ReleaseRetention.md) definește arhivarea edițiilor mai vechi, înlocuirea și resetarea GitHub cerută explicit.
 
 | Intrare | Responsabilitate |
 |---|---|
-| `release/index.json` | Schema 2 declară `currentVersion` și cel mult două versiuni în `versions`, începând cu ediția curentă și apoi ediția imediat anterioară; toate legăturile principale identifică prima versiune. |
-| `release/README.md` | Catalogul stabil al livrării active și punctul de intrare în dosarul ei. |
-| `release/<versionName>/README.md` | Prezintă ediția, APK-ul identificat, starea predării și legăturile către metadate și rapoarte. |
-| `release/<versionName>/reports/README.md` | Prezintă selecțiile executate, rapoartele, rezultatele și limitele calificării. |
+| `artifacts/index.json` | Schema 2 declară `currentVersion` și cel mult două versiuni în `versions`, începând cu ediția curentă și apoi ediția imediat anterioară; toate legăturile principale identifică prima versiune. |
+| `artifacts/README.md` | Catalogul stabil al livrării active și punctul de intrare în dosarul ei. |
+| `artifacts/<versionName>/README.md` | Prezintă ediția, APK-ul identificat, starea predării și legăturile către metadate și rapoarte. |
+| `artifacts/<versionName>/reports/README.md` | Prezintă selecțiile executate, rapoartele, rezultatele și limitele calificării. |
 | Manifest și metadate în dosar | Leagă `versionName`, tag-ul, asset-urile, checksum-ul și notele; căile relative pornesc din dosarul versiunii. |
 | Rapoarte, capturi, rezultate și jurnale în `reports/` | Păstrează execuția identificată, inclusiv diagnosticele negative și replay-urile etichetate; legăturile lor locale pornesc din acel subdirector. |
 | [Strategia testării](../testing/ATF_TestingStrategy.md) | Deține selecția și principiile comune, independent de versiune. |
 
 - La o versiune nouă, calificați candidatul extern și arhivați numai dosarele mai vechi decât ediția imediat anterioară. Actualizați indexul și catalogul după verificarea identității; păstrați în `release` ediția curentă și imediat anterioară, inclusiv APK-urile locale ale acestora.
 - La reorganizare, mutați împreună rapoartele și fișierele asociate, confruntați hash-urile și refaceți referințele active. Căile absolute capturate și URL-urile istorice fixate pe commit își păstrează sensul original.
-- `artifacts/` și `dist/` sunt directoare retrase din rădăcina proiectului. După arhivarea și confruntarea datelor unice, eliminați directoarele vechi, inclusiv cele goale; guvernanța refuză reapariția lor.
+- Catalogul [artifacts](../../artifacts/README.md) primește dosarele calificate. Păstrează compilările și probele intermediare în directorul extern al rulării. [Retenție](ATF_ReleaseRetention.md)
 - Descrierea ediției începe cu o sinteză scurtă și enumeră schimbările în puncte separate. Verificați-o înainte de sigilarea manifestului.
 - Notele din GitHub Release trimit la README-ul versiunii într-un commit identificat; schimbarea navigării nu mută tag-ul și nu înlocuiește asset-ul binar.
 
@@ -296,7 +296,7 @@ La reluare, folosiți manifestul calificat, verdictul și directorul rulării in
 
 | Situație | Prezentare și verificare |
 |---|---|
-| Candidat local | Link la dosarul exact din `release/<versionName>/`, stare `PREPARED` și APK local; fără afirmație de publicare GitHub. |
+| Candidat local | Link la dosarul exact din `artifacts/<versionName>/`, stare `PREPARED` și APK local; fără afirmație de publicare GitHub. |
 | Asset publicat | Link direct `releases/download/<tag>/<apkName>`. Eticheta, tag-ul și fișierul identifică aceeași versiune. |
 | Asset GitHub autentificat | `PUBLISHED` cu `accessMode=AUTHENTICATED`; receipt-ul `authenticatedDownload` confirmă sesiunea contului printr-un canal declarat în politica RAG. API-ul GitHub dovedește HTTP 200; Browser MCP dovedește finalizarea descărcării. Ambele rute verifică URL-ul, octeții, SHA-256 și CRC, fără token, cookie sau antet de autorizare. |
 | Copie publică verificată | `PUBLISHED_SITE` cu `accessMode=ANONYMOUS`; receipt-ul `publicDownload` confirmă pagina, APK-ul și checksum-ul prin HTTPS fără credențiale. |
@@ -311,13 +311,13 @@ Fișierul se descarcă într-un nume temporar și primește extensia finală dup
 1. După publicare, deschideți README-ul livrat într-o sesiune de browser fără cont. Urmați linkul APK din pagina afișată. Descărcați fișierul și checksum-ul fără cookie-uri, antet de autorizare sau token. Comparați mărimea și SHA-256 cu `release-validation.json` și cu fișierul checksum publicat.
 2. La HTTP 404, verificați separat repository-ul, README-ul, pagina release-ului și asset-ul. Comparați rezultatul anonim cu cel din sesiunea proprietarului. Dacă și profilul sau alte repository-uri marcate public sunt inaccesibile, păstrați URL-urile, ora UTC, codurile HTTP și ID-urile cererilor pentru [GitHub Support](https://docs.github.com/en/support/contacting-github-support/creating-a-support-ticket). Un 404 anonim singur nu identifică motivul.
 3. Dacă asset-ul GitHub rămâne inaccesibil anonim, publicați APK-ul semnat și checksum-ul pe o gazdă HTTPS publică, controlată de proiect. Linkul APK se termină în `/v<versionName>/WhistLab-<versionName>.apk` și folosește o adresă stabilă, fără parametri de interogare sau fragment. Dacă și README-ul de pe GitHub este inaccesibil, publicați o copie din commitul identificat pe pagina publică și verificați linkul din ea. O copie nouă a README-ului se publică după fiecare schimbare de versiune sau de destinație a descărcării.
-4. Înregistrați modul declarat în `release/<versionName>/reports/distribution-verification.json`: `authenticatedDownload` pentru GitHub cu autentificare sau `publicDownload` pentru Site anonim. Canalul autentificat și proba sa trebuie să corespundă politicii din `release-tools/config/release-platform-rag-policy.json`: API-ul păstrează `httpStatus=200`, iar Browser MCP păstrează `downloadCompleted=true` numai după descărcare completă. Comparați fișierul obținut; nu salvați cookie-uri sau antete de autorizare. Includeți numai metadatele verificabile. Actualizați linkul principal, reînregistrați integritatea dosarului și rulați guvernanța. După push, recitiți README-ul și repetați descărcarea folosind exact acel link și același mod de acces.
+4. Înregistrați modul declarat în `artifacts/<versionName>/reports/distribution-verification.json`: `authenticatedDownload` pentru GitHub cu autentificare sau `publicDownload` pentru Site anonim. Canalul autentificat și proba sa trebuie să corespundă politicii din `release-tools/config/release-platform-rag-policy.json`: API-ul păstrează `httpStatus=200`, iar Browser MCP păstrează `downloadCompleted=true` numai după descărcare completă. Comparați fișierul obținut; nu salvați cookie-uri sau antete de autorizare. Includeți numai metadatele verificabile. Actualizați linkul principal, reînregistrați integritatea dosarului și rulați guvernanța. După push, recitiți README-ul și repetați descărcarea folosind exact acel link și același mod de acces.
 
 Rulați verificarea din rădăcina proiectului și introduceți adresa directă copiată din README-ul publicat.
 
 ```powershell
-$version = (Get-Content release/index.json -Raw | ConvertFrom-Json).currentVersion
-$expected = (Get-Content "release/$version/release-validation.json" -Raw | ConvertFrom-Json).release
+$version = (Get-Content artifacts/index.json -Raw | ConvertFrom-Json).currentVersion
+$expected = (Get-Content "artifacts/$version/release-validation.json" -Raw | ConvertFrom-Json).release
 $downloadUrl = Read-Host 'URL-ul direct din README'
 $payload = [IO.Path]::GetTempFileName()
 try {

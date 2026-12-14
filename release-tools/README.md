@@ -41,7 +41,7 @@ flowchart LR
 | Proprietatea comună a suitelor, surselor și guvernanței | [configurația comună](../config) din rădăcină |
 | Selectorul comun de diff, motoarele de dovezi și instrumentele de test | [atf-tests/tools](../atf-tests/tools/README.md) |
 | Lansatoarele comune pentru suite, guvernanță și Android | [scripts din rădăcină](../scripts/README.md) |
-| APK-ul și dovezile de release livrate | [release](../release/README.md) |
+| APK-ul și dovezile de release livrate | [release](../artifacts/README.md) |
 
 - Politica de release are un singur proprietar în acest modul; preflight-ul Android și calificarea citesc același fișier.
 - `release-tools/` deține deciziile și comenzile specifice release-ului. `scripts/` din rădăcină deține lansatoarele folosite între module, `atf-tests/tools/` deține motoarele reutilizabile pentru teste și dovezi, iar `config/` din rădăcină deține guvernanța comună a suitelor și surselor.

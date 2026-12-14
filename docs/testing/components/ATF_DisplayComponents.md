@@ -242,7 +242,7 @@ O modificare de formulă rulează întâi componentele; o schimbare de randare s
 
 ### Dovezi de livrare
 
-[Auditul livrării](../../../release/README.md#parcurgerea-auditului) indexează rapoartele de componente și fluxurile pe APK-ul semnat pentru versiunea curentă. Selecțiile pentru adaptorul Android, afișajul aplicației și istoricul aplicației au recipise de execuție proprii.
+[Auditul livrării](../../../artifacts/README.md#parcurgerea-auditului) indexează rapoartele de componente și fluxurile pe APK-ul semnat pentru versiunea curentă. Selecțiile pentru adaptorul Android, afișajul aplicației și istoricul aplicației au recipise de execuție proprii.
 
 Recipisele pentru APK-ul semnat identifică hash-ul buildului și profilul de afișaj pentru fiecare flux. [Comparația pereche cu Chrome](../../feedback/platform/ATF_UiBrowser.md) are criterii proprii de acceptanță.
 

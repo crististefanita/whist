@@ -20,7 +20,7 @@ async function exercise(t, mode) {
   }
   await fs.appendFile(path.join(host,'scripts/AtfQualificationSnapshot.ps1'),String.raw`
 function Assert-AtfMetadataEditorial($SourceRoot,$TempRoot,$JavaHome,$MavenCache,$Receipt) {
- [IO.File]::WriteAllText($Receipt,'{"schemaVersion":1,"status":"PASS","diagnostics":[],"files":["release/README.md"],"limit":"Editorial execution is covered by the dedicated documentation governance collection."}')
+ [IO.File]::WriteAllText($Receipt,'{"schemaVersion":1,"status":"PASS","diagnostics":[],"files":["artifacts/README.md"],"limit":"Editorial execution is covered by the dedicated documentation governance collection."}')
 }
 `);
   await fs.writeFile(path.join(host,'scripts/AtfTestChangeAdmission.ps1'),String.raw`
@@ -69,14 +69,14 @@ foreach($name in @('gradle-app-collections.properties','atf-component-collection
 $releasePolicy=Join-Path $source 'release-tools/config/release-platform-rag-policy.json'
 $null=New-Item -ItemType Directory -Force (Split-Path -Parent $releasePolicy)
 Copy-Item -LiteralPath (Join-Path $HostRoot 'release-tools/config/release-platform-rag-policy.json') -Destination $releasePolicy
-$release=Join-Path $source 'release/1.2.3';$apk=Join-Path $release 'WhistLab-1.2.3.apk'
+$release=Join-Path $source 'artifacts/1.2.3';$apk=Join-Path $release 'WhistLab-1.2.3.apk'
 Put $apk 'controlled APK fixture';Put ($apk+'.sha256') ((Get-FileHash $apk).Hash.ToLowerInvariant()+'  WhistLab-1.2.3.apk'+[Environment]::NewLine)
 Put (Join-Path $release 'README.md') '# Controlled release 1.2.3 fixture'
 Put (Join-Path $release 'reports/README.md') '# Controlled report index'
 $entries=@($apk,($apk+'.sha256'))|ForEach-Object {@{path=(Split-Path -Leaf $_);bytes=(Get-Item $_).Length;sha256=(Get-FileHash $_).Hash.ToLowerInvariant()}}
 Write-AtfComponentJson (Join-Path $release 'release-validation.json') @{release=@{artifactKind='apk';versionName='1.2.3';apkName='WhistLab-1.2.3.apk';apkRelativePath='WhistLab-1.2.3.apk';apkBytes=(Get-Item $apk).Length;apkSha256=(Get-FileHash $apk).Hash.ToLowerInvariant()};integrity=@{files=@($entries)};qualification=@{e2e=@{status='NOT_APPLICABLE';rationale='Controlled compiler reuse fixture has no Android runtime qualification.'};e2eGroups=@{}}}
-Put (Join-Path $source 'release/index.json') '{"schemaVersion":2,"currentVersion":"1.2.3","versions":["1.2.3"]}'
-Put (Join-Path $source 'release/README.md') '# Controlled release fixture'
+Put (Join-Path $source 'artifacts/index.json') '{"schemaVersion":2,"currentVersion":"1.2.3","versions":["1.2.3"]}'
+Put (Join-Path $source 'artifacts/README.md') '# Controlled release fixture'
 $null=& git -C $source init -q
 $null=& git -C $source config core.autocrlf false
 $null=& git -C $source -c user.name=Fixture -c user.email=fixture@example.invalid add .
@@ -178,7 +178,7 @@ $runs=@();$n=$Run;$env:PROOF_RUN_ATTEMPT=[string]$n
   $null=& git -C $source -c user.name=Fixture -c user.email=fixture@example.invalid commit -q -m "Changed Gradle test $n"
  }
  if($Mode -eq 'catalog') {
-  Write-AtfComponentJson (Join-Path $source 'release/index.json') @{schemaVersion=2;currentVersion='1.2.3';versions=@('1.2.3');fixtureRevision=$n}
+  Write-AtfComponentJson (Join-Path $source 'artifacts/index.json') @{schemaVersion=2;currentVersion='1.2.3';versions=@('1.2.3');fixtureRevision=$n}
   $null=& git -C $source -c user.name=Fixture -c user.email=fixture@example.invalid add .
   $null=& git -C $source -c user.name=Fixture -c user.email=fixture@example.invalid commit -q -m "Changed catalog observation $n"
  }

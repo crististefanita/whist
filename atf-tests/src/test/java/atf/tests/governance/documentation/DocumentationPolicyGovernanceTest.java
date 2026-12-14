@@ -78,8 +78,8 @@ class DocumentationPolicyGovernanceTest {
     @Test void sealedReportIndexesStayOutsideOwnerProseAndLanguageRules() throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         String version = new com.fasterxml.jackson.databind.ObjectMapper().readTree(
-                root.resolve("release/index.json").toFile()).required("currentVersion").asText();
-        String reportIndex = "release/" + version + "/reports/README.md";
+                root.resolve("artifacts/index.json").toFile()).required("currentVersion").asText();
+        String reportIndex = "artifacts/" + version + "/reports/README.md";
         var file = root.resolve(reportIndex);
         AuditedAssertions.assertTrue(DocumentationInventory.isReleaseReportIndex(root, file));
         var result = DocumentationGovernance.scanFile(root, reportIndex,
@@ -95,9 +95,9 @@ class DocumentationPolicyGovernanceTest {
         String source = "[README principal](" + repository + ") · [GitHub Release](" + page + ") · [APK](" + apk + ") · [Checksum](" + checksum + ")";
         AuditedAssertions.assertEquals(
                 "[README principal](<resursă-publică>) · [GitHub Release](<resursă-publică>) · [APK](<resursă-publică>) · [Checksum](<resursă-publică>)",
-                historicalReleaseProse("release/0.17.1/README.md", source, repository));
+                historicalReleaseProse("artifacts/0.17.1/README.md", source, repository));
         AuditedAssertions.assertEquals("Context J4. [APK](<resursă-publică>)",
-                historicalReleaseProse("release/0.17.1/README.md", "Context J4. [APK](" + apk + ")", repository));
+                historicalReleaseProse("artifacts/0.17.1/README.md", "Context J4. [APK](" + apk + ")", repository));
         for (String unchanged : List.of(
                 "[APK](" + repository + "/releases/download/v0.17.0/WhistLab-0.17.0.apk)",
                 "[Checksum](" + repository + "/releases/download/v0.17.0/WhistLab-0.17.0.apk.sha256)",
@@ -107,7 +107,7 @@ class DocumentationPolicyGovernanceTest {
                 "[APK](https://github.com/foreign/atf_j4/releases/download/v0.17.1/WhistLab-0.17.1.apk)",
                 "![APK](" + apk + ")")) {
             AuditedAssertions.assertEquals(unchanged,
-                    historicalReleaseProse("release/0.17.1/README.md", unchanged, repository));
+                    historicalReleaseProse("artifacts/0.17.1/README.md", unchanged, repository));
         }
         AuditedAssertions.assertEquals("[README](" + repository + ")",
                 historicalReleaseProse("README.md", "[README](" + repository + ")", repository));

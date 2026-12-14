@@ -7,7 +7,7 @@ function Resolve-ReleaseToolsProject([string]$ConfiguredRoot = '') {
         elseif (-not [string]::IsNullOrWhiteSpace($env:ATF_PROJECT_ROOT)) { $env:ATF_PROJECT_ROOT }
         else { '' }
     $candidate = if ($hint) { [IO.Path]::GetFullPath($hint, $scriptProjectRoot) } else { $scriptProjectRoot }
-    $markers = @('pom.xml', 'release-tools/config/release-platform-rag-policy.json', 'release/index.json')
+    $markers = @('pom.xml', 'release-tools/config/release-platform-rag-policy.json', 'artifacts/index.json')
     $missingMarkers = @($markers | Where-Object { -not (Test-Path -LiteralPath (Join-Path $candidate $_) -PathType Leaf) })
     if (-not (Test-Path -LiteralPath $candidate -PathType Container) -or $missingMarkers.Count -gt 0) {
         throw 'RELEASE_PROJECT_ROOT_INVALID: expected the Maven reactor, RAG policy and release catalog.'

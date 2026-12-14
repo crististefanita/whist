@@ -189,7 +189,7 @@ class ReleasePresentationGovernanceTest {
 
     @Test void unboundEvidenceIsOnlyAcceptedAsAnExplicitLocalTemplate() throws Exception {
         String repository = "https://github.com/example/game";
-        String template = repository + "/blob/{evidenceCommit}/release/1.2.0/reports/README.md";
+        String template = repository + "/blob/{evidenceCommit}/artifacts/1.2.0/reports/README.md";
         var presentation = JSON.createObjectNode().put("version", "1.2.0").put("evidenceUrlTemplate", template);
         AuditedAssertions.assertEquals(template, ReleaseHandoffState.evidence(presentation, repository, "1.2.0", true));
         AuditedAssertions.assertThrows(IllegalArgumentException.class, () -> ReleaseHandoffState.evidence(presentation, repository, "1.2.0", false));

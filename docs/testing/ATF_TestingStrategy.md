@@ -88,8 +88,8 @@ Selecția urmează riscul observabil. [Matricea de afișaj](reporting/ATF_Displa
 |---|---|
 | Strategia și matricea | Nivelul minim, selecția după risc, modulul responsabil și condițiile de acceptare. |
 | README-ul testelor | Clasele sau suitele selectate, precondițiile, controalele și interpretarea rezultatului. |
-| [Release Android publicat](../../release/README.md#parcurgerea-auditului) | APK-ul candidat, selecțiile de componentă calificate, fluxurile Android reale și recipisele de execuție originale sau reutilizate. |
-| [Dosarul Web](../../release/WEB/README.md) | Componentele browserului, observațiile scurte de livrare și starea separată a parității între platforme. |
+| [Release Android publicat](../../artifacts/README.md#parcurgerea-auditului) | APK-ul candidat, selecțiile de componentă calificate, fluxurile Android reale și recipisele de execuție originale sau reutilizate. |
+| [Dosarul Web](../../artifacts/WEB/README.md) | Componentele browserului, observațiile scurte de livrare și starea separată a parității între platforme. |
 | Rulare pe sursa curentă | Rezultatele pentru commitul, datele de test și adaptorul verificate. Recipisa rulării îi identifică perimetrul independent de release-ul publicat. |
 
 Un raport canonic reprezintă o selecție identificată. Suitele focalizate sunt submulțimi declarate ale selecției primare; aceeași invocare executată prin mai multe intrări se numără o singură dată în populația unică.
@@ -98,9 +98,9 @@ Un raport canonic reprezintă o selecție identificată. Suitele focalizate sunt
 - **Conținut:** unitarele au rezultate JUnit. Extent la componente păstrează intrările și valorile așteptate și observate, fără poze. E2E-ul scurt include capturi inline Base64 la punctele de observație selectate. Datele de audit își păstrează identitatea și proveniența.
 - **Retenție:** copia separată se elimină după confruntarea datelor și verificarea HTML-ului detașat. Datele unice încă nemigrate blochează acceptarea formei finale și rămân explicit identificate.
 
-- **Versiune:** [catalogul livrărilor](../../release/README.md) trimite la rezultate, capturi și limite; acest ghid păstrează strategia generică. Istoricul urmează [politica de retenție](../platform/ATF_ReleaseRetention.md).
+- **Versiune:** [catalogul livrărilor](../../artifacts/README.md) trimite la rezultate, capturi și limite; acest ghid păstrează strategia generică. Istoricul urmează [politica de retenție](../platform/ATF_ReleaseRetention.md).
 
-- **Proces:** [indexul livrărilor](../../release/index.json) selectează dosarul activ. [Contractul livrării](../platform/ATF_AndroidDelivery.md#dosarul-unei-versiuni) definește structura și publicarea lui.
+- **Proces:** [indexul livrărilor](../../artifacts/index.json) selectează dosarul activ. [Contractul livrării](../platform/ATF_AndroidDelivery.md#dosarul-unei-versiuni) definește structura și publicarea lui.
 
 ## Prezentarea comună și proprietatea testelor
 

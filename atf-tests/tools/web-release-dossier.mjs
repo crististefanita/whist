@@ -46,14 +46,14 @@ function verifyBrowserExecution(report, publication, publicationSha256, read, fi
 }
 
 export function verifyWebDossier(project){
- const root=path.resolve(project,'release/WEB');
+ const root=path.resolve(project,'artifacts/WEB');
  const read=relative=>{
   requireValue(typeof relative==='string'&&relative&&!/[\\:%#?]/.test(relative)&&!relative.startsWith('/')&&relative.split('/').every(n=>n&&n!=='.'&&n!=='..'),'RELATIVE_PATH');
   let at=root;for(const part of relative.split('/')){at=path.join(at,part);requireValue(!fs.lstatSync(at).isSymbolicLink(),'INDIRECT_PATH');}
   requireValue(fs.statSync(at).isFile(),'REGULAR_FILE');return fs.readFileSync(at);
  };
  requireValue(!fs.lstatSync(root).isSymbolicLink()&&fs.statSync(root).isDirectory(),'ROOT');
- const index=JSON.parse(read('index.json')),catalog=JSON.parse(fs.readFileSync(path.join(project,'release/index.json')));
+ const index=JSON.parse(read('index.json')),catalog=JSON.parse(fs.readFileSync(path.join(project,'artifacts/index.json')));
  requireValue(catalog.webDossier==='WEB/index.json','REGISTRATION');
  requireValue(index.schemaVersion===1&&index.kind==='WHIST_WEB_TEST_DOSSIER','SCHEMA');
  requireValue(['OPEN','BROWSER_QUALIFIED'].includes(index.state),'STATE');

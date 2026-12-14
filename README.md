@@ -62,7 +62,7 @@ flowchart LR
 | Prezentare comună | `card-table-core`, `card-table-android` (`whist-lab-app/atf-card-table-ui/`), `card-table-web` (`atf-ui-browser/`) | Contracte portabile pentru masă, cu adaptoare de randare Android și Web. |
 | Aplicații | `app`, `ios/` | Clientul Android și o gazdă locală iOS WebKit; rendererul browserului și interfața inclusă în iOS provin din `card-table-web`. |
 | Verificare | `atf-validation`, `atf-test-android`, `test-audit`, `atf-tests` | Validarea regulilor, scenarii Android, dovezi pentru componente și guvernanța proiectului. |
-| Livrare | `release-tools`, `scripts/`, `release/` | Calificare RAG, orchestrarea buildului și dosarul livrării curente. |
+| Livrare | `release-tools`, `scripts/`, `artifacts/` | Calificare RAG, orchestrarea buildului și dosarul livrării curente. |
 
 Aplicația iOS locală reutilizează interfața de browser inclusă; `ios-bridge` susține teste independente de referință ale motorului tradus. Calificarea release-ului iOS rămâne suspendată, iar paritatea funcțională și vizuală Android–iOS nu este demonstrată. [Scopul iOS](docs/platform/ATF_iOSDelivery.md)
 
@@ -109,7 +109,7 @@ flowchart LR
 | Interfețe și adaptoare locale | [Android](whist-lab-app/app/src/main/java/ro/whistlab/app/README.md) · [Core](whist-lab-app/card-table-core/README.md) · [Adaptor Android pentru masă](whist-lab-app/atf-card-table-ui/README.md) · [Web](atf-ui-browser/README.md) · [iOS local](ios/README.md) |
 | Validare și scenarii pe dispozitiv | [atf-validation](atf-validation/README.md) · [atf-test-android](atf-test-android/README.md) |
 | Verificare și audit | [atf-tests](atf-tests/README.md) · [test-audit](whist-lab-app/test-audit/README.md) · [Build JVM](whist-lab-app/algorithm-build/README.md) |
-| Execuție și livrare | [Scripturi comune](scripts/README.md) · [Unelte de release](release-tools/README.md) · [Catalogul livrărilor](release/README.md) |
+| Execuție și livrare | [Scripturi comune](scripts/README.md) · [Unelte de release](release-tools/README.md) · [Catalogul livrărilor](artifacts/README.md) |
 
 <details>
 <summary><strong>Declarațiile verificate din Maven și Gradle</strong></summary>
@@ -224,7 +224,7 @@ flowchart LR
 | Întrebare | Ghid |
 |---|---|
 | Ce verificări trebuie rulate? | [Strategia de testare](docs/testing/ATF_TestingStrategy.md) · [Matrice modul × nivel](docs/testing/ATF_TestingGuide.md#matrice-detaliată-modul--nivel-de-testare) · [Colecții](docs/testing/execution/ATF_Collections.md) · [Android](docs/testing/ATF_Android.md) |
-| Unde sunt dovezile ultimei livrări? | [Auditul release-ului Android](release/README.md#parcurgerea-auditului) · [Dosarul testelor Web](release/WEB/README.md) |
+| Unde sunt dovezile ultimei livrări? | [Auditul release-ului Android](artifacts/README.md#parcurgerea-auditului) · [Dosarul testelor Web](artifacts/WEB/README.md) |
 | Ce protejează codul și documentația? | [Guvernanța calității](docs/governance/README.md) · [Standardul documentației](docs/governance/ATF_Documentation.md) |
 | Unde aparțin configurația și căile generate? | [Configurarea proiectului](config/README.md) · [Execuție și reutilizare](docs/testing/execution/ATF_CollectionExecution.md) |
 | Cum sunt definite jocul și evaluarea politicilor? | [Reguli](docs/game/README.md) · [Arhitectura AI](docs/ai/README.md) |
