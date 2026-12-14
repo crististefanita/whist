@@ -51,3 +51,29 @@ Measurement justifies investigating the reduction of redundancy; it does not pro
 - [Android contract](../testing/reporting/ATF_Android.md) holds the association of action-observation-comparison and the distinction between the functional result and publication.
 
 [Retention](../learning/ATF_Retention.md)
+
+<details>
+<summary><strong>Technical control for the adopted Reporting package</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-REPORTING-J34-EN
+    status: ACTIVE
+    base: 61c42f6d3fe8e6e9d8749056d35172ce5112fda4
+    expires: 2027-01-13
+    reason: Verify the physical producer package selected by Whist.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+  - id: WHIST-REPORTING-J34-RO
+    status: ACTIVE
+    base: 32890c22684ef37ca1cd9440b2931d69dc094a83
+    expires: 2027-01-13
+    reason: Verifică perechea distribuită și compatibilitatea lansatorului care probează ediția română.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest,ReleasePresentationGovernanceTest#currentPublisherNotesUseTheCanonicalValidatorAndRetainTheAuditLink -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java
+```
+
+</details>

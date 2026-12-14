@@ -59,6 +59,19 @@ final class ReleaseArtifactCatalog {
                     && "WHIST_WEB_TEST_DOSSIER".equals(dossier.path("kind").asText()), "WEB-SCHEMA", web);
             expected.add("WEB");
         }
+        var adoptions = index.path("libraryAdoptions");
+        require(adoptions.isMissingNode() || adoptions.isArray(), "LIBRARY-REGISTRATION", root);
+        for (var entry : adoptions) {
+            String name = entry.asText();
+            require(entry.isTextual() && name.matches("[a-z][a-z0-9-]*-j[0-9]+") && expected.add(name),
+                    "LIBRARY-REGISTRATION", root);
+            Path folder = root.resolve(name);
+            require(Files.isDirectory(folder, java.nio.file.LinkOption.NOFOLLOW_LINKS), "LIBRARY-FOLDER", folder);
+            for (String file : List.of("README.md", "verification.json")) {
+                require(Files.isRegularFile(folder.resolve(file), java.nio.file.LinkOption.NOFOLLOW_LINKS),
+                        "LIBRARY-REQUIRED", folder.resolve(file));
+            }
+        }
         var candidateVersion = index.path("candidateVersion");
         if (!candidateVersion.isMissingNode()) {
             String version = candidateVersion.asText();

@@ -38,6 +38,10 @@ The [test strategy](../docs/testing/README.md) applies to every edition. This do
 
 [Offline audit of a retained release](../docs/platform/ATF_ReleaseRetention.md#offline-retained-release-audit) verifies the archived dossier and resolves a named Android flow to its original selector and report.
 
+## Library adoption
+
+[Reporting j34](reporting-j34/README.md) retains the verification of the package Whist consumes, with its original source and digests.
+
 ## CI reports
 
 The [component workflow](../.github/workflows/whist-components.yml) retains the Extent report and its execution receipt together in `artifacts/runs`.
