@@ -30,3 +30,8 @@ __pycache__/
 !/release/**
 
 # APK and checksum payloads are versioned and verified against the manifest.
+
+# Test report output
+!/artifacts/
+/artifacts/*
+!/artifacts/README.md
