@@ -19,7 +19,8 @@ class DocumentationLegendRulesUnitTest {
     @TempDir Path project;
 
     @ParameterizedTest
-    @ValueSource(strings = {"Legend: contract", "Legendă: contract", "Legend — scope"})
+    @ValueSource(strings = {"Legend: contract", "Legendă: contract", "<strong>Legend — scope</strong>",
+            "<strong>Legendă — domeniu</strong>"})
     void acceptsLocalizedSummariesAndWrappedBullets(String summary) throws Exception {
         assertEquals(List.of(), scan(DIAGRAM + "\n<details>\n<summary>" + summary + "</summary>\n\n"
                 + "- The application owns the decision.\n  The adapter observes its result.\n\n"
@@ -41,6 +42,8 @@ class DocumentationLegendRulesUnitTest {
     @ValueSource(strings = {"", "<details open>\n<summary>Legend: scope</summary>\n- Point.\n</details>",
             "<details>\nLegend appears only in prose.\n</details>",
             "<details>\n<summary>Other scope</summary>\n- Legend appears only in the body.\n</details>",
+            "<details>\n<summary><strong>Legend: scope</summary>\n- Point.\n</details>",
+            "<details>\n<summary><strong>Legend</strong> — scope</summary>\n- Point.\n</details>",
             "<details>\n<summary>Legend: scope</summary>\n- Point.",
             "<details>\n<summary>Legend: scope</summary>\n<details>\n</details>\n</details>",
             "<details>\n<summary>Legend: scope</summary>\n- Point.\n## Next section\n"})
