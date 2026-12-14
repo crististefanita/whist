@@ -1,0 +1,39 @@
+{
+  "project": "atf_j4",
+  "edition": "main",
+  "sourceBase": "7a9b3cbad790acd135e428d9f04ff19e274fea2e",
+  "package": {
+    "coordinate": "atf.api:atf-reporting:1.0.0-j34",
+    "jar": "lib/atf-reporting-1.0.0-j34.jar",
+    "jarSha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4",
+    "pom": "lib/atf-reporting-1.0.0-j34.pom",
+    "pomSha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0"
+  },
+  "checks": {
+    "scope": "native Maven tests and packaged-JAR probe",
+    "selector": "CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest",
+    "nativeTests": [
+      {
+        "cases": [
+          "activeComponentAndE2eSuitesOwnDistinctHashBoundExtentReports(Path)"
+        ],
+        "class": "atf.tests.governance.documentation.release.reporting.ReleaseSuiteReportingGovernanceTest",
+        "sha256": "2ad38562306587a599b9aeed2a9889780471cd89ebb0b9b3721a44f06e49eafd"
+      },
+      {
+        "cases": [
+          "allLibrariesLoadTheDeclaredSingleFlatJar"
+        ],
+        "class": "atf.tests.publishing.CoreReportingConsumerContractTest",
+        "sha256": "38f8692d686a86efe607797994cbb1b2d2ee9484245d9cdac03ccc1681e9796e"
+      }
+    ],
+    "packagedJarProbe": {
+      "codeSourceVerified": true,
+      "plainComparisonPreserved": true,
+      "basicCredentialMasked": true
+    },
+    "runId": "986ca3ac-7319-465b-a9c7-e8e6cd11e341",
+    "mavenLogSha256": "482c3cc32bb934ebd3b70052b5f643d09864c529e72881d78a2205210171d407"
+  }
+}
