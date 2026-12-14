@@ -6,6 +6,8 @@ import {analyzeAtfDependencies, atfDependencyPolicyPath} from './atf-component-d
 import {atfCollections} from './atf-component-ownership.mjs';
 import {catalogRepairClosure, catalogRepairDecision, catalogRepairProfilePath, publishedSourceSeal,
   readPublishedRotation, reviewPublishedMethods} from './catalog-repair-profile.mjs';
+import {corpusOwner,reviewCorpusInvocations} from './corpus-invocation-scope.mjs';
+import {governanceKitPinOnly} from './component-evidence-scope.mjs';
 import {componentInputMap, digest} from './source-input-identity.mjs';
 import {applyEol} from './git-snapshot-eol.mjs';
 
@@ -16,9 +18,25 @@ const typed=new Set(['method','test-template','test-template-invocation']);
 const inventories=['source-inputs.json','release-inputs.json'];
 const originalNames=['invocation-originals','invocation-inherited'];
 const adoptionPath='artifacts/governance-legend-adoption/verification.json';
+const rootLocator='atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java';
+const rootLocatorSha256='fd1727215bbac83624a56ecfe91a3a9045ae612f5b6da31d32f72de8744a8982';
 const normalizePolicyPaths=inputs=>Object.fromEntries(Object.entries(inputs??{}).map(([owner,methods])=>
   [owner,Object.fromEntries(Object.entries(methods).map(([method,paths])=>[method,
     [...new Set(paths.map(file=>file.replace(/^release\//,'artifacts/')))]]))]));
+
+function reviewedInputs(profile) {
+  const methods=normalizePolicyPaths(profile.reviewedMethodInputs);
+  for(const entry of profile.reviewedMethodSets??[]){
+    assert(Array.isArray(entry.methods)&&entry.methods.length&&Array.isArray(entry.inputs)&&entry.inputs.length,
+      'Reviewed method sets require selectors and inputs');
+    const owner=methods[entry.owner]??={};
+    for(const method of entry.methods){
+      assert(!Object.hasOwn(owner,method),entry.owner+'#'+method+' has two reviews');
+      owner[method]=entry.inputs;
+    }
+  }
+  return methods;
+}
 
 function originInventory(dir, expected) {
   return inventories.map((name,index)=>{
@@ -58,6 +76,33 @@ function originalEvidence(group,baseline,archiveRoot,schema,readRelease) {
   return {seal,row,checkpoint,dir,group,schema};
 }
 
+function reviewedOwnerInputs(model,owner,before,after,changed) {
+  const legacy=model.closures.get(owner);
+  const locator=model.nodes.get(rootLocator);
+  const sameLocator=locator && before.get(rootLocator)===after.get(rootLocator)
+    && digest(locator.text.replaceAll('\r\n','\n'))===rootLocatorSha256
+    && ['pom.xml','config/atf-governance-policy.json'].every(file=>before.has(file)&&after.has(file));
+  if(!sameLocator) return changed.filter(file=>model.explain(file).some(row=>row.group===owner));
+  const pending=[...legacy.parents].filter(([,parent])=>parent===null).map(([file])=>file);
+  const reached=new Set(), patterns=[];
+  while(pending.length){
+    const file=pending.pop();
+    if(reached.has(file)) continue;
+    reached.add(file);
+    const node=model.nodes.get(file);
+    if(!node){
+      if(/\.(?:java|m?js|ps1|psm1)$/u.test(file)) return changed.filter(name=>model.explain(name).some(row=>row.group===owner));
+      continue;
+    }
+    patterns.push(...node.patterns);
+    const projectMethods=[...node.text.matchAll(/\bGovernanceProject\s*(?:\.|::)\s*([\w$*]+)/gu)].map(match=>match[1]);
+    // The reviewed locator checks existence only. Its unused documentation and source readers do not execute.
+    const onlyLocates=projectMethods.length>0&&projectMethods.every(name=>name==='locateProjectRoot');
+    for (const edge of node.edges) if(edge!==rootLocator||!onlyLocates) pending.push(edge);
+  }
+  return changed.filter(file=>reached.has(file)||patterns.some(pattern=>pattern.test(file)));
+}
+
 function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
   assert(sourceInput&&releaseInput&&originalRoot&&inheritedRoot&&output,'Expected source and release inventories, extracted origins and an external output folder');
   const destination=fs.realpathSync(output);
@@ -79,7 +124,7 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
   const policy=parse(read(atfDependencyPolicyPath));
   const classes=[...new Set(atfCollections.flatMap(({classes})=>classes))];
   const model=analyzeAtfDependencies(inputs,read,policy,classes.map(name=>({group:name,classes:[name]})));
-  const overrides=normalizePolicyPaths(profile.reviewedMethodInputs);
+  const overrides=reviewedInputs(profile);
   const after=new Map([...inputs,...release]);
   profile.closureSha256=catalogRepairClosure(inputs);
   profile.publishedGroups={};
@@ -102,9 +147,14 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
       && ['LF','CRLF'].some(kind=>digest(applyEol(read(file),{kind}))===oldSource.get(file)));
     for (const file of normalized) before.set(file,after.get(file));
     const diff=changed.filter(file=>!normalized.includes(file)).sort();
-    const affected=new Map(declared.map(owner=>[owner,[]]));
-    for (const file of diff) for (const {group:owner} of model.explain(file)) affected.get(owner)?.push(file);
+    const affected=new Map(declared.map(owner=>[owner,reviewedOwnerInputs(model,owner,before,after,diff)]));
     const methodReviews=new Map(reviewPublishedMethods(overrides,before,after).map(row=>[row.owner+'#'+row.method,row.changed]));
+    if(declared.includes(corpusOwner)) {
+      const corpusBefore=new Map(before);
+      if(governanceKitPinOnly(inputs,oldSource)) corpusBefore.set('pom.xml',after.get('pom.xml'));
+      for(const method of reviewCorpusInvocations(corpusBefore,after,read).rows)
+        methodReviews.set(method.owner+'#'+method.method,method.changed);
+    }
     const rules={};
     const reasons={};
     for (const invocation of checkpoint.invocations){
