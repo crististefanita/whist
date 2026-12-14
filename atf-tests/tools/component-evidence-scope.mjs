@@ -61,7 +61,7 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const governanceKitPackage = file => /^lib\/atf-governance-kit-1\.0\.0-g\d+\.(?:jar|pom)$/u.test(file);
 export const libraryProvenanceInventory = 'lib/library-provenance.json';
 
-function governanceKitPinOnly(candidate, previous) {
+export function governanceKitPinOnly(candidate, previous) {
   const oldPom = previous.get('pom.xml');
   if (!oldPom || oldPom === candidate.get('pom.xml')) return false;
   const pin = inputs => [...inputs.keys()].filter(file => governanceKitPackage(file) && file.endsWith('.jar'));
@@ -189,7 +189,7 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs,
     if (file === atfOwnershipPath && compatible) return {file, groups: []};
     if (modern && compatible && (governanceKitPackage(file)
         || file === 'pom.xml' && governanceKitPinOnly(releaseInputs, executionInputs))) {
-      return {file, groups: [...atfGroups]};
+      return {file, groups: [...atfGroups], testOnly: true};
     }
     if (modern && compatible && file === libraryProvenanceInventory) return {file, groups: ['atf-tests', 'atf-tests-documentation']};
     let groups = file === gameCoreBuild && rulesBaselineSha256 && executionInputs.get(file) === rulesBaselineSha256
@@ -212,7 +212,7 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs,
   });
   if (modern) {
     for (const row of classified) {
-      if (!nonBuildDocumentation(row.file) && ownsIndependentScore(row.file) && !row.groups.includes('whist-lab-app-ai')) {
+      if (!row.testOnly && !nonBuildDocumentation(row.file) && ownsIndependentScore(row.file) && !row.groups.includes('whist-lab-app-ai')) {
         row.groups = [...row.groups, 'whist-lab-app-ai'];
       }
     }
