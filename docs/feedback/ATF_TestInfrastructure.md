@@ -8,7 +8,7 @@ This register tracks local test infrastructure and component evidence. The [Test
 
 ## OPS-01 Release identity in the live checkout
 
-Closed. Both live branches and the downloaded 0.30.3 APK agree with the catalog and signed digest. [Download evidence](../../artifacts/0.30.3/reports/distribution-verification.json) · [Recurring verification](../platform/ATF_ReleaseRetention.md)
+Closed. Both live branches and the downloaded 0.30.3 APK agree with the catalog and signed digest. [Download evidence](https://github.com/crististefanita/whist/blob/ff788a24e9c330170e17748db29edcf77770c4b3/artifacts/0.30.3/reports/distribution-verification.json) · [Recurring verification](../platform/ATF_ReleaseRetention.md)
 
 ## Test kit concurrency
 
