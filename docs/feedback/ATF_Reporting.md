@@ -2,32 +2,16 @@
 
 ## Overview
 
-Qualify the observation adapter, large reports and repeated payloads. [Reporting and publication contracts](../testing/reporting/README.md)
-
-## RPT-OBSERVATION-CONTRACT - validation by declared capabilities
-
-**P2 · adaptor integration.** The explicit profiles already cover neutral reports without HTTP. The combination of an OBSERVE capture with the action and the reported owner shall follow the joint contract; the local feedback shall retain the qualification of the adapter and the data consumed.
-
-- [ ] After delivery of the common capability, qualify the actual adapter and the report produced with the actual consumed library. Check the owner of the capture, inventory expected/actual and refusal to remove the declared capture.
-
-<a id="bounded-component-inputs"></a>
-
-## Cost of consumer inputs
-
-The [Gradle component guide](../testing/components/ATF_GradleComponents.md#bounded-matrix-inputs) defines matrix input aggregation, independent populations and first-mismatch context. Further optimizations preserve the same oracles and measure case bodies, shared resources and E2E observation images separately.
-
-| Priority | Owner and remaining qualification | Level and criterion of closure |
-|---|---|---|
-| P2 | Reporting-consumer cost beyond the [bounded selector profile](../testing/reporting/ATF_Presentation.md#bounded-selection-and-composition), especially large rendered failure populations and long mandatory bodies. | Vary rendered comparisons, body size and failure density independently; measure actual allocation and composition phases while retaining every selected failure, mandatory value and omission. One-snapshot selection components and a small real HTML composition do not qualify this broader rendering envelope. |
+Qualify isolated library peaks, publication recovery and repeated payloads. [Reporting and publication contracts](../testing/reporting/README.md)
 
 ## RPT-BOUNDED-REPORT-HEAP - Safe completion for large suites
 
-**RPT-03 · P1 · 90/100.** The current consumer receipts cover the combined render and navigation phase. The generic renderer still needs isolated measurements and a bounded recovery test.
+**RPT-03 · P1 · 90/100.** The [declared consumer profiles](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope) scope the covered input envelope. The generic renderer still needs isolated measurements and a bounded recovery test.
 
 | Owner | Closure criterion |
 |---|---|
 | Reporting library | Measure render and navigation peaks separately and demonstrate the reduction of repeated full-document copies. |
-| Consumer | Vary comparisons, body size, failure density and inline captures. On exhaustion or interruption, keep JUnit and canonical HTML intact and qualify a fresh attempt before promotion. |
+| Consumer | Qualify exhaustion or interruption in the real renderer beyond the declared profiles. Keep JUnit and canonical HTML intact and qualify a fresh attempt before promotion. |
 
 [Verified publication contract](../testing/reporting/ATF_Audit.md#verified-component-publication)
 

@@ -37,6 +37,33 @@ class EvidenceSelectionContractTest {
         var selection=EvidenceSelection.choose(population,policy(EvidencePolicy.DetailLevel.SUMMARY,99,99,9999,100));AuditedAssertions.assertEquals(List.of("a","failure","error","skip","z-gate"),selection.inputs().stream().map(i->i.receipt().path("invocationId").asText()).toList());AuditedAssertions.assertEquals(1,selection.scope().get("omittedInvocations"));AuditedAssertions.assertEquals(List.of("b"),selection.scope().get("omittedIds"));AuditedAssertions.assertTrue(selection.scope().get("effectiveScope").toString().contains("NOT individually audited"));
     }
 
+    @Test
+    void sampledHtmlKeepsTheOriginalFailureAndRejectsErasedOmissionInventory() throws Exception {
+        var population = List.of(input("a-retained", "PASS", "expert"),
+                input("b-omitted", "PASS", "expert"), input("original-failure", "FAIL", "expert"));
+        var selection = EvidenceSelection.choose(population,
+                policy(EvidencePolicy.DetailLevel.SUMMARY, 1, 1, 1, 100));
+        AuditedAssertions.assertEquals(List.of("a-retained", "original-failure"), selection.scope().get("includedIds"));
+        AuditedAssertions.assertEquals(List.of("b-omitted"), selection.scope().get("omittedIds"));
+        Path html = folder.resolve("sampled-report.html");
+        LearningRunReport.publish(html, selection);
+        AuditedAssertions.assertEquals(2, LearningReportHtmlAudit.verify(html, selection.inputs()));
+        LearningReportHtmlAudit.verifyScope(html, selection);
+
+        var document = org.jsoup.Jsoup.parse(Files.readString(html));
+        var scope = document.select("pre").stream()
+                .filter(element -> element.wholeText().contains("\"omittedIds\"")).findFirst().orElseThrow();
+        var erased = (ObjectNode) JSON.readTree(scope.wholeText());
+        erased.set("omittedIds", JSON.createArrayNode());
+        scope.text(JSON.writeValueAsString(erased));
+        Path mutant = folder.resolve("erased-omission.html");
+        Files.writeString(mutant, document.outerHtml());
+
+        AuditedAssertions.assertEquals(2, LearningReportHtmlAudit.verify(mutant, selection.inputs()));
+        AuditedAssertions.assertThrows(IllegalArgumentException.class,
+                () -> LearningReportHtmlAudit.verifyScope(mutant, selection));
+    }
+
     @Test void fullKeepsEveryCheckpointAndOriginalValuesEvenBeyondAdaptiveThresholds()throws Exception{
         var population=List.of(input("a","PASS","expert"),input("b","FAIL","expert"));var selection=EvidenceSelection.choose(population,policy(EvidencePolicy.DetailLevel.FULL,1,1,1,1));AuditedAssertions.assertEquals(2,selection.inputs().size());AuditedAssertions.assertEquals(population.get(1).receipt(),selection.inputs().get(1).receipt());Path html=folder.resolve("full.html");var defaults=atf.tests.reporting.GameReportPolicy.defaults();var presentation=new atf.tests.reporting.GameReportConfiguration(new atf.tests.reporting.GameReportPolicy(selection.policy().detailLevel(),defaults.rowsPerGroup(),defaults.fieldsPerGroup(),defaults.bodyMaxCharacters(),defaults.optionalMaxItems(),defaults.optionalMaxCharacters()),selection.policy());LearningRunReport.publish(html,selection.inputs(),presentation);AuditedAssertions.assertEquals(2,LearningReportHtmlAudit.verify(html,selection.inputs()));LearningReportHtmlAudit.verifyScope(html,selection);
         var doc=org.jsoup.Jsoup.parse(Files.readString(html));doc.select("pre").stream().filter(e->e.wholeText().contains("\"effectiveScope\"")).findFirst().orElseThrow().text("{}");Path mutant=folder.resolve("scope-mutant.html");Files.writeString(mutant,doc.outerHtml());AuditedAssertions.assertThrows(IllegalArgumentException.class,()->LearningReportHtmlAudit.verifyScope(mutant,selection));

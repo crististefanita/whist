@@ -359,6 +359,25 @@ class AndroidUiFlowReportPublisherTest {
     }
 
     @Test
+    void refusesRemovedDeclaredCaptureEvenWhenIdenticalBytesSurviveElsewhere(@TempDir Path output) throws Exception {
+        Path screenshot = output.resolve("checkpoint.png");
+        writePixelPng(screenshot, 0xFFFF0000);
+        Path otherCapture = Files.copy(screenshot, output.resolve("other-owner.png"));
+        AndroidUiFlowTrace trace = validPassingTrace(output, "removed-original", screenshot, "6");
+        String originalManifest = Files.readString(trace.manifest());
+        Files.delete(screenshot);
+        Path report = output.resolve("removed-original.html");
+
+        var refusal = assertThrows(IllegalStateException.class, () -> AndroidUiFlowReportPublisher.publish(
+                report, "package:/installed.apk", "mock-device", "28", "Controlled missing original",
+                List.of(otherCapture), trace));
+
+        assertTrue(refusal.getMessage().contains("has no captured PNG: Start game is visible"));
+        assertFalse(Files.exists(report), "A different owner's screenshot cannot fill the missing capture");
+        assertEquals(originalManifest, Files.readString(trace.manifest()));
+    }
+
+    @Test
     void keepsFailureVisibleWhenNoCheckpointWasCaptured(@TempDir Path output) throws Exception {
         AndroidUiFlowTrace trace = new AndroidUiFlowTrace(output, "android-failed-before-checkpoint",
                 "Android UI failure before first checkpoint", "AndroidUiFlowReportPublisherTest",

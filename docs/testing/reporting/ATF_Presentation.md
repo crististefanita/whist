@@ -119,6 +119,20 @@ flowchart LR
 - Confront values, order and owner of captures after interaction.
 - Check the return from the viewer without losing the reader's context.
 
+<a id="consumer-resource-envelope"></a>
+
+### Measuring the declared consumer profiles
+
+| Measurement | Boundary |
+|---|---|
+| Composition | Declaring comparisons, full bodies and inline images on the publication thread. |
+| Session close | Finalization on the publication thread, including library rendering and navigation generation. |
+| Artifact verification | Independent verification of selected failures, complete values and inline evidence in the produced HTML. |
+
+The isolated profiles vary comparison count, body size, failure density and image count independently before the combined case. The receipt measures bytes allocated by the publication thread and records the existing elapsed stages. Cumulative heap peaks describe the isolated JVM. Browser navigation and the library's individual memory peaks require their own measurements. [Profile matrix](../../../config/report-heap-profile.json) · [Resource component](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java)
+
+The sampled-report control retains the original failure and confirms the omission inventory in HTML. Its negative case removes only the omitted ID while keeping the original comparisons intact. [Sampling and omission component](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java)
+
 ### Performance governance
 
 [Publication audit](ATF_Audit.md) owns data checks and interactive review. A successful structural audit does not certify time or legibility in the browser; the generic rendering problem is directed by [feedback](../../feedback/README.md).

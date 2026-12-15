@@ -112,6 +112,16 @@ The publication shall be labelled `offline-republication` and shall be made expl
 
 The viewer keeps the image proportions and provides access to the original size. Returning from the viewer preserves the current owner, disclosure state, scroll position and focus; consumer checks compare the original payload with the exact reference.
 
+### Observation adapter qualification
+
+| Case | What the published report must preserve |
+|---|---|
+| An action followed by a read-only checkpoint | The dispatch belongs to the action. The observation retains its own checkpoint, expected and actual values, and original PNG. |
+| Two checkpoints share PNG bytes | Each reference resolves to the image declared by its checkpoint. An intact reference at one checkpoint cannot repair a broken reference at another. |
+| A declared PNG is removed before publication | The checkpoint fails before HTML is written, even when another capture with identical bytes exists. The original manifest remains available. |
+
+The component uses the reporting JAR consumed by Whist and recorded fixture data. [Publisher component](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java)
+
 ## Autonomous content and budgets
 
 HTML shall allow understanding of the verification without access to checkout: rule, units, comparative input, observation and limit of claim remain associated to the owner.
