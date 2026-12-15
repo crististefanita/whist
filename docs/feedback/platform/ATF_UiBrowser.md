@@ -13,15 +13,14 @@ Same-device Android Chrome acceptance remains open; desktop mobile emulation doe
 | ID | Remaining sample | Closure criterion |
 |---|---|---|
 | WEB-07 | Up to two Romanian 1–8–1 hands with four seats, from the same legal checkpoint in APK and Chrome on Android. | Compare legal moves, actor, last card and collection, score and history with adjustments. Check settings, Achievements, Play again and resume after reopening in RO/EN, with normal text and enlarged. |
-| WEB-11 | A maximum-size hand in Android Chrome at 360 × 800 and 414 × 896, with enlarged text. | Confirm access to all 17 cards, including A, K, Q, J and `10`. Compare glyphs in hand, on the table and during collection, including browsers without `font-variant-emoji`. The shared component also verifies text-presentation output for every rank/suit pair in the hand and compact-table forms; this does not replace native Chrome rendering acceptance. |
 
-### Remaining evidence on API 28
+### Paired evidence for WEB-07 on API 28
 
 | Step | Evidence to keep |
 |---|---|
 | Verify inputs | Record the chosen signed APK and its manifest hash. Admit archived APK and browser evidence within their original scopes. [Artifact catalog](../../../artifacts/README.md) · [Web dossier](../../../artifacts/WEB/README.md) |
 | Admit the device | Confirm the server route from the runner, the expected serial in state `device`, boot completion and API 28. Record the display profile and use the same disposable user for both clients. [Android preflight](../../../scripts/check-android-release-device.ps1) |
-| Compare only the missing paths | Load the same legal checkpoint into both clients. Reuse the ordered bidding, play, score and return-to-control roles. Measure the actual viewport and enlarged text in RO and EN. Use the legal long-hand fixture for the distinct 17-card check. [Sanity plan](../../../config/table-sanity-plan.json) · [Checkpoint fixtures](../../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
+| Compare only the missing paths | Load the same legal checkpoint into both clients. Reuse the ordered bidding, play, score and return-to-control roles. Measure the actual viewport and enlarged text in RO and EN. [Sanity plan](../../../config/table-sanity-plan.json) · [Checkpoint fixtures](../../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
 | Publish the paired observation | Record the same checkpoint hash, device and display profile for both sides. Retain the APK digest, Chrome version, language, text scale, ordered comparisons and their owned captures in `paired-android.json` and Extent. [Publisher](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
 
 The [display matrix](../../testing/reporting/ATF_Display.md) owns profiles and normalization. Keep original APK and Chrome captures for the shared device checkpoint.
@@ -44,5 +43,3 @@ The [display matrix](../../testing/reporting/ATF_Display.md) owns profiles and n
 | Paging and paint | Verify compact outlines, contrast and actual dismissal in both languages and enabled/disabled states. Keep Previous/Next distinct from Close. At 3–6 seats compare headers, trump, seat rows, painted text, hand nodes, scroll and deposited faces across AI/human handoffs. |
 | Same-device comparison | Open the same saved checkpoint and home/setup menus in the APK and Chrome on one Android device. Use a compact profile, RO/EN and normal/enlarged text. Add a desktop browser profile. Capture viewport, density, browser/APK identity, text, bounds, scroll verdicts and visible game facts in Extent with inline images. |
 | Verdict | Leave native acceptance open while the paired comparison is pending or any widget reports an error, even with zero assertion failures. Record the APK and test artifact identities before interpreting the result. |
-
-WEB-07 verifies the paired flow. WEB-11 verifies glyphs and access to all cards.

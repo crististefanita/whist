@@ -78,3 +78,38 @@ The result records the profile, Java version, VM, system, architecture, processo
 - **Strategy.** Use frozen sources and criteria by role, opponent and seat. [Held-out evaluation](../learning/README.md)
 
 [Components AI](../testing/components/ATF_AiComponents.md) · [Collections](../testing/execution/ATF_Collections.md) · [Criteria open](../feedback/ATF_Ai.md)
+## Paired measurement of the zero rule
+
+```mermaid
+flowchart LR
+    W["Warm both policies on a separate seed"] --> N["Natural deals"]
+    W --> C["Controlled legal adverse prefix"]
+    N --> P["Same deal with zero disabled and enabled"]
+    C --> P
+    P --> J["One JSON per pair"]
+    J --> S["Cohort and difficulty summaries"]
+```
+
+| Reading | Meaning |
+|---|---|
+| Opportunity | An eligible policy decision. A selection records the desired trick count. Consecutive selections for the same seat and hand reveal changes of target. |
+| Conversion | A raw score of zero becomes 500 in the enabled arm. The disabled arm records how often the same deals end at raw zero. |
+| Ranking | Compare the finishing rank of the same seat in both arms. |
+| Latency | JVM policy-search nanoseconds per seat divided by its measured decisions. Keep paired deltas and individual multi-target timings. Warm-up and the controlled prefix are outside the timed sample. |
+
+Use the [paired evaluator](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java) with four deals per cell. A cell is a Romanian schedule and a player count from three to six. Both arm orders run with series on and off in each cell. The controlled focal seat alternates Hard and Normal. Keep its outcomes separate from other controlled seats and all natural deals.
+
+Run `:game-core:zeroMatchPairedTest` twice, with distinct seed ranges and empty output directories. Pass `whist.zero.firstSeed`, `whist.zero.repeats=4`, `whist.zero.output` and `whist.zero.pressure=false|true` as Gradle project properties. Keep the paired JSON files and passing test report beside the evaluated source identity. The [summary tool](../../whist-lab-app/ai-lab/tools/qualification/zero-match-summary.mjs) accepts the natural directory and seed, the controlled directory and seed, then a new JSON output path. It checks the matrix and records input hashes.
+
+Interpret results within the admitted seed ranges and JVM profile. A controlled conversion measures behavior after intervention. Native device latency and a playing-strength claim require their own qualification.
+
+The qualification used 32 natural and 32 controlled pairs. The counts below are seats with an opportunity over seats observed, followed by conversions to 500. The controlled rows include only the focal seats. [Source hashes, cohorts and latency distributions](../../whist-lab-app/ai-lab/evidence/zero-match-20261215.json)
+
+| Cohort and difficulty | Opportunities | Conversions | Rank improved / unchanged / worsened |
+|---|---:|---:|---:|
+| Natural · Normal | 3/112 | 3 | 3 / 104 / 5 |
+| Natural · Hard | 0/32 | 0 | 0 / 29 / 3 |
+| Controlled focal · Normal | 9/16 | 6 | 6 / 9 / 1 |
+| Controlled focal · Hard | 5/16 | 2 | 2 / 14 / 0 |
+
+The natural cohort recorded six searches over multiple targets. The controlled focal seats recorded 45. The summary retains each grouping's measured decision count and paired p50/p95 latency.

@@ -5982,3 +5982,74 @@ testChanges:
       - config/atf-component-reader-seals.json
       - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
 ```
+
+<details>
+<summary><strong>Zero-rule cohort admission and browser card reach</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-ZERO-PAIRED-EN
+    status: VERIFIED
+    base: 972d48699ad13b2f63c0ed456e63dacfc50f77e3
+    expires: 2027-01-15
+    reason: The cohort receipt keeps separate denominators and refuses overlapping seeds before publication. The Gradle run preserves original paired outcomes for both cohorts.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ZeroMatchQualificationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.nativeproof.ZeroMatchQualificationComponentTest#admitsDistinctCohortsWithIndependentDenominators
+      negative:
+        - atf.tests.governance.documentation.release.rag.nativeproof.ZeroMatchQualificationComponentTest#refusesOverlapBeforePublishingTheSummary
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/ZeroMatchQualificationComponentTest.java
+      - whist-lab-app/ai-lab/tools/qualification/zero-match-summary.mjs
+      - whist-lab-app/ai-lab/tools/qualification/zero-match-summary.test.mjs
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPair.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java
+  - id: WHIST-BROWSER-CARD-REACH-EN
+    status: VERIFIED
+    base: 972d48699ad13b2f63c0ed456e63dacfc50f77e3
+    expires: 2027-01-15
+    reason: The responsive probe checks each card in the maximum hand and the rendered font. Component controls preserve measurements and reject clipping or stale observations. Captures from Android Chrome qualify rendering with the candidate rule.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=WhistSurfaceAdapterComponentTest#webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned+nativeContentMeasurementsRejectClippingAndLateOwners" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest#webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned
+      negative:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest#nativeContentMeasurementsRejectClippingAndLateOwners
+    paths:
+      - atf-ui-browser/tests/hand-reachability.mjs
+      - atf-ui-browser/tests/responsive-game.mjs
+  - id: WHIST-ZERO-PAIRED-RO
+    status: VERIFIED
+    base: b82b9ea72332beebdfd1901d2718e0aa0c7a7216
+    expires: 2027-01-15
+    reason: The cohort receipt keeps separate denominators and refuses overlapping seeds before publication. The Gradle run preserves original paired outcomes for both cohorts.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ZeroMatchQualificationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.nativeproof.ZeroMatchQualificationComponentTest#admitsDistinctCohortsWithIndependentDenominators
+      negative:
+        - atf.tests.governance.documentation.release.rag.nativeproof.ZeroMatchQualificationComponentTest#refusesOverlapBeforePublishingTheSummary
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/ZeroMatchQualificationComponentTest.java
+      - whist-lab-app/ai-lab/tools/qualification/zero-match-summary.mjs
+      - whist-lab-app/ai-lab/tools/qualification/zero-match-summary.test.mjs
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPair.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java
+  - id: WHIST-BROWSER-CARD-REACH-RO
+    status: VERIFIED
+    base: b82b9ea72332beebdfd1901d2718e0aa0c7a7216
+    expires: 2027-01-15
+    reason: The responsive probe checks each card in the maximum hand and the rendered font. Component controls preserve measurements and reject clipping or stale observations. Captures from Android Chrome qualify rendering with the candidate rule.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=WhistSurfaceAdapterComponentTest#webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned+nativeContentMeasurementsRejectClippingAndLateOwners" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest#webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned
+      negative:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest#nativeContentMeasurementsRejectClippingAndLateOwners
+    paths:
+      - atf-ui-browser/tests/hand-reachability.mjs
+      - atf-ui-browser/tests/responsive-game.mjs
+```
+
+</details>

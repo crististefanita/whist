@@ -1,0 +1,1358 @@
+{
+  "date": "2026-12-15",
+  "status": "PASS",
+  "scope": "Candidate stylesheet rule applied through DevTools to hash-verified published assets on Android",
+  "browser": "Chrome/101.0.4951.61",
+  "userAgent": "Mozilla/5.0 (Linux; Android 9; Android SDK built for x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.0.0 Mobile Safari/537.36",
+  "api": 28,
+  "assetInventorySha256": "cda58f488c4e6a506063fffac40d7cb5ec57801c38cb6618e3b2dbf6e8590f2a",
+  "observedAssets": [
+    {
+      "name": "table.mjs",
+      "url": "https://crististefanita.github.io/whist/table.mjs?v=0.13",
+      "sha256": "0bdc3e8985f2e3307059cb6144632f76d92ce7292a051610be3764dff0e2c8bf"
+    },
+    {
+      "name": "display-frame.mjs",
+      "url": "https://crististefanita.github.io/whist/display-frame.mjs",
+      "sha256": "c4edd4bb92f319726d2950e84c7b9a83bdbc61acd6a9b4cb0cca826f4469b483"
+    },
+    {
+      "name": "table.css",
+      "url": "https://crististefanita.github.io/whist/table.css?v=c3ad2c833fd082ead0f4",
+      "sha256": "c3ad2c833fd082ead0f46612a3a2cba8b4a7ca5b51966e29a8fbe132cfc35846"
+    }
+  ],
+  "candidateCssSha256": "ff9eb7154d00bd1877f0fdfa564b4a82c7fb20997688b2134686edbf58514d1f",
+  "supportsFontVariantEmoji": false,
+  "before": [
+    {
+      "familyName": "Noto Color Emoji",
+      "isCustomFont": false,
+      "glyphCount": 2
+    }
+  ],
+  "after": [
+    {
+      "familyName": "Noto Sans Symbols 2",
+      "isCustomFont": true,
+      "glyphCount": 1
+    }
+  ],
+  "profiles": [
+    {
+      "width": 360,
+      "height": 800,
+      "hands": [
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "2♠",
+              "reachable": true
+            },
+            {
+              "identity": "4♠",
+              "reachable": true
+            },
+            {
+              "identity": "5♠",
+              "reachable": true
+            },
+            {
+              "identity": "6♠",
+              "reachable": true
+            },
+            {
+              "identity": "10♠",
+              "reachable": true
+            },
+            {
+              "identity": "Q♠",
+              "reachable": true
+            },
+            {
+              "identity": "A♠",
+              "reachable": true
+            },
+            {
+              "identity": "3♥",
+              "reachable": true
+            },
+            {
+              "identity": "4♥",
+              "reachable": true
+            },
+            {
+              "identity": "8♥",
+              "reachable": true
+            },
+            {
+              "identity": "K♥",
+              "reachable": true
+            },
+            {
+              "identity": "3♣",
+              "reachable": true
+            },
+            {
+              "identity": "5♣",
+              "reachable": true
+            },
+            {
+              "identity": "9♣",
+              "reachable": true
+            },
+            {
+              "identity": "7♦",
+              "reachable": true
+            },
+            {
+              "identity": "9♦",
+              "reachable": true
+            },
+            {
+              "identity": "Q♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "6♠",
+              "reachable": true
+            },
+            {
+              "identity": "7♠",
+              "reachable": true
+            },
+            {
+              "identity": "8♠",
+              "reachable": true
+            },
+            {
+              "identity": "9♠",
+              "reachable": true
+            },
+            {
+              "identity": "Q♠",
+              "reachable": true
+            },
+            {
+              "identity": "4♥",
+              "reachable": true
+            },
+            {
+              "identity": "8♥",
+              "reachable": true
+            },
+            {
+              "identity": "10♥",
+              "reachable": true
+            },
+            {
+              "identity": "J♥",
+              "reachable": true
+            },
+            {
+              "identity": "Q♥",
+              "reachable": true
+            },
+            {
+              "identity": "J♣",
+              "reachable": true
+            },
+            {
+              "identity": "Q♣",
+              "reachable": true
+            },
+            {
+              "identity": "A♣",
+              "reachable": true
+            },
+            {
+              "identity": "3♦",
+              "reachable": true
+            },
+            {
+              "identity": "6♦",
+              "reachable": true
+            },
+            {
+              "identity": "K♦",
+              "reachable": true
+            },
+            {
+              "identity": "A♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "6♠",
+              "reachable": true
+            },
+            {
+              "identity": "7♠",
+              "reachable": true
+            },
+            {
+              "identity": "10♠",
+              "reachable": true
+            },
+            {
+              "identity": "7♥",
+              "reachable": true
+            },
+            {
+              "identity": "A♥",
+              "reachable": true
+            },
+            {
+              "identity": "5♣",
+              "reachable": true
+            },
+            {
+              "identity": "6♣",
+              "reachable": true
+            },
+            {
+              "identity": "8♣",
+              "reachable": true
+            },
+            {
+              "identity": "J♣",
+              "reachable": true
+            },
+            {
+              "identity": "Q♣",
+              "reachable": true
+            },
+            {
+              "identity": "A♣",
+              "reachable": true
+            },
+            {
+              "identity": "3♦",
+              "reachable": true
+            },
+            {
+              "identity": "6♦",
+              "reachable": true
+            },
+            {
+              "identity": "7♦",
+              "reachable": true
+            },
+            {
+              "identity": "8♦",
+              "reachable": true
+            },
+            {
+              "identity": "10♦",
+              "reachable": true
+            },
+            {
+              "identity": "A♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "2♠",
+              "reachable": true
+            },
+            {
+              "identity": "5♠",
+              "reachable": true
+            },
+            {
+              "identity": "7♠",
+              "reachable": true
+            },
+            {
+              "identity": "9♠",
+              "reachable": true
+            },
+            {
+              "identity": "10♠",
+              "reachable": true
+            },
+            {
+              "identity": "4♥",
+              "reachable": true
+            },
+            {
+              "identity": "10♥",
+              "reachable": true
+            },
+            {
+              "identity": "2♣",
+              "reachable": true
+            },
+            {
+              "identity": "4♣",
+              "reachable": true
+            },
+            {
+              "identity": "5♣",
+              "reachable": true
+            },
+            {
+              "identity": "10♣",
+              "reachable": true
+            },
+            {
+              "identity": "J♣",
+              "reachable": true
+            },
+            {
+              "identity": "K♣",
+              "reachable": true
+            },
+            {
+              "identity": "5♦",
+              "reachable": true
+            },
+            {
+              "identity": "8♦",
+              "reachable": true
+            },
+            {
+              "identity": "9♦",
+              "reachable": true
+            },
+            {
+              "identity": "K♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "6♠",
+              "reachable": true
+            },
+            {
+              "identity": "8♠",
+              "reachable": true
+            },
+            {
+              "identity": "Q♠",
+              "reachable": true
+            },
+            {
+              "identity": "K♠",
+              "reachable": true
+            },
+            {
+              "identity": "A♠",
+              "reachable": true
+            },
+            {
+              "identity": "10♥",
+              "reachable": true
+            },
+            {
+              "identity": "J♥",
+              "reachable": true
+            },
+            {
+              "identity": "Q♥",
+              "reachable": true
+            },
+            {
+              "identity": "5♣",
+              "reachable": true
+            },
+            {
+              "identity": "8♣",
+              "reachable": true
+            },
+            {
+              "identity": "3♦",
+              "reachable": true
+            },
+            {
+              "identity": "4♦",
+              "reachable": true
+            },
+            {
+              "identity": "5♦",
+              "reachable": true
+            },
+            {
+              "identity": "7♦",
+              "reachable": true
+            },
+            {
+              "identity": "8♦",
+              "reachable": true
+            },
+            {
+              "identity": "K♦",
+              "reachable": true
+            },
+            {
+              "identity": "A♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "4♠",
+              "reachable": true
+            },
+            {
+              "identity": "6♠",
+              "reachable": true
+            },
+            {
+              "identity": "10♠",
+              "reachable": true
+            },
+            {
+              "identity": "K♠",
+              "reachable": true
+            },
+            {
+              "identity": "A♠",
+              "reachable": true
+            },
+            {
+              "identity": "2♥",
+              "reachable": true
+            },
+            {
+              "identity": "6♥",
+              "reachable": true
+            },
+            {
+              "identity": "7♥",
+              "reachable": true
+            },
+            {
+              "identity": "10♥",
+              "reachable": true
+            },
+            {
+              "identity": "2♣",
+              "reachable": true
+            },
+            {
+              "identity": "4♣",
+              "reachable": true
+            },
+            {
+              "identity": "8♣",
+              "reachable": true
+            },
+            {
+              "identity": "2♦",
+              "reachable": true
+            },
+            {
+              "identity": "4♦",
+              "reachable": true
+            },
+            {
+              "identity": "6♦",
+              "reachable": true
+            },
+            {
+              "identity": "10♦",
+              "reachable": true
+            },
+            {
+              "identity": "J♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "2♠",
+              "reachable": true
+            },
+            {
+              "identity": "Q♠",
+              "reachable": true
+            },
+            {
+              "identity": "K♠",
+              "reachable": true
+            },
+            {
+              "identity": "3♥",
+              "reachable": true
+            },
+            {
+              "identity": "4♥",
+              "reachable": true
+            },
+            {
+              "identity": "8♥",
+              "reachable": true
+            },
+            {
+              "identity": "Q♥",
+              "reachable": true
+            },
+            {
+              "identity": "2♣",
+              "reachable": true
+            },
+            {
+              "identity": "3♣",
+              "reachable": true
+            },
+            {
+              "identity": "8♣",
+              "reachable": true
+            },
+            {
+              "identity": "9♣",
+              "reachable": true
+            },
+            {
+              "identity": "J♣",
+              "reachable": true
+            },
+            {
+              "identity": "6♦",
+              "reachable": true
+            },
+            {
+              "identity": "8♦",
+              "reachable": true
+            },
+            {
+              "identity": "10♦",
+              "reachable": true
+            },
+            {
+              "identity": "K♦",
+              "reachable": true
+            },
+            {
+              "identity": "A♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "6♠",
+              "reachable": true
+            },
+            {
+              "identity": "8♠",
+              "reachable": true
+            },
+            {
+              "identity": "J♠",
+              "reachable": true
+            },
+            {
+              "identity": "A♠",
+              "reachable": true
+            },
+            {
+              "identity": "2♥",
+              "reachable": true
+            },
+            {
+              "identity": "6♥",
+              "reachable": true
+            },
+            {
+              "identity": "7♥",
+              "reachable": true
+            },
+            {
+              "identity": "8♥",
+              "reachable": true
+            },
+            {
+              "identity": "9♥",
+              "reachable": true
+            },
+            {
+              "identity": "Q♥",
+              "reachable": true
+            },
+            {
+              "identity": "K♣",
+              "reachable": true
+            },
+            {
+              "identity": "A♣",
+              "reachable": true
+            },
+            {
+              "identity": "2♦",
+              "reachable": true
+            },
+            {
+              "identity": "7♦",
+              "reachable": true
+            },
+            {
+              "identity": "10♦",
+              "reachable": true
+            },
+            {
+              "identity": "K♦",
+              "reachable": true
+            },
+            {
+              "identity": "A♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "4♠",
+              "reachable": true
+            },
+            {
+              "identity": "7♠",
+              "reachable": true
+            },
+            {
+              "identity": "3♥",
+              "reachable": true
+            },
+            {
+              "identity": "4♥",
+              "reachable": true
+            },
+            {
+              "identity": "5♥",
+              "reachable": true
+            },
+            {
+              "identity": "8♣",
+              "reachable": true
+            },
+            {
+              "identity": "10♣",
+              "reachable": true
+            },
+            {
+              "identity": "J♣",
+              "reachable": true
+            },
+            {
+              "identity": "A♣",
+              "reachable": true
+            },
+            {
+              "identity": "2♦",
+              "reachable": true
+            },
+            {
+              "identity": "3♦",
+              "reachable": true
+            },
+            {
+              "identity": "5♦",
+              "reachable": true
+            },
+            {
+              "identity": "6♦",
+              "reachable": true
+            },
+            {
+              "identity": "7♦",
+              "reachable": true
+            },
+            {
+              "identity": "9♦",
+              "reachable": true
+            },
+            {
+              "identity": "J♦",
+              "reachable": true
+            },
+            {
+              "identity": "A♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "5♠",
+              "reachable": true
+            },
+            {
+              "identity": "6♠",
+              "reachable": true
+            },
+            {
+              "identity": "2♥",
+              "reachable": true
+            },
+            {
+              "identity": "6♥",
+              "reachable": true
+            },
+            {
+              "identity": "10♥",
+              "reachable": true
+            },
+            {
+              "identity": "Q♥",
+              "reachable": true
+            },
+            {
+              "identity": "K♥",
+              "reachable": true
+            },
+            {
+              "identity": "A♥",
+              "reachable": true
+            },
+            {
+              "identity": "5♣",
+              "reachable": true
+            },
+            {
+              "identity": "6♣",
+              "reachable": true
+            },
+            {
+              "identity": "10♣",
+              "reachable": true
+            },
+            {
+              "identity": "J♣",
+              "reachable": true
+            },
+            {
+              "identity": "A♣",
+              "reachable": true
+            },
+            {
+              "identity": "4♦",
+              "reachable": true
+            },
+            {
+              "identity": "5♦",
+              "reachable": true
+            },
+            {
+              "identity": "J♦",
+              "reachable": true
+            },
+            {
+              "identity": "A♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "2♠",
+              "reachable": true
+            },
+            {
+              "identity": "4♠",
+              "reachable": true
+            },
+            {
+              "identity": "J♠",
+              "reachable": true
+            },
+            {
+              "identity": "3♥",
+              "reachable": true
+            },
+            {
+              "identity": "4♥",
+              "reachable": true
+            },
+            {
+              "identity": "5♥",
+              "reachable": true
+            },
+            {
+              "identity": "7♥",
+              "reachable": true
+            },
+            {
+              "identity": "10♥",
+              "reachable": true
+            },
+            {
+              "identity": "K♥",
+              "reachable": true
+            },
+            {
+              "identity": "2♣",
+              "reachable": true
+            },
+            {
+              "identity": "10♣",
+              "reachable": true
+            },
+            {
+              "identity": "K♣",
+              "reachable": true
+            },
+            {
+              "identity": "3♦",
+              "reachable": true
+            },
+            {
+              "identity": "5♦",
+              "reachable": true
+            },
+            {
+              "identity": "7♦",
+              "reachable": true
+            },
+            {
+              "identity": "10♦",
+              "reachable": true
+            },
+            {
+              "identity": "K♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "3♠",
+              "reachable": true
+            },
+            {
+              "identity": "4♠",
+              "reachable": true
+            },
+            {
+              "identity": "6♠",
+              "reachable": true
+            },
+            {
+              "identity": "J♠",
+              "reachable": true
+            },
+            {
+              "identity": "A♠",
+              "reachable": true
+            },
+            {
+              "identity": "2♥",
+              "reachable": true
+            },
+            {
+              "identity": "5♥",
+              "reachable": true
+            },
+            {
+              "identity": "8♥",
+              "reachable": true
+            },
+            {
+              "identity": "J♥",
+              "reachable": true
+            },
+            {
+              "identity": "4♣",
+              "reachable": true
+            },
+            {
+              "identity": "8♣",
+              "reachable": true
+            },
+            {
+              "identity": "A♣",
+              "reachable": true
+            },
+            {
+              "identity": "4♦",
+              "reachable": true
+            },
+            {
+              "identity": "8♦",
+              "reachable": true
+            },
+            {
+              "identity": "9♦",
+              "reachable": true
+            },
+            {
+              "identity": "J♦",
+              "reachable": true
+            },
+            {
+              "identity": "K♦",
+              "reachable": true
+            }
+          ]
+        },
+        {
+          "width": 360,
+          "height": 800,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "7♠",
+              "reachable": true
+            },
+            {
+              "identity": "3♥",
+              "reachable": true
+            },
+            {
+              "identity": "5♥",
+              "reachable": true
+            },
+            {
+              "identity": "8♥",
+              "reachable": true
+            },
+            {
+              "identity": "Q♥",
+              "reachable": true
+            },
+            {
+              "identity": "A♥",
+              "reachable": true
+            },
+            {
+              "identity": "2♣",
+              "reachable": true
+            },
+            {
+              "identity": "6♣",
+              "reachable": true
+            },
+            {
+              "identity": "7♣",
+              "reachable": true
+            },
+            {
+              "identity": "J♣",
+              "reachable": true
+            },
+            {
+              "identity": "K♣",
+              "reachable": true
+            },
+            {
+              "identity": "A♣",
+              "reachable": true
+            },
+            {
+              "identity": "2♦",
+              "reachable": true
+            },
+            {
+              "identity": "5♦",
+              "reachable": true
+            },
+            {
+              "identity": "6♦",
+              "reachable": true
+            },
+            {
+              "identity": "7♦",
+              "reachable": true
+            },
+            {
+              "identity": "A♦",
+              "reachable": true
+            }
+          ]
+        }
+      ],
+      "screenshots": [
+        {
+          "file": "hand-360.png",
+          "sha256": "1d0267e9e18ed8e5dee7b549c83dc722d6f690581ac0c4064e6f07fcabec9760"
+        },
+        {
+          "file": "collection-360.png",
+          "sha256": "aac2a32efccf7092738c736314e7621b0f52016de48041b4af984766004cccdf"
+        }
+      ],
+      "trick": {
+        "table": [
+          {
+            "identity": "2♠",
+            "width": 50,
+            "height": 70,
+            "ranks": [
+              "2",
+              "2"
+            ],
+            "suits": [
+              "♠︎",
+              "♠︎",
+              "♠︎"
+            ]
+          }
+        ],
+        "collection": [
+          {
+            "identity": "2♠",
+            "width": 50,
+            "height": 70,
+            "ranks": [
+              "2",
+              "2"
+            ],
+            "suits": [
+              "♠︎",
+              "♠︎",
+              "♠︎"
+            ]
+          },
+          {
+            "identity": "7♠",
+            "width": 50,
+            "height": 70,
+            "ranks": [
+              "7",
+              "7"
+            ],
+            "suits": [
+              "♠︎",
+              "♠︎",
+              "♠︎"
+            ]
+          },
+          {
+            "identity": "8♠",
+            "width": 50,
+            "height": 70,
+            "ranks": [
+              "8",
+              "8"
+            ],
+            "suits": [
+              "♠︎",
+              "♠︎",
+              "♠︎"
+            ]
+          }
+        ]
+      },
+      "faces": [
+        "10♠",
+        "10♣",
+        "10♥",
+        "10♦",
+        "2♠",
+        "2♣",
+        "2♥",
+        "2♦",
+        "3♠",
+        "3♣",
+        "3♥",
+        "3♦",
+        "4♠",
+        "4♣",
+        "4♥",
+        "4♦",
+        "5♠",
+        "5♣",
+        "5♥",
+        "5♦",
+        "6♠",
+        "6♣",
+        "6♥",
+        "6♦",
+        "7♠",
+        "7♣",
+        "7♥",
+        "7♦",
+        "8♠",
+        "8♣",
+        "8♥",
+        "8♦",
+        "9♠",
+        "9♣",
+        "9♥",
+        "9♦",
+        "A♠",
+        "A♣",
+        "A♥",
+        "A♦",
+        "J♠",
+        "J♣",
+        "J♥",
+        "J♦",
+        "K♠",
+        "K♣",
+        "K♥",
+        "K♦",
+        "Q♠",
+        "Q♣",
+        "Q♥",
+        "Q♦"
+      ]
+    },
+    {
+      "width": 414,
+      "height": 896,
+      "hands": [
+        {
+          "width": 414,
+          "height": 896,
+          "font": 20.8,
+          "cards": [
+            {
+              "identity": "2♠",
+              "reachable": true
+            },
+            {
+              "identity": "3♠",
+              "reachable": true
+            },
+            {
+              "identity": "4♠",
+              "reachable": true
+            },
+            {
+              "identity": "7♠",
+              "reachable": true
+            },
+            {
+              "identity": "J♠",
+              "reachable": true
+            },
+            {
+              "identity": "K♠",
+              "reachable": true
+            },
+            {
+              "identity": "2♥",
+              "reachable": true
+            },
+            {
+              "identity": "3♥",
+              "reachable": true
+            },
+            {
+              "identity": "4♥",
+              "reachable": true
+            },
+            {
+              "identity": "6♥",
+              "reachable": true
+            },
+            {
+              "identity": "7♥",
+              "reachable": true
+            },
+            {
+              "identity": "8♥",
+              "reachable": true
+            },
+            {
+              "identity": "2♣",
+              "reachable": true
+            },
+            {
+              "identity": "6♣",
+              "reachable": true
+            },
+            {
+              "identity": "7♣",
+              "reachable": true
+            },
+            {
+              "identity": "10♣",
+              "reachable": true
+            },
+            {
+              "identity": "2♦",
+              "reachable": true
+            }
+          ]
+        }
+      ],
+      "screenshots": [
+        {
+          "file": "hand-414.png",
+          "sha256": "28fb85d3db284979f9f303e249eea77f2fea45df0199e5860fa1abe541802a71"
+        },
+        {
+          "file": "collection-414.png",
+          "sha256": "965460d39cbf2754c2a064d981268e8d45755634140a896a250ed56126f29b8c"
+        }
+      ],
+      "trick": {
+        "table": [
+          {
+            "identity": "2♠",
+            "width": 50,
+            "height": 70,
+            "ranks": [
+              "2",
+              "2"
+            ],
+            "suits": [
+              "♠︎",
+              "♠︎",
+              "♠︎"
+            ]
+          }
+        ],
+        "collection": [
+          {
+            "identity": "2♠",
+            "width": 50,
+            "height": 70,
+            "ranks": [
+              "2",
+              "2"
+            ],
+            "suits": [
+              "♠︎",
+              "♠︎",
+              "♠︎"
+            ]
+          },
+          {
+            "identity": "Q♠",
+            "width": 50,
+            "height": 70,
+            "ranks": [
+              "Q",
+              "Q"
+            ],
+            "suits": [
+              "♠︎",
+              "♠︎",
+              "♠︎"
+            ]
+          },
+          {
+            "identity": "A♠",
+            "width": 50,
+            "height": 70,
+            "ranks": [
+              "A",
+              "A"
+            ],
+            "suits": [
+              "♠︎",
+              "♠︎",
+              "♠︎"
+            ]
+          }
+        ]
+      },
+      "faces": [
+        "10♠",
+        "10♣",
+        "10♥",
+        "10♦",
+        "2♠",
+        "2♣",
+        "2♥",
+        "2♦",
+        "3♠",
+        "3♣",
+        "3♥",
+        "3♦",
+        "4♠",
+        "4♣",
+        "4♥",
+        "4♦",
+        "5♠",
+        "5♣",
+        "5♥",
+        "5♦",
+        "6♠",
+        "6♣",
+        "6♥",
+        "6♦",
+        "7♠",
+        "7♣",
+        "7♥",
+        "7♦",
+        "8♠",
+        "8♣",
+        "8♥",
+        "8♦",
+        "9♠",
+        "9♣",
+        "9♥",
+        "9♦",
+        "A♠",
+        "A♣",
+        "A♥",
+        "A♦",
+        "J♠",
+        "J♣",
+        "J♥",
+        "J♦",
+        "K♠",
+        "K♣",
+        "K♥",
+        "K♦",
+        "Q♠",
+        "Q♣",
+        "Q♥",
+        "Q♦"
+      ]
+    }
+  ]
+}

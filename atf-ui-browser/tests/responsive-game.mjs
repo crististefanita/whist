@@ -3,14 +3,17 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {withServer,withBrowser,until} from './fixtures.mjs';
+import {measureHandReachability} from './hand-reachability.mjs';
 
 // Real JVM engine and rendered DOM; portable/native comparisons remain separate component evidence.
-const [classpath,output,executable='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe']=process.argv.slice(2);
+const [classpath,output,executable='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',modeFilter]=process.argv.slice(2);
 if(!classpath||!output)throw Error('Expected JVM classpath, new external evidence directory and optional Chromium executable');
 await fs.mkdir(output,{recursive:true});
 const web=fileURLToPath(new URL('../src/main/web/',import.meta.url)),checks=[];
 const footer=fileURLToPath(new URL('../../whist-lab-app/app/src/main/res/drawable-nodpi/teo_dedication.png',import.meta.url));
 const scenarios=[['ROMANIAN_WHIST',4],['OH_HELL',3],['REVERSE_OH_HELL',3],['DESCENDING',3],['DOWN_AND_UP',5],['LONG_ROMANIAN',6]];
+const selected=modeFilter?scenarios.filter(([mode])=>mode===modeFilter):scenarios;
+assert.ok(selected.length,'Expected an exact game mode from the responsive matrix');
 const profiles=[{width:320,height:568,mobile:true},{width:414,height:896,mobile:true},{width:1280,height:720,mobile:false},{width:393,height:626,mobile:true}];
 const overlaps=(a,b)=>a.left<b.right-.5&&a.right>b.left+.5&&a.top<b.bottom-.5&&a.bottom>b.top+.5;
 function validate(o,profile,cards){
@@ -33,6 +36,8 @@ function validate(o,profile,cards){
   }
   assert.ok(o.cards.every(n=>n.left>=o.fan.left-1&&n.right<=o.fan.right+1),'Every dealt card remains inside the native-style fan');
   assert.ok(o.handReach.first&&o.handReach.last,'The first and last card remain reachable through the native horizontal hand gesture');
+  if(cards.length===17)assert.deepEqual(o.handReach.cards.filter(card=>card.visible&&card.hit).map(card=>card.face),
+    cards,'Every card in the maximum hand can be reached and hit individually');
 }
 await withServer({classes:classpath,main:'ro.whistlab.browser.WhistBrowser',arguments:[path.join(output,'device-profile'),footer]},web,async url=>{
   for(const file of ['table.mjs','viewport.mjs','seat-presentation.mjs','surface-fit.mjs'])assert.equal((await fetch(new URL(file,url))).status,200,'Production module '+file);
@@ -56,12 +61,7 @@ await withServer({classes:classpath,main:'ro.whistlab.browser.WhistBrowser',argu
     async function record(id,profile,language,font,cards,phase,capture){
       await new Promise(resolve=>setTimeout(resolve,80));
       const observed=await inspect();const images=[];
-      observed.handReach=await evaluate(`(()=>{
-        const hand=document.querySelector('.hand'),cards=[...hand.querySelectorAll('.card')],before=hand.scrollLeft;
-        const inside=node=>{const r=node.getBoundingClientRect(),h=hand.getBoundingClientRect();return r.left>=h.left-1&&r.right<=h.right+1;};
-        hand.scrollLeft=0;const first=inside(cards[0]);hand.scrollLeft=hand.scrollWidth;const last=inside(cards.at(-1));
-        hand.scrollLeft=before;return {first,last,range:hand.scrollWidth-hand.clientWidth};
-      })()`);
+      observed.handReach=await evaluate(`(${measureHandReachability})()`);
       try { validate(observed,profile,cards); }
       catch(failure){
         const file=id+'-FAIL.png',png=await send('Page.captureScreenshot',{format:'png'});
@@ -77,12 +77,22 @@ await withServer({classes:classpath,main:'ro.whistlab.browser.WhistBrowser',argu
     }
     await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:414,height:896,deviceScaleFactor:1,mobile:true});
     await send('Page.navigate',{url:url.href});await home();
-    for(const [mode,players] of scenarios){
+    for(const [mode,players] of selected){
       await home();
       await evaluate(`document.querySelector('.whist-home button.primary').click();document.querySelector('select[name=players]').value='${players}';document.querySelector('select[name=players]').dispatchEvent(new Event('change'));document.querySelector('select[name=mode]').value='${mode}';document.querySelector('select[name=mode]').dispatchEvent(new Event('change'));document.querySelector('.setup form').requestSubmit()`);
       await until(()=>evaluate('!!document.querySelector(".board[data-layout=ready] .seat")'));
       const cards=await evaluate("[...document.querySelectorAll('.fan .card')].map(n=>n.dataset.face)");
-      if(mode==='DESCENDING')assert.equal(cards.length,17,'Three-player descending exercises the maximum hand');
+      if(mode==='DESCENDING'){
+        assert.equal(cards.length,17,'Three-player descending exercises the maximum hand');
+        await evaluate('document.fonts.ready.then(() => true)');
+        await send('DOM.enable');
+        await send('CSS.enable');
+        const {root}=await send('DOM.getDocument');
+        const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector:'.fan .suit'});
+        const {fonts}=await send('CSS.getPlatformFontsForNode',{nodeId});
+        assert.ok(fonts.some(font=>font.isCustomFont&&font.familyName==='Noto Sans Symbols 2'&&font.glyphCount>0),
+          'The face uses the bundled suit glyph');
+      }
       let last;
       for(const profile of profiles)for(const language of ['ro','en'])for(const font of [16,20.8]){
         await send('Emulation.setDeviceMetricsOverride',{...profile,deviceScaleFactor:1});
@@ -139,4 +149,4 @@ await withServer({classes:classpath,main:'ro.whistlab.browser.WhistBrowser',argu
   });
 });
 await fs.writeFile(path.join(output,'browser-ui-checks.json'),JSON.stringify(checks,null,2));
-console.log(JSON.stringify({status:'PASS',cases:checks.length,source:'six real JVM Whist variants; no native APK rendering claim'}));
+console.log(JSON.stringify({status:'PASS',cases:checks.length,modes:selected.map(([mode])=>mode),source:'real JVM Whist matches'}));

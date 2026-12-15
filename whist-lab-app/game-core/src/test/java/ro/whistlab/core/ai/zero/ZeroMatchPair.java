@@ -32,11 +32,13 @@ final class ZeroMatchPair {
         boolean pressurePrefix(int handNumber) {
             return pressureSeat != null && handNumber <= GameRules.handSizes(mode, players).size() - 5;
         }
+
+        boolean enabledFirst() { return (seed & 2L) != 0; }
     }
 
     record Pivot(int hand, int cards, int seat, GamePhase phase, int cardsPlayed,
             boolean selected, String action, List<Integer> totals, List<Integer> bids, List<Integer> tricks,
-            boolean reserved) { }
+            boolean reserved, int targetCount, Integer selectedTarget, long searchNanos) { }
 
     record Hand(int number, int size, int dealer, String trump, String turnedCard,
             String dealDigest, List<Integer> bids, List<String> plays, List<Integer> tricks,
@@ -50,27 +52,31 @@ final class ZeroMatchPair {
     }
 
     record Pair(Case scenario, boolean zeroEnabledFirst, Arm off, Arm on,
-                List<Long> offSearchNanos, List<Long> onSearchNanos) { }
+            List<Long> offSearchNanos, List<Long> onSearchNanos, List<Integer> offDecisions,
+            List<Integer> onDecisions) { }
 
     private ZeroMatchPair() { }
 
     static Pair play(Case scenario) {
         var offSearchNanos = new long[scenario.players()];
         var onSearchNanos = new long[scenario.players()];
-        boolean zeroEnabledFirst = (scenario.seed() & 1L) != 0;
+        var offDecisions = new int[scenario.players()];
+        var onDecisions = new int[scenario.players()];
+        boolean zeroEnabledFirst = scenario.enabledFirst();
         Arm off;
         Arm on;
         if (zeroEnabledFirst) {
-            on = play(scenario, true, onSearchNanos);
-            off = play(scenario, false, offSearchNanos);
+            on = play(scenario, true, onSearchNanos, onDecisions);
+            off = play(scenario, false, offSearchNanos, offDecisions);
         } else {
-            off = play(scenario, false, offSearchNanos);
-            on = play(scenario, true, onSearchNanos);
+            off = play(scenario, false, offSearchNanos, offDecisions);
+            on = play(scenario, true, onSearchNanos, onDecisions);
         }
-        return new Pair(scenario, zeroEnabledFirst, off, on, boxed(offSearchNanos), boxed(onSearchNanos));
+        return new Pair(scenario, zeroEnabledFirst, off, on, boxed(offSearchNanos), boxed(onSearchNanos),
+                java.util.Arrays.stream(offDecisions).boxed().toList(), java.util.Arrays.stream(onDecisions).boxed().toList());
     }
 
-    private static Arm play(Case scenario, boolean enabled, long[] searchNanos) {
+    private static Arm play(Case scenario, boolean enabled, long[] searchNanos, int[] decisions) {
         var config = GameConfig.newMatch(scenario.players(), scenario.mode(), AiDifficulty.NORMAL,
                 scenario.seed(), scenario.series(), 10, enabled);
         var game = GameSession.newGame(config);
@@ -78,7 +84,7 @@ final class ZeroMatchPair {
         var pivots = new ArrayList<Pivot>();
         while (true) {
             Snapshot start = game.snapshot();
-            while (game.snapshot().phase() != GamePhase.SCORE) move(scenario, game, pivots, searchNanos);
+            while (game.snapshot().phase() != GamePhase.SCORE) move(scenario, game, pivots, searchNanos, decisions);
             Snapshot end = game.snapshot();
             hands.add(new Hand(end.handNumber(), end.handSize(), end.dealerSeat(), end.trump().name(),
                     label(end.turnedCard()), dealDigest(start), bids(end),
@@ -91,7 +97,7 @@ final class ZeroMatchPair {
         }
     }
 
-    private static void move(Case scenario, GameSession game, List<Pivot> pivots, long[] searchNanos) {
+    private static void move(Case scenario, GameSession game, List<Pivot> pivots, long[] searchNanos, int[] decisions) {
         Snapshot state = game.snapshot();
         boolean bidding = state.phase() == GamePhase.BIDDING;
         int seat = bidding ? state.biddingSeat() : state.currentSeat();
@@ -106,7 +112,10 @@ final class ZeroMatchPair {
             else card = AiPolicy.chooseCard(observed, seat, scenario.level(seat));
             metrics = work.snapshot();
         }
-        searchNanos[seat] = Math.addExact(searchNanos[seat], metrics.elapsedNanos());
+        if (!prefix) {
+            searchNanos[seat] = Math.addExact(searchNanos[seat], metrics.elapsedNanos());
+            decisions[seat]++;
+        }
         var events = metrics.events();
         if (bidding) {
             if (prefix && scenario.pressureSeat() == seat && state.players().get(seat).totalScore() > 2) {
@@ -128,7 +137,7 @@ final class ZeroMatchPair {
             pivots.add(new Pivot(state.handNumber(), state.handSize(), seat, state.phase(),
                     state.history().size(), events.get(SearchWork.Event.ZERO_SELECTED) > 0,
                     action, totals(state), bids(state), state.players().stream().map(PlayerSnapshot::tricksWon).toList(),
-                    reserved));
+                    reserved, metrics.zeroTargetCount(), metrics.selectedZeroTarget(), metrics.elapsedNanos()));
         }
     }
 

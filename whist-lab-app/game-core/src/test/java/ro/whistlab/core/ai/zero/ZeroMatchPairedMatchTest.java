@@ -12,6 +12,7 @@ import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
+import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -22,11 +23,20 @@ import ro.whistlab.core.rules.GameRules;
 @RunWith(Parameterized.class)
 public final class ZeroMatchPairedMatchTest extends GradleAuditedTest {
     private static final ObjectMapper JSON = new ObjectMapper();
+    private static final long DEFAULT_SEED = 202611070100L;
     private final ZeroMatchPair.Case scenario;
+
+    @BeforeClass
+    public static void warmBothArmsOutsideTheMeasuredCohort() {
+        long seed = Math.subtractExact(Long.getLong("whist.zero.firstSeed", DEFAULT_SEED), 1);
+        Integer focal = Boolean.getBoolean("whist.zero.pressure") ? 1 : null;
+        ZeroMatchPair.play(new ZeroMatchPair.Case(GameMode.ROMANIAN_WHIST, 3, seed, 0,
+                true, focal, Boolean.getBoolean("whist.zero.allHard")));
+    }
 
     @Parameterized.Parameters(name = "{0}")
     public static List<ZeroMatchPair.Case> cases() {
-        long first = Long.getLong("whist.zero.firstSeed", 202611070100L);
+        long first = Long.getLong("whist.zero.firstSeed", DEFAULT_SEED);
         int repeats = Integer.getInteger("whist.zero.repeats", 2);
         if (repeats < 1 || repeats > 32) throw new IllegalArgumentException("Expected 1–32 deals per cell");
         boolean pressure = Boolean.getBoolean("whist.zero.pressure");
@@ -38,7 +48,8 @@ public final class ZeroMatchPairedMatchTest extends GradleAuditedTest {
             for (int players = 3; players <= 6; players++, cell++) {
                 for (int trial = 0; trial < repeats; trial++) {
                     int hard = (cell + trial) % players;
-                    Integer focal = pressure ? (trial % 4 < 2 ? (hard + 1) % players : hard) : null;
+                    boolean focusHard = ((trial ^ (trial >>> 1) ^ cell) & 1) != 0;
+                    Integer focal = pressure ? (focusHard ? hard : (hard + 1) % players) : null;
                     cases.add(new ZeroMatchPair.Case(mode, players, first + 32 * cell + trial,
                             hard, trial % 2 == 0, focal, allHard));
                 }
@@ -52,11 +63,12 @@ public final class ZeroMatchPairedMatchTest extends GradleAuditedTest {
     @Test public void playsTheSameDealsWithAndWithoutTheZeroRule() throws Exception {
         GradleInputs.fixture("Offline paired match input", "rules and seed", scenario,
                 "arms", List.of("classic control", "zero enabled"),
-                "zero-enabled arm executed first", (scenario.seed() & 1L) != 0,
+                "zero-enabled arm executed first", scenario.enabledFirst(),
+                "latency scope", "Warm-up and controlled prefix excluded; count actual decisions per seat",
                 "visibility", "Policies observe own cards and public play; report stores deal digests");
         var pair = ZeroMatchPair.play(scenario);
         write(pair);
-        assertEquals("Paired executions use the seed's counterbalanced order", (scenario.seed() & 1L) != 0,
+        assertEquals("Paired executions use the seed's counterbalanced order", scenario.enabledFirst(),
                 pair.zeroEnabledFirst());
         assertEquals("Identical distributions, dealers and trumps in both arms", pair.off().deals(), pair.on().deals());
         assertEquals("No strategic zero activation in the disabled arm", List.of(), pair.off().pivots());
@@ -85,6 +97,14 @@ public final class ZeroMatchPairedMatchTest extends GradleAuditedTest {
         assertEquals("Enabled latency is recorded for every seat", scenario.players(), pair.onSearchNanos().size());
         assertTrue("Every control seat made measured decisions", pair.offSearchNanos().stream().allMatch(nanos -> nanos > 0));
         assertTrue("Every enabled seat made measured decisions", pair.onSearchNanos().stream().allMatch(nanos -> nanos > 0));
+        assertEquals("Same decision denominator for both paired arms", pair.offDecisions(), pair.onDecisions());
+        for (var pivot : pair.on().pivots()) {
+            assertEquals("Only a selected action records a continuation target", pivot.selected(), pivot.selectedTarget() != null);
+            if (pivot.selected()) {
+                assertTrue("Selected target belongs to the hand's trick domain",
+                        pivot.selectedTarget() >= 0 && pivot.selectedTarget() <= pivot.cards() && pivot.targetCount() > 0);
+            }
+        }
         compareReference(pair);
     }
 

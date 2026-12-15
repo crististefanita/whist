@@ -32,16 +32,6 @@ The contracts implemented are explained in [decision model](../ai/ATF_DecisionMo
 | P2 | Engine and laboratory: The comparison of policies depends on the score and the observation of Whist. | A joint contract separates observation, action, metrics and oracle; two real adapters demonstrate parity and maintain actions independent of hidden data. |
 | P2 | New product testing: mocking can preserve a mishypothesis about the requirement. | Registry with confirmed, observed and assumed states, negative controls and minimal confrontation with the actual system; an unconfirmed observation cannot become a passing label. |
 
-## Playing for zero
-
-| Priority | Risk | Closure criterion |
-|---|---|---|
-| P2 | Abstract weights can favour an arithmetic path hard to play. An example of a component does not determine the frequency of conversion to 500 or search cost. | Compare new paired matches with both schedules, 3–6 seats and streak bonuses enabled and disabled. Measure conversions to 500, target changes, ranking positions and per-seat policy-search latency before declaring strategic progress. Counterbalance arm order and warm up outside the measured cohort before drawing cross-arm latency conclusions. |
-| P2 | Rates in a controlled adverse prefix overestimate how frequently the opportunity occurs in the free game. Sampling may leave without support a possible arithmetic pathway. | Report the natural lot separately from the controlled lot, denominator, first election phase and conversions for each level. Keep larger lots with difficulty rotations and measure the cost for the hands where multiple targets are assessed. |
-
-- Use the [paired-match component](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java), [activation](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPolicyComponentTest.java) and [bounds/series controls](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchBoundsComponentTest.java) as local regressions; they do not establish natural conversion rates.
-- The [decision contract](../ai/ATF_DecisionModel.md#when-the-ai-plays-for-zero) owns policy behavior. Keep cohort-specific observations and timings in the external audit.
-
 ## Engine evolution
 
 | Priority | Responsible and responsible for the work | Closure criterion |
