@@ -18,6 +18,7 @@ test('production Web and native portable adapters share geometry, card marks and
   const result=JSON.parse(text);assert.equal(result.status,'PASS');assert.equal(result.cases.length,4);
   assert.equal(result.cases[0].legacyFrames,24,'Legacy consumers do not inherit Whist native measurement semantics');
   assert.deepEqual(JSON.parse(result.cases[0].minimumProtocol.jvm),JSON.parse(result.cases[0].minimumProtocol.pages),'JVM and compiled-page protocols preserve the same native minimum');
+  assert.deepEqual(result.cases[0].wideViewportWidths,[1240,1880,2400]);
   assert.equal(result.cases[1].faces,52);assert.equal(result.cases[2].commands,8);
   const curve=result.cases[3];assert.equal(curve.samples.length,11);
   for(let i=0;i<curve.samples.length;i++){

@@ -90,9 +90,11 @@ export async function withBrowser(executable, profile, exercise) {
       socket.addEventListener("error", () => { clearTimeout(timer); reject(new Error("DevTools unavailable")); }, { once: true });
     });
     const calls = new Map();
+    const events = new Map();
     let sequence = 0;
     socket.addEventListener("message", event => {
       const message = JSON.parse(event.data);
+      events.get(message.method)?.(message.params);
       if (!calls.has(message.id)) return;
       const { resolve, reject, timer } = calls.get(message.id);
       calls.delete(message.id);
@@ -114,7 +116,7 @@ export async function withBrowser(executable, profile, exercise) {
       if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description ?? "Page evaluation failed");
       return result.result.value;
     };
-    return await exercise({ send, evaluate, version: version.Browser });
+    return await exercise({ send, evaluate, version: version.Browser, on: (method, observer) => events.set(method, observer) });
   } finally {
     if (send && socket?.readyState === WebSocket.OPEN) {
       try { await send("Browser.close"); } catch { /* The browser may close its socket before acknowledging shutdown. */ }

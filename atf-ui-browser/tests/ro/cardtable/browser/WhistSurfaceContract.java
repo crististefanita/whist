@@ -118,6 +118,7 @@ public final class WhistSurfaceContract {
                 "expected", "Equal logical regions, phase stability, complete fan and bounded physical rounding", "status", "PASS"));
         result.put("intrinsicFrames",intrinsicFrames());
         result.put("legacyFrames",legacyFrames());
+        result.put("wideViewportWidths", wideViewportWidths());
         var minimumInputs=new HashMap<>(Map.of("width","280","height","1","seatHeight","70","viewport","568",
                 "players","4","cards","1","handWidth","280","mode","ROMANIAN_WHIST"));
         var minimum=BrowserGeometry.measure(WEB,minimumInputs);
@@ -127,6 +128,34 @@ public final class WhistSurfaceContract {
         equal(2000,allocated.boardHeight(),"Actual allocation remains independently available");
         result.put("minimumProtocol",Map.of("jvm",BrowserJson.encode(allocated),"pages",BrowserJson.encode(BrowserLayoutJson.fields(allocated))));
         return Map.copyOf(result);
+    }
+
+    private static List<Integer> wideViewportWidths() {
+        var observed = new HashMap<>(Map.ofEntries(
+                Map.entry("width", "1240"), Map.entry("handWidth", "1240"), Map.entry("height", "487"),
+                Map.entry("seatHeight", "70"), Map.entry("seatNaturalHeight", "56"), Map.entry("seatNameHeight", "20"),
+                Map.entry("actorClearance", "18"), Map.entry("fontScale", "1.3"), Map.entry("bidOptions", "18"),
+                Map.entry("players", "3"), Map.entry("viewport", "720"), Map.entry("cards", "17"),
+                Map.entry("handIndexWidth", "32"), Map.entry("mode", "DESCENDING")));
+        var widths = List.of(1240, 1880, 2400);
+        for (int width : widths) {
+            observed.put("width", Integer.toString(width));
+            observed.put("handWidth", Integer.toString(width));
+            var layout = BrowserGeometry.measure(WEB, observed);
+            equal(3, layout.board().seats().size(), "All seats have frames");
+            equal(width, layout.hand().width(), "The whole measured hand viewport is used");
+        }
+        for (String dimension : List.of("width", "handWidth")) {
+            for (String invalid : List.of("0", "2401")) {
+                var invalidInput = new HashMap<>(observed);
+                invalidInput.put(dimension, invalid);
+                try {
+                    BrowserGeometry.measure(WEB, invalidInput);
+                    throw new AssertionError("Accepted " + dimension + "=" + invalid);
+                } catch (IllegalArgumentException expected) { }
+            }
+        }
+        return widths;
     }
 
     private static int legacyFrames() {
