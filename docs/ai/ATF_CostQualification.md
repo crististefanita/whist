@@ -78,3 +78,38 @@ Rezultatul consemnează profilul, versiunea Java, VM-ul, sistemul, arhitectura, 
 - **Strategie.** Folosește surse înghețate și criterii pe rol, adversar și loc la masă. [Evaluare rezervată](../learning/README.md)
 
 [Componente AI](../testing/components/ATF_AiComponents.md) · [Colecții](../testing/execution/ATF_Collections.md) · [Criterii deschise](../feedback/ATF_Ai.md)
+## Măsurarea pereche a regulii de zero
+
+```mermaid
+flowchart LR
+    W["Încălzire pe o sămânță separată"] --> N["Distribuții naturale"]
+    W --> C["Prefix advers legal și controlat"]
+    N --> P["Aceeași distribuție cu zero dezactivat și activat"]
+    C --> P
+    P --> J["Un JSON pentru fiecare pereche"]
+    J --> S["Sinteză pe lot și dificultate"]
+```
+
+| Indicator | Interpretare |
+|---|---|
+| Ocazie | Decizie eligibilă a politicii. O alegere reține numărul de levate țintit. Alegerile consecutive ale aceluiași loc în aceeași mână arată schimbările de țintă. |
+| Conversie | Totalul brut zero devine 500 în brațul activ. Brațul dezactivat arată de câte ori aceleași distribuții duc la zero brut. |
+| Clasament | Compară poziția finală a aceluiași loc între brațe. |
+| Latență | Nanosecundele de căutare JVM pe loc, împărțite la deciziile măsurate. Păstrează diferențele pereche și timpii deciziilor cu mai multe ținte. Încălzirea și prefixul controlat sunt în afara eșantionului cronometrat. |
+
+Folosește [evaluatorul pereche](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java) cu patru distribuții per celulă. O celulă combină o schemă românească și un număr de jucători de la trei la șase. Fiecare ordine a brațelor apare atât cu seriile pornite, cât și cu ele oprite. Locul țintit din lotul controlat alternează între Hard și Normal. Păstrează-i rezultatele separat de celelalte locuri controlate și de lotul natural.
+
+Rulează `:game-core:zeroMatchPairedTest` de două ori, cu intervale distincte de semințe și directoare de ieșire goale. Transmite `whist.zero.firstSeed`, `whist.zero.repeats=4`, `whist.zero.output` și `whist.zero.pressure=false|true` ca proprietăți de proiect Gradle. Păstrează JSON-urile pereche și raportul testelor trecute lângă identitatea sursei evaluate. [Instrumentul de sinteză](../../whist-lab-app/ai-lab/tools/qualification/zero-match-summary.mjs) primește directorul și sămânța naturală, apoi directorul și sămânța controlată și o cale JSON de ieșire nouă. Verifică matricea și înregistrează amprentele intrărilor.
+
+Interpretează rezultatele în limitele distribuțiilor admise și ale profilului JVM. Conversia controlată măsoară comportamentul după intervenție. Latența nativă și progresul strategic au calificări proprii.
+
+Calificarea a folosit 32 de perechi naturale și 32 controlate. Tabelul arată locurile cu cel puțin o ocazie din totalul observat și conversiile la 500. Rândurile controlate includ doar locurile țintite. [Amprentele surselor, loturile și distribuțiile de latență](../../whist-lab-app/ai-lab/evidence/zero-match-20261215.json)
+
+| Lot și dificultate | Locuri cu ocazii | Conversii | Clasament mai bun / egal / mai slab |
+|---|---:|---:|---:|
+| Natural · Normal | 3/112 | 3 | 3 / 104 / 5 |
+| Natural · Hard | 0/32 | 0 | 0 / 29 / 3 |
+| Controlat, locuri țintite · Normal | 9/16 | 6 | 6 / 9 / 1 |
+| Controlat, locuri țintite · Hard | 5/16 | 2 | 2 / 14 / 0 |
+
+În lotul natural au fost șase căutări cu mai multe ținte. La locurile țintite din lotul controlat au fost 45. Sinteza păstrează numitorii deciziilor și latențele pereche p50/p95 pentru fiecare grup.

@@ -32,16 +32,6 @@ Contractele implementate sunt explicate în [modelul deciziei](../ai/ATF_Decisio
 | P2 | Motor și laborator: comparația politicilor depinde de scorul și observația Whist. | Un contract comun separă observația, acțiunea, metrica și oracolul; două adaptoare reale demonstrează paritatea și păstrează acțiunile independente de datele ascunse. |
 | P2 | Testare produs nou: mock-ul poate conserva o ipoteză greșită despre cerință. | Registru cu stări confirmat/observat/presupus, controale negative și confruntare minimă cu sistemul real; o observație neconfirmată nu devine etichetă de succes. |
 
-## Joc la 0
-
-| Prioritate | Risc | Criteriu de închidere |
-|---|---|---|
-| P2 | Ponderile abstracte pot favoriza o cale aritmetică greu de jucat. Un exemplu de componentă nu stabilește frecvența conversiei la 500 ori costul căutării. | Comparați partide noi pereche, cu ambele programe, 3–6 locuri și serii pornite/oprite. Măsurați conversiile la 500, schimbările de țintă, locurile în clasament și latența căutării per loc înainte de a declara progres strategic. Echilibrați ordinea brațelor și încălziți JVM-ul în afara lotului măsurat înainte de a trage concluzii comparative despre latență. |
-| P2 | Ratele dintr-un prefix advers controlat supraestimează cât de frecvent apare ocazia în jocul liber. Eșantionarea poate lăsa fără sprijin o cale aritmetic posibilă. | Raportați lotul natural separat de lotul controlat, cu numitor, faza primei alegeri și conversii pentru fiecare nivel. Păstrați loturi mai mari cu rotații de dificultate și măsurați costul pentru mâinile în care se evaluează mai multe ținte. |
-
-- Folosește [componenta de partide pereche](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java), [activarea](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPolicyComponentTest.java) și [controalele de limite/serii](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchBoundsComponentTest.java) ca regresii locale; ele nu stabilesc ratele naturale de conversie.
-- [Contractul deciziei](../ai/ATF_DecisionModel.md#când-ai-ul-joacă-la-0) deține comportamentul politicii. Păstrează observațiile și timpii specifici lotului în auditul extern.
-
 ## Evoluția motorului
 
 | Prioritate | Responsabil și lucrare | Criteriu de închidere |

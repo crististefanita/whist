@@ -37,8 +37,6 @@ Scorurile 1–100 exprimă prioritatea. Fiecare rând trimite la registrul care 
 | UI-01 | P1 | 86 | Califică anteturile, chenarele jucătorilor, notificările și numele Unicode în APK-urile consumatoare. [Registru](platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
 | UI-02 | P2 | 84 | Califică rolurile comune ale acțiunilor de rezultat și derularea în APK-urile consumatoare, în ambele limbi și cu text mărit. [Registru](platform/ATF_CardUi_Extraction.md#acceptanța-acțiunilor-de-rezultat) |
 | RAG-21 | P2 | 84 | Extinde calificarea dincolo de pilotul de verdict pe Windows și verifică pragurile de recuperare pentru producție prin rulări pereche pe gazde reprezentative. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |
-| AI-02 | P2 | 82 | Măsoară ocaziile de țintire a zeroului, conversiile la 500, impactul în clasament și latența pe loc după încălzire, pe loturi naturale și controlate independente. [Registru](ATF_Ai.md#joc-la-0) |
-| WEB-11 | P2 | 78 | Califică glifele tuturor rangurilor/culorilor și accesul la toate cele 17 cărți în Android Chrome cu text mărit. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
 | WEB-15 | P2 | 77 | Încheie verificările de adoptare la consumatorii rămași, cu hash-uri identice ale JAR-urilor runtime/test și adaptoare specifice jocului. [Registru](platform/ATF_UiBrowser.md#adoptarea-pachetului-comun) |
 
 ## Responsabilitatea schimbării

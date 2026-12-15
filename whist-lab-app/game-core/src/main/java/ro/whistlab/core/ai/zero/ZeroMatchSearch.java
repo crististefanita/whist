@@ -31,6 +31,7 @@ public final class ZeroMatchSearch {
             var actions = legal.stream().flatMap(bid -> objective.continuationTargets(bid).stream()
                             .map(target -> new Action<>(bid, null, bid, target)))
                     .collect(java.util.stream.Collectors.toList());
+            SearchWork.zeroTargets(() -> (int) actions.stream().mapToInt(Action::desired).distinct().count());
             if (view.handSize() == 1) {
                 double win = OneCardBidBelief.probability(view);
                 double[] outcomes = {1 - win, win};
@@ -52,6 +53,7 @@ public final class ZeroMatchSearch {
             SearchWork.event(SearchWork.Event.ZERO_ELIGIBLE);
             int bid = view.seats().get(view.seat()).bid();
             var targets = objective.continuationTargets(bid);
+            SearchWork.zeroTargets(targets::size);
             var actions = legal.stream().flatMap(card -> targets.stream()
                             .map(target -> new Action<>(card, card, bid, target)))
                     .collect(java.util.stream.Collectors.toList());
@@ -89,6 +91,7 @@ public final class ZeroMatchSearch {
     private static <T> Optional<T> select(View view, ZeroMatchObjective objective, List<Action<T>> actions,
             IntFunction<double[]> counts) {
         T best = null;
+        int bestTarget = 0;
         double bestWeight = 0;
         double bestOptions = 0;
         double bestDistance = Double.POSITIVE_INFINITY;
@@ -116,13 +119,14 @@ public final class ZeroMatchSearch {
             if (weight > bestWeight || weight > 0 && weight == bestWeight
                     && (options > bestOptions || options == bestOptions && betterFallback)) {
                 best = action.value();
+                bestTarget = action.desired();
                 bestWeight = weight;
                 bestOptions = options;
                 bestDistance = distance;
                 bestPoints = points;
             }
         }
-        if (best != null) SearchWork.event(SearchWork.Event.ZERO_SELECTED);
+        if (best != null) SearchWork.selectedZeroTarget(bestTarget);
         return Optional.ofNullable(best);
     }
 

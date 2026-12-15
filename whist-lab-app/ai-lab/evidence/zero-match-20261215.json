@@ -1,0 +1,605 @@
+{
+  "date": "2026-12-15",
+  "jvm": {
+    "source": "972d48699ad13b2f63c0ed456e63dacfc50f77e3",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18 LTS\nOpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)",
+    "processor": {
+      "Name": "Intel(R) Core(TM) Ultra 7 256V",
+      "NumberOfCores": 4,
+      "NumberOfLogicalProcessors": 4
+    },
+    "naturalJUnit": "a26c62e81bd313c67a331ab5cdaa18c84c9f49aa77ce143bb1c37c86ca404b9a",
+    "controlledJUnit": "40d4d37d10b393385de993670c1e2c8d9a9871887a385e9a1ec4b2137a18d337",
+    "sourcePatch": "07a6e30e29066f82cc19b697af0ee029bf9b696cff834caf13bd1eaa66b5076a",
+    "summary": "dc9afb7afeeb8635d123ab6950889fabc2f93566e5e1010c41fc2780e8d7e9e7"
+  },
+  "sourceInputs": {
+    "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchWork.java": "9b4abd997e0762d9519d951e586b28c5307b8cfe1fb345fd6be61cd56b59ab81",
+    "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/zero/ZeroMatchSearch.java": "bce78ba1bea516db6bef7c63a910bd71cb6e03e65b6160913cda2c91f47d6f95",
+    "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPair.java": "50ccb2bf2f7773c43a40a3bf69b8c77e4c5887a0d50a3ef587c18bec9369dd3d",
+    "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java": "44188d61fc36665acbba8e135bacbf610a176be616eaed340973ccb8c0907cb6",
+    "whist-lab-app/ai-lab/tools/qualification/zero-match-summary.mjs": "5e4854990d9085a9a284cdfb0c68e31a1cdebfeb2324741d1a58f02d26a3f4dd"
+  },
+  "schema": 1,
+  "trialsPerScheduleAndSeatCount": 4,
+  "warmupSeeds": [
+    202612150699,
+    202612151399
+  ],
+  "latencyScope": "JVM policy search; warmup and controlled prefix excluded",
+  "natural": {
+    "firstSeed": 202612150700,
+    "pairs": 32,
+    "inputs": [
+      {
+        "filename": "ROMANIAN_WHIST-3-202612150700.json",
+        "seed": 202612150700,
+        "sha256": "d44e989a31078a51001a032001369904f8edcec3ea0173a6e3d1caa3c83051b6"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-3-202612150701.json",
+        "seed": 202612150701,
+        "sha256": "95c138a77dcf90a5314acdeb6f74990d7f186f2f9249b7c3562b370b0d254cc2"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-3-202612150702.json",
+        "seed": 202612150702,
+        "sha256": "06d8bea9d10ab6d08c9439e26315ddd1cdca16ec37da68992bbe90504b62a5f2"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-3-202612150703.json",
+        "seed": 202612150703,
+        "sha256": "6a144590f03633f94b34e3398846679e266a256240402fb91ba699ee25e4bd25"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-4-202612150732.json",
+        "seed": 202612150732,
+        "sha256": "d5e2ac1ace137d4234939965fd61528278396148c15a24b85b73ffba79db2a88"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-4-202612150733.json",
+        "seed": 202612150733,
+        "sha256": "28f3724381ff9256ebf5006e3288421ee945ab206577f421d5b44960eed7f620"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-4-202612150734.json",
+        "seed": 202612150734,
+        "sha256": "101104d022be941c16a45c34065f082667049378c80b0b0c11324ebe8db69ee7"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-4-202612150735.json",
+        "seed": 202612150735,
+        "sha256": "f822bb32d1c6d892ae8a22f222b1ecdade92dddc539a4ab6d2e46012116c0325"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-5-202612150764.json",
+        "seed": 202612150764,
+        "sha256": "7feed278cb064330bc61858fc0d83dece06a96fd3432acbe3ae508794dd048a4"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-5-202612150765.json",
+        "seed": 202612150765,
+        "sha256": "d33815b8c4c4d02c305bcbd97adf061439b571446ca9adbf369ab2f5df67eece"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-5-202612150766.json",
+        "seed": 202612150766,
+        "sha256": "ed13395ef6eddea90ecc7e4852c1d755bac5172726f0d6c49ab1c96c7f34745f"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-5-202612150767.json",
+        "seed": 202612150767,
+        "sha256": "752a934c8cd579af9f65d92243257bd15482168f2a4235005b12dddd4c8b581c"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-6-202612150796.json",
+        "seed": 202612150796,
+        "sha256": "20e297b21f68fb3cb3f15fccf6cf7c10f15be4c4ab617be6fb8015b14e2d4b13"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-6-202612150797.json",
+        "seed": 202612150797,
+        "sha256": "32b58485a0ffc20862c5d53b342f0b5322580932975118e2801759869f90e30c"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-6-202612150798.json",
+        "seed": 202612150798,
+        "sha256": "4e5895b47adc20255b8bdfa4efd9c6fc6f86b61aabf57dcbf656ce9777b2ecb6"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-6-202612150799.json",
+        "seed": 202612150799,
+        "sha256": "054e5780df320677a0b5f3c895a1bf9a5158ea53bed999c0a00d76a631baa5e9"
+      },
+      {
+        "filename": "LONG_ROMANIAN-3-202612150828.json",
+        "seed": 202612150828,
+        "sha256": "659fe23e298f0ed14fd07ce32a2b0ed4d922faffb72790c867b7415c9d25a635"
+      },
+      {
+        "filename": "LONG_ROMANIAN-3-202612150829.json",
+        "seed": 202612150829,
+        "sha256": "bd52f9f31d0806036c79262aa8961ad46d3210e66f3c1f648399b30eb9c8a4a5"
+      },
+      {
+        "filename": "LONG_ROMANIAN-3-202612150830.json",
+        "seed": 202612150830,
+        "sha256": "b20ba02f6247653a986ed57efd38e4238ec227cfab4c22a688352ed4cc25d8cb"
+      },
+      {
+        "filename": "LONG_ROMANIAN-3-202612150831.json",
+        "seed": 202612150831,
+        "sha256": "4b523b2aeb49843ae0cfa08780b0622ae4aa5aa6327276b62092d4779345ed0b"
+      },
+      {
+        "filename": "LONG_ROMANIAN-4-202612150860.json",
+        "seed": 202612150860,
+        "sha256": "9ceaf86d58252ae59f6d1a7688d983df520e9f43a3e429959fe1204fb1c42f61"
+      },
+      {
+        "filename": "LONG_ROMANIAN-4-202612150861.json",
+        "seed": 202612150861,
+        "sha256": "bca3bc834728bb686dcb3d47862902d75ca6460705cee4d113d2c3677bafd6da"
+      },
+      {
+        "filename": "LONG_ROMANIAN-4-202612150862.json",
+        "seed": 202612150862,
+        "sha256": "00f3bbe7e58d29de171a1e9207ec41e22991fc60b16db87805b43cecf8759422"
+      },
+      {
+        "filename": "LONG_ROMANIAN-4-202612150863.json",
+        "seed": 202612150863,
+        "sha256": "0af6566cc5eabb2977d0e0329cb9810a98ed56193c2dbcee21215bbf6e362900"
+      },
+      {
+        "filename": "LONG_ROMANIAN-5-202612150892.json",
+        "seed": 202612150892,
+        "sha256": "edfcbd892c91d0eb78d90a15e23a270bb12d8f9bd601fbb06e48d805ebe3945c"
+      },
+      {
+        "filename": "LONG_ROMANIAN-5-202612150893.json",
+        "seed": 202612150893,
+        "sha256": "7d33cad5fa685095e7b28a2bf462162416d36bcf285573ffdaf5a91452bf9999"
+      },
+      {
+        "filename": "LONG_ROMANIAN-5-202612150894.json",
+        "seed": 202612150894,
+        "sha256": "cd3ffa406141bcaf984d14a5dae26523c5c4348a6d3390b41ee16a5d10e7e2e7"
+      },
+      {
+        "filename": "LONG_ROMANIAN-5-202612150895.json",
+        "seed": 202612150895,
+        "sha256": "fed95d59b12e71f6d352b57ca07788c5119343ef82416484152577e9ea15c364"
+      },
+      {
+        "filename": "LONG_ROMANIAN-6-202612150924.json",
+        "seed": 202612150924,
+        "sha256": "f9b3b78add2e871e08cbff69d81bd843cfcc35f35847773d35060a73d8dc1be3"
+      },
+      {
+        "filename": "LONG_ROMANIAN-6-202612150925.json",
+        "seed": 202612150925,
+        "sha256": "7b16d4d446adba2c43cc420b0e8d543af32d177e0792658fa8ebf8101ae87e45"
+      },
+      {
+        "filename": "LONG_ROMANIAN-6-202612150926.json",
+        "seed": 202612150926,
+        "sha256": "abc6ee08aacf7d4c5b0af332f3febfd62b45fe4b92131fc51ba05bf51e064dca"
+      },
+      {
+        "filename": "LONG_ROMANIAN-6-202612150927.json",
+        "seed": 202612150927,
+        "sha256": "adc7e55e206b94b7135f3acfafb0b72ed698f24e14bb500f0094628f7f2d973d"
+      }
+    ],
+    "byLevel": {
+      "NORMAL": {
+        "seats": 112,
+        "decisionsPerArm": 16368,
+        "seatsWithOpportunity": 3,
+        "eligibleDecisions": 37,
+        "selectedBids": 5,
+        "selectedCards": 32,
+        "withinHandTargetChanges": 4,
+        "firstSelectionPhase": {
+          "BIDDING": 2,
+          "PLAYING": 1
+        },
+        "exactZeroInControl": 0,
+        "conversionsTo500": 3,
+        "rankImproved": 3,
+        "rankUnchanged": 104,
+        "rankWorsened": 5,
+        "nanosPerDecisionBySeat": {
+          "disabled": {
+            "samples": 112,
+            "p50": 6024.680722891566,
+            "p95": 876281.9759036144
+          },
+          "enabled": {
+            "samples": 112,
+            "p50": 18748.333333333332,
+            "p95": 3576449.618320611
+          },
+          "pairedDelta": {
+            "samples": 112,
+            "p50": 7061.602739726028,
+            "p95": 3571921.3740458013
+          }
+        },
+        "multiTargetDecisionNanos": {
+          "samples": 6,
+          "p50": 22749201,
+          "p95": 337274499
+        }
+      },
+      "HARD": {
+        "seats": 32,
+        "decisionsPerArm": 4488,
+        "seatsWithOpportunity": 0,
+        "eligibleDecisions": 0,
+        "selectedBids": 0,
+        "selectedCards": 0,
+        "withinHandTargetChanges": 0,
+        "firstSelectionPhase": {},
+        "exactZeroInControl": 0,
+        "conversionsTo500": 0,
+        "rankImproved": 0,
+        "rankUnchanged": 29,
+        "rankWorsened": 3,
+        "nanosPerDecisionBySeat": {
+          "disabled": {
+            "samples": 32,
+            "p50": 23821248.305084746,
+            "p95": 42622690.47619048
+          },
+          "enabled": {
+            "samples": 32,
+            "p50": 23130753.45890411,
+            "p95": 41178870.33898305
+          },
+          "pairedDelta": {
+            "samples": 32,
+            "p50": -1689011.8440860214,
+            "p95": 10054716.101694915
+          }
+        },
+        "multiTargetDecisionNanos": {
+          "samples": 0,
+          "p50": null,
+          "p95": null
+        }
+      }
+    }
+  },
+  "controlled": {
+    "firstSeed": 202612151400,
+    "pairs": 32,
+    "inputs": [
+      {
+        "filename": "ROMANIAN_WHIST-3-202612151400.json",
+        "seed": 202612151400,
+        "sha256": "faee85290ef838623f98124ddf42dc3606a68bf20d243a9652f93e943ef24cf5"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-3-202612151401.json",
+        "seed": 202612151401,
+        "sha256": "5cd582856e626e1dd7a2744718b5c5c5ec4320df6f76f8dcd59a00b99dbad202"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-3-202612151402.json",
+        "seed": 202612151402,
+        "sha256": "34172b2899d0c52c805d626c020191b8f8da028af557867868120bfabc33df39"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-3-202612151403.json",
+        "seed": 202612151403,
+        "sha256": "a671c1523b8f5c34480367f4a57d68823cc8a16454590146714a2e442a98c800"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-4-202612151432.json",
+        "seed": 202612151432,
+        "sha256": "6e081e097f4055353a57e94ccb99854ce498b872ec7a90bbca38e47e7caa9728"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-4-202612151433.json",
+        "seed": 202612151433,
+        "sha256": "f5929918cb08581f3b0f4e4b742d3e26b852b0c784a3b354369acb013708e935"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-4-202612151434.json",
+        "seed": 202612151434,
+        "sha256": "e63de67e3b5f37d52ac8c7dc4237e372ad5724550dbaf49f2ab26e187cb00bec"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-4-202612151435.json",
+        "seed": 202612151435,
+        "sha256": "8f140fd60929321f102d0e3730a217318e8433fdeb6243b156f47ad0f76122d7"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-5-202612151464.json",
+        "seed": 202612151464,
+        "sha256": "472d57f907971f7abf3a392e1d9d3ddf593b31e656cd3298035363625b0f2b8e"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-5-202612151465.json",
+        "seed": 202612151465,
+        "sha256": "ae61e6fcb634c2cc7d1df6474f23cf8141507152ea57303b89fb0ed791aea5e4"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-5-202612151466.json",
+        "seed": 202612151466,
+        "sha256": "c79ce619c2e425ec8477d605cfdcadb1ef2171912c3ca3d36a0db8bfadaee7ad"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-5-202612151467.json",
+        "seed": 202612151467,
+        "sha256": "868377d2a6925c65d70f1f5a92de5b0c481191ad1f66e435af34b39c53867753"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-6-202612151496.json",
+        "seed": 202612151496,
+        "sha256": "b74e5736df55bbe2010d7d3346bdf1157b033f0fa92e23dd50b5664a5fe84fe7"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-6-202612151497.json",
+        "seed": 202612151497,
+        "sha256": "c0c65400d4ad5884817655b513b1a2f4808769658d50225de42bc4b89a229316"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-6-202612151498.json",
+        "seed": 202612151498,
+        "sha256": "8e11fec5894c1585039d0d4310f8036b39a6dfe8c7545108776e750725a0aab9"
+      },
+      {
+        "filename": "ROMANIAN_WHIST-6-202612151499.json",
+        "seed": 202612151499,
+        "sha256": "ec3eee472232cba16db1cd48a38d1682ff3390ccc9a0c2ee116a73d8b534bde5"
+      },
+      {
+        "filename": "LONG_ROMANIAN-3-202612151528.json",
+        "seed": 202612151528,
+        "sha256": "6871af54cf525027f83e1a4d68bf11c4db42e3c85bb0bda2d48885df74fbea2d"
+      },
+      {
+        "filename": "LONG_ROMANIAN-3-202612151529.json",
+        "seed": 202612151529,
+        "sha256": "23fc56bd3a44b748abd4d5fd954a54c767902b3aaebb28127d7a620bc76972ff"
+      },
+      {
+        "filename": "LONG_ROMANIAN-3-202612151530.json",
+        "seed": 202612151530,
+        "sha256": "ef189763b3fee6fe0cefd96e5890001d2a3ef085d344255dd5dc7bea09d79869"
+      },
+      {
+        "filename": "LONG_ROMANIAN-3-202612151531.json",
+        "seed": 202612151531,
+        "sha256": "ec34434c6f20b99e0ef2339ecdeac0468863ef7763ffdc4284faff0b6f5d964b"
+      },
+      {
+        "filename": "LONG_ROMANIAN-4-202612151560.json",
+        "seed": 202612151560,
+        "sha256": "b95c5b2294cf36979ef5095d33e99ad6baacc947c6f45a7846eed671f913905e"
+      },
+      {
+        "filename": "LONG_ROMANIAN-4-202612151561.json",
+        "seed": 202612151561,
+        "sha256": "e315b157595ece272786f22a6d3ae38ff42a619f6c5f650a0b5352c7e6fc9130"
+      },
+      {
+        "filename": "LONG_ROMANIAN-4-202612151562.json",
+        "seed": 202612151562,
+        "sha256": "c515f842c45812b3e85cf7a78bad1b0cc2b386e9d98a64150d9c87db8a124dc6"
+      },
+      {
+        "filename": "LONG_ROMANIAN-4-202612151563.json",
+        "seed": 202612151563,
+        "sha256": "5d277118ac57c354f4150470ba9cc1e3ba06611e100dc72bd5024ece92462ab5"
+      },
+      {
+        "filename": "LONG_ROMANIAN-5-202612151592.json",
+        "seed": 202612151592,
+        "sha256": "cb02805e8c03257e3ccede180d1f3ac3cc3a9e631b26c44faf2eb2a864dd9e61"
+      },
+      {
+        "filename": "LONG_ROMANIAN-5-202612151593.json",
+        "seed": 202612151593,
+        "sha256": "93a03619999f8a629653547c88bdbe3c85b2a1ee3d408a43dd1b63cec90bce40"
+      },
+      {
+        "filename": "LONG_ROMANIAN-5-202612151594.json",
+        "seed": 202612151594,
+        "sha256": "bc4921fc04ca589bedb95d091e006c856f0ae37d186abb07408214b3aeb23f9c"
+      },
+      {
+        "filename": "LONG_ROMANIAN-5-202612151595.json",
+        "seed": 202612151595,
+        "sha256": "4052eb8693792164a36e4bd474d7c1b4e1f9d443c0408ad1fa265da856b29187"
+      },
+      {
+        "filename": "LONG_ROMANIAN-6-202612151624.json",
+        "seed": 202612151624,
+        "sha256": "ed7fd5f242d02a3cc6d0ff9fde814f6cd0100072056d860b45c7ce22cc06579e"
+      },
+      {
+        "filename": "LONG_ROMANIAN-6-202612151625.json",
+        "seed": 202612151625,
+        "sha256": "fc4a1f76a9220ccae50112578836eba6e722fb177bae8e6e5169f39865e9cc79"
+      },
+      {
+        "filename": "LONG_ROMANIAN-6-202612151626.json",
+        "seed": 202612151626,
+        "sha256": "4311c36b76edc4b9651350a2dfa4c225229ba5ebbd5bfdfd8b6c4bea4d8f892c"
+      },
+      {
+        "filename": "LONG_ROMANIAN-6-202612151627.json",
+        "seed": 202612151627,
+        "sha256": "62a1529fdddda5eaba82d783203c0ef2de5bd4bc023fd686cab2d3a80cd192a3"
+      }
+    ],
+    "byLevel": {
+      "NORMAL": {
+        "seats": 112,
+        "decisionsPerArm": 3080,
+        "seatsWithOpportunity": 10,
+        "eligibleDecisions": 114,
+        "selectedBids": 27,
+        "selectedCards": 86,
+        "withinHandTargetChanges": 7,
+        "firstSelectionPhase": {
+          "BIDDING": 6,
+          "PLAYING": 4
+        },
+        "exactZeroInControl": 2,
+        "conversionsTo500": 6,
+        "rankImproved": 9,
+        "rankUnchanged": 78,
+        "rankWorsened": 25,
+        "nanosPerDecisionBySeat": {
+          "disabled": {
+            "samples": 112,
+            "p50": 4104.545454545455,
+            "p95": 24568.18181818182
+          },
+          "enabled": {
+            "samples": 112,
+            "p50": 20115.909090909092,
+            "p95": 21344766.666666668
+          },
+          "pairedDelta": {
+            "samples": 112,
+            "p50": 13610,
+            "p95": 21335000
+          }
+        },
+        "multiTargetDecisionNanos": {
+          "samples": 33,
+          "p50": 6137900,
+          "p95": 365888600
+        }
+      },
+      "HARD": {
+        "seats": 32,
+        "decisionsPerArm": 880,
+        "seatsWithOpportunity": 5,
+        "eligibleDecisions": 87,
+        "selectedBids": 12,
+        "selectedCards": 73,
+        "withinHandTargetChanges": 18,
+        "firstSelectionPhase": {
+          "BIDDING": 2,
+          "PLAYING": 3
+        },
+        "exactZeroInControl": 0,
+        "conversionsTo500": 2,
+        "rankImproved": 2,
+        "rankUnchanged": 24,
+        "rankWorsened": 6,
+        "nanosPerDecisionBySeat": {
+          "disabled": {
+            "samples": 32,
+            "p50": 10055333.333333334,
+            "p95": 56055628.88888889
+          },
+          "enabled": {
+            "samples": 32,
+            "p50": 12104173.80952381,
+            "p95": 59322384.44444445
+          },
+          "pairedDelta": {
+            "samples": 32,
+            "p50": 360700,
+            "p95": 37205070
+          }
+        },
+        "multiTargetDecisionNanos": {
+          "samples": 13,
+          "p50": 28656300,
+          "p95": 336712700
+        }
+      }
+    },
+    "focalByLevel": {
+      "NORMAL": {
+        "seats": 16,
+        "decisionsPerArm": 440,
+        "seatsWithOpportunity": 9,
+        "eligibleDecisions": 113,
+        "selectedBids": 26,
+        "selectedCards": 86,
+        "withinHandTargetChanges": 7,
+        "firstSelectionPhase": {
+          "BIDDING": 5,
+          "PLAYING": 4
+        },
+        "exactZeroInControl": 1,
+        "conversionsTo500": 6,
+        "rankImproved": 6,
+        "rankUnchanged": 9,
+        "rankWorsened": 1,
+        "nanosPerDecisionBySeat": {
+          "disabled": {
+            "samples": 16,
+            "p50": 7972.727272727273,
+            "p95": 20676.190476190477
+          },
+          "enabled": {
+            "samples": 16,
+            "p50": 3301861.3636363638,
+            "p95": 39418420
+          },
+          "pairedDelta": {
+            "samples": 16,
+            "p50": 3293888.6363636362,
+            "p95": 39410833.333333336
+          }
+        },
+        "multiTargetDecisionNanos": {
+          "samples": 32,
+          "p50": 6137900,
+          "p95": 365888600
+        }
+      },
+      "HARD": {
+        "seats": 16,
+        "decisionsPerArm": 440,
+        "seatsWithOpportunity": 5,
+        "eligibleDecisions": 87,
+        "selectedBids": 12,
+        "selectedCards": 73,
+        "withinHandTargetChanges": 18,
+        "firstSelectionPhase": {
+          "BIDDING": 2,
+          "PLAYING": 3
+        },
+        "exactZeroInControl": 0,
+        "conversionsTo500": 2,
+        "rankImproved": 2,
+        "rankUnchanged": 14,
+        "rankWorsened": 0,
+        "nanosPerDecisionBySeat": {
+          "disabled": {
+            "samples": 16,
+            "p50": 12291846.153846154,
+            "p95": 67864000
+          },
+          "enabled": {
+            "samples": 16,
+            "p50": 8890880,
+            "p95": 59322384.44444445
+          },
+          "pairedDelta": {
+            "samples": 16,
+            "p50": -26120,
+            "p95": 37205070
+          }
+        },
+        "multiTargetDecisionNanos": {
+          "samples": 13,
+          "p50": 28656300,
+          "p95": 336712700
+        }
+      }
+    }
+  }
+}

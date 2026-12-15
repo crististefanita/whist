@@ -255,3 +255,16 @@ flowchart LR
 - Acceptanța rasterului nativ, a tastaturii și a gesturilor rămâne separată de măsurătorile DOM.
 
 </details>
+## Fețele cărților și mâna maximă
+
+```mermaid
+flowchart LR
+    H["Mână · față, derulare, zonă apăsabilă"] --> T["Masă · față, rang, culoare"]
+    T --> C["Colectare · aceeași față în mișcare"]
+```
+
+| Strat | Dovadă |
+|---|---|
+| Componentă | Simbolul culorii folosește U+FE0E pentru prezentare ca text. Mâna, masa și colectarea folosesc fontul livrat `CardTableSuits`. Marcajul atuului are prezentare proprie. [Testele cadrului](../../atf-ui-browser/tests/display-frame.test.mjs) · [Foaia de stil](../../atf-ui-browser/src/main/web/table.css) |
+| Geometrie în browser | Schema descrescătoare la trei locuri împarte 17 cărți. Proba responsivă derulează până la fiecare carte și verifică dacă zona ei expusă răspunde la apăsare. [Proba responsivă](../../atf-ui-browser/tests/responsive-game.mjs) |
+| Chrome Android | Chrome 101 pe API 28 a raportat lipsa suportului pentru `font-variant-emoji`. Fața inițială folosea Noto Color Emoji, iar regula candidată a selectat fontul de text livrat. La 360 × 800 și 414 × 896, toate cele 17 cărți au fost accesibile cu text la 130%. Împreună, mâinile au acoperit toate cele 52 de fețe, iar masa și colectarea au fost observate la ambele dimensiuni. [Dovezile și capturile regulii candidate](../../artifacts/WEB/diagnostics/web-11/android-chrome.json) |

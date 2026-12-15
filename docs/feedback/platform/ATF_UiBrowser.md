@@ -13,15 +13,14 @@ Acceptanța în Chrome Android pe același dispozitiv rămâne deschisă; emular
 | ID | Probă rămasă | Criteriu de închidere |
 |---|---|---|
 | WEB-07 | Cel mult două mâini românești 1–8–1 cu patru locuri, de la același checkpoint legal în APK și Chrome pe Android. | Compară mutările legale, actorul, ultima carte și colectarea, scorul și istoricul cu ajustări. Verifică setările, Realizările, Joacă din nou și reluarea după redeschidere în RO/EN, cu text normal și mărit. |
-| WEB-11 | Mâna maximă în Chrome Android la 360 × 800 și 414 × 896, cu text mărit. | Confirmă accesul la toate cele 17 cărți, inclusiv la A, K, Q, J și `10`. Compară glifele în mână, pe masă și la colectare, inclusiv în browser fără `font-variant-emoji`. Componenta comună verifică și text-presentation pentru fiecare pereche rang/simbol, atât în mână, cât și în forma compactă de pe masă; aceasta nu înlocuiește acceptanța redării native în Chrome. |
 
-### Dovezi rămase pe API 28
+### Dovezi pereche pentru WEB-07 pe API 28
 
 | Pas | Dovadă de păstrat |
 |---|---|
 | Verificarea intrărilor | Înregistrează APK-ul semnat ales și hash-ul manifestului. Admite dovezile arhivate pentru APK și browser în limitele lor originale. [Catalogul artefactelor](../../../artifacts/README.md) · [Dosarul Web](../../../artifacts/WEB/README.md) |
 | Admiterea dispozitivului | Confirmă ruta serverului de la runner, serialul așteptat în starea `device`, pornirea completă și API 28. Consemnează profilul de afișaj și folosește același utilizator temporar pentru ambii clienți. [Preflight Android](../../../scripts/check-android-release-device.ps1) |
-| Compararea traseelor lipsă | Încarcă același checkpoint legal în ambii clienți. Refolosește rolurile ordonate pentru licitație, joc, scor și revenirea controlului. Măsoară viewport-ul real și textul mărit în RO și EN. Folosește cazul legal de mână lungă pentru verificarea distinctă cu 17 cărți. [Planul sanity](../../../config/table-sanity-plan.json) · [Checkpoint-uri de test](../../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
+| Compararea traseelor lipsă | Încarcă același checkpoint legal în ambii clienți. Refolosește rolurile ordonate pentru licitație, joc, scor și revenirea controlului. Măsoară viewportul real și textul mărit în RO și EN. [Planul sanity](../../../config/table-sanity-plan.json) · [Checkpointuri de test](../../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
 | Publicarea observației pereche | Înregistrează același hash de checkpoint, dispozitiv și profil de afișaj pentru ambele părți. Păstrează hash-ul APK-ului, versiunea Chrome, limba, scara textului, comparațiile ordonate și capturile aferente în `paired-android.json` și Extent. [Publicator](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
 
 [Matricea afișajului](../../testing/reporting/ATF_Display.md) definește profilurile și normalizarea. Păstrează capturile originale APK și Chrome pentru același checkpoint pe dispozitiv.
@@ -44,5 +43,3 @@ Acceptanța în Chrome Android pe același dispozitiv rămâne deschisă; emular
 | Paginare și desenare | Verificați conturul compact, contrastul și închiderea efectivă în ambele limbi și în stările activă/inactivă. Păstrați Înapoi/Înainte distincte de Închide. La 3–6 locuri comparați antetele, atuul, rândurile jucătorilor, textul randat, nodurile mâinii, poziția de derulare și fețele depuse la trecerile AI–om. |
 | Comparație pe același dispozitiv | Deschideți același checkpoint salvat și meniurile principal/configurare în APK și Chrome pe același Android. Folosiți un profil compact, RO/EN și text normal/mărit. Adăugați un profil desktop. Includeți în Extent viewport-ul, densitatea, identitatea browserului/APK-ului, textul, limitele, verdictele derulării și datele vizibile ale jocului, cu imagini inline. |
 | Verdict | Acceptanța nativă rămâne deschisă cât comparația pereche lipsește sau orice widget raportează eroare, chiar cu zero aserțiuni eșuate. Înregistrați identitatea APK-ului și a artefactului testului înainte de interpretare. |
-
-WEB-07 verifică fluxul pereche. WEB-11 verifică glifele și accesul la toate cărțile.

@@ -2,11 +2,17 @@ package ro.whistlab.core.ai.simulation;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.IntSupplier;
 
 /** Opt-in per-thread work accounting. It neither changes random streams nor exposes hidden deals. */
 public final class SearchWork {
     public enum Event { SAMPLE, WORLD, MATCHING, ENUMERATION, ROLLOUT, PROOF, ENDGAME, ZERO_ELIGIBLE, ZERO_SELECTED, ZERO_RESERVED }
-    public record Metrics(long workUnits, Map<Event, Long> events, String stopReason, long elapsedNanos) {
+    public record Metrics(long workUnits, Map<Event, Long> events, String stopReason, long elapsedNanos,
+            int zeroTargetCount, Integer selectedZeroTarget) {
+        public Metrics(long workUnits, Map<Event, Long> events, String stopReason, long elapsedNanos) {
+            this(workUnits, events, stopReason, elapsedNanos, 0, null);
+        }
+
         public Metrics {
             events = Map.copyOf(events);
         }
@@ -46,11 +52,26 @@ public final class SearchWork {
         if (scope != null) scope.events[event.ordinal()]++;
     }
 
+    public static void zeroTargets(IntSupplier count) {
+        Scope scope = ACTIVE.get();
+        if (scope != null) scope.zeroTargetCount = count.getAsInt();
+    }
+
+    public static void selectedZeroTarget(int desiredTricks) {
+        Scope scope = ACTIVE.get();
+        if (scope != null) {
+            scope.events[Event.ZERO_SELECTED.ordinal()]++;
+            scope.selectedZeroTarget = desiredTricks;
+        }
+    }
+
     public static final class Scope implements AutoCloseable {
         private final Thread owner = Thread.currentThread();
         private final long started = System.nanoTime(), limit;
         private final long[] events = new long[Event.values().length];
         private long units, elapsed;
+        private int zeroTargetCount;
+        private Integer selectedZeroTarget;
         private String reason = "NONE";
         private boolean closed;
         private Scope(long limit) { this.limit = limit; }
@@ -59,7 +80,8 @@ public final class SearchWork {
             if (Thread.currentThread() != owner) throw new IllegalStateException("Measurement owner mismatch");
             Map<Event, Long> counts = new EnumMap<>(Event.class);
             for (Event event : Event.values()) counts.put(event, events[event.ordinal()]);
-            return new Metrics(units, counts, reason, closed ? elapsed : System.nanoTime()-started);
+            return new Metrics(units, counts, reason, closed ? elapsed : System.nanoTime()-started,
+                    zeroTargetCount, selectedZeroTarget);
         }
 
         @Override public void close() {
