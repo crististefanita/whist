@@ -6078,6 +6078,7 @@ testChanges:
       - atf-ui-browser/tests/responsive-game.mjs
       - atf-ui-browser/tests/ro/cardtable/browser/WhistSurfaceContract.java
       - atf-ui-browser/tests/whist-surface-contract.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
       - atf-tests/tools/release-test-scope.mjs
       - atf-tests/tools/release-test-scope.test.mjs
       - whist-lab-app/app/build.gradle
@@ -6099,6 +6100,7 @@ testChanges:
       - atf-ui-browser/tests/responsive-game.mjs
       - atf-ui-browser/tests/ro/cardtable/browser/WhistSurfaceContract.java
       - atf-ui-browser/tests/whist-surface-contract.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
       - atf-tests/tools/release-test-scope.mjs
       - atf-tests/tools/release-test-scope.test.mjs
       - whist-lab-app/app/build.gradle

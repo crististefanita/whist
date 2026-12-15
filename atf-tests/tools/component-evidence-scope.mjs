@@ -89,7 +89,9 @@ const mavenGroups = ['atf-validation', 'atf-test-android', 'release-tools', 'atf
 const allGroups = [...mavenGroups, ...gradleGroups];
 const modernGroups = [...new Set([...allGroups, ...atfGroups])];
 const ruleDocument = file => /^docs\/game\/(?:README|ATF_Rules(?:Ro|En))\.md$/.test(file);
-const governanceWorkflow = file => file === '.github/workflows/whist-components.yml'
+const libraryLayoutWorkflow = '.github/workflows/library-layout.yml';
+const governanceWorkflow = file => file === libraryLayoutWorkflow
+    || file === '.github/workflows/whist-components.yml'
     || file === '.github/workflows/whist-documentation-editions.yml';
 const frameworkOnly = file => nonBuildDocumentation(file)
     || file.startsWith('atf-tests/') || file.startsWith('docs/') || file.startsWith('artifacts/')
@@ -187,6 +189,8 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs,
   const compatible = atfOwnershipCompatible(releaseInputs, executionInputs);
   const classified = changed.map(file => {
     if (file === atfOwnershipPath && compatible) return {file, groups: []};
+    // This workflow invokes the pinned library-layout action independently of the app build.
+    if (modern && compatible && file === libraryLayoutWorkflow) return {file, groups: ['atf-tests-github']};
     if (modern && compatible && (governanceKitPackage(file)
         || file === 'pom.xml' && governanceKitPinOnly(releaseInputs, executionInputs))) {
       return {file, groups: [...atfGroups], testOnly: true};

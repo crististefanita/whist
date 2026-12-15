@@ -100,6 +100,17 @@ test('the bilingual workflow and proven version literals preserve Android compon
   assert.deepEqual(mixed.requiredE2eGroups, ['signed-release-auto-game', 'signed-release-bidding']);
 });
 
+test('the library-layout workflow only affects its GitHub collection', () => {
+  const workflow = '.github/workflows/library-layout.yml';
+  const previous = new Map([['config/atf-component-collections.json', 'catalog'], [workflow, 'old']]);
+  const selectedGroups = [...groups, 'atf-tests-github'];
+  const selection = deriveReleaseTestScope(previous, new Map(previous).set(workflow, 'new'), selectedGroups);
+  assert.deepEqual(selection.runComponentGroups, ['atf-tests', 'atf-tests-github']);
+  assert.deepEqual(selection.requiredE2eGroups, []);
+  const unknown = deriveReleaseTestScope(previous, new Map(previous).set('.github/workflows/unknown.yml', 'new'), selectedGroups);
+  assert.ok(unknown.runComponentGroups.includes('whist-lab-app-bidding'));
+});
+
 test('only the exact rules Test input relocation bypasses native replay', () => {
   const list = 'def ruleDocuments = ["README.md", "ATF_RulesRo.md", "ATF_RulesEn.md"].collect {\n'
     + '    new File(projectDir, "../../docs/game/${it}")\n}\n';
