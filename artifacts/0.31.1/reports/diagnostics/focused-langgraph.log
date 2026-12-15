@@ -1,0 +1,81 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24878 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Whist Android                                                      [pom]
+[INFO] Whist release qualification tools                                  [jar]
+[INFO] 
+[INFO] ----------------------------< atf.api:atf >-----------------------------
+[INFO] Building Whist Android 1.0.0-SNAPSHOT                              [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-governance-kit-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-governance-kit-1.0.0-g20.jar to C:\Users\Cristi\.m2\repository\atf\api\atf-governance-kit\1.0.0-g20\atf-governance-kit-1.0.0-g20.jar
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-governance-kit-1.0.0-g20.pom to C:\Users\Cristi\.m2\repository\atf\api\atf-governance-kit\1.0.0-g20\atf-governance-kit-1.0.0-g20.pom
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-core-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-core-1.0.0-c6.jar to C:\Users\Cristi\.m2\repository\atf\api\atf-core\1.0.0-c6\atf-core-1.0.0-c6.jar
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-core-1.0.0-c6.pom to C:\Users\Cristi\.m2\repository\atf\api\atf-core\1.0.0-c6\atf-core-1.0.0-c6.pom
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-reporting-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-reporting-1.0.0-j34.jar to C:\Users\Cristi\.m2\repository\atf\api\atf-reporting\1.0.0-j34\atf-reporting-1.0.0-j34.jar
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-reporting-1.0.0-j34.pom to C:\Users\Cristi\.m2\repository\atf\api\atf-reporting\1.0.0-j34\atf-reporting-1.0.0-j34.pom
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-console-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-console-1.0.0-c3.jar to C:\Users\Cristi\.m2\repository\atf\api\atf-console\1.0.0-c3\atf-console-1.0.0-c3.jar
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-console-1.0.0-c3.pom to C:\Users\Cristi\.m2\repository\atf\api\atf-console\1.0.0-c3\atf-console-1.0.0-c3.pom
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-mock-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-mock-1.0.0-m3.jar to C:\Users\Cristi\.m2\repository\atf\api\atf-mock\1.0.0-m3\atf-mock-1.0.0-m3.jar
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-mock-1.0.0-m3.pom to C:\Users\Cristi\.m2\repository\atf\api\atf-mock\1.0.0-m3\atf-mock-1.0.0-m3.pom
+[INFO] 
+[INFO] --- install:3.2.0:install-file (bootstrap-test-kit-library) @ atf ---
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-test-kit-1.0.0-k6.jar to C:\Users\Cristi\.m2\repository\atf\api\atf-test-kit\1.0.0-k6\atf-test-kit-1.0.0-k6.jar
+[INFO] Installing C:\work\2\whist\rag-0311\build-source\lib\atf-test-kit-1.0.0-k6.pom to C:\Users\Cristi\.m2\repository\atf\api\atf-test-kit\1.0.0-k6\atf-test-kit-1.0.0-k6.pom
+[INFO] 
+[INFO] -----------------------< atf.api:release-tools >------------------------
+[INFO] Building Whist release qualification tools 1.0.0-SNAPSHOT          [2/2]
+[INFO]   from release-tools\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ release-tools ---
+[INFO] skip non existing resourceDirectory C:\work\2\whist\rag-0311\build-source\release-tools\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ release-tools ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 5 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ release-tools ---
+[INFO] Copying 10 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ release-tools ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ release-tools ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 32.86 s -- in atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Whist Android 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Whist Android ...................................... SUCCESS [  8.906 s]
+[INFO] Whist release qualification tools .................. SUCCESS [01:45 min]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:00 min
+[INFO] Finished at: 2026-12-14T21:03:18+02:00
+[INFO] ------------------------------------------------------------------------

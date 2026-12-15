@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "previousTopology": "55a460d09d4b0839639ad92875be9f7654f6aa414a44a2ff52f155409ab1f602",
+  "adoptedTopology": "a96c0746a4659b15aaa322cd12b22f73bb432b192cf5ac4e31f74df6dadb6774",
+  "check": "reviewed reader updates",
+  "output": "{\"fixtureDiagnostic\":\"C:\\\\work\\\\2\\\\whist\\\\rag-0311\\\\topology-fixture-diagnostics\\\\fixture-e68b787e-1f65-4b34-a0bd-dd0a575779ee.json\",\"status\":\"PASS\",\"elapsedMs\":25621.2174}\r\n✔ reviewed reader updates reuse unrelated original receipts through the live graph and release planner (58642.6535ms)\r\nℹ {\"qualifiedOwners\":7,\"execute\":[\"atf-tests\",\"atf-tests-documentation\",\"atf-tests-orchestration\"],\"reused\":[\"atf-tests-provenance\",\"atf-tests-android\",\"atf-tests-github\",\"atf-tests-reporting\"],\"originalReportBytesPreserved\":true}\r\nℹ tests 1\r\nℹ suites 0\r\nℹ pass 1\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 61117.326\r\n"
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceCommit": "026b218f5db9aef64343c08acab2b8a6b07558cf",
+  "archive": "invocation-originals.tar.gz",
+  "sha256": "6cf8660771b160e6a6724a360ac2efc80b7ea2a3d13778ed7b08724b3533a1b5",
+  "files": 849,
+  "collections": [
+    {
+      "group": "atf-tests",
+      "invocations": 154,
+      "checkpointSha256": "22d9ee4c844721b4a81b46f4eab126596839712649acac6859827a9d6c2e46e4",
+      "reportSha256": "b9011ec067d442ec2a14f5a778269fa27e62ed042e29aadd6af182f068e12047",
+      "provenanceSha256": "cdc936d66b8a4a2c6d339151e3051cf001ce2f5a45e6d6e3dae183714fe2964f",
+      "sourceFingerprint": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "releaseFingerprint": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "invocations": 210,
+      "checkpointSha256": "e37c903723512cd082901a645ccfddf0f2e01aff1bf065333cfeb32fddfa8757",
+      "reportSha256": "54f2e1dd4e168358bcc12b73a26d078bb845fa16f5bbaf10562aaf8f37d86e02",
+      "provenanceSha256": "cdc936d66b8a4a2c6d339151e3051cf001ce2f5a45e6d6e3dae183714fe2964f",
+      "sourceFingerprint": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "releaseFingerprint": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "invocations": 125,
+      "checkpointSha256": "793d1e0bda03957d951515b8fac86a4724a55730e0d044f677162b43e66e76c6",
+      "reportSha256": "1b2c0df9f4e6d06436448e6b696c44a7db04abc0858c5212c5611ca3ac8de020",
+      "provenanceSha256": "cdc936d66b8a4a2c6d339151e3051cf001ce2f5a45e6d6e3dae183714fe2964f",
+      "sourceFingerprint": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "releaseFingerprint": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177"
+    },
+    {
+      "group": "atf-tests-android",
+      "invocations": 55,
+      "checkpointSha256": "7003b63a548bd0ffc68075a79378befc47a71004d4a9b42af927c54c6b3ad09d",
+      "reportSha256": "f29b602d17cb987534d7c981eb4b49fa45433fe066f32f69c966eae046bb5e01",
+      "provenanceSha256": "cdc936d66b8a4a2c6d339151e3051cf001ce2f5a45e6d6e3dae183714fe2964f",
+      "sourceFingerprint": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "releaseFingerprint": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177"
+    },
+    {
+      "group": "atf-tests-github",
+      "invocations": 35,
+      "checkpointSha256": "05bdff6c17d3d7705260f70fcd14ae94e77d10671ee86e366352a14fc2dd5fcb",
+      "reportSha256": "1849ddfcc0b8dd71943e4823a1666d87b17d64e3d833c8851c1a51f21ccd0415",
+      "provenanceSha256": "cdc936d66b8a4a2c6d339151e3051cf001ce2f5a45e6d6e3dae183714fe2964f",
+      "sourceFingerprint": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "releaseFingerprint": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "invocations": 154,
+      "checkpointSha256": "441131aa6a7a0b14f74813e0d611b3eb3825c432b2d887e7dc985d94735728e2",
+      "reportSha256": "2d2e454d2310a0d95cf268134edec0e6da19286f2740b63ce4979ae77cd2d657",
+      "provenanceSha256": "cdc936d66b8a4a2c6d339151e3051cf001ce2f5a45e6d6e3dae183714fe2964f",
+      "sourceFingerprint": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "releaseFingerprint": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "invocations": 85,
+      "checkpointSha256": "d7e4184241135b290a0948a74e6a6008bf75a9b86800e7964fc91c603bc35c0d",
+      "reportSha256": "f8b0a2f6f56b7952e4431386f17c5b1f135ccd8cecc4caf79961d4109191d204",
+      "provenanceSha256": "cdc936d66b8a4a2c6d339151e3051cf001ce2f5a45e6d6e3dae183714fe2964f",
+      "sourceFingerprint": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "releaseFingerprint": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177"
+    }
+  ]
+}

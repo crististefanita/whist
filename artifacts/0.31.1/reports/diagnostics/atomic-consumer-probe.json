@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "reused": [
+    "admit-evidence",
+    "evaluate",
+    "verify-verdict"
+  ],
+  "executed": [],
+  "refusedPartial": true,
+  "refusedOverwrite": true,
+  "receiptSha256": "ee71c3400687794870f7d9de1bca125b5c9119ca5828c24094252819d81a32ce"
+}

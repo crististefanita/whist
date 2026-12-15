@@ -1,0 +1,42 @@
+{
+  "before": {
+    "declared": "55a460d09d4b0839639ad92875be9f7654f6aa414a44a2ff52f155409ab1f602",
+    "calculated": "55a460d09d4b0839639ad92875be9f7654f6aa414a44a2ff52f155409ab1f602"
+  },
+  "after": {
+    "declared": "55a460d09d4b0839639ad92875be9f7654f6aa414a44a2ff52f155409ab1f602",
+    "calculated": "deafccb2fd30171b66074405ec46f35cb11472ce60140d2dca96821e2b609a9a"
+  },
+  "changed": [
+    {
+      "file": "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+      "before": [
+        [
+          "atf-test-android/src/main/java/atf/android/evidence/component/snapshot/ComponentCaptureJournal.java",
+          "atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java",
+          "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+          "atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java",
+          "config/atf-catalog-repair-profile.json",
+          "config/atf-component-reader-seals.json",
+          "config/documentation-editions.json"
+        ],
+        [],
+        true
+      ],
+      "after": [
+        [
+          "atf-test-android/src/main/java/atf/android/evidence/component/snapshot/ComponentCaptureJournal.java",
+          "atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java",
+          "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+          "atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java",
+          "atf-tests/tools/catalog-repair-profile.mjs",
+          "config/atf-catalog-repair-profile.json",
+          "config/atf-component-reader-seals.json",
+          "config/documentation-editions.json"
+        ],
+        [],
+        true
+      ]
+    }
+  ]
+}

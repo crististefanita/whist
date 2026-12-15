@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "productionParser": "strictJson",
+  "sourceFingerprint": "55923e52f6b545293a04bb2160bd612fbd72e424ab56af56f6c67b420068e3f0",
+  "collections": [
+    {
+      "group": "atf-tests",
+      "artifacts": 5
+    },
+    {
+      "group": "atf-tests-documentation",
+      "artifacts": 5
+    },
+    {
+      "group": "atf-tests-provenance",
+      "artifacts": 5
+    },
+    {
+      "group": "atf-tests-android",
+      "artifacts": 5
+    },
+    {
+      "group": "atf-tests-github",
+      "artifacts": 5
+    }
+  ]
+}

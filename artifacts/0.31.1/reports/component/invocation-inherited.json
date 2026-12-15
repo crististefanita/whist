@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceCommit": "026b218f5db9aef64343c08acab2b8a6b07558cf",
+  "archive": "invocation-inherited.tar.gz",
+  "sha256": "96b39f885108446a617384dea88ac88874e355c2db281bb8e645290a3780935f",
+  "files": 355,
+  "collections": [
+    {
+      "group": "atf-test-android",
+      "invocations": 318,
+      "checkpointSha256": "b2f2690ad1da8c609e4853dcf20792b653710b02ab9954ff22262cb4844a31c3",
+      "reportSha256": "d32fc867ee22b86488d5aea7c539041a5fa62be47d57e925efd69c42691ca56f",
+      "provenanceSha256": "66731c9968c3d484a5c578cdb67db984048c739552c374daeb85301c6b75e8cc",
+      "sourceFingerprint": "f02558c0fe467cd249af251769cc2f6ea1ef09972f92bc844f5f98e97fdc338e",
+      "releaseFingerprint": "6063accc17ca789a14a1f65b2fe02eaa0b1e2580f8d68c03426d888133481835"
+    },
+    {
+      "group": "release-tools",
+      "invocations": 21,
+      "checkpointSha256": "b469051bece5aac130bca7edcdb2134b674a8b60899563838bcdfbcab78ac7ba",
+      "reportSha256": "3348c32d2220d6f363af464e4d340db5572c76016260c8b808a5d16061c6f5fb",
+      "provenanceSha256": "5e0bd3bd08f1b4362602c4465923e45d89f0b218142b172fac8ab21bfc8c4be3",
+      "sourceFingerprint": "55923e52f6b545293a04bb2160bd612fbd72e424ab56af56f6c67b420068e3f0",
+      "releaseFingerprint": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177"
+    }
+  ]
+}
