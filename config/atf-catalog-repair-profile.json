@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
-  "closureSha256": "8243c0345405481344c701ef81c04cd06b9155d4dd4b363c234f54f5a236471e",
+  "closureSha256": "c675605dd85d1d33b76b628f9cb8b39172e1681aa9969cd7ae8ecc754e3c1e54",
   "rules": {
     "atf.tests.governance.documentation.DocumentationAnchorGovernanceTest": {
       "reuse": "all",
@@ -1979,7 +1979,7 @@
   "draftCorrection": {
     "schemaVersion": 2,
     "previousSourceSha256": "55923e52f6b545293a04bb2160bd612fbd72e424ab56af56f6c67b420068e3f0",
-    "currentSourceSeal": "63dfed323f1297b0cc9179c7b26a927830fac94955493893fd8abb9fcb5601a2",
+    "currentSourceSeal": "a227f6539329a007140020734eab83744071e001f05948fd00812947a4c4a87a",
     "layoutEdits": {
       "docs/feedback/ATF_TestInfrastructure.md": [
         {
@@ -2030,11 +2030,11 @@
     "selectorUpdates": {
       "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java": {
         "previousSha256": "a416d16ac19ae90de9e78084164379b0b26ff0c1030608006966e7e06f55d80c",
-        "currentSha256": "87920bd1f97ec46d127af6fb552963a5751474e474ff66d7e01a948f385a21f7"
+        "currentSha256": "d803c6b765db77ea921c2e8561fd4177dc34a2df55812fdaf236687f9a72af87"
       },
       "atf-tests/tools/catalog-repair-profile.mjs": {
         "previousSha256": "397c6359fcbfac772431b39e5de36cfe57f4539bb6a1cbafd0e1745b2495ad57",
-        "currentSha256": "cb63c369f9ddc7d89c3f936c4acbd8fdbc9155d0dea10374862fafa474fec082"
+        "currentSha256": "031bef7a767fa4f0efe4d097ad33ccfd1ed843c036ea8ae70650780d0eb42716"
       }
     },
     "groups": {
@@ -2278,17 +2278,16 @@
             "affected": []
           },
           "atf.tests.governance.source.changes.TestChangeEditorialProofComponentTest": {
-            "reuse": [],
-            "affected": [
+            "reuse": [
               "executableInputsControlsAndRevertedCodeCannotReuseEditorialProofs",
               "dirtyInputsExecutableModesAndTamperedOriginalEvidenceRemainBlocked",
               "editorialDescendantsPreserveOriginalProofBytesAndExposeProvenance",
               "unrelatedAndMergedHistoriesDoNotAcquireOriginalProofProvenance"
-            ]
+            ],
+            "affected": []
           },
           "atf.tests.governance.source.changes.TestChangeProofComponentTest": {
-            "reuse": [],
-            "affected": [
+            "reuse": [
               "admissionRechecksChangedSourcesAndSeparatesProofGeneration",
               "proofMatchesExactGitReviewAndDeclaredCases",
               "generatedIgnoredOutputsDoNotInvalidateProofButIgnoredProtectedSourcesDo",
@@ -2298,7 +2297,8 @@
               "verifiedControlNeedsProofAndCleanCommittedInputs",
               "proofWithoutPassingNegativeControlIsRefused",
               "proofFromAnotherCommitCannotBeReused"
-            ]
+            ],
+            "affected": []
           },
           "atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest": {
             "reuse": [
@@ -2308,8 +2308,7 @@
             "affected": []
           },
           "atf.tests.governance.source.changes.TestChangeReviewComponentTest": {
-            "reuse": [],
-            "affected": [
+            "reuse": [
               "markdownFixturesAndSelectionContractsRemainProtected",
               "contentDigestsCannotBypassSourceChangeReview",
               "reviewRefMustExistAndBeAnAncestorAndCiNeedsAnEarlierBase",
@@ -2321,13 +2320,15 @@
               "publicationSealAndReconstructionRequireReviewedControls",
               "signingMetadataMovesRequireReviewAtBothOldAndNewOwners",
               "theSharedCompilerWorkspaceContractRequiresAReviewedControl",
-              "readerSealsAndCatalogContextCannotBypassSourceChangeReview",
               "fullDiffSeesCommittedStagedUnstagedUntrackedAndIgnoredTestPaths",
               "releasePackageNamesRemainProtectedWhileTheRootReleasePayloadIsGenerated",
               "sourceReadmesRemainEditorialAcrossGitStates",
               "rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments",
               "stagedDeletionCannotBeHiddenByRestoringTheWorkingFile",
               "nativeSourceAdmissionAndAdapterOraclesCannotBypassReview"
+            ],
+            "affected": [
+              "readerSealsAndCatalogContextCannotBypassSourceChangeReview"
             ]
           },
           "atf.libraries.PlatformLibraryIntegrityTest": {
@@ -2782,7 +2783,6 @@
               "batchProofResumeKeepsOriginalPendingControlsAndVerifiedCompilation",
               "githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation",
               "failedControlsCannotPromoteAProof",
-              "activityReuseAndPinnedDependencyAdmission",
               "tamperedCompilerCannotQualifyProofGeneration",
               "modernCompilerPointersAndLegacyInputsPreserveSealsAndExplicitRefusals",
               "changedCatalogKeepsCompilerIdentityAndExecutesControlsWithFreshContext",
@@ -2798,6 +2798,7 @@
               "nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary",
               "sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers",
               "componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot",
+              "activityReuseAndPinnedDependencyAdmission",
               "documentationDriftReadmitsOnlyUnchangedOwnersAndPreservesRejectedEvidence",
               "boundReuseRejectsChangedAndForeignPlansBeforeCopying",
               "boundReusePublishesTheAttemptAndPreservesOriginalPlanBytes"
@@ -3051,6 +3052,10 @@
           }
         }
       }
+    },
+    "topologyUpdate": {
+      "previous": "55a460d09d4b0839639ad92875be9f7654f6aa414a44a2ff52f155409ab1f602",
+      "current": "a96c0746a4659b15aaa322cd12b22f73bb432b192cf5ac4e31f74df6dadb6774"
     },
     "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
     "checkpointSha256": "7fbb04e7d95304b8fce0f262a2dd9c589d3691f1fbe1baaef75e66c56a96f234",
