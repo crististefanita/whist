@@ -10,6 +10,7 @@ const draftLayoutSelectors = new Set([
   'atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java',
   'atf-tests/tools/catalog-repair-profile.mjs'
 ]);
+const dependencyPolicyPath = 'config/atf-component-dependencies.json';
 const validNames = values => Array.isArray(values) && values.every(value=>typeof value==='string' && /^[\w$]+$/u.test(value))
   && new Set(values).size===values.length;
 
@@ -169,13 +170,14 @@ export function readDraftCorrection(bytes, original, source, checkpointSha256, r
 
 function verifyLayoutChanges(review, changes, before, after) {
   const bad=path=>{throw Error('COMPONENT_DRAFT_LAYOUT: '+path);};
-  const {layoutEdits,selectorUpdates}=review;
+  const {layoutEdits,selectorUpdates,topologyUpdate}=review;
   const record=value=>value && typeof value==='object' && !Array.isArray(value);
-  if(!record(layoutEdits) || !Object.keys(layoutEdits).length || !record(selectorUpdates)) bad('scope');
+  if(!record(layoutEdits) || !Object.keys(layoutEdits).length&&!record(topologyUpdate) || !record(selectorUpdates)) bad('scope');
   const exact=[...before.keys()].filter(path=>before.get(path)!==after.get(path));
   const paths=new Map(changes.map(row=>[row.path,row]));
   if(paths.size!==changes.length || paths.size!==exact.length
-      || [...Object.keys(layoutEdits),...Object.keys(selectorUpdates)].some(path=>!paths.has(path))) bad('scope');
+      || [...Object.keys(layoutEdits),...Object.keys(selectorUpdates)].some(path=>!paths.has(path))
+      || Boolean(record(topologyUpdate))!==paths.has(dependencyPolicyPath)) bad('scope');
   for(const path of exact) {
     const row=paths.get(path);
     if(row?.previousSha256!==before.get(path) || row?.currentSha256!==after.get(path)) bad(path);
@@ -195,6 +197,14 @@ function verifyLayoutChanges(review, changes, before, after) {
         lines[index]=items.map(item=>'- '+item).join(newline);
       }
       if(digest(lines.join(newline))!==row.currentSha256) bad(path);
+    } else if(path===dependencyPolicyPath) {
+      const {previous,current}=topologyUpdate;
+      const original=Buffer.from(row.beforeBase64??'','base64');
+      const from='"topologySha256": "'+previous+'"', to='"topologySha256": "'+current+'"';
+      const source=original.toString('utf8');
+      if(![previous,current].every(value=>typeof value==='string' && /^[a-f0-9]{64}$/u.test(value))
+          || previous===current || digest(original)!==row.previousSha256 || !source.includes(from)
+          || digest(source.replaceAll(from,to))!==row.currentSha256) bad(path);
     } else if(draftLayoutSelectors.has(path)) {
       const update=selectorUpdates[path];
       if(update?.previousSha256!==row.previousSha256 || update?.currentSha256!==row.currentSha256) bad(path);

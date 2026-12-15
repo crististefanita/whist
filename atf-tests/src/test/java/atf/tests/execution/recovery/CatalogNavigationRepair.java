@@ -24,6 +24,7 @@ final class CatalogNavigationRepair {
     private static final String STRATEGY = "- [Shared testing strategy](../../../docs/testing/README.md)";
     static final String PROFILE_PATH = "config/atf-catalog-repair-profile.json";
     static final String READER_SEALS_PATH = "config/atf-component-reader-seals.json";
+    private static final String DEPENDENCY_POLICY = "config/atf-component-dependencies.json";
     private static final String GOVERNANCE_ADOPTION = "artifacts/governance-legend-adoption/verification.json";
     private static final Set<String> DRAFT_LAYOUT_SELECTORS = Set.of(
             "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
@@ -318,7 +319,8 @@ final class CatalogNavigationRepair {
                                                             Map<String,String> after, JsonNode review) throws IOException {
         var documents = review.path("layoutEdits");
         var updates = review.path("selectorUpdates");
-        if (!documents.isObject() || documents.isEmpty() || !updates.isObject())
+        var topology = review.path("topologyUpdate");
+        if (!documents.isObject() || documents.isEmpty() && !topology.isObject() || !updates.isObject())
             throw InvocationRecovery.invalid("DRAFT_LAYOUT_SCOPE","");
         var changed = new java.util.HashSet<String>();
         var changes = new ArrayList<Map<String,String>>();
@@ -334,6 +336,15 @@ final class CatalogNavigationRepair {
                 if (!reflow(source,documents.path(name)).equals(target))
                     throw InvocationRecovery.invalid("DRAFT_LAYOUT_CONTENT",name);
                 change.put("beforeBase64",Base64.getEncoder().encodeToString(source.getBytes(StandardCharsets.UTF_8)));
+            } else if (name.equals(DEPENDENCY_POLICY) && topology.isObject()) {
+                String source = SourceRepairSelection.verifiedSource(oldRoot,name,old);
+                String target = SourceRepairSelection.verifiedSource(newRoot,name,fresh);
+                String previous = topology.path("previous").asText(), current = topology.path("current").asText();
+                if (!previous.matches("[a-f0-9]{64}") || !current.matches("[a-f0-9]{64}")
+                        || previous.equals(current) || !source.contains("\"topologySha256\": \""+previous+"\"")
+                        || !source.replace("\"topologySha256\": \""+previous+"\"","\"topologySha256\": \""+current+"\"").equals(target))
+                    throw InvocationRecovery.invalid("DRAFT_DEPENDENCY_TOPOLOGY",name);
+                change.put("beforeBase64",Base64.getEncoder().encodeToString(source.getBytes(StandardCharsets.UTF_8)));
             } else if (DRAFT_LAYOUT_SELECTORS.contains(name)) {
                 var update = updates.path(name);
                 if (!update.path("previousSha256").asText().equals(old) || !update.path("currentSha256").asText().equals(fresh))
@@ -348,6 +359,8 @@ final class CatalogNavigationRepair {
                 String name = names.next();
                 if (!changed.contains(name)) throw InvocationRecovery.invalid("DRAFT_LAYOUT_SCOPE",name);
             }
+        if (topology.isObject()!=changed.contains(DEPENDENCY_POLICY))
+            throw InvocationRecovery.invalid("DRAFT_DEPENDENCY_TOPOLOGY",DEPENDENCY_POLICY);
         return List.copyOf(changes);
     }
 
