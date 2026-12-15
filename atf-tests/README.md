@@ -106,7 +106,7 @@ Componentele verifică selecția, adaptoarele și publicarea; integrarea verific
 
 ## Limite și calificare
 
-Responsabilul consumatorului păstrează auditabilitatea și la intrări mari sau predominant cu eșec. [Feedback-ul de volum](../docs/feedback/ATF_Reporting.md#costul-intrărilor-consumatorului) deține calificarea costului, iar [predarea rezultatelor](../docs/testing/reporting/ATF_Handoff.md) deține identitatea și refuzul provenienței contradictorii.
+Intrările mari sau predominant cu eșec păstrează valorile auditabile. [Profilurile consumatorului](../docs/testing/reporting/ATF_Presentation.md#consumer-resource-envelope) definesc calificarea resurselor. [Predarea rezultatelor](../docs/testing/reporting/ATF_Handoff.md) deține identitatea și refuzul provenienței contradictorii.
 
 Pentru alt joc, [contractul transferului](../docs/learning/ATF_GameTransfer.md) separă semantica înregistrărilor de API-ul bibliotecii. Adaptorul nou păstrează comparațiile și proveniența; cerințele generice ale JAR-ului urmează [rutarea responsabilităților](../docs/feedback/README.md).
 
