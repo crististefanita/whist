@@ -106,7 +106,7 @@ Components check selection, adapters and publication; integration checks physica
 
 ## Limits and qualification
 
-The consumer must retain auditability for large or predominantly failing inputs. [Volume feedback](../docs/feedback/ATF_Reporting.md#cost-of-consumer-inputs) tracks cost qualification; [result handoff](../docs/testing/reporting/ATF_Handoff.md) owns identity and rejection of contradictory provenance.
+Large or predominantly failing inputs retain auditable values. The [consumer profiles](../docs/testing/reporting/ATF_Presentation.md#consumer-resource-envelope) define the resource qualification. [Result handoff](../docs/testing/reporting/ATF_Handoff.md) governs identity and rejection of contradictory provenance.
 
 For another game, the [transfer contract](../docs/learning/ATF_GameTransfer.md) separates the semantics of the records from the library API. The new adapter keeps comparisons and provenance; the generic requirements of the JAR follow [Feedback owners](../docs/feedback/README.md).
 
