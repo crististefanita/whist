@@ -27,6 +27,8 @@ public final class BrowserServer implements AutoCloseable {
             Map.entry("/", new Asset("index.html", "text/html; charset=utf-8")),
             Map.entry("/table.css", new Asset("table.css", "text/css; charset=utf-8")),
             Map.entry("/table.mjs", new Asset("table.mjs", "text/javascript; charset=utf-8")),
+            Map.entry("/display-frame.mjs", new Asset("display-frame.mjs", "text/javascript; charset=utf-8")),
+            Map.entry("/bid-viewport.mjs", new Asset("bid-viewport.mjs", "text/javascript; charset=utf-8")),
             Map.entry("/viewport.mjs", new Asset("viewport.mjs", "text/javascript; charset=utf-8")),
             Map.entry("/profile.mjs", new Asset("profile.mjs", "text/javascript; charset=utf-8")),
             Map.entry("/auto-game.mjs", new Asset("auto-game.mjs", "text/javascript; charset=utf-8")),
