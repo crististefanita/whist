@@ -109,10 +109,12 @@ export function readPublishedRotation(bytes, original, source, checkpointSha256,
 }
 
 function verifyPublishedLibraries(before,after,encoded,inputs,release) {
-  if(isDeepStrictEqual(before,after)) return;
+  const rowsEqual=(left,right)=>Array.isArray(left) && Array.isArray(right)
+    && isDeepStrictEqual(left.map(row=>({...row})),right.map(row=>({...row})));
+  if(rowsEqual(before,after)) return;
   const kit=row=>/^lib\/atf-governance-kit-1\.0\.0-g\d+\.jar$/u.test(row?.path??'');
   if(!Array.isArray(before) || !Array.isArray(after) || before.filter(kit).length!==1 || after.filter(kit).length!==1
-      || !isDeepStrictEqual(before.filter(row=>!kit(row)),after.filter(row=>!kit(row))))
+      || !rowsEqual(before.filter(row=>!kit(row)),after.filter(row=>!kit(row))))
     throw Error('COMPONENT_PUBLISHED_LIBRARIES');
   const proof=Buffer.from(encoded??'','base64');
   if(digest(proof)!==release.get('artifacts/governance-legend-adoption/verification.json'))
