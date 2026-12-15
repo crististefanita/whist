@@ -268,3 +268,18 @@ flowchart LR
 | Component | Text presentation uses U+FE0E for card suits. The hand, table and collection share the bundled `CardTableSuits` font. The trump marker has its own presentation. [Display frame tests](../../atf-ui-browser/tests/display-frame.test.mjs) · [Stylesheet](../../atf-ui-browser/src/main/web/table.css) |
 | Browser layout | The three-seat descending schedule deals 17 cards. The responsive check scrolls each card into view and verifies its exposed area resolves to that card. [Responsive probe](../../atf-ui-browser/tests/responsive-game.mjs) |
 | Android Chrome | Chrome 101 on API 28 returned no support for `font-variant-emoji`. It resolved the original face to Noto Color Emoji and the candidate rule to the bundled text font. Both viewports reached all 17 cards at 130% root text size. Across the hands, all 52 faces were observed, with live table and collection observations at both sizes. [Candidate rule evidence and captures](../../artifacts/WEB/diagnostics/web-11/android-chrome.json) |
+
+## Layout transport and wide viewports
+
+```mermaid
+flowchart LR
+    M["Measure board and hand in CSS pixels"] --> A["Admit dimensions from 1 to 2400"]
+    A --> G["Apply shared geometry"]
+    A -->|outside range| E["Reject invalid layout"]
+```
+
+| Observation | Evidence |
+|---|---|
+| Regression input | Edge at 1280 × 720 with 130% text sent board and hand widths of 1240. Four identical requests exceeded the former 1200 limit. |
+| Transport contract | The JVM host and the compiled Web adapter call the same geometry. Board, hand and viewport dimensions use the same validated bound. [Implementation](../../atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserGeometry.java) |
+| Regression result | The descending 17-card case reached 74 layout responses with zero HTTP errors in 18 observations. The probe checks the response statuses alongside visible geometry. [Responsive probe](../../atf-ui-browser/tests/responsive-game.mjs) |

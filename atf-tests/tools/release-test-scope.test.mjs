@@ -23,6 +23,19 @@ test('launcher capability probes stay in component qualification while unknown s
   assert.deepEqual(unknown.requiredE2eGroups, [...allFlows].sort());
 });
 
+test('browser-only input changes preserve native journeys while shared game changes select their native consumers', () => {
+  const browser = 'atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserGeometry.java';
+  const probe = 'atf-ui-browser/tests/responsive-game.mjs';
+  const shared = 'whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchWork.java';
+  const candidate = new Map([[browser, 'changed'], [probe, 'changed']]);
+  const webOnly = deriveReleaseTestScope(new Map(), candidate, groups);
+  assert.deepEqual(webOnly.changes.map(row => row.rule), ['browser-adapter', 'browser-adapter']);
+  assert.deepEqual(webOnly.requiredE2eGroups, []);
+  const mixed = deriveReleaseTestScope(new Map(), new Map(candidate).set(shared, 'changed'), groups);
+  assert.deepEqual(mixed.requiredE2eGroups, ['history-release-sanity', 'signed-release-achievements',
+    'signed-release-auto-game', 'signed-release-bidding']);
+});
+
 test('only the exact catalog repair policy is verification-only', () => {
   const profile = 'config/atf-catalog-repair-profile.json';
   const known = deriveReleaseTestScope(new Map(), new Map([[profile, 'added']]), groups);
