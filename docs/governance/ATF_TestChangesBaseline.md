@@ -41,6 +41,86 @@ flowchart LR
 
 ## Controale verificate
 
+<details>
+<summary><strong>Captura OBSERVE și refuzul originalului lipsă</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-OBSERVE-EN
+    status: VERIFIED
+    base: 86a177e8f9fd934d0788902f4e6bb8f1de1e00b4
+    expires: 2027-01-15
+    reason: Califică publicarea capturii, observația și comparația pe adaptorul real. Refuză înlocuirea capturii declarate cu octeți identici ai altui proprietar.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AndroidUiFlowReportPublisherTest#publishesEachAndroidCheckpointWithStandardUiTablesAndInlineScreenshot,AndroidUiFlowReportPublisherTest#refusesRemovedDeclaredCaptureEvenWhenIdenticalBytesSurviveElsewhere" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.android.e2e.support.AndroidUiFlowReportPublisherTest#publishesEachAndroidCheckpointWithStandardUiTablesAndInlineScreenshot
+      negative:
+        - atf.android.e2e.support.AndroidUiFlowReportPublisherTest#refusesRemovedDeclaredCaptureEvenWhenIdenticalBytesSurviveElsewhere
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java
+  - id: WHIST-REPORT-OBSERVE-RO
+    status: VERIFIED
+    base: 49746aad615d4adeab96b5c92cec8ee9a7a16a4c
+    expires: 2027-01-15
+    reason: Califică publicarea capturii, observația și comparația pe adaptorul real. Refuză înlocuirea capturii declarate cu octeți identici ai altui proprietar.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AndroidUiFlowReportPublisherTest#publishesEachAndroidCheckpointWithStandardUiTablesAndInlineScreenshot,AndroidUiFlowReportPublisherTest#refusesRemovedDeclaredCaptureEvenWhenIdenticalBytesSurviveElsewhere" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.android.e2e.support.AndroidUiFlowReportPublisherTest#publishesEachAndroidCheckpointWithStandardUiTablesAndInlineScreenshot
+      negative:
+        - atf.android.e2e.support.AndroidUiFlowReportPublisherTest#refusesRemovedDeclaredCaptureEvenWhenIdenticalBytesSurviveElsewhere
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Alocările consumatorului și inventarul omisiunilor</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-REPORT-ALLOCATIONS-EN
+    status: VERIFIED
+    base: 86a177e8f9fd934d0788902f4e6bb8f1de1e00b4
+    expires: 2027-01-15
+    reason: Măsoară alocările în profilurile ortogonale cu biblioteca reală. Verifică păstrarea valorilor obligatorii și refuză ștergerea inventarului omisiunilor din HTML.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=ReportHeapComponentTest#orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap,ReportHeapComponentTest#invalidProfileCouplingIsRejectedBeforeAnyChildStarts,EvidenceSelectionContractTest#sampledHtmlKeepsTheOriginalFailureAndRejectsErasedOmissionInventory" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap
+      negative:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#invalidProfileCouplingIsRejectedBeforeAnyChildStarts
+        - atf.tests.learning.EvidenceSelectionContractTest#sampledHtmlKeepsTheOriginalFailureAndRejectsErasedOmissionInventory
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/BoundedReportProbe.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java
+  - id: WHIST-REPORT-ALLOCATIONS-RO
+    status: VERIFIED
+    base: 49746aad615d4adeab96b5c92cec8ee9a7a16a4c
+    expires: 2027-01-15
+    reason: Măsoară alocările în profilurile ortogonale cu biblioteca reală. Verifică păstrarea valorilor obligatorii și refuză ștergerea inventarului omisiunilor din HTML.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=ReportHeapComponentTest#orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap,ReportHeapComponentTest#invalidProfileCouplingIsRejectedBeforeAnyChildStarts,EvidenceSelectionContractTest#sampledHtmlKeepsTheOriginalFailureAndRejectsErasedOmissionInventory" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap
+      negative:
+        - atf.tests.reporting.acceptance.heap.ReportHeapComponentTest#invalidProfileCouplingIsRejectedBeforeAnyChildStarts
+        - atf.tests.learning.EvidenceSelectionContractTest#sampledHtmlKeepsTheOriginalFailureAndRejectsErasedOmissionInventory
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/BoundedReportProbe.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java
+```
+
+</details>
+
 <a id="rag-reader-baseline-proof"></a>
 
 <details>

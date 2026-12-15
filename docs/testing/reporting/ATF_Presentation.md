@@ -119,6 +119,20 @@ flowchart LR
 - Confruntați valorile, ordinea și proprietarul capturilor după interacțiune.
 - Verificați revenirea din vizualizator fără pierderea contextului cititorului.
 
+<a id="consumer-resource-envelope"></a>
+
+### Măsurarea profilurilor declarate ale consumatorului
+
+| Măsurătoare | Limită |
+|---|---|
+| Compoziție | Declararea comparațiilor, a corpurilor integrale și a imaginilor inline pe firul de publicare. |
+| Închiderea sesiunii | Finalizarea pe firul de publicare, inclusiv randarea și generarea navigării în bibliotecă. |
+| Verificarea artefactului | Confruntarea independentă a eșecurilor selectate, a valorilor complete și a dovezilor inline în HTML-ul produs. |
+
+Profilurile izolate variază independent numărul comparațiilor, mărimea corpurilor, densitatea eșecurilor și numărul capturilor, apoi le combină într-un singur caz. Recipisa măsoară octeții alocați de firul de publicare și consemnează duratele etapelor existente. Vârfurile cumulative de heap descriu JVM-ul izolat. Navigarea în browser și vârfurile de memorie ale etapelor interne ale bibliotecii cer măsurători proprii. [Matricea profilurilor](../../../config/report-heap-profile.json) · [Componenta de măsurare](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java)
+
+Controlul raportului eșantionat păstrează eșecul original și confirmă inventarul omisiunilor în HTML. Cazul negativ șterge doar identificatorul omis și păstrează comparațiile originale. [Componenta de selecție și omisiuni](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java)
+
 ### Guvernanța performanței
 
 [Auditul publicării](ATF_Audit.md) deține controalele de date și revizia interactivă. Un audit structural reușit nu certifică timpul sau lizibilitatea în browser; problema generică de randare se direcționează prin [feedback](../../feedback/README.md).

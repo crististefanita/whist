@@ -5,7 +5,9 @@ import atf.reporting.artifact.ReportArtifactProfile;
 import atf.reporting.artifact.ReportArtifactInspector;
 import atf.reporting.contract.*;
 import atf.reporting.model.ReportObservation;
+import com.sun.management.ThreadMXBean;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.lang.management.ManagementFactory;
 import java.nio.file.*;
 import java.util.*;
 
@@ -24,7 +26,11 @@ public final class BoundedReportProbe {
         var settings=new atf.reporting.configuration.ReportingSettings(240,Integer.parseInt(arguments[6]));
         String png=syntheticPng();
         var required=new ArrayList<ReportArtifactProfile.Evidence>();
+        ThreadMXBean meter = allocationMeter();
+        var allocatedBytes = new LinkedHashMap<String, Long>();
         ComponentReportPublication.publish(report,maximum,staged->{
+            long beforeComposition = meter.getCurrentThreadAllocatedBytes();
+            long beforeClose;
             try(var session=ReportHeapComponentTest.openFixtureRenderer(staged,settings)){
                 var scenario=session.startScenario("HeapContract","controlled", "bounded-"+population,List.of("synthetic-contract"));
                     try(var phase=scenario.startPhase("TEST BODY")){
@@ -66,8 +72,13 @@ public final class BoundedReportProbe {
                         phase.complete(AtfReportStatus.PASS);
                     }media.complete(AtfReportStatus.FAIL);
                 }
+                beforeClose = meter.getCurrentThreadAllocatedBytes();
             }
+            long afterClose = meter.getCurrentThreadAllocatedBytes();
+            allocatedBytes.put("composition", beforeClose - beforeComposition);
+            allocatedBytes.put("sessionClose", afterClose - beforeClose);
         },staged->{
+            long beforeVerification = meter.getCurrentThreadAllocatedBytes();
             var artifactProfile=new ReportArtifactProfile(ReportArtifactProfile.Renderer.EXTENT,List.of(
                     new ReportArtifactProfile.Scenario("HeapContract","bounded-"+population,AtfReportStatus.FAIL,List.of(
                             new ReportArtifactProfile.Phase("TEST BODY",AtfReportStatus.FAIL,required),
@@ -76,6 +87,7 @@ public final class BoundedReportProbe {
             if(!result.violations().isEmpty())throw new java.io.IOException("PROFILE_PARITY: "+result.violations());
             if(!contains(staged,png))throw new java.io.IOException("MANDATORY_INLINE_PNG_MISSING");
             CapturedTextProbe.verify(staged,population,characters);
+            allocatedBytes.put("verification", meter.getCurrentThreadAllocatedBytes() - beforeVerification);
         });
         var json=new ObjectMapper();var result=json.readTree(report.resolveSibling("bounded.html.publication.json").toFile());
         var output=json.createObjectNode();output.put("status","PASS");output.put("profile",directory.getFileName().toString());output.put("population",population);
@@ -85,7 +97,20 @@ public final class BoundedReportProbe {
         output.put("mediaComparisons",imageCount);output.put("mediaImages",imageCount);
         output.put("inlinePngCharacters",(long)png.length()*imageCount);
         output.put("completeValuesVerified",population);
+        output.set("publicationThreadAllocatedBytes", json.valueToTree(allocatedBytes));
         System.out.println(json.writeValueAsString(output));
+    }
+
+    private static ThreadMXBean allocationMeter() {
+        if (!(ManagementFactory.getThreadMXBean() instanceof ThreadMXBean meter)
+                || !meter.isThreadAllocatedMemorySupported()) {
+            throw new IllegalStateException("Consumer allocation qualification requires JVM thread allocation counters");
+        }
+        if (!meter.isThreadAllocatedMemoryEnabled()) meter.setThreadAllocatedMemoryEnabled(true);
+        if (meter.getCurrentThreadAllocatedBytes() < 0) {
+            throw new IllegalStateException("The publication thread has no allocation counter");
+        }
+        return meter;
     }
 
     private static List<ReportArtifactProfile.Evidence> mediaProfile(int imageCount) {

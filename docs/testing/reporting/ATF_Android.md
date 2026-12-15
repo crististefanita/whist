@@ -112,6 +112,16 @@ Republicarea are eticheta `offline-republication` și proveniență explicită. 
 
 Vizualizatorul păstrează proporțiile imaginii și oferă acces la dimensiunea originală. Revenirea păstrează proprietarul curent, disclosure-urile, derularea și focusul; verificarea consumerului confruntă payload-ul original cu referința exactă.
 
+### Calificarea adaptorului de observații
+
+| Caz | Ce păstrează raportul publicat |
+|---|---|
+| O acțiune urmată de un checkpoint de observație | Comanda rămâne sub acțiunea executată. Observația păstrează checkpointul propriu, valorile așteptată și observată și PNG-ul original. |
+| Două checkpointuri au aceiași octeți PNG | Fiecare referință duce la imaginea declarată de checkpoint. O referință validă la un checkpoint nu repară o referință ruptă la altul. |
+| PNG-ul declarat este șters înainte de publicare | Checkpointul este respins înainte de scrierea HTML chiar dacă există o altă captură cu aceiași octeți. Manifestul original rămâne disponibil. |
+
+Componenta folosește biblioteca de raportare consumată de Whist și date de test înregistrate. [Componenta de publicare](../../../atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java)
+
 ## Conținut autonom și bugete
 
 HTML-ul trebuie să permită înțelegerea verificării fără acces la checkout: regula, unitățile, intrarea comparată, observația și limita afirmației rămân asociate proprietarului.

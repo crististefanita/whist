@@ -2,32 +2,16 @@
 
 ## Pe scurt
 
-Califică adaptorul de observații, rapoartele mari și conținutul repetat. [Contractele de raportare și publicare](../testing/reporting/README.md)
-
-## RPT-OBSERVATION-CONTRACT — validare după capabilitățile declarate
-
-**P2 · integrarea adaptorului.** Profilurile explicite acoperă deja rapoarte neutre fără HTTP. Asocierea unei capturi OBSERVE cu acțiunea și ownerul declarați urmează contractul comun; feedback-ul local păstrează calificarea adaptorului și a datelor consumate.
-
-- [ ] După livrarea capabilității comune, calificați adaptorul real și raportul produs cu biblioteca efectiv consumată. Verificați proprietarul capturii, inventarul expected/actual și refuzul la eliminarea capturii declarate.
-
-<a id="bounded-component-inputs"></a>
-
-## Costul intrărilor consumatorului
-
-[Ghidul componentelor Gradle](../testing/components/ATF_GradleComponents.md#bounded-matrix-inputs) definește agregarea intrărilor matricilor, populațiile independente și contextul primei abateri. Optimizările ulterioare păstrează aceleași oracole și măsoară separat corpurile cazurilor, resursele comune și imaginile observațiilor E2E.
-
-| Prioritate | Responsabil și calificare rămasă | Nivel și criteriu de închidere |
-|---|---|---|
-| P2 | Costul consumatorului raportării în afara [profilului delimitat al selectorului](../testing/reporting/ATF_Presentation.md#selecție-și-compoziție-cu-resurse-delimitate), în special populații mari cu eșecuri randate și corpuri obligatorii lungi. | Variați independent comparațiile randate, mărimea corpurilor și densitatea eșecurilor; măsurați alocarea reală și etapele compoziției, păstrând fiecare eșec selectat, valoare obligatorie și omisiune. Componentele cu o singură copie per înregistrare și o compoziție HTML reală mică nu califică acest domeniu mai larg al randării. |
+Califică vârfurile izolate ale bibliotecii, recuperarea publicării și conținutul repetat. [Contractele de raportare și publicare](../testing/reporting/README.md)
 
 ## RPT-BOUNDED-REPORT-HEAP — finalizare sigură pentru suite mari
 
-**RPT-03 · P1 · 90/100.** Recipisele consumatorului acoperă faza comună de randare și navigare. Biblioteca mai are nevoie de măsurători izolate și de o probă delimitată de recuperare.
+**RPT-03 · P1 · 90/100.** [Profilurile declarate ale consumatorului](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope) delimitează populația deja calificată. Biblioteca mai are nevoie de măsurători izolate și de o probă delimitată de recuperare.
 
 | Responsabil | Criteriu de închidere |
 |---|---|
 | Biblioteca Reporting | Măsoară separat vârfurile de memorie la randare și navigare și demonstrează reducerea copierilor integrale repetate. |
-| Consumator | Variază comparațiile, lungimea corpurilor, densitatea eșecurilor și capturile incluse. La epuizarea memoriei sau întrerupere, păstrează JUnit și HTML-ul canonic și califică o încercare nouă înainte de promovare. |
+| Consumator | Califică epuizarea memoriei sau întreruperea în rendererul real dincolo de profilurile declarate. Păstrează JUnit și HTML-ul canonic și califică o încercare nouă înainte de promovare. |
 
 [Contractul publicării verificate](../testing/reporting/ATF_Audit.md#publicarea-verificată-a-componentelor)
 

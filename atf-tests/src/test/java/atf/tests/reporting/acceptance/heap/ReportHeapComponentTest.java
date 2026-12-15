@@ -35,6 +35,7 @@ class ReportHeapComponentTest {
         inputs.add("Independent expected population", "Every profile contains comparisons rows, exactly capturedFailures deliberate mismatches and mediaImages inline PNG comparisons. Each full body is owner=i; value=x repeated valueCharacters times; final=i;. Synthetic rows are not extra JUnit tests.");
         assertOrthogonalProfileMatrix(profile);
         inputs.add("Qualification limits", "Real pinned Reporting JAR; isolated child per consumer profile; comparison count, body size, failure density and capture count vary independently, followed by a combined envelope profile. Synthetic PNG bytes only; no product screenshots, emulator or APK. Rendering and navigation remain one combined opaque library phase; pool peaks are cumulative upper bounds, not isolated phase measurements.");
+        inputs.add("Allocation measurement", "JVM allocation-counter deltas on the publication thread for composition, session close and artifact verification. Counts exclude other threads and describe allocations, not retained or peak heap.");
         for (JsonNode candidate : profile.path("profiles")) verifyPopulation(inputs, profile, candidate);
     }
 
@@ -150,6 +151,14 @@ class ReportHeapComponentTest {
         assertTrue(observed.path("mandatoryPngRetained").asBoolean(), "The original synthetic PNG remains inline after finalization");
         assertEquals(population, observed.path("completeValuesVerified").asInt(),
                 "A streaming independent oracle verifies each full original value across body parts");
+
+        JsonNode allocated = observed.path("publicationThreadAllocatedBytes");
+        assertEquals(3, allocated.size(), "Composition, session close and verification have independent accounting");
+        for (String stage : List.of("composition", "sessionClose", "verification")) {
+            var bytes = allocated.path(stage);
+            assertTrue(bytes.isIntegralNumber() && bytes.asLong() > 0,
+                    "The publication thread allocated bytes during " + stage + " for " + name);
+        }
 
         JsonNode publication = observed.path("publication");
         assertEquals("PASS", publication.path("status").asText());
