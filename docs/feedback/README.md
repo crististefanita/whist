@@ -41,27 +41,6 @@ Scores from 1–100 express priority. Each row links to the register that holds 
 | WEB-11 | P2 | 78 | Qualify all rank/suit glyphs and access to all 17 cards in Android Chrome with enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 
-## Verified progress in 0.31.1
-
-| Evidence | Result |
-| --- | --- |
-| Invocation replay | 312 PASS observations carried from the checkpoint. [Published plan](../../artifacts/0.31.1/reports/diagnostics/published-invocation-plan.json) |
-| Documentation | 52 observations carried, 169 invocations executed. [Selection](../../artifacts/0.31.1/reports/diagnostics/selection-totals.json) |
-| After the layout correction | 199 PASS carried, 10 affected invocations and 1 failures replayed. [Receipt](../../artifacts/0.31.1/reports/diagnostics/continuation-invocations.json) |
-| Interrupted execution | 81 PASS from the interrupted run. 45 invocations required execution. [Both origins](../../artifacts/0.31.1/reports/diagnostics/orchestration-restart-admission.json) |
-| Dependency inventory | The ADB reader test selects three consumer collections and preserves the other four reports. [Evidence](../../artifacts/0.31.1/reports/diagnostics/topology-reader-scope-proof.json) |
-| Android | Signed APK. The maintenance plan selects no native flows. [Qualification](../../artifacts/0.31.1/reports/qualification-plan.json) |
-| RAG-21 | 3 receipts carried with zero stage commands on completed replay. [Replay](../../artifacts/0.31.1/reports/diagnostics/rag/complete-recheck.json) |
-
-Of 693 tracked PASS observations from 0.31.0, 210 were carried and 483 were selected for changed inputs. [Checkpoint audit](../../artifacts/0.31.1/reports/diagnostics/checkpoint-replay-audit.json)
-
-
-[Qualification dossier](../../artifacts/0.31.1/reports/README.md)
-
-
-[Evidence from 0.31.0](../../artifacts/0.31.0/reports/README.md)
-
-
 ## Change ownership
 
 [Feedback and closure rules](../governance/ATF_Documentation.md#feedback-and-closure) guide triage, publication of stable contracts and proof retention.

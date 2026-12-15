@@ -38,14 +38,8 @@ Action typography follows intent rather than filled/quiet styling. The portable 
 - Components must compare the same semantic roles across home, setup and score, preserve callbacks, and reject stale or doubled scaling in RO/EN and enlarged text. Supporting labels may be smaller; their touch target remains at least 48 logical units.
 - Native raster acceptance must additionally observe complete labels, vertical fit and the last action on identified Whist and Rentz APKs. Shared roles or controlled DOM measurements alone do not certify Android clipping. Keep UI-02 open until that boundary is observed.
 
-## Shared presentation acceptance
-
-<a id="ui-three-module-plan"></a>
-
-[Architecture and executable matrix](../../testing/ATF_TestingGuide.md) own the three-module boundary. UI-04 closed on the signed Whist 0.30.0 APK. The retained probe rejected the obsolete first-draw callback and started collection once on the current table. [Original native receipt](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [First-draw component](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
-
 <details>
-<summary><strong>Test change controls for first draw</strong></summary>
+<summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
 
 ```yaml
 testChanges:

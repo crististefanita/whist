@@ -34,7 +34,7 @@ Use `component-reuse.json` for every group’s decision and `timing.json` for th
 | `RUN` | Read `affectedInputs` to identify the changed inputs that belong to this group. |
 | `INVALID` | Read the recorded error and the prior evidence path. A missing original requires a fresh run for that group. |
 
-Before passing a continuation to `-ReuseFrom`, check the originals for the groups you expect to carry forward. Keep their source and dependency identities with the report. [Evidence contract](../docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence) · [Remaining reuse criteria](../docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
+Before passing a continuation to `-ReuseFrom`, check the originals for the groups you expect to carry forward. Keep their source and dependency identities with the report. [Evidence contract](../docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence) · [Remaining reuse criteria](../docs/testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction)
 
 On an identical candidate snapshot, combine `-ResumeFrom` with `-ReuseFrom` to recover failed invocations and fill groups absent from the attempt using the previous release. The plan marks that second source as `FALLBACK`. [Recovery decision](../docs/testing/execution/ATF_ReleaseEvidence.md#resume-with-the-published-baseline)
 
@@ -111,19 +111,19 @@ The component launcher uses [suite-local JVM options](AtfComponentJvm.ps1).
 |---|---|---|
 | `run-whist-collection.ps1` | Selected JDK, Gradle wrapper and JVM cache; protocol, candidate and corpus when required by the collection. | Validates the collection and identities, prepares the copy and calls Gradle with `--offline`; reports the exit code separately. |
 | `run-documentation-governance.ps1` | JDK 21, cached Jackson dependencies and pinned Governance Kit/Core JARs in `lib/`. | [Editorial checks](../docs/governance/ATF_Documentation.md#documentation-governance-cli) for selected files or the full inventory. |
-| `run-atf-governance.ps1` | JDK, executable Maven, POM files and JAR/POM pairs; Maven cache available for isolated copying. | Checks APKs before Maven and compares source and release inventories. Defaults to `AtfQualityGovernanceSuite`; `-GovernanceSuite AtfRagGovernanceSuite` runs the bounded offline RAG, launcher, report-integrity and publication collection. Maven and Surefire temporary files stay in the external qualification workspace. On Windows, configure a short, shallow `WHIST_QUALIFICATION_TEMP_ROOT` as path hygiene for nested JVM/JUnit/PowerShell fixtures; it does not replace complete fixture inputs or an executable Maven shim. The RAG run must export one canonical Extent HTML plus a SHA-256 manifest and JUnit sidecars. Only these two selectors are accepted. [Snapshot contract](../docs/testing/execution/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven) · [RAG collection](../docs/testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) |
+| `run-atf-governance.ps1` | JDK, executable Maven, POM files and JAR/POM pairs; Maven cache available for isolated copying. | Checks APKs before Maven and compares source and release inventories. Defaults to `AtfQualityGovernanceSuite`; `-GovernanceSuite AtfRagGovernanceSuite` runs the bounded offline RAG, launcher, report-integrity and publication collection. Maven and Surefire temporary files stay in the external qualification workspace. On Windows, configure a short, shallow `WHIST_QUALIFICATION_TEMP_ROOT` as path hygiene for nested JVM/JUnit/PowerShell fixtures; it does not replace complete fixture inputs or an executable Maven shim. The RAG run must export one canonical Extent HTML plus a SHA-256 manifest and JUnit sidecars. Only these two selectors are accepted. [Snapshot contract](../docs/testing/execution/ATF_QualificationExecution.md#early-release-metadata) · [RAG collection](../docs/testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate) |
 | `run-offline-*` | Tools and parameters declared by each script; some entries require explicit local paths. | Executes the selected protocol; script existence does not prove tool availability. |
 | Android flow | ADB configuration, identified APK, lease and verified data isolation. | [Infrastructure contract](../atf-test-android/README.md) separates transport, commands and observations. |
 
 - JVM collections do not require an emulator connection.
-- The shared launcher capability contract resolves required tools before version probes, validates Java 17+, Maven and Node runtimes, and checks Gradle's HTTPS distribution URL and SHA-256-pinned wrapper inputs before workspace or Maven preparation. Its implementation is `AtfLauncherCapabilities.ps1`; the [qualification register](../docs/feedback/ATF_Governance.md#qualification-of-claims-and-launchers) records the contract and limits.
+- The shared launcher capability contract resolves required tools before version probes, validates Java 17+, Maven and Node runtimes, and checks Gradle's HTTPS distribution URL and SHA-256-pinned wrapper inputs before workspace or Maven preparation. Its implementation is `AtfLauncherCapabilities.ps1`; the [qualification register](../docs/testing/execution/ATF_QualificationExecution.md#early-release-metadata) records the contract and limits.
 - Each applicable run stores `launcher-capabilities.json` with the consumed helper hash and observed paths.
 - Android ADB transport readiness remains a separate, lease-bound check; an executable existing does not prove a reachable or booted device.
 - Android process tests cover refusal, timeout, bounded termination and preserved cleanup causes without an emulator.
 
 ## Identity of execution
 
-[Collection launcher](run-whist-collection.ps1) validates the candidate base and reserves the evaluation. [Coordination feedback](../docs/feedback/ATF_Governance.md#qualification-of-claims-and-launchers) tracks remaining precondition and diagnostic differences.
+[Collection launcher](run-whist-collection.ps1) validates the candidate base and reserves the evaluation. [Coordination feedback](../docs/testing/execution/ATF_QualificationExecution.md#early-release-metadata) tracks remaining precondition and diagnostic differences.
 
 - [Candidate-base contract](../docs/testing/execution/ATF_Collections.md#full-identity-of-candidate-base) validates the complete inventory, hashes and final copy, with explicit identity migration. Criteria stay separate from results; shared configuration does not accumulate completed experiment identities.
 
@@ -135,7 +135,7 @@ The component launcher uses [suite-local JVM options](AtfComponentJvm.ps1).
 
 The launcher can reuse compilation after an interrupted classpath step; an altered classpath rebuilds only that step, while changed classes or a foreign, malformed or missing receipt require preparation again. Neither helper runs a game or changes a report verdict.
 
-- `AtfComponentSelection.ps1` resolves and validates component selectors before creating the run directory or staging source. The [governance register](../docs/feedback/ATF_Governance.md#qualification-of-claims-and-launchers) records the contract and limits.
+- `AtfComponentSelection.ps1` resolves and validates component selectors before creating the run directory or staging source. The [governance register](../docs/testing/execution/ATF_QualificationExecution.md#early-release-metadata) records the contract and limits.
 - Its receipt decision is checked against the staged suite, Gradle and ownership catalogs.
 - A release-owning group receives the full retained release tree; other explicit groups omit those payload bytes while keeping the complete release manifest, catalog identity, live drift checks and artifact preflight.
 - Legacy `atf-tests` and the default all-groups selection keep full release staging. Resume rechecks the saved mode and refuses a group that needs payload absent from its original workspace.
@@ -160,7 +160,7 @@ The launcher can reuse compilation after an interrupted classpath step; an alter
 | Process failure | Refuse missing tools, aliases/non-version responses, old Java versions, nonzero exits and timeouts. Stop only the owned child with a bounded recovery wait, dispose it and preserve primary plus cleanup causes. |
 | Source identity | The receipt and availability/version diagnostics identify the consumed preflight source by SHA-256. This is not an APK, browser-rendering or release verdict. |
 
-- The shared launcher capability contract resolves required tools before version probes and validates Java 17+, Maven and Node runtime versions, plus Gradle's HTTPS URL and SHA-256 wrapper pins. Its implementation is `AtfLauncherCapabilities.ps1`; the [qualification register](../docs/feedback/ATF_Governance.md#qualification-of-claims-and-launchers) records the contract and limits.
+- The shared launcher capability contract resolves required tools before version probes and validates Java 17+, Maven and Node runtime versions, plus Gradle's HTTPS URL and SHA-256 wrapper pins. Its implementation is `AtfLauncherCapabilities.ps1`; the [qualification register](../docs/testing/execution/ATF_QualificationExecution.md#early-release-metadata) records the contract and limits.
 - Each applicable run stores `launcher-capabilities.json` with the consumed helper hash and observed paths. Workspace or Maven preparation starts only after capability checks pass.
 - Android ADB transport readiness remains a separate lease-bound check; an executable existing does not prove a reachable or booted device.
 - Controlled components replace resolver/version responses and the private process port; no shell, browser, build or device is needed for rejection matrices. Actual launcher ordering and resolved-command bindings are checked separately from real Java availability.

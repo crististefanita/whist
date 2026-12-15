@@ -22,10 +22,6 @@ The contracts implemented are explained in [decision model](../ai/ATF_DecisionMo
 
 [Common exposure register](../learning/ATF_EvaluationRegistry.md) holds the reservation and refusal of overlaps between corpora. The implementation of the register and the strategic progress criterion are separate contracts; the availability of a lot does not demonstrate the superiority of policy.
 
-## Autonomous laboratory verification
-
-[The corpus contract](../learning/ATF_Corpus.md#declared-workload-qualification) owns the qualified workload and exact-claim recovery. A new archive volume or semantic profile requires its own qualification.
-
 ## Re-use of mechanisms
 
 [Transfer contract](../learning/ATF_GameTransfer.md) holds the reusable inventory, lessons and admission of a new domain. The extraction of additional mechanisms remains conditional on a consumer and independent contracts; preparation of the method does not automatically qualify a second game.
@@ -63,7 +59,7 @@ The contracts implemented are explained in [decision model](../ai/ATF_DecisionMo
 ## Maintained corpus workload control
 
 <details>
-<summary><strong>Source-bound regression control — technical declaration</strong></summary>
+<summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
 
 ```yaml
 testChanges:

@@ -126,6 +126,8 @@ Read the trick outcome at three layers. The Android component verifies the colle
 | Component | Restore a controlled legal checkpoint and compare the named player's bid, tricks, hand points and cumulative total with explicit expected values. Check wrong-seat, wrong-total and stale-hand inputs. Extent retains the input, comparisons and verdict without screenshots. |
 | E2E | Observe the real score or resume route and one representative visible value. Reuse an existing hand or a legal late-game checkpoint, with at most two played hands. |
 
+<a id="ui-three-module-plan"></a>
+
 ## Shared Android–Web contracts
 
 | Property | Common component proof | Remaining platform acceptance |

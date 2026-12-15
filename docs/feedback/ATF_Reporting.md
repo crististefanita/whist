@@ -2,14 +2,13 @@
 
 ## Overview
 
-The consumer holds the game records, selection, oracle and external indexation. Generic API or rendering defects follow [routing to the library manager](README.md).
+Qualify the observation adapter, large reports and repeated payloads. [Reporting and publication contracts](../testing/reporting/README.md)
 
 ## RPT-OBSERVATION-CONTRACT - validation by declared capabilities
 
 **P2 · adaptor integration.** The explicit profiles already cover neutral reports without HTTP. The combination of an OBSERVE capture with the action and the reported owner shall follow the joint contract; the local feedback shall retain the qualification of the adapter and the data consumed.
 
 - [ ] After delivery of the common capability, qualify the actual adapter and the report produced with the actual consumed library. Check the owner of the capture, inventory expected/actual and refusal to remove the declared capture.
-
 
 <a id="bounded-component-inputs"></a>
 
@@ -53,7 +52,7 @@ Measurement justifies investigating the reduction of redundancy; it does not pro
 [Retention](../learning/ATF_Retention.md)
 
 <details>
-<summary><strong>Technical control for the adopted Reporting package</strong></summary>
+<summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
 
 ```yaml
 testChanges:
@@ -77,11 +76,6 @@ testChanges:
       - pom.xml
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java
 ```
-
-</details>
-
-<details>
-<summary><strong>Technical control for the Git fixture</strong></summary>
 
 ```yaml
 testChanges:

@@ -4,12 +4,9 @@
 
 [Adapter documentation](../../../atf-ui-browser/README.md) explains the APK, shared-package and Pages paths. This register tracks the remaining comparison on the same Android device.
 
-[The shared three-module plan](ATF_CardUi_Extraction.md#ui-three-module-plan) owns extraction and the main display matrix. The [paired sanity contract](../../testing/components/ATF_TableContinuity.md#paired-sanity-roles) governs essential transitions, ordered roles and capture budgets; same-device rendering acceptance remains separate.
+[The shared three-module plan](../../testing/ATF_TestingGuide.md#ui-three-module-plan) owns extraction and the main display matrix. The [paired sanity contract](../../testing/components/ATF_TableContinuity.md#paired-sanity-roles) governs essential transitions, ordered roles and capture budgets; same-device rendering acceptance remains separate.
 
 ## Qualification on the same device
-
-- **Fractional viewport height.** The display contract defines integer normalization and visible viewport coordinates. [Display contract](../../testing/components/ATF_DisplayComponents.md)
-- **Recorded browser sanity.** Edge mobile emulation passed two hands in RO at 393 × 819, with a 16 px root font and visual viewport scale 1.25. The receipt identifies the original source and browser. [Original receipt](../../../artifacts/WEB/e2e/table-sanity/execution.json)
 
 Same-device Android Chrome acceptance remains open; desktop mobile emulation does not close that boundary.
 
@@ -22,7 +19,7 @@ Same-device Android Chrome acceptance remains open; desktop mobile emulation doe
 
 | Step | Evidence to keep |
 |---|---|
-| Verify inputs | The archived 0.27.0 APK matches its manifest hash. Reuse its signed Android flows and the archived browser sanity for their original scopes. [APK dossier](https://github.com/crististefanita/whist/blob/cae48f0066938c380650195c3520ee4801522fa9/release/0.27.0/README.md) · [Web dossier](../../../artifacts/WEB/README.md) |
+| Verify inputs | Record the chosen signed APK and its manifest hash. Admit archived APK and browser evidence within their original scopes. [Artifact catalog](../../../artifacts/README.md) · [Web dossier](../../../artifacts/WEB/README.md) |
 | Admit the device | Confirm the server route from the runner, the expected serial in state `device`, boot completion and API 28. Record the display profile and use the same disposable user for both clients. [Android preflight](../../../scripts/check-android-release-device.ps1) |
 | Compare only the missing paths | Load the same legal checkpoint into both clients. Reuse the ordered bidding, play, score and return-to-control roles. Measure the actual viewport and enlarged text in RO and EN. Use the legal long-hand fixture for the distinct 17-card check. [Sanity plan](../../../config/table-sanity-plan.json) · [Checkpoint fixtures](../../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
 | Publish the paired observation | Record the same checkpoint hash, device and display profile for both sides. Retain the APK digest, Chrome version, language, text scale, ordered comparisons and their owned captures in `paired-android.json` and Extent. [Publisher](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |

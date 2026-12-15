@@ -28,8 +28,6 @@ Native accessibility selectors must admit the actual semantic role of a pressed 
 | Adapter correspondence | Retain shared case IDs and fixture identities while exercising each real adapter. Add only missing role or lifecycle comparisons; reuse admitted results for unchanged owners. |
 | Rendered acceptance | Attach original native captures to short auditable steps and explicitly record any mismatch. Native execution, host success and equal bundle fingerprints remain separate facts. |
 
-The bounded local journey covers manual and AutoGame play, score/history and profile restoration after process termination. Keep these flow checks separate from the outstanding paired rendering and intermediate-animation criteria; do not extend E2E into a resolution matrix.
-
 ## Closure and ownership
 
 - Keep each parent criterion open while required pairs are missing or mismatched.

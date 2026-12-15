@@ -13,11 +13,6 @@ The display profiles guide holds geometry and text. The common interface registr
 | P1 | Display beyond the compact profile | On a tall profile with enlarged text, check 13 cards, a full five-seat trick and turn changes at 3, 5 and 6 seats. Names and card ranks stay readable. |
 | P1 | AutoGame actor and seat matrix | At 3–6 seats, in RO/EN and on the compact profile including enlarged text, only the current actor has a badge during bidding or play. AutoGame keeps the badge on the human seat while playing for it and locks manual controls. Collection and score have no actor badge. Seats stay fixed across phases and the card face and lift stay visible. |
 
-| Existing evidence | Scope |
-|---|---|
-| Archived compact sample | 13 cards and rank legibility, plus four-seat, one-card examples of manual and automatic play and the score screen. [Release catalog](../../../artifacts/README.md) |
-| Archived APK 0.27.0 | The three-seat Down & Up scenario passed on API 28 at `1080×1920@440`. It checks access to all 17 cards and unchanged seat frames from bidding to play. [Original receipt](https://github.com/crististefanita/whist/blob/cae48f0066938c380650195c3520ee4801522fa9/release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
-
 Components verify projection and geometry. To close the remaining native rows, keep the APK hash, original capture and hierarchy XML for the focused scenario on each profile. The fast AutoGame badge and enlarged-text matrix remain open.
 
 ## The compatibility of history
@@ -42,12 +37,6 @@ The native prefix confirms a complete row and the resumption in Romanian and Eng
 | P2 | Native acceptance of a legacy history import | Resume with totals and the unknown prefix intact. Mark only known outcomes. Check the seat, hand, bid, tricks, points and total together. |
 
 Missing trick counts stay unknown through migration. [History model](../../game/ATF_ScoreHistory.md)
-
-## Menu, Help and Configuration
-
-[Rule components](../../testing/components/ATF_GradleComponents.md) connect RO/EN help to the engine. Checkpoint components verify enabled and disabled streak settings for both Romanian variants and both bonus values. The Android scenario keeps opening and reading help, the selection of the bonus and the resumption of the same game after restart.
-
-For Achievements, the presentation component reopens the progress in simulated storage and verifies the first chapter and the localized condition of the target. The native session demonstrates the menu route, catalogue, detail and return.
 
 ## Persistence and coordination
 
@@ -111,5 +100,3 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 ## Android scenario stability
 
 For a signed scenario interrupted at launch, retain the original hierarchy and identify the foreground window before attributing the failure. Follow the [Android recovery contract](../../testing/execution/ATF_QualificationExecution.md) for a disposable profile.
-
-[Original Android 0.30.0 dossier](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/README.md) · [Achievement restoration](../ATF_Achievements.md)

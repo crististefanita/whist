@@ -94,7 +94,7 @@ A limit produces one explicit budget comparison and discards partial violations.
 - These are deterministic evaluation limits, not wall-clock or parser-memory guarantees. JSON parsing occurs before tree admission.
 - A Java regular-expression match is not interruptible by the work counter. Keep schemas trusted; a transport or process deadline remains a separate boundary.
 
-[Validation feedback](../docs/feedback/ATF_TestInfrastructure.md#cost-of-validating-api) routes remaining infrastructure work. Keep measurements and input identities outside project guides; accept optimizations through semantic parity without shortening compared values.
+Keep allocation measurements and input identities in the run dossier. Verify semantic parity so optimizations preserve the original comparison values.
 
 ## Test catalogue
 

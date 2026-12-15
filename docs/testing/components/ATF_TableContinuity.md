@@ -117,4 +117,4 @@ Delivery policy requires one or two hands per E2E game at one readable viewport.
 
 The native journal carries its original plan through replay. Missing, extra, reordered or misassigned frames are refused before the next journal mutation or final HTML publication. Components test these controls without a device; an illustrated journey qualifies only its actual platform and viewport.
 
-[Implementation and remaining acceptance](../../feedback/platform/ATF_CardUi_Extraction.md#ui-three-module-plan) separate portable core, Android adapter and Web adapter. Game-specific cases remain with the game; neutral fixture/oracle support belongs to core tests.
+[Implementation and remaining acceptance](../ATF_TestingGuide.md#ui-three-module-plan) separate portable core, Android adapter and Web adapter. Game-specific cases remain with the game; neutral fixture/oracle support belongs to core tests.

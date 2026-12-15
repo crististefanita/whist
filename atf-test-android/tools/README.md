@@ -29,6 +29,6 @@ python -m unittest discover -s atf-test-android/tools -p test_whist_ui_handoff.p
 
 Python imports resolve between files of the same directory. Results and pointers remain external; republishing preserves original execution identity.
 
-The ADB connection can change the transport; it runs within the Android workflow that owns device reservation and configuration. [Qualification of launchers](../../docs/feedback/ATF_Governance.md#qualification-of-claims-and-launchers) keeps the conditions of the prior check and diagnosis separate from the Python samples.
+The ADB connection can change the transport; it runs within the Android workflow that owns device reservation and configuration. [Qualification of launchers](../../docs/testing/execution/ATF_QualificationExecution.md#early-release-metadata) keeps the conditions of the prior check and diagnosis separate from the Python samples.
 
 [Result handoff](../../docs/testing/reporting/ATF_Handoff.md) · [Publication audit](../../docs/testing/reporting/ATF_Audit.md) · [Module Android](../README.md)

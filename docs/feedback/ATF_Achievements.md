@@ -2,14 +2,20 @@
 
 ## Overview
 
-Whist 0.30.0 closes ACH-01 on Android API 28. Human calibration remains open under P2.
+Calibrate achievement ordering and thresholds with human players in RO and EN.
 
-## Native evidence
+## P2 · Calibration of Order with Human Players
 
-ACH-01 closed on the signed Whist 0.30.0 APK. The API 28 receipt verifies selection and scroll restoration in both languages, recovery of the pending notice and reopening of the same hand after acknowledgement. [Original signed evidence](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Navigation and persistence](../game/ATF_Achievements.md#activity-owned-navigation)
+Offline simulation measures opportunities and rates for declared policies, not how natural the order feels to human players. Keep human observation separate from AI calibration and change thresholds only after a repeated signal.
+
+- Uses RO/EN protocols and uniform criteria for understanding descriptions, difficulty and progress.
+- Do not mix human results, development data and simulation holdout.
+- Any change of threshold or eligibility keeps the IDs and passes through a proof of compatibility of the saved progress.
+
+**Sources** · [Calibration model and protocol](../game/ATF_Achievements.md#verification) · [Offline suite](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementOfflineCalibrationTest.java).
 
 <details>
-<summary><strong>Test change controls for score restoration</strong></summary>
+<summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
 
 ```yaml
 testChanges:
@@ -50,13 +56,3 @@ testChanges:
 ```
 
 </details>
-
-## P2 · Calibration of Order with Human Players
-
-Offline simulation measures opportunities and rates for declared policies, not how natural the order feels to human players. Keep human observation separate from AI calibration and change thresholds only after a repeated signal.
-
-- Uses RO/EN protocols and uniform criteria for understanding descriptions, difficulty and progress.
-- Do not mix human results, development data and simulation holdout.
-- Any change of threshold or eligibility keeps the IDs and passes through a proof of compatibility of the saved progress.
-
-**Sources** · [Calibration model and protocol](../game/ATF_Achievements.md#verification) · [Offline suite](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementOfflineCalibrationTest.java).

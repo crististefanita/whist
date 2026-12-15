@@ -2,18 +2,36 @@
 
 ## Overview
 
-Open governance and release-integration gaps are listed here. Stable mechanisms belong to their owning guides; maintained test-change controls remain explicit technical inputs.
+Track the remaining distribution and orchestration acceptance. See the [governance guides](../governance/README.md) for the adopted controls.
 
-<a id="source-language-governance"></a>
+## Download via browser
 
-<a id="doc-01-hosted-editions"></a>
+[Distribution contract](../platform/ATF_AndroidDelivery.md#automatic-distribution-checks) distinguishes API checks, completed browser downloads and anonymous access. Record browser verification and the received file's hash in the [active release dossier](../../artifacts/README.md).
 
-## DOC-01 Hosted verification of documentation editions
+| Priority | Bounded gap | Closure criterion |
+|---|---|---|
+| P2 | Authenticated browser verification depends on an operator and a working GitHub session. | After publication, verify the version URL, received file and SHA-256, then open the audit at the commit linked in the release notes. Record anonymous responses and local browser restrictions separately. |
 
-Closed. The [edition workflow](../../.github/workflows/whist-documentation-editions.yml) checks the current EN and RO branches against their shared review. [Qualifying run](https://github.com/crististefanita/whist/actions/runs/48273632093) · [Local checker](../../atf-tests/tools/check-current-documentation-editions.mjs)
+Android Download Manager transfer and certificate checks belong to the tested release dossier. [Android transfer contract](../platform/ATF_AndroidDelivery.md#separating-access-from-android-transfer) defines the required data; [anonymous public access](../platform/ATF_AndroidDelivery.md#anonymous-access-and-public-route) has a separate closure criterion.
+
+## Native acceptance of distribution
+
+| Priority | Bounded gap | Closure criterion |
+|---|---|---|
+| P2 | Native transfer evidence includes sources in Extent, but launching it still requires an operator-managed temporary operation. | Version a native adapter that reads candidate identity, owns its Android permissions and separates access from transfer. Inject 404, truncation, wrong hash or CRC, absent or mismatched certificates and timeouts. Keep original comparisons, causes and durations, omit signed redirects, and remove only owned resources. One native transfer qualifies delivery; do not repeat it for every UI resolution. |
+
+## LangGraph shadow pilot
+
+**RAG-21 · P2 · 84/100.** A completed preview verifies all three receipts and returns its admitted verdict without dispatching a graph or repeating a stage. Host coverage, other release stages and production thresholds remain open. [Execution flows](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
+
+| To close | Acceptance evidence |
+| --- | --- |
+| Coverage | Pair deterministic and graph runs on representative hosts and interruption points, with the same evidence for ready and blocked dossiers. |
+| Identity and parity | Reuse accepted stages, preserve original report and JUnit identities, match the verdict and detect repeated side effects. |
+| Performance | Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |
 
 <details>
-<summary><strong>Test change admission for the documentation workflow</strong></summary>
+<summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
 
 ```yaml
 testChanges:
@@ -54,33 +72,6 @@ testChanges:
       - atf-tests/tools/check-current-documentation-editions.test.mjs
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
 ```
-
-</details>
-
-## Source language governance
-
-The [implementation-language contract](../governance/source/ATF_SourceLanguage.md) owns the source inventory, reviewed lexical checks, localized-data boundaries and mandatory semantic review.
-
-## Native static analysis
-
-[The static-analysis guide](../governance/source/ATF_StaticAnalysis.md) owns Checkstyle, PMD/CPD, SpotBugs, ArchUnit and the distinction between complete producer execution and reviewed code quality. Pinned policy, negative controls and original native output remain separate evidence roles.
-
-## Cohesion and package development
-
-[Package responsibilities](../governance/source/ATF_Packages.md), [quality governance](../governance/README.md) and [documentation practices](../governance/ATF_Documentation.md) own the implemented contracts. [Declaration spacing](../governance/source/ATF_Packages.md#declaration-spacing) is enforced through the shared JVM inventory and CLI; it is a maintained rule, not an open TODO. [Browser test boundaries](../../atf-ui-browser/tests/README.md#diagnostic-runner-boundaries) separate controlled components from rendered journeys.
-
-## Qualification of claims and launchers
-
-- [Proof admission](../governance/ATF_TestChanges.md#independent-proof-domains) owns source-bound controls and proof recovery.
-- [Collection execution](../testing/execution/ATF_CollectionExecution.md) owns consumption of original captures, discovery and reader selection.
-- [Qualification execution](../testing/execution/ATF_QualificationExecution.md) owns preparation, preflight and timing receipts.
-
-## Release-tool ownership and local signing
-
-[Release tools](../../release-tools/README.md) own release-only policy, signing and publication adapters. [Release evidence](../testing/execution/ATF_ReleaseEvidence.md) owns reuse of qualified artifacts and publication checks.
-
-<details>
-<summary><strong>Test change admission for these controls</strong></summary>
 
 ```yaml
 testChanges:
@@ -568,68 +559,6 @@ testChanges:
       - whist-lab-app/app/build.gradle
 ```
 
-</details>
-
-
-## Download via browser
-
-[Distribution contract](../platform/ATF_AndroidDelivery.md#automatic-distribution-checks) distinguishes API checks, completed browser downloads and anonymous access. Record browser verification and the received file's hash in the [active release dossier](../../artifacts/README.md).
-
-| Priority | Bounded gap | Closure criterion |
-|---|---|---|
-| P2 | Authenticated browser verification depends on an operator and a working GitHub session. | After publication, verify the version URL, received file and SHA-256, then open the audit at the commit linked in the release notes. Record anonymous responses and local browser restrictions separately. |
-
-Android Download Manager transfer and certificate checks belong to the tested release dossier. [Android transfer contract](../platform/ATF_AndroidDelivery.md#separating-access-from-android-transfer) defines the required data; [anonymous public access](../platform/ATF_AndroidDelivery.md#anonymous-access-and-public-route) has a separate closure criterion.
-
-## Native acceptance of distribution
-
-| Priority | Bounded gap | Closure criterion |
-|---|---|---|
-| P2 | Native transfer evidence includes sources in Extent, but launching it still requires an operator-managed temporary operation. | Version a native adapter that reads candidate identity, owns its Android permissions and separates access from transfer. Inject 404, truncation, wrong hash or CRC, absent or mismatched certificates and timeouts. Keep original comparisons, causes and durations, omit signed redirects, and remove only owned resources. One native transfer qualifies delivery; do not repeat it for every UI resolution. |
-
-## Release qualification boundaries
-
-Native source and validator separation belongs to the [qualification contract](../testing/execution/ATF_ReleaseEvidence.md#native-execution-and-validator-provenance). Reuse remains conditional on unchanged runtime, scenario, APK and original evidence.
-
-## Browser component execution budget
-
-[The diagnostic runner](../../atf-ui-browser/tests/README.md#diagnostic-runner-boundaries) owns execution budgets and resource diagnostics. The RAG-39 control remains in the [test-change baseline](../governance/ATF_TestChangesBaseline.md); completed timing investigations are not open feedback.
-
-## LangGraph shadow pilot
-
-**RAG-21 · P2 · 84/100.** A completed preview verifies all three receipts and returns its admitted verdict without dispatching a graph or repeating a stage. Host coverage, other release stages and production thresholds remain open. [Execution flows](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
-
-| To close | Acceptance evidence |
-| --- | --- |
-| Coverage | Pair deterministic and graph runs on representative hosts and interruption points, with the same evidence for ready and blocked dossiers. |
-| Identity and parity | Reuse accepted stages, preserve original report and JUnit identities, match the verdict and detect repeated side effects. |
-| Performance | Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |
-
-Completed replay publishes an atomic handoff receipt. The 0.31.0 dossier records the three reused stages. [Replay receipt](../../artifacts/0.31.0/reports/diagnostics/rag/complete-recheck.json)
-
-<a id="testchanges-admission-before-collection-preparation"></a>
-
-## testChanges admission before collection preparation
-
-[Early proof admission](../governance/ATF_TestChanges.md#early-source-control-admission) and [early release metadata](../testing/execution/ATF_QualificationExecution.md#early-release-metadata) own the source-bound checks before staging or Maven. Reuse does not bypass those checks.
-
-<a id="framework-selection-boundaries"></a>
-
-## Framework selection boundaries
-
-[Independent owners](../testing/execution/ATF_CollectionExecution.md#independent-atf-component-owners) own suite populations and evidence identities. [Dependency selection](../testing/execution/ATF_CollectionExecution.md#executable-dependency-selection) owns invalidation, and [launcher fixtures](../testing/execution/ATF_CollectionExecution.md#launcher-fixtures) own diagnostic isolation and cost; these contracts do not establish an unmeasured release speedup.
-
-## Reporting schema admission
-
-[Reporting schema admission](../testing/ATF_ReleaseQualification.md#reporting-schema-admission) owns accepted schema/report combinations and preservation of historical manifests. The register does not restate that implemented policy.
-
-## Active control: RAG-37 release-tools
-
-The active review control covers the module boundary, public signing metadata move, protected-path classification, external suite temp ownership and executable qualification inputs. It excludes the local keystore bytes; those are protected by source filtering and certificate-continuity checks.
-
-<details>
-<summary><strong>Maintained RAG-37 control — technical declaration</strong></summary>
-
 ```yaml
 testChanges:
   - id: RAG-37-RELEASE-TOOLS
@@ -767,13 +696,6 @@ testChanges:
     allowDelete: true
 ```
 
-</details>
-
-## Maintained batch recovery control
-
-<details>
-<summary><strong>Source-bound regression control — technical declaration</strong></summary>
-
 ```yaml
 testChanges:
   - id: RAG-36-BATCH-RECOVERY
@@ -803,13 +725,6 @@ testChanges:
       - 'atf-tests/tools/component-proof-compiler-reuse.test.mjs'
       - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java'
 ```
-
-</details>
-
-## Method-spacing review control
-
-<details>
-<summary><strong>Maintained declaration-spacing control</strong></summary>
 
 ```yaml
 testChanges:
@@ -1305,20 +1220,6 @@ testChanges:
       - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/content/WhistTableContent.java
 ```
 
-</details>
-
-## Shared governance and native ownership
-
-[Governance Kit integration](../governance/ATF_Governance_Library.md) owns portable analysis and local acceptance boundaries. [Test-change baseline](../governance/ATF_TestChangesBaseline.md) holds verified controls.
-
-<a id="shared-source-analysis-qualification"></a>
-
-## Shared source analysis qualification
-
-[Original integration records](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_Governance.md#shared-source-analysis-qualification) retain the source identities, measurements and original report hashes.
-
-<details>
-<summary><strong>Governance Kit publication control</strong></summary>
 ```yaml
 testChanges:
   - id: J4-GOVERNANCE-KIT-G19-MAIN
@@ -1339,11 +1240,6 @@ testChanges:
       - pom.xml
 
 ```
-
-</details>
-
-<details>
-<summary><strong>Reseal selection control</strong></summary>
 
 ```yaml
 testChanges:
@@ -1385,11 +1281,6 @@ testChanges:
       - whist-lab-app/app/build.gradle
 ```
 
-</details>
-
-<details>
-<summary><strong>Reviewed correction recovery control</strong></summary>
-
 ```yaml
 testChanges:
   - id: WHIST-0303-DRAFT-RECOVERY-EN
@@ -1427,13 +1318,6 @@ testChanges:
       - config/atf-component-reader-seals.json
       - whist-lab-app/app/build.gradle
 ```
-
-</details>
-
-## Catalog relocation control
-
-<details>
-<summary><strong>Technical proof on the reviewed base</strong></summary>
 
 ```yaml
 testChanges:
@@ -1590,11 +1474,6 @@ testChanges:
       - release-tools/src/test/java/atf/release/tools/ReleaseToolsScriptBoundaryComponentTest.java
       - scripts/AtfQualificationSnapshot.ps1
 ```
-
-</details>
-
-<details>
-<summary><strong>Technical control for Governance Kit legend markup</strong></summary>
 
 ```yaml
 testChanges:

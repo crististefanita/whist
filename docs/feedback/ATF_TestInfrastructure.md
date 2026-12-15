@@ -2,21 +2,11 @@
 
 ## Overview
 
-This register tracks local test infrastructure and component evidence. The [Test Kit contract](../../lib/README.TestKit.md) owns reusable test primitives.
-
-<a id="ops-01-live-release-identity"></a>
-
-## OPS-01 Release identity in the live checkout
-
-Closed. Both live branches and the downloaded 0.30.3 APK agree with the catalog and signed digest. [Download evidence](https://github.com/crististefanita/whist/blob/ff788a24e9c330170e17748db29edcf77770c4b3/artifacts/0.30.3/reports/distribution-verification.json) · [Recurring verification](../platform/ATF_ReleaseRetention.md)
+Qualify Android-adapter concurrency, disposable-profile readiness and the remaining RAG cost observations.
 
 ## Test kit concurrency
 
 [Shared support](../../lib/README.TestKit.md#purpose-and-integration) owns generic primitives and controlled tests. The consumer retains Android-adapter acceptance; transferring code does not qualify concurrency or close that criterion.
-
-## Cost of validating API
-
-The [validation contract](../../atf-validation/README.md#cost-and-limits) owns structural limits and the shared prevalidation/evaluation work budget. Unit tests cover exact boundaries; public-contract components retain paths, policy and evaluation isolation. Parser allocation and Java regex wall-clock limits remain explicitly outside that budget.
 
 ## Stability of process verification
 
@@ -26,12 +16,6 @@ Durable ownership and recovery now belong to the [release qualification contract
 
 The [mocked ADB component](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/AndroidReleasePreflightComponentTest.java) separates fixture readiness from transport verdicts. A controlled production process port verifies order and original causes without sleeps; the bounded launcher probe requires observed fixture entry before attributing a timeout to ADB.
 
-[Test kit](../../lib/README.TestKit.md#purpose-and-integration) · [Validation API](../../atf-validation/README.md) · [Governance](ATF_Governance.md)
-
-## Launcher composition
-
-The [Android action contract](../../atf-test-android/src/test/README.md#action-dispatch-and-ownership) separates hierarchy selection, command execution and caller-owned phases. Controlled components qualify order, durations, cancellation and original causes; native application acceptance remains with the Android register.
-
 ## RAG cost rating
 
 | Step | Remaining criterion |
@@ -39,46 +23,8 @@ The [Android action contract](../../atf-test-android/src/test/README.md#action-d
 | Android | Measure lease waiting, profile preparation, transport and scenario execution separately. Correlate the active window to attribute interference from another game correctly. [Android acceptance](platform/ATF_Android.md) |
 | Reports | Measure evidence collection and handoff separately from execution on the same invocation inventory. [Reporting register](ATF_Reporting.md) |
 
-- **Checkpoints.** Record execution timings in the run dossier. [RAG resume contract](../testing/execution/ATF_QualificationExecution.md#resume-validated-steps)
-- **Reuse.** Admit the topology and reader seals. A failed admission selects every ATF collection.
-- **Fixture limits.** Source inventory and launcher 3 min · batch 5 min · proof and recovery JVMs or independent Gradle 10 min. Check exit codes, retries and original reports.
-
-<a id="ops-02-component-evidence-continuation"></a>
-
-## OPS-02 Preserve component evidence across continuation
-
-- **Closed.** The orchestration review binds the original checkpoint, HTML and provenance to the eight corpus methods.
-- The qualified dossier records the decision for each invocation.
-
-- [Corpus review](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) binds eight methods to their inputs.
-- A Reporting package change selects all eight.
-- A workload edit selects its method.
-- A guide edit carries the originals.
-
-The 0.31.0 audit records 693 PASS observations repeated after fixture corrections. Published repair evaluates each JUnit ID against its original inventory. [Repeated execution audit](../../artifacts/0.31.0/reports/diagnostics/repeat-execution-audit.json)
-
-[Recovery rules](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) · [Historical investigations](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
-
-## Executable product documentation
-
-<a id="spec-01"></a>
-
-[Capability evidence](../testing/ATF_TestingGuide.md#capability-evidence) owns the required test levels.
-
-<a id="spec-03"></a>
-
-### SPEC-03 Qualify the published Romanian rules
-
-Closed. The [edition check](../../atf-tests/tools/documentation-editions.mjs) compares the reviewed Romanian guide with the qualified app-help fixture and records both hashes and differing lines.
-
-<a id="spec-04"></a>
-
-### SPEC-04 Bind report verdicts to observed executions
-
-Closed for publication, original execution, timeouts and optional rules-report data. The [Web evidence contract](../testing/execution/ATF_ReleaseEvidence.md#web-verdict-evidence) owns these checks. The native [APK and Chrome comparison](platform/ATF_UiBrowser.md) remains open.
-
 <details>
-<summary><strong>Current capability evidence review</strong></summary>
+<summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
 
 ```yaml
 testChanges:

@@ -42,6 +42,6 @@ mvn -Pcoverage-audit -pl atf-tests -am "-Dtest=$testSelector" '-Dsurefire.failIf
 - Keep cases that establish the boundary, including original error causes and observable side effects. Coverage parity alone cannot demonstrate functional parity.
 - Verify missing-class diagnostics and acceptance of the repaired native report at unit level. Keep producer exit, invocation metadata and report freshness in the audited CLI component.
 - Keep [static-analysis observations](source/ATF_StaticAnalysis.md), coverage measurements and Extent comparisons in their respective evidence formats.
-- Record actionable gaps in [governance feedback](../feedback/ATF_Governance.md#native-static-analysis).
+- Record actionable gaps in the [governance backlog](../feedback/ATF_Governance.md).
 
 [Governance index](README.md) · [Testing strategy](../testing/ATF_TestingGuide.md)
