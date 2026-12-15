@@ -2,18 +2,36 @@
 
 ## Pe scurt
 
-Aici sunt lacunele deschise de guvernanță și integrare a livrării. Mecanismele stabile aparțin ghidurilor responsabile; controalele test-change păstrate rămân intrări tehnice explicite.
+Urmărește acceptanța rămasă pentru distribuție și orchestrare. Controalele adoptate sunt în [ghidurile de guvernanță](../governance/README.md).
 
-<a id="source-language-governance"></a>
+## Descărcarea prin browser
 
-<a id="doc-01-hosted-editions"></a>
+[Contractul distribuției](../platform/ATF_AndroidDelivery.md#verificări-automate-ale-distribuției) separă proba API, descărcarea efectivă din browser și accesul anonim. Verificarea browserului și hash-ul fișierului primit se consemnează în [dosarul versiunii active](../../artifacts/README.md).
 
-## DOC-01 Verificarea edițiilor în GitHub Actions
+| Prioritate | Lacună delimitată | Criteriu de închidere |
+|---|---|---|
+| P2 | Proba din browserul autentificat depinde de operator și de sesiunea GitHub disponibilă. | După publicare, verificați URL-ul versiunii, fișierul primit și SHA-256, apoi deschideți auditul de pe commitul din note. Înregistrați separat răspunsurile anonime și eventualele refuzuri locale ale browserului. |
 
-Închis. [Fluxul edițiilor](../../.github/workflows/whist-documentation-editions.yml) verifică ramurile EN și RO curente față de revizia comună. [Rularea de calificare](https://github.com/crististefanita/whist/actions/runs/48273632093) · [Verificarea locală](../../atf-tests/tools/check-current-documentation-editions.mjs)
+Proba de transfer prin Android DownloadManager și verificarea certificatului aparțin dosarului versiunii efectiv testate. [Contractul transferului Android](../platform/ATF_AndroidDelivery.md#separarea-accesului-de-transferul-android) descrie datele necesare, iar [accesul anonim pe ruta publică](../platform/ATF_AndroidDelivery.md#accesul-anonim-și-ruta-publică) are propriul criteriu de închidere.
+
+## Acceptanța nativă a distribuției
+
+| Prioritate | Lacună delimitată | Criteriu de închidere |
+|---|---|---|
+| P2 | Proba nativă este păstrată cu sursele în Extent, dar lansarea ei este încă o operație TMP a operatorului. | Adaptor opt-in versionat: citește identitatea candidatului, folosește permisiuni Android proprii și separă accesul de transfer. Componentele injectează 404, fișier scurt, hash/CRC greșit, certificat absent ori diferit și timeout; nu salvează redirectul semnat. Raportul păstrează comparațiile, eroarea și durata originale, iar cleanup-ul elimină doar resursele deținute. Un singur transfer Android califică livrarea; nu se multiplică pe rezoluțiile UI. |
+
+## Pilot LangGraph în umbră
+
+**RAG-21 · P2 · 84/100.** Redeschiderea unui verdict sigilat verifică toate cele trei recipise și returnează verdictul admis, fără să lanseze graful sau să repete etapele. Acoperirea gazdelor, celelalte etape de livrare și pragurile de producție rămân deschise. [Fluxurile de execuție](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
+
+| Pentru închidere | Dovezi de acceptare |
+| --- | --- |
+| Acoperire | Rulați în pereche lansatorul determinist și graful pe gazde și în puncte de întrerupere reprezentative, cu aceleași dovezi pentru dosare gata de revizie și dosare blocate. |
+| Identitate și paritate | Reutilizați etapele admise, păstrați identitățile originale ale rapoartelor și ale rezultatelor JUnit, obțineți același verdict și detectați repetarea efectelor secundare. |
+| Performanță | Atingeți [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |
 
 <details>
-<summary><strong>Admiterea schimbării testelor pentru workflow-ul de documentație</strong></summary>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
 
 ```yaml
 testChanges:
@@ -54,33 +72,6 @@ testChanges:
       - atf-tests/tools/check-current-documentation-editions.test.mjs
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
 ```
-
-</details>
-
-## Guvernanța limbii surselor
-
-[Contractul limbii implementării](../governance/source/ATF_SourceLanguage.md) deține inventarul surselor, controalele lexicale revizuite, limitele datelor localizate și revizia semantică obligatorie.
-
-## Analiza statică nativă
-
-[Ghidul analizei statice](../governance/source/ATF_StaticAnalysis.md) deține Checkstyle, PMD/CPD, SpotBugs, ArchUnit și distincția dintre execuția completă a producătorului și calitatea revizuită a codului. Politica fixată, controalele negative și ieșirea nativă originală rămân roluri distincte ale dovezilor.
-
-## Coeziunea și evoluția pachetelor
-
-[Responsabilitățile pachetelor](../governance/source/ATF_Packages.md), [guvernanța calității](../governance/README.md) și [practicile documentare](../governance/ATF_Documentation.md) dețin contractele implementate. [Spațierea declarațiilor](../governance/source/ATF_Packages.md#spațierea-declarațiilor) este impusă prin inventarul JVM și CLI-ul comune; este o regulă menținută, nu un TODO deschis. [Limitele testelor de browser](../../atf-ui-browser/tests/README.md#granițele-runnerului-de-diagnostic) separă componentele controlate de traseele randate.
-
-## Calificarea afirmațiilor și lansatoarelor
-
-- [Admiterea dovezilor](../governance/ATF_TestChanges.md#domenii-independente-ale-probelor) deține controalele legate de sursă și reluarea lor.
-- [Executarea colecțiilor](../testing/execution/ATF_CollectionExecution.md) deține admiterea capturilor, descoperirea testelor și selecția cititorilor.
-- [Execuția calificării](../testing/execution/ATF_QualificationExecution.md) deține pregătirea, verificările preliminare și recipisele de timp.
-
-## Proprietatea uneltelor de release și semnarea locală
-
-[Uneltele de release](../../release-tools/README.md) dețin politica de livrare, semnarea și adaptoarele de publicare. [Dovezile release-ului](../testing/execution/ATF_ReleaseEvidence.md) dețin reutilizarea artefactelor calificate și verificările de publicare.
-
-<details>
-<summary><strong>Admiterea schimbărilor pentru aceste controale</strong></summary>
 
 ```yaml
 testChanges:
@@ -568,68 +559,6 @@ testChanges:
       - whist-lab-app/app/build.gradle
 ```
 
-</details>
-
-
-## Descărcarea prin browser
-
-[Contractul distribuției](../platform/ATF_AndroidDelivery.md#verificări-automate-ale-distribuției) separă proba API, descărcarea efectivă din browser și accesul anonim. Verificarea browserului și hash-ul fișierului primit se consemnează în [dosarul versiunii active](../../artifacts/README.md).
-
-| Prioritate | Lacună delimitată | Criteriu de închidere |
-|---|---|---|
-| P2 | Proba din browserul autentificat depinde de operator și de sesiunea GitHub disponibilă. | După publicare, verificați URL-ul versiunii, fișierul primit și SHA-256, apoi deschideți auditul de pe commitul din note. Înregistrați separat răspunsurile anonime și eventualele refuzuri locale ale browserului. |
-
-Proba de transfer prin Android DownloadManager și verificarea certificatului aparțin dosarului versiunii efectiv testate. [Contractul transferului Android](../platform/ATF_AndroidDelivery.md#separarea-accesului-de-transferul-android) descrie datele necesare, iar [accesul anonim pe ruta publică](../platform/ATF_AndroidDelivery.md#accesul-anonim-și-ruta-publică) are propriul criteriu de închidere.
-
-## Acceptanța nativă a distribuției
-
-| Prioritate | Lacună delimitată | Criteriu de închidere |
-|---|---|---|
-| P2 | Proba nativă este păstrată cu sursele în Extent, dar lansarea ei este încă o operație TMP a operatorului. | Adaptor opt-in versionat: citește identitatea candidatului, folosește permisiuni Android proprii și separă accesul de transfer. Componentele injectează 404, fișier scurt, hash/CRC greșit, certificat absent ori diferit și timeout; nu salvează redirectul semnat. Raportul păstrează comparațiile, eroarea și durata originale, iar cleanup-ul elimină doar resursele deținute. Un singur transfer Android califică livrarea; nu se multiplică pe rezoluțiile UI. |
-
-## Limitele calificării release-ului
-
-Separarea sursei native de validator aparține [contractului de calificare](../testing/execution/ATF_ReleaseEvidence.md#proveniența-execuției-native-și-a-validatorului). Reutilizarea cere în continuare motor, scenariu, APK și dovezi originale neschimbate.
-
-## Bugetul de execuție al componentelor de browser
-
-[Runnerul de diagnostic](../../atf-ui-browser/tests/README.md#granițele-runnerului-de-diagnostic) deține bugetele de execuție și diagnosticele resurselor. Controlul RAG-39 rămâne în [baza test-change](../governance/ATF_TestChangesBaseline.md); investigațiile de timp finalizate nu sunt feedback deschis.
-
-## Pilot LangGraph în umbră
-
-**RAG-21 · P2 · 84/100.** Redeschiderea unui verdict sigilat verifică toate cele trei recipise și returnează verdictul admis, fără să lanseze graful sau să repete etapele. Acoperirea gazdelor, celelalte etape de livrare și pragurile de producție rămân deschise. [Fluxurile de execuție](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
-
-| Pentru închidere | Dovezi de acceptare |
-| --- | --- |
-| Acoperire | Rulați în pereche lansatorul determinist și graful pe gazde și în puncte de întrerupere reprezentative, cu aceleași dovezi pentru dosare gata de revizie și dosare blocate. |
-| Identitate și paritate | Reutilizați etapele admise, păstrați identitățile originale ale rapoartelor și ale rezultatelor JUnit, obțineți același verdict și detectați repetarea efectelor secundare. |
-| Performanță | Atingeți [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |
-
-Reluarea completă publică atomic recipisa pentru predare. Dosarul 0.31.0 consemnează cele trei etape preluate. [Recipisa reluării](../../artifacts/0.31.0/reports/diagnostics/rag/complete-recheck.json)
-
-<a id="testchanges-admission-before-collection-preparation"></a>
-
-## Admiterea testChanges înainte de pregătirea colecției
-
-[Admiterea timpurie a probelor](../governance/ATF_TestChanges.md#admiterea-timpurie-a-controlului-sursei) și [metadatele timpurii ale livrării](../testing/execution/ATF_QualificationExecution.md#early-release-metadata) dețin verificările legate de sursă înainte de pregătire sau Maven. Reutilizarea nu ocolește acele verificări.
-
-<a id="framework-selection-boundaries"></a>
-
-## Limitele selecției ATF
-
-[Responsabilii independenți](../testing/execution/ATF_CollectionExecution.md#responsabili-independenți-pentru-componentele-atf) dețin populațiile suitelor și identitățile dovezilor. [Selecția dependențelor](../testing/execution/ATF_CollectionExecution.md#selecția-după-dependențe-executabile) deține invalidarea, iar [fixture-urile lansatoarelor](../testing/execution/ATF_CollectionExecution.md#launcher-fixtures) dețin izolarea diagnosticului și costul; aceste contracte nu stabilesc o accelerare nemăsurată a livrării.
-
-## Admiterea schemei de raportare
-
-[Admiterea schemei de raportare](../testing/ATF_ReleaseQualification.md#admiterea-schemei-de-raportare) deține combinațiile acceptate de schemă/raport și păstrarea manifestelor istorice. Registrul nu repetă această politică implementată.
-
-## Control activ: RAG-37 release-tools
-
-Controlul de revizie acoperă granița modulului, mutarea metadatelor publice de semnare, clasificarea căilor protejate, proprietatea spațiului temporar extern și intrările executabile de calificare. Octeții keystore-ului local sunt excluși și protejați separat de filtrarea sursei și verificarea continuității certificatului.
-
-<details>
-<summary><strong>Controlul RAG-37 întreținut — declarație tehnică</strong></summary>
-
 ```yaml
 testChanges:
   - id: RAG-37-RELEASE-TOOLS
@@ -767,13 +696,6 @@ testChanges:
     allowDelete: true
 ```
 
-</details>
-
-## Control menținut pentru recuperarea lotului
-
-<details>
-<summary><strong>Control de regresie legat de sursă — declarație tehnică</strong></summary>
-
 ```yaml
 testChanges:
   - id: RAG-36-BATCH-RECOVERY
@@ -803,13 +725,6 @@ testChanges:
       - 'atf-tests/tools/component-proof-compiler-reuse.test.mjs'
       - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java'
 ```
-
-</details>
-
-## Controlul reviziei spațierii metodelor
-
-<details>
-<summary><strong>Control menținut pentru spațierea declarațiilor</strong></summary>
 
 ```yaml
 testChanges:
@@ -1305,21 +1220,6 @@ testChanges:
       - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/content/WhistTableContent.java
 ```
 
-</details>
-
-
-## Guvernanță comună și responsabilitate nativă
-
-[Integrarea Governance Kit](../governance/ATF_Governance_Library.md) deține analiza portabilă și limitele acceptanței locale. [Registrul verificat](../governance/ATF_TestChangesBaseline.md) păstrează controalele calificate.
-
-<a id="shared-source-analysis-qualification"></a>
-
-## Calificarea analizei comune a surselor
-
-[Înregistrările originale ale integrării](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_Governance.md#shared-source-analysis-qualification) păstrează identitățile surselor, măsurătorile și hash-urile rapoartelor originale.
-
-<details>
-<summary><strong>Controlul publicării Governance Kit</strong></summary>
 ```yaml
 testChanges:
   - id: J4-GOVERNANCE-KIT-G19-MAIN
@@ -1340,11 +1240,6 @@ testChanges:
       - pom.xml
 
 ```
-
-</details>
-
-<details>
-<summary><strong>Controlul selecției la resigilare</strong></summary>
 
 ```yaml
 testChanges:
@@ -1386,11 +1281,6 @@ testChanges:
       - whist-lab-app/app/build.gradle
 ```
 
-</details>
-
-<details>
-<summary><strong>Controlul reluării după o corecție verificată</strong></summary>
-
 ```yaml
 testChanges:
   - id: WHIST-0303-DRAFT-RECOVERY-EN
@@ -1428,13 +1318,6 @@ testChanges:
       - config/atf-component-reader-seals.json
       - whist-lab-app/app/build.gradle
 ```
-
-</details>
-
-## Controlul mutării catalogului
-
-<details>
-<summary><strong>Dovada tehnică pe baza revizuită</strong></summary>
 
 ```yaml
 testChanges:
@@ -1591,11 +1474,6 @@ testChanges:
       - release-tools/src/test/java/atf/release/tools/ReleaseToolsScriptBoundaryComponentTest.java
       - scripts/AtfQualificationSnapshot.ps1
 ```
-
-</details>
-
-<details>
-<summary><strong>Control tehnic pentru marcajul legendelor Governance Kit</strong></summary>
 
 ```yaml
 testChanges:

@@ -13,11 +13,6 @@ Ghidul profilurilor de afișaj deține geometria și textul. Registrul interfeț
 | P1 | Afișaj dincolo de profilul compact | Pe un profil înalt cu text mărit, verificați 13 cărți, o levată completă la cinci locuri și schimbarea actorului la 3, 5 și 6 locuri. Numele și rangurile cărților rămân lizibile. |
 | P1 | Matricea actorilor și a locurilor în AutoGame | La 3–6 locuri, în RO/EN și pe profil compact inclusiv cu text mărit, doar actorul curent are insignă la licitare ori joc. AutoGame păstrează insigna jucătorului uman când joacă în locul lui și blochează comenzile manuale. Colectarea și scorul nu marchează un actor. Locurile rămân fixe între faze, iar fața și ridicarea cărții rămân vizibile. |
 
-| Dovadă existentă | Domeniu |
-|---|---|
-| Probă compactă arhivată | 13 cărți și lizibilitatea rangurilor, plus exemple la patru locuri cu o carte pentru joc manual, joc automat și ecranul de scor. [Catalogul livrărilor](../../../artifacts/README.md) |
-| APK arhivat 0.27.0 | Scenariul Coborâre și urcare la trei locuri a trecut pe API 28 la `1080×1920@440`. Verifică accesul la toate cele 17 cărți și chenarele fixe de la licitare la joc. [Recipisa originală](https://github.com/crististefanita/whist/blob/cae48f0066938c380650195c3520ee4801522fa9/release/0.27.0/reports/e2e/responsive-ui-sanity/execution.json) |
-
 Componentele verifică proiecția și geometria. Pentru a închide verificările native rămase, păstrați hash-ul APK-ului, captura originală și ierarhia XML pentru scenariul focalizat pe fiecare profil. Insigna în timpul mutării automate rapide și matricea cu text mărit rămân deschise.
 
 ## Compatibilitatea istoricului
@@ -42,12 +37,6 @@ Prefixul nativ confirmă un rând complet și reluarea în română și engleză
 | P2 | Acceptanța nativă a importului unui istoric vechi | Reluați partida cu totalurile și prefixul necunoscut intacte. Marcați numai rezultatele cunoscute. Verificați împreună locul, mâna, licitatul, levatele, punctele și totalul. |
 
 Numărul de levate lipsă rămâne necunoscut prin migrare. [Modelul istoricului](../../game/ATF_ScoreHistory.md)
-
-## Meniu, ajutor și configurare
-
-[Componentele regulilor](../../testing/components/ATF_GradleComponents.md) leagă ajutorul RO/EN de motor. Componentele checkpoint-ului verifică setările de serie active și dezactivate pentru ambele variante românești și ambele valori. Scenariul Android păstrează deschiderea și derularea ajutorului, selectarea bonusului și reluarea aceleiași partide după repornire.
-
-Pentru Realizări, componenta prezentării redeschide progresul din stocare simulată și verifică primul capitol și condiția localizată a obiectivului. Sesiunea nativă demonstrează traseul meniu, catalog, detaliu și revenire.
 
 ## Persistență și coordonare
 
@@ -111,5 +100,3 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 ## Stabilitatea scenariilor Android
 
 La întreruperea unui scenariu pe APK semnat, păstrează ierarhia originală și identifică fereastra activă înainte de atribuirea erorii. Pentru profilul temporar, urmează [contractul de recuperare Android](../../testing/execution/ATF_QualificationExecution.md).
-
-[Dosarul Android original 0.30.0](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/README.md) · [Restaurarea realizărilor](../ATF_Achievements.md)

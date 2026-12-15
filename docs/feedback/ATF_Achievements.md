@@ -2,14 +2,20 @@
 
 ## Pe scurt
 
-Whist 0.30.0 închide ACH-01 pe Android API 28. Calibrarea cu jucători rămâne deschisă la P2.
+Calibrează ordinea și pragurile realizărilor cu jucători umani, în RO și EN.
 
-## Dovezi native
+## P2 · Calibrarea ordinii cu jucători umani
 
-ACH-01 s-a închis pe APK-ul semnat Whist 0.30.0. Recipisa API 28 verifică restaurarea selecției și a poziției de derulare în ambele limbi, reapariția notificării și redeschiderea aceleiași mâini după confirmare. [Dovada nativă originală](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Navigare și persistență](../game/ATF_Achievements.md#activity-owned-navigation)
+Simularea offline măsoară ocaziile și ratele pentru politicile declarate, nu cât de naturală este ordinea pentru jucătorii umani. Păstrează separat observarea umană de calibrarea AI și schimbă pragurile numai după un semnal repetat.
+
+- Folosește protocoale RO/EN și criterii uniforme pentru înțelegerea descrierilor, dificultate și progres.
+- Nu amesteca rezultate umane, date de dezvoltare și holdout-ul simulării.
+- Orice schimbare de prag sau eligibilitate păstrează ID-urile și trece printr-o probă de compatibilitate a progresului salvat.
+
+**Surse:** [modelul și protocolul de calibrare](../game/ATF_Achievements.md#verificare), [suita offline](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementOfflineCalibrationTest.java).
 
 <details>
-<summary><strong>Controale de test pentru restaurarea scorului</strong></summary>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
 
 ```yaml
 testChanges:
@@ -50,13 +56,3 @@ testChanges:
 ```
 
 </details>
-
-## P2 · Calibrarea ordinii cu jucători umani
-
-Simularea offline măsoară ocaziile și ratele pentru politicile declarate, nu cât de naturală este ordinea pentru jucătorii umani. Păstrează separat observarea umană de calibrarea AI și schimbă pragurile numai după un semnal repetat.
-
-- Folosește protocoale RO/EN și criterii uniforme pentru înțelegerea descrierilor, dificultate și progres.
-- Nu amesteca rezultate umane, date de dezvoltare și holdout-ul simulării.
-- Orice schimbare de prag sau eligibilitate păstrează ID-urile și trece printr-o probă de compatibilitate a progresului salvat.
-
-**Surse:** [modelul și protocolul de calibrare](../game/ATF_Achievements.md#verificare), [suita offline](../../whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementOfflineCalibrationTest.java).

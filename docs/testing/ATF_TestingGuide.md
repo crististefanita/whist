@@ -126,6 +126,8 @@ Urmărește rezultatul levatei la trei niveluri. Componenta Android verifică st
 | Componentă | Restaurează un checkpoint legal controlat și compară licitația, levatele, punctele mâinii și totalul cumulativ ale jucătorului identificat cu valorile așteptate. Verifică jucătorul greșit, totalul greșit și mâna veche. Extent păstrează intrarea, comparațiile și verdictul fără capturi. |
 | E2E | Observă fluxul real de scor sau reluare și o valoare vizibilă reprezentativă. Refolosește o mână existentă sau un checkpoint legal de final, cu cel mult două mâini jucate. |
 
+<a id="ui-three-module-plan"></a>
+
 ## Contracte comune Android–Web
 
 | Proprietate | Probă comună de componentă | Acceptare rămasă pe platformă |

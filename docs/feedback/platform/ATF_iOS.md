@@ -28,8 +28,6 @@ Selectorii nativi de accesibilitate trebuie să admită rolul semantic real al u
 | Corespondența adaptoarelor | Păstrați ID-urile cazurilor și identitățile fixture-urilor comune, exercitând fiecare adaptor real. Adăugați numai comparațiile lipsă de rol sau ciclu de viață; reutilizați rezultatele admise pentru responsabilii neschimbați. |
 | Acceptanță randată | Atașați capturile native originale la pași scurți auditabili și consemnați explicit orice diferență. Execuția nativă, succesul pe gazdă și amprentele egale ale bundle-ului rămân fapte distincte. |
 
-Parcursul local limitat acoperă jocul manual și AutoGame, scorul/istoricul și restaurarea profilului după terminarea procesului. Păstrați aceste verificări de flux separat de criteriile rămase de randare pereche și animație intermediară; nu extindeți E2E într-o matrice de rezoluții.
-
 ## Închidere și responsabilitate
 
 - Păstrează criteriul părinte deschis cât lipsesc perechi obligatorii sau observațiile diferă.

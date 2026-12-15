@@ -38,14 +38,8 @@ Tipografia acțiunilor urmează intenția, nu stilul plin sau discret. Responsab
 - Componentele trebuie să compare aceleași roluri semantice în meniul principal, setări și scor, să păstreze callback-urile și să respingă scalarea veche sau dublată în RO/EN și cu text mărit. Etichetele secundare pot fi mai mici; zona lor de apăsare rămâne de cel puțin 48 de unități logice.
 - Acceptanța raster nativă trebuie să observe suplimentar etichetele complete, încadrarea verticală și ultima acțiune pe APK-uri Whist și Rentz identificate. Rolurile comune sau măsurătorile DOM controlate nu certifică singure lipsa tăierii pe Android. Păstrați UI-02 deschis până la observarea acestei granițe.
 
-## Acceptanța prezentării comune
-
-<a id="ui-three-module-plan"></a>
-
-[Arhitectura și matricea executabilă](../../testing/ATF_TestingGuide.md) definesc separarea celor trei module. UI-04 s-a închis pe APK-ul semnat Whist 0.30.0. Proba păstrată a respins callback-ul vechi și a pornit o singură colectare pe tabla curentă. [Recipisa nativă originală](https://github.com/crististefanita/whist/blob/7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf/release/0.30.0/reports/diagnostics/controlled-android/index.json) · [Componenta primei desenări](../../../whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
-
 <details>
-<summary><strong>Controale de test pentru prima desenare</strong></summary>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
 
 ```yaml
 testChanges:

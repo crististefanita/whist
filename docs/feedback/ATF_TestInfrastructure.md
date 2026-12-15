@@ -2,21 +2,11 @@
 
 ## Pe scurt
 
-Registrul urmărește infrastructura locală și dovezile componentelor. [Contractul Kitului de testare](../../lib/README.TestKit.md) deține primitivele reutilizabile.
-
-<a id="ops-01-live-release-identity"></a>
-
-## OPS-01 Identitatea versiunii în checkout-ul live
-
-Închis. Ambele ramuri live și APK-ul 0.30.3 descărcat coincid cu identitatea din catalog și suma verificată. [Dovada descărcării](https://github.com/crististefanita/whist/blob/ff788a24e9c330170e17748db29edcf77770c4b3/artifacts/0.30.3/reports/distribution-verification.json) · [Verificarea recurentă](../platform/ATF_ReleaseRetention.md)
+Califică execuția concurentă prin adaptorul Android, pregătirea profilului temporar și costurile RAG rămase.
 
 ## Concurența Kitului
 
 [Suportul comun](../../lib/README.TestKit.md#scope-și-integrare) deține primitivele și probele generice. Consumatorul păstrează acceptanța adaptorului Android; transferul nu califică paralelismul și nu închide criteriul.
-
-## Costul validării API
-
-[Contractul validării](../../atf-validation/README.md#cost-și-limite) deține limitele structurale și bugetul comun al prevalidării/evaluării. Unitățile acoperă limitele exacte; componentele contractului public păstrează căile, politica și izolarea evaluărilor. Alocarea parserului și durata regex Java rămân explicit în afara acestui buget.
 
 ## Stabilitatea verificării proceselor
 
@@ -26,12 +16,6 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 [Componenta ADB simulată](../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/AndroidReleasePreflightComponentTest.java) separă pregătirea fixture-ului de verdictul transportului. Un port controlat al procesului de producție verifică ordinea și cauzele originale fără așteptări artificiale; proba limitată a lansatorului cere intrarea observată în fixture înainte de a atribui un timeout transportului ADB.
 
-[Kitul testelor](../../lib/README.TestKit.md#scope-și-integrare) · [Validarea API](../../atf-validation/README.md) · [Guvernanță](ATF_Governance.md)
-
-## Compoziția acțiunilor driverului
-
-[Contractul acțiunilor Android](../../atf-test-android/src/test/README.md#action-dispatch-and-ownership) separă selecția ierarhiei, execuția comenzilor și fazele deținute de apelant. Componentele controlate califică ordinea, duratele, anularea și cauzele originale; acceptanța nativă rămâne în registrul Android.
-
 ## Calificarea costului RAG
 
 | Etapă | Criteriu rămas |
@@ -39,46 +23,8 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 | Android | Măsurați separat așteptarea rezervării, pregătirea profilului, transportul și fluxul. Confruntați fereastra activă pentru a atribui corect întreruperile terțe. [Acceptanța Android](platform/ATF_Android.md) |
 | Rapoarte | Calificați costul colectării și predării separat de execuție, la același inventar de invocări. [Registrul raportării](ATF_Reporting.md) |
 
-- **Checkpoint-uri.** Păstrați duratele măsurate în dosarul execuției. [Contractul de reluare RAG](../testing/execution/ATF_QualificationExecution.md#reluarea-etapelor-validate)
-- **Reutilizare.** Verificați topologia și sigiliile cititorilor. O verificare eșuată selectează toate colecțiile ATF.
-- **Limite.** Inventar și lansator 3 min · lot 5 min · JVM de probă sau reluare și Gradle independent 10 min. Verificați codurile de ieșire, reluările și rapoartele originale.
-
-<a id="ops-02-component-evidence-continuation"></a>
-
-## OPS-02 Păstrează dovezile componentelor între continuări
-
-- **Închis.** Revizia de orchestrare leagă checkpointul original, raportul HTML și proveniența de cele opt metode ale corpusului.
-- Dosarul de calificare consemnează decizia pentru fiecare invocare.
-
-- [Revizia corpusului](../testing/execution/ATF_CollectionExecution.md#corpus-invocation-review) leagă opt metode de intrările lor.
-- Schimbarea pachetului Reporting le selectează pe toate opt.
-- Editarea profilului selectează metoda lui.
-- Editarea ghidului preia originalele.
-
-Auditul 0.31.0 consemnează 693 de PASS repetate după corecția fixturelor. Reluarea publicată verifică fiecare ID JUnit față de inventarul lui original. [Auditul relansărilor](../../artifacts/0.31.0/reports/diagnostics/repeat-execution-audit.json)
-
-[Regulile de reluare](../testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction) · [Investigațiile istorice](https://github.com/crististefanita/whist/blob/7a9b3cbad790acd135e428d9f04ff19e274fea2e/docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
-
-## Documentația executabilă a produsului
-
-<a id="spec-01"></a>
-
-[Verificarea capabilităților](../testing/ATF_TestingGuide.md#capability-evidence) definește nivelurile de testare cerute.
-
-<a id="spec-03"></a>
-
-### SPEC-03 Calificarea regulilor publicate în română
-
-Închis. [Verificarea edițiilor](../../atf-tests/tools/documentation-editions.mjs) compară ghidul românesc revizuit cu ajutorul calificat al aplicației și consemnează hash-urile și liniile diferite.
-
-<a id="spec-04"></a>
-
-### SPEC-04 Legarea verdictelor de execuțiile observate
-
-Închis pentru publicare, execuția originală, depășirea timpului și datele opționale de raportare a regulilor. [Contractul dovezilor Web](../testing/execution/ATF_ReleaseEvidence.md#web-verdict-evidence) deține verificările. [Comparația nativă APK și Chrome](platform/ATF_UiBrowser.md) rămâne deschisă.
-
 <details>
-<summary><strong>Revizuirea curentă a dovezilor pentru funcții</strong></summary>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
 
 ```yaml
 testChanges:

@@ -2,14 +2,13 @@
 
 ## Pe scurt
 
-Consumatorul deține înregistrările jocului, selecția, oracolul și indexarea externă. Defectele generice de API sau randare urmează [rutarea către responsabilul bibliotecilor](README.md).
+Califică adaptorul de observații, rapoartele mari și conținutul repetat. [Contractele de raportare și publicare](../testing/reporting/README.md)
 
 ## RPT-OBSERVATION-CONTRACT — validare după capabilitățile declarate
 
 **P2 · integrarea adaptorului.** Profilurile explicite acoperă deja rapoarte neutre fără HTTP. Asocierea unei capturi OBSERVE cu acțiunea și ownerul declarați urmează contractul comun; feedback-ul local păstrează calificarea adaptorului și a datelor consumate.
 
 - [ ] După livrarea capabilității comune, calificați adaptorul real și raportul produs cu biblioteca efectiv consumată. Verificați proprietarul capturii, inventarul expected/actual și refuzul la eliminarea capturii declarate.
-
 
 <a id="bounded-component-inputs"></a>
 
@@ -53,7 +52,7 @@ Măsurarea justifică investigarea reducerii redundanței; nu dovedește că toa
 [Retenție](../learning/ATF_Retention.md)
 
 <details>
-<summary><strong>Control tehnic pentru pachetul Reporting adoptat</strong></summary>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
 
 ```yaml
 testChanges:
@@ -77,11 +76,6 @@ testChanges:
       - pom.xml
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java
 ```
-
-</details>
-
-<details>
-<summary><strong>Control tehnic pentru fixture-ul Git</strong></summary>
 
 ```yaml
 testChanges:

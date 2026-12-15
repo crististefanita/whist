@@ -22,10 +22,6 @@ Contractele implementate sunt explicate în [modelul deciziei](../ai/ATF_Decisio
 
 [Registrul comun de expunere](../learning/ATF_EvaluationRegistry.md) deține rezervarea și refuzul suprapunerilor între corpusuri. Implementarea registrului și criteriul de progres strategic sunt contracte distincte; disponibilitatea unui lot nu demonstrează superioritatea politicii.
 
-## Verificarea autonomă a laboratorului
-
-[Contractul corpusului](../learning/ATF_Corpus.md#calificarea-sarcinii-declarate) deține sarcina calificată și recuperarea pe baza revendicării exacte. Un alt volum al arhivei ori profil semantic cere calificare proprie.
-
 ## Reutilizarea mecanismelor
 
 [Contractul transferului](../learning/ATF_GameTransfer.md) deține inventarul reutilizabil, lecțiile și admiterea unui domeniu nou. Extragerea unor mecanisme suplimentare rămâne condiționată de un consumator și de contracte independente; pregătirea metodei nu califică automat un al doilea joc.
@@ -63,7 +59,7 @@ Contractele implementate sunt explicate în [modelul deciziei](../ai/ATF_Decisio
 ## Control menținut pentru sarcina corpusului
 
 <details>
-<summary><strong>Control de regresie legat de sursă — declarație tehnică</strong></summary>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
 
 ```yaml
 testChanges:

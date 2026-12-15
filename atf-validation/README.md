@@ -94,7 +94,7 @@ Depășirea unei limite produce o singură comparație explicită de buget și e
 - Acestea sunt limite deterministe de evaluare, nu garanții de durată sau memorie a parserului. Parsarea JSON precedă admiterea arborelui.
 - Contorul de lucru nu poate întrerupe o potrivire regex Java. Folosiți scheme de încredere; termenul procesului sau transportului rămâne o frontieră separată.
 
-[Feedback-ul validării](../docs/feedback/ATF_TestInfrastructure.md#costul-validării-api) rutează lucrările rămase ale infrastructurii. Păstrați măsurătorile și identitatea intrărilor în afara ghidurilor proiectului; acceptați optimizările prin paritate semantică, fără scurtarea valorilor comparate.
+Păstrează măsurătorile de alocare și identitatea intrărilor în dosarul rulării. Verifică paritatea semantică astfel încât optimizările să păstreze valorile originale comparate.
 
 ## Catalogul testelor
 

@@ -35,7 +35,7 @@ Citește decizia fiecărui grup în `component-reuse.json` și costul în `timin
 | `RUN` | Citește `affectedInputs` ca să identifici intrările schimbate care aparțin grupului. |
 | `INVALID` | Citește eroarea înregistrată și calea dovezii anterioare. Lipsa unui original cere o rulare nouă pentru acel grup. |
 
-Înainte să dai o continuare la `-ReuseFrom`, verifică originalele grupurilor pe care vrei să le preiei. Păstrează identitatea sursei și a dependențelor împreună cu raportul. [Contractul dovezilor](../docs/testing/execution/ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă) · [Criterii de reutilizare rămase](../docs/feedback/ATF_TestInfrastructure.md#ops-02-component-evidence-continuation)
+Înainte să dai o continuare la `-ReuseFrom`, verifică originalele grupurilor pe care vrei să le preiei. Păstrează identitatea sursei și a dependențelor împreună cu raportul. [Contractul dovezilor](../docs/testing/execution/ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă) · [Criterii de reutilizare rămase](../docs/testing/execution/ATF_CollectionExecution.md#reviewed-draft-correction)
 
 Pe un snapshot identic al candidatului, combină `-ResumeFrom` cu `-ReuseFrom` pentru a relua invocările eșuate și a completa grupurile absente din încercare cu dovezile release-ului anterior. Planul marchează a doua sursă prin `FALLBACK`. [Decizia de reluare](../docs/testing/execution/ATF_ReleaseEvidence.md#resume-with-the-published-baseline)
 
@@ -117,14 +117,14 @@ Lansatorul componentelor folosește [opțiuni JVM limitate la suită](AtfCompone
 | Flux Android | Configurația ADB, binarul aplicației, rezervare și backup verificat. | [Contractul infrastructurii](../atf-test-android/README.md) delimitează transportul, comanda și observația. |
 
 - Colecțiile JVM nu cer conectarea emulatorului.
-- Contractul comun de capabilități ale lansatoarelor rezolvă uneltele necesare înaintea probelor de versiune, verifică Java 17+, versiunile runtime Maven și Node și intrările wrapper-ului Gradle fixate prin HTTPS/SHA-256. Implementarea este AtfLauncherCapabilities.ps1; [registrul de calificare](../docs/feedback/ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor) consemnează contractul și limitele.
+- Contractul comun de capabilități ale lansatoarelor rezolvă uneltele necesare înaintea probelor de versiune, verifică Java 17+, versiunile runtime Maven și Node și intrările wrapper-ului Gradle fixate prin HTTPS/SHA-256. Implementarea este AtfLauncherCapabilities.ps1; [registrul de calificare](../docs/testing/execution/ATF_QualificationExecution.md#early-release-metadata) consemnează contractul și limitele.
 - Fiecare rulare aplicabilă păstrează launcher-capabilities.json, cu hash-ul helper-ului și căile observate.
 - Disponibilitatea transportului Android ADB rămâne o verificare separată, legată de rezervare; existența executabilului nu dovedește un dispozitiv conectat sau pornit.
 - Testele procesului Android acoperă refuzul, timeout-ul, oprirea limitată și păstrarea cauzelor de curățare fără emulator.
 
 ## Identitatea execuției
 
-[Lansatorul colecțiilor](run-whist-collection.ps1) deține validarea bazei și rezervarea evaluării. Uniformizarea precondițiilor și diagnosticului rămâne în [feedback-ul coordonării](../docs/feedback/ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor).
+[Lansatorul colecțiilor](run-whist-collection.ps1) deține validarea bazei și rezervarea evaluării. Uniformizarea precondițiilor și diagnosticului rămâne în [feedback-ul coordonării](../docs/testing/execution/ATF_QualificationExecution.md#early-release-metadata).
 
 - [Contractul bazei candidatului](../docs/testing/execution/ATF_Collections.md#identitatea-completă-a-bazei-candidatului) validează inventarul complet, hash-urile și copia finală, cu migrare explicită a identității. Criteriile și rezultatele rămân distincte, iar configurația generală nu se umple cu identitățile unor experimente încheiate.
 
@@ -136,7 +136,7 @@ Lansatorul componentelor folosește [opțiuni JVM limitate la suită](AtfCompone
 
 Lansatorul poate reutiliza compilarea după întreruperea etapei de classpath; un classpath alterat reface doar acea etapă, iar clasele schimbate sau o chitanță străină, invalidă ori lipsă cer o nouă pregătire. Maven, Surefire și procesele Node copil primesc spații temporare delimitate sub dosarul extern al rulării; lansatorul restaurează variabilele `TMP`/`TEMP` ale apelantului după fiecare proces. Niciun helper nu rulează jocul și nu schimbă verdictul raportului.
 
-- AtfComponentSelection.ps1 rezolvă și validează selectorii înainte de crearea dosarului de rulare sau staging-ul sursei. [Registrul de guvernanță](../docs/feedback/ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor) consemnează contractul și limitele.
+- AtfComponentSelection.ps1 rezolvă și validează selectorii înainte de crearea dosarului de rulare sau staging-ul sursei. [Registrul de guvernanță](../docs/testing/execution/ATF_QualificationExecution.md#early-release-metadata) consemnează contractul și limitele.
 - Recipisa este reverificată contra cataloagelor de suite, Gradle și ownership din staging.
 - Grupurile proprietare ale release-ului primesc arborele complet păstrat; celelalte selecții explicite omit octeții payload-ului, dar păstrează manifestul complet, identitatea catalogului, controalele de derivă live și preflight-ul artefactelor.
 - Grupul legacy atf-tests și selecția implicită păstrează staging-ul complet. Reluarea refuză grupurile care au nevoie de payload-ul absent din workspace-ul original.
@@ -161,7 +161,7 @@ Lansatorul poate reutiliza compilarea după întreruperea etapei de classpath; u
 | Eșecul procesului | Refuză unelte lipsă, aliasuri/răspunsuri fără versiune, versiuni vechi, coduri nenule și timeout. Oprește numai procesul copil deținut când este necesar, îl eliberează și păstrează cauzele primare și de curățare. |
 | Identitatea sursei | Recipisa și diagnosticele disponibilității/versiunii identifică scriptul de preflight consumat prin SHA-256. Nu reprezintă verdict de APK, randare în browser ori release. |
 
-- Contractul comun de capabilități ale lansatoarelor rezolvă uneltele necesare înaintea probelor de versiune, verifică Java 17+, versiunile runtime Maven și Node și URL-ul HTTPS cu hash-urile SHA-256 ale wrapper-ului Gradle înaintea pregătirii workspace-ului sau Maven. Implementarea este AtfLauncherCapabilities.ps1; [registrul de calificare](../docs/feedback/ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor) consemnează contractul și limitele.
+- Contractul comun de capabilități ale lansatoarelor rezolvă uneltele necesare înaintea probelor de versiune, verifică Java 17+, versiunile runtime Maven și Node și URL-ul HTTPS cu hash-urile SHA-256 ale wrapper-ului Gradle înaintea pregătirii workspace-ului sau Maven. Implementarea este AtfLauncherCapabilities.ps1; [registrul de calificare](../docs/testing/execution/ATF_QualificationExecution.md#early-release-metadata) consemnează contractul și limitele.
 - Fiecare rulare aplicabilă păstrează launcher-capabilities.json, cu hash-ul helper-ului și căile observate. Pregătirea workspace-ului și Maven începe după aceste verificări.
 - Transportul ADB rămâne o verificare separată, legată de rezervare; existența unui executabil nu dovedește conectarea sau pornirea dispozitivului.
 - Componentele controlate înlocuiesc răspunsurile de rezolvare/versiune și portul privat al procesului; matricile de refuz nu cer shell, browser, build ori dispozitiv. Ordinea reală a lansatoarelor și legarea comenzilor rezolvate se verifică separat de disponibilitatea Java reală.

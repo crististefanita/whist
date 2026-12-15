@@ -29,6 +29,6 @@ python -m unittest discover -s atf-test-android/tools -p test_whist_ui_handoff.p
 
 Importurile Python se rezolvă între fișierele aceluiași director. Rezultatele și pointerele sunt externe proiectului; o republicare păstrează identitatea execuției originale.
 
-Conectarea ADB poate schimba transportul; se execută în fluxul Android care deține rezervarea și configurația. [Calificarea lansatoarelor](../../docs/feedback/ATF_Governance.md#calificarea-afirmațiilor-și-lansatoarelor) păstrează condițiile verificării prealabile și ale diagnosticului, separat de probele Python.
+Conectarea ADB poate schimba transportul; se execută în fluxul Android care deține rezervarea și configurația. [Calificarea lansatoarelor](../../docs/testing/execution/ATF_QualificationExecution.md#early-release-metadata) păstrează condițiile verificării prealabile și ale diagnosticului, separat de probele Python.
 
 [Predarea rezultatelor](../../docs/testing/reporting/ATF_Handoff.md) · [Auditul publicării](../../docs/testing/reporting/ATF_Audit.md) · [Modulul Android](../README.md)
