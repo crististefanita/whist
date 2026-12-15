@@ -1,0 +1,11 @@
+{
+  "version": "0.31.1",
+  "mode": "changes",
+  "previousVersion": "0.31.0",
+  "points": [
+    "Carry reviewed JUnit results from the original release checkpoint.",
+    "Publish the completed LangGraph replay receipt atomically.",
+    "Keep release notes linked to the exact APK, checksum and qualification evidence."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/b70e45e0fbb7dc50a8018e868347d9b98c4192ac/artifacts/0.31.1/reports/README.md"
+}

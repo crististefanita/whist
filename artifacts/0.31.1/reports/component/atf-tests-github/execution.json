@@ -1,0 +1,146 @@
+{
+  "schemaVersion" : 1,
+  "kind" : "live-source-components",
+  "apkQualification" : false,
+  "suite" : "atf.tests.suites.components.AtfGithubComponentSuite",
+  "tests" : 35,
+  "outcomes" : {
+    "PASS" : 35
+  },
+  "coverageErrors" : [ ],
+  "containerFailures" : [ ],
+  "junitIdentitySha256" : "d6f83868e553e1a19ca47c8d551fa9c9f22e7be44f6b36295a52201d27021e41",
+  "invocations" : [ {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.DownloadSelectionComponentTest]/[method:repositoryCandidateUsesTheExactMainBranchPathAndCannotStandInForCurrent()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.DownloadSelectionComponentTest]/[method:aPreparedCandidateCannotBorrowTheOlderPublishedVersionOrItsPassingDownload()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.DownloadSelectionComponentTest]/[method:announcedCandidateCanDriveTheMainReadmeWithoutReplacingPublishedIdentity()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.DownloadSelectionComponentTest]/[method:fractionalSizesAndDifferentCurrentIdentitiesRemainExplicitErrors()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[method:publishedDossierRejectsAnUnsealedGitFileEvenWithMatchingCatalogAndObservation()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[method:authenticatedGithubApiDownloadCanSatisfyThePublishedGateWithoutPersistingCredentials()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[method:publishedCandidateRejectsAnUnsealedLocalFileDespiteAnExactPublishedGitDossier()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[method:authenticatedBrowserMcpDownloadCanSatisfyThePublishedGateWithoutPersistingCredentials()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[method:publishedStageRequiresAReceiptForItsDeclaredAccessMode()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.scope.ReleasePublicationSealComponentTest]/[method:publicationSealsTheManifestBeforeObservingGithub()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.scope.ReleasePublicationSealComponentTest]/[method:unqualifiedLocalTagsStopBeforeSourceReconstruction()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[method:completeResponseHasTheDeclaredIdentityAndBecomesTheFinalApkOnlyAfterValidation()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[method:assetRedirectCannotForwardTheApiCredentialToAnotherOrigin()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:authenticatedGithubDownloadRejectsMismatchedOrSensitiveReceipts(java.lang.String)]/[test-template-invocation:#1]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:authenticatedGithubDownloadRejectsMismatchedOrSensitiveReceipts(java.lang.String)]/[test-template-invocation:#2]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:authenticatedGithubDownloadRejectsMismatchedOrSensitiveReceipts(java.lang.String)]/[test-template-invocation:#3]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:authenticatedGithubDownloadRejectsMismatchedOrSensitiveReceipts(java.lang.String)]/[test-template-invocation:#4]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#1]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#2]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#3]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#4]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#5]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#6]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#7]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#1]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#2]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#3]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#4]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#5]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#6]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#7]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#8]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#9]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#10]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#11]",
+    "outcome" : "PASS"
+  } ],
+  "invocationCheckpointSha256" : "05bdff6c17d3d7705260f70fcd14ae94e77d10671ee86e366352a14fc2dd5fcb",
+  "recovery" : {
+    "reusedInvocationIds" : [ "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.DownloadSelectionComponentTest]/[method:repositoryCandidateUsesTheExactMainBranchPathAndCannotStandInForCurrent()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.DownloadSelectionComponentTest]/[method:aPreparedCandidateCannotBorrowTheOlderPublishedVersionOrItsPassingDownload()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.DownloadSelectionComponentTest]/[method:announcedCandidateCanDriveTheMainReadmeWithoutReplacingPublishedIdentity()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.DownloadSelectionComponentTest]/[method:fractionalSizesAndDifferentCurrentIdentitiesRemainExplicitErrors()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[method:completeResponseHasTheDeclaredIdentityAndBecomesTheFinalApkOnlyAfterValidation()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[method:assetRedirectCannotForwardTheApiCredentialToAnotherOrigin()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#1]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#2]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#3]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#4]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#5]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#6]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#7]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#8]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#9]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#10]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.download.ApkDownloadComponentTest]/[test-template:incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk(java.lang.String)]/[test-template-invocation:#11]" ],
+    "artifacts" : [ {
+      "sha256" : "338d37f4d3f034e9ccf56151479b7f0e93e9ec2672effe0046e21a1c82275c2e",
+      "path" : "attempts/original-report.html"
+    }, {
+      "sha256" : "5926bab9ebe1fe8da8d8d4059324c3fedca883aa1439ef6230b4ab30a8a20994",
+      "path" : "attempts/retry-report.html"
+    }, {
+      "sha256" : "fc046fa23f410823f043d6179f9b67440b925d61433ef6e1082e1f1d5ca8f72b",
+      "path" : "attempts/original-checkpoint.json"
+    }, {
+      "sha256" : "89a507f8a565bc8ec1471b274221ea1eb8def7919691cd068ef2d3216a79ad8b",
+      "path" : "README.md"
+    }, {
+      "sha256" : "ae2e7f287c67847ea3f1166f74661f3c59ec42dfbd131213f280a0e7ea691539",
+      "path" : "attempts/source-repair.json"
+    } ],
+    "schemaVersion" : 1,
+    "originalPopulationComplete" : true,
+    "rediscoveredContainers" : [ ],
+    "originalCheckpointSha256" : "fc046fa23f410823f043d6179f9b67440b925d61433ef6e1082e1f1d5ca8f72b",
+    "executedInvocationIds" : [ "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[method:publishedDossierRejectsAnUnsealedGitFileEvenWithMatchingCatalogAndObservation()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[method:authenticatedGithubApiDownloadCanSatisfyThePublishedGateWithoutPersistingCredentials()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[method:publishedCandidateRejectsAnUnsealedLocalFileDespiteAnExactPublishedGitDossier()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[method:authenticatedBrowserMcpDownloadCanSatisfyThePublishedGateWithoutPersistingCredentials()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[method:publishedStageRequiresAReceiptForItsDeclaredAccessMode()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.scope.ReleasePublicationSealComponentTest]/[method:publicationSealsTheManifestBeforeObservingGithub()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.scope.ReleasePublicationSealComponentTest]/[method:unqualifiedLocalTagsStopBeforeSourceReconstruction()]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:authenticatedGithubDownloadRejectsMismatchedOrSensitiveReceipts(java.lang.String)]/[test-template-invocation:#1]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:authenticatedGithubDownloadRejectsMismatchedOrSensitiveReceipts(java.lang.String)]/[test-template-invocation:#2]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:authenticatedGithubDownloadRejectsMismatchedOrSensitiveReceipts(java.lang.String)]/[test-template-invocation:#3]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:authenticatedGithubDownloadRejectsMismatchedOrSensitiveReceipts(java.lang.String)]/[test-template-invocation:#4]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#1]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#2]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#3]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#4]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#5]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#6]", "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfGithubComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest]/[test-template:publishedGithubReleaseRequiresMatchingRetentionEvidence(java.lang.String)]/[test-template-invocation:#7]" ]
+  },
+  "provenanceSha256" : "cdc936d66b8a4a2c6d339151e3051cf001ce2f5a45e6d6e3dae183714fe2964f",
+  "reportSha256" : "1849ddfcc0b8dd71943e4823a1666d87b17d64e3d833c8851c1a51f21ccd0415"
+}

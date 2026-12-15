@@ -1,0 +1,17 @@
+{
+  "baseline": "0.31.0",
+  "candidate": "0.31.1",
+  "unchanged": 40,
+  "changed": [
+    {
+      "path": "AndroidManifest.xml",
+      "previous": "2e9a7d865f57a161fa8218c1c257b836f9847d47dc8894467ec4889b77b80a60",
+      "current": "0bdd70e4141dc29455cba7eff93b58ef50bcf6279a6211900a444dad31673e1a"
+    },
+    {
+      "path": "classes21.dex",
+      "previous": "655e8d6dbad1c4821ba53ad79a45b4b93e813b3bac90476512cb6b20256f411f",
+      "current": "3fd9e8935bea8a1d6c8bb718875f6726a0752ff466a40f5fa711a50f1f5f748e"
+    }
+  ]
+}

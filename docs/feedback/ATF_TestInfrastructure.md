@@ -8,7 +8,7 @@ Registrul urmărește infrastructura locală și dovezile componentelor. [Contra
 
 ## OPS-01 Identitatea versiunii în checkout-ul live
 
-Închis. Ambele ramuri live și APK-ul 0.30.3 descărcat coincid cu identitatea din catalog și suma verificată. [Dovada descărcării](../../artifacts/0.30.3/reports/distribution-verification.json) · [Verificarea recurentă](../platform/ATF_ReleaseRetention.md)
+Închis. Ambele ramuri live și APK-ul 0.30.3 descărcat coincid cu identitatea din catalog și suma verificată. [Dovada descărcării](https://github.com/crististefanita/whist/blob/ff788a24e9c330170e17748db29edcf77770c4b3/artifacts/0.30.3/reports/distribution-verification.json) · [Verificarea recurentă](../platform/ATF_ReleaseRetention.md)
 
 ## Concurența Kitului
 

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "version": "0.31.1",
+  "versionCode": 72,
+  "sourceParent": "ff788a24e9c330170e17748db29edcf77770c4b3",
+  "buildGradleSha256": "b673282d87627451a35496e11fc75578422ffa2a82f162e145a28b08e1f99c92",
+  "apkSha256": "09827f2728cbf798727bd08b7cb91930eb3ec3f7b010d33da833b791206303d7",
+  "bytes": 2264777,
+  "sourceCommit": "026b218f5db9aef64343c08acab2b8a6b07558cf",
+  "sourceComparison": "ANDROID_VERSION_DECLARATION_LF_EQUIVALENT",
+  "preCorrectionSourceCommit": "d95e4c2e5e392d83f7149c6e6f2552dd37c324d6"
+}

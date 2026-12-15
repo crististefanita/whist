@@ -41,20 +41,26 @@ Scorurile 1–100 exprimă prioritatea. Fiecare rând trimite la registrul care 
 | WEB-11 | P2 | 78 | Califică glifele tuturor rangurilor/culorilor și accesul la toate cele 17 cărți în Android Chrome cu text mărit. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
 | WEB-15 | P2 | 77 | Încheie verificările de adoptare la consumatorii rămași, cu hash-uri identice ale JAR-urilor runtime/test și adaptoare specifice jocului. [Registru](platform/ATF_UiBrowser.md#adoptarea-pachetului-comun) |
 
-## Progres verificat în 0.31.0
+## Progres verificat în 0.31.1
 
 | Probă | Rezultat |
 | --- | --- |
-| OPS-02 | 8 metode afectate de upgrade-ul Reporting. Proba editorială selectează zero lansări AI. [Decizii](../../artifacts/0.31.0/reports/diagnostics/corpus-invocation-review.json) · [Probă editorială](../../artifacts/0.31.0/reports/diagnostics/corpus-selector-proof.json) |
-| Documentație | 0 rezultate preluate, 210 invocări executate. [Selecție](../../artifacts/0.31.0/reports/diagnostics/selection-totals.json) |
-| Android | 7 dovezi native readmise după corecțiile de calificare. [Readmitere](../../artifacts/0.31.0/reports/diagnostics/e2e-readmission-proof-current.json) |
-| RAG-21 | 3 recipise preluate, zero comenzi de etapă la redeschidere. [Reluare](../../artifacts/0.31.0/reports/diagnostics/rag/complete-recheck.json) |
+| Reluare pe invocare | 312 PASS preluate din checkpoint. [Planul publicat](../../artifacts/0.31.1/reports/diagnostics/published-invocation-plan.json) |
+| Documentație | 52 rezultate preluate, 169 invocări executate. [Selecție](../../artifacts/0.31.1/reports/diagnostics/selection-totals.json) |
+| După corecția editorială | 199 PASS preluate, 10 invocări afectate și 1 FAIL reluate. [Recipisa](../../artifacts/0.31.1/reports/diagnostics/continuation-invocations.json) |
+| Reluare după întrerupere | 81 PASS din execuția întreruptă. 45 invocări au necesitat execuție. [Cele două origini](../../artifacts/0.31.1/reports/diagnostics/orchestration-restart-admission.json) |
+| Registrul dependențelor | Proba unui reader ADB selectează trei colecții consumatoare și păstrează rapoartele celorlalte patru. [Dovada](../../artifacts/0.31.1/reports/diagnostics/topology-reader-scope-proof.json) |
+| Android | APK semnat. Planul de mentenanță nu selectează fluxuri native. [Calificare](../../artifacts/0.31.1/reports/qualification-plan.json) |
+| RAG-21 | 3 recipise preluate, zero comenzi de etapă la redeschidere. [Reluare](../../artifacts/0.31.1/reports/diagnostics/rag/complete-recheck.json) |
 
-Inventarul Reporting schimbat a blocat preluarea individuală din 0.30.3. Corecția fixturelor a reselectat 693 PASS din lotul anterior. [Auditul relansărilor](../../artifacts/0.31.0/reports/diagnostics/repeat-execution-audit.json)
+Din cele 693 PASS urmărite în 0.31.0, am preluat 210. Au fost selectate 483 pe baza intrărilor schimbate. [Auditul checkpointului](../../artifacts/0.31.1/reports/diagnostics/checkpoint-replay-audit.json)
 
-[Dosarul calificării](../../artifacts/0.31.0/reports/README.md)
 
-[Dovezile din ediția 0.30.3](../../artifacts/0.30.3/reports/README.md)
+[Dosarul calificării](../../artifacts/0.31.1/reports/README.md)
+
+
+[Dovezile din ediția 0.31.0](../../artifacts/0.31.0/reports/README.md)
+
 
 ## Responsabilitatea schimbării
 
