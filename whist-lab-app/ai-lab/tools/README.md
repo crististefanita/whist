@@ -66,6 +66,6 @@ Din directorul `whist-lab-app` al unei copii temporare complete a proiectului, c
 
 Datele construite califică mecanismul și refuzurile sale; nu sunt partide noi pentru demonstrarea progresului strategic. Replay-ul arhivei folosește intrarea separată din [contractul corpusului](../../../docs/learning/ATF_Corpus.md#utilizare), cu fișier și SHA-256 declarate. Nicio arhivă nu se selectează implicit în componente.
 
-Calificarea uneltelor pe volume și întreruperi rămâne urmărită în [feedback-ul laboratorului](../../../docs/learning/ATF_Corpus.md#declared-workload-qualification).
+[Contractul sarcinii declarate](../../../docs/learning/ATF_Corpus.md#calificarea-sarcinii-declarate) deține verificările de volum și de reluare după întrerupere.
 
 [Protocolul](../../../docs/learning/README.md) deține expunerea loturilor și promovarea. Notele și rezultatele unei evaluări rămân externe; registrul expunerii nu certifică automat celelalte unelte.
