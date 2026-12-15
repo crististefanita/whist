@@ -65,6 +65,6 @@ From the `whist-lab-app` directory of a full temporary copy of the project, with
 
 Constructed data qualifies the mechanism and its refusals; it is not new match evidence of playing-strength improvement. The archive's playbook uses separate entry from the [corpus contract](../../../docs/learning/ATF_Corpus.md#usage), with file and SHA-256 declared. No archive shall be selected by default in the components.
 
-Tool qualification for volume and interruption remains monitored in [Laboratory feedback](../../../docs/learning/ATF_Corpus.md#declared-workload-qualification).
+The [declared workload contract](../../../docs/learning/ATF_Corpus.md#declared-workload-qualification) owns volume and interruption checks.
 
 [Protocol](../../../docs/learning/README.md) owns evaluation-set exposure and promotion. The notes and results of an assessment shall remain external; the exposure register shall not automatically certify the other tools.
