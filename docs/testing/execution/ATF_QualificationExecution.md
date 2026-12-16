@@ -255,6 +255,14 @@ flowchart LR
     R -->|Compară| A["Ready / Blocked"]
 ```
 
+<details>
+<summary><strong>Legendă — comparația reluării</strong></summary>
+
+- SHA-256 leagă fiecare rezultat de recipisa originală.
+- Ambele trasee compară verdictul și comenzile executate.
+
+</details>
+
 ### Criterii de adoptare
 
 | Condiție | Dovadă necesară |
