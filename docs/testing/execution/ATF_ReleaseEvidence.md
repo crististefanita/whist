@@ -196,6 +196,8 @@ flowchart LR
 
 <a id="post-publication-component-provenance"></a>
 
+Schimbarea pachetului Reporting admite **metodele revizuite** după verificarea recipisei de integrare live, a controlului de consum și a hash-urilor JAR/POM. Metodele cu intrări modificate rulează. Metodele fără un set de intrări revizuit rulează la această schimbare de pachet.
+
 ### Proveniența componentelor după publicare
 
 - Evaluează reutilizarea componentelor cu furnizorii de dependențe, politica și sigiliile cititorilor din snapshot-ul sursă calificat. Verifică octeții lor față de inventarul sursei calificate înainte de admiterea rapoartelor și a recipiselor originale.

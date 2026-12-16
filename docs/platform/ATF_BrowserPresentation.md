@@ -209,6 +209,17 @@ Chenarul de atu încarcă local un subset Noto Sans Symbols 2 cu cele patru simb
 - Închiderea browserului cere ieșirea normală și așteaptă procesul propriu. Curățarea profilului este asincronă, cu reîncercări limitate, pentru ca Windows să elibereze handle-urile înaintea ștergerii directorului.
 
 
+### Reluarea unei partide Web salvate
+
+```mermaid
+flowchart LR
+  SAVE["Checkpoint"] --> MENU["Reia cu revizia curentă"]
+  MENU --> AI["Execută turele de bot rămase"]
+  AI --> TURN["Rândul jucătorului sau scor"]
+```
+
+Restaurarea citește salvarea așa cum a fost înregistrată. **Reia partida** folosește revizia curentă, păstrează identitatea partidei și salvează rezultatul când boții avansează. Un scor încheiat păstrează octeții originali ai salvării.
+
 ## Tipografia acțiunilor de rezultat
 
 Acțiunile scorului au roluri comune dedicate: acțiunile principale folosesc 24 de unități logice, iar cele secundare 21, cu 50% peste rolurile vechi 16/14. Android consumă sp, iar Web rem; mărirea accesibilă se aplică o singură dată.

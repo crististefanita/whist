@@ -36,6 +36,18 @@ test('browser-only input changes preserve native journeys while shared game chan
     'signed-release-auto-game', 'signed-release-bidding']);
 });
 
+test('Reporting test fixture packages leave native flows unchanged while application changes still select consumers', () => {
+  const versions = version => ['jar', 'pom'].map(ext => ['lib/atf-reporting-1.0.0-j' + version + '.' + ext, 'bytes']);
+  const before = new Map(versions(34));
+  const after = new Map(versions(35));
+  const selected = deriveReleaseTestScope(before, after, groups);
+  assert.deepEqual(selected.requiredE2eGroups, []);
+  assert.ok(selected.runComponentGroups.includes('atf-tests'));
+  assert.ok(deriveReleaseTestScope(before, new Map(after).set(bid, 'changed'), groups).requiredE2eGroups.includes('signed-release-bidding'));
+  const unknown = deriveReleaseTestScope(before, new Map(after).set('lib/foreign.jar', 'changed'), groups);
+  assert.deepEqual(unknown.requiredE2eGroups, [...allFlows].sort());
+});
+
 test('only the exact catalog repair policy is verification-only', () => {
   const profile = 'config/atf-catalog-repair-profile.json';
   const known = deriveReleaseTestScope(new Map(), new Map([[profile, 'added']]), groups);

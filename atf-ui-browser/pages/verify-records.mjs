@@ -5,8 +5,9 @@ import { pathToFileURL } from "node:url";
 
 const [site, output, fixturesPath, selection, ...extra] = process.argv.slice(2);
 const scoreResume = "WEB-05-SCORE-RESUME";
-if (!site || !output || !fixturesPath || extra.length || (selection && selection !== scoreResume)) {
-  throw new Error("Expected site, external evidence directory, native fixtures and optional " + scoreResume);
+const turnResume = "WEB-07-BOT-RESUME";
+if (!site || !output || !fixturesPath || extra.length || (selection && ![scoreResume, turnResume].includes(selection))) {
+  throw new Error("Expected site, external evidence directory, native fixtures and optional selection " + [scoreResume, turnResume].join(", "));
 }
 const asset = file => pathToFileURL(join(resolve(site), file)).href;
 const { localTransport } = await import(asset("local-transport.mjs"));
@@ -154,6 +155,43 @@ await check("WEB-04", "Write refusal preserves the game in the current tab",
     assert.ok(settled.view.score);
     assert.equal(stored().checkpoint, durable);
     return { warning: settled.storageIssue, score: settled.view.score.table.rows[0] };
+  });
+
+await check(turnResume, "Resume a native checkpoint with a pending bot bid",
+  "Only the pending bot bids, then control returns to the player and the checkpoint is saved", async () => {
+    const { openingCheckpoint, checkpoint: settledCheckpoint } = fixtures.find(fixture => fixture.seats === 4);
+    const opening = JSON.parse(openingCheckpoint);
+    assert.equal(opening.players[0].bid, null);
+    values.set(key, JSON.stringify({ name: opening.players[0].name, checkpoint: openingCheckpoint }));
+    const first = localTransport();
+    const before = await stateOf(first);
+    const second = localTransport();
+    const stale = await stateOf(second);
+    assert.equal(before.view.seats.find(seat => seat.active).name, "Toma");
+    assert.deepEqual(before.view.actions, []);
+    assert.equal(stored().checkpoint, openingCheckpoint);
+
+    const resume = (browser, state) => browser.request("/api/resume", { revision: state.revision });
+    const after = await resume(first, before);
+    const saved = stored().checkpoint;
+    const resumed = JSON.parse(saved);
+    assert.equal(resumed.players.find(player => player.name === "Toma").bid, 0);
+    assert.equal(resumed.players[0].bid, null);
+    assert.equal(resumed.matchId, opening.matchId);
+    assert.equal(after.view.seats.find(seat => seat.active).name, "Probe");
+    assert.deepEqual(after.view.actions.filter(move => move.key.startsWith("bid:")).map(move => move.key), ["bid:0", "bid:1"]);
+    await assert.rejects(resume(second, stale), { status: 409 });
+    const reopened = localTransport();
+    const human = await stateOf(reopened);
+    assert.deepEqual(await resume(reopened, human), human);
+    assert.equal(stored().checkpoint, saved);
+
+    values.set(key, JSON.stringify({ name: opening.players[0].name, checkpoint: settledCheckpoint }));
+    const settled = await stateOf(reopened);
+    assert.ok(settled.view.score);
+    assert.deepEqual(await resume(reopened, settled), settled);
+    assert.equal(stored().checkpoint, settledCheckpoint);
+    return { previousActor: "Toma", pendingBid: 0, currentActor: "Probe", staleRevision: 409 };
   });
 
 await check(scoreResume, "Named score rows after reopening the native checkpoint",

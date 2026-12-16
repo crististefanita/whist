@@ -57,6 +57,14 @@ final class WhistMatch implements BrowserGame.Match {
         return new WhistMatch(GameCheckpointCodec.fromJson(json), id, seeds);
     }
 
+    boolean resume() {
+        if (actor(game.snapshot()) <= 0) return false;
+        collections.clear();
+        playback.clear();
+        advance(false);
+        return true;
+    }
+
     String checkpoint() {
         return GameCheckpointCodec.encode(game.saveState()).put("matchId", matchId).toString();
     }

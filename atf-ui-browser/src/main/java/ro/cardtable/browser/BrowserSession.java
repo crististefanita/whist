@@ -3,6 +3,7 @@ package ro.cardtable.browser;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 
 /** One in-memory match per browser tab. Refreshes can read the latest accepted revision. */
 final class BrowserSession {
@@ -82,6 +83,17 @@ final class BrowserSession {
         }
         if (profile != null) profile.completedAction(match);
         return response(match.collections(), match.playback());
+    }
+
+    synchronized State resume(long expected, Predicate<BrowserGame.Match> continuation) {
+        checkRevision(expected);
+        if (match == null) throw new IllegalArgumentException("Match unavailable");
+        if (continuation.test(match)) {
+            view = match.view();
+            revision++;
+            if (profile != null) profile.completedAction(match);
+        }
+        return state();
     }
 
     synchronized State rename(long expected, String name) {

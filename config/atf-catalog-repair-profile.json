@@ -510,6 +510,39 @@
         "README.md",
         "release/**"
       ]
+    },
+    "atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest": {
+      "minimalFlowsReconcileHandsAndRejectMatricesOrExcessiveCaptures": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportAudit.java",
+        "atf-test-android/src/main/java/atf/android/process/**",
+        "atf-ui-browser/tests/flow-budget.test.mjs",
+        "atf-ui-browser/tests/flow-budget.mjs",
+        "atf-ui-browser/tests/sanity-plan.mjs",
+        "config/table-sanity-plan.json"
+      ],
+      "surfaceLifecycleRejectsInvalidPagesAndCallbacksAfterDisposal": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportAudit.java",
+        "atf-test-android/src/main/java/atf/android/process/**",
+        "atf-ui-browser/tests/surface-lifecycle.test.mjs",
+        "atf-ui-browser/src/main/web/surface-fit.mjs",
+        "atf-ui-browser/src/main/web/viewport.mjs",
+        "atf-ui-browser/src/main/web/seat-presentation.mjs"
+      ],
+      "nativeContentMeasurementsRejectClippingAndLateOwners": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportAudit.java",
+        "atf-test-android/src/main/java/atf/android/process/**",
+        "atf-ui-browser/tests/native-observation.test.mjs",
+        "atf-ui-browser/tests/native-observation-fixture.mjs",
+        "atf-tests/tools/fixture-process.mjs",
+        "whist-lab-app/card-table-core/**",
+        "whist-lab-app/atf-card-table-ui/**"
+      ]
     }
   },
   "publishedGroups": {
@@ -1485,7 +1518,6 @@
     {
       "owner": "atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest",
       "methods": [
-        "nativeContentMeasurementsRejectClippingAndLateOwners",
         "webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned",
         "mountedCardsAndLayoutOwnersSurvivePhaseAndActorChanges",
         "adaptiveWebMenusKeepTextIndependentOfTheUsableViewport",
@@ -1494,9 +1526,7 @@
         "everySeatAndLegalDealShareOneNativeWebPhaseContract",
         "sharedPhaseOracleRejectsEveryDisplacedOrMissingSeat",
         "dropdownAndScoreTypographyPreserveNativeFactsAndCommandBindings",
-        "surfaceLifecycleRejectsInvalidPagesAndCallbacksAfterDisposal",
         "portableMenuRolesPreserveBothAdapterBaselines",
-        "minimalFlowsReconcileHandsAndRejectMatricesOrExcessiveCaptures",
         "deliveredSiteModulesAndFontsAreAdmittedBeforeBrowserStartup"
       ],
       "inputs": [

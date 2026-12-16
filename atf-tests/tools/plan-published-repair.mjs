@@ -120,6 +120,11 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
   };
   const baseline=parse(readRelease('artifacts/index.json')).currentVersion;
   const adoption=release.has(adoptionPath)?readRelease(adoptionPath):null;
+  const reportingBridge='artifacts/'+baseline+'/reports/diagnostics/live-reconciliation.json';
+  const reportingControl='artifacts/'+baseline+'/reports/diagnostics/reporting-j35/result.json';
+  const reportingAdoption=release.has(reportingBridge) && release.has(reportingControl)
+    ? {bridge:readRelease(reportingBridge).toString('base64'),control:readRelease(reportingControl).toString('base64')}
+    : null;
   const profile=parse(read(catalogRepairProfilePath));
   const policy=parse(read(atfDependencyPolicyPath));
   const classes=[...new Set(atfCollections.flatMap(({classes})=>classes))];
@@ -132,6 +137,8 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
   delete profile.draftCorrection;
   if(adoption) profile.governanceAdoption=adoption.toString('base64');
   else delete profile.governanceAdoption;
+  if(reportingAdoption) profile.reportingAdoption=reportingAdoption;
+  else delete profile.reportingAdoption;
   const selected=new Map();
   for(const collection of atfCollections){
     const {group,suite,classes:declared}=collection;
@@ -147,6 +154,8 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
       && ['LF','CRLF'].some(kind=>digest(applyEol(read(file),{kind}))===oldSource.get(file)));
     for (const file of normalized) before.set(file,after.get(file));
     const diff=changed.filter(file=>!normalized.includes(file)).sort();
+    const reportingChanged=diff.includes('lib/atf-reporting-1.0.0-j34.jar')
+      && diff.includes('lib/atf-reporting-1.0.0-j35.jar');
     const affected=new Map(declared.map(owner=>[owner,reviewedOwnerInputs(model,owner,before,after,diff)]));
     const methodReviews=new Map(reviewPublishedMethods(overrides,before,after).map(row=>[row.owner+'#'+row.method,row.changed]));
     if(declared.includes(corpusOwner)) {
@@ -166,6 +175,8 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
       const key=owner+'#'+method;
       const reviewed=methodReviews.get(key);
       const changes=[...(reviewed??affected.get(declaration))];
+      // The certified package switch admits only methods with reviewed, byte-checked inputs.
+      if(reportingChanged && !reviewed) changes.push('lib/atf-reporting-1.0.0-j35.jar');
       const declarationPath='atf-tests/src/test/java/'+declaration.replaceAll('.','/')+'.java';
       if(diff.includes(declarationPath)&&!changes.includes(declarationPath)) changes.push(declarationPath);
       // These catalog readers inspect package coordinates, even though no JVM imports expose that input.

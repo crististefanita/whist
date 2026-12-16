@@ -69,6 +69,42 @@ test('a published origin admits the verified governance kit adoption and rejects
   assert.throws(verify,/PUBLISHED_GOVERNANCE_ADOPTION/);
 });
 
+test('a Reporting adoption admits sealed consumer evidence and refuses a different package or receipt', () => {
+  const json = value => Buffer.from(JSON.stringify(value));
+  const version = '0.32.0';
+  const base = 'artifacts/' + version + '/reports/';
+  const row = build => ({path:'lib/atf-reporting-1.0.0-j' + build + '.jar', sha256:digest('jar' + build)});
+  const [before, after] = [row(34), row(35)];
+  const pom = after.path.replace('.jar','.pom');
+  const sourceSet = new Map([[after.path,after.sha256],[pom,digest('pom')]]);
+  const suite = 'atf.tests.suites.components.AtfDocumentationComponentSuite';
+  const rules = {'atf.tests.Fixture':{reuse:['isolated'],affected:[]}};
+  const prior = {sourceFingerprint:digest('source'),releaseFingerprint:digest('release'),includeReleasePayload:true,libraries:[before]};
+  const current = {releaseFingerprint:digest('candidate'),includeReleasePayload:true,libraries:[after]};
+  const original = {suite,sourceContext:prior,invocations:[{id:'one',outcome:'PASS'}]};
+  const checkpointSha256 = digest(json(original));
+  const reportSha256 = digest('report');
+  const seal = json({status:'PASS',schemaVersion:1,collections:[{group:'atf-tests-documentation',invocations:1,checkpointSha256,reportSha256}]});
+  const control = json({kind:'WHIST_REPORTING_J35_LIVE_INTEGRATION',status:'PASS',sourceCommit:'merge',tests:41,reports:Array(6).fill({})});
+  const bridge = json({kind:'WHIST_LIVE_RECONCILIATION',status:'PASS',editions:{en:{target:'merge'}},reporting:{tests:41,
+    proofSha256:digest(control),package:{jar:after.path,pom,jarSha256:after.sha256,pomSha256:sourceSet.get(pom)}}});
+  const releaseInputs = new Map([['artifacts/index.json',digest('index')],[base+'component/invocation-originals.json',digest(seal)],
+    [base+'diagnostics/live-reconciliation.json',digest(bridge)],[base+'diagnostics/reporting-j35/result.json',digest(control)]]);
+  const review = {schemaVersion:1,baselineVersion:version,previousSourceSha256:prior.sourceFingerprint,
+    previousReleaseSha256:prior.releaseFingerprint,currentReleaseSha256:current.releaseFingerprint,
+    currentSourceSeal:publishedSourceSeal(sourceSet),checkpointSha256,reportSha256,rules};
+  const bytes = json({schemaVersion:1,suite,rules,closureSha256:catalogRepairClosure(sourceSet),publishedRotation:review,
+    reportingAdoption:{bridge:bridge.toString('base64'),control:control.toString('base64')}});
+  sourceSet.set(catalogRepairProfilePath,digest(bytes));
+  const verify = () => readPublishedRotation(bytes, original, {sourceSet,releaseInputs,provenance:{value:current}},checkpointSha256,reportSha256,seal);
+  assert.deepEqual(verify().rules,rules);
+  current.libraries = [after,{path:'lib/foreign.jar',sha256:digest('foreign')}];
+  assert.throws(verify,/PUBLISHED_LIBRARIES/);
+  current.libraries = [after];
+  releaseInputs.set(base+'diagnostics/reporting-j35/result.json',digest('another receipt'));
+  assert.throws(verify,/PUBLISHED_REPORTING_ADOPTION/);
+});
+
 test('a published rotation admits only original evidence and the reviewed invocation decisions',async ()=>{
   const json=value=>Buffer.from(JSON.stringify(value));
   const hash=value=>digest(value);
@@ -76,8 +112,8 @@ test('a published rotation admits only original evidence and the reviewed invoca
   const owner='atf.tests.Fixture';
   const id=name=>'[engine:junit-jupiter]/[class:'+owner+']/[method:'+name+'()]';
   const invocations=['fixture','readsCatalog','failed'].map(name=>({id:id(name),outcome:name==='failed'?'FAIL':'PASS'}));
-  const previous={sourceFingerprint:hash('old source'),releaseFingerprint:hash('old catalog'),includeReleasePayload:true};
-  const current={releaseFingerprint:hash('rotated catalog'),includeReleasePayload:true};
+  const previous={sourceFingerprint:hash('old source'),releaseFingerprint:hash('old catalog'),includeReleasePayload:true,libraries:[]};
+  const current={releaseFingerprint:hash('rotated catalog'),includeReleasePayload:true,libraries:[]};
   const files=new Map([
     ['README.md',hash('reviewed editorial content')],
     ['fixture.java',hash('reviewed fixture')],

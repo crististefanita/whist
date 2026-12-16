@@ -585,3 +585,4 @@ Proba browser verifică răspunsurile HTTP și geometria randată în aceeași r
 - Planul de release selectează fluxurile native din diff-ul sursei semnate. Modificările motorului comun selectează consumatorii nativi.
 - Adaptorul browser are calificare proprie. Workflow-ul de structură a bibliotecilor intră în calificarea GitHub.
 - LangGraph compară planul, recipisa și proveniența. O dovadă admisă își păstrează ruta la reluare. O dovadă lipsă sau neconformă revine la producătorul afectat. [Contractul reutilizării](ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă)
+- La o corecție Pages, proba motorului compilat acoperă reluarea înaintea probei APK–Chrome. Verdictul RAG folosește selecția Android calculată din diff, iar dosarul păstrează observațiile pereche în scopul lor declarat. [Fluxul Pages](../../platform/ATF_BrowserPresentation.md)

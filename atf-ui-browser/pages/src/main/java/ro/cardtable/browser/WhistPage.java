@@ -60,13 +60,17 @@ public final class WhistPage {
                 case "/api/layout" -> BrowserGeometry.measure(game, parameters(input));
                 case "/api/start" -> session.start(game, revision, parameters(input));
                 case "/api/action" -> session.act(revision, input.optString("action"));
+                case "/api/resume" -> session.resume(revision, game::resume);
                 case "/api/hand-feedback" -> session.handFeedback(revision, parameters(input));
                 case "/api/profile" -> session.rename(revision, input.optString("name"));
                 case "/api/language" -> session.language(revision, input.optString("language"));
                 case "/api/notice" -> session.dismissNotice(revision);
                 default -> throw new IllegalArgumentException("Unsupported operation");
             };
-            if (persist && (path.equals("/api/start") || path.equals("/api/action") || path.equals("/api/profile"))) {
+            boolean resumed = path.equals("/api/resume") && result instanceof BrowserSession.State state
+                    && state.revision() != revision;
+            if (persist && (path.equals("/api/start") || path.equals("/api/action")
+                    || resumed || path.equals("/api/profile"))) {
                 var match = session.match();
                 checkpoint = match == null ? null : game.checkpoint(match);
             }

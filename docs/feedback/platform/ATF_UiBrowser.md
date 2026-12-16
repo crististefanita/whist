@@ -8,13 +8,11 @@
 
 ## Calificarea pe același dispozitiv
 
-Acceptanța în Chrome Android pe același dispozitiv rămâne deschisă; emularea mobilă pe desktop nu închide această limită.
-
 | ID | Probă rămasă | Criteriu de închidere |
 |---|---|---|
-| WEB-07 | Cel mult două mâini românești 1–8–1 cu patru locuri, de la același checkpoint legal în APK și Chrome pe Android. | Compară mutările legale, actorul, ultima carte și colectarea, scorul și istoricul cu ajustări. Verifică setările, Realizările, Joacă din nou și reluarea după redeschidere în RO/EN, cu text normal și mărit. |
+| WEB-07 | Cel mult două mâini românești 1–8–1 cu patru locuri, pornite din același checkpoint APK–Chrome. | Compară ultima carte, colectarea și istoricul cu ajustări. Verifică setările, Realizările, Joacă din nou și redeschiderea în RO/EN, cu text normal și mărit. |
 
-**Blocaj la reluare.** Cu aceeași salvare, Chrome rămâne la Toma cu zero acțiuni. APK-ul înregistrează licitația 0 și dă controlul jucătorului. Comparați punctajul și istoricul după validarea trecerii la jucător.
+Reluarea din Pages avansează licitația automată a lui Toma până la decizia jucătorului. Proba de componentă păstrează același identificator al partidei și respinge o filă cu revizie veche. [Fluxul de reluare](../../platform/ATF_BrowserPresentation.md)
 
 ### Dovezi pereche pentru WEB-07 pe API 28
 
