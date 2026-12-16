@@ -585,3 +585,4 @@ The browser probe checks HTTP responses and rendered geometry in the same run. B
 - The release plan selects native flows from the signed source diff. Shared game-core changes select their native consumers.
 - Browser adapters have their own qualification. The pinned library-layout workflow routes to GitHub governance.
 - LangGraph compares the plan, execution receipt and provenance. Admitted evidence keeps its route on resume. Missing or mismatched evidence returns to the affected producer. [Reuse contract](ATF_ReleaseEvidence.md#re-use-of-component-evidence)
+- For a Pages fix, the compiled engine probe covers Resume before APK–Chrome qualification. The RAG verdict uses the Android selection calculated from the diff. The dossier retains the paired observations within their declared scope. [Pages flow](../../platform/ATF_BrowserPresentation.md)

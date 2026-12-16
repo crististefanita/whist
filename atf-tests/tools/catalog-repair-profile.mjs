@@ -92,7 +92,7 @@ export function readPublishedRotation(bytes, original, source, checkpointSha256,
       || typeof checkpointSha256!=='string' || typeof reportSha256!=='string')
     throw Error('COMPONENT_PUBLISHED_DOCUMENTATION_BINDING');
   const release=source.releaseInputs instanceof Map ? source.releaseInputs : componentInputMap(source.releaseInputs?.value);
-  verifyPublishedLibraries(prior.libraries,current.libraries,document.governanceAdoption,source.sourceSet,release);
+  verifyPublishedLibraries(prior.libraries,current.libraries,document,source.sourceSet,release,review.baselineVersion);
   const originals=review.originals??'invocation-originals';
   if(!['invocation-originals','invocation-inherited'].includes(originals)) throw Error('COMPONENT_PUBLISHED_ORIGINALS_KIND');
   const sealPath=catalogPrefix(catalogPathOf(release))+review.baselineVersion+'/reports/component/'+originals+'.json';
@@ -109,15 +109,22 @@ export function readPublishedRotation(bytes, original, source, checkpointSha256,
   return {suite:reviewedSuite,rules:review.rules};
 }
 
-function verifyPublishedLibraries(before,after,encoded,inputs,release) {
+function verifyPublishedLibraries(before,after,document,inputs,release,baseline) {
   const rowsEqual=(left,right)=>Array.isArray(left) && Array.isArray(right)
     && isDeepStrictEqual(left.map(row=>({...row})),right.map(row=>({...row})));
   if(rowsEqual(before,after)) return;
+  const oldJar='lib/atf-reporting-1.0.0-j34.jar', newReporting='lib/atf-reporting-1.0.0-j35.jar';
+  if(Array.isArray(before) && Array.isArray(after) && before.filter(row=>row.path===oldJar).length===1
+      && after.filter(row=>row.path===newReporting).length===1
+      && rowsEqual(before.filter(row=>row.path!==oldJar),after.filter(row=>row.path!==newReporting))) {
+    verifyReportingAdoption(document.reportingAdoption,baseline,after.find(row=>row.path===newReporting),inputs,release);
+    return;
+  }
   const kit=row=>/^lib\/atf-governance-kit-1\.0\.0-g\d+\.jar$/u.test(row?.path??'');
   if(!Array.isArray(before) || !Array.isArray(after) || before.filter(kit).length!==1 || after.filter(kit).length!==1
       || !rowsEqual(before.filter(row=>!kit(row)),after.filter(row=>!kit(row))))
     throw Error('COMPONENT_PUBLISHED_LIBRARIES');
-  const proof=Buffer.from(encoded??'','base64');
+  const proof=Buffer.from(document.governanceAdoption??'','base64');
   if(digest(proof)!==release.get('artifacts/governance-legend-adoption/verification.json'))
     throw Error('COMPONENT_PUBLISHED_GOVERNANCE_ADOPTION');
   const adoption=JSON.parse(proof), selected=after.find(kit);
@@ -126,6 +133,27 @@ function verifyPublishedLibraries(before,after,encoded,inputs,release) {
       || !(adoption.editions?.main_RO?.cases>0) || adoption.package?.jar!==jar || adoption.package?.pom!==pom
       || adoption.package.jarSha256!==sha256 || inputs.get(jar)!==sha256 || adoption.package.pomSha256!==inputs.get(pom))
     throw Error('COMPONENT_PUBLISHED_GOVERNANCE_ADOPTION');
+}
+
+function verifyReportingAdoption(proof,baseline,selected,inputs,release) {
+  function verified(file, encoded) {
+    const bytes=Buffer.from(encoded??'','base64');
+    if(digest(bytes)!==release.get('artifacts/'+baseline+'/reports/diagnostics/'+file))
+      throw Error('COMPONENT_PUBLISHED_REPORTING_ADOPTION: '+file);
+    return JSON.parse(bytes);
+  }
+  const bridge=verified('live-reconciliation.json',proof?.bridge);
+  const control=verified('reporting-j35/result.json',proof?.control);
+  const {path:jar,sha256}=selected, pom=jar.replace(/\.jar$/u,'.pom');
+  const pair=bridge.reporting?.package;
+  if(bridge.kind!=='WHIST_LIVE_RECONCILIATION' || bridge.status!=='PASS'
+      || control.kind!=='WHIST_REPORTING_J35_LIVE_INTEGRATION' || control.status!=='PASS'
+      || control.sourceCommit!==bridge.editions?.en?.target || control.tests!==bridge.reporting?.tests
+      || !Number.isSafeInteger(control.tests) || control.tests<1 || control.reports?.length!==6
+      || pair?.jar!==jar || pair?.pom!==pom || pair?.jarSha256!==sha256
+      || inputs.get(jar)!==sha256 || !/^[a-f0-9]{64}$/u.test(pair?.pomSha256??'') || inputs.get(pom)!==pair.pomSha256
+      || bridge.reporting.proofSha256!==digest(Buffer.from(proof.control,'base64')))
+    throw Error('COMPONENT_PUBLISHED_REPORTING_ADOPTION: qualification');
 }
 
 export function readDraftCorrection(bytes, original, source, checkpointSha256, reportSha256, previousInventory, changes, group) {

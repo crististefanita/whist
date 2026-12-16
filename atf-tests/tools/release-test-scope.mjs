@@ -29,6 +29,8 @@ const rules = [
   ['player-names', /^whist-lab-app\/card-table-names\/src\/main\//, [profile, display]]
 ];
 
+// Reporting is a test-audit fixture dependency. Changes to the APK build or scenarios have their own rules.
+const reportingTestPackage = /^lib\/atf-reporting-1\.0\.0-j\d+\.(?:jar|pom)$/u;
 const nonProduct = /^(?:atf-validation\/|atf-tests\/|atf-test-android\/|release-tools\/|ios\/|whist-lab-app\/(?:ai-lab|ios-bridge|test-audit|algorithm-build)\/|whist-lab-app\/[^/]+\/src\/(?:test|unitTest|testFixtures|androidTest|rasterTest)\/|\.github\/|\.atf-signing\/)/;
 const testConfiguration = /^config\/(?:report-producers\.json|native-storage-components\.json|table-sanity-plan\.json|atf-governance-policy\.json|atf-test-suites\.json|atf-catalog-repair-profile\.json|atf-component-(?:collections|dependencies|reader-seals)\.json|documentation-editions\.json|gradle-(?:app|audit)-collections\.properties|test-collections\.json)$/;
 const testLaunchers = /^scripts\/(?:AtfLocalPaths\.ps1|AtfSigningSourcePolicy\.ps1|AtfFileDigest\.ps1|Get-AtfSourceInputs\.ps1|Copy-AtfSourceInputs\.ps1|AtfQualificationSnapshot\.ps1|AtfComponentJvm\.ps1|AtfTestChangeAdmission\.ps1|AtfComponentResume\.ps1|AtfComponentMaven\.ps1|AtfCompilerIdentity\.ps1|AtfComponentMavenReuse\.ps1|AtfQualificationTiming\.ps1|Measure-AtfReleaseCommand\.ps1|AtfAndroidMaven\.ps1|AtfAndroidPackageRegistration\.ps1|AtfAndroidUserReadiness\.ps1|AtfAndroidUserOwnership\.ps1|AtfDeviceLease\.ps1|Invoke-AtfAndroidDisposableUser\.ps1|check-android-release-device\.ps1|export-card-table-ui\.ps1|run-(?:atf-governance|component-suites|whist-collection|whist-responsive-sanity|whist-signed-e2e)\.ps1)$/;
@@ -43,7 +45,7 @@ function classify(file, metadataOnly, hasRulesComponents) {
     const projected = file.replace(/^whist-lab-app\/whist-presentation\//, 'whist-lab-app/app/');
     if (pattern.test(projected)) return {rule, e2eGroups};
   }
-  if (file === 'pom.xml' || governanceKitPackage(file) || file === libraryProvenanceInventory
+  if (file === 'pom.xml' || governanceKitPackage(file) || reportingTestPackage.test(file) || file === libraryProvenanceInventory
       || nonProduct.test(file) || testConfiguration.test(file) || testLaunchers.test(file)
       || file === 'scripts/AtfLauncherCapabilities.ps1' || file === 'scripts/AtfComponentSelection.ps1'
       || file === android + 'gradle/component-audit.gradle'

@@ -24,7 +24,14 @@ class WhistRecordsFixture {
                 if (hand < seats + 5) game.startNextHand();
             }
             String checkpoint = GameCheckpointCodec.encode(game.saveState()).put("matchId", "series-" + seats).toString();
-            fixtures.put(new JSONObject().put("seats", seats).put("checkpoint", checkpoint));
+            var fixture = new JSONObject().put("seats", seats).put("checkpoint", checkpoint);
+            if (seats == 4) {
+                var opening = GameSession.newGame(new GameConfig(seats, GameMode.ROMANIAN_WHIST,
+                        AiDifficulty.NORMAL, 202612150912L, true, 10, 5), "Probe");
+                fixture.put("openingCheckpoint", GameCheckpointCodec.encode(opening.saveState())
+                        .put("matchId", "0ea96947-f9e2-439c-ab7d-202612150012").toString());
+            }
+            fixtures.put(fixture);
         }
         System.out.println(fixtures);
     }

@@ -196,6 +196,8 @@ flowchart LR
 
 <a id="post-publication-component-provenance"></a>
 
+A Reporting package change admits **reviewed methods** only after checking the archived live reconciliation, consumer control and JAR/POM hashes. Methods with changed inputs run. Methods without a reviewed input set run across this package change.
+
 ### Component provenance after publication
 
 - Evaluate component reuse with the dependency providers, policy and reader seals from the qualified source snapshot. Verify their bytes against the qualified source inventory before admitting the original receipts and reports.

@@ -46,6 +46,8 @@ public final class WhistBrowser implements BrowserGame {
 
     public Match restore(String checkpoint) { return WhistMatch.restore(checkpoint, seeds); }
 
+    public boolean resume(Match match) { return ((WhistMatch) match).resume(); }
+
     public String checkpoint(Match match) { return ((WhistMatch) match).checkpoint(); }
 
     private WhistBrowser(LongSupplier seeds, Path storage) {

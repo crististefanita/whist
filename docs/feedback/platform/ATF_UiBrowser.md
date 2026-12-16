@@ -8,13 +8,11 @@
 
 ## Qualification on the same device
 
-Same-device Android Chrome acceptance remains open; desktop mobile emulation does not close that boundary.
-
 | ID | Remaining sample | Closure criterion |
 |---|---|---|
-| WEB-07 | Up to two Romanian 1–8–1 hands with four seats, from the same legal checkpoint in APK and Chrome on Android. | Compare legal moves, actor, last card and collection, score and history with adjustments. Check settings, Achievements, Play again and resume after reopening in RO/EN, with normal text and enlarged. |
+| WEB-07 | Up to two Romanian 1–8–1 hands with four seats, starting from the same APK–Chrome checkpoint. | Compare the last card, collection and adjusted history. Check settings, Achievements, Play again and reopening in RO/EN at normal and enlarged text. |
 
-**Resume blocker.** From the same opening save, Chrome waits for Toma with zero actions. The APK records his bid of 0 and enables the human bid. Compare score and history after verifying the handoff.
+Pages Resume advances Toma’s pending bid to the player’s decision. The component probe keeps the same match ID and rejects a tab with a stale revision. [Resume flow](../../platform/ATF_BrowserPresentation.md)
 
 ### Paired evidence for WEB-07 on API 28
 

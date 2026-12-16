@@ -121,7 +121,7 @@ final class CatalogNavigationRepair {
         validateRules(rules);
         var releaseInputs = SourceRepairSelection.inventory(inventory.resolveSibling("release-inputs.json"),
                 current.path("releaseFingerprint").asText(),json);
-        verifyPublishedLibraries(previous,current,document,inputs,releaseInputs,json);
+        verifyPublishedLibraries(previous,current,document,inputs,releaseInputs,review.path("baselineVersion").asText(),json);
         String catalog = SourceRepairSelection.verifiedSource(root,"artifacts/index.json",releaseInputs.get("artifacts/index.json"));
         String version = review.path("baselineVersion").asText();
         if (!version.matches("0\\.\\d+\\.\\d+") || !json.readTree(catalog).path("currentVersion").asText().equals(version)) {
@@ -148,11 +148,21 @@ final class CatalogNavigationRepair {
     }
 
     private static void verifyPublishedLibraries(JsonNode previous, JsonNode current, JsonNode profile,
-            Map<String,String> inputs, Map<String,String> releaseInputs, ObjectMapper json) throws IOException {
+            Map<String,String> inputs, Map<String,String> releaseInputs, String baseline, ObjectMapper json) throws IOException {
         var old = previous.path("libraries");
         var fresh = current.path("libraries");
         if (!old.isArray() || !fresh.isArray()) throw InvocationRecovery.invalid("SOURCE", "libraries");
         if (old.equals(fresh)) return;
+        String oldReporting = "lib/atf-reporting-1.0.0-j34.jar", reporting = "lib/atf-reporting-1.0.0-j35.jar";
+        var older = new ArrayList<JsonNode>(); var newer = new ArrayList<JsonNode>();
+        old.forEach(library -> { if (!oldReporting.equals(library.path("path").asText())) older.add(library); });
+        fresh.forEach(library -> { if (!reporting.equals(library.path("path").asText())) newer.add(library); });
+        if (older.size() == old.size()-1 && newer.size() == fresh.size()-1 && older.equals(newer)) {
+            var selected = java.util.stream.StreamSupport.stream(fresh.spliterator(),false)
+                    .filter(library -> reporting.equals(library.path("path").asText())).findFirst().orElseThrow();
+            verifyReportingAdoption(profile.path("reportingAdoption"),baseline,selected,inputs,releaseInputs,json);
+            return;
+        }
         var olderKit = new ArrayList<JsonNode>(); var newerKit = new ArrayList<JsonNode>();
         var olderOthers = new ArrayList<JsonNode>(); var newerOthers = new ArrayList<JsonNode>();
         old.forEach(library -> (isGovernanceKit(library) ? olderKit : olderOthers).add(library));
@@ -176,6 +186,39 @@ final class CatalogNavigationRepair {
                 || !kit.path("jarSha256").asText().equals(inputs.get(jar))
                 || !kit.path("pomSha256").asText().equals(inputs.get(pom)))
             throw InvocationRecovery.invalid("PUBLISHED_GOVERNANCE_ADOPTION", "package");
+    }
+
+    private static void verifyReportingAdoption(JsonNode proof, String baseline, JsonNode selected,
+            Map<String,String> inputs, Map<String,String> releaseInputs, ObjectMapper json) throws IOException {
+        String prefix = "artifacts/" + baseline + "/reports/diagnostics/";
+        byte[] bridgeBytes, controlBytes;
+        try {
+            bridgeBytes = Base64.getDecoder().decode(proof.path("bridge").asText());
+            controlBytes = Base64.getDecoder().decode(proof.path("control").asText());
+        } catch (IllegalArgumentException ex) {
+            throw InvocationRecovery.invalid("PUBLISHED_REPORTING_ADOPTION", "base64");
+        }
+        String controlSha = ComponentCaptureJournal.sha256(controlBytes);
+        if (!ComponentCaptureJournal.sha256(bridgeBytes).equals(releaseInputs.get(prefix+"live-reconciliation.json"))
+                || !controlSha.equals(releaseInputs.get(prefix+"reporting-j35/result.json")))
+            throw InvocationRecovery.invalid("PUBLISHED_REPORTING_ADOPTION", "receipts");
+        var bridge = json.readTree(bridgeBytes);
+        var control = json.readTree(controlBytes);
+        var verified = bridge.path("reporting");
+        var pair = verified.path("package");
+        String jar = selected.path("path").asText(), pom = jar.replaceFirst("\\.jar$", ".pom");
+        if (!bridge.path("kind").asText().equals("WHIST_LIVE_RECONCILIATION")
+                || !bridge.path("status").asText().equals("PASS")
+                || !control.path("kind").asText().equals("WHIST_REPORTING_J35_LIVE_INTEGRATION")
+                || !control.path("status").asText().equals("PASS")
+                || !control.path("sourceCommit").asText().equals(bridge.path("editions").path("en").path("target").asText())
+                || control.path("tests").asInt() <= 0 || control.path("tests").asDouble() != verified.path("tests").asInt()
+                || control.path("reports").size() != 6 || !controlSha.equals(verified.path("proofSha256").asText())
+                || !jar.equals(pair.path("jar").asText()) || !pom.equals(pair.path("pom").asText())
+                || !selected.path("sha256").equals(pair.path("jarSha256"))
+                || !pair.path("jarSha256").asText().equals(inputs.get(jar))
+                || !pair.path("pomSha256").asText().equals(inputs.get(pom)))
+            throw InvocationRecovery.invalid("PUBLISHED_REPORTING_ADOPTION", "qualification");
     }
 
     private static boolean isGovernanceKit(JsonNode library) {

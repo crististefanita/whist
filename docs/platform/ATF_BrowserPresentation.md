@@ -209,6 +209,17 @@ The trump tile loads a local subset of Noto Sans Symbols 2 containing the four s
 - Browser teardown requests a graceful exit and waits for the owned process. Profile cleanup is asynchronous with bounded retries so Windows handle release can finish before directory removal.
 
 
+### Resuming a saved Web match
+
+```mermaid
+flowchart LR
+  SAVE["Checkpoint"] --> MENU["Resume with current revision"]
+  MENU --> AI["Apply pending bot turns"]
+  AI --> TURN["Human turn or score"]
+```
+
+The restore operation reads the checkpoint as saved. **Resume** uses the current revision, keeps the match ID and persists the result only when pending bots advance. A settled score keeps the original checkpoint bytes.
+
 ## Result action typography
 
 Score actions have dedicated shared roles: primary actions use 24 logical units and secondary actions use 21, a 50% increase over the legacy 16/14 roles. Android consumes sp and Web consumes rem; user accessibility scaling applies once.

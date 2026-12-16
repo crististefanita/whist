@@ -310,7 +310,8 @@ function menu() {
     home.append(title, languagePicker(),
       button(copy("name", "Numele tău") + ": " + state.profile.name, () => profileDialogs.edit(state.profile.name), "quiet"),
       button(copy("newGame", "Joc nou"), menuSetup, "primary"));
-    const resume = button(copy("resume", "Reia partida"), render);
+    const resume = button(copy("resume", "Reia partida"),
+      transport.resumeOnHome ? () => issue("/api/resume", {}) : render);
     resume.disabled = !state.view;
     home.append(resume,
       button(copy("ranking", "Clasamente"), showRankings, "quiet"),
