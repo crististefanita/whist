@@ -14,7 +14,7 @@ Reporting publishes the caller's data, comparisons, and verdict to Extent/fallba
 
 ## Reporting package adopted here
 
-The [Reporting adoption dossier](../release/reporting-j35/README.md) identifies the JAR/POM selected by the build and the native Whist checks.
+The [Reporting adoption dossier](https://github.com/crististefanita/whist/blob/3ab3d49a142834d82ab8e667b1b52b547be06099/artifacts/0.32.0/reports/diagnostics/live-reconciliation.json) identifies the JAR/POM selected by the build and the native Whist checks.
 
 The [previous consumer qualification](../artifacts/reporting-adoption/README.md) records its original package and test evidence.
 

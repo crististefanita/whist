@@ -213,12 +213,18 @@ The trump tile loads a local subset of Noto Sans Symbols 2 containing the four s
 
 ```mermaid
 flowchart LR
-  SAVE["Checkpoint"] --> MENU["Resume with current revision"]
-  MENU --> AI["Apply pending bot turns"]
-  AI --> TURN["Human turn or score"]
+  SAVE["Checkpoint"] -->|loads the save| MENU["Resume with current revision"]
+  MENU -->|starts continuation| AI["Apply pending bot turns"]
+  AI -->|hands back control| TURN["Human turn or score"]
 ```
 
-The restore operation reads the checkpoint as saved. **Resume** uses the current revision, keeps the match ID and persists the result only when pending bots advance. A settled score keeps the original checkpoint bytes.
+<details>
+<summary><strong>Legend — resumption in Pages</strong></summary>
+
+- Restore reads the existing checkpoint. **Resume** checks the tab revision and preserves the match ID.
+- Pages writes only when bots advance. A settled score keeps the original checkpoint bytes.
+
+</details>
 
 ## Result action typography
 

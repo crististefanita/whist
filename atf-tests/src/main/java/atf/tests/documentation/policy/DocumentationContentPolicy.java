@@ -23,6 +23,9 @@ public final class DocumentationContentPolicy {
     private static final Pattern HISTORICAL_VERIFICATION = Pattern.compile("ATF_Reporting_J[0-9]+_Verification\\.md");
     private static final Pattern PROJECT_IDENTIFIER = Pattern.compile("(?i)\\b(?:atf[_-]j[0-9]+|J[0-9]+)\\b");
 
+    private static final Pattern REPORTING_CONTROL_LINK = Pattern.compile(
+            "\\]\\((diagnostics/reporting-(j\\d+)/result\\.json)\\)");
+
     public record Context(String repository, ApkDownloadTarget advertised, String language) {
         public static Context load(Path root) throws IOException {
             ObjectMapper mapper = new ObjectMapper();
@@ -63,8 +66,9 @@ public final class DocumentationContentPolicy {
         String source = String.join("\n", lines);
         boolean english = context.language().equals("en");
         boolean ownerGuide = DocumentationInventory.isReadme(file) || DocumentationInventory.isLibraryGuide(root, file);
+        boolean reportIndex = DocumentationInventory.isReleaseReportIndex(root, file);
         int foreignLine = DocumentationLanguageRules.firstForeignLine(source, context.language());
-        if (foreignLine > 0 && !DocumentationInventory.isReleaseReportIndex(root, file)) {
+        if (foreignLine > 0 && !reportIndex) {
             String required = english ? "English" : "Romanian";
             violations.add(violation(ownerGuide ? "DOC-README-LANGUAGE" : "DOC-DOCUMENT-LANGUAGE", root, file, foreignLine,
                     "document contains prose outside " + required,
@@ -74,9 +78,28 @@ public final class DocumentationContentPolicy {
         String relative = root.relativize(file).toString().replace('\\', '/');
         String prose = historicalReleaseProse(relative, publicReleaseProse(deploymentProse(librarySourceProse(relative, source)), context.repository(), context.advertised()),
                 context.repository());
+        if (reportIndex) prose = reportingControlMetadata(file, prose);
         if (PROJECT_IDENTIFIER.matcher(prose).find())
             violations.add(violation("DOC-PROJECT-IDENTIFIER", root, file, 1, "prose contains an external project identifier",
                     "documentation refers to local contracts", "name the owning contract and link to its stable documentation"));
+    }
+
+    /** A linked, passed local Reporting receipt identifies a package version in a sealed report index. */
+    private static String reportingControlMetadata(Path index, String source) throws IOException {
+        var links = REPORTING_CONTROL_LINK.matcher(source);
+        String prose = source;
+        while (links.find()) {
+            String version = links.group(2);
+            Path receipt = index.getParent().resolve(links.group(1));
+            if (!Files.isRegularFile(receipt)) continue;
+            var proof = new ObjectMapper().readTree(receipt.toFile());
+            String kind = "WHIST_REPORTING_" + version.toUpperCase(java.util.Locale.ROOT) + "_LIVE_INTEGRATION";
+            if (proof.path("status").asText().equals("PASS") && proof.path("kind").asText().equals(kind)) {
+                prose = prose.replaceAll("\\bReporting " + version + "\\b", "Reporting <package-version>")
+                        .replace("](" + links.group(1) + ")", "](<reporting-control>)");
+            }
+        }
+        return prose;
     }
 
     /** Stable publication URIs of the declared project are technical data. Link labels remain prose. */

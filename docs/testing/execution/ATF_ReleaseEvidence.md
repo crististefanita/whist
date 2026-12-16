@@ -196,7 +196,11 @@ flowchart LR
 
 <a id="post-publication-component-provenance"></a>
 
-A Reporting package change admits **reviewed methods** only after checking the archived live reconciliation, consumer control and JAR/POM hashes. Methods with changed inputs run. Methods without a reviewed input set run across this package change. A Reporting-only pin refreshes the Maven reporting consumers and the Gradle test-audit fixture. The renderer-neutral validation collection can carry its unchanged evidence.
+- A Reporting package change admits **reviewed methods** only after checking the archived live reconciliation, consumer control and JAR/POM hashes.
+- Methods with changed inputs run.
+- Methods without a reviewed input set run across this package change.
+- A Reporting-only pin refreshes the Maven reporting consumers and the Gradle test-audit fixture.
+- The renderer-neutral validation collection can carry its unchanged evidence.
 
 ### Component provenance after publication
 
