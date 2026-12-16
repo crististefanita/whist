@@ -14,6 +14,8 @@ Acceptanța în Chrome Android pe același dispozitiv rămâne deschisă; emular
 |---|---|---|
 | WEB-07 | Cel mult două mâini românești 1–8–1 cu patru locuri, de la același checkpoint legal în APK și Chrome pe Android. | Compară mutările legale, actorul, ultima carte și colectarea, scorul și istoricul cu ajustări. Verifică setările, Realizările, Joacă din nou și reluarea după redeschidere în RO/EN, cu text normal și mărit. |
 
+**Blocaj la reluare.** Cu aceeași salvare, Chrome rămâne la Toma cu zero acțiuni. APK-ul înregistrează licitația 0 și dă controlul jucătorului. Comparați punctajul și istoricul după validarea trecerii la jucător.
+
 ### Dovezi pereche pentru WEB-07 pe API 28
 
 | Pas | Dovadă de păstrat |
