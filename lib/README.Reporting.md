@@ -14,9 +14,9 @@ Reporting publishes the caller's data, comparisons, and verdict to Extent/fallba
 
 ## Reporting package adopted here
 
-The JAR and POM ship together. The [consumer receipt](../artifacts/reporting-adoption/verification.json) records the version, source, digests and checks against the package.
+The [Reporting adoption dossier](../release/reporting-j35/README.md) identifies the JAR/POM selected by the build and the native Whist checks.
 
-The [adoption dossier](../artifacts/reporting-adoption/README.md) describes the verification scope.
+The [previous consumer qualification](../artifacts/reporting-adoption/README.md) records its original package and test evidence.
 
 ## Minimal example
 
