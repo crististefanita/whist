@@ -31,6 +31,8 @@ final class CatalogNavigationRepair {
             "atf-tests/tools/catalog-repair-profile.mjs",
             "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
             "docs/platform/ATF_BrowserPresentation.md",
+            "docs/testing/execution/ATF_QualificationExecution.md",
+            "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
             "lib/README.Reporting.md",
             "docs/governance/ATF_TestChangesBaseline.md");
 

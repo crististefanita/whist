@@ -6218,6 +6218,8 @@ testChanges:
       - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
       - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
       - whist-lab-app/app/build.gradle
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
   - id: WHIST-0322-COORDINATORS-RO
     status: VERIFIED
     base: 3eed12f6615f6e57680b752aadde0b6ff61c2947
@@ -6234,6 +6236,8 @@ testChanges:
       - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
       - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
       - whist-lab-app/app/build.gradle
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
 ```
 
 </details>

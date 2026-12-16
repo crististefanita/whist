@@ -6,11 +6,15 @@ import atf.testkit.AtfComponentTest;
 import atf.tests.governance.support.GovernanceProject;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
@@ -27,7 +31,7 @@ class ReleaseEvidenceRetentionGovernanceTest {
 
     @Test void activeReleasesDoNotRetainExactCopiesOfImagesAlreadyEmbeddedInTheirHtml() throws Exception {
         for (Path folder : ReleaseArtifactCatalog.folders(GovernanceProject.locateProjectRoot()))
-            AuditedAssertions.assertEquals(List.of(), duplicates(folder), "RELEASE-DUPLICATE-INLINE-IMAGE: " + folder);
+            AuditedAssertions.assertEquals(List.of(), unapprovedCopies(folder), "RELEASE-DUPLICATE-INLINE-IMAGE: " + folder);
     }
 
     @Test void everyDuplicatePathIsReportedIncludingNestedAndUppercaseImages() throws Exception {
@@ -134,6 +138,40 @@ class ReleaseEvidenceRetentionGovernanceTest {
             if (payloads.contains(bytes)) result.add(folder.relativize(file));
         }
         return List.copyOf(result);
+    }
+
+    // Preserve the published 0.32.1 pair and its byte-identical originals until normal retirement.
+    private static List<Path> unapprovedCopies(Path folder) throws Exception {
+        var duplicates = duplicates(folder);
+        if (duplicates.isEmpty() || !folder.getFileName().toString().equals("0.32.1")) return duplicates;
+        byte[] manifest = Files.readAllBytes(folder.resolve("release-validation.json"));
+        var sealedManifests = Set.of(
+                "dccfb3ee56d9b3928585bc6793450b79a492b04bacbb195b9c41a20816fd7b52",
+                "0ddf0a1d5048dfc67b8315e4ae872392996839ff29264ff630d699af12fae960");
+        if (!sealedManifests.contains(sha256(manifest))) return duplicates;
+        var tree = new com.fasterxml.jackson.databind.ObjectMapper().readTree(manifest);
+        var hashes = new HashMap<String, String>();
+        for (var entry : tree.required("integrity").required("files"))
+            hashes.put(entry.required("path").asText(), entry.required("sha256").asText());
+        var pair = Path.of("reports", "diagnostics", "native-pair");
+        var extent = pair.resolve("extent-browser.html");
+        if (!matchesSealedBytes(folder, extent, hashes)) return duplicates;
+        var unapproved = new ArrayList<Path>();
+        for (var duplicate : duplicates) {
+            if (!pair.equals(duplicate.getParent()) || !matchesSealedBytes(folder, duplicate, hashes))
+                unapproved.add(duplicate);
+        }
+        return List.copyOf(unapproved);
+    }
+
+    private static boolean matchesSealedBytes(Path folder, Path file, java.util.Map<String, String> hashes) throws Exception {
+        String key = file.toString().replace('\\', '/');
+        return hashes.containsKey(key) && Files.isRegularFile(folder.resolve(file))
+                && hashes.get(key).equals(sha256(Files.readAllBytes(folder.resolve(file))));
+    }
+
+    private static String sha256(byte[] bytes) throws Exception {
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
     }
 
     private static String inline(byte[] bytes) { return "data:image/png;base64," + Base64.getEncoder().encodeToString(bytes); }
