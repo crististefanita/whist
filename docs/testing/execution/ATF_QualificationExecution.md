@@ -577,3 +577,11 @@ După întrerupere păstrați directorul încercării și zona de lucru. Lansaț
 - Scriitorul injectabil aparține probelor controlate de componentă. Lansatoarele de producție folosesc scriitorul real pe disc; portul nu acordă autoritate de execuție sau calificare.
 
 [Acoperirea de componentă](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/metrics/QualificationCostComponentTest.java) combină refuzul real pe disc cu erori de stocare controlate. Păstrează identitatea cauzelor, fazele și rezultatul existent; nu implică dispozitive sau praguri de timp.
+
+### Admiterea observațiilor după o corecție de layout
+
+Proba browser verifică răspunsurile HTTP și geometria randată în aceeași rulare. Leagă recipisa rezultatului de sursa testată și de profilul real de browser. Dovada APK–Chrome pe același dispozitiv leagă și APK-ul semnat, și checkpointul legal comun.
+
+- Planul de release selectează fluxurile native din diff-ul sursei semnate. Modificările motorului comun selectează consumatorii nativi.
+- Adaptorul browser are calificare proprie. Workflow-ul de structură a bibliotecilor intră în calificarea GitHub.
+- LangGraph compară planul, recipisa și proveniența. O dovadă admisă își păstrează ruta la reluare. O dovadă lipsă sau neconformă revine la producătorul afectat. [Contractul reutilizării](ATF_ReleaseEvidence.md#reutilizarea-dovezilor-de-componentă)

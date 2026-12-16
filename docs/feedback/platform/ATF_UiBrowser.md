@@ -35,6 +35,8 @@ Acceptanța în Chrome Android pe același dispozitiv rămâne deschisă; emular
 
 **P1 · 90/100.** [Prezentarea Browser](../../platform/ATF_BrowserPresentation.md) deține încadrarea unică, tipografia, paginarea și dovezile de componentă. Folosește același checkpoint legal și compară randarea efectivă în APK și Chrome pe Android. [Observațiile Web păstrate](../../../artifacts/WEB/README.md)
 
+Transportul de layout JVM acceptă acum profilul lat măsurat. Comparațiile rămase de mai jos acoperă APK-ul Android și Chrome pe același dispozitiv. [Limita de layout și dovada Edge](../../platform/ATF_BrowserPresentation.md#transportul-de-layout-și-viewporturile-late)
+
 **Acceptanță rămasă**
 
 | Suprafață | Observație cerută |

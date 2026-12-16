@@ -76,6 +76,20 @@ test('component screenshots and loose PNG or XML payloads remain outside the dos
  const f=fixture(t);f.add('component/report.html','<div id="dashboard-view"></div><table class="helm-validation-table"></table><a data-atf-screenshot="base64">photo</a>');assert.throws(()=>verifyWebDossier(f.project),/COMPONENT_CAPTURE/);
  for(const name of ['loose.png','results.xml']){const x=fixture(t);x.add(name,'regenerable duplicate');assert.throws(()=>verifyWebDossier(x.project),/PAYLOAD_TYPE/);}
 });
+test('diagnostic captures require a sealed owner and keep their original hashes', t => {
+  const f = fixture(t);
+  const bytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aXVwAAAAASUVORK5CYII=', 'base64');
+  const screenshot = 'diagnostics/viewport.png';
+  const receipt = 'diagnostics/viewport.json';
+  f.add(screenshot, bytes);
+  assert.throws(() => verifyWebDossier(f.project), /DIAGNOSTIC_CAPTURE_OWNER/);
+  f.index.diagnosticCaptures = [receipt];
+  f.putJson(receipt, {profiles: [{screenshots: [{file: 'viewport.png', sha256: hash(bytes)}]}]});
+  assert.equal(verifyWebDossier(f.project).primaryE2e, 1);
+  f.add(screenshot, Buffer.concat([bytes, Buffer.from('changed')]));
+  assert.throws(() => verifyWebDossier(f.project), /DIAGNOSTIC_CAPTURE_BINDING/);
+});
+
 test('a second primary E2E, missing step audit and failed qualified flow are refused',t=>{
  const f=fixture(t);f.add('e2e/second.html',fs.readFileSync(path.join(f.root,'e2e/report.html')));f.index.reports.push({...f.index.reports[1],id:'SECOND',path:'e2e/second.html'});fs.appendFileSync(path.join(f.root,'README.md'),'\n[Second](e2e/second.html)');f.save();assert.throws(()=>verifyWebDossier(f.project),/PRIMARY_E2E/);
  const x=fixture(t);x.add('e2e/report.html','<div id="dashboard-view"></div><table class="helm-validation-table"></table>');assert.throws(()=>verifyWebDossier(x.project),/E2E_AUDIT/);

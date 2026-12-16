@@ -10,21 +10,23 @@ import ro.cardtable.ui.seat.PlayerSeatMetrics;
 
 /** The DOM supplies measurements. The same pure geometry lays out Android and browser tables. */
 final class BrowserGeometry {
+    private static final int MAX_LAYOUT_DIMENSION = 2400;
+
     private BrowserGeometry() { }
 
     record Layout(TableGeometry.Plan board, HandLayoutMetrics.Fan hand, int boardHeight, int minimumBoardHeight,
                   PlayedCardMetrics.Layout played, BrowserGame.BidControls bids, Map<String, Integer> playedStyle) { }
 
     static Layout measure(BrowserGame game, Map<String, String> inputs) {
-        int width = number(inputs, "width", 1, 1200);
-        int height = number(inputs, "height", 1, 2400);
+        int width = number(inputs, "width", 1, MAX_LAYOUT_DIMENSION);
+        int height = number(inputs, "height", 1, MAX_LAYOUT_DIMENSION);
         int seatHeight = number(inputs, "seatHeight", 1, 240);
         int measuredClearance = inputs.containsKey("actorClearance") ? number(inputs, "actorClearance", 0, 120) : 0;
         int actorClearance = game.usesMeasuredSeatFrames() ? measuredClearance : 0;
-        int viewport = number(inputs, "viewport", 1, 2400);
+        int viewport = number(inputs, "viewport", 1, MAX_LAYOUT_DIMENSION);
         int players = number(inputs, "players", 2, 6);
         int cards = number(inputs, "cards", 0, 17);
-        int handWidth = number(inputs, "handWidth", 1, 1200);
+        int handWidth = number(inputs, "handWidth", 1, MAX_LAYOUT_DIMENSION);
         int handIndexWidth = inputs.containsKey("handIndexWidth")
                 ? number(inputs, "handIndexWidth", 1, HandLayoutMetrics.CARD_WIDTH_DP)
                 : HandLayoutMetrics.DENSE_HAND_MIN_ADVANCE_DP;

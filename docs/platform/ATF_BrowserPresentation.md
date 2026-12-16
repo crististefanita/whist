@@ -259,12 +259,41 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    H["Mână · față, derulare, zonă apăsabilă"] --> T["Masă · față, rang, culoare"]
-    T --> C["Colectare · aceeași față în mișcare"]
+    H["Mână · față, derulare, zonă apăsabilă"] -->|depune| T["Masă · față, rang, culoare"]
+    T -->|mută| C["Colectare · aceeași față în mișcare"]
 ```
+
+<details>
+<summary><strong>Legendă: Traseul feței cărții</strong></summary>
+
+- Verifică aceeași față în mână, pe masă și în colectare.
+
+</details>
 
 | Strat | Dovadă |
 |---|---|
 | Componentă | Simbolul culorii folosește U+FE0E pentru prezentare ca text. Mâna, masa și colectarea folosesc fontul livrat `CardTableSuits`. Marcajul atuului are prezentare proprie. [Testele cadrului](../../atf-ui-browser/tests/display-frame.test.mjs) · [Foaia de stil](../../atf-ui-browser/src/main/web/table.css) |
 | Geometrie în browser | Schema descrescătoare la trei locuri împarte 17 cărți. Proba responsivă derulează până la fiecare carte și verifică dacă zona ei expusă răspunde la apăsare. [Proba responsivă](../../atf-ui-browser/tests/responsive-game.mjs) |
 | Chrome Android | Chrome 101 pe API 28 a raportat lipsa suportului pentru `font-variant-emoji`. Fața inițială folosea Noto Color Emoji, iar regula candidată a selectat fontul de text livrat. La 360 × 800 și 414 × 896, toate cele 17 cărți au fost accesibile cu text la 130%. Împreună, mâinile au acoperit toate cele 52 de fețe, iar masa și colectarea au fost observate la ambele dimensiuni. [Dovezile și capturile regulii candidate](../../artifacts/WEB/diagnostics/web-11/android-chrome.json) |
+
+## Transportul de layout și viewporturile late
+
+```mermaid
+flowchart LR
+    M["Măsoară masa și mâna în pixeli CSS"] -->|trimite| A["Admite dimensiuni de la 1 la 2400"]
+    A -->|validează| G["Aplică geometria comună"]
+    A -->|în afara intervalului| E["Respinge măsurătoarea invalidă"]
+```
+
+<details>
+<summary><strong>Legendă: Limita dimensiunilor CSS</strong></summary>
+
+- Adaptorul măsoară geometria, iar contractul comun decide dacă o poate aplica.
+
+</details>
+
+| Observație | Dovadă |
+|---|---|
+| Intrarea de regresie | Edge la 1280 × 720 cu text la 130% a trimis lățimile 1240 pentru masă și mână. Patru cereri identice au depășit limita anterioară de 1200. |
+| Contractul de transport | Gazda JVM și adaptorul Web compilat apelează aceeași geometrie. Dimensiunile mesei, mâinii și viewportului folosesc aceeași limită validată. [Implementare](../../atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserGeometry.java) |
+| Rezultatul regresiei | Cazul descrescător de 17 cărți a primit 74 de răspunsuri de layout, cu zero erori HTTP în 18 observații. Proba verifică stările HTTP împreună cu geometria vizibilă. [Proba responsivă](../../atf-ui-browser/tests/responsive-game.mjs) |

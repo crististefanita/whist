@@ -82,13 +82,21 @@ Rezultatul consemnează profilul, versiunea Java, VM-ul, sistemul, arhitectura, 
 
 ```mermaid
 flowchart LR
-    W["Încălzire pe o sămânță separată"] --> N["Distribuții naturale"]
-    W --> C["Prefix advers legal și controlat"]
-    N --> P["Aceeași distribuție cu zero dezactivat și activat"]
-    C --> P
-    P --> J["Un JSON pentru fiecare pereche"]
-    J --> S["Sinteză pe lot și dificultate"]
+    W["Încălzire pe o sămânță separată"] -->|pornește| N["Distribuții naturale"]
+    W -->|pornește| C["Prefix advers legal și controlat"]
+    N -->|compară| P["Aceeași distribuție cu zero dezactivat și activat"]
+    C -->|compară| P
+    P -->|reține| J["Un JSON pentru fiecare pereche"]
+    J -->|agregă| S["Sinteză pe lot și dificultate"]
 ```
+
+<details>
+<summary><strong>Legendă: două loturi, aceeași distribuție în fiecare pereche</strong></summary>
+
+- Încălzirea și prefixul controlat preced măsurarea.
+- Raportul păstrează numitorii separat pentru lotul natural și locurile țintite.
+
+</details>
 
 | Indicator | Interpretare |
 |---|---|
@@ -97,13 +105,13 @@ flowchart LR
 | Clasament | Compară poziția finală a aceluiași loc între brațe. |
 | Latență | Nanosecundele de căutare JVM pe loc, împărțite la deciziile măsurate. Păstrează diferențele pereche și timpii deciziilor cu mai multe ținte. Încălzirea și prefixul controlat sunt în afara eșantionului cronometrat. |
 
-Folosește [evaluatorul pereche](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java) cu patru distribuții per celulă. O celulă combină o schemă românească și un număr de jucători de la trei la șase. Fiecare ordine a brațelor apare atât cu seriile pornite, cât și cu ele oprite. Locul țintit din lotul controlat alternează între Hard și Normal. Păstrează-i rezultatele separat de celelalte locuri controlate și de lotul natural.
+- Folosește [evaluatorul pereche](../../whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPairedMatchTest.java) cu patru distribuții per celulă. O celulă combină o schemă românească și un număr de jucători de la trei la șase. Fiecare ordine a brațelor apare atât cu seriile pornite, cât și cu ele oprite. Locul țintit din lotul controlat alternează între Hard și Normal. Păstrează-i rezultatele separat de celelalte locuri controlate și de lotul natural.
 
-Rulează `:game-core:zeroMatchPairedTest` de două ori, cu intervale distincte de semințe și directoare de ieșire goale. Transmite `whist.zero.firstSeed`, `whist.zero.repeats=4`, `whist.zero.output` și `whist.zero.pressure=false|true` ca proprietăți de proiect Gradle. Păstrează JSON-urile pereche și raportul testelor trecute lângă identitatea sursei evaluate. [Instrumentul de sinteză](../../whist-lab-app/ai-lab/tools/qualification/zero-match-summary.mjs) primește directorul și sămânța naturală, apoi directorul și sămânța controlată și o cale JSON de ieșire nouă. Verifică matricea și înregistrează amprentele intrărilor.
+- Rulează `:game-core:zeroMatchPairedTest` de două ori, cu intervale distincte de semințe și directoare de ieșire goale. Transmite `whist.zero.firstSeed`, `whist.zero.repeats=4`, `whist.zero.output` și `whist.zero.pressure=false|true` ca proprietăți de proiect Gradle. Păstrează JSON-urile pereche și raportul testelor trecute lângă identitatea sursei evaluate. [Instrumentul de sinteză](../../whist-lab-app/ai-lab/tools/qualification/zero-match-summary.mjs) primește directorul și sămânța naturală, apoi directorul și sămânța controlată și o cale JSON de ieșire nouă. Verifică matricea și înregistrează amprentele intrărilor.
 
-Interpretează rezultatele în limitele distribuțiilor admise și ale profilului JVM. Conversia controlată măsoară comportamentul după intervenție. Latența nativă și progresul strategic au calificări proprii.
+- Interpretează rezultatele în limitele distribuțiilor admise și ale profilului JVM. Conversia controlată măsoară comportamentul după intervenție. Latența nativă și progresul strategic au calificări proprii.
 
-Calificarea a folosit 32 de perechi naturale și 32 controlate. Tabelul arată locurile cu cel puțin o ocazie din totalul observat și conversiile la 500. Rândurile controlate includ doar locurile țintite. [Amprentele surselor, loturile și distribuțiile de latență](../../whist-lab-app/ai-lab/evidence/zero-match-20261215.json)
+- Calificarea a folosit 32 de perechi naturale și 32 controlate. Tabelul arată locurile cu cel puțin o ocazie din totalul observat și conversiile la 500. Rândurile controlate includ doar locurile țintite. [Amprentele surselor, loturile și distribuțiile de latență](../../whist-lab-app/ai-lab/evidence/zero-match-20261215.json)
 
 | Lot și dificultate | Locuri cu ocazii | Conversii | Clasament mai bun / egal / mai slab |
 |---|---:|---:|---:|
