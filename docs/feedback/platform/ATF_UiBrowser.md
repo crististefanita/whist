@@ -35,7 +35,7 @@ Reluarea din Pages avansează licitația automată a lui Toma până la decizia 
 
 **P1 · 90/100.** [Prezentarea Browser](../../platform/ATF_BrowserPresentation.md) deține încadrarea unică, tipografia, paginarea și dovezile de componentă. Folosește același checkpoint legal și compară randarea efectivă în APK și Chrome pe Android. [Observațiile Web păstrate](../../../artifacts/WEB/README.md)
 
-Transportul de layout JVM acceptă acum profilul lat măsurat. Comparațiile rămase de mai jos acoperă APK-ul Android și Chrome pe același dispozitiv. [Limita de layout și dovada Edge](../../platform/ATF_BrowserPresentation.md#transportul-de-layout-și-viewporturile-late)
+Pragul pe API 28 acoperă reluarea la patru locuri și două checkpointuri de scor. Pentru acceptanța rămasă, măsoară mâinile dense, opțiunile din configurare și paginarea pe profilurile din tabel. [Limita de layout și dovada Edge](../../platform/ATF_BrowserPresentation.md#transportul-de-layout-și-viewporturile-late)
 
 **Acceptanță rămasă**
 
