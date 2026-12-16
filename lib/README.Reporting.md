@@ -14,9 +14,9 @@ Reporting publică datele, comparațiile și verdictul callerului în Extent/fal
 
 ## Pachetul Reporting adoptat
 
-JAR-ul și POM-ul se distribuie împreună. [Recipisa consumatorului](../artifacts/reporting-adoption/verification.json) identifică versiunea, sursa, hash-urile și verificările pe pachet.
+[Dosarul adoptării Reporting](../release/reporting-j35/README.md) identifică perechea JAR/POM selectată de build și verificările native Whist.
 
-[Dosarul adoptării](../artifacts/reporting-adoption/README.md) descrie aria verificată.
+[Calificarea anterioară a consumatorului](../artifacts/reporting-adoption/README.md) păstrează pachetul și dovezile rulării originale.
 
 ## Exemplu minim
 

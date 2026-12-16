@@ -59,6 +59,22 @@ testChanges:
     paths:
       - pom.xml
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java
+  - id: WHIST-REPORTING-J35-EN
+    status: ACTIVE
+    base: f811ee0839f0253c24181947208deb6910d9c15f
+    expires: 2027-01-13
+    reason: Verify the physical Reporting package and Whist media publication with the native consumer selection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AndroidUiFlowReportPublisherTest,GameReportPublicationContractTest,CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,PlatformLibraryIntegrityTest,ReleaseSuiteReportingGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+  - id: WHIST-REPORTING-J35-RO
+    status: ACTIVE
+    base: 9b5a5c0f3f999714770137bc6e731aa6a2b12585
+    expires: 2027-01-13
+    reason: Verify the physical Reporting package and Whist media publication with the native consumer selection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AndroidUiFlowReportPublisherTest,GameReportPublicationContractTest,CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,PlatformLibraryIntegrityTest,ReleaseSuiteReportingGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
 ```
 
 ```yaml
