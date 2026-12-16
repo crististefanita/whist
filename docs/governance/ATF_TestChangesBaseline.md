@@ -6157,6 +6157,7 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
       - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
       - atf-tests/tools/catalog-repair-profile.test.mjs
       - atf-tests/tools/plan-published-repair.mjs
       - atf-tests/tools/release-test-scope.mjs
@@ -6180,6 +6181,7 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
       - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
       - atf-tests/tools/catalog-repair-profile.test.mjs
       - atf-tests/tools/plan-published-repair.mjs
       - atf-tests/tools/release-test-scope.mjs

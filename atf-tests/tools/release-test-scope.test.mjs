@@ -1,3 +1,4 @@
+import {readFileSync as readReportingPom} from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {test} from 'node:test';
@@ -393,4 +394,22 @@ test('bilingual help content selects its offline gate when the candidate require
   const guide = 'docs/game/ATF_RulesRo.md';
   const editorial = deriveReleaseTestScope(new Map(), new Map([[guide, 'changed']]), ['whist-lab-app-rules']);
   assert.deepEqual(editorial.runComponentGroups, ['whist-lab-app-rules']);
+});
+
+test('a sole Reporting pin reuses renderer-neutral validation and refreshes audited consumers', () => {
+  const pom = readReportingPom(new URL('../../pom.xml', import.meta.url), 'utf8');
+  const version = /<atf\.reporting\.version>(1\.0\.0-j\d+)<\/atf\.reporting\.version>/.exec(pom)[1];
+  const old = '1.0.0-j0';
+  const hash = value => createHash('sha256').update(value).digest('hex');
+  const inputs = (pin, text) => new Map([['config/atf-component-collections.json', hash(readReportingPom(new URL('../../config/atf-component-collections.json', import.meta.url)))],
+    ['pom.xml', hash(text)], ['lib/atf-reporting-' + pin + '.jar', 'jar'], ['lib/atf-reporting-' + pin + '.pom', 'pom']]);
+  const current = inputs(version, pom);
+  const last = inputs(old, pom.replace(version, old));
+  const groups = ['atf-validation', 'atf-test-android', 'whist-lab-app-ai'];
+  const scope = deriveReleaseTestScope(last, current, groups);
+  assert.deepEqual(scope.components.map(row => row.decision), ['REUSE', 'RUN', 'RUN']);
+  assert.equal(scope.components[1].reason, 'OWNED_OR_SHARED_INPUT_CHANGED');
+  assert.deepEqual(scope.requiredE2eGroups, []);
+  const unrelatedPomChange = inputs(old, pom.replace(version, old) + '\n<!-- another build edit -->');
+  assert.equal(deriveReleaseTestScope(unrelatedPomChange, current, groups).components[0].reason, 'UNKNOWN_INPUT_FAIL_CLOSED');
 });
