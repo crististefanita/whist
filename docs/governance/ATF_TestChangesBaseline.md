@@ -6245,3 +6245,38 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Versiunea APK Android 0.32.3</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0323-ANDROID-EN
+    status: VERIFIED
+    base: 352b7f2538bf13506b83caac6560689b9c9f8f43
+    expires: 2027-01-15
+    reason: Leagă probele native Android de identitatea noii versiuni a APK-ului.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification,ReleaseRagProvenanceComponentTest#aMalformedReleaseVersionPatternBlocksPolicyWithoutCrashingTheEvaluator" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+      negative:
+        - atf.tests.governance.documentation.release.rag.ReleaseRagProvenanceComponentTest#aMalformedReleaseVersionPatternBlocksPolicyWithoutCrashingTheEvaluator
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0323-ANDROID-RO
+    status: VERIFIED
+    base: 155302cb291da277ee1336ea0d450ebbcc2f4428
+    expires: 2027-01-15
+    reason: Leagă probele native Android de identitatea noii versiuni a APK-ului.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification,ReleaseRagProvenanceComponentTest#aMalformedReleaseVersionPatternBlocksPolicyWithoutCrashingTheEvaluator" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+      negative:
+        - atf.tests.governance.documentation.release.rag.ReleaseRagProvenanceComponentTest#aMalformedReleaseVersionPatternBlocksPolicyWithoutCrashingTheEvaluator
+    paths:
+      - whist-lab-app/app/build.gradle
+```
+
+</details>
