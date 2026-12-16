@@ -1,0 +1,667 @@
+{
+  "schemaVersion" : 1,
+  "kind" : "COMPONENT_INVOCATION_CHECKPOINT",
+  "suite" : "atf.tests.suites.AtfComponentSuite",
+  "provenanceSha256" : "cdc936d66b8a4a2c6d339151e3051cf001ce2f5a45e6d6e3dae183714fe2964f",
+  "sourceContext" : {
+    "schemaVersion" : 2,
+    "qualificationContext" : {
+      "schemaVersion" : 1,
+      "kind" : "QUALIFIED_SOURCE_AND_CATALOG",
+      "sourceSha256" : "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "releaseSha256" : "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177",
+      "catalogSha256" : "79a8e0e55d4475d385f18cf529e219fcd17f849e2238d9f4f4a7bdbb41598c1d",
+      "identitySha256" : "6dbe242ee8d69a6c707bdc2998ecee95d0140481f21236476ccaf460644ce938"
+    },
+    "kind" : "live-source-components",
+    "apkQualification" : false,
+    "androidExecution" : false,
+    "observedUtc" : "2026-12-15T09:14:22.0474529Z",
+    "sourceFingerprint" : "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+    "inputCount" : 1752,
+    "inputManifest" : "source-inputs.json",
+    "inputPartCharacters" : 16384,
+    "libraries" : [ {
+      "path" : "lib/atf-console-1.0.0-c3.jar",
+      "sha256" : "2f3cf922990c2f7cf518f7bcb8f40696f9dd05d2109805006228792b92e8b649"
+    }, {
+      "path" : "lib/atf-core-1.0.0-c6.jar",
+      "sha256" : "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6"
+    }, {
+      "path" : "lib/atf-governance-kit-1.0.0-g20.jar",
+      "sha256" : "0c978ff5669a9fa5fb03ba73f8bfb6ade720557e98f40029133a4a5c2a429f46"
+    }, {
+      "path" : "lib/atf-mock-1.0.0-m3.jar",
+      "sha256" : "23e5593a62f0305be6d47d22bd8aed75e8e39b4b8f074ca62be04f4e3b84a9b3"
+    }, {
+      "path" : "lib/atf-reporting-1.0.0-j34.jar",
+      "sha256" : "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4"
+    }, {
+      "path" : "lib/atf-test-kit-1.0.0-k6.jar",
+      "sha256" : "ef8b0e38bc927fd30adaa97b1846549c5c9691c52b3eba5bd75c6d0e2cb51248"
+    } ],
+    "releaseFingerprint" : "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177",
+    "releaseInputManifest" : "release-inputs.json",
+    "includeReleasePayload" : true,
+    "componentReuseAttempt" : "e515efba-5493-4014-ab6a-53d8d528c16f"
+  },
+  "populationComplete" : true,
+  "containerFailures" : [ ],
+  "invocations" : [ {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.android.DebugFixturePackagingGovernanceTest]/[method:productionCoordinatorDelegatesAndVariantSourcesRemainSeparated()]",
+    "outcome" : "PASS",
+    "captureSha256" : "9a9d776eb5d457537119e339b4819c781ce36fe6337c0bce36321900084b391b"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.android.DebugFixturePackagingGovernanceTest]/[method:policyRejectsFixtureKeysInCoordinatorOrReleaseImplementation()]",
+    "outcome" : "PASS",
+    "captureSha256" : "30fab945abac89775e2f8ef052fead3b21eb88265751e2afefb511597eb3d0d2"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeSelectorComponentTest]/[method:componentScopeFollowsLocalCompositionInheritanceAndNestedContainers()]",
+    "outcome" : "PASS",
+    "captureSha256" : "02779f823b96b47464a3c45cd7735ce34140e969bc28f275a8b5f892bb765a3c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeSelectorComponentTest]/[method:importsOpaqueCompositionAndSyntaxErrorsFailClosed()]",
+    "outcome" : "PASS",
+    "captureSha256" : "e1527756495d09518a146b91846075cafa5719fb9153d917c0b48f83181cd9f7"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeSelectorComponentTest]/[method:admissionAndFinalReviewShareSelectorDiagnosticsAndRecheckChangedSource()]",
+    "outcome" : "PASS",
+    "captureSha256" : "37bc87921b772aeb17494aee09e67dba5bb5118d822c33f384b72d72c4cb961d"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeSelectorComponentTest]/[method:unsupportedShapesCannotBorrowAnInheritedOrMainSourceMethod()]",
+    "outcome" : "PASS",
+    "captureSha256" : "7cccddba9eceb38ce8023aa3749b9946e9ae8c1381309e55671da4cd5d701075"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeSelectorComponentTest]/[method:staticSourceDeclarationsAdmitWithoutLoadingApplicationClasses(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "89eea843488455d1e4d830f4b367252e06fd068f74592a6202a916e991ee5eef"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeSelectorComponentTest]/[method:dynamicAndAmbiguousDeclarationsFailBeforeProofExecution(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "b32d37ab91d710c940433509366c9163c022a9818426da74f9f885bbbcd6b53d"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.ai.AiSampleEvidenceComponentTest]/[method:invalidSamplesPreserveEvidenceAndTheOriginalDefectIsDetected(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "96e4d17ce57e9865d998776742eab5d1c525eba68aba7f3a25f5a53894a8ad62"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.ai.AiSampleEvidenceComponentTest]/[method:finiteWeightedFrequenciesAndPointsMatchIndependentOracles(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "e289eb3033571dc54f5d2900ad584f2f2b134980259287a968b1922258d95411"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.HeuristicCatalogContractTest]/[method:generatedYamlSeparatesGuaranteedRulesAndConditionalNonAdditiveHints()]",
+    "outcome" : "PASS",
+    "captureSha256" : "4148cdef1845a8681b3123f647013b370e7c012b0a53d4fea8ea800203866c24"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.HeuristicCatalogContractTest]/[method:unvalidatedContextWeightsCannotSilentlyBecomeRuntimeProbabilities()]",
+    "outcome" : "PASS",
+    "captureSha256" : "cb6bf1dbd8db793a191b3c82a000a5a3bf022376ab0b3c4bb3b5b211f84b8a55"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:qualifiedAndInlineMethodAnnotationsIdentifyAnExecutableClass()]",
+    "outcome" : "PASS",
+    "captureSha256" : "671597eb7c269a26f381263d6d129ff2c7eb54fe7aa3152cfbedc91a4a20c7d7"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:wildcardImportsResolveOnlyAnUnambiguousComposedAnnotation()]",
+    "outcome" : "PASS",
+    "captureSha256" : "dd9308aa8b7aa30d07bc506dc6d6254b056fa3af2f75adc7541e6df4f89c7e37"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:annotationDiscoveryIgnoresExamplesAndKeepsTheRealDeclaration(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "83c41d61c3503ea8edd08ec61653112344b1b00ef2cf9a90763c92eb51af53dd"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:syntaxInspectionCostUsesOneFrozenInventoryAndPreservesAstAcrossOptions(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "e6deaa12fefaff90cb9d7eb2e13e7c081b7b1350b3bdbe71b6e432ffd59027b7"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:annotationsBetweenModifiersBelongToTheDeclaredType()]",
+    "outcome" : "PASS",
+    "captureSha256" : "c1399c466da8e9691aa2e0e5e098ef4361c89997e4b3500d4bc0c613a35b56b4"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:parserOwnershipSurvivesASyntaxErrorAndEndsAtClose()]",
+    "outcome" : "PASS",
+    "captureSha256" : "3dbba79a14dbe2113edf125c366cf23714ffd71cfe87d66f8eed5cf4876afa74"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:everyTopLevelExecutableKeepsItsOwnLayer()]",
+    "outcome" : "PASS",
+    "captureSha256" : "383db554843414f462b422dad920f18f049ff7c37384ab6a05fb0213590ccb67"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:fixtureMethodsCannotTurnAnEnclosingHelperIntoAnExecutable()]",
+    "outcome" : "PASS",
+    "captureSha256" : "a4188387805abad34d568fed0b9f5b8b4d5477dd1f7e9598d3899d832ae9cd79"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:syntaxErrorsCannotBecomeSuccessfulEmptyDiscovery()]",
+    "outcome" : "PASS",
+    "captureSha256" : "a84a641a697cc982566e80bf129e1160468f0473f796f7763301aecf541bdf19"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:anIdentifierContainingInterfaceIsStillAConcreteClass()]",
+    "outcome" : "PASS",
+    "captureSha256" : "9052a9847952e3707b78814f51862e050aa21336413bec79fac461a019020540"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerSyntaxTest]/[method:parserCostProbeRejectsAmbiguousInputsAndMalformedSources()]",
+    "outcome" : "PASS",
+    "captureSha256" : "a4a9cccddd84d252499d0ea46018260e337a686d31e3c3d4521d7cb8017155cf"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.AtfSourceQualityGovernanceTest]/[method:lexicalGuardFindsRealViolationsAndIgnoresExamples()]",
+    "outcome" : "PASS",
+    "captureSha256" : "bfd8fc2336a3b92900cb1854ddf0ae17c35ee25bf21f49bd4f74ea35af416380"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.AtfSourceQualityGovernanceTest]/[method:sourcesRespectPackagePathsImportsAndProductionBoundaries()]",
+    "outcome" : "PASS",
+    "captureSha256" : "8bd7470a23aff929e6a91cfaecffff0924e3f96fde980f57b9acba4235f848f0"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.gradle.GradleQualityInventoryComponentTest]/[method:rejectsMisclassifiedOrForeignSources(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "47f80ddf9db9d4d7406154d6506205b4a65fa705bf618e35fc333c8f2baa3abd"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.gradle.GradleQualityInventoryComponentTest]/[method:rejectsMissingAndEmptyRequiredAuthoredRootsThenAcceptsRepair(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "426bf95754185695f3e76f8a032d3ba7c025f0d43947b9a268947ed275144622"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.gradle.GradleQualityInventoryComponentTest]/[method:rejectsMissingAuthoredInputsAndBorrowedBytecode(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "0b990365b502bf3cf3656844a096ccd4736d66a8b26b749104db97bf67e51e49"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.gradle.GradleQualityInventoryComponentTest]/[method:inventoriesVariantBytecodeSeparatelyAndMergesOnlyAuthoredSourceMembership(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "427cf1bc17b71119b82853039ea696de5d5d88b3e0dabf983f1761245205ade5"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest]/[method:unknownEscapingAndDynamicSourceBridgesCannotHideInputs(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "889ad89ce20b0f0024f9a5586a98ec59d3cf4b764f5b9b47b587d8b797c24e9c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest]/[method:declaredSharedSourcesRetainTheirMavenAnalysisRole(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "3a82958f3a21b8c49660a9ef2be7676ca6ff9fe5fb4a52f99b54dfbe2e7589bf"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.StaticQualityGovernanceTest]/[method:narrowingToolScopeIsRejectedAndTheOriginalPolicyRepairsIt(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "52600bed2ca8b2632e8e761efff8cd744715ae2979dde3e094209c2f7a356abd"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.StaticQualityGovernanceTest]/[method:liveProfilePinsNativeToolsAndPreservesProductionAndTestScope(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "66623cc4ae37d404c98fa94d267f7d39cd885ffa34061ca92a52907a5dc03a11"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.SuiteOwnershipGovernanceTest]/[method:focusedSubsetDoesNotCountTwiceButCannotEscapeItsParent()]",
+    "outcome" : "PASS",
+    "captureSha256" : "fccfdd2a072f8b58da361a10500e8d036093189f5d5f278ee1b552198223ff07"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.SuiteOwnershipGovernanceTest]/[method:focusedChannelFilteringCannotRemoveOrReplaceAPrimaryOwner()]",
+    "outcome" : "PASS",
+    "captureSha256" : "7897e992e9aff9370371dda3ce8019a3600c8df5a6a512fd40b48da2734ccf48"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.SuiteOwnershipGovernanceTest]/[method:selectorParsingUsesOnlyTheOwnerAndResolvesImportsAndNamedValues()]",
+    "outcome" : "PASS",
+    "captureSha256" : "7fe691f7feb98d3d81f20af9ee9373c0611949bde106519bba7c33eaa69ee2b4"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.SuiteOwnershipGovernanceTest]/[method:newOmittedClassOverlapWrongLayerAndHiddenSelectionAreRejected()]",
+    "outcome" : "PASS",
+    "captureSha256" : "2fe3a90684805d54ae8548ca094448bcc2864339348d546bfcbc59ccb02a4092"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.SuiteOwnershipGovernanceTest]/[method:packageScanningCannotIndependentlyLaunchNegativeNestedFixtures()]",
+    "outcome" : "PASS",
+    "captureSha256" : "b2c6a5aaeb98f77ad83b72423d6b54b6693c3f7b141c865c7608d435604af72e"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.SuiteOwnershipGovernanceTest]/[method:everyMavenExecutableHasOnePrimaryOwnerAndEveryFocusedGateIsDeclared()]",
+    "outcome" : "PASS",
+    "captureSha256" : "2fc6691036ada657c2a3899870a1d5749aee9acc5e39abf13669467c115be4ca"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.ModuleBoundaryGovernanceTest]/[method:theReactorAndBinaryBoundaryMatchTheDeclaredAndroidPerimeter()]",
+    "outcome" : "PASS",
+    "captureSha256" : "5c06d8ef97cb3dfa23d990c5d9dfb381fbd5b1d6aacbd90239f855d8b058d183"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.language.SourceLanguageGovernanceTest]/[method:implementationCommentsAndDiagnosticsUseEnglish(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "556cf0aa1c5f0a4a276eeca1c712bcf5184d1f98f8089ab46f0923c4eef470e0"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.android.AndroidJavaApiGovernanceTest]/[method:fluentTerminalsAreRejectedAcrossWhitespaceAndLineBreaks()]",
+    "outcome" : "PASS",
+    "captureSha256" : "14e74a9d60e0cb60b632eedfc39801f36a7f584afe8510683d4c460f2c16cc69"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.android.AndroidJavaApiGovernanceTest]/[method:androidProductionAvoidsTheJava16StreamTerminal()]",
+    "outcome" : "PASS",
+    "captureSha256" : "ee697510c783cdf6cb3e020daba6d366fa4b1daa541cae806678beec48c7c747"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.android.AndroidJavaApiGovernanceTest]/[method:newerCollectionFactoriesAreDesugaredForTheDeclaredMinimumSdk()]",
+    "outcome" : "PASS",
+    "captureSha256" : "f8e5e2f83df02d266b9bfc2d67705647c6ab996a50cff9872e8d3e36147a4b97"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.android.AndroidJavaApiGovernanceTest]/[method:supportedCollectorsAndTextMentioningTheMethodRemainValid()]",
+    "outcome" : "PASS",
+    "captureSha256" : "7857f48b324b2cddf0d05019920d8e5d1197ab2c2ea4f5aee9d53497e98814db"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.reporting.ReportProducerInventoryComponentTest]/[method:legacyAggregateCannotQualifyMissingOriginalComparisons(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "cdc849a6c2b9e0a73ce48e8e86b0f757cbc459ca45219b6056c8fa17e623d297"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.reporting.ReportProducerInventoryComponentTest]/[method:missingDuplicateOrMisclassifiedProducersAndLostContractsAreRejected(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "5a44b853fbb9fdc83853a5ed4275313d98fe738fdfa1ac73afae194e35d55b2c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.reporting.ReportProducerInventoryComponentTest]/[method:everyRendererBoundaryHasAnExplicitOwnerAndExistingQualification(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "fca83b42d6ba144f8c3a68d591d32907f7a5df26269e0aad215f17ffb3777d22"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.language.SourceLanguageComponentTest]/[method:rejectsRomanianImplementationOnBothEditions(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "3f3d3d0632e3324bfc33bf080991647bcba958ec9ea900e141fc4280ec01b3fb"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.language.SourceLanguageComponentTest]/[method:excludesTrackedDeletionsWithoutDroppingTheRemainingInventory(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "cfd920342568a3f8af890e8ac2640387b6a43ae3133aabf6d9761c4eb80fb9b0"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.language.SourceLanguageComponentTest]/[method:acceptsLocalizedDataWithOneOwnedPopulation(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "a8a0bb6d2029a05d5ce37c1582bd13003c2792b82f7f7d73b41a826327ee4879"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest]/[method:reviewedDomainsPreserveChecksAndKeepTheirPathsDisjoint(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "136e1891991818df0632e6d159f202f88442d7290cca4f5e7af198195e2717ec"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest]/[method:mixedDiffsRestoreEachAffectedDomain(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "8503f1d3fbb59ed79af89d50c4b7385a7f528664e1f747cb4ea9060cf2ab371a"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest]/[method:uncoveredAndAmbiguousDomainChangesRemainBlocked(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "c53435bc85463dca85c0a1a1c946cff0ab0f0ce5707d023b59ebfa9fe2df0ebd"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest]/[method:validatorAndEditorialDiffsExcludeUnaffectedUiAndReporting(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "0b15af18d9b39ece8f6bf582ef331e178fb59e968830db390949886684ba798d"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[method:declaredNestedModulesAndTheirSourcePackagesKeepTheirIdentity()]",
+    "outcome" : "PASS",
+    "captureSha256" : "f82454a7f14ac673595ba4bac9b5486e19f109388e4db8d1b5ba074ca5ddc85b"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[method:projectRootContainsOnlyRegisteredOwnersAndKnownToolState()]",
+    "outcome" : "PASS",
+    "captureSha256" : "e62d3713979cd117681bea362d8571c800dc8de7b99e88d110fa3224cf893be4"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[method:registeringAFlattenedTemporaryPathDoesNotMakeItASourceOwner()]",
+    "outcome" : "PASS",
+    "captureSha256" : "7ca490b5a21664a3e82adefa6bec706f5d044d77f6f6c3f2536a4f6fef934b17"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[method:nativePlatformAndWorkflowDirectoriesHaveExplicitRootOwners()]",
+    "outcome" : "PASS",
+    "captureSha256" : "a3290f08c34645fd4bc1c98ceb8dbbbe8a79754e71f97811aa014711012aca14"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:requiredWrappersAreActuallyDiscoveredByTheNativeSuite()]",
+    "outcome" : "PASS",
+    "captureSha256" : "e3240d0fa5958bdf8d18dc0f1e433a484e6b45f50bc834ae408578a0a6e3edcd"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:standaloneCompilerUsesThePinnedBridgeAndRejectsAMissingJar(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "e1a18eeb5ab72c28fa5c3569dd2a93b07fff3ab28b76767da33ffafaacd62bc0"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance()]",
+    "outcome" : "PASS",
+    "captureSha256" : "81b496716688f4cbd8d675c3303731fac916f497aa87cd65e524a062251b34e5"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "31e5d8b0625b80b4c12bfdfbd2e553fffc86e4a101532db5125bbc66883b17b7"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "f524eef1cba2a5ed3390b35ef928feec9ea67de31da0b61863470b12984416e9"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:consumerSourcesCannotShadowTheSharedImplementation()]",
+    "outcome" : "PASS",
+    "captureSha256" : "1ca3f7f9ed13c0278958bc1e5251a7c856c6de362f500c9496af98be85413a09"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.game.GameSessionBoundaryComponentTest]/[method:resumesBiddingPlayingAndScoreAndAdvancesTheSameMatch()]",
+    "outcome" : "PASS",
+    "captureSha256" : "d02f7f5394b771e1852a3de0cf328d5b6c45e92998752322cb8f5ad612311451"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.game.GameSessionBoundaryComponentTest]/[method:illegalCommandsAndCorruptCheckpointsAreRefused()]",
+    "outcome" : "PASS",
+    "captureSha256" : "2a2a4d842abb436ae98e98b4638e48ce4a9420705a8f33ed946e54f2d68c6454"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:documentationChangesReuseIndependentOriginalReceipts()]",
+    "outcome" : "PASS",
+    "captureSha256" : "be2564746580fc65a1ce19820072ca2d5b1af866344eaa06bf223e45aeb6cfcd"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:missingOrUnreviewedDependenciesCannotAuthorizeReuse()]",
+    "outcome" : "PASS",
+    "captureSha256" : "79446fe38b094baa7d2ccdd08948c3afd839602f1dc028220c73d35c145af5ae"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "b1bb580f3aa8ac751f2125caa376fcb6cbb29202fbcead8230ea11114b83a2d7"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "c73232d3f4c592f5d015478642f813c7ed59bcdc0329762cfa73e318e3319cf6"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:positiveInventoriesPartitionEveryAtfComponentWithoutChangingLeafNames()]",
+    "outcome" : "PASS",
+    "captureSha256" : "2bbc70da44ddd9e5531b38aecbc0c561c00bfb675ceae2bc5bb150238f3fd7b6"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:sharedUnknownAndHistoricalInputsCannotHideAffectedCollections()]",
+    "outcome" : "PASS",
+    "captureSha256" : "406adeee56ecb667e0660052269b73323af9e5b08e1e753caebd0990c4e77113"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:postPublicationSelectionUsesQualifiedReaders(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "6b55f36388b6ffda00f1c9d08075e91299e4a3f55d30d1ce4d82d2005863bbc9"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:realDependencyClosuresSelectOnlyTheirConsumers()]",
+    "outcome" : "PASS",
+    "captureSha256" : "7f574ef8e2c4e4090ddb2973246d922520405c65a291d3e5ef16ab19b4cbe35e"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.validation.SchemaBudgetComponentTest]/[method:boundedContractsRetainPathsOrderAndEvaluationIsolation(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "e016766af2b798e3fa6ba49da442aa499eca5d07cccc565451ea4c7fe9ea7e7d"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.contracts.validation.SchemaBudgetComponentTest]/[method:excessiveInputsAndRepeatedRulesFailClosedUnderBothPolicies(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "406abe189867c96ef8e5ea7b01b78f61d6701809e400802cfa6951a3a8b3b9c0"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:productTestsDoNotKeepRawJUnitAssertionsBesideTheAuditFacade()]",
+    "outcome" : "PASS",
+    "captureSha256" : "c4a93b2cd753abeee3badfe84aed124e932f5f2d871faaefbbcdf8a1215ae476"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:unitDeclarationsCannotHideAnAuditedComponentOrReportingDependency()]",
+    "outcome" : "PASS",
+    "captureSha256" : "224b11fe14abacbf93efd75a04f0e4db4ae148102b0e1bba6d9fb1bc75f47bfa"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:qualityInventoryOwnsEachAndroidCompilerRoleAndUsesActualCompilationInputs()]",
+    "outcome" : "PASS",
+    "captureSha256" : "be83641bf69d231dc806e34f1194d46ec3e0b8cc08788db4870fb787bc202bfb"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:thePureJvmEntryUsesTheSameAuditWithoutConfiguringAndroid()]",
+    "outcome" : "PASS",
+    "captureSha256" : "ad0be32a43d3015549f080220313fa5d46b6b983823c542b70aefeda73326884"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:everyGradleTestClassHasOneExplicitLayerAndAnAuditedBase()]",
+    "outcome" : "PASS",
+    "captureSha256" : "938b4242bdfe85e724637d9b6e65a4aa6403d78a1c40a963b72dc28e71644a22"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:rawUnitTaskRejectsIncompleteDynamicOrAmbiguousSelectors()]",
+    "outcome" : "PASS",
+    "captureSha256" : "bb846603e7262c38093e9814dbcec2507fd343708f720b1380e3ff05e28c05f6"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:rawJunitUnitsAndAuditedComponentsRetainTheirDeclaredBoundaries()]",
+    "outcome" : "PASS",
+    "captureSha256" : "8a02bf2b56ee4ceee8c1126cf4a9ef1c110203cacf10666c7380abe375f2c9b0"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:everyApplicationPackageHasExactlyOneNonemptyPrimaryCollection()]",
+    "outcome" : "PASS",
+    "captureSha256" : "d8d7292e5c9ffb23ffbece9ce1abb2ba4f1486375193045379be80b0600be427"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:qualityInventoryRejectsTestExecutionAndApkTasksWhileAllowingCompilerDependencies()]",
+    "outcome" : "PASS",
+    "captureSha256" : "eafa549ffab87b9cce8d2a4910de384078a00ac1351a8d094b572a539b63eff3"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:coreBatchPolicyDetectsTheOldHeapOverrideAndEarlyExit()]",
+    "outcome" : "PASS",
+    "captureSha256" : "50e5bd302ba1e0d13ae9f03beb464caf46c94e38eb2d101ab6cd6851149d674e"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:auditDependenciesRemainTestOnlyAndTheInventoryGateIsMandatory()]",
+    "outcome" : "PASS",
+    "captureSha256" : "5b2f92fe6749d11c03b423b090f749f358a4392202567d9604c14f8cb43db115"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:inventoryRecognizesExplicitAndWildcardJUnit4ImportsWithoutTreatingJupiterAsJUnit4()]",
+    "outcome" : "PASS",
+    "captureSha256" : "2807496c7b4aad15fac827c7f866e48675a0353bc4c2c64546869c26dcfbc4e3"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners()]",
+    "outcome" : "PASS",
+    "captureSha256" : "39eef86132273b78349ae938ca74ca2dadef4e2afb4f66af19bfdf57c82442c1"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:coreBatchesHaveOneDeclaredBudgetAndSeparatePolicyExperiments()]",
+    "outcome" : "PASS",
+    "captureSha256" : "89ef65dd6dc7238d28a94113f81ae1fd7d78799d4e633482b2d0e096e685a657"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.spacing.JavaMethodSpacingComponentTest]/[method:acceptsRepairedDeclarationsWithoutInspectingGeneratedOutput(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "dc224afe8ddfac0acfc33efb5ee8cddeddd323c2bb92aedc5ae94e7066e8cd67"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.spacing.JavaMethodSpacingComponentTest]/[method:malformedOwnedSourceFailsClosed(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "bd2e32e1e70a5f9ee1f16dab6e4a4f998a5ebba89de9fb7e9870346bb4c26187"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.spacing.JavaMethodSpacingComponentTest]/[method:rejectsUnseparatedMavenAndGradleMethodsWithTheSameCliDiagnostics(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "0ea76ec15587e4e49956c457e26c4fb5a02a360c920c8ead775675e5c1a3f729"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.PackageCohesionGovernanceTest]/[method:currentProjectUsesNoCohesionExceptions()]",
+    "outcome" : "PASS",
+    "captureSha256" : "6cd242a6f2fdd6b9740f0ab453ddaf204bafae06890e5591b4b22dbac786d847"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.PackageCohesionGovernanceTest]/[method:unreviewedPackagePassesAtEightFilesAndRejectsTheNinth()]",
+    "outcome" : "PASS",
+    "captureSha256" : "8fe8e5ce6a3182bbbc9dfed9d307f16c91ff07990462c858af8da273f20c150c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.PackageCohesionGovernanceTest]/[method:anExceptionCannotHideGrowthReplacementOrAStalePackage()]",
+    "outcome" : "PASS",
+    "captureSha256" : "c53aca6f4a40bf7baccac6fbe4aac99a660e000db3be4f0a74b2816b364e5483"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.NativeQualityReportComponentTest]/[method:cliRejectsFailedProducersMissingMetadataAndStaleReports(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "f45fa6e772d1adcc091ccc020048ac16f75608c5bd9ead6836e77abf890ebabe"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.NativeQualityReportComponentTest]/[method:nativeFindingsRemainObservationsWithOriginalLocations(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "1bb73b7b93ac7d5ea1b936e9a229aec4e2ef263d3a9e615afbe5cc510fbcddcb"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest]/[method:liveProfileCapturesUnfilteredCoverageInOneOptInFork(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "ff116a19ee77c9ed7be5b8467cd962b43e4fbbbd9e1ca5d013c2139ebefe83b7"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest]/[method:rejectsActivationStaleDataFilteringAndIncompleteReports(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "9af38e6eb837f29dd48f15ba2978d7ba49634262592d78f331cabc912ab8bbed"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeEditorialProofComponentTest]/[method:executableInputsControlsAndRevertedCodeCannotReuseEditorialProofs(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "f3bf2b4936fe7f0d4d59c0908dd978b8365591f52643bf427e7649a56857e7f6"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeEditorialProofComponentTest]/[method:dirtyInputsExecutableModesAndTamperedOriginalEvidenceRemainBlocked()]",
+    "outcome" : "PASS",
+    "captureSha256" : "8e449081e8fbd4843ee19e667d1269f39c30d7a13335554a11c0175271d34f55"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeEditorialProofComponentTest]/[method:editorialDescendantsPreserveOriginalProofBytesAndExposeProvenance(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "87b62dd5bee4f4538223d6a2c070316589560850ec9ff95348642fae3bcf00fd"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeEditorialProofComponentTest]/[method:unrelatedAndMergedHistoriesDoNotAcquireOriginalProofProvenance()]",
+    "outcome" : "PASS",
+    "captureSha256" : "d8f3304e91561fd83b28672ed42def8d6b1209ba76b59e4a9033004a311896bd"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:admissionRechecksChangedSourcesAndSeparatesProofGeneration(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "846aa4fa7f26e0e8a937d83b1dd8326b5c4542beed03c9eef3449caf83806ee2"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:proofMatchesExactGitReviewAndDeclaredCases(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "0d30aafe078bc9abd008742bd3e3802e5196bab7b09ef01997e62579354ba9c2"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:generatedIgnoredOutputsDoNotInvalidateProofButIgnoredProtectedSourcesDo(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "a7ae1738018bdab79c3f80c31cc2f9a6e905c134b617e1a1d9d6a507dbf83a93"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "23c4ecd567f4ce6af452bb410262d621df302c4670cb480c2b322e5d70fc0043"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:admissionUsesTheSameProofVerdictAndDiagnosticsAsFinalGovernance(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "f475318a043a441e483eab4ebd1d5c4de1f902ece81ce8173e77b140d7fe226b"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:proofRequiresTheSameIdentityAndReportBytes(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "2c6737ebb5330eaad61b6f8941ff67ceb19441f3ba177ae76d5be0384d76d6fb"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:verifiedControlNeedsProofAndCleanCommittedInputs(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "60381e0cfa4b29b41e21e456e62f77469d700d88bfacf5a26740cd8ab2e779d1"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:proofWithoutPassingNegativeControlIsRefused(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "0c984368ed3642d3baaa66e74e2b09287448044d0fd4dfe1dfde56e3650a31e5"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeProofComponentTest]/[method:proofFromAnotherCommitCannotBeReused(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "3ef844a780923ca3bc629f68bd8ce6ce88bf601b364761058bb5430825fd7a2e"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest]/[method:compiledMavenOwnersRespectTheirProductionBoundaries(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "f19062e99d59ba8ea265ca033ad3d4c61bf2b817a41de16a56e9091db0bc2a9b"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest]/[method:aConcreteTestDependencyLeakIsRejectedAndTheNeutralContractRepairsIt(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "f5d27fd22de2471bcd5b7e1d25c60cb12cf28ae40bd9dc1e94db3eec306613c6"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:markdownFixturesAndSelectionContractsRemainProtected(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "f3c564e95d2d56a3fdc4c9c317d9cea1ae754dbd5c8d8c8cf668bc37e805a508"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:contentDigestsCannotBypassSourceChangeReview(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "0ff466de91b1e0dc195049651094806edf00d97d688fba8695eb1c971b603c63"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:reviewRefMustExistAndBeAnAncestorAndCiNeedsAnEarlierBase(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "181706a5ba502f50920146afac1bb4422ae4dddaadc35736e9ee03d74631f439"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:currentDayIsInclusiveButExpiredClosedAndWrongBaseCannotCoverAGate(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "093fee87c226ef43fa3f9c55a13ea7a53a7165819270f200397ff0774fb935df"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:theSigningExportPolicyRequiresAnExplicitReview(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "fd6e141331cc27b8c21375418fadeeeeea85d1d213b527b9051504d1a29ad2cf"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:visualScopeProofsCannotChangeWithoutReview(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "28984be0cebeba1fc7b245b13263840e6dbd6e23116f27bb3370644fff512430"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:userRecoveryAndEnglishVocabularyRequireReviewedControls(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "e7837ae02abf5878454821102aa32a409d32ae01fd62aae3854711f6fb70922d"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:theComponentJvmProfileCannotChangeWithoutAReviewedControl(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "d95b43d31fcbba68fb316262db5368811f0b8ff51f6aebfe1cae1ee4c82fac27"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:publicationSealAndReconstructionRequireReviewedControls(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "a4efe1155b4c8d940b3147462783b96ccba50687636293706bd55c69fbd43d64"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:signingMetadataMovesRequireReviewAtBothOldAndNewOwners(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "223ab889bc2cc0a0dcdb421486222997a76a4221c2ac88b3fd694228dda9a86e"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:theSharedCompilerWorkspaceContractRequiresAReviewedControl(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "5829b4605f77709d5b351f2ef0d4c9c1598d956bbea7c93c4fa9b588d8a3e4f0"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:readerSealsAndCatalogContextCannotBypassSourceChangeReview(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "b903181e1053b7124466175244bd2ebf0833b0c4dbbc31e77af7bd019af976ce"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:fullDiffSeesCommittedStagedUnstagedUntrackedAndIgnoredTestPaths(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "b41be3073844f354a1d9749e0754b6fe4a55181f04d6527f23b1830c0a285b2c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:releasePackageNamesRemainProtectedWhileTheRootReleasePayloadIsGenerated(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "8104e909f7c81678c761e6ee7d3ff087f5a89efad5995b44a012f5b9f8c94e82"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:sourceReadmesRemainEditorialAcrossGitStates(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "dbc36474ea115b664e2b59a4d36b6a8f4426c5bcf56bc13b76687c273c73ba40"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "604827915b1b121a1d35f42512ba729e8916628c1cc8bdcd903ebd2c6663056c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:stagedDeletionCannotBeHiddenByRestoringTheWorkingFile(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "ca03bcf13d2caf89d57b3cf863d27bd9b45b9e48ca15211e3eac7d4620507b9f"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:nativeSourceAdmissionAndAdapterOraclesCannotBypassReview(java.nio.file.Path)]",
+    "outcome" : "PASS",
+    "captureSha256" : "af243585d502a92f7d212a305791587de13ecffd4283017ae2831de67dc46148"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.libraries.PlatformLibraryIntegrityTest]/[method:gradleAuditFixturesFollowThePomSelectedTestKitPair()]",
+    "outcome" : "PASS",
+    "captureSha256" : "d3f8083bddfb81347c54443a72f80e11071827eab0ede0e284fa2edf038bdb3c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.libraries.PlatformLibraryIntegrityTest]/[method:provenanceLivesWithLibrariesAndRejectsPlatformDocsPlacement()]",
+    "outcome" : "PASS",
+    "captureSha256" : "ab93cc586b01145cb0094ff133b76ee49862ff875f7ae7472c89ae9b39f5564f"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.libraries.PlatformLibraryIntegrityTest]/[method:onlyExactReviewedCoreSubstitutionsPreserveImmutableLibraryPoms()]",
+    "outcome" : "PASS",
+    "captureSha256" : "b0e372edbb9c600224796ff5eaabf34d79f93f5076ddf4559969eb08b50d9ecd"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.libraries.PlatformLibraryIntegrityTest]/[method:rejectsProvenanceStoredOnlyWithPlatformDocs()]",
+    "outcome" : "PASS",
+    "captureSha256" : "987ece97e35115b356b0932cc298c18515e80c73798c1add86990d96e631bdfd"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.libraries.PlatformLibraryIntegrityTest]/[method:consumerCannotBecomeTheLibrarySourceOrFeedbackOwner()]",
+    "outcome" : "PASS",
+    "captureSha256" : "dd7bd58de197a28f8b2182b0b0c2f569a775fc76248c137d8378ce9a7d59497c"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.libraries.PlatformLibraryIntegrityTest]/[method:rejectsChangedJarPomAndParallelSourceWithoutSuppressingTheOriginalFailure()]",
+    "outcome" : "PASS",
+    "captureSha256" : "10abc1b335db61cc01f95000d64072e4be7304ee75e6ea8f494fd79421f7f400"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.libraries.PlatformLibraryIntegrityTest]/[method:rejectsUntrustedNativeCatalogAndEmbeddedPomEvenWhenOuterHashesAreUpdated()]",
+    "outcome" : "PASS",
+    "captureSha256" : "cf8ed8fbfb5239871c4d7ae144e449160cb3399b8d4bde5606052bc842f471f0"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:evenAnEmptyUnregisteredOrTemporaryDirectoryIsReported(java.lang.String)]/[test-template-invocation:#1]",
+    "outcome" : "PASS",
+    "captureSha256" : "a248d4cd55cc2315ffcab1946ada03d0e1ac0ca605b5feaf017bf0bce3481003"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:evenAnEmptyUnregisteredOrTemporaryDirectoryIsReported(java.lang.String)]/[test-template-invocation:#2]",
+    "outcome" : "PASS",
+    "captureSha256" : "8a070d80b350b80bcd7b0b3abc6b76042283a39d50e340e4070221c92d70cb99"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:evenAnEmptyUnregisteredOrTemporaryDirectoryIsReported(java.lang.String)]/[test-template-invocation:#3]",
+    "outcome" : "PASS",
+    "captureSha256" : "b8e219ea4d8691b1cf32934a1874a967cc5e760a9a83a9e86c4a99531f47f8f0"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:evenAnEmptyUnregisteredOrTemporaryDirectoryIsReported(java.lang.String)]/[test-template-invocation:#4]",
+    "outcome" : "PASS",
+    "captureSha256" : "649e72797f5cb1579dd641fbc0f9ea0e8c420e3c7bcc943815323a0cc44a0c04"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:evenAnEmptyUnregisteredOrTemporaryDirectoryIsReported(java.lang.String)]/[test-template-invocation:#5]",
+    "outcome" : "PASS",
+    "captureSha256" : "d6346b5c2ac132f4470ed84fbcdac0f96ca791a2f895a466ba3b42dae93f653d"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:evenAnEmptyUnregisteredOrTemporaryDirectoryIsReported(java.lang.String)]/[test-template-invocation:#6]",
+    "outcome" : "PASS",
+    "captureSha256" : "6a7e78ab1def71a118bbbeceda424fe685d3573ed990797ad1b9fd06561b41c9"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:generatedRootFilesAreReportedWithoutDeletingThem(java.lang.String)]/[test-template-invocation:#1]",
+    "outcome" : "PASS",
+    "captureSha256" : "aaa7b71a40ec1ebcdd5ab7449f28b98a8fe86f6aa6d578006f91f42f54b93b6a"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:generatedRootFilesAreReportedWithoutDeletingThem(java.lang.String)]/[test-template-invocation:#2]",
+    "outcome" : "PASS",
+    "captureSha256" : "edcdd489fae3273b6b6e60396bc717a8f563f0909f1ee9b12cfd69e5e05ff094"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:generatedRootFilesAreReportedWithoutDeletingThem(java.lang.String)]/[test-template-invocation:#3]",
+    "outcome" : "PASS",
+    "captureSha256" : "53e2e0ae05022209c788208daba6d0a87eae64f2ba84679aacf1e9cb9985ac11"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:generatedRootFilesAreReportedWithoutDeletingThem(java.lang.String)]/[test-template-invocation:#4]",
+    "outcome" : "PASS",
+    "captureSha256" : "50e83ec613455c29201c3cb50057a4c53a2eba9555e117705c0512030576651b"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:generatedRootFilesAreReportedWithoutDeletingThem(java.lang.String)]/[test-template-invocation:#5]",
+    "outcome" : "PASS",
+    "captureSha256" : "57e712ad13972ecd50367ea203291288b74a6e183ae2a88e357b55e849880df7"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:generatedRootFilesAreReportedWithoutDeletingThem(java.lang.String)]/[test-template-invocation:#6]",
+    "outcome" : "PASS",
+    "captureSha256" : "b96ccaac3efb38b7fbc0cd168cc7074f2e4c5240c2f20c5428b020fc41afd806"
+  }, {
+    "id" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest]/[test-template:generatedRootFilesAreReportedWithoutDeletingThem(java.lang.String)]/[test-template-invocation:#7]",
+    "outcome" : "PASS",
+    "captureSha256" : "01914d4c8c1b0f84884bf660aa040dc7544011fd239bfbdbb134167ee034e992"
+  } ]
+}

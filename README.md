@@ -8,7 +8,7 @@ O mutare pornește de la mâna jucătorului și de la cărțile deja jucate publ
 
 ## Jocul
 
-- **[Descarcă APK 0.31.1](https://github.com/crististefanita/whist/releases/download/v0.31.1/WhistLab-0.31.1.apk)**
+- **[Descarcă APK 0.32.0](https://github.com/crististefanita/whist/releases/download/v0.32.0/WhistLab-0.32.0.apk)**
 - **[Joacă pe iPhone, Android sau desktop](https://crististefanita.github.io/whist/)**
 
 ## Harta modulelor

@@ -1,0 +1,246 @@
+{
+  "kind": "READ_ONLY_REPEAT_AUDIT",
+  "stages": [
+    "method-qualified-0320",
+    "corrected-final-0320"
+  ],
+  "observedUtc": "2026-12-16T10:19:00.507Z",
+  "semantics": "Repeat counts verify both physical capture hashes. The class dependency graph is used for diagnosis only. It does not admit a qualification receipt.",
+  "sourceDiff": [
+    "atf-tests/src/test/java/atf/tests/suites/components/AtfProvenanceComponentSuite.java",
+    "atf-tests/tools/android-e2e-provenance.mjs",
+    "atf-tests/tools/android-e2e-runtime-scope.test.mjs",
+    "atf-tests/tools/atf-component-dependencies.mjs",
+    "atf-tests/tools/atf-component-dependencies.test.mjs",
+    "atf-tests/tools/web-release-dossier.mjs",
+    "atf-tests/tools/web-release-dossier.test.mjs",
+    "config/atf-catalog-repair-profile.json",
+    "config/atf-component-collections.json",
+    "config/atf-component-dependencies.json",
+    "config/atf-component-reader-seals.json",
+    "config/documentation-editions.json",
+    "docs/ai/ATF_CostQualification.md",
+    "docs/governance/ATF_TestChangesBaseline.md",
+    "docs/platform/ATF_BrowserPresentation.md",
+    "docs/testing/execution/ATF_CollectionExecution.md",
+    "docs/testing/execution/ATF_QualificationExecution.md",
+    "docs/testing/reporting/ATF_Presentation.md"
+  ],
+  "releaseDiff": [
+    "artifacts/WEB/index.json"
+  ],
+  "globalChanges": [
+    "atf-tests/tools/atf-component-dependencies.mjs",
+    "config/atf-component-collections.json",
+    "config/atf-component-dependencies.json"
+  ],
+  "results": [
+    {
+      "group": "atf-tests",
+      "scopeCoverage": "ATF dependency graph by test class only",
+      "retriesOfPriorFail": 3,
+      "rerunPriorPass": 84,
+      "priorPassWithInputs": 84,
+      "priorPassWithOnlyGlobalChanges": 0,
+      "priorPassWithoutObservedInputs": 0,
+      "priorPassWithUnmappedOwner": 0,
+      "stillSelectedFromPriorPass": 0,
+      "repeatedReviewedMethods": 0,
+      "repeatedReviewedMethodsWithoutChangedInputs": 0,
+      "sameOwnerEvidence": [],
+      "sameMethodEvidence": []
+    },
+    {
+      "group": "atf-tests-android",
+      "scopeCoverage": "ATF dependency graph by test class only",
+      "retriesOfPriorFail": 0,
+      "rerunPriorPass": 44,
+      "priorPassWithInputs": 44,
+      "priorPassWithOnlyGlobalChanges": 0,
+      "priorPassWithoutObservedInputs": 0,
+      "priorPassWithUnmappedOwner": 0,
+      "stillSelectedFromPriorPass": 0,
+      "repeatedReviewedMethods": 13,
+      "repeatedReviewedMethodsWithoutChangedInputs": 13,
+      "sameOwnerEvidence": [],
+      "sameMethodEvidence": [
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:dropdownAndScoreTypographyPreserveNativeFactsAndCommandBindings(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "be1232c86452de5b52772db3af16a95e8af30743ee1c68081ca1f14704c5624f",
+          "currentSha256": "1ce2116615be9dd9b804fa850614350705b0dadbec8836100c7a699be1b6328d"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:minimalFlowsReconcileHandsAndRejectMatricesOrExcessiveCaptures(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "0144b3e1b304289f9c2a970f7541247c8a455bb8cc1fef0cc1e57f7202668761",
+          "currentSha256": "ebca5c9a332d74d0683316638debbb2c541491d98ffd0500da1dd20eaf4cd844"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:preparedAndLiveSeatsShareIntrinsicHeightWithoutBottomAnchorStretch(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "ee1a811915f776b247882c24804f1bc094353b10a8f4afcaf2bb092db285a918",
+          "currentSha256": "b47f569e2ff560079e0ff66ce74d74711809899e9236f9f722cefd7d3ae4606d"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:portableMenuRolesPreserveBothAdapterBaselines(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "1682672758c764bd4361cd2cd45c5ca79d646fde32749be81a43893b65f09f6c",
+          "currentSha256": "84c306a01d7f4b40fc004e4c8fcb663896446e7ba662447630309253fb076092"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:surfaceLifecycleRejectsInvalidPagesAndCallbacksAfterDisposal(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "a20bd55b048412e157c484a8b9e8be6ef13e1a938a28787e4a6266ab10b4a928",
+          "currentSha256": "a4085bd28dc16459c81cd345b6f3ce1be6c57e1f0c1878b1f77a792189f918d9"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:adaptiveWebMenusKeepTextIndependentOfTheUsableViewport(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "5a04a8153b317e959ccdf46bac8175412e75886a7e7e6542ca7506da80df6efc",
+          "currentSha256": "71244574eb8bae35547d133bf193babcddc769b651c0d0b9ede9295c7bc1fcf1"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:everySeatAndLegalDealShareOneNativeWebPhaseContract(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "101a7ff3be86b8c620180d4c3579d5ee9a22fe0335077c06536a09c03125ac21",
+          "currentSha256": "ea1b2619ffe3b236cee3a39bea79600971cc465be0df4cbd772ca7f58d5b8cc1"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "05f6f4ac2493d25d1443c85c972fa27c4152f246cde6569e38deeed8e263ac78",
+          "currentSha256": "c8b7d071eb87a99fc0df526d5f6fd200229095b23569a92bcc9f32e779ae396d"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:nativeContentMeasurementsRejectClippingAndLateOwners(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "486c1e4e765cdafd51f247e616c466f198436a71c0b19acebde4584de04fdab6",
+          "currentSha256": "537d46ddbced5d2c8f0c447cae80e44c58418566b06592c6bdee635e6ff0f149"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:mountedCardsAndLayoutOwnersSurvivePhaseAndActorChanges(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "03083d2b479b943fa1d65942bcfc57acdaa4ed638f25eb1a47acdaae1c6fd7b1",
+          "currentSha256": "b9c1b47025743975354d224a73c0d7cbb52d1dde29c28203f90e00436d8d4423"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:sharedPhaseOracleRejectsEveryDisplacedOrMissingSeat(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "73928e8fbf5e3e5ed5958d127911b18f14087fba98ce03e521636c59b9a728e3",
+          "currentSha256": "e8460617c6acb2ebf3abffbff191d3d1efd9b550990e0b93786422a3a56839b3"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:individualDepositsKeepOrderedBeforeAfterComparisons(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "9c1495b0d0599e75cb0d50afdb5680927771f6f61b9685f8672049e4812cc980",
+          "currentSha256": "244d125c8810ef9bc0939ea4f3f5ddfceca55834da7b7b0d4398385dee8c2ae2"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:deliveredSiteModulesAndFontsAreAdmittedBeforeBrowserStartup(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "ed9304f04b0dda675cca7470f631e150db11f3d96c2c5cd45637fc2fdc70a416",
+          "currentSha256": "cf817ec27750a0f93a88bd4e468e9069cee6d7d7e59d66b2c3cd54e6778c9514"
+        }
+      ]
+    },
+    {
+      "group": "atf-tests-documentation",
+      "scopeCoverage": "ATF dependency graph by test class only",
+      "retriesOfPriorFail": 3,
+      "rerunPriorPass": 156,
+      "priorPassWithInputs": 156,
+      "priorPassWithOnlyGlobalChanges": 0,
+      "priorPassWithoutObservedInputs": 0,
+      "priorPassWithUnmappedOwner": 0,
+      "stillSelectedFromPriorPass": 0,
+      "repeatedReviewedMethods": 37,
+      "repeatedReviewedMethodsWithoutChangedInputs": 10,
+      "sameOwnerEvidence": [],
+      "sameMethodEvidence": [
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest]/[method:aMissingModuleAChangedScopeAndAnInvertedEdgeAreRejected()]",
+          "previousSha256": "efdd432408e0ad7e8f0af0d4a10436aaa1445a26bd07c27972bec147bc5c6867",
+          "currentSha256": "e2c1590b1754472009418dbfd2878f9c7696115cec33ff050f58fbf0d2e1126e"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest]/[method:thePublishedApkIsFollowedByTheArchitectureMap()]",
+          "previousSha256": "fb4a303f15419698c5cb90c27c0e255df0f120fcabf1179be7ed2de9e8f47f69",
+          "currentSha256": "b88d1ad6d35445f913240fb4bc6c37a4c0ef7e592c000f089e105ac8ca0ae9dd"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest]/[method:rootMapMatchesTheBuildDeclarations()]",
+          "previousSha256": "bc2e6c6c9859308e57d697eb0feb9cf38c95cc3d829416192066ba1bc82a4d2c",
+          "currentSha256": "05c379148929aa27891ab7a90a57743129d5139988aed92b27e5980c28d9eee6"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[method:mainGameSectionUsesTheSharedBrowserActionLabel()]",
+          "previousSha256": "c4addaf45c8630bd618cfc71ba1ee736096235e9ef16ef33164e8f5884c221ed",
+          "currentSha256": "1581394be9ed723e0116ceb241d84e5d4c6d73608074edd42e17c13b605ba5dc"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:theGuideCannotHideMissingDuplicateOrIncorrectLevels()]",
+          "previousSha256": "e1f00847d418f05c0b7f82a21ae3c653eea2a51a31f0a5499e6c4f211ecfc578",
+          "currentSha256": "74c3fe5ae9d04ccf7eaa998e6bb26fdeb7376577baa57b07e0a7e3030e127f99"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:releaseToolsIsIncludedAsAnExecutableMavenOwner()]",
+          "previousSha256": "ca2ba8503869f7439dfef55262d98ea4eb88c72f64116e31fb55658a13a64c5c",
+          "currentSha256": "ecad6683d728ad2541c05dd4cc43b26e763e230ad15de37fbfdfbb78566fc9de"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:theGuideMapsEveryGovernedSourceModuleWithoutClaimingBinarySourceSuites()]",
+          "previousSha256": "f6a9c54d51e07056a0277b0a0d5a83821455710d44a9f224801af64f9341cea1",
+          "currentSha256": "27ad7e54211034e3868847a2889fd51e15d77d27db23b08ef5846cc221cffc8c"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest()]",
+          "previousSha256": "09aa1583e698155c2bbeb7ae0dd198295548d2326ce7c62a69468da375bfeebe",
+          "currentSha256": "9b0dfb415aa30bce2caf18782dad17ab60eed87b3227d1f5f4736f265b90ef63"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:capabilityEvidenceFollowsNativeTestLevelsAndCollections()]",
+          "previousSha256": "397e7187a4c7d1cf73817df44613edba136b03cc15827e249d6d31c3989b41b2",
+          "currentSha256": "d3f9241083ba70e3f9581fcc8e6143f51b641df66611a08cb1c49228b4b064b5"
+        },
+        {
+          "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest]/[method:projectFeedbackIndexHasUniqueOrderedScoresAndExistingOwnerLinks(atf.android.evidence.component.ComponentInputs)]",
+          "previousSha256": "da8e052f169ef0d721410f0631633ed14ab537231ffdee456ec0c1a7d51560dd",
+          "currentSha256": "1f7898cebe4f6a2c1ce9d76c18b90ac85a1e379721bb6170050a42c9aa2cee35"
+        }
+      ]
+    },
+    {
+      "group": "atf-tests-github",
+      "scopeCoverage": "ATF dependency graph by test class only",
+      "retriesOfPriorFail": 0,
+      "rerunPriorPass": 18,
+      "priorPassWithInputs": 18,
+      "priorPassWithOnlyGlobalChanges": 0,
+      "priorPassWithoutObservedInputs": 0,
+      "priorPassWithUnmappedOwner": 0,
+      "stillSelectedFromPriorPass": 0,
+      "repeatedReviewedMethods": 0,
+      "repeatedReviewedMethodsWithoutChangedInputs": 0,
+      "sameOwnerEvidence": [],
+      "sameMethodEvidence": []
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "scopeCoverage": "ATF dependency graph by test class only",
+      "retriesOfPriorFail": 0,
+      "rerunPriorPass": 3,
+      "priorPassWithInputs": 3,
+      "priorPassWithOnlyGlobalChanges": 0,
+      "priorPassWithoutObservedInputs": 0,
+      "priorPassWithUnmappedOwner": 0,
+      "stillSelectedFromPriorPass": 0,
+      "repeatedReviewedMethods": 0,
+      "repeatedReviewedMethodsWithoutChangedInputs": 0,
+      "sameOwnerEvidence": [],
+      "sameMethodEvidence": []
+    },
+    {
+      "group": "atf-tests-provenance",
+      "scopeCoverage": "ATF dependency graph by test class only",
+      "retriesOfPriorFail": 0,
+      "rerunPriorPass": 52,
+      "priorPassWithInputs": 52,
+      "priorPassWithOnlyGlobalChanges": 0,
+      "priorPassWithoutObservedInputs": 0,
+      "priorPassWithUnmappedOwner": 0,
+      "stillSelectedFromPriorPass": 0,
+      "repeatedReviewedMethods": 0,
+      "repeatedReviewedMethodsWithoutChangedInputs": 0,
+      "sameOwnerEvidence": [],
+      "sameMethodEvidence": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "attempt": "method-qualified-0320",
+  "wholeCollectionPassReused": 98,
+  "collections": [
+    {
+      "group": "atf-test-android",
+      "reused": 0,
+      "executed": 319,
+      "pass": 319,
+      "fail": 0,
+      "receiptSha256": "70bd154ac52171aaab51a51167192384c7c7dd1b45ac0cfeadd523e8085bc56e"
+    },
+    {
+      "group": "atf-tests",
+      "reused": 67,
+      "executed": 87,
+      "pass": 151,
+      "fail": 3,
+      "receiptSha256": "a7a3e9a53e0925f53dccc05cc9d07f4a8c9512d10af38d9969fae809d8492614"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "reused": 51,
+      "executed": 159,
+      "pass": 207,
+      "fail": 3,
+      "receiptSha256": "d38024a862ec2610595b74a763c68f8de620920aab7ff7c9ee3befb7c762d875"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "reused": 73,
+      "executed": 52,
+      "pass": 125,
+      "fail": 0,
+      "receiptSha256": "37535f4be7a01a517114c341b9b37f0e41eba57dee44ae06237322cfc2533829"
+    },
+    {
+      "group": "atf-tests-android",
+      "reused": 11,
+      "executed": 44,
+      "pass": 55,
+      "fail": 0,
+      "receiptSha256": "45e5f5b13b996945c84cff482e1f90c6ca6da1371e5cb59e116abac1425d294e"
+    },
+    {
+      "group": "atf-tests-github",
+      "reused": 17,
+      "executed": 18,
+      "pass": 35,
+      "fail": 0,
+      "receiptSha256": "d9af2ecbf1481ca1c9abd1235aaae7910fa102d76dad3dd3625913090b0ae2bc"
+    }
+  ]
+}

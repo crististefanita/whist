@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "applicationVerdict": "NOT_RUN",
-  "serial": "127.0.0.1:5555",
-  "interruptedGroup": "signed-release-bidding",
-  "originalUser": 0,
-  "observedUtc": "2026-12-14T13:46:59.9643316+00:00",
-  "ownershipJournalPresent": true
-}

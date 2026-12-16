@@ -1,0 +1,11 @@
+{
+  "version": "0.32.0",
+  "mode": "changes",
+  "previousVersion": "0.31.1",
+  "points": [
+    "Accept measured wide JVM browser layouts and fail on HTTP layout errors.",
+    "Keep Web-only changes out of Android journey selection.",
+    "Qualify the four Android journeys affected by the shared search changes."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/942fe5420c3d634171d3468256948e8ff7e87c46/artifacts/0.32.0/reports/README.md"
+}

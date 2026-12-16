@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATF_RELEASE_TIMING",
+  "owner": "components",
+  "stages": [
+    {
+      "stage": "components.test-change-admission",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:16:22.9652704+00:00",
+      "endedUtc": "2026-12-16T08:16:57.9396150+00:00",
+      "elapsedMs": 42503
+    },
+    {
+      "stage": "components.metadata-preflight",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:16:57.9511352+00:00",
+      "endedUtc": "2026-12-16T08:17:18.5558481+00:00",
+      "elapsedMs": 18834
+    },
+    {
+      "stage": "snapshot.inventory",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:17:18.5731002+00:00",
+      "endedUtc": "2026-12-16T08:17:29.5111902+00:00",
+      "elapsedMs": 8710
+    },
+    {
+      "stage": "snapshot.copy",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:17:30.4522063+00:00",
+      "endedUtc": "2026-12-16T08:19:49.1781489+00:00",
+      "elapsedMs": 181355
+    },
+    {
+      "stage": "snapshot.verify",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:19:49.2908500+00:00",
+      "endedUtc": "2026-12-16T08:20:21.3805689+00:00",
+      "elapsedMs": 33786
+    },
+    {
+      "stage": "snapshot.artifact-preflight",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:20:21.3876940+00:00",
+      "endedUtc": "2026-12-16T08:20:22.8884743+00:00",
+      "elapsedMs": 1368
+    },
+    {
+      "stage": "components.snapshot-preflight",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:17:18.5727444+00:00",
+      "endedUtc": "2026-12-16T08:20:22.8959535+00:00",
+      "elapsedMs": 226119
+    },
+    {
+      "stage": "components.selection-recheck",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:20:22.9024528+00:00",
+      "endedUtc": "2026-12-16T08:20:22.9157614+00:00",
+      "elapsedMs": 12
+    },
+    {
+      "stage": "components.metadata-recheck",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:20:22.9252330+00:00",
+      "endedUtc": "2026-12-16T08:20:23.7582266+00:00",
+      "elapsedMs": 706
+    },
+    {
+      "stage": "components.test-change-recheck",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:20:23.7693744+00:00",
+      "endedUtc": "2026-12-16T08:21:47.5340059+00:00",
+      "elapsedMs": 70693
+    },
+    {
+      "stage": "components.reuse-check",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:21:48.9249605+00:00",
+      "endedUtc": "2026-12-16T08:21:59.4512643+00:00",
+      "elapsedMs": 9938
+    },
+    {
+      "stage": "components.run.atf-test-android",
+      "status": "REUSED",
+      "startedUtc": "2026-12-16T08:21:59.7175512+00:00",
+      "endedUtc": "2026-12-16T08:21:59.7175512+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.run.release-tools",
+      "status": "REUSED",
+      "startedUtc": "2026-12-16T08:21:59.7939131+00:00",
+      "endedUtc": "2026-12-16T08:21:59.7939131+00:00",
+      "elapsedMs": 0,
+      "reason": "REUSE"
+    },
+    {
+      "stage": "components.compiler-identity",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:22:00.2732714+00:00",
+      "endedUtc": "2026-12-16T08:22:05.9436381+00:00",
+      "elapsedMs": 5007
+    },
+    {
+      "stage": "components.compiler-admission",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:22:05.9525939+00:00",
+      "endedUtc": "2026-12-16T08:25:00.8583099+00:00",
+      "elapsedMs": 170640
+    },
+    {
+      "stage": "components.preparation-snapshot",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:25:00.8906661+00:00",
+      "endedUtc": "2026-12-16T08:26:17.2995236+00:00",
+      "elapsedMs": 62966
+    },
+    {
+      "stage": "components.maven-cache",
+      "status": "REUSED",
+      "startedUtc": "2026-12-16T08:26:17.3198422+00:00",
+      "endedUtc": "2026-12-16T08:26:17.3198422+00:00",
+      "elapsedMs": 0,
+      "reason": "Verified Maven preparation and classpath."
+    },
+    {
+      "stage": "components.maven-compile",
+      "status": "REUSED",
+      "startedUtc": "2026-12-16T08:26:17.3240395+00:00",
+      "endedUtc": "2026-12-16T08:26:17.3240395+00:00",
+      "elapsedMs": 0,
+      "reason": "Verified Maven preparation and classpath."
+    },
+    {
+      "stage": "components.maven-classpath",
+      "status": "REUSED",
+      "startedUtc": "2026-12-16T08:26:17.3302509+00:00",
+      "endedUtc": "2026-12-16T08:26:17.3302509+00:00",
+      "elapsedMs": 0,
+      "reason": "Verified classpath."
+    },
+    {
+      "stage": "components.run.atf-validation",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:26:17.3539672+00:00",
+      "endedUtc": "2026-12-16T08:26:50.0114818+00:00",
+      "elapsedMs": 26784
+    },
+    {
+      "stage": "components.run.atf-tests",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:26:50.0823620+00:00",
+      "endedUtc": "2026-12-16T08:48:48.4501318+00:00",
+      "elapsedMs": 1379724
+    },
+    {
+      "stage": "components.run.atf-tests-documentation",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:48:48.6242094+00:00",
+      "endedUtc": "2026-12-16T08:51:50.4800632+00:00",
+      "elapsedMs": 121237
+    },
+    {
+      "stage": "components.run.atf-tests-provenance",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:51:50.7327488+00:00",
+      "endedUtc": "2026-12-16T08:54:21.5740431+00:00",
+      "elapsedMs": 153469
+    },
+    {
+      "stage": "components.run.atf-tests-android",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T08:54:21.7246127+00:00",
+      "endedUtc": "2026-12-16T09:04:28.4079559+00:00",
+      "elapsedMs": 655259
+    },
+    {
+      "stage": "components.run.atf-tests-github",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T09:04:29.0232545+00:00",
+      "endedUtc": "2026-12-16T09:12:48.2905295+00:00",
+      "elapsedMs": 511059
+    },
+    {
+      "stage": "components.run.atf-tests-orchestration",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T09:12:48.9970870+00:00",
+      "endedUtc": "2026-12-16T09:42:22.5046520+00:00",
+      "elapsedMs": 1709186
+    },
+    {
+      "stage": "components.run.atf-tests-reporting",
+      "status": "FAIL",
+      "startedUtc": "2026-12-16T09:42:22.6647820+00:00",
+      "endedUtc": "2026-12-16T09:42:28.7084630+00:00",
+      "elapsedMs": 5812
+    },
+    {
+      "stage": "components.gradle-batch",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T09:42:29.0108557+00:00",
+      "endedUtc": "2026-12-16T09:57:09.4784055+00:00",
+      "elapsedMs": 945994
+    },
+    {
+      "stage": "components.gradle-extent-evidence",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T09:57:09.7082188+00:00",
+      "endedUtc": "2026-12-16T09:57:11.4467663+00:00",
+      "elapsedMs": 1537
+    },
+    {
+      "stage": "components.snapshot-recheck",
+      "status": "PASS",
+      "startedUtc": "2026-12-16T09:57:11.4659773+00:00",
+      "endedUtc": "2026-12-16T10:02:00.6864727+00:00",
+      "elapsedMs": 251668
+    }
+  ]
+}

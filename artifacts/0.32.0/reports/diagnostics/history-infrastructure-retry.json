@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "scenario": "history-release-sanity",
+  "firstAttempt": "FAIL",
+  "failedBeforeGame": true,
+  "observedAndroidDialog": "System UI isn't responding",
+  "restoration": "PASS",
+  "currentCandidate": "9d1e68e7adc332b72018cacfe8c5ca2fb4c941b0",
+  "observedWindowSha256": "2630f1fd2d46807cc8fe936ae719702ebbf461fc6d79a0295479fd0da2a29724"
+}

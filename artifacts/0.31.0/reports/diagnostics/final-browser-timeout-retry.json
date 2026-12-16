@@ -1,8 +1,0 @@
-{
-  "kind": "COMPONENT_SAME_SOURCE_TIMEOUT_RECOVERY",
-  "group": "atf-tests-android",
-  "invocation": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:dropdownAndScoreTypographyPreserveNativeFactsAndCommandBindings(atf.android.evidence.component.ComponentInputs)]",
-  "originalCaptureSha256": "11698b20cd01d9548aa8d1f4e49e33962e58c8ab46a3eff59670872e3a553323",
-  "currentPass": 54,
-  "sourceFingerprint": "7285915738002364fa4247fa68166d20b7140efee7546ebe2c28bb61f224b21f"
-}
