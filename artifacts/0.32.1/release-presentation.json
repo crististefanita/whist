@@ -1,0 +1,11 @@
+{
+  "version": "0.32.1",
+  "mode": "changes",
+  "previousVersion": "0.32.0",
+  "points": [
+    "Resume a saved Pages match through Toma’s pending bid.",
+    "Measure the signed APK and Chrome on the same Android device with the same saves.",
+    "Admit unchanged PASS captures using reviewed method inputs."
+  ],
+  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.32.1/reports/README.md"
+}

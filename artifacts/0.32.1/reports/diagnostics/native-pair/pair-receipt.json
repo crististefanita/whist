@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "checkIds": [
+    "WEB-07",
+    "WEB-16"
+  ],
+  "scope": "Opening handoff and two score checkpoints with four seats; not full native acceptance",
+  "apkSha256": "ee0813b59a452781457a9b330321ad63f2707037a5d4bc7000891347368c8ab8",
+  "device": {
+    "bootCompleted": true,
+    "api": 28,
+    "displayProfile": "1080x1920@440"
+  },
+  "chrome": "Chrome/101.0.4951.61",
+  "nativeCapturesReused": 8,
+  "nativeFinalScoresExecuted": 4,
+  "chromeProfilesAdmitted": 12,
+  "chromeProfilesReusedAcrossRetry": 11,
+  "chromeProfilesExecutedOnRetry": 1,
+  "httpIssues": [
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    }
+  ],
+  "initialChromeProfilesInvalidatedBy": "Local diagnostic server rejected font/ttf",
+  "remaining": [
+    "Collection and adjusted history after play and reopening",
+    "Settings, Achievements, Play again",
+    "3–6 seat paging, dense hands, contrast and desktop measurements"
+  ],
+  "pairs": [
+    {
+      "id": "opening-RO-1.0",
+      "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+      "apkScale": 1,
+      "chromeDocumentScale": 1,
+      "sample": "Toma bids 0 and the player receives bids 0 and 1",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-opening-RO-1.0-home.png",
+          "sha256": "b218cffba9b7b942132a612bce3d33fd6ab749f3720b935b2bb2c08a569eb89c"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-opening-ro-100-home.png",
+          "sha256": "77ab095e12cb599557d77b19b80afa14d1424496542bef5add994d640636dbc6"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-opening-RO-1.0.png",
+          "sha256": "b8ed31179a6da91940ce65212aab9e60beb140d052e715bcafc30b3aa3a3b459"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-opening-ro-100.png",
+          "sha256": "1008100f697983ecb119a665791901837bcdaf4ac0f80a4e8bed639f7a4c9536"
+        }
+      ]
+    },
+    {
+      "id": "opening-RO-1.3",
+      "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+      "apkScale": 1.3,
+      "chromeDocumentScale": 1.3,
+      "sample": "Toma bids 0 and the player receives bids 0 and 1",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-opening-RO-1.3-home.png",
+          "sha256": "80ffd633124a45fcd80fb22f93afbf6f743fc16b4623df2c081b862dae80b0e7"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-opening-ro-130-home.png",
+          "sha256": "b72d3ef71aa6c559ec3eb90a7d780a31d7f1b365ebc461af051bd00e16e7d5fc"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-opening-RO-1.3.png",
+          "sha256": "c16610db945a89f18dbabb14a90e07b9ed51a423890cc78408672cad27f17a28"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-opening-ro-130.png",
+          "sha256": "2037b2b36767c7252c332bdff6bdad702c1e8f6cbc48af4478b17c28bb7dda2b"
+        }
+      ]
+    },
+    {
+      "id": "opening-EN-1.0",
+      "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+      "apkScale": 1,
+      "chromeDocumentScale": 1,
+      "sample": "Toma bids 0 and the player receives bids 0 and 1",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-opening-EN-1.0-home.png",
+          "sha256": "0c44629b7c58adc34d0d0c0df7846f5db6d00389d774b4bca627ea4139de118b"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-opening-en-100-home.png",
+          "sha256": "0f53265f0aa019802c62e9929e2ee683eb425e9332d9f75c96783ffbccfe8803"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-opening-EN-1.0.png",
+          "sha256": "51ca465fdc619a917471cae7b59007d5bfdd8fecf303d2b617d96a6e3bf0d842"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-opening-en-100.png",
+          "sha256": "52df8b292938bcff812200facf481a07b1d2ad5cae62cdfd241a1c376004e6bd"
+        }
+      ]
+    },
+    {
+      "id": "opening-EN-1.3",
+      "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+      "apkScale": 1.3,
+      "chromeDocumentScale": 1.3,
+      "sample": "Toma bids 0 and the player receives bids 0 and 1",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-opening-EN-1.3-home.png",
+          "sha256": "a8b38d15498302443a5f09ad284c6b33e9b7e820bea3e85ff10e190517f61326"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-opening-en-130-home.png",
+          "sha256": "01ed5ec46808d2d18ae858c4a573b2a9230ca622ff66e5f8b5ea5cffa1f765fd"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-opening-EN-1.3.png",
+          "sha256": "af7085591448099585e73ab3dc9befda3d02668a782fb77bd06ca82d54e52675"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-opening-en-130.png",
+          "sha256": "61a90309d34022088b7a0cc40c63bee44d0063e5b2a0ecaebfa3b6869f560842"
+        }
+      ]
+    },
+    {
+      "id": "first-score-RO-1.0",
+      "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+      "apkScale": 1,
+      "chromeDocumentScale": 1,
+      "sample": "Visible score rendered from the same raw checkpoint",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-first-score-RO-1.0-home.png",
+          "sha256": "61031a67856f35adaeffca9e8d2521cd7af986876f419622956c534e341de694"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-first-score-ro-100-home.png",
+          "sha256": "77ab095e12cb599557d77b19b80afa14d1424496542bef5add994d640636dbc6"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-first-score-RO-1.0.png",
+          "sha256": "cc6451db339ce6733122ae92bbfba05972a4d9b2a46efa2d87dae08cce9fa0f3"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-first-score-ro-100.png",
+          "sha256": "cf373b2617fb2172971b063261350cecc6cafd17caf9f1974534f5e73f637460"
+        }
+      ]
+    },
+    {
+      "id": "first-score-RO-1.3",
+      "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+      "apkScale": 1.3,
+      "chromeDocumentScale": 1.3,
+      "sample": "Visible score rendered from the same raw checkpoint",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-first-score-RO-1.3-home.png",
+          "sha256": "dce649032a86ec7b397995eb8c18ae4a9e9c13b87f01e8239ef76c60914c3f9d"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-first-score-ro-130-home.png",
+          "sha256": "b72d3ef71aa6c559ec3eb90a7d780a31d7f1b365ebc461af051bd00e16e7d5fc"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-first-score-RO-1.3.png",
+          "sha256": "f6353f3d60228dfe20c8c9533fbbbf5f7aa50b23788ee2515dfa3c126f709214"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-first-score-ro-130.png",
+          "sha256": "1bd91ddf9f40b81addabcbff24ab0e2e8f4918a8a6656e1ce61a304f76b17a72"
+        }
+      ]
+    },
+    {
+      "id": "first-score-EN-1.3",
+      "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+      "apkScale": 1.3,
+      "chromeDocumentScale": 1.3,
+      "sample": "Visible score rendered from the same raw checkpoint",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-first-score-EN-1.3-home.png",
+          "sha256": "b6f38de358228e75a008e1d95541535721581037962f86740054edafe67d3611"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-first-score-en-130-home.png",
+          "sha256": "01ed5ec46808d2d18ae858c4a573b2a9230ca622ff66e5f8b5ea5cffa1f765fd"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-first-score-EN-1.3.png",
+          "sha256": "1d466c68c20c6a9d258a8843c19f9a73a1671949c046a84a8bf506507a7e1e9f"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-first-score-en-130.png",
+          "sha256": "c4e3c52c208ef880c20814d49f1880f25f27c4045cdfed5b7638847ce1ce52a4"
+        }
+      ]
+    },
+    {
+      "id": "final-score-RO-1.0",
+      "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+      "apkScale": 1,
+      "chromeDocumentScale": 1,
+      "sample": "Visible score rendered from the same raw checkpoint",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-final-score-RO-1.0-home.png",
+          "sha256": "27f4fb02867779b552dd6e4e65a075fa9a6840656370febd20801f80aa509c52"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-final-score-ro-100-home.png",
+          "sha256": "77ab095e12cb599557d77b19b80afa14d1424496542bef5add994d640636dbc6"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-final-score-RO-1.0.png",
+          "sha256": "00225717298383914b9fe302f8bfb398901ae3d615e25219f1f9cc2fbe09c46f"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-final-score-ro-100.png",
+          "sha256": "e9268980cd8fbda79a40abbfb479ad437aab364ad5bb28debcbdfc8136e42001"
+        }
+      ]
+    },
+    {
+      "id": "final-score-RO-1.3",
+      "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+      "apkScale": 1.3,
+      "chromeDocumentScale": 1.3,
+      "sample": "Visible score rendered from the same raw checkpoint",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-final-score-RO-1.3-home.png",
+          "sha256": "dce649032a86ec7b397995eb8c18ae4a9e9c13b87f01e8239ef76c60914c3f9d"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-final-score-ro-130-home.png",
+          "sha256": "b72d3ef71aa6c559ec3eb90a7d780a31d7f1b365ebc461af051bd00e16e7d5fc"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-final-score-RO-1.3.png",
+          "sha256": "1c8cffee83daa6bb35fd4b7ca108a64055b845e6ffad41f0387d138180de3e90"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-final-score-ro-130.png",
+          "sha256": "13bf2e88ac7938a10c9148cade1a99ecf51030f8e27dda8d32ec1cf4aa75ae1e"
+        }
+      ]
+    },
+    {
+      "id": "final-score-EN-1.0",
+      "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+      "apkScale": 1,
+      "chromeDocumentScale": 1,
+      "sample": "Visible score rendered from the same raw checkpoint",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-final-score-EN-1.0-home.png",
+          "sha256": "824e2ffd553e6099a8fd21400cf90a5e2fb48a09299512f60e56bca96824efd4"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-final-score-en-100-home.png",
+          "sha256": "0f53265f0aa019802c62e9929e2ee683eb425e9332d9f75c96783ffbccfe8803"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-final-score-EN-1.0.png",
+          "sha256": "0b25e5dfbcb351bd742c5fb827d0fb5c2f1567bfbafa53804d11a95760a6f973"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-final-score-en-100.png",
+          "sha256": "4fb6b262bf37fe793b02f0eece6b7fdf146e9cf41c7d97af8a2873b146fd7334"
+        }
+      ]
+    },
+    {
+      "id": "final-score-EN-1.3",
+      "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+      "apkScale": 1.3,
+      "chromeDocumentScale": 1.3,
+      "sample": "Visible score rendered from the same raw checkpoint",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-final-score-EN-1.3-home.png",
+          "sha256": "b6f38de358228e75a008e1d95541535721581037962f86740054edafe67d3611"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-final-score-en-130-home.png",
+          "sha256": "01ed5ec46808d2d18ae858c4a573b2a9230ca622ff66e5f8b5ea5cffa1f765fd"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-final-score-EN-1.3.png",
+          "sha256": "0d7a5e10df455f66ad8095bec45197dbaa2581c46b14d808cff1b1c39bc05fd7"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-final-score-en-130.png",
+          "sha256": "9852f616926752adae99f85bdb2920a828c03b2d38a3c394a291343844070074"
+        }
+      ]
+    },
+    {
+      "id": "first-score-EN-1.0",
+      "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+      "apkScale": 1,
+      "chromeDocumentScale": 1,
+      "sample": "Visible score rendered from the same raw checkpoint",
+      "chromeViewport": {
+        "width": 393.0909118652344,
+        "height": 571.272705078125,
+        "scale": 1
+      },
+      "chromeDensity": 2.75,
+      "images": [
+        {
+          "title": "APK home",
+          "file": "apk-first-score-EN-1.0-home.png",
+          "sha256": "0c44629b7c58adc34d0d0c0df7846f5db6d00389d774b4bca627ea4139de118b"
+        },
+        {
+          "title": "Chrome home",
+          "file": "chrome-first-score-en-100-home.png",
+          "sha256": "0f53265f0aa019802c62e9929e2ee683eb425e9332d9f75c96783ffbccfe8803"
+        },
+        {
+          "title": "APK game",
+          "file": "apk-first-score-EN-1.0.png",
+          "sha256": "3e5b7e5ee092b0ae411dfdcbe8c0bc97031ae42aea5bcf6629b498a5ae0afd07"
+        },
+        {
+          "title": "Chrome game",
+          "file": "chrome-first-score-en-100.png",
+          "sha256": "5903a9f39e7ed82ffda0e9fe85de31044e55ea5ef0092291398eca32dab1006e"
+        }
+      ]
+    }
+  ]
+}

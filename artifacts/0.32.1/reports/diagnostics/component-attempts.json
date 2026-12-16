@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "history": [
+    {
+      "phase": "baseline-diff",
+      "status": "FAIL",
+      "sourceStable": true,
+      "groups": {
+        "atf-validation": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 19,
+          "failed": 0,
+          "reused": 19,
+          "executed": 0
+        },
+        "atf-test-android": {
+          "decision": "RUN",
+          "reason": "UNKNOWN_INPUT_FAIL_CLOSED",
+          "whole": false,
+          "passed": 319,
+          "failed": 0,
+          "reused": 0,
+          "executed": 319
+        },
+        "release-tools": {
+          "decision": "RUN",
+          "reason": "UNKNOWN_INPUT_FAIL_CLOSED",
+          "whole": false,
+          "passed": 21,
+          "failed": 0,
+          "reused": 0,
+          "executed": 21
+        },
+        "atf-tests": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 154,
+          "failed": 0,
+          "reused": 18,
+          "executed": 136
+        },
+        "atf-tests-documentation": {
+          "decision": "INVALID",
+          "reason": "GOVERNANCE_RELEASE_SNAPSHOT_CHANGED",
+          "whole": false,
+          "passed": 205,
+          "failed": 5,
+          "reused": 23,
+          "executed": 187
+        },
+        "atf-tests-provenance": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 127,
+          "failed": 0,
+          "reused": 0,
+          "executed": 127
+        },
+        "atf-tests-android": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 55,
+          "failed": 0,
+          "reused": 3,
+          "executed": 52
+        },
+        "atf-tests-github": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 35,
+          "failed": 0,
+          "reused": 0,
+          "executed": 35
+        },
+        "atf-tests-orchestration": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 154,
+          "failed": 0,
+          "reused": 10,
+          "executed": 144
+        },
+        "atf-tests-reporting": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 86,
+          "failed": 0,
+          "reused": 0,
+          "executed": 86
+        },
+        "whist-lab-app-achievements": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 28,
+          "failed": 0,
+          "reused": 0,
+          "executed": 28
+        },
+        "whist-lab-app-bidding": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 255,
+          "failed": 0,
+          "reused": 0,
+          "executed": 255
+        },
+        "whist-lab-app-commands": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 128,
+          "failed": 0,
+          "reused": 0,
+          "executed": 128
+        },
+        "whist-lab-app-display": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 108,
+          "failed": 0,
+          "reused": 0,
+          "executed": 108
+        },
+        "whist-lab-app-history": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 71,
+          "failed": 0,
+          "reused": 0,
+          "executed": 71
+        },
+        "whist-lab-app-atf-card-table-ui": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 10,
+          "failed": 0,
+          "reused": 0,
+          "executed": 10
+        },
+        "whist-lab-app-card-table-core": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 48,
+          "failed": 0,
+          "reused": 0,
+          "executed": 48
+        },
+        "whist-lab-app-rules": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 40,
+          "failed": 0,
+          "reused": 0,
+          "executed": 40
+        },
+        "whist-lab-app-ai": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 1,
+          "failed": 0,
+          "reused": 0,
+          "executed": 1
+        }
+      }
+    },
+    {
+      "phase": "correction",
+      "status": "FAIL",
+      "sourceStable": true,
+      "groups": {
+        "atf-validation": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 19,
+          "failed": 0,
+          "reused": 19,
+          "executed": 0
+        },
+        "atf-test-android": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 319,
+          "failed": 0,
+          "reused": 319,
+          "executed": 0
+        },
+        "release-tools": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 21,
+          "failed": 0,
+          "reused": 21,
+          "executed": 0
+        },
+        "atf-tests": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 153,
+          "failed": 1,
+          "reused": 69,
+          "executed": 85
+        },
+        "atf-tests-documentation": {
+          "decision": "INVALID",
+          "reason": "ATF_COLLECTION_IDENTITY_MISMATCH",
+          "whole": false,
+          "passed": 210,
+          "failed": 0,
+          "reused": 157,
+          "executed": 53
+        },
+        "atf-tests-provenance": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 127,
+          "failed": 0,
+          "reused": 75,
+          "executed": 52
+        },
+        "atf-tests-android": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 55,
+          "failed": 0,
+          "reused": 26,
+          "executed": 29
+        },
+        "atf-tests-github": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 35,
+          "failed": 0,
+          "reused": 17,
+          "executed": 18
+        },
+        "atf-tests-orchestration": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 154,
+          "failed": 0,
+          "reused": 50,
+          "executed": 104
+        },
+        "atf-tests-reporting": {
+          "decision": "RUN",
+          "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+          "whole": false,
+          "passed": 86,
+          "failed": 0,
+          "reused": 86,
+          "executed": 0
+        },
+        "whist-lab-app-achievements": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 28,
+          "failed": 0,
+          "reused": 28,
+          "executed": 0
+        },
+        "whist-lab-app-bidding": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 255,
+          "failed": 0,
+          "reused": 255,
+          "executed": 0
+        },
+        "whist-lab-app-commands": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 128,
+          "failed": 0,
+          "reused": 128,
+          "executed": 0
+        },
+        "whist-lab-app-display": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 108,
+          "failed": 0,
+          "reused": 108,
+          "executed": 0
+        },
+        "whist-lab-app-history": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 71,
+          "failed": 0,
+          "reused": 71,
+          "executed": 0
+        },
+        "whist-lab-app-atf-card-table-ui": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 10,
+          "failed": 0,
+          "reused": 10,
+          "executed": 0
+        },
+        "whist-lab-app-card-table-core": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 48,
+          "failed": 0,
+          "reused": 48,
+          "executed": 0
+        },
+        "whist-lab-app-rules": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 40,
+          "failed": 0,
+          "reused": 40,
+          "executed": 0
+        },
+        "whist-lab-app-ai": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 1,
+          "failed": 0,
+          "reused": 1,
+          "executed": 0
+        }
+      }
+    },
+    {
+      "phase": "retry",
+      "status": "PASS",
+      "sourceStable": true,
+      "groups": {
+        "atf-validation": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 19,
+          "failed": 0,
+          "reused": 19,
+          "executed": 0
+        },
+        "atf-test-android": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 319,
+          "failed": 0,
+          "reused": 319,
+          "executed": 0
+        },
+        "release-tools": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 21,
+          "failed": 0,
+          "reused": 21,
+          "executed": 0
+        },
+        "atf-tests": {
+          "decision": "INVALID",
+          "reason": "ATF_COLLECTION_IDENTITY_MISMATCH",
+          "whole": false,
+          "passed": 154,
+          "failed": 0,
+          "reused": 153,
+          "executed": 1
+        },
+        "atf-tests-documentation": {
+          "decision": "MATCH",
+          "reason": "IDENTICAL_INPUTS",
+          "whole": true,
+          "passed": 210,
+          "failed": 0,
+          "reused": 210,
+          "executed": 0
+        },
+        "atf-tests-provenance": {
+          "decision": "MATCH",
+          "reason": "IDENTICAL_INPUTS",
+          "whole": true,
+          "passed": 127,
+          "failed": 0,
+          "reused": 127,
+          "executed": 0
+        },
+        "atf-tests-android": {
+          "decision": "MATCH",
+          "reason": "IDENTICAL_INPUTS",
+          "whole": true,
+          "passed": 55,
+          "failed": 0,
+          "reused": 55,
+          "executed": 0
+        },
+        "atf-tests-github": {
+          "decision": "MATCH",
+          "reason": "IDENTICAL_INPUTS",
+          "whole": true,
+          "passed": 35,
+          "failed": 0,
+          "reused": 35,
+          "executed": 0
+        },
+        "atf-tests-orchestration": {
+          "decision": "MATCH",
+          "reason": "IDENTICAL_INPUTS",
+          "whole": true,
+          "passed": 154,
+          "failed": 0,
+          "reused": 154,
+          "executed": 0
+        },
+        "atf-tests-reporting": {
+          "decision": "MATCH",
+          "reason": "IDENTICAL_INPUTS",
+          "whole": true,
+          "passed": 86,
+          "failed": 0,
+          "reused": 86,
+          "executed": 0
+        },
+        "whist-lab-app-achievements": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 28,
+          "failed": 0,
+          "reused": 28,
+          "executed": 0
+        },
+        "whist-lab-app-bidding": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 255,
+          "failed": 0,
+          "reused": 255,
+          "executed": 0
+        },
+        "whist-lab-app-commands": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 128,
+          "failed": 0,
+          "reused": 128,
+          "executed": 0
+        },
+        "whist-lab-app-display": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 108,
+          "failed": 0,
+          "reused": 108,
+          "executed": 0
+        },
+        "whist-lab-app-history": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 71,
+          "failed": 0,
+          "reused": 71,
+          "executed": 0
+        },
+        "whist-lab-app-atf-card-table-ui": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 10,
+          "failed": 0,
+          "reused": 10,
+          "executed": 0
+        },
+        "whist-lab-app-card-table-core": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 48,
+          "failed": 0,
+          "reused": 48,
+          "executed": 0
+        },
+        "whist-lab-app-rules": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 40,
+          "failed": 0,
+          "reused": 40,
+          "executed": 0
+        },
+        "whist-lab-app-ai": {
+          "decision": "REUSE",
+          "reason": "RAG_GATE_ONLY",
+          "whole": true,
+          "passed": 1,
+          "failed": 0,
+          "reused": 1,
+          "executed": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1662 @@
+{
+  "opening-RO-1.0": {
+    "phase": "opening",
+    "language": "RO",
+    "requestedScale": "1.0",
+    "observedScale": "1.0",
+    "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+    "captureSha256": "b8ed31179a6da91940ce65212aab9e60beb140d052e715bcafc30b3aa3a3b459",
+    "visible": [
+      {
+        "text": "",
+        "description": "Meniu joc",
+        "bounds": "[33,72][165,204]"
+      },
+      {
+        "text": "Whist · Românesc",
+        "description": "Whist · Românesc",
+        "bounds": "[187,112][493,164]"
+      },
+      {
+        "text": "Automat",
+        "description": "Joacă automat mâna curentă",
+        "bounds": "[825,72][1047,204]"
+      },
+      {
+        "text": "Mâna 1 / 24",
+        "description": "",
+        "bounds": "[187,211][868,252]"
+      },
+      {
+        "text": "Licitații depuse 1/4\nTotal licitat 0/1",
+        "description": "",
+        "bounds": "[187,252][868,333]"
+      },
+      {
+        "text": "",
+        "description": "Atu stabilit de cartea întoarsă: Valet de caro",
+        "bounds": "[890,204][1047,340]"
+      },
+      {
+        "text": "ATU",
+        "description": "",
+        "bounds": "[945,215][991,249]"
+      },
+      {
+        "text": "J♦",
+        "description": "",
+        "bounds": "[905,255][1032,329]"
+      },
+      {
+        "text": "",
+        "description": "Masa de joc, 4 jucători.",
+        "bounds": "[33,351][1047,1782]"
+      },
+      {
+        "text": "",
+        "description": "Suprafața de joc",
+        "bounds": "[56,351][1024,1463]"
+      },
+      {
+        "text": "",
+        "description": "Eva. Licitat nepusă. Levate câștigate 0. Scor 0 pct.",
+        "bounds": "[56,524][298,688]"
+      },
+      {
+        "text": "Eva",
+        "description": "",
+        "bounds": "[73,550][281,592]"
+      },
+      {
+        "text": "Licitat: —",
+        "description": "",
+        "bounds": "[73,592][281,627]"
+      },
+      {
+        "text": "Levate: 0",
+        "description": "",
+        "bounds": "[73,627][281,662]"
+      },
+      {
+        "text": "",
+        "description": "Vlad. Licitat nepusă. Levate câștigate 0. Scor 0 pct.. ÎMPĂRȚITOR",
+        "bounds": "[419,444][661,608]"
+      },
+      {
+        "text": "Vlad",
+        "description": "",
+        "bounds": "[436,470][644,512]"
+      },
+      {
+        "text": "Licitat: —",
+        "description": "",
+        "bounds": "[436,512][644,547]"
+      },
+      {
+        "text": "Levate: 0",
+        "description": "",
+        "bounds": "[436,547][644,582]"
+      },
+      {
+        "text": "",
+        "description": "Toma. Licitat 0. Levate câștigate 0. Scor 0 pct.",
+        "bounds": "[782,524][1024,688]"
+      },
+      {
+        "text": "Toma",
+        "description": "",
+        "bounds": "[799,550][1007,592]"
+      },
+      {
+        "text": "Licitat: 0",
+        "description": "",
+        "bounds": "[799,592][1007,627]"
+      },
+      {
+        "text": "Levate: 0",
+        "description": "",
+        "bounds": "[799,627][1007,662]"
+      },
+      {
+        "text": "",
+        "description": "Alege licitația",
+        "bounds": "[358,759][721,1029]"
+      },
+      {
+        "text": "0",
+        "description": "Licitația 0, selectată",
+        "bounds": "[401,762][533,894]"
+      },
+      {
+        "text": "1",
+        "description": "Selectează licitația 1",
+        "bounds": "[545,762][677,894]"
+      },
+      {
+        "text": "Licitează",
+        "description": "Licitează",
+        "bounds": "[376,897][703,1029]"
+      },
+      {
+        "text": "",
+        "description": "Probe. Licitat nepusă. Levate câștigate 0. Scor 0 pct.. La rând. LICITEAZĂ ACUM",
+        "bounds": "[419,1222][661,1386]"
+      },
+      {
+        "text": "Probe",
+        "description": "",
+        "bounds": "[436,1248][644,1290]"
+      },
+      {
+        "text": "Licitat: —",
+        "description": "",
+        "bounds": "[436,1290][644,1325]"
+      },
+      {
+        "text": "Levate: 0",
+        "description": "",
+        "bounds": "[436,1325][644,1360]"
+      },
+      {
+        "text": "",
+        "description": "Cărțile tale, 1.",
+        "bounds": "[55,1463][1025,1782]"
+      },
+      {
+        "text": "",
+        "description": "7 de pică. Vizibilă la licitare",
+        "bounds": "[453,1463][626,1782]"
+      },
+      {
+        "text": "7\n♠︎",
+        "description": "",
+        "bounds": "[453,1540][519,1664]"
+      }
+    ]
+  },
+  "opening-RO-1.3": {
+    "phase": "opening",
+    "language": "RO",
+    "requestedScale": "1.3",
+    "observedScale": "1.3",
+    "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+    "captureSha256": "c16610db945a89f18dbabb14a90e07b9ed51a423890cc78408672cad27f17a28",
+    "visible": [
+      {
+        "text": "",
+        "description": "Meniu joc",
+        "bounds": "[33,72][165,204]"
+      },
+      {
+        "text": "Whist · Românesc",
+        "description": "Whist · Românesc",
+        "bounds": "[187,104][591,171]"
+      },
+      {
+        "text": "Automat",
+        "description": "Joacă automat mâna curentă",
+        "bounds": "[783,72][1047,204]"
+      },
+      {
+        "text": "Mâna 1 / 24",
+        "description": "",
+        "bounds": "[187,208][868,261]"
+      },
+      {
+        "text": "Licitații depuse 1/4\nTotal licitat 0/1",
+        "description": "",
+        "bounds": "[187,261][868,367]"
+      },
+      {
+        "text": "",
+        "description": "Atu stabilit de cartea întoarsă: Valet de caro",
+        "bounds": "[890,204][1047,371]"
+      },
+      {
+        "text": "ATU",
+        "description": "",
+        "bounds": "[938,215][999,258]"
+      },
+      {
+        "text": "J♦",
+        "description": "",
+        "bounds": "[901,264][1035,360]"
+      },
+      {
+        "text": "",
+        "description": "Masa de joc, 4 jucători.",
+        "bounds": "[33,382][1047,1782]"
+      },
+      {
+        "text": "",
+        "description": "Suprafața de joc",
+        "bounds": "[56,382][1024,1463]"
+      },
+      {
+        "text": "",
+        "description": "Eva. Licitat nepusă. Levate câștigate 0. Scor 0 pct.",
+        "bounds": "[56,510][298,702]"
+      },
+      {
+        "text": "Eva",
+        "description": "",
+        "bounds": "[73,533][281,587]"
+      },
+      {
+        "text": "Licitat: —",
+        "description": "",
+        "bounds": "[73,587][281,633]"
+      },
+      {
+        "text": "Levate: 0",
+        "description": "",
+        "bounds": "[73,633][281,679]"
+      },
+      {
+        "text": "",
+        "description": "Vlad. Licitat nepusă. Levate câștigate 0. Scor 0 pct.. ÎMPĂRȚITOR",
+        "bounds": "[419,482][661,674]"
+      },
+      {
+        "text": "Vlad",
+        "description": "",
+        "bounds": "[436,505][644,559]"
+      },
+      {
+        "text": "Licitat: —",
+        "description": "",
+        "bounds": "[436,559][644,605]"
+      },
+      {
+        "text": "Levate: 0",
+        "description": "",
+        "bounds": "[436,605][644,651]"
+      },
+      {
+        "text": "",
+        "description": "Toma. Licitat 0. Levate câștigate 0. Scor 0 pct.",
+        "bounds": "[782,510][1024,702]"
+      },
+      {
+        "text": "Toma",
+        "description": "",
+        "bounds": "[799,533][1007,587]"
+      },
+      {
+        "text": "Licitat: 0",
+        "description": "",
+        "bounds": "[799,587][1007,633]"
+      },
+      {
+        "text": "Levate: 0",
+        "description": "",
+        "bounds": "[799,633][1007,679]"
+      },
+      {
+        "text": "",
+        "description": "Alege licitația",
+        "bounds": "[358,773][721,1043]"
+      },
+      {
+        "text": "0",
+        "description": "Licitația 0, selectată",
+        "bounds": "[401,776][533,908]"
+      },
+      {
+        "text": "1",
+        "description": "Selectează licitația 1",
+        "bounds": "[545,776][677,908]"
+      },
+      {
+        "text": "Licitează",
+        "description": "Licitează",
+        "bounds": "[376,911][703,1043]"
+      },
+      {
+        "text": "",
+        "description": "Probe. Licitat nepusă. Levate câștigate 0. Scor 0 pct.. La rând. LICITEAZĂ ACUM",
+        "bounds": "[419,1194][661,1386]"
+      },
+      {
+        "text": "Probe",
+        "description": "",
+        "bounds": "[436,1217][644,1271]"
+      },
+      {
+        "text": "Licitat: —",
+        "description": "",
+        "bounds": "[436,1271][644,1317]"
+      },
+      {
+        "text": "Levate: 0",
+        "description": "",
+        "bounds": "[436,1317][644,1363]"
+      },
+      {
+        "text": "",
+        "description": "Cărțile tale, 1.",
+        "bounds": "[55,1463][1025,1782]"
+      },
+      {
+        "text": "",
+        "description": "7 de pică. Vizibilă la licitare",
+        "bounds": "[453,1463][626,1782]"
+      },
+      {
+        "text": "7\n♠︎",
+        "description": "",
+        "bounds": "[453,1540][539,1698]"
+      }
+    ]
+  },
+  "opening-EN-1.0": {
+    "phase": "opening",
+    "language": "EN",
+    "requestedScale": "1.0",
+    "observedScale": "1.0",
+    "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+    "captureSha256": "51ca465fdc619a917471cae7b59007d5bfdd8fecf303d2b617d96a6e3bf0d842",
+    "visible": [
+      {
+        "text": "",
+        "description": "Game menu",
+        "bounds": "[33,72][165,204]"
+      },
+      {
+        "text": "Whist · Romanian",
+        "description": "Whist · Romanian",
+        "bounds": "[187,112][483,164]"
+      },
+      {
+        "text": "Auto play",
+        "description": "Auto-play this hand",
+        "bounds": "[812,72][1047,204]"
+      },
+      {
+        "text": "Hand 1 / 24",
+        "description": "",
+        "bounds": "[187,211][868,252]"
+      },
+      {
+        "text": "Bids submitted 1/4\nBid total 0/1",
+        "description": "",
+        "bounds": "[187,252][868,333]"
+      },
+      {
+        "text": "",
+        "description": "Trump set by turned card: Jack of diamonds",
+        "bounds": "[890,204][1047,340]"
+      },
+      {
+        "text": "TRUMP",
+        "description": "",
+        "bounds": "[927,215][1010,249]"
+      },
+      {
+        "text": "J♦",
+        "description": "",
+        "bounds": "[905,255][1032,329]"
+      },
+      {
+        "text": "",
+        "description": "Game table, 4 players.",
+        "bounds": "[33,351][1047,1782]"
+      },
+      {
+        "text": "",
+        "description": "Playing surface",
+        "bounds": "[56,351][1024,1463]"
+      },
+      {
+        "text": "",
+        "description": "Eva. Bid not placed. Tricks won 0. Score 0 pts",
+        "bounds": "[56,524][298,688]"
+      },
+      {
+        "text": "Eva",
+        "description": "",
+        "bounds": "[73,550][281,592]"
+      },
+      {
+        "text": "Bid: —",
+        "description": "",
+        "bounds": "[73,592][281,627]"
+      },
+      {
+        "text": "Won: 0",
+        "description": "",
+        "bounds": "[73,627][281,662]"
+      },
+      {
+        "text": "",
+        "description": "Vlad. Bid not placed. Tricks won 0. Score 0 pts. DEALER",
+        "bounds": "[419,444][661,608]"
+      },
+      {
+        "text": "Vlad",
+        "description": "",
+        "bounds": "[436,470][644,512]"
+      },
+      {
+        "text": "Bid: —",
+        "description": "",
+        "bounds": "[436,512][644,547]"
+      },
+      {
+        "text": "Won: 0",
+        "description": "",
+        "bounds": "[436,547][644,582]"
+      },
+      {
+        "text": "",
+        "description": "Toma. Bid 0. Tricks won 0. Score 0 pts",
+        "bounds": "[782,524][1024,688]"
+      },
+      {
+        "text": "Toma",
+        "description": "",
+        "bounds": "[799,550][1007,592]"
+      },
+      {
+        "text": "Bid: 0",
+        "description": "",
+        "bounds": "[799,592][1007,627]"
+      },
+      {
+        "text": "Won: 0",
+        "description": "",
+        "bounds": "[799,627][1007,662]"
+      },
+      {
+        "text": "",
+        "description": "Choose your bid",
+        "bounds": "[358,759][721,1029]"
+      },
+      {
+        "text": "0",
+        "description": "Bid 0, selected",
+        "bounds": "[401,762][533,894]"
+      },
+      {
+        "text": "1",
+        "description": "Select bid 1",
+        "bounds": "[545,762][677,894]"
+      },
+      {
+        "text": "Place bid",
+        "description": "Place bid",
+        "bounds": "[376,897][703,1029]"
+      },
+      {
+        "text": "",
+        "description": "Probe. Bid not placed. Tricks won 0. Score 0 pts. Current turn. BID NOW",
+        "bounds": "[419,1222][661,1386]"
+      },
+      {
+        "text": "Probe",
+        "description": "",
+        "bounds": "[436,1248][644,1290]"
+      },
+      {
+        "text": "Bid: —",
+        "description": "",
+        "bounds": "[436,1290][644,1325]"
+      },
+      {
+        "text": "Won: 0",
+        "description": "",
+        "bounds": "[436,1325][644,1360]"
+      },
+      {
+        "text": "",
+        "description": "Your hand, 1 cards.",
+        "bounds": "[55,1463][1025,1782]"
+      },
+      {
+        "text": "",
+        "description": "7 of spades. Visible while bidding",
+        "bounds": "[453,1463][626,1782]"
+      },
+      {
+        "text": "7\n♠︎",
+        "description": "",
+        "bounds": "[453,1540][519,1664]"
+      }
+    ]
+  },
+  "opening-EN-1.3": {
+    "phase": "opening",
+    "language": "EN",
+    "requestedScale": "1.3",
+    "observedScale": "1.3",
+    "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+    "captureSha256": "af7085591448099585e73ab3dc9befda3d02668a782fb77bd06ca82d54e52675",
+    "visible": [
+      {
+        "text": "",
+        "description": "Game menu",
+        "bounds": "[33,72][165,204]"
+      },
+      {
+        "text": "Whist · Romanian",
+        "description": "Whist · Romanian",
+        "bounds": "[187,104][580,171]"
+      },
+      {
+        "text": "Auto play",
+        "description": "Auto-play this hand",
+        "bounds": "[768,72][1047,204]"
+      },
+      {
+        "text": "Hand 1 / 24",
+        "description": "",
+        "bounds": "[187,208][868,261]"
+      },
+      {
+        "text": "Bids submitted 1/4\nBid total 0/1",
+        "description": "",
+        "bounds": "[187,261][868,367]"
+      },
+      {
+        "text": "",
+        "description": "Trump set by turned card: Jack of diamonds",
+        "bounds": "[890,204][1047,371]"
+      },
+      {
+        "text": "TRUMP",
+        "description": "",
+        "bounds": "[913,215][1023,258]"
+      },
+      {
+        "text": "J♦",
+        "description": "",
+        "bounds": "[901,264][1035,360]"
+      },
+      {
+        "text": "",
+        "description": "Game table, 4 players.",
+        "bounds": "[33,382][1047,1782]"
+      },
+      {
+        "text": "",
+        "description": "Playing surface",
+        "bounds": "[56,382][1024,1463]"
+      },
+      {
+        "text": "",
+        "description": "Eva. Bid not placed. Tricks won 0. Score 0 pts",
+        "bounds": "[56,510][298,702]"
+      },
+      {
+        "text": "Eva",
+        "description": "",
+        "bounds": "[73,533][281,587]"
+      },
+      {
+        "text": "Bid: —",
+        "description": "",
+        "bounds": "[73,587][281,633]"
+      },
+      {
+        "text": "Won: 0",
+        "description": "",
+        "bounds": "[73,633][281,679]"
+      },
+      {
+        "text": "",
+        "description": "Vlad. Bid not placed. Tricks won 0. Score 0 pts. DEALER",
+        "bounds": "[419,482][661,674]"
+      },
+      {
+        "text": "Vlad",
+        "description": "",
+        "bounds": "[436,505][644,559]"
+      },
+      {
+        "text": "Bid: —",
+        "description": "",
+        "bounds": "[436,559][644,605]"
+      },
+      {
+        "text": "Won: 0",
+        "description": "",
+        "bounds": "[436,605][644,651]"
+      },
+      {
+        "text": "",
+        "description": "Toma. Bid 0. Tricks won 0. Score 0 pts",
+        "bounds": "[782,510][1024,702]"
+      },
+      {
+        "text": "Toma",
+        "description": "",
+        "bounds": "[799,533][1007,587]"
+      },
+      {
+        "text": "Bid: 0",
+        "description": "",
+        "bounds": "[799,587][1007,633]"
+      },
+      {
+        "text": "Won: 0",
+        "description": "",
+        "bounds": "[799,633][1007,679]"
+      },
+      {
+        "text": "",
+        "description": "Choose your bid",
+        "bounds": "[358,773][721,1043]"
+      },
+      {
+        "text": "0",
+        "description": "Bid 0, selected",
+        "bounds": "[401,776][533,908]"
+      },
+      {
+        "text": "1",
+        "description": "Select bid 1",
+        "bounds": "[545,776][677,908]"
+      },
+      {
+        "text": "Place bid",
+        "description": "Place bid",
+        "bounds": "[376,911][703,1043]"
+      },
+      {
+        "text": "",
+        "description": "Probe. Bid not placed. Tricks won 0. Score 0 pts. Current turn. BID NOW",
+        "bounds": "[419,1194][661,1386]"
+      },
+      {
+        "text": "Probe",
+        "description": "",
+        "bounds": "[436,1217][644,1271]"
+      },
+      {
+        "text": "Bid: —",
+        "description": "",
+        "bounds": "[436,1271][644,1317]"
+      },
+      {
+        "text": "Won: 0",
+        "description": "",
+        "bounds": "[436,1317][644,1363]"
+      },
+      {
+        "text": "",
+        "description": "Your hand, 1 cards.",
+        "bounds": "[55,1463][1025,1782]"
+      },
+      {
+        "text": "",
+        "description": "7 of spades. Visible while bidding",
+        "bounds": "[453,1463][626,1782]"
+      },
+      {
+        "text": "7\n♠︎",
+        "description": "",
+        "bounds": "[453,1540][539,1698]"
+      }
+    ]
+  },
+  "first-score-RO-1.0": {
+    "phase": "first-score",
+    "language": "RO",
+    "requestedScale": "1.0",
+    "observedScale": "1.0",
+    "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+    "captureSha256": "cc6451db339ce6733122ae92bbfba05972a4d9b2a46efa2d87dae08cce9fa0f3",
+    "visible": [
+      {
+        "text": "MÂNA 1",
+        "description": "",
+        "bounds": "[61,110][1019,154]"
+      },
+      {
+        "text": "Scorul partidei",
+        "description": "",
+        "bounds": "[61,176][1019,268]"
+      },
+      {
+        "text": "Mâna 1 / 24 · Licitații depuse 4/4\nTotal licitat 2/1",
+        "description": "",
+        "bounds": "[61,290][1019,380]"
+      },
+      {
+        "text": "Mână încheiată",
+        "description": "",
+        "bounds": "[61,391][1019,450]"
+      },
+      {
+        "text": "Jucător",
+        "description": "",
+        "bounds": "[83,483][429,588]"
+      },
+      {
+        "text": "Lic.",
+        "description": "",
+        "bounds": "[429,483][564,588]"
+      },
+      {
+        "text": "Lev.",
+        "description": "",
+        "bounds": "[564,483][699,588]"
+      },
+      {
+        "text": "Pct.",
+        "description": "",
+        "bounds": "[699,483][841,588]"
+      },
+      {
+        "text": "Total",
+        "description": "",
+        "bounds": "[841,483][996,588]"
+      },
+      {
+        "text": "",
+        "description": "Probe | Licitat: 1 | Levate câștigate: 0 | Puncte în această mână: -1 | Total: -1",
+        "bounds": "[61,588][1019,706]"
+      },
+      {
+        "text": "Probe",
+        "description": "",
+        "bounds": "[83,588][429,706]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[429,588][564,706]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,588][699,706]"
+      },
+      {
+        "text": "-1",
+        "description": "",
+        "bounds": "[699,588][841,706]"
+      },
+      {
+        "text": "-1",
+        "description": "",
+        "bounds": "[841,588][996,706]"
+      },
+      {
+        "text": "",
+        "description": "Eva | Licitat: 0 | Levate câștigate: 0 | Puncte în această mână: +5 | Total: 5",
+        "bounds": "[61,709][1019,827]"
+      },
+      {
+        "text": "Eva",
+        "description": "",
+        "bounds": "[83,709][429,827]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[429,709][564,827]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,709][699,827]"
+      },
+      {
+        "text": "+5",
+        "description": "",
+        "bounds": "[699,709][841,827]"
+      },
+      {
+        "text": "5",
+        "description": "",
+        "bounds": "[841,709][996,827]"
+      },
+      {
+        "text": "",
+        "description": "Vlad | Licitat: 0 | Levate câștigate: 0 | Puncte în această mână: +5 | Total: 5",
+        "bounds": "[61,830][1019,948]"
+      },
+      {
+        "text": "Vlad",
+        "description": "",
+        "bounds": "[83,830][429,948]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[429,830][564,948]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,830][699,948]"
+      },
+      {
+        "text": "+5",
+        "description": "",
+        "bounds": "[699,830][841,948]"
+      },
+      {
+        "text": "5",
+        "description": "",
+        "bounds": "[841,830][996,948]"
+      },
+      {
+        "text": "",
+        "description": "Toma | Licitat: 1 | Levate câștigate: 1 | Puncte în această mână: +6 | Total: 6",
+        "bounds": "[61,951][1019,1069]"
+      },
+      {
+        "text": "Toma",
+        "description": "",
+        "bounds": "[83,951][429,1069]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[429,951][564,1069]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[564,951][699,1069]"
+      },
+      {
+        "text": "+6",
+        "description": "",
+        "bounds": "[699,951][841,1069]"
+      },
+      {
+        "text": "6",
+        "description": "",
+        "bounds": "[841,951][996,1069]"
+      },
+      {
+        "text": "Calculul punctajului",
+        "description": "Calculul punctajului",
+        "bounds": "[61,1091][1019,1223]"
+      },
+      {
+        "text": "Mâna următoare",
+        "description": "Mâna următoare",
+        "bounds": "[61,1245][1019,1377]"
+      },
+      {
+        "text": "Istoricul scorului",
+        "description": "Istoricul scorului",
+        "bounds": "[61,1385][1019,1517]"
+      },
+      {
+        "text": "Meniu principal",
+        "description": "Meniu principal",
+        "bounds": "[61,1517][1019,1649]"
+      }
+    ]
+  },
+  "first-score-RO-1.3": {
+    "phase": "first-score",
+    "language": "RO",
+    "requestedScale": "1.3",
+    "observedScale": "1.3",
+    "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+    "captureSha256": "f6353f3d60228dfe20c8c9533fbbbf5f7aa50b23788ee2515dfa3c126f709214",
+    "visible": [
+      {
+        "text": "MÂNA 1",
+        "description": "",
+        "bounds": "[61,110][1019,168]"
+      },
+      {
+        "text": "Scorul partidei",
+        "description": "",
+        "bounds": "[61,190][1019,310]"
+      },
+      {
+        "text": "Mâna 1 / 24 · Licitații depuse 4/4\nTotal licitat 2/1",
+        "description": "",
+        "bounds": "[61,332][1019,449]"
+      },
+      {
+        "text": "Mână încheiată",
+        "description": "",
+        "bounds": "[61,460][1019,537]"
+      },
+      {
+        "text": "Jucător",
+        "description": "",
+        "bounds": "[83,570][429,675]"
+      },
+      {
+        "text": "Lic.",
+        "description": "",
+        "bounds": "[429,570][564,675]"
+      },
+      {
+        "text": "Lev.",
+        "description": "",
+        "bounds": "[564,570][699,675]"
+      },
+      {
+        "text": "Pct.",
+        "description": "",
+        "bounds": "[699,570][841,675]"
+      },
+      {
+        "text": "Total",
+        "description": "",
+        "bounds": "[841,570][996,675]"
+      },
+      {
+        "text": "",
+        "description": "Probe | Licitat: 1 | Levate câștigate: 0 | Puncte în această mână: -1 | Total: -1",
+        "bounds": "[61,675][1019,793]"
+      },
+      {
+        "text": "Probe",
+        "description": "",
+        "bounds": "[83,675][429,793]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[429,675][564,793]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,675][699,793]"
+      },
+      {
+        "text": "-1",
+        "description": "",
+        "bounds": "[699,675][841,793]"
+      },
+      {
+        "text": "-1",
+        "description": "",
+        "bounds": "[841,675][996,793]"
+      },
+      {
+        "text": "",
+        "description": "Eva | Licitat: 0 | Levate câștigate: 0 | Puncte în această mână: +5 | Total: 5",
+        "bounds": "[61,796][1019,914]"
+      },
+      {
+        "text": "Eva",
+        "description": "",
+        "bounds": "[83,796][429,914]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[429,796][564,914]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,796][699,914]"
+      },
+      {
+        "text": "+5",
+        "description": "",
+        "bounds": "[699,796][841,914]"
+      },
+      {
+        "text": "5",
+        "description": "",
+        "bounds": "[841,796][996,914]"
+      },
+      {
+        "text": "",
+        "description": "Vlad | Licitat: 0 | Levate câștigate: 0 | Puncte în această mână: +5 | Total: 5",
+        "bounds": "[61,917][1019,1035]"
+      },
+      {
+        "text": "Vlad",
+        "description": "",
+        "bounds": "[83,917][429,1035]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[429,917][564,1035]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,917][699,1035]"
+      },
+      {
+        "text": "+5",
+        "description": "",
+        "bounds": "[699,917][841,1035]"
+      },
+      {
+        "text": "5",
+        "description": "",
+        "bounds": "[841,917][996,1035]"
+      },
+      {
+        "text": "",
+        "description": "Toma | Licitat: 1 | Levate câștigate: 1 | Puncte în această mână: +6 | Total: 6",
+        "bounds": "[61,1038][1019,1156]"
+      },
+      {
+        "text": "Toma",
+        "description": "",
+        "bounds": "[83,1038][429,1156]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[429,1038][564,1156]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[564,1038][699,1156]"
+      },
+      {
+        "text": "+6",
+        "description": "",
+        "bounds": "[699,1038][841,1156]"
+      },
+      {
+        "text": "6",
+        "description": "",
+        "bounds": "[841,1038][996,1156]"
+      },
+      {
+        "text": "Calculul punctajului",
+        "description": "Calculul punctajului",
+        "bounds": "[61,1178][1019,1310]"
+      },
+      {
+        "text": "Mâna următoare",
+        "description": "Mâna următoare",
+        "bounds": "[61,1332][1019,1464]"
+      },
+      {
+        "text": "Istoricul scorului",
+        "description": "Istoricul scorului",
+        "bounds": "[61,1472][1019,1604]"
+      },
+      {
+        "text": "Meniu principal",
+        "description": "Meniu principal",
+        "bounds": "[61,1604][1019,1736]"
+      }
+    ]
+  },
+  "first-score-EN-1.0": {
+    "phase": "first-score",
+    "language": "EN",
+    "requestedScale": "1.0",
+    "observedScale": "1.0",
+    "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+    "captureSha256": "3e5b7e5ee092b0ae411dfdcbe8c0bc97031ae42aea5bcf6629b498a5ae0afd07",
+    "visible": [
+      {
+        "text": "HAND 1",
+        "description": "",
+        "bounds": "[61,110][1019,154]"
+      },
+      {
+        "text": "Score sheet",
+        "description": "",
+        "bounds": "[61,176][1019,268]"
+      },
+      {
+        "text": "Hand 1 / 24 · Bids submitted 4/4\nBid total 2/1",
+        "description": "",
+        "bounds": "[61,290][1019,380]"
+      },
+      {
+        "text": "Hand complete",
+        "description": "",
+        "bounds": "[61,391][1019,450]"
+      },
+      {
+        "text": "Player",
+        "description": "",
+        "bounds": "[83,483][429,588]"
+      },
+      {
+        "text": "Bid",
+        "description": "",
+        "bounds": "[429,483][564,588]"
+      },
+      {
+        "text": "Won",
+        "description": "",
+        "bounds": "[564,483][699,588]"
+      },
+      {
+        "text": "Hand",
+        "description": "",
+        "bounds": "[699,483][841,588]"
+      },
+      {
+        "text": "Total",
+        "description": "",
+        "bounds": "[841,483][996,588]"
+      },
+      {
+        "text": "",
+        "description": "Probe | Bid: 1 | Tricks won: 0 | Hand: -1 | Total: -1",
+        "bounds": "[61,588][1019,706]"
+      },
+      {
+        "text": "Probe",
+        "description": "",
+        "bounds": "[83,588][429,706]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[429,588][564,706]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,588][699,706]"
+      },
+      {
+        "text": "-1",
+        "description": "",
+        "bounds": "[699,588][841,706]"
+      },
+      {
+        "text": "-1",
+        "description": "",
+        "bounds": "[841,588][996,706]"
+      },
+      {
+        "text": "",
+        "description": "Eva | Bid: 0 | Tricks won: 0 | Hand: +5 | Total: 5",
+        "bounds": "[61,709][1019,827]"
+      },
+      {
+        "text": "Eva",
+        "description": "",
+        "bounds": "[83,709][429,827]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[429,709][564,827]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,709][699,827]"
+      },
+      {
+        "text": "+5",
+        "description": "",
+        "bounds": "[699,709][841,827]"
+      },
+      {
+        "text": "5",
+        "description": "",
+        "bounds": "[841,709][996,827]"
+      },
+      {
+        "text": "",
+        "description": "Vlad | Bid: 0 | Tricks won: 0 | Hand: +5 | Total: 5",
+        "bounds": "[61,830][1019,948]"
+      },
+      {
+        "text": "Vlad",
+        "description": "",
+        "bounds": "[83,830][429,948]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[429,830][564,948]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,830][699,948]"
+      },
+      {
+        "text": "+5",
+        "description": "",
+        "bounds": "[699,830][841,948]"
+      },
+      {
+        "text": "5",
+        "description": "",
+        "bounds": "[841,830][996,948]"
+      },
+      {
+        "text": "",
+        "description": "Toma | Bid: 1 | Tricks won: 1 | Hand: +6 | Total: 6",
+        "bounds": "[61,951][1019,1069]"
+      },
+      {
+        "text": "Toma",
+        "description": "",
+        "bounds": "[83,951][429,1069]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[429,951][564,1069]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[564,951][699,1069]"
+      },
+      {
+        "text": "+6",
+        "description": "",
+        "bounds": "[699,951][841,1069]"
+      },
+      {
+        "text": "6",
+        "description": "",
+        "bounds": "[841,951][996,1069]"
+      },
+      {
+        "text": "Scoring details",
+        "description": "Scoring details",
+        "bounds": "[61,1091][1019,1223]"
+      },
+      {
+        "text": "Next hand",
+        "description": "Next hand",
+        "bounds": "[61,1245][1019,1377]"
+      },
+      {
+        "text": "Score history",
+        "description": "Score history",
+        "bounds": "[61,1385][1019,1517]"
+      },
+      {
+        "text": "Main menu",
+        "description": "Main menu",
+        "bounds": "[61,1517][1019,1649]"
+      }
+    ]
+  },
+  "first-score-EN-1.3": {
+    "phase": "first-score",
+    "language": "EN",
+    "requestedScale": "1.3",
+    "observedScale": "1.3",
+    "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+    "captureSha256": "1d466c68c20c6a9d258a8843c19f9a73a1671949c046a84a8bf506507a7e1e9f",
+    "visible": [
+      {
+        "text": "HAND 1",
+        "description": "",
+        "bounds": "[61,110][1019,168]"
+      },
+      {
+        "text": "Score sheet",
+        "description": "",
+        "bounds": "[61,190][1019,310]"
+      },
+      {
+        "text": "Hand 1 / 24 · Bids submitted 4/4\nBid total 2/1",
+        "description": "",
+        "bounds": "[61,332][1019,449]"
+      },
+      {
+        "text": "Hand complete",
+        "description": "",
+        "bounds": "[61,460][1019,537]"
+      },
+      {
+        "text": "Player",
+        "description": "",
+        "bounds": "[83,570][429,675]"
+      },
+      {
+        "text": "Bid",
+        "description": "",
+        "bounds": "[429,570][564,675]"
+      },
+      {
+        "text": "Won",
+        "description": "",
+        "bounds": "[564,570][699,675]"
+      },
+      {
+        "text": "Hand",
+        "description": "",
+        "bounds": "[699,570][841,675]"
+      },
+      {
+        "text": "Total",
+        "description": "",
+        "bounds": "[841,570][996,675]"
+      },
+      {
+        "text": "",
+        "description": "Probe | Bid: 1 | Tricks won: 0 | Hand: -1 | Total: -1",
+        "bounds": "[61,675][1019,793]"
+      },
+      {
+        "text": "Probe",
+        "description": "",
+        "bounds": "[83,675][429,793]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[429,675][564,793]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,675][699,793]"
+      },
+      {
+        "text": "-1",
+        "description": "",
+        "bounds": "[699,675][841,793]"
+      },
+      {
+        "text": "-1",
+        "description": "",
+        "bounds": "[841,675][996,793]"
+      },
+      {
+        "text": "",
+        "description": "Eva | Bid: 0 | Tricks won: 0 | Hand: +5 | Total: 5",
+        "bounds": "[61,796][1019,914]"
+      },
+      {
+        "text": "Eva",
+        "description": "",
+        "bounds": "[83,796][429,914]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[429,796][564,914]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,796][699,914]"
+      },
+      {
+        "text": "+5",
+        "description": "",
+        "bounds": "[699,796][841,914]"
+      },
+      {
+        "text": "5",
+        "description": "",
+        "bounds": "[841,796][996,914]"
+      },
+      {
+        "text": "",
+        "description": "Vlad | Bid: 0 | Tricks won: 0 | Hand: +5 | Total: 5",
+        "bounds": "[61,917][1019,1035]"
+      },
+      {
+        "text": "Vlad",
+        "description": "",
+        "bounds": "[83,917][429,1035]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[429,917][564,1035]"
+      },
+      {
+        "text": "0",
+        "description": "",
+        "bounds": "[564,917][699,1035]"
+      },
+      {
+        "text": "+5",
+        "description": "",
+        "bounds": "[699,917][841,1035]"
+      },
+      {
+        "text": "5",
+        "description": "",
+        "bounds": "[841,917][996,1035]"
+      },
+      {
+        "text": "",
+        "description": "Toma | Bid: 1 | Tricks won: 1 | Hand: +6 | Total: 6",
+        "bounds": "[61,1038][1019,1156]"
+      },
+      {
+        "text": "Toma",
+        "description": "",
+        "bounds": "[83,1038][429,1156]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[429,1038][564,1156]"
+      },
+      {
+        "text": "1",
+        "description": "",
+        "bounds": "[564,1038][699,1156]"
+      },
+      {
+        "text": "+6",
+        "description": "",
+        "bounds": "[699,1038][841,1156]"
+      },
+      {
+        "text": "6",
+        "description": "",
+        "bounds": "[841,1038][996,1156]"
+      },
+      {
+        "text": "Scoring details",
+        "description": "Scoring details",
+        "bounds": "[61,1178][1019,1310]"
+      },
+      {
+        "text": "Next hand",
+        "description": "Next hand",
+        "bounds": "[61,1332][1019,1464]"
+      },
+      {
+        "text": "Score history",
+        "description": "Score history",
+        "bounds": "[61,1472][1019,1604]"
+      },
+      {
+        "text": "Main menu",
+        "description": "Main menu",
+        "bounds": "[61,1604][1019,1736]"
+      }
+    ]
+  },
+  "final-score-RO-1.0": {
+    "phase": "final-score",
+    "language": "RO",
+    "requestedScale": "1.0",
+    "observedScale": "1.0",
+    "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+    "captureSha256": "78322020f386b12344d9f26bd8f305318e8e7c1b5e51d7054349fda54f149bc5",
+    "visible": [
+      {
+        "text": "Realizări noi",
+        "description": "",
+        "bounds": "[116,665][964,721]"
+      },
+      {
+        "text": "Ai obținut 4 · 4 / 55 realizări · Partidă încheiată · Capitol recomandat 2",
+        "description": "",
+        "bounds": "[116,735][964,825]"
+      },
+      {
+        "text": "Prima partidă · Progres 1/1",
+        "description": "",
+        "bounds": "[116,831][964,879]"
+      },
+      {
+        "text": "Încerci seriile · Progres 1/1",
+        "description": "",
+        "bounds": "[116,885][964,933]"
+      },
+      {
+        "text": "Românesc 1–8–1 · Progres 1/1",
+        "description": "",
+        "bounds": "[116,939][964,987]"
+      },
+      {
+        "text": "Ții poziția · Progres 1/1",
+        "description": "",
+        "bounds": "[116,993][964,1041]"
+      },
+      {
+        "text": "ÎNCHIDE",
+        "description": "",
+        "bounds": "[758,1074][975,1206]"
+      }
+    ]
+  },
+  "final-score-RO-1.3": {
+    "phase": "final-score",
+    "language": "RO",
+    "requestedScale": "1.3",
+    "observedScale": "1.3",
+    "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+    "captureSha256": "2a9ea39df30c444ef261030909d66f96e24c7cbffc6d88a13a6405fe8415f332",
+    "visible": [
+      {
+        "text": "Realizări noi",
+        "description": "",
+        "bounds": "[116,613][964,685]"
+      },
+      {
+        "text": "Ai obținut 4 · 4 / 55 realizări · Partidă încheiată · Capitol recomandat 2",
+        "description": "",
+        "bounds": "[116,699][964,816]"
+      },
+      {
+        "text": "Prima partidă · Progres 1/1",
+        "description": "",
+        "bounds": "[116,822][964,885]"
+      },
+      {
+        "text": "Încerci seriile · Progres 1/1",
+        "description": "",
+        "bounds": "[116,891][964,954]"
+      },
+      {
+        "text": "Românesc 1–8–1 · Progres 1/1",
+        "description": "",
+        "bounds": "[116,960][964,1023]"
+      },
+      {
+        "text": "Ții poziția · Progres 1/1",
+        "description": "",
+        "bounds": "[116,1029][964,1092]"
+      },
+      {
+        "text": "ÎNCHIDE",
+        "description": "",
+        "bounds": "[715,1125][975,1257]"
+      }
+    ]
+  },
+  "final-score-EN-1.0": {
+    "phase": "final-score",
+    "language": "EN",
+    "requestedScale": "1.0",
+    "observedScale": "1.0",
+    "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+    "captureSha256": "3e574cca958dea96c574b71d16f55a9cd22a4f962683e1635dc9f88ba9c97cda",
+    "visible": [
+      {
+        "text": "Achievements unlocked",
+        "description": "",
+        "bounds": "[116,665][964,721]"
+      },
+      {
+        "text": "Unlocked 4 · 4 / 55 achievements · Match complete · Suggested chapter 2",
+        "description": "",
+        "bounds": "[116,735][964,825]"
+      },
+      {
+        "text": "First match · Progress 1/1",
+        "description": "",
+        "bounds": "[116,831][964,879]"
+      },
+      {
+        "text": "Try a streak match · Progress 1/1",
+        "description": "",
+        "bounds": "[116,885][964,933]"
+      },
+      {
+        "text": "Romanian 1–8–1 · Progress 1/1",
+        "description": "",
+        "bounds": "[116,939][964,987]"
+      },
+      {
+        "text": "Hold your position · Progress 1/1",
+        "description": "",
+        "bounds": "[116,993][964,1041]"
+      },
+      {
+        "text": "CLOSE",
+        "description": "",
+        "bounds": "[792,1074][975,1206]"
+      }
+    ]
+  },
+  "final-score-EN-1.3": {
+    "phase": "final-score",
+    "language": "EN",
+    "requestedScale": "1.3",
+    "observedScale": "1.3",
+    "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+    "captureSha256": "e636bbff74be99b929d955794770b889d500c69881cd9b6b9163ff0cd0764276",
+    "visible": [
+      {
+        "text": "Achievements unlocked",
+        "description": "",
+        "bounds": "[116,613][964,685]"
+      },
+      {
+        "text": "Unlocked 4 · 4 / 55 achievements · Match complete · Suggested chapter 2",
+        "description": "",
+        "bounds": "[116,699][964,816]"
+      },
+      {
+        "text": "First match · Progress 1/1",
+        "description": "",
+        "bounds": "[116,822][964,885]"
+      },
+      {
+        "text": "Try a streak match · Progress 1/1",
+        "description": "",
+        "bounds": "[116,891][964,954]"
+      },
+      {
+        "text": "Romanian 1–8–1 · Progress 1/1",
+        "description": "",
+        "bounds": "[116,960][964,1023]"
+      },
+      {
+        "text": "Hold your position · Progress 1/1",
+        "description": "",
+        "bounds": "[116,1029][964,1092]"
+      },
+      {
+        "text": "CLOSE",
+        "description": "",
+        "bounds": "[759,1125][975,1257]"
+      }
+    ]
+  }
+}
