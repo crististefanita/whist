@@ -196,7 +196,11 @@ flowchart LR
 
 <a id="post-publication-component-provenance"></a>
 
-Schimbarea pachetului Reporting admite **metodele revizuite** după verificarea recipisei de integrare live, a controlului de consum și a hash-urilor JAR/POM. Metodele cu intrări modificate rulează. Metodele fără un set de intrări revizuit rulează la această schimbare de pachet. O schimbare limitată la versiunea Reporting revalidează consumatorii Maven și fixture-ul Gradle de audit. Colecția de validare independentă de renderer își poate păstra dovezile.
+- Schimbarea pachetului Reporting admite **metodele revizuite** după verificarea recipisei de integrare live, a controlului de consum și a hash-urilor JAR/POM.
+- Metodele cu intrări modificate rulează.
+- Metodele fără un set de intrări revizuit rulează la această schimbare de pachet.
+- O schimbare limitată la versiunea Reporting revalidează consumatorii Maven și fixture-ul Gradle de audit.
+- Colecția de validare independentă de renderer își poate păstra dovezile.
 
 ### Proveniența componentelor după publicare
 

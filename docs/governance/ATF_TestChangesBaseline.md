@@ -6155,6 +6155,7 @@ testChanges:
       negative:
         - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers
     paths:
+      - atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
       - atf-tests/tools/catalog-repair-profile.mjs
       - atf-tests/tools/component-evidence-scope.mjs
@@ -6179,6 +6180,7 @@ testChanges:
       negative:
         - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers
     paths:
+      - atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
       - atf-tests/tools/catalog-repair-profile.mjs
       - atf-tests/tools/component-evidence-scope.mjs

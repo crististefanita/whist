@@ -28,7 +28,11 @@ final class CatalogNavigationRepair {
     private static final String GOVERNANCE_ADOPTION = "artifacts/governance-legend-adoption/verification.json";
     private static final Set<String> DRAFT_LAYOUT_SELECTORS = Set.of(
             "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
-            "atf-tests/tools/catalog-repair-profile.mjs");
+            "atf-tests/tools/catalog-repair-profile.mjs",
+            "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+            "docs/platform/ATF_BrowserPresentation.md",
+            "lib/README.Reporting.md",
+            "docs/governance/ATF_TestChangesBaseline.md");
 
     record Scope(String sourceSha, String beforeSha, String afterSha, String previousInventory,
                  List<Map<String,String>> changes, Profile profile) {

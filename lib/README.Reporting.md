@@ -14,7 +14,7 @@ Reporting publică datele, comparațiile și verdictul callerului în Extent/fal
 
 ## Pachetul Reporting adoptat
 
-[Dosarul adoptării Reporting](../release/reporting-j35/README.md) identifică perechea JAR/POM selectată de build și verificările native Whist.
+[Dosarul adoptării Reporting](https://github.com/crististefanita/whist/blob/3ab3d49a142834d82ab8e667b1b52b547be06099/artifacts/0.32.0/reports/diagnostics/live-reconciliation.json) identifică perechea JAR/POM selectată de build și verificările native Whist.
 
 [Calificarea anterioară a consumatorului](../artifacts/reporting-adoption/README.md) păstrează pachetul și dovezile rulării originale.
 

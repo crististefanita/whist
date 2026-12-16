@@ -8,7 +8,11 @@ const excluded = new Set([catalogRepairProfilePath,'config/documentation-edition
 const repairSources = new Set(['SourceRepairSelection.java','CatalogNavigationRepair.java']);
 const draftLayoutSelectors = new Set([
   'atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java',
-  'atf-tests/tools/catalog-repair-profile.mjs'
+  'atf-tests/tools/catalog-repair-profile.mjs',
+  'atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java',
+  'docs/platform/ATF_BrowserPresentation.md',
+  'lib/README.Reporting.md',
+  'docs/governance/ATF_TestChangesBaseline.md'
 ]);
 const dependencyPolicyPath = 'config/atf-component-dependencies.json';
 const validNames = values => Array.isArray(values) && values.every(value=>typeof value==='string' && /^[\w$]+$/u.test(value))

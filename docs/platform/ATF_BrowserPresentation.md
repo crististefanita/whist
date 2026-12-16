@@ -213,12 +213,18 @@ Chenarul de atu încarcă local un subset Noto Sans Symbols 2 cu cele patru simb
 
 ```mermaid
 flowchart LR
-  SAVE["Checkpoint"] --> MENU["Reia cu revizia curentă"]
-  MENU --> AI["Execută turele de bot rămase"]
-  AI --> TURN["Rândul jucătorului sau scor"]
+  SAVE["Checkpoint"] -->|deschide salvarea| MENU["Reia cu revizia curentă"]
+  MENU -->|pornește continuarea| AI["Execută turele de bot rămase"]
+  AI -->|predă controlul| TURN["Rândul jucătorului sau scor"]
 ```
 
-Restaurarea citește salvarea așa cum a fost înregistrată. **Reia partida** folosește revizia curentă, păstrează identitatea partidei și salvează rezultatul când boții avansează. Un scor încheiat păstrează octeții originali ai salvării.
+<details>
+<summary><strong>Legendă — reluarea în Pages</strong></summary>
+
+- Restaurarea citește salvarea existentă. **Reia partida** verifică revizia filei și păstrează identitatea partidei.
+- Pages persistă doar dacă boții avansează. Un scor încheiat păstrează octeții originali ai salvării.
+
+</details>
 
 ## Tipografia acțiunilor de rezultat
 
