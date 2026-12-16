@@ -245,6 +245,16 @@ After a completed replay, `--publish-completion` atomically publishes `completed
 - [Recovery after a correction](ATF_CollectionExecution.md#reviewed-draft-correction) records the invocation selection before the verdict.
 - LangGraph checks accepted stage receipts. A sealed verdict can be reopened without running stage commands.
 
+For an adoption comparison, start separate run roots with the same sealed inputs. The default uses LangGraph. Add `--deterministic` to use the sequential coordinator on Windows. The mode binds the checkpoint, including on resume. Both modes use the same commands and receipt validator.
+
+```mermaid
+flowchart LR
+    I["Sealed inputs"] -->|LangGraph| C["Admit, evaluate, verify"]
+    I -->|Deterministic| C
+    C -->|SHA-256| R["Command effects and verdict"]
+    R -->|Compare| A["Ready / Blocked"]
+```
+
 ### Adoption criteria
 
 | Condition | Required proof |

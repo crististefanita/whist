@@ -3,9 +3,44 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { admitEvidence, compareRecordedReuse, planRoutes } from './shadow.mjs';
+import { executeReleaseFlow } from './release-recovery.mjs';
+
+for (const [verdict, exitCode] of [['READY_FOR_HUMAN_REVIEW', 0], ['BLOCKED', 2]]) {
+  test(`coordinator parity preserves the ${verdict} receipt through both boundaries`, async t => {
+    const roots = await Promise.all(['langgraph', 'deterministic'].map(mode => mkdtemp(join(tmpdir(), `whist-${mode}-`))));
+    t.after(() => Promise.all(roots.map(root => rm(root, { recursive: true, force: true }))));
+    const stages = ['admit-evidence', 'evaluate', 'verify-verdict'];
+    const verdictReceipt = { verdict, exitCode, verdictSha256: 'a'.repeat(64) };
+    for (const [index, root] of roots.entries()) {
+      const commands = [];
+      const options = { root, binding: { evidence: 'same controlled input' }, deterministic: index === 1,
+        execute: async stage => {
+          commands.push(stage);
+          return stage === stages[0] ? { exitCode: 0 } : verdictReceipt;
+        } };
+      const first = await executeReleaseFlow({ ...options, stopAfter: stages[0] });
+      await assert.rejects(executeReleaseFlow({ ...options, deterministic: !options.deterministic, resume: true }),
+        /belongs to different inputs/);
+      assert.deepEqual(commands, stages.slice(0, 1));
+      const second = await executeReleaseFlow({ ...options, resume: true, stopAfter: stages[1] });
+      assert.equal(first.receipts[0].sha256, second.receipts[0].sha256);
+      assert.deepEqual(second.executed, stages.slice(1, 2));
+      const third = await executeReleaseFlow({ ...options, resume: true });
+      assert.deepEqual(third.executed, stages.slice(2));
+      assert.equal(third.receipts[1].sha256, second.receipts[1].sha256);
+      const replay = await executeReleaseFlow({ ...options, resume: true, publishCompletion: true });
+      assert.equal(replay.verdict, verdict);
+      assert.deepEqual(replay.receipts, third.receipts);
+      assert.deepEqual(replay.reused, stages);
+      assert.deepEqual(replay.executed, []);
+      assert.deepEqual(commands, stages);
+    }
+  });
+}
 
 const sourceFingerprint = 'a'.repeat(64);
 const releaseFingerprint = 'b'.repeat(64);

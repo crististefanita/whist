@@ -38,6 +38,8 @@ Action typography follows intent rather than filled/quiet styling. The portable 
 - Components must compare the same semantic roles across home, setup and score, preserve callbacks, and reject stale or doubled scaling in RO/EN and enlarged text. Supporting labels may be smaller; their touch target remains at least 48 logical units.
 - Native raster acceptance must additionally observe complete labels, vertical fit and the last action on identified Whist and Rentz APKs. Shared roles or controlled DOM measurements alone do not certify Android clipping. Keep UI-02 open until that boundary is observed.
 
+For native scroll evidence, keep the initial view and the complete final action on the same APK, locale and text scale. Capture the hierarchy, the raster and the screen reached by the action. [Current release dossier](../../../artifacts/README.md)
+
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
 
