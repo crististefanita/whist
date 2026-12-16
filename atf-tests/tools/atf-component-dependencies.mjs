@@ -43,11 +43,21 @@ export function analyzeAtfDependencies(inputs, read, policy, collections) {
   if (collections.some(row => row.group === 'atf-tests') && critical.some(file => !policy.globalInputs.includes(file))) {
     throw Error('DEPENDENCY_CRITICAL_INPUT');
   }
+  const scriptFiles = policy.scriptFiles === undefined ? [] : policy.scriptFiles;
+  if (!Array.isArray(scriptFiles) || new Set(scriptFiles).size !== scriptFiles.length
+      || scriptFiles.some(file => !relative(file) || !/^[\w./-]+\.(?:m?js|ps1|psm1)$/.test(file))) {
+    throw Error('DEPENDENCY_SCRIPT_FILES');
+  }
+  for (const file of scriptFiles) {
+    if (!inputs.has(file)) throw Error('DEPENDENCY_INPUT_MISSING: ' + file);
+  }
+  const exactScripts = new Set(scriptFiles);
   const nodes = new Map();
   let bytesRead = 0;
   for (const [file, expected] of inputs) {
     const java = file.endsWith('.java') && policy.javaRoots.some(prefix => file.startsWith(prefix + '/'));
-    const script = /\.(?:m?js|ps1|psm1)$/.test(file) && policy.scriptRoots.some(prefix => file.startsWith(prefix + '/'));
+    const script = exactScripts.has(file)
+      || /\.(?:m?js|ps1|psm1)$/.test(file) && policy.scriptRoots.some(prefix => file.startsWith(prefix + '/'));
     if (!java && !script) continue;
     const bytes = read(file);
     bytesRead += bytes.length;

@@ -101,6 +101,10 @@ flowchart LR
 Fixture-urile de guvernanță determină release-ul activ prin `artifacts/index.json` și folosesc același validator al publicării ca livrarea. O versiune istorică eliminată sau o configurație nouă a responsabililor nu trebuie să schimbe implicit precondiția dovedită de un control negativ.
 
 
+### Scripturi cu intrări exacte
+
+Catalogul de dependențe enumeră cele două scripturi Zero Match în schema de proveniență. Celelalte instrumente AI rămân în colecțiile lor. O cale declarată care lipsește blochează reutilizarea.
+
 ### Resigilarea profilului catalogului
 
 ```mermaid

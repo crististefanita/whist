@@ -259,9 +259,16 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    H["Mână · față, derulare, zonă apăsabilă"] --> T["Masă · față, rang, culoare"]
-    T --> C["Colectare · aceeași față în mișcare"]
+    H["Mână · față, derulare, zonă apăsabilă"] -->|depune| T["Masă · față, rang, culoare"]
+    T -->|mută| C["Colectare · aceeași față în mișcare"]
 ```
+
+<details>
+<summary><strong>Legendă: Traseul feței cărții</strong></summary>
+
+- Verifică aceeași față în mână, pe masă și în colectare.
+
+</details>
 
 | Strat | Dovadă |
 |---|---|
@@ -273,10 +280,17 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    M["Măsoară masa și mâna în pixeli CSS"] --> A["Admite dimensiuni de la 1 la 2400"]
-    A --> G["Aplică geometria comună"]
+    M["Măsoară masa și mâna în pixeli CSS"] -->|trimite| A["Admite dimensiuni de la 1 la 2400"]
+    A -->|validează| G["Aplică geometria comună"]
     A -->|în afara intervalului| E["Respinge măsurătoarea invalidă"]
 ```
+
+<details>
+<summary><strong>Legendă: Limita dimensiunilor CSS</strong></summary>
+
+- Adaptorul măsoară geometria, iar contractul comun decide dacă o poate aplica.
+
+</details>
 
 | Observație | Dovadă |
 |---|---|
