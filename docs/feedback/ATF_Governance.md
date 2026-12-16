@@ -22,7 +22,8 @@ Android Download Manager transfer and certificate checks belong to the tested re
 
 ## LangGraph shadow pilot
 
-**RAG-21 · P2 · 84/100.** A completed preview verifies all three receipts and returns its admitted verdict without dispatching a graph or repeating a stage. The Windows parity control covers ready and blocked outcomes across both coordinator modes. Representative hosts, further release stages and production thresholds remain open. [Execution flows](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
+- **RAG-21 · P2 · 84/100.** A completed preview verifies all three receipts and returns its admitted verdict without dispatching a graph or repeating a stage.
+- The Windows parity control covers ready and blocked outcomes across both coordinator modes. Representative hosts, further release stages and production thresholds remain open. [Execution flows](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
 
 | To close | Acceptance evidence |
 | --- | --- |
