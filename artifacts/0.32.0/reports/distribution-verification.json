@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "observedUtc": "2026-12-16T10:39:28.320Z",
+  "authenticatedDownload": {
+    "url": "https://github.com/crististefanita/whist/releases/download/v0.32.0/WhistLab-0.32.0.apk",
+    "authenticated": true,
+    "authMode": "GITHUB_ACCOUNT",
+    "httpStatus": 200,
+    "bytes": 2265621,
+    "sha256": "23367bcaffe03bc846d43582c69e93b02386fd4995cb553f7b433b2cb0adfb6a",
+    "zipCrc": "PASS",
+    "channel": "GitHub API authenticated"
+  },
+  "checksumAsset": {
+    "url": "https://github.com/crististefanita/whist/releases/download/v0.32.0/WhistLab-0.32.0.apk.sha256",
+    "bytes": 86,
+    "sha256": "47206dee6c027972d67bcf73517a66e0232701c5ed8129ae1993484ee7bd5c0e"
+  }
+}
