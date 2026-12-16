@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceCommit": "d3fb7d3ff462cc78241cd7b3d14c9258d22f6e86",
+  "archive": "invocation-originals.tar.gz",
+  "sha256": "b0e1616772a03f4edb740582b1e1f0d9dfd18b507b411abcb74af0c4aea975e8",
+  "files": 852,
+  "collections": [
+    {
+      "group": "atf-tests",
+      "invocations": 154,
+      "checkpointSha256": "6d7490acac75fae46d714c14f9a72f3a794751ac663f3361e224a37036130aee",
+      "reportSha256": "24c6e6ea72d02a758841cab2d997cdd3234e7f3ef7985d1a9cf863f7ff4c3c80",
+      "provenanceSha256": "67ababeb24335af49d2a11929457c44b8f39438b1eef31bc2b840e74155ef57c",
+      "sourceFingerprint": "21f2f305b3d15b235559138e6c312036fc9a85f893fc1779c8e11508a23c8d6c",
+      "releaseFingerprint": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "invocations": 210,
+      "checkpointSha256": "7e598151c9c5cfdf7d6d60a55d626ebeee6bd25f314bcaaad44f86cbee8fb84c",
+      "reportSha256": "88e1f70888b2145d1f4103fa3450decc1a7a6a57abd7eaeec5d76559334373f3",
+      "provenanceSha256": "67ababeb24335af49d2a11929457c44b8f39438b1eef31bc2b840e74155ef57c",
+      "sourceFingerprint": "21f2f305b3d15b235559138e6c312036fc9a85f893fc1779c8e11508a23c8d6c",
+      "releaseFingerprint": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "invocations": 127,
+      "checkpointSha256": "acb1d5c1675ef1dfa8e0d2d4a3bf112adf4fd8a9c03cf8499eda5a9038c98933",
+      "reportSha256": "6e009aa45406e910380225c98a76089bffdd4aba9baa646645d4c86cbefa8018",
+      "provenanceSha256": "67ababeb24335af49d2a11929457c44b8f39438b1eef31bc2b840e74155ef57c",
+      "sourceFingerprint": "21f2f305b3d15b235559138e6c312036fc9a85f893fc1779c8e11508a23c8d6c",
+      "releaseFingerprint": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26"
+    },
+    {
+      "group": "atf-tests-android",
+      "invocations": 55,
+      "checkpointSha256": "9672ef0e70f3a65d6fe642c0caeebf460fd30f5c71ec0c7b5bd85fe26150d232",
+      "reportSha256": "f2879258a3694b38bf053ef8d35af365453a7ea40f2f05d366fb885ea0714be2",
+      "provenanceSha256": "67ababeb24335af49d2a11929457c44b8f39438b1eef31bc2b840e74155ef57c",
+      "sourceFingerprint": "21f2f305b3d15b235559138e6c312036fc9a85f893fc1779c8e11508a23c8d6c",
+      "releaseFingerprint": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26"
+    },
+    {
+      "group": "atf-tests-github",
+      "invocations": 35,
+      "checkpointSha256": "e131dd7cfdf8eb594bf361b5b0e1743d9b6b221d59f0bfcf67bd98510d1d4ada",
+      "reportSha256": "39d1faf5565338c72624a75d3ab918d2e707f8de65ee2769778e3e068d0ca1ee",
+      "provenanceSha256": "67ababeb24335af49d2a11929457c44b8f39438b1eef31bc2b840e74155ef57c",
+      "sourceFingerprint": "21f2f305b3d15b235559138e6c312036fc9a85f893fc1779c8e11508a23c8d6c",
+      "releaseFingerprint": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "invocations": 154,
+      "checkpointSha256": "926ec97247dbe55fab62e8802f3f8204709b6e94b57f6e1a7e1c4c72ba37f841",
+      "reportSha256": "1cd6c7c3f8b5bee9c8f667e139af0713aa22ddfb476a02f438dd3efb2aa4336d",
+      "provenanceSha256": "67ababeb24335af49d2a11929457c44b8f39438b1eef31bc2b840e74155ef57c",
+      "sourceFingerprint": "21f2f305b3d15b235559138e6c312036fc9a85f893fc1779c8e11508a23c8d6c",
+      "releaseFingerprint": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "invocations": 86,
+      "checkpointSha256": "5f445fc411c97164206541a061cf3d0262e310ea48baa3f48febdbf41e95dc13",
+      "reportSha256": "d0b1f639ad8ea1b58a3f7dc70a338740fdda8c39c58dc782d0f18610c9665217",
+      "provenanceSha256": "67ababeb24335af49d2a11929457c44b8f39438b1eef31bc2b840e74155ef57c",
+      "sourceFingerprint": "21f2f305b3d15b235559138e6c312036fc9a85f893fc1779c8e11508a23c8d6c",
+      "releaseFingerprint": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26"
+    }
+  ]
+}

@@ -26,20 +26,6 @@ Pentru fiecare consumator, atașați la UIX06 coordonata AAR și verdictul nativ
 
 Pentru UIX06, păstrează AAR-ul ori JAR-ul exact și manifestul fiecărui consumator. Compară pe aceleași intrări comportamentul variantei construite din sursă cu cel al pachetului. Atașează verdictul nativ al consumatorului. [Contractul de împachetare](../../../whist-lab-app/atf-card-table-ui/README.md) · [Matricea afișajului](../../testing/components/ATF_DisplayComponents.md)
 
-## Acceptanța acțiunilor de rezultat
-
-Tipografia acțiunilor urmează intenția, nu stilul plin sau discret. Responsabilul portabil oferă un rol pentru comenzi și unul secundar; Android și Web aplică scalarea de accesibilitate o singură dată. Titlurile, celulele scorului și zonele de apăsare își păstrează contractele independente.
-
-| Familie | Acțiuni | Mărime logică |
-|---|---|---|
-| Comandă | Acasă: Joc nou, Reia partida; setări: Începe partida, Înapoi; scor: Mâna următoare, Istoricul scorului, Meniul principal | 16 |
-| Secundar | Acasă: Clasamente, Realizări, Reguli; scor: Calculul punctajului | 14 |
-
-- Componentele trebuie să compare aceleași roluri semantice în meniul principal, setări și scor, să păstreze callback-urile și să respingă scalarea veche sau dublată în RO/EN și cu text mărit. Etichetele secundare pot fi mai mici; zona lor de apăsare rămâne de cel puțin 48 de unități logice.
-- Acceptanța raster nativă trebuie să observe suplimentar etichetele complete, încadrarea verticală și ultima acțiune pe APK-uri Whist și Rentz identificate. Rolurile comune sau măsurătorile DOM controlate nu certifică singure lipsa tăierii pe Android. Păstrați UI-02 deschis până la observarea acestei granițe.
-
-Pentru scrollul nativ, păstrați cadrul inițial și acțiunea finală complet vizibilă pe același APK, în aceeași limbă și la aceeași scară. Capturați ierarhia, imaginea și ecranul deschis de acțiune. [Dosarul ediției curente](../../../artifacts/README.md)
-
 <details>
 <summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
 

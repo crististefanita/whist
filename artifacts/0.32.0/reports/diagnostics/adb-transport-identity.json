@@ -1,8 +1,0 @@
-{
-  "bootId": "8d8c0ad7-437b-48f8-a31f-4feb780c3118",
-  "sameBoot": true,
-  "from": "127.0.0.1:5555",
-  "to": "emulator-5554",
-  "preservedCompiler": true,
-  "observedAt": "2026-12-15T20:47:11.8126392+00:00"
-}

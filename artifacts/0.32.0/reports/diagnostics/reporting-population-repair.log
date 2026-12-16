@@ -1,4 +1,0 @@
-Exception in thread "main" java.io.IOException: COMPONENT_INVOCATION_RECOVERY_MISSING_IDENTITY: [engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfReportingComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.learning.EvidenceSelectionContractTest]/[method:sampledHtmlKeepsTheOriginalFailureAndRejectsErasedOmissionInventory()]
-	at atf.tests.execution.recovery.InvocationRecovery.invalid(InvocationRecovery.java:269)
-	at atf.tests.execution.recovery.InvocationRecovery$Plan.validatePopulation(InvocationRecovery.java:39)
-	at atf.tests.execution.components.ComponentSuiteExecution.main(ComponentSuiteExecution.java:52)

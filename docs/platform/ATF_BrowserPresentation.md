@@ -235,6 +235,9 @@ Acțiunile scorului au roluri comune dedicate: acțiunile principale folosesc 24
 - Coloanele numerice, celulele istoricului, rangurile cărților, dialogurile generice și celelalte meniuri își păstrează rolurile. Adaptoarele jocurilor dețin textele localizate, valorile confirmate și callback-urile.
 - Testele consumatorilor execută rendererul livrat și compară rolurile reale din AAR/JAR. Acoperiți RO/EN, ferestre scunde, text mărit, acțiuni accesibile, ordinea neschimbată a callback-urilor și respingerea stilurilor vechi sau scalate dublu.
 
+| Probă nativă | Profil verificat | Rezultat |
+|---|---|---|
+| Ultima acțiune de scor | Whist 0.32.2 și Rentz 0.36.6 · Android API 28 · 720×1280 la 360 dpi · RO/EN · text 100%/130% | O derulare a expus complet acțiunea de 48 dp. Atingerea a revenit la meniu în toate cele opt cazuri. [Recipisă](../../artifacts/0.32.2/reports/diagnostics/ui02/receipt.json) |
 
 ## Adaptoare comune pentru meniu și istoric
 
