@@ -6093,6 +6093,9 @@ testChanges:
       - atf-tests/tools/android-e2e-runtime-scope.test.mjs
       - atf-tests/tools/web-release-dossier.test.mjs
       - config/atf-component-collections.json
+      - atf-tests/tools/atf-component-dependencies.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
       - whist-lab-app/app/build.gradle
   - id: WHIST-WIDE-LAYOUT-RO
     status: VERIFIED
@@ -6127,6 +6130,9 @@ testChanges:
       - atf-tests/tools/android-e2e-runtime-scope.test.mjs
       - atf-tests/tools/web-release-dossier.test.mjs
       - config/atf-component-collections.json
+      - atf-tests/tools/atf-component-dependencies.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
       - whist-lab-app/app/build.gradle
 ```
 
