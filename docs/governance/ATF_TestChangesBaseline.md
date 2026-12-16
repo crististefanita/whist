@@ -6053,3 +6053,86 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Browser layout, release metadata and Zero Match ownership</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-WIDE-LAYOUT-EN
+    status: VERIFIED
+    base: f811ee0839f0253c24181947208deb6910d9c15f
+    expires: 2027-01-15
+    reason: Admit measured desktop widths and retain bounded invalid-input rejection. Verify release metadata, Zero Match ownership and the Web evidence inventory.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=WhistSurfaceAdapterComponentTest#webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned+nativeContentMeasurementsRejectClippingAndLateOwners,NativeSourceProvenanceComponentTest#presentationOwnersSelectOnlyAffectedCollections+immutableRuntimeEvidenceSurvivesValidatorMaintenanceButRejectsChangedInputs,ReleaseMetadataComponentTest,AtfCollectionOwnershipComponentTest#positiveInventoriesPartitionEveryAtfComponentWithoutChangingLeafNames+realDependencyClosuresSelectOnlyTheirConsumers+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,WebReleaseDossierComponentTest#portableWebInventoryChecksHashesPathsAndEvidenceOwnership+currentWebDossierHasOneIllustratedFlowAndNoComponentCaptures" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest#webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned
+        - atf.tests.governance.documentation.release.rag.nativeproof.NativeSourceProvenanceComponentTest#presentationOwnersSelectOnlyAffectedCollections
+        - atf.tests.governance.documentation.release.rag.nativeproof.NativeSourceProvenanceComponentTest#immutableRuntimeEvidenceSurvivesValidatorMaintenanceButRejectsChangedInputs
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#positiveInventoriesPartitionEveryAtfComponentWithoutChangingLeafNames
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.documentation.release.web.WebReleaseDossierComponentTest#portableWebInventoryChecksHashesPathsAndEvidenceOwnership
+        - atf.tests.governance.documentation.release.web.WebReleaseDossierComponentTest#currentWebDossierHasOneIllustratedFlowAndNoComponentCaptures
+      negative:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest#nativeContentMeasurementsRejectClippingAndLateOwners
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - atf-ui-browser/tests/fixtures.mjs
+      - atf-ui-browser/tests/responsive-game.mjs
+      - atf-ui-browser/tests/ro/cardtable/browser/WhistSurfaceContract.java
+      - atf-ui-browser/tests/whist-surface-contract.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfProvenanceComponentSuite.java
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/android-e2e-provenance.mjs
+      - atf-tests/tools/android-e2e-runtime-scope.test.mjs
+      - atf-tests/tools/web-release-dossier.test.mjs
+      - config/atf-component-collections.json
+      - atf-tests/tools/atf-component-dependencies.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-WIDE-LAYOUT-RO
+    status: VERIFIED
+    base: 9b5a5c0f3f999714770137bc6e731aa6a2b12585
+    expires: 2027-01-15
+    reason: Admit measured desktop widths and retain bounded invalid-input rejection. Verify release metadata, Zero Match ownership and the Web evidence inventory.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=WhistSurfaceAdapterComponentTest#webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned+nativeContentMeasurementsRejectClippingAndLateOwners,NativeSourceProvenanceComponentTest#presentationOwnersSelectOnlyAffectedCollections+immutableRuntimeEvidenceSurvivesValidatorMaintenanceButRejectsChangedInputs,ReleaseMetadataComponentTest,AtfCollectionOwnershipComponentTest#positiveInventoriesPartitionEveryAtfComponentWithoutChangingLeafNames+realDependencyClosuresSelectOnlyTheirConsumers+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,WebReleaseDossierComponentTest#portableWebInventoryChecksHashesPathsAndEvidenceOwnership+currentWebDossierHasOneIllustratedFlowAndNoComponentCaptures" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest#webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned
+        - atf.tests.governance.documentation.release.rag.nativeproof.NativeSourceProvenanceComponentTest#presentationOwnersSelectOnlyAffectedCollections
+        - atf.tests.governance.documentation.release.rag.nativeproof.NativeSourceProvenanceComponentTest#immutableRuntimeEvidenceSurvivesValidatorMaintenanceButRejectsChangedInputs
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#positiveInventoriesPartitionEveryAtfComponentWithoutChangingLeafNames
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.documentation.release.web.WebReleaseDossierComponentTest#portableWebInventoryChecksHashesPathsAndEvidenceOwnership
+        - atf.tests.governance.documentation.release.web.WebReleaseDossierComponentTest#currentWebDossierHasOneIllustratedFlowAndNoComponentCaptures
+      negative:
+        - atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest#nativeContentMeasurementsRejectClippingAndLateOwners
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - atf-ui-browser/tests/fixtures.mjs
+      - atf-ui-browser/tests/responsive-game.mjs
+      - atf-ui-browser/tests/ro/cardtable/browser/WhistSurfaceContract.java
+      - atf-ui-browser/tests/whist-surface-contract.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - atf-tests/src/test/java/atf/tests/suites/components/AtfProvenanceComponentSuite.java
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/android-e2e-provenance.mjs
+      - atf-tests/tools/android-e2e-runtime-scope.test.mjs
+      - atf-tests/tools/web-release-dossier.test.mjs
+      - config/atf-component-collections.json
+      - atf-tests/tools/atf-component-dependencies.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+```
+
+</details>

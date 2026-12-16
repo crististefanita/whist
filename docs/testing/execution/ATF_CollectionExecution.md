@@ -101,6 +101,10 @@ flowchart LR
 Governance fixtures resolve the active release through `artifacts/index.json` and use the same publication validator as delivery. A removed historical version or a new owner configuration must not silently change which precondition a negative control proves.
 
 
+### Exact script inputs
+
+The dependency policy lists both Zero Match scripts under the provenance proof. Other AI tools retain their collection scopes. An absent declared script blocks reuse.
+
 ### Reseal the catalog profile
 
 ```mermaid

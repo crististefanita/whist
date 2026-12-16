@@ -45,6 +45,10 @@
     "atf-ui-browser",
     "atf-test-android/tools"
   ],
+  "scriptFiles": [
+    "whist-lab-app/ai-lab/tools/qualification/zero-match-summary.mjs",
+    "whist-lab-app/ai-lab/tools/qualification/zero-match-summary.test.mjs"
+  ],
   "globalInputs": [
     "config/atf-component-dependencies.json",
     "config/atf-component-collections.json",
@@ -194,5 +198,5 @@
     }
   ],
   "readerSealsPath": "config/atf-component-reader-seals.json",
-  "topologySha256": "a96c0746a4659b15aaa322cd12b22f73bb432b192cf5ac4e31f74df6dadb6774"
+  "topologySha256": "02a3ef81450b154ee92dfdad046ede3fc6b482b2cdb5938f2a72df7be48eb322"
 }

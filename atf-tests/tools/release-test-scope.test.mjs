@@ -23,6 +23,19 @@ test('launcher capability probes stay in component qualification while unknown s
   assert.deepEqual(unknown.requiredE2eGroups, [...allFlows].sort());
 });
 
+test('browser-only input changes preserve native journeys while shared game changes select their native consumers', () => {
+  const browser = 'atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserGeometry.java';
+  const probe = 'atf-ui-browser/tests/responsive-game.mjs';
+  const shared = 'whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchWork.java';
+  const candidate = new Map([[browser, 'changed'], [probe, 'changed']]);
+  const webOnly = deriveReleaseTestScope(new Map(), candidate, groups);
+  assert.deepEqual(webOnly.changes.map(row => row.rule), ['browser-adapter', 'browser-adapter']);
+  assert.deepEqual(webOnly.requiredE2eGroups, []);
+  const mixed = deriveReleaseTestScope(new Map(), new Map(candidate).set(shared, 'changed'), groups);
+  assert.deepEqual(mixed.requiredE2eGroups, ['history-release-sanity', 'signed-release-achievements',
+    'signed-release-auto-game', 'signed-release-bidding']);
+});
+
 test('only the exact catalog repair policy is verification-only', () => {
   const profile = 'config/atf-catalog-repair-profile.json';
   const known = deriveReleaseTestScope(new Map(), new Map([[profile, 'added']]), groups);
@@ -85,6 +98,17 @@ test('the bilingual workflow and proven version literals preserve Android compon
   const mixed = deriveReleaseTestScope(previous, new Map(candidate).set(bid, 'changed'), groups, true);
   assert.deepEqual(mixed.runComponentGroups, ['atf-tests', 'whist-lab-app-bidding']);
   assert.deepEqual(mixed.requiredE2eGroups, ['signed-release-auto-game', 'signed-release-bidding']);
+});
+
+test('the library-layout workflow only affects its GitHub collection', () => {
+  const workflow = '.github/workflows/library-layout.yml';
+  const previous = new Map([['config/atf-component-collections.json', 'catalog'], [workflow, 'old']]);
+  const selectedGroups = [...groups, 'atf-tests-github'];
+  const selection = deriveReleaseTestScope(previous, new Map(previous).set(workflow, 'new'), selectedGroups);
+  assert.deepEqual(selection.runComponentGroups, ['atf-tests', 'atf-tests-github']);
+  assert.deepEqual(selection.requiredE2eGroups, []);
+  const unknown = deriveReleaseTestScope(previous, new Map(previous).set('.github/workflows/unknown.yml', 'new'), selectedGroups);
+  assert.ok(unknown.runComponentGroups.includes('whist-lab-app-bidding'));
 });
 
 test('only the exact rules Test input relocation bypasses native replay', () => {

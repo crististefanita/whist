@@ -41,7 +41,12 @@ function validate(o,profile,cards){
 }
 await withServer({classes:classpath,main:'ro.whistlab.browser.WhistBrowser',arguments:[path.join(output,'device-profile'),footer]},web,async url=>{
   for(const file of ['table.mjs','viewport.mjs','seat-presentation.mjs','surface-fit.mjs'])assert.equal((await fetch(new URL(file,url))).status,200,'Production module '+file);
-  await withBrowser(executable,path.join(output,'browser-profile'),async({send,evaluate,version})=>{
+  await withBrowser(executable,path.join(output,'browser-profile'),async({send,evaluate,version,on})=>{
+    const layoutResponses=[];
+    on('Network.responseReceived', ({response})=>{
+      if(new URL(response.url).pathname==='/api/layout')layoutResponses.push(response.status);
+    });
+    await send('Network.enable');
     const inspect=()=>evaluate(`(()=>{
       const box=n=>{const r=n.getBoundingClientRect();return {left:r.left,top:r.top,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
       const stage=document.querySelector('#table'),board=document.querySelector('.board'),hand=document.querySelector('.hand');
@@ -146,6 +151,9 @@ await withServer({classes:classpath,main:'ro.whistlab.browser.WhistBrowser',argu
         await evaluate("document.querySelector('#history').close();[...document.querySelectorAll('.whist-score button')].find(n=>/Meniu principal/.test(n.textContent)).click()");
       }
     }
+    assert.ok(layoutResponses.length>0,'The rendered match called the layout service');
+    assert.ok(layoutResponses.every(status=>status===200),JSON.stringify({layoutStatuses:layoutResponses}));
+    console.log(JSON.stringify({kind:'layout-http',responses:layoutResponses.length,errors:0}));
   });
 });
 await fs.writeFile(path.join(output,'browser-ui-checks.json'),JSON.stringify(checks,null,2));

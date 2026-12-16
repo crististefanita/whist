@@ -16,6 +16,7 @@ const display = 'responsive-ui-sanity';
 export const allFlows = Object.keys(androidFlows);
 
 const rules = [
+  ['browser-adapter', /^atf-ui-browser\/(?:src\/main\/|whist\/src\/main\/|pages\/|tests\/)/, []],
   ['bidding', /^whist-lab-app\/app\/src\/main\/java\/ro\/whistlab\/app\/bidding\//, [bidding, autoGame]],
   ['achievements', /^whist-lab-app\/app\/(?:src\/main\/(?:java\/ro\/whistlab\/app\/achievements\/|achievement-rules\/)|achievement-catalog\.gradle$)/, [achievements]],
   ['home-profile', /^whist-lab-app\/app\/src\/main\/java\/ro\/whistlab\/app\/profile\//, [profile]],

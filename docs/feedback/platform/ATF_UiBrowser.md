@@ -35,6 +35,8 @@ The [display matrix](../../testing/reporting/ATF_Display.md) owns profiles and n
 
 **P1 · 90/100.** [Browser presentation](../../platform/ATF_BrowserPresentation.md) owns single-fit geometry, typography, paging and component evidence. Use the same legal checkpoint and compare the actual Android APK and Chrome renderers. [Retained Web observations](../../../artifacts/WEB/README.md)
 
+The JVM layout transport now accepts the measured wide profile. The remaining comparisons below cover the Android APK and Chrome on the same device. [Layout boundary and Edge evidence](../../platform/ATF_BrowserPresentation.md#layout-transport-and-wide-viewports)
+
 **Remaining acceptance**
 
 | Surface | Required observation |

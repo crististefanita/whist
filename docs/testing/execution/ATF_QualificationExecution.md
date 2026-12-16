@@ -577,3 +577,11 @@ The [timing owner](../../../scripts/AtfQualificationTiming.ps1) records command 
 - The injectable writer belongs to controlled component probes. Production launchers use the real filesystem writer; the port grants no execution or qualification authority.
 
 [Component coverage](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/metrics/QualificationCostComponentTest.java) combines actual filesystem refusal with controlled storage errors. It preserves cause identity, phase ownership and existing output; no device or timing threshold is involved.
+
+### Admitting observations after a layout correction
+
+The browser probe checks HTTP responses and rendered geometry in the same run. Bind the resulting receipt to the tested source and the actual browser profile. Same-device APK/Chrome evidence also binds the signed APK and the shared legal checkpoint.
+
+- The release plan selects native flows from the signed source diff. Shared game-core changes select their native consumers.
+- Browser adapters have their own qualification. The pinned library-layout workflow routes to GitHub governance.
+- LangGraph compares the plan, execution receipt and provenance. Admitted evidence keeps its route on resume. Missing or mismatched evidence returns to the affected producer. [Reuse contract](ATF_ReleaseEvidence.md#re-use-of-component-evidence)

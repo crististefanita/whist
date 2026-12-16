@@ -197,6 +197,14 @@ test('live dependency graph admits the complete catalog and keeps unrelated docu
   const file = 'atf-tests/src/main/java/atf/tests/documentation/links/DocumentationLocalLinks.java';
   assert(inputs.has(file), 'The live documentation adapter must be part of the governed source inventory');
   assert.deepEqual(model.owners(file), ['atf-tests', 'atf-tests-documentation', 'atf-tests-orchestration']);
+  const zeroMatch = 'whist-lab-app/ai-lab/tools/qualification/zero-match-summary.mjs';
+  const zeroMatchOwner = model.explain(zeroMatch).find(row => row.group === 'atf-tests-provenance');
+  assert(zeroMatchOwner.chain.includes(zeroMatch.replace('.mjs', '.test.mjs')));
+  assert.equal(zeroMatchOwner.observer, undefined);
+  const missingScript = new Map(inputs);
+  missingScript.delete(zeroMatch);
+  assert.throws(() => buildAtfDependencyModel(missingScript, file => fs.readFileSync(path.join(root, file)), policy, atfCollections),
+    /DEPENDENCY_INPUT_MISSING: .*zero-match-summary\.mjs/);
   const decisions = dependencyDecision(file, inputs, inputs, () => model);
   assert.equal(decisions.status, 'ADMITTED');
   assert(decisions.evidence.every(row => row.chain.length && (row.chain.at(-1) === file || row.observer)));
