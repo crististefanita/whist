@@ -259,9 +259,16 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    H["Hand · face, scroll, hit target"] --> T["Table · face, rank, suit"]
-    T --> C["Collection · same face in motion"]
+    H["Hand · face, scroll, hit target"] -->|plays| T["Table · face, rank, suit"]
+    T -->|collects| C["Collection · same face in motion"]
 ```
+
+<details>
+<summary><strong>Legend: Card face continuity</strong></summary>
+
+- Check the same face in the hand, on the table and during collection.
+
+</details>
 
 | Layer | Evidence |
 |---|---|
@@ -273,10 +280,17 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    M["Measure board and hand in CSS pixels"] --> A["Admit dimensions from 1 to 2400"]
-    A --> G["Apply shared geometry"]
+    M["Measure board and hand in CSS pixels"] -->|submits| A["Admit dimensions from 1 to 2400"]
+    A -->|validates| G["Apply shared geometry"]
     A -->|outside range| E["Reject invalid layout"]
 ```
+
+<details>
+<summary><strong>Legend: CSS dimension boundary</strong></summary>
+
+- The adapter measures geometry and the shared contract determines whether it can be applied.
+
+</details>
 
 | Observation | Evidence |
 |---|---|

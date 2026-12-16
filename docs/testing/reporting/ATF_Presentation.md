@@ -129,7 +129,9 @@ flowchart LR
 | Session close | Finalization on the publication thread, including library rendering and navigation generation. |
 | Artifact verification | Independent verification of selected failures, complete values and inline evidence in the produced HTML. |
 
-The isolated profiles vary comparison count, body size, failure density and image count independently before the combined case. The receipt measures bytes allocated by the publication thread and records the existing elapsed stages. Cumulative heap peaks describe the isolated JVM. Browser navigation and the library's individual memory peaks require their own measurements. [Profile matrix](../../../config/report-heap-profile.json) · [Resource component](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java)
+- The isolated profiles vary comparison count, body size, failure density and image count independently before the combined case.
+- The receipt measures bytes allocated by the publication thread and records the existing elapsed stages.
+- Cumulative heap peaks describe the isolated JVM. Browser navigation and the library's individual memory peaks require their own measurements. [Profile matrix](../../../config/report-heap-profile.json) · [Resource component](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java)
 
 The sampled-report control retains the original failure and confirms the omission inventory in HTML. Its negative case removes only the omitted ID while keeping the original comparisons intact. [Sampling and omission component](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java)
 

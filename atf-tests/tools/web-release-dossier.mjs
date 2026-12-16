@@ -45,6 +45,27 @@ function verifyBrowserExecution(report, publication, publicationSha256, read, fi
           && Object.hasOwn(assertion,'observed') && assertion.passed===true))),'ORIGINAL_EXECUTION');
 }
 
+function verifyDiagnosticCaptures(receipts, read, files) {
+  requireValue(Array.isArray(receipts) && new Set(receipts).size === receipts.length, 'DIAGNOSTIC_RECEIPTS');
+  const owned = new Set();
+  for (const receipt of receipts) {
+    requireValue(typeof receipt === 'string' && receipt.startsWith('diagnostics/'), 'DIAGNOSTIC_RECEIPT');
+    const {profiles} = sealedJson(receipt, read, files, 'DIAGNOSTIC_RECEIPT');
+    requireValue(Array.isArray(profiles) && profiles.length > 0, 'DIAGNOSTIC_PROFILES');
+    for (const {screenshots} of profiles) {
+      requireValue(Array.isArray(screenshots) && screenshots.length > 0, 'DIAGNOSTIC_CAPTURES');
+      for (const {file, sha256} of screenshots) {
+        requireValue(typeof file === 'string' && /^[\w-]+\.png$/u.test(file), 'DIAGNOSTIC_CAPTURE_PATH');
+        const capture = path.posix.join(path.posix.dirname(receipt), file);
+        requireValue(!owned.has(capture) && files.get(capture)?.sha256 === sha256
+          && read(capture).subarray(0, 8).toString('hex') === '89504e470d0a1a0a', 'DIAGNOSTIC_CAPTURE_BINDING');
+        owned.add(capture);
+      }
+    }
+  }
+  requireValue([...files.keys()].filter(file => file.endsWith('.png')).every(file => owned.has(file)), 'DIAGNOSTIC_CAPTURE_OWNER');
+}
+
 export function verifyWebDossier(project){
  const root=path.resolve(project,'artifacts/WEB');
  const read=relative=>{
@@ -60,10 +81,12 @@ export function verifyWebDossier(project){
  requireValue(/^https:\/\//.test(index.publication?.url??'')&&gitCommit.test(index.publication?.sourceCommit??''),'PUBLICATION');
  requireValue(Array.isArray(index.reports)&&index.reports.length>0&&Array.isArray(index.integrity),'INVENTORY');
  const files=new Map();for(const row of index.integrity){
-  requireValue(typeof row.path==='string'&&/\.(html|json)$/.test(row.path)&&row.path!=='index.json','PAYLOAD_TYPE');
+  requireValue(typeof row.path === 'string' && row.path !== 'index.json'
+    && (/\.(html|json)$/.test(row.path) || /^diagnostics\/.+\.png$/.test(row.path)), 'PAYLOAD_TYPE');
   requireValue(!files.has(row.path),'DUPLICATE_FILE');const bytes=read(row.path);
   requireValue(Number.isSafeInteger(row.bytes)&&row.bytes===bytes.length&&row.sha256===hash(bytes),'HASH');files.set(row.path,row);
  }
+ verifyDiagnosticCaptures(index.diagnosticCaptures ?? [], read, files);
  const publicationSha256=verifyWebPublication(index.publication,index.state,read,files);
  const ids=new Set(),reports=new Set(),guide=read('README.md').toString('utf8');const primary=[];
  for(const report of index.reports){

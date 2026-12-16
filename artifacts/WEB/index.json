@@ -265,6 +265,31 @@
       "path": "governance/current/source-provenance.json",
       "bytes": 1259,
       "sha256": "a764205a91bfa16ec01225a8df79eecc01cffa2f0bf01572df90eb2889ceb33b"
+    },
+    {
+      "path": "diagnostics/web-11/android-chrome.json",
+      "bytes": 30908,
+      "sha256": "a9b1557188d4f5f634021caaaf06b12771e80d98ba888a7e81225c952815c593"
+    },
+    {
+      "path": "diagnostics/web-11/hand-360.png",
+      "bytes": 83092,
+      "sha256": "1d0267e9e18ed8e5dee7b549c83dc722d6f690581ac0c4064e6f07fcabec9760"
+    },
+    {
+      "path": "diagnostics/web-11/collection-360.png",
+      "bytes": 85238,
+      "sha256": "aac2a32efccf7092738c736314e7621b0f52016de48041b4af984766004cccdf"
+    },
+    {
+      "path": "diagnostics/web-11/hand-414.png",
+      "bytes": 115296,
+      "sha256": "28fb85d3db284979f9f303e249eea77f2fea45df0199e5860fa1abe541802a71"
+    },
+    {
+      "path": "diagnostics/web-11/collection-414.png",
+      "bytes": 109893,
+      "sha256": "965460d39cbf2754c2a064d981268e8d45755634140a896a250ed56126f29b8c"
     }
   ],
   "executedRuntime": {
@@ -276,5 +301,8 @@
     "contract": "TABLE-PHASE-CONTINUITY",
     "pairedNativeWidgetE2e": "NOT_RUN",
     "boundary": "Public browser and source-bound components pass their stated scopes; physical same-device Android Chrome acceptance remains open."
-  }
+  },
+  "diagnosticCaptures": [
+    "diagnostics/web-11/android-chrome.json"
+  ]
 }
