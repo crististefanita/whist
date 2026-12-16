@@ -38,6 +38,8 @@ Tipografia acțiunilor urmează intenția, nu stilul plin sau discret. Responsab
 - Componentele trebuie să compare aceleași roluri semantice în meniul principal, setări și scor, să păstreze callback-urile și să respingă scalarea veche sau dublată în RO/EN și cu text mărit. Etichetele secundare pot fi mai mici; zona lor de apăsare rămâne de cel puțin 48 de unități logice.
 - Acceptanța raster nativă trebuie să observe suplimentar etichetele complete, încadrarea verticală și ultima acțiune pe APK-uri Whist și Rentz identificate. Rolurile comune sau măsurătorile DOM controlate nu certifică singure lipsa tăierii pe Android. Păstrați UI-02 deschis până la observarea acestei granițe.
 
+Pentru scrollul nativ, păstrați cadrul inițial și acțiunea finală complet vizibilă pe același APK, în aceeași limbă și la aceeași scară. Capturați ierarhia, imaginea și ecranul deschis de acțiune. [Dosarul ediției curente](../../../artifacts/README.md)
+
 <details>
 <summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
 

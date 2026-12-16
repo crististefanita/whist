@@ -47,7 +47,12 @@ async function runLangGraph({ pending, dispatch }) {
   if (state.completed !== pending.length) throw new Error('RELEASE_RECOVERY_GRAPH_INCOMPLETE');
 }
 
-export async function executeReleaseFlow({ root, binding, resume = false, stopAfter, publishCompletion = false, execute,
+async function runDeterministic({ pending, dispatch }) {
+  for (const stage of pending) await dispatch(stage);
+}
+
+export async function executeReleaseFlow({ root, binding, resume = false, stopAfter, publishCompletion = false,
+  deterministic = false, execute,
   verifyReceipt = async () => {}, graphRunner = runLangGraph }) {
   root = await realpath(root);
   await assertExternalRunRoot(root);
@@ -55,6 +60,7 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
   if (publishCompletion && (!resume || stopAfter !== undefined)) throw new Error('RELEASE_RECOVERY_COMPLETION_REQUIRES_REPLAY');
   const runFile = join(root, 'run.json');
   const runBinding = { kind: 'WHIST_LANGGRAPH_RELEASE_FLOW', root, binding };
+  if (deterministic) runBinding.coordinator = 'deterministic';
   const initialized = await exists(runFile);
   if (resume && !initialized) throw new Error('RELEASE_RECOVERY_RUN_REQUIRED');
   if (!resume && initialized) throw new Error('RELEASE_RECOVERY_RUN_ALREADY_INITIALIZED');
@@ -104,7 +110,8 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
     await publishCheckpoint(file, receiptBinding(stage), { outcome, elapsedMs: performance.now() - started });
     await readAccepted(stage, file);
   };
-  if (pending.length) await graphRunner({ pending, dispatch });
+  const coordinate = deterministic ? runDeterministic : graphRunner;
+  if (pending.length) await coordinate({ pending, dispatch });
   if (receipts.length !== end) throw new Error('RELEASE_RECOVERY_INCOMPLETE');
   const result = { status: end === stages.length ? 'COMPLETE' : 'PAUSED', runId,
     reused, executed: receipts.slice(reused.length).map(row => row.stage), receipts,
@@ -119,13 +126,13 @@ function parseArgs(args) {
     ['--run-root', 'root'], ['--project-root', 'project'], ['--candidate-dir', 'candidate'],
     ['--source-root', 'source'], ['--plan-file', 'plan'], ['--github-retention-file', 'retention'],
     ['--maven', 'maven'], ['--stop-after', 'stopAfter'], ['--resume', 'resume'],
-    ['--publish-completion', 'publishCompletion']
+    ['--publish-completion', 'publishCompletion'], ['--deterministic', 'deterministic']
   ]);
   const options = {};
   for (let index = 0; index < args.length; index += 1) {
     const option = optionNames.get(args[index]);
     if (!option || Object.hasOwn(options, option)) throw new Error('RELEASE_RECOVERY_ARGUMENTS');
-    const value = option === 'resume' || option === 'publishCompletion' ? true : args[++index];
+    const value = ['resume', 'publishCompletion', 'deterministic'].includes(option) ? true : args[++index];
     if (!value || value.startsWith?.('--')) throw new Error('RELEASE_RECOVERY_ARGUMENTS');
     options[option] = value;
   }
@@ -152,7 +159,8 @@ async function main(args, script) {
     execute: stage => runReleaseStage(inputs, stage),
     verifyReceipt: (stage, outcome) => verifyReleaseStageReceipt(inputs, stage, outcome)
   });
-  console.log(JSON.stringify({ ...result, inputAdmissionMs, elapsedMs: performance.now() - started }));
+  const coordinator = options.deterministic ? 'deterministic' : 'langgraph';
+  console.log(JSON.stringify({ ...result, coordinator, inputAdmissionMs, elapsedMs: performance.now() - started }));
   return result.status === 'PAUSED' ? 75 : result.receipts.at(-1).outcome.exitCode;
 }
 

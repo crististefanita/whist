@@ -245,6 +245,16 @@ După reluarea completă, `--publish-completion` publică atomic `completed-repl
 - [Reluarea după corecție](ATF_CollectionExecution.md#reviewed-draft-correction) produce recipisa selecției înainte de verdict.
 - LangGraph verifică recipisele etapelor acceptate. Un verdict sigilat se poate redeschide fără comenzi de etapă.
 
+Pentru comparația de adoptare, porniți două directoare de rulare cu aceleași intrări sigilate. Implicit rulează LangGraph. Adăugați `--deterministic` pentru coordonarea secvențială pe Windows. Modul este legat de checkpoint și la reluare. Ambele moduri folosesc aceleași comenzi și același validator al recipiselor.
+
+```mermaid
+flowchart LR
+    I["Intrări sigilate"] -->|LangGraph| C["Admitere, evaluare, verificare"]
+    I -->|Determinist| C
+    C -->|SHA-256| R["Efecte și verdict"]
+    R -->|Compară| A["Ready / Blocked"]
+```
+
 ### Criterii de adoptare
 
 | Condiție | Dovadă necesară |
