@@ -1,0 +1,1855 @@
+{
+  "schemaVersion": 1,
+  "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
+  "closureSha256": "24644071677c96429ff9dd245109b7e3720a43e4efa40c43ac6e1b637ebbdcc5",
+  "rules": {
+    "atf.tests.governance.documentation.DocumentationAnchorGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.language.DocumentationLanguageComponentTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest": {
+      "reuse": "all",
+      "affected": [
+        "ownerDocumentsKeepAReadableStableShape"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationDiagramGovernanceTest": {
+      "reuse": "all",
+      "affected": [
+        "nonRootReadmeDiagramsKeepTheDocumentedVisualContract"
+      ]
+    },
+    "atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest": {
+      "reuse": "all",
+      "affected": [
+        "registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest": {
+      "reuse": "all",
+      "affected": [
+        "releaseGuidanceAndRepositoryDocumentsUseMainWithoutStaleBranchTargets"
+      ]
+    },
+    "atf.tests.governance.configuration.ConfigurationLocationComponentTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.DocumentationPolicyGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.DocumentationProseGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.release.web.WebReleaseDossierComponentTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.source.TestLayerGovernanceTest": {
+      "reuse": "all",
+      "affected": []
+    },
+    "atf.tests.governance.documentation.DocumentationArchiveGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "translatedReleaseGuidesRetainTheOriginalDocumentsAtTheirPinnedGitCommit"
+      ]
+    },
+    "atf.tests.governance.documentation.links.DocumentationLinkGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "governedMarkdownKeepsResolvableLocalDestinationsAndFragments"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationStyleGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "everyOwnerReadmeUsesTheRendererNeutralAtfStyle"
+      ]
+    },
+    "atf.tests.governance.documentation.language.DocumentationTerminologyGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "englishOperationalTermsStayConsistentWithReviewedVocabulary"
+      ]
+    },
+    "atf.tests.governance.documentation.DynamicPathDocumentationArchitectureTest": {
+      "reuse": [],
+      "affected": [
+        "markdownAndReadmesDoNotPublishMachineSpecificAbsolutePaths",
+        "markdownAndReadmesDoNotPublishConcreteGeneratedReportNames"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleaseIntegrityGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "registeredReleasesKeepTheirActualApkManifestPayloadAndSuccessfulJunitPopulation"
+      ]
+    },
+    "atf.tests.governance.documentation.release.reporting.ReleaseSuiteReportingGovernanceTest": {
+      "reuse": [],
+      "affected": [
+        "activeComponentAndE2eSuitesOwnDistinctHashBoundExtentReports"
+      ]
+    }
+  },
+  "reviewedMethodInputs": {
+    "atf.tests.governance.documentation.DynamicPathDocumentationArchitectureTest": {
+      "markdownAndReadmesDoNotPublishMachineSpecificAbsolutePaths": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/**",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "config/atf-governance-policy.json",
+        "docs/**",
+        "release/**",
+        "release/index.json"
+      ],
+      "markdownAndReadmesDoNotPublishConcreteGeneratedReportNames": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/**",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "config/atf-governance-policy.json",
+        "docs/**",
+        "release/**",
+        "release/index.json"
+      ]
+    },
+    "atf.tests.governance.source.changes.TestChangeGovernanceTest": {
+      "protectedChangesRequireOneCurrentControlOnTheReviewedGitBase": [
+        "atf-tests/src/test/java/atf/tests/governance/source/changes/**",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-tests/tools/**",
+        "config/**",
+        "docs/feedback/ATF_Governance.md"
+      ]
+    },
+    "atf.tests.governance.source.TestLayerGovernanceTest": {
+      "theGuideCannotHideMissingDuplicateOrIncorrectLevels": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "docs/testing/ATF_TestingGuide.md"
+      ],
+      "composedAnnotationsResolveCyclesAndIgnoreNestedFixtureLayers": [
+        "atf-tests/src/test/java/atf/tests/governance/source/JavaTestDeclarations.java",
+        "atf-tests/src/test/java/atf/tests/governance/source/TestLayerRules.java",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java"
+      ],
+      "executableMavenClassesHaveOneLayerAndTheGuideMatchesTheirDeclarations": [
+        "atf-test-android/pom.xml",
+        "atf-test-android/src/**",
+        "atf-tests/pom.xml",
+        "atf-tests/src/**",
+        "atf-tests/src/main/java/atf/tests/jvm/AtfJavaSourceInventory.java",
+        "atf-tests/src/test/java/atf/tests/governance/source/JavaTestDeclarations.java",
+        "atf-tests/src/test/java/atf/tests/governance/source/TestLayerRules.java",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-validation/pom.xml",
+        "atf-validation/src/**",
+        "config/atf-governance-policy.json",
+        "docs/testing/ATF_TestingGuide.md",
+        "lib/**",
+        "pom.xml",
+        "release-tools/pom.xml",
+        "release-tools/src/**"
+      ],
+      "releaseToolsIsIncludedAsAnExecutableMavenOwner": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "docs/testing/ATF_TestingGuide.md"
+      ],
+      "theGuideMapsEveryGovernedSourceModuleWithoutClaimingBinarySourceSuites": [
+        "atf-test-android/pom.xml",
+        "atf-tests/pom.xml",
+        "atf-tests/src/main/java/atf/tests/jvm/AtfJavaSourceInventory.java",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-validation/pom.xml",
+        "config/atf-governance-policy.json",
+        "docs/testing/ATF_TestingGuide.md",
+        "ios/project.yml",
+        "pom.xml",
+        "release-tools/pom.xml"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationStyleGovernanceTest": {
+      "everyOwnerReadmeUsesTheRendererNeutralAtfStyle": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/**",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "config/atf-governance-policy.json",
+        "docs/**",
+        "release/**",
+        "release/index.json"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationProseGovernanceTest": {
+      "ownerReadmesKeepRapidScanProseWithinTheDocumentedLimit": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/**",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "config/atf-governance-policy.json",
+        "docs/**",
+        "release/**",
+        "release/index.json"
+      ]
+    },
+    "atf.tests.governance.documentation.language.DocumentationTerminologyGovernanceTest": {
+      "englishOperationalTermsStayConsistentWithReviewedVocabulary": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/**",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "config/atf-governance-policy.json",
+        "docs/**",
+        "release/**",
+        "release/index.json"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationArchiveGovernanceTest": {
+      "translatedReleaseGuidesRetainTheOriginalDocumentsAtTheirPinnedGitCommit": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release/**",
+        "release/index.json"
+      ]
+    },
+    "atf.tests.governance.documentation.release.reporting.ReleaseSuiteReportingGovernanceTest": {
+      "activeComponentAndE2eSuitesOwnDistinctHashBoundExtentReports": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/reporting/**",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json",
+        "release/**",
+        "release/index.json"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest": {
+      "githubPublicationRequiresBoundQualificationAndASeparateReadOnlyRotationPreflight": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-tests/tools/publish-github-release.mjs",
+        "docs/platform/ATF_ReleaseRetention.md",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "changeRiskSelectsCoverageInsteadOfTheVersionLabel": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "ragPlanSnapshotAndComponentDiagnosticsArePortable": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/AtfQualificationSnapshot.ps1",
+        "scripts/run-component-suites.ps1"
+      ],
+      "apkSigningGateDistinguishesTestDistributionFromProduction": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "androidPassCannotSatisfyAnExplicitIosClaim": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "missingIosReceiptRemainsNotRunAndAbsentIosTargetRemainsNotImplemented": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "componentAndE2eReportsUseAtfExtentAndKeepJUnitOnlyAsATemporaryOracle": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "bothQualificationLaunchersPrepareOnlyExternalEvidenceRoots": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/AtfLocalPaths.ps1",
+        "scripts/run-atf-governance.ps1",
+        "scripts/run-component-suites.ps1"
+      ],
+      "legacyApkManifestDoesNotClaimIosSupport": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "releaseTimingAndCleanupProofStayWithTheReleaseOwners": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "docs/platform/ATF_ReleaseRetention.md",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "executableRagIsReadOnlyCitedAndKeepsUnchangedApplicationE2eFrozen": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "anUnscopedCandidateCannotReachHumanReview": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "releaseToolsKeepAssessmentSigningPublicationAndSinglePolicyOwnershipSeparate": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/**",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "everyDeclaredApplicationAndSharedUiCollectionIsIncludedInReleaseExtentAndRag": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "config/gradle-app-collections.properties",
+        "docs/testing/components/ATF_GradleComponents.md",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/AtfComponentSelection.ps1"
+      ],
+      "candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "onlyAllDeclaredPlatformsCanReachHumanReviewAndNeverPublished": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "catalogManifestAndPublicVersionConflictBlocksHumanReview": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "policyKeepsAndroidAndIosArtifactsAndNativeGatesDistinct": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "docs/platform/ATF_iOSDelivery.md",
+        "release-tools/config/release-platform-rag-policy.json"
+      ],
+      "releaseGuideExplainsTempQualificationBeforePromotionAndCanonicalReporting": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "docs/feedback/README.md",
+        "docs/platform/ATF_AndroidDelivery.md",
+        "docs/testing/ATF_ReleaseQualification.md",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/run-whist-responsive-sanity.ps1",
+        "scripts/run-whist-signed-e2e.ps1"
+      ]
+    },
+    "atf.tests.governance.documentation.links.DocumentationLinkGovernanceTest": {
+      "governedMarkdownKeepsResolvableLocalDestinationsAndFragments": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/**",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "config/atf-governance-policy.json",
+        "docs/**",
+        "release/**",
+        "release/index.json"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleaseIntegrityGovernanceTest": {
+      "registeredReleasesKeepTheirActualApkManifestPayloadAndSuccessfulJunitPopulation": [
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "release-tools/config/release-platform-rag-policy.json",
+        "release/**",
+        "release/index.json"
+      ]
+    },
+    "atf.tests.governance.documentation.release.web.WebReleaseDossierComponentTest": {
+      "currentWebDossierHasOneIllustratedFlowAndNoComponentCaptures": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-tests/tools/web-release-dossier.mjs",
+        "release/WEB/**",
+        "release/index.json"
+      ],
+      "portableWebInventoryChecksHashesPathsAndEvidenceOwnership": [
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-tests/tools/web-release-dossier.mjs",
+        "atf-tests/tools/web-release-dossier.test.mjs"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationDiagramGovernanceTest": {
+      "nonRootReadmeDiagramsKeepTheDocumentedVisualContract": [
+        "docs/**",
+        "README.md",
+        "release/**"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationPolicyGovernanceTest": {
+      "theInventoryContainsAllModuleReadmesAndNoPerReleaseVerificationNotes": [
+        "docs/**",
+        "README.md",
+        "release/**"
+      ],
+      "sealedReportIndexesStayOutsideOwnerProseAndLanguageRules": [
+        "release/**"
+      ],
+      "feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest": [
+        "docs/feedback/README.md"
+      ],
+      "capabilityEvidenceFollowsNativeTestLevelsAndCollections": [
+        "docs/testing/ATF_TestingGuide.md",
+        "config/test-collections.json"
+      ],
+      "canonicalLibrarySourceNotesAreNavigationInBothLanguages": [
+        "lib/**",
+        "config/atf-governance-policy.json"
+      ]
+    },
+    "atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest": {
+      "ownerDocumentsKeepAReadableStableShape": [
+        "docs/**",
+        "release/**"
+      ],
+      "mainGameSectionUsesTheSharedBrowserActionLabel": [
+        "README.md"
+      ]
+    },
+    "atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest": {
+      "thePublishedApkIsFollowedByTheArchitectureMap": [
+        "README.md"
+      ],
+      "rootMapMatchesTheBuildDeclarations": [
+        "README.md",
+        "pom.xml",
+        "whist-lab-app/settings.gradle"
+      ],
+      "aMissingModuleAChangedScopeAndAnInvertedEdgeAreRejected": [
+        "README.md",
+        "pom.xml",
+        "whist-lab-app/settings.gradle"
+      ]
+    },
+    "atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest": {
+      "projectFeedbackIndexHasUniqueOrderedScoresAndExistingOwnerLinks": [
+        "docs/feedback/**"
+      ]
+    },
+    "atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest": {
+      "projectMechanismsHaveOneOwnerAndDirectReturnRoutes": [
+        "docs/**",
+        "README.md"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest": {
+      "registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes": [
+        "README.md",
+        "release/**"
+      ],
+      "theMainReadmeAlwaysTargetsTheCurrentVersionLocallyThenOnGitHub": [
+        "README.md",
+        "release/**"
+      ],
+      "theMainReadmeOmitsRawApkDigestWhileTheVersionManifestRetainsIt": [
+        "README.md",
+        "release/**"
+      ],
+      "theGameSectionHasOnlyTheDirectApkAndTheOnlineGame": [
+        "README.md",
+        "release/**"
+      ],
+      "theTestingStrategyLinksTheCatalogWithoutFixingAReleaseOrItsResults": [
+        "docs/testing/ATF_TestingStrategy.md"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest": {
+      "releasePayloadDisablesGitTextConversionForEveryRegisteredFile": [
+        ".gitattributes",
+        "release/**"
+      ],
+      "activeReleasesDoNotRetainExactCopiesOfImagesAlreadyEmbeddedInTheirHtml": [
+        "release/**"
+      ]
+    },
+    "atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest": {
+      "currentPublisherNotesUseTheCanonicalValidatorAndRetainTheAuditLink": [
+        "release/**"
+      ],
+      "everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset": [
+        "release/**"
+      ]
+    },
+    "atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest": {
+      "everyDeclaredTestRootHasAnExplanationLinkedToTheSameStrategy": [
+        "docs/testing/README.md",
+        "config/atf-governance-policy.json",
+        "whist-lab-app/settings.gradle"
+      ],
+      "oneStrategyOwnerServesAllReleasesAndGenericTestingGuides": [
+        "docs/**",
+        "README.md",
+        "release/**"
+      ]
+    },
+    "atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest": {
+      "releaseGuidanceAndRepositoryDocumentsUseMainWithoutStaleBranchTargets": [
+        "docs/**",
+        "README.md",
+        "release/**"
+      ]
+    }
+  },
+  "publishedGroups": {
+    "atf-tests": {
+      "schemaVersion": 1,
+      "suite": "atf.tests.suites.AtfComponentSuite",
+      "baselineVersion": "0.31.1",
+      "previousSourceSha256": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "previousReleaseSha256": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177",
+      "currentReleaseSha256": "44675cd90cc553464c76a2ee17e0841b86d68276d1957fd81dbda59ac9a8a62e",
+      "currentSourceSeal": "77689b07c88b64da280c5d6d08a88dea036bce745e8bf25cae4e3ca7f60c8222",
+      "checkpointSha256": "22d9ee4c844721b4a81b46f4eab126596839712649acac6859827a9d6c2e46e4",
+      "reportSha256": "b9011ec067d442ec2a14f5a778269fa27e62ed042e29aadd6af182f068e12047",
+      "originals": "invocation-originals",
+      "rules": {
+        "atf.tests.governance.source.android.DebugFixturePackagingGovernanceTest": {
+          "reuse": [],
+          "affected": [
+            "productionCoordinatorDelegatesAndVariantSourcesRemainSeparated",
+            "policyRejectsFixtureKeysInCoordinatorOrReleaseImplementation"
+          ]
+        },
+        "atf.tests.governance.source.changes.TestChangeSelectorComponentTest": {
+          "reuse": [],
+          "affected": [
+            "componentScopeFollowsLocalCompositionInheritanceAndNestedContainers",
+            "importsOpaqueCompositionAndSyntaxErrorsFailClosed",
+            "admissionAndFinalReviewShareSelectorDiagnosticsAndRecheckChangedSource",
+            "unsupportedShapesCannotBorrowAnInheritedOrMainSourceMethod",
+            "staticSourceDeclarationsAdmitWithoutLoadingApplicationClasses",
+            "dynamicAndAmbiguousDeclarationsFailBeforeProofExecution"
+          ]
+        },
+        "atf.tests.governance.source.ai.AiSampleEvidenceComponentTest": {
+          "reuse": [
+            "invalidSamplesPreserveEvidenceAndTheOriginalDefectIsDetected",
+            "finiteWeightedFrequenciesAndPointsMatchIndependentOracles"
+          ],
+          "affected": []
+        },
+        "atf.tests.contracts.HeuristicCatalogContractTest": {
+          "reuse": [
+            "generatedYamlSeparatesGuaranteedRulesAndConditionalNonAdditiveHints",
+            "unvalidatedContextWeightsCannotSilentlyBecomeRuntimeProbabilities"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.source.TestLayerSyntaxTest": {
+          "reuse": [
+            "qualifiedAndInlineMethodAnnotationsIdentifyAnExecutableClass",
+            "wildcardImportsResolveOnlyAnUnambiguousComposedAnnotation",
+            "annotationDiscoveryIgnoresExamplesAndKeepsTheRealDeclaration",
+            "syntaxInspectionCostUsesOneFrozenInventoryAndPreservesAstAcrossOptions",
+            "annotationsBetweenModifiersBelongToTheDeclaredType",
+            "parserOwnershipSurvivesASyntaxErrorAndEndsAtClose",
+            "everyTopLevelExecutableKeepsItsOwnLayer",
+            "fixtureMethodsCannotTurnAnEnclosingHelperIntoAnExecutable",
+            "syntaxErrorsCannotBecomeSuccessfulEmptyDiscovery",
+            "anIdentifierContainingInterfaceIsStillAConcreteClass",
+            "parserCostProbeRejectsAmbiguousInputsAndMalformedSources"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.source.AtfSourceQualityGovernanceTest": {
+          "reuse": [],
+          "affected": [
+            "lexicalGuardFindsRealViolationsAndIgnoresExamples",
+            "sourcesRespectPackagePathsImportsAndProductionBoundaries"
+          ]
+        },
+        "atf.tests.governance.source.quality.gradle.GradleQualityInventoryComponentTest": {
+          "reuse": [
+            "rejectsMisclassifiedOrForeignSources",
+            "rejectsMissingAndEmptyRequiredAuthoredRootsThenAcceptsRepair",
+            "rejectsMissingAuthoredInputsAndBorrowedBytecode",
+            "inventoriesVariantBytecodeSeparatelyAndMergesOnlyAuthoredSourceMembership"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.source.quality.sources.MavenQualitySourcesComponentTest": {
+          "reuse": [
+            "unknownEscapingAndDynamicSourceBridgesCannotHideInputs",
+            "declaredSharedSourcesRetainTheirMavenAnalysisRole"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.source.quality.StaticQualityGovernanceTest": {
+          "reuse": [
+            "narrowingToolScopeIsRejectedAndTheOriginalPolicyRepairsIt",
+            "liveProfilePinsNativeToolsAndPreservesProductionAndTestScope"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.suites.SuiteOwnershipGovernanceTest": {
+          "reuse": [
+            "focusedSubsetDoesNotCountTwiceButCannotEscapeItsParent",
+            "focusedChannelFilteringCannotRemoveOrReplaceAPrimaryOwner",
+            "selectorParsingUsesOnlyTheOwnerAndResolvesImportsAndNamedValues",
+            "newOmittedClassOverlapWrongLayerAndHiddenSelectionAreRejected",
+            "packageScanningCannotIndependentlyLaunchNegativeNestedFixtures",
+            "everyMavenExecutableHasOnePrimaryOwnerAndEveryFocusedGateIsDeclared"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.source.ModuleBoundaryGovernanceTest": {
+          "reuse": [],
+          "affected": [
+            "theReactorAndBinaryBoundaryMatchTheDeclaredAndroidPerimeter"
+          ]
+        },
+        "atf.tests.governance.source.language.SourceLanguageGovernanceTest": {
+          "reuse": [],
+          "affected": [
+            "implementationCommentsAndDiagnosticsUseEnglish"
+          ]
+        },
+        "atf.tests.governance.source.android.AndroidJavaApiGovernanceTest": {
+          "reuse": [
+            "fluentTerminalsAreRejectedAcrossWhitespaceAndLineBreaks",
+            "androidProductionAvoidsTheJava16StreamTerminal",
+            "newerCollectionFactoriesAreDesugaredForTheDeclaredMinimumSdk",
+            "supportedCollectorsAndTextMentioningTheMethodRemainValid"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.source.reporting.ReportProducerInventoryComponentTest": {
+          "reuse": [],
+          "affected": [
+            "legacyAggregateCannotQualifyMissingOriginalComparisons",
+            "missingDuplicateOrMisclassifiedProducersAndLostContractsAreRejected",
+            "everyRendererBoundaryHasAnExplicitOwnerAndExistingQualification"
+          ]
+        },
+        "atf.tests.governance.source.language.SourceLanguageComponentTest": {
+          "reuse": [],
+          "affected": [
+            "rejectsRomanianImplementationOnBothEditions",
+            "excludesTrackedDeletionsWithoutDroppingTheRemainingInventory",
+            "acceptsLocalizedDataWithOneOwnedPopulation"
+          ]
+        },
+        "atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest": {
+          "reuse": [],
+          "affected": [
+            "reviewedDomainsPreserveChecksAndKeepTheirPathsDisjoint",
+            "mixedDiffsRestoreEachAffectedDomain",
+            "uncoveredAndAmbiguousDomainChangesRemainBlocked",
+            "validatorAndEditorialDiffsExcludeUnaffectedUiAndReporting"
+          ]
+        },
+        "atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest": {
+          "reuse": [
+            "declaredNestedModulesAndTheirSourcePackagesKeepTheirIdentity",
+            "registeringAFlattenedTemporaryPathDoesNotMakeItASourceOwner",
+            "nativePlatformAndWorkflowDirectoriesHaveExplicitRootOwners",
+            "evenAnEmptyUnregisteredOrTemporaryDirectoryIsReported",
+            "generatedRootFilesAreReportedWithoutDeletingThem"
+          ],
+          "affected": [
+            "projectRootContainsOnlyRegisteredOwnersAndKnownToolState"
+          ]
+        },
+        "atf.tests.governance.library.GovernanceLibraryAdoptionTest": {
+          "reuse": [],
+          "affected": [
+            "requiredWrappersAreActuallyDiscoveredByTheNativeSuite",
+            "standaloneCompilerUsesThePinnedBridgeAndRejectsAMissingJar",
+            "loadedPublicationAndHistoricalCorePinMatchPhysicalProvenance",
+            "renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership",
+            "nativeWrapperPreservesSharedDiagnosticsAndAcceptsTheRepair",
+            "consumerSourcesCannotShadowTheSharedImplementation"
+          ]
+        },
+        "atf.tests.governance.source.game.GameSessionBoundaryComponentTest": {
+          "reuse": [],
+          "affected": [
+            "resumesBiddingPlayingAndScoreAndAdvancesTheSameMatch",
+            "illegalCommandsAndCorruptCheckpointsAreRefused"
+          ]
+        },
+        "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest": {
+          "reuse": [],
+          "affected": [
+            "documentationChangesReuseIndependentOriginalReceipts",
+            "missingOrUnreviewedDependenciesCannotAuthorizeReuse",
+            "topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification",
+            "reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports",
+            "positiveInventoriesPartitionEveryAtfComponentWithoutChangingLeafNames",
+            "sharedUnknownAndHistoricalInputsCannotHideAffectedCollections",
+            "postPublicationSelectionUsesQualifiedReaders",
+            "realDependencyClosuresSelectOnlyTheirConsumers"
+          ]
+        },
+        "atf.tests.contracts.validation.SchemaBudgetComponentTest": {
+          "reuse": [
+            "boundedContractsRetainPathsOrderAndEvaluationIsolation",
+            "excessiveInputsAndRepeatedRulesFailClosedUnderBothPolicies"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.source.gradle.GradleAuditGovernanceTest": {
+          "reuse": [
+            "qualityInventoryOwnsEachAndroidCompilerRoleAndUsesActualCompilationInputs",
+            "qualityInventoryRejectsTestExecutionAndApkTasksWhileAllowingCompilerDependencies"
+          ],
+          "affected": [
+            "productTestsDoNotKeepRawJUnitAssertionsBesideTheAuditFacade",
+            "unitDeclarationsCannotHideAnAuditedComponentOrReportingDependency",
+            "thePureJvmEntryUsesTheSameAuditWithoutConfiguringAndroid",
+            "everyGradleTestClassHasOneExplicitLayerAndAnAuditedBase",
+            "rawUnitTaskRejectsIncompleteDynamicOrAmbiguousSelectors",
+            "rawJunitUnitsAndAuditedComponentsRetainTheirDeclaredBoundaries",
+            "everyApplicationPackageHasExactlyOneNonemptyPrimaryCollection",
+            "coreBatchPolicyDetectsTheOldHeapOverrideAndEarlyExit",
+            "auditDependenciesRemainTestOnlyAndTheInventoryGateIsMandatory",
+            "inventoryRecognizesExplicitAndWildcardJUnit4ImportsWithoutTreatingJupiterAsJUnit4",
+            "gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners",
+            "coreBatchesHaveOneDeclaredBudgetAndSeparatePolicyExperiments"
+          ]
+        },
+        "atf.tests.governance.source.spacing.JavaMethodSpacingComponentTest": {
+          "reuse": [
+            "acceptsRepairedDeclarationsWithoutInspectingGeneratedOutput",
+            "malformedOwnedSourceFailsClosed",
+            "rejectsUnseparatedMavenAndGradleMethodsWithTheSameCliDiagnostics"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.source.PackageCohesionGovernanceTest": {
+          "reuse": [],
+          "affected": [
+            "currentProjectUsesNoCohesionExceptions",
+            "unreviewedPackagePassesAtEightFilesAndRejectsTheNinth",
+            "anExceptionCannotHideGrowthReplacementOrAStalePackage"
+          ]
+        },
+        "atf.tests.governance.source.quality.NativeQualityReportComponentTest": {
+          "reuse": [
+            "cliRejectsFailedProducersMissingMetadataAndStaleReports",
+            "nativeFindingsRemainObservationsWithOriginalLocations"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.source.quality.coverage.MavenCoverageProfileComponentTest": {
+          "reuse": [
+            "liveProfileCapturesUnfilteredCoverageInOneOptInFork",
+            "rejectsActivationStaleDataFilteringAndIncompleteReports"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.source.changes.TestChangeEditorialProofComponentTest": {
+          "reuse": [],
+          "affected": [
+            "executableInputsControlsAndRevertedCodeCannotReuseEditorialProofs",
+            "dirtyInputsExecutableModesAndTamperedOriginalEvidenceRemainBlocked",
+            "editorialDescendantsPreserveOriginalProofBytesAndExposeProvenance",
+            "unrelatedAndMergedHistoriesDoNotAcquireOriginalProofProvenance"
+          ]
+        },
+        "atf.tests.governance.source.changes.TestChangeProofComponentTest": {
+          "reuse": [],
+          "affected": [
+            "admissionRechecksChangedSourcesAndSeparatesProofGeneration",
+            "proofMatchesExactGitReviewAndDeclaredCases",
+            "generatedIgnoredOutputsDoNotInvalidateProofButIgnoredProtectedSourcesDo",
+            "requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff",
+            "admissionUsesTheSameProofVerdictAndDiagnosticsAsFinalGovernance",
+            "proofRequiresTheSameIdentityAndReportBytes",
+            "verifiedControlNeedsProofAndCleanCommittedInputs",
+            "proofWithoutPassingNegativeControlIsRefused",
+            "proofFromAnotherCommitCannotBeReused"
+          ]
+        },
+        "atf.tests.governance.source.quality.ArchitectureBytecodeGovernanceTest": {
+          "reuse": [],
+          "affected": [
+            "compiledMavenOwnersRespectTheirProductionBoundaries",
+            "aConcreteTestDependencyLeakIsRejectedAndTheNeutralContractRepairsIt"
+          ]
+        },
+        "atf.tests.governance.source.changes.TestChangeReviewComponentTest": {
+          "reuse": [],
+          "affected": [
+            "markdownFixturesAndSelectionContractsRemainProtected",
+            "contentDigestsCannotBypassSourceChangeReview",
+            "reviewRefMustExistAndBeAnAncestorAndCiNeedsAnEarlierBase",
+            "currentDayIsInclusiveButExpiredClosedAndWrongBaseCannotCoverAGate",
+            "theSigningExportPolicyRequiresAnExplicitReview",
+            "visualScopeProofsCannotChangeWithoutReview",
+            "userRecoveryAndEnglishVocabularyRequireReviewedControls",
+            "theComponentJvmProfileCannotChangeWithoutAReviewedControl",
+            "publicationSealAndReconstructionRequireReviewedControls",
+            "signingMetadataMovesRequireReviewAtBothOldAndNewOwners",
+            "theSharedCompilerWorkspaceContractRequiresAReviewedControl",
+            "readerSealsAndCatalogContextCannotBypassSourceChangeReview",
+            "fullDiffSeesCommittedStagedUnstagedUntrackedAndIgnoredTestPaths",
+            "releasePackageNamesRemainProtectedWhileTheRootReleasePayloadIsGenerated",
+            "sourceReadmesRemainEditorialAcrossGitStates",
+            "rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments",
+            "stagedDeletionCannotBeHiddenByRestoringTheWorkingFile",
+            "nativeSourceAdmissionAndAdapterOraclesCannotBypassReview"
+          ]
+        },
+        "atf.libraries.PlatformLibraryIntegrityTest": {
+          "reuse": [
+            "gradleAuditFixturesFollowThePomSelectedTestKitPair",
+            "provenanceLivesWithLibrariesAndRejectsPlatformDocsPlacement",
+            "onlyExactReviewedCoreSubstitutionsPreserveImmutableLibraryPoms",
+            "rejectsProvenanceStoredOnlyWithPlatformDocs",
+            "consumerCannotBecomeTheLibrarySourceOrFeedbackOwner",
+            "rejectsChangedJarPomAndParallelSourceWithoutSuppressingTheOriginalFailure",
+            "rejectsUntrustedNativeCatalogAndEmbeddedPomEvenWhenOuterHashesAreUpdated"
+          ],
+          "affected": []
+        }
+      }
+    },
+    "atf-tests-android": {
+      "schemaVersion": 1,
+      "suite": "atf.tests.suites.components.AtfAndroidComponentSuite",
+      "baselineVersion": "0.31.1",
+      "previousSourceSha256": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "previousReleaseSha256": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177",
+      "currentReleaseSha256": "44675cd90cc553464c76a2ee17e0841b86d68276d1957fd81dbda59ac9a8a62e",
+      "currentSourceSeal": "77689b07c88b64da280c5d6d08a88dea036bce745e8bf25cae4e3ca7f60c8222",
+      "checkpointSha256": "7003b63a548bd0ffc68075a79378befc47a71004d4a9b42af927c54c6b3ad09d",
+      "reportSha256": "f29b602d17cb987534d7c981eb4b49fa45433fe066f32f69c966eae046bb5e01",
+      "originals": "invocation-originals",
+      "rules": {
+        "atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest": {
+          "reuse": [],
+          "affected": [
+            "historyTypographyAndDividersFollowTheNativePolicy",
+            "newLibraryCoordinatesUseTwoPartsAndLegacyCoordinatesAreReuseOnly",
+            "menuAdaptersKeepNativeLabelsOrderAndDispatch",
+            "semanticActionTypographyMatchesHomeSetupAndScoreWithoutChangingCommands",
+            "invalidStylesAreAtomicAndClearingRestoresTheBaseline"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.nativeproof.AchievementOwnerComponentTest": {
+          "reuse": [],
+          "affected": [
+            "hiddenAbsentAndObsoleteStateCannotReopenAnotherRoute",
+            "activityOwnedStatePreservesTheSharedSelectionAndScroll"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest": {
+          "reuse": [],
+          "affected": [
+            "dropdownAndScoreTypographyPreserveNativeFactsAndCommandBindings",
+            "minimalFlowsReconcileHandsAndRejectMatricesOrExcessiveCaptures",
+            "preparedAndLiveSeatsShareIntrinsicHeightWithoutBottomAnchorStretch",
+            "portableMenuRolesPreserveBothAdapterBaselines",
+            "surfaceLifecycleRejectsInvalidPagesAndCallbacksAfterDisposal",
+            "adaptiveWebMenusKeepTextIndependentOfTheUsableViewport",
+            "everySeatAndLegalDealShareOneNativeWebPhaseContract",
+            "webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned",
+            "nativeContentMeasurementsRejectClippingAndLateOwners",
+            "mountedCardsAndLayoutOwnersSurvivePhaseAndActorChanges",
+            "sharedPhaseOracleRejectsEveryDisplacedOrMissingSeat",
+            "individualDepositsKeepOrderedBeforeAfterComparisons",
+            "deliveredSiteModulesAndFontsAreAdmittedBeforeBrowserStartup"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest": {
+          "reuse": [],
+          "affected": [
+            "scoreActionsRejectStaleRolesClippingAndRepeatedScaling",
+            "scoreTextAdapterKeepsLocalizedActionsAtLargerWebSizes",
+            "trickPlaybackRejectsPrematureClearingAndKeepsCollectionOrigins"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.ReleaseRagAndroidComponentTest": {
+          "reuse": [],
+          "affected": [
+            "resumedE2eBindsTheCleanupToItsOwnLease",
+            "aPassingE2eReceiptBindsTheInstalledApkSourceOutcomesAndInlineExtentImages",
+            "disposableAndroidUserCannotPassWithoutCleanupReceipt",
+            "aBiddingDiffBlocksAPlanThatDeclaresNoFlowChange",
+            "disposableAndroidUserRequiresHashBoundPreparationAndCleanupReceipts",
+            "componentAndE2eSelectionsCannotReuseAnExtentPath",
+            "disposableAndroidUserMustPreserveTheOriginalPackageInstallationState",
+            "aProductionPlanCannotReuseTheDebugTestCertificate",
+            "aClaimedE2ePassNeedsAnExecutedExtentReceipt",
+            "nativeRuntimeAndValidatorRevisionsRemainIndependentInTheRealEvaluator",
+            "aDamagedReportRequestsOnlyItsOwnFlow",
+            "missingPrePublicationAndroidGateReceiptBlocksHumanReview",
+            "changedUserFlowRequiresPassingE2eAndAnOmissionKeepsItsOwnStatus",
+            "anE2eReceiptCannotDriftFromItsApkSourceExtentOrResults"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.scope.AndroidUserOwnershipComponentTest": {
+          "reuse": [],
+          "affected": [
+            "durableRecoveryPreservesOriginalAndForeignUsersWithMockTransport",
+            "creationIntentAndReturnedIdentityPrecedePackageRegistration"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.scope.AndroidReleasePreflightComponentTest": {
+          "reuse": [
+            "signedPreflightUsesOnlyTheExistingExactTransport",
+            "preflightExpiryAndLeaseBindingUseTheObservationTimeAndAFixedClock",
+            "theSignedFlowRefusesStaleCompiledClassesAndUnrelatedJUnit",
+            "theNativeLauncherBlocksBeforeStagingOrMaven",
+            "aTimedOutAdbProcessProducesABlockedReceipt",
+            "theNativeLauncherStartsMavenOnlyAfterAValidPreflight",
+            "aForeignLeaseBlocksBeforeCallingAdb",
+            "theSignedReleaseEntryRecordsTheEffectiveProfile",
+            "controlledProcessSeparatesReadinessTimeoutAndOriginalFailure"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.documentation.release.rag.nativeproof.WhistBindingComponentTest": {
+          "reuse": [
+            "mountedWhistViewsSupplyCurrentHeaderTrumpAndCardBindings",
+            "missingDuplicateClippedAndDisposedWhistBindingsAreRejected"
+          ],
+          "affected": []
+        }
+      }
+    },
+    "atf-tests-github": {
+      "schemaVersion": 1,
+      "suite": "atf.tests.suites.components.AtfGithubComponentSuite",
+      "baselineVersion": "0.31.1",
+      "previousSourceSha256": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "previousReleaseSha256": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177",
+      "currentReleaseSha256": "44675cd90cc553464c76a2ee17e0841b86d68276d1957fd81dbda59ac9a8a62e",
+      "currentSourceSeal": "77689b07c88b64da280c5d6d08a88dea036bce745e8bf25cae4e3ca7f60c8222",
+      "checkpointSha256": "05bdff6c17d3d7705260f70fcd14ae94e77d10671ee86e366352a14fc2dd5fcb",
+      "reportSha256": "1849ddfcc0b8dd71943e4823a1666d87b17d64e3d833c8851c1a51f21ccd0415",
+      "originals": "invocation-originals",
+      "rules": {
+        "atf.tests.governance.documentation.release.download.DownloadSelectionComponentTest": {
+          "reuse": [
+            "repositoryCandidateUsesTheExactMainBranchPathAndCannotStandInForCurrent",
+            "aPreparedCandidateCannotBorrowTheOlderPublishedVersionOrItsPassingDownload",
+            "announcedCandidateCanDriveTheMainReadmeWithoutReplacingPublishedIdentity",
+            "fractionalSizesAndDifferentCurrentIdentitiesRemainExplicitErrors"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest": {
+          "reuse": [],
+          "affected": [
+            "publishedDossierRejectsAnUnsealedGitFileEvenWithMatchingCatalogAndObservation",
+            "authenticatedGithubApiDownloadCanSatisfyThePublishedGateWithoutPersistingCredentials",
+            "publishedCandidateRejectsAnUnsealedLocalFileDespiteAnExactPublishedGitDossier",
+            "authenticatedBrowserMcpDownloadCanSatisfyThePublishedGateWithoutPersistingCredentials",
+            "publishedStageRequiresAReceiptForItsDeclaredAccessMode",
+            "authenticatedGithubDownloadRejectsMismatchedOrSensitiveReceipts",
+            "publishedGithubReleaseRequiresMatchingRetentionEvidence"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.scope.ReleasePublicationSealComponentTest": {
+          "reuse": [],
+          "affected": [
+            "publicationSealsTheManifestBeforeObservingGithub",
+            "unqualifiedLocalTagsStopBeforeSourceReconstruction"
+          ]
+        },
+        "atf.tests.governance.documentation.release.download.ApkDownloadComponentTest": {
+          "reuse": [
+            "completeResponseHasTheDeclaredIdentityAndBecomesTheFinalApkOnlyAfterValidation",
+            "assetRedirectCannotForwardTheApiCredentialToAnotherOrigin",
+            "incompleteDeceptiveOrMisidentifiedResponsesCannotBecomeAnApk"
+          ],
+          "affected": []
+        }
+      }
+    },
+    "atf-tests-orchestration": {
+      "schemaVersion": 1,
+      "suite": "atf.tests.suites.components.AtfOrchestrationComponentSuite",
+      "baselineVersion": "0.31.1",
+      "previousSourceSha256": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "previousReleaseSha256": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177",
+      "currentReleaseSha256": "44675cd90cc553464c76a2ee17e0841b86d68276d1957fd81dbda59ac9a8a62e",
+      "currentSourceSeal": "77689b07c88b64da280c5d6d08a88dea036bce745e8bf25cae4e3ca7f60c8222",
+      "checkpointSha256": "441131aa6a7a0b14f74813e0d611b3eb3825c432b2d887e7dc985d94735728e2",
+      "reportSha256": "2d2e454d2310a0d95cf268134edec0e6da19286f2740b63ce4979ae77cd2d657",
+      "originals": "invocation-originals",
+      "rules": {
+        "atf.tests.governance.support.SigningSourceIsolationComponentTest": {
+          "reuse": [
+            "publicIdentityAndUnexpectedSourcesRemainFingerprintInputs",
+            "aPublicPathCannotFollowALinkToPrivateMaterial",
+            "gitReconstructionMatchesACheckoutContainingALocalKey",
+            "localKeysAndTheirRotationDoNotChangeThePublicSourceSnapshot",
+            "aForgedManifestCannotCopyPrivateMaterialOrPartiallyExportPublicFiles"
+          ],
+          "affected": []
+        },
+        "atf.tests.execution.components.ComponentSuiteExecutionComponentTest": {
+          "reuse": [],
+          "affected": [
+            "provenanceReceiptHashesTheExactJsonFileBytes"
+          ]
+        },
+        "atf.tests.execution.proofs.TestChangeBatchRecoveryComponentTest": {
+          "reuse": [],
+          "affected": [
+            "mixedBatchRecoveryExecutesOnlyTheFailedBodyAndPreservesOriginalReports",
+            "sharedContextDriftAndAmbiguousBundlesCannotPromoteRecoveredProofs"
+          ]
+        },
+        "atf.tests.execution.proofs.StaticProofRecoveryComponentTest": {
+          "reuse": [],
+          "affected": [
+            "foreignReviewSelectionCompilerOrToolchainCannotReuseAProof",
+            "interruptionResumesOnlyMissingBodiesFromTheKnownStaticPopulation",
+            "unresolvedRootCauseRemainsAFailedProof",
+            "failedProofRetriesOnlyItsFailedBodyAndRetainsOriginalComparisons",
+            "alteredCapturesAndOriginalReportsCannotAuthorizeReuse"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest": {
+          "reuse": [],
+          "affected": [
+            "metadataIsIndependentFromArtifactQualification"
+          ]
+        },
+        "atf.tests.governance.support.LauncherSourceInventoryComponentTest": {
+          "reuse": [],
+          "affected": [
+            "aDeclaredBuildRootWithoutItsSettingsIsRefused",
+            "outputBoundariesKeepLegalPackagesAndDetectSourceChanges",
+            "gitWorktreePointerDoesNotEnterTheSourceFingerprint",
+            "alternateGradleEntriesExcludeOnlyTheirDeclaredGeneratedBoundaries",
+            "liveManifestCoversEveryDeclaredJavaSourceAndExtensionRegistration"
+          ]
+        },
+        "atf.tests.learning.publication.CorpusPublicationComponentTest": {
+          "reuse": [],
+          "affected": [
+            "curatorSelectionScalesAcrossDeclaredVolumesWithinTheBoundedNodeHeap",
+            "declaredDistinctWorkloadQualifiesPublicationAndRecoveryWithinOneBudget",
+            "composerHardStopPreservesPairsAndRecoversByExactClaimIdentity",
+            "hardStoppedPublisherExcludesLiveWritersAndRecoversOnlyTheOriginalClaim",
+            "curatorTraversesAndPublishesGeneratedArchiveWithMeasuredResources",
+            "completeCorpusAndPairedBatchesKeepIndependentOriginalByteHashes",
+            "interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals",
+            "curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity"
+          ]
+        },
+        "atf.tests.governance.support.JvmInventoryCliComponentTest": {
+          "reuse": [
+            "cohesionExceptionsRequireAnExactOversizedInventory",
+            "rejectsMissingAndEscapingRootsAndMissingModule",
+            "localDiagnosticsAndCliMatchAndOnlyExactCurrentAdaptersAreAccepted",
+            "rejectsOverlappingRootsBeforeAnyJavaFileCanBeAssignedTwice",
+            "externalCheckoutReportsLiteralMavenAndExplicitGradleSets"
+          ],
+          "affected": []
+        },
+        "atf.tests.browser.toolchain.BrowserToolchainComponentTest": {
+          "reuse": [],
+          "affected": [
+            "javaAndMavenVersionsPrecedeBrowserPreparation",
+            "missingOldAliasAndInterruptedToolsCannotPassOrMaskOriginalCauses"
+          ]
+        },
+        "atf.tests.governance.documentation.cli.DocumentationGovernanceCliComponentTest": {
+          "reuse": [],
+          "affected": [
+            "aSelectedDocumentHasExactlyTheFullScanDiagnosticsForThatFile",
+            "legendBodiesHaveTheSameActionableDiagnosticsInTheCliAndFullScan",
+            "usesTheSameContentAndFeedbackPoliciesOnExplicitFiles",
+            "translationArtifactsHaveTheSameFullAndSelectedDiagnostics",
+            "acceptsSeveralExplicitFilesAndExcludesAnUnselectedDefect",
+            "languageChecksIncludeNonReadmeGuidesAndUppercaseMarkdownExtensions",
+            "rejectsWrongRootsAndMissingOrOutOfScopeFiles",
+            "theStandaloneEntrypointPreservesUnicodePathsFromStdin",
+            "localizedHeadingFailuresHaveTheSameFullAndSelectedDiagnostics"
+          ]
+        },
+        "atf.tests.governance.support.LauncherCapabilitiesComponentTest": {
+          "reuse": [],
+          "affected": [
+            "commandScriptLaunchUsesArgumentBoundariesAndRetainsExitCodes",
+            "requiredToolsResolveBeforeVersionProbesAndBeforeLauncherPreparation",
+            "missingMalformedAndUnpinnedToolsAreRejectedBeforeExpensiveWork"
+          ]
+        },
+        "atf.tests.browser.runner.BrowserRunnerComponentTest": {
+          "reuse": [
+            "launchAndShutdownFailuresPreserveThePrimaryCauseAndCloseOnlyOwnedResources",
+            "failedCaptureBodyAndCleanupCannotMaskTheOriginalOrHideTheNextCase",
+            "ownedLifecyclePreservesOrderingMutedHeadlessOptionsAndResultSchema",
+            "earlyContextFailuresAndJavascriptErrorsCannotBecomePassingCases"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.documentation.release.rag.scope.ComponentEvidencePortabilityComponentTest": {
+          "reuse": [],
+          "affected": [
+            "androidSdkDoesNotSilentlyFallBackWhenNoMachinePathIsConfigured",
+            "aMissingEvidenceRootIsCreatedAndACheckoutRootIsRejected",
+            "temporaryMachinePathsAreNormalizedAcrossCaseAndSlashVariants",
+            "relativeEvidenceRootIsRejectedInsteadOfResolvingAgainstTheCheckout",
+            "evidenceAndSdkRootsResolveFromMachineConfiguration"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.scope.metrics.QualificationCostComponentTest": {
+          "reuse": [],
+          "affected": [
+            "nestedJournalFailureCannotReplaceTheOriginalCancellation",
+            "costsCannotAuthorizeMissingOrCorruptedCompilerOutput",
+            "timingRetainsActionResultsAndExistingJournalOwnership",
+            "measuredSealAndReceiptPreserveIndependentByteIdentity"
+          ]
+        },
+        "atf.tests.execution.recovery.InvocationRecoveryComponentTest": {
+          "reuse": [],
+          "affected": [
+            "aFailedRetryStaysFailedUntilOnlyItsRemainingIdentitiesPass",
+            "interruptedDiscoveryKeepsAllThreePassesFromTheCompletedTemplate",
+            "catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters",
+            "concurrentDynamicRegistrationsKeepOneCompleteCheckpoint",
+            "currentSuiteDiscoveryRefusesMissingAndForeignOriginalIdentities",
+            "partialDiscoveryKeepsSevenPassingBodiesAndRunsOnlyUnresolvedCases",
+            "interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures",
+            "transientCheckpointLockRetriesTheSameAtomicReplacement",
+            "sourceRepairSelectsExactPassesAndRetainsDiffAndFailedCases",
+            "changedSourcesUnknownPopulationsAndTamperedEvidenceAreRefused",
+            "retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons",
+            "successfulOwnerReusePreservesItsOriginalSealedAttemptArtifacts"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.scope.QualificationLauncherComponentTest": {
+          "reuse": [],
+          "affected": [
+            "governancePassesWithAnIsolatedRootAndThePinnedInputManifest",
+            "unsupportedProofSelectorsStopBothLaunchersBeforeCopyCacheOrMaven",
+            "invalidTestChangeProofStopsBothLaunchersBeforeCopyOrMaven",
+            "metadataDefectsStopBothLaunchersBeforeCopyCacheOrMaven",
+            "anEvidenceRootInsideTheCheckoutStopsBeforeMavenOrStaging",
+            "aMissingConfiguredEvidenceRootIsReadyBeforeTheMavenChildStarts",
+            "aJunctionInTempCannotHideAGitWorktree",
+            "governanceAdmissionPrecedesMavenAndComponentSelectionRejectsUnknownGroupsBeforeStaging",
+            "checkoutTmpStopsBothLaunchersBeforeStagingOrMaven",
+            "governanceLauncherAllowsTheBoundedRagSuiteAndRejectsUnknownSelectorsBeforeStaging",
+            "aBuildEditAfterPlanningStopsBothLaunchers",
+            "driftInReleaseEvidenceInvalidatesAnOtherwisePassingRun",
+            "anInvalidArtifactStopsTheRealLauncherBeforeMaven"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest": {
+          "reuse": [],
+          "affected": [
+            "verboseNodeRunDrainsBothStreamsFromTheSelectedDirectory",
+            "nonZeroNodeExitKeepsTheChildDiagnostic",
+            "currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords",
+            "gradleOnlyChangesReuseCompilationWithoutReusingControlVerdicts",
+            "staticProofResumeKeepsItsOriginalControlAndVerifiedCompilation",
+            "staticProofResumeRejectsMalformedOriginalControlPath",
+            "batchProofResumeKeepsOriginalPendingControlsAndVerifiedCompilation",
+            "githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation",
+            "nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary",
+            "sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers",
+            "componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot",
+            "failedControlsCannotPromoteAProof",
+            "activityReuseAndPinnedDependencyAdmission",
+            "documentationDriftReadmitsOnlyUnchangedOwnersAndPreservesRejectedEvidence",
+            "tamperedCompilerCannotQualifyProofGeneration",
+            "boundReuseRejectsChangedAndForeignPlansBeforeCopying",
+            "modernCompilerPointersAndLegacyInputsPreserveSealsAndExplicitRefusals",
+            "boundReusePublishesTheAttemptAndPreservesOriginalPlanBytes",
+            "changedCatalogKeepsCompilerIdentityAndExecutesControlsWithFreshContext",
+            "borrowedCompilerDoesNotCacheControlExecution",
+            "incompleteControlsCannotPromoteAProof",
+            "staticProofResumeRunsMissingControlWithVerifiedCompilation",
+            "localReleaseSyncKeepsOnlyQualifiedPublishedBytesAndRejectsLocalEdits",
+            "disposablePackageRegistrationReconcilesObservedBytesAndPreservesTheOriginalCause",
+            "selectorsAreValidatedBeforePreparationAndOnlyReleaseOwnersStageReleaseBytes",
+            "literalMavenRootsKeepSharedProvidersAndRejectUnknownOrUnboundRecipes"
+          ]
+        },
+        "atf.tests.execution.components.TestChangeBatchComponentTest": {
+          "reuse": [
+            "isolatedDriverCorrectionRerunsTheBundleAndSharedInputDriftRejectsPromotion",
+            "changedControlIdentityPreventsPublicationEvenWhenTheIdsStayTheSame",
+            "invalidProofReceiptOrReportIdentityPreventsBatchPublication",
+            "failedControlDoesNotStopTheRemainingControlsOrPublishTheirProofs",
+            "changedReviewPreventsPublicationOfPassingControls",
+            "changedSourcePreventsPublicationOfPassingControls",
+            "publishesBothControlsAfterCheckingTheSnapshot"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.documentation.release.rag.scope.launcher.LauncherFixtureComponentTest": {
+          "reuse": [
+            "completedChildrenRetainIndependentTimingsAndResourceIdentity",
+            "javaTimeoutRetainsCombinedOutputBeforeFixtureCleanup",
+            "interruptedChildPreservesBothStreamsBeforeOwnedFixtureCleanup",
+            "missingJavaLogDoesNotMaskTheOriginalTimeout"
+          ],
+          "affected": []
+        },
+        "atf.tests.execution.jvm.ComponentJvmLauncherComponentTest": {
+          "reuse": [],
+          "affected": [
+            "relativeTemporaryDirectoryIsRejectedBeforeLaunchingTheSuite",
+            "theSuiteNonzeroExitIsNotConvertedToSuccess",
+            "whitespaceGlobalOptionsAreStillRejected",
+            "componentRunnerOwnsTemporaryFilesUnderItsExternalWorkspace",
+            "scopeBelongsToTheSuiteAndChildBytesStreamsAndExitRemainOriginal",
+            "inheritedOptionsStopTheRealLauncherBeforeOutputPreparationOrMaven"
+          ]
+        },
+        "atf.tests.governance.documentation.release.rag.scope.io.SnapshotIoComponentTest": {
+          "reuse": [],
+          "affected": [
+            "byteInventoriesAndNamedSnapshotPhasesRemainEquivalent",
+            "sameMetadataDriftCorruptionAndIndirectPathsCannotQualify",
+            "unselectedReleasePayloadStaysOutsideStageWhileItsFullInventoryRemainsBound"
+          ]
+        },
+        "atf.tests.governance.support.SourceInventoryContractTest": {
+          "reuse": [],
+          "affected": [
+            "emptyEscapingAndUnresolvedConfiguredRootsCannotHideSources",
+            "mavenDiscoveryHonoursCustomRootsAndKeepsOutputNamedSourcePackages",
+            "additionalRootMetadataCannotBeCoercedOrAssignedToAnotherModule",
+            "duplicatedOrOverlappingRootsCannotChangeSourceOwnership",
+            "projectInventoryKeepsDeclaredRootsAndNestedModuleOwnership"
+          ]
+        },
+        "atf.tests.governance.AtfRagGovernanceSuiteContractTest": {
+          "reuse": [
+            "theTargetedEntryPointSelectsOnlyOfflineReleaseGovernance"
+          ],
+          "affected": []
+        },
+        "atf.tests.browser.runner.WhistBrowserChecksComponentTest": {
+          "reuse": [
+            "invalidSelectionsDuplicateOwnersAndInterruptedFlowsCannotInventSuccessfulCases",
+            "offlineComponentsAndStandaloneDiagnosticsUseTheSamePinnedClientWithoutBundledBrowsers",
+            "everyDiagnosticSelectionRetainsItsOrderedCaseIdentitiesAndViewports",
+            "aClosedWriterCannotCreditLaterRowsOrRewritePublishedEvidence"
+          ],
+          "affected": []
+        },
+        "atf.tests.governance.documentation.release.rag.scope.metrics.DigestReadComponentTest": {
+          "reuse": [],
+          "affected": [
+            "foreignReadersAndFreshCorruptionCannotBorrowAValidSeal",
+            "preparedReaderKeepsIndependentFullByteDigestsAndColdFallback"
+          ]
+        },
+        "atf.tests.execution.components.ComponentAggregateAcceptanceTest": {
+          "reuse": [
+            "realParameterizedFailuresAndAbortsHaveExactlyOneCanonicalOwner"
+          ],
+          "affected": []
+        }
+      }
+    },
+    "atf-tests-reporting": {
+      "schemaVersion": 1,
+      "suite": "atf.tests.suites.components.AtfReportingComponentSuite",
+      "baselineVersion": "0.31.1",
+      "previousSourceSha256": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+      "previousReleaseSha256": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177",
+      "currentReleaseSha256": "44675cd90cc553464c76a2ee17e0841b86d68276d1957fd81dbda59ac9a8a62e",
+      "currentSourceSeal": "77689b07c88b64da280c5d6d08a88dea036bce745e8bf25cae4e3ca7f60c8222",
+      "checkpointSha256": "d7e4184241135b290a0948a74e6a6008bf75a9b86800e7964fc91c603bc35c0d",
+      "reportSha256": "f8b0a2f6f56b7952e4431386f17c5b1f135ccd8cecc4caf79961d4109191d204",
+      "originals": "invocation-originals",
+      "rules": {
+        "atf.tests.reporting.GameReportTextAuditContractTest": {
+          "reuse": [
+            "textAndLiteralEntitiesAreDecodedExactlyOnce",
+            "orderedTextFragmentsJoinOnlyInsideTheSameDisclosureAndNeedEveryPart",
+            "jsonRequiresTheWholeTypedDocumentIncludingLargeNumbersAndLastScalar"
+          ],
+          "affected": []
+        },
+        "atf.tests.learning.LearningRunReportContractTest": {
+          "reuse": [
+            "localInterningPreservesDifferentLongValuesWithoutUsingTheirVerdict",
+            "zeroDetailContradictoryPassAndChangedClosedSourceAreRefused",
+            "standaloneInvocationsPreserveFullTypedContextOutcomeAndTiming",
+            "missingSelectedReceiptCannotBeTurnedIntoASmallerAcceptedSuite",
+            "skipAndErrorKeepTheirOriginalOutcomeAndEmptySelectionsCannotPass",
+            "shortJsonAndLongBoundedCellsRetainTheirFullOwnedComparisonBody",
+            "missingLastRowCrossOwnerFailedVerdictAndTimingMutantsAreRefused",
+            "everyModePreservesChunkedCheckpointAndIndependentLastFailure"
+          ],
+          "affected": []
+        },
+        "atf.tests.reporting.autonomy.DetachedReviewComponentTest": {
+          "reuse": [
+            "producerInventoryAndOfflineObservationsRejectMissingOrForeignQualification"
+          ],
+          "affected": []
+        },
+        "atf.tests.reporting.browser.BrowserExtentPublicationComponentTest": {
+          "reuse": [
+            "pairedSanityPublishesEverySemanticRoleAndItsOwnFourImages",
+            "standardOverviewKeepsEnglishNarrativeAndScenarioOwnedCaptures",
+            "orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner",
+            "externalCaptureAndInvalidPngCannotBePublished",
+            "passingTableFlowsCannotUnderstateTheirHandOrCaptureBudget",
+            "missingCaptureIsRejectedBeforeReportCreation",
+            "incompleteOrContradictoryStepEvidenceIsRejectedBeforePublication",
+            "invalidLayerAndImageShapeDoNotCreatePartialReports"
+          ],
+          "affected": []
+        },
+        "atf.tests.reporting.GameEvidenceBodiesContractTest": {
+          "reuse": [
+            "ambiguousJsonAndConflictingFragmentsAreRejected",
+            "jsonFragmentsRemainWholeTypedDocumentsWithEveryOrderedArrayValue",
+            "emptyContainersCannotDisappearWhenTheBudgetIsTooSmall",
+            "secretsAreRedactedBeforeSplittingAndBudgeting",
+            "nativeNumericSpellingsSurviveWholeAndFragmentedJsonBodies",
+            "exactTextBoundariesRetainEveryCharacterAndUnicodeScalar",
+            "anIndivisibleJsonValueIsRefusedInsteadOfPublishingHalfJsonOrAnExternalEscape"
+          ],
+          "affected": []
+        },
+        "atf.tests.contracts.AndroidInlineScreenshotReportContractTest": {
+          "reuse": [
+            "observationOnlyViewportKeepsItsPngWithoutInventingAssertions",
+            "rendersAndroidPngAsAnInlineUiCheckpoint"
+          ],
+          "affected": []
+        },
+        "atf.tests.reporting.acceptance.heap.PublicationFailureProcessComponentTest": {
+          "reuse": [
+            "freshProcessCanPublishAndSealTheCandidate",
+            "realHeapExhaustionAndAbruptTerminationCannotPromotePartialReports"
+          ],
+          "affected": []
+        },
+        "atf.tests.reporting.browser.WebTableContinuityComponentTest": {
+          "reuse": [
+            "successiveDealContinuityOraclePassesInTheWebComponentOwner",
+            "aiDriftAndMalformedTracesAreRejectedByTheSameContinuityOracle"
+          ],
+          "affected": []
+        },
+        "atf.tests.reporting.GameReportPublicationContractTest": {
+          "reuse": [
+            "interruptedCallerRetainsCapturedRowsAndOriginalException",
+            "fullOverflowAndIndivisibleRequiredValuesDeclareIncompleteWithoutChangingCapturedFailure",
+            "selectionAndPresentationShareOneOptionalBudget",
+            "fieldGroupsKeepEveryOriginalRowAndTheFullLastValue",
+            "individualAndSuiteRetainEveryComparisonAndPng"
+          ],
+          "affected": []
+        },
+        "atf.tests.learning.EvidenceSelectionContractTest": {
+          "reuse": [],
+          "affected": [
+            "tooSmallConfiguredBodyRefusesPublicationBeforeCreatingAnApparentlyCompleteReport",
+            "summaryRetainsAllOutcomesAndGateWithoutCherryPickingPassingScores",
+            "optionalBudgetKeepsWholeDeduplicatedRecordsAtBoundary",
+            "strictYamlRejectsZeroUnknownEnumsWrongTypesOverflowAndUnknownKeys",
+            "capturedPolicyAndReceiptCannotBeChangedByLaterYamlOrCallerMutation",
+            "autoThresholdsAreInclusiveAtMinusExactAndPlusOne",
+            "configuredRegressionsStayCompleteWhenLearningIsSampled",
+            "fullKeepsEveryCheckpointAndOriginalValuesEvenBeyondAdaptiveThresholds"
+          ]
+        },
+        "atf.tests.reporting.autonomy.StandaloneReportContractComponentTest": {
+          "reuse": [
+            "aFreshHashCannotAuthorizeExternalOrBrokenEvidence",
+            "alteredMissingAndUnsealedArtifactsCannotBeAdmitted",
+            "detachedBytesRemainAuditableWithoutTheirFormerDirectory"
+          ],
+          "affected": []
+        },
+        "atf.tests.reporting.acceptance.NativeModuleResultsComponentTest": {
+          "reuse": [
+            "aggregationKeepsFailuresErrorsSkipsDurationsAndSourceFiles",
+            "absenceOfNativeResultsAndExternalEntityDocumentsAreRefused"
+          ],
+          "affected": []
+        },
+        "atf.tests.contracts.LegacyUiMediaReportContractTest": {
+          "reuse": [
+            "observationOnlyFramesKeepOneKeywordExactBytesAndZeroInventedComparisons"
+          ],
+          "affected": []
+        },
+        "atf.tests.reporting.GameReportPolicyContractTest": {
+          "reuse": [
+            "optionalBudgetHasExactBoundaryAndNeverUsesRawSensitiveValues",
+            "strictPresentationExtensionsRejectWrongTypesOverflowAndUnlimitedSettings",
+            "loadedPolicyDoesNotChangeAfterYamlMutation"
+          ],
+          "affected": []
+        },
+        "atf.tests.reporting.text.ReportTextValueMatcherTest": {
+          "reuse": [
+            "missingReorderedOrTruncatedJsonIsRejected",
+            "arbitraryTextIsNotReformattedOrMatchedAsAPartialJsonPrefix",
+            "nativeCompactJsonPreservesEveryValueAndItsOrder"
+          ],
+          "affected": []
+        },
+        "atf.tests.reporting.acceptance.heap.ReportHeapComponentTest": {
+          "reuse": [],
+          "affected": [
+            "invalidProfileCouplingIsRejectedBeforeAnyChildStarts",
+            "orthogonalConsumerProfilesRetainEveryFailureAndValueUnderTheDeclaredHeap"
+          ]
+        },
+        "atf.tests.learning.selection.EvidenceSelectionComponentTest": {
+          "reuse": [],
+          "affected": [
+            "boundedPopulationsReadEachCaptureOnceAndKeepAllMandatoryOutcomes",
+            "completeCompositionKeepsOriginalValuesAndRejectsChangedCaptures"
+          ]
+        },
+        "atf.tests.reporting.acceptance.ComponentPublicationComponentTest": {
+          "reuse": [
+            "failedVerificationLimitsAndOriginalErrorsPreserveThePreviousReportAndJUnit",
+            "verificationMustPassBeforeCanonicalReplacement"
+          ],
+          "affected": []
+        },
+        "atf.tests.contracts.AndroidPhaseTraceReplayContractTest": {
+          "reuse": [
+            "mutatedTimingCannotAcquireAnotherPhaseOrSilentlyBecomeLegacy",
+            "republicationKeepsOriginalIntervalsRatherThanDispatchOrPublication"
+          ],
+          "affected": []
+        }
+      }
+    }
+  },
+  "reviewedMethodSets": [
+    {
+      "owner": "atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest",
+      "methods": [
+        "changedCatalogKeepsCompilerIdentityAndExecutesControlsWithFreshContext",
+        "gradleOnlyChangesReuseCompilationWithoutReusingControlVerdicts",
+        "borrowedCompilerDoesNotCacheControlExecution",
+        "failedControlsCannotPromoteAProof",
+        "incompleteControlsCannotPromoteAProof",
+        "tamperedCompilerCannotQualifyProofGeneration",
+        "staticProofResumeKeepsItsOriginalControlAndVerifiedCompilation",
+        "staticProofResumeRunsMissingControlWithVerifiedCompilation",
+        "staticProofResumeRejectsMalformedOriginalControlPath",
+        "batchProofResumeKeepsOriginalPendingControlsAndVerifiedCompilation"
+      ],
+      "inputs": [
+        "atf-tests/tools/component-proof-compiler-reuse.test.mjs",
+        "atf-tests/tools/fixture-process.mjs",
+        "atf-tests/tools/component-compiler-inputs.mjs",
+        "atf-tests/tools/component-qualification-context.mjs",
+        "atf-tests/tools/check-release-artifacts.mjs",
+        "atf-tests/tools/release-metadata-preflight.mjs",
+        "config/launcher-fixture-profile.json",
+        "config/gradle-app-collections.properties",
+        "config/atf-component-collections.json",
+        "config/atf-test-suites.json",
+        "release-tools/config/release-platform-rag-policy.json",
+        "scripts/run-component-suites.ps1",
+        "scripts/AtfQualificationSnapshot.ps1",
+        "scripts/AtfQualificationTiming.ps1",
+        "scripts/AtfComponentResume.ps1",
+        "scripts/AtfComponentMaven.ps1",
+        "scripts/AtfComponentMavenReuse.ps1",
+        "scripts/AtfCompilerIdentity.ps1",
+        "scripts/AtfComponentSelection.ps1",
+        "scripts/AtfComponentJvm.ps1"
+      ]
+    },
+    {
+      "owner": "atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest",
+      "methods": [
+        "nativeContentMeasurementsRejectClippingAndLateOwners",
+        "webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned",
+        "mountedCardsAndLayoutOwnersSurvivePhaseAndActorChanges",
+        "adaptiveWebMenusKeepTextIndependentOfTheUsableViewport",
+        "individualDepositsKeepOrderedBeforeAfterComparisons",
+        "preparedAndLiveSeatsShareIntrinsicHeightWithoutBottomAnchorStretch",
+        "everySeatAndLegalDealShareOneNativeWebPhaseContract",
+        "sharedPhaseOracleRejectsEveryDisplacedOrMissingSeat",
+        "dropdownAndScoreTypographyPreserveNativeFactsAndCommandBindings",
+        "surfaceLifecycleRejectsInvalidPagesAndCallbacksAfterDisposal",
+        "portableMenuRolesPreserveBothAdapterBaselines",
+        "minimalFlowsReconcileHandsAndRejectMatricesOrExcessiveCaptures",
+        "deliveredSiteModulesAndFontsAreAdmittedBeforeBrowserStartup"
+      ],
+      "inputs": [
+        "atf-ui-browser/**",
+        "whist-lab-app/app/src/**",
+        "whist-lab-app/whist-presentation/src/**",
+        "whist-lab-app/card-table-core/**",
+        "whist-lab-app/atf-card-table-ui/**",
+        "whist-lab-app/game-core/**",
+        "whist-lab-app/card-table-names/**",
+        "config/table-sanity-plan.json",
+        "config/native-storage-components.json",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-tests/src/test/java/atf/tests/reporting/GameReportAudit.java",
+        "atf-test-android/src/main/java/atf/android/process/**"
+      ]
+    },
+    {
+      "owner": "atf.tests.governance.source.workspace.WorkspaceHygieneGovernanceTest",
+      "methods": [
+        "evenAnEmptyUnregisteredOrTemporaryDirectoryIsReported",
+        "generatedRootFilesAreReportedWithoutDeletingThem",
+        "declaredNestedModulesAndTheirSourcePackagesKeepTheirIdentity",
+        "nativePlatformAndWorkflowDirectoriesHaveExplicitRootOwners",
+        "registeringAFlattenedTemporaryPathDoesNotMakeItASourceOwner"
+      ],
+      "inputs": [
+        "atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneRules.java"
+      ]
+    },
+    {
+      "owner": "atf.tests.governance.source.gradle.GradleAuditGovernanceTest",
+      "methods": [
+        "qualityInventoryRejectsTestExecutionAndApkTasksWhileAllowingCompilerDependencies",
+        "qualityInventoryOwnsEachAndroidCompilerRoleAndUsesActualCompilationInputs"
+      ],
+      "inputs": [
+        "whist-lab-app/gradle/quality-inventory.init.gradle"
+      ]
+    }
+  ],
+  "governanceAdoption": "ewogICJzY2hlbWEiOiAiYXRmLmdvdmVybmFuY2UubGVnZW5kLW1hcmt1cC52MSIsCiAgInBhY2thZ2UiOiB7CiAgICAiY29vcmRpbmF0ZSI6ICJhdGYuYXBpOmF0Zi1nb3Zlcm5hbmNlLWtpdDoxLjAuMC1nMjAiLAogICAgImphciI6ICJsaWIvYXRmLWdvdmVybmFuY2Uta2l0LTEuMC4wLWcyMC5qYXIiLAogICAgInBvbSI6ICJsaWIvYXRmLWdvdmVybmFuY2Uta2l0LTEuMC4wLWcyMC5wb20iLAogICAgImphclNoYTI1NiI6ICIwYzk3OGZmNTY2OWE5ZmE1ZmIwM2JhNzNmOGJmYjZhZGU3MjA1NTdlOThmNDAwMjkxMzNhNGE1YzJhNDI5ZjQ2IiwKICAgICJwb21TaGEyNTYiOiAiZDlmMjAzZTBhZTgyNTM0ZDc5MDY1ZThjMWY1YzBiMzEwZTg1MjRhNTFmZjNiYzI4MjlhNjcxZTFkOWM2NTFmZCIKICB9LAogICJlZGl0aW9ucyI6IHsKICAgICJtYWluIjogewogICAgICAicmV2aXNpb24iOiAiYmFjOWMzZWU4ZDQ1NDFmMTNiMTQ2ZmVjOGUwNzMzMTI4ZTdiMGI4YSIsCiAgICAgICJzZWxlY3RvciI6ICJEb2N1bWVudGF0aW9uTGVnZW5kUnVsZXNVbml0VGVzdCxEb2N1bWVudGF0aW9uRGlhZ3JhbUdvdmVybmFuY2VUZXN0LEdvdmVybmFuY2VMaWJyYXJ5QWRvcHRpb25UZXN0I2xvYWRlZFB1YmxpY2F0aW9uQW5kSGlzdG9yaWNhbENvcmVQaW5NYXRjaFBoeXNpY2FsUHJvdmVuYW5jZStuYXRpdmVXcmFwcGVyUHJlc2VydmVzU2hhcmVkRGlhZ25vc3RpY3NBbmRBY2NlcHRzVGhlUmVwYWlyLFRlc3RDaGFuZ2VHb3Zlcm5hbmNlVGVzdCIsCiAgICAgICJzdWl0ZXMiOiBbCiAgICAgICAgewogICAgICAgICAgInN1aXRlIjogImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uZGlhZ3JhbS5Eb2N1bWVudGF0aW9uTGVnZW5kUnVsZXNVbml0VGVzdCIsCiAgICAgICAgICAiY2FzZXMiOiAyNiwKICAgICAgICAgICJvcmlnaW5hbFhtbFNoYTI1NiI6ICJlMDY2MWYzOGZjYzlhZjRjYWVjNTFkZTRmMTljMDE0OTk2Y2EyNjkyZjNiZGM4Yzg1ODM5MjkxNmFhMDFmODY3IgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgInN1aXRlIjogImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uRG9jdW1lbnRhdGlvbkRpYWdyYW1Hb3Zlcm5hbmNlVGVzdCIsCiAgICAgICAgICAiY2FzZXMiOiAyLAogICAgICAgICAgIm9yaWdpbmFsWG1sU2hhMjU2IjogIjVhN2MwYTA3ZDkzNDhhMzk5MTNjMjAxZjk3NDQxODZhYWU5MGRmYTZkY2ZlNzI4MzY0YTg2MjQ2ZjA4MjRlMDIiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic3VpdGUiOiAiYXRmLnRlc3RzLmdvdmVybmFuY2UubGlicmFyeS5Hb3Zlcm5hbmNlTGlicmFyeUFkb3B0aW9uVGVzdCIsCiAgICAgICAgICAiY2FzZXMiOiAyLAogICAgICAgICAgIm9yaWdpbmFsWG1sU2hhMjU2IjogImY5ZmU2ZTVmNWExMTBmMzk4MGU5ZmI3OWNkMGU3NThhMjkxMTIzYmQ4NTI4OTllMmM1OWU4NWJiODZkYjVlNzAiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic3VpdGUiOiAiYXRmLnRlc3RzLmdvdmVybmFuY2Uuc291cmNlLmNoYW5nZXMuVGVzdENoYW5nZUdvdmVybmFuY2VUZXN0IiwKICAgICAgICAgICJjYXNlcyI6IDEsCiAgICAgICAgICAib3JpZ2luYWxYbWxTaGEyNTYiOiAiMWUyZGY3Njg1ZmFlNzY4MGJlMjNmYWI5MmRhMDc4ZjdjMTQzOTRmYmFhZjRkODZjZDU2OGFiNTJmMWRkMjI4OSIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJjYXNlcyI6IDMxCiAgICB9LAogICAgIm1haW5fUk8iOiB7CiAgICAgICJyZXZpc2lvbiI6ICI4OGNjMWI4NTI1YTI3OTdmNjIwOTY4OGRmYTI2NGQ3Yjk5ZGRjNmNjIiwKICAgICAgInNlbGVjdG9yIjogIkRvY3VtZW50YXRpb25MZWdlbmRSdWxlc1VuaXRUZXN0LERvY3VtZW50YXRpb25EaWFncmFtR292ZXJuYW5jZVRlc3QsR292ZXJuYW5jZUxpYnJhcnlBZG9wdGlvblRlc3QjbG9hZGVkUHVibGljYXRpb25BbmRIaXN0b3JpY2FsQ29yZVBpbk1hdGNoUGh5c2ljYWxQcm92ZW5hbmNlK25hdGl2ZVdyYXBwZXJQcmVzZXJ2ZXNTaGFyZWREaWFnbm9zdGljc0FuZEFjY2VwdHNUaGVSZXBhaXIsVGVzdENoYW5nZUdvdmVybmFuY2VUZXN0IiwKICAgICAgInN1aXRlcyI6IFsKICAgICAgICB7CiAgICAgICAgICAic3VpdGUiOiAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5kaWFncmFtLkRvY3VtZW50YXRpb25MZWdlbmRSdWxlc1VuaXRUZXN0IiwKICAgICAgICAgICJjYXNlcyI6IDI2LAogICAgICAgICAgIm9yaWdpbmFsWG1sU2hhMjU2IjogIjFhZmZlNDI5MDRmZDIzNWRjNDA5NjM3MWU5ZGRkYTA1YTQxNjdhOGJhNWY2MGMzMTA0Nzg2ODNkOTUyN2Y3Y2IiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic3VpdGUiOiAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5Eb2N1bWVudGF0aW9uRGlhZ3JhbUdvdmVybmFuY2VUZXN0IiwKICAgICAgICAgICJjYXNlcyI6IDIsCiAgICAgICAgICAib3JpZ2luYWxYbWxTaGEyNTYiOiAiMzM5NzM0MWNmM2Y5OGI3MjNlMDBmYmEwMWU2ZWFkMzE0NDdkNTg3YmM1ODhlNWVhMGZmMjgwNjRmNGFlMDRmOSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJzdWl0ZSI6ICJhdGYudGVzdHMuZ292ZXJuYW5jZS5saWJyYXJ5LkdvdmVybmFuY2VMaWJyYXJ5QWRvcHRpb25UZXN0IiwKICAgICAgICAgICJjYXNlcyI6IDIsCiAgICAgICAgICAib3JpZ2luYWxYbWxTaGEyNTYiOiAiMThiNDVmZWQxZTQxNmNmNmQ3NzM0Y2Q1MTU3NzU0NTMyZGVkZjEyNjhjZDM1MTRkMTAzOGY5YjFiZTliZjdlYiIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJzdWl0ZSI6ICJhdGYudGVzdHMuZ292ZXJuYW5jZS5zb3VyY2UuY2hhbmdlcy5UZXN0Q2hhbmdlR292ZXJuYW5jZVRlc3QiLAogICAgICAgICAgImNhc2VzIjogMSwKICAgICAgICAgICJvcmlnaW5hbFhtbFNoYTI1NiI6ICIzMWQ3ODBkNDkyMDhjYTgwNTc3Zjc4YzI1ZWY5ODQ0ZGQ0MzkwNzhkZGI2NDAzYjFkZDc1OTJkZmE0OTE2ZDk0IgogICAgICAgIH0KICAgICAgXSwKICAgICAgImNhc2VzIjogMzEKICAgIH0KICB9Cn0K",
+  "publishedRotation": {
+    "schemaVersion": 1,
+    "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
+    "baselineVersion": "0.31.1",
+    "previousSourceSha256": "9866a42c13e17935c890641b0aaefb92cbf8797afe5cb129cc5283a787f0f72b",
+    "previousReleaseSha256": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177",
+    "currentReleaseSha256": "44675cd90cc553464c76a2ee17e0841b86d68276d1957fd81dbda59ac9a8a62e",
+    "currentSourceSeal": "77689b07c88b64da280c5d6d08a88dea036bce745e8bf25cae4e3ca7f60c8222",
+    "checkpointSha256": "e37c903723512cd082901a645ccfddf0f2e01aff1bf065333cfeb32fddfa8757",
+    "reportSha256": "54f2e1dd4e168358bcc12b73a26d078bb845fa16f5bbaf10562aaf8f37d86e02",
+    "originals": "invocation-originals",
+    "rules": {
+      "atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "aMissingModuleAChangedScopeAndAnInvertedEdgeAreRejected",
+          "thePublishedApkIsFollowedByTheArchitectureMap",
+          "explicitModuleLocationsRejectDuplicateAndEscapingAliases",
+          "rootMapMatchesTheBuildDeclarations"
+        ]
+      },
+      "atf.tests.governance.documentation.ownership.DocumentationOwnershipComponentTest": {
+        "reuse": [],
+        "affected": [
+          "projectMechanismsHaveOneOwnerAndDirectReturnRoutes",
+          "anExternalReferenceAloneDoesNotSatisfyOwnershipOrCrashTheCli",
+          "externalReferencesBeforeTheOwnerRouteAreValidMarkdown",
+          "anExistingRegistryCannotBeSilentlyDisabledByRemovingItsDeclaration",
+          "theOwnerMustLinkBackToTheEntryGuide",
+          "aMissingEntryRouteHasIdenticalSelectedAndFullCliDiagnostics",
+          "schemaVersionMustBeAnIntegerRatherThanACoercibleValue",
+          "localNavigationUsesTheSameUriRulesAsTheLinkValidator",
+          "aMechanismIdentityMustBeText",
+          "invalidRegistriesAreRejectedBeforeTheirClaimsAreUsed",
+          "examplesAndWrongDestinationsCannotSatisfyOwnership",
+          "duplicateKeysCannotReplaceARejectedIdentity"
+        ]
+      },
+      "atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "ninthGuideOrChildGroupIsRejectedWithoutCountingGeneratedReports",
+          "declaredReleaseReportIndexKeepsItsOriginalShape",
+          "ownerDocumentsKeepAReadableStableShape",
+          "mainGameSectionUsesTheSharedBrowserActionLabel",
+          "theOtherEditionHeadingIsRejectedByTheStructuralRule",
+          "partialAndUnrelatedHeadingsFailOnTheMainReadme",
+          "theDeclaredLanguageControlsRootModuleAndGuideHeadings",
+          "malformedLanguageCannotDefaultToAnotherEdition"
+        ]
+      },
+      "atf.tests.governance.documentation.DynamicPathDocumentationArchitectureTest": {
+        "reuse": [],
+        "affected": [
+          "markdownAndReadmesDoNotPublishMachineSpecificAbsolutePaths",
+          "markdownAndReadmesDoNotPublishConcreteGeneratedReportNames"
+        ]
+      },
+      "atf.tests.governance.documentation.language.DocumentationLanguageComponentTest": {
+        "reuse": [
+          "anchorAttributesRemainTechnicalDataInBothEditions",
+          "codeAndLinkTargetsRemainTechnicalDataWhileVisibleLabelsAreChecked",
+          "anchorMarkupCannotHideForeignVisibleTextOrItsLine",
+          "romanianBranchRejectsAnEnglishGuideOrOwnerHeading",
+          "englishBranchRejectsShortForeignLabelsAndDiagramCaptions"
+        ],
+        "affected": []
+      },
+      "atf.tests.governance.source.changes.TestChangeGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "protectedChangesRequireOneCurrentControlOnTheReviewedGitBase"
+        ]
+      },
+      "atf.tests.governance.source.workspace.PrimaryBranchGovernanceTest": {
+        "reuse": [
+          "iosWorkflowRunsOnTheOfficialMainBranch",
+          "gameTerminologyAboutMasterTrumpsIsNotARepositoryBranchReference",
+          "obsoletePrimaryBranchFormsAreDetected"
+        ],
+        "affected": [
+          "releaseGuidanceAndRepositoryDocumentsUseMainWithoutStaleBranchTargets"
+        ]
+      },
+      "atf.tests.governance.configuration.ConfigurationLocationComponentTest": {
+        "reuse": [],
+        "affected": [
+          "explicitOverridesRemainIndependentAndProjectRelativeEscapesAreRejected",
+          "allProjectModulesDiscoverTheCanonicalFileAndRetainReportingLimits",
+          "aMissingCanonicalFileIsAnActionableFailure",
+          "responsiveStagingCopiesTheCanonicalDirectory",
+          "competingDefaultsAreRejectedWithoutRewritingEitherFile"
+        ]
+      },
+      "atf.tests.governance.source.TestLayerGovernanceTest": {
+        "reuse": [
+          "composedAnnotationsResolveCyclesAndIgnoreNestedFixtureLayers"
+        ],
+        "affected": [
+          "theGuideCannotHideMissingDuplicateOrIncorrectLevels",
+          "executableMavenClassesHaveOneLayerAndTheGuideMatchesTheirDeclarations",
+          "releaseToolsIsIncludedAsAnExecutableMavenOwner",
+          "theGuideMapsEveryGovernedSourceModuleWithoutClaimingBinarySourceSuites"
+        ]
+      },
+      "atf.tests.governance.documentation.DocumentationStyleGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "everyOwnerReadmeUsesTheRendererNeutralAtfStyle"
+        ]
+      },
+      "atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest": {
+        "reuse": [
+          "theTestingStrategyLinksTheCatalogWithoutFixingAReleaseOrItsResults"
+        ],
+        "affected": [
+          "currentSectionCannotBorrowAnEntryFromTheVersionsTable",
+          "theGameSectionHasOnlyTheDirectApkAndTheOnlineGame",
+          "candidateReceiptAndAnnouncementMustBePresentTogether",
+          "theMainReadmeAlwaysTargetsTheCurrentVersionLocallyThenOnGitHub",
+          "authenticatedDownloadMustMatchADeclaredAccountChannelAndApk",
+          "anUnregisteredRetiredRunCannotRemainInsideReports",
+          "onlyTheExplicitTypedWebFolderIsAcceptedBesideAndroidVersions",
+          "aPreparedCandidateReceiptIsRegisteredOnlyByItsMatchingAnnouncement",
+          "registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes",
+          "aSecondDistributionDirectoryCannotReappearBesideTheReleaseCatalog",
+          "aThirdRegisteredVersionCannotRemainInTheActiveStore",
+          "theOldCatalogDirectoryCannotReappearEvenWhenEmpty",
+          "aPreparedAuthenticatedCandidateMayDeclareOnlyItsExactFutureGithubAsset",
+          "aLegacyVersionFolderCannotBeSilentlyExcludedFromThePopulation",
+          "theMainReadmeOmitsRawApkDigestWhileTheVersionManifestRetainsIt",
+          "missingMetadataAndDivergentVersionOrTagCannotPass",
+          "renamingAnOldRunDoesNotQualifyANewVersion",
+          "emptyDuplicateEscapingAndUnknownCurrentVersionsAreRejected",
+          "currentAndPreviousRegisteredVersionsRemainInTheActiveStore",
+          "aPublicDownloadMustMatchThePublishedVersionAndHash",
+          "absentOrReversedSectionsHaveAnExplicitCatalogDiagnostic",
+          "staleAmbiguousAndUnpublishedDownloadClaimsAreRejected",
+          "releaseOverviewAndReportIndexAreBothRequired"
+        ]
+      },
+      "atf.tests.governance.documentation.DocumentationProseGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "ownerReadmesKeepRapidScanProseWithinTheDocumentedLimit"
+        ]
+      },
+      "atf.tests.governance.documentation.language.DocumentationTerminologyGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "englishOperationalTermsStayConsistentWithReviewedVocabulary"
+        ]
+      },
+      "atf.tests.governance.documentation.DocumentationPolicyGovernanceTest": {
+        "reuse": [
+          "canonicalLibrarySourceNotesAreNavigationInBothLanguages"
+        ],
+        "affected": [
+          "theInventoryContainsAllModuleReadmesAndNoPerReleaseVerificationNotes",
+          "deploymentGuardProtectsProseWithoutRewritingValidTechnicalControlIdentities",
+          "sealedReportIndexesStayOutsideOwnerProseAndLanguageRules",
+          "generatedDirectoriesAreExcludedButNestedReadmesAndDocsRemainVisible",
+          "externalAndNonCanonicalPagesDestinationsRemainSubjectToProseRules",
+          "ownPagesDestinationIsPublicationData",
+          "onlyTheDeclaredReleasePageIsTechnicalDataAlongsideItsAsset",
+          "feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest",
+          "librarySourceNoteCannotHideWrongPathsFencesOrExtraProjectText",
+          "capabilityEvidenceDetectsLostLevelAndMisdirectedTask",
+          "capabilityEvidenceFollowsNativeTestLevelsAndCollections",
+          "libraryUsageGuidesAreGovernedAsLocalConsumerContracts",
+          "publicReleaseUriDoesNotExemptVisibleProseOrForeignAndAlteredDestinations",
+          "onlyTheDeclaredPublishedAssetIsTechnicalDataWhileItsVisibleTextRemainsProse",
+          "copiedValidatorsDetectInjectedDefectsAndAcceptAHealthyNeighbour",
+          "historicalReleaseReadmeRecognizesOnlyItsOwnTaggedUrisAsTechnicalData",
+          "languageGuardDetectsProseInEitherLanguageAndKeepsQuotedApiAndCommands"
+        ]
+      },
+      "atf.tests.governance.documentation.DocumentationArchiveGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "translatedReleaseGuidesRetainTheOriginalDocumentsAtTheirPinnedGitCommit"
+        ]
+      },
+      "atf.tests.governance.documentation.release.reporting.ReleaseSuiteReportingGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "activeComponentAndE2eSuitesOwnDistinctHashBoundExtentReports"
+        ]
+      },
+      "atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest": {
+        "reuse": [
+          "githubPublicationRequiresBoundQualificationAndASeparateReadOnlyRotationPreflight",
+          "changeRiskSelectsCoverageInsteadOfTheVersionLabel",
+          "ragPlanSnapshotAndComponentDiagnosticsArePortable",
+          "apkSigningGateDistinguishesTestDistributionFromProduction",
+          "androidPassCannotSatisfyAnExplicitIosClaim",
+          "missingIosReceiptRemainsNotRunAndAbsentIosTargetRemainsNotImplemented",
+          "componentAndE2eReportsUseAtfExtentAndKeepJUnitOnlyAsATemporaryOracle",
+          "legacyApkManifestDoesNotClaimIosSupport",
+          "executableRagIsReadOnlyCitedAndKeepsUnchangedApplicationE2eFrozen",
+          "anUnscopedCandidateCannotReachHumanReview",
+          "releaseToolsKeepAssessmentSigningPublicationAndSinglePolicyOwnershipSeparate",
+          "everyDeclaredApplicationAndSharedUiCollectionIsIncludedInReleaseExtentAndRag",
+          "candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot",
+          "onlyAllDeclaredPlatformsCanReachHumanReviewAndNeverPublished",
+          "catalogManifestAndPublicVersionConflictBlocksHumanReview",
+          "policyKeepsAndroidAndIosArtifactsAndNativeGatesDistinct"
+        ],
+        "affected": [
+          "bothQualificationLaunchersPrepareOnlyExternalEvidenceRoots",
+          "releaseTimingAndCleanupProofStayWithTheReleaseOwners",
+          "releaseGuideExplainsTempQualificationBeforePromotionAndCanonicalReporting"
+        ]
+      },
+      "atf.tests.governance.documentation.language.DocumentationTerminologyComponentTest": {
+        "reuse": [
+          "technicalLiteralsAndRomanianAreOutsideTheEnglishProseRule",
+          "domainTermsRetainMeaningWithoutRejectingCodeOrExceptionTerminology",
+          "linkLabelsAndTableCellsRemainVisible",
+          "rejectsKnownArtifactsInVisibleEnglish"
+        ],
+        "affected": []
+      },
+      "atf.tests.governance.documentation.links.DocumentationLinkGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "governedMarkdownKeepsResolvableLocalDestinationsAndFragments"
+        ]
+      },
+      "atf.tests.governance.documentation.release.ReleaseIntegrityGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "registeredReleasesKeepTheirActualApkManifestPayloadAndSuccessfulJunitPopulation"
+        ]
+      },
+      "atf.tests.governance.documentation.DocumentationAnchorGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "acceptsLocalCrossFileEncodedAndExplicitFragments",
+          "indexesUnicodeMarkupDuplicatesSetextAndExplicitAnchors",
+          "missingFilesInvalidEscapesAndCaseMismatchesDoNotPass",
+          "aRemovedHeadingFailsAtTheOriginalLinkLineWithRemediation",
+          "documentDiscoveryIncludesAllMarkdownAndExcludesGeneratedDirectories",
+          "nonReadmeDocumentsAndTheirRenamedFragmentsAreGoverned",
+          "fencesIgnoreLinksAndHeadingsUntilAMatchingLongEnoughClosingMarker",
+          "rejectsMachinePathsAndExistingSiblingTargets"
+        ]
+      },
+      "atf.tests.governance.documentation.release.ReleaseEvidenceRetentionGovernanceTest": {
+        "reuse": [
+          "filenamesHashesAndExternalLinksDoNotProveThatTheBytesWereEmbedded",
+          "everyDuplicatePathIsReportedIncludingNestedAndUppercaseImages",
+          "missingAutomaticForcedAndNestedTextRulesAreRejected",
+          "differentBytesAndIndependentDiagnosticImagesRemainSeparate"
+        ],
+        "affected": [
+          "releasePayloadDisablesGitTextConversionForEveryRegisteredFile",
+          "activeReleasesDoNotRetainExactCopiesOfImagesAlreadyEmbeddedInTheirHtml"
+        ]
+      },
+      "atf.tests.governance.documentation.strategy.TestingStrategyGovernanceTest": {
+        "reuse": [
+          "everyDeclaredTestRootHasAnExplanationLinkedToTheSameStrategy"
+        ],
+        "affected": [
+          "oneStrategyOwnerServesAllReleasesAndGenericTestingGuides",
+          "indexHasOneCanonicalOwnerAndRejectsLegacyOrMissingOwnership",
+          "genericContractsAndStableNavigationRemainAllowed",
+          "variableResultsAndConcreteReleaseLinksAreRefused"
+        ]
+      },
+      "atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "unboundEvidenceIsOnlyAcceptedAsAnExplicitLocalTemplate",
+          "rawRepositoryLinksAndAnotherVersionsAssetsAreRejected",
+          "aSummaryDoesNotPretendToBeAnUnverifiedVersionComparison",
+          "currentPublisherNotesUseTheCanonicalValidatorAndRetainTheAuditLink",
+          "aPreparedCandidateCannotClaimPublicationOrInventASourceCommit",
+          "aQualifiedUnpublishedDossierBindsItsSourceWithoutClaimingDelivery",
+          "testCountsAndUntestedDeviceStatementsStayInTheEvidenceFolder",
+          "missingEvidenceNonBulletProseAndUnrecordedChangesAreRejected",
+          "everyHandoffKeepsSchematicNotesBoundToItsActualStateAndAsset",
+          "translatedPresentationKeepsTheReleaseStructureAssetsAndOriginalPointCount"
+        ]
+      },
+      "atf.tests.governance.documentation.DocumentationDiagramGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "canonicalBoldLegendKeepsTheSharedLabelAndStructureChecks",
+          "nonRootReadmeDiagramsKeepTheDocumentedVisualContract"
+        ]
+      },
+      "atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest": {
+        "reuse": [],
+        "affected": [
+          "projectFeedbackIndexHasUniqueOrderedScoresAndExistingOwnerLinks",
+          "smallMultipleTracksAndExplicitCompletionHaveNoArtificialMinimum",
+          "requiresARecognizableTodoTableAndAResolvableLocalOwnerLink",
+          "laterTablesInvalidPrioritiesAndFalseCompletionRemainVisible",
+          "rejectsDuplicateIdsInvalidScoresWrongOrderAndBrokenOwnerLinks"
+        ]
+      },
+      "atf.tests.governance.documentation.release.web.WebReleaseDossierComponentTest": {
+        "reuse": [],
+        "affected": [
+          "currentWebDossierHasOneIllustratedFlowAndNoComponentCaptures",
+          "portableWebInventoryChecksHashesPathsAndEvidenceOwnership"
+        ]
+      }
+    }
+  }
+}

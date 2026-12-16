@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_LIVE_RECONCILIATION",
+  "status": "PASS",
+  "exactReleaseSource": "9d1e68e7adc332b72018cacfe8c5ca2fb4c941b0",
+  "exactReleaseApkSha256": "23367bcaffe03bc846d43582c69e93b02386fd4995cb553f7b433b2cb0adfb6a",
+  "editions": {
+    "en": {
+      "incoming": "bdd3a08daf45cf83ab8806355787897df67a4bed",
+      "target": "068f81c68aa8665bb659963c055828776d16f74d",
+      "source": "9d1e68e7adc332b72018cacfe8c5ca2fb4c941b0",
+      "changes": [
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Reporting.md",
+        "docs/feedback/platform/ATF_UiBrowser.md",
+        "lib/README.Reporting.md",
+        "lib/atf-reporting-1.0.0-j34.jar",
+        "lib/atf-reporting-1.0.0-j34.pom",
+        "lib/atf-reporting-1.0.0-j35.jar",
+        "lib/atf-reporting-1.0.0-j35.pom",
+        "lib/library-provenance.json",
+        "pom.xml",
+        "release/reporting-j35/README.md",
+        "release/reporting-j35/producer.json"
+      ]
+    },
+    "ro": {
+      "incoming": "bd8d3cc0924a19243b0b43a19f3187cf7c8e7fb4",
+      "target": "bee3efbb4066c6802d26257e83cc015256f714a7",
+      "source": "0019d1d1a31ba550aede680bdeed18eba2b049ce",
+      "changes": [
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Reporting.md",
+        "docs/feedback/platform/ATF_UiBrowser.md",
+        "lib/README.Reporting.md",
+        "lib/atf-reporting-1.0.0-j34.jar",
+        "lib/atf-reporting-1.0.0-j34.pom",
+        "lib/atf-reporting-1.0.0-j35.jar",
+        "lib/atf-reporting-1.0.0-j35.pom",
+        "lib/library-provenance.json",
+        "pom.xml",
+        "release/reporting-j35/README.md",
+        "release/reporting-j35/producer.json"
+      ]
+    }
+  },
+  "unchangedProductAndScenarioPaths": [
+    "whist-lab-app",
+    "atf-ui-browser",
+    "atf-test-android",
+    "scripts",
+    "config/table-sanity-plan.json"
+  ],
+  "reporting": {
+    "package": {
+      "jar": "lib/atf-reporting-1.0.0-j35.jar",
+      "jarSha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d",
+      "pom": "lib/atf-reporting-1.0.0-j35.pom",
+      "pomSha256": "7b93ec0f1cbf3b4422a798a520437dc21863d50f94d723258a0ce68f74488849"
+    },
+    "tests": 41,
+    "proofSha256": "3560e8cbcadb8a43ea0113ca603ff9bcac86270affb20e17a5db7c849cbf1ca2"
+  },
+  "bilingualReview": {
+    "documents": 154,
+    "sha256": "037aa7438f8f298caf3940a80e384f8ed1f98395ec2340733bea45154c347241"
+  }
+}
