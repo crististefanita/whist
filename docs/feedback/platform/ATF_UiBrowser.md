@@ -14,6 +14,8 @@ Same-device Android Chrome acceptance remains open; desktop mobile emulation doe
 |---|---|---|
 | WEB-07 | Up to two Romanian 1–8–1 hands with four seats, from the same legal checkpoint in APK and Chrome on Android. | Compare legal moves, actor, last card and collection, score and history with adjustments. Check settings, Achievements, Play again and resume after reopening in RO/EN, with normal text and enlarged. |
 
+**Resume blocker.** From the same opening save, Chrome waits for Toma with zero actions. The APK records his bid of 0 and enables the human bid. Compare score and history after verifying the handoff.
+
 ### Paired evidence for WEB-07 on API 28
 
 | Step | Evidence to keep |
