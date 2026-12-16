@@ -1,0 +1,510 @@
+{
+  "whist-EN-1.0": {
+    "status": "PASS",
+    "scale": "1.0",
+    "home": {
+      "status": "PASS",
+      "reusedOriginal": true,
+      "text": "New game",
+      "bounds": [
+        50,
+        432,
+        670,
+        540
+      ],
+      "initialBounds": [
+        50,
+        432,
+        670,
+        540
+      ],
+      "png": "whist-EN-1.0-home.png",
+      "xml": "whist-EN-1.0-home.xml",
+      "pngSha256": "586cbe4af53b109ccf4e8416217166df55d97ce27e3385f5f056f110cf72bada",
+      "xmlSha256": "97da8a7d747a7a76426cc42fa20b352b3eee1bb80656073a9f556a2493983131"
+    },
+    "setup": {
+      "status": "PASS",
+      "text": "Start game",
+      "bounds": [
+        50,
+        801,
+        670,
+        909
+      ],
+      "initialBounds": [
+        50,
+        801,
+        670,
+        909
+      ],
+      "swipes": 0,
+      "png": "whist-EN-1.0-setup.png",
+      "xml": "whist-EN-1.0-setup.xml",
+      "pngSha256": "a9459d6808a5772556cced5eb807819479ae15d4e20d4bb35347e69d1ed7bf05",
+      "xmlSha256": "2930d5a2a3495fe92d415f70e41911afa7eb621eb0a47d366c6935c08990e855"
+    },
+    "score": {
+      "status": "PASS",
+      "text": "Main menu",
+      "bounds": [
+        50,
+        1032,
+        670,
+        1140
+      ],
+      "initialBounds": [],
+      "swipes": 1,
+      "png": "whist-EN-1.0-score.png",
+      "xml": "whist-EN-1.0-score.xml",
+      "pngSha256": "d3168fe2348f3ec9196f32eee57b49f5c282cba22a84b9035e98b8bd2363c6bd",
+      "xmlSha256": "327190f51a913ef909f5b107edf5526f4790aec4635afc0bd64c4303b074f965"
+    },
+    "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+    "callback": "home resumed"
+  },
+  "whist-EN-1.3": {
+    "status": "PASS",
+    "scale": "1.3",
+    "home": {
+      "status": "PASS",
+      "reusedOriginal": true,
+      "text": "New game",
+      "bounds": [
+        50,
+        454,
+        670,
+        562
+      ],
+      "initialBounds": [
+        50,
+        454,
+        670,
+        562
+      ],
+      "png": "whist-EN-1.3-home.png",
+      "xml": "whist-EN-1.3-home.xml",
+      "pngSha256": "d04617f956d86d6e84f876999d03278c67d4a6f175213218b2d1da07c6ff7701",
+      "xmlSha256": "92e8697f1aca21265afb79516a90bc9db833ae22b5ad474bcd418ae6419da172"
+    },
+    "setup": {
+      "status": "PASS",
+      "text": "Start game",
+      "bounds": [
+        50,
+        823,
+        670,
+        931
+      ],
+      "initialBounds": [
+        50,
+        823,
+        670,
+        931
+      ],
+      "swipes": 0,
+      "png": "whist-EN-1.3-setup.png",
+      "xml": "whist-EN-1.3-setup.xml",
+      "pngSha256": "3c4b383c21bd8cfbf3a6c3654f9e1c535612dac1460101ca4e61f5c1c4d5fb42",
+      "xmlSha256": "c63c763f65384cb7d9e7870ef31b128a4c1b10037b487c64c08de5ce9300e3c1"
+    },
+    "score": {
+      "status": "PASS",
+      "text": "Main menu",
+      "bounds": [
+        50,
+        1032,
+        670,
+        1140
+      ],
+      "initialBounds": [],
+      "swipes": 1,
+      "png": "whist-EN-1.3-score.png",
+      "xml": "whist-EN-1.3-score.xml",
+      "pngSha256": "3744a2b20b87127edbd32fc87e16c540a66972f9a0e8166dfd7d98a841220805",
+      "xmlSha256": "a466d3440e4ff7916083b73ff768f0094b13390f3ae80cd87a4f4e00a4da4c69"
+    },
+    "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+    "callback": "home resumed"
+  },
+  "whist-RO-1.0": {
+    "status": "PASS",
+    "scale": "1.0",
+    "home": {
+      "status": "PASS",
+      "reusedOriginal": true,
+      "text": "Joc nou",
+      "bounds": [
+        50,
+        432,
+        670,
+        540
+      ],
+      "initialBounds": [
+        50,
+        432,
+        670,
+        540
+      ],
+      "png": "whist-RO-1.0-home.png",
+      "xml": "whist-RO-1.0-home.xml",
+      "pngSha256": "c1ba6b4d8a46652211058124cf8693e1327605b799b72671e64455fc62fb14b5",
+      "xmlSha256": "1f06e4680537a4449f37753245711b528d55ef6faac05687c92e48a147562749"
+    },
+    "setup": {
+      "status": "PASS",
+      "text": "Începe partida",
+      "bounds": [
+        50,
+        801,
+        670,
+        909
+      ],
+      "initialBounds": [
+        50,
+        801,
+        670,
+        909
+      ],
+      "swipes": 0,
+      "png": "whist-RO-1.0-setup.png",
+      "xml": "whist-RO-1.0-setup.xml",
+      "pngSha256": "f5be8bebfc01d4e0dd7c3f43f7ea6293e9582724bad419c3df9d8caf2d6016af",
+      "xmlSha256": "a6e57e2ae66a927c24781b990799f270b4f9fd837d17bb2fa9896e8c4bd890a5"
+    },
+    "score": {
+      "status": "PASS",
+      "text": "Meniu principal",
+      "bounds": [
+        50,
+        1032,
+        670,
+        1140
+      ],
+      "initialBounds": [],
+      "swipes": 1,
+      "png": "whist-RO-1.0-score.png",
+      "xml": "whist-RO-1.0-score.xml",
+      "pngSha256": "b00a6ca10094aaa5759c39997cdd882f692043e7bc22ed26f6b4575de8037b7e",
+      "xmlSha256": "d0277f6768d79947678aa04744de55823ed711749b38c950f82c2d70678abfa2"
+    },
+    "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+    "callback": "home resumed"
+  },
+  "whist-RO-1.3": {
+    "status": "PASS",
+    "scale": "1.3",
+    "home": {
+      "status": "PASS",
+      "reusedOriginal": true,
+      "text": "Joc nou",
+      "bounds": [
+        50,
+        454,
+        670,
+        562
+      ],
+      "initialBounds": [
+        50,
+        454,
+        670,
+        562
+      ],
+      "png": "whist-RO-1.3-home.png",
+      "xml": "whist-RO-1.3-home.xml",
+      "pngSha256": "f828cfbb812392166ed298d95a0e4526e594710e9bc0b54a6abf76a368dce76f",
+      "xmlSha256": "5c77723d910b7a3a37e9a2af7ad41c40ae8cbf2d603f95c48a3266b010b29efa"
+    },
+    "setup": {
+      "status": "PASS",
+      "text": "Începe partida",
+      "bounds": [
+        50,
+        823,
+        670,
+        931
+      ],
+      "initialBounds": [
+        50,
+        823,
+        670,
+        931
+      ],
+      "swipes": 0,
+      "png": "whist-RO-1.3-setup.png",
+      "xml": "whist-RO-1.3-setup.xml",
+      "pngSha256": "c41f7f80a90228cc99a6228ad7ab6f1b570453bce7ddc54e63ba878b5e12cd31",
+      "xmlSha256": "c652eda5c2e4dfb2398594d07fd583134ed0cab13fffe8dc14c53be80ddd7342"
+    },
+    "score": {
+      "status": "PASS",
+      "text": "Meniu principal",
+      "bounds": [
+        50,
+        1032,
+        670,
+        1140
+      ],
+      "initialBounds": [],
+      "swipes": 1,
+      "png": "whist-RO-1.3-score.png",
+      "xml": "whist-RO-1.3-score.xml",
+      "pngSha256": "5dd2cc6b4246fe230efe4a07770e235d17da4820ae937c31dd8c842598bfc245",
+      "xmlSha256": "c035fbb14fc999cbbe0cc8d92a9f9c5d71d347f4155831c407b29e45dddcac9e"
+    },
+    "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+    "callback": "home resumed"
+  },
+  "rentz-EN-1.0": {
+    "status": "PASS",
+    "scale": "1.0",
+    "home": {
+      "status": "PASS",
+      "reusedOriginal": true,
+      "text": "New game",
+      "bounds": [
+        50,
+        432,
+        670,
+        540
+      ],
+      "initialBounds": [
+        50,
+        432,
+        670,
+        540
+      ],
+      "png": "rentz-EN-1.0-home.png",
+      "xml": "rentz-EN-1.0-home.xml",
+      "pngSha256": "59439022dbebe13c34a8c494f4d78df23f3c221b5b3fc25c2b9d9a964e2e8124",
+      "xmlSha256": "c32c0124061786182a1cf3fb31e0f70b8ed8094d7458732444809b37799330cc"
+    },
+    "setup": {
+      "status": "PASS",
+      "text": "Start game",
+      "bounds": [
+        50,
+        651,
+        670,
+        759
+      ],
+      "initialBounds": [
+        50,
+        651,
+        670,
+        759
+      ],
+      "swipes": 0,
+      "png": "rentz-EN-1.0-setup.png",
+      "xml": "rentz-EN-1.0-setup.xml",
+      "pngSha256": "b5a7795ab53e9dc7cc5d3986caf5cc670485b3c4afaf2244166043568d4a3213",
+      "xmlSha256": "ab7956cf51970cd5c9b0f27a53659982b9b0aaa86a37676f304740aa90684c86"
+    },
+    "score": {
+      "status": "PASS",
+      "text": "Main menu",
+      "bounds": [
+        50,
+        1032,
+        670,
+        1140
+      ],
+      "initialBounds": [],
+      "swipes": 1,
+      "png": "rentz-EN-1.0-score.png",
+      "xml": "rentz-EN-1.0-score.xml",
+      "pngSha256": "5aaff88fe8134f3e4fc87d36868435ec408b482615aafa2cc584d52e66b250f7",
+      "xmlSha256": "4e7d2a98e41e557d9bb0e676d53d546cfe817df241a2666326546863ea98b87f"
+    },
+    "callback": "home resumed"
+  },
+  "rentz-EN-1.3": {
+    "status": "PASS",
+    "scale": "1.3",
+    "home": {
+      "status": "PASS",
+      "reusedOriginal": true,
+      "text": "New game",
+      "bounds": [
+        50,
+        454,
+        670,
+        562
+      ],
+      "initialBounds": [
+        50,
+        454,
+        670,
+        562
+      ],
+      "png": "rentz-EN-1.3-home.png",
+      "xml": "rentz-EN-1.3-home.xml",
+      "pngSha256": "7e6483189fe03467490c978b8f5856ed4803091fef202927e8365a2a3cc8bf8a",
+      "xmlSha256": "7c94e9cca081c9e79933bce169cda31bd55de52bf1ec1a9409f0c3f776a0d884"
+    },
+    "setup": {
+      "status": "PASS",
+      "text": "Start game",
+      "bounds": [
+        50,
+        686,
+        670,
+        794
+      ],
+      "initialBounds": [
+        50,
+        686,
+        670,
+        794
+      ],
+      "swipes": 0,
+      "png": "rentz-EN-1.3-setup.png",
+      "xml": "rentz-EN-1.3-setup.xml",
+      "pngSha256": "f092b0f348096900171ae6379e32872da1f39f5d3c826ca6f82cd1e19fc93895",
+      "xmlSha256": "12bb40ac40f2110a68e83023a298abdbf7e994065ad720018339b3462e65bbfb"
+    },
+    "score": {
+      "status": "PASS",
+      "text": "Main menu",
+      "bounds": [
+        50,
+        1032,
+        670,
+        1140
+      ],
+      "initialBounds": [],
+      "swipes": 1,
+      "png": "rentz-EN-1.3-score.png",
+      "xml": "rentz-EN-1.3-score.xml",
+      "pngSha256": "c95ebbc754ab41a29f4106445cf90d3aec17fe6295c25271ece14b48e9ac6059",
+      "xmlSha256": "15de67bc3904bbd5387d72b4d729872ba1bbcd8512676af55ff95f99946fe98e"
+    },
+    "callback": "home resumed"
+  },
+  "rentz-RO-1.0": {
+    "status": "PASS",
+    "scale": "1.0",
+    "home": {
+      "status": "PASS",
+      "reusedOriginal": true,
+      "text": "Partidă nouă",
+      "bounds": [
+        50,
+        432,
+        670,
+        540
+      ],
+      "initialBounds": [
+        50,
+        432,
+        670,
+        540
+      ],
+      "png": "rentz-RO-1.0-home.png",
+      "xml": "rentz-RO-1.0-home.xml",
+      "pngSha256": "7e684e3af7984e5d79316a0e01a2dcfae5a0375875c2a66a208c6d92907f9905",
+      "xmlSha256": "887fb3787f565aa466a520dfe1bf5d3ed1f77f82cd44b88c9ed10acf8585ac73"
+    },
+    "setup": {
+      "status": "PASS",
+      "text": "Începe partida",
+      "bounds": [
+        50,
+        651,
+        670,
+        759
+      ],
+      "initialBounds": [
+        50,
+        651,
+        670,
+        759
+      ],
+      "swipes": 0,
+      "png": "rentz-RO-1.0-setup.png",
+      "xml": "rentz-RO-1.0-setup.xml",
+      "pngSha256": "e306a680f4b2d82a5eae500ad4a241b633b90e90cc7389696d8ad6ab7c729b01",
+      "xmlSha256": "891f9068ff55d98a1bbc6c1f5bd4c626fe04cd48f2885052daf2062c76033d98"
+    },
+    "score": {
+      "status": "PASS",
+      "text": "Meniu principal",
+      "bounds": [
+        50,
+        1032,
+        670,
+        1140
+      ],
+      "initialBounds": [],
+      "swipes": 1,
+      "png": "rentz-RO-1.0-score.png",
+      "xml": "rentz-RO-1.0-score.xml",
+      "pngSha256": "0206cb3bf32d664ea042c70ff1a822197a8c65a9be744c7303759177113528e9",
+      "xmlSha256": "1022fd5ffead410f1d830167972a171f580b0120a657c2875f30429c499eda59"
+    },
+    "callback": "home resumed"
+  },
+  "rentz-RO-1.3": {
+    "status": "PASS",
+    "scale": "1.3",
+    "home": {
+      "status": "PASS",
+      "reusedOriginal": true,
+      "text": "Partidă nouă",
+      "bounds": [
+        50,
+        454,
+        670,
+        562
+      ],
+      "initialBounds": [
+        50,
+        454,
+        670,
+        562
+      ],
+      "png": "rentz-RO-1.3-home.png",
+      "xml": "rentz-RO-1.3-home.xml",
+      "pngSha256": "29f4d327c178cecf831a15a484f86e83f2e887ca26add62ac66dd0703dfdb86c",
+      "xmlSha256": "fd9e072ec1a0636789e4948cd85c6de57f33feb75c313184480df4182628ae32"
+    },
+    "setup": {
+      "status": "PASS",
+      "text": "Începe partida",
+      "bounds": [
+        50,
+        686,
+        670,
+        794
+      ],
+      "initialBounds": [
+        50,
+        686,
+        670,
+        794
+      ],
+      "swipes": 0,
+      "png": "rentz-RO-1.3-setup.png",
+      "xml": "rentz-RO-1.3-setup.xml",
+      "pngSha256": "51d86f29c2c1fd5d8ff2948e57a39d9a84e8c87a854ea42708702ba349e56858",
+      "xmlSha256": "52070b1185d95620ae36c338c38ce6f85004c2adce9c91c41994c5da460bd6f5"
+    },
+    "score": {
+      "status": "PASS",
+      "text": "Meniu principal",
+      "bounds": [
+        50,
+        1032,
+        670,
+        1140
+      ],
+      "initialBounds": [],
+      "swipes": 1,
+      "png": "rentz-RO-1.3-score.png",
+      "xml": "rentz-RO-1.3-score.xml",
+      "pngSha256": "2120991476ed01650f70068adba3c39670f4e09780eb2510d40d2d06e2848f8d",
+      "xmlSha256": "710d3b2c09fe5635cddc51d8fa1e28341e6fe37cc04fe7e8514e388d0ad58272"
+    },
+    "callback": "home resumed"
+  }
+}

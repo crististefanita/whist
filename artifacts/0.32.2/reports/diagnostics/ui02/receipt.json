@@ -1,0 +1,828 @@
+{
+  "status": "PASS",
+  "device": "Android API 28",
+  "profile": "720x1280@360",
+  "whistSha256": "13bb58fbef700d2703f58b9480cd2a0b1b54818cf7a421ffd435e91d96fd3d2e",
+  "rentzSha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+  "observed": 8,
+  "passed": 8,
+  "assets": [
+    {
+      "path": "whist-EN-1.0-home-initial.png",
+      "sha256": "586cbe4af53b109ccf4e8416217166df55d97ce27e3385f5f056f110cf72bada",
+      "bytes": 312107,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.0-home-initial.xml",
+      "sha256": "97da8a7d747a7a76426cc42fa20b352b3eee1bb80656073a9f556a2493983131",
+      "bytes": 6415
+    },
+    {
+      "path": "whist-EN-1.0-home.png",
+      "sha256": "586cbe4af53b109ccf4e8416217166df55d97ce27e3385f5f056f110cf72bada",
+      "bytes": 312107,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.0-home.xml",
+      "sha256": "97da8a7d747a7a76426cc42fa20b352b3eee1bb80656073a9f556a2493983131",
+      "bytes": 6415
+    },
+    {
+      "path": "whist-EN-1.0-score-initial.png",
+      "sha256": "6af277a26647b799a47fc421d836b02bccf5615f6db9f43467f6ab79d6a7c539",
+      "bytes": 195328,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.0-score-initial.xml",
+      "sha256": "b545bc314e3440e3ea264c5a592156575656579e8ee768a799cf92cdd5bb2754",
+      "bytes": 15960
+    },
+    {
+      "path": "whist-EN-1.0-score.png",
+      "sha256": "d3168fe2348f3ec9196f32eee57b49f5c282cba22a84b9035e98b8bd2363c6bd",
+      "bytes": 185435,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.0-score.xml",
+      "sha256": "327190f51a913ef909f5b107edf5526f4790aec4635afc0bd64c4303b074f965",
+      "bytes": 15636
+    },
+    {
+      "path": "whist-EN-1.0-setup-initial.png",
+      "sha256": "ce65a1a069f24f4611c59c51518000fc3e4df5d181dfc7f7e7d461446a81a1cd",
+      "bytes": 166660,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.0-setup-initial.xml",
+      "sha256": "2930d5a2a3495fe92d415f70e41911afa7eb621eb0a47d366c6935c08990e855",
+      "bytes": 8397
+    },
+    {
+      "path": "whist-EN-1.0-setup.png",
+      "sha256": "a9459d6808a5772556cced5eb807819479ae15d4e20d4bb35347e69d1ed7bf05",
+      "bytes": 165988,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.0-setup.xml",
+      "sha256": "2930d5a2a3495fe92d415f70e41911afa7eb621eb0a47d366c6935c08990e855",
+      "bytes": 8397
+    },
+    {
+      "path": "whist-EN-1.3-home-initial.png",
+      "sha256": "70fae8407fdb7a77b035f24277d30231cb7acc15b2a93b202ab520341bf05004",
+      "bytes": 330633,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.3-home-initial.xml",
+      "sha256": "92e8697f1aca21265afb79516a90bc9db833ae22b5ad474bcd418ae6419da172",
+      "bytes": 6415
+    },
+    {
+      "path": "whist-EN-1.3-home.png",
+      "sha256": "d04617f956d86d6e84f876999d03278c67d4a6f175213218b2d1da07c6ff7701",
+      "bytes": 240562,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.3-home.xml",
+      "sha256": "92e8697f1aca21265afb79516a90bc9db833ae22b5ad474bcd418ae6419da172",
+      "bytes": 6415
+    },
+    {
+      "path": "whist-EN-1.3-score-initial.png",
+      "sha256": "1c1ab672ae839ca240b50a286f54fd0f9da9d2906535f1dc55f502d2cf955e8d",
+      "bytes": 229827,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.3-score-initial.xml",
+      "sha256": "0c83e00cf86370a5832cb8cdd25689eb794d01da726660ab3184c14623d5aef9",
+      "bytes": 15617
+    },
+    {
+      "path": "whist-EN-1.3-score.png",
+      "sha256": "3744a2b20b87127edbd32fc87e16c540a66972f9a0e8166dfd7d98a841220805",
+      "bytes": 209306,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.3-score.xml",
+      "sha256": "a466d3440e4ff7916083b73ff768f0094b13390f3ae80cd87a4f4e00a4da4c69",
+      "bytes": 15634
+    },
+    {
+      "path": "whist-EN-1.3-setup-initial.png",
+      "sha256": "3c4b383c21bd8cfbf3a6c3654f9e1c535612dac1460101ca4e61f5c1c4d5fb42",
+      "bytes": 192302,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.3-setup-initial.xml",
+      "sha256": "c63c763f65384cb7d9e7870ef31b128a4c1b10037b487c64c08de5ce9300e3c1",
+      "bytes": 8397
+    },
+    {
+      "path": "whist-EN-1.3-setup.png",
+      "sha256": "3c4b383c21bd8cfbf3a6c3654f9e1c535612dac1460101ca4e61f5c1c4d5fb42",
+      "bytes": 192302,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-EN-1.3-setup.xml",
+      "sha256": "c63c763f65384cb7d9e7870ef31b128a4c1b10037b487c64c08de5ce9300e3c1",
+      "bytes": 8397
+    },
+    {
+      "path": "whist-RO-1.0-home-initial.png",
+      "sha256": "6174204724338d3ee2bd217fe5f7ed4bad852f3cb12cbb16cafab17694e931a2",
+      "bytes": 302426,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.0-home-initial.xml",
+      "sha256": "1f06e4680537a4449f37753245711b528d55ef6faac05687c92e48a147562749",
+      "bytes": 6435
+    },
+    {
+      "path": "whist-RO-1.0-home.png",
+      "sha256": "c1ba6b4d8a46652211058124cf8693e1327605b799b72671e64455fc62fb14b5",
+      "bytes": 246630,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.0-home.xml",
+      "sha256": "1f06e4680537a4449f37753245711b528d55ef6faac05687c92e48a147562749",
+      "bytes": 6435
+    },
+    {
+      "path": "whist-RO-1.0-score-initial.png",
+      "sha256": "c806984a70cf48849c8167cddf2fd05838197204467644fda404d5213d087425",
+      "bytes": 203121,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.0-score-initial.xml",
+      "sha256": "c8546f355e48ebaeffd2092197e5ff76ba8ac23f0ea53d3410f27a1878af7d69",
+      "bytes": 16148
+    },
+    {
+      "path": "whist-RO-1.0-score.png",
+      "sha256": "b00a6ca10094aaa5759c39997cdd882f692043e7bc22ed26f6b4575de8037b7e",
+      "bytes": 190869,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.0-score.xml",
+      "sha256": "d0277f6768d79947678aa04744de55823ed711749b38c950f82c2d70678abfa2",
+      "bytes": 15831
+    },
+    {
+      "path": "whist-RO-1.0-setup-initial.png",
+      "sha256": "f5be8bebfc01d4e0dd7c3f43f7ea6293e9582724bad419c3df9d8caf2d6016af",
+      "bytes": 172834,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.0-setup-initial.xml",
+      "sha256": "a6e57e2ae66a927c24781b990799f270b4f9fd837d17bb2fa9896e8c4bd890a5",
+      "bytes": 8439
+    },
+    {
+      "path": "whist-RO-1.0-setup.png",
+      "sha256": "f5be8bebfc01d4e0dd7c3f43f7ea6293e9582724bad419c3df9d8caf2d6016af",
+      "bytes": 172834,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.0-setup.xml",
+      "sha256": "a6e57e2ae66a927c24781b990799f270b4f9fd837d17bb2fa9896e8c4bd890a5",
+      "bytes": 8439
+    },
+    {
+      "path": "whist-RO-1.3-home-initial.png",
+      "sha256": "075cf0abf74ea5e7ee2a91d9de848fed665437d89b9baad0e30cef58b72ce06f",
+      "bytes": 310137,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.3-home-initial.xml",
+      "sha256": "5c77723d910b7a3a37e9a2af7ad41c40ae8cbf2d603f95c48a3266b010b29efa",
+      "bytes": 6435
+    },
+    {
+      "path": "whist-RO-1.3-home.png",
+      "sha256": "f828cfbb812392166ed298d95a0e4526e594710e9bc0b54a6abf76a368dce76f",
+      "bytes": 310325,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.3-home.xml",
+      "sha256": "5c77723d910b7a3a37e9a2af7ad41c40ae8cbf2d603f95c48a3266b010b29efa",
+      "bytes": 6435
+    },
+    {
+      "path": "whist-RO-1.3-score-initial.png",
+      "sha256": "e535ea1db2b8c4ff790d2355d0e5e752bbb734f42784ba100361013a7b8cdda9",
+      "bytes": 240579,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.3-score-initial.xml",
+      "sha256": "f6e9be0f6c67474ab03322a43bea8f8bafa3ba321750a6a248592827a41d0fb9",
+      "bytes": 15795
+    },
+    {
+      "path": "whist-RO-1.3-score.png",
+      "sha256": "5dd2cc6b4246fe230efe4a07770e235d17da4820ae937c31dd8c842598bfc245",
+      "bytes": 218551,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.3-score.xml",
+      "sha256": "c035fbb14fc999cbbe0cc8d92a9f9c5d71d347f4155831c407b29e45dddcac9e",
+      "bytes": 15829
+    },
+    {
+      "path": "whist-RO-1.3-setup-initial.png",
+      "sha256": "5a8fa82cbf0292554f43995f08fe35497d9319a9da0027c13eabf9d9748ac0cc",
+      "bytes": 204368,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.3-setup-initial.xml",
+      "sha256": "c652eda5c2e4dfb2398594d07fd583134ed0cab13fffe8dc14c53be80ddd7342",
+      "bytes": 8439
+    },
+    {
+      "path": "whist-RO-1.3-setup.png",
+      "sha256": "c41f7f80a90228cc99a6228ad7ab6f1b570453bce7ddc54e63ba878b5e12cd31",
+      "bytes": 204858,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "whist-RO-1.3-setup.xml",
+      "sha256": "c652eda5c2e4dfb2398594d07fd583134ed0cab13fffe8dc14c53be80ddd7342",
+      "bytes": 8439
+    },
+    {
+      "path": "rentz-EN-1.0-home-initial.png",
+      "sha256": "5ffde15b45e0cc049f86171f93d05cf05147ad972698ecbe293e3d11d02da2e9",
+      "bytes": 251111,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.0-home-initial.xml",
+      "sha256": "c32c0124061786182a1cf3fb31e0f70b8ed8094d7458732444809b37799330cc",
+      "bytes": 6085
+    },
+    {
+      "path": "rentz-EN-1.0-home.png",
+      "sha256": "59439022dbebe13c34a8c494f4d78df23f3c221b5b3fc25c2b9d9a964e2e8124",
+      "bytes": 164914,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.0-home.xml",
+      "sha256": "c32c0124061786182a1cf3fb31e0f70b8ed8094d7458732444809b37799330cc",
+      "bytes": 6085
+    },
+    {
+      "path": "rentz-EN-1.0-score-initial.png",
+      "sha256": "7749383b166962caa699b55a5a398dce4ac853baf67114d6c2bab02705b36fbe",
+      "bytes": 183368,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.0-score-initial.xml",
+      "sha256": "f205b1e8c4968e30c03f9cb40c85b7000751bfb46f0cf7c13679a05d45697f1a",
+      "bytes": 13652
+    },
+    {
+      "path": "rentz-EN-1.0-score.png",
+      "sha256": "5aaff88fe8134f3e4fc87d36868435ec408b482615aafa2cc584d52e66b250f7",
+      "bytes": 174354,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.0-score.xml",
+      "sha256": "4e7d2a98e41e557d9bb0e676d53d546cfe817df241a2666326546863ea98b87f",
+      "bytes": 13331
+    },
+    {
+      "path": "rentz-EN-1.0-setup-initial.png",
+      "sha256": "fb183d9181bcd2b49913c94da3e8acee1dfb7af8874ff81bf5f99c81e91779a8",
+      "bytes": 241492,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.0-setup-initial.xml",
+      "sha256": "ab7956cf51970cd5c9b0f27a53659982b9b0aaa86a37676f304740aa90684c86",
+      "bytes": 7735
+    },
+    {
+      "path": "rentz-EN-1.0-setup.png",
+      "sha256": "b5a7795ab53e9dc7cc5d3986caf5cc670485b3c4afaf2244166043568d4a3213",
+      "bytes": 163496,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.0-setup.xml",
+      "sha256": "ab7956cf51970cd5c9b0f27a53659982b9b0aaa86a37676f304740aa90684c86",
+      "bytes": 7735
+    },
+    {
+      "path": "rentz-EN-1.3-home-initial.png",
+      "sha256": "17298595aa09a1a2b3db14a8419a4ea19cd40ed620d6f9a8ff34c4879dbf6f21",
+      "bytes": 285159,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.3-home-initial.xml",
+      "sha256": "7c94e9cca081c9e79933bce169cda31bd55de52bf1ec1a9409f0c3f776a0d884",
+      "bytes": 6085
+    },
+    {
+      "path": "rentz-EN-1.3-home.png",
+      "sha256": "7e6483189fe03467490c978b8f5856ed4803091fef202927e8365a2a3cc8bf8a",
+      "bytes": 194285,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.3-home.xml",
+      "sha256": "7c94e9cca081c9e79933bce169cda31bd55de52bf1ec1a9409f0c3f776a0d884",
+      "bytes": 6085
+    },
+    {
+      "path": "rentz-EN-1.3-score-initial.png",
+      "sha256": "bb762de97603ec1ff374c29ca99492ebf53ffff94759b32de078425690b3c770",
+      "bytes": 196918,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.3-score-initial.xml",
+      "sha256": "967d7306e682916158578a77d16256068250d70649ffd431ac7debd9dcbab617",
+      "bytes": 13654
+    },
+    {
+      "path": "rentz-EN-1.3-score.png",
+      "sha256": "c95ebbc754ab41a29f4106445cf90d3aec17fe6295c25271ece14b48e9ac6059",
+      "bytes": 202923,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.3-score.xml",
+      "sha256": "15de67bc3904bbd5387d72b4d729872ba1bbcd8512676af55ff95f99946fe98e",
+      "bytes": 13326
+    },
+    {
+      "path": "rentz-EN-1.3-setup-initial.png",
+      "sha256": "f092b0f348096900171ae6379e32872da1f39f5d3c826ca6f82cd1e19fc93895",
+      "bytes": 186450,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.3-setup-initial.xml",
+      "sha256": "12bb40ac40f2110a68e83023a298abdbf7e994065ad720018339b3462e65bbfb",
+      "bytes": 7735
+    },
+    {
+      "path": "rentz-EN-1.3-setup.png",
+      "sha256": "f092b0f348096900171ae6379e32872da1f39f5d3c826ca6f82cd1e19fc93895",
+      "bytes": 186450,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-EN-1.3-setup.xml",
+      "sha256": "12bb40ac40f2110a68e83023a298abdbf7e994065ad720018339b3462e65bbfb",
+      "bytes": 7735
+    },
+    {
+      "path": "rentz-RO-1.0-home-initial.png",
+      "sha256": "7e684e3af7984e5d79316a0e01a2dcfae5a0375875c2a66a208c6d92907f9905",
+      "bytes": 160400,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.0-home-initial.xml",
+      "sha256": "887fb3787f565aa466a520dfe1bf5d3ed1f77f82cd44b88c9ed10acf8585ac73",
+      "bytes": 6111
+    },
+    {
+      "path": "rentz-RO-1.0-home.png",
+      "sha256": "7e684e3af7984e5d79316a0e01a2dcfae5a0375875c2a66a208c6d92907f9905",
+      "bytes": 160400,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.0-home.xml",
+      "sha256": "887fb3787f565aa466a520dfe1bf5d3ed1f77f82cd44b88c9ed10acf8585ac73",
+      "bytes": 6111
+    },
+    {
+      "path": "rentz-RO-1.0-score-initial.png",
+      "sha256": "b605a05d763e9e12d0c6c1345689bd52b1b8aa5a501167614d8979c42ade7fa9",
+      "bytes": 190983,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.0-score-initial.xml",
+      "sha256": "d8db0c0d93c8305ef6d241e1818bd0d9fe0c79879d4c270404054f42ef14d7be",
+      "bytes": 13703
+    },
+    {
+      "path": "rentz-RO-1.0-score.png",
+      "sha256": "0206cb3bf32d664ea042c70ff1a822197a8c65a9be744c7303759177113528e9",
+      "bytes": 282636,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.0-score.xml",
+      "sha256": "1022fd5ffead410f1d830167972a171f580b0120a657c2875f30429c499eda59",
+      "bytes": 13384
+    },
+    {
+      "path": "rentz-RO-1.0-setup-initial.png",
+      "sha256": "e306a680f4b2d82a5eae500ad4a241b633b90e90cc7389696d8ad6ab7c729b01",
+      "bytes": 157225,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.0-setup-initial.xml",
+      "sha256": "891f9068ff55d98a1bbc6c1f5bd4c626fe04cd48f2885052daf2062c76033d98",
+      "bytes": 7756
+    },
+    {
+      "path": "rentz-RO-1.0-setup.png",
+      "sha256": "e306a680f4b2d82a5eae500ad4a241b633b90e90cc7389696d8ad6ab7c729b01",
+      "bytes": 157225,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.0-setup.xml",
+      "sha256": "891f9068ff55d98a1bbc6c1f5bd4c626fe04cd48f2885052daf2062c76033d98",
+      "bytes": 7756
+    },
+    {
+      "path": "rentz-RO-1.3-home-initial.png",
+      "sha256": "6377d66863de2cd47cfa7c304f1fb4c05fbd8920f184f6d9745a570fb09ad272",
+      "bytes": 276464,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.3-home-initial.xml",
+      "sha256": "fd9e072ec1a0636789e4948cd85c6de57f33feb75c313184480df4182628ae32",
+      "bytes": 6110
+    },
+    {
+      "path": "rentz-RO-1.3-home.png",
+      "sha256": "29f4d327c178cecf831a15a484f86e83f2e887ca26add62ac66dd0703dfdb86c",
+      "bytes": 187563,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.3-home.xml",
+      "sha256": "fd9e072ec1a0636789e4948cd85c6de57f33feb75c313184480df4182628ae32",
+      "bytes": 6110
+    },
+    {
+      "path": "rentz-RO-1.3-score-initial.png",
+      "sha256": "6f1ee9b8e91ea536f55f93ff6da6e5296ed480d45ef992c266c3dba25e4b89dc",
+      "bytes": 210777,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.3-score-initial.xml",
+      "sha256": "2d278ee20efa68d0e8047d9098593a834e46cc72b48f284750813b7191d43904",
+      "bytes": 13705
+    },
+    {
+      "path": "rentz-RO-1.3-score.png",
+      "sha256": "2120991476ed01650f70068adba3c39670f4e09780eb2510d40d2d06e2848f8d",
+      "bytes": 218342,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.3-score.xml",
+      "sha256": "710d3b2c09fe5635cddc51d8fa1e28341e6fe37cc04fe7e8514e388d0ad58272",
+      "bytes": 13379
+    },
+    {
+      "path": "rentz-RO-1.3-setup-initial.png",
+      "sha256": "30cb04fd51740a9d35c8933daccf8e9a61e431ad2852f655f184be5f4af8ab3e",
+      "bytes": 180307,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.3-setup-initial.xml",
+      "sha256": "52070b1185d95620ae36c338c38ce6f85004c2adce9c91c41994c5da460bd6f5",
+      "bytes": 7756
+    },
+    {
+      "path": "rentz-RO-1.3-setup.png",
+      "sha256": "51d86f29c2c1fd5d8ff2948e57a39d9a84e8c87a854ea42708702ba349e56858",
+      "bytes": 180652,
+      "raster": {
+        "width": 1080,
+        "height": 1920,
+        "logicalWidth": 720,
+        "logicalHeight": 1280,
+        "rasterScale": 1.5
+      }
+    },
+    {
+      "path": "rentz-RO-1.3-setup.xml",
+      "sha256": "52070b1185d95620ae36c338c38ce6f85004c2adce9c91c41994c5da460bd6f5",
+      "bytes": 7756
+    }
+  ],
+  "originalObservations": "observations.json"
+}

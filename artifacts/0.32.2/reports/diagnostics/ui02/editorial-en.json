@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "sourceCommit": "1f33e071da57a790f3d0d5c88ef0bee5d77c8031",
+  "files": [
+    {
+      "path": "docs/feedback/README.md",
+      "sha256": "4c56b9b74888efacfaa6b543c6cf9878d85287227112865df091dae2f2f0e975"
+    },
+    {
+      "path": "docs/feedback/platform/ATF_CardUi_Extraction.md",
+      "sha256": "db3f3ca706b6cfe7f2b8c81157ff43fcb1eaff713eac08d29a013fbad8338f0b"
+    },
+    {
+      "path": "docs/platform/ATF_BrowserPresentation.md",
+      "sha256": "d1b7d73a1874271ef5a477443e780dfdfd79c66657d9c3ce88fcdc9c8258b3c9"
+    }
+  ],
+  "lint": {
+    "diagnostics": [],
+    "schemaVersion": 1,
+    "files": [
+      "docs/feedback/README.md",
+      "docs/feedback/platform/ATF_CardUi_Extraction.md",
+      "docs/platform/ATF_BrowserPresentation.md"
+    ],
+    "status": "PASS"
+  }
+}

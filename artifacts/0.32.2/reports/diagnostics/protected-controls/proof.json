@@ -1,0 +1,22 @@
+{
+  "schemaVersion" : 1,
+  "kind" : "ATF_TEST_CHANGE_PROOF",
+  "identity" : {
+    "id" : "WHIST-0322-COORDINATORS-EN",
+    "base" : "84d4a195f69cf1ff8a28524c558fb2e95568345c",
+    "commit" : "d3fb7d3ff462cc78241cd7b3d14c9258d22f6e86",
+    "diffSha256" : "ea68d0bf87a3a39ed2650f23935b9d6ae5f7a6a325882ae8ffa053ce1a3e0b1c"
+  },
+  "positive" : [ {
+    "selector" : "atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification",
+    "verdict" : "PASS"
+  }, {
+    "selector" : "atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses",
+    "verdict" : "PASS"
+  } ],
+  "negative" : [ {
+    "selector" : "atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest#rejectsTamperedOrForeignRecoveryBeforeCommands",
+    "verdict" : "PASS"
+  } ],
+  "reportSha256" : "79165d80b77e884d0dd7a611ec48b45edcb74486518ab4b434fb1eee40a0ec19"
+}
