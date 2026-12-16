@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "releaseVersion": "0.32.1",
+  "channel": "TEST",
+  "changeRisk": "maintenanceOrRefactor",
+  "declaredPlatforms": [
+    "android"
+  ],
+  "componentGroups": [
+    "atf-validation",
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "release-tools",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "userFlowChanged": false,
+  "scope": {
+    "baselineVersion": "0.32.0",
+    "baselineCommit": "9d1e68e7adc332b72018cacfe8c5ca2fb4c941b0",
+    "baselineFingerprint": "00df7c9b6fbeb5bdc06bf038343a88696463e83ca0857cb06d6b536b45d73c18",
+    "candidateFingerprint": "7f81a223a94be34932b938fa35ef10d7963a3e961691e261899ef7192bcccb10"
+  },
+  "e2e": {
+    "status": "NOT_APPLICABLE",
+    "rationale": "The Android runtime changed only in version metadata. The APK and Chrome paired screen evidence is included separately.",
+    "executionProfile": {
+      "api": 28,
+      "displayProfile": "1080x1920@440",
+      "responsiveProfiles": "720x1280@360,1080x1920@440"
+    }
+  }
+}

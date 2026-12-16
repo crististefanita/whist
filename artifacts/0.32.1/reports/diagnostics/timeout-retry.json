@@ -1,0 +1,10 @@
+{
+  "sameSource": true,
+  "cause": "Child process exceeded PT30S",
+  "priorPassed": 153,
+  "nextInvocation": "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest]/[method:validatorAndEditorialDiffsExcludeUnaffectedUiAndReporting(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]",
+  "originalCheckpointSha256": "30a4d8c18203342c940824f533ac659ba8003644272ca4fcf1c9b03150040d90",
+  "finalPassed": 154,
+  "executed": 1,
+  "reused": 153
+}

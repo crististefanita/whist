@@ -1,0 +1,238 @@
+[
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:dropdownAndScoreTypographyPreserveNativeFactsAndCommandBindings(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "atf-ui-browser/pages/WhistRecordsFixture.java",
+      "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+      "atf-ui-browser/pages/verify-records.mjs",
+      "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+      "atf-ui-browser/src/main/web/table.mjs",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java"
+    ]
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:minimalFlowsReconcileHandsAndRejectMatricesOrExcessiveCaptures(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "REUSE_PASS",
+    "changed": []
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:preparedAndLiveSeatsShareIntrinsicHeightWithoutBottomAnchorStretch(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "atf-ui-browser/pages/WhistRecordsFixture.java",
+      "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+      "atf-ui-browser/pages/verify-records.mjs",
+      "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+      "atf-ui-browser/src/main/web/table.mjs",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java"
+    ]
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:portableMenuRolesPreserveBothAdapterBaselines(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "atf-ui-browser/pages/WhistRecordsFixture.java",
+      "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+      "atf-ui-browser/pages/verify-records.mjs",
+      "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+      "atf-ui-browser/src/main/web/table.mjs",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java"
+    ]
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:surfaceLifecycleRejectsInvalidPagesAndCallbacksAfterDisposal(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "REUSE_PASS",
+    "changed": []
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:adaptiveWebMenusKeepTextIndependentOfTheUsableViewport(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "atf-ui-browser/pages/WhistRecordsFixture.java",
+      "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+      "atf-ui-browser/pages/verify-records.mjs",
+      "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+      "atf-ui-browser/src/main/web/table.mjs",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java"
+    ]
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:everySeatAndLegalDealShareOneNativeWebPhaseContract(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "atf-ui-browser/pages/WhistRecordsFixture.java",
+      "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+      "atf-ui-browser/pages/verify-records.mjs",
+      "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+      "atf-ui-browser/src/main/web/table.mjs",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java"
+    ]
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "atf-ui-browser/pages/WhistRecordsFixture.java",
+      "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+      "atf-ui-browser/pages/verify-records.mjs",
+      "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+      "atf-ui-browser/src/main/web/table.mjs",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java"
+    ]
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:nativeContentMeasurementsRejectClippingAndLateOwners(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "REUSE_PASS",
+    "changed": []
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:mountedCardsAndLayoutOwnersSurvivePhaseAndActorChanges(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "atf-ui-browser/pages/WhistRecordsFixture.java",
+      "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+      "atf-ui-browser/pages/verify-records.mjs",
+      "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+      "atf-ui-browser/src/main/web/table.mjs",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java"
+    ]
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:sharedPhaseOracleRejectsEveryDisplacedOrMissingSeat(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "atf-ui-browser/pages/WhistRecordsFixture.java",
+      "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+      "atf-ui-browser/pages/verify-records.mjs",
+      "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+      "atf-ui-browser/src/main/web/table.mjs",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java"
+    ]
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:individualDepositsKeepOrderedBeforeAfterComparisons(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "atf-ui-browser/pages/WhistRecordsFixture.java",
+      "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+      "atf-ui-browser/pages/verify-records.mjs",
+      "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+      "atf-ui-browser/src/main/web/table.mjs",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java"
+    ]
+  },
+  {
+    "collection": "atf-tests-android",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:deliveredSiteModulesAndFontsAreAdmittedBeforeBrowserStartup(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "atf-ui-browser/pages/WhistRecordsFixture.java",
+      "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+      "atf-ui-browser/pages/verify-records.mjs",
+      "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+      "atf-ui-browser/src/main/web/table.mjs",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+      "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java"
+    ]
+  },
+  {
+    "collection": "atf-tests-documentation",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest]/[method:aMissingModuleAChangedScopeAndAnInvertedEdgeAreRejected()]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "README.md",
+      "pom.xml"
+    ]
+  },
+  {
+    "collection": "atf-tests-documentation",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest]/[method:thePublishedApkIsFollowedByTheArchitectureMap()]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "README.md"
+    ]
+  },
+  {
+    "collection": "atf-tests-documentation",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest]/[method:rootMapMatchesTheBuildDeclarations()]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "README.md",
+      "pom.xml"
+    ]
+  },
+  {
+    "collection": "atf-tests-documentation",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest]/[method:mainGameSectionUsesTheSharedBrowserActionLabel()]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "README.md"
+    ]
+  },
+  {
+    "collection": "atf-tests-documentation",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:theGuideCannotHideMissingDuplicateOrIncorrectLevels()]",
+    "decision": "REUSE_PASS",
+    "changed": []
+  },
+  {
+    "collection": "atf-tests-documentation",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:releaseToolsIsIncludedAsAnExecutableMavenOwner()]",
+    "decision": "REUSE_PASS",
+    "changed": []
+  },
+  {
+    "collection": "atf-tests-documentation",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.TestLayerGovernanceTest]/[method:theGuideMapsEveryGovernedSourceModuleWithoutClaimingBinarySourceSuites()]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "pom.xml"
+    ]
+  },
+  {
+    "collection": "atf-tests-documentation",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest()]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "docs/feedback/README.md"
+    ]
+  },
+  {
+    "collection": "atf-tests-documentation",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.DocumentationPolicyGovernanceTest]/[method:capabilityEvidenceFollowsNativeTestLevelsAndCollections()]",
+    "decision": "REUSE_PASS",
+    "changed": []
+  },
+  {
+    "collection": "atf-tests-documentation",
+    "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfDocumentationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.feedback.FeedbackIndexGovernanceTest]/[method:projectFeedbackIndexHasUniqueOrderedScoresAndExistingOwnerLinks(atf.android.evidence.component.ComponentInputs)]",
+    "decision": "RUN_AFFECTED",
+    "changed": [
+      "docs/feedback/ATF_Reporting.md",
+      "docs/feedback/README.md",
+      "docs/feedback/platform/ATF_UiBrowser.md"
+    ]
+  }
+]

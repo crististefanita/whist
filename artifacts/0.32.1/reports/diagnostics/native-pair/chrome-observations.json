@@ -1,0 +1,3700 @@
+{
+  "source": "candidate Pages on Android Chrome",
+  "version": {
+    "Android-Package": "com.android.chrome",
+    "Browser": "Chrome/101.0.4951.61",
+    "Protocol-Version": "1.3",
+    "User-Agent": "Mozilla/5.0 (Linux; Android 9; Android SDK built for x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.0.0 Mobile Safari/537.36",
+    "V8-Version": "10.1.124.12",
+    "WebKit-Version": "537.36 (@3b3633b32c491b4cba5fd7df3c7c0f628547cbcc)",
+    "webSocketDebuggerUrl": "ws://127.0.0.1:49370/devtools/browser"
+  },
+  "url": "http://192.168.56.101:8138/",
+  "observations": [
+    {
+      "status": "PASS",
+      "profile": "opening-ro-100",
+      "phase": "opening",
+      "expectedLanguage": "ro",
+      "requestedTextPercent": 100,
+      "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+      "fonts": [
+        true,
+        true
+      ],
+      "menu": {
+        "language": "ro",
+        "font": "16px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Numele tău: Probe",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 111.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Joc nou",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "16px",
+            "x": 22.045455932617188,
+            "y": 167.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reia partida",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "16px",
+            "x": 22.045455932617188,
+            "y": 223.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Clasamente",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 271.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Realizări",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 319.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reguli de joc",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 367.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "menuCapture": {
+        "path": "chrome-opening-ro-100-home.png",
+        "sha256": "77ab095e12cb599557d77b19b80afa14d1424496542bef5add994d640636dbc6"
+      },
+      "gameplay": {
+        "language": "ro",
+        "font": "16px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [
+          "bid:0",
+          "bid:1"
+        ],
+        "visible": [
+          {
+            "text": "Licitații depuse 1/4\nTotal licitat 0/1",
+            "label": null,
+            "className": "whist-bids",
+            "color": "rgb(194, 216, 199)",
+            "font": "11.7px",
+            "x": 68.04545593261719,
+            "y": 66,
+            "width": 248,
+            "height": 30,
+            "visible": true,
+            "scroll": {
+              "width": 248,
+              "height": 30,
+              "clientWidth": 248,
+              "clientHeight": 30
+            }
+          },
+          {
+            "text": "ProbeLicitat: —Levate: 0LICITEAZĂ",
+            "label": null,
+            "className": "seat south active",
+            "color": "rgb(41, 54, 46)",
+            "font": "16px",
+            "x": 152.0454559326172,
+            "y": 365.5,
+            "width": 88,
+            "height": 60,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 60,
+              "clientWidth": 88,
+              "clientHeight": 60
+            }
+          },
+          {
+            "text": "EvaLicitat: —Levate: 0LICITEAZĂ",
+            "label": null,
+            "className": "seat north-west",
+            "color": "rgb(211, 239, 226)",
+            "font": "16px",
+            "x": 20.045455932617188,
+            "y": 137.5,
+            "width": 88,
+            "height": 60,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 60,
+              "clientWidth": 88,
+              "clientHeight": 60
+            }
+          },
+          {
+            "text": "VladLicitat: —Levate: 0LICITEAZĂ",
+            "label": null,
+            "className": "seat north",
+            "color": "rgb(211, 239, 226)",
+            "font": "16px",
+            "x": 152.0454559326172,
+            "y": 134.5,
+            "width": 88,
+            "height": 60,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 60,
+              "clientWidth": 88,
+              "clientHeight": 60
+            }
+          },
+          {
+            "text": "TomaLicitat: 0Levate: 0LICITEAZĂ",
+            "label": null,
+            "className": "seat north-east",
+            "color": "rgb(211, 239, 226)",
+            "font": "16px",
+            "x": 285.04547119140625,
+            "y": 137.5,
+            "width": 88,
+            "height": 60,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 60,
+              "clientWidth": 88,
+              "clientHeight": 60
+            }
+          },
+          {
+            "text": "0",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "13px",
+            "x": 146.0454559326172,
+            "y": 227.5,
+            "width": 48,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 48,
+              "height": 48,
+              "clientWidth": 48,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "1",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "13px",
+            "x": 198.0454559326172,
+            "y": 227.5,
+            "width": 48,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 48,
+              "height": 48,
+              "clientWidth": 48,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "Licitează",
+            "label": null,
+            "className": "bid-submit",
+            "color": "rgb(245, 248, 240)",
+            "font": "13px",
+            "x": 136.5454559326172,
+            "y": 276.5,
+            "width": 119,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 119,
+              "height": 48,
+              "clientWidth": 119,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "7♠︎♠︎7♠︎",
+            "label": "7 de pică. Vizibilă la licitare",
+            "className": "card",
+            "color": "rgb(42, 53, 47)",
+            "font": "16px",
+            "face": "7♠",
+            "x": 165.0454559326172,
+            "y": 481.2727355957031,
+            "width": 63,
+            "height": 88,
+            "visible": true,
+            "scroll": {
+              "width": 61,
+              "height": 86,
+              "clientWidth": 61,
+              "clientHeight": 86
+            }
+          }
+        ]
+      },
+      "capture": {
+        "path": "chrome-opening-ro-100.png",
+        "sha256": "1008100f697983ecb119a665791901837bcdaf4ac0f80a4e8bed639f7a4c9536"
+      }
+    },
+    {
+      "status": "PASS",
+      "profile": "opening-ro-130",
+      "phase": "opening",
+      "expectedLanguage": "ro",
+      "requestedTextPercent": 130,
+      "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+      "fonts": [
+        true,
+        true
+      ],
+      "menu": {
+        "language": "ro",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Numele tău: Probe",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 120.45651245117188,
+            "width": 344.9380187988281,
+            "height": 47.44132995605469,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Joc nou",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 175.8047332763672,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reia partida",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 231.1529541015625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Clasamente",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 278.59429931640625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Realizări",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 326.03564453125,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reguli de joc",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 373.4769592285156,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "menuCapture": {
+        "path": "chrome-opening-ro-130-home.png",
+        "sha256": "b72d3ef71aa6c559ec3eb90a7d780a31d7f1b365ebc461af051bd00e16e7d5fc"
+      },
+      "gameplay": {
+        "language": "ro",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [
+          "bid:0",
+          "bid:1"
+        ],
+        "visible": [
+          {
+            "text": "Licitații depuse 1/4\nTotal licitat 0/1",
+            "label": null,
+            "className": "whist-bids",
+            "color": "rgb(194, 216, 199)",
+            "font": "15.21px",
+            "x": 68.04545593261719,
+            "y": 70.49432373046875,
+            "width": 248,
+            "height": 38.9886360168457,
+            "visible": true,
+            "scroll": {
+              "width": 248,
+              "height": 39,
+              "clientWidth": 248,
+              "clientHeight": 39
+            }
+          },
+          {
+            "text": "ProbeLicitat: —Levate: 0LICITEAZĂ",
+            "label": null,
+            "className": "seat south active",
+            "color": "rgb(41, 54, 46)",
+            "font": "20.8px",
+            "x": 152.0454559326172,
+            "y": 373.3465881347656,
+            "width": 88,
+            "height": 70,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 70,
+              "clientWidth": 88,
+              "clientHeight": 70
+            }
+          },
+          {
+            "text": "EvaLicitat: —Levate: 0LICITEAZĂ",
+            "label": null,
+            "className": "seat north-west",
+            "color": "rgb(211, 239, 226)",
+            "font": "20.8px",
+            "x": 20.045455932617188,
+            "y": 134.34658813476562,
+            "width": 88,
+            "height": 70,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 70,
+              "clientWidth": 88,
+              "clientHeight": 70
+            }
+          },
+          {
+            "text": "VladLicitat: —Levate: 0LICITEAZĂ",
+            "label": null,
+            "className": "seat north",
+            "color": "rgb(211, 239, 226)",
+            "font": "20.8px",
+            "x": 152.0454559326172,
+            "y": 133.34658813476562,
+            "width": 88,
+            "height": 70,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 70,
+              "clientWidth": 88,
+              "clientHeight": 70
+            }
+          },
+          {
+            "text": "TomaLicitat: 0Levate: 0LICITEAZĂ",
+            "label": null,
+            "className": "seat north-east",
+            "color": "rgb(211, 239, 226)",
+            "font": "20.8px",
+            "x": 285.04547119140625,
+            "y": 134.34658813476562,
+            "width": 88,
+            "height": 70,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 70,
+              "clientWidth": 88,
+              "clientHeight": 70
+            }
+          },
+          {
+            "text": "0",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "16.9px",
+            "x": 146.0454559326172,
+            "y": 234.3466033935547,
+            "width": 48,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 48,
+              "height": 48,
+              "clientWidth": 48,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "1",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "16.9px",
+            "x": 198.0454559326172,
+            "y": 234.3466033935547,
+            "width": 48,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 48,
+              "height": 48,
+              "clientWidth": 48,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "Licitează",
+            "label": null,
+            "className": "bid-submit",
+            "color": "rgb(245, 248, 240)",
+            "font": "16.9px",
+            "x": 136.5454559326172,
+            "y": 283.3465881347656,
+            "width": 119,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 119,
+              "height": 48,
+              "clientWidth": 119,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "7♠︎♠︎7♠︎",
+            "label": "7 de pică. Vizibilă la licitare",
+            "className": "card",
+            "color": "rgb(42, 53, 47)",
+            "font": "16px",
+            "face": "7♠",
+            "x": 165.0454559326172,
+            "y": 481.2727355957031,
+            "width": 63,
+            "height": 88,
+            "visible": true,
+            "scroll": {
+              "width": 61,
+              "height": 86,
+              "clientWidth": 61,
+              "clientHeight": 86
+            }
+          }
+        ]
+      },
+      "capture": {
+        "path": "chrome-opening-ro-130.png",
+        "sha256": "2037b2b36767c7252c332bdff6bdad702c1e8f6cbc48af4478b17c28bb7dda2b"
+      }
+    },
+    {
+      "status": "PASS",
+      "profile": "opening-en-100",
+      "phase": "opening",
+      "expectedLanguage": "en",
+      "requestedTextPercent": 100,
+      "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+      "fonts": [
+        true,
+        true
+      ],
+      "menu": {
+        "language": "en",
+        "font": "16px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Your name: Probe",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 111.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "New game",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "16px",
+            "x": 22.045455932617188,
+            "y": 167.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Resume game",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "16px",
+            "x": 22.045455932617188,
+            "y": 223.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "High scores",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 271.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Achievements",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 319.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "How to play",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 367.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "menuCapture": {
+        "path": "chrome-opening-en-100-home.png",
+        "sha256": "0f53265f0aa019802c62e9929e2ee683eb425e9332d9f75c96783ffbccfe8803"
+      },
+      "gameplay": {
+        "language": "en",
+        "font": "16px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [
+          "bid:0",
+          "bid:1"
+        ],
+        "visible": [
+          {
+            "text": "Bids submitted 1/4\nBid total 0/1",
+            "label": null,
+            "className": "whist-bids",
+            "color": "rgb(194, 216, 199)",
+            "font": "11.7px",
+            "x": 68.04545593261719,
+            "y": 66,
+            "width": 248,
+            "height": 30,
+            "visible": true,
+            "scroll": {
+              "width": 248,
+              "height": 30,
+              "clientWidth": 248,
+              "clientHeight": 30
+            }
+          },
+          {
+            "text": "ProbeBid: —Won: 0BID NOW",
+            "label": null,
+            "className": "seat south active",
+            "color": "rgb(41, 54, 46)",
+            "font": "16px",
+            "x": 152.0454559326172,
+            "y": 365.5,
+            "width": 88,
+            "height": 60,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 60,
+              "clientWidth": 88,
+              "clientHeight": 60
+            }
+          },
+          {
+            "text": "EvaBid: —Won: 0BID NOW",
+            "label": null,
+            "className": "seat north-west",
+            "color": "rgb(211, 239, 226)",
+            "font": "16px",
+            "x": 20.045455932617188,
+            "y": 137.5,
+            "width": 88,
+            "height": 60,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 60,
+              "clientWidth": 88,
+              "clientHeight": 60
+            }
+          },
+          {
+            "text": "VladBid: —Won: 0BID NOW",
+            "label": null,
+            "className": "seat north",
+            "color": "rgb(211, 239, 226)",
+            "font": "16px",
+            "x": 152.0454559326172,
+            "y": 134.5,
+            "width": 88,
+            "height": 60,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 60,
+              "clientWidth": 88,
+              "clientHeight": 60
+            }
+          },
+          {
+            "text": "TomaBid: 0Won: 0BID NOW",
+            "label": null,
+            "className": "seat north-east",
+            "color": "rgb(211, 239, 226)",
+            "font": "16px",
+            "x": 285.04547119140625,
+            "y": 137.5,
+            "width": 88,
+            "height": 60,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 60,
+              "clientWidth": 88,
+              "clientHeight": 60
+            }
+          },
+          {
+            "text": "0",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "13px",
+            "x": 146.0454559326172,
+            "y": 227.5,
+            "width": 48,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 48,
+              "height": 48,
+              "clientWidth": 48,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "1",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "13px",
+            "x": 198.0454559326172,
+            "y": 227.5,
+            "width": 48,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 48,
+              "height": 48,
+              "clientWidth": 48,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "Place bid",
+            "label": null,
+            "className": "bid-submit",
+            "color": "rgb(245, 248, 240)",
+            "font": "13px",
+            "x": 136.5454559326172,
+            "y": 276.5,
+            "width": 119,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 119,
+              "height": 48,
+              "clientWidth": 119,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "7♠︎♠︎7♠︎",
+            "label": "7 of spades. Visible while bidding",
+            "className": "card",
+            "color": "rgb(42, 53, 47)",
+            "font": "16px",
+            "face": "7♠",
+            "x": 165.0454559326172,
+            "y": 481.2727355957031,
+            "width": 63,
+            "height": 88,
+            "visible": true,
+            "scroll": {
+              "width": 61,
+              "height": 86,
+              "clientWidth": 61,
+              "clientHeight": 86
+            }
+          }
+        ]
+      },
+      "capture": {
+        "path": "chrome-opening-en-100.png",
+        "sha256": "52df8b292938bcff812200facf481a07b1d2ad5cae62cdfd241a1c376004e6bd"
+      }
+    },
+    {
+      "status": "PASS",
+      "profile": "opening-en-130",
+      "phase": "opening",
+      "expectedLanguage": "en",
+      "requestedTextPercent": 130,
+      "checkpointSha256": "80be95e3cebb301dd2b1a9b394bcb9c6c746d205a4f3ef742514a0d1b15b1c17",
+      "fonts": [
+        true,
+        true
+      ],
+      "menu": {
+        "language": "en",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Your name: Probe",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 120.45651245117188,
+            "width": 344.9380187988281,
+            "height": 47.44132995605469,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "New game",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 175.8047332763672,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Resume game",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 231.1529541015625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "High scores",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 278.59429931640625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Achievements",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 326.03564453125,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "How to play",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 373.4769592285156,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "menuCapture": {
+        "path": "chrome-opening-en-130-home.png",
+        "sha256": "01ed5ec46808d2d18ae858c4a573b2a9230ca622ff66e5f8b5ea5cffa1f765fd"
+      },
+      "gameplay": {
+        "language": "en",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [
+          "bid:0",
+          "bid:1"
+        ],
+        "visible": [
+          {
+            "text": "Bids submitted 1/4\nBid total 0/1",
+            "label": null,
+            "className": "whist-bids",
+            "color": "rgb(194, 216, 199)",
+            "font": "15.21px",
+            "x": 68.04545593261719,
+            "y": 70.49432373046875,
+            "width": 248,
+            "height": 38.9886360168457,
+            "visible": true,
+            "scroll": {
+              "width": 248,
+              "height": 39,
+              "clientWidth": 248,
+              "clientHeight": 39
+            }
+          },
+          {
+            "text": "ProbeBid: —Won: 0BID NOW",
+            "label": null,
+            "className": "seat south active",
+            "color": "rgb(41, 54, 46)",
+            "font": "20.8px",
+            "x": 152.0454559326172,
+            "y": 373.3465881347656,
+            "width": 88,
+            "height": 70,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 70,
+              "clientWidth": 88,
+              "clientHeight": 70
+            }
+          },
+          {
+            "text": "EvaBid: —Won: 0BID NOW",
+            "label": null,
+            "className": "seat north-west",
+            "color": "rgb(211, 239, 226)",
+            "font": "20.8px",
+            "x": 20.045455932617188,
+            "y": 134.34658813476562,
+            "width": 88,
+            "height": 70,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 70,
+              "clientWidth": 88,
+              "clientHeight": 70
+            }
+          },
+          {
+            "text": "VladBid: —Won: 0BID NOW",
+            "label": null,
+            "className": "seat north",
+            "color": "rgb(211, 239, 226)",
+            "font": "20.8px",
+            "x": 152.0454559326172,
+            "y": 133.34658813476562,
+            "width": 88,
+            "height": 70,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 70,
+              "clientWidth": 88,
+              "clientHeight": 70
+            }
+          },
+          {
+            "text": "TomaBid: 0Won: 0BID NOW",
+            "label": null,
+            "className": "seat north-east",
+            "color": "rgb(211, 239, 226)",
+            "font": "20.8px",
+            "x": 285.04547119140625,
+            "y": 134.34658813476562,
+            "width": 88,
+            "height": 70,
+            "visible": true,
+            "scroll": {
+              "width": 88,
+              "height": 70,
+              "clientWidth": 88,
+              "clientHeight": 70
+            }
+          },
+          {
+            "text": "0",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "16.9px",
+            "x": 146.0454559326172,
+            "y": 234.3466033935547,
+            "width": 48,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 48,
+              "height": 48,
+              "clientWidth": 48,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "1",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "16.9px",
+            "x": 198.0454559326172,
+            "y": 234.3466033935547,
+            "width": 48,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 48,
+              "height": 48,
+              "clientWidth": 48,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "Place bid",
+            "label": null,
+            "className": "bid-submit",
+            "color": "rgb(245, 248, 240)",
+            "font": "16.9px",
+            "x": 136.5454559326172,
+            "y": 283.3465881347656,
+            "width": 119,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 119,
+              "height": 48,
+              "clientWidth": 119,
+              "clientHeight": 48
+            }
+          },
+          {
+            "text": "7♠︎♠︎7♠︎",
+            "label": "7 of spades. Visible while bidding",
+            "className": "card",
+            "color": "rgb(42, 53, 47)",
+            "font": "16px",
+            "face": "7♠",
+            "x": 165.0454559326172,
+            "y": 481.2727355957031,
+            "width": 63,
+            "height": 88,
+            "visible": true,
+            "scroll": {
+              "width": 61,
+              "height": 86,
+              "clientWidth": 61,
+              "clientHeight": 86
+            }
+          }
+        ]
+      },
+      "capture": {
+        "path": "chrome-opening-en-130.png",
+        "sha256": "61a90309d34022088b7a0cc40c63bee44d0063e5b2a0ecaebfa3b6869f560842"
+      }
+    },
+    {
+      "status": "PASS",
+      "profile": "first-score-ro-100",
+      "phase": "first-score",
+      "expectedLanguage": "ro",
+      "requestedTextPercent": 100,
+      "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+      "fonts": [
+        true,
+        true
+      ],
+      "menu": {
+        "language": "ro",
+        "font": "16px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Numele tău: Probe",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 111.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Joc nou",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "16px",
+            "x": 22.045455932617188,
+            "y": 167.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reia partida",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "16px",
+            "x": 22.045455932617188,
+            "y": 223.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Clasamente",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 271.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Realizări",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 319.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reguli de joc",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 367.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "menuCapture": {
+        "path": "chrome-first-score-ro-100-home.png",
+        "sha256": "77ab095e12cb599557d77b19b80afa14d1424496542bef5add994d640636dbc6"
+      },
+      "gameplay": {
+        "language": "ro",
+        "font": "16px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Scorul partidei",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "25px",
+            "x": 27.585784912109375,
+            "y": 36.96988296508789,
+            "width": 337.92236328125,
+            "height": 28.51962661743164,
+            "visible": true,
+            "scroll": {
+              "width": 349,
+              "height": 29,
+              "clientWidth": 349,
+              "clientHeight": 29
+            }
+          },
+          {
+            "text": "Probe10-1-1",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 28.069913864135742,
+            "y": 173.89048767089844,
+            "width": 336.9541015625,
+            "height": 41.6351318359375,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Eva00+55",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 28.069913864135742,
+            "y": 215.52561950683594,
+            "width": 336.9541015625,
+            "height": 41.6351203918457,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Vlad00+55",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 28.069913864135742,
+            "y": 257.1607360839844,
+            "width": 336.9541015625,
+            "height": 41.6351432800293,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Toma11+66",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 28.069913864135742,
+            "y": 298.7958984375,
+            "width": 336.9541015625,
+            "height": 41.6351203918457,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Calculul punctajului",
+            "label": null,
+            "className": "quiet score-explanation",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 27.585784912109375,
+            "y": 348.6612243652344,
+            "width": 337.92236328125,
+            "height": 46.476409912109375,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Mâna următoare",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "16px",
+            "x": 27.585784912109375,
+            "y": 402.8836975097656,
+            "width": 337.92236328125,
+            "height": 46.4764289855957,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Istoricul scorului",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "16px",
+            "x": 27.585784912109375,
+            "y": 457.106201171875,
+            "width": 337.92236328125,
+            "height": 46.4764289855957,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Meniu principal",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "16px",
+            "x": 27.585784912109375,
+            "y": 511.3287048339844,
+            "width": 337.92236328125,
+            "height": 46.47638702392578,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "capture": {
+        "path": "chrome-first-score-ro-100.png",
+        "sha256": "cf373b2617fb2172971b063261350cecc6cafd17caf9f1974534f5e73f637460"
+      }
+    },
+    {
+      "status": "PASS",
+      "profile": "first-score-ro-130",
+      "phase": "first-score",
+      "expectedLanguage": "ro",
+      "requestedTextPercent": 130,
+      "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+      "fonts": [
+        true,
+        true
+      ],
+      "menu": {
+        "language": "ro",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Numele tău: Probe",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 120.45651245117188,
+            "width": 344.9380187988281,
+            "height": 47.44132995605469,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Joc nou",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 175.8047332763672,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reia partida",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 231.1529541015625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Clasamente",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 278.59429931640625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Realizări",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 326.03564453125,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reguli de joc",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 373.4769592285156,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "menuCapture": {
+        "path": "chrome-first-score-ro-130-home.png",
+        "sha256": "b72d3ef71aa6c559ec3eb90a7d780a31d7f1b365ebc461af051bd00e16e7d5fc"
+      },
+      "gameplay": {
+        "language": "ro",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Scorul partidei",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "32.5px",
+            "x": 34.97748565673828,
+            "y": 39.055625915527344,
+            "width": 323.13482666015625,
+            "height": 35.352081298828125,
+            "visible": true,
+            "scroll": {
+              "width": 349,
+              "height": 38,
+              "clientWidth": 349,
+              "clientHeight": 38
+            }
+          },
+          {
+            "text": "Probe10-1-1",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 35.4404296875,
+            "y": 191.19580078125,
+            "width": 322.20892333984375,
+            "height": 39.81319046020508,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Eva00+55",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 35.4404296875,
+            "y": 231.00900268554688,
+            "width": 322.20892333984375,
+            "height": 39.813167572021484,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Vlad00+55",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 35.4404296875,
+            "y": 270.8221740722656,
+            "width": 322.20892333984375,
+            "height": 39.813167572021484,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Toma11+66",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 35.4404296875,
+            "y": 310.63531494140625,
+            "width": 322.20892333984375,
+            "height": 39.813167572021484,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Calculul punctajului",
+            "label": null,
+            "className": "quiet score-explanation",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 34.97748565673828,
+            "y": 358.31854248046875,
+            "width": 323.13482666015625,
+            "height": 44.44260787963867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Mâna următoare",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "20.8px",
+            "x": 34.97748565673828,
+            "y": 410.1682434082031,
+            "width": 323.13482666015625,
+            "height": 44.44260787963867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Istoricul scorului",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 34.97748565673828,
+            "y": 462.01800537109375,
+            "width": 323.13482666015625,
+            "height": 44.44260787963867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Meniu principal",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 34.97748565673828,
+            "y": 513.86767578125,
+            "width": 323.13482666015625,
+            "height": 44.44260787963867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "capture": {
+        "path": "chrome-first-score-ro-130.png",
+        "sha256": "1bd91ddf9f40b81addabcbff24ab0e2e8f4918a8a6656e1ce61a304f76b17a72"
+      }
+    },
+    {
+      "status": "PASS",
+      "profile": "first-score-en-130",
+      "phase": "first-score",
+      "expectedLanguage": "en",
+      "requestedTextPercent": 130,
+      "checkpointSha256": "dad9cd072c5e8b71f53d0679ad391af0d2d2e23b5f1a23052738d5f20d09606f",
+      "fonts": [
+        true,
+        true
+      ],
+      "menu": {
+        "language": "en",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Your name: Probe",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 120.45651245117188,
+            "width": 344.9380187988281,
+            "height": 47.44132995605469,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "New game",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 175.8047332763672,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Resume game",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 231.1529541015625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "High scores",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 278.59429931640625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Achievements",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 326.03564453125,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "How to play",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 373.4769592285156,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "menuCapture": {
+        "path": "chrome-first-score-en-130-home.png",
+        "sha256": "01ed5ec46808d2d18ae858c4a573b2a9230ca622ff66e5f8b5ea5cffa1f765fd"
+      },
+      "gameplay": {
+        "language": "en",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Score sheet",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "32.5px",
+            "x": 34.97748565673828,
+            "y": 39.055625915527344,
+            "width": 323.13482666015625,
+            "height": 35.352081298828125,
+            "visible": true,
+            "scroll": {
+              "width": 349,
+              "height": 38,
+              "clientWidth": 349,
+              "clientHeight": 38
+            }
+          },
+          {
+            "text": "Probe10-1-1",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 35.4404296875,
+            "y": 191.19580078125,
+            "width": 322.20892333984375,
+            "height": 39.81319046020508,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Eva00+55",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 35.4404296875,
+            "y": 231.00900268554688,
+            "width": 322.20892333984375,
+            "height": 39.813167572021484,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Vlad00+55",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 35.4404296875,
+            "y": 270.8221740722656,
+            "width": 322.20892333984375,
+            "height": 39.813167572021484,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Toma11+66",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 35.4404296875,
+            "y": 310.63531494140625,
+            "width": 322.20892333984375,
+            "height": 39.813167572021484,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Scoring details",
+            "label": null,
+            "className": "quiet score-explanation",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 34.97748565673828,
+            "y": 358.31854248046875,
+            "width": 323.13482666015625,
+            "height": 44.44260787963867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Next hand",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "20.8px",
+            "x": 34.97748565673828,
+            "y": 410.1682434082031,
+            "width": 323.13482666015625,
+            "height": 44.44260787963867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Score history",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 34.97748565673828,
+            "y": 462.01800537109375,
+            "width": 323.13482666015625,
+            "height": 44.44260787963867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Main menu",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 34.97748565673828,
+            "y": 513.86767578125,
+            "width": 323.13482666015625,
+            "height": 44.44260787963867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "capture": {
+        "path": "chrome-first-score-en-130.png",
+        "sha256": "c4e3c52c208ef880c20814d49f1880f25f27c4045cdfed5b7638847ce1ce52a4"
+      }
+    },
+    {
+      "status": "PASS",
+      "profile": "final-score-ro-100",
+      "phase": "final-score",
+      "expectedLanguage": "ro",
+      "requestedTextPercent": 100,
+      "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+      "fonts": [
+        true,
+        true
+      ],
+      "menu": {
+        "language": "ro",
+        "font": "16px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Numele tău: Probe",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 111.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Joc nou",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "16px",
+            "x": 22.045455932617188,
+            "y": 167.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reia partida",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "16px",
+            "x": 22.045455932617188,
+            "y": 223.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Clasamente",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 271.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Realizări",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 319.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reguli de joc",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 367.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "menuCapture": {
+        "path": "chrome-final-score-ro-100-home.png",
+        "sha256": "77ab095e12cb599557d77b19b80afa14d1424496542bef5add994d640636dbc6"
+      },
+      "gameplay": {
+        "language": "ro",
+        "font": "16px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Scorul partidei",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "25px",
+            "x": 37.29826736450195,
+            "y": 34.84381866455078,
+            "width": 318.48907470703125,
+            "height": 26.879520416259766,
+            "visible": true,
+            "scroll": {
+              "width": 349,
+              "height": 29,
+              "clientWidth": 349,
+              "clientHeight": 29
+            }
+          },
+          {
+            "text": "Probe10-1-39",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 37.754554748535156,
+            "y": 197.007568359375,
+            "width": 317.5765380859375,
+            "height": 39.24079132080078,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Eva11+6175",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 37.754554748535156,
+            "y": 236.2483673095703,
+            "width": 317.5765380859375,
+            "height": 39.24076843261719,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Vlad00+5172",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 37.754554748535156,
+            "y": 275.4891357421875,
+            "width": 317.5765380859375,
+            "height": 39.24079132080078,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Toma00+5177",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 37.754554748535156,
+            "y": 314.72991943359375,
+            "width": 317.5765380859375,
+            "height": 39.24076843261719,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Calculul punctajului",
+            "label": null,
+            "className": "quiet score-explanation",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 37.29826736450195,
+            "y": 361.72760009765625,
+            "width": 318.48907470703125,
+            "height": 43.80366897583008,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Joacă din nou",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "16px",
+            "x": 37.29826736450195,
+            "y": 412.8318786621094,
+            "width": 318.48907470703125,
+            "height": 43.80366897583008,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Istoricul scorului",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "16px",
+            "x": 37.29826736450195,
+            "y": 463.9361267089844,
+            "width": 318.48907470703125,
+            "height": 43.80366897583008,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Meniu principal",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "16px",
+            "x": 37.29826736450195,
+            "y": 515.0404052734375,
+            "width": 318.48907470703125,
+            "height": 43.80366897583008,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "capture": {
+        "path": "chrome-final-score-ro-100.png",
+        "sha256": "e9268980cd8fbda79a40abbfb479ad437aab364ad5bb28debcbdfc8136e42001"
+      }
+    },
+    {
+      "status": "PASS",
+      "profile": "final-score-ro-130",
+      "phase": "final-score",
+      "expectedLanguage": "ro",
+      "requestedTextPercent": 130,
+      "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+      "fonts": [
+        true,
+        true
+      ],
+      "menu": {
+        "language": "ro",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Numele tău: Probe",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 120.45651245117188,
+            "width": 344.9380187988281,
+            "height": 47.44132995605469,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Joc nou",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 175.8047332763672,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reia partida",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 231.1529541015625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Clasamente",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 278.59429931640625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Realizări",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 326.03564453125,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Reguli de joc",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 373.4769592285156,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "menuCapture": {
+        "path": "chrome-final-score-ro-130-home.png",
+        "sha256": "b72d3ef71aa6c559ec3eb90a7d780a31d7f1b365ebc461af051bd00e16e7d5fc"
+      },
+      "gameplay": {
+        "language": "ro",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Scorul partidei",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "32.5px",
+            "x": 45.9621696472168,
+            "y": 36.400787353515625,
+            "width": 301.1694641113281,
+            "height": 32.94898986816406,
+            "visible": true,
+            "scroll": {
+              "width": 349,
+              "height": 38,
+              "clientWidth": 349,
+              "clientHeight": 38
+            }
+          },
+          {
+            "text": "Probe10-1-39",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 46.39364242553711,
+            "y": 217.02694702148438,
+            "width": 300.3064880371094,
+            "height": 37.10684585571289,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Eva11+6175",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 46.39364242553711,
+            "y": 254.1337890625,
+            "width": 300.3064880371094,
+            "height": 37.1068229675293,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Vlad00+5172",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 46.39364242553711,
+            "y": 291.2406311035156,
+            "width": 300.3064880371094,
+            "height": 37.10684585571289,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Toma00+5177",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 46.39364242553711,
+            "y": 328.34747314453125,
+            "width": 300.3064880371094,
+            "height": 37.10684585571289,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Calculul punctajului",
+            "label": null,
+            "className": "quiet score-explanation",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 45.9621696472168,
+            "y": 372.7893981933594,
+            "width": 301.1694641113281,
+            "height": 41.421566009521484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Joacă din nou",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "20.8px",
+            "x": 45.9621696472168,
+            "y": 421.1145935058594,
+            "width": 301.1694641113281,
+            "height": 41.421566009521484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Istoricul scorului",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 45.9621696472168,
+            "y": 469.4397277832031,
+            "width": 301.1694641113281,
+            "height": 41.42161178588867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Meniu principal",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 45.9621696472168,
+            "y": 517.7649536132812,
+            "width": 301.1694641113281,
+            "height": 41.42161178588867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "capture": {
+        "path": "chrome-final-score-ro-130.png",
+        "sha256": "13bf2e88ac7938a10c9148cade1a99ecf51030f8e27dda8d32ec1cf4aa75ae1e"
+      }
+    },
+    {
+      "status": "PASS",
+      "profile": "final-score-en-100",
+      "phase": "final-score",
+      "expectedLanguage": "en",
+      "requestedTextPercent": 100,
+      "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+      "fonts": [
+        true,
+        true
+      ],
+      "menu": {
+        "language": "en",
+        "font": "16px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Your name: Probe",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 111.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "New game",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "16px",
+            "x": 22.045455932617188,
+            "y": 167.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Resume game",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "16px",
+            "x": 22.045455932617188,
+            "y": 223.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "High scores",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 271.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Achievements",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 319.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "How to play",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 22.045455932617188,
+            "y": 367.75,
+            "width": 349,
+            "height": 48,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "menuCapture": {
+        "path": "chrome-final-score-en-100-home.png",
+        "sha256": "0f53265f0aa019802c62e9929e2ee683eb425e9332d9f75c96783ffbccfe8803"
+      },
+      "gameplay": {
+        "language": "en",
+        "font": "16px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Score sheet",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "25px",
+            "x": 37.29826736450195,
+            "y": 34.84381866455078,
+            "width": 318.48907470703125,
+            "height": 26.879520416259766,
+            "visible": true,
+            "scroll": {
+              "width": 349,
+              "height": 29,
+              "clientWidth": 349,
+              "clientHeight": 29
+            }
+          },
+          {
+            "text": "Probe10-1-39",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 37.754554748535156,
+            "y": 197.007568359375,
+            "width": 317.5765380859375,
+            "height": 39.24079132080078,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Eva11+6175",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 37.754554748535156,
+            "y": 236.2483673095703,
+            "width": 317.5765380859375,
+            "height": 39.24076843261719,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Vlad00+5172",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 37.754554748535156,
+            "y": 275.4891357421875,
+            "width": 317.5765380859375,
+            "height": 39.24079132080078,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Toma00+5177",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "13px",
+            "x": 37.754554748535156,
+            "y": 314.72991943359375,
+            "width": 317.5765380859375,
+            "height": 39.24076843261719,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Scoring details",
+            "label": null,
+            "className": "quiet score-explanation",
+            "color": "rgb(29, 54, 43)",
+            "font": "14px",
+            "x": 37.29826736450195,
+            "y": 361.72760009765625,
+            "width": 318.48907470703125,
+            "height": 43.80366897583008,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Play again",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "16px",
+            "x": 37.29826736450195,
+            "y": 412.8318786621094,
+            "width": 318.48907470703125,
+            "height": 43.80366897583008,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Score history",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "16px",
+            "x": 37.29826736450195,
+            "y": 463.9361267089844,
+            "width": 318.48907470703125,
+            "height": 43.80366897583008,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Main menu",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "16px",
+            "x": 37.29826736450195,
+            "y": 515.0404052734375,
+            "width": 318.48907470703125,
+            "height": 43.80366897583008,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "capture": {
+        "path": "chrome-final-score-en-100.png",
+        "sha256": "4fb6b262bf37fe793b02f0eece6b7fdf146e9cf41c7d97af8a2873b146fd7334"
+      }
+    },
+    {
+      "status": "PASS",
+      "profile": "final-score-en-130",
+      "phase": "final-score",
+      "expectedLanguage": "en",
+      "requestedTextPercent": 130,
+      "checkpointSha256": "a40a8c7f75b9bb1227c1980da839822d57d798f7f516394dd3502354fd3573ce",
+      "fonts": [
+        true,
+        true
+      ],
+      "menu": {
+        "language": "en",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Your name: Probe",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 120.45651245117188,
+            "width": 344.9380187988281,
+            "height": 47.44132995605469,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "New game",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 175.8047332763672,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Resume game",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 24.079172134399414,
+            "y": 231.1529541015625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "High scores",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 278.59429931640625,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Achievements",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 326.03564453125,
+            "width": 344.9380187988281,
+            "height": 47.441341400146484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "How to play",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 24.079172134399414,
+            "y": 373.4769592285156,
+            "width": 344.9380187988281,
+            "height": 47.44131851196289,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "menuCapture": {
+        "path": "chrome-final-score-en-130-home.png",
+        "sha256": "01ed5ec46808d2d18ae858c4a573b2a9230ca622ff66e5f8b5ea5cffa1f765fd"
+      },
+      "gameplay": {
+        "language": "en",
+        "font": "20.8px",
+        "width": 393,
+        "height": 571,
+        "density": 2.75,
+        "viewport": {
+          "width": 393.0909118652344,
+          "height": 571.272705078125,
+          "scale": 1
+        },
+        "scroll": {
+          "width": 393,
+          "height": 571
+        },
+        "actions": [],
+        "visible": [
+          {
+            "text": "Score sheet",
+            "label": null,
+            "className": "",
+            "color": "rgb(29, 54, 43)",
+            "font": "32.5px",
+            "x": 45.9621696472168,
+            "y": 36.400787353515625,
+            "width": 301.1694641113281,
+            "height": 32.94898986816406,
+            "visible": true,
+            "scroll": {
+              "width": 349,
+              "height": 38,
+              "clientWidth": 349,
+              "clientHeight": 38
+            }
+          },
+          {
+            "text": "Probe10-1-39",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 46.39364242553711,
+            "y": 217.02694702148438,
+            "width": 300.3064880371094,
+            "height": 37.10684585571289,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Eva11+6175",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 46.39364242553711,
+            "y": 254.1337890625,
+            "width": 300.3064880371094,
+            "height": 37.1068229675293,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Vlad00+5172",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 46.39364242553711,
+            "y": 291.2406311035156,
+            "width": 300.3064880371094,
+            "height": 37.10684585571289,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Toma00+5177",
+            "label": null,
+            "className": "",
+            "color": "rgb(41, 54, 46)",
+            "font": "16.9px",
+            "x": 46.39364242553711,
+            "y": 328.34747314453125,
+            "width": 300.3064880371094,
+            "height": 37.10684585571289,
+            "visible": true,
+            "scroll": {
+              "width": 348,
+              "height": 43,
+              "clientWidth": 348,
+              "clientHeight": 43
+            }
+          },
+          {
+            "text": "Scoring details",
+            "label": null,
+            "className": "quiet score-explanation",
+            "color": "rgb(29, 54, 43)",
+            "font": "18.2px",
+            "x": 45.9621696472168,
+            "y": 372.7893981933594,
+            "width": 301.1694641113281,
+            "height": 41.421566009521484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Play again",
+            "label": null,
+            "className": "primary",
+            "color": "rgb(255, 255, 255)",
+            "font": "20.8px",
+            "x": 45.9621696472168,
+            "y": 421.1145935058594,
+            "width": 301.1694641113281,
+            "height": 41.421566009521484,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Score history",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 45.9621696472168,
+            "y": 469.4397277832031,
+            "width": 301.1694641113281,
+            "height": 41.42161178588867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          },
+          {
+            "text": "Main menu",
+            "label": null,
+            "className": "quiet",
+            "color": "rgb(29, 54, 43)",
+            "font": "20.8px",
+            "x": 45.9621696472168,
+            "y": 517.7649536132812,
+            "width": 301.1694641113281,
+            "height": 41.42161178588867,
+            "visible": true,
+            "scroll": {
+              "width": 347,
+              "height": 46,
+              "clientWidth": 347,
+              "clientHeight": 46
+            }
+          }
+        ]
+      },
+      "capture": {
+        "path": "chrome-final-score-en-130.png",
+        "sha256": "9852f616926752adae99f85bdb2920a828c03b2d38a3c394a291343844070074"
+      }
+    }
+  ],
+  "failed": [
+    {
+      "status": "FAIL",
+      "profile": "first-score-en-100",
+      "error": "Fixture was not ready in 30000 ms",
+      "capture": {
+        "path": "chrome-first-score-en-100-failed.png",
+        "sha256": "c13d907786249d2de61e9c9f0eba856532e87a3d9c666257cb96633e90797b01"
+      }
+    }
+  ],
+  "httpIssues": [
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    },
+    {
+      "status": 404,
+      "url": "http://192.168.56.101:8138/favicon.ico"
+    }
+  ]
+}

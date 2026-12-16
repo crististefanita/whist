@@ -1,8 +1,0 @@
-{
-  "schemaVersion": 1,
-  "status": "PASS",
-  "sourceStable": true,
-  "inputs": 2108,
-  "sourceSha256": "55923e52f6b545293a04bb2160bd612fbd72e424ab56af56f6c67b420068e3f0",
-  "releaseSha256": "9be45556e154bbede1c1f3d8fa265a2a7a129adf2cdd52d640b810b5676d2177"
-}
