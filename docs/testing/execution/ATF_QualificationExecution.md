@@ -255,6 +255,14 @@ flowchart LR
     R -->|Compare| A["Ready / Blocked"]
 ```
 
+<details>
+<summary><strong>Legend — recovery comparison</strong></summary>
+
+- SHA-256 binds each result to the original receipt.
+- Both routes compare the verdict and the commands that ran.
+
+</details>
+
 ### Adoption criteria
 
 | Condition | Required proof |
