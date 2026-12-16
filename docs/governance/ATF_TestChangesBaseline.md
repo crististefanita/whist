@@ -6219,6 +6219,8 @@ testChanges:
       - whist-lab-app/app/build.gradle
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
   - id: WHIST-0322-COORDINATORS-RO
     status: VERIFIED
     base: 3eed12f6615f6e57680b752aadde0b6ff61c2947
@@ -6237,6 +6239,8 @@ testChanges:
       - whist-lab-app/app/build.gradle
       - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
 ```
 
 </details>
