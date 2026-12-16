@@ -81,6 +81,21 @@ flowchart LR
 - Point the Windows launcher at a new external `RunRoot` for install receipts, temporary APKs, profiles and match exports. Keep versioned fixtures with the inputs.
 - Select visible controls semantically. Evaluate each state after the action, and capture that same state. Keep test verdict, visual review and match result distinct.
 
+<a id="focused-android-acceptance"></a>
+
+## Focused Android acceptance
+
+| Observation | Evidence |
+|---|---|
+| Table actor | Keep the seat hierarchy and screenshot together. The seat description carries the turn marker when the compact layout has no separate badge node. |
+| Fixed seats | Compare exact seat rectangles between bidding and play. Record card bounds and the APK, locale, font scale and viewport. |
+| AutoGame | Observe the score and the return to a manual bid. A fast active-turn observation needs its own capture. |
+| Unicode names | Record native input and paste, selection, the tenth code point, rejection of the eleventh and the name after restarting the activity. |
+
+A check covers its recorded profile, locale and seat count. Keep the failed attempt and retry only its unresolved observation.
+
+[Android feedback](../feedback/platform/ATF_Android.md) · [Shared UI feedback](../feedback/platform/ATF_CardUi_Extraction.md) · [Release evidence](../../artifacts/README.md)
+
 ## Profile, history, leaderboards and series
 
 The [records scenario](../../atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java) calculates expectations before applying the Android action.

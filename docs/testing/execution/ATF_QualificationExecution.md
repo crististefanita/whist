@@ -6,6 +6,16 @@ The runner owns staging, preflight, invocation checkpoints and recovery. The RAG
 
 - [Entry guide](../ATF_ReleaseQualification.md)
 
+### Published and native evidence
+
+| Input | Resume decision |
+|---|---|
+| Published checkpoint | Admit the receipt, original report and capture identities. Execute changed, failed or missing observations. |
+| Focused Android acceptance | Attach profiles and failures to the signed APK. Carry component results independently of native observations. |
+| Completed LangGraph run | Verify the three stage receipts and read the sealed verdict. A successful replay dispatches zero stages. |
+
+[Android acceptance](../ATF_Android.md#focused-android-acceptance) · [Checkpoint selection](ATF_CollectionExecution.md#reuse-published-documentation-observations)
+
 ## Orchestration and the LangGraph adoption gate
 
 | Need | Path | Output |
