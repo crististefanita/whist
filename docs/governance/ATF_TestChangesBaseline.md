@@ -6143,7 +6143,7 @@ testChanges:
 ```yaml
 testChanges:
   - id: WHIST-PAGES-RESUME-EN
-    status: ACTIVE
+    status: VERIFIED
     base: 3ab3d49a142834d82ab8e667b1b52b547be06099
     expires: 2027-01-15
     reason: Exercise the pending bot turn on the native-format checkpoint and verify exact Reporting adoption evidence before per-method reuse.
@@ -6167,7 +6167,7 @@ testChanges:
       - config/atf-component-reader-seals.json
       - whist-lab-app/app/build.gradle
   - id: WHIST-PAGES-RESUME-RO
-    status: ACTIVE
+    status: VERIFIED
     base: 48a74f761cb325975736cf9de444440e3fb73dd1
     expires: 2027-01-15
     reason: Exercise the pending bot turn on the native-format checkpoint and verify exact Reporting adoption evidence before per-method reuse.
