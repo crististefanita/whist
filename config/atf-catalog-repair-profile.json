@@ -553,7 +553,7 @@
       "previousSourceSha256": "197d10c6aacfa8aca345f9e956f4402059b7272d8a59f577c5aa4facb918ad7f",
       "previousReleaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
       "currentReleaseSha256": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26",
-      "currentSourceSeal": "967cc57a63a812c92b8983b16dd4d154efc7af46de8bca4d109cc68b7da3f7cc",
+      "currentSourceSeal": "a88f068bf1f662dcf0737e50359b163ada558ea86719f37fdcb4070d9cca08eb",
       "checkpointSha256": "4aecdd9dce275fce3f2a91cb4883bbd9d906d0d930ac45e900d7f3771115d04f",
       "reportSha256": "e37c46aabfee5f0ff95ed28b9f39db6a3d28a3b47c0cfc9f39727198068bd8f3",
       "originals": "invocation-originals",
@@ -867,7 +867,7 @@
       "previousSourceSha256": "197d10c6aacfa8aca345f9e956f4402059b7272d8a59f577c5aa4facb918ad7f",
       "previousReleaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
       "currentReleaseSha256": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26",
-      "currentSourceSeal": "967cc57a63a812c92b8983b16dd4d154efc7af46de8bca4d109cc68b7da3f7cc",
+      "currentSourceSeal": "a88f068bf1f662dcf0737e50359b163ada558ea86719f37fdcb4070d9cca08eb",
       "checkpointSha256": "4f679e272f959aad4b03b24e165b60f4f461e313c7bf10c805a33dd955a30fcc",
       "reportSha256": "16299a4a21f9c4c8a396fa67e5eb33cb2a94ff9575aaa5442475397aa2b2067f",
       "originals": "invocation-inherited",
@@ -996,7 +996,7 @@
       "previousSourceSha256": "197d10c6aacfa8aca345f9e956f4402059b7272d8a59f577c5aa4facb918ad7f",
       "previousReleaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
       "currentReleaseSha256": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26",
-      "currentSourceSeal": "967cc57a63a812c92b8983b16dd4d154efc7af46de8bca4d109cc68b7da3f7cc",
+      "currentSourceSeal": "a88f068bf1f662dcf0737e50359b163ada558ea86719f37fdcb4070d9cca08eb",
       "checkpointSha256": "ee36f9264cbd47f9a37e01634894b3f0b0b6d9f88bd2265e717501b96a5b10a4",
       "reportSha256": "dd0f7c2707e2a2ee574c2df23f4696a166ac8f634de0351fd035cd4abe1b84e9",
       "originals": "invocation-inherited",
@@ -1100,7 +1100,7 @@
       "previousSourceSha256": "197d10c6aacfa8aca345f9e956f4402059b7272d8a59f577c5aa4facb918ad7f",
       "previousReleaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
       "currentReleaseSha256": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26",
-      "currentSourceSeal": "967cc57a63a812c92b8983b16dd4d154efc7af46de8bca4d109cc68b7da3f7cc",
+      "currentSourceSeal": "a88f068bf1f662dcf0737e50359b163ada558ea86719f37fdcb4070d9cca08eb",
       "checkpointSha256": "998b9c035f516e40ceef2dde612a3e4cc2e15edf584f6e4c1647ae28799e347e",
       "reportSha256": "a7ad8393365a186d85e222e2bcb5735eaaec6c1db39677aff02968ada357114b",
       "originals": "invocation-inherited",
@@ -1150,7 +1150,7 @@
       "previousSourceSha256": "197d10c6aacfa8aca345f9e956f4402059b7272d8a59f577c5aa4facb918ad7f",
       "previousReleaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
       "currentReleaseSha256": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26",
-      "currentSourceSeal": "967cc57a63a812c92b8983b16dd4d154efc7af46de8bca4d109cc68b7da3f7cc",
+      "currentSourceSeal": "a88f068bf1f662dcf0737e50359b163ada558ea86719f37fdcb4070d9cca08eb",
       "checkpointSha256": "598e5deedacf176c932c87e31959a5b4e315da17abde636eb1c289efa646a071",
       "reportSha256": "47d0475d1a5b7377c01dd0008f32c2908f49cad64b8d796f89dfdb9af8f452f9",
       "originals": "invocation-inherited",
@@ -1437,7 +1437,7 @@
       "previousSourceSha256": "197d10c6aacfa8aca345f9e956f4402059b7272d8a59f577c5aa4facb918ad7f",
       "previousReleaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
       "currentReleaseSha256": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26",
-      "currentSourceSeal": "967cc57a63a812c92b8983b16dd4d154efc7af46de8bca4d109cc68b7da3f7cc",
+      "currentSourceSeal": "a88f068bf1f662dcf0737e50359b163ada558ea86719f37fdcb4070d9cca08eb",
       "checkpointSha256": "f8fc76c2dbeec5aaa17fb6f5d2b3b10e813d7f23c4d56251ee23eb4dccaa5c00",
       "reportSha256": "71a1624a4b85d6b91b825667fb4f23aa6eccb43b8788b8a0085380b731c88e64",
       "originals": "invocation-inherited",
@@ -1707,7 +1707,7 @@
     "previousSourceSha256": "197d10c6aacfa8aca345f9e956f4402059b7272d8a59f577c5aa4facb918ad7f",
     "previousReleaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
     "currentReleaseSha256": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26",
-    "currentSourceSeal": "967cc57a63a812c92b8983b16dd4d154efc7af46de8bca4d109cc68b7da3f7cc",
+    "currentSourceSeal": "a88f068bf1f662dcf0737e50359b163ada558ea86719f37fdcb4070d9cca08eb",
     "checkpointSha256": "1114b3e19447cc5cea02712bb09b4d69602959c9c4ac9ed4dacf4490f2accc44",
     "reportSha256": "63917c5d51ba45cfcdd66e184165434cce2b0f68c800593d0db71bf6af89239b",
     "originals": "invocation-inherited",
@@ -2015,7 +2015,7 @@
   "draftCorrection": {
     "schemaVersion": 2,
     "previousSourceSha256": "0f26a6ec1f4603d507c02449fe4c7a7cb4703db6df615b49b5e5f59fecbaff16",
-    "currentSourceSeal": "967cc57a63a812c92b8983b16dd4d154efc7af46de8bca4d109cc68b7da3f7cc",
+    "currentSourceSeal": "a88f068bf1f662dcf0737e50359b163ada558ea86719f37fdcb4070d9cca08eb",
     "selectorUpdates": {
       "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java": {
         "previousSha256": "63145ac823645bab10448f76b9c334395ab10312b2e9557fbdf2364c0869bf5b",
@@ -2027,7 +2027,7 @@
       },
       "docs/governance/ATF_TestChangesBaseline.md": {
         "previousSha256": "008fd81eb44f38bd3e159870301b09f87712c0111f134fabbbd92de0e44e05fd",
-        "currentSha256": "69f446edc963e431e88f78763ff5c061f66c7ccf42ee3f131f70f57726524a74"
+        "currentSha256": "fef2eb7bb46b0d3386f6be02d63b851907b0899d95f1182d2ba9c764b517e07b"
       },
       "docs/testing/execution/ATF_QualificationExecution.md": {
         "previousSha256": "8f01939d2bd6a19066a8ab6b7d71ee979f455c84a7acc3426c2fd2206be8fd5f",
