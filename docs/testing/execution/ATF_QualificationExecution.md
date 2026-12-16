@@ -6,6 +6,16 @@ Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilo
 
 - [Ghid de intrare](../ATF_ReleaseQualification.md)
 
+### Dovezi publicate și native
+
+| Intrare | Decizie la reluare |
+|---|---|
+| Checkpoint publicat | Admite recipisa, raportul original și identitățile capturilor. Execută observațiile afectate, eșuate sau lipsă. |
+| Acceptanță Android punctuală | Leagă profilurile și eșecurile de APK-ul semnat. Preia rezultatele de componentă independent de observațiile native. |
+| Execuție LangGraph completă | Verifică cele trei recipise și citește verdictul sigilat. O reluare validă execută zero etape. |
+
+[Acceptanță Android](../ATF_Android.md#focused-android-acceptance) · [Selecția din checkpoint](ATF_CollectionExecution.md#reuse-published-documentation-observations)
+
 ## Orchestrare și poarta de adoptare LangGraph
 
 | Scop | Cale | Rezultat |

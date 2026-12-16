@@ -81,6 +81,21 @@ flowchart LR
 - Indică lansatorului Windows un `RunRoot` extern nou pentru recipise de instalare, APK-uri temporare, profile și exporturi de partide. Păstrează fixture-urile versionate lângă intrări.
 - Selectează semantic controalele vizibile. Evaluează fiecare stare după acțiune și capturează acea stare. Păstrează distincte verdictul testului, revizia vizuală și rezultatul partidei.
 
+<a id="focused-android-acceptance"></a>
+
+## Acceptanță Android punctuală
+
+| Observație | Dovadă |
+|---|---|
+| Actorul mesei | Păstrează ierarhia locurilor alături de captură. Descrierea locului include marcajul turei când profilul compact nu are un nod separat pentru insignă. |
+| Locuri fixe | Compară dreptunghiurile exacte între licitare și joc. Înregistrează limitele cărții, APK-ul, limba, scara textului și profilul. |
+| AutoGame | Observă punctajul și revenirea la licitare manuală. Marcajul din timpul turei automate cere propria captură. |
+| Nume Unicode | Înregistrează intrarea și lipirea nativă, selecția, al zecelea punct de cod, respingerea celui de-al unsprezecelea și numele după repornirea activității. |
+
+O probă acoperă profilul, limba și numărul de locuri înregistrate. Păstrează încercarea eșuată și reia doar observația rămasă.
+
+[Feedback Android](../feedback/platform/ATF_Android.md) · [Feedback UI comun](../feedback/platform/ATF_CardUi_Extraction.md) · [Dovezi de release](../../artifacts/README.md)
+
 ## Profil, istoric, clasamente și serii
 
 [Scenariul pentru înregistrări](../../atf-test-android/src/test/java/atf/android/e2e/records/WhistRecordsE2eTest.java) calculează așteptările înainte de acțiunea Android.
