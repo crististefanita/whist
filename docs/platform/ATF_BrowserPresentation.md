@@ -235,6 +235,9 @@ Score actions have dedicated shared roles: primary actions use 24 logical units 
 - Numeric columns, history cells, card ranks, generic dialogs and other menus keep their own roles. Game adapters own localized captions, confirmed values and callbacks.
 - Consumer tests execute the delivered renderer and compare the actual AAR/JAR roles. Cover RO/EN, short windows, enlarged text, reachable actions, unchanged callback order and rejection of stale or double-scaled styles.
 
+| Native sample | Qualified profile | Result |
+|---|---|---|
+| Last score action | Whist 0.32.2 and Rentz 0.36.6 · Android API 28 · 720×1280 at 360 dpi · RO/EN · text at 100%/130% | One scroll fully exposed the 48 dp action. Tapping returned to the menu in all eight cases. [Receipt](../../artifacts/0.32.2/reports/diagnostics/ui02/receipt.json) |
 
 ## Shared menu and history adapters
 

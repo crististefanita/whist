@@ -45,3 +45,4 @@ Android runtime inputs changed only in version metadata. The scoped native obser
 [Documentation checkpoint handoff](diagnostics/docs-captures-handoff.json) · [Line ending admission](diagnostics/source-repair-line-endings.json)
 
 [Testing strategy](../../../docs/testing/README.md)
+- [Coordinator parity and stage measurements](diagnostics/rag/coordinator-parity.json)

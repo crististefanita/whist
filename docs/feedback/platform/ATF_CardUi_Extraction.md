@@ -26,20 +26,6 @@ For UIX06, record each consumer's AAR coordinate and native verdict for the head
 
 For UIX06, retain the exact AAR or JAR and its manifest for each consumer. Compare source-build and packaged behavior on the same inputs and attach the consumer’s native result. [Packaging contract](../../../whist-lab-app/atf-card-table-ui/README.md#packaging-and-consumption) · [Display matrix](../../testing/components/ATF_DisplayComponents.md)
 
-## Result action acceptance
-
-Action typography follows intent rather than filled/quiet styling. The portable owner provides one command role and one supporting role; Android and Web apply accessibility scaling exactly once. Titles, score cells and touch targets keep their independent contracts.
-
-| Family | Actions | Logical size |
-|---|---|---|
-| Command | Home: New game, Resume game; setup: Start game, Back; score: Next hand, Score history, Main menu | 16 |
-| Supporting | Home: Rankings, Achievements, Rules; score: Scoring details | 14 |
-
-- Components must compare the same semantic roles across home, setup and score, preserve callbacks, and reject stale or doubled scaling in RO/EN and enlarged text. Supporting labels may be smaller; their touch target remains at least 48 logical units.
-- Native raster acceptance must additionally observe complete labels, vertical fit and the last action on identified Whist and Rentz APKs. Shared roles or controlled DOM measurements alone do not certify Android clipping. Keep UI-02 open until that boundary is observed.
-
-For native scroll evidence, keep the initial view and the complete final action on the same APK, locale and text scale. Capture the hierarchy, the raster and the screen reached by the action. [Current release dossier](../../../artifacts/README.md)
-
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
 
