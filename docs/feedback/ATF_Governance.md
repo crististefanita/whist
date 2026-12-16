@@ -1500,3 +1500,44 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Whist release recovery comparison</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0322-COORDINATORS-EN
+    status: ACTIVE
+    base: 84d4a195f69cf1ff8a28524c558fb2e95568345c
+    expires: 2027-01-15
+    reason: Qualify pinned APK metadata and protect accepted recovery receipts through coordinator changes.
+    proof: 'mvn -o -pl atf-tests,release-tools -am "-Dtest=ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses+rejectsTamperedOrForeignRecoveryBeforeCommands" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+        - atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses
+      negative:
+        - atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest#rejectsTamperedOrForeignRecoveryBeforeCommands
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0322-COORDINATORS-RO
+    status: ACTIVE
+    base: 3eed12f6615f6e57680b752aadde0b6ff61c2947
+    expires: 2027-01-15
+    reason: Qualify pinned APK metadata and protect accepted recovery receipts through coordinator changes.
+    proof: 'mvn -o -pl atf-tests,release-tools -am "-Dtest=ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification,LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses+rejectsTamperedOrForeignRecoveryBeforeCommands" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+        - atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses
+      negative:
+        - atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest#rejectsTamperedOrForeignRecoveryBeforeCommands
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+      - whist-lab-app/app/build.gradle
+```
+
+</details>
