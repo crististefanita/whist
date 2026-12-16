@@ -6165,6 +6165,29 @@ testChanges:
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
       - whist-lab-app/app/build.gradle
+  - id: WHIST-PAGES-RESUME-RO
+    status: ACTIVE
+    base: 48a74f761cb325975736cf9de444440e3fb73dd1
+    expires: 2027-01-15
+    reason: Exercise the pending bot turn on the native-format checkpoint and verify exact Reporting adoption evidence before per-method reuse.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=NativeSourceProvenanceComponentTest#presentationOwnersSelectOnlyAffectedCollections,ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.nativeproof.NativeSourceProvenanceComponentTest#presentationOwnersSelectOnlyAffectedCollections
+      negative:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/plan-published-repair.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - atf-ui-browser/pages/WhistRecordsFixture.java
+      - atf-ui-browser/pages/verify-records.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
 ```
 
 </details>
