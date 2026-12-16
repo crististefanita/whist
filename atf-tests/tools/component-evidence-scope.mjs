@@ -59,6 +59,7 @@ export function rulesTestInputsBaseline(candidate, text, digest) {
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const governanceKitPackage = file => /^lib\/atf-governance-kit-1\.0\.0-g\d+\.(?:jar|pom)$/u.test(file);
+export const reportingTestPackage = file => /^lib\/atf-reporting-1\.0\.0-j\d+\.(?:jar|pom)$/u.test(file);
 export const libraryProvenanceInventory = 'lib/library-provenance.json';
 
 export function governanceKitPinOnly(candidate, previous) {
@@ -74,6 +75,17 @@ export function governanceKitPinOnly(candidate, previous) {
   return digest(current) === candidate.get('pom.xml') && current.split(token(after[0])).length === 2
     && digest(current.replace(token(after[0]), token(before[0]))) === oldPom;
 }
+function reportingPinOnly(candidate, previous) {
+  const pin = inputs => [...inputs.keys()].filter(file => reportingTestPackage(file) && file.endsWith(".jar"));
+  const before = pin(previous), after = pin(candidate);
+  if (before.length !== 1 || after.length !== 1 || before[0] === after[0]
+      || !previous.has(before[0].replace(/\.jar$/, ".pom")) || !candidate.has(after[0].replace(/\.jar$/, ".pom"))) return false;
+  const token = file => "<atf.reporting.version>" + file.slice("lib/atf-reporting-".length, -4) + "</atf.reporting.version>";
+  const current = readFileSync(path.join(projectRoot, "pom.xml"), "utf8");
+  return digest(current) === candidate.get("pom.xml") && current.split(token(after[0])).length === 2
+    && digest(current.replace(token(after[0]), token(before[0]))) === previous.get("pom.xml");
+}
+
 const collectionOwners = readFileSync(path.join(projectRoot, 'config/gradle-app-collections.properties'), 'utf8')
   .split(/\r?\n/).map(line => line.trim()).filter(line => line && !line.startsWith('#'))
   .map(line => line.split('=', 2));
@@ -187,10 +199,15 @@ export function componentEvidenceScope(group, releaseInputs, executionInputs,
     return {decision: 'RUN', reason: 'UNKNOWN_SUITE_FAIL_CLOSED', changed, affected: changed, affectedGroups: allGroups};
   }
   const compatible = atfOwnershipCompatible(releaseInputs, executionInputs);
+  const reportingOnly = modern && compatible && changed.some(reportingTestPackage) && reportingPinOnly(releaseInputs, executionInputs);
   const classified = changed.map(file => {
     if (file === atfOwnershipPath && compatible) return {file, groups: []};
     // This workflow invokes the pinned library-layout action independently of the app build.
     if (modern && compatible && file === libraryLayoutWorkflow) return {file, groups: ['atf-tests-github']};
+    // The audited Gradle test fixture and Maven reporting consumers load the selected pair.
+    if (reportingOnly && (file === "pom.xml" || reportingTestPackage(file))) {
+      return {file, groups: [...atfGroups, "atf-test-android", ...gradleGroups], testOnly: true};
+    }
     if (modern && compatible && (governanceKitPackage(file)
         || file === 'pom.xml' && governanceKitPinOnly(releaseInputs, executionInputs))) {
       return {file, groups: [...atfGroups], testOnly: true};
