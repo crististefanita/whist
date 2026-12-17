@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "baseline": "0.33.0",
+  "priorDraft": {
+    "selected": [
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:historyTypographyAndDividersFollowTheNativePolicy(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "RUN_AFFECTED",
+        "changed": [
+          "atf-tests/tools/plan-published-repair.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:newLibraryCoordinatesUseTwoPartsAndLegacyCoordinatesAreReuseOnly(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "RUN_AFFECTED",
+        "changed": [
+          "atf-tests/tools/plan-published-repair.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:menuAdaptersKeepNativeLabelsOrderAndDispatch(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "RUN_AFFECTED",
+        "changed": [
+          "atf-tests/tools/plan-published-repair.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:semanticActionTypographyMatchesHomeSetupAndScoreWithoutChangingCommands(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "RUN_AFFECTED",
+        "changed": [
+          "atf-tests/tools/plan-published-repair.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:invalidStylesAreAtomicAndClearingRestoresTheBaseline(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "RUN_AFFECTED",
+        "changed": [
+          "atf-tests/tools/plan-published-repair.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest]/[method:scoreActionsRejectStaleRolesClippingAndRepeatedScaling(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "RUN_AFFECTED",
+        "changed": [
+          "atf-tests/tools/plan-published-repair.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest]/[method:scoreTextAdapterKeepsLocalizedActionsAtLargerWebSizes(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "RUN_AFFECTED",
+        "changed": [
+          "atf-tests/tools/plan-published-repair.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest]/[method:trickPlaybackRejectsPrematureClearingAndKeepsCollectionOrigins(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "RUN_AFFECTED",
+        "changed": [
+          "atf-tests/tools/plan-published-repair.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      }
+    ]
+  },
+  "reviewed": {
+    "retained": [
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:historyTypographyAndDividersFollowTheNativePolicy(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "REUSE_PASS",
+        "changed": []
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:newLibraryCoordinatesUseTwoPartsAndLegacyCoordinatesAreReuseOnly(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "REUSE_PASS",
+        "changed": []
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:menuAdaptersKeepNativeLabelsOrderAndDispatch(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "REUSE_PASS",
+        "changed": []
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:semanticActionTypographyMatchesHomeSetupAndScoreWithoutChangingCommands(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "REUSE_PASS",
+        "changed": []
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest]/[method:invalidStylesAreAtomicAndClearingRestoresTheBaseline(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "REUSE_PASS",
+        "changed": []
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest]/[method:scoreActionsRejectStaleRolesClippingAndRepeatedScaling(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "REUSE_PASS",
+        "changed": []
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest]/[method:scoreTextAdapterKeepsLocalizedActionsAtLargerWebSizes(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "REUSE_PASS",
+        "changed": []
+      },
+      {
+        "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest]/[method:trickPlaybackRejectsPrematureClearingAndKeepsCollectionOrigins(atf.android.evidence.component.ComponentInputs)]",
+        "prior": "PASS",
+        "decision": "REUSE_PASS",
+        "changed": []
+      }
+    ],
+    "collectionInvocations": 55,
+    "executed": 0
+  },
+  "checkpointSha256": "1b0679c052d562970e0717410f497b30bd7cfd399b62c35b085a4330cb6b9191"
+}

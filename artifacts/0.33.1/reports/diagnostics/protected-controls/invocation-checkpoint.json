@@ -1,0 +1,86 @@
+{
+  "schemaVersion" : 1,
+  "kind" : "COMPONENT_INVOCATION_CHECKPOINT",
+  "suite" : "testChanges:WHIST-0331-CORPUS-RAG-EN",
+  "provenanceSha256" : "ab11de83aa5b2292ff278e55e244069784275825718ecc76cc6faf9de5e49a77",
+  "sourceContext" : {
+    "schemaVersion" : 2,
+    "qualificationContext" : {
+      "schemaVersion" : 1,
+      "kind" : "QUALIFIED_SOURCE_AND_CATALOG",
+      "sourceSha256" : "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+      "releaseSha256" : "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9",
+      "catalogSha256" : "260af32b9892d2dee5565ad39a6c6ed4593461421240fef30ba6ae330b632a78",
+      "identitySha256" : "5511042d6d4e7714c4ba4e3ce9d6e62dc5a73459fac584a4b6b5cf2c3e2c799b"
+    },
+    "kind" : "live-source-components",
+    "apkQualification" : false,
+    "androidExecution" : false,
+    "observedUtc" : "2026-12-17T16:50:29.2857292Z",
+    "sourceFingerprint" : "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+    "inputCount" : 1759,
+    "inputManifest" : "source-inputs.json",
+    "inputPartCharacters" : 16384,
+    "libraries" : [ {
+      "path" : "lib/atf-console-1.0.0-c3.jar",
+      "sha256" : "2f3cf922990c2f7cf518f7bcb8f40696f9dd05d2109805006228792b92e8b649"
+    }, {
+      "path" : "lib/atf-core-1.0.0-c6.jar",
+      "sha256" : "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6"
+    }, {
+      "path" : "lib/atf-governance-kit-1.0.0-g20.jar",
+      "sha256" : "0c978ff5669a9fa5fb03ba73f8bfb6ade720557e98f40029133a4a5c2a429f46"
+    }, {
+      "path" : "lib/atf-mock-1.0.0-m3.jar",
+      "sha256" : "23e5593a62f0305be6d47d22bd8aed75e8e39b4b8f074ca62be04f4e3b84a9b3"
+    }, {
+      "path" : "lib/atf-reporting-1.0.0-j35.jar",
+      "sha256" : "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d"
+    }, {
+      "path" : "lib/atf-test-kit-1.0.0-k6.jar",
+      "sha256" : "ef8b0e38bc927fd30adaa97b1846549c5c9691c52b3eba5bd75c6d0e2cb51248"
+    } ],
+    "releaseFingerprint" : "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9",
+    "releaseInputManifest" : "release-inputs.json",
+    "includeReleasePayload" : true,
+    "testChangeReview" : {
+      "id" : "WHIST-0331-CORPUS-RAG-EN",
+      "base" : "4985b08945657eee1acd1920d5ae836043cbe8a3",
+      "commit" : "ddbadf86ba2ab4dc25420edddf9d170e115fcfdb",
+      "diffSha256" : "eaa84b5a1cad90793550a3f8a08cc6392b49e9fba75b6f68ac0e43e34d5287d1"
+    },
+    "testChangeChecks" : {
+      "positive" : [ "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers", "atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary", "atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" ],
+      "negative" : [ "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification" ]
+    },
+    "testChangeCompiler" : {
+      "identity" : "6f4854c71671faf2c0ec5df6ee48f64a436d50e7cf885c77b642c51e5f525119",
+      "compilerFingerprint" : "f36296641d2db098e4ecf65e958eb9dd9be09f4c6f4a7817a3d4d1a94310e288",
+      "toolFingerprint" : "8e6eb38034b0abb947df4086a8ba1096fa4f8fb24a6118e1b36796f074f0e61f",
+      "buildFingerprint" : "9a3a6b7c996424d8a023a9c47947ad52b653b953bd9e8671ee8c329a84e8b110",
+      "classpathSha256" : "FB7690C2729F1FE04E0B6AD100C7A82AE1489F00966F585F3948452FB6ECECA2",
+      "javaRuntime" : "21.0.12.1+1-LTS",
+      "javaVendor" : "Eclipse Adoptium",
+      "jvmArguments" : [ "-Xmx768m", "-XX:ActiveProcessorCount=2", "-Djava.io.tmpdir=<owned-external-suite-temp>", "-Datf.test.run.scope=suite", "-Datf.component.input-part-characters=16384", "-Datf.governance.gitRoot=C:\\work\\2\\whist\\feedback-live-en" ]
+    }
+  },
+  "populationComplete" : true,
+  "containerFailures" : [ ],
+  "invocations" : [ {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:realDependencyClosuresSelectOnlyTheirConsumers()]",
+    "outcome" : "PASS",
+    "captureSha256" : "34e03d29dbee2e8a04057fc20c03138ade161d233dd0c0d0e852a95929f9c5ff"
+  }, {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "149d9ee1446a965c73eb5293ccd47ec8497a8aab93cfdd785f43face11e09c41"
+  }, {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest]/[method:nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary()]",
+    "outcome" : "PASS",
+    "captureSha256" : "ab4b28361410f64356ec3f1e5c1e32a46a25663cde4ed867204a88308861c497"
+  }, {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest]/[method:metadataIsIndependentFromArtifactQualification(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS",
+    "captureSha256" : "9776fc2dc5897a4653fa70915824a787174a3a2eb2b906c811e7132e9e3c9274"
+  } ]
+}
