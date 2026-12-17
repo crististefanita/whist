@@ -1,0 +1,41 @@
+{
+  "identity" : {
+    "testClass" : "GradleAuditGovernanceTest",
+    "testPackage" : "atf.tests.governance.source.gradle",
+    "scenario" : "thePureJvmEntryUsesTheSameAuditWithoutConfiguringAndroid()",
+    "method" : "thePureJvmEntryUsesTheSameAuditWithoutConfiguringAndroid",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "thePureJvmEntryUsesTheSameAuditWithoutConfiguringAndroid [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:thePureJvmEntryUsesTheSameAuditWithoutConfiguringAndroid()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "thePureJvmEntryUsesTheSameAuditWithoutConfiguringAndroid()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertTrue · GradleAuditGovernanceTest.java:270 · The JVM-only reactor resolves the same test fixture variant",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GradleAuditGovernanceTest.java:271 · There is one audit configuration for both Gradle entrypoints",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · GradleAuditGovernanceTest.java:272 · Offline algorithm tests do not configure the Android plugin",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 10293800,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

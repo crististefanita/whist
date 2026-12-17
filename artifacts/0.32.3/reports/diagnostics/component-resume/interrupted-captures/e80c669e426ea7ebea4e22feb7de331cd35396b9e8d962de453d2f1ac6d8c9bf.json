@@ -1,0 +1,31 @@
+{
+  "identity" : {
+    "testClass" : "GradleAuditGovernanceTest",
+    "testPackage" : "atf.tests.governance.source.gradle",
+    "scenario" : "productTestsDoNotKeepRawJUnitAssertionsBesideTheAuditFacade()",
+    "method" : "productTestsDoNotKeepRawJUnitAssertionsBesideTheAuditFacade",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "productTestsDoNotKeepRawJUnitAssertionsBesideTheAuditFacade [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:productTestsDoNotKeepRawJUnitAssertionsBesideTheAuditFacade()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "productTestsDoNotKeepRawJUnitAssertionsBesideTheAuditFacade()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:253 · Helpers and parametrized cases use the same evaluated-assertion capture",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 12339745900,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

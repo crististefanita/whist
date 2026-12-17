@@ -1,0 +1,60 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeSelectorComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "staticSourceDeclarationsAdmitWithoutLoadingApplicationClasses(ComponentInputs)",
+    "method" : "staticSourceDeclarationsAdmitWithoutLoadingApplicationClasses",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "staticSourceDeclarationsAdmitWithoutLoadingApplicationClasses [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeSelectorComponentTest]/[method:staticSourceDeclarationsAdmitWithoutLoadingApplicationClasses(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Static source declaration",
+    "value" : "package fixture; import atf.testkit.AtfComponentTest; import org.junit.jupiter.api.*; @AtfComponentTest class Proof { @Test void accepts() {} } @Test @interface ProofCase {}"
+  }, {
+    "name" : "Static source declaration",
+    "value" : "package fixture; import atf.testkit.AtfComponentTest; import org.junit.jupiter.api.*; @AtfComponentTest class Proof { @org.junit.jupiter.api.Test void accepts(@org.junit.jupiter.api.io.TempDir java.nio.file.Path p) {} } @Test @interface ProofCase {}"
+  }, {
+    "name" : "Static source declaration",
+    "value" : "package fixture; import atf.testkit.AtfComponentTest; import org.junit.jupiter.api.*; @AtfComponentTest class Proof { @ProofCase void accepts() {} } @Test @interface ProofCase {}"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "staticSourceDeclarationsAdmitWithoutLoadingApplicationClasses(ComponentInputs)"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertDoesNotThrow · TestChangeSelectorComponentTest.java:39 · fixture.Proof#accepts",
+      "expected" : "no exception",
+      "actual" : "no exception",
+      "passed" : true
+    }, {
+      "name" : "assertDoesNotThrow · TestChangeSelectorComponentTest.java:39 · fixture.Proof#accepts",
+      "expected" : "no exception",
+      "actual" : "no exception",
+      "passed" : true
+    }, {
+      "name" : "assertDoesNotThrow · TestChangeSelectorComponentTest.java:39 · fixture.Proof#accepts",
+      "expected" : "no exception",
+      "actual" : "no exception",
+      "passed" : true
+    }, {
+      "name" : "assertDoesNotThrow · TestChangeSelectorComponentTest.java:49",
+      "expected" : "no exception",
+      "actual" : "no exception",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · TestChangeSelectorComponentTest.java:50 · Syntax admission emits no compiled outputs",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 326801100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

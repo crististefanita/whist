@@ -1,0 +1,41 @@
+{
+  "identity" : {
+    "testClass" : "AtfCollectionOwnershipComponentTest",
+    "testPackage" : "atf.tests.governance.suites",
+    "scenario" : "sharedUnknownAndHistoricalInputsCannotHideAffectedCollections()",
+    "method" : "sharedUnknownAndHistoricalInputsCannotHideAffectedCollections",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "sharedUnknownAndHistoricalInputsCannotHideAffectedCollections [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:sharedUnknownAndHistoricalInputsCannotHideAffectedCollections()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "sharedUnknownAndHistoricalInputsCannotHideAffectedCollections()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · NodeReleaseContracts.java:37 · The Node child completed successfully",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AtfCollectionOwnershipComponentTest.java:119 · Legacy monolithic evidence cannot become partition evidence",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AtfCollectionOwnershipComponentTest.java:120 · Wrong suites and changed evidence remain rejected",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 11903410700,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

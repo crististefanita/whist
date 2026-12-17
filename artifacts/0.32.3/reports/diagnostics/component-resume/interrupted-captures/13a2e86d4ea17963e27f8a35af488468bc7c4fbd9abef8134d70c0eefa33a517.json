@@ -1,0 +1,36 @@
+{
+  "identity" : {
+    "testClass" : "GovernanceLibraryAdoptionTest",
+    "testPackage" : "atf.tests.governance.library",
+    "scenario" : "consumerSourcesCannotShadowTheSharedImplementation()",
+    "method" : "consumerSourcesCannotShadowTheSharedImplementation",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "consumerSourcesCannotShadowTheSharedImplementation [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:consumerSourcesCannotShadowTheSharedImplementation()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "consumerSourcesCannotShadowTheSharedImplementation()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · GovernanceLibraryAdoptionTest.java:141 · The admitted source population uses one compiler task. Files=1077; compilerTasks=1; elapsedNanos=17829189500; heapUsedBefore=87503800; heapUsedAfter=144179200; same authored inventory…",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GovernanceLibraryAdoptionTest.java:146",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 30544159800,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

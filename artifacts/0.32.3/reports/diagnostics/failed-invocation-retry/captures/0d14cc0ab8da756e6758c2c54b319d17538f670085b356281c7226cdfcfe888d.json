@@ -1,0 +1,26 @@
+{
+  "identity" : {
+    "testClass" : "ComponentJvmLauncherComponentTest",
+    "testPackage" : "atf.tests.execution.jvm",
+    "scenario" : "scopeBelongsToTheSuiteAndChildBytesStreamsAndExitRemainOriginal()",
+    "method" : "scopeBelongsToTheSuiteAndChildBytesStreamsAndExitRemainOriginal",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "scopeBelongsToTheSuiteAndChildBytesStreamsAndExitRemainOriginal [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfOrchestrationComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.execution.jvm.ComponentJvmLauncherComponentTest]/[method:scopeBelongsToTheSuiteAndChildBytesStreamsAndExitRemainOriginal()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "scopeBelongsToTheSuiteAndChildBytesStreamsAndExitRemainOriginal()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ ],
+    "outcome" : "FAIL",
+    "diagnostic" : "java.io.IOException: Command timed out after PT45S",
+    "elapsedNanos" : 45226386600,
+    "intervals" : 1
+  } ],
+  "outcome" : "FAIL"
+}

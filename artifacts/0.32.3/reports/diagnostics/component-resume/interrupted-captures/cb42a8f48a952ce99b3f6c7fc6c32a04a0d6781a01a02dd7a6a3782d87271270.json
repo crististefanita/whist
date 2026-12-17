@@ -1,0 +1,45 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeDomainComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes.domains",
+    "scenario" : "mixedDiffsRestoreEachAffectedDomain(Path, ComponentInputs)",
+    "method" : "mixedDiffsRestoreEachAffectedDomain",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "mixedDiffsRestoreEachAffectedDomain [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest]/[method:mixedDiffsRestoreEachAffectedDomain(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Precondition",
+    "value" : "Controlled selector symbols model the live domain declarations; actual UI and reporting implementations are not executed."
+  }, {
+    "name" : "Actual validator and UI plan",
+    "value" : "[RAG-DOMAIN-UI, RAG-DOMAIN-VALIDATOR]"
+  }, {
+    "name" : "Actual validator and reporting plan",
+    "value" : "[RAG-DOMAIN-REPORTING, RAG-DOMAIN-VALIDATOR]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "mixedDiffsRestoreEachAffectedDomain(Path, ComponentInputs)"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeDomainComponentTest.java:76 · A real UI change cannot reuse the validator-only selection",
+      "expected" : "[RAG-DOMAIN-UI, RAG-DOMAIN-VALIDATOR]",
+      "actual" : "[RAG-DOMAIN-UI, RAG-DOMAIN-VALIDATOR]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeDomainComponentTest.java:79 · A renderer change restores reporting qualification without unrelated native UI",
+      "expected" : "[RAG-DOMAIN-REPORTING, RAG-DOMAIN-VALIDATOR]",
+      "actual" : "[RAG-DOMAIN-REPORTING, RAG-DOMAIN-VALIDATOR]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 16044305500,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

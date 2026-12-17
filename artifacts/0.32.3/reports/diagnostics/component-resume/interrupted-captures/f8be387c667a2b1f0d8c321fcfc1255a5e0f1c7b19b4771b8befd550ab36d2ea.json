@@ -1,0 +1,56 @@
+{
+  "identity" : {
+    "testClass" : "GradleAuditGovernanceTest",
+    "testPackage" : "atf.tests.governance.source.gradle",
+    "scenario" : "unitDeclarationsCannotHideAnAuditedComponentOrReportingDependency()",
+    "method" : "unitDeclarationsCannotHideAnAuditedComponentOrReportingDependency",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "unitDeclarationsCannotHideAnAuditedComponentOrReportingDependency [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:unitDeclarationsCannotHideAnAuditedComponentOrReportingDependency()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "unitDeclarationsCannotHideAnAuditedComponentOrReportingDependency()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:83",
+      "expected" : "[unit outside isolated source set]",
+      "actual" : "[unit outside isolated source set]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:85",
+      "expected" : "[isolated source must declare unit]",
+      "actual" : "[isolated source must declare unit]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:90 · import static atf.gradle.audit.assertions.GradleAssertions.*;",
+      "expected" : "[isolated unit uses component reporting]",
+      "actual" : "[isolated unit uses component reporting]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:90 · class Case extends GradleAuditedTest {}",
+      "expected" : "[isolated unit uses component reporting]",
+      "actual" : "[isolated unit uses component reporting]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:90 · class Case { void check() { atf.gradle.audit.GradleInputs.fixture(\"data\"); } }",
+      "expected" : "[isolated unit uses component reporting]",
+      "actual" : "[isolated unit uses component reporting]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:90 · import atf.reporting.extent.session.ExtentReportSession;",
+      "expected" : "[isolated unit uses component reporting]",
+      "actual" : "[isolated unit uses component reporting]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 185933000,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

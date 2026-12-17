@@ -1,0 +1,42 @@
+{
+  "identity" : {
+    "testClass" : "AtfCollectionOwnershipComponentTest",
+    "testPackage" : "atf.tests.governance.suites",
+    "scenario" : "postPublicationSelectionUsesQualifiedReaders(ComponentInputs)",
+    "method" : "postPublicationSelectionUsesQualifiedReaders",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "postPublicationSelectionUsesQualifiedReaders [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:postPublicationSelectionUsesQualifiedReaders(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Source boundary",
+    "value" : "The qualified snapshot and publication checkout contain different reader bytes. Compare both against the same source inventory, then test the changed reader with its original seal."
+  }, {
+    "name" : "Captured assertions: atf-component-dependencies.test.mjs",
+    "value" : "STDOUT\n✔ dependency graph selects the qualified reader snapshot when the publication checkout has different bytes (602.6086ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1407.6519\n\nSTDERR\n"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "postPublicationSelectionUsesQualifiedReaders(ComponentInputs)"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · NodeReleaseContracts.java:37 · The Node child completed successfully",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AtfCollectionOwnershipComponentTest.java:44 · Only the qualified snapshot admits the expected consumer, and a changed reader with a stale seal is rejected",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 2341776100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

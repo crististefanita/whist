@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceCommit": "7db4166c74c711e2258cce1628fcb98d5b9a647d",
+  "archive": "invocation-inherited.tar.gz",
+  "sha256": "c978375409363dd0f925b0fbac9a12552cbfdc23545905f3852e7d19c40bff5f",
+  "files": 1082,
+  "collections": [
+    {
+      "group": "atf-validation",
+      "invocations": 19,
+      "checkpointSha256": "fff8e502a66c79c93fd09b388c4c93c538926b8a3c4d1f14cbd78f8155b0c20b",
+      "reportSha256": "bdf2825e7b7e11fe736f12081e00a4071dcd716fcad43a2380c4e5daf9f4aca1",
+      "provenanceSha256": "9aae502408638a932b5bd7122d1282e28ec1eda8415453e416b08cd6f8a94aae",
+      "sourceFingerprint": "3067e65629f55adb616e066a7d5586c44f061f47c36ed60c2dd6cf70cc05d4b7",
+      "releaseFingerprint": "44675cd90cc553464c76a2ee17e0841b86d68276d1957fd81dbda59ac9a8a62e"
+    },
+    {
+      "group": "atf-test-android",
+      "invocations": 319,
+      "checkpointSha256": "5a036f3cafc4a9bc5bb24682dc60711da0734a1f570f8b76b89afa10c7cf3705",
+      "reportSha256": "078c3a613f87dacae1ef2c2a0d39ee925c7974d4eb32b3b94fd7eafe37f3f787",
+      "provenanceSha256": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+      "sourceFingerprint": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+      "releaseFingerprint": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9"
+    },
+    {
+      "group": "atf-tests",
+      "invocations": 154,
+      "checkpointSha256": "13ec4a102ed98394c72cf52c7df91e40501a15ca02a6b5ce691f2f3df8aa2524",
+      "reportSha256": "60d8e8d6b00a534adc2fc748c17ccdfe8054843967b9c25db7c6b85f87f4610e",
+      "provenanceSha256": "b299f42cd7c298f7ba2ba27f62987e6832dbc6f88bbb0769162e9d77bb330b90",
+      "sourceFingerprint": "15118aa8818d752f291d5bc82aa108c1189f28fd560b5f36a4d35ea8ab2c0851",
+      "releaseFingerprint": "b0b01aa79435810db9c11a40711096782fe7106c425ea8d73a0cee13042ce737"
+    },
+    {
+      "group": "release-tools",
+      "invocations": 21,
+      "checkpointSha256": "b53bed4fd13ee9c935d69f60c681f70115d869ab520da9fd86fb03b6fd9f53b7",
+      "reportSha256": "c5e310f8d8836740aa34e2f5d938563af0df996163b01ae4c09f17cdfed98ed0",
+      "provenanceSha256": "d8a16ab096bec39ba944230f844421cb829dd4a64d47ae825324e6562fa2e3e9",
+      "sourceFingerprint": "0f26a6ec1f4603d507c02449fe4c7a7cb4703db6df615b49b5e5f59fecbaff16",
+      "releaseFingerprint": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "invocations": 210,
+      "checkpointSha256": "4c38fec06d60afb791e3e187943f53b54132b0bad98d114eba8f80b79aa64464",
+      "reportSha256": "c5cb26575f4b8239dfdc339d7bed12dbadc12c9181d57a5239c418b37f3a6bb0",
+      "provenanceSha256": "b299f42cd7c298f7ba2ba27f62987e6832dbc6f88bbb0769162e9d77bb330b90",
+      "sourceFingerprint": "15118aa8818d752f291d5bc82aa108c1189f28fd560b5f36a4d35ea8ab2c0851",
+      "releaseFingerprint": "b0b01aa79435810db9c11a40711096782fe7106c425ea8d73a0cee13042ce737"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "invocations": 127,
+      "checkpointSha256": "a6cf9568e5adc9c92fd25cabe651f34f2413d19ff1fc6bfa189f74f1340dd326",
+      "reportSha256": "3daa1b99754d4916ed66a893ccaf60e4ee24028f7bfae21a021d849a6ccd4344",
+      "provenanceSha256": "b299f42cd7c298f7ba2ba27f62987e6832dbc6f88bbb0769162e9d77bb330b90",
+      "sourceFingerprint": "15118aa8818d752f291d5bc82aa108c1189f28fd560b5f36a4d35ea8ab2c0851",
+      "releaseFingerprint": "b0b01aa79435810db9c11a40711096782fe7106c425ea8d73a0cee13042ce737"
+    },
+    {
+      "group": "atf-tests-android",
+      "invocations": 55,
+      "checkpointSha256": "6fb47a2edc687e05b67ec3235d401fe536d6526066f379bc7e26d6415785dd5a",
+      "reportSha256": "5614b202e0132e67cd1bc0dfc1e92357de12648dbd873f4eac1d43b1c4a4249f",
+      "provenanceSha256": "b299f42cd7c298f7ba2ba27f62987e6832dbc6f88bbb0769162e9d77bb330b90",
+      "sourceFingerprint": "15118aa8818d752f291d5bc82aa108c1189f28fd560b5f36a4d35ea8ab2c0851",
+      "releaseFingerprint": "b0b01aa79435810db9c11a40711096782fe7106c425ea8d73a0cee13042ce737"
+    },
+    {
+      "group": "atf-tests-github",
+      "invocations": 35,
+      "checkpointSha256": "4fc98eca53209646a55ab56099d9c856a0b0249dce4f06b8fe1c2bed59539d1c",
+      "reportSha256": "f4e066b44331645b717cfd6fc78962fea051f1cff0c8eff69fd433f369b8188a",
+      "provenanceSha256": "b299f42cd7c298f7ba2ba27f62987e6832dbc6f88bbb0769162e9d77bb330b90",
+      "sourceFingerprint": "15118aa8818d752f291d5bc82aa108c1189f28fd560b5f36a4d35ea8ab2c0851",
+      "releaseFingerprint": "b0b01aa79435810db9c11a40711096782fe7106c425ea8d73a0cee13042ce737"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "invocations": 86,
+      "checkpointSha256": "5f445fc411c97164206541a061cf3d0262e310ea48baa3f48febdbf41e95dc13",
+      "reportSha256": "d0b1f639ad8ea1b58a3f7dc70a338740fdda8c39c58dc782d0f18610c9665217",
+      "provenanceSha256": "67ababeb24335af49d2a11929457c44b8f39438b1eef31bc2b840e74155ef57c",
+      "sourceFingerprint": "21f2f305b3d15b235559138e6c312036fc9a85f893fc1779c8e11508a23c8d6c",
+      "releaseFingerprint": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26"
+    }
+  ]
+}

@@ -15,6 +15,8 @@ Ghidul profilurilor de afișaj deține geometria și textul. Registrul interfeț
 
 Componentele verifică proiecția și geometria. Pentru a închide verificările native rămase, păstrați hash-ul APK-ului, captura originală și ierarhia XML pentru scenariul focalizat pe fiecare profil. Insigna în timpul mutării automate rapide și matricea cu text mărit rămân deschise.
 
+Ediția 0.32.3 califică 8/8 combinații compacte la text 130%. Probele verifică stabilitatea locurilor în licitare și joc, absența marcajului la punctaj și revenirea la licitare după AutoGame. La cinci jucători, în EN, primul ecran taie fața cărții proprii. [Recipisă Android](../../../artifacts/0.32.3/reports/diagnostics/native-android/receipt.json)
+
 ## Compatibilitatea istoricului
 
 ### P1 — calificarea nativă a istoricului cu două coloane

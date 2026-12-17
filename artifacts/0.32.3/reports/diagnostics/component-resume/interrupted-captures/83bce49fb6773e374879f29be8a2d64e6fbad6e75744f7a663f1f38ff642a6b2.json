@@ -1,0 +1,44 @@
+{
+  "identity" : {
+    "testClass" : "SourceLanguageComponentTest",
+    "testPackage" : "atf.tests.governance.source.language",
+    "scenario" : "acceptsLocalizedDataWithOneOwnedPopulation(ComponentInputs)",
+    "method" : "acceptsLocalizedDataWithOneOwnedPopulation",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "acceptsLocalizedDataWithOneOwnedPopulation [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.language.SourceLanguageComponentTest]/[method:acceptsLocalizedDataWithOneOwnedPopulation(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Actual source inventory and admission comparisons",
+    "value" : "STDOUT\n{\"schemaVersion\":1,\"status\":\"PASS\",\"files\":[\"Case.java\",\"config/source-language-policy.json\",\"rules.yaml\"],\"excludedTrackedDeletions\":[],\"diagnostics\":[],\"limits\":\"Reviewed Romanian violations and lexical contexts are checked; semantic English review remains mandatory.\"}\n✔ accepts real checkout inventory with localized payloads and reports its actual population (1918.6984ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2509.1891\n\nSTDERR\n"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "acceptsLocalizedDataWithOneOwnedPopulation(ComponentInputs)"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · NodeReleaseContracts.java:37 · The Node child completed successfully",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SourceLanguageComponentTest.java:18 · Localized data remains admissible",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · SourceLanguageComponentTest.java:19 · The actual source population is captured",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 3468696800,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

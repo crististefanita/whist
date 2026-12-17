@@ -8,18 +8,18 @@ Catalogul urmărește ediția Android curentă și predecesoarea imediată. Un r
 
 ## Versiunea curentă
 
-[0.32.2 — Release Android](0.32.2/README.md) este publicat; descărcarea APK-ului și checksum-ul au trecut verificarea completă.
+[0.32.3 — Release Android](0.32.3/README.md) este publicat; descărcarea APK-ului și checksum-ul au trecut verificarea completă.
 
 ## Versiunea precedentă
 
-[0.32.1 — Release Android și dovezi](0.32.1/README.md) este ediția publicată imediat precedentă.
+[0.32.2 — Release Android și dovezi](0.32.2/README.md) este ediția publicată imediat precedentă.
 
 ## Versiuni disponibile
 
 | Versiune | Stare | Dosar |
 |---|---|---|
-| 0.32.2 | Publicat; APK și checksum verificate | [APK și dovezi](0.32.2/README.md) |
-| 0.32.1 | Ediția publicată precedentă | [APK și dovezi](0.32.1/README.md) |
+| 0.32.3 | Publicat; APK și checksum verificate | [APK și dovezi](0.32.3/README.md) |
+| 0.32.2 | Ediția publicată precedentă | [APK și dovezi](0.32.2/README.md) |
 
 ## Publicare și verificare
 
@@ -29,10 +29,10 @@ Pregătirea, calificarea și publicarea urmează [procesul RAG](../docs/testing/
 
 | Ce verifici | Dovezi pentru release-ul Android curent |
 |---|---|
-| Descărcare și identitate | [APK semnat și note de release](0.32.2/README.md) · [SHA-256](0.32.2/WhistLab-0.32.2.apk.sha256) · [Recipisa descărcării](0.32.2/reports/distribution-verification.json) · [Manifestul release-ului](0.32.2/release-validation.json) |
-| Comportamentul componentelor | [Tabelul colecțiilor de componente](0.32.2/reports/README.md#colecții-de-componente) arată decizia, numărul de invocări și raportul Extent al fiecărei suite. |
-| Interacțiunea reală pe Android | [Selecția bazată pe diff și proba nativă UI-02](0.32.2/reports/qualification-plan.json). |
-| Ce a calificat release-ul | [Indexul complet al auditului](0.32.2/reports/README.md) · [Planul RAG](0.32.2/reports/qualification-plan.json) · [Manifestul intrărilor sursă](0.32.2/reports/apk-inputs.json) |
+| Descărcare și identitate | [APK semnat și note de release](0.32.3/README.md) · [SHA-256](0.32.3/WhistLab-0.32.3.apk.sha256) · [Recipisa descărcării](0.32.3/reports/distribution-verification.json) · [Manifestul release-ului](0.32.3/release-validation.json) |
+| Comportamentul componentelor | [Tabelul colecțiilor de componente](0.32.3/reports/README.md#colecții-de-componente) arată decizia, numărul de invocări și raportul Extent al fiecărei suite. |
+| Interacțiunea reală pe Android | [Selecția pe diff și probele native Android](0.32.3/reports/qualification-plan.json). |
+| Ce a calificat release-ul | [Indexul complet al auditului](0.32.3/reports/README.md) · [Planul RAG](0.32.3/reports/qualification-plan.json) · [Manifestul intrărilor sursă](0.32.3/reports/apk-inputs.json) |
 
 [Strategia de testare](../docs/testing/README.md) se aplică fiecărei ediții. Acest dosar păstrează build-ul semnat și dovezile admise pentru el. Verificările ulterioare pe sursă au propriile recipise de execuție.
 

@@ -1,0 +1,55 @@
+{
+  "identity" : {
+    "testClass" : "GovernanceLibraryAdoptionTest",
+    "testPackage" : "atf.tests.governance.library",
+    "scenario" : "renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership(Path, ComponentInputs)",
+    "method" : "renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.library.GovernanceLibraryAdoptionTest]/[method:renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Injected ownership defect",
+    "value" : "The former shared engine was copied into a different package"
+  }, {
+    "name" : "Repaired ownership",
+    "value" : "Only a targeted local policy remains; the shared rule implementation is not copied"
+  }, {
+    "name" : "Facade rejection and repair",
+    "value" : "The declared document facade without delegation fails; a real shared API call repairs it"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "renamedLegacyCopiesAreRejectedAndRepairRestoresSharedOwnership(Path, ComponentInputs)"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertTrue · GovernanceLibraryAdoptionTest.java:157 · [Finding[code=GOV-LEGACY-TYPE, file=src\\main\\java\\relocated\\DocumentationStyleRules.java, line=1, observed=local portable engine relocated.DocumentationStyleRules, rule=Moving or renami…",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GovernanceLibraryAdoptionTest.java:159 · Removing the copied engine restores project policy ownership",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GovernanceLibraryAdoptionTest.java:165 · [Finding[code=GOV-LEGACY-FACADE, file=atf-tests\\src\\main\\java\\atf\\tests\\documentation\\DocumentationInventory.java, line=1, observed=facade atf.tests.documentation.DocumentationInventory…",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · GovernanceLibraryAdoptionTest.java:169 · A declared facade must invoke its actual shared admission target",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 1840865500,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}
