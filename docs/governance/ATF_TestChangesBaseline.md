@@ -6508,3 +6508,62 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>0.33.3 controlled fixture inputs and receipt-chain admission</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0333-INPUTS-RAG-EN
+    status: VERIFIED
+    base: 8f8e14e18e1bad1ff6cb8a15dd600ccdb17b1585
+    expires: 2027-01-15
+    reason: Bind isolated inventory, documentation and recovery invocation inputs, chain-first LangGraph resume and the Android version-only candidate.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+      negative:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - atf-tests/tools/plan-published-repair.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+      - whist-lab-app/app/build.gradle
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-0333-INPUTS-RAG-RO
+    status: VERIFIED
+    base: bc0131ebe31d86475ad2bf55879aac3d70b2662a
+    expires: 2027-01-15
+    reason: Bind isolated inventory, documentation and recovery invocation inputs, chain-first LangGraph resume and the Android version-only candidate.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+      negative:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - atf-tests/tools/plan-published-repair.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+      - whist-lab-app/app/build.gradle
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>

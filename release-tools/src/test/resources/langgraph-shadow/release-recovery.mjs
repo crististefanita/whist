@@ -80,8 +80,7 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
     const { tuple: { outcome, elapsedMs }, sha256 } = await readCheckpointIdentity(file, receiptBinding(stage));
     validateStage(stage, outcome, receipts[1]?.outcome);
     if (!Number.isFinite(elapsedMs) || elapsedMs < 0) throw new Error('RELEASE_RECOVERY_STAGE_TIME');
-    if (verifiedOutcome === undefined) await verifyReceipt(stage, outcome);
-    else if (!isDeepStrictEqual(outcome, verifiedOutcome)) throw new Error('RELEASE_RECOVERY_SEALED_OUTCOME_DIFFERS');
+    if (verifiedOutcome !== undefined && !isDeepStrictEqual(outcome, verifiedOutcome)) throw new Error('RELEASE_RECOVERY_SEALED_OUTCOME_DIFFERS');
     receipts.push({ stage, outcome, elapsedMs, sha256 });
     previousSha256 = sha256;
   };
@@ -96,6 +95,8 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
   if (stopAfter && end <= reused.length) throw new Error('RELEASE_RECOVERY_STOP_ALREADY_ACCEPTED');
   const pending = stages.slice(reused.length, end);
   if (publishCompletion && pending.length) throw new Error('RELEASE_RECOVERY_COMPLETION_REQUIRES_REPLAY');
+  // Refuse a broken receipt chain before opening any externally referenced evidence.
+  for (const { stage, outcome } of receipts) await verifyReceipt(stage, outcome);
   const dispatch = async stage => {
     const index = receipts.length;
     if (stage !== stages[index] || index >= end) throw new Error('RELEASE_RECOVERY_STAGE_ORDER');
