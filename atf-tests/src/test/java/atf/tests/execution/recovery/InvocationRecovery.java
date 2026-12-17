@@ -113,12 +113,18 @@ public final class InvocationRecovery {
 
     public record Repair(Plan plan, Map<String,Object> selection) { }
 
+    private static boolean admitsPublishedGroup(String suite, JsonNode provenance) {
+        return !CatalogNavigationRepair.RELEASE_TOOLS_SUITE.equals(suite) || provenance.path("includeReleasePayload").asBoolean();
+    }
+
     public static boolean requiresPublishedDocumentationRepair(String suite, Path root, JsonNode provenance) throws IOException {
         var profile = root.resolve(CatalogNavigationRepair.PROFILE_PATH);
         if (!Files.isRegularFile(profile)) return false;
         ComponentCaptureJournal.direct(profile);
         var document = JSON.readTree(Files.readAllBytes(profile));
-        if (!suite.equals(CatalogNavigationRepair.SUITE)) return CatalogNavigationRepair.publishedGroup(document,suite)!=null;
+        if (!suite.equals(CatalogNavigationRepair.SUITE)) {
+            return admitsPublishedGroup(suite, provenance) && CatalogNavigationRepair.publishedGroup(document,suite)!=null;
+        }
         if (document.has("draftCorrection")) return true;
         var review = document.path("publishedRotation");
         var releaseFingerprint = review.path("currentReleaseSha256");
@@ -139,7 +145,8 @@ public final class InvocationRecovery {
         if (catalog && !CatalogNavigationRepair.SUITE.equals(suite)) throw invalid("CATALOG_REPAIR_SUITE",suite);
         boolean published = !catalog && CatalogNavigationRepair.SUITE.equals(suite)
                 && !before.path("releaseFingerprint").equals(after.path("releaseFingerprint"));
-        String group = !catalog && !published && !before.path("releaseFingerprint").equals(after.path("releaseFingerprint"))
+        String group = !catalog && !published && admitsPublishedGroup(suite, after)
+                && !before.path("releaseFingerprint").equals(after.path("releaseFingerprint"))
                 ? CatalogNavigationRepair.publishedGroup(currentRoot,suite,JSON) : null;
         var mode = catalog ? RepairMode.CATALOG : published || group!=null ? RepairMode.PUBLISHED_DOCUMENTATION : RepairMode.SOURCE;
         var plan = admit(previous, suite, currentProvenance, previousProvenance, List.of(), false,
@@ -156,7 +163,7 @@ public final class InvocationRecovery {
             receipt = scope.receipt(plan.original());
             decision = scope.profile()::decision;
         } else if (CatalogNavigationRepair.hasDraft(currentRoot, JSON)) {
-            String draftGroup = CatalogNavigationRepair.SUITE.equals(suite) ? null
+            String draftGroup = CatalogNavigationRepair.SUITE.equals(suite) || !admitsPublishedGroup(suite, after) ? null
                     : CatalogNavigationRepair.publishedGroup(currentRoot,suite,JSON);
             if (draftGroup==null && !CatalogNavigationRepair.SUITE.equals(suite))
                 throw invalid("DRAFT_CORRECTION_SUITE",suite);

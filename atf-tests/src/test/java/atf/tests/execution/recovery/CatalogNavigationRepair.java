@@ -21,6 +21,7 @@ import org.junit.platform.engine.UniqueId;
 /** Reviewed invocation dependencies for catalog correction and published catalog rotation. */
 final class CatalogNavigationRepair {
     static final String SUITE = "atf.tests.suites.components.AtfDocumentationComponentSuite";
+    static final String RELEASE_TOOLS_SUITE = "atf.release.tools.ReleaseToolsComponentSuite";
     private static final String STRATEGY = "- [Shared testing strategy](../../../docs/testing/README.md)";
     static final String PROFILE_PATH = "config/atf-catalog-repair-profile.json";
     static final String READER_SEALS_PATH = "config/atf-component-reader-seals.json";
@@ -100,8 +101,10 @@ final class CatalogNavigationRepair {
         if (!groups.isMissingNode() && !groups.isObject()) throw InvocationRecovery.invalid("PUBLISHED_GROUPS_SCHEMA","");
         for (var entry : groups.properties()) {
             if (!entry.getValue().path("suite").asText().equals(suite)) continue;
-            if (selected!=null || !entry.getKey().matches("atf-tests(?:-[a-z]+)?") || entry.getKey().equals("atf-tests-documentation"))
-                throw InvocationRecovery.invalid("PUBLISHED_GROUP_OWNERSHIP",suite);
+            String group = entry.getKey();
+            boolean owned = RELEASE_TOOLS_SUITE.equals(suite) ? group.equals("release-tools")
+                    : group.matches("atf-tests(?:-[a-z]+)?") && !group.equals("atf-tests-documentation");
+            if (selected != null || !owned) throw InvocationRecovery.invalid("PUBLISHED_GROUP_OWNERSHIP",suite);
             selected = entry.getKey();
         }
         return selected;

@@ -210,3 +210,41 @@ test('a published rotation admits only original evidence and the reviewed invoca
   current.releaseFingerprint=hash('foreign catalog');
   await assert.rejects(verifyDraft(),/DRAFT_CORRECTION_BINDING/);
 });
+
+test('the release-tools checkpoint binds its own suite and catalog entry', () => {
+  const suite = 'atf.tests.suites.components.AtfDocumentationComponentSuite';
+  const deliverySuite = 'atf.release.tools.ReleaseToolsComponentSuite';
+  const owner = 'atf.release.tools.Fixture';
+  const declaration = 'release-tools/src/test/java/atf/release/tools/Fixture.java';
+  const input = 'release-tools/src/test/resources/fixture.mjs';
+  const invocations = [
+    {id:'[engine:junit-jupiter]/[class:'+owner+']/[method:stable()]',outcome:'PASS'},
+    {id:'[engine:junit-jupiter]/[class:'+owner+']/[method:recovered()]',outcome:'FAIL'}
+  ];
+  const prior = {sourceFingerprint:digest('previous'),releaseFingerprint:digest('old release'),libraries:[],includeReleasePayload:true};
+  const current = {releaseFingerprint:digest('catalog rotation'),includeReleasePayload:true,libraries:[]};
+  const sourceSet = new Map([[declaration,digest('declaration')],[input,digest('input')]]);
+  const original = {suite:deliverySuite,sourceContext:prior,invocations};
+  const checkpointSha256 = digest(JSON.stringify(original)), reportSha256 = digest('original report');
+  const rules = {[owner]:{reuse:['stable','recovered'],affected:[]}};
+  const review = {schemaVersion:1,suite:deliverySuite,baselineVersion:'0.33.1',previousSourceSha256:prior.sourceFingerprint,
+    previousReleaseSha256:prior.releaseFingerprint,currentReleaseSha256:current.releaseFingerprint,checkpointSha256,
+    reportSha256,currentSourceSeal:publishedSourceSeal(sourceSet),rules};
+  const profile = Buffer.from(JSON.stringify({schemaVersion:1,suite,rules,closureSha256:catalogRepairClosure(sourceSet),
+    publishedGroups:{'release-tools':review}}));
+  sourceSet.set(catalogRepairProfilePath,digest(profile));
+  const seal = Buffer.from(JSON.stringify({status:'PASS',schemaVersion:1,collections:[
+    {group:'release-tools',invocations:2,checkpointSha256,reportSha256}
+  ]}));
+  const context = {sourceSet,provenance:{value:current},releaseInputs:new Map([
+    ['artifacts/index.json',digest('index')],
+    ['artifacts/0.33.1/reports/component/invocation-originals.json',digest(seal)]
+  ])};
+  const read = (checkpoint, group) => readPublishedRotation(profile,checkpoint,context,checkpointSha256,reportSha256,seal,group);
+  const admitted = read(original,'release-tools');
+  assert.deepEqual(invocations.map(row=>catalogRepairDecision(admitted,row)),['REUSE_PASS','RUN_FAIL']);
+  assert.throws(()=>read({...original,suite},'release-tools'),/COMPONENT_PUBLISHED_GROUP/);
+  assert.throws(()=>read(original,'atf-tests'),/COMPONENT_PUBLISHED_GROUP/);
+  const changed = new Map(sourceSet).set(input,digest('changed fixture'));
+  assert.deepEqual(reviewPublishedMethods({[owner]:{stable:[input]}},sourceSet,changed)[0].changed,[input]);
+});

@@ -38,6 +38,7 @@ flowchart LR
 - Checkpointul nou păstrează hashurile checkpointului publicat și ale raportului original.
 - Un raport provizoriu sau o captură fără verdict sigilat lasă invocarea în așteptare.
 - Invocările corpusului citesc sursele din dependențele revizuite. Rotația indexului de artefacte păstrează capturile PASS. O schimbare la unealta corpusului sau la profilul de lucru selectează consumatorii afectați.
+- Checkpointul release-tools leagă suita de intrarea proprie în catalog. O invocare cu intrări revizuite poate păstra rezultatul PASS original. O intrare schimbată, un eșec sau lipsa reviziei selectează invocarea pentru execuție.
 
 </details>
 
@@ -300,6 +301,8 @@ flowchart LR
 - Ambele trasee compară verdictul și comenzile executate.
 
 </details>
+
+Producătorul verifică o etapă nouă o singură dată, înainte de sigilare. Coordonatorul compară rezultatul citit din recipisă cu valoarea verificată. Fiecare reluare reverifică prefixul admis față de dovezile sale.
 
 ### Criterii de adoptare
 

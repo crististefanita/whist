@@ -2,6 +2,7 @@ import {componentInputMap,digest} from './source-input-identity.mjs';
 import {catalogPathOf, catalogPrefix} from './git-snapshot-blobs.mjs';
 import {isDeepStrictEqual} from 'node:util';
 
+export const releaseToolsSuite = 'atf.release.tools.ReleaseToolsComponentSuite';
 export const catalogRepairProfilePath = 'config/atf-catalog-repair-profile.json';
 const suite = 'atf.tests.suites.components.AtfDocumentationComponentSuite';
 const excluded = new Set([catalogRepairProfilePath,'config/documentation-editions.json','config/atf-component-reader-seals.json']);
@@ -54,7 +55,8 @@ export function reviewPublishedMethods(methodInputs, before, after) {
   const paths = [...new Set([...before.keys(), ...after.keys()])];
   const changes = paths.filter(file => before.get(file) !== after.get(file)).sort();
   return Object.entries(methodInputs).flatMap(([owner, methods]) => Object.entries(methods).map(([method, inputs]) => {
-    const declaration = `atf-tests/src/test/java/${owner.replaceAll('.', '/')}.java`;
+    const module=owner.startsWith('atf.release.tools.')?'release-tools':'atf-tests';
+    const declaration = module+'/src/test/java/'+owner.replaceAll('.','/')+'.java';
     if (!before.has(declaration) || !after.has(declaration) || !Array.isArray(inputs) || !inputs.length
         || inputs.some(input => typeof input !== 'string' || !/^[\w./-]+(?:\/\*\*)?$/u.test(input)
           || input.startsWith('/') || input.split('/').includes('..'))) throw Error('COMPONENT_METHOD_INPUTS: ' + owner + '#' + method);
@@ -84,8 +86,11 @@ function validateRotationReview(review, inputs) {
 
 export function readPublishedRotation(bytes, original, source, checkpointSha256, reportSha256, sealBytes, group) {
   const document = readCatalogRepairProfile(bytes, source.sourceSet);
-  if (group !== undefined && (!/^atf-tests(?:-[a-z]+)?$/u.test(group) || group === 'atf-tests-documentation'))
+  if (group === 'release-tools' ? original.suite !== releaseToolsSuite
+    : original.suite === releaseToolsSuite || group !== undefined
+      && (!/^atf-tests(?:-[a-z]+)?$/u.test(group) || group === 'atf-tests-documentation')) {
     throw Error('COMPONENT_PUBLISHED_GROUP');
+  }
   const review = validateRotationReview(group === undefined ? document.publishedRotation : document.publishedGroups?.[group], source.sourceSet);
   const reviewedSuite = group === undefined ? document.suite : review.suite;
   const prior=original.sourceContext;
