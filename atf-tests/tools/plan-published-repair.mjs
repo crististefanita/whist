@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {analyzeAtfDependencies, atfDependencyPolicyPath} from './atf-component-dependencies.mjs';
+import {buildAtfDependencyModel, atfDependencyPolicyPath} from './atf-component-dependencies.mjs';
 import {atfCollections} from './atf-component-ownership.mjs';
 import {catalogRepairClosure, catalogRepairDecision, catalogRepairProfilePath, publishedSourceSeal,
   readPublishedRotation, reviewPublishedMethods} from './catalog-repair-profile.mjs';
@@ -111,6 +111,13 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
     if(dir===path.dirname(dir)) break;
   }
   const inputs=componentInputMap(parse(fs.readFileSync(sourceInput)));
+  const pinnedPolicy=read(atfDependencyPolicyPath);
+  assert.equal(digest(pinnedPolicy),inputs.get(atfDependencyPolicyPath),'Dependency policy must match the pinned source');
+  const ownership='config/atf-component-collections.json';
+  assert.equal(digest(read(ownership)),inputs.get(ownership),'Collection owners must match the pinned source');
+  const classes=[...new Set(atfCollections.flatMap(({classes})=>classes))];
+  const model=buildAtfDependencyModel(inputs,read,parse(pinnedPolicy),
+    [...atfCollections,...classes.map(name=>({group:name,classes:[name]}))]);
   const releaseBytes=fs.readFileSync(releaseInput);
   const release=componentInputMap(parse(releaseBytes));
   const readRelease=file=>{
@@ -126,9 +133,6 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
     ? {bridge:readRelease(reportingBridge).toString('base64'),control:readRelease(reportingControl).toString('base64')}
     : null;
   const profile=parse(read(catalogRepairProfilePath));
-  const policy=parse(read(atfDependencyPolicyPath));
-  const classes=[...new Set(atfCollections.flatMap(({classes})=>classes))];
-  const model=analyzeAtfDependencies(inputs,read,policy,classes.map(name=>({group:name,classes:[name]})));
   const overrides=reviewedInputs(profile);
   const after=new Map([...inputs,...release]);
   profile.closureSha256=catalogRepairClosure(inputs);

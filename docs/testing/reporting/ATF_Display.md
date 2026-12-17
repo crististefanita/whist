@@ -107,6 +107,7 @@ flowchart LR
 <summary><strong>Legend: measured layout and stable positions</strong></summary>
 
 - The usable window excludes system bars and cutouts. A logical display profile describes the measured viewport and its density.
+- When a uniform advance overflows, Android tries the measured rank and suit of each card and centers the hand if the final face fits. Narrower viewports retain horizontal panning.
 - The table reserves space for the larger of bidding and trick play across the hand schedule. Seat positions stay fixed between phases.
 - The audit checks the full occupied region of each seat, including its action label, and the complete visible card faces.
 - The compact native check requires these regions to fit in the initial viewport, with the turn marker and a legal card visible before play.

@@ -132,6 +132,19 @@
     }
   },
   "reviewedMethodInputs": {
+    "atf.tests.governance.source.AtfSourceQualityGovernanceTest": {
+      "lexicalGuardFindsRealViolationsAndIgnoresExamples": [
+        "pom.xml",
+        "atf-tests/pom.xml",
+        "atf-tests/src/main/java/atf/tests/jvm/JvmSourceInventory.java",
+        "atf-tests/src/main/java/atf/tests/jvm/SourceQualityRules.java",
+        "atf-tests/src/test/java/atf/tests/governance/source/AtfSourceQualityGovernanceTest.java",
+        "lib/atf-governance-kit-1.0.0-g20.jar",
+        "lib/atf-governance-kit-1.0.0-g20.pom",
+        "lib/atf-test-kit-1.0.0-k6.jar",
+        "lib/atf-test-kit-1.0.0-k6.pom"
+      ]
+    },
     "atf.tests.governance.documentation.DynamicPathDocumentationArchitectureTest": {
       "markdownAndReadmesDoNotPublishMachineSpecificAbsolutePaths": [
         "README.md",

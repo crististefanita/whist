@@ -6336,3 +6336,65 @@ testChanges:
 ```
 
 </details>
+
+
+<details>
+<summary><strong>0.33.0 native hand layout and dependency preflight</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0330-HAND-RAG-EN
+    status: VERIFIED
+    base: 2543abe89e7cdbc39923e7f771ff6b708c66dd7b
+    expires: 2027-01-15
+    reason: Bind the measured native hand, its Android routes and dependency preflight to the reviewed candidate.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+      negative:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - whist-lab-app/app/build.gradle
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java
+      - whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/hand/MeasuredHandLayoutComponentTest.java
+      - atf-tests/tools/plan-published-repair.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/gradle-audit-collections.properties
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-0330-HAND-RAG-RO
+    status: VERIFIED
+    base: b73fc8ecbf7c41928dc9337f0f32334d29a04227
+    expires: 2027-01-15
+    reason: Bind the measured native hand, its Android routes and dependency preflight to the reviewed candidate.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+      negative:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - whist-lab-app/app/build.gradle
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java
+      - whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/hand/MeasuredHandLayoutComponentTest.java
+      - atf-tests/tools/plan-published-repair.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/gradle-audit-collections.properties
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>
