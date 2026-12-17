@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceCommit": "ae7c889931b4ce9aee760b666f40bc06c2b57273",
+  "archive": "invocation-originals.tar.gz",
+  "sha256": "cadd1b4f1fccde7c8e385a01c4f748dee08a343fe176186b69ab6aea9e09b047",
+  "files": 877,
+  "collections": [
+    {
+      "group": "atf-tests",
+      "invocations": 154,
+      "checkpointSha256": "42c0d776efe1ae99226ac65e833e460fff81f370ad78b09cb0147283c16c7a2a",
+      "reportSha256": "5ee0a62f929ec1948acce538e7172997524d9e8f658943d8be03f8679aee4352",
+      "provenanceSha256": "bce476d602a12499d3998a887cad7e7223725570869bb909a21706902e2fd926",
+      "sourceFingerprint": "4aeffffa5f2a232aa0714194dbc73ad1b2fb70a7b6965c88efa71013878b6a65",
+      "releaseFingerprint": "6a71a880e9554c40f90062966f89babdf87ad7ed42ca6afb2f2d66c8d54faa56"
+    },
+    {
+      "group": "release-tools",
+      "invocations": 21,
+      "checkpointSha256": "78cc3f14a2a7ac18628373a6d80e4a44ef37c4c4cdbd151e9f53e9cdb0cf7d9c",
+      "reportSha256": "752ebd35cb6347fb17dc2abe3d9b40004f5ccdd86241abc298f21495a9638307",
+      "provenanceSha256": "bce476d602a12499d3998a887cad7e7223725570869bb909a21706902e2fd926",
+      "sourceFingerprint": "4aeffffa5f2a232aa0714194dbc73ad1b2fb70a7b6965c88efa71013878b6a65",
+      "releaseFingerprint": "6a71a880e9554c40f90062966f89babdf87ad7ed42ca6afb2f2d66c8d54faa56"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "invocations": 210,
+      "checkpointSha256": "1fbf96eb76784f9aca081498756b34e71c2f0896d8307b438a1cfe38049bebd0",
+      "reportSha256": "d1adc715485548510ab955bc373b605639ca736cc24de5648a8ba2c7a748382d",
+      "provenanceSha256": "bce476d602a12499d3998a887cad7e7223725570869bb909a21706902e2fd926",
+      "sourceFingerprint": "4aeffffa5f2a232aa0714194dbc73ad1b2fb70a7b6965c88efa71013878b6a65",
+      "releaseFingerprint": "6a71a880e9554c40f90062966f89babdf87ad7ed42ca6afb2f2d66c8d54faa56"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "invocations": 127,
+      "checkpointSha256": "6e5a2c0c8c6e08e2e3fb005cb7b289eb12fce818a6275f11ad2c2060c7f16c74",
+      "reportSha256": "5f5f0a359a7c115a08cfc5908fc9817824066260739e653cfe69c2b7634c9df4",
+      "provenanceSha256": "bce476d602a12499d3998a887cad7e7223725570869bb909a21706902e2fd926",
+      "sourceFingerprint": "4aeffffa5f2a232aa0714194dbc73ad1b2fb70a7b6965c88efa71013878b6a65",
+      "releaseFingerprint": "6a71a880e9554c40f90062966f89babdf87ad7ed42ca6afb2f2d66c8d54faa56"
+    },
+    {
+      "group": "atf-tests-android",
+      "invocations": 55,
+      "checkpointSha256": "40c89d82d4294ea6cea2dd10fad49990d1fb86789ef0319a102b30f3f9e21928",
+      "reportSha256": "29c0c7cdf1b408dabb8fa4b298981157e68f7665ce4e678fe7738bacac0bb1d7",
+      "provenanceSha256": "bce476d602a12499d3998a887cad7e7223725570869bb909a21706902e2fd926",
+      "sourceFingerprint": "4aeffffa5f2a232aa0714194dbc73ad1b2fb70a7b6965c88efa71013878b6a65",
+      "releaseFingerprint": "6a71a880e9554c40f90062966f89babdf87ad7ed42ca6afb2f2d66c8d54faa56"
+    },
+    {
+      "group": "atf-tests-github",
+      "invocations": 35,
+      "checkpointSha256": "7b97ae1d253abe14cdc70922e4864df5c9b97317d816bae99d9191e80f33fb6e",
+      "reportSha256": "b447e251eb84b3e1736c87d7a7a8c38f759da6f0493b1805b0a024df1dec623a",
+      "provenanceSha256": "bce476d602a12499d3998a887cad7e7223725570869bb909a21706902e2fd926",
+      "sourceFingerprint": "4aeffffa5f2a232aa0714194dbc73ad1b2fb70a7b6965c88efa71013878b6a65",
+      "releaseFingerprint": "6a71a880e9554c40f90062966f89babdf87ad7ed42ca6afb2f2d66c8d54faa56"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "invocations": 154,
+      "checkpointSha256": "8060572f1a0dfe1d2474d29f16e535629b72ae1546a7745f8b3ba21c34d7c471",
+      "reportSha256": "6657a537ff542d9e01716e426bab519c67bd7a123d411108085f93a04ca92719",
+      "provenanceSha256": "bce476d602a12499d3998a887cad7e7223725570869bb909a21706902e2fd926",
+      "sourceFingerprint": "4aeffffa5f2a232aa0714194dbc73ad1b2fb70a7b6965c88efa71013878b6a65",
+      "releaseFingerprint": "6a71a880e9554c40f90062966f89babdf87ad7ed42ca6afb2f2d66c8d54faa56"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "invocations": 86,
+      "checkpointSha256": "9b5139bcf3f4ab72097ffc9e8df32017647131936b70a977f6511b6f0c743693",
+      "reportSha256": "baeab466671efaf22866e12f19525d35e3cbc6f39f179ff8d38a365bd3b2c1b7",
+      "provenanceSha256": "bce476d602a12499d3998a887cad7e7223725570869bb909a21706902e2fd926",
+      "sourceFingerprint": "4aeffffa5f2a232aa0714194dbc73ad1b2fb70a7b6965c88efa71013878b6a65",
+      "releaseFingerprint": "6a71a880e9554c40f90062966f89babdf87ad7ed42ca6afb2f2d66c8d54faa56"
+    }
+  ]
+}
