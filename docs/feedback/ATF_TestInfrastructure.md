@@ -21,7 +21,7 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 | Etapă | Criteriu rămas |
 |---|---|
 | Android | Măsurați separat așteptarea rezervării, pregătirea profilului, transportul și fluxul. Confruntați fereastra activă pentru a atribui corect întreruperile terțe. [Acceptanța Android](platform/ATF_Android.md) |
-| Rapoarte | Calificați costul colectării și predării separat de execuție, la același inventar de invocări. [Registrul raportării](ATF_Reporting.md) |
+| Rapoarte | Măsoară separat colectarea și predarea la același inventar de invocări. Verifică separat cititorii catalogului când acesta se schimbă. [Registrul raportării](ATF_Reporting.md) |
 
 <details>
 <summary><strong>Declarații de test legate de bazele revizuite</strong></summary>

@@ -55,6 +55,20 @@ for (const [verdict, exitCode] of [['READY_FOR_HUMAN_REVIEW', 0], ['BLOCKED', 2]
       await writeFile(completion, JSON.stringify(envelope));
       await assert.rejects(executeReleaseFlow({ ...options, resume: true, publishCompletion: true }),
         /RELEASE_RECOVERY_COMPLETION_DIFFERS/);
+      await writeFile(completion, original);
+      const middle = join(root, '02-evaluate.json');
+      const accepted = await readFile(middle);
+      await writeFile(middle, '{}');
+      verified.length = 0;
+      await assert.rejects(executeReleaseFlow({ ...options, resume: true, publishCompletion: true }));
+      assert.deepEqual(verified, [], 'a corrupt middle receipt must fail before reading external evidence');
+      await rm(middle);
+      await assert.rejects(executeReleaseFlow({ ...options, resume: true, publishCompletion: true }),
+        /RELEASE_RECOVERY_RECEIPT_GAP/);
+      assert.deepEqual(verified, [], 'a receipt gap must fail before reading external evidence');
+      await writeFile(middle, accepted);
+      assert.deepEqual(await executeReleaseFlow({ ...options, resume: true, publishCompletion: true }), replay);
+      assert.deepEqual(verified, stages);
       assert.deepEqual(commands, stages);
     }
   });
