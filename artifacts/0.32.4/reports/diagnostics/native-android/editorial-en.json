@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "language": "en",
+  "sourceCommit": "79975a8fefd452f79ec7c835ca7fddd6304eb545",
+  "files": [
+    {
+      "path": "docs/feedback/platform/ATF_Android.md",
+      "sha256": "9081f4a6ba072d100e2031a9f9e13f6703a2c128691d30e792292eec86406b33"
+    }
+  ],
+  "lint": {
+    "status": "PASS",
+    "diagnostics": [],
+    "schemaVersion": 1,
+    "files": [
+      "docs/feedback/platform/ATF_Android.md"
+    ]
+  }
+}

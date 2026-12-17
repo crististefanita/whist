@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "serial": "127.0.0.1:5555",
+  "api": 28,
+  "displayProfile": "1080x1920@440",
+  "requestedApkSha256": "163b032fc25cb2effa19c579b9b9dffa444af67e905d804e6c86944c0a5d073f",
+  "installedPath": "/data/app/ro.whistlab.app-3doez9xHmN3S9B5qNTcvdw==/base.apk",
+  "dataMode": "DISPOSABLE_SECONDARY_USER",
+  "dataIsolationReceipt": "data-isolation-ready.json",
+  "dataIsolationReceiptSha256": "fe380735900e5ee8c97dfd604e3c6aa9b97ee81cf22a236b189df555ce2b5773",
+  "originalUserId": 0,
+  "testUserId": 12,
+  "originalPackageWasInstalledBefore": false,
+  "backupScopeValidated": false,
+  "restoreRequired": false
+}

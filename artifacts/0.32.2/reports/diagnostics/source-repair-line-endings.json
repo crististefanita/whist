@@ -1,8 +1,0 @@
-{
-  "status": "RESOLVED",
-  "path": "docs/feedback/ATF_Governance.md",
-  "reviewOutcome": "Previous and corrected files verified with their own inventories.",
-  "checkoutCorrection": "Use LF for the reviewed document. The file matches its Git blob byte for byte.",
-  "failedDraftAdmittedInvocations": 0,
-  "qualificationSourceCommit": "d3fb7d3ff462cc78241cd7b3d14c9258d22f6e86"
-}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion" : 1,
+  "kind" : "testChanges-proof-attempt",
+  "suite" : "testChanges:WHIST-0324-RAG-21-EN",
+  "invocations" : [ {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.execution.recovery.InvocationRecoveryComponentTest]/[method:interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.execution.recovery.InvocationRecoveryComponentTest]/[method:transientCheckpointLockRetriesTheSameAtomicReplacement(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest]/[method:metadataIsIndependentFromArtifactQualification(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:realDependencyClosuresSelectOnlyTheirConsumers()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS"
+  } ],
+  "containerFailures" : [ ],
+  "coverageErrors" : [ ],
+  "reportSha256" : "b35c0fd4b2f428e3560d6454e63dc1864d0eaa6894d11d49c5a32f99e0c12175",
+  "invocationCheckpointSha256" : "fd12b74153fff281e2b2ee23aef11689aa67d48af76f42b9c266802c96b069fc"
+}

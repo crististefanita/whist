@@ -1,6 +1,0 @@
-Exception in thread "main" java.io.IOException: COMPONENT_INVOCATION_RECOVERY_DRAFT_LAYOUT_CONTENT: docs/feedback/ATF_Governance.md
-	at atf.tests.execution.recovery.InvocationRecovery.invalid(InvocationRecovery.java:269)
-	at atf.tests.execution.recovery.CatalogNavigationRepair.layoutChanges(CatalogNavigationRepair.java:386)
-	at atf.tests.execution.recovery.CatalogNavigationRepair.verifyDraft(CatalogNavigationRepair.java:288)
-	at atf.tests.execution.recovery.InvocationRecovery.admitRepairSuite(InvocationRecovery.java:163)
-	at atf.tests.execution.components.ComponentSuiteExecution.main(ComponentSuiteExecution.java:50)

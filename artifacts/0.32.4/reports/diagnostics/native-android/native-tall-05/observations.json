@@ -1,0 +1,26 @@
+{
+  "long-4-EN": {
+    "status": "FAIL",
+    "error": "Accessible state did not appear: ^New game$",
+    "evidence": [
+      {
+        "xml": "long-4-EN-failure.xml",
+        "png": "long-4-EN-failure.png",
+        "xmlSha256": "252fa2c3863df6dd377e3a65cab8e739aced6809012f4876112832de5950858c",
+        "pngSha256": "937e660935657a8265f29dbc606ceed250340800d58ad9a02581eeb2d1cea71e"
+      }
+    ]
+  },
+  "long-4-RO": {
+    "status": "FAIL",
+    "error": "The hand does not expose a count of 13",
+    "evidence": [
+      {
+        "xml": "long-4-RO-failure.xml",
+        "png": "long-4-RO-failure.png",
+        "xmlSha256": "a30c146ec155d8f539b9ba5e2f5608bc4dc23d474b41d836ae69a3da2d497f84",
+        "pngSha256": "8c2bfc5c8a5ec14b948900fb228168ba924c9f95cc572c9b65dc0322126db157"
+      }
+    ]
+  }
+}

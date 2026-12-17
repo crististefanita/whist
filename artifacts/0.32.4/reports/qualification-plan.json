@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "releaseVersion": "0.32.4",
+  "channel": "TEST",
+  "changeRisk": "maintenanceOrRefactor",
+  "declaredPlatforms": [
+    "android"
+  ],
+  "componentGroups": [
+    "atf-validation",
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "release-tools",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "userFlowChanged": false,
+  "scope": {
+    "baselineVersion": "0.32.3",
+    "baselineCommit": "7db4166c74c711e2258cce1628fcb98d5b9a647d",
+    "baselineFingerprint": "21d19e0cf8bc2eb789e37149aec3aa831010aa4b45366a2927b7c47ed2afa1aa",
+    "candidateFingerprint": "ea277672757d214576e10057a426257b7a5e2f8c71c7b8a9eb681844ae1f8e23"
+  },
+  "e2e": {
+    "status": "NOT_APPLICABLE",
+    "rationale": "The Android runtime changed only in version metadata. The focused Android tall-profile observations have separate evidence.",
+    "executionProfile": {
+      "api": 28,
+      "displayProfile": "1080x1920@440",
+      "responsiveProfiles": "720x1280@360,1080x1920@440"
+    }
+  }
+}
