@@ -6279,3 +6279,31 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>0.32.4 qualification recovery</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0324-RAG-21-EN
+    status: VERIFIED
+    base: 22b545aeb86fe6074ecbe93b78de4019d5f241e7
+    expires: 2027-01-15
+    reason: Preserve admitted published and same-source PASS captures across a JVM interruption and bind the Android version metadata.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=InvocationRecoveryComponentTest#interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures+transientCheckpointLockRetriesTheSameAtomicReplacement,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.execution.recovery.InvocationRecoveryComponentTest#interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+      negative:
+        - atf.tests.execution.recovery.InvocationRecoveryComponentTest#transientCheckpointLockRetriesTheSameAtomicReplacement
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - whist-lab-app/app/build.gradle
+```
+
+</details>

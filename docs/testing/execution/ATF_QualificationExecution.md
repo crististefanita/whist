@@ -16,6 +16,27 @@ The runner owns staging, preflight, invocation checkpoints and recovery. The RAG
 
 [Android acceptance](../ATF_Android.md#focused-android-acceptance) · [Checkpoint selection](ATF_CollectionExecution.md#reuse-published-documentation-observations)
 
+### Resume an interrupted published repair
+
+```mermaid
+flowchart LR
+    BASE["Published checkpoint"] -->|seeds| SEED["Admitted PASS and pending IDs"]
+    SEED -->|selects| RUN["Invocation runner"]
+    RUN -->|records| SAVE["Invocation checkpoint"]
+    SAVE -.->|resumes| RUN
+    SAVE -->|binds| EXTENT["Reconciled Extent and receipt"]
+```
+
+<details>
+<summary><strong>Legend — invocation evidence and resume</strong></summary>
+
+- The solid path records the admitted population and each observed outcome.
+- Resume reads the interrupted run's checkpoint and dispatches unresolved invocation IDs.
+- The new checkpoint retains the original published checkpoint and report hashes.
+- A draft report or a capture without a sealed outcome leaves its invocation pending.
+
+</details>
+
 ## Orchestration and the LangGraph adoption gate
 
 | Need | Path | Output |

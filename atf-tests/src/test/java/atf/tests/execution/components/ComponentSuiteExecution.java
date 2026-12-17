@@ -60,6 +60,7 @@ public final class ComponentSuiteExecution {
             if(recovery==null) launcher.execute(fullRequest,listener);
             else {
                 recovery=recovery.validatePopulation(launcher.discover(fullRequest));
+                checkpoint.seed(recovery,repairReceipt);
                 var selectors=recovery.selectors().stream().map(DiscoverySelectors::selectUniqueId).toList();
                 if(!selectors.isEmpty()) launcher.execute(request(selectors),listener);
             }
@@ -80,7 +81,7 @@ public final class ComponentSuiteExecution {
                 var defects=ComponentReportCoverage.violations(listener.invocations(),Files.readString(retryReport));
                 if(!defects.isEmpty()) throw new IllegalStateException("Retry HTML differs from executed observations: "+defects);
             }
-            reconciliation=atf.tests.execution.recovery.RecoveryPublication.publish(recovery,listener.invocations(),output);
+            reconciliation=atf.tests.execution.recovery.RecoveryPublication.publishSeeded(recovery,listener.invocations(),output);
             if (repairReceipt != null) {
                 Path selection = output.resolve("attempts/source-repair.json");
                 byte[] bytes = mapper.writerWithDefaultPrettyPrinter().writeValueAsBytes(repairReceipt);
