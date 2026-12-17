@@ -1,4 +1,4 @@
-import {componentEvidenceScope, changedInputs, gameCoreBuild, nonBuildDocumentation, isStandaloneGovernanceLauncher,
+import {componentEvidenceScope, changedInputs, gameCoreBuild, nonBuildDocumentation, isStandaloneGovernanceLauncher, isNativeHandLayout,
   governanceKitPackage, reportingTestPackage, libraryProvenanceInventory} from './component-evidence-scope.mjs';
 
 import {androidFlows} from './android-e2e-contract.mjs';
@@ -24,7 +24,6 @@ const rules = [
   ['table', /^whist-lab-app\/app\/src\/main\/java\/ro\/whistlab\/app\/(?:table|cards|animation|seat|theme|window)\//, [display, autoGame]],
   ['checkpoint', /^whist-lab-app\/app\/src\/main\/java\/ro\/whistlab\/app\/(?:persistence|lifecycle)\//, [bidding, autoGame, history, achievements]],
   ['game-core', /^whist-lab-app\/game-core\/src\/main\//, [bidding, autoGame, history, achievements]],
-  ['native-hand', /^whist-lab-app\/atf-card-table-ui\/src\/main\/java\/ro\/cardtable\/ui\/(?:hand\/(?:HandFan|MeasuredHandLayout)|cards\/CardFaceView)\.java$/, [display, autoGame]],
   ['card-table-ui', /^whist-lab-app\/atf-card-table-ui\/src\/main\//, [profile, display, autoGame, achievements]],
   ['card-table-core', /^whist-lab-app\/card-table-core\/src\/main\//, [profile, display, autoGame, history, achievements]],
   ['player-names', /^whist-lab-app\/card-table-names\/src\/main\//, [profile, display]]
@@ -40,6 +39,7 @@ function classify(file, metadataOnly, hasRulesComponents) {
   }
   if (nonBuildDocumentation(file)) return {rule: 'documentation', e2eGroups: []};
   if (file === appBuild && metadataOnly) return {rule: 'android-version-metadata', e2eGroups: []};
+  if (isNativeHandLayout(file)) return {rule: 'native-hand', e2eGroups: [display, autoGame]};
   for (const [rule, pattern, e2eGroups] of rules) {
     const projected = file.replace(/^whist-lab-app\/whist-presentation\//, 'whist-lab-app/app/');
     if (pattern.test(projected)) return {rule, e2eGroups};
