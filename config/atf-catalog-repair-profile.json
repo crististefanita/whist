@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
-  "closureSha256": "414fda05e73a565263f2c19dfa754c9b18ab540ea8b6918bfb0f39d9c6f8b705",
+  "closureSha256": "446675c23b0a77a9765f7088bbe68d23c5cd8e354c38059f8d888456dd48ef1f",
   "rules": {
     "atf.tests.governance.documentation.DocumentationAnchorGovernanceTest": {
       "reuse": "all",
@@ -562,21 +562,21 @@
     "atf-tests": {
       "schemaVersion": 1,
       "suite": "atf.tests.suites.AtfComponentSuite",
-      "baselineVersion": "0.32.4",
-      "previousSourceSha256": "249d4e85322e320c8096f818b77327cb0355f34a5fd5ebb9fc751d0e6a5543cc",
-      "previousReleaseSha256": "d29d0a56bfefa31074b7332926bb3749e43190958cf6293c3f6cf4d38a1a14f1",
-      "currentReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
-      "currentSourceSeal": "7d0ff291254ada639b376e536ac5d8a7cda02be8c0db002ecf45e86977002de5",
-      "checkpointSha256": "ab8438e3191d16419eafc2c6d47dd3dcb07208fdbb455cc40c2939095249f074",
-      "reportSha256": "46c76700ad06f07dded44efdd86a791bca2fc08e5aec2b080a907bf6ce9bb0ce",
-      "originals": "invocation-originals",
+      "baselineVersion": "0.33.0",
+      "previousSourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+      "previousReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+      "currentReleaseSha256": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9",
+      "currentSourceSeal": "f231cf981fca12116e287f4e4101b46ce306c3eb6d52b249d086a79bfb74486a",
+      "checkpointSha256": "6f3cc4af9a1dcfd1da14d54b7c72fffff01a89387181486eb3fa9beaa6591433",
+      "reportSha256": "922bc05170ca7c4b6d5e507ec373f1f4d4926121b5cd3584ea0aceb33ec988b4",
+      "originals": "invocation-inherited",
       "rules": {
         "atf.tests.governance.source.android.DebugFixturePackagingGovernanceTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "productionCoordinatorDelegatesAndVariantSourcesRemainSeparated",
             "policyRejectsFixtureKeysInCoordinatorOrReleaseImplementation"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.source.changes.TestChangeSelectorComponentTest": {
           "reuse": [],
@@ -621,11 +621,10 @@
         },
         "atf.tests.governance.source.AtfSourceQualityGovernanceTest": {
           "reuse": [
-            "lexicalGuardFindsRealViolationsAndIgnoresExamples"
-          ],
-          "affected": [
+            "lexicalGuardFindsRealViolationsAndIgnoresExamples",
             "sourcesRespectPackagePathsImportsAndProductionBoundaries"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.source.quality.gradle.GradleQualityInventoryComponentTest": {
           "reuse": [
@@ -877,29 +876,28 @@
     "atf-tests-provenance": {
       "schemaVersion": 1,
       "suite": "atf.tests.suites.components.AtfProvenanceComponentSuite",
-      "baselineVersion": "0.32.4",
-      "previousSourceSha256": "249d4e85322e320c8096f818b77327cb0355f34a5fd5ebb9fc751d0e6a5543cc",
-      "previousReleaseSha256": "d29d0a56bfefa31074b7332926bb3749e43190958cf6293c3f6cf4d38a1a14f1",
-      "currentReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
-      "currentSourceSeal": "7d0ff291254ada639b376e536ac5d8a7cda02be8c0db002ecf45e86977002de5",
-      "checkpointSha256": "e6786461cdf3ab6274726417f732dcf09c76eea9cc64c6d3181292d5652216c0",
-      "reportSha256": "be885d426598ef447668fb8fcd7ce9d86a021c42cfbf476514147a2ecbb6d61d",
-      "originals": "invocation-originals",
+      "baselineVersion": "0.33.0",
+      "previousSourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+      "previousReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+      "currentReleaseSha256": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9",
+      "currentSourceSeal": "f231cf981fca12116e287f4e4101b46ce306c3eb6d52b249d086a79bfb74486a",
+      "checkpointSha256": "098d911469e5f2f8c0d4e834ae1c0fe254f7a323374d32a15db5a34bf0defdc8",
+      "reportSha256": "4675f7a739876e22cf1a41eb08710d35112a18938497f242760200dd97c61c51",
+      "originals": "invocation-inherited",
       "rules": {
         "atf.tests.governance.documentation.release.versioning.ReleaseVersionComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "theApplicationUsesTheDeclaredPatchReleaseConvention",
             "aChangeRiskCannotClaimAnIncorrectVersionIncrement",
             "releaseAdaptersKeepLegacyTwoPartNamesAndPublishThePatchIdentity",
             "absentVersionCannotBecomeADownloadIdentity",
             "numericOrderPreservesHistoricalPatchPrecision",
             "invalidIdentitiesCannotConstructDownloadPaths"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.rag.ReleaseRagProvenanceComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "modernComponentReusePlanMustMatchAttemptBeforeOriginEvidenceIsAccepted",
             "aPinnedComponentCandidateProducesCitedHumanReviewWithoutChangingInputsOrCallingE2e",
             "documentationDriftRequiresBoundObservationsInTheReleasePayload",
@@ -921,7 +919,8 @@
             "changedSourceAndArtifactBytesBlockWithSeparateDiagnostics",
             "aMissingApplicationExtentGroupCannotBeReplacedByTheGovernanceSuite",
             "aCollectionIntroducedForTheCandidateVersionCannotBeOmittedFromItsPlan"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.handoff.ReleaseCommitEvidenceComponentTest": {
           "reuse": [
@@ -930,12 +929,12 @@
           "affected": []
         },
         "atf.tests.governance.documentation.release.rag.nativeproof.NativeSourceProvenanceComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "presentationOwnersSelectOnlyAffectedCollections",
             "legacyEvidenceAndSourceSelectionKeepTheirIndependentGuards",
             "immutableRuntimeEvidenceSurvivesValidatorMaintenanceButRejectsChangedInputs"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.integrity.JunitIntegrityComponentTest": {
           "reuse": [
@@ -949,13 +948,13 @@
           "affected": []
         },
         "atf.tests.governance.documentation.release.rag.scope.VisualContractScopeComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "theRealPlannerBindsPinnedBytesAndKeepsUnavailableProofsConservative",
             "mixedBehaviorAndBinaryChangesCannotLoseMandatoryFlows",
             "provenTypographyKeepsNativeSanityAndItsComponentOwners",
             "unprovenContractsKeepEveryNativeFlow"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.integrity.html.HtmlInvocationIntegrityComponentTest": {
           "reuse": [
@@ -970,11 +969,11 @@
           "affected": []
         },
         "atf.tests.governance.documentation.release.rag.scope.context.QualifiedCatalogContextComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "sourceAndCatalogIdentitySurvivesRestartWithoutRelabelingHistoricalReports",
             "missingForeignContextAndLiveCatalogCorruptionCannotQualify"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.integrity.ManifestIntegrityComponentTest": {
           "reuse": [
@@ -1006,13 +1005,13 @@
     "atf-tests-android": {
       "schemaVersion": 1,
       "suite": "atf.tests.suites.components.AtfAndroidComponentSuite",
-      "baselineVersion": "0.32.4",
-      "previousSourceSha256": "249d4e85322e320c8096f818b77327cb0355f34a5fd5ebb9fc751d0e6a5543cc",
-      "previousReleaseSha256": "d29d0a56bfefa31074b7332926bb3749e43190958cf6293c3f6cf4d38a1a14f1",
-      "currentReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
-      "currentSourceSeal": "7d0ff291254ada639b376e536ac5d8a7cda02be8c0db002ecf45e86977002de5",
-      "checkpointSha256": "f3b2fe3c6ac8f16e17b8f25478f566a420c82386be601eda8362a5ec08a9140a",
-      "reportSha256": "81fccd5c8905fd6225190d77dae4670bbba7eae9f8d04c529b28b489ddc6f097",
+      "baselineVersion": "0.33.0",
+      "previousSourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+      "previousReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+      "currentReleaseSha256": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9",
+      "currentSourceSeal": "f231cf981fca12116e287f4e4101b46ce306c3eb6d52b249d086a79bfb74486a",
+      "checkpointSha256": "1b0679c052d562970e0717410f497b30bd7cfd399b62c35b085a4330cb6b9191",
+      "reportSha256": "aaeaa58bc88acebabd70bf5d23dc7879d60d71be54457ae6b611c022fd86daf5",
       "originals": "invocation-originals",
       "rules": {
         "atf.tests.governance.uiadapter.SharedMenuHistoryComponentTest": {
@@ -1026,21 +1025,19 @@
           ]
         },
         "atf.tests.governance.documentation.release.rag.nativeproof.AchievementOwnerComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "hiddenAbsentAndObsoleteStateCannotReopenAnotherRoute",
             "activityOwnedStatePreservesTheSharedSelectionAndScroll"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest": {
           "reuse": [
-            "minimalFlowsReconcileHandsAndRejectMatricesOrExcessiveCaptures",
-            "surfaceLifecycleRejectsInvalidPagesAndCallbacksAfterDisposal"
-          ],
-          "affected": [
             "dropdownAndScoreTypographyPreserveNativeFactsAndCommandBindings",
+            "minimalFlowsReconcileHandsAndRejectMatricesOrExcessiveCaptures",
             "preparedAndLiveSeatsShareIntrinsicHeightWithoutBottomAnchorStretch",
             "portableMenuRolesPreserveBothAdapterBaselines",
+            "surfaceLifecycleRejectsInvalidPagesAndCallbacksAfterDisposal",
             "adaptiveWebMenusKeepTextIndependentOfTheUsableViewport",
             "everySeatAndLegalDealShareOneNativeWebPhaseContract",
             "webAndNativePortablePortsKeepMeasuredGeometryFacesAndGesturesAligned",
@@ -1049,7 +1046,8 @@
             "sharedPhaseOracleRejectsEveryDisplacedOrMissingSeat",
             "individualDepositsKeepOrderedBeforeAfterComparisons",
             "deliveredSiteModulesAndFontsAreAdmittedBeforeBrowserStartup"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.rag.nativeproof.SharedPresentationComponentTest": {
           "reuse": [],
@@ -1060,8 +1058,7 @@
           ]
         },
         "atf.tests.governance.documentation.release.rag.ReleaseRagAndroidComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "resumedE2eBindsTheCleanupToItsOwnLease",
             "aPassingE2eReceiptBindsTheInstalledApkSourceOutcomesAndInlineExtentImages",
             "disposableAndroidUserCannotPassWithoutCleanupReceipt",
@@ -1076,14 +1073,15 @@
             "missingPrePublicationAndroidGateReceiptBlocksHumanReview",
             "changedUserFlowRequiresPassingE2eAndAnOmissionKeepsItsOwnStatus",
             "anE2eReceiptCannotDriftFromItsApkSourceExtentOrResults"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.rag.scope.AndroidUserOwnershipComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "durableRecoveryPreservesOriginalAndForeignUsersWithMockTransport",
             "creationIntentAndReturnedIdentityPrecedePackageRegistration"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.rag.scope.AndroidReleasePreflightComponentTest": {
           "reuse": [
@@ -1100,25 +1098,25 @@
           "affected": []
         },
         "atf.tests.governance.documentation.release.rag.nativeproof.WhistBindingComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "mountedWhistViewsSupplyCurrentHeaderTrumpAndCardBindings",
             "missingDuplicateClippedAndDisposedWhistBindingsAreRejected"
-          ]
+          ],
+          "affected": []
         }
       }
     },
     "atf-tests-github": {
       "schemaVersion": 1,
       "suite": "atf.tests.suites.components.AtfGithubComponentSuite",
-      "baselineVersion": "0.32.4",
-      "previousSourceSha256": "249d4e85322e320c8096f818b77327cb0355f34a5fd5ebb9fc751d0e6a5543cc",
-      "previousReleaseSha256": "d29d0a56bfefa31074b7332926bb3749e43190958cf6293c3f6cf4d38a1a14f1",
-      "currentReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
-      "currentSourceSeal": "7d0ff291254ada639b376e536ac5d8a7cda02be8c0db002ecf45e86977002de5",
-      "checkpointSha256": "fab846873ffb00b11ffda07529410e5e9ddcb3a434e0a53cf89cfcbcccf8fef1",
-      "reportSha256": "99fe1fc0536c3649f5c7288a920431dcf05805475b2dcae5915699755868dc6f",
-      "originals": "invocation-originals",
+      "baselineVersion": "0.33.0",
+      "previousSourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+      "previousReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+      "currentReleaseSha256": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9",
+      "currentSourceSeal": "f231cf981fca12116e287f4e4101b46ce306c3eb6d52b249d086a79bfb74486a",
+      "checkpointSha256": "0e5f28880a9d38c572324cb1aead774eeb1fdcb992f83d9e58a6baddc8bb3da0",
+      "reportSha256": "030b745fe59c01349ff0cb92e01de5c9c0038048f68f85b9eb4fd7c60d315b21",
+      "originals": "invocation-inherited",
       "rules": {
         "atf.tests.governance.documentation.release.download.DownloadSelectionComponentTest": {
           "reuse": [
@@ -1130,8 +1128,7 @@
           "affected": []
         },
         "atf.tests.governance.documentation.release.rag.ReleaseRagGithubComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "publishedDossierRejectsAnUnsealedGitFileEvenWithMatchingCatalogAndObservation",
             "authenticatedGithubApiDownloadCanSatisfyThePublishedGateWithoutPersistingCredentials",
             "publishedCandidateRejectsAnUnsealedLocalFileDespiteAnExactPublishedGitDossier",
@@ -1139,14 +1136,15 @@
             "publishedStageRequiresAReceiptForItsDeclaredAccessMode",
             "authenticatedGithubDownloadRejectsMismatchedOrSensitiveReceipts",
             "publishedGithubReleaseRequiresMatchingRetentionEvidence"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.rag.scope.ReleasePublicationSealComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "publicationSealsTheManifestBeforeObservingGithub",
             "unqualifiedLocalTagsStopBeforeSourceReconstruction"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.download.ApkDownloadComponentTest": {
           "reuse": [
@@ -1161,14 +1159,14 @@
     "atf-tests-orchestration": {
       "schemaVersion": 1,
       "suite": "atf.tests.suites.components.AtfOrchestrationComponentSuite",
-      "baselineVersion": "0.32.4",
-      "previousSourceSha256": "249d4e85322e320c8096f818b77327cb0355f34a5fd5ebb9fc751d0e6a5543cc",
-      "previousReleaseSha256": "d29d0a56bfefa31074b7332926bb3749e43190958cf6293c3f6cf4d38a1a14f1",
-      "currentReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
-      "currentSourceSeal": "7d0ff291254ada639b376e536ac5d8a7cda02be8c0db002ecf45e86977002de5",
-      "checkpointSha256": "5969e152800091dca1b63dce09765f3aeb483737a52831bb5a5702c1790bdb60",
-      "reportSha256": "c3ba41f229b4def7e218beb8e9d2a6f5f79a89e02e6a36bc4b94773faacbef8b",
-      "originals": "invocation-originals",
+      "baselineVersion": "0.33.0",
+      "previousSourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+      "previousReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+      "currentReleaseSha256": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9",
+      "currentSourceSeal": "f231cf981fca12116e287f4e4101b46ce306c3eb6d52b249d086a79bfb74486a",
+      "checkpointSha256": "fa7b8616314461e2ef5c13d5b6a1b5b182492d1cdea51853c35160b472de2a98",
+      "reportSha256": "be5592f79d7790abad91b170c3988f2b46d5cd364b9a1cec527f4297f4ac8170",
+      "originals": "invocation-inherited",
       "rules": {
         "atf.tests.governance.support.SigningSourceIsolationComponentTest": {
           "reuse": [
@@ -1204,10 +1202,10 @@
           ]
         },
         "atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "metadataIsIndependentFromArtifactQualification"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.support.LauncherSourceInventoryComponentTest": {
           "reuse": [],
@@ -1220,8 +1218,7 @@
           ]
         },
         "atf.tests.learning.publication.CorpusPublicationComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "curatorSelectionScalesAcrossDeclaredVolumesWithinTheBoundedNodeHeap",
             "declaredDistinctWorkloadQualifiesPublicationAndRecoveryWithinOneBudget",
             "composerHardStopPreservesPairsAndRecoversByExactClaimIdentity",
@@ -1230,7 +1227,8 @@
             "completeCorpusAndPairedBatchesKeepIndependentOriginalByteHashes",
             "interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals",
             "curatorHardStopPreservesArchiveAndRecoversByExactClaimIdentity"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.support.JvmInventoryCliComponentTest": {
           "reuse": [
@@ -1281,23 +1279,23 @@
           "affected": []
         },
         "atf.tests.governance.documentation.release.rag.scope.ComponentEvidencePortabilityComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "androidSdkDoesNotSilentlyFallBackWhenNoMachinePathIsConfigured",
             "aMissingEvidenceRootIsCreatedAndACheckoutRootIsRejected",
             "temporaryMachinePathsAreNormalizedAcrossCaseAndSlashVariants",
             "relativeEvidenceRootIsRejectedInsteadOfResolvingAgainstTheCheckout",
             "evidenceAndSdkRootsResolveFromMachineConfiguration"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.rag.scope.metrics.QualificationCostComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "nestedJournalFailureCannotReplaceTheOriginalCancellation",
             "costsCannotAuthorizeMissingOrCorruptedCompilerOutput",
             "timingRetainsActionResultsAndExistingJournalOwnership",
             "measuredSealAndReceiptPreserveIndependentByteIdentity"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.execution.recovery.InvocationRecoveryComponentTest": {
           "reuse": [],
@@ -1336,35 +1334,34 @@
         },
         "atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest": {
           "reuse": [
+            "verboseNodeRunDrainsBothStreamsFromTheSelectedDirectory",
+            "nonZeroNodeExitKeepsTheChildDiagnostic",
+            "currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords",
             "gradleOnlyChangesReuseCompilationWithoutReusingControlVerdicts",
             "staticProofResumeKeepsItsOriginalControlAndVerifiedCompilation",
             "staticProofResumeRejectsMalformedOriginalControlPath",
             "batchProofResumeKeepsOriginalPendingControlsAndVerifiedCompilation",
-            "failedControlsCannotPromoteAProof",
-            "tamperedCompilerCannotQualifyProofGeneration",
-            "changedCatalogKeepsCompilerIdentityAndExecutesControlsWithFreshContext",
-            "borrowedCompilerDoesNotCacheControlExecution",
-            "incompleteControlsCannotPromoteAProof",
-            "staticProofResumeRunsMissingControlWithVerifiedCompilation"
-          ],
-          "affected": [
-            "verboseNodeRunDrainsBothStreamsFromTheSelectedDirectory",
-            "nonZeroNodeExitKeepsTheChildDiagnostic",
-            "currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords",
             "githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation",
             "nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary",
             "sharedDependenciesAndUnknownInputsCannotReuseTheirConsumers",
             "componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot",
+            "failedControlsCannotPromoteAProof",
             "activityReuseAndPinnedDependencyAdmission",
             "documentationDriftReadmitsOnlyUnchangedOwnersAndPreservesRejectedEvidence",
+            "tamperedCompilerCannotQualifyProofGeneration",
             "boundReuseRejectsChangedAndForeignPlansBeforeCopying",
             "modernCompilerPointersAndLegacyInputsPreserveSealsAndExplicitRefusals",
             "boundReusePublishesTheAttemptAndPreservesOriginalPlanBytes",
+            "changedCatalogKeepsCompilerIdentityAndExecutesControlsWithFreshContext",
+            "borrowedCompilerDoesNotCacheControlExecution",
+            "incompleteControlsCannotPromoteAProof",
+            "staticProofResumeRunsMissingControlWithVerifiedCompilation",
             "localReleaseSyncKeepsOnlyQualifiedPublishedBytesAndRejectsLocalEdits",
             "disposablePackageRegistrationReconcilesObservedBytesAndPreservesTheOriginalCause",
             "selectorsAreValidatedBeforePreparationAndOnlyReleaseOwnersStageReleaseBytes",
             "literalMavenRootsKeepSharedProvidersAndRejectUnknownOrUnboundRecipes"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.execution.components.TestChangeBatchComponentTest": {
           "reuse": [
@@ -1388,23 +1385,23 @@
           "affected": []
         },
         "atf.tests.execution.jvm.ComponentJvmLauncherComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "relativeTemporaryDirectoryIsRejectedBeforeLaunchingTheSuite",
             "theSuiteNonzeroExitIsNotConvertedToSuccess",
             "whitespaceGlobalOptionsAreStillRejected",
             "componentRunnerOwnsTemporaryFilesUnderItsExternalWorkspace",
             "scopeBelongsToTheSuiteAndChildBytesStreamsAndExitRemainOriginal",
             "inheritedOptionsStopTheRealLauncherBeforeOutputPreparationOrMaven"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.documentation.release.rag.scope.io.SnapshotIoComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "byteInventoriesAndNamedSnapshotPhasesRemainEquivalent",
             "sameMetadataDriftCorruptionAndIndirectPathsCannotQualify",
             "unselectedReleasePayloadStaysOutsideStageWhileItsFullInventoryRemainsBound"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.governance.support.SourceInventoryContractTest": {
           "reuse": [],
@@ -1432,11 +1429,11 @@
           "affected": []
         },
         "atf.tests.governance.documentation.release.rag.scope.metrics.DigestReadComponentTest": {
-          "reuse": [],
-          "affected": [
+          "reuse": [
             "foreignReadersAndFreshCorruptionCannotBorrowAValidSeal",
             "preparedReaderKeepsIndependentFullByteDigestsAndColdFallback"
-          ]
+          ],
+          "affected": []
         },
         "atf.tests.execution.components.ComponentAggregateAcceptanceTest": {
           "reuse": [
@@ -1449,14 +1446,14 @@
     "atf-tests-reporting": {
       "schemaVersion": 1,
       "suite": "atf.tests.suites.components.AtfReportingComponentSuite",
-      "baselineVersion": "0.32.4",
-      "previousSourceSha256": "249d4e85322e320c8096f818b77327cb0355f34a5fd5ebb9fc751d0e6a5543cc",
-      "previousReleaseSha256": "d29d0a56bfefa31074b7332926bb3749e43190958cf6293c3f6cf4d38a1a14f1",
-      "currentReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
-      "currentSourceSeal": "7d0ff291254ada639b376e536ac5d8a7cda02be8c0db002ecf45e86977002de5",
-      "checkpointSha256": "5d1d7b385d05de83ed18468cbc11fda21b1c35c27ef40760ccc4ccf8db1f23bd",
-      "reportSha256": "fef9dcb302576c40f04c14f9675ee705e329035d848f2760c721bdd19bfe488f",
-      "originals": "invocation-originals",
+      "baselineVersion": "0.33.0",
+      "previousSourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+      "previousReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+      "currentReleaseSha256": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9",
+      "currentSourceSeal": "f231cf981fca12116e287f4e4101b46ce306c3eb6d52b249d086a79bfb74486a",
+      "checkpointSha256": "c4b4bdbfe032181682d69bfb4eff9e5f5c6b6b3f7b93bce6bc0a7b184f6e9192",
+      "reportSha256": "a41aba30d93492a387ca7ea68311bf45b82b4bab5529becea80aae48a97e214e",
+      "originals": "invocation-inherited",
       "rules": {
         "atf.tests.reporting.GameReportTextAuditContractTest": {
           "reuse": [
@@ -1740,14 +1737,14 @@
   "publishedRotation": {
     "schemaVersion": 1,
     "suite": "atf.tests.suites.components.AtfDocumentationComponentSuite",
-    "baselineVersion": "0.32.4",
-    "previousSourceSha256": "249d4e85322e320c8096f818b77327cb0355f34a5fd5ebb9fc751d0e6a5543cc",
-    "previousReleaseSha256": "d29d0a56bfefa31074b7332926bb3749e43190958cf6293c3f6cf4d38a1a14f1",
-    "currentReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
-    "currentSourceSeal": "7d0ff291254ada639b376e536ac5d8a7cda02be8c0db002ecf45e86977002de5",
-    "checkpointSha256": "9a82e0460b1b3f2ce8dfe3922944660829d5b887ba53dfc62f5748a3c5ceadb6",
-    "reportSha256": "9a3cdbfaea2e42d7ea5c342aa856d3883f00ee9de29a5e1607226e7a56f264b8",
-    "originals": "invocation-originals",
+    "baselineVersion": "0.33.0",
+    "previousSourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+    "previousReleaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+    "currentReleaseSha256": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9",
+    "currentSourceSeal": "f231cf981fca12116e287f4e4101b46ce306c3eb6d52b249d086a79bfb74486a",
+    "checkpointSha256": "1232fec5cf3ca2f27161df8a47af6a9583890591639dc890f102e78ecc73f116",
+    "reportSha256": "4251434f8f1006b3263a10990311b6481b4b2b321ad180dc91004e9228dd0b22",
+    "originals": "invocation-inherited",
     "rules": {
       "atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest": {
         "reuse": [],
@@ -1835,11 +1832,12 @@
         "reuse": [
           "theGuideCannotHideMissingDuplicateOrIncorrectLevels",
           "composedAnnotationsResolveCyclesAndIgnoreNestedFixtureLayers",
-          "executableMavenClassesHaveOneLayerAndTheGuideMatchesTheirDeclarations",
           "releaseToolsIsIncludedAsAnExecutableMavenOwner",
           "theGuideMapsEveryGovernedSourceModuleWithoutClaimingBinarySourceSuites"
         ],
-        "affected": []
+        "affected": [
+          "executableMavenClassesHaveOneLayerAndTheGuideMatchesTheirDeclarations"
+        ]
       },
       "atf.tests.governance.documentation.DocumentationStyleGovernanceTest": {
         "reuse": [],
@@ -1891,7 +1889,6 @@
       },
       "atf.tests.governance.documentation.DocumentationPolicyGovernanceTest": {
         "reuse": [
-          "feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest",
           "capabilityEvidenceFollowsNativeTestLevelsAndCollections",
           "canonicalLibrarySourceNotesAreNavigationInBothLanguages"
         ],
@@ -1903,6 +1900,7 @@
           "externalAndNonCanonicalPagesDestinationsRemainSubjectToProseRules",
           "ownPagesDestinationIsPublicationData",
           "onlyTheDeclaredReleasePageIsTechnicalDataAlongsideItsAsset",
+          "feedbackPriorityRegisterUsesUniqueScoresFromHighestToLowest",
           "librarySourceNoteCannotHideWrongPathsFencesOrExtraProjectText",
           "capabilityEvidenceDetectsLostLevelAndMisdirectedTask",
           "libraryUsageGuidesAreGovernedAsLocalConsumerContracts",
@@ -1937,7 +1935,6 @@
           "legacyApkManifestDoesNotClaimIosSupport",
           "executableRagIsReadOnlyCitedAndKeepsUnchangedApplicationE2eFrozen",
           "anUnscopedCandidateCannotReachHumanReview",
-          "releaseToolsKeepAssessmentSigningPublicationAndSinglePolicyOwnershipSeparate",
           "everyDeclaredApplicationAndSharedUiCollectionIsIncludedInReleaseExtentAndRag",
           "candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot",
           "onlyAllDeclaredPlatformsCanReachHumanReviewAndNeverPublished",
@@ -1947,6 +1944,7 @@
         "affected": [
           "bothQualificationLaunchersPrepareOnlyExternalEvidenceRoots",
           "releaseTimingAndCleanupProofStayWithTheReleaseOwners",
+          "releaseToolsKeepAssessmentSigningPublicationAndSinglePolicyOwnershipSeparate",
           "releaseGuideExplainsTempQualificationBeforePromotionAndCanonicalReporting"
         ]
       },
