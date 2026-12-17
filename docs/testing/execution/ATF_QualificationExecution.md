@@ -38,6 +38,7 @@ flowchart LR
 - The new checkpoint retains the original published checkpoint and report hashes.
 - A draft report or a capture without a sealed outcome leaves its invocation pending.
 - Corpus invocations read the reviewed source closure. An artifact-index rotation preserves their PASS captures. A changed corpus tool or workload profile selects its consumers.
+- The release-tools checkpoint binds its own suite and catalog entry. An invocation with reviewed inputs can retain its original PASS. A changed input, a failure or a missing review selects the invocation for execution.
 
 </details>
 
@@ -300,6 +301,8 @@ flowchart LR
 - Both routes compare the verdict and the commands that ran.
 
 </details>
+
+The producer verifies a fresh stage once before sealing it. The coordinator compares the outcome read from the receipt with the verified value. Each resume revalidates the accepted prefix against its evidence.
 
 ### Adoption criteria
 

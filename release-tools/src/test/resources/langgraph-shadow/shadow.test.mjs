@@ -17,22 +17,28 @@ for (const [verdict, exitCode] of [['READY_FOR_HUMAN_REVIEW', 0], ['BLOCKED', 2]
     const verdictReceipt = { verdict, exitCode, verdictSha256: 'a'.repeat(64) };
     for (const [index, root] of roots.entries()) {
       const commands = [];
+      const verified = [];
       const options = { root, binding: { evidence: 'same controlled input' }, deterministic: index === 1,
+        verifyReceipt: async stage => { verified.push(stage); },
         execute: async stage => {
           commands.push(stage);
           return stage === stages[0] ? { exitCode: 0 } : verdictReceipt;
         } };
       const first = await executeReleaseFlow({ ...options, stopAfter: stages[0] });
+      assert.deepEqual(verified.splice(0), stages.slice(0, 1));
       await assert.rejects(executeReleaseFlow({ ...options, deterministic: !options.deterministic, resume: true }),
         /belongs to different inputs/);
       assert.deepEqual(commands, stages.slice(0, 1));
       const second = await executeReleaseFlow({ ...options, resume: true, stopAfter: stages[1] });
+      assert.deepEqual(verified.splice(0), stages.slice(0, 2));
       assert.equal(first.receipts[0].sha256, second.receipts[0].sha256);
       assert.deepEqual(second.executed, stages.slice(1, 2));
       const third = await executeReleaseFlow({ ...options, resume: true });
+      assert.deepEqual(verified.splice(0), stages);
       assert.deepEqual(third.executed, stages.slice(2));
       assert.equal(third.receipts[1].sha256, second.receipts[1].sha256);
       const replay = await executeReleaseFlow({ ...options, resume: true, publishCompletion: true });
+      assert.deepEqual(verified.splice(0), stages);
       assert.equal(replay.verdict, verdict);
       assert.deepEqual(replay.receipts, third.receipts);
       assert.deepEqual(replay.reused, stages);

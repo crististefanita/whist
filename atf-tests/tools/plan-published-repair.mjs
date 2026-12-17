@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {buildAtfDependencyModel, atfDependencyPolicyPath} from './atf-component-dependencies.mjs';
 import {atfCollections} from './atf-component-ownership.mjs';
 import {catalogRepairClosure, catalogRepairDecision, catalogRepairProfilePath, publishedSourceSeal,
-  readPublishedRotation, reviewPublishedMethods} from './catalog-repair-profile.mjs';
+  readPublishedRotation, releaseToolsSuite, reviewPublishedMethods} from './catalog-repair-profile.mjs';
 import {corpusOwner,reviewCorpusInvocations} from './corpus-invocation-scope.mjs';
 import {governanceKitPinOnly} from './component-evidence-scope.mjs';
 import {componentInputMap, digest} from './source-input-identity.mjs';
@@ -115,9 +115,14 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
   assert.equal(digest(pinnedPolicy),inputs.get(atfDependencyPolicyPath),'Dependency policy must match the pinned source');
   const ownership='config/atf-component-collections.json';
   assert.equal(digest(read(ownership)),inputs.get(ownership),'Collection owners must match the pinned source');
-  const classes=[...new Set(atfCollections.flatMap(({classes})=>classes))];
+  const profile=parse(read(catalogRepairProfilePath));
+  const overrides=reviewedInputs(profile);
+  const releaseTools={group:'release-tools',suite:releaseToolsSuite,
+    classes:Object.keys(overrides).filter(owner=>owner.startsWith('atf.release.tools.'))};
+  const collections=[...atfCollections,releaseTools];
+  const classes=[...new Set(collections.flatMap(({classes})=>classes))];
   const model=buildAtfDependencyModel(inputs,read,parse(pinnedPolicy),
-    [...atfCollections,...classes.map(name=>({group:name,classes:[name]}))]);
+    [...collections,...classes.map(name=>({group:name,classes:[name]}))]);
   const releaseBytes=fs.readFileSync(releaseInput);
   const release=componentInputMap(parse(releaseBytes));
   const readRelease=file=>{
@@ -132,8 +137,6 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
   const reportingAdoption=release.has(reportingBridge) && release.has(reportingControl)
     ? {bridge:readRelease(reportingBridge).toString('base64'),control:readRelease(reportingControl).toString('base64')}
     : null;
-  const profile=parse(read(catalogRepairProfilePath));
-  const overrides=reviewedInputs(profile);
   const after=new Map([...inputs,...release]);
   profile.closureSha256=catalogRepairClosure(inputs);
   profile.publishedGroups={};
@@ -144,7 +147,7 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
   if(reportingAdoption) profile.reportingAdoption=reportingAdoption;
   else delete profile.reportingAdoption;
   const selected=new Map();
-  for(const collection of atfCollections){
+  for(const collection of collections){
     const {group,suite,classes:declared}=collection;
     const evidence=originalNames.map((name,index)=>originalEvidence(group,baseline,index===0?originalRoot:inheritedRoot,name,readRelease)).find(Boolean);
     if(!evidence) continue;
@@ -160,7 +163,8 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
     const diff=changed.filter(file=>!normalized.includes(file)).sort();
     const reportingChanged=diff.includes('lib/atf-reporting-1.0.0-j34.jar')
       && diff.includes('lib/atf-reporting-1.0.0-j35.jar');
-    const affected=new Map(declared.map(owner=>[owner,reviewedOwnerInputs(model,owner,before,after,diff)]));
+    const affected=group==='release-tools'?new Map()
+      : new Map(declared.map(owner=>[owner,reviewedOwnerInputs(model,owner,before,after,diff)]));
     const methodReviews=new Map(reviewPublishedMethods(overrides,before,after).map(row=>[row.owner+'#'+row.method,row.changed]));
     if(declared.includes(corpusOwner)) {
       // The corpus fixtures generate their own index.json. Only tracked source inputs feed this closure.
@@ -180,10 +184,12 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
       if(!declaration) continue;
       const key=owner+'#'+method;
       const reviewed=methodReviews.get(key);
+      if(group==='release-tools' && !reviewed) continue;
       const changes=[...(reviewed??affected.get(declaration))];
       // The certified package switch admits only methods with reviewed, byte-checked inputs.
       if(reportingChanged && !reviewed) changes.push('lib/atf-reporting-1.0.0-j35.jar');
-      const declarationPath='atf-tests/src/test/java/'+declaration.replaceAll('.','/')+'.java';
+      const declarationPath=(group==='release-tools'?'release-tools':'atf-tests')
+        +'/src/test/java/'+declaration.replaceAll('.','/')+'.java';
       if(diff.includes(declarationPath)&&!changes.includes(declarationPath)) changes.push(declarationPath);
       // These catalog readers inspect package coordinates, even though no JVM imports expose that input.
       if(/(?:PlatformLibraryIntegrity|GovernanceLibraryAdoption|DocumentationDiagramGovernance|DocumentationGovernanceCli)/u.test(declaration)) {

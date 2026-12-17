@@ -556,6 +556,209 @@
         "whist-lab-app/card-table-core/**",
         "whist-lab-app/atf-card-table-ui/**"
       ]
+    },
+    "atf.release.tools.RagAdvisoryGateComponentTest": {
+      "admitsOnlyAHashBoundReadOnlyReviewRecommendation": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/main/java/**",
+        "release-tools/config/**"
+      ],
+      "blocksPromotionStateWrongHashesAndVerdictsInsideInputs": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/main/java/**",
+        "release-tools/config/**"
+      ]
+    },
+    "atf.release.tools.SigningIdentityGateComponentTest": {
+      "preservedKeyAndProducedCertificateMustMatchThePublicFingerprint": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/main/java/**",
+        "release-tools/config/**"
+      ],
+      "aNonDirectoryModuleParentCannotSubstituteAnExternalIdentity": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/main/java/**",
+        "release-tools/config/**"
+      ],
+      "missingKeyMalformedIdentityAndCertificateRotationFailClosed": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/main/java/**",
+        "release-tools/config/**"
+      ]
+    },
+    "atf.release.tools.ReleaseEvidenceGateComponentTest": {
+      "changedBytesAndEscapingOrPrivatePathsAreRejected": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/main/java/**",
+        "release-tools/config/**"
+      ],
+      "verifiesTheExactBytesForEveryDeclaredEvidenceFile": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/main/java/**",
+        "release-tools/config/**"
+      ]
+    },
+    "atf.release.tools.ReleaseProjectRootComponentTest": {
+      "explicitAndEnvironmentOverridesResolveTheSameQualifiedRoot": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/main/java/**",
+        "release-tools/config/**"
+      ],
+      "invalidOverrideAndMissingAncestorFailClosed": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/main/java/**",
+        "release-tools/config/**"
+      ]
+    },
+    "atf.release.tools.ReleaseToolsScriptBoundaryComponentTest": {
+      "adaptersUseTheOwningCheckoutAndPortableSigningIdentity": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/scripts/**",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "scripts/run-component-suites.ps1"
+      ],
+      "windowsBatchArgumentsDoNotUseTheBrokenCombinedProjectPropertyForm": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/scripts/**",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "scripts/run-component-suites.ps1"
+      ],
+      "operationAdaptersStaySeparateFromRagAndGameTestOwners": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/scripts/**",
+        "atf-tests/tools/evaluate-release-rag.mjs",
+        "scripts/run-component-suites.ps1"
+      ]
+    },
+    "atf.release.tools.LangGraphShadowCheckpointComponentTest": {
+      "checkpointPublicationPreservesBoundBytes": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs"
+      ],
+      "checkpointAdmissionRejectsForeignAndAlteredPayloads": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs"
+      ]
+    },
+    "atf.release.tools.recovery.LangGraphReleaseHardStopComponentTest": {
+      "excludesLiveCommandsBeforeRetryingUnacceptedStage": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervision.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervisor.ps1",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-job.cs"
+      ],
+      "recoversSealedStagesAfterForcedTermination": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervision.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervisor.ps1",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-job.cs"
+      ]
+    },
+    "atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest": {
+      "rejectsTamperedOrForeignRecoveryBeforeCommands": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervision.mjs"
+      ],
+      "resumeRequiresAnExistingAttemptAndInitCannotRestartIt": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervision.mjs"
+      ],
+      "preservesAnUnadmittedVerdictAndResumesAtEvaluation": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervision.mjs"
+      ],
+      "publishesOnlyAnAlreadyCompletedReplay": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervision.mjs"
+      ],
+      "reusesSealedStagesAcrossProcesses": [
+        "pom.xml",
+        "release-tools/pom.xml",
+        "lib/**",
+        "release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java",
+        "release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervision.mjs"
+      ]
     }
   },
   "publishedGroups": {

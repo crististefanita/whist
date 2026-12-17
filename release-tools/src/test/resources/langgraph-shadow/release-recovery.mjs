@@ -76,11 +76,12 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
   const receipts = [];
   let previousSha256 = runSha256;
   const receiptBinding = stage => ({ runId, stage, previousSha256 });
-  const readAccepted = async (stage, file) => {
+  const readAccepted = async (stage, file, verifiedOutcome) => {
     const { tuple: { outcome, elapsedMs }, sha256 } = await readCheckpointIdentity(file, receiptBinding(stage));
     validateStage(stage, outcome, receipts[1]?.outcome);
     if (!Number.isFinite(elapsedMs) || elapsedMs < 0) throw new Error('RELEASE_RECOVERY_STAGE_TIME');
-    await verifyReceipt(stage, outcome);
+    if (verifiedOutcome === undefined) await verifyReceipt(stage, outcome);
+    else if (!isDeepStrictEqual(outcome, verifiedOutcome)) throw new Error('RELEASE_RECOVERY_SEALED_OUTCOME_DIFFERS');
     receipts.push({ stage, outcome, elapsedMs, sha256 });
     previousSha256 = sha256;
   };
@@ -109,7 +110,7 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
     await verifyReceipt(stage, outcome);
     const file = join(root, stageFilename(index, stage));
     await publishCheckpoint(file, receiptBinding(stage), { outcome, elapsedMs: performance.now() - started });
-    await readAccepted(stage, file);
+    await readAccepted(stage, file, outcome);
   };
   const coordinate = deterministic ? runDeterministic : graphRunner;
   if (pending.length) await coordinate({ pending, dispatch });
