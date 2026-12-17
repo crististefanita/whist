@@ -49,3 +49,4 @@ Android runtime inputs changed only in version metadata. The tall Android observ
 [Reader policy correction](diagnostics/reader-policy-correction.json)
 
 [Testing strategy](../../../docs/testing/README.md)
+- [Completed LangGraph replay](diagnostics/rag/complete-recheck.json)

@@ -237,7 +237,7 @@ Score actions have dedicated shared roles: primary actions use 24 logical units 
 
 | Native sample | Qualified profile | Result |
 |---|---|---|
-| Last score action | Whist 0.32.2 and Rentz 0.36.6 · Android API 28 · 720×1280 at 360 dpi · RO/EN · text at 100%/130% | One scroll fully exposed the 48 dp action. Tapping returned to the menu in all eight cases. [Receipt](../../artifacts/0.32.2/reports/diagnostics/ui02/receipt.json) |
+| Last score action | Whist 0.32.2 and Rentz 0.36.6 · Android API 28 · 720×1280 at 360 dpi · RO/EN · text at 100%/130% | One scroll fully exposed the 48 dp action. Tapping returned to the menu in all eight cases. [Receipt](https://github.com/crististefanita/whist/blob/22b545aeb86fe6074ecbe93b78de4019d5f241e7/artifacts/0.32.2/reports/diagnostics/ui02/receipt.json) |
 
 ## Shared menu and history adapters
 

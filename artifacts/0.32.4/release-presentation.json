@@ -7,5 +7,5 @@
     "Verify the tall thirteen-card hand in Romanian and English.",
     "Carry the 319 unchanged Android captures from the published checkpoint."
   ],
-  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.32.4/reports/README.md"
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/79975a8fefd452f79ec7c835ca7fddd6304eb545/artifacts/0.32.4/reports/README.md"
 }
