@@ -1,0 +1,6 @@
+{
+  "status" : "PASS",
+  "files" : [ "docs/feedback/ATF_Governance.md", "docs/governance/ATF_TestChangesBaseline.md", "docs/testing/execution/ATF_QualificationExecution.md" ],
+  "schemaVersion" : 1,
+  "diagnostics" : [ ]
+}

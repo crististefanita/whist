@@ -1,0 +1,52 @@
+{
+  "identity" : {
+    "testClass" : "ReleaseMetadataComponentTest",
+    "testPackage" : "atf.tests.governance.documentation.release.rag.scope.metadata",
+    "scenario" : "metadataIsIndependentFromArtifactQualification(ComponentInputs)",
+    "method" : "metadataIsIndependentFromArtifactQualification",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "metadataIsIndependentFromArtifactQualification [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest]/[method:metadataIsIndependentFromArtifactQualification(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Precondition",
+    "value" : "Real metadata reader, controlled seven-flow catalog and missing APK/HTML/execution files. A failed primary group remains failed; source-bound metadata rechecks reject changed bytes."
+  }, {
+    "name" : "Controlled metadata and isolated snapshot observations",
+    "value" : "STDOUT\n{\"fixtureDiagnostic\":\"C:\\\\work\\\\2\\\\whist\\\\rag-0332\\\\protected\\\\fixture-diagnostics\\\\fixture-73e65373-d68f-4b31-980c-5ce202c8351d.json\",\"status\":\"PASS\",\"elapsedMs\":4238.9783}\n✔ the real snapshot checker captures rejected observations and admits only live documentation drift (4376.3096ms)\nmetadata-only; groups=7; primary-failure=preserved; artifacts=unread\n✔ metadata admission reads declared identity without reading artifacts or qualifying a failed primary group (114.89ms)\n{\"defect\":\"duplicate-version\",\"expected\":\"Rejected before collection\",\"observed\":\"RELEASE-METADATA-CATALOG\"}\n{\"defect\":\"wrong-version\",\"expected\":\"Rejected before collection\",\"observed\":\"RELEASE-METADATA-VERSION:0.25.0\"}\n{\"defect\":\"missing-decision\",\"expected\":\"Rejected before collection\",\"observed\":\"RELEASE-METADATA-E2E-DECISION\"}\n{\"defect\":\"unselected\",\"expected\":\"Rejected before collection\",\"observed\":\"RELEASE-METADATA-E2E-INVENTORY\"}\n{\"defect\":\"duplicate-selection\",\"expected\":\"Rejected before collection\",\"observed\":\"RELEASE-METADATA-E2E-INVENTORY\"}\n{\"defect\":\"unknown-group\",\"expected\":\"Rejected before collection\",\"observed\":\"RELEASE-METADATA-E2E-GROUP:unknown\"}\n{\"defect\":\"aliased-report\",\"expected\":\"Rejected before collection\",\"observed\":\"RELEASE-METADATA-E2E-GROUP:signed-release-smoke\"}\n{\"defect\":\"wrong-receipt\",\"expected\":\"Rejected before collection\",\"observed\":\"RELEASE-METADATA-E2E-GROUP:signed-release-smoke\"}\n{\"defect\":\"failed-e2e\",\"expected\":\"Rejected before collection\",\"observed\":\"RELEASE-METADATA-E2E-GROUP:signed-release-smoke\"}\n{\"defect\":\"missing-guide\",\"expected\":\"Rejected before collection\",\"observed\":\"ENOENT\"}\n{\"defect\":\"no-rationale\",\"expected\":\"Rejected before collection\",\"observed\":\"RELEASE-METADATA-E2E-RATIONALE\"}\nmetadata rejection cases=11\n✔ metadata rejections cover inventory aliasing unsupported decisions missing links and foreign identities (703.0402ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 5738.9663\n\nSTDERR\n"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "metadataIsIndependentFromArtifactQualification(ComponentInputs)"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · NodeReleaseContracts.java:37 · The Node child completed successfully",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · ReleaseMetadataComponentTest.java:17 · Metadata success cannot replace a failed primary group or prove absent HTML bytes",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · ReleaseMetadataComponentTest.java:18 · Inventory, path and decision refusals retain their controlled population",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · ReleaseMetadataComponentTest.java:19 · Consumers of snapshot primitives do not acquire the Java/editorial launcher dependency",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 5928196800,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

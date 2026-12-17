@@ -1,0 +1,10 @@
+{
+  "version": "0.33.2",
+  "mode": "changes",
+  "previousVersion": "0.33.1",
+  "points": [
+    "Select release-tools tests from the published invocation checkpoint.",
+    "Verify each fresh LangGraph stage once and revalidate it on resume."
+  ],
+  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.33.2/reports/README.md"
+}
