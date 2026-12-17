@@ -232,25 +232,52 @@ public final class InvocationRecovery {
             } else retry.add(id);
         }
         if(ids.isEmpty()) throw invalid("EMPTY_POPULATION","");
+        var execution=previous.resolve("execution.json");
+        boolean interrupted=!Files.exists(execution,LinkOption.NOFOLLOW_LINKS) && permitRuntimeDiscovery;
+        var admission=prior.get("recoveryAdmission");
+        if (admission!=null) {
+            var passed=new HashSet<String>();reused.forEach(row->passed.add(row.id()));
+            checkAdmission(admission,passed,"carriedIds");
+            if (admission.has("publishedRepair")) checkAdmission(admission.get("publishedRepair"),passed,"reusedIds");
+        }
         ComponentCaptureJournal.direct(previous.resolve("captures"));
         if(Files.exists(previous.resolve("captures"))) try(var files=Files.list(previous.resolve("captures"))) {
             Set<String> expected=new HashSet<>(); captured.forEach(row -> expected.add(ComponentCaptureJournal.name(row.id())));
-            Set<String> actual=new HashSet<>();files.forEach(path -> actual.add(path.getFileName().toString()));
+            Set<String> pending=new HashSet<>();
+            if (interrupted) original.stream().filter(row->row.outcome().equals("NOT_EXECUTED"))
+                    .forEach(row->pending.add(ComponentCaptureJournal.name(row.id())));
+            Set<String> actual=new HashSet<>();
+            for (var file : files.toList()) {
+                ComponentCaptureJournal.direct(file);
+                String name=file.getFileName().toString();
+                if (interrupted && !expected.contains(name) && Files.isRegularFile(file)
+                        && (pending.contains(name)||name.matches("capture-[0-9]+\\.writing"))) continue;
+                actual.add(name);
+            }
             if(!expected.equals(actual)) throw invalid("FOREIGN_CAPTURE",actual.toString());
         }
         String reportHash="";
         Path report=previous.resolve("component-report.html");
-        if(Files.exists(report)) {
+        if(Files.exists(report) && !interrupted) {
             ComponentCaptureJournal.direct(report); byte[] reportBytes=Files.readAllBytes(report);reportHash=ComponentCaptureJournal.sha256(reportBytes);
             var errors=atf.tests.reporting.aggregate.ComponentReportCoverage.violations(captured.stream().map(row -> new Invocation(row.id(),row.outcome().name())).toList(),new String(reportBytes,java.nio.charset.StandardCharsets.UTF_8));
             if(!errors.isEmpty()) throw invalid("ORIGINAL_REPORT",errors.toString());
-            Path execution=previous.resolve("execution.json"); ComponentCaptureJournal.direct(execution);
+            ComponentCaptureJournal.direct(execution);
             var receipt=JSON.readTree(Files.readAllBytes(execution));
             if(!receipt.required("reportSha256").asText().equals(reportHash)
                     || !receipt.required("invocationCheckpointSha256").asText().equals(ComponentCaptureJournal.sha256(checkpointBytes))) throw invalid("ORIGINAL_SEAL","");
         }
         return new Plan(original,captured,reused,retry,ComponentCaptureJournal.sha256(checkpointBytes),reportHash,previous,
                 populationComplete,Set.of(),readCompletedMethods(prior),false);
+    }
+
+    private static void checkAdmission(JsonNode value,Set<String> passed,String ids) throws IOException {
+        if (!value.path("checkpointSha256").asText().matches("[0-9a-f]{64}")
+                || !value.path("reportSha256").isTextual() || !value.get("reportSha256").asText().matches("(?:[0-9a-f]{64})?")
+                || !value.path(ids).isArray()) throw invalid("RECOVERY_ADMISSION",ids);
+        var seen=new HashSet<String>();
+        for (var row : value.get(ids)) if (!row.isTextual() || !passed.contains(row.asText()) || !seen.add(row.asText()))
+            throw invalid("RECOVERY_ADMISSION",row.asText());
     }
 
     private static Set<String> readCompletedMethods(JsonNode checkpoint) throws IOException {

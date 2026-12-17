@@ -16,6 +16,27 @@ Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilo
 
 [Acceptanță Android](../ATF_Android.md#focused-android-acceptance) · [Selecția din checkpoint](ATF_CollectionExecution.md#reuse-published-documentation-observations)
 
+### Reluarea unei selecții întrerupte din checkpointul publicat
+
+```mermaid
+flowchart LR
+    BASE["Checkpoint publicat"] -->|alimentează| SEED["Rezultate PASS și ID-uri rămase"]
+    SEED -->|selectează| RUN["Lansator de invocări"]
+    RUN -->|înregistrează| SAVE["Checkpoint de invocări"]
+    SAVE -.->|reia| RUN
+    SAVE -->|leagă| EXTENT["Raport Extent reconciliat și recipisă"]
+```
+
+<details>
+<summary><strong>Legendă — dovezi și reluare</strong></summary>
+
+- Traseul continuu înregistrează populația admisă și fiecare verdict observat.
+- Reluarea citește checkpointul rulării întrerupte și pornește invocările rămase.
+- Checkpointul nou păstrează hashurile checkpointului publicat și ale raportului original.
+- Un raport provizoriu sau o captură fără verdict sigilat lasă invocarea în așteptare.
+
+</details>
+
 ## Orchestrare și poarta de adoptare LangGraph
 
 | Scop | Cale | Rezultat |

@@ -22,7 +22,6 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 |---|---|
 | Android | Măsurați separat așteptarea rezervării, pregătirea profilului, transportul și fluxul. Confruntați fereastra activă pentru a atribui corect întreruperile terțe. [Acceptanța Android](platform/ATF_Android.md) |
 | Rapoarte | Calificați costul colectării și predării separat de execuție, la același inventar de invocări. [Registrul raportării](ATF_Reporting.md) |
-| Reluare după întrerupere | Admite automat checkpointul publicat și capturile încercării întrerupte. Rulează doar invocările rămase, verifică hashurile originale și prezintă separat cele două surse. |
 
 <details>
 <summary><strong>Declarații de test legate de bazele revizuite</strong></summary>

@@ -14,12 +14,17 @@ import java.util.*;
 
 /** Republishes neutral original comparisons through Reporting; original and retry HTML remain immutable. */
 public final class RecoveryPublication {
-    public static Map<String,Object> publish(InvocationRecovery.Plan plan,List<Invocation> executed,Path output) throws IOException {
-        return publish(plan,executed,output,plan.previous().getParent().resolve("source-provenance.json"));
+    public static Map<String,Object> publishSeeded(InvocationRecovery.Plan plan,List<Invocation> executed,Path output) throws IOException {
+        return publish(plan,executed,output,plan.previous().getParent().resolve("source-provenance.json"),true);
     }
 
     public static Map<String,Object> publish(InvocationRecovery.Plan plan,List<Invocation> executed,Path output,
                                               Path originalProvenance) throws IOException {
+        return publish(plan,executed,output,originalProvenance,false);
+    }
+
+    private static Map<String,Object> publish(InvocationRecovery.Plan plan,List<Invocation> executed,Path output,
+                                              Path originalProvenance,boolean seeded) throws IOException {
         var directory=output.resolve("attempts");Files.createDirectory(directory);
         var artifacts=new ArrayList<ReportObservation.Artifact>();
         Path original=directory.resolve("original-report.html");
@@ -48,7 +53,8 @@ public final class RecoveryPublication {
                     "originalCheckpointSha256",plan.checkpointSha256(),"originalReportSha256",plan.originalReportSha256(),
                     "mode","REUSED_ORIGINAL_COMPARISONS","originalInvocationId",row.id()))));
             var inherited=new CapturedInvocation(row.identity(),row.scenarioName(),inputs,row.phases(),row.outcome());
-            journal.append(inherited);all.put(row.id(),inherited);
+            if (!seeded) journal.append(inherited);
+            all.put(row.id(),inherited);
         }
         for(var row:executed) {
             Path file=output.resolve("captures").resolve(ComponentCaptureJournal.name(row.id()));

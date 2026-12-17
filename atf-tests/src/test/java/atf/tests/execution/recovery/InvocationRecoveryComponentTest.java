@@ -270,19 +270,45 @@ class InvocationRecoveryComponentTest {
 
     @Test void interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures(ComponentInputs inputs) throws Exception {
         var source=prepare(RecoveryFixture.InterruptedSuite.class);
-        var first=execute(source,"initial",null);assertEquals(23,first.exitCode(),"The first child really halts before publication");
-        Path initial=temporary.resolve("initial/group");
-        assertFalse(Files.exists(initial.resolve("component-report.html")),"Interrupted execution cannot invent a completed original report");
-        Files.writeString(temporary.resolve("allow-pass"),"enabled");
-        var next=execute(source,"retry",initial);inputs.add("Interrupted child output",new String(next.stdout(),StandardCharsets.UTF_8)+next.stderr());
-        assertEquals(0,next.exitCode(),"A durable completed capture and known static population permit bounded resumption");
-        assertEquals(1,Files.readAllLines(temporary.resolve("completed.count")).size(),"Completed body never reruns");
-        assertEquals(2,Files.readAllLines(temporary.resolve("interrupted.count")).size(),"Interrupted body retries");
-        assertEquals(1,Files.readAllLines(temporary.resolve("pending.count")).size(),"Unexecuted body runs once");
-        String report=Files.readString(temporary.resolve("retry/group/component-report.html"));
+        Path allow=Files.writeString(temporary.resolve("allow-pass"),"enabled");
+        assertEquals(0,execute(source,"published",null).exitCode());
+        Files.delete(allow);
+        Path baseline=temporary.resolve("published/group");
+        byte[] provenance=Files.readAllBytes(baseline.getParent().resolve("source-provenance.json"));
+        var original=InvocationRecovery.admitSuite(baseline,selected.getName(),provenance);
+        var carried=original.reused().stream().filter(row->row.identity().method().equals("pending")).toList();
+        var selectedIds=original.original().stream().map(ComponentReportCoverage.Invocation::id)
+                .filter(id->!id.equals(carried.getFirst().id())).toList();
+        var repair=new InvocationRecovery.Plan(original.original(),original.captured(),carried,selectedIds,
+                original.checkpointSha256(),original.originalReportSha256(),baseline);
+        Path selectedRoot=Files.createDirectory(temporary.resolve("selected"));
+        Files.copy(baseline.getParent().resolve("source-provenance.json"),selectedRoot.resolve("source-provenance.json"));
+        Path selectedSuite=Files.createDirectory(selectedRoot.resolve("group"));
+        new InvocationCheckpoint(selectedSuite,selected.getName(),provenance).seed(repair,
+                Map.of("kind","CONTROLLED_PUBLISHED_SELECTION"));
+
+        assertEquals(23,execute(source,"interrupted",selectedSuite).exitCode());
+        Path interrupted=temporary.resolve("interrupted/group");
+        var stored=JSON.readTree(interrupted.resolve("invocation-checkpoint.json").toFile());
+        assertEquals(original.checkpointSha256(),stored.at("/recoveryAdmission/publishedRepair/checkpointSha256").asText());
+        assertEquals(2,stored.path("invocations").findValuesAsText("outcome").stream().filter("PASS"::equals).count());
+        String pending=stored.path("invocations").findValuesAsText("id").stream().filter(id->id.contains("interrupted()")).findFirst().orElseThrow();
+        String file=atf.android.evidence.component.snapshot.ComponentCaptureJournal.name(pending);
+        Files.copy(baseline.resolve("captures").resolve(file),interrupted.resolve("captures").resolve(file));
+        Files.writeString(interrupted.resolve("component-report.html"),"unfinished report");
+        Files.writeString(allow,"enabled");
+        var resumed=execute(source,"resumed",interrupted);
+        inputs.add("Resumption process output",new String(resumed.stdout(),StandardCharsets.UTF_8)+resumed.stderr());
+        assertEquals(0,resumed.exitCode());
+        var receipt=JSON.readTree(temporary.resolve("resumed/group/execution.json").toFile());
+        assertEquals(JSON.createArrayNode().add(pending),receipt.at("/recovery/executedInvocationIds"));
+        assertEquals(1,bodyRuns("pending"),"Published PASS runs only in the baseline");
+        assertEquals(2,bodyRuns("completed"),"Current PASS survives the interrupted repair");
+        assertEquals(3,bodyRuns("interrupted"),"Missing invocation runs in the baseline, interrupted attempt and retry");
+        String report=Files.readString(temporary.resolve("resumed/group/component-report.html"));
         var lineage=JSON.readTree(capturedBodies(report,"Recovery report lineage").getFirst());
-        assertTrue(lineage.findValuesAsText("label").contains("Original captured prefix (republication)"),"Rebuilt prefix is explicitly identified after reconstructing all body parts");
-        inputs.add("Original interruption checkpoint",Files.readString(initial.resolve("invocation-checkpoint.json")));
+        assertTrue(lineage.findValuesAsText("label").contains("Original captured prefix (republication)"),"A draft report cannot be admitted as an original");
+        inputs.add("Published, interrupted and resumed selection",receipt.path("recovery").toPrettyString());
     }
 
     @Test void aFailedRetryStaysFailedUntilOnlyItsRemainingIdentitiesPass(ComponentInputs inputs) throws Exception {
