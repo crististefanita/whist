@@ -1,0 +1,2407 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATF_RELEASE_RAG_VERDICT",
+  "evaluatedAtUtc": "2026-12-17T17:22:29.871Z",
+  "verdict": "READY_FOR_HUMAN_REVIEW",
+  "releaseVersion": "0.33.1",
+  "channel": "TEST",
+  "sourceCommit": "ddbadf86ba2ab4dc25420edddf9d170e115fcfdb",
+  "workingTreeFingerprint": "1a5310aab6caab953178353c6211914307828685b1bf533d769104f2594ede17",
+  "candidateManifestSha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+  "planSha256": "2cade0508bf9442fc58489748aa3de1e2edff2a4a31b9a3fcfefb36027352fa0",
+  "qualificationPlan": {
+    "fileName": "qualification-plan.json",
+    "encoding": "base64-utf8",
+    "sha256": "2cade0508bf9442fc58489748aa3de1e2edff2a4a31b9a3fcfefb36027352fa0",
+    "contentBase64": "ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAicmVsZWFzZVZlcnNpb24iOiAiMC4zMy4xIiwKICAiY2hhbm5lbCI6ICJURVNUIiwKICAiY2hhbmdlUmlzayI6ICJtYWludGVuYW5jZU9yUmVmYWN0b3IiLAogICJkZWNsYXJlZFBsYXRmb3JtcyI6IFsKICAgICJhbmRyb2lkIgogIF0sCiAgImNvbXBvbmVudEdyb3VwcyI6IFsKICAgICJhdGYtdmFsaWRhdGlvbiIsCiAgICAiYXRmLXRlc3QtYW5kcm9pZCIsCiAgICAiYXRmLXRlc3RzIiwKICAgICJ3aGlzdC1sYWItYXBwLWJpZGRpbmciLAogICAgIndoaXN0LWxhYi1hcHAtY29tbWFuZHMiLAogICAgIndoaXN0LWxhYi1hcHAtZGlzcGxheSIsCiAgICAid2hpc3QtbGFiLWFwcC1oaXN0b3J5IiwKICAgICJ3aGlzdC1sYWItYXBwLWFjaGlldmVtZW50cyIsCiAgICAid2hpc3QtbGFiLWFwcC1hdGYtY2FyZC10YWJsZS11aSIsCiAgICAid2hpc3QtbGFiLWFwcC1haSIsCiAgICAid2hpc3QtbGFiLWFwcC1ydWxlcyIsCiAgICAid2hpc3QtbGFiLWFwcC1jYXJkLXRhYmxlLWNvcmUiLAogICAgInJlbGVhc2UtdG9vbHMiLAogICAgImF0Zi10ZXN0cy1kb2N1bWVudGF0aW9uIiwKICAgICJhdGYtdGVzdHMtcHJvdmVuYW5jZSIsCiAgICAiYXRmLXRlc3RzLWFuZHJvaWQiLAogICAgImF0Zi10ZXN0cy1naXRodWIiLAogICAgImF0Zi10ZXN0cy1vcmNoZXN0cmF0aW9uIiwKICAgICJhdGYtdGVzdHMtcmVwb3J0aW5nIgogIF0sCiAgInVzZXJGbG93Q2hhbmdlZCI6IGZhbHNlLAogICJzY29wZSI6IHsKICAgICJiYXNlbGluZVZlcnNpb24iOiAiMC4zMy4wIiwKICAgICJiYXNlbGluZUNvbW1pdCI6ICIzZDU0ZjBlMmFhYjJlMzcxOTA3Yjg5NzM1ZTlhODkxZDZmZDg5ZjBiIiwKICAgICJiYXNlbGluZUZpbmdlcnByaW50IjogIjNjZGNiOTM0OGQ3NWZiOTAyM2RlMzRkZmQ0OWVlMWNhM2ZlMjNjYzgwMzdlNDZmZWQ4ZjcyMTUwNzJlNDczNTMiLAogICAgImNhbmRpZGF0ZUZpbmdlcnByaW50IjogIjFhNTMxMGFhYjZjYWFiOTUzMTc4MzUzYzYyMTE5MTQzMDc4Mjg2ODViMWJmNTMzZDc2OTEwNGYyNTk0ZWRlMTciCiAgfSwKICAiZTJlIjogewogICAgInN0YXR1cyI6ICJOT1RfQVBQTElDQUJMRSIsCiAgICAicmF0aW9uYWxlIjogIkFuZHJvaWQgY2hhbmdlZCBvbmx5IGluIHZlcnNpb24gbWV0YWRhdGEuIENvcnB1cyBzZWxlY3Rpb24gYW5kIExhbmdHcmFwaCByZWNlaXB0IHB1YmxpY2F0aW9uIGFyZSBxdWFsaWZpY2F0aW9uIHRvb2xpbmcuIiwKICAgICJleGVjdXRpb25Qcm9maWxlIjogewogICAgICAiYXBpIjogMjgsCiAgICAgICJkaXNwbGF5UHJvZmlsZSI6ICIxMDgweDE5MjBANDQwIiwKICAgICAgInJlc3BvbnNpdmVQcm9maWxlcyI6ICI3MjB4MTI4MEAzNjAsMTA4MHgxOTIwQDQ0MCIKICAgIH0KICB9Cn0K"
+  },
+  "checks": [
+    {
+      "code": "RAG_POLICY",
+      "status": "PASS",
+      "message": "The active policy restricts the evaluator to read-only checks and human review.",
+      "evidence": [
+        {
+          "path": "release-tools/config/release-platform-rag-policy.json",
+          "sha256": "d2c12a63bfab97705f2fe96d8b96a64a63e5f441deb3e0d5755a03a675a4fbb8",
+          "jsonPointer": "/ragEvaluator",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "code": "PLAN_SCHEMA",
+      "status": "PASS",
+      "message": "The plan pins the version, platform, risk, components and E2E decision.",
+      "evidence": [
+        {
+          "path": "$report.qualificationPlan.contentBase64",
+          "sha256": "2cade0508bf9442fc58489748aa3de1e2edff2a4a31b9a3fcfefb36027352fa0",
+          "jsonPointer": "/schemaVersion",
+          "line": 2,
+          "embedded": true,
+          "encoding": "base64-utf8"
+        }
+      ]
+    },
+    {
+      "code": "RELEASE_IDENTITY",
+      "status": "PASS",
+      "message": "The plan, manifest and directory identify the same version.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/release/versionName",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "code": "PLATFORM_SCOPE",
+      "status": "PASS",
+      "message": "The declared Android platform matches the manifest.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/release",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "code": "QUALIFICATION_STATE",
+      "status": "PASS",
+      "message": "The manifest declares PASS for the recorded qualification.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/state",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "code": "REPORT_SCHEMA_ADMISSION",
+      "status": "PASS",
+      "message": "The declared inline-HTML Extent schema matches the qualification schema and every declared report path.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/schemaVersion",
+          "line": 38
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/reportSchema",
+          "line": 39
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups",
+          "line": 40
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/e2eGroups",
+          "line": 213
+        },
+        {
+          "path": "release-tools/config/release-platform-rag-policy.json",
+          "sha256": "d2c12a63bfab97705f2fe96d8b96a64a63e5f441deb3e0d5755a03a675a4fbb8",
+          "jsonPointer": "/reportingContract/schemaAdmission",
+          "line": 271
+        }
+      ]
+    },
+    {
+      "code": "PAYLOAD_INTEGRITY",
+      "status": "PASS",
+      "message": "The candidate inventory and SHA-256 match the receipt.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/integrity",
+          "line": 253
+        }
+      ]
+    },
+    {
+      "code": "SOURCE_SNAPSHOT",
+      "status": "PASS",
+      "message": "The commit, input manifest, fingerprint and source files match.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/source",
+          "line": 30
+        },
+        {
+          "path": "reports/apk-inputs.json",
+          "sha256": "fa4e4b59035cd513a32b6f4b1a7bdc5ef1a7bc9c8ef85e28000a3259cd729880",
+          "jsonPointer": "/fingerprint",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "code": "DIFF_SCOPE",
+      "status": "PASS",
+      "message": "Selection was recalculated from the source inventories.",
+      "evidence": [
+        {
+          "path": "$report.qualificationPlan.contentBase64",
+          "sha256": "2cade0508bf9442fc58489748aa3de1e2edff2a4a31b9a3fcfefb36027352fa0",
+          "jsonPointer": "/scope",
+          "line": 31,
+          "embedded": true,
+          "encoding": "base64-utf8"
+        },
+        {
+          "path": "artifacts/index.json",
+          "sha256": "260af32b9892d2dee5565ad39a6c6ed4593461421240fef30ba6ae330b632a78",
+          "jsonPointer": "/versions",
+          "line": 4
+        },
+        {
+          "path": "artifacts/0.33.0/release-validation.json",
+          "sha256": "08022112a770bab8e132496ebc78714a0f229a2fc4ace77ea7d172a43cb2e6af",
+          "jsonPointer": "/source",
+          "line": 30
+        },
+        {
+          "path": "artifacts/0.33.0/reports/apk-inputs.json",
+          "sha256": "d1207e8362d6a9435c98ea1c252de3e891162689f04be4b369c9a93c4815981b",
+          "jsonPointer": "/fingerprint",
+          "line": 4
+        },
+        {
+          "path": "reports/apk-inputs.json",
+          "sha256": "fa4e4b59035cd513a32b6f4b1a7bdc5ef1a7bc9c8ef85e28000a3259cd729880",
+          "jsonPointer": "/fingerprint",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "code": "VERSION_TRANSITION",
+      "status": "PASS",
+      "message": "The version follows the risk-allowed increment from the last qualified version.",
+      "evidence": [
+        {
+          "path": "$report.qualificationPlan.contentBase64",
+          "sha256": "2cade0508bf9442fc58489748aa3de1e2edff2a4a31b9a3fcfefb36027352fa0",
+          "jsonPointer": "/scope",
+          "line": 31,
+          "embedded": true,
+          "encoding": "base64-utf8"
+        },
+        {
+          "path": "artifacts/index.json",
+          "sha256": "260af32b9892d2dee5565ad39a6c6ed4593461421240fef30ba6ae330b632a78",
+          "jsonPointer": "/versions",
+          "line": 4
+        },
+        {
+          "path": "artifacts/0.33.0/release-validation.json",
+          "sha256": "08022112a770bab8e132496ebc78714a0f229a2fc4ace77ea7d172a43cb2e6af",
+          "jsonPointer": "/source",
+          "line": 30
+        },
+        {
+          "path": "artifacts/0.33.0/reports/apk-inputs.json",
+          "sha256": "d1207e8362d6a9435c98ea1c252de3e891162689f04be4b369c9a93c4815981b",
+          "jsonPointer": "/fingerprint",
+          "line": 4
+        },
+        {
+          "path": "reports/apk-inputs.json",
+          "sha256": "fa4e4b59035cd513a32b6f4b1a7bdc5ef1a7bc9c8ef85e28000a3259cd729880",
+          "jsonPointer": "/fingerprint",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "code": "MAIN_README_SURFACE",
+      "status": "PASS",
+      "message": "The main README belongs to the snapshot and does not expose a raw APK digest.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "sha256": "e93e31b1360c7c84b1b3c33af84e381c645d899ea6cb2b4de325af670395358d",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "code": "DOCUMENTATION_EDITIONS",
+      "status": "PASS",
+      "message": "The English and Romanian inventories match their recorded review and Markdown contracts.",
+      "evidence": [
+        {
+          "path": "release-tools/config/release-platform-rag-policy.json",
+          "sha256": "d2c12a63bfab97705f2fe96d8b96a64a63e5f441deb3e0d5755a03a675a4fbb8",
+          "jsonPointer": "/ragEvaluator/documentationEditions",
+          "line": 73
+        },
+        {
+          "path": "config/documentation-editions.json",
+          "sha256": "d23ae01cb165be7f0a9a3404b4f6125ff03554019ea005c1b6fbd9572356364a",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "code": "APK_IDENTITY",
+      "status": "PASS",
+      "message": "The APK, byte count and SHA-256 sidecar match.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/release/apkSha256",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "code": "SIGNING_CHANNEL",
+      "status": "PASS",
+      "message": "The certificate is identified and compatible with the channel profile.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/release",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "code": "PLATFORM_GATES",
+      "status": "PASS",
+      "message": "Required Android gates for the pre-publication stage have valid receipts and payload-bound hashes.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/platforms/android/gates/androidComponents",
+          "line": 241
+        },
+        {
+          "path": "reports/component/source-component-run.json",
+          "sha256": "dda63c73842cc6704ab771b7cdb370b7ca6830a3a681d982a3b4bb0d3a64ec8f",
+          "jsonPointer": "/",
+          "line": 1
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/platforms/android/gates/apkBuild",
+          "line": 229
+        },
+        {
+          "path": "reports/build.log",
+          "sha256": "ee52f5bb101b01339fce275f226f3769bf8671b467cf460b11695ec58e1f1b29"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/platforms/android/gates/apkIdentity",
+          "line": 233
+        },
+        {
+          "path": "reports/apk-identity.json",
+          "sha256": "eb48258d7948a06250fd5206fe557b8313e1f5fc48fd9034a5954b3739d83211",
+          "jsonPointer": "/",
+          "line": 1
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/platforms/android/gates/signing",
+          "line": 237
+        },
+        {
+          "path": "reports/signing-compatibility.json",
+          "sha256": "14218ead5129a1a7978d33558cdc8574e8e67251dc82d7626a7bd3b1f11654b6",
+          "jsonPointer": "/",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "code": "COMPONENT_EXTENT",
+      "status": "PASS",
+      "message": "Required application and governance groups and additional selections have canonical Extent reports and no unqualified outcomes.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-validation",
+          "line": 41
+        },
+        {
+          "path": "reports/component/atf-validation/component-report.html",
+          "sha256": "bdf2825e7b7e11fe736f12081e00a4071dcd716fcad43a2380c4e5daf9f4aca1"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-test-android",
+          "line": 50
+        },
+        {
+          "path": "reports/component/atf-test-android/component-report.html",
+          "sha256": "078c3a613f87dacae1ef2c2a0d39ee925c7974d4eb32b3b94fd7eafe37f3f787"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests",
+          "line": 59
+        },
+        {
+          "path": "reports/component/atf-tests/component-report.html",
+          "sha256": "87b6fca123a42e53e32fc3c5775e36482cc137c65d6326a9556b6ee8fd376f64"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-bidding",
+          "line": 68
+        },
+        {
+          "path": "reports/component/whist-lab-app-bidding/component-report.html",
+          "sha256": "1f289f536be0c1f6ede4e88809d5acb9eea2aa12b08b20cc93332ff73c2579e5"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-commands",
+          "line": 77
+        },
+        {
+          "path": "reports/component/whist-lab-app-commands/component-report.html",
+          "sha256": "0846da0cdc6db7c2ec6d06cc674fb986026cd824813a80cdf2082da7b28b04f2"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-display",
+          "line": 86
+        },
+        {
+          "path": "reports/component/whist-lab-app-display/component-report.html",
+          "sha256": "85d0ee80f452b1d1f52c5f1da81d13b5013bde82c17ddb2e5cf875b3673c1c63"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-history",
+          "line": 95
+        },
+        {
+          "path": "reports/component/whist-lab-app-history/component-report.html",
+          "sha256": "8a21441159b4e2360836e116401740b6c45f08c13c9c6edb88319ae9f193bc48"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-achievements",
+          "line": 104
+        },
+        {
+          "path": "reports/component/whist-lab-app-achievements/component-report.html",
+          "sha256": "089b3523202d5f0b8ab19ab21e18b677544c95f19f54bb0c608acd8e504c6ff2"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-atf-card-table-ui",
+          "line": 113
+        },
+        {
+          "path": "reports/component/whist-lab-app-atf-card-table-ui/component-report.html",
+          "sha256": "e58de5304732daa16441c1b76394f5b1172ff28bdce5f93c74960628891209ce"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-ai",
+          "line": 122
+        },
+        {
+          "path": "reports/component/whist-lab-app-ai/component-report.html",
+          "sha256": "ed083fa91f53ddfda2465270340c3c5033a6f036076a8b6a7d179a328b198101"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-rules",
+          "line": 131
+        },
+        {
+          "path": "reports/component/whist-lab-app-rules/component-report.html",
+          "sha256": "3e6f1cf6abed3163676a1da664d8a93c53d73a95c85e7662b05859d03ce5de27"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-card-table-core",
+          "line": 140
+        },
+        {
+          "path": "reports/component/whist-lab-app-card-table-core/component-report.html",
+          "sha256": "b37ee1cdd38a27c2c78481c293bf701e2a755d438715b910058b40a58e65639a"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/release-tools",
+          "line": 149
+        },
+        {
+          "path": "reports/component/release-tools/component-report.html",
+          "sha256": "6f810b28bc47d4408181d235b09a799ab2b92e0ef0752ac0d1652b5c90acd854"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-documentation",
+          "line": 158
+        },
+        {
+          "path": "reports/component/atf-tests-documentation/component-report.html",
+          "sha256": "1035ce0a476190f06acd2d8e9921759052998cbc17384b0a2f755d8a4d1e3571"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-provenance",
+          "line": 167
+        },
+        {
+          "path": "reports/component/atf-tests-provenance/component-report.html",
+          "sha256": "343e33398f2945320434816c48b210e6f5450ecbcc9e08a2f16311a2b76bd140"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-android",
+          "line": 176
+        },
+        {
+          "path": "reports/component/atf-tests-android/component-report.html",
+          "sha256": "ae9f35ec8b32a61cb8eeda43b19879f92203758a7ed0bee190afd7147492e97e"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-github",
+          "line": 185
+        },
+        {
+          "path": "reports/component/atf-tests-github/component-report.html",
+          "sha256": "891199690e669d1e104064d4e2a16a96180a7bdb639bbf4e7024b4e572b102ed"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-orchestration",
+          "line": 194
+        },
+        {
+          "path": "reports/component/atf-tests-orchestration/component-report.html",
+          "sha256": "1b5ecb7af49b61f76aa3a2c39f301463dbdbc1eb7985602dc799421abe1cf6b4"
+        },
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-reporting",
+          "line": 203
+        },
+        {
+          "path": "reports/component/atf-tests-reporting/component-report.html",
+          "sha256": "5dc90ee816322016b27c80c8300093e32549b927ebe14ed8ffed5e6ccd7f7698"
+        }
+      ]
+    },
+    {
+      "code": "COMPONENT_SOURCE_BINDING",
+      "status": "PASS",
+      "message": "Every Extent report is bound to its original execution and suite inputs match the APK snapshot.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/source",
+          "line": 30
+        },
+        {
+          "path": "reports/component/source-component-run.json",
+          "sha256": "dda63c73842cc6704ab771b7cdb370b7ca6830a3a681d982a3b4bb0d3a64ec8f",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/source-provenance.json",
+          "sha256": "7f6084ca4dd7a81dfa6e231800e51d6c5716d31c7c9e82515119f707cbc30ccf",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/component-reuse.json",
+          "sha256": "6413c689f41a1d1594d0cf900266fe9dcde638ce1dc8bf0d61139b5b34b8c44a",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/9aae502408638a932b5bd7122d1282e28ec1eda8415453e416b08cd6f8a94aae/source-inputs.json",
+          "sha256": "3067e65629f55adb616e066a7d5586c44f061f47c36ed60c2dd6cf70cc05d4b7",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/9aae502408638a932b5bd7122d1282e28ec1eda8415453e416b08cd6f8a94aae/source-component-run.json",
+          "sha256": "85b4f82e9a86b066efaf57e7c4ad3ef352a9b2b8e60701a1801f9bf6616d6582",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/9aae502408638a932b5bd7122d1282e28ec1eda8415453e416b08cd6f8a94aae/source-provenance.json",
+          "sha256": "9aae502408638a932b5bd7122d1282e28ec1eda8415453e416b08cd6f8a94aae",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/9aae502408638a932b5bd7122d1282e28ec1eda8415453e416b08cd6f8a94aae/component-reuse.json",
+          "sha256": "1631e055d8ae4686ca2683ecac743eb3b80ef6fcdfa0fe5ae6ac9fc48551369d",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/9aae502408638a932b5bd7122d1282e28ec1eda8415453e416b08cd6f8a94aae/release-inputs.json",
+          "sha256": "44675cd90cc553464c76a2ee17e0841b86d68276d1957fd81dbda59ac9a8a62e",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/atf-validation/execution.json",
+          "sha256": "878bedf06a259c1bd99c7fa7ba12ea2ef27b3020bd1320cfc818b1107d8b6021",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85/source-inputs.json",
+          "sha256": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85/source-component-run.json",
+          "sha256": "46c37d8ea33c19eaefa082bf5211f937940aa4cfb7d4c63718557c7bc0c77544",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85/source-provenance.json",
+          "sha256": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85/component-reuse.json",
+          "sha256": "c275fcbbaf654862db191b160f02724e22f0399e963dc3cb13c9db46395f1c84",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85/release-inputs.json",
+          "sha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/atf-test-android/execution.json",
+          "sha256": "df8c3ae7e5414cb4d3163c8532f630a6de7f73c338ba1f3f221b0d15371e7900",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/7f6084ca4dd7a81dfa6e231800e51d6c5716d31c7c9e82515119f707cbc30ccf/source-inputs.json",
+          "sha256": "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/7f6084ca4dd7a81dfa6e231800e51d6c5716d31c7c9e82515119f707cbc30ccf/source-component-run.json",
+          "sha256": "dda63c73842cc6704ab771b7cdb370b7ca6830a3a681d982a3b4bb0d3a64ec8f",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/7f6084ca4dd7a81dfa6e231800e51d6c5716d31c7c9e82515119f707cbc30ccf/source-provenance.json",
+          "sha256": "7f6084ca4dd7a81dfa6e231800e51d6c5716d31c7c9e82515119f707cbc30ccf",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/7f6084ca4dd7a81dfa6e231800e51d6c5716d31c7c9e82515119f707cbc30ccf/component-reuse.json",
+          "sha256": "6413c689f41a1d1594d0cf900266fe9dcde638ce1dc8bf0d61139b5b34b8c44a",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/7f6084ca4dd7a81dfa6e231800e51d6c5716d31c7c9e82515119f707cbc30ccf/release-inputs.json",
+          "sha256": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/atf-tests/execution.json",
+          "sha256": "9f8d2c3d7895e748da1ecd5042af4857495a9cf5678050448ee9cc541963ec70",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/atf-tests/attempts/original-report.html",
+          "sha256": "922bc05170ca7c4b6d5e507ec373f1f4d4926121b5cd3584ea0aceb33ec988b4"
+        },
+        {
+          "path": "reports/component/atf-tests/attempts/retry-report.html",
+          "sha256": "a0c34d79ac4db83badee0319045d3323f21a6c679ca61bee2f4393dbd9c1b698"
+        },
+        {
+          "path": "reports/component/atf-tests/attempts/original-checkpoint.json",
+          "sha256": "6f3cc4af9a1dcfd1da14d54b7c72fffff01a89387181486eb3fa9beaa6591433"
+        },
+        {
+          "path": "reports/component/atf-tests/README.md",
+          "sha256": "89a507f8a565bc8ec1471b274221ea1eb8def7919691cd068ef2d3216a79ad8b"
+        },
+        {
+          "path": "reports/component/atf-tests/attempts/source-repair.json",
+          "sha256": "a5c86b308507f203c0bd724f84f630204abb4e08963d404cfe41ea3deb5a7859"
+        },
+        {
+          "path": "reports/component/snapshots/2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d/source-inputs.json",
+          "sha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d/source-component-run.json",
+          "sha256": "9694f1e8d7afbc363dfaf8964ef66a1a97e32982191090f13fb3f612b8be29d0",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d/source-provenance.json",
+          "sha256": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d/component-reuse.json",
+          "sha256": "77c1ededad4841156e0c9d7ca44eabd374af806215ef3ffaa939240c083f0d57",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/snapshots/2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d/release-inputs.json",
+          "sha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/whist-lab-app-bidding/execution.json",
+          "sha256": "764f1733a58f174e6bf529ec7fd9b9dc5638292a995b69a0248d089b34c8274a",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/whist-lab-app-commands/execution.json",
+          "sha256": "8e960b58613905d5a6a362baf2b55fc37501940284f86f82ffd5064648b05452",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/whist-lab-app-display/execution.json",
+          "sha256": "12641579a385a2a6e0af06f89924304b1303edd51a502c5de1fb2a74e0ee9c97",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/whist-lab-app-history/execution.json",
+          "sha256": "f90470463759b32b3657c45fa1c9f0336af24d98638c36b023acd55bc53fdd20",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/whist-lab-app-achievements/execution.json",
+          "sha256": "d6b644361420b9e8080e51eddb766a1af7d79416c006124728c087193fba49be",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/whist-lab-app-atf-card-table-ui/execution.json",
+          "sha256": "8fba98663ca0a543709abb6f591691393b3efa74cc5c26b196d73a673813b1a3",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/whist-lab-app-ai/execution.json",
+          "sha256": "c7e730524f1ac0702967513569fd42f3e5cda6baf108ce037a939bce21b45093",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/whist-lab-app-rules/execution.json",
+          "sha256": "32a04dde7bdfcabf6f71b7b962d20495dddabbc076eb53cb2655d28e8bcba980",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/whist-lab-app-card-table-core/execution.json",
+          "sha256": "0b6995cad3eea32e8a0f456a68f5f875a87acf3fad01d000d46a863f8c3fdb1f",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/release-tools/execution.json",
+          "sha256": "3958b02cc6667fabbda7c191c11009d8fec2f4270a9ee646139071464e6a5797",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/atf-tests-documentation/execution.json",
+          "sha256": "5f7d30fa91672f0723db18fa964203371236a0875e268c3e35bb1933641b3b40",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/atf-tests-documentation/attempts/original-report.html",
+          "sha256": "4251434f8f1006b3263a10990311b6481b4b2b321ad180dc91004e9228dd0b22"
+        },
+        {
+          "path": "reports/component/atf-tests-documentation/attempts/retry-report.html",
+          "sha256": "caf1740f378cef29d5f21ec89de9bc5beec43dc707d78d1ec5d6a907d99687d1"
+        },
+        {
+          "path": "reports/component/atf-tests-documentation/attempts/original-checkpoint.json",
+          "sha256": "1232fec5cf3ca2f27161df8a47af6a9583890591639dc890f102e78ecc73f116"
+        },
+        {
+          "path": "reports/component/atf-tests-documentation/README.md",
+          "sha256": "89a507f8a565bc8ec1471b274221ea1eb8def7919691cd068ef2d3216a79ad8b"
+        },
+        {
+          "path": "reports/component/atf-tests-documentation/attempts/source-repair.json",
+          "sha256": "7267a9d1249098604d4dbff3c662cd607315647cc8287a38841bc7e5afed30ab"
+        },
+        {
+          "path": "reports/component/atf-tests-provenance/execution.json",
+          "sha256": "f960e2e7affd486571c7e01ab40eab5cc3ac4a847955b8b426d83b44e069ef12",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/atf-tests-provenance/attempts/original-report.html",
+          "sha256": "4675f7a739876e22cf1a41eb08710d35112a18938497f242760200dd97c61c51"
+        },
+        {
+          "path": "reports/component/atf-tests-provenance/attempts/original-checkpoint.json",
+          "sha256": "098d911469e5f2f8c0d4e834ae1c0fe254f7a323374d32a15db5a34bf0defdc8"
+        },
+        {
+          "path": "reports/component/atf-tests-provenance/README.md",
+          "sha256": "0928eea6cd230f89f72e3e1b1a4b9ba6fe773fdf494aee69af7336b8368ea785"
+        },
+        {
+          "path": "reports/component/atf-tests-provenance/attempts/source-repair.json",
+          "sha256": "91b12a9f5fe3131eb75cf27621ac5fcc003e232259dcd91a8c8f955e764f5136"
+        },
+        {
+          "path": "reports/component/atf-tests-android/execution.json",
+          "sha256": "dbf60a1445d4e3ec072941b25a3db3d63482b535e45e75db5896f4bf5fc2d6a0",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/atf-tests-android/attempts/original-report.html",
+          "sha256": "aaeaa58bc88acebabd70bf5d23dc7879d60d71be54457ae6b611c022fd86daf5"
+        },
+        {
+          "path": "reports/component/atf-tests-android/attempts/original-checkpoint.json",
+          "sha256": "1b0679c052d562970e0717410f497b30bd7cfd399b62c35b085a4330cb6b9191"
+        },
+        {
+          "path": "reports/component/atf-tests-android/README.md",
+          "sha256": "0928eea6cd230f89f72e3e1b1a4b9ba6fe773fdf494aee69af7336b8368ea785"
+        },
+        {
+          "path": "reports/component/atf-tests-android/attempts/source-repair.json",
+          "sha256": "e9f07862d9dd085f0dcbd845a57d4ed30935c7ceacf0475ca0aa1c585884a7bb"
+        },
+        {
+          "path": "reports/component/atf-tests-github/execution.json",
+          "sha256": "1fc503af9af4e99a04d371d7a78add6eca8d40b18d8252b5b8d78b5bbb121adf",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/atf-tests-github/attempts/original-report.html",
+          "sha256": "030b745fe59c01349ff0cb92e01de5c9c0038048f68f85b9eb4fd7c60d315b21"
+        },
+        {
+          "path": "reports/component/atf-tests-github/attempts/original-checkpoint.json",
+          "sha256": "0e5f28880a9d38c572324cb1aead774eeb1fdcb992f83d9e58a6baddc8bb3da0"
+        },
+        {
+          "path": "reports/component/atf-tests-github/README.md",
+          "sha256": "0928eea6cd230f89f72e3e1b1a4b9ba6fe773fdf494aee69af7336b8368ea785"
+        },
+        {
+          "path": "reports/component/atf-tests-github/attempts/source-repair.json",
+          "sha256": "87a00d69d0f6552418323a1626a3b7fbae29b03680a19c908ea458f86dfa06a2"
+        },
+        {
+          "path": "reports/component/atf-tests-orchestration/execution.json",
+          "sha256": "83bf10e82448b0d13a9018e0ec12653dedbd268876648060a1bd411ef637df61",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/atf-tests-orchestration/attempts/original-report.html",
+          "sha256": "be5592f79d7790abad91b170c3988f2b46d5cd364b9a1cec527f4297f4ac8170"
+        },
+        {
+          "path": "reports/component/atf-tests-orchestration/attempts/retry-report.html",
+          "sha256": "20d293450259b2178533a1e215a1b0a8d53fdb2b3c2a396bba55dc4ca0b9b5b5"
+        },
+        {
+          "path": "reports/component/atf-tests-orchestration/attempts/original-checkpoint.json",
+          "sha256": "fa7b8616314461e2ef5c13d5b6a1b5b182492d1cdea51853c35160b472de2a98"
+        },
+        {
+          "path": "reports/component/atf-tests-orchestration/README.md",
+          "sha256": "89a507f8a565bc8ec1471b274221ea1eb8def7919691cd068ef2d3216a79ad8b"
+        },
+        {
+          "path": "reports/component/atf-tests-orchestration/attempts/source-repair.json",
+          "sha256": "c535ecbf833299e509cb9b8cae4900427dc04904079a20d435be2808c4be884f"
+        },
+        {
+          "path": "reports/component/atf-tests-reporting/execution.json",
+          "sha256": "4fcabe680d7455ebb77bc48f42dfaaee58cba99c12f0d2e408af9a0fa6ba0319",
+          "jsonPointer": "",
+          "line": 1
+        },
+        {
+          "path": "reports/component/atf-tests-reporting/attempts/original-report.html",
+          "sha256": "a41aba30d93492a387ca7ea68311bf45b82b4bab5529becea80aae48a97e214e"
+        },
+        {
+          "path": "reports/component/atf-tests-reporting/attempts/original-checkpoint.json",
+          "sha256": "c4b4bdbfe032181682d69bfb4eff9e5f5c6b6b3f7b93bce6bc0a7b184f6e9192"
+        },
+        {
+          "path": "reports/component/atf-tests-reporting/README.md",
+          "sha256": "0928eea6cd230f89f72e3e1b1a4b9ba6fe773fdf494aee69af7336b8368ea785"
+        },
+        {
+          "path": "reports/component/atf-tests-reporting/attempts/source-repair.json",
+          "sha256": "ef580ab5ddfa180cdfb9fac3cadd74f845d8072b7017175814df1d1880c20401"
+        }
+      ]
+    },
+    {
+      "code": "CANONICAL_EXTENT",
+      "status": "PASS",
+      "message": "The canonical report belongs to the selected Extent groups and its hash matches.",
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/evidenceRetention",
+          "line": 249
+        },
+        {
+          "path": "reports/component/atf-tests/component-report.html",
+          "sha256": "87b6fca123a42e53e32fc3c5775e36482cc137c65d6326a9556b6ee8fd376f64"
+        }
+      ]
+    },
+    {
+      "code": "E2E_SCOPE",
+      "status": "PASS",
+      "message": "E2E: NOT_APPLICABLE; the explicit decision has Extent and receipt bindings to the APK, source, results and captures.",
+      "evidence": [
+        {
+          "path": "$report.qualificationPlan.contentBase64",
+          "sha256": "2cade0508bf9442fc58489748aa3de1e2edff2a4a31b9a3fcfefb36027352fa0",
+          "jsonPointer": "/e2e",
+          "line": 37,
+          "embedded": true,
+          "encoding": "base64-utf8"
+        }
+      ]
+    }
+  ],
+  "testScope": {
+    "schemaVersion": 2,
+    "releaseVersion": "0.33.1",
+    "catalogued": false,
+    "scope": {
+      "baselineVersion": "0.33.0",
+      "baselineCommit": "3d54f0e2aab2e371907b89735e9a891d6fd89f0b",
+      "baselineFingerprint": "3cdcb9348d75fb9023de34dfd49ee1ca3fe23cc8037e46fed8f7215072e47353",
+      "candidateFingerprint": "1a5310aab6caab953178353c6211914307828685b1bf533d769104f2594ede17"
+    },
+    "kind": "MAINTENANCE",
+    "userFlowChanged": false,
+    "androidVersionMetadataOnly": true,
+    "changes": [
+      {
+        "path": "README.md",
+        "kind": "MODIFIED",
+        "rule": "documentation",
+        "e2eGroups": []
+      },
+      {
+        "path": "atf-tests/tools/plan-published-repair.mjs",
+        "kind": "MODIFIED",
+        "rule": "non-runtime",
+        "e2eGroups": []
+      },
+      {
+        "path": "config/atf-catalog-repair-profile.json",
+        "kind": "MODIFIED",
+        "rule": "non-runtime",
+        "e2eGroups": []
+      },
+      {
+        "path": "config/atf-component-reader-seals.json",
+        "kind": "MODIFIED",
+        "rule": "non-runtime",
+        "e2eGroups": []
+      },
+      {
+        "path": "config/documentation-editions.json",
+        "kind": "MODIFIED",
+        "rule": "non-runtime",
+        "e2eGroups": []
+      },
+      {
+        "path": "docs/feedback/ATF_Governance.md",
+        "kind": "MODIFIED",
+        "rule": "documentation",
+        "e2eGroups": []
+      },
+      {
+        "path": "docs/feedback/README.md",
+        "kind": "MODIFIED",
+        "rule": "documentation",
+        "e2eGroups": []
+      },
+      {
+        "path": "docs/feedback/platform/ATF_Android.md",
+        "kind": "MODIFIED",
+        "rule": "documentation",
+        "e2eGroups": []
+      },
+      {
+        "path": "docs/feedback/platform/ATF_CardUi_Extraction.md",
+        "kind": "MODIFIED",
+        "rule": "documentation",
+        "e2eGroups": []
+      },
+      {
+        "path": "docs/governance/ATF_TestChangesBaseline.md",
+        "kind": "MODIFIED",
+        "rule": "documentation",
+        "e2eGroups": []
+      },
+      {
+        "path": "docs/testing/execution/ATF_QualificationExecution.md",
+        "kind": "MODIFIED",
+        "rule": "documentation",
+        "e2eGroups": []
+      },
+      {
+        "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "kind": "MODIFIED",
+        "rule": "non-runtime",
+        "e2eGroups": []
+      },
+      {
+        "path": "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+        "kind": "MODIFIED",
+        "rule": "non-runtime",
+        "e2eGroups": []
+      },
+      {
+        "path": "whist-lab-app/app/build.gradle",
+        "kind": "MODIFIED",
+        "rule": "android-version-metadata",
+        "e2eGroups": []
+      }
+    ],
+    "componentGroups": [
+      "atf-validation",
+      "atf-test-android",
+      "atf-tests",
+      "whist-lab-app-bidding",
+      "whist-lab-app-commands",
+      "whist-lab-app-display",
+      "whist-lab-app-history",
+      "whist-lab-app-achievements",
+      "whist-lab-app-atf-card-table-ui",
+      "whist-lab-app-ai",
+      "whist-lab-app-rules",
+      "whist-lab-app-card-table-core",
+      "release-tools",
+      "atf-tests-documentation",
+      "atf-tests-provenance",
+      "atf-tests-android",
+      "atf-tests-github",
+      "atf-tests-orchestration",
+      "atf-tests-reporting"
+    ],
+    "components": [
+      {
+        "group": "atf-validation",
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": []
+      },
+      {
+        "group": "atf-test-android",
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": []
+      },
+      {
+        "group": "atf-tests",
+        "decision": "RUN",
+        "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": [
+          "atf-tests/tools/plan-published-repair.mjs",
+          "config/atf-component-reader-seals.json",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "group": "whist-lab-app-bidding",
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": []
+      },
+      {
+        "group": "whist-lab-app-commands",
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": []
+      },
+      {
+        "group": "whist-lab-app-display",
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": []
+      },
+      {
+        "group": "whist-lab-app-history",
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": []
+      },
+      {
+        "group": "whist-lab-app-achievements",
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": []
+      },
+      {
+        "group": "whist-lab-app-atf-card-table-ui",
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": []
+      },
+      {
+        "group": "whist-lab-app-ai",
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": []
+      },
+      {
+        "group": "whist-lab-app-rules",
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": []
+      },
+      {
+        "group": "whist-lab-app-card-table-core",
+        "decision": "REUSE",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": []
+      },
+      {
+        "group": "release-tools",
+        "decision": "RUN",
+        "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": [
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "group": "atf-tests-documentation",
+        "decision": "RUN",
+        "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": [
+          "README.md",
+          "atf-tests/tools/plan-published-repair.mjs",
+          "config/atf-catalog-repair-profile.json",
+          "config/atf-component-reader-seals.json",
+          "docs/feedback/ATF_Governance.md",
+          "docs/feedback/README.md",
+          "docs/feedback/platform/ATF_Android.md",
+          "docs/feedback/platform/ATF_CardUi_Extraction.md",
+          "docs/governance/ATF_TestChangesBaseline.md",
+          "docs/testing/execution/ATF_QualificationExecution.md",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "group": "atf-tests-provenance",
+        "decision": "RUN",
+        "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": [
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "group": "atf-tests-android",
+        "decision": "RUN",
+        "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": [
+          "atf-tests/tools/plan-published-repair.mjs",
+          "config/atf-component-reader-seals.json",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "group": "atf-tests-github",
+        "decision": "RUN",
+        "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": [
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "group": "atf-tests-orchestration",
+        "decision": "RUN",
+        "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": [
+          "atf-tests/tools/plan-published-repair.mjs",
+          "config/atf-component-reader-seals.json",
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      },
+      {
+        "group": "atf-tests-reporting",
+        "decision": "RUN",
+        "reason": "OWNED_OR_SHARED_INPUT_CHANGED",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "affectedInputs": [
+          "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+        ]
+      }
+    ],
+    "runComponentGroups": [
+      "atf-tests",
+      "release-tools",
+      "atf-tests-documentation",
+      "atf-tests-provenance",
+      "atf-tests-android",
+      "atf-tests-github",
+      "atf-tests-orchestration",
+      "atf-tests-reporting"
+    ],
+    "requiredE2eGroups": [],
+    "androidVersionBaselineSha256": "bb2ab2a86885d0db777b8ad62fb5d994d17e14504e235fc8768c2052fed41271",
+    "androidVersionComponentEvidence": {
+      "atf-validation": {
+        "provenance": "9aae502408638a932b5bd7122d1282e28ec1eda8415453e416b08cd6f8a94aae",
+        "inputs": "3067e65629f55adb616e066a7d5586c44f061f47c36ed60c2dd6cf70cc05d4b7",
+        "execution": "878bedf06a259c1bd99c7fa7ba12ea2ef27b3020bd1320cfc818b1107d8b6021",
+        "report": "bdf2825e7b7e11fe736f12081e00a4071dcd716fcad43a2380c4e5daf9f4aca1",
+        "tests": 19
+      },
+      "atf-test-android": {
+        "provenance": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+        "inputs": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "execution": "df8c3ae7e5414cb4d3163c8532f630a6de7f73c338ba1f3f221b0d15371e7900",
+        "report": "078c3a613f87dacae1ef2c2a0d39ee925c7974d4eb32b3b94fd7eafe37f3f787",
+        "tests": 319
+      },
+      "atf-tests": {
+        "provenance": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+        "inputs": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "execution": "6e235e5003322bb0613b0e4b673c918a66f89c60af8e8f85d5b3872bbef3c938",
+        "report": "922bc05170ca7c4b6d5e507ec373f1f4d4926121b5cd3584ea0aceb33ec988b4",
+        "tests": 154
+      },
+      "whist-lab-app-bidding": {
+        "provenance": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+        "inputs": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "execution": "764f1733a58f174e6bf529ec7fd9b9dc5638292a995b69a0248d089b34c8274a",
+        "report": "1f289f536be0c1f6ede4e88809d5acb9eea2aa12b08b20cc93332ff73c2579e5",
+        "tests": 255
+      },
+      "whist-lab-app-commands": {
+        "provenance": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+        "inputs": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "execution": "8e960b58613905d5a6a362baf2b55fc37501940284f86f82ffd5064648b05452",
+        "report": "0846da0cdc6db7c2ec6d06cc674fb986026cd824813a80cdf2082da7b28b04f2",
+        "tests": 128
+      },
+      "whist-lab-app-display": {
+        "provenance": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+        "inputs": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "execution": "12641579a385a2a6e0af06f89924304b1303edd51a502c5de1fb2a74e0ee9c97",
+        "report": "85d0ee80f452b1d1f52c5f1da81d13b5013bde82c17ddb2e5cf875b3673c1c63",
+        "tests": 109
+      },
+      "whist-lab-app-history": {
+        "provenance": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+        "inputs": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "execution": "f90470463759b32b3657c45fa1c9f0336af24d98638c36b023acd55bc53fdd20",
+        "report": "8a21441159b4e2360836e116401740b6c45f08c13c9c6edb88319ae9f193bc48",
+        "tests": 71
+      },
+      "whist-lab-app-achievements": {
+        "provenance": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+        "inputs": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "execution": "d6b644361420b9e8080e51eddb766a1af7d79416c006124728c087193fba49be",
+        "report": "089b3523202d5f0b8ab19ab21e18b677544c95f19f54bb0c608acd8e504c6ff2",
+        "tests": 28
+      },
+      "whist-lab-app-atf-card-table-ui": {
+        "provenance": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+        "inputs": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "execution": "8fba98663ca0a543709abb6f591691393b3efa74cc5c26b196d73a673813b1a3",
+        "report": "e58de5304732daa16441c1b76394f5b1172ff28bdce5f93c74960628891209ce",
+        "tests": 10
+      },
+      "whist-lab-app-ai": {
+        "provenance": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+        "inputs": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "execution": "c7e730524f1ac0702967513569fd42f3e5cda6baf108ce037a939bce21b45093",
+        "report": "ed083fa91f53ddfda2465270340c3c5033a6f036076a8b6a7d179a328b198101",
+        "tests": 1
+      },
+      "whist-lab-app-rules": {
+        "provenance": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+        "inputs": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "execution": "32a04dde7bdfcabf6f71b7b962d20495dddabbc076eb53cb2655d28e8bcba980",
+        "report": "3e6f1cf6abed3163676a1da664d8a93c53d73a95c85e7662b05859d03ce5de27",
+        "tests": 40
+      },
+      "whist-lab-app-card-table-core": {
+        "provenance": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+        "inputs": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "execution": "0b6995cad3eea32e8a0f456a68f5f875a87acf3fad01d000d46a863f8c3fdb1f",
+        "report": "b37ee1cdd38a27c2c78481c293bf701e2a755d438715b910058b40a58e65639a",
+        "tests": 48
+      },
+      "release-tools": {
+        "provenance": "d8a16ab096bec39ba944230f844421cb829dd4a64d47ae825324e6562fa2e3e9",
+        "inputs": "0f26a6ec1f4603d507c02449fe4c7a7cb4703db6df615b49b5e5f59fecbaff16",
+        "execution": "06e6ed6425dd8684a6741cec02fa2d91e1a207f20b89aedd49eea79cf95b7276",
+        "report": "c5e310f8d8836740aa34e2f5d938563af0df996163b01ae4c09f17cdfed98ed0",
+        "tests": 21
+      },
+      "atf-tests-documentation": {
+        "provenance": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+        "inputs": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "execution": "f4c1d667fed8ce11308e4b21b06b4c6ed64b1a0f8de0e5cfb9a99eb8efddf071",
+        "report": "4251434f8f1006b3263a10990311b6481b4b2b321ad180dc91004e9228dd0b22",
+        "tests": 210
+      },
+      "atf-tests-provenance": {
+        "provenance": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+        "inputs": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "execution": "5b316023429bb37152326b4c9688c281fcccd0b5f35422d94c7dac4dc50517fb",
+        "report": "4675f7a739876e22cf1a41eb08710d35112a18938497f242760200dd97c61c51",
+        "tests": 127
+      },
+      "atf-tests-android": {
+        "provenance": "711306cc1f855795d8d2e348460c6d9883e94ab8adf8bdedd19e96838b923de7",
+        "inputs": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "execution": "3c040d2860739cd30af43eb53084a142e1ad85d9c44871299a741b21de0cefb5",
+        "report": "aaeaa58bc88acebabd70bf5d23dc7879d60d71be54457ae6b611c022fd86daf5",
+        "tests": 55
+      },
+      "atf-tests-github": {
+        "provenance": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+        "inputs": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "execution": "3899bb34c8730de5cbcd206a31c24d71b98caaaff1114b53e8e775e95e04c65c",
+        "report": "030b745fe59c01349ff0cb92e01de5c9c0038048f68f85b9eb4fd7c60d315b21",
+        "tests": 35
+      },
+      "atf-tests-orchestration": {
+        "provenance": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+        "inputs": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "execution": "abebfb81373f4439bc6837eb270f2cf71fff2d8cbad73cbc891d839632e19eff",
+        "report": "be5592f79d7790abad91b170c3988f2b46d5cd364b9a1cec527f4297f4ac8170",
+        "tests": 154
+      },
+      "atf-tests-reporting": {
+        "provenance": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+        "inputs": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "execution": "006d7416d87b6fb9d6337f3891cdeadc6db26ea6683a70b9ca52215f76f2fdf8",
+        "report": "a41aba30d93492a387ca7ea68311bf45b82b4bab5529becea80aae48a97e214e",
+        "tests": 86
+      }
+    },
+    "rulesBaselineSha256": "2d20344c2b47c1128505c01e0bc86b53afae2df56c27bd96dfd17785a90f48e6",
+    "evidence": [
+      {
+        "path": "artifacts/index.json",
+        "sha256": "260af32b9892d2dee5565ad39a6c6ed4593461421240fef30ba6ae330b632a78",
+        "jsonPointer": "/versions",
+        "line": 4
+      },
+      {
+        "path": "artifacts/0.33.0/release-validation.json",
+        "sha256": "08022112a770bab8e132496ebc78714a0f229a2fc4ace77ea7d172a43cb2e6af",
+        "jsonPointer": "/source",
+        "line": 30
+      },
+      {
+        "path": "artifacts/0.33.0/reports/apk-inputs.json",
+        "sha256": "d1207e8362d6a9435c98ea1c252de3e891162689f04be4b369c9a93c4815981b",
+        "jsonPointer": "/fingerprint",
+        "line": 4
+      }
+    ]
+  },
+  "documentationEditions": {
+    "englishCommit": "ddbadf86ba2ab4dc25420edddf9d170e115fcfdb",
+    "romanianCommit": "054e2dbf535a5c4f8371a91e2f54d071823636d6",
+    "problems": [],
+    "review": {
+      "schemaVersion": 2,
+      "englishBranch": "main",
+      "romanianBranch": "main_RO",
+      "documents": 161,
+      "englishSha256": "eedf9c774a5ea3b7f86ac5d48de331cd9d3c31fa52dad44afbf9fee3e32b13e6",
+      "romanianSha256": "29de70727b8ba45aae183ecf799d90e46b65be5c652804b6655f6bd32450eb42",
+      "romanianCommit": "054e2dbf535a5c4f8371a91e2f54d071823636d6"
+    },
+    "romanianRules": {
+      "guide": "docs/game/ATF_RulesRo.md",
+      "guideSha256": "e20927ae0a0893ff77f0aa9b9d28755ee8addb38648aba3fbe881a1c604f9e9b",
+      "fixture": "whist-lab-app/game-core/src/test/resources/app-help/romanian.txt",
+      "fixtureSha256": "e20927ae0a0893ff77f0aa9b9d28755ee8addb38648aba3fbe881a1c604f9e9b",
+      "differences": []
+    },
+    "reviewSha256": "d23ae01cb165be7f0a9a3404b4f6125ff03554019ea005c1b6fbd9572356364a"
+  },
+  "componentGroups": [
+    {
+      "name": "atf-validation",
+      "status": "PASS",
+      "invocations": 19,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-validation",
+          "line": 41
+        },
+        {
+          "path": "reports/component/atf-validation/component-report.html",
+          "sha256": "bdf2825e7b7e11fe736f12081e00a4071dcd716fcad43a2380c4e5daf9f4aca1"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "REUSE",
+        "originalSourceFingerprint": "3067e65629f55adb616e066a7d5586c44f061f47c36ed60c2dd6cf70cc05d4b7",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-test-android",
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools",
+          "whist-lab-app-achievements",
+          "whist-lab-app-ai",
+          "whist-lab-app-atf-card-table-ui",
+          "whist-lab-app-bidding",
+          "whist-lab-app-card-table-core",
+          "whist-lab-app-commands",
+          "whist-lab-app-display",
+          "whist-lab-app-history",
+          "whist-lab-app-rules"
+        ],
+        "changedInputCount": 53,
+        "affectedInputs": [],
+        "releaseFingerprint": "44675cd90cc553464c76a2ee17e0841b86d68276d1957fd81dbda59ac9a8a62e"
+      }
+    },
+    {
+      "name": "atf-test-android",
+      "status": "PASS",
+      "invocations": 319,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-test-android",
+          "line": 50
+        },
+        {
+          "path": "reports/component/atf-test-android/component-report.html",
+          "sha256": "078c3a613f87dacae1ef2c2a0d39ee925c7974d4eb32b3b94fd7eafe37f3f787"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "REUSE",
+        "originalSourceFingerprint": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools",
+          "whist-lab-app-atf-card-table-ui",
+          "whist-lab-app-bidding",
+          "whist-lab-app-display"
+        ],
+        "changedInputCount": 37,
+        "affectedInputs": [],
+        "releaseFingerprint": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9"
+      }
+    },
+    {
+      "name": "atf-tests",
+      "status": "PASS",
+      "invocations": 154,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests",
+          "line": 59
+        },
+        {
+          "path": "reports/component/atf-tests/component-report.html",
+          "sha256": "87b6fca123a42e53e32fc3c5775e36482cc137c65d6326a9556b6ee8fd376f64"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "MATCH",
+        "originalSourceFingerprint": "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+        "reason": "IDENTICAL_INPUTS",
+        "affectedGroups": [],
+        "changedInputCount": 0,
+        "affectedInputs": [],
+        "releaseFingerprint": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9"
+      }
+    },
+    {
+      "name": "whist-lab-app-bidding",
+      "status": "PASS",
+      "invocations": 255,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-bidding",
+          "line": 68
+        },
+        {
+          "path": "reports/component/whist-lab-app-bidding/component-report.html",
+          "sha256": "1f289f536be0c1f6ede4e88809d5acb9eea2aa12b08b20cc93332ff73c2579e5"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "REUSE",
+        "originalSourceFingerprint": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "changedInputCount": 14,
+        "affectedInputs": [],
+        "releaseFingerprint": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18"
+      }
+    },
+    {
+      "name": "whist-lab-app-commands",
+      "status": "PASS",
+      "invocations": 128,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-commands",
+          "line": 77
+        },
+        {
+          "path": "reports/component/whist-lab-app-commands/component-report.html",
+          "sha256": "0846da0cdc6db7c2ec6d06cc674fb986026cd824813a80cdf2082da7b28b04f2"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "REUSE",
+        "originalSourceFingerprint": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools",
+          "whist-lab-app-atf-card-table-ui",
+          "whist-lab-app-bidding",
+          "whist-lab-app-display"
+        ],
+        "changedInputCount": 37,
+        "affectedInputs": [],
+        "releaseFingerprint": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9"
+      }
+    },
+    {
+      "name": "whist-lab-app-display",
+      "status": "PASS",
+      "invocations": 109,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-display",
+          "line": 86
+        },
+        {
+          "path": "reports/component/whist-lab-app-display/component-report.html",
+          "sha256": "85d0ee80f452b1d1f52c5f1da81d13b5013bde82c17ddb2e5cf875b3673c1c63"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "REUSE",
+        "originalSourceFingerprint": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "changedInputCount": 14,
+        "affectedInputs": [],
+        "releaseFingerprint": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18"
+      }
+    },
+    {
+      "name": "whist-lab-app-history",
+      "status": "PASS",
+      "invocations": 71,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-history",
+          "line": 95
+        },
+        {
+          "path": "reports/component/whist-lab-app-history/component-report.html",
+          "sha256": "8a21441159b4e2360836e116401740b6c45f08c13c9c6edb88319ae9f193bc48"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "REUSE",
+        "originalSourceFingerprint": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools",
+          "whist-lab-app-atf-card-table-ui",
+          "whist-lab-app-bidding",
+          "whist-lab-app-display"
+        ],
+        "changedInputCount": 37,
+        "affectedInputs": [],
+        "releaseFingerprint": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9"
+      }
+    },
+    {
+      "name": "whist-lab-app-achievements",
+      "status": "PASS",
+      "invocations": 28,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-achievements",
+          "line": 104
+        },
+        {
+          "path": "reports/component/whist-lab-app-achievements/component-report.html",
+          "sha256": "089b3523202d5f0b8ab19ab21e18b677544c95f19f54bb0c608acd8e504c6ff2"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "REUSE",
+        "originalSourceFingerprint": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools",
+          "whist-lab-app-atf-card-table-ui",
+          "whist-lab-app-bidding",
+          "whist-lab-app-display"
+        ],
+        "changedInputCount": 37,
+        "affectedInputs": [],
+        "releaseFingerprint": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9"
+      }
+    },
+    {
+      "name": "whist-lab-app-atf-card-table-ui",
+      "status": "PASS",
+      "invocations": 10,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-atf-card-table-ui",
+          "line": 113
+        },
+        {
+          "path": "reports/component/whist-lab-app-atf-card-table-ui/component-report.html",
+          "sha256": "e58de5304732daa16441c1b76394f5b1172ff28bdce5f93c74960628891209ce"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "REUSE",
+        "originalSourceFingerprint": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools"
+        ],
+        "changedInputCount": 14,
+        "affectedInputs": [],
+        "releaseFingerprint": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18"
+      }
+    },
+    {
+      "name": "whist-lab-app-ai",
+      "status": "PASS",
+      "invocations": 1,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-ai",
+          "line": 122
+        },
+        {
+          "path": "reports/component/whist-lab-app-ai/component-report.html",
+          "sha256": "ed083fa91f53ddfda2465270340c3c5033a6f036076a8b6a7d179a328b198101"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "REUSE",
+        "originalSourceFingerprint": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools",
+          "whist-lab-app-atf-card-table-ui",
+          "whist-lab-app-bidding",
+          "whist-lab-app-display"
+        ],
+        "changedInputCount": 37,
+        "affectedInputs": [],
+        "releaseFingerprint": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9"
+      }
+    },
+    {
+      "name": "whist-lab-app-rules",
+      "status": "PASS",
+      "invocations": 40,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-rules",
+          "line": 131
+        },
+        {
+          "path": "reports/component/whist-lab-app-rules/component-report.html",
+          "sha256": "3e6f1cf6abed3163676a1da664d8a93c53d73a95c85e7662b05859d03ce5de27"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "REUSE",
+        "originalSourceFingerprint": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools",
+          "whist-lab-app-atf-card-table-ui",
+          "whist-lab-app-bidding",
+          "whist-lab-app-display"
+        ],
+        "changedInputCount": 37,
+        "affectedInputs": [],
+        "releaseFingerprint": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9"
+      }
+    },
+    {
+      "name": "whist-lab-app-card-table-core",
+      "status": "PASS",
+      "invocations": 48,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/whist-lab-app-card-table-core",
+          "line": 140
+        },
+        {
+          "path": "reports/component/whist-lab-app-card-table-core/component-report.html",
+          "sha256": "b37ee1cdd38a27c2c78481c293bf701e2a755d438715b910058b40a58e65639a"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "REUSE",
+        "originalSourceFingerprint": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "reason": "RAG_GATE_ONLY",
+        "affectedGroups": [
+          "atf-tests",
+          "atf-tests-android",
+          "atf-tests-documentation",
+          "atf-tests-github",
+          "atf-tests-orchestration",
+          "atf-tests-provenance",
+          "atf-tests-reporting",
+          "release-tools",
+          "whist-lab-app-atf-card-table-ui",
+          "whist-lab-app-bidding",
+          "whist-lab-app-display"
+        ],
+        "changedInputCount": 37,
+        "affectedInputs": [],
+        "releaseFingerprint": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9"
+      }
+    },
+    {
+      "name": "release-tools",
+      "status": "PASS",
+      "invocations": 21,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/release-tools",
+          "line": 149
+        },
+        {
+          "path": "reports/component/release-tools/component-report.html",
+          "sha256": "6f810b28bc47d4408181d235b09a799ab2b92e0ef0752ac0d1652b5c90acd854"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "MATCH",
+        "originalSourceFingerprint": "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+        "reason": "IDENTICAL_INPUTS",
+        "affectedGroups": [],
+        "changedInputCount": 0,
+        "affectedInputs": [],
+        "releaseFingerprint": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9"
+      }
+    },
+    {
+      "name": "atf-tests-documentation",
+      "status": "PASS",
+      "invocations": 210,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-documentation",
+          "line": 158
+        },
+        {
+          "path": "reports/component/atf-tests-documentation/component-report.html",
+          "sha256": "1035ce0a476190f06acd2d8e9921759052998cbc17384b0a2f755d8a4d1e3571"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "MATCH",
+        "originalSourceFingerprint": "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+        "reason": "IDENTICAL_INPUTS",
+        "affectedGroups": [],
+        "changedInputCount": 0,
+        "affectedInputs": [],
+        "qualificationContext": {
+          "schemaVersion": 1,
+          "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+          "sourceSha256": "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+          "releaseSha256": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9",
+          "catalogSha256": "260af32b9892d2dee5565ad39a6c6ed4593461421240fef30ba6ae330b632a78",
+          "identitySha256": "5511042d6d4e7714c4ba4e3ce9d6e62dc5a73459fac584a4b6b5cf2c3e2c799b"
+        },
+        "catalogObservation": "CURRENT_CATALOG_MATCHED",
+        "liveDeliveryGate": "NOT_PUBLISHED",
+        "releaseFingerprint": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9"
+      }
+    },
+    {
+      "name": "atf-tests-provenance",
+      "status": "PASS",
+      "invocations": 127,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-provenance",
+          "line": 167
+        },
+        {
+          "path": "reports/component/atf-tests-provenance/component-report.html",
+          "sha256": "343e33398f2945320434816c48b210e6f5450ecbcc9e08a2f16311a2b76bd140"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "MATCH",
+        "originalSourceFingerprint": "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+        "reason": "IDENTICAL_INPUTS",
+        "affectedGroups": [],
+        "changedInputCount": 0,
+        "affectedInputs": [],
+        "releaseFingerprint": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9"
+      }
+    },
+    {
+      "name": "atf-tests-android",
+      "status": "PASS",
+      "invocations": 55,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-android",
+          "line": 176
+        },
+        {
+          "path": "reports/component/atf-tests-android/component-report.html",
+          "sha256": "ae9f35ec8b32a61cb8eeda43b19879f92203758a7ed0bee190afd7147492e97e"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "MATCH",
+        "originalSourceFingerprint": "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+        "reason": "IDENTICAL_INPUTS",
+        "affectedGroups": [],
+        "changedInputCount": 0,
+        "affectedInputs": [],
+        "releaseFingerprint": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9"
+      }
+    },
+    {
+      "name": "atf-tests-github",
+      "status": "PASS",
+      "invocations": 35,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-github",
+          "line": 185
+        },
+        {
+          "path": "reports/component/atf-tests-github/component-report.html",
+          "sha256": "891199690e669d1e104064d4e2a16a96180a7bdb639bbf4e7024b4e572b102ed"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "MATCH",
+        "originalSourceFingerprint": "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+        "reason": "IDENTICAL_INPUTS",
+        "affectedGroups": [],
+        "changedInputCount": 0,
+        "affectedInputs": [],
+        "releaseFingerprint": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9"
+      }
+    },
+    {
+      "name": "atf-tests-orchestration",
+      "status": "PASS",
+      "invocations": 154,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-orchestration",
+          "line": 194
+        },
+        {
+          "path": "reports/component/atf-tests-orchestration/component-report.html",
+          "sha256": "1b5ecb7af49b61f76aa3a2c39f301463dbdbc1eb7985602dc799421abe1cf6b4"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "MATCH",
+        "originalSourceFingerprint": "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+        "reason": "IDENTICAL_INPUTS",
+        "affectedGroups": [],
+        "changedInputCount": 0,
+        "affectedInputs": [],
+        "releaseFingerprint": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9"
+      }
+    },
+    {
+      "name": "atf-tests-reporting",
+      "status": "PASS",
+      "invocations": 86,
+      "evidence": [
+        {
+          "path": "release-validation.json",
+          "sha256": "681286ff4a5e5b3fdc2660744f591cb514c33cf9b1e45e8ea31bbd875d5ef0ac",
+          "jsonPointer": "/qualification/auditedGroups/atf-tests-reporting",
+          "line": 203
+        },
+        {
+          "path": "reports/component/atf-tests-reporting/component-report.html",
+          "sha256": "5dc90ee816322016b27c80c8300093e32549b927ebe14ed8ffed5e6ccd7f7698"
+        }
+      ],
+      "sourceEvidence": {
+        "decision": "MATCH",
+        "originalSourceFingerprint": "bf4ce4230939cddd9b2e4e5a892f840750d30b141aaf71038af3695b06f04936",
+        "reason": "IDENTICAL_INPUTS",
+        "affectedGroups": [],
+        "changedInputCount": 0,
+        "affectedInputs": [],
+        "releaseFingerprint": "bcee61cd3ab305ac305bab9dceb6e9a9aff89d74c70c51a2c81d7d801cd641a9"
+      }
+    }
+  ],
+  "e2e": {
+    "status": "NOT_APPLICABLE",
+    "userFlowChanged": false,
+    "rationale": "Android changed only in version metadata. Corpus selection and LangGraph receipt publication are qualification tooling.",
+    "decisions": [],
+    "note": "NOT_RUN/NOT_APPLICABLE does not become PASS; this output does not qualify application E2E flows."
+  },
+  "timing": {
+    "schemaVersion": 1,
+    "kind": "ATF_RELEASE_TIMING",
+    "owner": "rag-evaluator",
+    "stages": [
+      {
+        "stage": "rag.rag_policy",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:01.860Z",
+        "endedUtc": "2026-12-17T17:22:01.886Z",
+        "elapsedMs": 25
+      },
+      {
+        "stage": "rag.plan_schema",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:01.886Z",
+        "endedUtc": "2026-12-17T17:22:01.888Z",
+        "elapsedMs": 2
+      },
+      {
+        "stage": "rag.release_identity",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:01.888Z",
+        "endedUtc": "2026-12-17T17:22:01.888Z",
+        "elapsedMs": 0
+      },
+      {
+        "stage": "rag.platform_scope",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:01.888Z",
+        "endedUtc": "2026-12-17T17:22:01.888Z",
+        "elapsedMs": 0
+      },
+      {
+        "stage": "rag.qualification_state",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:01.888Z",
+        "endedUtc": "2026-12-17T17:22:01.888Z",
+        "elapsedMs": 0
+      },
+      {
+        "stage": "rag.report_schema_admission",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:01.888Z",
+        "endedUtc": "2026-12-17T17:22:01.889Z",
+        "elapsedMs": 0
+      },
+      {
+        "stage": "rag.payload_integrity",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:01.889Z",
+        "endedUtc": "2026-12-17T17:22:02.959Z",
+        "elapsedMs": 1070
+      },
+      {
+        "stage": "rag.source_snapshot",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:02.959Z",
+        "endedUtc": "2026-12-17T17:22:14.241Z",
+        "elapsedMs": 11282
+      },
+      {
+        "stage": "rag.diff_scope",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:14.241Z",
+        "endedUtc": "2026-12-17T17:22:19.604Z",
+        "elapsedMs": 5363
+      },
+      {
+        "stage": "rag.version_transition",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:19.604Z",
+        "endedUtc": "2026-12-17T17:22:19.604Z",
+        "elapsedMs": 0
+      },
+      {
+        "stage": "rag.main_readme_surface",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:19.604Z",
+        "endedUtc": "2026-12-17T17:22:19.616Z",
+        "elapsedMs": 12
+      },
+      {
+        "stage": "rag.documentation_editions",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:19.616Z",
+        "endedUtc": "2026-12-17T17:22:22.945Z",
+        "elapsedMs": 3328
+      },
+      {
+        "stage": "rag.apk_identity",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:22.945Z",
+        "endedUtc": "2026-12-17T17:22:22.955Z",
+        "elapsedMs": 11
+      },
+      {
+        "stage": "rag.signing_channel",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:22.955Z",
+        "endedUtc": "2026-12-17T17:22:22.955Z",
+        "elapsedMs": 0
+      },
+      {
+        "stage": "rag.platform_gates",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:22.955Z",
+        "endedUtc": "2026-12-17T17:22:22.998Z",
+        "elapsedMs": 42
+      },
+      {
+        "stage": "rag.component_extent",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:22.998Z",
+        "endedUtc": "2026-12-17T17:22:24.029Z",
+        "elapsedMs": 1031
+      },
+      {
+        "stage": "rag.component_source_binding",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:24.029Z",
+        "endedUtc": "2026-12-17T17:22:29.871Z",
+        "elapsedMs": 5842
+      },
+      {
+        "stage": "rag.canonical_extent",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:29.871Z",
+        "endedUtc": "2026-12-17T17:22:29.871Z",
+        "elapsedMs": 0
+      },
+      {
+        "stage": "rag.e2e_scope",
+        "status": "PASS",
+        "startedUtc": "2026-12-17T17:22:29.871Z",
+        "endedUtc": "2026-12-17T17:22:29.871Z",
+        "elapsedMs": 0
+      }
+    ]
+  },
+  "lifecycleEffect": "NONE",
+  "writesOnly": "../rag-0331/langgraph-verdict/verdict.json",
+  "limitations": [
+    "The APK snapshot inventory is checked against the manifest. Git reads for documentation use committed objects and do not inspect the index.",
+    "The verdict is an auditable recommendation for human review; it does not promote, sign or publish."
+  ]
+}
