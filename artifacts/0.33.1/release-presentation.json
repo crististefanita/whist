@@ -1,0 +1,10 @@
+{
+  "version": "0.33.1",
+  "mode": "changes",
+  "previousVersion": "0.33.0",
+  "points": [
+    "Keep corpus captures on release catalog rotation.",
+    "Verify an existing LangGraph completion receipt without rewriting it."
+  ],
+  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.33.1/reports/README.md"
+}
