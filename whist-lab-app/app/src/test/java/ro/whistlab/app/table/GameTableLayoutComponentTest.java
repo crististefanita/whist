@@ -4,6 +4,7 @@ import atf.gradle.audit.input.CapturedValue;
 
 import atf.gradle.audit.matrix.ExhaustiveMatrixChecks;
 
+import ro.cardtable.ui.hand.MeasuredHandLayout;
 import ro.whistlab.app.bidding.BidGridMetrics;
 import ro.whistlab.app.hand.HandLayoutMetrics;
 import ro.whistlab.app.localization.WhistUiText;
@@ -14,6 +15,27 @@ import org.junit.Test;
 
 /** Tests occupied regions together, including the nine-option regression. */
 public final class GameTableLayoutComponentTest extends atf.gradle.audit.GradleAuditedTest {
+    @Test public void fitsTheTallViewportAndKeepsNarrowHandsPannable() {
+        int[] bands = {54, 86, 56, 55, 86, 53, 56, 86, 55, 57, 55, 86, 54};
+        int viewport = 970;
+        int cardWidth = 173;
+        int minimumAdvance = 50;
+        atf.gradle.audit.GradleInputs.fixture("Tall native viewport with four double-digit ranks",
+                "viewportPx", viewport, "cardWidthPx", cardWidth, "minimumAdvancePx", minimumAdvance,
+                "indexBandsPx", bands);
+        int[] fitted = MeasuredHandLayout.fit(viewport, cardWidth, minimumAdvance, bands);
+        assertEquals("All thirteen positions fit", bands.length, fitted.length);
+        int rightInset = viewport - fitted[bands.length - 1] - cardWidth;
+        assertTrue("The whole hand fits with symmetric insets", fitted[0] >= 0
+                && rightInset >= fitted[0] && rightInset - fitted[0] <= 1);
+        for (int i = 0; i < fitted.length - 1; i++) {
+            assertEquals("Each card exposes the measured index and the minimum touch lane",
+                    Math.max(minimumAdvance, bands[i]), fitted[i + 1] - fitted[i]);
+        }
+        assertEquals("The same bands keep horizontal panning on a narrow screen", 0,
+                MeasuredHandLayout.fit(700, cardWidth, minimumAdvance, bands).length);
+    }
+
     @Test public void cardHeightsApplyTheTenPercentReductionOnceWithOnePortraitProportion() {
 
         atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "declared constant 1", 98, "declared constant 2", 0.9f, "declared constant 3", 78, "declared constant 4", 63, "declared constant 5", 1f, "declared constant 6", 1.3f, "declared constant 7", 1.5f, "declared constant 8", 2f, "declared constant 9", 71, "declared constant 10", 599, "declared constant 11", 600, "declared constant 12", 116, "declared constant 13", 280, "declared constant 14", 313, "declared constant 15", 353, "declared constant 16", 560, "declared constant 17", 1, "declared constant 18", 13, "declared constant 19", "Only overlap changes with the hand size", "declared constant 20", 88, "declared constant 21", 0);

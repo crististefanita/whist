@@ -170,7 +170,8 @@ test('presentation module ownership preserves core reuse and excludes unit fixtu
   assert.deepEqual(units.runComponentGroups,['atf-tests','whist-lab-app-card-table-core']);
   assert.deepEqual(units.requiredE2eGroups,[]);
   const native=scope('whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java');
-  assert.ok(!native.runComponentGroups.includes('whist-lab-app-card-table-core'),'Native-only changes preserve core evidence');
+  assert.deepEqual(native.runComponentGroups,['atf-tests','whist-lab-app-atf-card-table-ui',
+    'whist-lab-app-bidding','whist-lab-app-display']);
   assert.deepEqual(native.requiredE2eGroups,['responsive-ui-sanity','signed-release-auto-game']);
   const hand='whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/';
   for (const name of ['HandFan','MeasuredHandLayout']) {

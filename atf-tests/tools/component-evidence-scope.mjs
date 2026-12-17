@@ -121,6 +121,8 @@ function appPackageOwner(file, sourceSet) {
   return gradleAppPackages.get(packageRoot) ?? null;
 }
 
+export const isNativeHandLayout = file => /^whist-lab-app\/atf-card-table-ui\/src\/main\/java\/ro\/cardtable\/ui\/(?:hand\/(?:HandFan|MeasuredHandLayout)|cards\/CardFaceView)\.java$/.test(file);
+
 function affectedGroups(file) {
   // This inventory is checked by every RAG evaluation. A change to the inventory
   // must not invalidate the independent Maven framework suite by itself.
@@ -170,6 +172,8 @@ function affectedGroups(file) {
     return ['whist-lab-app-rules', 'atf-tests'];
   if (file.startsWith('whist-lab-app/game-core/') || file.startsWith('whist-lab-app/card-table-names/'))
     return [...appGroups, 'whist-lab-app-rules', 'atf-tests'];
+  if (isNativeHandLayout(file))
+    return ['whist-lab-app-bidding', 'whist-lab-app-display', 'whist-lab-app-atf-card-table-ui', 'atf-tests'];
   if (file.startsWith('whist-lab-app/atf-card-table-ui/'))
     return [...appGroups, 'whist-lab-app-atf-card-table-ui', 'atf-tests'];
   if (file.startsWith('whist-lab-app/ai-lab/')) return ['whist-lab-app-rules', 'atf-tests'];

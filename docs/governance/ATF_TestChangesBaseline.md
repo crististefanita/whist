@@ -6361,12 +6361,12 @@ testChanges:
       - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java
       - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java
       - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java
-      - whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/hand/MeasuredHandLayoutComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
       - atf-tests/tools/plan-published-repair.mjs
       - atf-tests/tools/release-test-scope.mjs
       - atf-tests/tools/release-test-scope.test.mjs
       - config/atf-catalog-repair-profile.json
-      - config/gradle-audit-collections.properties
+      - atf-tests/tools/component-evidence-scope.mjs
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
   - id: WHIST-0330-HAND-RAG-RO
@@ -6387,12 +6387,12 @@ testChanges:
       - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java
       - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java
       - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java
-      - whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/hand/MeasuredHandLayoutComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
       - atf-tests/tools/plan-published-repair.mjs
       - atf-tests/tools/release-test-scope.mjs
       - atf-tests/tools/release-test-scope.test.mjs
       - config/atf-catalog-repair-profile.json
-      - config/gradle-audit-collections.properties
+      - atf-tests/tools/component-evidence-scope.mjs
       - config/atf-component-dependencies.json
       - config/atf-component-reader-seals.json
 ```
