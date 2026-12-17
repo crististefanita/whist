@@ -6,5 +6,5 @@
     "Select release-tools tests from the published invocation checkpoint.",
     "Verify each fresh LangGraph stage once and revalidate it on resume."
   ],
-  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.33.2/reports/README.md"
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/da46db9714dded9e7ccb5b4470344ff4943d842a/artifacts/0.33.2/reports/README.md"
 }

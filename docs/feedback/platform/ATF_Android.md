@@ -16,7 +16,7 @@ The display profiles guide holds geometry and text. The common interface registr
 Components verify projection and geometry. To close the remaining native rows, keep the APK hash, original capture and hierarchy XML for the focused scenario on each profile. The fast AutoGame badge and enlarged-text matrix remain open.
 
 - Release 0.32.3 qualifies 8/8 compact combinations at 130% text. The probes check seat rectangles in bidding and play, clear actor markers at score and verify manual bidding after AutoGame. At five seats in EN, the first viewport clips the private card. [Android receipt](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json)
-- **Tall profile, 0.33.0.** At 1080×2448, 440 dpi and 130% text, all thirteen indices and the full last face fit on entry, in bidding and play, in RO and EN. A legal tap leaves twelve cards. [Android receipt](../../../artifacts/0.33.0/reports/diagnostics/native-android/receipt.json)
+- **Tall profile, 0.33.0.** At 1080×2448, 440 dpi and 130% text, all thirteen indices and the full last face fit on entry, in bidding and play, in RO and EN. A legal tap leaves twelve cards. [Android receipt](https://github.com/crististefanita/whist/blob/691c6b67253900c8509dd6133689638a104d5b8f/artifacts/0.33.0/reports/diagnostics/native-android/receipt.json)
 
 ## The compatibility of history
 

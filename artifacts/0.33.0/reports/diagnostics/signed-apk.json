@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "version": "0.33.0",
-  "versionCode": 78,
-  "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
-  "sha256": "97583921edc752557b5d7a4dd0154107a599828c03d0e0cb1aec0696dbc2bf44",
-  "bytes": 2286347,
-  "androidBuildFileSha256": "bb2ab2a86885d0db777b8ad62fb5d994d17e14504e235fc8768c2052fed41271"
-}

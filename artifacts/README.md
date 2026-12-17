@@ -8,18 +8,18 @@ The [Web test dossier](WEB/README.md) has its own reports, publication snapshot 
 
 ## Current version
 
-[0.33.1 — Android release](0.33.1/README.md) is published; the APK download and checksum passed complete verification.
+[0.33.2 — Android release](0.33.2/README.md) is published; the APK download and checksum passed complete verification.
 
 ## Previous version
 
-[0.33.0 — Android release and evidence](0.33.0/README.md) is the immediately preceding published edition.
+[0.33.1 — Android release and evidence](0.33.1/README.md) is the immediately preceding published edition.
 
 ## Available versions
 
 | Version | State | Dossier |
 |---|---|---|
-| 0.33.1 | Published; APK and checksum verified | [APK and evidence](0.33.1/README.md) |
-| 0.33.0 | Previous published edition | [APK and evidence](0.33.0/README.md) |
+| 0.33.2 | Published; APK and checksum verified | [APK and evidence](0.33.2/README.md) |
+| 0.33.1 | Previous published edition | [APK and evidence](0.33.1/README.md) |
 
 ## Publication and verification
 
@@ -29,10 +29,10 @@ Preparation, qualification and publication follow the [RAG process](../docs/test
 
 | What to verify | Evidence for the current Android release |
 |---|---|
-| Download and identity | [Signed APK and release notes](0.33.1/README.md) · [SHA-256](0.33.1/WhistLab-0.33.1.apk.sha256) · [Download receipt](0.33.1/reports/distribution-verification.json) · [Release manifest](0.33.1/release-validation.json) |
-| Component behavior | [Component collection table](0.33.1/reports/README.md#component-collections) records the route, invocation count and Extent report for each suite. |
-| Actual Android interaction | [Published checkpoint selection](0.33.1/reports/qualification-plan.json). |
-| What qualified the release | [Full audit index](0.33.1/reports/README.md) · [RAG plan](0.33.1/reports/qualification-plan.json) · [Source input manifest](0.33.1/reports/apk-inputs.json) |
+| Download and identity | [Signed APK and release notes](0.33.2/README.md) · [SHA-256](0.33.2/WhistLab-0.33.2.apk.sha256) · [Download receipt](0.33.2/reports/distribution-verification.json) · [Release manifest](0.33.2/release-validation.json) |
+| Component behavior | [Component collection table](0.33.2/reports/README.md#component-collections) records the route, invocation count and Extent report for each suite. |
+| Actual Android interaction | [Published checkpoint selection](0.33.2/reports/qualification-plan.json). |
+| What qualified the release | [Full audit index](0.33.2/reports/README.md) · [RAG plan](0.33.2/reports/qualification-plan.json) · [Source input manifest](0.33.2/reports/apk-inputs.json) |
 
 The [test strategy](../docs/testing/README.md) applies to every edition. This dossier records the signed build and its admitted evidence. Later source checks have their own execution receipts.
 
