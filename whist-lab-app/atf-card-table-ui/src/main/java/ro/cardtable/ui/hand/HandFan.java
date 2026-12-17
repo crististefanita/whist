@@ -52,15 +52,25 @@ public final class HandFan {
         if (cardCount == 0) return fan;
         var metrics = CardFaceMetrics.atHeight(HandLayoutMetrics.cardHeightDp());
         int indexWidthPx = CardFaceView.indexBandWidthPx(context, metrics);
+        float density = context.getResources().getDisplayMetrics().density;
         HandLayoutMetrics.Fan layout = HandLayoutMetrics.fan(cardCount, widthPx,
-                context.getResources().getDisplayMetrics().density, fontScale, indexWidthPx);
-        fan.setMinimumWidth(layout.width());
+                density, fontScale, indexWidthPx);
+        int[] indexWidths = new int[cardCount];
+        int[] fitted = new int[0];
+        if (layout.width() > widthPx && cardCount > 1) {
+            for (int i = 0; i < cardCount; i++) {
+                indexWidths[i] = CardFaceView.indexBandWidthPx(context, metrics, cards.get(i).face());
+            }
+            fitted = MeasuredHandLayout.fit(widthPx, layout.cardWidth(),
+                    dp(HandLayoutMetrics.DENSE_HAND_MIN_ADVANCE_DP), indexWidths);
+        }
+        boolean measured = fitted.length > 0;
+        fan.setMinimumWidth(measured ? widthPx : layout.width());
         int cardHeightDp = HandLayoutMetrics.cardHeightDp();
         int liftClearanceDp = clearanceDp;
         fan.setTag("player-hand-fan");
         var input = new HandInput(cards, rejectedTapHint);
         var faces = new LinkedHashMap<HandCard, CardFaceDrawable>();
-        float density = context.getResources().getDisplayMetrics().density;
         Runnable repaint = () -> faces.forEach((card, drawable) -> {
             drawable.restoreStyle(card.playable() ? GOLD : SOFT_BORDER);
             if (input.rejects(card)) CardHighlightView.paint(drawable, CardHighlight.REJECTED, density);
@@ -82,7 +92,8 @@ public final class HandFan {
             slot.setTranslationZ(dp(HandLayoutMetrics.NEIGHBOR_Z_DP));
             var drawable = new CardFaceDrawable(card.face(), density, playable ? GOLD : SOFT_BORDER);
             faces.put(card, drawable);
-            FrameLayout face = CardFaceView.build(context, card.face(), drawable, metrics, indexWidthPx);
+            FrameLayout face = CardFaceView.build(context, card.face(), drawable, metrics,
+                    measured ? indexWidths[index] : indexWidthPx);
             FrameLayout.LayoutParams faceParams = new FrameLayout.LayoutParams(layout.cardWidth(),
                     dp(cardHeightDp), Gravity.TOP | Gravity.START);
             faceParams.topMargin = dp(liftClearanceDp);
@@ -112,11 +123,12 @@ public final class HandFan {
                             .start();
                 });
             }
-            FrameLayout.LayoutParams slotParams = new FrameLayout.LayoutParams(
-                    index == cardCount - 1 ? layout.cardWidth() : layout.advance(),
-                    HandLayoutMetrics.slotHeightPx(
-                            context.getResources().getDisplayMetrics().density, clearanceDp));
-            slotParams.leftMargin = layout.left(index);
+            int left = measured ? fitted[index] : layout.left(index);
+            int slotWidth = layout.cardWidth();
+            if (index < cardCount - 1) slotWidth = measured ? fitted[index + 1] - left : layout.advance();
+            FrameLayout.LayoutParams slotParams = new FrameLayout.LayoutParams(slotWidth,
+                    HandLayoutMetrics.slotHeightPx(density, clearanceDp));
+            slotParams.leftMargin = left;
             fan.addView(slot, slotParams);
         }
         repaint.run();

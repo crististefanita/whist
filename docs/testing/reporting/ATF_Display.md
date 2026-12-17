@@ -107,6 +107,7 @@ flowchart LR
 <summary><strong>Legendă: geometrie măsurată și poziții stabile</strong></summary>
 
 - Fereastra utilă exclude barele de sistem și decupajele. Profilul logic descrie zona măsurată și densitatea ei.
+- Când pasul uniform depășește lățimea, Android măsoară rangul și suita fiecărei cărți și centrează mâna dacă încape și ultima față. Pe lățimi mai mici rămâne derularea orizontală.
 - Masa rezervă pe durata programului de mâini spațiul mai mare dintre licitație și jocul levatei. Locurile rămân fixe între faze.
 - Verificarea urmărește întreaga zonă ocupată de fiecare loc, inclusiv eticheta de acțiune, și fețele complete ale cărților vizibile.
 - Verificarea nativă compactă cere ca aceste zone să încapă în prima vedere, cu indicatorul de tură și o carte legală vizibile înainte de joc.

@@ -21,14 +21,25 @@ public final class CardFaceView {
         TextView label = index(context, metrics);
         float widest = 0;
         for (String value : new String[]{"2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"}) {
-            SpannableString rank = new SpannableString(value);
-            rank.setSpan(new RankSize(rankSizePx(context, metrics)), 0, value.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            widest = Math.max(widest, Layout.getDesiredWidth(rank, label.getPaint()));
+            widest = Math.max(widest, rankWidth(label, value, rankSizePx(context, metrics)));
         }
         for (String suit : new String[]{"\u2660", "\u2665", "\u2663", "\u2666"}) {
             widest = Math.max(widest, label.getPaint().measureText(CardFaceInk.textPresentation(suit)));
         }
         return (int) Math.ceil(widest) + 2 * label.getPaddingLeft();
+    }
+
+    public static int indexBandWidthPx(Context context, CardFaceMetrics metrics, CardFace card) {
+        TextView label = index(context, metrics);
+        float rank = rankWidth(label, card.rankLabel(), rankSizePx(context, metrics));
+        float suit = label.getPaint().measureText(CardFaceInk.textPresentation(card.suitSymbol()));
+        return (int) Math.ceil(Math.max(rank, suit)) + 2 * label.getPaddingLeft();
+    }
+
+    private static float rankWidth(TextView label, String value, float sizePx) {
+        SpannableString rank = new SpannableString(value);
+        rank.setSpan(new RankSize(sizePx), 0, value.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return Layout.getDesiredWidth(rank, label.getPaint());
     }
 
     public static FrameLayout build(Context context, CardFace card, CardFaceDrawable background,

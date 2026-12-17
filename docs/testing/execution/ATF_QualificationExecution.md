@@ -10,6 +10,7 @@ Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilo
 
 | Intrare | Decizie la reluare |
 |---|---|
+| Preflight pentru cititori | Verifică topologia și sigiliile candidatului înainte de planificarea invocărilor publicate. |
 | Checkpoint publicat | Admite recipisa, raportul original și identitățile capturilor. Execută observațiile afectate, eșuate sau lipsă. |
 | Acceptanță Android punctuală | Leagă profilurile și eșecurile de APK-ul semnat. Preia rezultatele de componentă independent de observațiile native. |
 | Execuție LangGraph completă | Verifică cele trei recipise și citește verdictul sigilat. O reluare validă execută zero etape. |
@@ -20,6 +21,7 @@ Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilo
 
 ```mermaid
 flowchart LR
+    POLICY["Topologia și sigiliile cititorilor"] -->|admite selecția| SEED
     BASE["Checkpoint publicat"] -->|alimentează| SEED["Rezultate PASS și ID-uri rămase"]
     SEED -->|selectează| RUN["Lansator de invocări"]
     RUN -->|înregistrează| SAVE["Checkpoint de invocări"]
@@ -30,6 +32,7 @@ flowchart LR
 <details>
 <summary><strong>Legendă — dovezi și reluare</strong></summary>
 
+- O topologie sau un sigiliu expirat oprește selecția înainte de compilare și de pornirea invocărilor.
 - Traseul continuu înregistrează populația admisă și fiecare verdict observat.
 - Reluarea citește checkpointul rulării întrerupte și pornește invocările rămase.
 - Checkpointul nou păstrează hashurile checkpointului publicat și ale raportului original.
