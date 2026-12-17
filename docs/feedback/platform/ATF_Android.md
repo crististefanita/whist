@@ -15,6 +15,8 @@ The display profiles guide holds geometry and text. The common interface registr
 
 Components verify projection and geometry. To close the remaining native rows, keep the APK hash, original capture and hierarchy XML for the focused scenario on each profile. The fast AutoGame badge and enlarged-text matrix remain open.
 
+Release 0.32.3 qualifies 8/8 compact combinations at 130% text. The probes check seat rectangles in bidding and play, clear actor markers at score and verify manual bidding after AutoGame. At five seats in EN, the first viewport clips the private card. [Android receipt](../../../artifacts/0.32.3/reports/diagnostics/native-android/receipt.json)
+
 ## The compatibility of history
 
 ### P1 - Native qualification of the two-column history

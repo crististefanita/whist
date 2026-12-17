@@ -28,14 +28,14 @@ Scores from 1–100 express priority. Each row links to the register that holds 
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](platform/ATF_iOS.md#ios-conformance-parity) |
-| AND-02 | P1 | 92 | Qualify active-actor visibility, fixed geometry and accessible hands through bidding, play and AutoGame for 3–6 players, both languages and enlarged text. [Register](platform/ATF_Android.md#native-acceptance-of-proportions-and-order) |
+| AND-02 | P1 | 92 | Qualify the complete card face in the initial compact viewport, the tall profile and the actor marker during AutoGame. [Register](platform/ATF_Android.md#native-acceptance-of-proportions-and-order) |
 | WEB-07 | P1 | 92 | Compare collection, history, settings and Play again on the same Android in RO/EN at normal and enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on independent fresh lots; qualify posterior interpretation and playing-strength gains separately. [Register](ATF_Ai.md#levels-and-qualification-limits) |
 | RPT-03 | P1 | 90 | Qualify isolated library render/navigation peaks, generic copy reduction and consumer-process recovery beyond the bounded consumer-input profile. [Register](ATF_Reporting.md#rpt-bounded-report-heap---safe-completion-for-large-suites) |
 | WEB-16 | P1 | 90 | Qualify native-calibrated sizing and APK/Chrome continuity on the same Android device, with visible widget diagnostics. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md#native-acceptance-on-android-17) |
-| UI-01 | P1 | 86 | Qualify consumer APK headers, player boxes, notifications and Unicode name entry. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
-| RAG-21 | P2 | 84 | Qualify host coverage and recovery thresholds after the Windows coordinator parity control. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
+| UI-01 | P1 | 86 | Qualify remaining headers, player boxes, notifications and Unicode name input in consumer APKs. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
+| RAG-21 | P2 | 84 | Qualify host coverage, recovery thresholds and automatic admission of both checkpoints after interruption. [LangGraph](ATF_Governance.md#langgraph-shadow-pilot) · [Recovery](ATF_TestInfrastructure.md#rag-cost-rating) |
 | WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 
 ## Change ownership

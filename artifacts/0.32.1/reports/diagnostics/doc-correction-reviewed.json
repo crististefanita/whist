@@ -1,6 +1,0 @@
-{
-  "diagnostics" : [ ],
-  "status" : "PASS",
-  "files" : [ "artifacts/0.32.0/reports/README.md", "docs/platform/ATF_BrowserPresentation.md", "docs/testing/execution/ATF_ReleaseEvidence.md", "lib/README.Reporting.md" ],
-  "schemaVersion" : 1
-}

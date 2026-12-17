@@ -22,6 +22,7 @@ The [mocked ADB component](../../atf-tests/src/test/java/atf/tests/governance/do
 |---|---|
 | Android | Measure lease waiting, profile preparation, transport and scenario execution separately. Correlate the active window to attribute interference from another game correctly. [Android acceptance](platform/ATF_Android.md) |
 | Reports | Measure evidence collection and handoff separately from execution on the same invocation inventory. [Reporting register](ATF_Reporting.md) |
+| Recovery after interruption | Admit the published checkpoint and the interrupted attempt together. Execute only pending invocations, verify the original hashes and identify each source in the receipt. |
 
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
