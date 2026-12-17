@@ -1,0 +1,46 @@
+{
+  "identity" : {
+    "testClass" : "PackageCohesionGovernanceTest",
+    "testPackage" : "atf.tests.governance.source",
+    "scenario" : "anExceptionCannotHideGrowthReplacementOrAStalePackage()",
+    "method" : "anExceptionCannotHideGrowthReplacementOrAStalePackage",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "anExceptionCannotHideGrowthReplacementOrAStalePackage [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.PackageCohesionGovernanceTest]/[method:anExceptionCannotHideGrowthReplacementOrAStalePackage()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "anExceptionCannotHideGrowthReplacementOrAStalePackage()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertTrue · PackageCohesionGovernanceTest.java:37",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · PackageCohesionGovernanceTest.java:39",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · PackageCohesionGovernanceTest.java:41",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    }, {
+      "name" : "assertFalse · PackageCohesionGovernanceTest.java:42",
+      "expected" : "false",
+      "actual" : "false",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 8112800,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "kind": "NATIVE_EVIDENCE_REPUBLICATION",
+  "version": "0.32.3",
+  "apkSha256": "6358db0d2be51e7ac130334f1bd24a6df688769bd6351ef83193038d236d0d22",
+  "api": "28",
+  "profile": "720x1280@360",
+  "observed": 2,
+  "passed": 2,
+  "cleanupSha256": "02607f8f9a23f0babdb68d4ea683c42981e58ae3349cec2385ab2bdd12f558e6",
+  "originalAttempt": "native-07",
+  "originalReceiptSha256": "f169493fe3c17642f7ad7418e728403afc8642c67aa3998370e0a9eb18d97ac6",
+  "originalObservationsSha256": "4dd96327357e731db1dc358fd4bb7ff328beebe0eaff4e3ac32a259cb47bdb2f",
+  "newExecutions": 0
+}

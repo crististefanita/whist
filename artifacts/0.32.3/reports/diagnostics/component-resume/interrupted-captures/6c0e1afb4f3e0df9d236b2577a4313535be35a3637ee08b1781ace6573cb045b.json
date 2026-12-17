@@ -1,0 +1,36 @@
+{
+  "identity" : {
+    "testClass" : "GameSessionBoundaryComponentTest",
+    "testPackage" : "atf.tests.governance.source.game",
+    "scenario" : "illegalCommandsAndCorruptCheckpointsAreRefused()",
+    "method" : "illegalCommandsAndCorruptCheckpointsAreRefused",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "illegalCommandsAndCorruptCheckpointsAreRefused [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.game.GameSessionBoundaryComponentTest]/[method:illegalCommandsAndCorruptCheckpointsAreRefused()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "illegalCommandsAndCorruptCheckpointsAreRefused()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · GameSessionBoundaryComponentTest.java:48",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GameSessionBoundaryComponentTest.java:41",
+      "expected" : "Rejected wrong bidder, forbidden sum, wrong actor, foreign card and corrupt checkpoint",
+      "actual" : "Rejected wrong bidder, forbidden sum, wrong actor, foreign card and corrupt checkpoint",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 1264784100,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

@@ -1,0 +1,213 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeEditorialProofComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "editorialDescendantsPreserveOriginalProofBytesAndExposeProvenance(ComponentInputs)",
+    "method" : "editorialDescendantsPreserveOriginalProofBytesAndExposeProvenance",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "editorialDescendantsPreserveOriginalProofBytesAndExposeProvenance [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeEditorialProofComponentTest]/[method:editorialDescendantsPreserveOriginalProofBytesAndExposeProvenance(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Original and admitted proof provenance",
+    "value" : "[{\"id\":\"FIXTURE-EARLY-ADMISSION\",\"originalCommit\":\"9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a\",\"admittedCommit\":\"ea61d14ba2f3facc46ac5961e1b6c8750a7049fe\",\"protectedDiffSha256\":\"848355b4e1c8edb44d647e0912be595a0bd93058557b21565f0f40bc1c2c45ba\",\"editorialPaths\":[\"README.md\"]}]"
+  }, {
+    "name" : "Original and admitted proof provenance",
+    "value" : "[{\"id\":\"FIXTURE-EARLY-ADMISSION\",\"originalCommit\":\"9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a\",\"admittedCommit\":\"a160bb8a8aac16f4b6bf010ab4a541f9f6a9e55d\",\"protectedDiffSha256\":\"848355b4e1c8edb44d647e0912be595a0bd93058557b21565f0f40bc1c2c45ba\",\"editorialPaths\":[\"README.md\",\"docs/feedback/ATF_Notes.md\"]}]"
+  }, {
+    "name" : "Original and admitted proof provenance",
+    "value" : "[{\"id\":\"FIXTURE-EARLY-ADMISSION\",\"originalCommit\":\"9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a\",\"admittedCommit\":\"a1fa083256862ee3a74c4c8e7efc4e643254055c\",\"protectedDiffSha256\":\"848355b4e1c8edb44d647e0912be595a0bd93058557b21565f0f40bc1c2c45ba\",\"editorialPaths\":[\"README.md\",\"docs/feedback/ATF_Notes.md\",\"module/src/test/README.md\"]}]"
+  }, {
+    "name" : "Original and admitted proof provenance",
+    "value" : "[{\"id\":\"FIXTURE-EARLY-ADMISSION\",\"originalCommit\":\"9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a\",\"admittedCommit\":\"f99876e60ad4a789e171150da618351a3f39751f\",\"protectedDiffSha256\":\"848355b4e1c8edb44d647e0912be595a0bd93058557b21565f0f40bc1c2c45ba\",\"editorialPaths\":[\"README.md\",\"config/documentation-editions.json\",\"docs/feedback/ATF_Notes.md\",\"module/src/test/README.md\"]}]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "editorialDescendantsPreserveOriginalProofBytesAndExposeProvenance(ComponentInputs)"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:40",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:41",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:43",
+      "expected" : "9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a",
+      "actual" : "9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:44",
+      "expected" : "ea61d14ba2f3facc46ac5961e1b6c8750a7049fe",
+      "actual" : "ea61d14ba2f3facc46ac5961e1b6c8750a7049fe",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:45",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:46",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:47 · Original receipt bytes are immutable",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:48 · Original Extent bytes are immutable",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:40",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:41",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:43",
+      "expected" : "9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a",
+      "actual" : "9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:44",
+      "expected" : "a160bb8a8aac16f4b6bf010ab4a541f9f6a9e55d",
+      "actual" : "a160bb8a8aac16f4b6bf010ab4a541f9f6a9e55d",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:45",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:46",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:47 · Original receipt bytes are immutable",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:48 · Original Extent bytes are immutable",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:40",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:41",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:43",
+      "expected" : "9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a",
+      "actual" : "9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:44",
+      "expected" : "a1fa083256862ee3a74c4c8e7efc4e643254055c",
+      "actual" : "a1fa083256862ee3a74c4c8e7efc4e643254055c",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:45",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:46",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:47 · Original receipt bytes are immutable",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:48 · Original Extent bytes are immutable",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:40",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:41",
+      "expected" : "1",
+      "actual" : "1",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:43",
+      "expected" : "9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a",
+      "actual" : "9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:44",
+      "expected" : "f99876e60ad4a789e171150da618351a3f39751f",
+      "actual" : "f99876e60ad4a789e171150da618351a3f39751f",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:45",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:46",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:47 · Original receipt bytes are immutable",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeEditorialProofComponentTest.java:48 · Original Extent bytes are immutable",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:51",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:54",
+      "expected" : "9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a",
+      "actual" : "9177ddd7846e5ca38aa7cfcf86c46c61313d6c3a",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · TestChangeEditorialProofComponentTest.java:55",
+      "expected" : "PASS",
+      "actual" : "PASS",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 67179812000,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

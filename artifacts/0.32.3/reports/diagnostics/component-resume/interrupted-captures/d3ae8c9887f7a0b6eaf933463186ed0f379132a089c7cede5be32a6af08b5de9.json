@@ -1,0 +1,51 @@
+{
+  "identity" : {
+    "testClass" : "GradleAuditGovernanceTest",
+    "testPackage" : "atf.tests.governance.source.gradle",
+    "scenario" : "gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners()",
+    "method" : "gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.gradle.GradleAuditGovernanceTest]/[method:gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "gradleInventoryRejectsMissingDuplicateAndUnknownLayerOwners()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:200",
+      "expected" : "[]",
+      "actual" : "[]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:202",
+      "expected" : "[missing Gradle owner: beta.UnitTest]",
+      "actual" : "[missing Gradle owner: beta.UnitTest]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:204",
+      "expected" : "[duplicate Gradle owner: alpha.ComponentTest]",
+      "actual" : "[duplicate Gradle owner: alpha.ComponentTest]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:206",
+      "expected" : "[unknown Gradle layer: alpha.ComponentTest=integration]",
+      "actual" : "[unknown Gradle layer: alpha.ComponentTest=integration]",
+      "passed" : true
+    }, {
+      "name" : "assertEquals · GradleAuditGovernanceTest.java:208",
+      "expected" : "[unknown Gradle owner: obsolete.Test]",
+      "actual" : "[unknown Gradle owner: obsolete.Test]",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 9536400,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

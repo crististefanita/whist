@@ -1,0 +1,71 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeSelectorComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "importsOpaqueCompositionAndSyntaxErrorsFailClosed()",
+    "method" : "importsOpaqueCompositionAndSyntaxErrorsFailClosed",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "importsOpaqueCompositionAndSyntaxErrorsFailClosed [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeSelectorComponentTest]/[method:importsOpaqueCompositionAndSyntaxErrorsFailClosed()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "importsOpaqueCompositionAndSyntaxErrorsFailClosed()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertThrows · TestChangeSelectorComponentTest.java:147",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeSelectorComponentTest.java:148 · TEST-CHANGE-SELECTOR-AMBIGUOUS: wildcard annotation Check [fixture.Proof#accepts]",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeSelectorComponentTest.java:149 · Every rejection identifies its selector",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeSelectorComponentTest.java:147",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeSelectorComponentTest.java:148 · TEST-CHANGE-SELECTOR-ANNOTATION: opaque annotation external.ProofCase [fixture.Proof#accepts]",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeSelectorComponentTest.java:149 · Every rejection identifies its selector",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeSelectorComponentTest.java:147",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeSelectorComponentTest.java:148 · TEST-CHANGE-SELECTOR-SOURCE: GOV-JAVA-SYNTAX: line 1, column 139: illegal start of type [fixture.Proof#accepts]",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeSelectorComponentTest.java:149 · Every rejection identifies its selector",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 385843500,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

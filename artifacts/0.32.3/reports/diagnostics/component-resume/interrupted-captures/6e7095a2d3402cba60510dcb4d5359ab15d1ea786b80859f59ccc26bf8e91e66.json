@@ -1,0 +1,52 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeDomainComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes.domains",
+    "scenario" : "uncoveredAndAmbiguousDomainChangesRemainBlocked(Path, ComponentInputs)",
+    "method" : "uncoveredAndAmbiguousDomainChangesRemainBlocked",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "uncoveredAndAmbiguousDomainChangesRemainBlocked [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.domains.TestChangeDomainComponentTest]/[method:uncoveredAndAmbiguousDomainChangesRemainBlocked(java.nio.file.Path, atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Negative controls",
+    "value" : "An unowned test and two current owners of a changed UI path must fail before test execution; no fallback to a cheaper validator is allowed."
+  }, {
+    "name" : "Original ambiguous-owner diagnostic",
+    "value" : "TEST-CHANGE-PROOF-REVIEW: TEST-CHANGE-AMBIGUOUS: M atf-ui-browser/tests/native-observation.test.mjs [RAG-DOMAIN-DUPLICATE, RAG-DOMAIN-UI]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "uncoveredAndAmbiguousDomainChangesRemainBlocked(Path, ComponentInputs)"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertThrows · TestChangeDomainComponentTest.java:87",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeDomainComponentTest.java:88 · Unknown readers cannot be silently skipped",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertThrows · TestChangeDomainComponentTest.java:91",
+      "expected" : "java.io.IOException",
+      "actual" : "java.io.IOException",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · TestChangeDomainComponentTest.java:93 · Two eligible owners cannot select an arbitrary domain",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 23509092400,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

@@ -1,0 +1,31 @@
+{
+  "identity" : {
+    "testClass" : "PackageCohesionGovernanceTest",
+    "testPackage" : "atf.tests.governance.source",
+    "scenario" : "currentProjectUsesNoCohesionExceptions()",
+    "method" : "currentProjectUsesNoCohesionExceptions",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "currentProjectUsesNoCohesionExceptions [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.PackageCohesionGovernanceTest]/[method:currentProjectUsesNoCohesionExceptions()]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "currentProjectUsesNoCohesionExceptions()"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · PackageCohesionGovernanceTest.java:17 · The current package layout must remain within the cohesion limit without waivers",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 15197000,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}

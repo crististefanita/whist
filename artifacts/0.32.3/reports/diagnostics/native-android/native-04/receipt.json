@@ -1,0 +1,10 @@
+{
+  "status": "PARTIAL",
+  "version": "0.32.3",
+  "apkSha256": "6358db0d2be51e7ac130334f1bd24a6df688769bd6351ef83193038d236d0d22",
+  "api": "28",
+  "profile": "720x1280@360",
+  "observed": 8,
+  "passed": 3,
+  "cleanupSha256": "f1c619c31938f44f936e3472e510b1679c5d7da84b047002f6d5c82e1322cafe"
+}
