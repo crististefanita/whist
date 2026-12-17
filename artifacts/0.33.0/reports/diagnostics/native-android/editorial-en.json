@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "language": "en",
+  "sourceCommit": "1c4c78709fe52cc711ce5593c7e9fb26637158fc",
+  "files": [
+    {
+      "path": "docs/feedback/platform/ATF_Android.md",
+      "sha256": "73dace63b42b3b539ea6ac7dc088cb47ec6f7200bf747f43e5875db51983e523"
+    },
+    {
+      "path": "docs/feedback/README.md",
+      "sha256": "9350c9f0a5e278a54432df74fa4cb2958a45c9890b795321e4c727c08010d340"
+    },
+    {
+      "path": "docs/feedback/ATF_TestInfrastructure.md",
+      "sha256": "ee950d7bb73fbd1baeb407a077d341b294ff6345b032ecd7a11521e3edfa7bc6"
+    }
+  ],
+  "lint": {
+    "diagnostics": [],
+    "schemaVersion": 1,
+    "files": [
+      "docs/feedback/ATF_TestInfrastructure.md",
+      "docs/feedback/README.md",
+      "docs/feedback/platform/ATF_Android.md"
+    ],
+    "status": "PASS"
+  }
+}

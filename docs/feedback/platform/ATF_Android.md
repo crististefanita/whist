@@ -10,13 +10,13 @@ The display profiles guide holds geometry and text. The common interface registr
 
 | Priority | Remaining qualification | Closure criterion |
 |---|---|---|
-| P1 | Tall layout | Verify the edge ranks in the initial viewport, a full five-seat trick and actor changes at 3, 5 and 6 seats. |
+| P1 | Tall-profile trick and actor changes | Verify a full five-seat trick and actor changes at 3, 5 and 6 seats. |
 | P1 | AutoGame actor and seat matrix | At 3–6 seats, in RO/EN and on the compact profile including enlarged text, only the current actor has a badge during bidding or play. AutoGame keeps the badge on the human seat while playing for it and locks manual controls. Collection and score have no actor badge. Seats stay fixed across phases and the card face and lift stay visible. |
 
 Components verify projection and geometry. To close the remaining native rows, keep the APK hash, original capture and hierarchy XML for the focused scenario on each profile. The fast AutoGame badge and enlarged-text matrix remain open.
 
-- Release 0.32.3 qualifies 8/8 compact combinations at 130% text. The probes check seat rectangles in bidding and play, clear actor markers at score and verify manual bidding after AutoGame. At five seats in EN, the first viewport clips the private card. [Android receipt](../../../artifacts/0.32.3/reports/diagnostics/native-android/receipt.json)
-- **Tall profile, 0.32.4.** At 1080×2448, 440 dpi and 130% text, scrolling exposes all 13 cards in RO and EN. The first viewport shows 10 complete ranks. [Android receipt](../../../artifacts/0.32.4/reports/diagnostics/native-android/receipt.json)
+- Release 0.32.3 qualifies 8/8 compact combinations at 130% text. The probes check seat rectangles in bidding and play, clear actor markers at score and verify manual bidding after AutoGame. At five seats in EN, the first viewport clips the private card. [Android receipt](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json)
+- **Tall profile, 0.33.0.** At 1080×2448, 440 dpi and 130% text, all thirteen indices and the full last face fit on entry, in bidding and play, in RO and EN. A legal tap leaves twelve cards. [Android receipt](../../../artifacts/0.33.0/reports/diagnostics/native-android/receipt.json)
 
 ## The compatibility of history
 

@@ -60,3 +60,4 @@ Responsive layout and AutoGame are selected by the native hand change.
 [Failed attempts and browser used for recovery](diagnostics/retry-attempts.json)
 
 [Testing strategy](../../../docs/testing/README.md)
+- [Completed LangGraph replay](diagnostics/rag/complete-recheck.json)

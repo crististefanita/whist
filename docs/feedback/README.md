@@ -28,7 +28,7 @@ Scores from 1–100 express priority. Each row links to the register that holds 
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](platform/ATF_iOS.md#ios-conformance-parity) |
-| AND-02 | P1 | 92 | Qualify the complete card face in the initial compact viewport, the tall profile and the actor marker during AutoGame. [Register](platform/ATF_Android.md#native-acceptance-of-proportions-and-order) |
+| AND-02 | P1 | 92 | Qualify the complete face on the compact profile, the five-seat trick and the AutoGame actor matrix. [Register](platform/ATF_Android.md#native-acceptance-of-proportions-and-order) |
 | WEB-07 | P1 | 92 | Compare collection, history, settings and Play again on the same Android in RO/EN at normal and enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on independent fresh lots; qualify posterior interpretation and playing-strength gains separately. [Register](ATF_Ai.md#levels-and-qualification-limits) |
 | RPT-03 | P1 | 90 | Qualify isolated library render/navigation peaks, generic copy reduction and consumer-process recovery beyond the bounded consumer-input profile. [Register](ATF_Reporting.md#rpt-bounded-report-heap---safe-completion-for-large-suites) |
