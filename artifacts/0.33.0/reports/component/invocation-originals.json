@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceCommit": "3d54f0e2aab2e371907b89735e9a891d6fd89f0b",
+  "archive": "invocation-originals.tar.gz",
+  "sha256": "a0b82bb70fd8be99300dc6704e1be09ca3c9002f938f2f9b5ddf50a574f1e366",
+  "files": 62,
+  "collections": [
+    {
+      "group": "atf-tests-android",
+      "invocations": 55,
+      "checkpointSha256": "1b0679c052d562970e0717410f497b30bd7cfd399b62c35b085a4330cb6b9191",
+      "reportSha256": "aaeaa58bc88acebabd70bf5d23dc7879d60d71be54457ae6b611c022fd86daf5",
+      "provenanceSha256": "711306cc1f855795d8d2e348460c6d9883e94ab8adf8bdedd19e96838b923de7",
+      "sourceFingerprint": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+      "releaseFingerprint": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "interruptedGroup": "signed-release-auto-game",
+  "interruptedVerdict": "NOT_RUN",
+  "isolation": "RECOVERED",
+  "leaseIdentityMatched": true,
+  "observedUtc": "2026-12-17T14:06:15.1777683Z",
+  "retainedGroups": [
+    "responsive-ui-sanity"
+  ],
+  "retriedGroups": [
+    "signed-release-auto-game"
+  ],
+  "admitted": [
+    "responsive-ui-sanity",
+    "signed-release-auto-game"
+  ]
+}
