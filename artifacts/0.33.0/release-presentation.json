@@ -1,0 +1,10 @@
+{
+  "version": "0.33.0",
+  "mode": "changes",
+  "previousVersion": "0.32.4",
+  "points": [
+    "Show all thirteen measured card indices in the initial tall viewport.",
+    "Reject stale reader seals before preparing published test selection."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/1c4c78709fe52cc711ce5593c7e9fb26637158fc/artifacts/0.33.0/reports/README.md"
+}

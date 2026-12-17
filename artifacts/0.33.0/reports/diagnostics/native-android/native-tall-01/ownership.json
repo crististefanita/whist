@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "state": "REMOVED",
+  "serial": "127.0.0.1:5555",
+  "leaseId": "d8dc367b778d48ef870439ba1bb69724",
+  "runRoot": "C:\\work\\2\\whist\\rag-0330-final\\native-tall-01",
+  "userName": "ATFWhist-9f1acd7b33704de89c0c600ff2c0da0c",
+  "originalUserId": 0,
+  "originalPackageWasInstalledBefore": false,
+  "beforeUserIds": [
+    0
+  ],
+  "testUserId": 11,
+  "preparationFailure": null,
+  "cleanupFailure": null,
+  "cleanupLeaseId": "d8dc367b778d48ef870439ba1bb69724"
+}

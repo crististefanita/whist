@@ -1,0 +1,3869 @@
+{
+  "schemaVersion": 3,
+  "attempt": {
+    "id": "47e6dc0d-14a0-4259-9bea-727616366e81",
+    "provenanceSha256": "711306cc1f855795d8d2e348460c6d9883e94ab8adf8bdedd19e96838b923de7"
+  },
+  "comparison": {
+    "baselineRelease": null,
+    "androidVersionMetadataOnly": false,
+    "fallbackRelease": "0.32.4",
+    "fallbackMetadataOnly": true
+  },
+  "decisions": [
+    {
+      "group": "atf-validation",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-test-android",
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-achievements",
+        "whist-lab-app-ai",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-card-table-core",
+        "whist-lab-app-commands",
+        "whist-lab-app-display",
+        "whist-lab-app-history",
+        "whist-lab-app-rules"
+      ],
+      "changedInputs": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+        "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+        "atf-tests/tools/catalog-repair-profile.mjs",
+        "atf-tests/tools/catalog-repair-profile.test.mjs",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/plan-published-repair.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "atf-ui-browser/pages/WhistRecordsFixture.java",
+        "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+        "atf-ui-browser/pages/verify-records.mjs",
+        "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+        "atf-ui-browser/src/main/web/table.mjs",
+        "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+        "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java",
+        "config/atf-catalog-repair-profile.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Governance.md",
+        "docs/feedback/ATF_Reporting.md",
+        "docs/feedback/ATF_TestInfrastructure.md",
+        "docs/feedback/README.md",
+        "docs/feedback/platform/ATF_Android.md",
+        "docs/feedback/platform/ATF_CardUi_Extraction.md",
+        "docs/feedback/platform/ATF_UiBrowser.md",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/ATF_Android.md",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md",
+        "docs/testing/reporting/ATF_Display.md",
+        "lib/README.Reporting.md",
+        "lib/atf-reporting-1.0.0-j34.jar",
+        "lib/atf-reporting-1.0.0-j34.pom",
+        "lib/atf-reporting-1.0.0-j35.jar",
+        "lib/atf-reporting-1.0.0-j35.pom",
+        "lib/library-provenance.json",
+        "pom.xml",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+        "whist-lab-app/app/build.gradle",
+        "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "3067e65629f55adb616e066a7d5586c44f061f47c36ed60c2dd6cf70cc05d4b7",
+        "releaseSha256": "44675cd90cc553464c76a2ee17e0841b86d68276d1957fd81dbda59ac9a8a62e",
+        "catalogSha256": "5e2555275d1dc7ed8ec9e7a8fc115965b21b3667f3dcc71479ce143df78a7b05",
+        "identitySha256": "2f52844c77a1c33cdda9be4f68037007fb6af1b5e95eb10556b31adad7b21035"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/catalog-repair-profile.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/catalog-repair-profile.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/component-evidence-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/plan-published-repair.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-ui-browser/pages/WhistRecordsFixture.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-ui-browser/pages/verify-records.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserSession.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-ui-browser/src/main/web/table.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-catalog-repair-profile.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/build.gradle",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "9aae502408638a932b5bd7122d1282e28ec1eda8415453e416b08cd6f8a94aae",
+      "tests": 19,
+      "reportSha256": "bdf2825e7b7e11fe736f12081e00a4071dcd716fcad43a2380c4e5daf9f4aca1",
+      "executionSha256": "878bedf06a259c1bd99c7fa7ba12ea2ef27b3020bd1320cfc818b1107d8b6021"
+    },
+    {
+      "group": "atf-test-android",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-display"
+      ],
+      "changedInputs": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+        "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+        "atf-tests/tools/catalog-repair-profile.mjs",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/plan-published-repair.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-catalog-repair-profile.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Governance.md",
+        "docs/feedback/ATF_TestInfrastructure.md",
+        "docs/feedback/README.md",
+        "docs/feedback/platform/ATF_Android.md",
+        "docs/feedback/platform/ATF_CardUi_Extraction.md",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/ATF_Android.md",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md",
+        "docs/testing/reporting/ATF_Display.md",
+        "lib/README.Reporting.md",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+        "whist-lab-app/app/build.gradle",
+        "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "releaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
+        "catalogSha256": "fd15e3a7f57375a2a4d431a131dc6dc730d262d78f546b7681e2757a5ab3a4ff",
+        "identitySha256": "d8c4cd953add83e29b5faf0736dc469586ce6d0c86aac34a7b3a44e16fde27a9"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/catalog-repair-profile.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/component-evidence-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/plan-published-repair.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-catalog-repair-profile.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/build.gradle",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+      "tests": 319,
+      "reportSha256": "078c3a613f87dacae1ef2c2a0d39ee925c7974d4eb32b3b94fd7eafe37f3f787",
+      "executionSha256": "df8c3ae7e5414cb4d3163c8532f630a6de7f73c338ba1f3f221b0d15371e7900"
+    },
+    {
+      "group": "release-tools",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-display"
+      ],
+      "changedInputs": [
+        "README.md",
+        "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+        "atf-tests/tools/catalog-repair-profile.mjs",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/plan-published-repair.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-catalog-repair-profile.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Governance.md",
+        "docs/feedback/ATF_TestInfrastructure.md",
+        "docs/feedback/README.md",
+        "docs/feedback/platform/ATF_Android.md",
+        "docs/feedback/platform/ATF_CardUi_Extraction.md",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/ATF_Android.md",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "docs/testing/reporting/ATF_Display.md",
+        "whist-lab-app/app/build.gradle",
+        "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "0f26a6ec1f4603d507c02449fe4c7a7cb4703db6df615b49b5e5f59fecbaff16",
+        "releaseSha256": "53154f8837c466600cad2c4f72f7c8a2575c04e3a93689780334355d0372fa26",
+        "catalogSha256": "6d754812ea642996dffb53bbd3581393315b4f1e806d6acc6f0605815950e920",
+        "identitySha256": "d7e9e35e13f91988257894b49bcc55a0d8fef990ce29729a65fbe4e6b62f3bd7"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/catalog-repair-profile.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/component-evidence-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/plan-published-repair.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-catalog-repair-profile.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/build.gradle",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "d8a16ab096bec39ba944230f844421cb829dd4a64d47ae825324e6562fa2e3e9",
+      "tests": 21,
+      "reportSha256": "c5e310f8d8836740aa34e2f5d938563af0df996163b01ae4c09f17cdfed98ed0",
+      "executionSha256": "06e6ed6425dd8684a6741cec02fa2d91e1a207f20b89aedd49eea79cf95b7276"
+    },
+    {
+      "group": "atf-tests",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "releaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+        "catalogSha256": "742822b4001128cc07a535ac13adee2d977c7f9d4c8d10ce4eef5fc05ed19930",
+        "identitySha256": "3a30fd36852ead1964fafb211a6871cf3eca5239b7db6b6d498f8411a88073dd"
+      },
+      "componentEvidenceOrigin": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+      "tests": 154,
+      "reportSha256": "922bc05170ca7c4b6d5e507ec373f1f4d4926121b5cd3584ea0aceb33ec988b4",
+      "executionSha256": "6e235e5003322bb0613b0e4b673c918a66f89c60af8e8f85d5b3872bbef3c938"
+    },
+    {
+      "group": "atf-tests-documentation",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "releaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+        "catalogSha256": "742822b4001128cc07a535ac13adee2d977c7f9d4c8d10ce4eef5fc05ed19930",
+        "identitySha256": "3a30fd36852ead1964fafb211a6871cf3eca5239b7db6b6d498f8411a88073dd"
+      },
+      "componentEvidenceOrigin": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+      "tests": 210,
+      "reportSha256": "4251434f8f1006b3263a10990311b6481b4b2b321ad180dc91004e9228dd0b22",
+      "executionSha256": "f4c1d667fed8ce11308e4b21b06b4c6ed64b1a0f8de0e5cfb9a99eb8efddf071"
+    },
+    {
+      "group": "atf-tests-provenance",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "releaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+        "catalogSha256": "742822b4001128cc07a535ac13adee2d977c7f9d4c8d10ce4eef5fc05ed19930",
+        "identitySha256": "3a30fd36852ead1964fafb211a6871cf3eca5239b7db6b6d498f8411a88073dd"
+      },
+      "componentEvidenceOrigin": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+      "tests": 127,
+      "reportSha256": "4675f7a739876e22cf1a41eb08710d35112a18938497f242760200dd97c61c51",
+      "executionSha256": "5b316023429bb37152326b4c9688c281fcccd0b5f35422d94c7dac4dc50517fb"
+    },
+    {
+      "group": "atf-tests-android",
+      "decision": "INVALID",
+      "reason": "ATF_COLLECTION_IDENTITY_MISMATCH"
+    },
+    {
+      "group": "atf-tests-github",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "releaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+        "catalogSha256": "742822b4001128cc07a535ac13adee2d977c7f9d4c8d10ce4eef5fc05ed19930",
+        "identitySha256": "3a30fd36852ead1964fafb211a6871cf3eca5239b7db6b6d498f8411a88073dd"
+      },
+      "componentEvidenceOrigin": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+      "tests": 35,
+      "reportSha256": "030b745fe59c01349ff0cb92e01de5c9c0038048f68f85b9eb4fd7c60d315b21",
+      "executionSha256": "3899bb34c8730de5cbcd206a31c24d71b98caaaff1114b53e8e775e95e04c65c"
+    },
+    {
+      "group": "atf-tests-orchestration",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "releaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+        "catalogSha256": "742822b4001128cc07a535ac13adee2d977c7f9d4c8d10ce4eef5fc05ed19930",
+        "identitySha256": "3a30fd36852ead1964fafb211a6871cf3eca5239b7db6b6d498f8411a88073dd"
+      },
+      "componentEvidenceOrigin": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+      "tests": 154,
+      "reportSha256": "be5592f79d7790abad91b170c3988f2b46d5cd364b9a1cec527f4297f4ac8170",
+      "executionSha256": "abebfb81373f4439bc6837eb270f2cf71fff2d8cbad73cbc891d839632e19eff"
+    },
+    {
+      "group": "atf-tests-reporting",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "releaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+        "catalogSha256": "742822b4001128cc07a535ac13adee2d977c7f9d4c8d10ce4eef5fc05ed19930",
+        "identitySha256": "3a30fd36852ead1964fafb211a6871cf3eca5239b7db6b6d498f8411a88073dd"
+      },
+      "componentEvidenceOrigin": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+      "tests": 86,
+      "reportSha256": "a41aba30d93492a387ca7ea68311bf45b82b4bab5529becea80aae48a97e214e",
+      "executionSha256": "006d7416d87b6fb9d6337f3891cdeadc6db26ea6683a70b9ca52215f76f2fdf8"
+    },
+    {
+      "group": "whist-lab-app-achievements",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-display"
+      ],
+      "changedInputs": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+        "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+        "atf-tests/tools/catalog-repair-profile.mjs",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/plan-published-repair.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-catalog-repair-profile.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Governance.md",
+        "docs/feedback/ATF_TestInfrastructure.md",
+        "docs/feedback/README.md",
+        "docs/feedback/platform/ATF_Android.md",
+        "docs/feedback/platform/ATF_CardUi_Extraction.md",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/ATF_Android.md",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md",
+        "docs/testing/reporting/ATF_Display.md",
+        "lib/README.Reporting.md",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+        "whist-lab-app/app/build.gradle",
+        "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "releaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
+        "catalogSha256": "fd15e3a7f57375a2a4d431a131dc6dc730d262d78f546b7681e2757a5ab3a4ff",
+        "identitySha256": "d8c4cd953add83e29b5faf0736dc469586ce6d0c86aac34a7b3a44e16fde27a9"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/catalog-repair-profile.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/component-evidence-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/plan-published-repair.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-catalog-repair-profile.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/build.gradle",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+      "tests": 28,
+      "reportSha256": "089b3523202d5f0b8ab19ab21e18b677544c95f19f54bb0c608acd8e504c6ff2",
+      "executionSha256": "d6b644361420b9e8080e51eddb766a1af7d79416c006124728c087193fba49be"
+    },
+    {
+      "group": "whist-lab-app-bidding",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "releaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+        "catalogSha256": "742822b4001128cc07a535ac13adee2d977c7f9d4c8d10ce4eef5fc05ed19930",
+        "identitySha256": "3a30fd36852ead1964fafb211a6871cf3eca5239b7db6b6d498f8411a88073dd"
+      },
+      "componentEvidenceOrigin": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+      "tests": 255,
+      "reportSha256": "1f289f536be0c1f6ede4e88809d5acb9eea2aa12b08b20cc93332ff73c2579e5",
+      "executionSha256": "764f1733a58f174e6bf529ec7fd9b9dc5638292a995b69a0248d089b34c8274a"
+    },
+    {
+      "group": "whist-lab-app-commands",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-display"
+      ],
+      "changedInputs": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+        "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+        "atf-tests/tools/catalog-repair-profile.mjs",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/plan-published-repair.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-catalog-repair-profile.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Governance.md",
+        "docs/feedback/ATF_TestInfrastructure.md",
+        "docs/feedback/README.md",
+        "docs/feedback/platform/ATF_Android.md",
+        "docs/feedback/platform/ATF_CardUi_Extraction.md",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/ATF_Android.md",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md",
+        "docs/testing/reporting/ATF_Display.md",
+        "lib/README.Reporting.md",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+        "whist-lab-app/app/build.gradle",
+        "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "releaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
+        "catalogSha256": "fd15e3a7f57375a2a4d431a131dc6dc730d262d78f546b7681e2757a5ab3a4ff",
+        "identitySha256": "d8c4cd953add83e29b5faf0736dc469586ce6d0c86aac34a7b3a44e16fde27a9"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/catalog-repair-profile.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/component-evidence-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/plan-published-repair.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-catalog-repair-profile.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/build.gradle",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+      "tests": 128,
+      "reportSha256": "0846da0cdc6db7c2ec6d06cc674fb986026cd824813a80cdf2082da7b28b04f2",
+      "executionSha256": "8e960b58613905d5a6a362baf2b55fc37501940284f86f82ffd5064648b05452"
+    },
+    {
+      "group": "whist-lab-app-display",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "releaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+        "catalogSha256": "742822b4001128cc07a535ac13adee2d977c7f9d4c8d10ce4eef5fc05ed19930",
+        "identitySha256": "3a30fd36852ead1964fafb211a6871cf3eca5239b7db6b6d498f8411a88073dd"
+      },
+      "componentEvidenceOrigin": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+      "tests": 109,
+      "reportSha256": "85d0ee80f452b1d1f52c5f1da81d13b5013bde82c17ddb2e5cf875b3673c1c63",
+      "executionSha256": "12641579a385a2a6e0af06f89924304b1303edd51a502c5de1fb2a74e0ee9c97"
+    },
+    {
+      "group": "whist-lab-app-history",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-display"
+      ],
+      "changedInputs": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+        "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+        "atf-tests/tools/catalog-repair-profile.mjs",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/plan-published-repair.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-catalog-repair-profile.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Governance.md",
+        "docs/feedback/ATF_TestInfrastructure.md",
+        "docs/feedback/README.md",
+        "docs/feedback/platform/ATF_Android.md",
+        "docs/feedback/platform/ATF_CardUi_Extraction.md",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/ATF_Android.md",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md",
+        "docs/testing/reporting/ATF_Display.md",
+        "lib/README.Reporting.md",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+        "whist-lab-app/app/build.gradle",
+        "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "releaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
+        "catalogSha256": "fd15e3a7f57375a2a4d431a131dc6dc730d262d78f546b7681e2757a5ab3a4ff",
+        "identitySha256": "d8c4cd953add83e29b5faf0736dc469586ce6d0c86aac34a7b3a44e16fde27a9"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/catalog-repair-profile.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/component-evidence-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/plan-published-repair.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-catalog-repair-profile.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/build.gradle",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+      "tests": 71,
+      "reportSha256": "8a21441159b4e2360836e116401740b6c45f08c13c9c6edb88319ae9f193bc48",
+      "executionSha256": "f90470463759b32b3657c45fa1c9f0336af24d98638c36b023acd55bc53fdd20"
+    },
+    {
+      "group": "whist-lab-app-atf-card-table-ui",
+      "decision": "MATCH",
+      "reason": "IDENTICAL_INPUTS",
+      "affectedGroups": [],
+      "changedInputs": [],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "d53bfed4b7d8810518965430d47181cd13202f99b71f3eb1c253acdd3ec0a712",
+        "releaseSha256": "3f453eec3ac2bdb574f2f49c394300b989c41e6321b59c34fa00cde31d0e6d18",
+        "catalogSha256": "742822b4001128cc07a535ac13adee2d977c7f9d4c8d10ce4eef5fc05ed19930",
+        "identitySha256": "3a30fd36852ead1964fafb211a6871cf3eca5239b7db6b6d498f8411a88073dd"
+      },
+      "componentEvidenceOrigin": "2e7a548735f219834775d22bcc6179768107ee8216b6232b4bb4e829e600d70d",
+      "tests": 10,
+      "reportSha256": "e58de5304732daa16441c1b76394f5b1172ff28bdce5f93c74960628891209ce",
+      "executionSha256": "8fba98663ca0a543709abb6f591691393b3efa74cc5c26b196d73a673813b1a3"
+    },
+    {
+      "group": "whist-lab-app-card-table-core",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-display"
+      ],
+      "changedInputs": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+        "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+        "atf-tests/tools/catalog-repair-profile.mjs",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/plan-published-repair.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-catalog-repair-profile.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Governance.md",
+        "docs/feedback/ATF_TestInfrastructure.md",
+        "docs/feedback/README.md",
+        "docs/feedback/platform/ATF_Android.md",
+        "docs/feedback/platform/ATF_CardUi_Extraction.md",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/ATF_Android.md",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md",
+        "docs/testing/reporting/ATF_Display.md",
+        "lib/README.Reporting.md",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+        "whist-lab-app/app/build.gradle",
+        "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "releaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
+        "catalogSha256": "fd15e3a7f57375a2a4d431a131dc6dc730d262d78f546b7681e2757a5ab3a4ff",
+        "identitySha256": "d8c4cd953add83e29b5faf0736dc469586ce6d0c86aac34a7b3a44e16fde27a9"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/catalog-repair-profile.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/component-evidence-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/plan-published-repair.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-catalog-repair-profile.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/build.gradle",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+      "tests": 48,
+      "reportSha256": "b37ee1cdd38a27c2c78481c293bf701e2a755d438715b910058b40a58e65639a",
+      "executionSha256": "0b6995cad3eea32e8a0f456a68f5f875a87acf3fad01d000d46a863f8c3fdb1f"
+    },
+    {
+      "group": "whist-lab-app-rules",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-display"
+      ],
+      "changedInputs": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+        "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+        "atf-tests/tools/catalog-repair-profile.mjs",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/plan-published-repair.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-catalog-repair-profile.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Governance.md",
+        "docs/feedback/ATF_TestInfrastructure.md",
+        "docs/feedback/README.md",
+        "docs/feedback/platform/ATF_Android.md",
+        "docs/feedback/platform/ATF_CardUi_Extraction.md",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/ATF_Android.md",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md",
+        "docs/testing/reporting/ATF_Display.md",
+        "lib/README.Reporting.md",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+        "whist-lab-app/app/build.gradle",
+        "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "releaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
+        "catalogSha256": "fd15e3a7f57375a2a4d431a131dc6dc730d262d78f546b7681e2757a5ab3a4ff",
+        "identitySha256": "d8c4cd953add83e29b5faf0736dc469586ce6d0c86aac34a7b3a44e16fde27a9"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/catalog-repair-profile.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/component-evidence-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/plan-published-repair.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-catalog-repair-profile.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/build.gradle",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+      "tests": 40,
+      "reportSha256": "3e6f1cf6abed3163676a1da664d8a93c53d73a95c85e7662b05859d03ce5de27",
+      "executionSha256": "32a04dde7bdfcabf6f71b7b962d20495dddabbc076eb53cb2655d28e8bcba980"
+    },
+    {
+      "group": "whist-lab-app-ai",
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "affectedGroups": [
+        "atf-tests",
+        "atf-tests-android",
+        "atf-tests-documentation",
+        "atf-tests-github",
+        "atf-tests-orchestration",
+        "atf-tests-provenance",
+        "atf-tests-reporting",
+        "release-tools",
+        "whist-lab-app-atf-card-table-ui",
+        "whist-lab-app-bidding",
+        "whist-lab-app-display"
+      ],
+      "changedInputs": [
+        "README.md",
+        "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+        "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+        "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+        "atf-tests/tools/catalog-repair-profile.mjs",
+        "atf-tests/tools/component-evidence-scope.mjs",
+        "atf-tests/tools/plan-published-repair.mjs",
+        "atf-tests/tools/release-test-scope.mjs",
+        "atf-tests/tools/release-test-scope.test.mjs",
+        "config/atf-catalog-repair-profile.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/documentation-editions.json",
+        "docs/feedback/ATF_Governance.md",
+        "docs/feedback/ATF_TestInfrastructure.md",
+        "docs/feedback/README.md",
+        "docs/feedback/platform/ATF_Android.md",
+        "docs/feedback/platform/ATF_CardUi_Extraction.md",
+        "docs/governance/ATF_TestChangesBaseline.md",
+        "docs/platform/ATF_BrowserPresentation.md",
+        "docs/testing/ATF_Android.md",
+        "docs/testing/execution/ATF_QualificationExecution.md",
+        "docs/testing/execution/ATF_ReleaseEvidence.md",
+        "docs/testing/reporting/ATF_Display.md",
+        "lib/README.Reporting.md",
+        "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+        "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+        "whist-lab-app/app/build.gradle",
+        "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+        "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java"
+      ],
+      "affectedInputs": [],
+      "alwaysEvaluatedRagChecks": [
+        "DOCUMENTATION_EDITIONS"
+      ],
+      "qualificationContext": {
+        "schemaVersion": 1,
+        "kind": "QUALIFIED_SOURCE_AND_CATALOG",
+        "sourceSha256": "8457c8e86f90fdfd85c2db72c168a24ca6909511c1062400f1594975f6113159",
+        "releaseSha256": "d3e45929fa7abcca65091321fd0f2f618f5db1fa6e14d4fb8a255462638f44b9",
+        "catalogSha256": "fd15e3a7f57375a2a4d431a131dc6dc730d262d78f546b7681e2757a5ab3a4ff",
+        "identitySha256": "d8c4cd953add83e29b5faf0736dc469586ce6d0c86aac34a7b3a44e16fde27a9"
+      },
+      "dependencyEvidence": [
+        {
+          "path": "atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/catalog-repair-profile.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/component-evidence-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/plan-published-repair.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "atf-tests/tools/release-test-scope.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-catalog-repair-profile.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-dependencies.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "config/atf-component-reader-seals.json",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/build.gradle",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        },
+        {
+          "path": "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/MeasuredHandLayout.java",
+          "groups": [
+            "atf-tests",
+            "atf-tests-documentation",
+            "atf-tests-provenance",
+            "atf-tests-android",
+            "atf-tests-github",
+            "atf-tests-orchestration",
+            "atf-tests-reporting"
+          ],
+          "status": "CONSERVATIVE",
+          "reason": "DEPENDENCY_POLICY_NOT_SHARED"
+        }
+      ],
+      "componentEvidenceOrigin": "18eb4174dcdc9203c6f75ad4b4208692b9c4fc8dac593eb7d45dd1abb0996c85",
+      "tests": 1,
+      "reportSha256": "ed083fa91f53ddfda2465270340c3c5033a6f036076a8b6a7d179a328b198101",
+      "executionSha256": "c7e730524f1ac0702967513569fd42f3e5cda6baf108ce037a939bce21b45093"
+    }
+  ]
+}

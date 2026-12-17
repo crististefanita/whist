@@ -1,0 +1,12 @@
+{
+  "status": "COMPLETE",
+  "verdict": "READY_FOR_HUMAN_REVIEW",
+  "reused": [
+    "admit-evidence",
+    "evaluate",
+    "verify-verdict"
+  ],
+  "executed": [],
+  "atomicReceipt": "completed-replay.json",
+  "atomicReceiptSha256": "dbea1074440cfd84b52f917cee1362e647e41d4d46df74e8af48737c9d76882a"
+}

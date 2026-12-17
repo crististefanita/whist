@@ -1,5 +1,0 @@
-INSTRUMENTATION_RESULT: acceptedCodePoints=10
-INSTRUMENTATION_RESULT: language=EN
-INSTRUMENTATION_RESULT: scope=installed PlayerSettingsDialog, input connection, paste, selection, focus and production save
-INSTRUMENTATION_RESULT: selectionAndFocus=PASS
-INSTRUMENTATION_CODE: -1

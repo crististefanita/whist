@@ -1,0 +1,55 @@
+{
+  "identity" : {
+    "testClass" : "AtfCollectionOwnershipComponentTest",
+    "testPackage" : "atf.tests.governance.suites",
+    "scenario" : "topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification(ComponentInputs)",
+    "method" : "topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification(atf.android.evidence.component.ComponentInputs)]"
+  }, {
+    "name" : "Negative controls",
+    "value" : "Alter topology, observer scope, provider population, seal hashes, historical admission and reader ownership independently."
+  }, {
+    "name" : "Captured assertions: atf-reader-seals.test.mjs",
+    "value" : "STDOUT\n✔ changed executable topology or declared scope cannot masquerade as a seal-only update (70.4198ms)\n✔ unreviewed topology and missing stale malformed or foreign reader seals fail closed (65.1084ms)\n✔ missing historical seal inventories unknown consumers and unexplained seal changes cannot narrow selection (65.9839ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1289.6274\n\nSTDERR\n"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification(ComponentInputs)"
+  }, {
+    "name" : "Original invocation recovery",
+    "value" : "{\"originalReportSha256\":\"8266ab68b1369e1f27dab993a1aef7401482e36f3ceed29a12e32d97f573280e\",\"mode\":\"REUSED_ORIGINAL_COMPARISONS\",\"originalCheckpointSha256\":\"78b758e6dd1e6dd269e043c46c909a931a91c283c6a1a64d384d9e1f512a3202\",\"originalInvocationId\":\"[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification(atf.android.evidence.component.ComponentInputs)]\"}"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ {
+      "name" : "assertEquals · NodeReleaseContracts.java:37 · The Node child completed successfully",
+      "expected" : "0",
+      "actual" : "0",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AtfCollectionOwnershipComponentTest.java:63 · Changed dependency topology and declared scopes retain complete qualification",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AtfCollectionOwnershipComponentTest.java:65 · Unadmitted, absent, stale, malformed and foreign seals never authorize reuse",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    }, {
+      "name" : "assertTrue · AtfCollectionOwnershipComponentTest.java:67 · An unknown consumer or unexplained seal update keeps every owner selected",
+      "expected" : "true",
+      "actual" : "true",
+      "passed" : true
+    } ],
+    "outcome" : "PASS",
+    "diagnostic" : "",
+    "elapsedNanos" : 2241913200,
+    "intervals" : 1
+  } ],
+  "outcome" : "PASS"
+}
