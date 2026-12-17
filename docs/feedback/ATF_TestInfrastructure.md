@@ -21,7 +21,6 @@ The [mocked ADB component](../../atf-tests/src/test/java/atf/tests/governance/do
 | Step | Remaining criterion |
 |---|---|
 | Android | Measure lease waiting, profile preparation, transport and scenario execution separately. Correlate the active window to attribute interference from another game correctly. [Android acceptance](platform/ATF_Android.md) |
-| Corpus selection | Verify zero invocations on isolated artifact-index rotation and execution on a corpus code or workload profile change. [Decisions](../../artifacts/0.33.0/reports/diagnostics/published-invocation-plan.json) |
 | Reports | Measure evidence collection and handoff separately from execution on the same invocation inventory. [Reporting register](ATF_Reporting.md) |
 
 <details>

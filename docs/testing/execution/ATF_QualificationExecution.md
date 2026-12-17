@@ -37,6 +37,7 @@ flowchart LR
 - Resume reads the interrupted run's checkpoint and dispatches unresolved invocation IDs.
 - The new checkpoint retains the original published checkpoint and report hashes.
 - A draft report or a capture without a sealed outcome leaves its invocation pending.
+- Corpus invocations read the reviewed source closure. An artifact-index rotation preserves their PASS captures. A changed corpus tool or workload profile selects its consumers.
 
 </details>
 
@@ -257,7 +258,7 @@ node $Recovery @RagInputs --resume --publish-completion
 
 </details>
 
-After a completed replay, `--publish-completion` atomically publishes `completed-replay.json`. It requires the complete receipt chain and refuses an existing output.
+After a completed replay, `--publish-completion` publishes `completed-replay.json` atomically. Repeating the request verifies the existing receipt and preserves its bytes. A different receipt blocks recovery.
 
 <details>
 <summary><strong>Controls — pinned inputs and process recovery</strong></summary>

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { lstat, realpath, rename } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import { publishCheckpoint, readCheckpointIdentity } from './checkpoint.mjs';
 import { assertExternalRunRoot, releaseRecoveryInputs, runReleaseStage, verifyReleaseStageReceipt } from './release-recovery-inputs.mjs';
 import { runSupervisedWorker } from './release-recovery-supervision.mjs';
@@ -116,8 +117,19 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
   const result = { status: end === stages.length ? 'COMPLETE' : 'PAUSED', runId,
     reused, executed: receipts.slice(reused.length).map(row => row.stage), receipts,
     verdict: receipts[1]?.outcome.verdict ?? null };
-  if (publishCompletion) await publishCheckpoint(join(root, 'completed-replay.json'),
-    { kind: 'WHIST_LANGGRAPH_COMPLETED_REPLAY', runId, lastReceiptSha256: previousSha256 }, result);
+  if (publishCompletion) {
+    const file = join(root, 'completed-replay.json');
+    const completionBinding = { kind: 'WHIST_LANGGRAPH_COMPLETED_REPLAY', runId, lastReceiptSha256: previousSha256 };
+    if (!await exists(file)) {
+      try {
+        await publishCheckpoint(file, completionBinding, result);
+      } catch (error) {
+        if (error.code !== 'EEXIST') throw error;
+      }
+    }
+    const { tuple } = await readCheckpointIdentity(file, completionBinding);
+    if (!isDeepStrictEqual(tuple, result)) throw new Error('RELEASE_RECOVERY_COMPLETION_DIFFERS');
+  }
   return result;
 }
 
