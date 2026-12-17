@@ -163,9 +163,11 @@ function plan([sourceInput,releaseInput,originalRoot,inheritedRoot,output]) {
     const affected=new Map(declared.map(owner=>[owner,reviewedOwnerInputs(model,owner,before,after,diff)]));
     const methodReviews=new Map(reviewPublishedMethods(overrides,before,after).map(row=>[row.owner+'#'+row.method,row.changed]));
     if(declared.includes(corpusOwner)) {
-      const corpusBefore=new Map(before);
-      if(governanceKitPinOnly(inputs,oldSource)) corpusBefore.set('pom.xml',after.get('pom.xml'));
-      for(const method of reviewCorpusInvocations(corpusBefore,after,read).rows)
+      // The corpus fixtures generate their own index.json. Only tracked source inputs feed this closure.
+      const corpusBefore=new Map(oldSource);
+      for(const file of normalized) corpusBefore.set(file,inputs.get(file));
+      if(governanceKitPinOnly(inputs,oldSource)) corpusBefore.set('pom.xml',inputs.get('pom.xml'));
+      for(const method of reviewCorpusInvocations(corpusBefore,inputs,read).rows)
         methodReviews.set(method.owner+'#'+method.method,method.changed);
     }
     const rules={};

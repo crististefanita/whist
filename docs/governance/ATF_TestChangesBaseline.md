@@ -6399,3 +6399,54 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>0.33.1 corpus selection and repeatable completion</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0331-CORPUS-RAG-EN
+    status: VERIFIED
+    base: 4985b08945657eee1acd1920d5ae836043cbe8a3
+    expires: 2027-01-15
+    reason: Bind source-scoped corpus selection, idempotent completion publication and the Android version-only candidate.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+      negative:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - atf-tests/tools/plan-published-repair.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+      - whist-lab-app/app/build.gradle
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-0331-CORPUS-RAG-RO
+    status: VERIFIED
+    base: b02591a91ff23aacae6d1b81eb3e55021ac9b712
+    expires: 2027-01-15
+    reason: Bind source-scoped corpus selection, idempotent completion publication and the Android version-only candidate.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+      negative:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - atf-tests/tools/plan-published-repair.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+      - whist-lab-app/app/build.gradle
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>

@@ -37,6 +37,18 @@ for (const [verdict, exitCode] of [['READY_FOR_HUMAN_REVIEW', 0], ['BLOCKED', 2]
       assert.deepEqual(replay.receipts, third.receipts);
       assert.deepEqual(replay.reused, stages);
       assert.deepEqual(replay.executed, []);
+      const completion = join(root, 'completed-replay.json');
+      const original = await readFile(completion);
+      assert.deepEqual(await executeReleaseFlow({ ...options, resume: true, publishCompletion: true }), replay);
+      assert.deepEqual(await readFile(completion), original);
+      const envelope = JSON.parse(original);
+      const payload = JSON.parse(envelope.payload);
+      payload.tuple.executed = ['evaluate'];
+      envelope.payload = JSON.stringify(payload);
+      envelope.payloadSha256 = createHash('sha256').update(envelope.payload).digest('hex');
+      await writeFile(completion, JSON.stringify(envelope));
+      await assert.rejects(executeReleaseFlow({ ...options, resume: true, publishCompletion: true }),
+        /RELEASE_RECOVERY_COMPLETION_DIFFERS/);
       assert.deepEqual(commands, stages);
     }
   });

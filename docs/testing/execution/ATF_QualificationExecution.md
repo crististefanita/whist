@@ -37,6 +37,7 @@ flowchart LR
 - Reluarea citește checkpointul rulării întrerupte și pornește invocările rămase.
 - Checkpointul nou păstrează hashurile checkpointului publicat și ale raportului original.
 - Un raport provizoriu sau o captură fără verdict sigilat lasă invocarea în așteptare.
+- Invocările corpusului citesc sursele din dependențele revizuite. Rotația indexului de artefacte păstrează capturile PASS. O schimbare la unealta corpusului sau la profilul de lucru selectează consumatorii afectați.
 
 </details>
 
@@ -257,7 +258,7 @@ node $Recovery @RagInputs --resume --publish-completion
 
 </details>
 
-După reluarea completă, `--publish-completion` publică atomic `completed-replay.json`. Opțiunea cere toate recipisele, verifică lanțul și refuză suprascrierea.
+După reluarea completă, `--publish-completion` publică atomic `completed-replay.json`. Repetarea cererii verifică recipisa existentă și îi păstrează octeții. O recipisă diferită oprește reluarea.
 
 <details>
 <summary><strong>Controale — intrări fixate și recuperarea proceselor</strong></summary>

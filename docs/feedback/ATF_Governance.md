@@ -22,7 +22,7 @@ Proba de transfer prin Android DownloadManager și verificarea certificatului ap
 
 ## Pilot LangGraph în umbră
 
-- **RAG-21 · P2 · 84/100.** Redeschiderea unui verdict sigilat verifică toate cele trei recipise și returnează verdictul admis, fără să lanseze graful sau să repete etapele.
+- **RAG-21 · P2 · 84/100.** Calificați gazdele reprezentative, punctele de întrerupere și pragurile de adoptare în producție.
 - Controlul de paritate pe Windows acoperă verdictul gata de revizie și verdictul blocat în ambele moduri. Gazdele reprezentative, etapele suplimentare de livrare și pragurile de producție rămân deschise. [Fluxurile de execuție](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
 
 | Pentru închidere | Dovezi de acceptare |
