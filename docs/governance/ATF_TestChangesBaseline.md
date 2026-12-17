@@ -6289,14 +6289,17 @@ testChanges:
     status: VERIFIED
     base: 22b545aeb86fe6074ecbe93b78de4019d5f241e7
     expires: 2027-01-15
-    reason: Preserve admitted published and same-source PASS captures across a JVM interruption and bind the Android version metadata.
-    proof: 'mvn -o -pl atf-tests -am "-Dtest=InvocationRecoveryComponentTest#interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures+transientCheckpointLockRetriesTheSameAtomicReplacement,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    reason: Preserve admitted published and same-source PASS captures across a JVM interruption and qualify the renewed reader seals and Android version metadata.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=InvocationRecoveryComponentTest#interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures+transientCheckpointLockRetriesTheSameAtomicReplacement,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification,AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers+reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:
         - atf.tests.execution.recovery.InvocationRecoveryComponentTest#interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures
         - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports
       negative:
         - atf.tests.execution.recovery.InvocationRecoveryComponentTest#transientCheckpointLockRetriesTheSameAtomicReplacement
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
     paths:
       - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
@@ -6304,18 +6307,23 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
       - whist-lab-app/app/build.gradle
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
   - id: WHIST-0324-RAG-21-RO
     status: VERIFIED
     base: f9fe46ce652a737e95265392d76e6104ca2ce2d8
     expires: 2027-01-15
-    reason: Preserve admitted published and same-source PASS captures across a JVM interruption and bind the Android version metadata.
-    proof: 'mvn -o -pl atf-tests -am "-Dtest=InvocationRecoveryComponentTest#interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures+transientCheckpointLockRetriesTheSameAtomicReplacement,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    reason: Preserve admitted published and same-source PASS captures across a JVM interruption and qualify the renewed reader seals and Android version metadata.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=InvocationRecoveryComponentTest#interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures+transientCheckpointLockRetriesTheSameAtomicReplacement,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification,AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers+reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
     checks:
       positive:
         - atf.tests.execution.recovery.InvocationRecoveryComponentTest#interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures
         - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports
       negative:
         - atf.tests.execution.recovery.InvocationRecoveryComponentTest#transientCheckpointLockRetriesTheSameAtomicReplacement
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
     paths:
       - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
@@ -6323,6 +6331,8 @@ testChanges:
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
       - whist-lab-app/app/build.gradle
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
 ```
 
 </details>
