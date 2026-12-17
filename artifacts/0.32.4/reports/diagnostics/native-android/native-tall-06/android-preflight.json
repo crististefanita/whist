@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "status": "PASS",
+  "serial": "127.0.0.1:5555",
+  "adbServerSocket": "tcp:192.168.56.1:5038",
+  "leaseId": "440b6fa79c3e4e99b51d3bc308e34387",
+  "expectedApi": 28,
+  "expectedDisplayProfile": "1080x1920@440",
+  "observed": {
+    "bootCompleted": true,
+    "api": 28,
+    "displayProfile": "1080x1920@440"
+  },
+  "observedAtUtc": "2026-12-17T10:18:40.693Z"
+}

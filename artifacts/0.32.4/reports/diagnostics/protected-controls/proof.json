@@ -1,0 +1,31 @@
+{
+  "schemaVersion" : 1,
+  "kind" : "ATF_TEST_CHANGE_PROOF",
+  "identity" : {
+    "id" : "WHIST-0324-RAG-21-EN",
+    "base" : "22b545aeb86fe6074ecbe93b78de4019d5f241e7",
+    "commit" : "f87b960c317f01843f4c014e1e8fb14bc9220e47",
+    "diffSha256" : "43f02f02674dcf32075616dfc06c06da72432065acdb5050005cb7b9cadaf2ee"
+  },
+  "positive" : [ {
+    "selector" : "atf.tests.execution.recovery.InvocationRecoveryComponentTest#interruptedStaticPopulationResumesTheMissingBodiesFromDurableCaptures",
+    "verdict" : "PASS"
+  }, {
+    "selector" : "atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification",
+    "verdict" : "PASS"
+  }, {
+    "selector" : "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers",
+    "verdict" : "PASS"
+  }, {
+    "selector" : "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports",
+    "verdict" : "PASS"
+  } ],
+  "negative" : [ {
+    "selector" : "atf.tests.execution.recovery.InvocationRecoveryComponentTest#transientCheckpointLockRetriesTheSameAtomicReplacement",
+    "verdict" : "PASS"
+  }, {
+    "selector" : "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification",
+    "verdict" : "PASS"
+  } ],
+  "reportSha256" : "b35c0fd4b2f428e3560d6454e63dc1864d0eaa6894d11d49c5a32f99e0c12175"
+}
