@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_LANGGRAPH_SHADOW_PAUSED",
+  "next": "compareRecordedReuse",
+  "inputs": {
+    "reusePlanSha256": "8cf024aa1713dea977c577ceab75d17c10553598c7f4c07048f14abe295d6e83",
+    "runReceiptSha256": "2d7086ddb1f0d3ca916f53ebd1eb879470ef16ae100d44fc6081af880c236568",
+    "recordedSourceFingerprint": "bcae4c9ecfe3040bb14858bbe67a79559ef13cb099cd1f33811c3f7c94adec1e",
+    "componentReuseAttempt": "fa4063e4-07b3-4025-ae45-fc4fdf9c2ca7",
+    "sourceProvenanceSha256": "594773de2761fe3e61bb8fd0c6236ecf36ce47856b114051eea978945fbc7b1f"
+  }
+}
