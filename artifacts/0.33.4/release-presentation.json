@@ -1,0 +1,10 @@
+{
+  "version": "0.33.4",
+  "mode": "changes",
+  "previousVersion": "0.33.3",
+  "points": [
+    "Preserve isolated Git review and invocation recovery tests on catalog rotation.",
+    "Bind the manifest and enclosed plan to the same LangGraph candidate inventory."
+  ],
+  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.33.4/reports/README.md"
+}
