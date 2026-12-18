@@ -29,7 +29,7 @@ Android Download Manager transfer and certificate checks belong to the tested re
 | --- | --- |
 | Coverage | Pair deterministic and graph runs on representative hosts and interruption points, with the same evidence for ready and blocked dossiers. |
 | Identity and parity | On representative hosts, corroborate the original report and JUnit identities, verdict agreement and zero repeated side effects. |
-| Performance | Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |
+| Performance | Measure input admission and stage execution separately on representative hosts. Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |
 
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>

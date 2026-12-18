@@ -40,6 +40,7 @@ flowchart LR
 - Corpus invocations read the reviewed source closure. An artifact-index rotation preserves their PASS captures. A changed corpus tool or workload profile selects its consumers.
 - The release-tools checkpoint binds its own suite and catalog entry. An invocation with reviewed inputs can retain its original PASS. A changed input, a failure or a missing review selects the invocation for execution.
 - Controlled inventory, documentation CLI and static-recovery probes read their declared implementations and generated fixtures. Catalog rotation alone preserves their PASS captures. Live inventory and real catalog checks keep their own inputs.
+- Fixture-only review and recovery methods read temporary Git repositories and generated checkpoints. The report-copy control keeps its separate reader inputs.
 
 </details>
 
@@ -187,6 +188,7 @@ flowchart LR
 - The chain starts at stage 01. Each receipt binds its stage, the run ID and the preceding record’s hash, starting with `run.json`.
 - Initialize a fresh external root explicitly. `--resume` requires `run.json` and refuses a missing or deleted attempt before dispatch. Initialization refuses an existing identity and leaves it unchanged.
 - Resume rechecks the input identities, stage logs (stdout and stderr), and the exact SHA-256 of `verdict.json` once evaluation has been accepted.
+- Candidate admission takes the manifest and enclosed plan digests from the same file inventory. External plans retain their own hash. Each resume reads the inventory again.
 - The chain hashes the same bytes it validates. LangGraph starts at the first missing receipt. A complete chain returns the admitted verdict with zero graph dispatches and zero stage commands. Gaps or altered receipts stop resume before opening any external stage evidence.
 - If an interruption leaves `verdict.json` before receipt 02, resume keeps those bytes as `unadmitted-verdict-*.json` and runs the evaluator. Receipt 02 and its exact verdict hash govern reuse.
 - The Windows supervisor serializes recovery and drains the previous process tree before retry. The release owners control suite execution, signing, promotion and publication.
