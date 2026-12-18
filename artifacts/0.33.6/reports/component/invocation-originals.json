@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceCommit": "61bcde3f865924ba0c8bb04dee36642befa2cbc5",
+  "archive": "invocation-originals.tar.gz",
+  "sha256": "968532586ae019b6213afd1d537cfb64ca2ed7be4aded6be682bc68d049c3f38",
+  "files": 217,
+  "collections": [
+    {
+      "group": "atf-tests-documentation",
+      "invocations": 210,
+      "checkpointSha256": "04dbd0221f29e7dcacddcb8d26dcec531399ac54978b06f8175fe94f88ef2087",
+      "reportSha256": "53fc0dd61fe007336d4bd31aa652da167a92ec1a759a9bdf760522504fc9d54f",
+      "provenanceSha256": "56679a6035c310963575973a52b5b81bc70854eadd790e81fd76e5ee83df6a10",
+      "sourceFingerprint": "b44544c19c4730b4612e047a90e0af53c73798d93c4ec7f2a6b321716f7e7534",
+      "releaseFingerprint": "067f89a24420cfd5d5f59e9830d781d503c1eeeb1b6fcfcac3d3cafb695687b3"
+    }
+  ]
+}

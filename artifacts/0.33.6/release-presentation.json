@@ -1,0 +1,10 @@
+{
+  "version": "0.33.6",
+  "mode": "changes",
+  "previousVersion": "0.33.5",
+  "points": [
+    "Preserve isolated Git proof and launcher fixtures during catalog rotation.",
+    "Carry unchanged LangGraph controls and qualify the signed candidate from its sealed receipts."
+  ],
+  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.33.6/reports/README.md"
+}
