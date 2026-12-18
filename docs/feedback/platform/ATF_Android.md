@@ -15,7 +15,7 @@ Ghidul profilurilor de afișaj deține geometria și textul. Registrul interfeț
 
 Componentele verifică proiecția și geometria. Pentru a închide verificările native rămase, păstrați hash-ul APK-ului, captura originală și ierarhia XML pentru scenariul focalizat pe fiecare profil. Insigna în timpul mutării automate rapide și matricea cu text mărit rămân deschise.
 
-- Ediția 0.32.3 califică 8/8 combinații compacte la text 130%. Probele verifică stabilitatea locurilor în licitare și joc, absența marcajului la punctaj și revenirea la licitare după AutoGame. La cinci jucători, în EN, primul ecran taie fața cărții proprii. [Recipisă Android](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json)
+- **Profil compact, 0.32.3.** Toate cele opt probe de poziție și revenire au trecut la text 130%. La cinci locuri în EN, zona accesibilă a cărții proprii a măsurat 142×113 px în primul viewport. Fața completă are propriul criteriu. [Recipisă Android](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json)
 - **Profil înalt, 0.33.0.** La 1080×2448, 440 dpi și text 130%, toate cele 13 ranguri și ultima față sunt vizibile la deschidere, la licitare și joc, în RO și EN. O atingere legală lasă 12 cărți. [Recipisă Android](https://github.com/crististefanita/whist/blob/691c6b67253900c8509dd6133689638a104d5b8f/artifacts/0.33.0/reports/diagnostics/native-android/receipt.json)
 
 ## Compatibilitatea istoricului
@@ -98,7 +98,7 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 
 ## AND-02 · Mâna de 17 cărți pe ecran compact
 
-- Extinde [probele responsive ale APK-ului](../../../artifacts/README.md) la combinațiile rămase din matricea 3–6 locuri, RO/EN, text mărit și AutoGame. Urmărește accesul la cărțile din zona derulabilă, semnalizarea actorului și pozițiile fixe între licitație, joc și colectare. [Strategia de afișaj](../../testing/reporting/ATF_Display.md)
+- Verifică separat fața completă în primul viewport, accesul prin derulare la toate cărțile și levata completă la cinci locuri. Păstrează capturile pereche la schimbarea actorului. [Contractul de afișare](../../testing/reporting/ATF_Display.md)
 
 ## Stabilitatea scenariilor Android
 

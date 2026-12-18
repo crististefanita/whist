@@ -12,7 +12,7 @@ Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilo
 |---|---|
 | Preflight pentru cititori | Verifică topologia și sigiliile candidatului înainte de planificarea invocărilor publicate. |
 | Checkpoint publicat | Admite recipisa, raportul original și identitățile capturilor. Execută observațiile afectate, eșuate sau lipsă. |
-| Probe izolate de guvernanță | Verifică sursele declarate ale probelor Git și ale lansatoarelor. Probele cu catalog sau note construite în test folosesc intrările declarate. Rotația selectează verificările pe catalogul real. |
+| Probe izolate de guvernanță | Verifică intrările declarate pentru Git, lansator și documentele construite în test. Cititorii catalogului, ghidurilor și indexului de feedback păstrează selecția proprie. |
 | Acceptanță Android punctuală | Leagă profilurile și eșecurile de APK-ul semnat. Preia rezultatele de componentă independent de observațiile native. |
 | Execuție LangGraph completă | Verifică cele trei recipise și citește verdictul sigilat. O reluare validă execută zero etape. |
 
@@ -310,6 +310,8 @@ flowchart LR
 Producătorul verifică o etapă nouă o singură dată, înainte de sigilare. Coordonatorul compară rezultatul citit din recipisă cu valoarea verificată. Fiecare reluare reverifică prefixul admis față de dovezile sale.
 
 ### Criterii de adoptare
+
+Păstrează proba de reluare lângă bilanțul selecției. O recipisă de etapă dovedește comanda admisă. Bilanțul invocărilor arată ce teste au rulat la pregătirea dosarului.
 
 | Condiție | Dovadă necesară |
 | --- | --- |

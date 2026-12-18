@@ -29,6 +29,7 @@ Proba de transfer prin Android DownloadManager și verificarea certificatului ap
 | --- | --- |
 | Acoperire | Rulați în pereche lansatorul determinist și graful pe gazde și în puncte de întrerupere reprezentative, cu aceleași dovezi pentru dosare gata de revizie și dosare blocate. |
 | Identitate și paritate | Pe gazdele reprezentative, confirmă identitățile originale ale rapoartelor și ale invocărilor JUnit, paritatea verdictului și absența efectelor repetate. |
+| Recipise de etapă | Păstrează separat dovada opririi, comanda reluată și reluarea finală cu zero etape repornite. Compară identitățile recipiselor. |
 | Performanță | Măsoară separat admiterea intrărilor și execuția etapelor pe gazdele reprezentative. Respectă [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |
 
 <details>

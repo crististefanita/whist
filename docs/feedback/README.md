@@ -16,10 +16,7 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 | Arie | Responsabilitate și criterii |
 |---|---|
 | [Jucători AI](ATF_Ai.md) | Inferență, estimări, calificarea politicilor pe date noi și limitele rămase de volum/recuperare ale laboratorului. |
-| [iOS](platform/ATF_iOS.md) | Adaptor nativ local, paritate funcțională/vizuală Android și acceptanță comună de conformitate. |
-| [Android](platform/ATF_Android.md) | Istoric, persistență, geometrie și accesibilitate. |
-| [Interfață comună](platform/ATF_CardUi_Extraction.md) | Limitele dintre prezentarea reutilizabilă și adaptorul Whist: meniu, profil, masă, istoric și animații. |
-| [Browser](platform/ATF_UiBrowser.md) | Viewport responsiv, tipografia meniurilor și paritatea cu APK-urile pentru adaptorul comun Edge și Chrome. |
+| [Platforme și interfață comună](platform/README.md) | Calificare nativă, browser, paritate și componente comune. |
 | [Raportare](ATF_Reporting.md) | Autonomie, comparații originale, alocarea rendererului și costul în afara profilurilor de intrări admise ale consumatorului. |
 | [Guvernanță](ATF_Governance.md) | Adoptarea LangGraph și acceptanța livrării. |
 | [Infrastructură locală](ATF_TestInfrastructure.md) | Selecția invocărilor, reutilizarea dovezilor și infrastructura locală. |
@@ -27,7 +24,7 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 
 ## ToDo-uri prioritizate
 
-Scorurile 1–100 stabilesc ordinea. Detaliile și dovezile sunt în registre.
+Tabelul arată criteriile rămase, în ordinea scorului. Progresul ediției curente se verifică în dosarul indicat mai sus.
 
 ### Praguri de acceptanță și cercetare
 
