@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": 488110868,
+  "tag": "v0.33.6",
+  "targetCommit": "61bcde3f865924ba0c8bb04dee36642befa2cbc5",
+  "url": "https://github.com/crististefanita/whist/releases/tag/v0.33.6",
+  "draft": false,
+  "prerelease": false,
+  "publishedAt": "2026-12-18T15:41:45Z",
+  "assets": [
+    {
+      "id": 901780341,
+      "name": "WhistLab-0.33.6.apk",
+      "url": "https://github.com/crististefanita/whist/releases/download/v0.33.6/WhistLab-0.33.6.apk",
+      "size": 2266421,
+      "sha256": "76e715629e15ccf0759d3438eb99de85db61963383c4cc38795f25052bbd29b0"
+    },
+    {
+      "id": 901780585,
+      "name": "WhistLab-0.33.6.apk.sha256",
+      "url": "https://github.com/crististefanita/whist/releases/download/v0.33.6/WhistLab-0.33.6.apk.sha256",
+      "size": 86,
+      "sha256": "50f7849d2ec88b89fc6de2ae16dd7d33c5dcabbb3e679f8e27728236e3d89570"
+    }
+  ]
+}

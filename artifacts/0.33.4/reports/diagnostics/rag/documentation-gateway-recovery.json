@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "rejectedCheck": "DOCUMENTATION_EDITIONS",
-  "priorVerdictSha256": "024f705d4b586848803182008a042996606d3a9355a2e559ead7fbbce46e8e05",
-  "candidateManifestSha256": "4472cdecd786fb036b7a509ceec50eb2bba20187d10f0cd80bf53b6066bbe13f",
-  "reviewSha256": "cd19307d682da62467ed3d3090826e8f02138c3caccc1a1bbc140ffa11dc151e",
-  "preparedRomanianCommit": "d7e13fddab19f2fe6870738794a6f6116be35e64",
-  "componentInvocationsDispatched": 0
-}
