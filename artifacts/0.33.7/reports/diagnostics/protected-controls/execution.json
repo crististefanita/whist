@@ -1,0 +1,22 @@
+{
+  "schemaVersion" : 1,
+  "kind" : "testChanges-proof-attempt",
+  "suite" : "testChanges:WHIST-0337-INVENTORY-RAG-EN",
+  "invocations" : [ {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:realDependencyClosuresSelectOnlyTheirConsumers()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.suites.AtfCollectionOwnershipComponentTest]/[method:topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest]/[method:nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary()]",
+    "outcome" : "PASS"
+  }, {
+    "id" : "[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest]/[method:metadataIsIndependentFromArtifactQualification(atf.android.evidence.component.ComponentInputs)]",
+    "outcome" : "PASS"
+  } ],
+  "containerFailures" : [ ],
+  "coverageErrors" : [ ],
+  "reportSha256" : "dc9ebd0ae58af8ef65356d7f81205766c0df4122d2dad4383a47c04b2f62ba30",
+  "invocationCheckpointSha256" : "df92703e87ba39e10acf32abd3e4afd1096b314438ebfd68b9259c15857dcf97"
+}

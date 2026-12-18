@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "baseline": "0.33.6",
+  "sourceSha256": "61bcde3f865924ba0c8bb04dee36642befa2cbc5",
+  "priorLog": "langgraph-completion-test.log",
+  "priorLogSha256": "e3d1aa77a97a96c1982c556d129259abbcfd6781f16525b4a4b3b5ca7fe71b2e",
+  "pilotInputs": [
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs",
+      "sha256": "8cfa1354a85e60a79eb78e6548b20b04de1224e6fb67e1e5812d5fbaaed19e93"
+    },
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/package-lock.json",
+      "sha256": "5aa1e4c800f116afddf377febbdcdbca321010a84d7af68fef229fb51c0adea0"
+    },
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/package.json",
+      "sha256": "b4d7439097c81e6dfaacc95418090689a4afe0434ce69df7a8cf13f053290ac5"
+    },
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs",
+      "sha256": "d19f9c56b47028348567cb53cf2756f893b72feb188f132b847888ca420e8c93"
+    },
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery-job.cs",
+      "sha256": "5d4e09a9675c1022afc0239899f3f6bd31b01f122bdda503059f095789cc6144"
+    },
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervision.mjs",
+      "sha256": "0eb88e8a9fdc277ee05c06a3ab99d4591ce77159f5c270a1a45f610c33cc346f"
+    },
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery-supervisor.ps1",
+      "sha256": "c3a4480f223e527fb0b026c0425c38209226486590d7d5df8e6b9f75c13d83a3"
+    },
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+      "sha256": "20d808de6a9ba2eae02fa1ee111f84daff872a9a1756014af5c6ede85a89fc40"
+    },
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/shadow.mjs",
+      "sha256": "144f9a752fefa4cec1323c9beb7aaeee634923b2d8316c1fedfd170f1720b837"
+    },
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+      "sha256": "119d3905ccd0b262ae1f2088a488086693b0271f088f7dc5454005d5830e08e6"
+    }
+  ],
+  "releaseToolsReused": 21,
+  "releaseToolsExecuted": 0
+}
