@@ -426,10 +426,6 @@
       "capabilityEvidenceFollowsNativeTestLevelsAndCollections": [
         "docs/testing/ATF_TestingGuide.md",
         "config/test-collections.json"
-      ],
-      "canonicalLibrarySourceNotesAreNavigationInBothLanguages": [
-        "lib/**",
-        "config/atf-governance-policy.json"
       ]
     },
     "atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest": {
@@ -2430,6 +2426,58 @@
         "atf-test-android/src/main/java/**",
         "atf-tests/src/test/java/atf/tests/reporting/**",
         "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseHandoffState.java"
+      ]
+    },
+    {
+      "owner": "atf.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest",
+      "methods": [
+        "ninthGuideOrChildGroupIsRejectedWithoutCountingGeneratedReports",
+        "theOtherEditionHeadingIsRejectedByTheStructuralRule",
+        "theDeclaredLanguageControlsRootModuleAndGuideHeadings",
+        "partialAndUnrelatedHeadingsFailOnTheMainReadme",
+        "malformedLanguageCannotDefaultToAnotherEdition",
+        "declaredReleaseReportIndexKeepsItsOriginalShape"
+      ],
+      "inputs": [
+        "pom.xml",
+        "atf-tests/pom.xml",
+        "atf-test-android/pom.xml",
+        "lib/**",
+        "atf-tests/src/main/java/**",
+        "atf-tests/src/test/resources/**",
+        "atf-test-android/src/main/java/**",
+        "atf-tests/src/test/java/atf/tests/reporting/**",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/support/**",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java"
+      ]
+    },
+    {
+      "owner": "atf.tests.governance.documentation.DocumentationPolicyGovernanceTest",
+      "methods": [
+        "ownPagesDestinationIsPublicationData",
+        "externalAndNonCanonicalPagesDestinationsRemainSubjectToProseRules",
+        "historicalReleaseReadmeRecognizesOnlyItsOwnTaggedUrisAsTechnicalData",
+        "publicReleaseUriDoesNotExemptVisibleProseOrForeignAndAlteredDestinations",
+        "onlyTheDeclaredPublishedAssetIsTechnicalDataWhileItsVisibleTextRemainsProse",
+        "onlyTheDeclaredReleasePageIsTechnicalDataAlongsideItsAsset",
+        "canonicalLibrarySourceNotesAreNavigationInBothLanguages",
+        "librarySourceNoteCannotHideWrongPathsFencesOrExtraProjectText",
+        "deploymentGuardProtectsProseWithoutRewritingValidTechnicalControlIdentities",
+        "languageGuardDetectsProseInEitherLanguageAndKeepsQuotedApiAndCommands",
+        "copiedValidatorsDetectInjectedDefectsAndAcceptAHealthyNeighbour",
+        "generatedDirectoriesAreExcludedButNestedReadmesAndDocsRemainVisible"
+      ],
+      "inputs": [
+        "pom.xml",
+        "atf-tests/pom.xml",
+        "atf-test-android/pom.xml",
+        "lib/**",
+        "atf-tests/src/main/java/**",
+        "atf-tests/src/test/resources/**",
+        "atf-test-android/src/main/java/**",
+        "atf-tests/src/test/java/atf/tests/reporting/**",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/support/**",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java"
       ]
     }
   ],

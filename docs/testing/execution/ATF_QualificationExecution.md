@@ -12,7 +12,7 @@ The runner owns staging, preflight, invocation checkpoints and recovery. The RAG
 |---|---|
 | Reader preflight | Verify the candidate topology and body seals before planning published invocations. |
 | Published checkpoint | Admit the receipt, original report and capture identities. Execute changed, failed or missing observations. |
-| Isolated governance probes | Check the declared inputs for Git and launcher fixtures. Fixtures that construct a catalog or release notes use their declared inputs. Rotation selects observers of the live catalog. |
+| Isolated governance probes | Check declared inputs for Git, launcher and generated document fixtures. Readers of the live catalog, guidance and feedback index keep their own selection. |
 | Focused Android acceptance | Attach profiles and failures to the signed APK. Carry component results independently of native observations. |
 | Completed LangGraph run | Verify the three stage receipts and read the sealed verdict. A successful replay dispatches zero stages. |
 
@@ -310,6 +310,8 @@ flowchart LR
 The producer verifies a fresh stage once before sealing it. The coordinator compares the outcome read from the receipt with the verified value. Each resume revalidates the accepted prefix against its evidence.
 
 ### Adoption criteria
+
+Keep the recovery receipt beside the selection summary. A stage receipt identifies the admitted command. Invocation counts show which tests ran while preparing the dossier.
 
 | Condition | Required proof |
 | --- | --- |

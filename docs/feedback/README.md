@@ -16,10 +16,7 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 | Area | Ownership and criteria |
 |---|---|
 | [AI players](ATF_Ai.md) | Inference, estimates, policy qualification on new data, and remaining laboratory volume/recovery limits. |
-| [iOS](platform/ATF_iOS.md) | Local native adapter, Android feature/display parity and shared conformance acceptance. |
-| [Android](platform/ATF_Android.md) | History, persistence, geometry and accessibility. |
-| [Shared interface](platform/ATF_CardUi_Extraction.md) | Boundaries between reusable presentation and the Whist adapter: menu, profile, table, history and animation. |
-| [Browser](platform/ATF_UiBrowser.md) | Responsive viewport, menu typography and parity with APKs for the shared Edge and Chrome adapter. |
+| [Platforms and shared interface](platform/README.md) | Native qualification, browser, parity and shared components. |
 | [Reporting](ATF_Reporting.md) | Autonomy, original comparisons, renderer allocation and cost beyond the admitted consumer-input profiles. |
 | [Governance](ATF_Governance.md) | LangGraph adoption and release acceptance. |
 | [Local infrastructure](ATF_TestInfrastructure.md) | Invocation selection, evidence reuse and local infrastructure. |
@@ -27,7 +24,7 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 
 ## Prioritized ToDos
 
-Scores from 1–100 set the order. The registers hold the details and evidence.
+The table lists remaining criteria in score order. The current delivery record above links to the verified progress.
 
 ### Acceptance and research gates
 

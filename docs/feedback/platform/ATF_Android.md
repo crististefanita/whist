@@ -15,7 +15,7 @@ The display profiles guide holds geometry and text. The common interface registr
 
 Components verify projection and geometry. To close the remaining native rows, keep the APK hash, original capture and hierarchy XML for the focused scenario on each profile. The fast AutoGame badge and enlarged-text matrix remain open.
 
-- Release 0.32.3 qualifies 8/8 compact combinations at 130% text. The probes check seat rectangles in bidding and play, clear actor markers at score and verify manual bidding after AutoGame. At five seats in EN, the first viewport clips the private card. [Android receipt](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json)
+- **Compact profile, 0.32.3.** All eight seat-position and return-to-control cases passed at 130% text. At five seats in EN, the private card had 142×113 px of accessible bounds in the first viewport. Full-face visibility has its own criterion. [Android receipt](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json)
 - **Tall profile, 0.33.0.** At 1080×2448, 440 dpi and 130% text, all thirteen indices and the full last face fit on entry, in bidding and play, in RO and EN. A legal tap leaves twelve cards. [Android receipt](https://github.com/crististefanita/whist/blob/691c6b67253900c8509dd6133689638a104d5b8f/artifacts/0.33.0/reports/diagnostics/native-android/receipt.json)
 
 ## The compatibility of history
@@ -98,7 +98,7 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 
 ## AND-02 · A 17-card hand on a compact screen
 
-- Extend [APK's responsive evidence](../../../artifacts/README.md) at the remaining combinations of the matrix 3–6 places, RO/EN, text enlarged and AutoGame. Watch for access to the cards in the scrollable area, the actor's signaling and fixed positions between bid, game and collection. [Display strategy](../../testing/reporting/ATF_Display.md)
+- Check the full face in the first viewport, scroll access to every card and a complete five-seat trick independently. Keep paired captures across actor changes. [Display contract](../../testing/reporting/ATF_Display.md)
 
 ## Android scenario stability
 
