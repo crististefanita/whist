@@ -6,10 +6,10 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 
 ## Verified progress
 
-**0.33.6** · [102 of 223 reruns avoided](../../artifacts/0.33.6/reports/diagnostics/prior-223-carry-forward.json).
+**0.33.7** · [37 of 121 reruns avoided](../../artifacts/0.33.7/reports/diagnostics/prior-121-carry-forward.json).
 
-- Isolated Git probes · test inputs were declared separately from the catalog.
-- Launcher probes · captures were retained when declared inputs stayed identical.
+- Release catalog · 29 isolated probes carried forward.
+- Release presentation · 8 isolated probes carried forward.
 
 ## Active registers
 
