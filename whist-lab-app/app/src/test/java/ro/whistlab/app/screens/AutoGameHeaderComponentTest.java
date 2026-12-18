@@ -33,6 +33,15 @@ public final class AutoGameHeaderComponentTest extends atf.gradle.audit.GradleAu
         assertEquals("Returning from the menu opens at the header", 0, GameScreen.retainedScrollY(2, 2, 341, false));
     }
 
+    @Test public void firstManualViewportRevealsTheWholeHandWithTheSmallestOffset() {
+        atf.gradle.audit.GradleInputs.fixture("Five-seat compact content coordinates",
+                "viewportHeight", 1167, "handBottom", 1315, "retainedOffset", 180);
+        assertEquals("Reveal the 148 clipped pixels", 148, GameScreen.initialManualHandOffset(0, 1167, 1315));
+        assertEquals("Retain a player-selected offset", 180, GameScreen.initialManualHandOffset(180, 1167, 1315));
+        assertEquals("A fitting hand leaves the header at the top", 0,
+                GameScreen.initialManualHandOffset(0, 1400, 1315));
+    }
+
     @Test public void headerControlIsVisibleAndMirrorsTheHandLeaseDuringBiddingAndPlay() {
         for (GamePhase phase : new GamePhase[]{GamePhase.BIDDING, GamePhase.PLAYING})
             for (boolean active : new boolean[]{false, true})

@@ -98,6 +98,8 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 
 ## AND-02 · Mâna de 17 cărți pe ecran compact
 
+La prima tură manuală, verifică fața completă înainte de orice gest. Compară aceeași carte după derulare. Refacerea mesei în aceeași mână păstrează poziția aleasă de jucător.
+
 - Verifică separat fața completă în primul viewport, accesul prin derulare la toate cărțile și levata completă la cinci locuri. Păstrează capturile pereche la schimbarea actorului. [Contractul de afișare](../../testing/reporting/ATF_Display.md)
 
 ## Stabilitatea scenariilor Android

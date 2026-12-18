@@ -207,7 +207,7 @@ flowchart LR
 | --- | --- |
 | `0` | Java a admis `READY_FOR_HUMAN_REVIEW`. |
 | `2` | Java a admis `BLOCKED`. |
-| `75` | `--stop-after` a oprit rularea după salvarea recipisei cerute la `admit-evidence` sau `evaluate`. |
+| `75` | Pauza la `admit-evidence` sau `evaluate` este sigilată. Reluarea aceleiași pauze reverifică prefixul și lansează zero etape. |
 | `1` | Rularea a fost refuzată sau o comandă de etapă a eșuat. |
 
 **Observație GitHub expirată.** Pentru un verdict gata de revizie care include `GITHUB_RETENTION`, reluarea verifică din nou termenul observației. Dacă a expirat, [colectați o observație proaspătă](../ATF_ReleaseQualification.md#retenția-pe-github-după-publicare) și porniți o rulare externă nouă. Fișierul de observație face parte din identitatea intrărilor rulării inițiale.
