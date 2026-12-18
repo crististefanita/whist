@@ -472,10 +472,6 @@
         "README.md",
         "release/**"
       ],
-      "theMainReadmeAlwaysTargetsTheCurrentVersionLocallyThenOnGitHub": [
-        "README.md",
-        "release/**"
-      ],
       "theMainReadmeOmitsRawApkDigestWhileTheVersionManifestRetainsIt": [
         "README.md",
         "release/**"
@@ -2370,6 +2366,70 @@
         "config/launcher-fixture-profile.json",
         "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
         "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/launcher/LauncherFailureLog.java"
+      ]
+    },
+    {
+      "owner": "atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest",
+      "methods": [
+        "releaseOverviewAndReportIndexAreBothRequired",
+        "currentAndPreviousRegisteredVersionsRemainInTheActiveStore",
+        "aThirdRegisteredVersionCannotRemainInTheActiveStore",
+        "aSecondDistributionDirectoryCannotReappearBesideTheReleaseCatalog",
+        "theOldCatalogDirectoryCannotReappearEvenWhenEmpty",
+        "theMainReadmeAlwaysTargetsTheCurrentVersionLocallyThenOnGitHub",
+        "aPreparedAuthenticatedCandidateMayDeclareOnlyItsExactFutureGithubAsset",
+        "staleAmbiguousAndUnpublishedDownloadClaimsAreRejected",
+        "aPublicDownloadMustMatchThePublishedVersionAndHash",
+        "authenticatedDownloadMustMatchADeclaredAccountChannelAndApk",
+        "emptyDuplicateEscapingAndUnknownCurrentVersionsAreRejected",
+        "missingMetadataAndDivergentVersionOrTagCannotPass",
+        "aLegacyVersionFolderCannotBeSilentlyExcludedFromThePopulation",
+        "aPreparedCandidateReceiptIsRegisteredOnlyByItsMatchingAnnouncement",
+        "candidateReceiptAndAnnouncementMustBePresentTogether",
+        "anUnregisteredRetiredRunCannotRemainInsideReports",
+        "renamingAnOldRunDoesNotQualifyANewVersion",
+        "currentSectionCannotBorrowAnEntryFromTheVersionsTable",
+        "absentOrReversedSectionsHaveAnExplicitCatalogDiagnostic",
+        "onlyTheExplicitTypedWebFolderIsAcceptedBesideAndroidVersions"
+      ],
+      "inputs": [
+        "pom.xml",
+        "atf-tests/pom.xml",
+        "atf-test-android/pom.xml",
+        "lib/**",
+        "atf-tests/src/main/java/**",
+        "atf-tests/src/test/resources/**",
+        "atf-test-android/src/main/java/**",
+        "atf-tests/src/test/java/atf/tests/reporting/**",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactCatalog.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseCatalogPresentation.java",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "config/atf-governance-policy.json",
+        "release-tools/config/release-platform-rag-policy.json"
+      ]
+    },
+    {
+      "owner": "atf.tests.governance.documentation.release.ReleasePresentationGovernanceTest",
+      "methods": [
+        "aPreparedCandidateCannotClaimPublicationOrInventASourceCommit",
+        "aQualifiedUnpublishedDossierBindsItsSourceWithoutClaimingDelivery",
+        "unboundEvidenceIsOnlyAcceptedAsAnExplicitLocalTemplate",
+        "aSummaryDoesNotPretendToBeAnUnverifiedVersionComparison",
+        "rawRepositoryLinksAndAnotherVersionsAssetsAreRejected",
+        "testCountsAndUntestedDeviceStatementsStayInTheEvidenceFolder",
+        "missingEvidenceNonBulletProseAndUnrecordedChangesAreRejected",
+        "translatedPresentationKeepsTheReleaseStructureAssetsAndOriginalPointCount"
+      ],
+      "inputs": [
+        "pom.xml",
+        "atf-tests/pom.xml",
+        "atf-test-android/pom.xml",
+        "lib/**",
+        "atf-tests/src/main/java/**",
+        "atf-tests/src/test/resources/**",
+        "atf-test-android/src/main/java/**",
+        "atf-tests/src/test/java/atf/tests/reporting/**",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseHandoffState.java"
       ]
     }
   ],

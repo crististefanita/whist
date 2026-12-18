@@ -56,7 +56,7 @@ Un backlog finalizat nu are un număr minim obligatoriu de rânduri. Declarați 
 
 Închide criteriul când verificarea nominală și refuzurile relevante ating nivelul declarat pe sursa identificată. Păstrează criteriile încă deschise în registrul responsabil.
 
-Păstrează bilanțurile versiunilor în dosarul de release. Paginile de feedback afișează criteriile rămase și păstrează pliate declarațiile de test legate de surse, pentru admiterea dovezilor.
+Indexul de feedback arată progresul verificat din ultima livrare și trimite la dosarul cu rezultate. Paginile afișează criteriile rămase și păstrează pliate declarațiile de test legate de surse.
 
 ## Contract unic și stadiu explicit
 

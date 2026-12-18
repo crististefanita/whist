@@ -4,6 +4,13 @@
 
 Priorități deschise și criterii de închidere. [Dosarul versiunii curente](../../artifacts/README.md)
 
+## Progres verificat
+
+**0.33.6** · [102 din 223 de reluări evitate](../../artifacts/0.33.6/reports/diagnostics/prior-223-carry-forward.json).
+
+- Probe Git izolate · intrările de test au fost declarate separat de catalog.
+- Probe de lansare · capturile au fost păstrate când intrările declarate au rămas identice.
+
 ## Registre active
 
 | Arie | Responsabilitate și criterii |
