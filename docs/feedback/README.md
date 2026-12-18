@@ -2,7 +2,7 @@
 
 ## Overview
 
-Use this index to find open work and its acceptance evidence. [Current release dossier](../../artifacts/README.md)
+Open priorities and closure criteria. [Current release dossier](../../artifacts/README.md)
 
 ## Active registers
 
@@ -20,11 +20,11 @@ Use this index to find open work and its acceptance evidence. [Current release d
 
 ## Prioritized ToDos
 
-Scores from 1–100 express priority. Each row links to the register that holds its closure criterion.
+Scores from 1–100 set the order. The registers hold the details and evidence.
 
 ### Acceptance and research gates
 
-| ID | Priority | Score | ToDo remaining and short closing criterion |
+| ID | Priority | Score | Closure criterion |
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](platform/ATF_iOS.md#ios-conformance-parity) |
@@ -35,7 +35,7 @@ Scores from 1–100 express priority. Each row links to the register that holds 
 | WEB-16 | P1 | 90 | Qualify native-calibrated sizing and APK/Chrome continuity on the same Android device, with visible widget diagnostics. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Qualify remaining headers, player boxes, notifications and Unicode name input in consumer APKs. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
-| RAG-21 | P2 | 84 | Qualify LangGraph recovery on representative hosts and validate the adoption thresholds. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
+| RAG-21 | P2 | 84 | Verify LangGraph recovery after interruptions and adoption thresholds on representative hosts. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
 | WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 
 ## Change ownership
