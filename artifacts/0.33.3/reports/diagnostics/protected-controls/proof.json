@@ -1,0 +1,25 @@
+{
+  "schemaVersion" : 1,
+  "kind" : "ATF_TEST_CHANGE_PROOF",
+  "identity" : {
+    "id" : "WHIST-0333-INPUTS-RAG-EN",
+    "base" : "8f8e14e18e1bad1ff6cb8a15dd600ccdb17b1585",
+    "commit" : "b2190d39aa2b77a88633d438cf1034e77f9bd33a",
+    "diffSha256" : "f3aad3a480d1f4323891c2ffd85c014c9a3dbf8064bcc912c40c80dc22b32a5f"
+  },
+  "positive" : [ {
+    "selector" : "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers",
+    "verdict" : "PASS"
+  }, {
+    "selector" : "atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary",
+    "verdict" : "PASS"
+  }, {
+    "selector" : "atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification",
+    "verdict" : "PASS"
+  } ],
+  "negative" : [ {
+    "selector" : "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification",
+    "verdict" : "PASS"
+  } ],
+  "reportSha256" : "1b2b9de2073565dd6d9eb4dba8f26af02edb62b9f18a0203fe6aa4e96bf52c10"
+}
