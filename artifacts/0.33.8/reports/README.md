@@ -53,3 +53,6 @@ The application advances its version metadata. The signed APK and signing certif
 - [Carried LangGraph completion controls](diagnostics/langgraph-controls-carried.json)
 
 [Testing strategy](../../../docs/testing/README.md)
+- [Completed LangGraph replay](diagnostics/rag/complete-recheck.json)
+- [Repeated LangGraph completion](diagnostics/rag/complete-repeat.json)
+- [LangGraph interruption control](diagnostics/rag/interruption-control.json)

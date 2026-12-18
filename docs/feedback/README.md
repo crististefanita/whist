@@ -6,10 +6,12 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 
 ## Verified progress
 
-**0.33.7** · [37 of 121 reruns avoided](../../artifacts/0.33.7/reports/diagnostics/prior-121-carry-forward.json).
+**0.33.8** · [26 of 84 reruns avoided](../../artifacts/0.33.8/reports/diagnostics/prior-84-carry-forward.json).
 
-- Release catalog · 29 isolated probes carried forward.
-- Release presentation · 8 isolated probes carried forward.
+| ID | Result | Evidence |
+|---|---|---|
+| AND-02 | Accessible bounds at five seats, EN, 130% text. 142×113 px on entry, 142×261 px after scrolling. | [Receipt](../../artifacts/0.33.8/reports/diagnostics/and-02/receipt.json) |
+| RAG-21 | The modified stage log was refused before evaluation. Final replay dispatched 0 stages. | [Receipt](../../artifacts/0.33.8/reports/diagnostics/rag/interruption-control.json) |
 
 ## Active registers
 
