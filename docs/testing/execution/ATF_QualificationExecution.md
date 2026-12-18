@@ -267,8 +267,9 @@ După reluarea completă, `--publish-completion` publică atomic `completed-repl
 <details>
 <summary><strong>Controale — intrări fixate și recuperarea proceselor</strong></summary>
 
-- Rularea fixează HEAD-ul checkout-ului curat, `origin/main` și `origin/main_RO`, octeții lansatorului și ai pilotului, inventarul candidatului și al surselor, planul, versiunea Node și comanda Maven. O cale Maven absolută fixează și hash-ul executabilului. Fixează și observația GitHub, dacă este furnizată.
+- Rularea fixează HEAD-ul checkout-ului curat, `origin/main` și `origin/main_RO`, hash-ul rutei de citire `origin`, octeții lansatorului și ai pilotului, inventarul candidatului și al surselor, planul, versiunea Node și comanda Maven. O cale Maven absolută fixează și hash-ul executabilului. Fixează și observația GitHub, dacă este furnizată.
 - Supervizorul obține o blocare exclusivă `FileShare.None` pe `execution.lock` și se alătură unui obiect Job Windows cu nume înainte să lanseze procesul de lucru. Windows eliberează blocarea când proprietarul iese. O lansare concurentă așteaptă puțin eliberarea blocării.
+- Configurează `origin` către gateway-ul care expune ediția RO pregătită înainte de prima etapă. Dacă ruta se schimbă, o reluare respinge recipisele înainte să lanseze etape.
 - După o oprire forțată, folosiți `--resume` cu rularea respectivă și intrările fixate. O recipisă lipsă din mijlocul lanțului, o intrare schimbată, un jurnal sau un verdict alterat opresc recuperarea înainte de orice comandă rămasă.
 - La o comparație cu arhiva, păstrați verdictul și marcajele de timp originale. O evaluare curentă poate semnala un blocaj dacă dovezile GitHub sau Android au expirat.
 

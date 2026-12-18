@@ -6627,3 +6627,62 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>0.33.5 documentation fixtures and release route</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0335-INVENTORY-RAG-EN
+    status: VERIFIED
+    base: 87cc2ebaebb4fc9344cfa0295a6e7eb7c852a08a
+    expires: 2027-01-15
+    reason: Bind isolated documentation fixtures, the reviewed remote route and Android version-only candidate.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+      negative:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - atf-tests/tools/plan-published-repair.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+      - whist-lab-app/app/build.gradle
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WHIST-0335-INVENTORY-RAG-RO
+    status: VERIFIED
+    base: 78fc46ef59399ee19293f1fe3ae17af1e9849125
+    expires: 2027-01-15
+    reason: Bind isolated documentation fixtures, the reviewed remote route and Android version-only candidate.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification,ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary,ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary
+        - atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification
+      negative:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - atf-tests/tools/plan-published-repair.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+      - whist-lab-app/app/build.gradle
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>
