@@ -76,7 +76,7 @@ async function inventory(root) {
     }
   };
   await Promise.all(Array.from({ length: Math.min(files.length, 8) }, hashEntries));
-  return sha256Of(JSON.stringify(rows));
+  return rows;
 }
 
 async function git(project, args) {
@@ -106,11 +106,18 @@ export async function releaseRecoveryInputs(options) {
     return observed;
   }));
   const maven = options.maven ?? 'mvn';
-  const [candidateSha256, sourceSha256, manifestSha256, planSha256, retentionSha256, launcherSha256, mavenSha256] = await Promise.all([
-    inventory(candidate), inventory(source), hashFile(join(candidate, manifestName)), hashFile(plan),
+  const planInCandidate = inside(candidate, plan);
+  const [candidateFiles, sourceFiles, externalPlanSha256, retentionSha256, launcherSha256, mavenSha256] = await Promise.all([
+    inventory(candidate), inventory(source), planInCandidate ? null : hashFile(plan),
     retention ? hashFile(retention) : null, hashFile(join(project, stageScript)),
     isAbsolute(maven) ? hashFile(maven) : null
   ]);
+  const candidateDigests = new Map(candidateFiles);
+  const manifestSha256 = candidateDigests.get(manifestName);
+  const planSha256 = planInCandidate ? candidateDigests.get(relative(candidate, plan).split(sep).join('/')) : externalPlanSha256;
+  if (!manifestSha256 || !planSha256) throw new Error('RELEASE_RECOVERY_INVENTORY_MEMBER');
+  const candidateSha256 = sha256Of(JSON.stringify(candidateFiles));
+  const sourceSha256 = sha256Of(JSON.stringify(sourceFiles));
   const binding = { project, candidate, source, plan, retention: retention ?? null, projectCommit, projectRefs,
     candidateSha256, sourceSha256, manifestSha256, planSha256, retentionSha256, launcherSha256, pilot,
     nodeVersion: process.version, maven, mavenSha256 };
