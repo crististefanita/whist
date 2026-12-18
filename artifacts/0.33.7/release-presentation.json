@@ -1,0 +1,10 @@
+{
+  "version": "0.33.7",
+  "mode": "changes",
+  "previousVersion": "0.33.6",
+  "points": [
+    "Preserve isolated release catalog fixtures during rotation.",
+    "Preserve isolated release presentation fixtures and surface verified progress in the feedback index."
+  ],
+  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.33.7/reports/README.md"
+}
