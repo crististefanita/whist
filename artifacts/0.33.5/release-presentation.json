@@ -6,5 +6,5 @@
     "Preserve isolated document-anchor and ownership fixtures during catalog rotation.",
     "Bind LangGraph recovery receipts to the resolved origin route."
   ],
-  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.33.5/reports/README.md"
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/dc98559939ccd1815ea9c955ac5657d0ef8f654b/artifacts/0.33.5/reports/README.md"
 }
