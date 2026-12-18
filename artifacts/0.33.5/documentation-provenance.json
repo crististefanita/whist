@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "kind": "RELEASE_DOCUMENTATION_PROVENANCE",
+  "sourceCommit": "a6d69ef292ab4e202cf9640dbf75ef7e0ead2918",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 590,
+      "sha256": "ffd773f022fd404c2f1af5551a120756acaf5f13b66a901e2736b76a67a95bd2"
+    },
+    {
+      "path": "release-notes.md",
+      "bytes": 661,
+      "sha256": "9fb7cc82c986b2515a0d678b09f9d04521c8d50abbad7d2b1ee3ee6004e06b95"
+    },
+    {
+      "path": "reports/README.md",
+      "bytes": 3650,
+      "sha256": "4af62cfb599331722d7c0352313fcb9f1499daa7841b9a2da2b579a6687ccdb9"
+    }
+  ]
+}

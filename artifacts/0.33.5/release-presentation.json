@@ -1,0 +1,10 @@
+{
+  "version": "0.33.5",
+  "mode": "changes",
+  "previousVersion": "0.33.4",
+  "points": [
+    "Preserve isolated document-anchor and ownership fixtures during catalog rotation.",
+    "Bind LangGraph recovery receipts to the resolved origin route."
+  ],
+  "evidenceUrl": "https://github.com/crististefanita/whist/blob/dc98559939ccd1815ea9c955ac5657d0ef8f654b/artifacts/0.33.5/reports/README.md"
+}
