@@ -41,7 +41,7 @@ The table lists remaining criteria in score order. The current delivery record a
 | WEB-16 | P1 | 90 | Qualify native-calibrated sizing and APK/Chrome continuity on the same Android device, with visible widget diagnostics. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Qualify remaining headers, player boxes, notifications and Unicode name input in consumer APKs. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
-| RAG-21 | P2 | 84 | Verify LangGraph recovery after interruptions and adoption thresholds on representative hosts. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
+| RAG-21 | P2 | 84 | Compare LangGraph recovery and adoption thresholds on representative hosts for ready and blocked dossiers. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
 | WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 
 ## Change ownership

@@ -48,6 +48,7 @@ public final class GameScreen {
     private GameTablePanel currentTable;
     private ScrollView tableViewport;
     private int viewportHand;
+    private boolean manualHandRevealed;
     private Runnable cancelFirstDraw = () -> { };
     private ro.whistlab.app.observation.WhistSurfaceObservation observation;
 
@@ -100,6 +101,7 @@ public final class GameScreen {
         currentTable = table;
         page.addView(table, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        if (humanTurn && !manualHandRevealed) revealInitialManualHand(tableViewport, table);
         if (pauseActive && startCollection != null) attachAtFirstDraw(table, startCollection, resized);
         observe(page, state);
     }
@@ -110,8 +112,9 @@ public final class GameScreen {
     }
 
     private LinearLayout tablePage(int handNumber) {
-        int scrollY = tableViewport == null ? 0 : retainedScrollY(viewportHand, handNumber,
-                tableViewport.getScrollY(), tableViewport.isAttachedToWindow());
+        boolean attached = tableViewport != null && tableViewport.isAttachedToWindow();
+        int scrollY = attached ? retainedScrollY(viewportHand, handNumber, tableViewport.getScrollY(), true) : 0;
+        if (!attached || viewportHand != handNumber) manualHandRevealed = false;
         LinearLayout root = views.gamePage();
         var scroll = new ScrollView(activity);
         scroll.setFillViewport(true);
@@ -137,6 +140,25 @@ public final class GameScreen {
 
     static int retainedScrollY(int previousHand, int currentHand, int offset, boolean viewportAttached) {
         return viewportAttached && previousHand == currentHand ? offset : 0;
+    }
+
+    private void revealInitialManualHand(ScrollView viewport, GameTablePanel table) {
+        viewport.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override public void onLayoutChange(View view, int left, int top, int right, int bottom,
+                    int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                view.removeOnLayoutChangeListener(this);
+                if (tableViewport != viewport || currentTable != table) return;
+                int visibleHeight = viewport.getHeight() - viewport.getPaddingTop() - viewport.getPaddingBottom();
+                int handBottom = table.getTop() + table.privateHandBottom();
+                int offset = initialManualHandOffset(viewport.getScrollY(), visibleHeight, handBottom);
+                if (offset > viewport.getScrollY()) viewport.scrollTo(0, offset);
+                manualHandRevealed = true;
+            }
+        });
+    }
+
+    static int initialManualHandOffset(int offset, int visibleHeight, int handBottom) {
+        return Math.max(offset, handBottom - visibleHeight);
     }
 
     private void attachAtFirstDraw(GameTablePanel table, LongSupplier startCollection, Runnable resized) {

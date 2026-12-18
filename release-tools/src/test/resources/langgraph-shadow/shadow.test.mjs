@@ -97,10 +97,25 @@ for (const [verdict, exitCode] of [['READY_FOR_HUMAN_REVIEW', 0], ['BLOCKED', 2]
       await assert.rejects(executeReleaseFlow({ ...options, deterministic: !options.deterministic, resume: true }),
         /belongs to different inputs/);
       assert.deepEqual(commands, stages.slice(0, 1));
+      const firstReplay = await executeReleaseFlow({ ...options, resume: true, stopAfter: stages[0] });
+      assert.equal(firstReplay.status, 'PAUSED');
+      assert.deepEqual(firstReplay.reused, [stages[0]]);
+      assert.deepEqual(firstReplay.executed, []);
+      assert.deepEqual(firstReplay.receipts, first.receipts);
+      assert.deepEqual(verified.splice(0), [stages[0]]);
       const second = await executeReleaseFlow({ ...options, resume: true, stopAfter: stages[1] });
       assert.deepEqual(verified.splice(0), stages.slice(0, 2));
       assert.equal(first.receipts[0].sha256, second.receipts[0].sha256);
       assert.deepEqual(second.executed, stages.slice(1, 2));
+      const secondReplay = await executeReleaseFlow({ ...options, resume: true, stopAfter: stages[1] });
+      assert.equal(secondReplay.status, 'PAUSED');
+      assert.equal(secondReplay.verdict, verdict);
+      assert.deepEqual(secondReplay.executed, []);
+      assert.deepEqual(secondReplay.receipts, second.receipts);
+      assert.deepEqual(verified.splice(0), stages.slice(0, 2));
+      await assert.rejects(executeReleaseFlow({ ...options, resume: true, stopAfter: stages[0] }),
+        /RELEASE_RECOVERY_STOP_ALREADY_ACCEPTED/);
+      assert.deepEqual(verified.splice(0), []);
       const third = await executeReleaseFlow({ ...options, resume: true });
       assert.deepEqual(verified.splice(0), stages);
       assert.deepEqual(third.executed, stages.slice(2));

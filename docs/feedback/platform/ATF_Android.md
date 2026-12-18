@@ -98,6 +98,8 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 
 ## AND-02 · A 17-card hand on a compact screen
 
+At the first manual turn, check the full face before any gesture. Compare the same card after scrolling. Redrawing the same hand preserves the player’s scroll position.
+
 - Check the full face in the first viewport, scroll access to every card and a complete five-seat trick independently. Keep paired captures across actor changes. [Display contract](../../testing/reporting/ATF_Display.md)
 
 ## Android scenario stability

@@ -50,6 +50,7 @@ public final class GameTablePanel extends LinearLayout {
     private final GameSession.Snapshot state;
     private final WhistUiText copy;
     private final ViewGroup tableBoard;
+    private final View privateHand;
     private final boolean bidding;
     private final WhistTableContent.Turn turn;
     private final boolean collecting;
@@ -175,8 +176,11 @@ public final class GameTablePanel extends LinearLayout {
         LayoutParams handParams = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 TableLayoutMetrics.privateHandHeightPx(getResources().getDisplayMetrics().density));
         handParams.gravity = Gravity.CENTER_HORIZONTAL;
-        addView(buildHand(), handParams);
+        privateHand = buildHand();
+        addView(privateHand, handParams);
     }
+
+    public int privateHandBottom() { return privateHand.getBottom(); }
 
     private ViewGroup buildRoundTable() {
         int tableWidthDp = Math.min(availableContentWidthDp(), 760);

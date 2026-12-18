@@ -92,7 +92,7 @@ export async function executeReleaseFlow({ root, binding, resume = false, stopAf
   }
   const reused = receipts.map(row => row.stage);
   const end = stopAfter === undefined ? stages.length : stages.indexOf(stopAfter) + 1;
-  if (stopAfter && end <= reused.length) throw new Error('RELEASE_RECOVERY_STOP_ALREADY_ACCEPTED');
+  if (stopAfter && end < reused.length) throw new Error('RELEASE_RECOVERY_STOP_ALREADY_ACCEPTED');
   const pending = stages.slice(reused.length, end);
   if (publishCompletion && pending.length) throw new Error('RELEASE_RECOVERY_COMPLETION_REQUIRES_REPLAY');
   // Refuse a broken receipt chain before opening any externally referenced evidence.

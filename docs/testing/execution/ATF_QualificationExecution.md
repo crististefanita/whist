@@ -207,7 +207,7 @@ flowchart LR
 | --- | --- |
 | `0` | Java admitted `READY_FOR_HUMAN_REVIEW`. |
 | `2` | Java admitted `BLOCKED`. |
-| `75` | `--stop-after` paused after saving the requested receipt at `admit-evidence` or `evaluate`. |
+| `75` | The pause at `admit-evidence` or `evaluate` is sealed. Resuming at that boundary revalidates the prefix with zero dispatches. |
 | `1` | The run was refused or a stage command failed. |
 
 **Expired GitHub observation.** For a ready verdict that includes `GITHUB_RETENTION`, resume checks the observation deadline again. [Collect a fresh observation](../ATF_ReleaseQualification.md#retention-on-github-after-publication) and start a new external run if it expires. The observation file is part of the original run’s input binding.
