@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "currentVersion": "0.33.5",
+  "currentVersion": "0.33.6",
   "versions": [
-    "0.33.5",
-    "0.33.4"
+    "0.33.6",
+    "0.33.5"
   ],
   "webDossier": "WEB/index.json",
   "libraryAdoptions": [
