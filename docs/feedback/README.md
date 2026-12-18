@@ -4,6 +4,13 @@
 
 Open priorities and closure criteria. [Current release dossier](../../artifacts/README.md)
 
+## Verified progress
+
+**0.33.6** · [102 of 223 reruns avoided](../../artifacts/0.33.6/reports/diagnostics/prior-223-carry-forward.json).
+
+- Isolated Git probes · test inputs were declared separately from the catalog.
+- Launcher probes · captures were retained when declared inputs stayed identical.
+
 ## Active registers
 
 | Area | Ownership and criteria |

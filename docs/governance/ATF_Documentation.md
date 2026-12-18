@@ -56,7 +56,7 @@ A completed backlog has no minimum row quota. Declare a fully empty register wit
 
 Close the criterion when the expected behavior and relevant rejection cases meet the declared level on the identified source. Keep any open criteria in their owning register.
 
-Keep version summaries in the release dossier. The feedback pages show remaining criteria and fold source-bound test declarations so their evidence can still be admitted.
+The feedback index shows verified progress from the latest delivery and links to the dossier with results. Feedback pages show the remaining criteria and fold source-bound test declarations.
 
 ## Single contract and explicit stage
 
