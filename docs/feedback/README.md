@@ -6,10 +6,12 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 
 ## Progres verificat
 
-**0.33.7** · [37 din 121 de reluări evitate](../../artifacts/0.33.7/reports/diagnostics/prior-121-carry-forward.json).
+**0.33.8** · [26 din 84 de reluări evitate](../../artifacts/0.33.8/reports/diagnostics/prior-84-carry-forward.json).
 
-- Catalog de livrare · 29 probe izolate preluate.
-- Prezentarea livrării · 8 probe izolate preluate.
+| ID | Rezultat | Dovadă |
+|---|---|---|
+| AND-02 | Zona accesibilă la 5 locuri, EN, text 130%. 142×113 px la intrare, 142×261 px după derulare. | [Recipisă](../../artifacts/0.33.8/reports/diagnostics/and-02/receipt.json) |
+| RAG-21 | Jurnalul alterat a fost respins înainte de evaluare. Reluarea finală a lansat 0 etape. | [Recipisă](../../artifacts/0.33.8/reports/diagnostics/rag/interruption-control.json) |
 
 ## Registre active
 

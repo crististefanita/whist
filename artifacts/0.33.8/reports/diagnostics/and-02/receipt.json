@@ -1,0 +1,52 @@
+{
+  "status": "OBSERVED",
+  "version": "0.33.8",
+  "apkSha256": "a135fed7565bb9a2f1b109edb0c65cfc1c71f04e0ab3fee4ce4e736658eb342b",
+  "environment": {
+    "api": 28,
+    "displayProfile": "720x1280@360"
+  },
+  "probe": "AND-02",
+  "observation": {
+    "status": "OBSERVED",
+    "language": "EN",
+    "seats": 5,
+    "fontScale": 1.3,
+    "firstCard": [
+      289,
+      1054,
+      431,
+      1167
+    ],
+    "scrolledCard": [
+      289,
+      906,
+      431,
+      1167
+    ],
+    "firstHandViewport": [
+      45,
+      1054,
+      675,
+      1167
+    ],
+    "revealedHeightPx": 148,
+    "firstViewportClippingDemonstrated": true,
+    "evidence": [
+      {
+        "xml": "compact-face-5-EN-first.xml",
+        "png": "compact-face-5-EN-first.png",
+        "xmlSha256": "de38948d1da92ae2de46f60a73c49e200226202cbb9870c85cbfa5361dc72281",
+        "pngSha256": "2fa7c41c2ecfa907bb71aecb10940063455fe8d47b82e3436232240e3bbe7bf9"
+      },
+      {
+        "xml": "compact-face-5-EN-scroll.xml",
+        "png": "compact-face-5-EN-scroll.png",
+        "xmlSha256": "3f4f9f112dd62bba36fd76fabc02a299be4f7a355d83eb766392ea6ad9765a2f",
+        "pngSha256": "1efd85a7c1235a869f1b3a57ec290bb970a71a28ad06b940f6897f257aa48bf6"
+      }
+    ]
+  },
+  "runnerSha256": "9ee90bcbc93c317bc1f7b8854988d07530626081c13f50ae71c938fbc51e1a8c",
+  "cleanupSha256": "c0680ff42a14c2a3e12c2cae15ec0be031142dd09a1d3491c6d739e480d333d5"
+}

@@ -1,0 +1,16 @@
+{
+  "baseline": "0.33.7",
+  "candidate": "0.33.8",
+  "status": "PASS",
+  "inputs": 1312,
+  "compilerScopeSha256": "22213377947f7ab8829ef8a17a328a71b436e9bb00bbe0b695c638db6cb3b563",
+  "previousFingerprint": "04aa04bf9a0344d3c5790118515723eb0a18f6aa3bd0428065058af2b3e59f65",
+  "candidateFingerprint": "9bb3db7f985ae71e798765cf493c5d160adfd90454889049dc3039b42a1292b5",
+  "changed": [
+    {
+      "path": "whist-lab-app/app/build.gradle",
+      "previousSha256": "3d752f1d4326c8ba2edfc58d3d65f72340a5de2f4aa77137ba806365245e7c70",
+      "candidateSha256": "d0d1cd123e464785e72b79ea0ba37fd383700edb13550fbcec91d9b41197ec46"
+    }
+  ]
+}
