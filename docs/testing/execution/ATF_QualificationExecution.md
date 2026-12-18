@@ -267,8 +267,9 @@ After a completed replay, `--publish-completion` publishes `completed-replay.jso
 <details>
 <summary><strong>Controls — pinned inputs and process recovery</strong></summary>
 
-- The run pins the clean checkout HEAD, `origin/main` and `origin/main_RO`, launcher and pilot bytes, candidate and source inventory, plan, Node version and Maven command. An absolute Maven path also pins the executable hash. A supplied GitHub observation is pinned too.
+- The run pins the clean checkout HEAD, `origin/main` and `origin/main_RO`, the `origin` fetch-route hash, launcher and pilot bytes, candidate and source inventory, plan, Node version and Maven command. An absolute Maven path also pins the executable hash. A supplied GitHub observation is pinned too.
 - The supervisor takes an exclusive `FileShare.None` lease on `execution.lock` and joins a named Windows Job Object before launching the worker. Windows releases the lease when its owner exits. A concurrent launch waits briefly for the lease.
+- Set `origin` to the gateway exposing the prepared Romanian edition before the first stage. A route change makes a resume reject the receipts before dispatching stages.
 - After forced termination, use `--resume` with that run and its pinned inputs. A receipt gap, changed input, altered log or altered verdict stops recovery before any pending stage command.
 - For an archived comparison, keep the original verdict and timestamps. Current evaluation can produce a blocker when GitHub or Android evidence is stale.
 

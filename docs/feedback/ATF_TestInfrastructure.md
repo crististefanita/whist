@@ -21,7 +21,7 @@ The [mocked ADB component](../../atf-tests/src/test/java/atf/tests/governance/do
 | Step | Remaining criterion |
 |---|---|
 | Android | Measure lease waiting, profile preparation, transport and scenario execution separately. Correlate the active window to attribute interference from another game correctly. [Android acceptance](platform/ATF_Android.md) |
-| Reports | Measure catalog reader and report-handoff work separately from dispatch of isolated recovery fixtures. [Reporting register](ATF_Reporting.md) |
+| Reports | Measure catalog observers, report handoff and any isolated fixtures still dispatched during rotation separately. [Reporting register](ATF_Reporting.md) |
 
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>

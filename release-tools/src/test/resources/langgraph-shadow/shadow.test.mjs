@@ -32,6 +32,7 @@ test('release identity binds the manifest and enclosed plan to the same candidat
     assert.equal(result.status, 0, result.stderr);
   };
   git('init', '-q');
+  git('remote', 'add', 'origin', 'https://example.invalid/prepared-editions');
   git('add', '--all');
   git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false',
     'commit', '-qm', 'Controlled release inputs');
@@ -49,6 +50,7 @@ test('release identity binds the manifest and enclosed plan to the same candidat
   const first = await binding(plan);
   assert.equal(first.manifestSha256, manifestSha256);
   assert.equal(first.planSha256, planSha256);
+  assert.equal(first.projectOriginSha256, sha256('https://example.invalid/prepared-editions'));
   assert.equal(first.candidateSha256, sha256(JSON.stringify([
     ['release-validation.json', manifestSha256],
     ['reports/qualification-plan.json', planSha256]
@@ -56,6 +58,17 @@ test('release identity binds the manifest and enclosed plan to the same candidat
   const outside = await binding(external);
   assert.equal(outside.candidateSha256, first.candidateSha256);
   assert.equal(outside.planSha256, sha256(await readFile(external)));
+  const flow = { root, binding: first, deterministic: true, stopAfter: 'admit-evidence', execute: async () => ({ exitCode: 0 }) };
+  await executeReleaseFlow(flow);
+  git('remote', 'set-url', 'origin', 'https://example.invalid/published-editions');
+  const rerouted = await binding(plan);
+  assert.equal(rerouted.projectCommit, first.projectCommit);
+  assert.equal(rerouted.projectRefs, first.projectRefs);
+  assert.notEqual(rerouted.projectOriginSha256, first.projectOriginSha256);
+  await assert.rejects(executeReleaseFlow({ ...flow, resume: true, binding: rerouted, stopAfter: undefined,
+    execute: async () => assert.fail('A changed origin must not dispatch any stage') }), /belongs to different inputs/);
+  git('remote', 'set-url', 'origin', 'https://example.invalid/prepared-editions');
+  assert.deepEqual(await binding(plan), first);
   await writeFile(plan, '{"plan":"changed"}');
   const changed = await binding(plan);
   assert.notEqual(changed.candidateSha256, first.candidateSha256);

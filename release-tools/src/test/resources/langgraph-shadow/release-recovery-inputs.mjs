@@ -100,6 +100,8 @@ export async function releaseRecoveryInputs(options) {
   if (await git(project, ['status', '--porcelain=v1', '--untracked-files=normal'])) {
     throw new Error('RELEASE_RECOVERY_PROJECT_DIRTY');
   }
+  // The evaluator queries origin directly for the reviewed Romanian edition.
+  const projectOriginSha256 = sha256Of(await git(project, ['remote', 'get-url', 'origin']));
   const pilot = await Promise.all(pilotFiles.map(async name => {
     const observed = await hashFile(fileURLToPath(new URL(name, import.meta.url)));
     if (observed !== await hashFile(join(project, pilotDirectory, name))) throw new Error('RELEASE_RECOVERY_PILOT_DIFFERS');
@@ -118,7 +120,7 @@ export async function releaseRecoveryInputs(options) {
   if (!manifestSha256 || !planSha256) throw new Error('RELEASE_RECOVERY_INVENTORY_MEMBER');
   const candidateSha256 = sha256Of(JSON.stringify(candidateFiles));
   const sourceSha256 = sha256Of(JSON.stringify(sourceFiles));
-  const binding = { project, candidate, source, plan, retention: retention ?? null, projectCommit, projectRefs,
+  const binding = { project, candidate, source, plan, retention: retention ?? null, projectCommit, projectRefs, projectOriginSha256,
     candidateSha256, sourceSha256, manifestSha256, planSha256, retentionSha256, launcherSha256, pilot,
     nodeVersion: process.version, maven, mavenSha256 };
   return { ...binding, root, binding, verdict: join(root, 'verdict.json') };

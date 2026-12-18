@@ -22,7 +22,7 @@ Android Download Manager transfer and certificate checks belong to the tested re
 
 ## LangGraph shadow pilot
 
-- **RAG-21 · P2 · 84/100.** Qualify representative hosts, interruption boundaries and the production adoption thresholds.
+- **RAG-21 · P2 · 84/100.** Qualify interruption boundaries and production adoption thresholds on representative hosts.
 - Qualify additional release stages and measure the production thresholds on representative hosts. [Execution flows](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
 
 | To close | Acceptance evidence |
