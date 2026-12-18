@@ -6823,7 +6823,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>0.33.9 manual hand viewport and RAG boundary replay</strong></summary>
+<summary><strong>0.34.0 manual hand viewport and RAG boundary replay</strong></summary>
 
 ```yaml
 testChanges:
