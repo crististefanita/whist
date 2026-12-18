@@ -1,13 +1,68 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { admitEvidence, compareRecordedReuse, planRoutes } from './shadow.mjs';
 import { executeReleaseFlow } from './release-recovery.mjs';
+import { releaseRecoveryInputs } from './release-recovery-inputs.mjs';
+
+test('release identity binds the manifest and enclosed plan to the same candidate inventory', async t => {
+  const fixture = await mkdtemp(join(tmpdir(), 'whist-release-inputs-'));
+  t.after(() => rm(fixture, { recursive: true, force: true }));
+  const root = join(fixture, 'run');
+  const project = join(fixture, 'project');
+  const candidate = join(fixture, 'candidate');
+  const source = join(fixture, 'source');
+  const pilot = join(project, 'release-tools/src/test/resources/langgraph-shadow');
+  const launcher = join(project, 'release-tools/scripts/Invoke-ReleaseRag.ps1');
+  for (const dir of [root, pilot, dirname(launcher), join(candidate, 'reports'), source]) {
+    await mkdir(dir, { recursive: true });
+  }
+  for (const name of ['release-recovery.mjs', 'release-recovery-inputs.mjs', 'release-recovery-supervision.mjs',
+    'release-recovery-supervisor.ps1', 'release-recovery-job.cs', 'checkpoint.mjs', 'package-lock.json']) {
+    await copyFile(fileURLToPath(new URL(name, import.meta.url)), join(pilot, name));
+  }
+  await writeFile(launcher, 'controlled launcher');
+  const git = (...args) => {
+    const result = spawnSync('git', args, { cwd: project, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+  };
+  git('init', '-q');
+  git('add', '--all');
+  git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false',
+    'commit', '-qm', 'Controlled release inputs');
+  const manifest = join(candidate, 'release-validation.json');
+  const plan = join(candidate, 'reports/qualification-plan.json');
+  const external = join(fixture, 'external-plan.json');
+  await writeFile(manifest, '{"release":"controlled"}');
+  await writeFile(plan, '{"plan":"inside"}');
+  await writeFile(external, '{"plan":"outside"}');
+  await writeFile(join(source, 'fixture.txt'), 'controlled source');
+  const sha256 = value => createHash('sha256').update(value).digest('hex');
+  const binding = async file => (await releaseRecoveryInputs({ root, project, candidate, source, plan: file })).binding;
+  const manifestSha256 = sha256(await readFile(manifest));
+  const planSha256 = sha256(await readFile(plan));
+  const first = await binding(plan);
+  assert.equal(first.manifestSha256, manifestSha256);
+  assert.equal(first.planSha256, planSha256);
+  assert.equal(first.candidateSha256, sha256(JSON.stringify([
+    ['release-validation.json', manifestSha256],
+    ['reports/qualification-plan.json', planSha256]
+  ])));
+  const outside = await binding(external);
+  assert.equal(outside.candidateSha256, first.candidateSha256);
+  assert.equal(outside.planSha256, sha256(await readFile(external)));
+  await writeFile(plan, '{"plan":"changed"}');
+  const changed = await binding(plan);
+  assert.notEqual(changed.candidateSha256, first.candidateSha256);
+  assert.notEqual(changed.planSha256, first.planSha256);
+  await rm(manifest);
+  await assert.rejects(binding(plan), /RELEASE_RECOVERY_INVENTORY_MEMBER/);
+});
 
 for (const [verdict, exitCode] of [['READY_FOR_HUMAN_REVIEW', 0], ['BLOCKED', 2]]) {
   test(`coordinator parity preserves the ${verdict} receipt through both boundaries`, async t => {

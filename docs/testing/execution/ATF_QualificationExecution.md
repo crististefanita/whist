@@ -40,6 +40,7 @@ flowchart LR
 - Invocările corpusului citesc sursele din dependențele revizuite. Rotația indexului de artefacte păstrează capturile PASS. O schimbare la unealta corpusului sau la profilul de lucru selectează consumatorii afectați.
 - Checkpointul release-tools leagă suita de intrarea proprie în catalog. O invocare cu intrări revizuite poate păstra rezultatul PASS original. O intrare schimbată, un eșec sau lipsa reviziei selectează invocarea pentru execuție.
 - Probele controlate de inventar, CLI editorial și recuperare statică citesc implementările declarate și fixture-urile generate. Rotația catalogului păstrează capturile lor PASS. Verificările pe inventarul și catalogul live își păstrează intrările proprii.
+- Probele izolate de revizie și recuperare citesc depozite Git temporare și checkpointuri generate. Controlul copierii raportului își păstrează propriile intrări.
 
 </details>
 
@@ -187,6 +188,7 @@ flowchart LR
 - Lanțul începe la etapa 01. Fiecare recipisă leagă etapa ei, ID-ul rulării și hash-ul înregistrării precedente, pornind de la `run.json`.
 - Inițializați explicit o rădăcină externă nouă. `--resume` cere `run.json` și oprește înainte de execuție o încercare lipsă sau ștearsă. Inițializarea refuză o identitate existentă și o păstrează intactă.
 - Reluarea verifică identitatea intrărilor, jurnalele etapelor (stdout și stderr) și SHA-256 exact al fișierului `verdict.json` după admiterea etapei de evaluare.
+- Admiterea preia hash-urile manifestului și planului intern din același inventar al candidatului. Planul extern are hash propriu. Fiecare reluare recitește inventarul.
 - Lanțul calculează hash-ul acelorași octeți pe care îi validează. LangGraph pornește de la prima recipisă lipsă. Lanțul complet returnează verdictul admis fără lansarea grafului sau execuția comenzilor. O verigă lipsă sau o recipisă alterată oprește reluarea înainte de citirea dovezilor externe ale etapelor.
 - Dacă o întrerupere lasă `verdict.json` înaintea recipisei 02, reluarea păstrează acei octeți în `unadmitted-verdict-*.json` și execută evaluatorul. Recipisa 02 și hash-ul exact al verdictului guvernează reutilizarea.
 - Supervizorul Windows permite o singură reluare simultană și închide arborele anterior de procese înainte de reîncercare. Responsabilii livrării controlează execuția suitelor, semnarea, promovarea și publicarea.
