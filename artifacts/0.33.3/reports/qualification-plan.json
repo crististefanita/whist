@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "releaseVersion": "0.33.3",
+  "channel": "TEST",
+  "changeRisk": "maintenanceOrRefactor",
+  "declaredPlatforms": [
+    "android"
+  ],
+  "componentGroups": [
+    "atf-validation",
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "release-tools",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "userFlowChanged": false,
+  "scope": {
+    "baselineVersion": "0.33.2",
+    "baselineCommit": "ae7c889931b4ce9aee760b666f40bc06c2b57273",
+    "baselineFingerprint": "f9f24701ff4f86dc348787e4d5f16ef84d7e29f87da2dfd63deef5d18cadac2d",
+    "candidateFingerprint": "cc85463fd2dab19c5db14a9c00fa2137e7c8bab1c01237c2b6bbde9fd97073cc"
+  },
+  "e2e": {
+    "status": "NOT_APPLICABLE",
+    "rationale": "Android changed only in version metadata. Release-tools invocation selection and LangGraph stage verification are qualification tooling.",
+    "executionProfile": {
+      "api": 28,
+      "displayProfile": "1080x1920@440",
+      "responsiveProfiles": "720x1280@360,1080x1920@440"
+    }
+  }
+}

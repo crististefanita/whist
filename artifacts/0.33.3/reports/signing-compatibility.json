@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "upgradeCompatibility": "PASS",
+  "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+  "productionManagedKey": false,
+  "apkSha256": "58a5feae810998b8d9fb6c996fc2eeab208996217fec6152103905e57d2a6ca0",
+  "previousApkSha256": "cc34f769836e48f89430c8af9a27ca51d14e17185be25dc47bbb69b4b2b0c125",
+  "previousCertificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+  "previousVersion": "0.33.2"
+}

@@ -1,0 +1,26 @@
+{
+  "identity" : {
+    "testClass" : "TestChangeReviewComponentTest",
+    "testPackage" : "atf.tests.governance.source.changes",
+    "scenario" : "rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments(Path)",
+    "method" : "rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments",
+    "tags" : [ "component", "framework-acceptance", "offline" ]
+  },
+  "scenarioName" : "rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments [1]",
+  "inputs" : [ {
+    "name" : "JUnit invocation identity",
+    "value" : "[engine:junit-platform-suite]/[suite:atf.tests.suites.AtfComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.source.changes.TestChangeReviewComponentTest]/[method:rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments(java.nio.file.Path)]"
+  }, {
+    "name" : "JUnit display name",
+    "value" : "rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments(Path)"
+  } ],
+  "phases" : [ {
+    "phase" : "TEST_BODY",
+    "checks" : [ ],
+    "outcome" : "FAIL",
+    "diagnostic" : "java.io.IOException: Command timed out after PT30S",
+    "elapsedNanos" : 30177649500,
+    "intervals" : 1
+  } ],
+  "outcome" : "FAIL"
+}
