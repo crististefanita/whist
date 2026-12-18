@@ -23,7 +23,7 @@ Proba de transfer prin Android DownloadManager și verificarea certificatului ap
 ## Pilot LangGraph în umbră
 
 - **RAG-21 · P2 · 84/100.** Calificați punctele de întrerupere și pragurile de adoptare pe gazde reprezentative.
-- Calificați etapele suplimentare de livrare și măsurați pragurile de producție pe gazde reprezentative. [Fluxurile de execuție](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
+- Aplică matricea de acceptanță etapelor de livrare rămase. [Fluxurile de execuție](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
 
 | Pentru închidere | Dovezi de acceptare |
 | --- | --- |

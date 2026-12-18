@@ -2280,6 +2280,97 @@
         "atf-tests/src/test/java/atf/tests/reporting/**",
         "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java"
       ]
+    },
+    {
+      "owner": "atf.tests.governance.source.changes.TestChangeProofComponentTest",
+      "methods": [
+        "admissionUsesTheSameProofVerdictAndDiagnosticsAsFinalGovernance",
+        "admissionRechecksChangedSourcesAndSeparatesProofGeneration",
+        "proofMatchesExactGitReviewAndDeclaredCases",
+        "proofFromAnotherCommitCannotBeReused",
+        "requiredProofsIncludeEveryVerifiedControlOfTheCommittedDiff",
+        "proofWithoutPassingNegativeControlIsRefused",
+        "proofRequiresTheSameIdentityAndReportBytes",
+        "verifiedControlNeedsProofAndCleanCommittedInputs",
+        "generatedIgnoredOutputsDoNotInvalidateProofButIgnoredProtectedSourcesDo"
+      ],
+      "inputs": [
+        "pom.xml",
+        "atf-tests/pom.xml",
+        "atf-test-android/pom.xml",
+        "lib/**",
+        "atf-tests/src/main/java/**",
+        "atf-tests/src/test/resources/**",
+        "atf-test-android/src/main/java/**",
+        "atf-tests/src/test/java/atf/tests/reporting/**",
+        "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGitFixture.java",
+        "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java"
+      ]
+    },
+    {
+      "owner": "atf.tests.governance.source.changes.TestChangeEditorialProofComponentTest",
+      "methods": [
+        "editorialDescendantsPreserveOriginalProofBytesAndExposeProvenance",
+        "executableInputsControlsAndRevertedCodeCannotReuseEditorialProofs",
+        "unrelatedAndMergedHistoriesDoNotAcquireOriginalProofProvenance",
+        "dirtyInputsExecutableModesAndTamperedOriginalEvidenceRemainBlocked"
+      ],
+      "inputs": [
+        "pom.xml",
+        "atf-tests/pom.xml",
+        "atf-test-android/pom.xml",
+        "lib/**",
+        "atf-tests/src/main/java/**",
+        "atf-tests/src/test/resources/**",
+        "atf-test-android/src/main/java/**",
+        "atf-tests/src/test/java/atf/tests/reporting/**",
+        "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGitFixture.java",
+        "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java"
+      ]
+    },
+    {
+      "owner": "atf.tests.governance.documentation.release.rag.scope.QualificationLauncherComponentTest",
+      "methods": [
+        "metadataDefectsStopBothLaunchersBeforeCopyCacheOrMaven",
+        "governanceAdmissionPrecedesMavenAndComponentSelectionRejectsUnknownGroupsBeforeStaging",
+        "invalidTestChangeProofStopsBothLaunchersBeforeCopyOrMaven",
+        "unsupportedProofSelectorsStopBothLaunchersBeforeCopyCacheOrMaven",
+        "anInvalidArtifactStopsTheRealLauncherBeforeMaven",
+        "aBuildEditAfterPlanningStopsBothLaunchers",
+        "governancePassesWithAnIsolatedRootAndThePinnedInputManifest",
+        "aMissingConfiguredEvidenceRootIsReadyBeforeTheMavenChildStarts",
+        "anEvidenceRootInsideTheCheckoutStopsBeforeMavenOrStaging",
+        "governanceLauncherAllowsTheBoundedRagSuiteAndRejectsUnknownSelectorsBeforeStaging",
+        "checkoutTmpStopsBothLaunchersBeforeStagingOrMaven",
+        "aJunctionInTempCannotHideAGitWorktree",
+        "driftInReleaseEvidenceInvalidatesAnOtherwisePassingRun"
+      ],
+      "inputs": [
+        "pom.xml",
+        "atf-tests/pom.xml",
+        "atf-test-android/pom.xml",
+        "lib/**",
+        "atf-tests/src/main/java/**",
+        "atf-tests/src/test/resources/**",
+        "atf-test-android/src/main/java/**",
+        "atf-tests/src/test/java/atf/tests/reporting/**",
+        "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeGitFixture.java",
+        "atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java",
+        "scripts/**",
+        "atf-tests/tools/**",
+        "release-tools/config/**",
+        "whist-lab-app/gradlew.bat",
+        "whist-lab-app/gradle/wrapper/**",
+        "config/atf-component-collections.json",
+        "config/atf-component-dependencies.json",
+        "config/atf-component-reader-seals.json",
+        "config/atf-governance-policy.json",
+        "config/atf-test-suites.json",
+        "config/gradle-app-collections.properties",
+        "config/launcher-fixture-profile.json",
+        "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java",
+        "atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/launcher/LauncherFailureLog.java"
+      ]
     }
   ],
   "governanceAdoption": "ewogICJzY2hlbWEiOiAiYXRmLmdvdmVybmFuY2UubGVnZW5kLW1hcmt1cC52MSIsCiAgInBhY2thZ2UiOiB7CiAgICAiY29vcmRpbmF0ZSI6ICJhdGYuYXBpOmF0Zi1nb3Zlcm5hbmNlLWtpdDoxLjAuMC1nMjAiLAogICAgImphciI6ICJsaWIvYXRmLWdvdmVybmFuY2Uta2l0LTEuMC4wLWcyMC5qYXIiLAogICAgInBvbSI6ICJsaWIvYXRmLWdvdmVybmFuY2Uta2l0LTEuMC4wLWcyMC5wb20iLAogICAgImphclNoYTI1NiI6ICIwYzk3OGZmNTY2OWE5ZmE1ZmIwM2JhNzNmOGJmYjZhZGU3MjA1NTdlOThmNDAwMjkxMzNhNGE1YzJhNDI5ZjQ2IiwKICAgICJwb21TaGEyNTYiOiAiZDlmMjAzZTBhZTgyNTM0ZDc5MDY1ZThjMWY1YzBiMzEwZTg1MjRhNTFmZjNiYzI4MjlhNjcxZTFkOWM2NTFmZCIKICB9LAogICJlZGl0aW9ucyI6IHsKICAgICJtYWluIjogewogICAgICAicmV2aXNpb24iOiAiYmFjOWMzZWU4ZDQ1NDFmMTNiMTQ2ZmVjOGUwNzMzMTI4ZTdiMGI4YSIsCiAgICAgICJzZWxlY3RvciI6ICJEb2N1bWVudGF0aW9uTGVnZW5kUnVsZXNVbml0VGVzdCxEb2N1bWVudGF0aW9uRGlhZ3JhbUdvdmVybmFuY2VUZXN0LEdvdmVybmFuY2VMaWJyYXJ5QWRvcHRpb25UZXN0I2xvYWRlZFB1YmxpY2F0aW9uQW5kSGlzdG9yaWNhbENvcmVQaW5NYXRjaFBoeXNpY2FsUHJvdmVuYW5jZStuYXRpdmVXcmFwcGVyUHJlc2VydmVzU2hhcmVkRGlhZ25vc3RpY3NBbmRBY2NlcHRzVGhlUmVwYWlyLFRlc3RDaGFuZ2VHb3Zlcm5hbmNlVGVzdCIsCiAgICAgICJzdWl0ZXMiOiBbCiAgICAgICAgewogICAgICAgICAgInN1aXRlIjogImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uZGlhZ3JhbS5Eb2N1bWVudGF0aW9uTGVnZW5kUnVsZXNVbml0VGVzdCIsCiAgICAgICAgICAiY2FzZXMiOiAyNiwKICAgICAgICAgICJvcmlnaW5hbFhtbFNoYTI1NiI6ICJlMDY2MWYzOGZjYzlhZjRjYWVjNTFkZTRmMTljMDE0OTk2Y2EyNjkyZjNiZGM4Yzg1ODM5MjkxNmFhMDFmODY3IgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgInN1aXRlIjogImF0Zi50ZXN0cy5nb3Zlcm5hbmNlLmRvY3VtZW50YXRpb24uRG9jdW1lbnRhdGlvbkRpYWdyYW1Hb3Zlcm5hbmNlVGVzdCIsCiAgICAgICAgICAiY2FzZXMiOiAyLAogICAgICAgICAgIm9yaWdpbmFsWG1sU2hhMjU2IjogIjVhN2MwYTA3ZDkzNDhhMzk5MTNjMjAxZjk3NDQxODZhYWU5MGRmYTZkY2ZlNzI4MzY0YTg2MjQ2ZjA4MjRlMDIiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic3VpdGUiOiAiYXRmLnRlc3RzLmdvdmVybmFuY2UubGlicmFyeS5Hb3Zlcm5hbmNlTGlicmFyeUFkb3B0aW9uVGVzdCIsCiAgICAgICAgICAiY2FzZXMiOiAyLAogICAgICAgICAgIm9yaWdpbmFsWG1sU2hhMjU2IjogImY5ZmU2ZTVmNWExMTBmMzk4MGU5ZmI3OWNkMGU3NThhMjkxMTIzYmQ4NTI4OTllMmM1OWU4NWJiODZkYjVlNzAiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic3VpdGUiOiAiYXRmLnRlc3RzLmdvdmVybmFuY2Uuc291cmNlLmNoYW5nZXMuVGVzdENoYW5nZUdvdmVybmFuY2VUZXN0IiwKICAgICAgICAgICJjYXNlcyI6IDEsCiAgICAgICAgICAib3JpZ2luYWxYbWxTaGEyNTYiOiAiMWUyZGY3Njg1ZmFlNzY4MGJlMjNmYWI5MmRhMDc4ZjdjMTQzOTRmYmFhZjRkODZjZDU2OGFiNTJmMWRkMjI4OSIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJjYXNlcyI6IDMxCiAgICB9LAogICAgIm1haW5fUk8iOiB7CiAgICAgICJyZXZpc2lvbiI6ICI4OGNjMWI4NTI1YTI3OTdmNjIwOTY4OGRmYTI2NGQ3Yjk5ZGRjNmNjIiwKICAgICAgInNlbGVjdG9yIjogIkRvY3VtZW50YXRpb25MZWdlbmRSdWxlc1VuaXRUZXN0LERvY3VtZW50YXRpb25EaWFncmFtR292ZXJuYW5jZVRlc3QsR292ZXJuYW5jZUxpYnJhcnlBZG9wdGlvblRlc3QjbG9hZGVkUHVibGljYXRpb25BbmRIaXN0b3JpY2FsQ29yZVBpbk1hdGNoUGh5c2ljYWxQcm92ZW5hbmNlK25hdGl2ZVdyYXBwZXJQcmVzZXJ2ZXNTaGFyZWREaWFnbm9zdGljc0FuZEFjY2VwdHNUaGVSZXBhaXIsVGVzdENoYW5nZUdvdmVybmFuY2VUZXN0IiwKICAgICAgInN1aXRlcyI6IFsKICAgICAgICB7CiAgICAgICAgICAic3VpdGUiOiAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5kaWFncmFtLkRvY3VtZW50YXRpb25MZWdlbmRSdWxlc1VuaXRUZXN0IiwKICAgICAgICAgICJjYXNlcyI6IDI2LAogICAgICAgICAgIm9yaWdpbmFsWG1sU2hhMjU2IjogIjFhZmZlNDI5MDRmZDIzNWRjNDA5NjM3MWU5ZGRkYTA1YTQxNjdhOGJhNWY2MGMzMTA0Nzg2ODNkOTUyN2Y3Y2IiCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAic3VpdGUiOiAiYXRmLnRlc3RzLmdvdmVybmFuY2UuZG9jdW1lbnRhdGlvbi5Eb2N1bWVudGF0aW9uRGlhZ3JhbUdvdmVybmFuY2VUZXN0IiwKICAgICAgICAgICJjYXNlcyI6IDIsCiAgICAgICAgICAib3JpZ2luYWxYbWxTaGEyNTYiOiAiMzM5NzM0MWNmM2Y5OGI3MjNlMDBmYmEwMWU2ZWFkMzE0NDdkNTg3YmM1ODhlNWVhMGZmMjgwNjRmNGFlMDRmOSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJzdWl0ZSI6ICJhdGYudGVzdHMuZ292ZXJuYW5jZS5saWJyYXJ5LkdvdmVybmFuY2VMaWJyYXJ5QWRvcHRpb25UZXN0IiwKICAgICAgICAgICJjYXNlcyI6IDIsCiAgICAgICAgICAib3JpZ2luYWxYbWxTaGEyNTYiOiAiMThiNDVmZWQxZTQxNmNmNmQ3NzM0Y2Q1MTU3NzU0NTMyZGVkZjEyNjhjZDM1MTRkMTAzOGY5YjFiZTliZjdlYiIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJzdWl0ZSI6ICJhdGYudGVzdHMuZ292ZXJuYW5jZS5zb3VyY2UuY2hhbmdlcy5UZXN0Q2hhbmdlR292ZXJuYW5jZVRlc3QiLAogICAgICAgICAgImNhc2VzIjogMSwKICAgICAgICAgICJvcmlnaW5hbFhtbFNoYTI1NiI6ICIzMWQ3ODBkNDkyMDhjYTgwNTc3Zjc4YzI1ZWY5ODQ0ZGQ0MzkwNzhkZGI2NDAzYjFkZDc1OTJkZmE0OTE2ZDk0IgogICAgICAgIH0KICAgICAgXSwKICAgICAgImNhc2VzIjogMzEKICAgIH0KICB9Cn0K",

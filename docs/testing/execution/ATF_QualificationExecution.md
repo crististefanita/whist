@@ -12,6 +12,7 @@ Runnerul deține pregătirea izolată, preflight-ul, checkpointurile invocărilo
 |---|---|
 | Preflight pentru cititori | Verifică topologia și sigiliile candidatului înainte de planificarea invocărilor publicate. |
 | Checkpoint publicat | Admite recipisa, raportul original și identitățile capturilor. Execută observațiile afectate, eșuate sau lipsă. |
+| Probe izolate de guvernanță | Verifică sursele declarate ale probelor Git și ale lansatoarelor. Rotația catalogului selectează observatorii catalogului real. |
 | Acceptanță Android punctuală | Leagă profilurile și eșecurile de APK-ul semnat. Preia rezultatele de componentă independent de observațiile native. |
 | Execuție LangGraph completă | Verifică cele trei recipise și citește verdictul sigilat. O reluare validă execută zero etape. |
 
