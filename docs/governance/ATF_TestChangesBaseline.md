@@ -6593,7 +6593,7 @@ testChanges:
       - atf-tests/tools/catalog-repair-profile.test.mjs
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
-      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
       - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
       - whist-lab-app/app/build.gradle
       - config/atf-catalog-repair-profile.json
@@ -6618,7 +6618,7 @@ testChanges:
       - atf-tests/tools/catalog-repair-profile.test.mjs
       - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
       - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
-      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
       - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
       - whist-lab-app/app/build.gradle
       - config/atf-catalog-repair-profile.json
