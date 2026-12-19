@@ -1,0 +1,41 @@
+{
+  "baseline": "0.33.8",
+  "candidate": "0.34.0",
+  "status": "PASS",
+  "inputs": 1312,
+  "compilerScopeSha256": "22213377947f7ab8829ef8a17a328a71b436e9bb00bbe0b695c638db6cb3b563",
+  "previousFingerprint": "9bb3db7f985ae71e798765cf493c5d160adfd90454889049dc3039b42a1292b5",
+  "candidateFingerprint": "93091072f3676590dc919369488fc3c604097c7c2d44b5a301fd014e093c2830",
+  "changed": [
+    {
+      "path": "config/atf-component-reader-seals.json",
+      "previousSha256": "85613aa375d2a4a55a925877504311124c2ff8407633544cbea46ae469383bc1",
+      "candidateSha256": "2f9ed245b3191a037ffaf90c36b8595a2f35d79856bb8896bdc41160f0cb5cfc"
+    },
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+      "previousSha256": "20d808de6a9ba2eae02fa1ee111f84daff872a9a1756014af5c6ede85a89fc40",
+      "candidateSha256": "1ded91f897d43fdd3fa88cbfc60c9e11c946153c62c70cc95a308cbcfaa8bb81"
+    },
+    {
+      "path": "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs",
+      "previousSha256": "119d3905ccd0b262ae1f2088a488086693b0271f088f7dc5454005d5830e08e6",
+      "candidateSha256": "f847d7d208727b69dfbc1b669c03d29f9283e7884172e76852259a07cbef18ef"
+    },
+    {
+      "path": "whist-lab-app/app/build.gradle",
+      "previousSha256": "d0d1cd123e464785e72b79ea0ba37fd383700edb13550fbcec91d9b41197ec46",
+      "candidateSha256": "e275f8d19bb027d9076c908c4280b315e4b8dcdc9f1522a875ffe66d35a1b964"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameScreen.java",
+      "previousSha256": "e4b3a5bdf723b241781c149c82f3706dc466cc98a46087af7901e76372cb030e",
+      "candidateSha256": "b6ac4db75c63351191f995c198aa75ccd0ddcf64ec664ba5c1990f072f164da0"
+    },
+    {
+      "path": "whist-lab-app/app/src/main/java/ro/whistlab/app/table/GameTablePanel.java",
+      "previousSha256": "a9eef1a62731dcf116261f7c5ab76b7df74119ff60d0c724caff8506646638b1",
+      "candidateSha256": "36c8c6b4791bf3016979d7ea1942b0663e911cc75aeff11c14e1e1a3d857c021"
+    }
+  ]
+}

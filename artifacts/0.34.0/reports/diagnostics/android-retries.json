@@ -1,0 +1,139 @@
+{
+  "apkSha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+  "retries": [
+    {
+      "group": "responsive-ui-sanity",
+      "attempt": "e2e-responsive-ui-sanity",
+      "observed": "FAIL",
+      "cause": "ANDROID_SYSTEM_UI_ANR",
+      "flowLogSha256": "5b1880583e6502a5ebf47c2afc2a0c1fc8ddadeced9c311d365195ad7367b6b2",
+      "windowSha256": "67cc144a33c3dad08e8fc31dd49994e9a4a01bd9d1e933380ba6bfe1746100cd"
+    },
+    {
+      "group": "responsive-ui-sanity",
+      "attempt": "e2e-responsive-ui-sanity-2",
+      "observed": "FAIL",
+      "cause": "ANDROID_SYSTEM_UI_ANR",
+      "flowLogSha256": "de8a12c1c280dc20437976e8ef8b34d04e1e504615d6956569d68114507fbc66",
+      "windowSha256": "67cc144a33c3dad08e8fc31dd49994e9a4a01bd9d1e933380ba6bfe1746100cd"
+    },
+    {
+      "group": "signed-release-auto-game",
+      "attempt": "e2e-signed-release-auto-game",
+      "observed": "FAIL",
+      "cause": "ANDROID_SYSTEM_UI_ANR",
+      "flowLogSha256": "0eb08d638bb2ad80493342d89836d806cce35df041e09548983ddea834e0863c",
+      "windowSha256": "2630f1fd2d46807cc8fe936ae719702ebbf461fc6d79a0295479fd0da2a29724"
+    },
+    {
+      "group": "signed-release-auto-game",
+      "attempt": "e2e-signed-release-auto-game-4",
+      "observed": "FAIL",
+      "cause": "ANDROID_SYSTEM_UI_ANR",
+      "flowLogSha256": "21210787f9fca940c1d59a6fa39ba1885ffbf0ddbe417e94b057045072882cb8",
+      "windowSha256": "2630f1fd2d46807cc8fe936ae719702ebbf461fc6d79a0295479fd0da2a29724"
+    },
+    {
+      "group": "signed-release-bidding",
+      "attempt": "e2e-signed-release-bidding",
+      "observed": "FAIL",
+      "cause": "ANDROID_SYSTEM_UI_ANR",
+      "flowLogSha256": "ed5d670451927d9d9eab70fb8cd61dcd963f7e24b93d3d880e1b67934e83ce88",
+      "windowSha256": "2630f1fd2d46807cc8fe936ae719702ebbf461fc6d79a0295479fd0da2a29724"
+    },
+    {
+      "group": "signed-release-bidding",
+      "attempt": "e2e-signed-release-bidding-2",
+      "observed": "FAIL",
+      "cause": "ANDROID_DEVICE_HANDOFF_TIMEOUT",
+      "flowLogSha256": "b2fed596675794fa210f8666a9218c8419021995115f0f2472432d4aee16b5ca"
+    },
+    {
+      "group": "signed-release-bidding",
+      "attempt": "e2e-signed-release-bidding-3",
+      "observed": "FAIL",
+      "cause": "ANDROID_SYSTEM_UI_ANR",
+      "flowLogSha256": "0e77a0f7a2e13430114d43ed0aac00c13d3a5a27688261fcc1f6984879afd0fc",
+      "windowSha256": "2630f1fd2d46807cc8fe936ae719702ebbf461fc6d79a0295479fd0da2a29724"
+    },
+    {
+      "group": "signed-release-home-profile",
+      "attempt": "e2e-signed-release-home-profile",
+      "observed": "FAIL",
+      "cause": "ANDROID_SYSTEM_UI_ANR",
+      "flowLogSha256": "b2d8aa24135e0fb09279411191a1f4ee5829f1766d240f4a19eb7b7c67528918",
+      "windowSha256": "2630f1fd2d46807cc8fe936ae719702ebbf461fc6d79a0295479fd0da2a29724"
+    },
+    {
+      "group": "signed-release-smoke",
+      "attempt": "e2e-signed-release-smoke",
+      "observed": "FAIL",
+      "cause": "ANDROID_SYSTEM_UI_ANR",
+      "flowLogSha256": "00c910a9fe7f1c1844c9afe6d8eba36fa2898dbb29399bae6e97ebbcb92f6588",
+      "windowSha256": "2630f1fd2d46807cc8fe936ae719702ebbf461fc6d79a0295479fd0da2a29724"
+    },
+    {
+      "group": "signed-release-smoke",
+      "attempt": "e2e-signed-release-smoke-2",
+      "observed": "FAIL",
+      "cause": "ANDROID_SYSTEM_UI_ANR",
+      "flowLogSha256": "2b9ff9d48b4950f2a7ecff84029f4bb73243bc7058c2d4da54c669acfbbf9965",
+      "windowSha256": "2630f1fd2d46807cc8fe936ae719702ebbf461fc6d79a0295479fd0da2a29724"
+    }
+  ],
+  "preparationFailures": [
+    {
+      "attempt": "e2e-signed-release-auto-game-2",
+      "timingSha256": "17f95528a568b893b691ed4bcb54cb27eeeeb5c4bb4ada10911b0bb86b4b9549"
+    },
+    {
+      "attempt": "e2e-signed-release-home-profile-2",
+      "timingSha256": "9a9605ccf7297d86bdba5c96f0fec286ec393a6d7276285a8d0137a1d7133768"
+    }
+  ],
+  "interruptions": [
+    {
+      "attempt": "e2e-signed-release-auto-game-3",
+      "originalUserId": 0,
+      "receiptSha256": "446707817f5696aba5335595550c8a8f4f56fb988bf6f1ae02bb829be240e22f"
+    },
+    {
+      "attempt": "e2e-signed-release-home-profile-3",
+      "originalUserId": 0,
+      "receiptSha256": "9cd2910412c5dc8d9b0f28203c42206730050559234a399a1ec7eea3099b71d6"
+    },
+    {
+      "attempt": "e2e-signed-release-home-profile-live",
+      "originalUserId": 0,
+      "receiptSha256": "63c6bc38cd99875d4ed2e15702b936da7335e4caf54d265442185e16f59e6dce"
+    }
+  ],
+  "recovery": {
+    "status": "PASS",
+    "api": 28,
+    "ownerPreserved": true,
+    "reason": "System UI ANR before signed scenario setup",
+    "observedUtc": "2026-12-18T22:18:11.5597240+00:00"
+  },
+  "profileCleanup": {
+    "status": "PASS",
+    "observations": [
+      {
+        "status": "PASS",
+        "attempt": "e2e-signed-release-auto-game-2",
+        "testUserId": 10,
+        "originalUserId": 0,
+        "preparationFailure": "ADB command timed out after 75s: -s 127.0.0.1:5555 shell pm create-user ATFWhist-cfbfcfc9f0ff46369407e4113ba29c66",
+        "cleanupVerified": true
+      },
+      {
+        "status": "PASS",
+        "attempt": "e2e-signed-release-home-profile-2",
+        "testUserId": 12,
+        "originalUserId": 0,
+        "preparationFailure": "ADB command timed out after 75s: -s 127.0.0.1:5555 shell pm create-user ATFWhist-8b080d1771aa459f9b627f586c6e12c9",
+        "cleanupVerified": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "kind": "ATF_CANDIDATE_SOURCE_ENDINGS",
+  "status": "PASS",
+  "baselineVersion": "0.33.8",
+  "candidateVersion": "0.34.0",
+  "sourceCommit": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+  "sourceFingerprint": "3c58f14f8f5e7f81b09d359fb2cbf69798baad438eb83d74d8e86d26716c63d7",
+  "reconstruction": "GIT_WITH_EOL_RECIPE",
+  "verifiedInputs": 1759,
+  "recipeEntries": 1716,
+  "sourceProofSha256": "068506f0dc38a73735f7c7e03f1451f8c8ed972aecdd1c4eb15962624b039c9e"
+}

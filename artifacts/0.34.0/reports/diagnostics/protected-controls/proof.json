@@ -1,0 +1,25 @@
+{
+  "schemaVersion" : 1,
+  "kind" : "ATF_TEST_CHANGE_PROOF",
+  "identity" : {
+    "id" : "WHIST-0339-INVENTORY-RAG-EN",
+    "base" : "1f901db7339ca613044ee23d2b8c60746e1f8187",
+    "commit" : "113d672e52a5267e45078c3f5c16b4afe97b7094",
+    "diffSha256" : "8f79e8fc586e1cee4d63210133cf9459a28bf0b5444428c9e4d679bfb98ab6d2"
+  },
+  "positive" : [ {
+    "selector" : "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#realDependencyClosuresSelectOnlyTheirConsumers",
+    "verdict" : "PASS"
+  }, {
+    "selector" : "atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary",
+    "verdict" : "PASS"
+  }, {
+    "selector" : "atf.tests.governance.documentation.release.rag.scope.metadata.ReleaseMetadataComponentTest#metadataIsIndependentFromArtifactQualification",
+    "verdict" : "PASS"
+  } ],
+  "negative" : [ {
+    "selector" : "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification",
+    "verdict" : "PASS"
+  } ],
+  "reportSha256" : "c7914e5d7ef2a61ac60ef75804185832aa7d0ca0c6fc39d5572123dac599e0dd"
+}

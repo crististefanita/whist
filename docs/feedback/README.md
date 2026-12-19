@@ -6,12 +6,12 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 
 ## Progres verificat
 
-**0.33.8** · [26 din 84 de reluări evitate](../../artifacts/0.33.8/reports/diagnostics/prior-84-carry-forward.json).
+**0.34.0** · [18 din 58 de reluări evitate](../../artifacts/0.34.0/reports/diagnostics/prior-58-carry-forward.json).
 
 | ID | Rezultat | Dovadă |
 |---|---|---|
-| AND-02 | Zona accesibilă la 5 locuri, EN, text 130%. 142×113 px la intrare, 142×261 px după derulare. | [Recipisă](../../artifacts/0.33.8/reports/diagnostics/and-02/receipt.json) |
-| RAG-21 | Jurnalul alterat a fost respins înainte de evaluare. Reluarea finală a lansat 0 etape. | [Recipisă](../../artifacts/0.33.8/reports/diagnostics/rag/interruption-control.json) |
+| AND-02 | Fața completă este vizibilă la prima tură manuală, la 5 locuri, EN/RO și text 130%. 142×261 px la intrare și după derulare. | [Recipisă](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) |
+| RAG-21 | Ambele pauze sigilate au fost reluate cu aceleași recipise și zero etape lansate. | [Recipisă](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
 
 ## Registre active
 
@@ -34,7 +34,7 @@ Tabelul arată criteriile rămase, în ordinea scorului. Progresul ediției cure
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Califică suprafețele pereche rămase, animația intermediară și viewport-ul inițial al mâinilor dense pe iOS și Android. [Registru](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Califică perechile funcționale și de randare rămase, păstrând rolurile observațiilor și proveniența dovezilor reutilizate. [Registru](platform/ATF_iOS.md#ios-conformance-parity) |
-| AND-02 | P1 | 92 | Califică fața completă pe profil compact, levata la cinci locuri și matricea actorilor în AutoGame. [Registru](platform/ATF_Android.md#acceptanța-nativă-a-proporțiilor-și-ordinii) |
+| AND-02 | P1 | 92 | Califică levata completă la cinci locuri și matricea actorilor în AutoGame. [Registru](platform/ATF_Android.md#acceptanța-nativă-a-proporțiilor-și-ordinii) |
 | WEB-07 | P1 | 92 | Compară colectarea, istoricul, setările și Joacă din nou pe același Android, în RO/EN cu text normal și mărit. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
 | AI-01 | P1 | 91 | Calibrează inferența Hard la 2–8 cărți pe loturi noi independente; califică separat interpretarea distribuției posterioare și progresul strategic. [Registru](ATF_Ai.md#lacune-și-limite-de-calificare) |
 | RPT-03 | P1 | 90 | Califică vârfurile izolate de randare/navigare ale bibliotecii, reducerea generică a copierilor și recuperarea procesului consumator dincolo de profilul de intrare limitat. [Registru](ATF_Reporting.md#rpt-bounded-report-heap--finalizare-sigură-pentru-suite-mari) |

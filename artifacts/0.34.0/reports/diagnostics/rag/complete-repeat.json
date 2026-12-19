@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "executed": [],
+  "reused": [
+    "admit-evidence",
+    "evaluate",
+    "verify-verdict"
+  ],
+  "completionSha256": "54239cca8b927a2d03ddb20da0144ae06f5ace0fa1135591222107953207dde5"
+}

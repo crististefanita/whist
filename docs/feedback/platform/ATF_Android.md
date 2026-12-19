@@ -6,6 +6,8 @@ Motorul deține datele partidei. Aplicația Android le salvează și le afișeaz
 
 ## Acceptanța nativă a proporțiilor și ordinii
 
+**Profil compact, 0.34.0.** La prima tură manuală, fața cărții este vizibilă integral la cinci locuri, EN/RO și text 130%. [Recipisă Android](../../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json)
+
 Ghidul profilurilor de afișaj deține geometria și textul. Registrul interfeței comune deține extragerea componentelor reutilizabile. [Profiluri](../../testing/reporting/ATF_Display.md#profil-și-domeniu-de-calificare) · [Interfață comună](ATF_CardUi_Extraction.md)
 
 | Prioritate | Calificare rămasă | Criteriu de închidere |

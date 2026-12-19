@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "observations": [
+    {
+      "flow": "history-release-sanity",
+      "status": "PASS",
+      "leaseId": "785b621402704f7da3319abb5ab46e02",
+      "androidUser": 20,
+      "originalUser": 0,
+      "scope": "DISPOSABLE_SECONDARY_USER",
+      "controls": [
+        {
+          "package": "com.google.android.apps.messaging",
+          "before": "No operations.\r\nDefault mode: allow",
+          "after": "POST_NOTIFICATION: ignore"
+        }
+      ],
+      "observedUtc": "2026-12-18T21:46:45.8532940+00:00"
+    },
+    {
+      "flow": "signed-release-achievements",
+      "status": "PASS",
+      "leaseId": "99b9efe4d5264df58d1360545067cf30",
+      "androidUser": 21,
+      "originalUser": 0,
+      "scope": "DISPOSABLE_SECONDARY_USER",
+      "controls": [
+        {
+          "package": "com.google.android.apps.messaging",
+          "before": "No operations.\r\nDefault mode: allow",
+          "after": "POST_NOTIFICATION: ignore"
+        }
+      ],
+      "observedUtc": "2026-12-18T21:55:15.8358138+00:00"
+    }
+  ]
+}
