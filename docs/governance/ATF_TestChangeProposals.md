@@ -1,0 +1,2037 @@
+# Propuneri deschise de modificare a testelor
+
+## Pe scurt
+
+Registrul cuprinde propunerile active de modificare a testelor protejate. Fiecare declarație precizează baza Git, domeniul și probele cerute. [Guvernanța modificărilor de test](ATF_TestChanges.md)
+
+## Realizări Whist
+
+[Feedback pentru realizări](../feedback/ATF_Achievements.md)
+
+<details>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
+
+```yaml
+testChanges:
+  - id: ACH01-VIEWPORT-OFFSET-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Reproduce loss of the partly visible achievement row offset at activity recreation.
+    proof: 'gradlew.bat --offline :card-table-android:testDebugUnitTest --tests ro.cardtable.ui.achievements.AchievementScreenRowsTest'
+    paths:
+      - whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java
+  - id: ACH01-VIEWPORT-OFFSET-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Reproduce loss of the partly visible achievement row offset at activity recreation.
+    proof: 'gradlew.bat --offline :card-table-android:testDebugUnitTest --tests ro.cardtable.ui.achievements.AchievementScreenRowsTest'
+    paths:
+      - whist-lab-app/atf-card-table-ui/src/test/java/ro/cardtable/ui/achievements/AchievementScreenRowsTest.java
+  - id: ACH01-SETTLED-HAND-EN
+    status: ACTIVE
+    base: 33d9470f94750e000a97b0805f4a85ac9db24623
+    expires: 2027-01-12
+    reason: Bind activity recreation to the original scored match and hand.
+    proof: 'gradlew.bat :app:testDebugCommandsComponents --tests ro.whistlab.app.navigation.AppNavigationComponentTest.activityRecreationReopensOnlyTheSameSettledHand'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/navigation/AppNavigationComponentTest.java
+      - config/atf-component-reader-seals.json
+  - id: ACH01-SETTLED-HAND-RO
+    status: ACTIVE
+    base: d85c7437d3fbcd1b2662fb029bc524a33d55dfd0
+    expires: 2027-01-12
+    reason: Bind activity recreation to the original scored match and hand.
+    proof: 'gradlew.bat :app:testDebugCommandsComponents --tests ro.whistlab.app.navigation.AppNavigationComponentTest.activityRecreationReopensOnlyTheSameSettledHand'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/navigation/AppNavigationComponentTest.java
+      - config/atf-component-reader-seals.json
+```
+
+</details>
+
+## Calificarea jucătorilor AI
+
+[Feedback pentru jucătorii AI](../feedback/ATF_Ai.md)
+
+<details>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
+
+```yaml
+testChanges:
+  - id: LAB-02-CORPUS-WORKLOAD
+    status: ACTIVE
+    base: 3a2e79a0b7ffce267c5d36cc3d200322192a9645
+    expires: 2026-12-27
+    reason: >-
+      The versioned workload fixes distinct legal traces, seat and series diversity, selection cap and resource limits before execution. The same immutable archive qualifies complete curation and exact-claim recovery; original source and publication hashes, inventory and recovered selection remain independent comparisons. Timings and peak RSS are bounded observations for that workload, without claims about other archive sizes or playing strength.
+    proof: "mvn -o -pl atf-tests -am -Dtest=CorpusPublicationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.learning.publication.CorpusPublicationComponentTest#declaredDistinctWorkloadQualifiesPublicationAndRecoveryWithinOneBudget
+      negative:
+        - atf.tests.learning.publication.CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals
+    paths:
+      - 'atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java'
+      - 'whist-lab-app/ai-lab/tools/qualification/active-corpus-hard-stop-child.mjs'
+      - 'whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json'
+      - 'whist-lab-app/ai-lab/tools/testing/corpus-workload.test.mjs'
+```
+
+</details>
+
+## Publicare și orchestrare
+
+[Feedback pentru publicare și orchestrare](../feedback/ATF_Governance.md)
+
+<details>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-0310-METADATA-EN
+    status: ACTIVE
+    base: e6c3e7d9fb9aafe0a89e2a40430da27d55da2b51
+    expires: 2027-01-13
+    reason: Change the candidate APK version metadata and qualify the exact signed bytes.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0310-METADATA-RO
+    status: ACTIVE
+    base: b4dd3b941ae8353cc09e235d3da5400ff6fc91e4
+    expires: 2027-01-13
+    reason: Change the candidate APK version metadata and qualify the exact signed bytes.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseMetadataComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: DOC-01-CURRENT-EDITIONS-EN
+    status: ACTIVE
+    base: 8cfafc7d3979dae6c5a61628a5817c63e7b6eca3
+    expires: 2027-01-03
+    reason: Califică revizia bilingvă curentă pe ambele ramuri publicate. Acceptă perechea identică și respinge modificarea prozei în engleză sau română și înregistrările de revizie diferite.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - .github/workflows/whist-documentation-editions.yml
+      - atf-tests/tools/check-current-documentation-editions.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+  - id: DOC-01-CURRENT-EDITIONS-RO
+    status: ACTIVE
+    base: 36c63a9331b323c4e1b6c93519310bbb4874519b
+    expires: 2027-01-03
+    reason: Califică revizia bilingvă curentă pe ambele ramuri publicate. Acceptă perechea identică și respinge modificarea prozei în engleză sau română și înregistrările de revizie diferite.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - .github/workflows/whist-documentation-editions.yml
+      - atf-tests/tools/check-current-documentation-editions.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+```
+
+```yaml
+testChanges:
+  - id: WHIST-OWNERSHIP-METHOD-REVIEW-EN
+    status: ACTIVE
+    base: 20296bc64f664ab128fedbacde7b379f13a20597
+    expires: 2027-01-12
+    reason: Preserve ownership through LF and CRLF and review documentation methods before execution.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/atf-component-ownership.mjs
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-OWNERSHIP-METHOD-REVIEW-RO
+    status: ACTIVE
+    base: a8eb857b648cf2f15a0e524f3296de2a32de7161
+    expires: 2027-01-12
+    reason: Preserve ownership through LF and CRLF and review documentation methods before execution.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/atf-component-ownership.mjs
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-PUBLISHED-DOCS-RECOVERY-EN
+    status: ACTIVE
+    base: 969fd83152aaf5eac858bd457f2480790f769130
+    expires: 2027-01-12
+    reason: Admit published invocation originals and independently verify the reviewed rotation decisions.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-PUBLISHED-DOCS-RECOVERY-RO
+    status: ACTIVE
+    base: f82a43261072cecc0fe30c4d3abe1a1711898197
+    expires: 2027-01-12
+    reason: Admit published invocation originals and independently verify the reviewed rotation decisions.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-RAG-RESTORE-WEB-EN
+    status: ACTIVE
+    base: 49434073e5247614b3041a735bf10d716fdc3c00
+    expires: 2027-01-12
+    reason: Reconstruiți intrările RAG octet cu octet din sursa publicată și cereți dovezi originale pentru verdictul Web.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleasePublicationSealComponentTest#unqualifiedLocalTagsStopBeforeSourceReconstruction,WebReleaseDossierComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/atf-component-dependencies.mjs
+      - atf-tests/tools/git-snapshot-blobs.mjs
+      - atf-tests/tools/release-git-snapshot.test.mjs
+      - atf-tests/tools/verify-release-git-snapshot.mjs
+      - atf-tests/tools/web-release-dossier.mjs
+      - atf-tests/tools/web-release-dossier.test.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-RAG-RESTORE-WEB-RO
+    status: ACTIVE
+    base: 003f8f9ee3b89d2cf8e538ff1d82501bd69ed32e
+    expires: 2027-01-12
+    reason: Reconstruiți intrările RAG octet cu octet din sursa publicată și cereți dovezi originale pentru verdictul Web.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleasePublicationSealComponentTest#unqualifiedLocalTagsStopBeforeSourceReconstruction,WebReleaseDossierComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/atf-component-dependencies.mjs
+      - atf-tests/tools/git-snapshot-blobs.mjs
+      - atf-tests/tools/release-git-snapshot.test.mjs
+      - atf-tests/tools/verify-release-git-snapshot.mjs
+      - atf-tests/tools/web-release-dossier.mjs
+      - atf-tests/tools/web-release-dossier.test.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0296-CATALOG-DECISIONS-EN
+    status: ACTIVE
+    base: eb3e203b203b68c6c929ba237b516747c96f4b2d
+    expires: 2027-01-03
+    reason: Leagă selecția extinsă a catalogului de intrările verificate și verifică independent fiecare decizie.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/android-e2e-provenance.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0296-CATALOG-DECISIONS-RO
+    status: ACTIVE
+    base: 35f52fe8ae23802e6630f8c3ff9248f9574be531
+    expires: 2027-01-03
+    reason: Leagă selecția extinsă a catalogului de intrările verificate și verifică independent fiecare decizie.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/android-e2e-provenance.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0295-CATALOG-REPAIR-EN
+    status: ACTIVE
+    base: 63405649a06d59f7c15fb961b3c0391d661597ab
+    expires: 2027-01-03
+    reason: Leagă corecția de catalog de comparațiile JUnit originale și verifică navigarea înainte de execuție.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/check-release-artifacts.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/release-report-navigation.mjs
+      - atf-tests/tools/release-report-navigation.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0295-CATALOG-REPAIR-RO
+    status: ACTIVE
+    base: bc6296c65c2aaf3e8f4b058e3897b35e10470c56
+    expires: 2027-01-03
+    reason: Leagă corecția de catalog de comparațiile JUnit originale și verifică navigarea înainte de execuție.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/check-release-artifacts.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/release-report-navigation.mjs
+      - atf-tests/tools/release-report-navigation.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0294-DIFF-INVOCATIONS-EN
+    status: ACTIVE
+    base: 8171791374d924e929b2a9e6e6700e5a7ce81aac
+    expires: 2027-01-03
+    reason: Păstrează comparațiile originale și leagă încercarea înaintea execuției.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#sourceRepairSelectsExactPassesAndRetainsDiffAndFailedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0294-DIFF-INVOCATIONS-RO
+    status: ACTIVE
+    base: 45a46bf64859438265f194ac349e32dfeda7f16f
+    expires: 2027-01-03
+    reason: Păstrează comparațiile originale și leagă încercarea înaintea execuției.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#sourceRepairSelectsExactPassesAndRetainsDiffAndFailedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/SourceRepairSelection.java
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0293-PARTIAL-DISCOVERY-EN
+    status: ACTIVE
+    base: 07fb324f81ccda594ead21cd3c489cd7ea22331f
+    expires: 2027-01-03
+    reason: Reuse the seven sealed static successes and run only failed, interrupted and newly discovered cases after a JVM halt.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#partialDiscoveryKeepsSevenPassingBodiesAndRunsOnlyUnresolvedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentExecutionListener.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0293-ATTEMPT-IDENTITY-EN
+    status: ACTIVE
+    base: 07fb324f81ccda594ead21cd3c489cd7ea22331f
+    expires: 2027-01-03
+    reason: Refuse implicit initialization during resume and duplicate initialization after partial RAG admission.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#resumeRequiresAnExistingAttemptAndInitCannotRestartIt -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+  - id: WHIST-0293-PARTIAL-DISCOVERY-RO
+    status: ACTIVE
+    base: 1ec90abd04f4d1e8ffbc4b87fc772bf815277172
+    expires: 2027-01-03
+    reason: Reuse the seven sealed static successes and run only failed, interrupted and newly discovered cases after a JVM halt.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#partialDiscoveryKeepsSevenPassingBodiesAndRunsOnlyUnresolvedCases -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentExecutionListener.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0293-ATTEMPT-IDENTITY-RO
+    status: ACTIVE
+    base: 1ec90abd04f4d1e8ffbc4b87fc772bf815277172
+    expires: 2027-01-03
+    reason: Refuse implicit initialization during resume and duplicate initialization after partial RAG admission.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#resumeRequiresAnExistingAttemptAndInitCannotRestartIt -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+  - id: WHIST-0291-READER-EN
+    status: ACTIVE
+    base: 5a17bef5d36d620098bc2d26aef98097010f0427
+    expires: 2027-03-10
+    reason: Qualify inherited Android evidence with exact published bindings and the real changed readers.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0291-PUSH-EN
+    status: ACTIVE
+    base: 5a17bef5d36d620098bc2d26aef98097010f0427
+    expires: 2027-03-10
+    reason: Verify the exact remote refs after interruption and bound retries to the original atomic update.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/publish-github-release.mjs
+      - atf-tests/tools/publish-github-release.test.mjs
+  - id: WHIST-0291-READER-RO
+    status: ACTIVE
+    base: b8275c8a32ad47eaa1a5562c838d749277bd78f1
+    expires: 2027-03-10
+    reason: Qualify inherited Android evidence with exact published bindings and the real changed readers.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0291-PUSH-RO
+    status: ACTIVE
+    base: b8275c8a32ad47eaa1a5562c838d749277bd78f1
+    expires: 2027-03-10
+    reason: Verify the exact remote refs after interruption and bound retries to the original atomic update.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#githubPublicationResumesByIdAndVerifiesDownloadsBeforeRotation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/publish-github-release.mjs
+      - atf-tests/tools/publish-github-release.test.mjs
+  - id: WHIST-0292-WINDOWS-CHECKPOINT-EN
+    status: ACTIVE
+    base: 582e3e5cdebcfaae83838a9e8257d8991f06500b
+    expires: 2027-03-10
+    reason: Retry the same atomic checkpoint replacement after a transient Windows lock.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#transientCheckpointLockRetriesTheSameAtomicReplacement -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0292-RAG-21-HANDOFF-EN
+    status: ACTIVE
+    base: 582e3e5cdebcfaae83838a9e8257d8991f06500b
+    expires: 2027-03-10
+    reason: Keep unfinished evaluator output and resume only stages without accepted receipts.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#preservesAnUnadmittedVerdictAndResumesAtEvaluation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+  - id: WHIST-0292-WINDOWS-CHECKPOINT-RO
+    status: ACTIVE
+    base: 69bd64181c9186d449d342adc50ea540e8deb764
+    expires: 2027-03-10
+    reason: Retry the same atomic checkpoint replacement after a transient Windows lock.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#transientCheckpointLockRetriesTheSameAtomicReplacement -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0292-RAG-21-HANDOFF-RO
+    status: ACTIVE
+    base: 69bd64181c9186d449d342adc50ea540e8deb764
+    expires: 2027-03-10
+    reason: Keep unfinished evaluator output and resume only stages without accepted receipts.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#preservesAnUnadmittedVerdictAndResumesAtEvaluation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+  - id: WHIST-0304-QUALIFIED-REPLAY-EN
+    status: ACTIVE
+    base: 84f6116d0461c9397836ace6e0cc298624d4d97a
+    expires: 2027-01-13
+    reason: Bind authentic corpus captures and reopen a complete LangGraph receipt chain without dispatch.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/corpus-invocation-scope.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
+      - config/documentation-editions.json
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0304-QUALIFIED-REPLAY-RO
+    status: ACTIVE
+    base: 1a7a26dfa30631a046e2df078d33945072cbcf04
+    expires: 2027-01-13
+    reason: Bind authentic corpus captures and reopen a complete LangGraph receipt chain without dispatch.
+    proof: 'mvn -o -B -ntp -pl release-tools -am -Dtest=LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/corpus-invocation-scope.mjs
+      - config/atf-catalog-repair-profile.json
+      - config/atf-component-reader-seals.json
+      - config/atf-component-dependencies.json
+      - config/documentation-editions.json
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/checkpoint.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0304-ASSERTION-CELLS-EN
+    status: ACTIVE
+    base: 84f6116d0461c9397836ace6e0cc298624d4d97a
+    expires: 2027-01-13
+    reason: Qualify apostrophe serialization and preserve the original assertion values in their native checkpoint.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=AndroidUiFlowReportPublisherTest#publishesEachAndroidCheckpointWithStandardUiTablesAndInlineScreenshot -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportAudit.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java
+  - id: WHIST-0304-ASSERTION-CELLS-RO
+    status: ACTIVE
+    base: 1a7a26dfa30631a046e2df078d33945072cbcf04
+    expires: 2027-01-13
+    reason: Qualify apostrophe serialization and preserve the original assertion values in their native checkpoint.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=AndroidUiFlowReportPublisherTest#publishesEachAndroidCheckpointWithStandardUiTablesAndInlineScreenshot -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportAudit.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java
+  - id: WHIST-0310-AUTOGAME-EVIDENCE-EN
+    status: ACTIVE
+    base: 84f6116d0461c9397836ace6e0cc298624d4d97a
+    expires: 2027-01-13
+    reason: Qualify late achievement capture and preserve original evidence for independent flows.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=NativeSourceProvenanceComponentTest#immutableRuntimeEvidenceSurvivesValidatorMaintenanceButRejectsChangedInputs -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java
+      - atf-tests/tools/android-e2e-evidence.mjs
+      - atf-tests/tools/android-e2e-provenance-fixture.mjs
+      - atf-tests/tools/android-e2e-provenance.mjs
+      - atf-tests/tools/android-e2e-provenance.test.mjs
+  - id: WHIST-0310-AUTOGAME-EVIDENCE-RO
+    status: ACTIVE
+    base: 1a7a26dfa30631a046e2df078d33945072cbcf04
+    expires: 2027-01-13
+    reason: Qualify late achievement capture and preserve original evidence for independent flows.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=NativeSourceProvenanceComponentTest#immutableRuntimeEvidenceSurvivesValidatorMaintenanceButRejectsChangedInputs -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java
+      - atf-tests/tools/android-e2e-evidence.mjs
+      - atf-tests/tools/android-e2e-provenance-fixture.mjs
+      - atf-tests/tools/android-e2e-provenance.mjs
+      - atf-tests/tools/android-e2e-provenance.test.mjs
+  - id: WHIST-0310-ARTIFACT-CONTRACT-EN
+    status: ACTIVE
+    base: 84f6116d0461c9397836ace6e0cc298624d4d97a
+    expires: 2027-01-13
+    reason: Reject version-specific artifact links in reusable testing guidance.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=TestingStrategyGovernanceTest#variableResultsAndConcreteReleaseLinksAreRefused,ReleaseRagPlatformGovernanceTest#candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot,ReleaseVersionComponentTest#releaseAdaptersKeepLegacyTwoPartNamesAndPublishThePatchIdentity,QualificationLauncherComponentTest#driftInReleaseEvidenceInvalidatesAnOtherwisePassingRun -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/publication-audit.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyRules.java
+  - id: WHIST-0310-ARTIFACT-CONTRACT-RO
+    status: ACTIVE
+    base: 1a7a26dfa30631a046e2df078d33945072cbcf04
+    expires: 2027-01-13
+    reason: Reject version-specific artifact links in reusable testing guidance.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=TestingStrategyGovernanceTest#variableResultsAndConcreteReleaseLinksAreRefused,ReleaseRagPlatformGovernanceTest#candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot,ReleaseVersionComponentTest#releaseAdaptersKeepLegacyTwoPartNamesAndPublishThePatchIdentity,QualificationLauncherComponentTest#driftInReleaseEvidenceInvalidatesAnOtherwisePassingRun -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/publication-audit.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyRules.java
+  - id: WHIST-0311-CHECKPOINT-REPLAY-EN
+    status: ACTIVE
+    base: ff788a24e9c330170e17748db29edcf77770c4b3
+    expires: 2027-01-13
+    reason: Bind published invocation originals across a verified Governance Kit update and publish the completed LangGraph handoff atomically.
+    proof: 'mvn -o -B -ntp -pl atf-tests,release-tools -am -Dtest=InvocationRecoveryComponentTest,LangGraphReleaseRecoveryComponentTest#publishesOnlyAnAlreadyCompletedReplay -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/plan-published-repair.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0311-CHECKPOINT-REPLAY-RO
+    status: ACTIVE
+    base: 3ea5b0daa663ebd010eff52b2d905947d7d77c73
+    expires: 2027-01-13
+    reason: Bind published invocation originals across a verified Governance Kit update and publish the completed LangGraph handoff atomically.
+    proof: 'mvn -o -B -ntp -pl atf-tests,release-tools -am -Dtest=InvocationRecoveryComponentTest,LangGraphReleaseRecoveryComponentTest#publishesOnlyAnAlreadyCompletedReplay -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/plan-published-repair.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/src/test/java/atf/release/tools/recovery/LangGraphReleaseRecoveryComponentTest.java
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - whist-lab-app/app/build.gradle
+```
+
+```yaml
+testChanges:
+  - id: RAG-37-RELEASE-TOOLS
+    status: ACTIVE
+    reason: >-
+      Modulul Maven deține politica, porțile și adaptoarele de release; lansatoarele comune, motoarele de dovezi, infrastructura Android și raportarea rămân la proprietarii ATF existenți. Admiterea sursei protejează căile modulului, directoarele temporare Maven și ale suitelor rămân externe, dosarele release-urilor înregistrate rămân identice la nivel de octet, iar octeții cheii locale sunt excluși cu continuitatea certificatului verificată. Calificarea lansatorului a scos la iveală trei contracte depășite în fixture-uri (mock `.ps1` în loc de shim de comandă, politica modulului lipsă, text vechi pentru selector) și un defect real de ordine: rădăcina temp era respinsă după probele de capabilitate Java/Maven. Fixture-urile reflectă acum interfețele reale, iar ambele lansatoare verifică rădăcinile fizice înaintea oricărei probe de capabilitate, a directorului de execuție sau a stagingului. Colecția de componente release-tools trece 11/11; suita de guvernanță RAG trece 116/116 pe un snapshot stabil, cu un singur Extent al suitei. Calificarea candidatului, continuitatea artefactului semnat, publicarea și descărcarea sunt rezultate specifice dosarului release-ului; controlul pe sursă rămâne activ pentru schimbările viitoare. O rădăcină Windows scurtă este doar igienă pentru căi.
+    base: 3c76c3b7f92da8b4c8c210777840364aa07cd0b8
+    expires: 2026-12-27
+    proof: "mvn -o -pl atf-tests -am -Dtest=DocumentedModuleMapGovernanceTest,ReleaseRagPlatformGovernanceTest,ReleaseRagAndroidComponentTest,LauncherSourceInventoryComponentTest,QualificationLauncherComponentTest,SigningSourceIsolationComponentTest,TestChangeReviewComponentTest,TestLayerGovernanceTest,ComponentJvmLauncherComponentTest -Dsurefire.failIfNoSpecifiedTests=false test; node --test --test-concurrency=1 atf-tests/tools/prepare-component-reuse.test.mjs"
+    checks:
+      positive:
+        - atf.tests.governance.AtfRagGovernanceSuiteContractTest#theTargetedEntryPointSelectsOnlyOfflineReleaseGovernance
+        - atf.tests.governance.documentation.factual.DocumentedModuleMapGovernanceTest#rootMapMatchesTheBuildDeclarations
+        - atf.tests.governance.source.TestLayerGovernanceTest#releaseToolsIsIncludedAsAnExecutableMavenOwner
+        - atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest#candidateLifecycleKeepsBuildAndPublicationOutsideRagAndRequiresAnExactMainSnapshot
+        - atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest#releaseToolsKeepAssessmentSigningPublicationAndSinglePolicyOwnershipSeparate
+        - atf.tests.governance.support.SigningSourceIsolationComponentTest#gitReconstructionMatchesACheckoutContainingALocalKey
+        - atf.tests.governance.source.changes.TestChangeReviewComponentTest#signingMetadataMovesRequireReviewAtBothOldAndNewOwners
+        - atf.tests.governance.support.LauncherCapabilitiesComponentTest#requiredToolsResolveBeforeVersionProbesAndBeforeLauncherPreparation
+        - atf.tests.execution.jvm.ComponentJvmLauncherComponentTest#scopeBelongsToTheSuiteAndChildBytesStreamsAndExitRemainOriginal
+        - atf.tests.execution.jvm.ComponentJvmLauncherComponentTest#componentRunnerOwnsTemporaryFilesUnderItsExternalWorkspace
+        - atf.tests.governance.source.changes.TestChangeReviewComponentTest#releasePackageNamesRemainProtectedWhileTheRootReleasePayloadIsGenerated
+        - atf.tests.governance.source.changes.TestChangeReviewComponentTest#theComponentJvmProfileCannotChangeWithoutAReviewedControl
+        - atf.tests.governance.source.TestLayerGovernanceTest#theGuideCannotHideMissingDuplicateOrIncorrectLevels
+        - atf.tests.governance.source.language.SourceLanguageGovernanceTest#implementationCommentsAndDiagnosticsUseEnglish
+        - atf.tests.governance.source.language.SourceLanguageComponentTest#excludesTrackedDeletionsWithoutDroppingTheRemainingInventory
+        - atf.tests.governance.documentation.release.rag.ReleaseRagProvenanceComponentTest#aPinnedComponentCandidateProducesCitedHumanReviewWithoutChangingInputsOrCallingE2e
+        - atf.tests.governance.documentation.release.rag.ReleaseRagAndroidComponentTest#disposableAndroidUserRequiresHashBoundPreparationAndCleanupReceipts
+        - atf.tests.governance.support.LauncherSourceInventoryComponentTest#outputBoundariesKeepLegalPackagesAndDetectSourceChanges
+        - atf.tests.governance.documentation.release.rag.scope.QualificationLauncherComponentTest#aMissingConfiguredEvidenceRootIsReadyBeforeTheMavenChildStarts
+      negative:
+        - atf.tests.governance.documentation.release.ReleaseRagPlatformGovernanceTest#anUnscopedCandidateCannotReachHumanReview
+        - atf.tests.governance.support.SigningSourceIsolationComponentTest#aForgedManifestCannotCopyPrivateMaterialOrPartiallyExportPublicFiles
+        - atf.tests.governance.source.changes.TestChangeReviewComponentTest#currentDayIsInclusiveButExpiredClosedAndWrongBaseCannotCoverAGate
+        - atf.tests.execution.jvm.ComponentJvmLauncherComponentTest#relativeTemporaryDirectoryIsRejectedBeforeLaunchingTheSuite
+        - atf.tests.governance.documentation.release.rag.ReleaseRagProvenanceComponentTest#componentSelectionsCannotReuseOneCanonicalExtentForTwoSuites
+        - atf.tests.governance.documentation.release.rag.ReleaseRagAndroidComponentTest#disposableAndroidUserCannotPassWithoutCleanupReceipt
+        - atf.tests.governance.documentation.release.rag.scope.QualificationLauncherComponentTest#invalidTestChangeProofStopsBothLaunchersBeforeCopyOrMaven
+        - atf.tests.governance.documentation.release.rag.scope.QualificationLauncherComponentTest#checkoutTmpStopsBothLaunchersBeforeStagingOrMaven
+    paths:
+      - 'README.md'
+      - 'atf-tests/src/test/java/atf/tests/governance/support/LauncherCapabilitiesComponentTest.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/AtfRagGovernanceSuite.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/AtfRagGovernanceSuiteContractTest.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/jvm/ComponentJvmLauncherComponentTest.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/jvm/ComponentJvmFixture.java'
+      - 'atf-tests/src/test/resources/toolchain/launcher-capabilities-contract.ps1'
+      - 'release-tools/.atf-signing/.gitignore'
+      - 'release-tools/.atf-signing/README.md'
+      - 'release-tools/.atf-signing/whist-android-test.fingerprint'
+      - 'release-tools/.atf-signing/whist-android-test.pem'
+      - 'release-tools/config/README.md'
+      - 'release-tools/config/release-platform-rag-policy.json'
+      - 'release-tools/pom.xml'
+      - 'release-tools/src/main/java/atf/release/tools/RagAdvisoryGate.java'
+      - 'release-tools/src/main/java/atf/release/tools/ReleaseEvidenceGate.java'
+      - 'release-tools/src/main/java/atf/release/tools/ReleaseProjectRoot.java'
+      - 'release-tools/src/main/java/atf/release/tools/ReleaseToolsCli.java'
+      - 'release-tools/src/main/java/atf/release/tools/SigningIdentityGate.java'
+      - 'release-tools/scripts/Build-SignedReleaseApk.ps1'
+      - 'release-tools/scripts/Invoke-ReleaseRag.ps1'
+      - 'release-tools/scripts/Invoke-ReleaseToolsJavaGate.ps1'
+      - 'release-tools/scripts/Publish-GithubRelease.ps1'
+      - 'release-tools/scripts/README.md'
+      - 'release-tools/scripts/Resolve-ReleaseToolsProject.ps1'
+      - 'release-tools/scripts/Sync-LocalRelease.ps1'
+      - 'release-tools/scripts/Verify-GithubReleaseDownload.ps1'
+      - 'release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java'
+      - 'release-tools/src/test/java/atf/release/tools/ReleaseEvidenceGateComponentTest.java'
+      - 'release-tools/src/test/java/atf/release/tools/ReleaseProjectRootComponentTest.java'
+      - 'release-tools/src/test/java/atf/release/tools/ReleaseToolsComponentSuite.java'
+      - 'release-tools/src/test/java/atf/release/tools/ReleaseToolsScriptBoundaryComponentTest.java'
+      - 'release-tools/src/test/java/atf/release/tools/SigningIdentityGateComponentTest.java'
+      - '.atf-signing/.gitignore'
+      - '.atf-signing/README.md'
+      - '.atf-signing/whist-android-test.fingerprint'
+      - '.atf-signing/whist-android-test.pem'
+      - 'atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeAdmissionFixture.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/factual/DocumentedModuleMapGovernanceTest.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseCatalogPresentation.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagCandidateFixture.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/reporting/ReleaseSuiteReportingGovernanceTest.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/versioning/ReleaseVersionComponentTest.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/source/TestLayerGovernanceTest.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/source/language/SourceLanguageComponentTest.java'
+      - 'atf-tests/tools/source-language.mjs'
+      - 'atf-tests/tools/source-language-admission.test.mjs'
+      - 'atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeReviewComponentTest.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneRules.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/support/SigningSourceIsolationComponentTest.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java'
+      - 'atf-tests/tools/atf-component-ownership.test.mjs'
+      - 'atf-tests/tools/component-evidence-scope.mjs'
+      - 'atf-tests/tools/evaluate-release-rag.mjs'
+      - 'atf-tests/tools/release-evidence-freshness.mjs'
+      - 'atf-tests/tools/release-test-scope.mjs'
+      - 'atf-tests/tools/release-test-scope.test.mjs'
+      - 'atf-tests/tools/android-e2e-runtime-scope.test.mjs'
+      - 'atf-tests/tools/android-user-ownership.test.mjs'
+      - 'atf-tests/tools/component-proof-compiler-reuse.test.mjs'
+      - 'atf-tests/tools/visual-contracts.test.mjs'
+      - 'atf-tests/tools/snapshot-io.test.mjs'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagComponentEvidenceFixture.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagAndroidComponentTest.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/support/LauncherSourceInventoryComponentTest.java'
+      - 'atf-tests/tools/prepare-component-reuse.test.mjs'
+      - 'config/atf-component-dependencies.json'
+      - 'config/atf-component-reader-seals.json'
+      - 'config/atf-governance-policy.json'
+      - 'config/atf-test-suites.json'
+      - 'config/documentation-editions.json'
+      - 'config/release-platform-rag-policy.json'
+      - 'docs/feedback/ATF_Governance.md'
+      - 'docs/feedback/README.md'
+      - 'docs/platform/ATF_AndroidDelivery.md'
+      - 'docs/platform/ATF_ReleaseRetention.md'
+      - 'docs/testing/ATF_ReleaseQualification.md'
+      - 'docs/testing/ATF_TestingGuide.md'
+      - 'release-tools/README.md'
+      - 'release-tools/src/test/README.md'
+      - 'scripts/AtfAndroidPreflight.ps1'
+      - 'scripts/README.md'
+      - 'pom.xml'
+      - 'scripts/AtfSigningSourcePolicy.ps1'
+      - 'scripts/AtfLauncherCapabilities.ps1'
+      - 'scripts/run-atf-governance.ps1'
+      - 'scripts/AtfComponentJvm.ps1'
+      - 'scripts/AtfFileDigest.ps1'
+      - 'scripts/run-component-suites.ps1'
+      - 'whist-lab-app/app/build.gradle'
+    allowDelete: true
+```
+
+```yaml
+testChanges:
+  - id: RAG-36-BATCH-RECOVERY
+    status: ACTIVE
+    base: 3a2e79a0b7ffce267c5d36cc3d200322192a9645
+    expires: 2026-12-27
+    reason: >-
+      The launcher resumes each static proof control through the existing invocation admission port. Complete source and compiled dependencies remain conservative identity boundaries; only the validated attempt-owned JVM temporary address is represented by a stable role. Batch promotion still requires every control, the exact review plan and the final snapshot. Recovery components count real JUnit bodies and preserve original reports; units reject foreign, duplicate or missing temporary options. Adjacent governance keeps native source ownership and existing configuration/documentation components in their primary suite; Unicode fixture names remain localized data.
+    proof: "mvn -o -pl atf-tests -am -Dtest=TestChangeBatchRecoveryComponentTest,TestChangeBatchComponentTest,StaticProofRecoveryComponentTest,ProofRuntimeIdentityUnitTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.execution.proofs.TestChangeBatchRecoveryComponentTest#mixedBatchRecoveryExecutesOnlyTheFailedBodyAndPreservesOriginalReports
+      negative:
+        - atf.tests.execution.proofs.TestChangeBatchRecoveryComponentTest#sharedContextDriftAndAmbiguousBundlesCannotPromoteRecoveredProofs
+    paths:
+      - 'scripts/AtfTestChangeBatch.ps1'
+      - 'scripts/run-component-suites.ps1'
+      - 'atf-tests/src/test/java/atf/tests/execution/components/TestChangeProofExecution.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/BatchProofRecoveryFixture.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/ProofRuntimeIdentity.java'
+      - 'atf-tests/src/test/java/atf/tests/execution/proofs/ProofRuntimeIdentityUnitTest.java'
+      - 'atf-tests/src/test/java/atf/tests/suites/components/AtfOrchestrationComponentSuite.java'
+      - 'atf-tests/src/test/java/atf/tests/suites/components/AtfDocumentationComponentSuite.java'
+      - 'atf-tests/src/test/java/atf/tests/governance/source/TestLayerGovernanceTest.java'
+      - 'atf-ui-browser/tests/local-game-conformance.mjs'
+      - 'atf-tests/tools/component-proof-compiler-reuse.test.mjs'
+      - 'atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java'
+```
+
+```yaml
+testChanges:
+  - id: GOV-METHOD-SPACING-20261202
+    status: ACTIVE
+    reason: >-
+      Adaugă verificarea exclusiv sintactică a spațierii metodelor și constructorilor în inventarul JVM și CLI-ul comune. Corecțiile adaugă doar spațiu între declarații; arborii sintactici normalizați, literalii, comentariile, adnotările și oracolele originale ale testelor rămân neschimbate. Matricile unitare păstrează cazurile-limită ale limbajului; componentele auditabile injectează și repară defecte prin rădăcinile Maven și Gradle declarate și păstrează paritatea diagnosticelor CLI.
+    base: c72770fbbd1a8a65055b4b2656833cd1db3251bd
+    expires: 2027-01-02
+    proof: "mvn -o -pl atf-tests -am -Dtest=JavaMethodSpacingUnitTest,JavaMethodSpacingComponentTest,AtfSourceQualityGovernanceTest,JvmInventoryCliComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
+    checks:
+      positive:
+        - atf.tests.governance.source.spacing.JavaMethodSpacingComponentTest#acceptsRepairedDeclarationsWithoutInspectingGeneratedOutput
+      negative:
+        - atf.tests.governance.source.spacing.JavaMethodSpacingComponentTest#rejectsUnseparatedMavenAndGradleMethodsWithTheSameCliDiagnostics
+        - atf.tests.governance.source.spacing.JavaMethodSpacingComponentTest#malformedOwnedSourceFailsClosed
+    paths:
+      - atf-test-android/src/main/java/atf/android/AdbClient.java
+      - atf-test-android/src/main/java/atf/android/evidence/FontScaleRestoration.java
+      - atf-test-android/src/main/java/atf/android/evidence/component/AndroidComponentPublication.java
+      - atf-test-android/src/main/java/atf/android/evidence/component/AndroidComponentReports.java
+      - atf-test-android/src/main/java/atf/android/evidence/component/AndroidComponentRun.java
+      - atf-test-android/src/main/java/atf/android/evidence/component/ComponentInputs.java
+      - atf-test-android/src/main/java/atf/android/evidence/component/publication/ComponentReportPublication.java
+      - atf-test-android/src/main/java/atf/android/evidence/component/snapshot/CapturedInvocation.java
+      - atf-test-android/src/main/java/atf/android/evidence/component/snapshot/ComponentCaptureJournal.java
+      - atf-test-android/src/main/java/atf/android/evidence/flow/UiSanityPlan.java
+      - atf-test-android/src/main/java/atf/android/evidence/text/EvidenceTextParts.java
+      - atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseTiming.java
+      - atf-test-android/src/main/java/atf/android/evidence/timing/AndroidPhaseTimingCodec.java
+      - atf-test-android/src/main/java/atf/android/process/CommandProcess.java
+      - atf-test-android/src/main/java/atf/android/whist/evidence/TableViewportAudit.java
+      - atf-test-android/src/test/java/atf/android/ai/AiBidFixtures.java
+      - atf-test-android/src/test/java/atf/android/ai/OneCardDomainComponentTest.java
+      - atf-test-android/src/test/java/atf/android/component/AndroidComponentAudit.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/HandGeometryDriverComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/component/SyntheticTableHierarchy.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/component/TableViewportAuditComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/component/TableViewportObservationComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistDenseLayoutE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistMenuLayoutE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/flow/WhistReleaseSmokeE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/display/support/TableViewportObservation.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidHierarchyFreshnessTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverActionTraceTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverCaptureTimingTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/actions/AndroidUiActionsComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyContractComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/CompleteRomanianExpertE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/CompleteWhistLabMatchE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabContinuationTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/gameplay/WhistLabRomanianExpertE2eTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/oracle/recorded/OriginalMatchOracle.java
+      - atf-test-android/src/test/java/atf/android/e2e/oracle/recorded/OriginalMatchOracleTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/oracle/recorded/OriginalWhistState.java
+      - atf-test-android/src/test/java/atf/android/e2e/oracle/recorded/OriginalWhistStateTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/oracle/recorded/RecordedRomanianMatchAuditTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/oracle/romanian/RomanianMatchOracle.java
+      - atf-test-android/src/test/java/atf/android/e2e/oracle/romanian/RomanianMatchOracleSeriesTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/oracle/romanian/RomanianMatchOracleTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/player/WhistChallenger.java
+      - atf-test-android/src/test/java/atf/android/e2e/player/WhistChallengerTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/NameHistoryScenarios.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsContext.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixtures.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsRunContract.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsRunContractComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/SeriesRankingScenarios.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/legend/HistoryLegendAudit.java
+      - atf-test-android/src/test/java/atf/android/e2e/records/legend/LegendProfiles.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidContext.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/ReleaseBidScenario.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/autogame/AutoGameReleaseScenario.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/isolation/ReleaseBackupContract.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/isolation/ReleaseBackupContractComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/turn/BidChoiceObservationComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowReportPublisherTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTimingComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/AndroidUiFlowTrace.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/flow/AndroidUiFlowEvidence.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/journal/AndroidUiFlowCheckpointComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/journal/AndroidUiFlowJournalUnitTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/journal/PairedSanityComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/replay/CapturedAndroidFlow.java
+      - atf-test-android/src/test/java/atf/android/e2e/support/replay/CapturedAndroidFlowComponentTest.java
+      - atf-test-android/src/test/java/atf/android/evidence/FontScaleRestorationComponentTest.java
+      - atf-test-android/src/test/java/atf/android/evidence/component/ComponentInputSettingsTest.java
+      - atf-test-android/src/test/java/atf/android/evidence/text/EvidenceTextPartsComponentTest.java
+      - atf-test-android/src/test/java/atf/android/process/CommandProcessComponentTest.java
+      - atf-test-android/src/test/java/atf/android/process/ProcessFixture.java
+      - atf-tests/src/main/java/atf/tests/distribution/ApkDownloadTarget.java
+      - atf-tests/src/main/java/atf/tests/distribution/ApkPayload.java
+      - atf-tests/src/main/java/atf/tests/distribution/GitHubApkDownload.java
+      - atf-tests/src/main/java/atf/tests/distribution/ReleaseDownloadSelection.java
+      - atf-tests/src/main/java/atf/tests/distribution/ReleasePaths.java
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationPathRules.java
+      - atf-tests/src/main/java/atf/tests/jvm/JavaMethodSpacing.java
+      - atf-tests/src/main/java/atf/tests/jvm/JavaSourceParser.java
+      - atf-tests/src/main/java/atf/tests/jvm/JvmArchitecture.java
+      - atf-tests/src/main/java/atf/tests/learning/EvidencePolicy.java
+      - atf-tests/src/main/java/atf/tests/learning/EvidencePolicyYaml.java
+      - atf-tests/src/main/java/atf/tests/learning/InlineComparisonValues.java
+      - atf-tests/src/main/java/atf/tests/learning/LearningReportHtmlAudit.java
+      - atf-tests/src/main/java/atf/tests/learning/LearningRunReport.java
+      - atf-tests/src/main/java/atf/tests/reporting/GameEvidenceBodies.java
+      - atf-tests/src/main/java/atf/tests/reporting/GameReportConfiguration.java
+      - atf-tests/src/main/java/atf/tests/reporting/GameReportPhase.java
+      - atf-tests/src/main/java/atf/tests/reporting/GameReportPolicy.java
+      - atf-tests/src/main/java/atf/tests/reporting/GameReportPresentation.java
+      - atf-tests/src/main/java/atf/tests/reporting/GameReportSession.java
+      - atf-tests/src/main/java/atf/tests/reporting/GameReportTextAudit.java
+      - atf-tests/src/main/java/atf/tests/reporting/aggregate/ComponentReportCoverage.java
+      - atf-tests/src/main/java/atf/tests/reporting/autonomy/StandaloneReportContract.java
+      - atf-tests/src/test/java/atf/libraries/LibraryReadmeExamplesIntegrationTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryWorkspaceTest.java
+      - atf-tests/src/test/java/atf/tests/browser/runner/BrowserRunnerComponentTest.java
+      - atf-tests/src/test/java/atf/tests/browser/runner/BrowserSessionFixture.java
+      - atf-tests/src/test/java/atf/tests/browser/runner/WhistBrowserChecksComponentTest.java
+      - atf-tests/src/test/java/atf/tests/browser/toolchain/BrowserToolchainComponentTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidInlineScreenshotReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/AndroidPhaseTraceReplayContractTest.java
+      - atf-tests/src/test/java/atf/tests/contracts/HeuristicCatalogContractTest.java
+      - atf-tests/src/test/java/atf/tests/execution/components/AggregateComponentAudit.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentExecutionListener.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentSuiteExecution.java
+      - atf-tests/src/test/java/atf/tests/execution/proofs/ProofRecoveryFixture.java
+      - atf-tests/src/test/java/atf/tests/execution/proofs/ProofRuntimeIdentityUnitTest.java
+      - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCaptureUnitTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryPublication.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/feedback/FeedbackIndexUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/language/DocumentationTerminologyComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/download/ApkDownloadComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/download/DownloadSelectionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/ApkIntegrity.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/ApkIntegrityComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/JunitIntegrity.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/JunitIntegrityComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/ManifestIntegrityComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/ReleaseFiles.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/ReleaseFilesUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/ReleaseIntegrity.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/fixture/ReleaseFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/html/HtmlInvocationIntegrity.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/html/HtmlInvocationIntegrityComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagCandidateFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagEvaluatorProbe.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/AchievementOwnerComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/NativeSourceProvenanceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistBindingComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/nativeproof/WhistSurfaceAdapterComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/reporting/NativeEvidenceProbe.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyRules.java
+      - atf-tests/src/test/java/atf/tests/governance/source/JavaTestDeclarations.java
+      - atf-tests/src/test/java/atf/tests/governance/source/ParserCostProbe.java
+      - atf-tests/src/test/java/atf/tests/governance/source/TestLayerRules.java
+      - atf-tests/src/test/java/atf/tests/governance/source/ai/AiSampleEvidenceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeEditorialProofComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/changes/domains/DomainGitFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/source/changes/domains/ReviewedDomains.java
+      - atf-tests/src/test/java/atf/tests/governance/source/gradle/GradleAuditGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/reporting/ReportProducerInventoryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/spacing/JavaMethodSpacingComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/spacing/JavaMethodSpacingUnitTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneRules.java
+      - atf-tests/src/test/java/atf/tests/governance/suites/SuiteOwnershipGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/suites/SuiteOwnershipRules.java
+      - atf-tests/src/test/java/atf/tests/governance/support/LauncherSourceInventoryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/uiadapter/SharedMenuHistoryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/LearningRunReportContractTest.java
+      - atf-tests/src/test/java/atf/tests/learning/selection/EvidenceSelectionUnitTest.java
+      - atf-tests/src/test/java/atf/tests/learning/selection/SelectionCostProbe.java
+      - atf-tests/src/test/java/atf/tests/learning/selection/SelectionFixture.java
+      - atf-tests/src/test/java/atf/tests/publishing/FullMatchExtentReportTest.java
+      - atf-tests/src/test/java/atf/tests/publishing/RomanianExpertExtentReportTest.java
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
+      - atf-tests/src/test/java/atf/tests/publishing/WhistAiTrainingExtentReportTest.java
+      - atf-tests/src/test/java/atf/tests/publishing/WhistCorpusExtentReportTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameEvidenceBodiesContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportAudit.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPolicyContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportPublicationContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/GameReportTextAuditContractTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/ComponentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/BoundedReportProbe.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/CapturedTextProbe.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/PublicationFailureProbe.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/PublicationFailureProcessComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapUnitTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/aggregate/ComponentReportCoverageTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/autonomy/StandaloneReportContractComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserExtentPublicationComponentTest.java
+      - atf-tests/src/test/java/atf/tests/reporting/browser/BrowserReportFixture.java
+      - atf-tests/src/test/java/atf/tests/reporting/text/ReportTextValueMatcher.java
+      - atf-tests/src/test/java/atf/tests/reporting/text/ReportTextValueMatcherTest.java
+      - atf-tests/src/test/java/atf/tests/suites/AtfComponentSuite.java
+      - atf-ui-browser/pages/src/main/java/ro/cardtable/browser/WhistPage.java
+      - atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserExperience.java
+      - atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserGame.java
+      - atf-ui-browser/src/main/java/ro/cardtable/browser/BrowserLayoutJson.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/BrowserAcceptanceSession.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/BrowserCheckResults.java
+      - atf-ui-browser/src/test/java/ro/cardtable/testing/browser/StaticSiteHost.java
+      - atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistBrowser.java
+      - atf-ui-browser/whist/src/main/java/ro/whistlab/browser/WhistMatch.java
+      - atf-validation/src/main/java/atf/validation/ai/AiEvaluationSnapshot.java
+      - atf-validation/src/main/java/atf/validation/contract/ContractEvaluation.java
+      - atf-validation/src/main/java/atf/validation/contract/JsonPathSupport.java
+      - atf-validation/src/main/java/atf/validation/contract/JsonSchemaValidator.java
+      - atf-validation/src/main/java/atf/validation/contract/ResponseContractRuleSet.java
+      - atf-validation/src/main/java/atf/validation/contract/schema/JsonSchemaCapabilities.java
+      - atf-validation/src/main/java/atf/validation/contract/schema/JsonValueEquality.java
+      - atf-validation/src/test/java/atf/validation/JsonPresenceContractTest.java
+      - atf-validation/src/test/java/atf/validation/JsonSchemaContractTest.java
+      - atf-validation/src/test/java/atf/validation/ResponseContractReporterTest.java
+      - atf-validation/src/test/java/atf/validation/ValidationPreviewRedactionTest.java
+      - atf-validation/src/test/java/atf/validation/protocol/ValidationProtocolTest.java
+      - atf-validation/src/test/java/atf/validation/scalar/JsonScalarEqualityContractTest.java
+      - config/atf-component-collections.json
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/src/main/java/atf/release/tools/RagAdvisoryGate.java
+      - whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/ContractGuarantee.java
+      - whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/IndependentPlayer.java
+      - whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/OneCardBidBelief.java
+      - whist-lab-app/ai-lab/src/main/java/ro/whistlab/coach/RolloutPlanner.java
+      - whist-lab-app/ai-lab/src/test/java/ro/whistlab/coach/IndependentPlayerContractTest.java
+      - whist-lab-app/ai-lab/src/test/java/ro/whistlab/coach/LocalPositions.java
+      - whist-lab-app/app/src/androidTest/java/ro/whistlab/app/persistence/nativecomponent/NativeStorageChecks.java
+      - whist-lab-app/app/src/androidTest/java/ro/whistlab/app/persistence/nativecomponent/NativeStorageRecovery.java
+      - whist-lab-app/app/src/androidTest/java/ro/whistlab/app/persistence/nativecomponent/StorageRecoveryInstrumentation.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/MainActivity.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/achievements/presentation/WhistAchievementScreenOwner.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/fixtures/DebugReplay.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/highscores/AndroidHighScoreStorage.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/highscores/HighScoresDialog.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/navigation/AppNavigation.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/persistence/CheckpointPreferenceIntegrity.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/persistence/GameSessionStore.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/profile/PlayerPreferences.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/profile/PlayerSettingsDialog.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryGridMetrics.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/score/ScoreHistoryView.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/score/award/SeriesPointsFrame.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameScreen.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/screens/MenuScreens.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/screens/ScoreScreens.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/screens/ScreenViews.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/screens/SetupScreen.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/screens/WhistMenuContent.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/TableGeometry.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/table/TableViewportPolicy.java
+      - whist-lab-app/app/src/main/java/ro/whistlab/app/window/WindowContent.java
+      - whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/HistoryRasterProjection.java
+      - whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/HistoryRaster.java
+      - whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/HistoryRasterAudit.java
+      - whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/HistoryRecoveryProof.java
+      - whist-lab-app/app/src/rasterTest/java/ro/whistlab/app/score/raster/HistoryViewportRaster.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/achievements/WhistAchievementOfflineCalibrationTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/animation/TrickCollectionFlowComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/animation/TrickCollectionMotionComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/animation/TrickCollectionResizeComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/BidSelectionFixtures.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/bidding/HumanBidContextComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/highscores/HighScoreRepositoryComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/lifecycle/AiTurnCoordinatorComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/localization/WhistUiTextTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/persistence/GamePersistenceRankingComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryOutcomeComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistorySeriesComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryTableComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/score/series/AwardRasterFixture.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTableLayoutComponentTest.java
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/table/GameTablePhaseGeometryComponentTest.java
+      - whist-lab-app/atf-card-table-ui/src/androidTest/java/ro/cardtable/ui/cards/CardTypographyMeasurement.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/achievements/AchievementScreen.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/animation/AndroidCollectionSurface.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/cards/CardFaceView.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/hand/HandFan.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/menu/HomeMenu.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/observation/AndroidSurfaceObservation.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/profile/PlayerNameDialog.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/ScoreHistoryView.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/ScoreTableView.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/screens/GameTitleBar.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/screens/ScreenViews.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/seat/PlayerSeatFrame.java
+      - whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/table/android/PlayedCardsView.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/animation/TrickCollectionRun.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/cards/CardHighlight.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/hand/HandInput.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/ActionTypography.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/menu/MenuTypography.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/observation/RenderedSurface.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/observation/SurfaceEpoch.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/profile/NameEdit.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryGridMetrics.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryScrollSync.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/ScoreTableContent.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/seat/SeatContent.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/TableGeometry.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/TableSizing.java
+      - whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/table/TableViewportPolicy.java
+      - whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/score/HistoryGridComponentTest.java
+      - whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/score/ScoreContentComponentTest.java
+      - whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/seat/PlayerSeatMetricsComponentTest.java
+      - whist-lab-app/card-table-core/src/test/java/ro/cardtable/ui/turn/TurnPacingComponentTest.java
+      - whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/RenderedSurfaceAudit.java
+      - whist-lab-app/card-table-core/src/testFixtures/java/ro/cardtable/testing/SurfaceObservation.java
+      - whist-lab-app/card-table-core/src/unitTest/java/ro/cardtable/testing/RenderedSurfaceUnitTest.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/ContractEndgame.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/ContractGuarantee.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/LateDiscard.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/MonteCarloAi.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/OneCardBidBelief.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/PublicSalvage.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/forecast/ExactContractRates.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/forecast/StreakForecast.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/SearchCancellation.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/config/GameConfig.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/model/ImmutableLists.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/rules/HowToPlay.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/GameSession.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/HandPlay.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/MatchSummary.java
+      - whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/IndependentPlayerModelTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/PreviousIndependentPlayer.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/RoundFourIndependentOneCardBidBelief.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/RoundFourIndependentPlayer.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/RoundThreeIndependentPlayer.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v11/RoundElevenContractGuarantee.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v11/RoundElevenIndependentPlayer.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v11/RoundElevenOneCardBidBelief.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v11/RoundElevenRolloutPlanner.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v6/RoundSixIndependentOneCardBidBelief.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v6/RoundSixIndependentPlayer.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v8/RoundEightIndependentPlayer.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v8/RoundEightOneCardBidBelief.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/baseline/v8/RoundEightRolloutPlanner.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/research/bidding/BidEvidence.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/research/bidding/OpeningBidEvidence.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/research/publictail/PublicTailPlannerProbe.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/strategy/SafetyCoversPlayer.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/coach/strategy/SafetyGreedyPlayer.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/contract/ObservedLateMissRegressionTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostPositions.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/cost/CostProfile.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/CertifiedContractRegressionTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/ContextualHonorDiscardTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/ContractEndgameTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/LateDiscardBoundaryTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/MonteCarloAiTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/OneCardBidBeliefTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/PublicSalvageTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/engine/inference/ContextualHonorGuaranteeTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/forecast/BidForecastContractTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/forecast/DominantBidContractTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/forecast/ExactBeliefTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/forecast/StreakForecastTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/OpeningBidEvidenceTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/PublicTailInformationTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/RolloutBoundsOracleTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/information/SmallWorldEnumerationTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/AiStrategyRegressionTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/DifficultyContractTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/LargeHandStrategyTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/LostGameContractRegressionTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/PromotedMasterLossTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/SafetyPreferenceTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/zero/ZeroMatchPair.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/legacy/LegacyMonteCarloAi.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v10/RoundTenContractEndgame.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v10/RoundTenLateDiscard.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v10/RoundTenMonteCarloAi.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v10/RoundTenOneCardBidBelief.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v11/RoundElevenContractEndgame.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v11/RoundElevenContractGuarantee.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v11/RoundElevenLateDiscard.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v11/RoundElevenMonteCarloAi.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v11/RoundElevenOneCardBidBelief.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenContractEndgame.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenContractGuarantee.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenLateDiscard.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenMonteCarloAi.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenOneCardBidBelief.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v14/RoundFourteenPublicSalvage.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenContractEndgame.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenContractGuarantee.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenLateDiscard.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenMonteCarloAi.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenOneCardBidBelief.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v17/RoundSeventeenPublicSalvage.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v2/RoundTwoContractEndgame.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v2/RoundTwoMonteCarloAi.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v3/RoundThreeContractEndgame.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v3/RoundThreeMonteCarloAi.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v4/RoundFourContractEndgame.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v4/RoundFourMonteCarloAi.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v4/RoundFourOneCardBidBelief.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v6/RoundSixContractEndgame.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v6/RoundSixLateDiscard.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v6/RoundSixMonteCarloAi.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/baseline/v6/RoundSixOneCardBidBelief.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/ArenaProfileReplayTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/RoundEighteenTournamentTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/RoundElevenTournamentTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/RoundFifteenTournamentTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/RoundFourGameOracleTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/RoundTwelveTournamentTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/evaluation/StrategyArenaTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/mining/LossMiningTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/reference/AcceptedBaselineViews.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/reference/FrozenContinuationContractTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/reference/RolloutPolicy.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/regression/RolloutPolicyRegressionTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/regression/SafetyPlanningCasesTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/AiTrainingTournamentTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/DualLearningTournamentTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/RoundFiveTournamentTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/RoundFourTournamentTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/RoundSevenTournamentTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/learning/tournament/RoundSixTournamentTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/match/ObservedOriginalReplayTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/model/CardPresentationTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/model/RomanianStreakContractTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/research/bidding/BidEvidence.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/research/bidding/BidEvidenceTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/research/bidding/ContractPressure.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/research/bidding/ContractPressureTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/research/bidding/OpeningBidEvidence.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/GameRulesBoundaryTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/OriginalInstructionsContractTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/OriginalVariantContractTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistModelTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistRulesTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/CheckpointHistoryAuditTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/GameCheckpointIntegrityTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/GameCheckpointRejectionTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/GameSessionTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/MatchSummaryTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/RomanianWhistSessionTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/session/ScoreTranslationRegressionTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/CapturedRegression.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/ForcedContract.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/OriginalVariantModelTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/PublicEndgameOracle.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/RoundFourGameOracle.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/match/OfflineMatchHarness.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/testing/match/PlayerObservations.java
+      - whist-lab-app/test-audit/src/test/java/atf/gradle/audit/BridgeCases.java
+      - whist-lab-app/test-audit/src/test/java/atf/gradle/audit/GradleAuditBridgeComponentTest.java
+      - whist-lab-app/test-audit/src/test/java/atf/gradle/audit/matrix/ExhaustiveMatrixChecksComponentTest.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleAuditRule.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleInputs.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleIntent.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradlePublication.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleReport.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/assertions/GradleAssertions.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/input/CapturedValue.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/matrix/ExhaustiveMatrixChecks.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/verification/CapturedPngVerifier.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/verification/GradleReportVerifier.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/WhistAchievementCatalog.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/WhistAchievementRepository.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/WhistAchievementState.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/achievements/WhistHandFacts.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/bidding/HumanBidSelection.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/cards/WhistCardFace.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/highscores/HighScoreRepository.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/highscores/HighScores.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/localization/WhistUiText.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/score/ScoreHistoryTable.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/screens/MatchSetup.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TableLayoutMetrics.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/TrickCardMetrics.java
+      - whist-lab-app/whist-presentation/src/main/java/ro/whistlab/app/table/content/WhistTableContent.java
+```
+
+```yaml
+testChanges:
+  - id: J4-GOVERNANCE-KIT-G19-MAIN
+    status: ACTIVE
+    base: 0ff073cb309b5c7d455ec8517ab2264bcd212b92
+    expires: 2027-01-03
+    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+  - id: J4-GOVERNANCE-KIT-G19-MAIN-RO
+    status: ACTIVE
+    base: 714e0bc0de9c1b0cec8166fa7124c90eb66221e7
+    expires: 2027-01-03
+    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+
+```
+
+```yaml
+testChanges:
+  - id: WHIST-0302-RESEAL-EN
+    status: ACTIVE
+    base: 7abc74d8dc66aac7c2a7dfeb9f27243abc9ebaaf
+    expires: 2027-01-13
+    reason: Bind the catalog profile to documentation and preserve Maven compile provenance.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,InvocationRecoveryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/tools/atf-component-dependencies.mjs
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/component-compiler-inputs.mjs
+      - atf-tests/tools/component-compiler-inputs.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/AtfCompilerIdentity.ps1
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0302-RESEAL-RO
+    status: ACTIVE
+    base: 5ee5318b1c4e6d01f73f437e5b5d995c002a3efe
+    expires: 2027-01-13
+    reason: Bind the catalog profile to documentation and preserve Maven compile provenance.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,InvocationRecoveryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/tools/atf-component-dependencies.mjs
+      - atf-tests/tools/atf-component-dependencies.test.mjs
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/component-compiler-inputs.mjs
+      - atf-tests/tools/component-compiler-inputs.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/AtfCompilerIdentity.ps1
+      - whist-lab-app/app/build.gradle
+```
+
+```yaml
+testChanges:
+  - id: WHIST-0303-DRAFT-RECOVERY-EN
+    status: ACTIVE
+    base: 6d0e9f84466807bded895d9b16e0864a106cd54b
+    expires: 2027-01-13
+    reason: Bind draft corrections to a reviewed method and preserve collection provenance in archived originals.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-0303-DRAFT-RECOVERY-RO
+    status: ACTIVE
+    base: 8e9b41271d887ca01594536b6193f0a361c8c126
+    expires: 2027-01-13
+    reason: Bind draft corrections to a reviewed method and preserve collection provenance in archived originals.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#catalogRepairRetriesObserversAndKeepsReviewedFixtureParameters -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/tools/catalog-repair-profile.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-recovery-artifacts.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/build.gradle
+```
+
+```yaml
+testChanges:
+  - id: ARTIFACT-CATALOG-20261214-EN
+    status: ACTIVE
+    base: 50832c6598e57d27fb88a53231870552de5e51e3
+    expires: 2027-01-13
+    reason: >-
+      Align the published catalog path with the artifacts perimeter. Verify the current catalog and preserve hash-bound evidence reached through historical Git references. Update the qualification snapshot and reader policy for the relocated catalog.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes+theOldCatalogDirectoryCannotReappearEvenWhenEmpty,ReleaseCommitEvidenceComponentTest#gitLinkBindsTheIndexManifestAndExactReportBytes -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes
+        - atf.tests.governance.documentation.release.handoff.ReleaseCommitEvidenceComponentTest#gitLinkBindsTheIndexManifestAndExactReportBytes
+      negative:
+        - atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest#theOldCatalogDirectoryCannotReappearEvenWhenEmpty
+    paths:
+      - atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentAggregateAcceptanceTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactCatalog.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactLayoutGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseCatalogPresentation.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseHandoffState.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/download/DownloadSelectionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/download/PublishedApkDownloadAcceptanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidenceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/ApkIntegrity.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/fixture/ReleaseFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagCandidateFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagComponentEvidenceFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagGithubEvidenceFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagGithubComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/reporting/ReleaseSuiteReportingGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeReviewComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/PrimaryBranchGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneRules.java
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/component-maven-reuse.test.mjs
+      - atf-tests/tools/component-proof-compiler-reuse.test.mjs
+      - atf-tests/tools/component-qualification-context.mjs
+      - atf-tests/tools/component-qualification-context.test.mjs
+      - atf-tests/tools/component-source-check.test.mjs
+      - atf-tests/tools/documentation-editions.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/github-retention-seal.test.mjs
+      - atf-tests/tools/local-release-sync.test.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/publish-github-release.test.mjs
+      - atf-tests/tools/release-documentation-provenance.test.mjs
+      - atf-tests/tools/release-metadata-preflight.test.mjs
+      - atf-tests/tools/release-version.test.mjs
+      - atf-tests/tools/snapshot-io.test.mjs
+      - atf-tests/tools/source-language.mjs
+      - atf-tests/tools/verify-release-git-snapshot.mjs
+      - atf-tests/tools/visual-contracts.test.mjs
+      - atf-tests/tools/web-release-dossier.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/config/release-platform-rag-policy.json
+      - release-tools/scripts/Resolve-ReleaseToolsProject.ps1
+      - release-tools/src/main/java/atf/release/tools/ReleaseProjectRoot.java
+      - release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseProjectRootComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseToolsScriptBoundaryComponentTest.java
+      - scripts/AtfQualificationSnapshot.ps1
+  - id: ARTIFACT-CATALOG-20261214-RO
+    status: ACTIVE
+    base: 8c20c3a3089ab41dcf155499ce99ce3261bb6864
+    expires: 2027-01-13
+    reason: >-
+      Align the published catalog path with the artifacts perimeter. Verify the current catalog and preserve hash-bound evidence reached through historical Git references. Update the qualification snapshot and reader policy for the relocated catalog.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes+theOldCatalogDirectoryCannotReappearEvenWhenEmpty,ReleaseCommitEvidenceComponentTest#gitLinkBindsTheIndexManifestAndExactReportBytes -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest#registeredVersionsOwnTheirEvidenceAndHaveDiscoverableReadmes
+        - atf.tests.governance.documentation.release.handoff.ReleaseCommitEvidenceComponentTest#gitLinkBindsTheIndexManifestAndExactReportBytes
+      negative:
+        - atf.tests.governance.documentation.release.ReleaseArtifactLayoutGovernanceTest#theOldCatalogDirectoryCannotReappearEvenWhenEmpty
+    paths:
+      - atf-tests/src/main/java/atf/tests/documentation/policy/DocumentationContentPolicy.java
+      - atf-tests/src/test/java/atf/tests/execution/components/ComponentAggregateAcceptanceTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/CatalogNavigationRepair.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactCatalog.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseArtifactLayoutGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseCatalogPresentation.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseEvidenceRetentionGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseHandoffState.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleasePresentationGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/download/DownloadSelectionComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/download/PublishedApkDownloadAcceptanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidence.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/handoff/ReleaseCommitEvidenceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/ApkIntegrity.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/integrity/fixture/ReleaseFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagCandidateFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagComponentEvidenceFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagGithubEvidenceFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagGithubComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/reporting/ReleaseSuiteReportingGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/strategy/TestingStrategyGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeReviewComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/PrimaryBranchGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneRules.java
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - atf-tests/tools/catalog-repair-profile.test.mjs
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/component-maven-reuse.test.mjs
+      - atf-tests/tools/component-proof-compiler-reuse.test.mjs
+      - atf-tests/tools/component-qualification-context.mjs
+      - atf-tests/tools/component-qualification-context.test.mjs
+      - atf-tests/tools/component-source-check.test.mjs
+      - atf-tests/tools/documentation-editions.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/github-retention-seal.test.mjs
+      - atf-tests/tools/local-release-sync.test.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/publish-github-release.test.mjs
+      - atf-tests/tools/release-documentation-provenance.test.mjs
+      - atf-tests/tools/release-metadata-preflight.test.mjs
+      - atf-tests/tools/release-version.test.mjs
+      - atf-tests/tools/snapshot-io.test.mjs
+      - atf-tests/tools/source-language.mjs
+      - atf-tests/tools/verify-release-git-snapshot.mjs
+      - atf-tests/tools/visual-contracts.test.mjs
+      - atf-tests/tools/web-release-dossier.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/config/release-platform-rag-policy.json
+      - release-tools/scripts/Resolve-ReleaseToolsProject.ps1
+      - release-tools/src/main/java/atf/release/tools/ReleaseProjectRoot.java
+      - release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseProjectRootComponentTest.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseToolsScriptBoundaryComponentTest.java
+      - scripts/AtfQualificationSnapshot.ps1
+```
+
+```yaml
+testChanges:
+  - id: WHIST-GOV-BOLD-LEGEND-EN
+    status: ACTIVE
+    base: b05e4ac03bf4a5e0f4c5970bad69dec715db39ed
+    expires: 2027-01-04
+    reason: Verify native legend acceptance, negative controls and admission of the selected Maven pair.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationLegendRulesUnitTest,DocumentationDiagramGovernanceTest,GovernanceLibraryAdoptionTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/diagram/DocumentationLegendRulesUnitTest.java
+      - pom.xml
+  - id: WHIST-GOV-BOLD-LEGEND-RO
+    status: ACTIVE
+    base: f33f4e9d61a116c911ea571dfc4355a47da0a624
+    expires: 2027-01-04
+    reason: Verify native legend acceptance, negative controls and admission of the selected Maven pair.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationLegendRulesUnitTest,DocumentationDiagramGovernanceTest,GovernanceLibraryAdoptionTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/diagram/DocumentationLegendRulesUnitTest.java
+      - pom.xml
+```
+
+</details>
+
+## Raportare
+
+[Feedback pentru raportare](../feedback/ATF_Reporting.md)
+
+<details>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-REPORTING-J34-EN
+    status: ACTIVE
+    base: 61c42f6d3fe8e6e9d8749056d35172ce5112fda4
+    expires: 2027-01-13
+    reason: >-
+      Verifică pachetul distribuit pe care îl selectează Whist.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+  - id: WHIST-REPORTING-J34-RO
+    status: ACTIVE
+    base: 32890c22684ef37ca1cd9440b2931d69dc094a83
+    expires: 2027-01-13
+    reason: >-
+      Verifică perechea distribuită și compatibilitatea lansatorului care probează ediția română.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,ReleaseSuiteReportingGovernanceTest,ReleasePresentationGovernanceTest#currentPublisherNotesUseTheCanonicalValidatorAndRetainTheAuditLink -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/NodeReleaseContracts.java
+  - id: WHIST-REPORTING-J35-EN
+    status: ACTIVE
+    base: f811ee0839f0253c24181947208deb6910d9c15f
+    expires: 2027-01-13
+    reason: Verify the physical Reporting package and Whist media publication with the native consumer selection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AndroidUiFlowReportPublisherTest,GameReportPublicationContractTest,CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,PlatformLibraryIntegrityTest,ReleaseSuiteReportingGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+  - id: WHIST-REPORTING-J35-RO
+    status: ACTIVE
+    base: 9b5a5c0f3f999714770137bc6e731aa6a2b12585
+    expires: 2027-01-13
+    reason: Verify the physical Reporting package and Whist media publication with the native consumer selection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AndroidUiFlowReportPublisherTest,GameReportPublicationContractTest,CoreReportingConsumerContractTest#allLibrariesLoadTheDeclaredSingleFlatJar,PlatformLibraryIntegrityTest,ReleaseSuiteReportingGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+```
+
+```yaml
+testChanges:
+  - id: WHIST-REPORTING-RO-GIT-FIXTURE
+    status: ACTIVE
+    base: 1a7a26dfa30631a046e2df078d33945072cbcf04
+    expires: 2027-01-13
+    reason: Use the bounded fixture process overload available in the Romanian checkout.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ReleaseRagGithubComponentTest#publishedDossierRejectsAnUnsealedGitFileEvenWithMatchingCatalogAndObservation -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/RagGithubEvidenceFixture.java
+```
+
+</details>
+
+## Infrastructura locală de testare
+
+[Feedback pentru infrastructura de testare](../feedback/ATF_TestInfrastructure.md)
+
+<details>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
+
+```yaml
+testChanges:
+  - id: RELEASE-0300-VERSION-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Bind the 0.30.0 versionName and versionCode edit to the signed candidate and published baseline.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: RELEASE-0300-VERSION-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Bind the 0.30.0 versionName and versionCode edit to the signed candidate and published baseline.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: AND-NATIVE-HOME-WINDOW-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Bind signed home selection to an observed locale and preserve the original Android ANR title.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=AndroidUiDriverComponentTest$Waiting -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriver.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyDocument.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java
+  - id: AND-NATIVE-HOME-WINDOW-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Bind signed home selection to an observed locale and preserve the original Android ANR title.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=AndroidUiDriverComponentTest$Waiting -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriver.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverComponentTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/hierarchy/HierarchyDocument.java
+      - atf-test-android/src/test/java/atf/android/e2e/release/WhistReleaseHomeE2eTest.java
+  - id: OPS02-ACTIVITY-AI-SCOPE-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Preserve independent AI evidence after an Android activity edit while retaining native flows.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - config/atf-component-reader-seals.json
+  - id: OPS02-ACTIVITY-AI-SCOPE-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Preserve independent AI evidence after an Android activity edit while retaining native flows.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - config/atf-component-reader-seals.json
+  - id: RAG21-PINNED-ADMISSION-EN
+    status: ACTIVE
+    base: 4ef74afc8a426cbb13293e303760396f87e750e4
+    expires: 2027-01-13
+    reason: Resolve component dependencies from the pinned candidate during evidence admission.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+  - id: RAG21-PINNED-ADMISSION-RO
+    status: ACTIVE
+    base: aff1f1e3b041178e60c301e071e876a98d01492e
+    expires: 2027-01-13
+    reason: Resolve component dependencies from the pinned candidate during evidence admission.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#activityReuseAndPinnedDependencyAdmission -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+  - id: SPEC04-WEB-TIMEOUT-EN
+    status: ACTIVE
+    base: 78339e7791d572533f55929e64aeee0232cbaa3e
+    expires: 2027-01-12
+    reason: Preserve the failed browser step and original action deadline evidence.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=BrowserExtentPublicationComponentTest#orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-ui-browser/tests/sanity-plan.test.mjs'
+    paths:
+      - atf-ui-browser/tests/match-continuity.mjs
+      - atf-ui-browser/tests/sanity-plan.mjs
+      - atf-ui-browser/tests/sanity-plan.test.mjs
+      - config/atf-component-reader-seals.json
+  - id: SPEC04-WEB-TIMEOUT-RO
+    status: ACTIVE
+    base: 8d417e59ae46ec60b21467a6cc508f9f1e0f63bf
+    expires: 2027-01-12
+    reason: Preserve the failed browser step and original action deadline evidence.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=BrowserExtentPublicationComponentTest#orderedStepsKeepEachActionBeforeAfterAndAssertionsInTheirOriginalOwner -Dsurefire.failIfNoSpecifiedTests=false test; node --test atf-ui-browser/tests/sanity-plan.test.mjs'
+    paths:
+      - atf-ui-browser/tests/match-continuity.mjs
+      - atf-ui-browser/tests/sanity-plan.mjs
+      - atf-ui-browser/tests/sanity-plan.test.mjs
+      - config/atf-component-reader-seals.json
+  - id: SPEC04-RULE-PROFILE-EN
+    status: ACTIVE
+    base: 78339e7791d572533f55929e64aeee0232cbaa3e
+    expires: 2027-01-12
+    reason: Bind the optional rules profile to the original game configuration and measured totals.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#publishesTheRecordedRuleProfileAndRejectsAnUnboundTrace -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistModelTest.java
+  - id: SPEC04-RULE-PROFILE-RO
+    status: ACTIVE
+    base: 8d417e59ae46ec60b21467a6cc508f9f1e0f63bf
+    expires: 2027-01-12
+    reason: Bind the optional rules profile to the original game configuration and measured totals.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#publishesTheRecordedRuleProfileAndRejectsAnUnboundTrace -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/RomanianWhistModelTest.java
+  - id: OPS02-COMPLETED-TEMPLATE-EN
+    status: ACTIVE
+    base: e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10
+    expires: 2027-01-12
+    reason: Reuse the sealed children of completed JUnit templates after an interrupted suite.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#interruptedDiscoveryKeepsAllThreePassesFromTheCompletedTemplate -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - config/atf-component-reader-seals.json
+  - id: OPS02-COMPLETED-TEMPLATE-RO
+    status: ACTIVE
+    base: 48a854b43c8ba868e20021a976afc01280487fbd
+    expires: 2027-01-12
+    reason: Reuse the sealed children of completed JUnit templates after an interrupted suite.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=InvocationRecoveryComponentTest#interruptedDiscoveryKeepsAllThreePassesFromTheCompletedTemplate -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationCheckpoint.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecovery.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/RecoveryFixture.java
+      - config/atf-component-reader-seals.json
+  - id: SPEC04-RULE-XML-OUTCOMES-EN
+    status: ACTIVE
+    base: e8dd51a73d8dd1697e3007dac4b3ecbe65f28b10
+    expires: 2027-01-12
+    reason: Preserve original JUnit outcomes and reconcile the rules report suite counters.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#mixedXmlPreservesSkippedCasesAndRefusesMismatchedTotals -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
+  - id: SPEC04-RULE-XML-OUTCOMES-RO
+    status: ACTIVE
+    base: 48a854b43c8ba868e20021a976afc01280487fbd
+    expires: 2027-01-12
+    reason: Preserve original JUnit outcomes and reconcile the rules report suite counters.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=RuleComponentExtentReportTest#mixedXmlPreservesSkippedCasesAndRefusesMismatchedTotals -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/publishing/RuleComponentExtentReportTest.java
+  - id: SPEC-01-CAPABILITY-EVIDENCE-EN
+    status: ACTIVE
+    base: d4f7925542458de5f2851417ace89b199a1294b2
+    expires: 2027-01-03
+    reason: Bind the capability evidence map to the Gradle sources, test levels and collection declarations.
+    proof: mvn -o -B -ntp -pl atf-tests -am -Dtest=DocumentationPolicyGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+  - id: SPEC-01-CAPABILITY-EVIDENCE-RO
+    status: ACTIVE
+    base: 32df99b441cf311578eea17a0870d2b5c6f1877d
+    expires: 2027-01-03
+    reason: Bind the capability evidence map to the Gradle sources, test levels and collection declarations.
+    proof: mvn -o -B -ntp -pl atf-tests -am -Dtest=DocumentationPolicyGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/CapabilityEvidenceRules.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/DocumentationPolicyGovernanceTest.java
+  - id: HISTORY-SETTLEMENT-COMPONENT-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Verifică la nivel de componentă rândurile duplicate sau invalide ale primei mâini și celulele românești repetate înainte de calificarea APK-ului semnat.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=RecordsFixturesComponentTest#firstHandHistoryRequiresAnUnambiguousSettlementAndOneCellAfterResume -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
+  - id: HISTORY-SETTLEMENT-COMPONENT-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Verifică la nivel de componentă rândurile duplicate sau invalide ale primei mâini și celulele românești repetate înainte de calificarea APK-ului semnat.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am -Dtest=RecordsFixturesComponentTest#firstHandHistoryRequiresAnUnambiguousSettlementAndOneCellAfterResume -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/records/RecordsFixturesComponentTest.java
+  - id: SCOPE-LAUNCHER-CAPABILITY-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Păstrează proba capabilităților lansatorului la nivel de componentă și selecția Android pentru scripturi fără clasificare.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+  - id: SCOPE-LAUNCHER-CAPABILITY-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Păstrează proba capabilităților lansatorului la nivel de componentă și selecția Android pentru scripturi fără clasificare.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+  - id: ANDROID-028-VERSION-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Actualizează doar valorile versiunii APK pentru 0.28.0 și verifică reconstrucția exactă a intrării Gradle anterioare.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: ANDROID-028-VERSION-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Actualizează doar valorile versiunii APK pentru 0.28.0 și verifică reconstrucția exactă a intrării Gradle anterioare.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - whist-lab-app/app/build.gradle
+  - id: ATF-DEPENDENCY-READERS-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Sigilează graful ATF și conținutul cititorilor pentru ca reutilizarea să păstreze exact colecțiile admise.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: ATF-DEPENDENCY-READERS-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Sigilează graful ATF și conținutul cititorilor pentru ca reutilizarea să păstreze exact colecțiile admise.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: ATF-FIXTURE-DEADLINES-EN
+    status: ACTIVE
+    base: 0d1b41ec53465c6f6be2b137abf67ac942534210
+    expires: 2027-01-03
+    reason: >-
+      Limitează reluarea probelor și testele lansatorului pe Windows. Pragul de 60 de secunde expira în admiterea JDK din procesul copil.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,InvocationRecoveryComponentTest,LauncherSourceInventoryComponentTest,QualificationLauncherComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+  - id: ATF-FIXTURE-DEADLINES-RO
+    status: ACTIVE
+    base: ac937a14a5a6f32a603f30deaff5ffc034c028f7
+    expires: 2027-01-03
+    reason: >-
+      Limitează reluarea probelor și testele lansatorului pe Windows. Pragul de 60 de secunde expira în admiterea JDK din procesul copil.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=StaticProofRecoveryComponentTest,TestChangeBatchRecoveryComponentTest,InvocationRecoveryComponentTest,LauncherSourceInventoryComponentTest,QualificationLauncherComponentTest,CorpusPublicationComponentTest#independentPlayerPreservesEquivalentScoreContextsThroughItsGradleComponent -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/execution/proofs/StaticProofRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/proofs/TestChangeBatchRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/execution/recovery/InvocationRecoveryComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/support/SourceInputFixture.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/QualificationLauncherComponentTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+  - id: OPS-02-HANDOFF-EN
+    status: ACTIVE
+    base: 713341eabb1800f564031d41923e91f29b083ada
+    expires: 2027-03-10
+    reason: Păstrează originalele admise și califică selecția AI exactă separat de documentație și orchestrare.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,ReleaseRagPlatformGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/config/release-platform-rag-policy.json
+      - scripts/AtfComponentSelection.ps1
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/ai-lab/build.gradle
+      - whist-lab-app/ai-lab/score-artifact.gradle
+  - id: RAG-RESUME-RELEASE-EN
+    status: ACTIVE
+    base: cae48f0066938c380650195c3520ee4801522fa9
+    expires: 2027-03-10
+    reason: Admite release-ul anterior pentru grupurile absente, păstrează eșecurile candidatului și verifică regulile românești revizuite față de ajutorul aplicației.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot+currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords,InvocationRecoveryComponentTest#retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/documentation-editions.mjs
+      - atf-tests/tools/documentation-editions.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/game-core/build.gradle
+  - id: WHIST-029-RULE-INPUTS-EN
+    status: ACTIVE
+    base: cae48f0066938c380650195c3520ee4801522fa9
+    expires: 2027-03-10
+    reason: Fixează release-ul 0.29.0 și dovedește că diferența din taskul de reguli schimbă doar intrările declarate ale testului.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java
+      - atf-tests/tools/release-test-scope.mjs
+      - whist-lab-app/app/build.gradle
+  - id: WHIST-029-RULE-INPUTS-RO
+    status: ACTIVE
+    base: 34b222625d7343c65525736f599ecba3ed32ed30
+    expires: 2027-03-10
+    reason: Fixează release-ul 0.29.0 și dovedește că diferența din taskul de reguli schimbă doar intrările declarate ale testului.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#nodeContractTestsKeepReuseClassificationInsideTheRealBuildBoundary -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/capability/CapabilityEvidenceRules.java
+      - atf-tests/tools/release-test-scope.mjs
+      - whist-lab-app/app/build.gradle
+  - id: RAG-RESUME-RELEASE-RO
+    status: ACTIVE
+    base: 34b222625d7343c65525736f599ecba3ed32ed30
+    expires: 2027-03-10
+    reason: Admite release-ul anterior pentru grupurile absente, păstrează eșecurile candidatului și verifică regulile românești revizuite față de ajutorul aplicației.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest#componentResumeImportsOnlyVerifiedEvidenceFromTheInterruptedSnapshot+currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords,InvocationRecoveryComponentTest#retryRunsOnlyFailedAndAbortedIdsAndRepublishesOriginalComparisons -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/documentation-editions.mjs
+      - atf-tests/tools/documentation-editions.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/game-core/build.gradle
+  - id: OPS-02-HANDOFF-RO
+    status: ACTIVE
+    base: c04468dae934bf91ad1bd2c7ae4f7e74d12dbcb6
+    expires: 2027-03-10
+    reason: Păstrează originalele admise și califică selecția AI exactă separat de documentație și orchestrare.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=ComponentEvidenceScopeComponentTest,ReleaseRagPlatformGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/ReleaseRagPlatformGovernanceTest.java
+      - atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java
+      - atf-tests/tools/component-evidence-scope.mjs
+      - atf-tests/tools/prepare-component-reuse.mjs
+      - atf-tests/tools/prepare-component-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - release-tools/config/release-platform-rag-policy.json
+      - scripts/AtfComponentSelection.ps1
+      - scripts/run-component-suites.ps1
+      - whist-lab-app/ai-lab/build.gradle
+      - whist-lab-app/ai-lab/score-artifact.gradle
+```
+
+</details>
+
+## Interfața comună pentru jocuri de cărți
+
+[Feedback pentru interfața comună](../feedback/platform/ATF_CardUi_Extraction.md)
+
+<details>
+<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI04-FIRST-DRAW-EN
+    status: ACTIVE
+    base: 33d9470f94750e000a97b0805f4a85ac9db24623
+    expires: 2027-01-12
+    reason: Preserve the first-draw callback owned by the replacement table.
+    proof: 'gradlew.bat :app:testDebugDisplayComponents --tests ro.whistlab.app.screens.AutoGameHeaderComponentTest.staleFirstDrawCannotConsumeTheReplacementCallback'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+  - id: UI04-FIRST-DRAW-RO
+    status: ACTIVE
+    base: d85c7437d3fbcd1b2662fb029bc524a33d55dfd0
+    expires: 2027-01-12
+    reason: Preserve the first-draw callback owned by the replacement table.
+    proof: 'gradlew.bat :app:testDebugDisplayComponents --tests ro.whistlab.app.screens.AutoGameHeaderComponentTest.staleFirstDrawCannotConsumeTheReplacementCallback'
+    paths:
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+```
+
+</details>

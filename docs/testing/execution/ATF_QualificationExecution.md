@@ -460,6 +460,8 @@ $device = @{
 
 [Modulul de deținere](../../../scripts/AtfAndroidUserOwnership.ps1) persistă intenția înainte de `pm create-user` și ID-ul primit înaintea înregistrării pachetului. Implicit, jurnalul persistent este `.imp/local/android-ownership/<creationLeaseId>.json`, sub `WHIST_EVIDENCE_ROOT` sau rădăcina externă implicită a dovezilor. Păstrați jurnalul când eliminați staging-ul regenerabil.
 
+[Componenta de preflight ADB simulată](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/AndroidReleasePreflightComponentTest.java) folosește un port controlat al procesului de producție ca să verifice ordinea apelurilor și să păstreze cauzele originale. Atribuie un timeout transportului ADB doar după ce proba limitată a lansatorului observă intrarea în fixture.
+
 **Preluarea la pornirea E2E pe APK semnat**
 
 - Dacă utilizatorul original a revenit în prim-plan înainte de prima aserțiune, verificați rezervarea activă, utilizatorul temporar existent și SHA-256 exact al APK-ului instalat. Readuceți același utilizator în prim-plan cel mult o dată, fără reinstalare sau creare de utilizator.

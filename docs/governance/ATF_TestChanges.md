@@ -55,13 +55,14 @@ Lansatorul transmite baza prin `atf.governance.testChanges.baseRef`. Pentru sele
 
 | Etapă | Loc și criteriu |
 |---|---|
-| ACTIV | Documentul de [feedback responsabil](../feedback/README.md) păstrează motivul, comanda probei și lista exactă de căi. |
+| ACTIV | [Registrul propunerilor de schimbare a testelor](ATF_TestChangeProposals.md) păstrează motivul, comanda probei și căile exacte. [Registrul de feedback](../feedback/README.md) consemnează problema și criteriile de acceptanță rămase. |
 | VERIFICAT | [Registrul tehnic](ATF_TestChangesBaseline.md) păstrează același ID și aceeași selecție. Autorizarea diff-ului curent cere dovadă verificată, bază și expirare. |
 | SCHIȚĂ și ÎNCHIS | Intrarea structurată poate consemna propunerea sau închiderea. Aceste stări nu sunt eligibile. |
 | Retragere | Comparați controlul cu baza revizuirii. Eliminați intrarea doar când diff-ul vizat nu mai are nevoie de ea. |
 
 - Un bloc YAML poate declara o listă `testChanges`. Fiecare element declară `id`, `status`, `base`, `expires`, `reason`, `proof` și `paths`. `allowDelete` este opțional și are implicit valoarea `false`.
 - Căile relative folosesc `/`. ID-urile trebuie să fie unice în toate documentele inspectate.
+- La revizuirea commiturilor vechi, citește declarațiile istorice de feedback. Înregistrează propunerile curente în registrul de guvernanță și păstrează ID-urile, bazele și selectorii originali atunci când le muți.
 
 Comanda de probă declară verificarea planificată și se execută separat. [Testele de componentă](../../atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeReviewComponentTest.java) creează istorii Git locale și califică mecanismul fără dispozitiv.
 

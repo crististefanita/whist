@@ -6970,3 +6970,44 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Registrul canonic al propunerilor de schimbare a testelor</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-FEEDBACK-GOVERNANCE-BOUNDARY-EN
+    status: VERIFIED
+    base: 69c074ace55302b26c6fd5417baecf3a6cf160ef
+    expires: 2027-01-15
+    reason: Verifică autorizarea prin registrul canonic al propunerilor și refuzul unui control verificat înscris acolo.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=TestChangeReviewComponentTest#canonicalProposalPreservesTheExactActiveFeedbackAuthorization+rejectsVerifiedControlsInProposalsAndIgnoresOtherGovernanceDocuments" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.source.changes.TestChangeReviewComponentTest#canonicalProposalPreservesTheExactActiveFeedbackAuthorization
+      negative:
+        - atf.tests.governance.source.changes.TestChangeReviewComponentTest#rejectsVerifiedControlsInProposalsAndIgnoresOtherGovernanceDocuments
+    paths:
+      - atf-tests/src/main/java/atf/tests/testchange/GitTestChangeSnapshot.java
+      - atf-tests/src/main/java/atf/tests/testchange/TestChangeControls.java
+      - atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeReviewComponentTest.java
+      - config/atf-component-reader-seals.json
+  - id: WHIST-FEEDBACK-GOVERNANCE-BOUNDARY-RO
+    status: VERIFIED
+    base: 65d02441555b5449f9d11b3dae3dc00402c833ec
+    expires: 2027-01-15
+    reason: Verifică autorizarea prin registrul canonic al propunerilor și refuzul unui control verificat înscris acolo.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=TestChangeReviewComponentTest#canonicalProposalPreservesTheExactActiveFeedbackAuthorization+rejectsVerifiedControlsInProposalsAndIgnoresOtherGovernanceDocuments" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.source.changes.TestChangeReviewComponentTest#canonicalProposalPreservesTheExactActiveFeedbackAuthorization
+      negative:
+        - atf.tests.governance.source.changes.TestChangeReviewComponentTest#rejectsVerifiedControlsInProposalsAndIgnoresOtherGovernanceDocuments
+    paths:
+      - atf-tests/src/main/java/atf/tests/testchange/GitTestChangeSnapshot.java
+      - atf-tests/src/main/java/atf/tests/testchange/TestChangeControls.java
+      - atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeReviewComponentTest.java
+      - config/atf-component-reader-seals.json
+```
+
+</details>

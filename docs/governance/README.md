@@ -173,4 +173,4 @@ Verificările structurale trebuie completate prin controale ale afirmațiilor fa
 
 [Limba implementării](source/ATF_SourceLanguage.md) guvernează explicațiile din surse în engleză, independent de datele localizate ale jocului și edițiile documentare.
 
-[Registrul local al schimbărilor de teste](ATF_TestChangesBaseline.md).
+[Propuneri de schimbare a testelor](ATF_TestChangeProposals.md) și [controale revizuite ale schimbării testelor](ATF_TestChangesBaseline.md).

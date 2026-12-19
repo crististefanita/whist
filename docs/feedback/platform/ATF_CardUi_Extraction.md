@@ -25,28 +25,3 @@ Pentru fiecare consumator, atașați la UIX06 coordonata AAR și verdictul nativ
 ## Regresie și livrare
 
 Pentru UIX06, păstrează AAR-ul ori JAR-ul exact și manifestul fiecărui consumator. Compară pe aceleași intrări comportamentul variantei construite din sursă cu cel al pachetului. Atașează verdictul nativ al consumatorului. [Contractul de împachetare](../../../whist-lab-app/atf-card-table-ui/README.md) · [Matricea afișajului](../../testing/components/ATF_DisplayComponents.md)
-
-<details>
-<summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
-
-```yaml
-testChanges:
-  - id: UI04-FIRST-DRAW-EN
-    status: ACTIVE
-    base: 33d9470f94750e000a97b0805f4a85ac9db24623
-    expires: 2027-01-12
-    reason: Preserve the first-draw callback owned by the replacement table.
-    proof: 'gradlew.bat :app:testDebugDisplayComponents --tests ro.whistlab.app.screens.AutoGameHeaderComponentTest.staleFirstDrawCannotConsumeTheReplacementCallback'
-    paths:
-      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
-  - id: UI04-FIRST-DRAW-RO
-    status: ACTIVE
-    base: d85c7437d3fbcd1b2662fb029bc524a33d55dfd0
-    expires: 2027-01-12
-    reason: Preserve the first-draw callback owned by the replacement table.
-    proof: 'gradlew.bat :app:testDebugDisplayComponents --tests ro.whistlab.app.screens.AutoGameHeaderComponentTest.staleFirstDrawCannotConsumeTheReplacementCallback'
-    paths:
-      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
-```
-
-</details>

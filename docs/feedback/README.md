@@ -47,3 +47,5 @@ Tabelul arată criteriile rămase, în ordinea scorului. Progresul ediției cure
 ## Responsabilitatea schimbării
 
 [Regulile de feedback și închidere](../governance/ATF_Documentation.md#feedback-and-closure) definesc trierea, promovarea contractelor stabile și păstrarea dovezilor.
+
+Consemnează propunerile de schimbare a testelor legate de surse în [registrul de guvernanță](../governance/ATF_TestChangeProposals.md).

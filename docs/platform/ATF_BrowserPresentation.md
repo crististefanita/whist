@@ -187,6 +187,19 @@ node .\atf-ui-browser\pages\verify-card-adapter.mjs $Site $AdapterEvidence
 
 Chenarul de atu încarcă local un subset Noto Sans Symbols 2 cu cele patru simboluri de suită. [Licența OFL](../../atf-ui-browser/src/main/web/card-suits-OFL.txt)
 
+<a id="paired-device-evidence"></a>
+
+### Dovezi pentru rulările pereche APK și Chrome
+
+| Pas | Dovadă de păstrat |
+|---|---|
+| Verificarea intrărilor | Înregistrează APK-ul semnat și hash-ul manifestului. Admite dovezile arhivate pentru APK și browser în limitele lor originale. [Catalogul artefactelor](../../artifacts/README.md) · [Dosarul Web](../../artifacts/WEB/README.md) |
+| Admiterea dispozitivului | Confirmă ruta serverului de la runner, serialul așteptat în starea `device`, pornirea completă și nivelul API cerut de scenariu. Consemnează profilul de afișaj și folosește același utilizator temporar pentru ambii clienți. [Preflight Android](../../scripts/check-android-release-device.ps1) |
+| Compararea traseelor rămase | Încarcă același checkpoint legal în ambii clienți. Refolosește rolurile ordonate pentru licitație, joc, scor și revenirea controlului. Măsoară viewportul real și textul mărit în RO și EN. [Planul sanity](../../config/table-sanity-plan.json) · [Checkpointuri de test](../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
+| Publicarea observației pereche | Înregistrează același hash pentru checkpoint, același dispozitiv și același profil de afișaj pentru ambele părți. Păstrează hash-ul APK-ului, versiunea Chrome, limba, scara textului, comparațiile ordonate și capturile originale în `paired-android.json` și Extent. [Publicator](../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
+
+[Matricea afișajului](../testing/reporting/ATF_Display.md) definește profilurile și normalizarea.
+
 ### Spațiul etichetei de acțiune
 
 | Contract | Responsabilitate |

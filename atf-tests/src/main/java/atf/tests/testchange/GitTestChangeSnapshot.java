@@ -47,7 +47,7 @@ final class GitTestChangeSnapshot {
         boolean ignoredProtected = ignoredPaths.stream().anyMatch(TestChangeReview::protectedPath);
 
         var candidateDocs = fields(output(root, "ls-files", "--cached", "--others", "--exclude-standard",
-                "-z", "--", TestChangeControls.FEEDBACK, TestChangeControls.BASELINE));
+                "-z", "--", TestChangeControls.FEEDBACK, TestChangeControls.PROPOSALS, TestChangeControls.BASELINE));
         var documents = new TreeSet<String>();
         for (String path : candidateDocs) {
             if (path.endsWith(".md") && Files.exists(root.resolve(path), LinkOption.NOFOLLOW_LINKS)) documents.add(path);

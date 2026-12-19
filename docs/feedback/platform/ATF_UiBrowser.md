@@ -16,14 +16,7 @@ Reluarea din Pages avansează licitația automată a lui Toma până la decizia 
 
 ### Dovezi pereche pentru WEB-07 pe API 28
 
-| Pas | Dovadă de păstrat |
-|---|---|
-| Verificarea intrărilor | Înregistrează APK-ul semnat ales și hash-ul manifestului. Admite dovezile arhivate pentru APK și browser în limitele lor originale. [Catalogul artefactelor](../../../artifacts/README.md) · [Dosarul Web](../../../artifacts/WEB/README.md) |
-| Admiterea dispozitivului | Confirmă ruta serverului de la runner, serialul așteptat în starea `device`, pornirea completă și API 28. Consemnează profilul de afișaj și folosește același utilizator temporar pentru ambii clienți. [Preflight Android](../../../scripts/check-android-release-device.ps1) |
-| Compararea traseelor lipsă | Încarcă același checkpoint legal în ambii clienți. Refolosește rolurile ordonate pentru licitație, joc, scor și revenirea controlului. Măsoară viewportul real și textul mărit în RO și EN. [Planul sanity](../../../config/table-sanity-plan.json) · [Checkpointuri de test](../../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
-| Publicarea observației pereche | Înregistrează același hash de checkpoint, dispozitiv și profil de afișaj pentru ambele părți. Păstrează hash-ul APK-ului, versiunea Chrome, limba, scara textului, comparațiile ordonate și capturile aferente în `paired-android.json` și Extent. [Publicator](../../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
-
-[Matricea afișajului](../../testing/reporting/ATF_Display.md) definește profilurile și normalizarea. Păstrează capturile originale APK și Chrome pentru același checkpoint pe dispozitiv.
+Califică proba WEB-07 rămasă pe API 28, urmând [procedura de comparație APK și Chrome](../../platform/ATF_BrowserPresentation.md#paired-device-evidence). Păstrează capturile originale pentru checkpointul comun și raportează comparațiile RO/EN rămase, cu text normal și mărit.
 
 ## Adoptarea pachetului comun
 

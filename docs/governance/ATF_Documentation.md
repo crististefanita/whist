@@ -56,7 +56,7 @@ Un backlog finalizat nu are un număr minim obligatoriu de rânduri. Declarați 
 
 Închide criteriul când verificarea nominală și refuzurile relevante ating nivelul declarat pe sursa identificată. Păstrează criteriile încă deschise în registrul responsabil.
 
-Indexul de feedback arată progresul verificat din ultima livrare și trimite la dosarul cu rezultate. Paginile afișează criteriile rămase și păstrează pliate declarațiile de test legate de surse.
+Indexul de feedback trimite la rezultatele verificate ale ultimei livrări. Paginile consemnează observațiile, criteriile de acceptanță rămase și dovezile de închidere. Păstrează procedurile reutilizabile în ghidurile responsabile și declarațiile legate de surse în [registrul propunerilor de schimbare a testelor](ATF_TestChangeProposals.md) sau în [registrul bazelor revizuite](ATF_TestChangesBaseline.md).
 
 ## Contract unic și stadiu explicit
 
