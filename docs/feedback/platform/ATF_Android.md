@@ -82,7 +82,11 @@ O schimbare de geometrie sau stil se leagă de sursele și APK-ul inspectate. Ca
 
 ## Memoria adaptorului
 
-**P2 · Închis la nivel de componentă.** Fluxurile text au fiecare limita de 4 MiB, iar ieșirea binară are limita de 32 MiB. Depășirea produce o eroare explicită. Termenul comenzii rămâne aplicabil, iar erorile de transport își păstrează cauza inițială. Înainte de publicare, captura verifică semnătura PNG, blocurile și sumele CRC, inclusiv blocul final `IEND`. [Adaptorul ADB](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) · [Controlul de componentă](../../governance/ATF_TestChangesBaseline.md#controale-verificate)
+**P2 · Închis la nivel de componentă** [Controlul de componentă](../../governance/ATF_TestChangesBaseline.md#controale-verificate)
+
+- Fiecare flux text are o limită de 4 MiB. Ieșirea binară are o limită de 32 MiB. Depășirea produce o eroare explicită.
+- Termenul comenzii rămâne aplicabil. Erorile de transport își păstrează cauza inițială. [Adaptorul ADB](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java)
+- Înainte de publicare, captura verifică semnătura PNG, blocurile complete, sumele CRC și blocul final `IEND`.
 
 ## Costul acceptanței pe dispozitiv
 
