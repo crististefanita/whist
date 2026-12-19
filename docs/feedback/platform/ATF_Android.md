@@ -101,6 +101,8 @@ La prima tură manuală, verifică fața completă înainte de orice gest. Compa
 
 <a id="display-launcher-staging"></a>
 
-### Pregătirea surselor în lansatorul Display
+## Pregătirea surselor în lansatorul Display
 
-[Lansatorul Display](../../../scripts/run-whist-responsive-sanity.ps1) trebuie să includă sursele Java din `card-table-names` în pregătirea pentru `-ComponentsOnly`. Închide criteriul când lansatorul standard compilează `PlayerNames` și publică suita Display. Suita a trecut într-o rulare Maven offline separată, cu sursele complete.
+**Închis.** [Lansatorul Display](../../../scripts/run-whist-responsive-sanity.ps1) standard a pregătit `card-table-names` și a compilat clasa comună `PlayerNames`. Au trecut 178 de cazuri pe `main` și 163 pe `main_RO`. Fiecare rulare offline a produs rezultate JUnit și un raport Extent, a citit direct 26 de JAR-uri terțe din cache-ul comun și nu a scris copii private ale acestora.
+
+`WORKING_STATE.json` consemnează rularea reușită a componentelor JVM și identifică raportul. [Contractul de execuție Display](../../testing/components/ATF_DisplayComponents.md)
