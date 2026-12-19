@@ -101,6 +101,8 @@ At the first manual turn, check the full face before any gesture. Compare the sa
 
 <a id="display-launcher-staging"></a>
 
-### Display launcher staging
+## Display launcher staging
 
-The [Display launcher](../../../scripts/run-whist-responsive-sanity.ps1) needs to stage the `card-table-names` Java sources for `-ComponentsOnly`. Close this when the standard launcher compiles `PlayerNames` and publishes the Display suite. The suite passed in a separate offline Maven run with complete sources.
+**Closed.** The standard [Display launcher](../../../scripts/run-whist-responsive-sanity.ps1) staged `card-table-names` and compiled the shared `PlayerNames` class. It passed 178 cases from `main` and 163 from `main_RO`. Each offline run produced JUnit results and one Extent report, read 26 third-party JARs directly from the shared cache and wrote no private copies of those JARs.
+
+`WORKING_STATE.json` records the successful JVM component run and identifies the report. [Display execution contract](../../testing/components/ATF_DisplayComponents.md)
