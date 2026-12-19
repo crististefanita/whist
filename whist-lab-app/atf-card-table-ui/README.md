@@ -130,6 +130,10 @@ Din rădăcina ATF. Exportul folosește directorul libraries/card-table-ui din d
 - AAR-ul include clasele, manifestul și resursele Android, inclusiv CardTableTheme. Dependența se fixează prin coordonata Maven, cu proveniență și hash-uri. [Distribuția Web](../../atf-ui-browser/README.md#bibliotecă-pentru-adaptoare) compilează direct o selecție de surse portabile din modul și publică un JAR separat.
 - [Politica de nume](../card-table-names/README.md) se publică separat ca JAR Java, pentru motoare și probe JVM. O componentă de geometrie poate avea propria coordonată JAR dacă este Android-independentă și are cel puțin doi consumatori JVM reali.
 
+Comparați buildul din sursă cu pachetul fixat de consumator pe aceleași intrări. Păstrați AAR-ul sau JAR-ul exact, manifestul intrărilor și verdictul consumatorului împreună cu identitatea pachetului.
+
+[Matricea afișajului](../../docs/testing/components/ATF_DisplayComponents.md) acoperă observațiile de componentă. [Feedbackul pentru interfața comună](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) enumeră verificările native rămase.
+
 ## Realizări
 
 - `AchievementScreen` afișează lista virtualizată, bara de progres și detaliul la atingerea rândului. Jocul furnizează titlurile, ordinea, progresul, acțiunile și cheile unice de rând și restaurare.

@@ -198,7 +198,7 @@ Chenarul de atu încarcă local un subset Noto Sans Symbols 2 cu cele patru simb
 | Compararea traseelor rămase | Încarcă același checkpoint legal în ambii clienți. Refolosește rolurile ordonate pentru licitație, joc, scor și revenirea controlului. Măsoară viewportul real și textul mărit în RO și EN. [Planul sanity](../../config/table-sanity-plan.json) · [Checkpointuri de test](../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
 | Publicarea observației pereche | Înregistrează același hash pentru checkpoint, același dispozitiv și același profil de afișaj pentru ambele părți. Păstrează hash-ul APK-ului, versiunea Chrome, limba, scara textului, comparațiile ordonate și capturile originale în `paired-android.json` și Extent. [Publicator](../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
 
-[Matricea afișajului](../testing/reporting/ATF_Display.md) definește profilurile și normalizarea.
+[Matricea afișajului](../testing/reporting/ATF_Display.md) definește profilurile și normalizarea. [Contractul sanity pereche](../testing/components/ATF_TableContinuity.md#rolurile-sanity-pereche) definește rolurile ordonate și bugetele capturilor.
 
 ### Spațiul etichetei de acțiune
 
@@ -238,6 +238,8 @@ flowchart LR
 - Pages persistă doar dacă boții avansează. Un scor încheiat păstrează octeții originali ai salvării.
 
 </details>
+
+[Proba de reluare în Pages](../../atf-ui-browser/pages/verify-records.mjs) avansează licitația lui Toma până la decizia jucătorului, păstrează identificatorul partidei și verifică răspunsul HTTP 409 pentru o filă cu revizie veche. [Acceptanța rămasă pentru APK și Chrome pe același dispozitiv](../feedback/platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) compară randarea efectivă pornind din același checkpoint.
 
 ## Tipografia acțiunilor de rezultat
 

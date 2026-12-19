@@ -8,7 +8,7 @@ Responsabilul politicilor Whist deține aceste criterii de cercetare și calific
 
 | Prioritate | Subiect | Stare și criteriu de închidere |
 |---|---|---|
-| P1 | Inferența cărților la 2–8 cărți | Ponderarea generală după comportamentul fiecărui adversar rămâne experimentală. Activarea cere model identificat, suport legal, regularizare și progres separat pe loturi noi. Modelul activ de o carte are domeniu separat. |
+| P1 | Inferența cărților la 2–8 cărți | Ponderarea generală după comportamentul fiecărui adversar rămâne experimentală. Activarea cere model identificat, suport legal, regularizare și progres separat pe loturi noi. Modelul activ de o carte are domeniu separat. [Inferența comportamentului](../ai/ATF_RulesConfiguration.md#inferența-comportamentului) |
 | P1 | Interpretarea probabilităților | Calificați distribuția de propunere, bugetul, incertitudinea și calibrarea pe date noi înainte de a interpreta o frecvență de model ca probabilitate a lumii ascunse. [Contractul de admitere a eșantioanelor](../ai/ATF_DecisionModel.md#reproductibilitate-și-limite) și oracolele didactice finite nu stabilesc un posterior calibrat. |
 | P1 | Cost pe mediul țintă și progres strategic | [Calificarea JVM](../ai/ATF_CostQualification.md) deține componentele, bugetele și măsurarea pe poziții generate la 2–8 cărți. Latența și consumul pe dispozitiv cer profil Android identificat; progresul strategic cere evaluare separată pe rol, adversar și loc, cu surse înghețate. Niciunul nu se deduce din costul JVM. |
 
@@ -18,13 +18,11 @@ Responsabilul politicilor Whist deține aceste criterii de cercetare și calific
 |---|---|---|
 | P2 | Selecția generică de focus după categorii nu are un consumator calificat în sursele curente. | Selector cu manifest părinte, subset și hash-uri verificate, criterii de acoperire și refuzul loturilor rezervate; până atunci rămâne propunere. |
 
-Contractele implementate sunt explicate în [modelul deciziei](../ai/ATF_DecisionModel.md), [colecții](../testing/execution/ATF_Collections.md) și [selecția pentru învățare](../learning/ATF_Selection.md). Aceste criterii rămân deschise până la verificarea mecanismului cerut.
-
-[Registrul comun de expunere](../learning/ATF_EvaluationRegistry.md) deține rezervarea și refuzul suprapunerilor între corpusuri. Implementarea registrului și criteriul de progres strategic sunt contracte distincte; disponibilitatea unui lot nu demonstrează superioritatea politicii.
+[Contractul de selecție](../learning/ATF_Selection.md) · [Registrul de expunere pentru evaluare](../learning/ATF_EvaluationRegistry.md#integrarea-și-verificarea)
 
 ## Reutilizarea mecanismelor
 
-[Contractul transferului](../learning/ATF_GameTransfer.md) deține inventarul reutilizabil, lecțiile și admiterea unui domeniu nou. Extragerea unor mecanisme suplimentare rămâne condiționată de un consumator și de contracte independente; pregătirea metodei nu califică automat un al doilea joc.
+[Contractele adaptoarelor și criteriile de transfer](../learning/ATF_GameTransfer.md#contractele-adaptorului)
 
 | Prioritate | Responsabil și frontieră | Criteriu de închidere |
 |---|---|---|
@@ -37,11 +35,3 @@ Contractele implementate sunt explicate în [modelul deciziei](../ai/ATF_Decisio
 | Prioritate | Responsabil și lucrare | Criteriu de închidere |
 |---|---|---|
 | P2 | Motorul: calificarea frontierelor prin mutanți semantici. | Inversarea obligației de atu, a câștigătorului sau a întreruperii seriei este detectată independent; acoperirea JaCoCo se interpretează separat de corectitudine. |
-
-## Contractele calificării
-
-| Întrebare | Contract responsabil |
-|---|---|
-| Observație și suport legal | [Inferența comportamentului](../ai/ATF_RulesConfiguration.md#inferența-comportamentului) |
-| Model, rezervă și roluri de decizie | [Modelul deciziei](../ai/ATF_DecisionModel.md) · [Componentele AI](../testing/components/ATF_AiComponents.md) |
-| Loturi admise și promovare | [Protocolul offline](../learning/README.md) |

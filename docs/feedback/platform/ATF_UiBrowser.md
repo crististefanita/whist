@@ -2,17 +2,13 @@
 
 ## Pe scurt
 
-[Documentația adaptorului](../../../atf-ui-browser/README.md) explică parcursul APK, JAR și Pages. Registrul urmărește comparația pe același dispozitiv Android.
-
-[Planul comun în trei module](../../testing/ATF_TestingGuide.md#ui-three-module-plan) deține extragerea și matricea principală de afișaj. [Contractul sanity pereche](../../testing/components/ATF_TableContinuity.md#rolurile-sanity-pereche) guvernează tranzițiile esențiale, rolurile ordonate și bugetele capturilor; acceptanța afișajului pe același dispozitiv rămâne separată.
+Registrul urmărește acceptanța APK și Chrome pe același dispozitiv și verificările rămase pentru adoptarea în alți consumatori. [Documentația adaptorului](../../../atf-ui-browser/README.md) · [Planul comun de afișaj](../../testing/ATF_TestingGuide.md#ui-three-module-plan)
 
 ## Calificarea pe același dispozitiv
 
 | ID | Probă rămasă | Criteriu de închidere |
 |---|---|---|
 | WEB-07 | Cel mult două mâini românești 1–8–1 cu patru locuri, pornite din același checkpoint APK–Chrome. | Compară ultima carte, colectarea și istoricul cu ajustări. Verifică setările, Realizările, Joacă din nou și redeschiderea în RO/EN, cu text normal și mărit. |
-
-Reluarea din Pages avansează licitația automată a lui Toma până la decizia jucătorului. Proba de componentă păstrează același identificator al partidei și respinge o filă cu revizie veche. [Fluxul de reluare](../../platform/ATF_BrowserPresentation.md)
 
 ### Dovezi pereche pentru WEB-07 pe API 28
 
