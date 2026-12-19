@@ -30,6 +30,18 @@ public final class ProcessFixture {
                 System.out.write(bytes);
                 System.err.write(bytes);
             }
+            case "stream" -> {
+                var stream = arguments[1].equals("stderr") ? System.err : System.out;
+                int remaining = Integer.parseInt(arguments[2]);
+                byte[] block = new byte[8192];
+                while (remaining > 0) {
+                    int count = Math.min(remaining, block.length);
+                    stream.write(block, 0, count);
+                    remaining -= count;
+                }
+                stream.flush();
+                if (arguments.length > 3) Thread.sleep(60_000);
+            }
             case "tree" -> {
                 Process child = new ProcessBuilder(command("sleep")).inheritIO().start();
                 Path marker = Path.of(arguments[1]);

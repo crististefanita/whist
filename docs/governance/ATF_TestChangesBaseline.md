@@ -42,6 +42,38 @@ flowchart LR
 ## Controale verificate
 
 <details>
+<summary><strong>Limitele fluxurilor ADB și integritatea capturilor PNG</strong></summary>
+
+```yaml
+testChanges:
+  - id: ANDROID-ADAPTER-OUTPUT-RO
+    status: VERIFIED
+    base: 6faa09ecf61df8f66ef89089f11dc8c8f95894bd
+    expires: 2027-01-19
+    reason: Verifică limitele exacte ale fluxurilor text și binare, păstrează erorile de transport și admite numai capturi PNG complete.
+    proof: 'mvn -o -B -ntp -pl atf-test-android -am "-Dtest=CommandProcessComponentTest#separatesBinaryOutputAndKeepsNonzeroExit+mergedTextAcceptsItsExactBoundaryAndRefusesAnExtraByte+binaryOutputHasItsOwnBoundaryAndDiagnosticTextRetainsItsCap+blockedDrainCannotTurnProcessExitIntoAnUnboundedJoin+readFailureIsNotSilentlyReportedAsSuccessAndCleanupCannotMaskIt,AndroidUiDriverCaptureTimingTest#smallCompletePngIsPublishedUnchanged+largePngWithoutItsEndChunkIsRejectedBeforePublication" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.android.process.CommandProcessComponentTest#separatesBinaryOutputAndKeepsNonzeroExit
+        - atf.android.e2e.driver.AndroidUiDriverCaptureTimingTest#smallCompletePngIsPublishedUnchanged
+      negative:
+        - atf.android.process.CommandProcessComponentTest#mergedTextAcceptsItsExactBoundaryAndRefusesAnExtraByte
+        - atf.android.process.CommandProcessComponentTest#binaryOutputHasItsOwnBoundaryAndDiagnosticTextRetainsItsCap
+        - atf.android.process.CommandProcessComponentTest#blockedDrainCannotTurnProcessExitIntoAnUnboundedJoin
+        - atf.android.process.CommandProcessComponentTest#readFailureIsNotSilentlyReportedAsSuccessAndCleanupCannotMaskIt
+        - atf.android.e2e.driver.AndroidUiDriverCaptureTimingTest#largePngWithoutItsEndChunkIsRejectedBeforePublication
+    paths:
+      - atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriverCaptureTimingTest.java
+      - atf-test-android/src/test/java/atf/android/e2e/driver/UiDeviceCapture.java
+      - atf-test-android/src/test/java/atf/android/process/CommandProcessComponentTest.java
+      - atf-test-android/src/test/java/atf/android/process/ProcessFixture.java
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>
+
+<details>
 <summary><strong>Captura OBSERVE și refuzul originalului lipsă</strong></summary>
 
 ```yaml
