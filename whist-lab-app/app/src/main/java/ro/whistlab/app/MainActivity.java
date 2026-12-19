@@ -248,6 +248,7 @@ public final class MainActivity extends Activity {
         int selected = state.biddingSeat() == 0 && !autoGame ? humanBids.selected(game).orElse(-1)
                 : state.biddingSeat() == 0 ? -1 : choices.get(0);
         gameScreen.bidding(copy, state, choices, selected, autoGame, bid -> {
+                    if (game == null || autoGameHand.activeFor(game.snapshot())) return;
                     humanBids.select(game, bid);
                     aiTurns.cancel();
                 },
@@ -274,7 +275,9 @@ public final class MainActivity extends Activity {
     }
 
     private void submitSelectedBid() {
-        if (game == null || game.snapshot().phase() != GamePhase.BIDDING || game.snapshot().biddingSeat() != 0) return;
+        if (game == null) return;
+        var state = game.snapshot();
+        if (state.phase() != GamePhase.BIDDING || state.biddingSeat() != 0 || autoGameHand.activeFor(state)) return;
         var selected = humanBids.selected(game);
         if (!selected.isPresent()) return;
         aiTurns.cancel();
@@ -359,7 +362,8 @@ public final class MainActivity extends Activity {
     }
 
     private void playHumanCard(Card card) {
-        if (aiTurns.isPending()) return;
+        // A card lift can finish after AutoGame takes control of the hand.
+        if (game == null || aiTurns.isPending() || autoGameHand.activeFor(game.snapshot())) return;
         commands.execute(() -> game.playCard(0, card), () -> {
             if (recordedReplay != null) recordedReplay.played(card);
         }, refusal -> {
