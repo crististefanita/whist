@@ -37,22 +37,23 @@ public final class AdbClient {
 
     public Result run(String... arguments) throws IOException, InterruptedException {
         List<String> command = command(arguments);
-        CommandProcess.Output result = execute(command, true);
+        Map<String, String> environment = environment();
+        CommandProcess.Output result = timeout.isZero() ? CommandProcess.execute(command, environment, true)
+                : CommandProcess.execute(command, environment, timeout, true);
         return new Result(result.exitCode(), new String(result.stdout(), StandardCharsets.UTF_8), command);
     }
 
     /** Runs a command whose stdout is binary (for example {@code exec-out screencap -p}). */
     public BinaryResult runBinary(String... arguments) throws IOException, InterruptedException {
         List<String> command = command(arguments);
-        CommandProcess.Output result = execute(command, false);
+        Map<String, String> environment = environment();
+        CommandProcess.Output result = timeout.isZero() ? CommandProcess.executeBinary(command, environment)
+                : CommandProcess.executeBinary(command, environment, timeout);
         return new BinaryResult(result.exitCode(), result.stdout(), result.stderr(), command);
     }
 
-    private CommandProcess.Output execute(List<String> command, boolean mergeError)
-            throws IOException, InterruptedException {
-        Map<String, String> environment = serverSocket == null ? Map.of() : Map.of("ADB_SERVER_SOCKET", serverSocket);
-        return timeout.isZero() ? CommandProcess.execute(command, environment, mergeError)
-                : CommandProcess.execute(command, environment, timeout, mergeError);
+    private Map<String, String> environment() {
+        return serverSocket == null ? Map.of() : Map.of("ADB_SERVER_SOCKET", serverSocket);
     }
 
     private List<String> command(String... arguments) {

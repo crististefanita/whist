@@ -56,7 +56,7 @@ public class CommandProcessComponentTest {
     }
 
     @Test void separatesBinaryOutputAndKeepsNonzeroExit() throws Exception {
-        var result = CommandProcess.execute(ProcessFixture.command("output"), Map.of(), false);
+        var result = CommandProcess.executeBinary(ProcessFixture.command("output"), Map.of(), Duration.ofSeconds(30));
         assertEquals(7, result.exitCode());
         assertArrayEquals(new byte[] {(byte) 0xff, 0, 1, 13, 10}, result.stdout());
         assertEquals("separate-error", result.stderr());
@@ -76,6 +76,37 @@ public class CommandProcessComponentTest {
         assertEquals(7, result.exitCode());
         assertTrue(new String(result.stdout(), java.nio.charset.StandardCharsets.UTF_8).contains("separate-error"));
         assertEquals("", result.stderr());
+    }
+
+    @Test void mergedTextAcceptsItsExactBoundaryAndRefusesAnExtraByte() throws Exception {
+        int limit = 4 * 1024 * 1024;
+        var result = CommandProcess.execute(ProcessFixture.command("stream", "stderr", Integer.toString(limit)),
+                Map.of(), Duration.ofSeconds(30), true);
+        assertEquals(0, result.exitCode());
+        assertEquals(limit, result.stdout().length);
+        assertEquals("", result.stderr());
+
+        var failure = assertThrows(IOException.class, () -> CommandProcess.execute(
+                ProcessFixture.command("stream", "stdout", Integer.toString(limit + 1), "hold-open"),
+                Map.of(), Duration.ofSeconds(30), true));
+        assertEquals("Command text stdout exceeded its output limit of 4194304 bytes", failure.getMessage());
+    }
+
+    @Test void binaryOutputHasItsOwnBoundaryAndDiagnosticTextRetainsItsCap() throws Exception {
+        int binaryLimit = 32 * 1024 * 1024;
+        var result = CommandProcess.executeBinary(ProcessFixture.command("stream", "stdout", Integer.toString(binaryLimit)),
+                Map.of(), Duration.ofSeconds(30));
+        assertEquals(0, result.exitCode());
+        assertEquals(binaryLimit, result.stdout().length);
+
+        var overflow = assertThrows(IOException.class, () -> CommandProcess.executeBinary(
+                ProcessFixture.command("stream", "stdout", Integer.toString(binaryLimit + 1), "hold-open"),
+                Map.of(), Duration.ofSeconds(30)));
+        assertEquals("Command binary stdout exceeded its output limit of 33554432 bytes", overflow.getMessage());
+
+        var diagnosticOverflow = assertThrows(IOException.class, () -> CommandProcess.executeBinary(
+                ProcessFixture.command("stream", "stderr", "4194305", "hold-open"), Map.of(), Duration.ofSeconds(30)));
+        assertEquals("Command text stderr exceeded its output limit of 4194304 bytes", diagnosticOverflow.getMessage());
     }
 
     @Test void blockedDrainCannotTurnProcessExitIntoAnUnboundedJoin(
@@ -113,12 +144,20 @@ public class CommandProcessComponentTest {
         CountDownLatch drained = new CountDownLatch(2);
         AtomicLong ticks = new AtomicLong();
         var output = new ByteArrayInputStream(new byte[] {42}) {
-            @Override public byte[] readAllBytes() { byte[] value = super.readAllBytes(); drained.countDown(); return value; }
+            @Override public byte[] readNBytes(int length) throws IOException {
+                byte[] value = super.readNBytes(length);
+                drained.countDown();
+                return value;
+            }
         };
         StubProcess process = new StubProcess(output) {
             @Override public InputStream getErrorStream() {
                 return new ByteArrayInputStream(new byte[] {69}) {
-                    @Override public byte[] readAllBytes() { byte[] value = super.readAllBytes(); drained.countDown(); return value; }
+                    @Override public byte[] readNBytes(int length) throws IOException {
+                        byte[] value = super.readNBytes(length);
+                        drained.countDown();
+                        return value;
+                    }
                 };
             }
 

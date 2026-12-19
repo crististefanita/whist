@@ -12,6 +12,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
@@ -88,6 +89,33 @@ class AndroidUiDriverCaptureTimingTest {
         AuditedAssertions.assertEquals(3, attempts.get());
         AuditedAssertions.assertEquals(1, closed.get());
         AuditedAssertions.assertFalse(Files.exists(image), "A previous PNG must never survive as current evidence");
+    }
+
+    @Test
+    void smallCompletePngIsPublishedUnchanged(@TempDir Path output) throws Exception {
+        var image = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB);
+        var bytes = new ByteArrayOutputStream();
+        ImageIO.write(image, "png", bytes);
+        byte[] png = bytes.toByteArray();
+        var driver = new AndroidUiDriver(device(new AtomicLong(), png, false), output);
+
+        Path published = driver.captureImage("small");
+        AuditedAssertions.assertArrayEquals(png, Files.readAllBytes(published));
+    }
+
+    @Test
+    void largePngWithoutItsEndChunkIsRejectedBeforePublication(@TempDir Path output) throws Exception {
+        byte[] complete = wholeFixture();
+        byte[] truncated = Arrays.copyOf(complete, complete.length - 12);
+        AuditedAssertions.assertTrue(truncated.length > 10_000);
+        var driver = new AndroidUiDriver(device(new AtomicLong(), truncated, false), output);
+
+        var failure = AuditedAssertions.assertThrows(IOException.class, () -> driver.captureImage("truncated"));
+        AuditedAssertions.assertTrue(failure.getMessage().contains("Incomplete or corrupt PNG"));
+        AuditedAssertions.assertFalse(Files.exists(output.resolve("truncated.png")));
+        try (var files = Files.list(output)) {
+            AuditedAssertions.assertEquals(0, files.count());
+        }
     }
 
     @Test

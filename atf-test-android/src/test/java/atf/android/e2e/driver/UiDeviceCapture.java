@@ -1,14 +1,21 @@
 package atf.android.e2e.driver;
 
 import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.function.Supplier;
+import java.util.zip.CRC32;
 
 /** Owns fresh hierarchy transfers and complete PNG retries, within the caller's capture scope. */
 final class UiDeviceCapture {
     private static final String REMOTE_XML = "/sdcard/whist-window.xml";
+    private static final long PNG_SIGNATURE = 0x89504e470d0a1a0aL;
+    private static final int PNG_HEADER = 0x49484452; // IHDR
+    private static final int PNG_DATA = 0x49444154;   // IDAT
+    private static final int PNG_END = 0x49454e44;    // IEND
     private final AndroidUiDriver.Device adb;
     private final Path output;
 
@@ -71,14 +78,8 @@ final class UiDeviceCapture {
                 Files.deleteIfExists(imageFile);
                 var capture = adb.runBinary("exec-out", "screencap", "-p");
                 capture.requireSuccess();
-                byte[] png = capture.output();
-                if (png.length >= 10_000) {
-                    Files.write(imageFile, png);
-                    return;
-                }
-                lastFailure =
-                        new IOException(
-                                "Screenshot looks incomplete after ADB exec-out: " + imageFile);
+                publishPng(imageFile, capture.output());
+                return;
             } catch (InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
                 throw interrupted;
@@ -92,4 +93,39 @@ final class UiDeviceCapture {
                 : lastFailure;
     }
 
+    private static void publishPng(Path imageFile, byte[] png) throws IOException {
+        if (!completePng(png)) {
+            throw new IOException("Incomplete or corrupt PNG returned by ADB: " + imageFile);
+        }
+        Path temporary = Files.createTempFile(imageFile.toAbsolutePath().getParent(), "capture-", ".writing");
+        try {
+            Files.write(temporary, png);
+            Files.move(temporary, imageFile, StandardCopyOption.ATOMIC_MOVE);
+        } catch (IOException failure) {
+            try { Files.deleteIfExists(temporary); }
+            catch (IOException cleanupFailure) { failure.addSuppressed(cleanupFailure); }
+            throw failure;
+        }
+    }
+
+    private static boolean completePng(byte[] png) {
+        ByteBuffer chunks = ByteBuffer.wrap(png);
+        if (chunks.remaining() < Long.BYTES || chunks.getLong() != PNG_SIGNATURE) return false;
+        CRC32 checksum = new CRC32();
+        boolean imageData = false;
+        for (boolean first = true; chunks.remaining() >= 3 * Integer.BYTES; first = false) {
+            int length = chunks.getInt();
+            int typeOffset = chunks.position();
+            int type = chunks.getInt();
+            if (length < 0 || length > chunks.remaining() - Integer.BYTES) return false;
+            if (first && (type != PNG_HEADER || length != 13)) return false;
+            chunks.position(chunks.position() + length);
+            checksum.reset();
+            checksum.update(png, typeOffset, Integer.BYTES + length);
+            if ((int) checksum.getValue() != chunks.getInt()) return false;
+            imageData |= type == PNG_DATA;
+            if (type == PNG_END) return imageData && length == 0 && !chunks.hasRemaining();
+        }
+        return false;
+    }
 }

@@ -19,6 +19,8 @@ import java.util.function.LongSupplier;
 /** Waits for the command and its output. An explicit timeout covers both under one monotonic deadline. */
 public final class CommandProcess {
     private static final long POLL_NANOS = TimeUnit.MILLISECONDS.toNanos(10);
+    private static final int TEXT_LIMIT_BYTES = 4 * 1024 * 1024;
+    private static final int BINARY_LIMIT_BYTES = 32 * 1024 * 1024;
 
     private CommandProcess() { }
 
@@ -29,7 +31,7 @@ public final class CommandProcess {
 
     public static Output execute(List<String> command, Path directory, Map<String, String> environment,
                                  boolean mergeError) throws IOException, InterruptedException {
-        return execute(command, directory, environment, mergeError, Deadline.UNBOUNDED);
+        return execute(command, directory, environment, mergeError, false, Deadline.UNBOUNDED);
     }
 
     public static Output execute(List<String> command, Map<String, String> environment,
@@ -39,21 +41,27 @@ public final class CommandProcess {
 
     public static Output execute(List<String> command, Path directory, Map<String, String> environment,
                                  Duration timeout, boolean mergeError) throws IOException, InterruptedException {
-        Objects.requireNonNull(timeout);
-        if (timeout.isZero() || timeout.isNegative()) throw new IllegalArgumentException("timeout must be positive");
-        long started = System.nanoTime();
-        long budget;
-        try { budget = timeout.toNanos(); }
-        catch (ArithmeticException overflow) { budget = Long.MAX_VALUE; }
-        return execute(command, directory, environment, mergeError, new Deadline(timeout, started, budget, System::nanoTime));
+        return execute(command, directory, environment, mergeError, false, Deadline.startingNow(timeout));
+    }
+
+    /** Captures up to 32 MiB of binary stdout and 4 MiB of separate diagnostic text. */
+    public static Output executeBinary(List<String> command, Map<String, String> environment)
+            throws IOException, InterruptedException {
+        return execute(command, null, environment, false, true, Deadline.UNBOUNDED);
+    }
+
+    public static Output executeBinary(List<String> command, Map<String, String> environment, Duration timeout)
+            throws IOException, InterruptedException {
+        return execute(command, null, environment, false, true, Deadline.startingNow(timeout));
     }
 
     private static Output execute(List<String> command, Path directory, Map<String, String> environment,
-                                  boolean mergeError, Deadline deadline) throws IOException, InterruptedException {
+                                  boolean mergeError, boolean binary, Deadline deadline)
+            throws IOException, InterruptedException {
         ProcessBuilder builder = new ProcessBuilder(command).redirectErrorStream(mergeError);
         if (directory != null) builder.directory(directory.toFile());
         builder.environment().putAll(environment);
-        return collect(start(builder::start, deadline), deadline);
+        return collect(start(builder::start, deadline), binary, deadline);
     }
 
     @FunctionalInterface
@@ -97,18 +105,20 @@ public final class CommandProcess {
 
     static Output collect(Process process, Duration timeout, long started, long budget, LongSupplier ticks)
             throws IOException, InterruptedException {
-        return collect(process, new Deadline(timeout, started, budget, ticks));
+        return collect(process, false, new Deadline(timeout, started, budget, ticks));
     }
 
-    private static Output collect(Process process, Deadline deadline) throws IOException, InterruptedException {
+    private static Output collect(Process process, boolean binary, Deadline deadline)
+            throws IOException, InterruptedException {
         Map<Long, ProcessHandle> descendants = new LinkedHashMap<>();
         CompletableFuture<byte[]> out = new CompletableFuture<>();
         CompletableFuture<byte[]> err = new CompletableFuture<>();
         boolean complete = false;
         Throwable primary = null;
         try {
-            drain(process.getInputStream(), out);
-            drain(process.getErrorStream(), err);
+            drain(process.getInputStream(), out, binary ? "binary stdout" : "text stdout",
+                    binary ? BINARY_LIMIT_BYTES : TEXT_LIMIT_BYTES);
+            drain(process.getErrorStream(), err, "text stderr", TEXT_LIMIT_BYTES);
             process.getOutputStream().close();
             while (true) {
                 process.descendants().forEach(child -> descendants.put(child.pid(), child));
@@ -162,9 +172,14 @@ public final class CommandProcess {
         catch (RuntimeException | Error failure) { primary.addSuppressed(failure); }
     }
 
-    private static void drain(InputStream input, CompletableFuture<byte[]> result) {
+    private static void drain(InputStream input, CompletableFuture<byte[]> result, String stream, int limit) {
         background("output", () -> {
-            try { result.complete(input.readAllBytes()); }
+            try {
+                // Read one extra byte to distinguish exact-limit EOF from overflow.
+                byte[] bytes = input.readNBytes(limit + 1);
+                if (bytes.length > limit) throw new OutputLimitExceeded(stream, limit);
+                result.complete(bytes);
+            }
             catch (IOException | RuntimeException | Error failure) { result.completeExceptionally(failure); }
             finally { closeLater(input); }
         });
@@ -189,19 +204,39 @@ public final class CommandProcess {
 
     private static IOException observedFailure(CompletableFuture<byte[]> result) {
         try { result.getNow(null); return null; }
-        catch (CompletionException failure) { return new IOException("Cannot read command output", failure.getCause()); }
+        catch (CompletionException failure) { return readFailure(failure.getCause()); }
     }
 
     private static byte[] await(CompletableFuture<byte[]> result, Deadline deadline)
             throws IOException, InterruptedException, TimeoutException {
         try { return deadline.await(result); }
-        catch (ExecutionException failure) { throw new IOException("Cannot read command output", failure.getCause()); }
+        catch (ExecutionException failure) { throw readFailure(failure.getCause()); }
+    }
+
+    private static IOException readFailure(Throwable cause) {
+        if (cause instanceof OutputLimitExceeded overflow) return overflow;
+        return new IOException("Cannot read command output", cause);
+    }
+
+    private static final class OutputLimitExceeded extends IOException {
+        private OutputLimitExceeded(String stream, int limit) {
+            super("Command " + stream + " exceeded its output limit of " + limit + " bytes");
+        }
     }
 
     private record Deadline(Duration timeout, long started, long budget, LongSupplier ticks) {
         private static final Deadline UNBOUNDED = new Deadline(null, 0, 0, System::nanoTime);
 
         private Deadline { Objects.requireNonNull(ticks, "ticks"); }
+        private static Deadline startingNow(Duration timeout) {
+            Objects.requireNonNull(timeout);
+            if (timeout.isZero() || timeout.isNegative()) throw new IllegalArgumentException("timeout must be positive");
+            long started = System.nanoTime();
+            long budget;
+            try { budget = timeout.toNanos(); }
+            catch (ArithmeticException overflow) { budget = Long.MAX_VALUE; }
+            return new Deadline(timeout, started, budget, System::nanoTime);
+        }
 
         private long poll() throws TimeoutException {
             return timeout == null ? POLL_NANOS : Math.min(remaining(), POLL_NANOS);
