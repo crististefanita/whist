@@ -198,7 +198,7 @@ The trump tile loads a local subset of Noto Sans Symbols 2 containing the four s
 | Compare the remaining paths | Load the same legal checkpoint into both clients. Reuse the ordered bidding, play, score and return-to-control roles. Measure the actual viewport and enlarged text in RO and EN. [Sanity plan](../../config/table-sanity-plan.json) · [Checkpoint fixtures](../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
 | Publish the paired observation | Record the same checkpoint hash, device and display profile for both sides. Retain the APK digest, Chrome version, language, text scale, ordered comparisons and original captures in `paired-android.json` and Extent. [Publisher](../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
 
-The [display matrix](../testing/reporting/ATF_Display.md) defines profiles and normalization.
+The [display matrix](../testing/reporting/ATF_Display.md) defines profiles and normalization. The [paired sanity contract](../testing/components/ATF_TableContinuity.md#paired-sanity-roles) defines the ordered roles and capture budgets.
 
 ### Action-label clearance
 
@@ -238,6 +238,8 @@ flowchart LR
 - Pages writes only when bots advance. A settled score keeps the original checkpoint bytes.
 
 </details>
+
+The [Pages resumption probe](../../atf-ui-browser/pages/verify-records.mjs) advances Toma’s pending bid to the human decision, preserves the match ID and verifies HTTP 409 for a stale tab revision. The remaining [same-device APK and Chrome acceptance](../feedback/platform/ATF_UiBrowser.md#qualification-on-the-same-device) compares the actual renderers from a shared checkpoint.
 
 ## Result action typography
 

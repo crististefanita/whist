@@ -130,6 +130,10 @@ ATF root. The export uses the libraries/card-table-ui directory from the externa
 - The aARM includes Android classes, manifest and resources, including CardTableTheme. Addiction is fixed by the Maven coordinate, with provenance and hashes. [Web Distribution](../../atf-ui-browser/README.md#adapter-library) compiles directly a selection of portable sources from the module and publishes a separate JAR.
 - [Name policy](../card-table-names/README.md) shall be published separately as JAR Java for JVM engines and samples. A geometry component can have its own JAR coordinated if it is independent android and has at least two real JVM consumers.
 
+Compare the source build and the pinned consumer package on identical inputs. Retain the exact AAR or JAR, its input manifest and the consumer’s verdict with the package identity.
+
+The [display matrix](../../docs/testing/components/ATF_DisplayComponents.md) covers component observations. [Shared interface feedback](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) lists the remaining native acceptance.
+
 ## Achievements
 
 - `AchievementScreen` displays the virtualized list, the progress bar and the detail when reaching the row. The game provides titles, order, progress, actions and single common keys and restoration.

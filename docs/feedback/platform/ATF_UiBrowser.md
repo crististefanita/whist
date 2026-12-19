@@ -2,17 +2,13 @@
 
 ## Overview
 
-[Adapter documentation](../../../atf-ui-browser/README.md) explains the APK, shared-package and Pages paths. This register tracks the remaining comparison on the same Android device.
-
-[The shared three-module plan](../../testing/ATF_TestingGuide.md#ui-three-module-plan) owns extraction and the main display matrix. The [paired sanity contract](../../testing/components/ATF_TableContinuity.md#paired-sanity-roles) governs essential transitions, ordered roles and capture budgets; same-device rendering acceptance remains separate.
+This register tracks same-device APK and Chrome acceptance and the checks still required for consumer adoption. [Adapter documentation](../../../atf-ui-browser/README.md) · [Shared display plan](../../testing/ATF_TestingGuide.md#ui-three-module-plan)
 
 ## Qualification on the same device
 
 | ID | Remaining sample | Closure criterion |
 |---|---|---|
 | WEB-07 | Up to two Romanian 1–8–1 hands with four seats, starting from the same APK–Chrome checkpoint. | Compare the last card, collection and adjusted history. Check settings, Achievements, Play again and reopening in RO/EN at normal and enlarged text. |
-
-Pages Resume advances Toma’s pending bid to the player’s decision. The component probe keeps the same match ID and rejects a tab with a stale revision. [Resume flow](../../platform/ATF_BrowserPresentation.md)
 
 ### Paired evidence for WEB-07 on API 28
 
