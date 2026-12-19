@@ -585,7 +585,7 @@
     "scripts/run-offline-strategy-profiles.ps1": "ffe22838d85f6be2368b51ef132e3d9faef86250ed030ddd5072e8f53ca8c67a",
     "scripts/run-whist-ai-validation.ps1": "74367fa1a849205069d833ab34272b944a38c37ab38dd1c6ac1e6ac3440f82fb",
     "scripts/run-whist-collection.ps1": "097cbd932a63216da16527292fd1b9d80e082930d8ec616d458a24a02ec7d524",
-    "scripts/run-whist-responsive-sanity.ps1": "0ade86c8bacdd3c5f0f9ffcc072a366cdd570eb836bfa4d29cfc2ef54849d687",
+    "scripts/run-whist-responsive-sanity.ps1": "ff29ba0dad889a32daad9de6e101b63e6babfd46db3b5162a464ddd3c4955db5",
     "scripts/run-whist-signed-e2e.ps1": "84d8d6f8ebdda124bc4cb2aa6a78aa8a8359ee9e5f513499e5553679ae77796d",
     "scripts/summarize-offline-strategy-profiles.ps1": "23381e29958f76317a1b6d27b644844d06ee53ddff78a1d4bcac34e3bfe52094",
     "whist-lab-app/ai-lab/src/test/java/ro/whistlab/coach/IndependentPlayerContractTest.java": "30d37f115e21cf1567e53e1ccc52311cdf7648979790a54aafeeb4f2f0a24e81",
