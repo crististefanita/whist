@@ -87,7 +87,11 @@ function Initialize-SanityStage {
         & robocopy $source (Join-Path $stage $module) /E /XD target build .git .gradle artifacts /NFL /NDL /NJH /NJS /NP | Out-Null
         if ($LASTEXITCODE -ge 8) { throw "Could not stage source module declared by the reactor: $module" }
     }
-    foreach ($relative in @('whist-lab-app/game-core/src/main/java', 'whist-lab-app/ai-lab/src/main/java')) {
+    foreach ($relative in @(
+        'whist-lab-app/ai-lab/src/main/java'
+        'whist-lab-app/game-core/src/main/java'
+        'whist-lab-app/card-table-names/src/main/java'
+    )) {
         & robocopy (Join-Path $root $relative) (Join-Path $stage $relative) /E /NFL /NDL /NJH /NJS /NP | Out-Null
         if ($LASTEXITCODE -ge 8) { throw "Could not stage the independent player's source dependency: $relative" }
     }
