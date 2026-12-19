@@ -8,11 +8,14 @@ Califică istoricul și schimbările de interfață pe APK-ul instalat, cu preco
 
 **Profil compact, 0.34.0.** La prima tură manuală, fața cărții este vizibilă integral la cinci locuri, EN/RO și text 130%. [Recipisă Android](../../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json)
 
+- **Verificare suplimentară AND-02.** Pe API 28, rularea EN la cinci locuri, 1080×2448 px, 440 dpi și text la 130% a afișat toate cele cinci fețe ale levatei. În capturi, insigna a urmat actorul curent și a dispărut la levata completă și la scor. Pe profilul compact în RO la text 130%, toate cele cinci locuri s-au deplasat în sus cu 216 px de la licitare la prima tură manuală. [Dovezi native](../../../release/and-02/README.md)
+- La trei locuri pe profilul înalt în EN, ierarhia capturată a urmărit actorul curent la locuri fixe. Un PNG arăta încă insigna actorului anterior, iar ierarhiile din jurul capturii indicau actorul nou. Sincronizarea vizuală la acea schimbare rămâne deschisă.
+
 Ghidul profilurilor de afișaj deține geometria și textul. Registrul interfeței comune deține extragerea componentelor reutilizabile. [Profiluri](../../testing/reporting/ATF_Display.md#profil-și-domeniu-de-calificare) · [Interfață comună](ATF_CardUi_Extraction.md)
 
 | Prioritate | Calificare rămasă | Criteriu de închidere |
 |---|---|---|
-| P1 | Levată și schimbarea actorului pe profilul înalt | Verifică o levată completă la cinci locuri și schimbarea actorului la 3, 5 și 6 locuri. |
+| P1 | Schimbarea actorului pe profilul înalt | Reverifică trecerea insignei la trei locuri, probele de actor la șase locuri și observațiile rămase în RO. Păstrează dovada levatei calificate la cinci locuri în EN. |
 | P1 | Matricea actorilor și a locurilor în AutoGame | La 3–6 locuri, în RO/EN și pe profil compact inclusiv cu text mărit, doar actorul curent are insignă la licitare ori joc. AutoGame păstrează insigna jucătorului uman când joacă în locul lui și blochează comenzile manuale. Colectarea și scorul nu marchează un actor. Locurile rămân fixe între faze, iar fața și ridicarea cărții rămân vizibile. |
 
 Componentele verifică proiecția și geometria. Pentru a închide verificările native rămase, păstrați hash-ul APK-ului, captura originală și ierarhia XML pentru scenariul focalizat pe fiecare profil. Insigna în timpul mutării automate rapide și matricea cu text mărit rămân deschise.
@@ -92,7 +95,7 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 La prima tură manuală, verifică fața completă înainte de orice gest. Compară aceeași carte după un gest de derulare verticală. La redesenarea aceleiași mâini, masa păstrează poziția verticală de derulare.
 
 - Scenariul din 0.34.0, la trei locuri, a verificat accesul prin derulare la toate cele 17 cărți pe ambele profiluri portret, `720x1280@360` și `1080x1920@440`. [Scenariul pe APK semnat](../../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json)
-- Pentru levata completă la cinci locuri și verificările rămase ale actorilor în AutoGame, păstrează capturile pereche la schimbarea actorului. [Contractul de afișare](../../testing/reporting/ATF_Display.md)
+- Pentru probele rămase de actor pe profilul înalt și AutoGame pe profilul compact, păstrează capturile pereche la schimbarea actorului. [Contractul de afișare](../../testing/reporting/ATF_Display.md)
 
 ## Calificarea adaptorului Android
 

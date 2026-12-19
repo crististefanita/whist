@@ -13,6 +13,8 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 | AND-02 | Pe profilul compact, la cinci locuri, fața cărții este complet vizibilă (142×261 px) la prima tură manuală și după un gest de derulare verticală, în EN/RO cu text la 130%. Un scenariu separat, la trei locuri, verifică accesul la toate cele 17 cărți pe ambele profiluri portret. | [Recipisa profilului compact](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) · [Scenariul cu 17 cărți](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
 | RAG-21 | Reluarea după admiterea dovezilor și după evaluarea verdictului a păstrat recipisele originale, cu zero etape lansate. | [Recipisă](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
 
+Verificarea suplimentară AND-02 a surprins levata completă la cinci locuri pe profilul înalt în EN și a măsurat deplasarea locurilor pe profilul compact în RO. Matricea AutoGame pe profilul compact și probele rămase de actor pe profilul înalt sunt deschise. [Dovezi native](../../release/and-02/README.md)
+
 [Android Display](platform/ATF_Android.md#display-launcher-staging) s-a închis după ce lansatorul standard a compilat `PlayerNames` și a trecut matricea de componente JVM în ambele ediții.
 
 ## Registre active
@@ -35,7 +37,7 @@ Tabelul arată criteriile rămase, în ordinea scorului. Progresul ediției cure
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Califică suprafețele pereche rămase, animația intermediară și viewport-ul inițial al mâinilor dense pe iOS și Android. [Registru](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Califică perechile funcționale și de randare rămase, păstrând rolurile observațiilor și proveniența dovezilor reutilizate. [Registru](platform/ATF_iOS.md#ios-conformance-parity) |
-| AND-02 | P1 | 92 | Califică levata completă la cinci locuri și matricea actorilor în AutoGame. [Registru](platform/ATF_Android.md#acceptanța-nativă-a-proporțiilor-și-ordinii) |
+| AND-02 | P1 | 92 | Completează probele de actor pe profilul înalt și califică matricea AutoGame pe profilul compact, inclusiv poziția locurilor între licitare și joc. [Registru](platform/ATF_Android.md#acceptanța-nativă-a-proporțiilor-și-ordinii) |
 | WEB-07 | P1 | 92 | Compară colectarea, istoricul, setările și Joacă din nou pe același Android, în RO/EN cu text normal și mărit. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
 | AI-01 | P1 | 91 | Calibrează inferența Hard la 2–8 cărți pe loturi noi independente; califică separat interpretarea distribuției posterioare și progresul strategic. [Registru](ATF_Ai.md#lacune-și-limite-de-calificare) |
 | RPT-03 | P1 | 90 | Califică vârfurile izolate de randare/navigare ale bibliotecii, reducerea generică a copierilor și recuperarea procesului consumator dincolo de profilul de intrare limitat. [Registru](ATF_Reporting.md#rpt-bounded-report-heap--finalizare-sigură-pentru-suite-mari) |

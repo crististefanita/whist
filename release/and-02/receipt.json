@@ -1,0 +1,743 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_AND_02_NATIVE_QUALIFICATION",
+  "status": "OPEN",
+  "test": "AND-02",
+  "apk": {
+    "version": "0.34.0",
+    "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae"
+  },
+  "androidApi": 28,
+  "observationSourceCommit": "74ab672eefb8dda84c703f096d58e1a5a757cb95",
+  "observations": [
+    {
+      "id": "tall-5-EN",
+      "checks": {
+        "fiveSeatTrick": "PASS",
+        "sampledManualActors": "PASS",
+        "scoreHasNoBadge": "PASS"
+      },
+      "profile": "1080x2448@440",
+      "language": "EN",
+      "seats": 5,
+      "fontScale": 1.3,
+      "timeline": "evidence/tall-5-en/timeline.tsv",
+      "frames": [
+        {
+          "frame": "001",
+          "pngUptimeMs": 31274792,
+          "beforeUptimeMs": 31274071,
+          "afterUptimeMs": 31274792,
+          "actors": [
+            "You"
+          ],
+          "badgeSeats": [
+            "You"
+          ],
+          "distinctPlayingSeats": 1,
+          "distinctPlayedCards": 1,
+          "visibleFaces": 1,
+          "scoreHeadings": [],
+          "evidence": {
+            "xml": "evidence/tall-5-en/001.xml",
+            "png": "evidence/tall-5-en/001.png",
+            "afterXml": "evidence/tall-5-en/001-after.xml"
+          }
+        },
+        {
+          "frame": "002",
+          "pngUptimeMs": 31276048,
+          "beforeUptimeMs": 31275715,
+          "afterUptimeMs": 31276048,
+          "actors": [
+            "Mara"
+          ],
+          "badgeSeats": [
+            "Mara"
+          ],
+          "distinctPlayingSeats": 2,
+          "distinctPlayedCards": 2,
+          "visibleFaces": 2,
+          "scoreHeadings": [],
+          "evidence": {
+            "xml": "evidence/tall-5-en/002.xml",
+            "png": "evidence/tall-5-en/002.png",
+            "afterXml": "evidence/tall-5-en/002-after.xml"
+          }
+        },
+        {
+          "frame": "003",
+          "pngUptimeMs": 31276621,
+          "beforeUptimeMs": 31276368,
+          "afterUptimeMs": 31276621,
+          "actors": [
+            "Dora"
+          ],
+          "badgeSeats": [
+            "Dora"
+          ],
+          "distinctPlayingSeats": 3,
+          "distinctPlayedCards": 3,
+          "visibleFaces": 3,
+          "scoreHeadings": [],
+          "evidence": {
+            "xml": "evidence/tall-5-en/003.xml",
+            "png": "evidence/tall-5-en/003.png",
+            "afterXml": "evidence/tall-5-en/003-after.xml"
+          }
+        },
+        {
+          "frame": "004",
+          "pngUptimeMs": 31277214,
+          "beforeUptimeMs": 31276954,
+          "afterUptimeMs": 31277214,
+          "actors": [
+            "Luca"
+          ],
+          "badgeSeats": [
+            "Luca"
+          ],
+          "distinctPlayingSeats": 4,
+          "distinctPlayedCards": 4,
+          "visibleFaces": 4,
+          "scoreHeadings": [],
+          "evidence": {
+            "xml": "evidence/tall-5-en/004.xml",
+            "png": "evidence/tall-5-en/004.png",
+            "afterXml": "evidence/tall-5-en/004-after.xml"
+          }
+        },
+        {
+          "frame": "005",
+          "pngUptimeMs": 31277834,
+          "beforeUptimeMs": 31277533,
+          "afterUptimeMs": 31277834,
+          "actors": [],
+          "badgeSeats": [],
+          "distinctPlayingSeats": 5,
+          "distinctPlayedCards": 5,
+          "visibleFaces": 5,
+          "scoreHeadings": [],
+          "evidence": {
+            "xml": "evidence/tall-5-en/005.xml",
+            "png": "evidence/tall-5-en/005.png",
+            "afterXml": "evidence/tall-5-en/005-after.xml"
+          }
+        },
+        {
+          "frame": "007",
+          "pngUptimeMs": 31279968,
+          "beforeUptimeMs": 31279917,
+          "afterUptimeMs": 31279968,
+          "actors": [],
+          "badgeSeats": [],
+          "distinctPlayingSeats": 0,
+          "distinctPlayedCards": 0,
+          "visibleFaces": 0,
+          "scoreHeadings": [
+            "Hand complete"
+          ],
+          "evidence": {
+            "xml": "evidence/tall-5-en/007.xml",
+            "png": "evidence/tall-5-en/007.png",
+            "afterXml": "evidence/tall-5-en/007-after.xml"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tall-3-EN",
+      "checks": {
+        "fixedSeatBounds": "PASS",
+        "semanticActorChanges": "PASS",
+        "threeSeatTrick": "PASS",
+        "scoreHasNoBadge": "PASS",
+        "visualBadgeSynchronization": "MISMATCH"
+      },
+      "profile": "1080x2448@440",
+      "language": "EN",
+      "seats": 3,
+      "fontScale": 1.3,
+      "seatBounds": {
+        "Dinu": "[56,509][298,701]",
+        "Toma": "[782,509][1024,701]",
+        "You": "[419,1722][661,1914]"
+      },
+      "timeline": "evidence/tall-3-en/timeline.tsv",
+      "frames": [
+        {
+          "frame": "001",
+          "beforeUptimeMs": 31907474,
+          "pngUptimeMs": 31907599,
+          "afterUptimeMs": 31907599,
+          "actors": [
+            "You"
+          ],
+          "badgeSeats": [
+            "You"
+          ],
+          "distinctPlayedCards": 0,
+          "distinctPlayingSeats": 0,
+          "visibleFaces": 0,
+          "evidence": {
+            "xml": "evidence/tall-3-en/001.xml",
+            "png": "evidence/tall-3-en/001.png",
+            "afterXml": "evidence/tall-3-en/001-after.xml"
+          }
+        },
+        {
+          "frame": "002",
+          "beforeUptimeMs": 31909537,
+          "pngUptimeMs": 31910258,
+          "afterUptimeMs": 31910258,
+          "actors": [
+            "Dinu"
+          ],
+          "badgeSeats": [
+            "You"
+          ],
+          "distinctPlayedCards": 1,
+          "distinctPlayingSeats": 1,
+          "visibleFaces": 0,
+          "evidence": {
+            "xml": "evidence/tall-3-en/002.xml",
+            "png": "evidence/tall-3-en/002.png",
+            "afterXml": "evidence/tall-3-en/002-after.xml"
+          }
+        },
+        {
+          "frame": "003",
+          "beforeUptimeMs": 31910595,
+          "pngUptimeMs": 31911005,
+          "afterUptimeMs": 31911005,
+          "actors": [
+            "Toma"
+          ],
+          "badgeSeats": [
+            "Toma"
+          ],
+          "distinctPlayedCards": 2,
+          "distinctPlayingSeats": 2,
+          "visibleFaces": 2,
+          "evidence": {
+            "xml": "evidence/tall-3-en/003.xml",
+            "png": "evidence/tall-3-en/003.png",
+            "afterXml": "evidence/tall-3-en/003-after.xml"
+          }
+        },
+        {
+          "frame": "004",
+          "beforeUptimeMs": 31911295,
+          "pngUptimeMs": 31911705,
+          "afterUptimeMs": 31911705,
+          "actors": [],
+          "badgeSeats": [],
+          "distinctPlayedCards": 3,
+          "distinctPlayingSeats": 3,
+          "visibleFaces": 3,
+          "evidence": {
+            "xml": "evidence/tall-3-en/004.xml",
+            "png": "evidence/tall-3-en/004.png",
+            "afterXml": "evidence/tall-3-en/004-after.xml"
+          }
+        }
+      ],
+      "score": {
+        "xml": "evidence/tall-3-en/manual-score.xml",
+        "png": "evidence/tall-3-en/manual-score.png",
+        "pngRasterPixels": {
+          "width": 1080,
+          "height": 1920
+        },
+        "hierarchyStartedUtc": "2026-12-19T19:25:30.7194446+02:00",
+        "hierarchyCapturedUtc": "2026-12-19T19:25:32.0039018+02:00",
+        "captureCompletedUtc": "2026-12-19T19:25:32.9719604+02:00"
+      }
+    },
+    {
+      "id": "compact-3-EN",
+      "profile": "720x1280@360",
+      "language": "EN",
+      "seats": 3,
+      "fontScale": 1.3,
+      "checks": {
+        "humanActorWithAutoGame": "PASS",
+        "noEnabledManualCardAtSample": "PASS",
+        "scoreHasNoBadge": "PASS",
+        "returnedManualBid": "PASS",
+        "completeVisualAutoGame": "NOT_QUALIFIED"
+      },
+      "activeSample": {
+        "frame": "004",
+        "actors": [
+          "You"
+        ],
+        "autoGameActive": true,
+        "enabledManualCards": 0,
+        "beforeUptimeMs": 32148025,
+        "pngUptimeMs": 32148397,
+        "afterUptimeMs": 32148397,
+        "pngCoverage": "CROPPED_PHYSICAL_DISPLAY",
+        "pngRasterPixels": {
+          "width": 720,
+          "height": 1280
+        },
+        "evidence": {
+          "xml": "evidence/compact-3-en/004.xml",
+          "png": "evidence/compact-3-en/004.png",
+          "afterXml": "evidence/compact-3-en/004-after.xml"
+        }
+      },
+      "timeline": "evidence/compact-3-en/timeline.tsv",
+      "checkpoints": {
+        "auto-score": {
+          "xml": "evidence/compact-3-en/auto-score.xml",
+          "png": "evidence/compact-3-en/auto-score.png"
+        },
+        "returned-manual-bid": {
+          "xml": "evidence/compact-3-en/returned-manual-bid.xml",
+          "png": "evidence/compact-3-en/returned-manual-bid.png"
+        }
+      }
+    },
+    {
+      "id": "compact-5-RO",
+      "checks": {
+        "fixedSeatBoundsFromBidToPlay": "FAIL",
+        "firstManualCardFullyVisible": "PASS",
+        "activeAutoGameActorAndManualLock": "NOT_RUN"
+      },
+      "profile": "720x1280@360",
+      "language": "RO",
+      "seats": 5,
+      "fontScale": 1.3,
+      "firstManualCardPixels": {
+        "width": 142,
+        "height": 261
+      },
+      "hierarchyViewportPixels": {
+        "width": 720,
+        "height": 1280
+      },
+      "pngRasterPixels": {
+        "width": 1080,
+        "height": 1920
+      },
+      "verticalShiftPixels": -216,
+      "seatBounds": {
+        "manual-bid": {
+          "Oana": [
+            45,
+            388,
+            203,
+            545
+          ],
+          "Dora": [
+            517,
+            388,
+            675,
+            545
+          ],
+          "Dinu": [
+            45,
+            965,
+            203,
+            1122
+          ],
+          "Tu": [
+            281,
+            965,
+            439,
+            1122
+          ],
+          "Eva": [
+            517,
+            965,
+            675,
+            1122
+          ]
+        },
+        "manual-play": {
+          "Oana": [
+            45,
+            172,
+            203,
+            329
+          ],
+          "Dora": [
+            517,
+            172,
+            675,
+            329
+          ],
+          "Dinu": [
+            45,
+            749,
+            203,
+            906
+          ],
+          "Tu": [
+            281,
+            749,
+            439,
+            906
+          ],
+          "Eva": [
+            517,
+            749,
+            675,
+            906
+          ]
+        }
+      },
+      "phases": {
+        "manual-bid": {
+          "xml": "evidence/compact-5-ro/manual-bid.xml",
+          "png": "evidence/compact-5-ro/manual-bid.png",
+          "hierarchyStartedUtc": "2026-12-19T19:17:56.9836951+02:00",
+          "hierarchyCapturedUtc": "2026-12-19T19:17:59.6562058+02:00",
+          "captureCompletedUtc": "2026-12-19T19:18:02.4723459+02:00"
+        },
+        "manual-play": {
+          "xml": "evidence/compact-5-ro/manual-play.xml",
+          "png": "evidence/compact-5-ro/manual-play.png",
+          "hierarchyStartedUtc": "2026-12-19T19:18:27.2364708+02:00",
+          "hierarchyCapturedUtc": "2026-12-19T19:18:29.168226+02:00",
+          "captureCompletedUtc": "2026-12-19T19:18:30.065964+02:00"
+        }
+      }
+    }
+  ],
+  "mavenReference": {
+    "selector": "WhistReleaseBidE2eTest#autoGamePlaysOnlyTheCurrentHandAndReturnsControlForTheNext",
+    "androidOutcome": "BLOCKED_SYSTEM_UI_ANR",
+    "junit": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0
+    },
+    "dependencyCache": {
+      "status": "PASS",
+      "sharedJars": 26,
+      "privateThirdPartyJars": 0,
+      "sha256Before": "2c691f9329dafab514d28627beaef949eb19e48979600607ae16644d71746b3d",
+      "sha256After": "2c691f9329dafab514d28627beaef949eb19e48979600607ae16644d71746b3d"
+    }
+  },
+  "completeness": {
+    "tallThreeSeatVisualSynchronization": "OPEN",
+    "tallSixSeatActorChanges": "OPEN",
+    "remainingTallRomanianObservations": "OPEN",
+    "compactAutoGameActorAndSeatMatrix": "OPEN"
+  },
+  "originalArchive": {
+    "runReceipt": {
+      "path": "native-pilot-v2/receipt.json",
+      "bytes": 1318,
+      "sha256": "4a2935ed215fa36c43fb74203a2a5f7b0cb918ce8914616aa470647a94d005ff"
+    },
+    "tallObservation": {
+      "path": "native-pilot-v2/tall-5-EN/observation.json",
+      "bytes": 7170,
+      "sha256": "a03bacd6eef47dcd41b4e55230168d57d539eb07bf8b01217876f769989ffb69"
+    },
+    "compactObservation": {
+      "path": "native-pilot-v2/compact-5-RO/observation.json",
+      "bytes": 2904,
+      "sha256": "1a86522f8893399e21d3c490117a4e44d71cf9efab49ee6e543af6243da52e92"
+    },
+    "tallAnalyzer": {
+      "path": "analysis-pilot-v2-native-letterbox/analysis.json",
+      "bytes": 2036,
+      "sha256": "0377bd80d02032fe2e0a847865149697f68d8e5265e4d4403ac40cdac0786dd4"
+    },
+    "tallSequence": {
+      "path": "analysis-pilot-v2-native-letterbox/manual-card-action-sequence.json",
+      "bytes": 22534,
+      "sha256": "c273d4a78d7bf6fefd9980ed2ddbfdc848ab03bb8406e3df7369f2cd59c89b01"
+    },
+    "tallRaster": {
+      "path": "analysis-pilot-v2-native-letterbox/manual-card-action-raster.json",
+      "bytes": 8520,
+      "sha256": "6c528ec985e529695443fef58518552f38bff47d6f8f2735d894a715f5ef68bd"
+    },
+    "mavenCacheVerification": {
+      "path": "maven-native-auto-01/cache-verification.json",
+      "bytes": 4599,
+      "sha256": "7c51cfc48b5cd442a47c4b66ae138c9b0d9075bc6c7150805a788ad6c7e7164a"
+    },
+    "mavenJUnit": {
+      "path": "maven-native-auto-01/junit/TEST-atf.android.e2e.release.WhistReleaseBidE2eTest.xml",
+      "bytes": 18897,
+      "sha256": "7625c8596e517ca73a6aed0f6a9f9312a22595e131c6e4f37884e15436d10dd4"
+    },
+    "mavenLog": {
+      "path": "maven-native-auto-01/flow.log",
+      "bytes": 4056,
+      "sha256": "181d6acc0d9345d5663d18e5f146a2da5d4f8bc2bbd8465c081157d0e67c84ba"
+    },
+    "tallThreeSeatObservation": {
+      "path": "native-focused-first/tall-3-EN/observation.json",
+      "bytes": 3774,
+      "sha256": "adbd82ee26428470400fefbe1b3cb96806e3a601972a5bf9694ff48768fa9cac"
+    },
+    "tallThreeSeatSequence": {
+      "path": "analysis-focused-tall-3/manual-card-action-sequence.json",
+      "bytes": 15062,
+      "sha256": "fd69f2393cfd9d156a10656d75a5c49dbe625b64f1aa793b72d4e497775a3b60"
+    },
+    "tallThreeSeatReady": {
+      "path": "native-focused-first/data-isolation-ready.json",
+      "bytes": 1703,
+      "sha256": "8c93e02900ca2c4d2f32d6de5d38b3ff596257f5ab665a2393f73fd0411aacfb"
+    },
+    "compactThreeSeatObservation": {
+      "path": "native-focused-first/compact-3-EN/observation.json",
+      "bytes": 4019,
+      "sha256": "428f899a085fe5ff79f774e035f4fe97c5791bc3c40d7839c09c4919b06298e6"
+    },
+    "compactThreeSeatSequence": {
+      "path": "analysis-focused-compact-3-en/auto-enable-action-sequence.json",
+      "bytes": 19605,
+      "sha256": "6cb8cdc831975785ebdcac0079818be1d3f05c0c77e537f081f94364ca35c8c8"
+    },
+    "focusedRunReceipt": {
+      "path": "native-focused-first/receipt.json",
+      "bytes": 1480,
+      "sha256": "820f410677c7da30d983b0d3eae86935b3fcc42da28b67723ca75ea0966fe8b4"
+    }
+  },
+  "files": [
+    {
+      "path": "evidence/tall-5-en/001.xml",
+      "bytes": 12343,
+      "sha256": "f953b2225f7435f1f15b8fec7da01fc1e1486341020226b293f7074cbe8ad5cb"
+    },
+    {
+      "path": "evidence/tall-5-en/001.png",
+      "bytes": 132365,
+      "sha256": "83dfd45a05a3e0acc5505e47f8dabc423f25740304f1b9da7ddd92420250f43c"
+    },
+    {
+      "path": "evidence/tall-5-en/001-after.xml",
+      "bytes": 12343,
+      "sha256": "ad09e8e3ecd789d92b87b21aa50f225f6a44f4324678ab6beea0c09d08a8ecd5"
+    },
+    {
+      "path": "evidence/tall-5-en/002.xml",
+      "bytes": 12338,
+      "sha256": "cea5818ed009447faecbd0182e960040cc46b2fb2f82d7455d70a43f19dff1fd"
+    },
+    {
+      "path": "evidence/tall-5-en/002.png",
+      "bytes": 130768,
+      "sha256": "06b8a6a6da1b8caf661879169fd7b03e9bb83baeba37b446c5aff7f7c0dd19d9"
+    },
+    {
+      "path": "evidence/tall-5-en/002-after.xml",
+      "bytes": 12338,
+      "sha256": "52927dd1f068fc9005fc70e465b517431b9bb706ed9d865e7041d63ab860ef37"
+    },
+    {
+      "path": "evidence/tall-5-en/003.xml",
+      "bytes": 12943,
+      "sha256": "8a0e68867b2d6bef0374159d0a43ce0cac42c84a2698babdd16ec4797449062b"
+    },
+    {
+      "path": "evidence/tall-5-en/003.png",
+      "bytes": 135389,
+      "sha256": "7209e3870079bc6044e4fbc99cbcef3f3cd7e1828a518f3397468d878ec87cf7"
+    },
+    {
+      "path": "evidence/tall-5-en/003-after.xml",
+      "bytes": 12943,
+      "sha256": "3b03c342a8a42689c69368f2da3e423baa0277dd2e8db90403222ad9415d8bbe"
+    },
+    {
+      "path": "evidence/tall-5-en/004.xml",
+      "bytes": 13556,
+      "sha256": "034fe4a0e0f9cdd0f22b7ef95c3e03df93fa7d8c9b0451f2bb5006c128acf909"
+    },
+    {
+      "path": "evidence/tall-5-en/004.png",
+      "bytes": 140491,
+      "sha256": "73a43dbd66af79d659125b8878b853002beadbac4406a8aa12843860fcb3d813"
+    },
+    {
+      "path": "evidence/tall-5-en/004-after.xml",
+      "bytes": 13556,
+      "sha256": "bf8a913787bc5c304cd053ca571277c5fe0ab26611eeaf62b8381718e1fa6dec"
+    },
+    {
+      "path": "evidence/tall-5-en/005.xml",
+      "bytes": 13733,
+      "sha256": "e587047381d3b4c3bf83d98ac8c5cc9bb6d2e4071e264b8237b7c247822d7f4c"
+    },
+    {
+      "path": "evidence/tall-5-en/005.png",
+      "bytes": 136255,
+      "sha256": "e1ecd204f3dae84cedbf9e557471274d44aed34c6a032f38d7cd7f7c7e024a61"
+    },
+    {
+      "path": "evidence/tall-5-en/005-after.xml",
+      "bytes": 13733,
+      "sha256": "c02a1903a933a460b69de76906ca205b4029f6b7d39af6821bd48af5c3a166b8"
+    },
+    {
+      "path": "evidence/tall-5-en/007.xml",
+      "bytes": 10950,
+      "sha256": "1d26249170c56fc1c50a8feddb3d87434156977cad86c6d15431f2bd856d5888"
+    },
+    {
+      "path": "evidence/tall-5-en/007.png",
+      "bytes": 138545,
+      "sha256": "4066431ff983678b989c1e5872a705e51b596ea05da5e3d730add84be19953e6"
+    },
+    {
+      "path": "evidence/tall-5-en/007-after.xml",
+      "bytes": 10950,
+      "sha256": "2c7331ff3b6d16166be1481286dd7beb344026d7502c3916a7f8220097a871bf"
+    },
+    {
+      "path": "evidence/tall-5-en/timeline.tsv",
+      "bytes": 289,
+      "sha256": "d25ab68c0696ce3b789a514c419900334498e1303735d424f7d99b90234a12ae"
+    },
+    {
+      "path": "evidence/compact-5-ro/manual-bid.xml",
+      "bytes": 19661,
+      "sha256": "68b9d4a6f4fc62174cd0cb17b85470dc7bfc0cfc3dad55a46a8b9a1ceaa45dcc"
+    },
+    {
+      "path": "evidence/compact-5-ro/manual-bid.png",
+      "bytes": 266563,
+      "sha256": "fa52f89bc2b446c3012d70f7f5af24d8b8509c01514df551d1ab623773816ecc"
+    },
+    {
+      "path": "evidence/compact-5-ro/manual-play.xml",
+      "bytes": 19981,
+      "sha256": "f484f948df5451ca46313d52cdf3e4d197da6fd02c710169106f673b53f4e06a"
+    },
+    {
+      "path": "evidence/compact-5-ro/manual-play.png",
+      "bytes": 228948,
+      "sha256": "570dde518fa976310a57c4bb7a2335d41aebbda466a5dacc79135f54aad5e58c"
+    },
+    {
+      "path": "evidence/tall-3-en/001.xml",
+      "bytes": 9347,
+      "sha256": "f87eee34e0dc774d812fd930738b95cfa7d2cc9477b7459d3ae14200edd35f4a"
+    },
+    {
+      "path": "evidence/tall-3-en/001.png",
+      "bytes": 109543,
+      "sha256": "229a9c8ef9ce7447ff2bac4c80466236c4a12d6d351ed96ef4aebd614e5670d4"
+    },
+    {
+      "path": "evidence/tall-3-en/001-after.xml",
+      "bytes": 9347,
+      "sha256": "f390cbe112a341823b544f1823c8b36ba4cb67a412bbcf01be7df26b9db169cc"
+    },
+    {
+      "path": "evidence/tall-3-en/002.xml",
+      "bytes": 9345,
+      "sha256": "22a32a2d0f3b0a74f7d220c94d4daf94fa7aa8e2ab4c26e804be3c843b6dcd0d"
+    },
+    {
+      "path": "evidence/tall-3-en/002.png",
+      "bytes": 109836,
+      "sha256": "888cffce528d32206e1f1b282c648f9aff0e5acb8a3158857870f974bdb6015a"
+    },
+    {
+      "path": "evidence/tall-3-en/002-after.xml",
+      "bytes": 9345,
+      "sha256": "72f9b8a5bbd11b7df13af211fdcad27c504254ea000e4a0538ea27dc6c873c0f"
+    },
+    {
+      "path": "evidence/tall-3-en/003.xml",
+      "bytes": 9953,
+      "sha256": "ca0278fa3cb5834d3b251e702c22d5d0377c59cdb39e0e41bc5da6fe0804e6ff"
+    },
+    {
+      "path": "evidence/tall-3-en/003.png",
+      "bytes": 113558,
+      "sha256": "85c80828a41c6c9a0daa5c432121a30305ce645ff846d56400e614e9a28c4ab2"
+    },
+    {
+      "path": "evidence/tall-3-en/003-after.xml",
+      "bytes": 9953,
+      "sha256": "67123625eaf45fb5fd1b491e185148349369fb8e67c82ceeadd82cea95b5df8d"
+    },
+    {
+      "path": "evidence/tall-3-en/004.xml",
+      "bytes": 10131,
+      "sha256": "f766da4def5be75fe5109a471234ece51d500308d25afb8395db946dddfb65f1"
+    },
+    {
+      "path": "evidence/tall-3-en/004.png",
+      "bytes": 109384,
+      "sha256": "613117f8faf5c08a18ba5cf8a67dd5abd574fc5ac1d29ced3a2e7b82878d8912"
+    },
+    {
+      "path": "evidence/tall-3-en/004-after.xml",
+      "bytes": 10131,
+      "sha256": "d9a5885bcf21e3a529a1400adb2e742aeef4b3a8835be379f16586085290de57"
+    },
+    {
+      "path": "evidence/tall-3-en/timeline.tsv",
+      "bytes": 253,
+      "sha256": "b7127312d0cb4cc371026a1efe457bb3acd73a39a1639fdf4451fc8d1de0c0b0"
+    },
+    {
+      "path": "evidence/tall-3-en/manual-score.xml",
+      "bytes": 7837,
+      "sha256": "06de0cbf90e3ca2d5613420cb4a8f39d0b22f53a1fa19c45ec16f4a00a46d08a"
+    },
+    {
+      "path": "evidence/tall-3-en/manual-score.png",
+      "bytes": 139330,
+      "sha256": "f1c3ca648e587af55c01addeddf33dce26c3d3dc949c68ada83503c89c3e49d1"
+    },
+    {
+      "path": "evidence/compact-3-en/004.xml",
+      "bytes": 9908,
+      "sha256": "c3c1d8d0357413a9a6ded92a001c0f979962e60ef4c643f86bea28e94a5abf90"
+    },
+    {
+      "path": "evidence/compact-3-en/004.png",
+      "bytes": 98246,
+      "sha256": "0a13710964fef0a1b03545a4214163fb1a7f28f2839de1e739dfb1adee713ea7"
+    },
+    {
+      "path": "evidence/compact-3-en/004-after.xml",
+      "bytes": 9908,
+      "sha256": "6bd66138972bea5c17b127802e793762bc594443c1c34a71c25993491a96c757"
+    },
+    {
+      "path": "evidence/compact-3-en/timeline.tsv",
+      "bytes": 363,
+      "sha256": "9769fbc624ecbf3570f30af8bda4cd10e5c8c132a0da0796cb1bf9317fa1089e"
+    },
+    {
+      "path": "evidence/compact-3-en/auto-score.xml",
+      "bytes": 7604,
+      "sha256": "b39ed1762de754da134c5f0b7d92bc64c74ccb1ac272aea0b56d4980e021141d"
+    },
+    {
+      "path": "evidence/compact-3-en/auto-score.png",
+      "bytes": 233247,
+      "sha256": "b1c98cb3c7b9e048838e32cc3c8bbf5406e9f621a38a60f4d68fb47c47f66cc6"
+    },
+    {
+      "path": "evidence/compact-3-en/returned-manual-bid.xml",
+      "bytes": 9975,
+      "sha256": "54493bcc49cc4e1f5cbd60a2e83c337651a6c42f1134855f1e54e61b8b2ec3f4"
+    },
+    {
+      "path": "evidence/compact-3-en/returned-manual-bid.png",
+      "bytes": 221310,
+      "sha256": "90e34d2283c153e8c950dccae38064b2a1599c58c0993acaa7631462709bcd8f"
+    }
+  ]
+}
