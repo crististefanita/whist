@@ -5,7 +5,9 @@ import ro.whistlab.app.table.GameTablePanel;
 import ro.whistlab.app.table.content.WhistTableContent;
 import ro.whistlab.app.theme.GameHeaderTypography;
 import ro.whistlab.app.table.TrumpIndicatorView;
+import ro.whistlab.app.window.WindowContent;
 import ro.cardtable.ui.screens.GameTitleBar;
+import ro.cardtable.ui.table.TableViewportPolicy;
 import android.app.Activity;
 import android.graphics.Color;
 import android.os.SystemClock;
@@ -48,7 +50,7 @@ public final class GameScreen {
     private GameTablePanel currentTable;
     private ScrollView tableViewport;
     private int viewportHand;
-    private boolean manualHandRevealed;
+    private boolean initialHandRevealed;
     private Runnable cancelFirstDraw = () -> { };
     private ro.whistlab.app.observation.WhistSurfaceObservation observation;
 
@@ -69,18 +71,18 @@ public final class GameScreen {
     public record MenuActions(Runnable scoreboard, Runnable history, Runnable settings, Runnable scores, Runnable home,
                               Runnable autoGame, boolean autoGameActive,
                               java.util.function.Supplier<Runnable> opened) { }
+    private record TablePage(LinearLayout content, View observationRoot, boolean compact) { }
+
     public void bidding(WhistUiText copy, GameSession.Snapshot state, List<Integer> choices, int selectedBid,
             boolean autoGame, java.util.function.IntConsumer selected, Runnable submitted, MenuActions actions) {
         cancelCollection();
         views.applyTableWindowChrome();
-        LinearLayout page = tablePage(state.handNumber());
-        addGameHeader(page, state, copy, actions);
+        TablePage page = tablePage(state, copy, actions);
         var turn = WhistTableContent.turn(state, false, autoGame);
         GameTablePanel table = GameTablePanel.bidding(activity, state, choices, selectedBid, selected, submitted,
                 turn, copy);
-        currentTable = table;
-        page.addView(table, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        observe(page, state);
+        mountTable(page, table, false);
+        observe(page.observationRoot(), state);
     }
 
     public void playing(WhistUiText copy, GameSession.Snapshot state, List<PlayedCard> completedTrick,
@@ -88,22 +90,24 @@ public final class GameScreen {
             java.util.function.Consumer<Card> selected, MenuActions actions) {
         cancelCollection();
         views.applyTableWindowChrome();
-        LinearLayout page = tablePage(state.handNumber());
-        addGameHeader(page, state, copy, actions);
+        TablePage page = tablePage(state, copy, actions);
         var turn = WhistTableContent.turn(state, pauseActive, autoGame);
         boolean humanTurn = turn.manual();
         Suit ledSuit = state.currentTrick().isEmpty() ? null : state.currentTrick().get(0).card().suit();
         List<Card> legal = GameRules.legalCards(state.players().get(0).hand(), ledSuit, state.trump(), state.mode());
         String instruction = humanTurn ? copy.playHint(state) : null;
         GameTablePanel table = GameTablePanel.playing(activity, state,
-                humanTurn ? legal : java.util.Collections.emptyList(),
+                humanTurn ? legal : Collections.emptyList(),
                 selected, instruction, completedTrick, turn, pauseActive, copy);
-        currentTable = table;
-        page.addView(table, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        if (humanTurn && !manualHandRevealed) revealInitialManualHand(tableViewport, table);
+        mountTable(page, table, humanTurn);
         if (pauseActive && startCollection != null) attachAtFirstDraw(table, startCollection, resized);
-        observe(page, state);
+        observe(page.observationRoot(), state);
+    }
+
+    private void mountTable(TablePage page, GameTablePanel table, boolean manualPlay) {
+        currentTable = table;
+        page.content().addView(table, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        if (!initialHandRevealed && (page.compact() || manualPlay)) revealInitialHand(tableViewport, table);
     }
 
     private void observe(View page, GameSession.Snapshot state) {
@@ -111,16 +115,22 @@ public final class GameScreen {
                 "hand:" + state.handNumber() + "/" + state.phase());
     }
 
-    private LinearLayout tablePage(int handNumber) {
+    private TablePage tablePage(GameSession.Snapshot state, WhistUiText copy, MenuActions actions) {
+        int handNumber = state.handNumber();
         boolean attached = tableViewport != null && tableViewport.isAttachedToWindow();
         int scrollY = attached ? retainedScrollY(viewportHand, handNumber, tableViewport.getScrollY(), true) : 0;
-        if (!attached || viewportHand != handNumber) manualHandRevealed = false;
+        if (!attached || viewportHand != handNumber) initialHandRevealed = false;
+        boolean compact = new TableViewportPolicy(WindowContent.heightDp(activity),
+                activity.getResources().getConfiguration().fontScale).isCompact();
         LinearLayout root = views.gamePage();
         var scroll = new ScrollView(activity);
         scroll.setFillViewport(true);
         scroll.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
         var page = new LinearLayout(activity);
         page.setOrientation(LinearLayout.VERTICAL);
+        // Keep the game menu and AutoGame accessible at the shared hand offset.
+        (compact ? root : page).addView(gameTitleBar(state, copy, actions), views.matchWrap());
+        addGameDetails(page, state, copy);
         scroll.addView(page, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -135,14 +145,14 @@ public final class GameScreen {
                 }
             });
         }
-        return page;
+        return new TablePage(page, compact ? root : page, compact);
     }
 
     static int retainedScrollY(int previousHand, int currentHand, int offset, boolean viewportAttached) {
         return viewportAttached && previousHand == currentHand ? offset : 0;
     }
 
-    private void revealInitialManualHand(ScrollView viewport, GameTablePanel table) {
+    private void revealInitialHand(ScrollView viewport, GameTablePanel table) {
         viewport.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
             @Override public void onLayoutChange(View view, int left, int top, int right, int bottom,
                     int oldLeft, int oldTop, int oldRight, int oldBottom) {
@@ -152,7 +162,7 @@ public final class GameScreen {
                 int handBottom = table.getTop() + table.privateHandBottom();
                 int offset = initialManualHandOffset(viewport.getScrollY(), visibleHeight, handBottom);
                 if (offset > viewport.getScrollY()) viewport.scrollTo(0, offset);
-                manualHandRevealed = true;
+                initialHandRevealed = true;
             }
         });
     }
@@ -193,12 +203,8 @@ public final class GameScreen {
         }
     }
 
-    private void addGameHeader(LinearLayout page, GameSession.Snapshot state,
+    private GameTitleBar gameTitleBar(GameSession.Snapshot state,
             WhistUiText copy, MenuActions actions) {
-        LinearLayout header = new LinearLayout(activity);
-        header.setOrientation(LinearLayout.VERTICAL);
-        header.setTag("game-header");
-
         FrameLayout menuButton = new FrameLayout(activity);
         menuButton.setTag("btn_game_menu");
         menuButton.setContentDescription(copy.gameMenu());
@@ -224,8 +230,12 @@ public final class GameScreen {
         var control = autoGame.visible() ? new GameTitleBar.AutoPlay(autoGame.label(),
                 autoGame.startDescription(), autoGame.stopDescription(), autoGame.checked(), true, titleColor,
                 ignored -> { if (actions.autoGame() != null) actions.autoGame().run(); }) : null;
-        header.addView(new GameTitleBar(activity, menuButton, title, control), views.matchWrap());
+        GameTitleBar titleBar = new GameTitleBar(activity, menuButton, title, control);
+        titleBar.setTag("game-header");
+        return titleBar;
+    }
 
+    private void addGameDetails(LinearLayout page, GameSession.Snapshot state, WhistUiText copy) {
         LinearLayout details = new LinearLayout(activity);
         details.setOrientation(LinearLayout.HORIZONTAL);
         details.setGravity(Gravity.CENTER_VERTICAL);
@@ -246,11 +256,9 @@ public final class GameScreen {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         trumpParams.leftMargin = views.dp(8);
         details.addView(new TrumpIndicatorView(activity, state, copy), trumpParams);
-        header.addView(details, views.matchWrap());
-
         LinearLayout.LayoutParams params = views.matchWrap();
         params.bottomMargin = views.dp(4);
-        page.addView(header, params);
+        page.addView(details, params);
     }
 
     private void showMenu(View anchor, WhistUiText copy, MenuActions actions) {
