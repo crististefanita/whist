@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Motorul deține datele partidei. Aplicația Android le salvează și le afișează. Calificați schimbările de interfață pe APK-ul instalat, cu precondițiile și scopul scenariului declarate.
+Califică istoricul și schimbările de interfață pe APK-ul instalat, cu precondițiile și scopul scenariului declarate. [Testarea Android](../../testing/ATF_Android.md) · [Contractul de afișare](../../testing/reporting/ATF_Display.md)
 
 ## Acceptanța nativă a proporțiilor și ordinii
 
@@ -35,13 +35,11 @@ Prefixul nativ confirmă un rând complet și reluarea în română și engleză
 | Integritate | Consultarea istoricului și reluarea păstrează toate rândurile și totalurile, cu marcaje la mâna și locul corect. |
 | Separatoare | Țintă de 2,1 dp, cu o singură rotunjire în pixeli. Aliniați separatoarele între antet și corp. Rasterul de componentă verifică geometria și culoarea JVM. APK-ul instalat verifică fonturile și pixelii Android. |
 
-[ScoreHistory](../../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) păstrează sufixele cunoscute ale licitațiilor și levatelor. Diferența dintre totaluri dă punctele mâinii. Ratarea compară licitatul cu levatele câștigate.
+Verifică sufixele cunoscute ale licitațiilor și levatelor și prefixul necunoscut după importul unei salvări vechi, conform [modelului istoricului](../../game/ATF_ScoreHistory.md).
 
 | Prioritate | Cerință rămasă | Criteriu de închidere |
 |---|---|---|
 | P2 | Acceptanța nativă a importului unui istoric vechi | Reluați partida cu totalurile și prefixul necunoscut intacte. Marcați numai rezultatele cunoscute. Verificați împreună locul, mâna, licitatul, levatele, punctele și totalul. |
-
-Numărul de levate lipsă rămâne necunoscut prin migrare. [Modelul istoricului](../../game/ATF_ScoreHistory.md)
 
 ## Persistență și coordonare
 
@@ -84,19 +82,10 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 |---|---|---|
 | P2 | [CommandProcess](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) citește fiecare flux integral și nu are limite distincte pentru ieșirea text și binară. | Componentele verifică fiecare buget de ieșire, eroarea explicită la depășire, memoria delimitată și respingerea PNG-ului incomplet înaintea publicării. Păstrați termenul și cauza inițială. |
 
-## Contractele responsabile
-
-- [Scenariile de profil, istoric, clasamente și serii](../../testing/ATF_Android.md#profil-istoric-clasamente-și-serii) dețin mecanismele automatizate și precondițiile; existența scenariului nu califică o versiune.
-- [Componentele display](../../testing/components/ATF_DisplayComponents.md) dețin mock-urile și izolarea cache-ului; fonturile și interacțiunea nativă au verificare distinctă.
-- [Calificarea publicării](../ATF_Reporting.md) păstrează lacuna validării timpurii a checkpoint-ului; [predarea rezultatelor](../../testing/reporting/ATF_Handoff.md) deține distincția dintre verdictul funcțional și publicare.
-- [Guvernanța publicării](../../testing/execution/ATF_ReleaseEvidence.md#valabilitatea-dovezilor) urmărește lansatorul și reluarea după un răspuns GitHub incomplet. [Ghidul RAG](../../testing/execution/ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven) definește identitatea dosarului și legarea auditului publicat.
-
-[Testarea Android](../../testing/ATF_Android.md) · [Profiluri de ecran](../../testing/reporting/ATF_Display.md) · [Atlasul interfeței](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)
-
 ## Costul acceptanței pe dispozitiv
 
 - Măsoară separat așteptarea rezervării, pregătirea profilului, comenzile ADB, execuția scenariului și restaurarea. Verifică fereastra activă înainte de a atribui o întrerupere altui joc.
-- Validați fiecare referință Extent la captura originală. Reluați fluxurile fără dovadă acceptată pentru același APK, snapshot și profil. [Calificarea livrării](../../testing/execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
+- Verifică înainte de predare captura originală pentru fiecare checkpoint Extent păstrat. Reia fluxurile fără dovadă acceptată pentru același APK, snapshot și profil. [Criterii de reluare](../../testing/execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
 
 ## AND-02 · Mâna de 17 cărți pe ecran compact
 

@@ -31,10 +31,4 @@ Măsurarea justifică investigarea reducerii redundanței; nu dovedește că toa
 
 Măsoară separat verificările RAG pe catalogul real și predarea rapoartelor în timpul rotației, cu [cache-ul Maven comun](../../scripts/README.md#precondiții-după-intrare).
 
-## Contractele responsabile
-
-- [Predarea rezultatelor](../testing/reporting/ATF_Handoff.md) deține proveniența republicării, idempotența înregistrării și pointerele distincte pentru încercare și acceptanță.
-- [Auditul publicării](../testing/reporting/ATF_Audit.md#calificarea-unui-producător) deține calificarea fiecărui producător, comparațiile originale, ultima valoare, capturile și controalele negative.
-- [Contractul Android](../testing/reporting/ATF_Android.md) deține asocierea acțiune–observație–comparație și distincția dintre rezultatul funcțional și publicare.
-
 [Retenție](../learning/ATF_Retention.md)

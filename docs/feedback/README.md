@@ -21,7 +21,6 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 | [Platforme și interfață comună](platform/README.md) | Calificare nativă, browser, paritate și componente comune. |
 | [Raportare](ATF_Reporting.md) | Autonomie, comparații originale, alocarea rendererului și costul în afara profilurilor de intrări admise ale consumatorului. |
 | [Guvernanță](ATF_Governance.md) | Adoptarea LangGraph și acceptanța livrării. |
-| [Infrastructură locală](ATF_TestInfrastructure.md) | Selecția invocărilor, reutilizarea dovezilor și infrastructura locală. |
 | [Realizări Whist](ATF_Achievements.md) | Calibrarea cu jucători umani. |
 
 ## ToDo-uri prioritizate

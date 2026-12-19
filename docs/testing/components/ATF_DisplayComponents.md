@@ -111,9 +111,11 @@ Din rădăcina proiectului:
 pwsh -NoProfile -File .\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly
 ```
 
-Lansatorul pregătește un checkout temporar și copiază cache-ul selectat prin `-MavenRepository` într-un repository Maven privat. Instalează și verifică JAR-urile ATF în acea copie.
+Lansatorul pregătește sursele Java cerute de profilul Maven Android, inclusiv `PlayerNames` din `card-table-names`. Înregistrează hash-urile surselor pregătite în `source-snapshot.json`.
 
-Regresia de acces concurent ține deschis un JAR în cache-ul sursă. Inițializarea privată trebuie să reușească, să păstreze octeții sursei și să rezolve biblioteci cu hash-uri identice.
+Indică prin `-MavenRepository` un [cache comun pregătit](../../../scripts/README.md#precondiții-după-intrare) ca Maven să citească direct JAR-urile terțe în modul offline. Rularea scrie artefactele reactorului în repository-ul privat și verifică hash-urile JAR-urilor ATF și amprenta cache-ului comun.
+
+Regresia pentru inițializarea cache-ului ține un JAR deschis în timpul pregătirii repository-ului privat și verifică păstrarea octeților originali și a hash-urilor bibliotecilor ATF rezolvate.
 
 Dintr-o copie temporară a aplicației, cu dependențele pregătite:
 
