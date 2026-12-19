@@ -17,11 +17,32 @@ The Android API 28 observations identify the signed Whist Lab 0.34.0 APK. AND-02
 | Five-seat layout between bidding and play | 720×1280 px, 360 dpi, EN/RO, 130% text | All five seat rectangles moved up by 148 px in EN and 216 px in RO. Width, height and horizontal position stayed fixed. The first card available for manual play remained fully visible at 142×261 px. | [EN bidding hierarchy](evidence/compact-5-en-full/manual-bid.xml) · [EN play hierarchy](evidence/compact-5-en-full/manual-play.xml) · [RO bidding hierarchy](evidence/compact-5-ro/manual-bid.xml) · [RO play hierarchy](evidence/compact-5-ro/manual-play.xml) |
 | Six-seat layout between bidding and play | 720×1280 px, 360 dpi, EN/RO, 130% text | All six seat rectangles moved up by 148 px in EN and 216 px in RO. The first manual card measured 261 px in height, and neither score showed a badge. The AutoGame transient samples did not yield stable hierarchy brackets for a visual verdict. | [Technical receipt](receipt.json) |
 
+## Compact AutoGame matrix
+
+Profiles use 720×1280 px at 360 dpi. Card heights are measured in the hierarchy. PNG + XML marks agreement between the full raster and a stable hierarchy bracket.
+
+| Seats | Language | Text | Seat ΔY (px) | Manual / waiting card (px) | Human actor and lock | Collection | Score and return |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | EN | 130% | −144 | 261 / 117 | XML | PNG + XML | No badge, manual bid |
+| 3 | RO | 130% | −212 | 261 / 49 | XML | PNG + XML | No badge, manual bid |
+| 4 | EN | 130% | −144 | 261 / — | Open | PNG + XML | No badge, manual bid |
+| 4 | RO | 130% | −212 | 261 / 49 | XML | XML | No badge, manual bid |
+| 5 | EN | 130% | −148 | 261 / — | Open | PNG + XML | No badge, manual bid |
+| 5 | RO | 130% | −216 | 261 / — | Open | PNG + XML | No badge, manual bid |
+| 6 | EN | 130% | −148 | 261 / — | Open | Open | No badge, manual bid |
+| 6 | RO | 130% | −216 | 261 / — | Open | Open | No badge, manual bid |
+
+All eight combinations returned to manual bidding after the AutoGame score. The full raster and stable hierarchy show no actor badge at collection in five combinations. The complete raster and disabled controls during the human AutoGame turn remain to be captured together.
+
+At 100% text, Android restarted its system framework and returned to the original user. The disposable user was removed and the run yielded no matrix verdict at this text size.
+
 ## Maven reference
 
 The offline Maven classpath read 26 third-party JARs directly from the shared cache and wrote zero private copies. The cache fingerprint stayed the same.
 
-Android System UI stopped responding during the selected four-seat AutoGame test. The test recorded an error and yielded no verdict on the application behavior.
+- Android System UI stopped responding during the four-seat AutoGame test and Maven recorded an error.
+- The next attempt reached manual scoring and AutoGame bidding before the host session ended.
+- Both attempts preserved the original Android user. The Maven selector yielded no native verdict.
 
 ## Retained evidence
 
