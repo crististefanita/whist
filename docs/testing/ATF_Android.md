@@ -12,6 +12,8 @@ JVM verifică regulile jocului și tranzițiile controlate de stare. Verificări
 | Adaptor Android | `atf-test-android` | Comenzi ADB, rezervarea dispozitivului, capturi și restaurare. |
 | Aplicație instalată | Scenariul Android selectat | Controale vizibile, tranziții observate, comparații independente și profilul dispozitivului. |
 
+[Test Kit](../../lib/README.TestKit.md#scope-și-integrare) deține primitivele comune și verificările lor controlate. Consumatorul care execută adaptorul Android califică utilizarea sa concurentă.
+
 ## Pregătire și izolare
 
 ```mermaid
@@ -31,6 +33,7 @@ flowchart LR
 - Preflight-ul identifică ruta ADB, dispozitivul și scenariul. Dovada instalării leagă traseul acțiunilor de APK-ul exact.
 - Oracolul compară starea așteptată cu cea observată. Succesul transportului confirmă doar că ADB a acceptat comanda.
 - Restaurează modificările proprii și verifică operațiile de curățare înainte de a elibera dispozitivul.
+- La întreruperea unui scenariu pe APK semnat în timpul pornirii, păstrează ierarhia originală și identifică fereastra activă înainte de a atribui eroarea. [Recuperarea utilizatorului temporar](execution/ATF_QualificationExecution.md#recuperarea-utilizatorului-temporar)
 
 </details>
 

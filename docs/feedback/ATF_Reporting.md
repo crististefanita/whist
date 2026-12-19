@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Califică vârfurile izolate ale bibliotecii, recuperarea publicării și conținutul repetat. [Contractele de raportare și publicare](../testing/reporting/README.md)
+Califică vârfurile izolate ale bibliotecii, recuperarea publicării, conținutul repetat și costul rotației rapoartelor. [Contractele de raportare și publicare](../testing/reporting/README.md)
 
 ## RPT-BOUNDED-REPORT-HEAP — finalizare sigură pentru suite mari
 
@@ -26,6 +26,10 @@ Califică vârfurile izolate ale bibliotecii, recuperarea publicării și conți
 - [ ] Calificați HTML-ul singur într-un director gol, cu payload-uri repetate, lungi, diferite și Base64. Confruntați byte-for-byte fiecare valoare vizibilă și verificați hash-ul raportului final.
 
 Măsurarea justifică investigarea reducerii redundanței; nu dovedește că toate corpuri similare au același sens. Referințele se pot unifica numai pentru payload-uri identice, iar verdictul nu poate depinde de modul compact.
+
+## Costul rotației rapoartelor
+
+Măsoară separat verificările RAG pe catalogul real și predarea rapoartelor în timpul rotației, cu [cache-ul Maven comun](../../scripts/README.md#precondiții-după-intrare).
 
 ## Contractele responsabile
 

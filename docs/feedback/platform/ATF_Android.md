@@ -95,7 +95,7 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 
 ## Costul acceptanței pe dispozitiv
 
-- Măsurați separat rezervarea, pregătirea profilului, comenzile ADB, execuția și restaurarea. Confruntați fereastra activă pentru a atribui corect o întrerupere.
+- Măsoară separat așteptarea rezervării, pregătirea profilului, comenzile ADB, execuția scenariului și restaurarea. Verifică fereastra activă înainte de a atribui o întrerupere altui joc.
 - Validați fiecare referință Extent la captura originală. Reluați fluxurile fără dovadă acceptată pentru același APK, snapshot și profil. [Calificarea livrării](../../testing/execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
 
 ## AND-02 · Mâna de 17 cărți pe ecran compact
@@ -105,6 +105,13 @@ La prima tură manuală, verifică fața completă înainte de orice gest. Compa
 - Scenariul din 0.34.0, la trei locuri, a verificat accesul prin derulare la toate cele 17 cărți pe ambele profiluri portret, `720x1280@360` și `1080x1920@440`. [Scenariul pe APK semnat](../../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json)
 - Pentru levata completă la cinci locuri și verificările rămase ale actorilor în AutoGame, păstrează capturile pereche la schimbarea actorului. [Contractul de afișare](../../testing/reporting/ATF_Display.md)
 
-## Stabilitatea scenariilor Android
+## Calificarea adaptorului Android
 
-La întreruperea unui scenariu pe APK semnat, păstrează ierarhia originală și identifică fereastra activă înainte de atribuirea erorii. Pentru profilul temporar, urmează [contractul de recuperare Android](../../testing/execution/ATF_QualificationExecution.md).
+- **Concurență.** Califică utilizarea concurentă a adaptorului Android la consumator. [Responsabilitatea testelor](../../testing/ATF_Android.md#suprafețe-testate)
+- **Profil temporar.** Componentele controlate verifică întreruperea și identitatea. Acceptanța nativă trebuie să confirme pregătirea și recuperarea profilului temporar deținut, pe APK semnat. [Contractul de recuperare](../../testing/execution/ATF_QualificationExecution.md#recuperarea-utilizatorului-temporar)
+
+<a id="display-launcher-staging"></a>
+
+### Pregătirea surselor în lansatorul Display
+
+[Lansatorul Display](../../../scripts/run-whist-responsive-sanity.ps1) trebuie să includă sursele Java din `card-table-names` în pregătirea pentru `-ComponentsOnly`. Închide criteriul când lansatorul standard compilează `PlayerNames` și publică suita Display. Suita a trecut într-o rulare Maven offline separată, cu sursele complete.

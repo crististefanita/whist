@@ -1618,7 +1618,7 @@ testChanges:
 
 ## Infrastructura locală de testare
 
-[Feedback pentru infrastructura de testare](../feedback/ATF_TestInfrastructure.md)
+[Execuția calificării](../testing/execution/ATF_QualificationExecution.md) · [Feedback pentru adaptorul Android](../feedback/platform/ATF_Android.md#calificarea-adaptorului-android) · [Feedback pentru raportare](../feedback/ATF_Reporting.md)
 
 <details>
 <summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
