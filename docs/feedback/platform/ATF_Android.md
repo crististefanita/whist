@@ -6,6 +6,8 @@ The engine owns match data. The Android app persists and presents it. Qualify in
 
 ## Native acceptance of proportions and order
 
+**Compact profile, 0.34.0.** The full card is visible at the first manual turn with five seats, EN/RO and 130% text. [Android receipt](../../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json)
+
 The display profiles guide holds geometry and text. The common interface registry holds the extraction of reusable components. [Profiles](../../testing/reporting/ATF_Display.md#profiles-and-field-of-qualification) · [Common interface](ATF_CardUi_Extraction.md)
 
 | Priority | Remaining qualification | Closure criterion |

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "id": "RAG-21",
+  "runId": "1ee12db2-7164-424d-b4bd-61319586d070",
+  "dispatched": 0,
+  "observations": [
+    {
+      "status": "PASS",
+      "stage": "admit-evidence",
+      "runId": "1ee12db2-7164-424d-b4bd-61319586d070",
+      "verdict": null,
+      "reused": [
+        "admit-evidence"
+      ],
+      "dispatched": 0,
+      "receiptHashes": [
+        "0c7b02f74c4ee0f4bef176578e7d9163d81b4cee9e072fa10fdb91cb3cde9cc0"
+      ],
+      "files": [
+        "01-admit-evidence.json:0C7B02F74C4EE0F4BEF176578E7D9163D81B4CEE9E072FA10FDB91CB3CDE9CC0"
+      ]
+    },
+    {
+      "status": "PASS",
+      "stage": "evaluate",
+      "runId": "1ee12db2-7164-424d-b4bd-61319586d070",
+      "verdict": "READY_FOR_HUMAN_REVIEW",
+      "reused": [
+        "admit-evidence",
+        "evaluate"
+      ],
+      "dispatched": 0,
+      "receiptHashes": [
+        "0c7b02f74c4ee0f4bef176578e7d9163d81b4cee9e072fa10fdb91cb3cde9cc0",
+        "1c00a9201107272442c01f327b6fab267acba6d0cc5b4d006399a43cadbdd467"
+      ],
+      "files": [
+        "01-admit-evidence.json:0C7B02F74C4EE0F4BEF176578E7D9163D81B4CEE9E072FA10FDB91CB3CDE9CC0",
+        "02-evaluate.json:1C00A9201107272442C01F327B6FAB267ACBA6D0CC5B4D006399A43CADBDD467"
+      ]
+    }
+  ]
+}

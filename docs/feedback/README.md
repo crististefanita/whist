@@ -6,12 +6,12 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 
 ## Verified progress
 
-**0.33.8** · [26 of 84 reruns avoided](../../artifacts/0.33.8/reports/diagnostics/prior-84-carry-forward.json).
+**0.34.0** · [18 of 58 reruns avoided](../../artifacts/0.34.0/reports/diagnostics/prior-58-carry-forward.json).
 
 | ID | Result | Evidence |
 |---|---|---|
-| AND-02 | Accessible bounds at five seats, EN, 130% text. 142×113 px on entry, 142×261 px after scrolling. | [Receipt](../../artifacts/0.33.8/reports/diagnostics/and-02/receipt.json) |
-| RAG-21 | The modified stage log was refused before evaluation. Final replay dispatched 0 stages. | [Receipt](../../artifacts/0.33.8/reports/diagnostics/rag/interruption-control.json) |
+| AND-02 | The full face is visible at the first manual turn with five seats, EN/RO and 130% text. 142×261 px on entry and after scrolling. | [Receipt](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) |
+| RAG-21 | Both sealed pauses returned the original receipts and dispatched zero stages. | [Receipt](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
 
 ## Active registers
 
@@ -34,7 +34,7 @@ The table lists remaining criteria in score order. The current delivery record a
 |---|---:|---:|---|
 | IOS-01 | P1 | 96 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P1 | 95 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](platform/ATF_iOS.md#ios-conformance-parity) |
-| AND-02 | P1 | 92 | Qualify the complete face on the compact profile, the five-seat trick and the AutoGame actor matrix. [Register](platform/ATF_Android.md#native-acceptance-of-proportions-and-order) |
+| AND-02 | P1 | 92 | Qualify the complete five-seat trick and the AutoGame actor matrix. [Register](platform/ATF_Android.md#native-acceptance-of-proportions-and-order) |
 | WEB-07 | P1 | 92 | Compare collection, history, settings and Play again on the same Android in RO/EN at normal and enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on independent fresh lots; qualify posterior interpretation and playing-strength gains separately. [Register](ATF_Ai.md#levels-and-qualification-limits) |
 | RPT-03 | P1 | 90 | Qualify isolated library render/navigation peaks, generic copy reduction and consumer-process recovery beyond the bounded consumer-input profile. [Register](ATF_Reporting.md#rpt-bounded-report-heap---safe-completion-for-large-suites) |
