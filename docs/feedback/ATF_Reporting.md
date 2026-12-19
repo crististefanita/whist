@@ -31,10 +31,4 @@ Measurement justifies investigating the reduction of redundancy; it does not pro
 
 Measure RAG's live catalog checks and report handoff as separate steps during rotation, using the [shared Maven cache](../../scripts/README.md#preconditions-after-entry).
 
-## Owning contracts
-
-- [Results handoff](../testing/reporting/ATF_Handoff.md) owns republication provenance, idempotent registration and distinct attempt and acceptance pointers.
-- [Publication audit](../testing/reporting/ATF_Audit.md#qualification-of-a-producer) holds the qualification of each producer, the original comparisons, the last value, captures and negative controls.
-- [Android contract](../testing/reporting/ATF_Android.md) holds the association of action-observation-comparison and the distinction between the functional result and publication.
-
 [Retention](../learning/ATF_Retention.md)

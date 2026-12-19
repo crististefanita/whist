@@ -111,9 +111,11 @@ From the root of the project:
 pwsh -NoProfile -File .\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly
 ```
 
-The launcher stages a temporary checkout and copies the cache selected by `-MavenRepository` into a private Maven repository. It installs and verifies the ATF JARs in that copy.
+The launcher stages the Java sources required by the Android Maven profile, including `PlayerNames` from `card-table-names`. It records the staged input hashes in `source-snapshot.json`.
 
-A concurrent-access regression holds a JAR open in the source cache. The private bootstrap must succeed, retain the source bytes and resolve libraries with matching hashes.
+Point `-MavenRepository` at a [prepared shared cache](../../../scripts/README.md#preconditions-after-entry) to resolve third-party JARs directly in offline Maven. The run writes the reactor artifacts privately and verifies the ATF JAR hashes and the shared-cache fingerprint.
+
+The cache-bootstrap regression holds a JAR open while setting up the private repository and checks that the original bytes and resolved ATF library hashes are preserved.
 
 A temporary copy of the application with prepared dependencies:
 

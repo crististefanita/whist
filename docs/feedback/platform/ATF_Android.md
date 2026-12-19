@@ -2,7 +2,7 @@
 
 ## Overview
 
-The engine owns match data. The Android app persists and presents it. Qualify interface changes on the installed APK with a declared setup and purpose.
+Qualify history and interface changes on the installed APK with a declared setup and purpose. [Android testing](../../testing/ATF_Android.md) · [Display contract](../../testing/reporting/ATF_Display.md)
 
 ## Native acceptance of proportions and order
 
@@ -35,13 +35,11 @@ The native prefix confirms a complete row and the resumption in Romanian and Eng
 | Integrity | Browsing history and resuming keep all rows and totals, with marks on the correct hand and seat. |
 | Separators | Target 2.1 dp, with one rounding to device pixels. Align boundaries between headings and body. The component raster establishes JVM geometry and color. The installed APK establishes Android fonts and pixels. |
 
-[ScoreHistory](../../../whist-lab-app/game-core/src/main/java/ro/whistlab/core/session/ScoreHistory.java) retains known suffixes of bids and tricks. Total differences give the points for a hand. A missed contract compares the bid with tricks won.
+Check known bid and trick suffixes and the unknown prefix after a legacy import against the [history model](../../game/ATF_ScoreHistory.md).
 
 | Priority | Remaining requirement | Closure criterion |
 |---|---|---|
 | P2 | Native acceptance of a legacy history import | Resume with totals and the unknown prefix intact. Mark only known outcomes. Check the seat, hand, bid, tricks, points and total together. |
-
-Missing trick counts stay unknown through migration. [History model](../../game/ATF_ScoreHistory.md)
 
 ## Persistence and coordination
 
@@ -84,19 +82,10 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 |---|---|---|
 | P2 | [CommandProcess](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) reads each stream in full and has no separate limits for text and binary output. | Components exercise each output budget and require a clear failure on overflow, bounded memory and rejection of incomplete PNGs before publication. Preserve the timeout and original cause. |
 
-## Owning contracts
-
-- [Profiling, history, leaderboards and series scenarios](../../testing/ATF_Android.md#profile-history-leaderboards-and-series) has automated mechanisms and preconditions; the existence of the scenario does not qualify for a version.
-- [Display components](../../testing/components/ATF_DisplayComponents.md) cover mocked rendering and cache isolation; fonts and native interaction require separate verification.
-- [Qualification of publication](../ATF_Reporting.md) keeps the gap in the early validation of checkpoint; [handing over results](../../testing/reporting/ATF_Handoff.md) holds the distinction between functional verdict and publication.
-- [Governance of publication](../../testing/execution/ATF_ReleaseEvidence.md#evidence-freshness) follows the launcher and resumes after an incomplete GitHub response. [Guide RAG](../../testing/execution/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven) defines the identity of the file and the connection of the published audit.
-
-[Android testing](../../testing/ATF_Android.md) · [Screen profiles](../../testing/reporting/ATF_Display.md) · [Interface atlas](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md)
-
 ## Cost of acceptance on device
 
 - Measure lease waiting, profile preparation, ADB commands, scenario execution and restoration separately. Check the foreground window before attributing an interruption to another game.
-- Validate each Extent reference to the original capture. Resume the flows without accepted proof for the same APK, snapshot and profile. [Qualification of delivery](../../testing/execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
+- Check the original capture at each retained Extent checkpoint before handoff. Resume flows that lack accepted evidence for the same APK, snapshot and profile. [Resumption criteria](../../testing/execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
 
 ## AND-02 · A 17-card hand on a compact screen
 

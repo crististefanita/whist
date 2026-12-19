@@ -21,7 +21,6 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 | [Platforms and shared interface](platform/README.md) | Native qualification, browser, parity and shared components. |
 | [Reporting](ATF_Reporting.md) | Autonomy, original comparisons, renderer allocation and cost beyond the admitted consumer-input profiles. |
 | [Governance](ATF_Governance.md) | LangGraph adoption and release acceptance. |
-| [Local infrastructure](ATF_TestInfrastructure.md) | Invocation selection, evidence reuse and local infrastructure. |
 | [Whist Achievements](ATF_Achievements.md) | Calibration with human players. |
 
 ## Prioritized ToDos
