@@ -7011,3 +7011,38 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Control pentru sigiliul lansatorului Android Display</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-ANDROID-DISPLAY-PLAYERNAMES-EN
+    status: VERIFIED
+    base: cd42324a187ea9924a2af97dad0614d2c6b14971
+    expires: 2027-01-15
+    reason: Include sursa comună PlayerNames în intrările Maven Android Display și califică sigiliul actualizat al lansatorului.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfCollectionOwnershipComponentTest#reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports
+      negative:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - config/atf-component-reader-seals.json
+  - id: WHIST-ANDROID-DISPLAY-PLAYERNAMES-RO
+    status: VERIFIED
+    base: 2969baa8ba168f6421f154f1fb46061c155588d6
+    expires: 2027-01-15
+    reason: Include sursa comună PlayerNames în intrările Maven Android Display și califică sigiliul actualizat al lansatorului.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=AtfCollectionOwnershipComponentTest#reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports+topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports
+      negative:
+        - atf.tests.governance.suites.AtfCollectionOwnershipComponentTest#topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification
+    paths:
+      - config/atf-component-reader-seals.json
+```
+
+</details>
