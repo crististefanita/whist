@@ -1618,7 +1618,7 @@ testChanges:
 
 ## Local test infrastructure
 
-[Test infrastructure feedback](../feedback/ATF_TestInfrastructure.md)
+[Qualification execution](../testing/execution/ATF_QualificationExecution.md) · [Android adapter feedback](../feedback/platform/ATF_Android.md#android-adapter-qualification) · [Reporting feedback](../feedback/ATF_Reporting.md)
 
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>

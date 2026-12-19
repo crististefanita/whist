@@ -2,7 +2,7 @@
 
 ## Overview
 
-Qualify isolated library peaks, publication recovery and repeated payloads. [Reporting and publication contracts](../testing/reporting/README.md)
+Qualify isolated library peaks, publication recovery, repeated payloads and cost during report rotation. [Reporting and publication contracts](../testing/reporting/README.md)
 
 ## RPT-BOUNDED-REPORT-HEAP - Safe completion for large suites
 
@@ -26,6 +26,10 @@ Qualify isolated library peaks, publication recovery and repeated payloads. [Rep
 - [ ] Qualify HTML alone in an empty directory with repeated, long, different payloads and Base64. Confront byte-for-byte each visible value and check the final report hash.
 
 Measurement justifies investigating the reduction of redundancy; it does not prove that all similar bodies make the same sense. References can be unified only for identical payloads, and the verdict cannot depend on compact mode.
+
+## Cost during report rotation
+
+Measure RAG's live catalog checks and report handoff as separate steps during rotation, using the [shared Maven cache](../../scripts/README.md#preconditions-after-entry).
 
 ## Owning contracts
 

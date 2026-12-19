@@ -95,7 +95,7 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 
 ## Cost of acceptance on device
 
-- Measure the reservation, profile preparation, ADB commands, execution and restoration separately. Check the active window to correctly assign an interruption.
+- Measure lease waiting, profile preparation, ADB commands, scenario execution and restoration separately. Check the foreground window before attributing an interruption to another game.
 - Validate each Extent reference to the original capture. Resume the flows without accepted proof for the same APK, snapshot and profile. [Qualification of delivery](../../testing/execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
 
 ## AND-02 · A 17-card hand on a compact screen
@@ -105,6 +105,13 @@ At the first manual turn, check the full face before any gesture. Compare the sa
 - The 0.34.0 three-seat scenario reached all 17 cards by scrolling on both portrait profiles, `720x1280@360` and `1080x1920@440`. [Signed scenario](../../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json)
 - For the remaining full five-seat trick and AutoGame actor checks, keep paired captures across actor changes. [Display contract](../../testing/reporting/ATF_Display.md)
 
-## Android scenario stability
+## Android adapter qualification
 
-For a signed scenario interrupted at launch, retain the original hierarchy and identify the foreground window before attributing the failure. Follow the [Android recovery contract](../../testing/execution/ATF_QualificationExecution.md) for a disposable profile.
+- **Concurrency.** Qualify concurrent use of the Android adapter at the consumer. [Test ownership](../../testing/ATF_Android.md#test-areas)
+- **Disposable profile.** Controlled components verify interruption and identity. Native acceptance still needs an owned disposable profile to become ready and recover on the signed APK. [Recovery contract](../../testing/execution/ATF_QualificationExecution.md#disposable-user-recovery)
+
+<a id="display-launcher-staging"></a>
+
+### Display launcher staging
+
+The [Display launcher](../../../scripts/run-whist-responsive-sanity.ps1) needs to stage the `card-table-names` Java sources for `-ComponentsOnly`. Close this when the standard launcher compiles `PlayerNames` and publishes the Display suite. The suite passed in a separate offline Maven run with complete sources.

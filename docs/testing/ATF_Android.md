@@ -12,6 +12,8 @@ The JVM verifies the game rules and controlled state transitions. Native checks 
 | Android adapter | `atf-test-android` | ADB commands, device ownership, capture and restoration. |
 | Installed application | The selected Android scenario | Visible controls, observed transitions, independent comparisons and the recorded device profile. |
 
+[Test Kit](../../lib/README.TestKit.md#purpose-and-integration) owns the shared primitives and their controlled checks. Android-adapter concurrency is qualified by the consumer running the adapter.
+
 ## Preparation and containment
 
 ```mermaid
@@ -31,6 +33,7 @@ flowchart LR
 - The preflight identifies the ADB route, device and scenario. Installation evidence ties the action path to the exact APK.
 - The oracle compares the expected and observed state. Transport success establishes only that ADB accepted the command.
 - Restore the owned changes and verify cleanup before releasing the device.
+- When a signed scenario is interrupted at startup, retain the original hierarchy and identify the foreground window before assigning the failure. [Disposable-user recovery](execution/ATF_QualificationExecution.md#disposable-user-recovery)
 
 </details>
 
