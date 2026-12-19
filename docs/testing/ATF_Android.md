@@ -83,6 +83,8 @@ flowchart LR
 - Selectează un checkpoint legal pentru a ajunge la scorul final sau la clasament. Matricele de reguli, scor și recuperare rămân în verificările offline. Auditează partidele istorice cu proveniența originală.
 - Indică lansatorului Windows un `RunRoot` extern nou pentru recipise de instalare, APK-uri temporare, profile și exporturi de partide. Păstrează fixture-urile versionate lângă intrări.
 - Selectează semantic controalele vizibile. Evaluează fiecare stare după acțiune și capturează acea stare. Păstrează distincte verdictul testului, revizia vizuală și rezultatul partidei.
+- Măsoară separat așteptarea rezervării, pregătirea profilului, comenzile ADB, scenariul și restaurarea.
+- Verifică originalul fiecărei capturi Extent păstrate. Reia fluxurile fără dovadă admisă pentru același APK, snapshot și profil. [Criterii de reluare](execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
 
 <a id="focused-android-acceptance"></a>
 

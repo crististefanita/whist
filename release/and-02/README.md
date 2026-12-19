@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Candidatul Whist Lab 0.34.0, semnat TEST, a fost verificat pe Android API 28. AND-02 rămâne deschis pentru combinațiile compacte și observațiile pe profilul înalt încă de calificat.
+Candidatul Whist Lab 0.34.0, semnat TEST, a fost verificat pe Android API 28. Calificarea la cinci locuri acoperă poziția locurilor și blocarea jocului manual în tura AutoGame. Restul matricei compacte, vizibilitatea la text mărit și schimbările de actor pe profilul înalt sunt amânate.
 
 <a id="five-seat-localized-autogame"></a>
 ## AutoGame la cinci locuri în română și engleză
@@ -82,6 +82,22 @@ Profilul folosește 720×1280 px la 360 dpi. Înălțimea cărții este măsurat
 - La text 130%, toate cele opt combinații au revenit la licitarea manuală după scorul AutoGame. În cinci combinații, rasterul complet și ierarhia stabilă confirmă lipsa insignei la colectare. Capturile actorului pentru candidatul TEST sunt consemnate în tabel.
 - În versiunea 0.34.0 publicată, la text 100%, în 7 din 8 combinații insigna a lipsit la scor și a revenit licitarea manuală. PNG-ul și ierarhia stabilă confirmă colectarea în 7 cazuri. La cinci locuri în RO, locurile s-au deplasat în sus cu 61 px. [PNG RO](evidence/compact-5-ro-100/007.png)
 - La cinci locuri în EN, cu text la 100%, captura versiunii 0.34.0 publicate a pierdut fereastra jocului. Rezultatul din tabel provine de pe candidatul TEST mai nou.
+
+## Probe istorice de afișare
+
+| Versiune și profil | Observație | Dovadă |
+|---|---|---|
+| 0.34.0, compact, cinci locuri | La prima tură manuală și după derulare verticală, fața cărții a rămas complet vizibilă la 142×261 px în EN și RO, cu text la 130%. | [Recipisă Android](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) |
+| 0.34.0, trei locuri | Derularea a oferit acces la toate cele 17 cărți pe ambele profiluri portret, `720x1280@360` și `1080x1920@440`. | [Scenariu pe APK semnat](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
+| 0.32.3, compact | Au trecut cele opt probe de poziție și revenire la text 130%. La cinci locuri în EN, limitele accesibile ale cărții proprii au măsurat 142×113 px în primul viewport. | [Recipisă Android](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json) |
+| 0.33.0, profil înalt | La 1080×2448 px, 440 dpi și text 130%, toate cele 13 ranguri și ultima față erau vizibile la intrare, la licitare și joc, în EN și RO. O atingere legală a lăsat 12 cărți. | [Recipisă Android](https://github.com/crististefanita/whist/blob/691c6b67253900c8509dd6133689638a104d5b8f/artifacts/0.33.0/reports/diagnostics/native-android/receipt.json) |
+
+<a id="display-launcher-staging"></a>
+## Verificarea lansatorului Display
+
+Lansatorul a pregătit `card-table-names` și a compilat `PlayerNames`. Au trecut 178 de cazuri pe `main` și 163 pe `main_RO`. [Contractul componentelor Display](../../docs/testing/components/ATF_DisplayComponents.md)
+
+Rulările offline au citit 26 de JAR-uri terțe direct din cache-ul comun. Recipisele `WORKING_STATE.json`, rezultatele JUnit și rapoartele Extent sunt păstrate în arhiva externă `android-display-playernames`.
 
 ## Rularea Maven de referință
 

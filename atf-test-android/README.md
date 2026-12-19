@@ -169,7 +169,10 @@ Componentele transportului folosesc procese locale controlate. [Acceptanța Andr
 - Închiderea fluxurilor nu blochează apelantul; un proces creat după expirarea pornirii este curățat când devine disponibil.
 - Erorile curățării se adaugă cauzei inițiale; un descendent desprins înainte să poată fi observat nu are identitate garantată de API-ul Java.
 
-Bugetele de memorie pentru text și binar rămân [criteriu deschis al adaptorului](../docs/feedback/platform/ATF_Android.md). [Responsabilitățile pachetelor](../docs/governance/source/ATF_Packages.md) dețin regulile extragerii mecanismelor fără schimbarea identității și ordinii scenariilor.
+- Fiecare flux text are o limită de 4 MiB, iar ieșirea binară standard are o limită de 32 MiB. Depășirea raportează fluxul și limita aplicată.
+- Captura verifică semnătura PNG, blocurile complete, sumele CRC și blocul final `IEND` înainte de publicare. [Probe de componentă](../docs/governance/ATF_TestChangesBaseline.md#controale-verificate)
+
+[Responsabilitățile pachetelor](../docs/governance/source/ATF_Packages.md) dețin regulile extragerii mecanismelor fără schimbarea identității și ordinii scenariilor.
 
 </details>
 

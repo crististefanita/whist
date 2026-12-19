@@ -6,25 +6,7 @@ Califică istoricul și schimbările de interfață pe APK-ul instalat, cu preco
 
 ## Acceptanța nativă a proporțiilor și ordinii
 
-**Profil compact, 0.34.0.** La prima tură manuală, fața cărții este vizibilă integral la cinci locuri, EN/RO și text 130%. [Recipisă Android](../../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json)
-
-- **Candidat AND-02 TEST.** Pe profilul compact la cinci locuri, locurile au rămas fixe între licitare și joc în EN și RO, la 100% și 130%. Capturile PNG și XML confirmă tura omului cu jocul manual blocat. Proba EN la 100% include și mâna Down & Up cu zece cărți. La text mărit, vizibilitatea simultană a cărții integrale și a comenzii AutoGame rămâne de calificat. [Dovezile candidatului](../../../release/and-02/README.md#five-seat-localized-autogame)
-- **Verificarea inițială AND-02.** Pe API 28, la 1080×2448 px, 440 dpi și text la 130%, ambele rulări la cinci locuri au afișat toate cele cinci fețe fără insignă la colectare și scor. În capturile stabile EN, insigna a urmat actorul curent. În toate cele opt combinații pe profilul compact la text 130%, locurile s-au deplasat în sus între licitare și prima tură manuală cu 144–148 px în EN și 212–216 px în RO. [Dovezi native](../../../release/and-02/README.md)
-- La trei locuri pe profilul înalt în EN, ierarhia capturată a urmărit actorul curent la locuri fixe. Un PNG arăta încă insigna actorului anterior, iar ierarhiile din jurul capturii indicau actorul nou. Sincronizarea vizuală la acea schimbare rămâne deschisă.
-- La șase locuri pe profilul înalt în EN, ultimul actor manual a avut singura insignă. Levata completă a afișat șase fețe, iar insigna a lipsit la levata completă și la scor. Schimbările anterioare de actor rămân de calificat.
-- La cinci locuri pe profilul compact, la text 130%, capturile din colectarea AutoGame în EN și RO au afișat toate cele cinci fețe fără insignă. Insigna a lipsit și la scor în ambele limbi. Rezultatele descriu versiunea 0.34.0 publicată.
-
-Ghidul profilurilor de afișaj deține geometria și textul. Registrul interfeței comune deține extragerea componentelor reutilizabile. [Profiluri](../../testing/reporting/ATF_Display.md#profil-și-domeniu-de-calificare) · [Interfață comună](ATF_CardUi_Extraction.md)
-
-| Prioritate | Calificare rămasă | Criteriu de închidere |
-|---|---|---|
-| P1 | Schimbarea actorului pe profilul înalt | Reverifică trecerea insignei la trei locuri, probele de actor la șase locuri și observațiile rămase în RO. Păstrează dovezile levatei calificate la cinci locuri în EN și RO. |
-| P1 | Matricea actorilor și a locurilor în AutoGame | La 3–6 locuri, în RO/EN și pe profil compact inclusiv cu text mărit, doar actorul curent are insignă la licitare ori joc. AutoGame păstrează insigna jucătorului uman când joacă în locul lui și blochează comenzile manuale. Colectarea și scorul nu marchează un actor. Locurile rămân fixe între faze, iar fața și ridicarea cărții rămân vizibile. |
-
-Componentele verifică proiecția și geometria. Pentru a închide verificările native rămase, păstrați hash-ul APK-ului, captura originală și ierarhia XML pentru scenariul focalizat pe fiecare profil. Celelalte probe de actor AutoGame și combinațiile cu text mărit rămân deschise.
-
-- **Profil compact, 0.32.3.** Toate cele opt probe de poziție și revenire au trecut la text 130%. La cinci locuri în EN, zona accesibilă a cărții proprii a măsurat 142×113 px în primul viewport. Fața completă are propriul criteriu. [Recipisă Android](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json)
-- **Profil înalt, 0.33.0.** La 1080×2448, 440 dpi și text 130%, toate cele 13 ranguri și ultima față sunt vizibile la deschidere, la licitare și joc, în RO și EN. O atingere legală lasă 12 cărți. [Recipisă Android](https://github.com/crististefanita/whist/blob/691c6b67253900c8509dd6133689638a104d5b8f/artifacts/0.33.0/reports/diagnostics/native-android/receipt.json)
+**AND-02 · Amânat.** Sunt verificate poziția locurilor și blocarea jocului manual în AutoGame în probele la cinci locuri. Dosarul păstrează combinațiile compacte rămase, vizibilitatea la text mărit și schimbările de actor pe profilul înalt. [Dosar și dovezi](../../../release/and-02/README.md)
 
 ## Compatibilitatea istoricului
 
@@ -80,35 +62,7 @@ O schimbare de geometrie sau stil se leagă de sursele și APK-ul inspectate. Ca
 
 [Exportul replay din buildul de depanare](../../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) înlocuiește atomic observația prin API-ul Android disponibil la minSdk 24. Gestul Back predictiv pentru ținta API 36+ rămâne în acceptanța nativă.
 
-## Memoria adaptorului
-
-**P2 · Închis la nivel de componentă** [Controlul de componentă](../../governance/ATF_TestChangesBaseline.md#controale-verificate)
-
-- Fiecare flux text are o limită de 4 MiB. Ieșirea binară are o limită de 32 MiB. Depășirea produce o eroare explicită.
-- Termenul comenzii rămâne aplicabil. Erorile de transport își păstrează cauza inițială. [Adaptorul ADB](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java)
-- Înainte de publicare, captura verifică semnătura PNG, blocurile complete, sumele CRC și blocul final `IEND`.
-
-## Costul acceptanței pe dispozitiv
-
-- Măsoară separat așteptarea rezervării, pregătirea profilului, comenzile ADB, execuția scenariului și restaurarea. Verifică fereastra activă înainte de a atribui o întrerupere altui joc.
-- Verifică înainte de predare captura originală pentru fiecare checkpoint Extent păstrat. Reia fluxurile fără dovadă acceptată pentru același APK, snapshot și profil. [Criterii de reluare](../../testing/execution/ATF_QualificationExecution.md#profiluri-de-lucru-pentru-reluare)
-
-## AND-02 · Mâna de 17 cărți pe ecran compact
-
-La prima tură manuală, verifică fața completă înainte de orice gest. Compară aceeași carte după un gest de derulare verticală. La redesenarea aceleiași mâini, masa păstrează poziția verticală de derulare.
-
-- Scenariul din 0.34.0, la trei locuri, a verificat accesul prin derulare la toate cele 17 cărți pe ambele profiluri portret, `720x1280@360` și `1080x1920@440`. [Scenariul pe APK semnat](../../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json)
-- Pentru probele rămase de actor pe profilul înalt și AutoGame pe profilul compact, păstrează capturile pereche la schimbarea actorului. [Contractul de afișare](../../testing/reporting/ATF_Display.md)
-
 ## Calificarea adaptorului Android
 
 - **Concurență.** Califică utilizarea concurentă a adaptorului Android la consumator. [Responsabilitatea testelor](../../testing/ATF_Android.md#suprafețe-testate)
 - **Profil temporar.** Componentele controlate verifică întreruperea și identitatea. Acceptanța nativă trebuie să confirme pregătirea și recuperarea profilului temporar deținut, pe APK semnat. [Contractul de recuperare](../../testing/execution/ATF_QualificationExecution.md#recuperarea-utilizatorului-temporar)
-
-<a id="display-launcher-staging"></a>
-
-## Pregătirea surselor în lansatorul Display
-
-**Închis.** [Lansatorul Display](../../../scripts/run-whist-responsive-sanity.ps1) standard a pregătit `card-table-names` și a compilat clasa comună `PlayerNames`. Au trecut 178 de cazuri pe `main` și 163 pe `main_RO`. Fiecare rulare offline a produs rezultate JUnit și un raport Extent, a citit direct 26 de JAR-uri terțe din cache-ul comun și nu a scris copii private ale acestora.
-
-`WORKING_STATE.json` consemnează rularea reușită a componentelor JVM și identifică raportul. [Contractul de execuție Display](../../testing/components/ATF_DisplayComponents.md)
