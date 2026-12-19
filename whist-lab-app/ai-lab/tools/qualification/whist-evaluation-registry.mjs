@@ -136,6 +136,27 @@ export async function reserveEvaluation(root, request, options = {}) {
     },options.waitMs);
 }
 
+/** Use an existing development reservation without registering another exposure. */
+export async function inspectDevelopmentLots(root) {
+    requireThat(await exists(path.join(root, 'registry.json')),
+        'Registry must be initialized with reviewed historical exposures');
+    return locked(root, async folder => {
+        const body = await load(folder);
+        return {
+            namespace, registrySha256: sha(canonical(body)),
+            accepts(seed) {
+                const lot = range(seed, 1);
+                const overlapping = body.reservations.filter(prior => overlaps(lot, prior.identity));
+                requireThat(!overlapping.some(prior => prior.identity.phase === 'heldout'),
+                    'Development focus refuses a reserved evaluation lot');
+                requireThat(!body.history.exposures.some(prior => overlaps(lot, prior)),
+                    'Development focus refuses a reviewed historical exposure');
+                return overlapping.some(prior => prior.identity.phase === 'development');
+            },
+        };
+    });
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
     try {
         const [mode,root,input,output] = process.argv.slice(2);
