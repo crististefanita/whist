@@ -10,8 +10,8 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 
 | ID | Rezultat | Dovadă |
 |---|---|---|
-| AND-02 | Fața completă este vizibilă la prima tură manuală, la 5 locuri, EN/RO și text 130%. 142×261 px la intrare și după derulare. | [Recipisă](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) |
-| RAG-21 | Ambele pauze sigilate au fost reluate cu aceleași recipise și zero etape lansate. | [Recipisă](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
+| AND-02 | La cinci locuri, fața completă măsoară 142×261 px la prima tură manuală și după derulare, în EN/RO cu text la 130%. Un scenariu separat, la trei locuri, verifică accesul la toate cele 17 cărți pe ambele profiluri portret. | [Recipisa profilului compact](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) · [Scenariul cu 17 cărți](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
+| RAG-21 | Reluarea după admiterea dovezilor și după evaluarea verdictului a păstrat recipisele originale, cu zero etape lansate. | [Recipisă](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
 
 ## Registre active
 

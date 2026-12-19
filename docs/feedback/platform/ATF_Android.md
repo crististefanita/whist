@@ -102,7 +102,8 @@ Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
 
 La prima tură manuală, verifică fața completă înainte de orice gest. Compară aceeași carte după derulare. Refacerea mesei în aceeași mână păstrează poziția aleasă de jucător.
 
-- Verifică separat fața completă în primul viewport, accesul prin derulare la toate cărțile și levata completă la cinci locuri. Păstrează capturile pereche la schimbarea actorului. [Contractul de afișare](../../testing/reporting/ATF_Display.md)
+- Scenariul din 0.34.0, la trei locuri, a verificat accesul prin derulare la toate cele 17 cărți pe ambele profiluri portret, `720x1280@360` și `1080x1920@440`. [Scenariul pe APK semnat](../../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json)
+- Pentru levata completă la cinci locuri și verificările rămase ale actorilor în AutoGame, păstrează capturile pereche la schimbarea actorului. [Contractul de afișare](../../testing/reporting/ATF_Display.md)
 
 ## Stabilitatea scenariilor Android
 

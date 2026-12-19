@@ -133,7 +133,7 @@ Din rădăcina proiectului:
 
 Lansatorul compilează și verifică aceeași copie temporară. [Preflight-ul de calificare](../testing/execution/ATF_QualificationExecution.md#snapshot-și-preflight-înainte-de-maven) confruntă artefactele și fixează separat sursele și dosarul de release. Schimbările din checkout sau copie invalidează rezultatul.
 
-Depozitul Maven al rulării este propriu copiei temporare. Cache-ul existent poate inițializa dependențele prin `-MavenCache`; instalarea bibliotecilor din `lib` nu înlocuiește fișierele folosite de alte procese.
+Fiecare rulare instalează bibliotecile din `lib` în depozitul Maven privat. Când cache-ul comun este configurat, Maven citește dependențele externe direct din depozitul suplimentar, în regim doar pentru citire. `-MavenCache` alege explicit cache-ul. [Configurarea cache-ului](../../scripts/README.md#precondiții-după-intrare)
 
 Pentru o copie de lucru deja pregătită, cu bibliotecile și modulele necesare:
 

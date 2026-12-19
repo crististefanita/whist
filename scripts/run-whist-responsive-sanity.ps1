@@ -22,6 +22,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'AtfAndroidMaven.ps1')
+$MavenRepository = Resolve-AtfMavenCache $MavenRepository ($PSBoundParameters.ContainsKey('MavenRepository'))
 . (Join-Path $PSScriptRoot 'AtfAndroidPreflight.ps1')
 if (-not $ComponentsOnly -and ($PSBoundParameters.ContainsKey('ComponentSuite') -or $PSBoundParameters.ContainsKey('ComponentRenderer'))) {
     throw 'ComponentSuite and ComponentRenderer require ComponentsOnly.'
@@ -96,8 +97,6 @@ function Initialize-SanityStage {
         @{path=[IO.Path]::GetRelativePath($stage,$_.FullName).Replace('\','/');sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}
     })
     $sourceSnapshot|ConvertTo-Json -Depth 4|Set-Content -LiteralPath (Join-Path $RunRoot 'source-snapshot.json') -Encoding utf8
-    $executionRepository = Join-Path $stage 'maven-repository'
-    Copy-AtfMavenCache $MavenRepository $executionRepository (Join-Path $RunRoot 'copy-maven-cache.log')
 }
 $leaseId = ''
 $leaseAcquired = $false
@@ -157,6 +156,11 @@ try {
     $env:TMP = $scratch
     Initialize-SanityStage
     $executionRepository = $state.mavenRepository
+    $sharedDependencyCache = New-AtfMavenRepository $MavenRepository $executionRepository (Join-Path $RunRoot 'copy-maven-cache.log')
+    if ($sharedDependencyCache) {
+        $state.sharedDependencyFingerprint = Get-AtfMavenDependencyFingerprint $sharedDependencyCache
+    }
+    $repositoryArguments = @(Get-AtfMavenRepositoryArguments $executionRepository $sharedDependencyCache)
     $env:JAVA_HOME = $JavaHome
     $env:Path = "$JavaHome\bin;$($saved.Path)"
     $env:MAVEN_OPTS = '-Xms32m -Xmx768m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC -XX:ActiveProcessorCount=2'
@@ -195,8 +199,8 @@ foreach ($library in @(
         elseif ($ComponentsOnly) { 'display-components' } else { 'responsive-sanity' }
     $tests = if ($ComponentsOnly -and $ComponentSuite -eq 'History') { 'AndroidHistoryComponentSuite' }
         elseif ($ComponentsOnly) { 'AndroidDisplayComponentSuite' } else { 'AndroidDisplayComponentSuite,AndroidUiFlowReportPublisherTest' }
-    $common = @('-o','-f',(Join-Path $stage 'pom.xml'),'-pl','atf-test-android','-am','test',"-P$profile",
-        "-Dmaven.repo.local=$executionRepository",'-Dsurefire.failIfNoSpecifiedTests=false',
+    $common = $repositoryArguments + @('-o','-f',(Join-Path $stage 'pom.xml'),'-pl','atf-test-android','-am','test',"-P$profile",
+        '-Dsurefire.failIfNoSpecifiedTests=false',
         "-Datf.android.component.report-directory=$(Join-Path $RunRoot 'component-reports')",
         "-Datf.android.component.renderer=$ComponentRenderer")
     Invoke-SanityMaven 'display-profile-components' ($common + @(
@@ -212,6 +216,7 @@ foreach ($library in @(
     }
     $libraryHashes|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $RunRoot 'library-binaries.json') -Encoding utf8
     if ($ComponentsOnly) {
+        Assert-AtfMavenDependencyFingerprint $sharedDependencyCache $state.sharedDependencyFingerprint
         $native=Join-Path $stage 'atf-test-android/target/surefire-reports'
         $cases=@(Get-ChildItem -LiteralPath $native -Filter 'TEST-*.xml'|ForEach-Object {
             [xml]$suite=[IO.File]::ReadAllText($_.FullName)
@@ -278,6 +283,7 @@ foreach ($library in @(
     if (-not (Test-Path -LiteralPath $report -PathType Leaf)) {
         throw "The E2E report was not published: $report"
     }
+    Assert-AtfMavenDependencyFingerprint $sharedDependencyCache $state.sharedDependencyFingerprint
     $state.status = 'PASS'
     $state.report = $report
     $state.completedAt = [DateTimeOffset]::UtcNow.ToString('o')

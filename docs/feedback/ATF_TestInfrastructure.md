@@ -18,6 +18,8 @@ Deținerea persistentă și recuperarea aparțin [contractului de calificare](..
 
 ## Calificarea costului RAG
 
+Lansatoarele de calificare pot citi dependențele direct din cache-ul Maven comun și instalează artefactele locale în depozitul privat al fiecărei rulări. [Configurarea cache-ului](../../scripts/README.md#precondiții-după-intrare)
+
 | Etapă | Criteriu rămas |
 |---|---|
 | Android | Măsurați separat așteptarea rezervării, pregătirea profilului, transportul și fluxul. Confruntați fereastra activă pentru a atribui corect întreruperile terțe. [Acceptanța Android](platform/ATF_Android.md) |

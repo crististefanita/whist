@@ -51,6 +51,7 @@ public final class TestChangeReview {
             "scripts/AtfComponentSelection.ps1",
             "scripts/AtfTestChangeAdmission.ps1", "scripts/AtfStandaloneJava.ps1",
             "scripts/AtfComponentResume.ps1", "scripts/AtfComponentWorkspace.ps1", "scripts/AtfComponentMaven.ps1",
+            "scripts/AtfMavenCache.ps1",
             "scripts/AtfCompilerIdentity.ps1", "scripts/AtfComponentMavenReuse.ps1",
             "scripts/Get-AtfSourceInputs.ps1", "scripts/Copy-AtfSourceInputs.ps1", "scripts/AtfSigningSourcePolicy.ps1", "scripts/AtfFileDigest.ps1",
             "scripts/AtfAndroidUserOwnership.ps1", "scripts/Invoke-AtfAndroidDisposableUser.ps1",

@@ -72,7 +72,7 @@ Probele negative construiesc artefacte sintetice identificabile. Acceptanța fiz
 
 | Activitate | Contract |
 |---|---|
-| Construire izolată | [Lansatorul guvernanței](../../scripts/run-atf-governance.ps1) pregătește copia și depozitul Maven proprii; `validate` instalează perechile din `lib` înaintea rezolvării dependențelor. |
+| Construire izolată | [Lansatorul guvernanței](../../scripts/run-atf-governance.ps1) pregătește o copie a surselor și un depozit Maven privat. `validate` instalează acolo perechile din `lib` înainte de rezolvarea dependențelor. [Configurarea cache-ului](../../scripts/README.md#precondiții-după-intrare) |
 | Mediu de dezvoltare | POM-ul rădăcină și setările Maven definesc aceleași dependențe; Kit se declară explicit pentru adaptorul JUnit care îl necesită. |
 | Actualizare | Candidat identificat, verificarea API-ului și acceptanță locală independentă; scenariile Android cer separat dispozitiv și stare inițială declarate. |
 

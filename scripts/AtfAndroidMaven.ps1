@@ -1,12 +1,6 @@
 #requires -Version 7.0
 
-function Copy-AtfMavenCache([string]$Cache, [string]$Repository, [string]$Log) {
-    if (-not (Test-Path -LiteralPath $Cache -PathType Container)) { throw "MAVEN_CACHE_MISSING: $Cache" }
-    if (Test-Path -LiteralPath $Repository) { throw "MAVEN_REPOSITORY_EXISTS: $Repository" }
-    $null = New-Item -ItemType Directory -Path $Repository
-    & robocopy $Cache $Repository /E /XJ /R:1 /W:1 /XD atf .locks /XF *.lock *.tmp *.lastUpdated /NFL /NDL /NJH /NJS /NP *> $Log
-    if ($LASTEXITCODE -ge 8) { throw "MAVEN_CACHE_COPY_FAILED: $Log" }
-}
+. (Join-Path $PSScriptRoot 'AtfMavenCache.ps1')
 
 function Get-AtfAndroidClasses([string]$Stage) {
     $module = Join-Path $Stage 'atf-test-android'

@@ -345,7 +345,11 @@ După admiterea controlului sursei, ambele lansatoare verifică metadatele înai
 - `release-metadata.json` leagă intrările JSON și octeții indexului release-ului. Reverificarea copiei respinge metadatele schimbate înainte de Maven, inclusiv un index valid, dar diferit.
 - `PASS` pentru metadate nu reprezintă calificare. Rezultatele originale ale componentelor, hash-urile rapoartelor, octeții livrării și admiterea RAG finală rămân autoritare; diagnosticul focalizat nu poate înlocui un grup primar eșuat.
 
-[Lansatorul de componente](../../../scripts/run-component-suites.ps1) și [lansatorul de guvernanță](../../../scripts/run-atf-governance.ps1) folosesc [aceeași pregătire](../../../scripts/AtfQualificationSnapshot.ps1). Maven compilează și verifică fișierele din aceeași copie temporară. Verificarea probelor publicate citește obiecte Git istorice din checkout-ul indicat, prin commit, fără a citi fișierele live din acesta.
+[Lansatorul de componente](../../../scripts/run-component-suites.ps1) și [lansatorul de guvernanță](../../../scripts/run-atf-governance.ps1) folosesc [aceeași pregătire](../../../scripts/AtfQualificationSnapshot.ps1). Maven compilează și verifică fișierele din aceeași copie temporară.
+
+- Ambele lansatoare scriu artefactele de build într-un depozit Maven privat și citesc dependențele direct din cache-ul comun atunci când este configurat.
+- Lansatorul de guvernanță înregistrează calea cache-ului și amprenta SHA-256 în `governance-result.json`. Reverifică amprenta după Maven și respinge modificările. [Configurarea cache-ului](../../../scripts/README.md#precondiții-după-intrare)
+- Verificarea probelor publicate citește obiecte Git istorice din checkout-ul indicat, prin commit, fără a citi fișierele live din acesta.
 
 [Preflight-ul directorului temporar](../../../atf-tests/tools/qualification-temp-root.mjs) rulează înaintea probelor de capabilitate/versiune, creării dosarului de rulare, copierii surselor sau apelării Maven. Aceeași ordine se aplică lansatoarelor comune pentru componente și guvernanță și porții Java din `release-tools`; un `TMP`/`TEMP` invalid nu trebuie să lase date de performanță JVM sau alte fișiere în calea de checkout respinsă.
 
@@ -499,7 +503,9 @@ flowchart LR
 | Componente | Folosiți dosarul publicat `reports/component` cu receipt-urile și originea lor, prin `-ReuseFrom`. Verificați deciziile pe grup. | Reexecutați grupurile afectate sau invalide. Guvernanța verifică și inventarul release-ului citit. |
 | E2E semnat | Păstrați HTML-ul, verdictul, capturile, APK-ul, profilul și dovada de izolare din execuția originală. Confruntați și diferența scenariului înainte de reutilizare. | Rerulați fluxul afectat dacă s-au schimbat binarul, contractul, profilul ori scenariul relevant sau dacă lipsește o dovadă obligatorie. |
 
-Pregătiți un staging propriu și cache-ul Maven înainte să rezervați dispozitivul. Verificați proveniența claselor compilate și validați captura și raportul la închiderea fiecărui flux. Păstrați referințele la loguri în dosarul extern și chitanțele originale de teardown.
+Pregătiți copia izolată și depozitul Maven privat înainte să rezervați dispozitivul. Dacă ați configurat cache-ul comun, Maven citește dependențele direct de acolo.
+
+Verificați proveniența claselor compilate și validați captura și raportul la închiderea fiecărui flux. Păstrați referințele la loguri în dosarul extern și chitanțele originale de teardown.
 
 
 ## Rularea și reluarea unui flux pe APK semnat
@@ -540,7 +546,7 @@ if (Test-Path -LiteralPath (Join-Path $FreshRunRoot 'evidence/e2e-result.json') 
 
 Verificați identitatea APK-ului și limita de izolare a datelor înaintea primei schimbări a aplicației. Un E2E neexecutat rămâne `PENDING`. Auditul static verifică fișierul HTML, iar revizia interactivă verifică accesul și randarea lui.
 
-Din rădăcina proiectului, lansatorul existent pregătește TMP și un cache Maven privat:
+Porniți lansatorul din rădăcina proiectului. Acesta pregătește copia externă și un depozit Maven privat.
 
 ```powershell
 .\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly -ComponentSuite History
@@ -573,7 +579,7 @@ Reluați aceeași identitate fixată și același spațiu de lucru verificat, î
 
 | Profil de lucru | Pregătire | Condiție de reluare |
 |---|---|---|
-| Componente | Fixați manifestul surselor și inventarul dosarului activ. Păstrați cache-ul Maven izolat, clasele, classpath-ul și chitanțele de etapă până la finalul livrării. | Refolosiți rapoartele prin planul selecției și hash-urile acceptate. Reutilizarea compilării cere verificarea sursei, claselor și bibliotecilor. |
+| Componente | Fixați manifestul surselor și inventarul dosarului activ. Păstrați depozitul Maven privat, clasele, classpath-ul și recipisele de etapă până la finalul livrării. | Refolosiți rapoartele prin planul selecției și hash-urile acceptate. Reutilizarea compilării cere verificarea sursei, claselor și octeților bibliotecilor, inclusiv ai dependențelor comune. |
 | Android headless | Păstrați APK-ul semnat și hash-ul, dispozitivul și ruta ADB selectate, profilul API și display și calea rezervării. Dați fiecărei încercări un director propriu. | Reluați doar fluxurile fără dovezi admisibile. Verificați pornirea și afișajul înainte de fiecare flux executat. După întrerupere, confruntați rezervarea și deținerea înainte de a curăța utilizatorul temporar anterior. |
 | Publicare | Păstrați verdictul, ID-ul draftului, jurnalul încărcării și hash-urile APK-ului și checksum-ului. | Reluați publicarea din același jurnal după ce reconciliați ID-ul și octeții încărcați. Verificați linkul de pe `main` și reînnoiți observația GitHub când expiră. |
 
