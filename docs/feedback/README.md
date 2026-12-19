@@ -4,13 +4,6 @@
 
 Open priorities and closure criteria. [Current release dossier](../../artifacts/README.md)
 
-## Next ToDos
-
-| ToDo | Next check |
-|---|---|
-| [RPT-03](ATF_Reporting.md#rpt-bounded-report-heap---safe-completion-for-large-suites) | Trigger a failure in the Extent renderer in an isolated JVM. Verify the JUnit and canonical HTML hashes, then rebuild and promote the full report in a fresh process using the same captures. |
-| [Whist engine regression](ATF_Ai.md#engine-evolution) | Run the tests on the baseline and on three independent temporary mutations. Each assertion must detect the change to mandatory trumping, trick winner selection or streak reset. |
-
 ## Active registers
 
 | Area | Ownership and criteria |
@@ -33,7 +26,7 @@ The table tracks the remaining acceptance criteria in score order.
 | IOS-02 | P1 | 95 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](platform/ATF_iOS.md#ios-conformance-parity) |
 | WEB-07 | P1 | 92 | Compare collection, history, settings and Play again on the same Android in RO/EN at normal and enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | AI-01 | P1 | 91 | Calibrate Hard inference at 2–8 cards on independent fresh lots; qualify posterior interpretation and playing-strength gains separately. [Register](ATF_Ai.md#levels-and-qualification-limits) |
-| RPT-03 | P1 | 90 | Qualify isolated library render/navigation peaks, generic copy reduction and consumer-process recovery beyond the bounded consumer-input profile. [Register](ATF_Reporting.md#rpt-bounded-report-heap---safe-completion-for-large-suites) |
+| RPT-03 | P1 | 90 | Measure the library’s render and navigation memory peaks separately and qualify a reduction in repeated full-document copies. [Register](ATF_Reporting.md#rpt-bounded-report-heap---safe-completion-for-large-suites) |
 | WEB-16 | P1 | 90 | Qualify native-calibrated sizing and APK/Chrome continuity on the same Android device, with visible widget diagnostics. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Qualify remaining headers, player boxes, notifications and Unicode name input in consumer APKs. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |

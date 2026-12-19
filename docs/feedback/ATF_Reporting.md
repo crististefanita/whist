@@ -2,16 +2,15 @@
 
 ## Overview
 
-Qualify isolated library peaks, publication recovery, repeated payloads and cost during report rotation. [Reporting and publication contracts](../testing/reporting/README.md)
+Qualify isolated library peaks, repeated payloads and cost during report rotation. [Reporting and publication contracts](../testing/reporting/README.md)
 
 ## RPT-BOUNDED-REPORT-HEAP - Safe completion for large suites
 
-**RPT-03 · P1 · 90/100.** The [declared consumer profiles](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope) scope the covered input envelope. The generic renderer still needs isolated measurements and a bounded recovery test.
+**RPT-03 · P1 · 90/100.** The [declared consumer profiles](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope) scope the covered input envelope. The library still needs isolated measurements and evidence that repeated full-document copies can be reduced.
 
 | Owner | Closure criterion |
 |---|---|
 | Reporting library | Measure render and navigation peaks separately and demonstrate the reduction of repeated full-document copies. |
-| Consumer | Qualify exhaustion or interruption in the real renderer beyond the declared profiles. Keep JUnit and canonical HTML intact and qualify a fresh attempt before promotion. |
 
 [Verified publication contract](../testing/reporting/ATF_Audit.md#verified-component-publication)
 

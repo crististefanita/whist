@@ -29,9 +29,3 @@ Whist policy manager holds these research and qualification criteria. The rules 
 | P2 | Laboratory: source identity and evaluation admission combine reusable contracts with game namespace. | A second adapter shall retain provenance, refusal of overlap and recovery; the migration of the register shall not reset the exposure or change the old identity by default. |
 | P2 | Engine and laboratory: The comparison of policies depends on the score and the observation of Whist. | A joint contract separates observation, action, metrics and oracle; two real adapters demonstrate parity and maintain actions independent of hidden data. |
 | P2 | New product testing: mocking can preserve a mishypothesis about the requirement. | Registry with confirmed, observed and assumed states, negative controls and minimal confrontation with the actual system; an unconfirmed observation cannot become a passing label. |
-
-## Engine evolution
-
-| Priority | Responsible and responsible for the work | Closure criterion |
-|---|---|---|
-| P2 | Engine: qualification of borders by semantic mutants. | The reversal of the obligation to trump, win or break the series is independently detected; the JaCoCo coverage is interpreted separately from correctness. |

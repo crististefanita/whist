@@ -100,7 +100,7 @@ In a temporary copy of `whist-lab-app`, the direct entry shall be:
 
 ## Limits and qualification
 
-The operational cost, interpretation of probabilities and strategic progress have distinct fields and checks. [AI criteria](../../docs/feedback/ATF_Ai.md) tracks open work, including Hard composition and boundary qualification through semantic mutants.
+The operational cost, interpretation of probabilities and strategic progress have distinct fields and checks. [AI criteria](../../docs/feedback/ATF_Ai.md) tracks open work, including Hard composition. [Whist engine regression evidence](../../release/whist-engine-regression/README.md) records the three rule checks.
 
 An extraction retains the behaviour and sources of the reference policies. [Documentation rules](../../docs/governance/ATF_Documentation.md) require the same description of the new profile and compatibility in all summaries.
 
