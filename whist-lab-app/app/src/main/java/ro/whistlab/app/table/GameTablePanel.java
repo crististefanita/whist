@@ -182,6 +182,15 @@ public final class GameTablePanel extends LinearLayout {
 
     public int privateHandBottom() { return privateHand.getBottom(); }
 
+    /** Top of the highest seat, including its reserved turn badge. */
+    public int firstSeatTop() {
+        int top = tableBoard.getChildAt(0).getTop();
+        for (int seat = 1; seat < state.players().size(); seat++) {
+            top = Math.min(top, tableBoard.getChildAt(seat).getTop());
+        }
+        return tableBoard.getTop() + top;
+    }
+
     private ViewGroup buildRoundTable() {
         int tableWidthDp = Math.min(availableContentWidthDp(), 760);
         float fontScale = getResources().getConfiguration().fontScale;
