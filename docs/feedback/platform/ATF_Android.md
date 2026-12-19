@@ -8,11 +8,14 @@ Qualify history and interface changes on the installed APK with a declared setup
 
 **Compact profile, 0.34.0.** The full card is visible at the first manual turn with five seats, EN/RO and 130% text. [Android receipt](../../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json)
 
+- **AND-02 follow-up.** On API 28, the five-seat EN run at 1080×2448 px, 440 dpi and 130% text showed all five trick faces. The sampled badge followed the active turn and disappeared on the complete trick and score. On the compact RO run at 130% text, all five seats moved 216 px up between bidding and first manual play. [Native evidence](../../../release/and-02/README.md)
+- At three seats on the tall profile in EN, the sampled hierarchy followed the active turn at fixed seats. One PNG still showed the previous badge while the surrounding hierarchy marked the new actor. Visual synchronization in that transition remains open.
+
 The display profiles guide holds geometry and text. The common interface registry holds the extraction of reusable components. [Profiles](../../testing/reporting/ATF_Display.md#profiles-and-field-of-qualification) · [Common interface](ATF_CardUi_Extraction.md)
 
 | Priority | Remaining qualification | Closure criterion |
 |---|---|---|
-| P1 | Tall-profile trick and actor changes | Verify a full five-seat trick and actor changes at 3, 5 and 6 seats. |
+| P1 | Tall-profile actor changes | Recheck the three-seat badge transition, verify six-seat actor changes and complete the remaining RO observations. Keep the qualified five-seat EN trick evidence. |
 | P1 | AutoGame actor and seat matrix | At 3–6 seats, in RO/EN and on the compact profile including enlarged text, only the current actor has a badge during bidding or play. AutoGame keeps the badge on the human seat while playing for it and locks manual controls. Collection and score have no actor badge. Seats stay fixed across phases and the card face and lift stay visible. |
 
 Components verify projection and geometry. To close the remaining native rows, keep the APK hash, original capture and hierarchy XML for the focused scenario on each profile. The fast AutoGame badge and enlarged-text matrix remain open.
@@ -92,7 +95,7 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 At the first manual turn, check the full face before any gesture. Compare the same card after a vertical swipe. Redrawing the same hand preserves the table’s vertical scroll position.
 
 - The 0.34.0 three-seat scenario reached all 17 cards by scrolling on both portrait profiles, `720x1280@360` and `1080x1920@440`. [Signed scenario](../../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json)
-- For the remaining full five-seat trick and AutoGame actor checks, keep paired captures across actor changes. [Display contract](../../testing/reporting/ATF_Display.md)
+- For the remaining tall actor samples and compact AutoGame checks, keep paired captures across actor changes. [Display contract](../../testing/reporting/ATF_Display.md)
 
 ## Android adapter qualification
 
