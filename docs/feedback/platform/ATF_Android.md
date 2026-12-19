@@ -82,7 +82,11 @@ The [debug replay export](../../../whist-lab-app/app/src/debug/java/ro/whistlab/
 
 ## Adapter memory
 
-**P2 · Closed at component level.** Each text stream has a 4 MiB limit, and binary stdout has a 32 MiB limit. Exceeding a limit reports an explicit error. The command deadline applies throughout, and transport errors retain their original cause. Before publication, capture checks the PNG signature, complete chunks and their CRCs, and the final `IEND` chunk. [ADB adapter](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) · [Component control](../../governance/ATF_TestChangesBaseline.md#verified-controls)
+**P2 · Closed at component level** [Component control](../../governance/ATF_TestChangesBaseline.md#verified-controls)
+
+- Each text stream has a 4 MiB limit. Binary stdout has a 32 MiB limit. Exceeding either limit reports an explicit error.
+- The command deadline applies throughout. Transport errors retain their original cause. [ADB adapter](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java)
+- Before publication, capture checks the PNG signature, complete chunks, their CRCs and the final `IEND` chunk.
 
 ## Cost of acceptance on device
 
