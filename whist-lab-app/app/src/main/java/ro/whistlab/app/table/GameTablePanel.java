@@ -204,7 +204,7 @@ public final class GameTablePanel extends LinearLayout {
         int stableBadgeHeightPx = PlayerSeatMetrics.stableBadgeHeightPx(
                 PlayerSeatView.measureActionHeightPx(context, copy.seatTurnBadge(true), seatWidthPx),
                 PlayerSeatView.measureActionHeightPx(context, copy.seatTurnBadge(false), seatWidthPx));
-        GameBoardLayout board = new GameBoardLayout(context, state.players().size(), viewport, centerSpec,
+        GameBoardLayout board = new GameBoardLayout(context, state.players().size(), viewport, centerSpec, reservation,
                 TableLayoutMetrics.humanHandClearanceDp());
         board.setBackgroundColor(Color.TRANSPARENT);
         board.setContentDescription(copy.boardSurface());
