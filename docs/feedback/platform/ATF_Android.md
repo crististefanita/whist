@@ -8,8 +8,10 @@ Califică istoricul și schimbările de interfață pe APK-ul instalat, cu preco
 
 **Profil compact, 0.34.0.** La prima tură manuală, fața cărții este vizibilă integral la cinci locuri, EN/RO și text 130%. [Recipisă Android](../../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json)
 
-- **Verificare suplimentară AND-02.** Pe API 28, rularea EN la cinci locuri, 1080×2448 px, 440 dpi și text la 130% a afișat toate cele cinci fețe ale levatei. În capturi, insigna a urmat actorul curent și a dispărut la levata completă și la scor. Pe profilul compact în RO la text 130%, toate cele cinci locuri s-au deplasat în sus cu 216 px de la licitare la prima tură manuală. [Dovezi native](../../../release/and-02/README.md)
+- **Verificare suplimentară AND-02.** Pe API 28, rularea EN la cinci locuri, 1080×2448 px, 440 dpi și text la 130% a afișat toate cele cinci fețe ale levatei. În capturi, insigna a urmat actorul curent și a dispărut la levata completă și la scor. Pe profilul compact la text 130%, toate cele cinci locuri s-au deplasat în sus de la licitare la prima tură manuală, cu 148 px în EN și 216 px în RO. [Dovezi native](../../../release/and-02/README.md)
 - La trei locuri pe profilul înalt în EN, ierarhia capturată a urmărit actorul curent la locuri fixe. Un PNG arăta încă insigna actorului anterior, iar ierarhiile din jurul capturii indicau actorul nou. Sincronizarea vizuală la acea schimbare rămâne deschisă.
+- La șase locuri pe profilul înalt în EN, ultimul actor manual a avut singura insignă. Levata completă a afișat șase fețe, iar insigna a lipsit la levata completă și la scor. Schimbările anterioare de actor rămân de calificat.
+- La cinci locuri pe profilul compact, la text 130%, capturile din colectarea AutoGame în EN și RO au afișat toate cele cinci fețe fără insignă. Insigna a lipsit și la scor în ambele limbi. Turele active ale omului și poziția fixă a locurilor rămân deschise în matrice.
 
 Ghidul profilurilor de afișaj deține geometria și textul. Registrul interfeței comune deține extragerea componentelor reutilizabile. [Profiluri](../../testing/reporting/ATF_Display.md#profil-și-domeniu-de-calificare) · [Interfață comună](ATF_CardUi_Extraction.md)
 
