@@ -2,9 +2,17 @@
 
 ## Overview
 
-The Android API 28 observations identify the signed Whist Lab 0.34.0 APK. AND-02 stays open pending the remaining tall-profile observations and the compact AutoGame matrix.
+The TEST-signed Whist Lab 0.34.0 candidate was rerun on Android API 28. AND-02 remains open for the remaining compact matrix and tall-profile observations.
 
-## Native observations
+## Compact seat and AutoGame fix
+
+- The five-seat EN run at 720×1280 px, 360 dpi and 100% text kept all five rectangles fixed between bidding and manual play in the same hand. The first legal card was fully visible at 142×261 px. [Bidding](evidence/seat-lock-five-en-100/returned-manual-bid.png) · [Manual play](evidence/seat-lock-five-en-100/manual-play.png)
+- A separate diagnostic held the human bidding turn on Android. AutoGame disabled every offered bid and the submit control. Physical taps on a choice and the submit control left the bid pending. [Locked controls](evidence/seat-lock-five-en-100/bid-lock-active.png) · [Hierarchy after the taps](evidence/seat-lock-five-en-100/bid-lock-after-taps.xml) During normal play, the hierarchy showed AutoGame checked and the human actor with a non-clickable card. The matching raster and hierarchy bracket remains open. [Play hierarchy](evidence/seat-lock-five-en-100/auto-human-play-hierarchy.xml)
+- AutoGame finished the hand, displayed the score without a turn badge and returned to enabled manual bidding with AutoGame unchecked. [Score](evidence/seat-lock-five-en-100/auto-score.xml) · [Returned manual bid](evidence/seat-lock-five-en-100/returned-manual-bid.xml)
+- In the ten-card Down & Up check, the title scrolled with the table so the top seats stayed fully visible. Two upper seats differed by one vertical pixel between bidding and play. [Dense play](evidence/seat-lock-five-en-100/dense-manual-play.png)
+- The final candidate compiled offline using the shared Maven cache without private third-party copies. The four-seat reference on the first candidate read 26 shared JARs directly and stopped at an Android framework restart. [Candidate receipt](receipt-seat-lock.json)
+
+## Published 0.34.0 native observations
 
 | Check | Profile | Result | Evidence |
 |---|---|---|---|
