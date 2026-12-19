@@ -52,7 +52,7 @@ class ComponentEvidenceScopeComponentTest {
 
     @Test @ExtendWith(GameReportAudit.class)
     void modernCompilerPointersAndLegacyInputsPreserveSealsAndExplicitRefusals(ComponentInputs inputs) throws Exception {
-        String output=runContracts(value->inputs.add("Original compiler admission observations",value),"component-maven-reuse.test.mjs");
+        String output = compilerReuseContracts("^(?!shared Maven dependencies )", inputs);
         AuditedAssertions.assertTrue(output.contains("modern emitted pointer and qualified context"),"The actual pointer writer and reader agree on the current schema");
         AuditedAssertions.assertTrue(output.contains("modern context omissions, foreign identities"),"Modern context and original output seals are admitted independently");
         AuditedAssertions.assertTrue(output.contains("changed compiler inputs and unverified workspaces reject"),"Legacy compatibility preserves all original negative controls");
@@ -60,6 +60,27 @@ class ComponentEvidenceScopeComponentTest {
                 "Cold byte sealing and warm receipt admission are measured as separate operations");
         AuditedAssertions.assertTrue(output.contains("\"sameSeal\":true"),
                 "The measured warm admission binds the exact cold seal without implying a compile speedup");
+    }
+
+    @Test @ExtendWith(GameReportAudit.class)
+    void sharedMavenCacheAdmitsAnUnchangedTailWithoutCopyingJars(ComponentInputs inputs) throws Exception {
+        String output = compilerReuseContracts("shared Maven dependencies stay outside the private head and bind prepared outputs", inputs);
+        AuditedAssertions.assertTrue(output.contains("Shared Maven cache admission observations:"),
+                "An unchanged shared dependency can be read directly while the private Maven repository stays empty");
+    }
+
+    @Test @ExtendWith(GameReportAudit.class)
+    void sharedMavenCacheRejectsModifiedBytesAndIndirectPaths(ComponentInputs inputs) throws Exception {
+        String output = compilerReuseContracts("shared Maven dependencies reject modified bytes and indirect paths", inputs);
+        AuditedAssertions.assertTrue(output.contains("Shared Maven cache rejection observations:"),
+                "Modified JAR bytes, out-of-scope classpath entries and indirect paths cannot be admitted");
+    }
+
+    private static String compilerReuseContracts(String selection, ComponentInputs inputs) throws Exception {
+        var root = GovernanceProject.locateProjectRoot();
+        return runNode(List.of("node", "--test", "--test-concurrency=1", "--test-name-pattern", selection,
+                        root.resolve("atf-tests/tools/component-maven-reuse.test.mjs").toString()),
+                root, value -> inputs.add("Maven compiler and dependency observations", value));
     }
 
     @Test @ExtendWith(GameReportAudit.class)

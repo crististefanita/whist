@@ -23,6 +23,7 @@ Android Download Manager transfer and certificate checks belong to the tested re
 ## LangGraph shadow pilot
 
 - **RAG-21 · P2 · 84/100.** Qualify interruption boundaries and production adoption thresholds on representative hosts.
+- In 0.34.0, replay after evidence admission and verdict evaluation returned the original receipts with zero stage dispatches. [Replay receipt](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
 - Apply the acceptance matrix to the remaining delivery stages. [Execution flows](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
 
 | To close | Acceptance evidence |

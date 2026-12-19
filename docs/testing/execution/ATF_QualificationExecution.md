@@ -345,7 +345,11 @@ After source-control admission, both qualification entry points check metadata b
 - `release-metadata.json` binds JSON inputs and release-index bytes. A staged recheck rejects changed metadata before Maven, including a valid but different release index.
 - Metadata `PASS` is explicitly not qualification. Original component results, report hashes, payload bytes and final RAG admission remain authoritative; a focused diagnostic cannot replace a failed primary group.
 
-The [component launcher](../../../scripts/run-component-suites.ps1) and [governance launcher](../../../scripts/run-atf-governance.ps1) use the [same snapshot preparation](../../../scripts/AtfQualificationSnapshot.ps1). Maven compiles and checks the same temporary copy. Published-evidence checks read historical Git objects at the specified commit rather than that checkout's live files.
+The [component launcher](../../../scripts/run-component-suites.ps1) and [governance launcher](../../../scripts/run-atf-governance.ps1) use the [same snapshot preparation](../../../scripts/AtfQualificationSnapshot.ps1). Maven compiles and checks the same temporary copy.
+
+- Both launchers use a private Maven repository for build outputs and read dependencies directly from the shared cache when configured.
+- The governance launcher records the cache path and its SHA-256 fingerprint in `governance-result.json`. It checks the fingerprint again after Maven and rejects changes. [Cache setup](../../../scripts/README.md#preconditions-after-entry)
+- Published-evidence checks read historical Git objects at the specified commit rather than that checkout's live files.
 
 [Temporary-directory preflight](../../../atf-tests/tools/qualification-temp-root.mjs) runs before capability/version probes, creating the run directory, copying sources or invoking Maven. The same order applies to the shared component and governance launchers and to the `release-tools` Java gate; an invalid `TMP`/`TEMP` must not leave JVM performance data or other files in the rejected checkout path.
 
@@ -499,7 +503,9 @@ flowchart LR
 | Components | Supply original `reports/component` receipts and provenance through `-ReuseFrom`; inspect group decisions. | Rerun affected or invalid groups; governance also checks the retained release inventory. |
 | Signed E2E | Preserve original HTML, verdict, captures, APK, profile and isolation receipts; compare scenario differences before reuse. | Rerun affected flows after relevant binary, contract, profile or scenario changes, or missing mandatory evidence. |
 
-Prepare isolated staging and Maven cache before leasing the device. Verify compiled-class provenance and validate each flow's captures and report on completion. Keep external run journals and original teardown receipts.
+Prepare isolated staging and the private Maven repository before leasing the device. A configured shared cache supplies dependencies directly.
+
+Verify compiled-class provenance and validate each flow's captures and report on completion. Keep external run journals and original teardown receipts.
 
 
 ## Starting and resuming a game on the signed APK
@@ -540,7 +546,7 @@ if (Test-Path -LiteralPath (Join-Path $FreshRunRoot 'evidence/e2e-result.json') 
 
 Verify APK identity and data isolation before changing application state. Unexecuted E2E stays `PENDING`. Static HTML audit verifies the file; interactive review verifies access and rendering.
 
-From the project root, the launcher prepares external staging and a private Maven cache:
+Run the launcher from the project root. It prepares external staging and a private Maven repository.
 
 ```powershell
 .\scripts\run-whist-responsive-sanity.ps1 -ComponentsOnly -ComponentSuite History
@@ -573,7 +579,7 @@ Resume the same pinned identity and verified workspace in a new attempt output d
 
 | Work profile | Preparation | Resume condition |
 |---|---|---|
-| Components | Pin sources and active release inventory; retain isolated Maven cache, classes, classpath and stage receipts until delivery completes. | Reuse reports through selection and accepted hashes; compilation reuse also verifies sources, classes and libraries. |
+| Components | Pin sources and active release inventory; retain the private Maven repository, classes, classpath and stage receipts until delivery completes. | Reuse reports through selection and accepted hashes. Compilation reuse also verifies sources, classes and library bytes, including any shared dependencies. |
 | Headless Android | Retain the signed APK and hash, the selected device and ADB route, the API/display profile and the lease path. Give each attempt its own output directory. | Retry only flows without admissible evidence. Check boot and display before each attempted flow. After interruption, reconcile lease and ownership before cleaning up the previous disposable user. |
 | Publication | Retain verdict, draft ID, upload journal and APK/checksum hashes. | Resume the same journal after reconciling IDs and uploaded bytes. Check the `main` link and refresh expired GitHub observations. |
 

@@ -6871,3 +6871,58 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Shared Maven cache for qualification</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-SHARED-MAVEN-CACHE-EN
+    status: VERIFIED
+    base: b34dae793a6abdad8fbefabd31ae72527cc0da10
+    expires: 2027-01-15
+    reason: Verify direct dependency reuse and rejection of altered JARs or unauthorized paths during qualification.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedMavenCacheAdmitsAnUnchangedTailWithoutCopyingJars+sharedMavenCacheRejectsModifiedBytesAndIndirectPaths" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#sharedMavenCacheAdmitsAnUnchangedTailWithoutCopyingJars
+      negative:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#sharedMavenCacheRejectsModifiedBytesAndIndirectPaths
+    paths:
+      - atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - atf-tests/tools/component-maven-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/AtfComponentMaven.ps1
+      - scripts/AtfMavenCache.ps1
+      - scripts/run-atf-governance.ps1
+      - scripts/run-component-suites.ps1
+  - id: WHIST-SHARED-MAVEN-CACHE-RO
+    status: VERIFIED
+    base: d73b003894233c93cf7d0ad7fa0015890f80f82e
+    expires: 2027-01-15
+    reason: Verify direct dependency reuse and rejection of altered JARs or unauthorized paths during qualification.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=ComponentEvidenceScopeComponentTest#sharedMavenCacheAdmitsAnUnchangedTailWithoutCopyingJars+sharedMavenCacheRejectsModifiedBytesAndIndirectPaths" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#sharedMavenCacheAdmitsAnUnchangedTailWithoutCopyingJars
+      negative:
+        - atf.tests.governance.documentation.release.rag.scope.ComponentEvidenceScopeComponentTest#sharedMavenCacheRejectsModifiedBytesAndIndirectPaths
+    paths:
+      - atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - atf-tests/tools/component-maven-reuse.test.mjs
+      - atf-tests/tools/release-test-scope.mjs
+      - atf-tests/tools/release-test-scope.test.mjs
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - scripts/AtfComponentMaven.ps1
+      - scripts/AtfMavenCache.ps1
+      - scripts/run-atf-governance.ps1
+      - scripts/run-component-suites.ps1
+```
+
+</details>

@@ -102,7 +102,8 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 
 At the first manual turn, check the full face before any gesture. Compare the same card after scrolling. Redrawing the same hand preserves the player’s scroll position.
 
-- Check the full face in the first viewport, scroll access to every card and a complete five-seat trick independently. Keep paired captures across actor changes. [Display contract](../../testing/reporting/ATF_Display.md)
+- The 0.34.0 three-seat scenario reached all 17 cards by scrolling on both portrait profiles, `720x1280@360` and `1080x1920@440`. [Signed scenario](../../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json)
+- For the remaining full five-seat trick and AutoGame actor checks, keep paired captures across actor changes. [Display contract](../../testing/reporting/ATF_Display.md)
 
 ## Android scenario stability
 

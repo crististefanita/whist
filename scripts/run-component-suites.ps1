@@ -33,6 +33,7 @@ Assert-AtfComponentJavaEnvironment
 . (Join-Path $PSScriptRoot 'AtfCompilerIdentity.ps1')
 . (Join-Path $PSScriptRoot 'AtfComponentMavenReuse.ps1')
 . (Join-Path $PSScriptRoot 'AtfLauncherCapabilities.ps1')
+$MavenCache = Resolve-AtfMavenCache $MavenCache ($PSBoundParameters.ContainsKey('MavenCache'))
 $sourceRoot = [IO.Path]::GetFullPath($SourceRoot)
 $tempRoot = Get-AtfQualificationTempRoot $sourceRoot
 if ($ResumeFrom) {
@@ -129,6 +130,7 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
         if ($prepared) {
             $repository = $prepared.repository
             $mavenReceipt = $prepared.receipt
+            $sharedDependencyCache = $mavenReceipt.sharedDependencyCache
             if ($prepared.buildWorkspace) { Write-AtfComponentMavenReference $workspace $prepared $identity }
             foreach ($name in 'maven-cache','maven-compile') {
                 Write-AtfQualificationDecision $timing "components.$name" 'REUSED' 'Verified Maven preparation and classpath.'
@@ -137,17 +139,14 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
             $repository = Join-Path $workspace 'maven-repository'
             $retry = Test-Path -LiteralPath $repository
             if ($retry) { $repository += '-' + [guid]::NewGuid().ToString('N').Substring(0,8) }
-            Invoke-AtfQualificationPhase $timing 'components.maven-cache' {
-                New-Item -ItemType Directory -Path $repository | Out-Null
-                if (Test-Path -LiteralPath $MavenCache -PathType Container) {
-                    & robocopy $MavenCache $repository /E /XJ /R:1 /W:1 /XD atf .locks /XF *.lock *.tmp *.lastUpdated /NFL /NDL /NJH /NJS /NP *> (Join-Path $RunRoot 'copy-cache.log')
-                    if ($LASTEXITCODE -gt 7) { throw 'Maven cache copying failed.' }
-                }
+            $sharedDependencyCache = Invoke-AtfQualificationPhase $timing 'components.maven-cache' {
+                New-AtfMavenRepository $MavenCache $repository (Join-Path $RunRoot 'copy-cache.log') -AllowMissingCache
             }
+            $repositoryArguments = @(Get-AtfMavenRepositoryArguments $repository $sharedDependencyCache)
             $compileExit = Invoke-AtfQualificationPhase $timing 'components.maven-compile' {
                 Invoke-AtfMavenWithWorkspaceTemp {
                     [string[]]$goals = @(if ($retry) { @('clean','install') } else { 'install' })
-                    & $Maven -B -o -ntp "-Dmaven.repo.local=$repository" '-DskipTests' @goals *> (Join-Path $RunRoot 'compile.log')
+                    & $Maven -B -o -ntp @repositoryArguments '-DskipTests' @goals *> (Join-Path $RunRoot 'compile.log')
                     $LASTEXITCODE
                 }
             } -ExitCode
@@ -158,7 +157,7 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
             Copy-Item -LiteralPath (Join-Path $RunRoot 'source-inputs.json') -Destination (Join-Path $workspace 'compiler-source-inputs.json')
             $sealCost = $null
             $outputFingerprint = Invoke-AtfQualificationPhase $timing 'components.compiler-output-seal' {
-                Get-AtfComponentMavenFingerprint $workspace $repository $policy.mavenModules -Measurement ([ref]$sealCost)
+                Get-AtfComponentMavenFingerprint $workspace $repository $policy.mavenModules -Measurement ([ref]$sealCost) -SharedDependencyCache $sharedDependencyCache
             }
             Write-AtfComponentJson (Join-Path $RunRoot 'compiler-output-cost.json') $sealCost
             $mavenReceipt = [ordered]@{
@@ -168,6 +167,7 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
                 buildFingerprint=$outputFingerprint
                 classpathSha256=$null
             }
+            if ($sharedDependencyCache) { $mavenReceipt.sharedDependencyCache = $sharedDependencyCache }
             $receiptCost = $null
             Write-AtfComponentJson (Join-Path $workspace 'component-maven.json') $mavenReceipt -Measurement ([ref]$receiptCost)
             Write-AtfComponentJson (Join-Path $RunRoot 'compiler-receipt-initial-cost.json') $receiptCost
@@ -175,10 +175,11 @@ function Invoke-MavenSelections($selections, $stage, $provenanceFile) {
         if ($prepared -and $prepared.classpathReady) {
             Write-AtfQualificationDecision $timing 'components.maven-classpath' 'REUSED' 'Verified classpath.'
         } else {
+            $repositoryArguments = @(Get-AtfMavenRepositoryArguments $repository $sharedDependencyCache)
             if (Test-Path -LiteralPath $classpathFile) { Remove-Item -LiteralPath $classpathFile }
             $classpathExit = Invoke-AtfQualificationPhase $timing 'components.maven-classpath' {
                 Invoke-AtfMavenWithWorkspaceTemp {
-                    & $Maven -B -o -ntp "-Dmaven.repo.local=$repository" -pl atf-tests 'org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath' '-DincludeScope=test' "-Dmdep.outputFile=$classpathFile" *> (Join-Path $RunRoot 'classpath.log')
+                    & $Maven -B -o -ntp @repositoryArguments -pl atf-tests 'org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath' '-DincludeScope=test' "-Dmdep.outputFile=$classpathFile" *> (Join-Path $RunRoot 'classpath.log')
                     $LASTEXITCODE
                 }
             } -ExitCode

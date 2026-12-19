@@ -1,5 +1,6 @@
 #requires -Version 7.0
 . (Join-Path $PSScriptRoot 'AtfFileDigest.ps1')
+. (Join-Path $PSScriptRoot 'AtfMavenCache.ps1')
 
 # Maven output admission; snapshot recovery and execution remain with their owners.
 function Assert-AtfCompilerDirectPath([string]$Path) {
@@ -15,7 +16,8 @@ function Assert-AtfCompilerDirectPath([string]$Path) {
     }
 }
 
-function Get-AtfComponentMavenFingerprint([string]$Work, [string]$Repository, [string[]]$Modules, [ref]$Measurement) {
+function Get-AtfComponentMavenFingerprint([string]$Work, [string]$Repository, [string[]]$Modules,
+        [ref]$Measurement, [string]$SharedDependencyCache) {
     if ($Measurement) { $Measurement.Value = $null }
     $started = [Diagnostics.Stopwatch]::GetTimestamp()
     $nativeHasher = Get-AtfPreparedFileHasher
@@ -24,6 +26,7 @@ function Get-AtfComponentMavenFingerprint([string]$Work, [string]$Repository, [s
         Join-Path $Work "project/$_/target/classes"
         Join-Path $Work "project/$_/target/test-classes"
     })
+    if ($SharedDependencyCache) { $roots += $SharedDependencyCache }
     $records = [Collections.Generic.List[string]]::new()
     foreach ($root in $roots) {
         if (![IO.Directory]::Exists($root)) { continue }
@@ -51,7 +54,9 @@ function Get-AtfComponentMavenFingerprint([string]$Work, [string]$Repository, [s
                     if ($Measurement) { $traversalTicks += [Diagnostics.Stopwatch]::GetTimestamp()-$scan }
                     continue
                 }
-                $relative = [IO.Path]::GetRelativePath($Work,$file.FullName).Replace('\','/')
+                $relative = if ($root -eq $SharedDependencyCache) {
+                    'shared-maven-repository/' + [IO.Path]::GetRelativePath($root,$file.FullName).Replace('\','/')
+                } else { [IO.Path]::GetRelativePath($Work,$file.FullName).Replace('\','/') }
                 if ($Measurement) {
                     $bytes += $file.Length; $files++
                     $traversalTicks += [Diagnostics.Stopwatch]::GetTimestamp()-$scan
@@ -82,7 +87,7 @@ function Get-AtfComponentMavenFingerprint([string]$Work, [string]$Repository, [s
     $fingerprint
 }
 
-function Test-AtfComponentMavenClasspath([string]$Work, [string]$Repository, $Receipt) {
+function Test-AtfComponentMavenClasspath([string]$Work, [string]$Repository, $Receipt, [string]$SharedCache) {
     $file = Join-Path $Work 'component-classpath.txt'
     Assert-AtfCompilerDirectPath $file
     if (!(Test-Path -LiteralPath $file -PathType Leaf) -or
@@ -91,8 +96,10 @@ function Test-AtfComponentMavenClasspath([string]$Work, [string]$Repository, $Re
         foreach ($entry in (Get-Content -LiteralPath $file -Raw).Trim().Split([IO.Path]::PathSeparator)) {
             $entry = [IO.Path]::GetFullPath($entry)
             Assert-AtfCompilerDirectPath $entry
-            if (!$entry.StartsWith($Repository + [IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase) -or
-                    !(Test-Path -LiteralPath $entry -PathType Leaf)) { return $false }
+            $privateEntry = $entry.StartsWith($Repository + [IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)
+            $sharedEntry = $SharedCache -and $entry.StartsWith(
+                $SharedCache + [IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)
+            if ((!$privateEntry -and !$sharedEntry) -or !(Test-Path -LiteralPath $entry -PathType Leaf)) { return $false }
         }
     }
     return $true
@@ -114,9 +121,12 @@ function Read-AtfPreparedComponentMaven([string]$Work, [string]$Identity, [strin
                     (Get-AtfCompilerInputs $manifest (Join-Path $Work 'project')).fingerprint -cne $receipt.compilerFingerprint) { return }
         }
         $repository = Join-Path $Work $receipt.repo
+        $shared = if ($receipt.sharedDependencyCache) {
+            Get-AtfSharedMavenCache $receipt.sharedDependencyCache -Required
+        }
         if (!(Test-Path -LiteralPath $repository -PathType Container) -or
-            (Get-AtfComponentMavenFingerprint $Work $repository $Modules) -cne $receipt.buildFingerprint) { return }
-        $classpathReady = Test-AtfComponentMavenClasspath $Work $repository $receipt
+            (Get-AtfComponentMavenFingerprint $Work $repository $Modules -SharedDependencyCache $shared) -cne $receipt.buildFingerprint) { return }
+        $classpathReady = Test-AtfComponentMavenClasspath $Work $repository $receipt $shared
         [pscustomobject]@{repository=$repository;classpathReady=$classpathReady;receipt=$receipt}
     } catch {
         Write-Verbose "Discarding Maven preparation: $($_.Exception.Message)"

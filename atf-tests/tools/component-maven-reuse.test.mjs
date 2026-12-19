@@ -5,6 +5,90 @@ import path from 'node:path';
 import test from 'node:test';
 import {runFixtureProcess} from './fixture-process.mjs';
 
+async function exerciseSharedCache(t, negative = false) {
+  const temp = await fs.realpath(os.tmpdir());
+  const root = await fs.mkdtemp(path.join(temp, 'whist-maven-tail-'));
+  t.after(async () => {
+    assert.equal(path.dirname(await fs.realpath(root)), temp);
+    await fs.rm(root, {recursive: true, force: true});
+  });
+  const script = path.join(root, 'shared-cache.ps1');
+  await fs.writeFile(script, String.raw`
+param($Root,$Scripts,[switch]$Negative)
+$ErrorActionPreference='Stop'
+. (Join-Path $Scripts 'AtfQualificationSnapshot.ps1')
+. (Join-Path $Scripts 'AtfCompilerIdentity.ps1')
+. (Join-Path $Scripts 'AtfComponentMaven.ps1')
+$shared = New-Item -ItemType Directory (Join-Path $Root 'shared')
+$work = New-Item -ItemType Directory (Join-Path $Root 'work')
+$marker = Join-Path $shared.FullName 'atf-shared-cache.json'
+$jar = Join-Path $shared.FullName 'dependency.jar'
+[IO.File]::WriteAllText($marker, '{"schemaVersion":1,"kind":"ATF_MAVEN_DEPENDENCIES"}')
+[IO.File]::WriteAllText($jar, 'original')
+$private = Join-Path $work.FullName 'maven-repository'
+$tail = New-AtfMavenRepository $shared.FullName $private (Join-Path $Root 'initialize.log')
+$arguments = @(Get-AtfMavenRepositoryArguments $private $tail)
+if ($arguments[1] -cne "-Dmaven.repo.local.tail=$tail" -or (Get-ChildItem -LiteralPath $private -Force)) {
+    throw 'Shared dependencies must stay in the tail'
+}
+$classpath = Join-Path $work.FullName 'component-classpath.txt'
+[IO.File]::WriteAllText($classpath, $jar)
+$project = New-Item -ItemType Directory (Join-Path $work.FullName 'project')
+$pom = Join-Path $project.FullName 'pom.xml'
+[IO.File]::WriteAllText($pom, '<project/>')
+$manifest = Join-Path $work.FullName 'compiler-source-inputs.json'
+$inputs = @(@{path='pom.xml';sha256=(Get-FileHash -LiteralPath $pom).Hash.ToLowerInvariant()})
+ConvertTo-Json -InputObject $inputs | Set-Content -LiteralPath $manifest
+$compilerFingerprint = (Get-AtfCompilerInputs $manifest $project.FullName).fingerprint
+$toolFingerprint = 'a' * 64
+$identity = Get-AtfInputFingerprint ($compilerFingerprint + ':' + $toolFingerprint)
+$receipt = @{schemaVersion=2;identity=$identity;repo='maven-repository';sharedDependencyCache=$tail
+    compilerFingerprint=$compilerFingerprint;toolFingerprint=$toolFingerprint
+    inputManifestSha256=(Get-FileHash -LiteralPath $manifest).Hash.ToLowerInvariant()
+    buildFingerprint=(Get-AtfComponentMavenFingerprint $work.FullName $private @() -SharedDependencyCache $tail)
+    classpathSha256=(Get-FileHash -LiteralPath $classpath).Hash}
+$receiptFile = Join-Path $work.FullName 'component-maven.json'
+$receipt | ConvertTo-Json | Set-Content -LiteralPath $receiptFile
+$prepared = Read-AtfPreparedComponentMaven $work.FullName $identity @()
+if (!$prepared.classpathReady) { throw 'The verified shared classpath must be admitted' }
+if (!$Negative) { return }
+
+$outside = Join-Path $Root 'outside.jar'
+[IO.File]::WriteAllText($outside, 'outside')
+[IO.File]::WriteAllText($classpath, $outside)
+$originalClasspathHash = $receipt.classpathSha256
+$receipt.classpathSha256 = (Get-FileHash -LiteralPath $classpath).Hash
+$receipt | ConvertTo-Json | Set-Content -LiteralPath $receiptFile
+$outsidePrepared = Read-AtfPreparedComponentMaven $work.FullName $identity @()
+if (!$outsidePrepared -or $outsidePrepared.classpathReady) { throw 'Foreign classpath must be refused without discarding owned compilation' }
+[IO.File]::WriteAllText($classpath, $jar)
+$receipt.classpathSha256 = $originalClasspathHash
+$receipt | ConvertTo-Json | Set-Content -LiteralPath $receiptFile
+
+$sealed = Get-AtfMavenDependencyFingerprint $tail
+$lastWrite = [IO.File]::GetLastWriteTimeUtc($jar)
+[IO.File]::WriteAllText($jar, 'modified')
+[IO.File]::SetLastWriteTimeUtc($jar, $lastWrite)
+if (Read-AtfPreparedComponentMaven $work.FullName $identity @()) { throw 'Changed JAR was admitted' }
+try { Assert-AtfMavenDependencyFingerprint $tail $sealed; throw 'Changed shared tail was admitted' }
+catch { if ($_.Exception.Message -cne 'MAVEN_SHARED_CACHE_CHANGED') { throw } }
+$linkType = if ($IsWindows) { 'Junction' } else { 'SymbolicLink' }
+$null = New-Item -ItemType $linkType -Path (Join-Path $tail 'indirect') -Target $private
+try { $null = Get-AtfMavenDependencyFingerprint $tail; throw 'Indirect shared path was admitted' }
+catch { if ($_.Exception.Message -cne 'MAVEN_SHARED_CACHE_INDIRECT') { throw } }
+`);
+  const scripts = path.resolve(import.meta.dirname, '../../scripts');
+  const args = ['-NoProfile', '-NonInteractive', '-File', script, root, scripts];
+  if (negative) args.push('-Negative');
+  runFixtureProcess('pwsh', args, {fixture: 'shared-maven-cache'});
+  t.diagnostic(negative ? 'Shared Maven cache rejection observations:' : 'Shared Maven cache admission observations:');
+}
+
+test('shared Maven dependencies stay outside the private head and bind prepared outputs',
+  t => exerciseSharedCache(t));
+test('shared Maven dependencies reject modified bytes and indirect paths',
+  t => exerciseSharedCache(t, true));
+
 async function exercise(t, negative, modern = false) {
   const root=await fs.mkdtemp(path.join(os.tmpdir(),'whist-compiler-reuse-'));
   t.after(()=>fs.rm(root,{recursive:true,force:true}));

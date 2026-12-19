@@ -15,6 +15,8 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'AtfQualificationTiming.ps1')
 . (Join-Path $PSScriptRoot 'AtfTestChangeAdmission.ps1')
 . (Join-Path $PSScriptRoot 'AtfLauncherCapabilities.ps1')
+. (Join-Path $PSScriptRoot 'AtfMavenCache.ps1')
+$MavenCache = Resolve-AtfMavenCache $MavenCache ($PSBoundParameters.ContainsKey('MavenCache'))
 $sourceRoot = [IO.Path]::GetFullPath($SourceRoot)
 $tempRoot = Get-AtfQualificationTempRoot $sourceRoot
 $launcherCapabilities = Assert-AtfLauncherCapabilities -JavaHome $JavaHome -Maven $Maven -RequireMaven -RequireNode
@@ -57,12 +59,15 @@ Invoke-AtfQualificationPhase $timing 'governance.test-change-recheck' {
 }
 $localRepository = Join-Path $work 'maven-repository'
 $mavenTempRoot = Join-Path $work 'maven-temp'
-New-Item -ItemType Directory -Path $localRepository | Out-Null
 New-Item -ItemType Directory -Path $mavenTempRoot | Out-Null
-Invoke-AtfQualificationPhase $timing 'governance.maven-cache' {
-    if (Test-Path -LiteralPath $MavenCache -PathType Container) {
-        & robocopy $MavenCache $localRepository /E /R:1 /W:1 /XD atf .locks /XF *.lock *.tmp *.lastUpdated /NFL /NDL /NJH /NJS /NP *> (Join-Path $RunRoot 'copy-maven-cache.log')
-        if ($LASTEXITCODE -gt 7) { throw 'Maven cache copying failed.' }
+$sharedDependencyCache = Invoke-AtfQualificationPhase $timing 'governance.maven-cache' {
+    New-AtfMavenRepository $MavenCache $localRepository (Join-Path $RunRoot 'copy-maven-cache.log') -AllowMissingCache
+}
+$repositoryArguments = @(Get-AtfMavenRepositoryArguments $localRepository $sharedDependencyCache)
+$sharedDependencyFingerprint = if ($sharedDependencyCache) {
+    $repositoryArguments += '-o'
+    Invoke-AtfQualificationPhase $timing 'governance.maven-cache-seal' {
+        Get-AtfMavenDependencyFingerprint $sharedDependencyCache
     }
 }
 $savedJavaHome = $env:JAVA_HOME
@@ -81,7 +86,7 @@ try {
             $review = @()
             if ($TestChangeBaseRef) { $review += "-Datf.governance.testChanges.baseRef=$TestChangeBaseRef" }
             $suiteSelector = '-Dtest=' + $GovernanceSuite
-            & $Maven @review -B "-Dmaven.repo.local=$localRepository" -pl atf-tests -am $suiteSelector '-Dsurefire.failIfNoSpecifiedTests=false' "-Datf.governance.root=$stage" "-Datf.governance.gitRoot=$sourceRoot" test *> (Join-Path $RunRoot 'maven.log')
+            & $Maven @review -B @repositoryArguments -pl atf-tests -am $suiteSelector '-Dsurefire.failIfNoSpecifiedTests=false' "-Datf.governance.root=$stage" "-Datf.governance.gitRoot=$sourceRoot" test *> (Join-Path $RunRoot 'maven.log')
             $LASTEXITCODE
         } -ExitCode
     } finally { Pop-Location }
@@ -92,6 +97,11 @@ try {
 }
 $reports = Join-Path $stage 'atf-tests/target/surefire-reports'
 if (Test-Path -LiteralPath $reports) { Copy-Item -LiteralPath $reports -Destination (Join-Path $RunRoot 'junit') -Recurse }
+if ($sharedDependencyCache) {
+    Invoke-AtfQualificationPhase $timing 'governance.maven-cache-recheck' {
+        Assert-AtfMavenDependencyFingerprint $sharedDependencyCache $sharedDependencyFingerprint
+    }
+}
 $extentStatus = 'NOT_REQUIRED'
 $extentPass = $true
 if ($GovernanceSuite -eq 'AtfRagGovernanceSuite') {
@@ -132,6 +142,10 @@ $result = [ordered]@{ root=$sourceRoot; stage=$stage; mavenRepository=$localRepo
     releaseFingerprint=Get-AtfInputFingerprint $snapshot.release; releaseInputManifest='release-inputs.json'
     stable=$stable; snapshotDifferences=$differences; testExit=$testExit; extentReportStatus=$extentStatus
     status=if ($stable -and $testExit -eq 0 -and $extentPass) {'PASS'} else {'FAIL'} }
+if ($sharedDependencyCache) {
+    $result.sharedDependencyCache = $sharedDependencyCache
+    $result.sharedDependencyFingerprint = $sharedDependencyFingerprint
+}
 $result | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $RunRoot 'governance-result.json') -Encoding utf8
 Write-Output ($result | ConvertTo-Json -Compress)
 if (-not $stable) { throw 'The qualification snapshot changed during verification. Inspect $RunRoot/governance-result.json.' }

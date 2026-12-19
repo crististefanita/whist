@@ -18,6 +18,8 @@ The [mocked ADB component](../../atf-tests/src/test/java/atf/tests/governance/do
 
 ## RAG cost rating
 
+The qualification launchers can read dependencies directly from a shared Maven cache and install local artifacts in a private repository for each run. [Cache setup](../../scripts/README.md#preconditions-after-entry)
+
 | Step | Remaining criterion |
 |---|---|
 | Android | Measure lease waiting, profile preparation, transport and scenario execution separately. Correlate the active window to attribute interference from another game correctly. [Android acceptance](platform/ATF_Android.md) |

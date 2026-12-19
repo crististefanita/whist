@@ -132,7 +132,7 @@ From the root of the project:
 
 The launcher compiles and checks the same temporary copy. [Qualification preflight](../testing/execution/ATF_QualificationExecution.md#snapshot-and-preflight-before-maven) confronts the artifacts and locks the sources and release folder separately. The changes in checkout or copy invalidate the result.
 
-The run uses a Maven cache owned by its temporary workspace. The existing cache can initialize dependencies through `-MavenCache`; installing libraries in `lib` does not replace files used by other processes.
+Each run installs the libraries from `lib` in its private Maven repository. With a configured shared cache, Maven reads external dependencies directly from the read-only repository tail. `-MavenCache` selects the cache explicitly. [Cache setup](../../scripts/README.md#preconditions-after-entry)
 
 For a working copy already prepared, with the required libraries and modules:
 

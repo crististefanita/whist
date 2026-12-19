@@ -10,8 +10,8 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 
 | ID | Result | Evidence |
 |---|---|---|
-| AND-02 | The full face is visible at the first manual turn with five seats, EN/RO and 130% text. 142×261 px on entry and after scrolling. | [Receipt](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) |
-| RAG-21 | Both sealed pauses returned the original receipts and dispatched zero stages. | [Receipt](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
+| AND-02 | At five seats, the full face measures 142×261 px on entry to the first manual turn and after scrolling, in EN/RO at 130% text. A separate three-seat scenario reaches all 17 cards on both portrait profiles. | [Compact receipt](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) · [17-card scenario](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
+| RAG-21 | Replay after evidence admission and after verdict evaluation returned the original receipts and dispatched zero stages. | [Receipt](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
 
 ## Active registers
 

@@ -20,6 +20,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'AtfAndroidMaven.ps1')
+if (!$PreparedFrom) {
+    $MavenCache = Resolve-AtfMavenCache $MavenCache ($PSBoundParameters.ContainsKey('MavenCache'))
+}
 . (Join-Path $PSScriptRoot 'AtfDeviceLease.ps1')
 . (Join-Path $PSScriptRoot 'AtfQualificationTiming.ps1')
 $project = Split-Path -Parent $PSScriptRoot
@@ -84,7 +87,8 @@ function Write-RunJson([string]$Name, $Value) {
     [IO.File]::WriteAllText((Join-Path $root $Name),($Value | ConvertTo-Json -Depth 8) + "`n")
 }
 function Invoke-PrivateMaven([string]$Log, [string[]]$Arguments) {
-    & $Maven '-B' '-o' '-ntp' "-Dmaven.repo.local=$repo" @Arguments *> (Join-Path $root $Log)
+    $repositoryArguments = @(Get-AtfMavenRepositoryArguments $repo $sharedDependencyCache)
+    & $Maven '-B' '-o' '-ntp' @repositoryArguments @Arguments *> (Join-Path $root $Log)
     if ($LASTEXITCODE -ne 0) { throw "ANDROID_E2E_MAVEN_FAILED: $Log" }
 }
 function Get-PrivateLibraryFingerprint {
@@ -120,10 +124,17 @@ try {
     if ($JavaHome) { $env:JAVA_HOME = $JavaHome }
     $javap = if ($JavaHome) { Join-Path $JavaHome 'bin/javap.exe' } else { (Get-Command javap -ErrorAction Stop).Source }
     $priorBuild = $null
+    $sharedDependencyCache = $null
+    $sharedDependencyFingerprint = $null
     if ($PreparedFrom) {
         $priorBuild = Get-Content -LiteralPath (Join-Path $workspace 'compilation.json') -Raw | ConvertFrom-Json
         if ($priorBuild.sourceFingerprint -cne $plan.sourceFingerprint -or $priorBuild.installedApkSha256 -cne $apkHash) {
             throw 'ANDROID_E2E_COMPILATION_IDENTITY'
+        }
+        if ($priorBuild.sharedDependencyCache) {
+            $sharedDependencyCache = Get-AtfSharedMavenCache $priorBuild.sharedDependencyCache -Required
+            $sharedDependencyFingerprint = $priorBuild.sharedDependencyFingerprint
+            Assert-AtfMavenDependencyFingerprint $sharedDependencyCache $sharedDependencyFingerprint
         }
         foreach ($directory in @($workspace, $stage, $repo)) {
             if ((Get-Item -LiteralPath $directory).Attributes -band [IO.FileAttributes]::ReparsePoint) {
@@ -134,8 +145,11 @@ try {
         New-Item -ItemType Directory -Path $stage | Out-Null
         & (Join-Path $PSScriptRoot 'Copy-AtfSourceInputs.ps1') -SourceRoot $source -Destination $stage -InputManifest $inputFile
         if ($sourceInputs -cne (& $inputScript -SourceRoot $stage -AsJson)) { throw 'ANDROID_E2E_STAGING_CHANGED' }
-        Invoke-AtfQualificationPhase $timing 'e2e.maven-cache' {
-            Copy-AtfMavenCache $MavenCache $repo (Join-Path $root 'copy-maven-cache.log')
+        $sharedDependencyCache = Invoke-AtfQualificationPhase $timing 'e2e.maven-cache' {
+            New-AtfMavenRepository $MavenCache $repo (Join-Path $root 'copy-maven-cache.log')
+        }
+        if ($sharedDependencyCache) {
+            $sharedDependencyFingerprint = Get-AtfMavenDependencyFingerprint $sharedDependencyCache
         }
     }
 
@@ -159,7 +173,14 @@ try {
         if ($matches.Count -ne 1) { throw "ANDROID_E2E_EXPECTED_ONE_CLASS: $class" }
         Assert-AtfCompiledMethod $javap $matches[0].FullName $method
         $classFingerprint = Get-AtfAndroidClassFingerprint $stage
-        Write-RunJson 'compilation.json' ([ordered]@{sourceFingerprint=$plan.sourceFingerprint;installedApkSha256=$apkHash;selection=$selection;classFingerprint=$classFingerprint;libraryFingerprint=$libraryFingerprint})
+        $compilation = [ordered]@{sourceFingerprint=$plan.sourceFingerprint;installedApkSha256=$apkHash
+            selection=$selection;classFingerprint=$classFingerprint;libraryFingerprint=$libraryFingerprint}
+        if ($sharedDependencyCache) {
+            $compilation.sharedDependencyCache = $sharedDependencyCache
+            $compilation.sharedDependencyFingerprint = $sharedDependencyFingerprint
+            if ($PrepareOnly) { Assert-AtfMavenDependencyFingerprint $sharedDependencyCache $sharedDependencyFingerprint }
+        }
+        Write-RunJson 'compilation.json' $compilation
         if ($PrepareOnly) {
             Write-AtfQualificationDecision $timing "e2e.run.$Group" 'NOT_RUN' 'PrepareOnly ends before obtaining an Android lease.'
             return (Join-Path $root 'compilation.json')
@@ -211,6 +232,7 @@ try {
         }
         if ((Get-AtfAndroidClassFingerprint $stage) -cne $classFingerprint) { throw 'ANDROID_E2E_COMPILED_CLASSES_CHANGED' }
         if ((Get-PrivateLibraryFingerprint) -cne $libraryFingerprint) { throw 'ANDROID_E2E_MAVEN_LIBRARIES_CHANGED' }
+        Assert-AtfMavenDependencyFingerprint $sharedDependencyCache $sharedDependencyFingerprint
         $ready = Get-Content -LiteralPath (Join-Path $root 'data-isolation-ready.json') -Raw | ConvertFrom-Json
         Write-RunJson 'attempt.json' ([ordered]@{scenario=$scenario;leaseId=$lease;serial=$Serial;testUserId=$ready.testUserId
             compilationReceiptSha256=(Get-FileHash -LiteralPath (Join-Path $root 'compilation.json')).Hash.ToLowerInvariant()})

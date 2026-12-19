@@ -72,7 +72,7 @@ Negative evidence builds identifiable synthetic artifacts. Physical acceptance u
 
 | Activity | Contract |
 |---|---|
-| Isolated build | [Governance Launcher](../../scripts/run-atf-governance.ps1) prepares its own copy and Maven cache; `validate` installs the `lib` pairs before dependency resolution. |
+| Isolated build | [Governance Launcher](../../scripts/run-atf-governance.ps1) prepares a source copy and a private Maven repository. `validate` installs the `lib` pairs there before resolving dependencies. [Cache setup](../../scripts/README.md#preconditions-after-entry) |
 | Development environment | The root POM and the Maven settings define the same dependencies; Kit is explicitly declared for the JUnit adapter that requires it. |
 | Update | Identify the candidate, verify the API and establish local acceptance independently; Android scenarios also require a reserved device and declared initial state. |
 
