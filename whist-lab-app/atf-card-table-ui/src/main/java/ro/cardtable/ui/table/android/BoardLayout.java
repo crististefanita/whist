@@ -75,12 +75,16 @@ public class BoardLayout extends ViewGroup {
         int measuredCenterWidth = centerUsesFullWidth ? width : Math.min(width, dp(centerWidthDp));
         center.measure(MeasureSpec.makeMeasureSpec(measuredCenterWidth, MeasureSpec.EXACTLY),
                 MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
-        var centerSpec = new TableGeometry.CenterSpec(dp(centerWidthDp), dp(reservedCenterHeightDp),
+        var centerSpec = new TableGeometry.CenterSpec(dp(centerWidthDp), reservedCenterHeightPx(),
                 centerUsesFullWidth, centerAlignment);
         board = new TableGeometry.BoardSpec(players, seatWidth, seatHeight, centerSpec,
                 gap, dp(minimumHeightDp), dp(requestedHandClearanceDp), stableSeatAnchors);
         int minimum = board.requiredHeight(center.getMeasuredHeight());
         setMeasuredDimension(width, Math.max(minimum, resolveSize(minimum, heightSpec)));
+    }
+
+    protected int reservedCenterHeightPx() {
+        return dp(reservedCenterHeightDp);
     }
 
     @Override protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
