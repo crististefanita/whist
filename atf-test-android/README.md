@@ -169,7 +169,10 @@ Transport components use controlled local processes. [Acceptance of Android](../
 - Flow closure does not block the caller; a process created after the start-up is cleaned when it becomes available.
 - The errors in cleaning are added to the original cause; a descendant removed before it can be observed has no identity guaranteed by API Java.
 
-Memory budgets for text and binary stay [Open adapter criterion](../docs/feedback/platform/ATF_Android.md). [Package responsibilities](../docs/governance/source/ATF_Packages.md) hold the rules for extracting mechanisms without changing the identity and order of scenarios.
+- Each text stream has a 4 MiB limit, and binary stdout has a 32 MiB limit. Exceeding a limit reports the stream and configured limit.
+- Capture checks the PNG signature, complete chunks, CRCs and the final `IEND` chunk before publication. [Component proof](../docs/governance/ATF_TestChangesBaseline.md#verified-controls)
+
+[Package responsibilities](../docs/governance/source/ATF_Packages.md) hold the rules for extracting mechanisms without changing the identity and order of scenarios.
 
 </details>
 

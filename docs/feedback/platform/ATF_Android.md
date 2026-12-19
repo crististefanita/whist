@@ -6,25 +6,7 @@ Qualify history and interface changes on the installed APK with a declared setup
 
 ## Native acceptance of proportions and order
 
-**Compact profile, 0.34.0.** The full card is visible at the first manual turn with five seats, EN/RO and 130% text. [Android receipt](../../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json)
-
-- **AND-02 TEST candidate.** On the compact profile at five seats, seat bounds stayed fixed from bidding to play in EN and RO at 100% and 130% text. PNG and XML confirm the human turn with manual play locked. The EN 100% evidence also covers the ten-card Down & Up hand. Simultaneous visibility of the full card and AutoGame control at enlarged text stays open. [Candidate evidence](../../../release/and-02/README.md#five-seat-localized-autogame)
-- **AND-02 baseline.** On API 28 at 1080×2448 px, 440 dpi and 130% text, both five-seat runs showed all five trick faces without a badge at collection or score. Stable EN samples showed the badge follow the active turn. All eight compact combinations at 130% text moved the seats up from bidding to the first manual turn by 144–148 px in EN and 212–216 px in RO. [Native evidence](../../../release/and-02/README.md)
-- At three seats on the tall profile in EN, the sampled hierarchy followed the active turn at fixed seats. One PNG still showed the previous badge while the surrounding hierarchy marked the new actor. Visual synchronization in that transition remains open.
-- At six seats on the tall profile in EN, the last manual actor had the sole badge. The completed trick showed six faces, and the badge was absent on the complete trick and score. Earlier actor transitions still need qualification.
-- At five seats on the compact profile at 130% text, the sampled AutoGame collections in EN and RO showed all five faces without a badge. Both scores had no badge. These results describe the published 0.34.0 release.
-
-The display profiles guide holds geometry and text. The common interface registry holds the extraction of reusable components. [Profiles](../../testing/reporting/ATF_Display.md#profiles-and-field-of-qualification) · [Common interface](ATF_CardUi_Extraction.md)
-
-| Priority | Remaining qualification | Closure criterion |
-|---|---|---|
-| P1 | Tall-profile actor changes | Recheck the three-seat badge transition, verify six-seat actor changes and complete the remaining RO observations. Keep the qualified five-seat EN and RO trick evidence. |
-| P1 | AutoGame actor and seat matrix | At 3–6 seats, in RO/EN and on the compact profile including enlarged text, only the current actor has a badge during bidding or play. AutoGame keeps the badge on the human seat while playing for it and locks manual controls. Collection and score have no actor badge. Seats stay fixed across phases and the card face and lift stay visible. |
-
-Components verify projection and geometry. To close the remaining native rows, keep the APK hash, original capture and hierarchy XML for the focused scenario on each profile. The remaining AutoGame actor samples and enlarged-text combinations stay open.
-
-- **Compact profile, 0.32.3.** All eight seat-position and return-to-control cases passed at 130% text. At five seats in EN, the private card had 142×113 px of accessible bounds in the first viewport. Full-face visibility has its own criterion. [Android receipt](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json)
-- **Tall profile, 0.33.0.** At 1080×2448, 440 dpi and 130% text, all thirteen indices and the full last face fit on entry, in bidding and play, in RO and EN. A legal tap leaves twelve cards. [Android receipt](https://github.com/crististefanita/whist/blob/691c6b67253900c8509dd6133689638a104d5b8f/artifacts/0.33.0/reports/diagnostics/native-android/receipt.json)
+**AND-02 · Deferred.** The five-seat checks verified fixed seats and locked manual play during AutoGame. The dossier tracks the remaining compact combinations, enlarged-text visibility and tall-profile actor transitions. [Dossier and evidence](../../../release/and-02/README.md)
 
 ## The compatibility of history
 
@@ -80,35 +62,7 @@ A change of geometry or style is linked to the sources and APK inspected. The de
 
 The [debug replay export](../../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) replaces its observation atomically through the Android file API available at minSdk 24. Predictive Back for target API 36+ remains part of native acceptance.
 
-## Adapter memory
-
-**P2 · Closed at component level** [Component control](../../governance/ATF_TestChangesBaseline.md#verified-controls)
-
-- Each text stream has a 4 MiB limit. Binary stdout has a 32 MiB limit. Exceeding either limit reports an explicit error.
-- The command deadline applies throughout. Transport errors retain their original cause. [ADB adapter](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java)
-- Before publication, capture checks the PNG signature, complete chunks, their CRCs and the final `IEND` chunk.
-
-## Cost of acceptance on device
-
-- Measure lease waiting, profile preparation, ADB commands, scenario execution and restoration separately. Check the foreground window before attributing an interruption to another game.
-- Check the original capture at each retained Extent checkpoint before handoff. Resume flows that lack accepted evidence for the same APK, snapshot and profile. [Resumption criteria](../../testing/execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
-
-## AND-02 · A 17-card hand on a compact screen
-
-At the first manual turn, check the full face before any gesture. Compare the same card after a vertical swipe. Redrawing the same hand preserves the table’s vertical scroll position.
-
-- The 0.34.0 three-seat scenario reached all 17 cards by scrolling on both portrait profiles, `720x1280@360` and `1080x1920@440`. [Signed scenario](../../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json)
-- For the remaining tall actor samples and compact AutoGame checks, keep paired captures across actor changes. [Display contract](../../testing/reporting/ATF_Display.md)
-
 ## Android adapter qualification
 
 - **Concurrency.** Qualify concurrent use of the Android adapter at the consumer. [Test ownership](../../testing/ATF_Android.md#test-areas)
 - **Disposable profile.** Controlled components verify interruption and identity. Native acceptance still needs an owned disposable profile to become ready and recover on the signed APK. [Recovery contract](../../testing/execution/ATF_QualificationExecution.md#disposable-user-recovery)
-
-<a id="display-launcher-staging"></a>
-
-## Display launcher staging
-
-**Closed.** The standard [Display launcher](../../../scripts/run-whist-responsive-sanity.ps1) staged `card-table-names` and compiled the shared `PlayerNames` class. It passed 178 cases from `main` and 163 from `main_RO`. Each offline run produced JUnit results and one Extent report, read 26 third-party JARs directly from the shared cache and wrote no private copies of those JARs.
-
-`WORKING_STATE.json` records the successful JVM component run and identifies the report. [Display execution contract](../../testing/components/ATF_DisplayComponents.md)

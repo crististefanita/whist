@@ -2,7 +2,7 @@
 
 ## Overview
 
-The TEST-signed Whist Lab 0.34.0 candidate was rerun on Android API 28. AND-02 remains open for the remaining compact matrix and tall-profile observations.
+The TEST-signed Whist Lab 0.34.0 candidate was rerun on Android API 28. Five-seat qualification covers fixed seats and locked manual play during AutoGame. The remaining compact matrix, enlarged-text visibility and tall-profile actor transitions are deferred.
 
 <a id="five-seat-localized-autogame"></a>
 ## Five-seat AutoGame in Romanian and English
@@ -82,6 +82,22 @@ Profiles use 720×1280 px at 360 dpi. Card heights are measured in the hierarchy
 - At 130% text, all eight combinations returned to manual bidding after the AutoGame score. The full raster and stable hierarchy show no actor badge at collection in five combinations. The table records the human-turn captures from the TEST candidate.
 - In published 0.34.0 at 100% text, 7 of 8 combinations showed no actor badge at score and returned to manual bidding. PNG and stable XML confirmed 7 collections. At five seats in RO the seats moved up by 61 px. [PNG RO](evidence/compact-5-ro-100/007.png)
 - The published 0.34.0 five-seat EN run at 100% text lost the game window. The result in the row above comes from the newer TEST candidate.
+
+## Historical display checks
+
+| Release and profile | Observation | Evidence |
+|---|---|---|
+| 0.34.0, compact, five seats | At the first manual turn and after a vertical swipe, the full card face remained visible at 142×261 px in EN and RO at 130% text. | [Android receipt](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) |
+| 0.34.0, three seats | Scrolling reached all 17 cards on the two portrait profiles, `720x1280@360` and `1080x1920@440`. | [Signed APK scenario](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
+| 0.32.3, compact | All eight seat-position and return-to-control cases passed at 130% text. At five seats in EN, the private card had 142×113 px of accessible bounds in the first viewport. | [Android receipt](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json) |
+| 0.33.0, tall | At 1080×2448 px, 440 dpi and 130% text, all thirteen indices and the full last face were visible on entry, during bidding and during play in EN and RO. A legal tap left twelve cards. | [Android receipt](https://github.com/crististefanita/whist/blob/691c6b67253900c8509dd6133689638a104d5b8f/artifacts/0.33.0/reports/diagnostics/native-android/receipt.json) |
+
+<a id="display-launcher-staging"></a>
+## Display launcher verification
+
+The launcher staged `card-table-names` and compiled `PlayerNames`. It passed 178 cases on `main` and 163 on `main_RO`. [Display component contract](../../docs/testing/components/ATF_DisplayComponents.md)
+
+The offline runs read 26 third-party JARs directly from the shared cache. The external `android-display-playernames` archive retains both `WORKING_STATE.json` receipts, JUnit results and Extent reports.
 
 ## Maven reference
 

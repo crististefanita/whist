@@ -83,6 +83,8 @@ flowchart LR
 - Select a legal checkpoint to reach closing scores or final standings. Rules, scoring and recovery matrices stay in offline checks. Audit historical matches with their original provenance.
 - Point the Windows launcher at a new external `RunRoot` for install receipts, temporary APKs, profiles and match exports. Keep versioned fixtures with the inputs.
 - Select visible controls semantically. Evaluate each state after the action, and capture that same state. Keep test verdict, visual review and match result distinct.
+- Measure lease waiting, profile preparation, ADB commands, scenario execution and restoration separately.
+- Check the original for each retained Extent capture. Resume flows without admitted evidence for the same APK, snapshot and profile. [Resumption criteria](execution/ATF_QualificationExecution.md#work-profiles-for-resumption)
 
 <a id="focused-android-acceptance"></a>
 
