@@ -82,11 +82,7 @@ O schimbare de geometrie sau stil se leagă de sursele și APK-ul inspectate. Ca
 
 ## Memoria adaptorului
 
-Limita de memorie a adaptorului rămâne distinctă de geometria interfeței.
-
-| Prioritate | Lacună și sursă | Nivel și criteriu de închidere |
-|---|---|---|
-| P2 | [CommandProcess](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) citește fiecare flux integral și nu are limite distincte pentru ieșirea text și binară. | Componentele verifică fiecare buget de ieșire, eroarea explicită la depășire, memoria delimitată și respingerea PNG-ului incomplet înaintea publicării. Păstrați termenul și cauza inițială. |
+**P2 · Închis la nivel de componentă.** Fluxurile text au fiecare limita de 4 MiB, iar ieșirea binară are limita de 32 MiB. Depășirea produce o eroare explicită. Termenul comenzii rămâne aplicabil, iar erorile de transport își păstrează cauza inițială. Înainte de publicare, captura verifică semnătura PNG, blocurile și sumele CRC, inclusiv blocul final `IEND`. [Adaptorul ADB](../../../atf-test-android/src/main/java/atf/android/process/CommandProcess.java) · [Controlul de componentă](../../governance/ATF_TestChangesBaseline.md#controale-verificate)
 
 ## Costul acceptanței pe dispozitiv
 
