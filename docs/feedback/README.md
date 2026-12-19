@@ -10,7 +10,7 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 
 | ID | Rezultat | Dovadă |
 |---|---|---|
-| AND-02 | La cinci locuri, fața completă măsoară 142×261 px la prima tură manuală și după derulare, în EN/RO cu text la 130%. Un scenariu separat, la trei locuri, verifică accesul la toate cele 17 cărți pe ambele profiluri portret. | [Recipisa profilului compact](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) · [Scenariul cu 17 cărți](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
+| AND-02 | Pe profilul compact, la cinci locuri, fața cărții este complet vizibilă (142×261 px) la prima tură manuală și după un gest de derulare verticală, în EN/RO cu text la 130%. Un scenariu separat, la trei locuri, verifică accesul la toate cele 17 cărți pe ambele profiluri portret. | [Recipisa profilului compact](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) · [Scenariul cu 17 cărți](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
 | RAG-21 | Reluarea după admiterea dovezilor și după evaluarea verdictului a păstrat recipisele originale, cu zero etape lansate. | [Recipisă](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
 
 ## Registre active
@@ -41,7 +41,7 @@ Tabelul arată criteriile rămase, în ordinea scorului. Progresul ediției cure
 | WEB-16 | P1 | 90 | Califică dimensionarea nativă și continuitatea APK–Chrome pe același Android, cu diagnosticele vizibile ale widgeturilor. [Registru](platform/ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](platform/ATF_Android.md#acceptanță-nativă-android-17) |
 | UI-01 | P1 | 86 | Califică anteturile, chenarele, notificările și numele Unicode rămase în APK-urile consumatoare. [Registru](platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
-| RAG-21 | P2 | 84 | Compară reluarea și pragurile de adoptare LangGraph pe gazde reprezentative, pentru dosare admise și blocate. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |
+| RAG-21 | P2 | 84 | Compară reluarea cu LangGraph și reluarea deterministă pentru dosare gata de revizie și dosare blocate, pe gazde reprezentative. Verifică pragurile de adoptare. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |
 | WEB-15 | P2 | 77 | Încheie verificările de adoptare la consumatorii rămași, cu hash-uri identice ale JAR-urilor runtime/test și adaptoare specifice jocului. [Registru](platform/ATF_UiBrowser.md#adoptarea-pachetului-comun) |
 
 ## Responsabilitatea schimbării
