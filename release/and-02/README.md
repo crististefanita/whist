@@ -4,10 +4,21 @@
 
 Candidatul Whist Lab 0.34.0, semnat TEST, a fost verificat pe Android API 28. AND-02 rămâne deschis pentru combinațiile compacte și observațiile pe profilul înalt încă de calificat.
 
+<a id="dense-seats-and-synchronized-autogame"></a>
+## Locurile cu zece cărți și captura sincronizată AutoGame
+
+Candidatul 0.34.0 semnat TEST a trecut reluarea focalizată pe Android API 28, la cinci locuri, EN și text 100%. Profilul compact a folosit coordonate de 720×1280 la 360 dpi și rasterul fizic complet de 1080×1920 px. [Recipisa candidatului](receipt-pixel-sync.json)
+
+- În mâna Down & Up cu zece cărți, toate cele cinci chenare au avut aceleași coordonate la licitare și la jocul manual. Banda comună de acțiuni folosește acum înălțimile măsurate ale rândurilor de licitare. [Ierarhie la licitare cu zece cărți](evidence/pixel-sync-five-en-100/dense-manual-bid.xml) · [Ierarhie la joc cu zece cărți](evidence/pixel-sync-five-en-100/dense-manual-play.xml)
+- În jocul normal, PNG-ul complet a arătat insigna la You în timp ce AutoGame juca în locul omului. Cele două ierarhii XML din jurul capturii au confirmat că AutoGame era bifat, doar You era la rând și cartea în așteptare nu accepta joc manual. [PNG AutoGame](evidence/pixel-sync-five-en-100/auto-human-play.png) · [XML dinainte](evidence/pixel-sync-five-en-100/auto-human-play-before.xml) · [XML de după](evidence/pixel-sync-five-en-100/auto-human-play-after.xml) · [Timpii capturii](evidence/pixel-sync-five-en-100/capture-brackets.tsv)
+- La scor nu a apărut insigna de tură. AutoGame s-a debifat, iar la mâna următoare licitarea manuală a redevenit disponibilă. Rularea offline a trecut 81 de teste de componentă și a citit 26 de JAR-uri terțe direct din cache-ul comun. [Scor](evidence/pixel-sync-five-en-100/auto-score.xml) · [Licitarea următoare](evidence/pixel-sync-five-en-100/returned-manual-bid.xml)
+
 ## Poziția locurilor și comenzile AutoGame
 
+Observațiile de mai jos provin de pe candidatul TEST anterior.
+
 - La cinci locuri, EN și text 100% pe profilul 720×1280 px la 360 dpi, toate cele cinci dreptunghiuri au rămas fixe între licitare și jocul manual în aceeași mână. Prima carte legală a fost vizibilă integral la 142×261 px. [Licitare](evidence/seat-lock-five-en-100/returned-manual-bid.png) · [Joc manual](evidence/seat-lock-five-en-100/manual-play.png)
-- Un diagnostic separat a menținut tura de licitare a omului pe Android. AutoGame a dezactivat toate alegerile și butonul de confirmare. Două apăsări, pe o alegere și pe buton, au lăsat licitația nepusă. [Comenzi blocate](evidence/seat-lock-five-en-100/bid-lock-active.png) · [Ierarhie după apăsări](evidence/seat-lock-five-en-100/bid-lock-after-taps.xml) În jocul normal, ierarhia îl arată pe You la rând în AutoGame, cu o carte care nu acceptă apăsări. Captura sincronizată PNG și XML a acelei ture rămâne deschisă. [Ierarhie joc](evidence/seat-lock-five-en-100/auto-human-play-hierarchy.xml)
+- Un diagnostic separat a menținut tura de licitare a omului pe Android. AutoGame a dezactivat toate alegerile și butonul de confirmare. Două apăsări, pe o alegere și pe buton, au lăsat licitația nepusă. [Comenzi blocate](evidence/seat-lock-five-en-100/bid-lock-active.png) · [Ierarhie după apăsări](evidence/seat-lock-five-en-100/bid-lock-after-taps.xml) În jocul normal, ierarhia îl arată pe You la rând în AutoGame, cu o carte care nu acceptă apăsări. PNG-ul din acea rulare a surprins un actor ulterior. [Ierarhie joc](evidence/seat-lock-five-en-100/auto-human-play-hierarchy.xml)
 - AutoGame a terminat mâna și a afișat scorul fără insignă de tură. La mâna următoare licitarea manuală era activă, iar AutoGame era debifat. [Scor](evidence/seat-lock-five-en-100/auto-score.xml) · [Revenirea la licitare](evidence/seat-lock-five-en-100/returned-manual-bid.xml)
 - În verificarea Down & Up cu zece cărți, titlul a derulat odată cu masa, iar locurile de sus au rămas integral vizibile. Două locuri de sus au avut o diferență verticală de un pixel între licitare și joc. [Joc cu zece cărți](evidence/seat-lock-five-en-100/dense-manual-play.png)
 - Candidatul final a fost compilat Maven offline cu cache-ul comun și fără copii private ale JAR-urilor terțe. Referința la patru locuri pe primul candidat a citit direct 26 de JAR-uri și s-a întrerupt când Android și-a repornit serviciile. [Recipisa candidatului](receipt-seat-lock.json)
@@ -36,7 +47,7 @@ Profilul folosește 720×1280 px la 360 dpi. Înălțimea cărții este măsurat
 | 3 | RO | 100% | −57 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
 | 4 | EN | 100% | −57 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
 | 4 | RO | 100% | −57 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
-| 5 | EN | 100% | — | — / — | Deschis | Deschis | Deschis |
+| 5 | EN | 100% | 0 | 261 / 261 | [PNG + XML](#dense-seats-and-synchronized-autogame) | Deschis | Fără insignă, licitare manuală |
 | 5 | RO | 100% | −61 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
 | 6 | EN | 100% | −61 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
 | 6 | RO | 100% | −61 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
@@ -50,8 +61,8 @@ Profilul folosește 720×1280 px la 360 dpi. Înălțimea cărții este măsurat
 | 6 | RO | 130% | −216 | 261 / — | Deschis | Deschis | Fără insignă, licitare manuală |
 
 - La text 130%, toate cele opt combinații au revenit la licitarea manuală după scorul AutoGame. În cinci combinații, rasterul complet și ierarhia stabilă confirmă lipsa insignei la colectare. Rămâne de surprins în aceeași captură rasterul complet și blocarea comenzilor când AutoGame joacă în locul omului.
-- La text 100%, în 7 din 8 combinații insigna a lipsit la scor și a revenit licitarea manuală. PNG-ul și ierarhia stabilă confirmă colectarea în 7 cazuri. La cinci locuri în RO, locurile s-au deplasat în sus cu 61 px. [PNG RO](evidence/compact-5-ro-100/007.png)
-- La cinci locuri în EN, cu text la 100%, captura a pierdut fereastra jocului. Reluarea dedicată nu a ajuns la ecranul de licitare.
+- În versiunea 0.34.0 publicată, la text 100%, în 7 din 8 combinații insigna a lipsit la scor și a revenit licitarea manuală. PNG-ul și ierarhia stabilă confirmă colectarea în 7 cazuri. La cinci locuri în RO, locurile s-au deplasat în sus cu 61 px. [PNG RO](evidence/compact-5-ro-100/007.png)
+- La cinci locuri în EN, cu text la 100%, captura versiunii 0.34.0 publicate a pierdut fereastra jocului. Rezultatul din tabel provine de pe candidatul TEST mai nou.
 
 ## Rularea Maven de referință
 

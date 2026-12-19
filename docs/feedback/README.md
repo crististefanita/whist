@@ -13,7 +13,7 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 | AND-02 | Pe profilul compact, la cinci locuri, fața cărții este complet vizibilă (142×261 px) la prima tură manuală și după un gest de derulare verticală, în EN/RO cu text la 130%. Un scenariu separat, la trei locuri, verifică accesul la toate cele 17 cărți pe ambele profiluri portret. | [Recipisa profilului compact](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) · [Scenariul cu 17 cărți](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
 | RAG-21 | Reluarea după admiterea dovezilor și după evaluarea verdictului a păstrat recipisele originale, cu zero etape lansate. | [Recipisă](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
 
-Pe candidatul Android TEST la cinci locuri, EN și text 100%, locurile au rămas fixe între licitare și joc. Diagnosticul de licitare și ierarhia din jocul normal au confirmat blocarea comenzilor manuale în AutoGame. Captura vizuală pereche rămâne deschisă. [Dovezi native](../../release/and-02/README.md#poziția-locurilor-și-comenzile-autogame)
+Pe Android, la cinci locuri, EN și text 100%, toate cele cinci locuri au rămas fixe între licitare și joc în mâna cu zece cărți. PNG-ul și ierarhiile XML sincronizate arată că numai You era la rând, cu jocul manual blocat în timpul AutoGame. [Dovezi native](../../release/and-02/README.md#dense-seats-and-synchronized-autogame)
 
 [Android Display](platform/ATF_Android.md#display-launcher-staging) s-a închis după ce lansatorul standard a compilat `PlayerNames` și a trecut matricea de componente JVM în ambele ediții.
 
