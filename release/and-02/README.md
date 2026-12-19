@@ -4,12 +4,23 @@
 
 The TEST-signed Whist Lab 0.34.0 candidate was rerun on Android API 28. AND-02 remains open for the remaining compact matrix and tall-profile observations.
 
+<a id="dense-seats-and-synchronized-autogame"></a>
+## Dense seats and synchronized AutoGame
+
+The TEST-signed 0.34.0 candidate passed the focused rerun on Android API 28 at five seats, EN and 100% text. The compact profile used 720×1280 layout coordinates at 360 dpi and a full physical raster of 1080×1920 px. [Candidate receipt](receipt-pixel-sync.json)
+
+- In the ten-card Down & Up hand, bidding and manual play used identical bounds for all five seats. The shared action-band height now uses the measured bid-row heights. [Ten-card bidding hierarchy](evidence/pixel-sync-five-en-100/dense-manual-bid.xml) · [Ten-card play hierarchy](evidence/pixel-sync-five-en-100/dense-manual-play.xml)
+- In normal play, the full PNG showed the turn badge on You while AutoGame played for the human. The two XML reads surrounding the raster agreed that AutoGame was checked, You was the sole actor and the waiting card was unavailable for manual play. [AutoGame PNG](evidence/pixel-sync-five-en-100/auto-human-play.png) · [XML before](evidence/pixel-sync-five-en-100/auto-human-play-before.xml) · [XML after](evidence/pixel-sync-five-en-100/auto-human-play-after.xml) · [Capture timing](evidence/pixel-sync-five-en-100/capture-brackets.tsv)
+- Score had no turn badge. AutoGame switched off and manual bidding returned for the next hand. The offline component run passed 81 tests and loaded 26 third-party JARs directly from the shared cache. [Score](evidence/pixel-sync-five-en-100/auto-score.xml) · [Next manual bid](evidence/pixel-sync-five-en-100/returned-manual-bid.xml)
+
 ## Compact seat and AutoGame fix
 
+These observations describe the preceding TEST candidate.
+
 - The five-seat EN run at 720×1280 px, 360 dpi and 100% text kept all five rectangles fixed between bidding and manual play in the same hand. The first legal card was fully visible at 142×261 px. [Bidding](evidence/seat-lock-five-en-100/returned-manual-bid.png) · [Manual play](evidence/seat-lock-five-en-100/manual-play.png)
-- A separate diagnostic held the human bidding turn on Android. AutoGame disabled every offered bid and the submit control. Physical taps on a choice and the submit control left the bid pending. [Locked controls](evidence/seat-lock-five-en-100/bid-lock-active.png) · [Hierarchy after the taps](evidence/seat-lock-five-en-100/bid-lock-after-taps.xml) During normal play, the hierarchy showed AutoGame checked and the human actor with a non-clickable card. The matching raster and hierarchy bracket remains open. [Play hierarchy](evidence/seat-lock-five-en-100/auto-human-play-hierarchy.xml)
+- A separate diagnostic held the human bidding turn on Android. AutoGame disabled every offered bid and the submit control. Physical taps on a choice and the submit control left the bid pending. [Locked controls](evidence/seat-lock-five-en-100/bid-lock-active.png) · [Hierarchy after the taps](evidence/seat-lock-five-en-100/bid-lock-after-taps.xml) During normal play, the hierarchy showed AutoGame checked and the human actor with a non-clickable card. The PNG from that run captured a later actor. [Play hierarchy](evidence/seat-lock-five-en-100/auto-human-play-hierarchy.xml)
 - AutoGame finished the hand, displayed the score without a turn badge and returned to enabled manual bidding with AutoGame unchecked. [Score](evidence/seat-lock-five-en-100/auto-score.xml) · [Returned manual bid](evidence/seat-lock-five-en-100/returned-manual-bid.xml)
-- In the ten-card Down & Up check, the title scrolled with the table so the top seats stayed fully visible. Two upper seats differed by one vertical pixel between bidding and play. [Dense play](evidence/seat-lock-five-en-100/dense-manual-play.png)
+- In the ten-card Down & Up check, the title scrolled with the table so the top seats stayed fully visible. Two upper seats differed by one vertical pixel between bidding and play on that candidate. [Dense play](evidence/seat-lock-five-en-100/dense-manual-play.png)
 - The final candidate compiled offline using the shared Maven cache without private third-party copies. The four-seat reference on the first candidate read 26 shared JARs directly and stopped at an Android framework restart. [Candidate receipt](receipt-seat-lock.json)
 
 ## Published 0.34.0 native observations
@@ -36,7 +47,7 @@ Profiles use 720×1280 px at 360 dpi. Card heights are measured in the hierarchy
 | 3 | RO | 100% | −57 | 261 / — | Open | PNG + XML | No badge, manual bid |
 | 4 | EN | 100% | −57 | 261 / — | Open | PNG + XML | No badge, manual bid |
 | 4 | RO | 100% | −57 | 261 / — | Open | PNG + XML | No badge, manual bid |
-| 5 | EN | 100% | — | — / — | Open | Open | Open |
+| 5 | EN | 100% | 0 | 261 / 261 | [PNG + XML](#dense-seats-and-synchronized-autogame) | Open | No badge, manual bid |
 | 5 | RO | 100% | −61 | 261 / — | Open | PNG + XML | No badge, manual bid |
 | 6 | EN | 100% | −61 | 261 / — | Open | PNG + XML | No badge, manual bid |
 | 6 | RO | 100% | −61 | 261 / — | Open | PNG + XML | No badge, manual bid |
@@ -50,8 +61,8 @@ Profiles use 720×1280 px at 360 dpi. Card heights are measured in the hierarchy
 | 6 | RO | 130% | −216 | 261 / — | Open | Open | No badge, manual bid |
 
 - At 130% text, all eight combinations returned to manual bidding after the AutoGame score. The full raster and stable hierarchy show no actor badge at collection in five combinations. The complete raster and disabled controls during the human AutoGame turn remain to be captured together.
-- At 100% text, 7 of 8 combinations showed no actor badge at score and returned to manual bidding. PNG and stable XML confirmed 7 collections. At five seats in RO the seats moved up by 61 px. [PNG RO](evidence/compact-5-ro-100/007.png)
-- The five-seat EN run at 100% text lost the game window. The targeted retry could not capture the bid screen.
+- In published 0.34.0 at 100% text, 7 of 8 combinations showed no actor badge at score and returned to manual bidding. PNG and stable XML confirmed 7 collections. At five seats in RO the seats moved up by 61 px. [PNG RO](evidence/compact-5-ro-100/007.png)
+- The published 0.34.0 five-seat EN run at 100% text lost the game window. The result in the row above comes from the newer TEST candidate.
 
 ## Maven reference
 

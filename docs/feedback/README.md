@@ -13,7 +13,7 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 | AND-02 | On the compact profile at five seats, the full 142×261 px card face is visible when the first manual turn opens and after a vertical swipe, in EN/RO at 130% text. A separate three-seat scenario reaches all 17 cards on both portrait profiles. | [Compact receipt](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) · [17-card scenario](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
 | RAG-21 | Replay after evidence admission and after verdict evaluation returned the original receipts and dispatched zero stages. | [Receipt](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
 
-On the Android TEST candidate at five seats, EN and 100% text, the seats stayed fixed between bidding and play. The bid diagnostic and the normal play hierarchy confirmed that manual actions were unavailable during AutoGame. Full paired visual coverage remains open. [Native evidence](../../release/and-02/README.md#compact-seat-and-autogame-fix)
+On Android at five seats, EN and 100% text, the ten-card hand kept all five seats fixed between bidding and play. The synchronized PNG and XML show You as the sole actor while AutoGame plays for the human and manual play is locked. [Native evidence](../../release/and-02/README.md#dense-seats-and-synchronized-autogame)
 
 [Android Display](platform/ATF_Android.md#display-launcher-staging) closed after the standard launcher compiled `PlayerNames` and passed the JVM component matrix in both editions.
 
