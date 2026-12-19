@@ -10,7 +10,7 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 
 | ID | Result | Evidence |
 |---|---|---|
-| AND-02 | At five seats, the full face measures 142×261 px on entry to the first manual turn and after scrolling, in EN/RO at 130% text. A separate three-seat scenario reaches all 17 cards on both portrait profiles. | [Compact receipt](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) · [17-card scenario](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
+| AND-02 | On the compact profile at five seats, the full 142×261 px card face is visible when the first manual turn opens and after a vertical swipe, in EN/RO at 130% text. A separate three-seat scenario reaches all 17 cards on both portrait profiles. | [Compact receipt](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) · [17-card scenario](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
 | RAG-21 | Replay after evidence admission and after verdict evaluation returned the original receipts and dispatched zero stages. | [Receipt](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
 
 ## Active registers
@@ -41,7 +41,7 @@ The table lists remaining criteria in score order. The current delivery record a
 | WEB-16 | P1 | 90 | Qualify native-calibrated sizing and APK/Chrome continuity on the same Android device, with visible widget diagnostics. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Qualify remaining headers, player boxes, notifications and Unicode name input in consumer APKs. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
-| RAG-21 | P2 | 84 | Compare LangGraph recovery and adoption thresholds on representative hosts for ready and blocked dossiers. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
+| RAG-21 | P2 | 84 | Compare LangGraph recovery with deterministic recovery for ready and blocked dossiers on representative hosts. Verify the adoption thresholds. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
 | WEB-15 | P2 | 77 | Complete remaining consumer adoption checks with identical runtime/test JAR hashes and game-specific adapters. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 
 ## Change ownership

@@ -100,7 +100,7 @@ The memory limit of the adapter remains distinct from the geometry of the interf
 
 ## AND-02 · A 17-card hand on a compact screen
 
-At the first manual turn, check the full face before any gesture. Compare the same card after scrolling. Redrawing the same hand preserves the player’s scroll position.
+At the first manual turn, check the full face before any gesture. Compare the same card after a vertical swipe. Redrawing the same hand preserves the table’s vertical scroll position.
 
 - The 0.34.0 three-seat scenario reached all 17 cards by scrolling on both portrait profiles, `720x1280@360` and `1080x1920@440`. [Signed scenario](../../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json)
 - For the remaining full five-seat trick and AutoGame actor checks, keep paired captures across actor changes. [Display contract](../../testing/reporting/ATF_Display.md)
