@@ -2,6 +2,11 @@ plugins { id 'java-library'; id 'java-test-fixtures' }
 java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 def projectRoot = projectDir.parentFile.parentFile
 def projectPom = new groovy.xml.XmlSlurper(false, false).parse(new File(projectRoot, 'pom.xml'))
+def gsonVersion = projectPom.properties.'gson.version'.text()
+def junitVersion = projectPom.properties.'junit.version'.text()
+def jacksonVersion = projectPom.properties.'jackson.version'.text()
+if (!(gsonVersion ==~ /[0-9]+\.[0-9]+\.[0-9]+/))
+    throw new GradleException('The root Maven POM must declare a Gson release version for Gradle audit fixtures')
 def reportingVersion = projectPom.properties.'atf.reporting.version'.text()
 if (!(reportingVersion ==~ /[A-Za-z0-9][A-Za-z0-9._-]*/))
     throw new GradleException('The root Maven POM must declare a safe atf.reporting.version for Gradle audit fixtures')
@@ -25,11 +30,16 @@ if (publishedTestKit.groupId.text() != 'atf.api' || publishedTestKit.version.tex
         || publishedTestKit.artifactId.text() != 'atf-test-kit')
     throw new GradleException("The local Test Kit pair does not match atf.testkit.version=${testKitVersion}")
 dependencies {
+    constraints {
+        testFixturesImplementation('com.google.code.gson:gson') {
+            version { strictly(gsonVersion) }
+        }
+    }
     testFixturesApi 'junit:junit:4.13.2'
     testFixturesImplementation files(testKitJar, reportingJar)
-    testFixturesImplementation 'org.junit.jupiter:junit-jupiter-api:5.11.0'
+    testFixturesImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
     testFixturesImplementation 'com.aventstack:extentreports:5.1.2'
-    testFixturesImplementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.17.2'
+    testFixturesImplementation "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${jacksonVersion}"
     testFixturesImplementation 'org.jsoup:jsoup:1.23.2'
     testFixturesImplementation 'org.freemarker:freemarker:2.3.32'
     testImplementation testFixtures(project())

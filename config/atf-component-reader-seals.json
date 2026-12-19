@@ -165,7 +165,7 @@
     "atf-tests/src/main/java/atf/tests/testchange/TestChangeReview.java": "b1fc9d2be6201ac6814be3eb937a8492052df0951237fad03e41ed2deab5fdb7",
     "atf-tests/src/test/java/atf/libraries/LibraryReadmeExamplesIntegrationTest.java": "07b2ad3a80ec28627574d4cfed163c3755a9ea759548ed06732592672d7347a1",
     "atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java": "7b9d40f464cbed5777d36ae33b60552319a266a95221930507759424a0dd56dc",
-    "atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java": "e93a670a373941f34094c506c6e93f8a60a2dde983f4bfb9318481922c2c136b",
+    "atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java": "6b2c4c3bdffc3850adf9b9add5c5a35710f96750c607844627c138f76f88e05d",
     "atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java": "4a920322f54091aa9cc9c3538efc9625b078ddbeb75ed0b4d5c6244d44cc466c",
     "atf-tests/src/test/java/atf/libraries/PlatformLibraryWorkspaceTest.java": "e98f755f9a80e95b5b6bee9a71439f07e220f726a03696bc1df879ed94e589a5",
     "atf-tests/src/test/java/atf/tests/browser/runner/BrowserRunnerComponentTest.java": "520198fdb28d649578aec59a6ddaf0514eb587733c08d89bfe7eb16d63afb436",

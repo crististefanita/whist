@@ -1,19 +1,24 @@
 package atf.libraries;
 
-import atf.testkit.assertions.AuditedAssertions;
-
+import atf.governance.LibraryIdentity;
+import atf.governance.maven.MavenProject;
 import atf.testkit.AtfComponentTest;
+import atf.testkit.assertions.AuditedAssertions;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.Gson;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Properties;
 import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 import java.util.jar.JarOutputStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.opentest4j.AssertionFailedError;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Synthetic artifacts exercise rejection paths; physical consumer CodeSource is verified separately. */
+/** Verifies the pinned Gson runtime and exercises platform library rejection paths with synthetic artifacts. */
 @AtfComponentTest
 class PlatformLibraryIntegrityTest {
     @TempDir Path root;
@@ -104,6 +109,39 @@ class PlatformLibraryIntegrityTest {
         AuditedAssertions.assertTrue(build.contains("lib/atf-reporting-${reportingVersion}.jar"), "Gradle must consume the matched Reporting JAR");
         AuditedAssertions.assertFalse(build.contains("reportingPairs"), "Reporting must not be selected by lexical version ordering");
         AuditedAssertions.assertFalse(build.contains("atf-test-kit-1.0.0-k1.jar"), "An old release must not remain pinned");
+    }
+
+    @Test void runtimeGsonMatchesTheRootMavenVersion() throws Exception {
+        var pom = MavenProject.read(PlatformLibrarySurface.workspace().resolve("pom.xml"));
+        String declaredVersion = pom.properties().get("gson.version");
+        AuditedAssertions.assertNotNull(declaredVersion, "The root Maven POM declares the Gson version");
+        var managedVersions = pom.dependencies(MavenProject.DependencyRegion.MANAGED).stream()
+                .filter(dependency -> dependency.groupId().equals("com.google.code.gson") && dependency.artifactId().equals("gson"))
+                .map(MavenProject.Dependency::version)
+                .toList();
+        AuditedAssertions.assertEquals(List.of("${gson.version}"), managedVersions,
+                "Maven dependency management uses the shared Gson pin");
+        assertRuntimeGsonVersion(declaredVersion);
+    }
+
+    @Test void runtimeGsonRejectsADifferentDeclaredVersion() {
+        var failure = AuditedAssertions.assertThrows(AssertionFailedError.class, () -> assertRuntimeGsonVersion("0.0.0"));
+        AuditedAssertions.assertEquals("0.0.0", failure.getExpected().getValue());
+    }
+
+    private static void assertRuntimeGsonVersion(String declaredVersion) throws Exception {
+        var source = LibraryIdentity.loaded(Gson.class);
+        AuditedAssertions.assertTrue(source.archive(), "Gson loads from a physical Maven JAR");
+        try (var archive = new JarFile(source.location().toFile())) {
+            var metadata = archive.getJarEntry("META-INF/maven/com.google.code.gson/gson/pom.properties");
+            AuditedAssertions.assertNotNull(metadata, "The loaded Gson JAR includes its Maven metadata");
+            var artifact = new Properties();
+            try (var input = archive.getInputStream(metadata)) {
+                artifact.load(input);
+            }
+            AuditedAssertions.assertEquals(declaredVersion, artifact.getProperty("version"),
+                    "The running Gson JAR matches the declared Maven version");
+        }
     }
 
     @Test void onlyExactReviewedCoreSubstitutionsPreserveImmutableLibraryPoms() throws Exception {

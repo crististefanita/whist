@@ -3,7 +3,13 @@ plugins {
     id "jacoco"
 }
 
-jacoco { toolVersion = "0.8.14" }
+def projectRoot = projectDir.parentFile.parentFile
+def projectPom = new groovy.xml.XmlSlurper(false, false).parse(new File(projectRoot, 'pom.xml'))
+def jacocoVersion = projectPom.properties.'jacoco.version'.text()
+def jacksonVersion = projectPom.properties.'jackson.version'.text()
+if (!(jacocoVersion ==~ /[0-9]+\.[0-9]+\.[0-9]+/))
+    throw new GradleException('The root Maven POM must declare a JaCoCo release version for Gradle coverage')
+jacoco { toolVersion = jacocoVersion }
 
 // Resolve collection entries from declared source packages, never from a fixed root namespace.
 def coreTestClass = { String simpleName ->
@@ -24,7 +30,7 @@ java {
 dependencies {
     implementation project(":card-table-names")
     testImplementation "junit:junit:4.13.2"
-    testImplementation "com.fasterxml.jackson.core:jackson-databind:2.17.2"
+    testImplementation "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
     testImplementation project(":ai-lab")
 }
 

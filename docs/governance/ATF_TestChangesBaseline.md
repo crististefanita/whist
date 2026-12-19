@@ -6927,3 +6927,46 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Versiuni de dependențe comune JVM</strong></summary>
+
+```yaml
+testChanges:
+  - id: WHIST-JVM-DEPENDENCY-ALIGNMENT-EN
+    status: VERIFIED
+    base: 80c3d4c892ef5372d40e7ddacaa18abccbe5ba4f
+    expires: 2027-01-15
+    reason: Verifică dacă execuția Maven încarcă versiunea Gson administrată și respinge o versiune declarată diferită.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=PlatformLibraryIntegrityTest#runtimeGsonMatchesTheRootMavenVersion+runtimeGsonRejectsADifferentDeclaredVersion" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.libraries.PlatformLibraryIntegrityTest#runtimeGsonMatchesTheRootMavenVersion
+      negative:
+        - atf.libraries.PlatformLibraryIntegrityTest#runtimeGsonRejectsADifferentDeclaredVersion
+    paths:
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - config/atf-component-reader-seals.json
+      - pom.xml
+      - whist-lab-app/game-core/build.gradle
+      - whist-lab-app/test-audit/build.gradle
+  - id: WHIST-JVM-DEPENDENCY-ALIGNMENT-RO
+    status: VERIFIED
+    base: e77161df48acbfeeb151897c8ef252d8cc603e38
+    expires: 2027-01-15
+    reason: Verifică dacă execuția Maven încarcă versiunea Gson administrată și respinge o versiune declarată diferită.
+    proof: 'mvn -o -pl atf-tests -am "-Dtest=PlatformLibraryIntegrityTest#runtimeGsonMatchesTheRootMavenVersion+runtimeGsonRejectsADifferentDeclaredVersion" -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.libraries.PlatformLibraryIntegrityTest#runtimeGsonMatchesTheRootMavenVersion
+      negative:
+        - atf.libraries.PlatformLibraryIntegrityTest#runtimeGsonRejectsADifferentDeclaredVersion
+    paths:
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - config/atf-component-reader-seals.json
+      - pom.xml
+      - whist-lab-app/game-core/build.gradle
+      - whist-lab-app/test-audit/build.gradle
+```
+
+</details>
