@@ -9,6 +9,7 @@ Observațiile pe Android API 28 identifică APK-ul semnat Whist Lab 0.34.0. AND-
 | Verificare | Profil | Rezultat | Dovezi |
 |---|---|---|---|
 | Levată manuală la cinci locuri | 1080×2448 px, 440 dpi, EN, text la 130% | Levata completă a afișat cinci fețe distincte, fără insignă de tură. În capturile de joc, insigna a trecut de la You la Mara, Dora și Luca. Pe ecranul de scor nu a apărut o insignă. | [PNG levată completă](evidence/tall-5-en/005.png) · [PNG scor](evidence/tall-5-en/007.png) · [Cronologia capturilor](evidence/tall-5-en/timeline.tsv) |
+| Levată manuală la cinci locuri | 1080×2448 px, 440 dpi, RO, text la 130% | Levata completă a afișat cinci fețe distincte, cu locurile fixe și fără insignă de tură. Insigna a lipsit și la scor. Schimbările anterioare de actor în RO rămân deschise. | [PNG levată completă](evidence/tall-5-ro/005.png) · [PNG scor](evidence/tall-5-ro/manual-score.png) · [Cronologia capturilor](evidence/tall-5-ro/timeline.tsv) |
 | Joc manual la trei locuri | 1080×2448 px, 440 dpi, EN, text la 130% | Ierarhia a indicat pe rând You, Dinu și Toma la locuri fixe. La o schimbare de tură, PNG-ul arăta încă insigna lui You, iar ierarhia îl indica pe Dinu. Levata completă a afișat trei fețe, iar scorul nu avea insignă. | [PNG la schimbarea turei](evidence/tall-3-en/002.png) · [Ierarhie la schimbarea turei](evidence/tall-3-en/002.xml) · [PNG levată completă](evidence/tall-3-en/004.png) |
 | Joc manual la șase locuri | 1080×2448 px, 440 dpi, EN, text la 130% | Ultima tură manuală a afișat cinci cărți și insigna doar la You. Levata completă a afișat șase fețe distincte, iar la levata completă și la scor insigna a lipsit. Schimbările anterioare de actor rămân deschise. | [Înainte de ultima carte](evidence/tall-6-en/001.png) · [PNG levată completă](evidence/tall-6-en/003.png) · [Ierarhie scor](evidence/tall-6-en/manual-score.xml) |
 | Comenzile AutoGame la trei locuri | 720×1280 px, 360 dpi, EN, text la 130% | Ierarhia capturată îl indica pe You ca actor în AutoGame, cu toate cărțile manuale dezactivate. Scorul nu avea insignă, iar licitarea manuală a revenit la mâna următoare. PNG-ul a decupat mâna privată, iar acceptanța vizuală completă rămâne deschisă. | [Ierarhie AutoGame activ](evidence/compact-3-en/004.xml) · [Ierarhie scor](evidence/compact-3-en/auto-score.xml) · [Revenirea la licitare](evidence/compact-3-en/returned-manual-bid.xml) |
@@ -23,6 +24,14 @@ Profilul folosește 720×1280 px la 360 dpi. Înălțimea cărții este măsurat
 
 | Locuri | Limbă | Text | Deplasare verticală (px) | Carte manuală / în așteptare (px) | Actor uman și blocarea comenzilor | Colectare | Scor și revenire |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | EN | 100% | −57 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
+| 3 | RO | 100% | −57 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
+| 4 | EN | 100% | −57 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
+| 4 | RO | 100% | −57 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
+| 5 | EN | 100% | — | — / — | Deschis | Deschis | Deschis |
+| 5 | RO | 100% | −61 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
+| 6 | EN | 100% | −61 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
+| 6 | RO | 100% | −61 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
 | 3 | EN | 130% | −144 | 261 / 117 | XML | PNG + XML | Fără insignă, licitare manuală |
 | 3 | RO | 130% | −212 | 261 / 49 | XML | PNG + XML | Fără insignă, licitare manuală |
 | 4 | EN | 130% | −144 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
@@ -32,17 +41,17 @@ Profilul folosește 720×1280 px la 360 dpi. Înălțimea cărții este măsurat
 | 6 | EN | 130% | −148 | 261 / — | Deschis | Deschis | Fără insignă, licitare manuală |
 | 6 | RO | 130% | −216 | 261 / — | Deschis | Deschis | Fără insignă, licitare manuală |
 
-Toate cele opt combinații au revenit la licitarea manuală după scorul AutoGame. În cinci combinații, rasterul complet și ierarhia stabilă confirmă lipsa insignei la colectare. Rămâne de surprins în aceeași captură rasterul complet și blocarea comenzilor când AutoGame joacă în locul omului.
-
-La text 100%, Android și-a repornit serviciile de sistem și a revenit la utilizatorul inițial. Utilizatorul temporar a fost eliminat, iar rularea nu a dat un verdict pentru matrice la această mărime a textului.
+- La text 130%, toate cele opt combinații au revenit la licitarea manuală după scorul AutoGame. În cinci combinații, rasterul complet și ierarhia stabilă confirmă lipsa insignei la colectare. Rămâne de surprins în aceeași captură rasterul complet și blocarea comenzilor când AutoGame joacă în locul omului.
+- La text 100%, în 7 din 8 combinații insigna a lipsit la scor și a revenit licitarea manuală. PNG-ul și ierarhia stabilă confirmă colectarea în 7 cazuri. La cinci locuri în RO, locurile s-au deplasat în sus cu 61 px. [PNG RO](evidence/compact-5-ro-100/007.png)
+- La cinci locuri în EN, cu text la 100%, captura a pierdut fereastra jocului. Reluarea dedicată nu a ajuns la ecranul de licitare.
 
 ## Rularea Maven de referință
 
-Classpath-ul Maven offline a citit direct 26 de JAR-uri terțe din cache-ul comun și a scris zero copii private. Amprenta cache-ului a rămas aceeași.
+Pe API 28 la 1080×1920 px, 440 dpi, testul Maven la patru locuri pe APK-ul semnat a trecut. AutoGame a jucat doar mâna curentă și a redat controlul la următoarea licitare manuală. Classpath-ul offline a citit direct 26 de JAR-uri terțe din cache-ul comun, cu zero copii private.
 
 - Interfața sistemului Android a încetat să răspundă în testul AutoGame la patru locuri, iar Maven a înregistrat o eroare.
 - A doua încercare a ajuns la scorul manual și la licitarea AutoGame înainte să se întrerupă sesiunea gazdă.
-- Ambele încercări au păstrat utilizatorul Android inițial. Testul Maven a rămas fără verdict nativ.
+- Utilizatorii Android temporari au fost eliminați, iar utilizatorul inițial a fost păstrat.
 
 ## Dovezi păstrate
 

@@ -13,7 +13,7 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 | AND-02 | Pe profilul compact, la cinci locuri, fața cărții este complet vizibilă (142×261 px) la prima tură manuală și după un gest de derulare verticală, în EN/RO cu text la 130%. Un scenariu separat, la trei locuri, verifică accesul la toate cele 17 cărți pe ambele profiluri portret. | [Recipisa profilului compact](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) · [Scenariul cu 17 cărți](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
 | RAG-21 | Reluarea după admiterea dovezilor și după evaluarea verdictului a păstrat recipisele originale, cu zero etape lansate. | [Recipisă](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
 
-Verificarea suplimentară AND-02 a surprins levata completă la cinci locuri pe profilul înalt în EN și a măsurat deplasarea locurilor pe profilul compact în ambele limbi. Matricea AutoGame pe profilul compact și probele rămase de actor pe profilul înalt sunt deschise. [Dovezi native](../../release/and-02/README.md)
+Verificarea suplimentară AND-02 a surprins levata completă la cinci locuri pe profilul înalt în EN și RO și a măsurat deplasarea locurilor pe profilul compact în ambele limbi. Matricea AutoGame pe profilul compact și probele rămase de actor pe profilul înalt sunt deschise. [Dovezi native](../../release/and-02/README.md)
 
 [Android Display](platform/ATF_Android.md#display-launcher-staging) s-a închis după ce lansatorul standard a compilat `PlayerNames` și a trecut matricea de componente JVM în ambele ediții.
 
