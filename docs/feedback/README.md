@@ -47,3 +47,5 @@ The table lists remaining criteria in score order. The current delivery record a
 ## Change ownership
 
 [Feedback and closure rules](../governance/ATF_Documentation.md#feedback-and-closure) guide triage, publication of stable contracts and proof retention.
+
+Record source-bound test proposals in the [governance register](../governance/ATF_TestChangeProposals.md).

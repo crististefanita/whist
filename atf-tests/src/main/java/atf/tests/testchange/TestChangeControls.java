@@ -19,6 +19,7 @@ import java.util.regex.Pattern;
 /** The same schema governs editorial masking and Git review eligibility. */
 public final class TestChangeControls {
     public static final String FEEDBACK = "docs/feedback/";
+    public static final String PROPOSALS = "docs/governance/ATF_TestChangeProposals.md";
     public static final String BASELINE = "docs/governance/ATF_TestChangesBaseline.md";
 
     private static final Pattern FENCE = Pattern.compile("(?ms)^```yaml[ \\t]*\\R(.*?)^```[ \\t]*(?=\\R|\\z)");
@@ -52,7 +53,7 @@ public final class TestChangeControls {
             try {
                 for (JsonNode row : block(yaml).path("testChanges")) {
                     var entry = control(row);
-                    if (entry.status().equals("ACTIVE") && !source.startsWith(FEEDBACK)
+                    if (entry.status().equals("ACTIVE") && !source.equals(PROPOSALS) && !source.startsWith(FEEDBACK)
                             || entry.status().equals("VERIFIED") && !source.equals(BASELINE))
                         throw new IllegalArgumentException(entry.id() + " belongs in the document for " + entry.status());
                     result.add(entry);

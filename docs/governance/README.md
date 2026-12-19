@@ -172,4 +172,4 @@ Structural checks must be completed by checks on factual claims that have been e
 
 [Implementation language](source/ATF_SourceLanguage.md) governs English source explanations independently of localized game data and documentation editions.
 
-[Local test change register](ATF_TestChangesBaseline.md).
+[Test-change proposals](ATF_TestChangeProposals.md) and [reviewed test-change controls](ATF_TestChangesBaseline.md).

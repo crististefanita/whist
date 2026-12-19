@@ -25,28 +25,3 @@ For UIX06, record each consumer's AAR coordinate and native verdict for the head
 ## Regression and delivery
 
 For UIX06, retain the exact AAR or JAR and its manifest for each consumer. Compare source-build and packaged behavior on the same inputs and attach the consumer’s native result. [Packaging contract](../../../whist-lab-app/atf-card-table-ui/README.md#packaging-and-consumption) · [Display matrix](../../testing/components/ATF_DisplayComponents.md)
-
-<details>
-<summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
-
-```yaml
-testChanges:
-  - id: UI04-FIRST-DRAW-EN
-    status: ACTIVE
-    base: 33d9470f94750e000a97b0805f4a85ac9db24623
-    expires: 2027-01-12
-    reason: Preserve the first-draw callback owned by the replacement table.
-    proof: 'gradlew.bat :app:testDebugDisplayComponents --tests ro.whistlab.app.screens.AutoGameHeaderComponentTest.staleFirstDrawCannotConsumeTheReplacementCallback'
-    paths:
-      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
-  - id: UI04-FIRST-DRAW-RO
-    status: ACTIVE
-    base: d85c7437d3fbcd1b2662fb029bc524a33d55dfd0
-    expires: 2027-01-12
-    reason: Preserve the first-draw callback owned by the replacement table.
-    proof: 'gradlew.bat :app:testDebugDisplayComponents --tests ro.whistlab.app.screens.AutoGameHeaderComponentTest.staleFirstDrawCannotConsumeTheReplacementCallback'
-    paths:
-      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
-```
-
-</details>

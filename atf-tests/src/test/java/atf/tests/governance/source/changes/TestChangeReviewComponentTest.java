@@ -29,6 +29,7 @@ class TestChangeReviewComponentTest {
     private static final String OLD = TODAY.minusDays(1).toString();
     private static final String NEW_TEST = "nested/module/src/test/java/demo/Test nou ș.java";
     private static final String GATE = "config/atf-test-suites.json";
+    private static final String PROPOSALS = "docs/governance/ATF_TestChangeProposals.md";
 
     @Test void theSharedCompilerWorkspaceContractRequiresAReviewedControl(@TempDir Path root) throws Exception {
         var repo=new TestChangeGitFixture(root);String path="scripts/AtfComponentWorkspace.ps1";
@@ -268,6 +269,32 @@ class TestChangeReviewComponentTest {
                 check(repo).diagnostics());
         repo.put(FEEDBACK, repo.control("REVIEW-DELETE", "ACTIVE", repo.base, VALID, true, TEST));
         AuditedAssertions.assertEquals(List.of(), check(repo).diagnostics());
+    }
+
+    @Test void canonicalProposalPreservesTheExactActiveFeedbackAuthorization(@TempDir Path root) throws Exception {
+        var repo = new TestChangeGitFixture(root);
+        repo.put(GATE, "{}\n");
+        String control = repo.control("REVIEW-PROPOSAL", "ACTIVE", repo.base, VALID, false, GATE);
+        repo.put(FEEDBACK, control);
+        AuditedAssertions.assertEquals(List.of(), check(repo).diagnostics());
+
+        Files.delete(root.resolve(FEEDBACK));
+        repo.put(PROPOSALS, control);
+        AuditedAssertions.assertEquals(List.of(), check(repo).diagnostics());
+
+        repo.put("pom.xml", "<project><!-- separate protected input --></project>\n");
+        AuditedAssertions.assertEquals(List.of(uncovered("M", "pom.xml", repo.base)), check(repo).diagnostics());
+    }
+
+    @Test void rejectsVerifiedControlsInProposalsAndIgnoresOtherGovernanceDocuments(@TempDir Path root) throws Exception {
+        var repo = new TestChangeGitFixture(root);
+        repo.put(GATE, "{}\n");
+        repo.put("docs/governance/ATF_Other.md", repo.control("REVIEW-OTHER", "ACTIVE", repo.base, VALID, false, GATE));
+        AuditedAssertions.assertEquals(List.of(uncovered("A", GATE, repo.base)), check(repo).diagnostics());
+
+        repo.put(PROPOSALS, repo.control("REVIEW-PAST-PROPOSAL", "VERIFIED", repo.base, VALID, false, GATE));
+        var rejected = AuditedAssertions.assertThrows(IOException.class, () -> check(repo));
+        AuditedAssertions.assertTrue(rejected.getMessage().contains("TEST-CHANGE-SCHEMA: " + PROPOSALS), rejected.getMessage());
     }
 
     @Test void rejectsMalformedMisplacedRepeatedAndIgnoredControlDocuments(@TempDir Path root) throws Exception {

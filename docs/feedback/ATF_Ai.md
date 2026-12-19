@@ -45,31 +45,3 @@ The contracts implemented are explained in [decision model](../ai/ATF_DecisionMo
 | Observation and legal support | [Behavior inference](../ai/ATF_RulesConfiguration.md#behavior-inference) |
 | Model, fallback and decision roles | [Decision model](../ai/ATF_DecisionModel.md) · [AI components](../testing/components/ATF_AiComponents.md) |
 | Admitted cohorts and promotion | [Offline protocol](../learning/README.md) |
-
-## Maintained corpus workload control
-
-<details>
-<summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
-
-```yaml
-testChanges:
-  - id: LAB-02-CORPUS-WORKLOAD
-    status: ACTIVE
-    base: 3a2e79a0b7ffce267c5d36cc3d200322192a9645
-    expires: 2026-12-27
-    reason: >-
-      The versioned workload fixes distinct legal traces, seat and series diversity, selection cap and resource limits before execution. The same immutable archive qualifies complete curation and exact-claim recovery; original source and publication hashes, inventory and recovered selection remain independent comparisons. Timings and peak RSS are bounded observations for that workload, without claims about other archive sizes or playing strength.
-    proof: "mvn -o -pl atf-tests -am -Dtest=CorpusPublicationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test"
-    checks:
-      positive:
-        - atf.tests.learning.publication.CorpusPublicationComponentTest#declaredDistinctWorkloadQualifiesPublicationAndRecoveryWithinOneBudget
-      negative:
-        - atf.tests.learning.publication.CorpusPublicationComponentTest#interruptedConcurrentAndFailedInputsCannotPublishOrEraseOriginals
-    paths:
-      - 'atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java'
-      - 'whist-lab-app/ai-lab/tools/qualification/active-corpus-hard-stop-child.mjs'
-      - 'whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json'
-      - 'whist-lab-app/ai-lab/tools/testing/corpus-workload.test.mjs'
-```
-
-</details>

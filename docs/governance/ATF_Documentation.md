@@ -56,7 +56,7 @@ A completed backlog has no minimum row quota. Declare a fully empty register wit
 
 Close the criterion when the expected behavior and relevant rejection cases meet the declared level on the identified source. Keep any open criteria in their owning register.
 
-The feedback index shows verified progress from the latest delivery and links to the dossier with results. Feedback pages show the remaining criteria and fold source-bound test declarations.
+The feedback index links to verified results from the latest delivery. Feedback pages record findings, remaining acceptance criteria and closure evidence. Keep reusable procedures in their owning guides and source-bound declarations in the [test-change proposals register](ATF_TestChangeProposals.md) or the [reviewed baseline](ATF_TestChangesBaseline.md).
 
 ## Single contract and explicit stage
 

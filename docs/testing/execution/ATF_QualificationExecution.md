@@ -460,6 +460,8 @@ $device = @{
 
 The [ownership helper](../../../scripts/AtfAndroidUserOwnership.ps1) stores creation intent before `pm create-user` and the returned ID before package registration. By default, the durable journal is `.imp/local/android-ownership/<creationLeaseId>.json` under `WHIST_EVIDENCE_ROOT` or the default external evidence root. Keep that journal when removing regenerable staging.
 
+The [mocked ADB preflight component](../../../atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/AndroidReleasePreflightComponentTest.java) uses a controlled production process port to check call order and retain original causes. Attribute a timeout to ADB transport only after the bounded launcher probe observes fixture entry.
+
 **Startup handoff in signed E2E**
 
 - If the original user has returned to the foreground before the first assertion, verify the active lease, the existing disposable user and the installed APK’s exact SHA-256. Restore that same user at most once without reinstalling or creating a user.

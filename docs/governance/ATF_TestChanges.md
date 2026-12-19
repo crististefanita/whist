@@ -55,13 +55,14 @@ The launcher transmits the base through `atf.governance.testChanges.baseRef`. Fo
 
 | Step | Place and criterion |
 |---|---|
-| ACTIVE | The [feedback owner](../feedback/README.md) document keeps the reason, the order of the sample and the exact list of pathways. |
+| ACTIVE | The [test-change proposals register](ATF_TestChangeProposals.md) records the reason, proof command and exact paths. The [feedback owner](../feedback/README.md) records the issue and the remaining acceptance criteria. |
 | VERIFIED | [Technical registry](ATF_TestChangesBaseline.md) keeps the same ID and sample selection. The current diff authorization requires verified proof, basis and expiration. |
 | DRAFT AND CLOSED | The structured entry may record the proposal or closure. These states have zero eligibility. |
 | Withdrawal | Compare the control against the review base. Remove it only when the targeted diff no longer needs it. |
 
 - A YAML block may declare a `testChanges` list. Each item declares `id`, `status`, `base`, `expires`, `reason`, `proof` and `paths`. `allowDelete` is optional and defaults to `false`.
 - Relative paths use `/`. IDs must be unique across the inspected documents.
+- Read historical feedback declarations when reviewing older commits. Record current proposals in the governance register and keep their original IDs, bases and selectors when relocating them.
 
 The proof command declares the planned verification and runs separately. [Component tests](../../atf-tests/src/test/java/atf/tests/governance/source/changes/TestChangeReviewComponentTest.java) create local Git histories and qualify the mechanism without a device.
 

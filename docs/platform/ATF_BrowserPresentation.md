@@ -187,6 +187,19 @@ node .\atf-ui-browser\pages\verify-card-adapter.mjs $Site $AdapterEvidence
 
 The trump tile loads a local subset of Noto Sans Symbols 2 containing the four suit symbols. [OFL licence](../../atf-ui-browser/src/main/web/card-suits-OFL.txt)
 
+<a id="paired-device-evidence"></a>
+
+### Evidence for paired APK and Chrome runs
+
+| Step | Evidence to keep |
+|---|---|
+| Verify inputs | Record the signed APK and its manifest hash. Admit archived APK and browser evidence within their original scopes. [Artifact catalog](../../artifacts/README.md) · [Web dossier](../../artifacts/WEB/README.md) |
+| Admit the device | Confirm the server route from the runner, the expected serial in state `device`, boot completion and the API level required by the scenario. Record the display profile and use the same disposable user for both clients. [Android preflight](../../scripts/check-android-release-device.ps1) |
+| Compare the remaining paths | Load the same legal checkpoint into both clients. Reuse the ordered bidding, play, score and return-to-control roles. Measure the actual viewport and enlarged text in RO and EN. [Sanity plan](../../config/table-sanity-plan.json) · [Checkpoint fixtures](../../whist-lab-app/ios-bridge/src/test/resources/android-ios-parity.json) |
+| Publish the paired observation | Record the same checkpoint hash, device and display profile for both sides. Retain the APK digest, Chrome version, language, text scale, ordered comparisons and original captures in `paired-android.json` and Extent. [Publisher](../../atf-ui-browser/tests/Publish-BrowserExtent.ps1) |
+
+The [display matrix](../testing/reporting/ATF_Display.md) defines profiles and normalization.
+
 ### Action-label clearance
 
 | Contract | Responsibility |
