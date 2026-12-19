@@ -204,7 +204,7 @@ Trecerea auditului structural nu demonstrează singură lizibilitatea sau naviga
 
 `ComponentReportPublication` deține tranzacția consumatorului. Randarea și finalizarea Reporting scriu un candidat privat; profilul declarat al scenariilor și valorile obligatorii se verifică înaintea promovării atomice. Eșecul randării, inspecției, limitei de dimensiune sau modificarea candidatului păstrează HTML-ul canonic anterior.
 
-Eșecul procesului are o graniță separată de acceptanță.
+Eșecul procesului are o graniță separată de acceptanță. [Dovada recuperării consumatorului cu versiunea fixată a rendererului Extent](../../../release/report-consumer-recovery/README.md#recuperarea-consumatorului)
 
 | Graniță | Obligația componentei |
 |---|---|

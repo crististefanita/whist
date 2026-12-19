@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_ENGINE_REGRESSION_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "main": "52d839d52fdbef52894542e2c193edfc0150580c",
+    "main_RO": "692929e9b8e8ea438e37b87828cf10ccd3d65a8b",
+    "gameCoreSourceTree": "c17d61ccb60f3fbf87a471bfd81de28b3265f7c9",
+    "algorithmBuildTree": "00362aaef32e41f439c360d4c1aacdf475ad4771",
+    "equivalentExecutableInputs": true,
+    "restoredAfterMutations": true
+  },
+  "execution": {
+    "task": ":game-core:quickRegressionTest",
+    "gradle": "9.6.1",
+    "offline": true,
+    "thirdPartyDependencies": [
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar",
+        "sha256": "256bc4e2a0f0f393b23b977fe88c3e6e630acaf0a1479f84870b7090414be0c5"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar",
+        "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.jar",
+        "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.jar",
+        "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.17.2/jackson-dataformat-yaml-2.17.2.jar",
+        "sha256": "941bcd8b1381bb3b0d726fab41624fa8ece0ee7b6cf2860ad95e8157ce673376"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "com/google/code/gson/gson/2.15.0/gson-2.15.0.jar",
+        "sha256": "96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar",
+        "sha256": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "io/reactivex/rxjava3/rxjava/3.1.6/rxjava-3.1.6.jar",
+        "sha256": "34682bd3ec6f043c5defb589a2d18113ba3e2d2372dd401744f8e4815c1db638"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "junit/junit/4.13.2/junit-4.13.2.jar",
+        "sha256": "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
+        "sha256": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "org/freemarker/freemarker/2.3.32/freemarker-2.3.32.jar",
+        "sha256": "04d65ec1bde6cea20e3495d5e78ef96ab774d9936434861d3254bd88e7e94f92"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar",
+        "sha256": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "org/jsoup/jsoup/1.23.2/jsoup-1.23.2.jar",
+        "sha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "org/junit/jupiter/junit-jupiter-api/5.11.0/junit-jupiter-api-5.11.0.jar",
+        "sha256": "42aa202fc862f76cc5af65b47b1c0b1961cdd79cd2216405a6dfa2bd20b20974"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "org/junit/platform/junit-platform-commons/1.11.0/junit-platform-commons-1.11.0.jar",
+        "sha256": "609333a4545f9018eb0c59071efd30663a9e9fdce528121b65a04c27e5fc26a7"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
+        "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "org/projectlombok/lombok/1.18.26/lombok-1.18.26.jar",
+        "sha256": "1ea5ad6c6afcff902d75072b2aaa6695585aebee9f12127e15c0036ba95d2918"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar",
+        "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+      },
+      {
+        "role": "testRuntimeClasspath",
+        "origin": "shared Maven cache",
+        "artifact": "org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar",
+        "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b"
+      },
+      {
+        "role": "jacocoAgent",
+        "origin": "existing Gradle cache",
+        "artifact": "org.jacoco:org.jacoco.agent:0.8.16",
+        "sha256": "1193f482f6c590137c753ed4f0119d8e13b3445e70288acf1eb01a3eb95ed990"
+      }
+    ]
+  },
+  "baseline": {
+    "testCount": 285,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": [
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.coach.IndependentPlayerModelTest.xml",
+        "bytes": 663,
+        "sha256": "2e57bcbbf1da8a6c4d2c9c42084fd85b583c8871b7d394a7578c4674307c7638"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.contract.HardSalvageObjectiveTest.xml",
+        "bytes": 961,
+        "sha256": "ed8771aab66f7f5d307dc20f9e15547737f81c475b02321e758dc207dd700076"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.contract.ObservedLateMissRegressionTest.xml",
+        "bytes": 734,
+        "sha256": "12073dda5022d611025e1647335674d6a4191cf31a23025b8ddaabaf17420e0f"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.engine.BidConditioningTest.xml",
+        "bytes": 2959,
+        "sha256": "a9647e30a5469d40e6bac352ec7cbb53547bf40809c8d2cd036241a1cc587fdc"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.engine.CertifiedContractRegressionTest.xml",
+        "bytes": 1145,
+        "sha256": "67c29ad650177584ec95fc148b3e78b2ca4ac375d463c3f1d5b2ebfdc0c4ad28"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.engine.ContextualHonorDiscardTest.xml",
+        "bytes": 1266,
+        "sha256": "1f0eb30a200a8c1e3b15b7db9d8d81955199278514ecf3e8bed74e35c9fcd747"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.engine.ContractEndgameTest.xml",
+        "bytes": 500,
+        "sha256": "adc4df8b27be42c076eb6020af490329d542b142b174b00deca366364e6190e8"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.engine.inference.ContextualHonorGuaranteeTest.xml",
+        "bytes": 676,
+        "sha256": "9e1df7e82ec772debd3389b0858be489db32b0c5bea31fc0467728098b4f8df9"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.engine.LateDiscardBoundaryTest.xml",
+        "bytes": 2911,
+        "sha256": "a3d04527faee24cbc5d67d6b6ade7859c8bca47be517f1a64d2243d6572b11b6"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.engine.OneCardBidBeliefTest.xml",
+        "bytes": 1222,
+        "sha256": "3c5d4034a54b215512a3a2151f2a625d948f3e5e53b6b4cfd67197b4c51bdcd3"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.engine.PublicSalvageTest.xml",
+        "bytes": 1204,
+        "sha256": "0c2c0f597f0c933db98dc79be38e5db427f381d2366e07912305aea9264ff606"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.forecast.BidForecastContractTest.xml",
+        "bytes": 1551,
+        "sha256": "53adf2a77b663722042ece4f43b846551ae5f95bc5bc574742e6815fe35bbce9"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.information.BlindPolicyObservationTest.xml",
+        "bytes": 521,
+        "sha256": "e8ce52a5cd89b8654c915406f47514db73af142d3964d7cf1530537e8e07e3b2"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.information.EnumerationBudgetTest.xml",
+        "bytes": 515,
+        "sha256": "b14398a4533ac5e0e6864ecd993795559c16e6bf493a87b846eb9e3eed8c9f61"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.information.SmallWorldEnumerationTest.xml",
+        "bytes": 855,
+        "sha256": "aed0c0ec39ffecb0885ad2b97853fddfb8f43ce02dd9ed8ba816fdb1bf4c6cf0"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.policy.DifficultyContractTest.xml",
+        "bytes": 1213,
+        "sha256": "f863b52dca0f26b8457500bf05a5ac4723828606914f1d784cc234efeef9637c"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.policy.LostGameContractRegressionTest.xml",
+        "bytes": 1117,
+        "sha256": "d55666719a3cde2efdf98bfd91e131f9a33856d9a7e548ec106aa9b5dbc983bc"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.policy.NormalContractPursuitTest.xml",
+        "bytes": 957,
+        "sha256": "03366a0be474c365903a272fefbb01ee62cf173fc45bb8a0b2a46226797ee5aa"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.policy.PromotedMasterLossTest.xml",
+        "bytes": 1046,
+        "sha256": "1b6cec8fa05eb9864ac8c1fa9e650be99175b2e4c8b980af5a1daacd6c2eac97"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.policy.SafetyPreferenceTest.xml",
+        "bytes": 1216,
+        "sha256": "39f00f66dd9e9172b2fc64f7fc6cab3d2b4beba21876d09e865226df606b2859"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.profile.HardStrategyProfileTest.xml",
+        "bytes": 822,
+        "sha256": "7b1cbf0080945897f406590ad21442cdbc814de4245a1e9dc4ca4eb7a75712b2"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.zero.ZeroMatchBoundsComponentTest.xml",
+        "bytes": 2908,
+        "sha256": "d9f22ff4b6ba216d51e5bee69df0c2acb01bb789fa3fe8deab3ac7eeead492fe"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.zero.ZeroMatchFinalLossComponentTest.xml",
+        "bytes": 1450,
+        "sha256": "29c6c84bee6701fb2f8c20822ecb66b70c4d489aba8c447809eeac6acf627ee9"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.zero.ZeroMatchFinishingOptionsComponentTest.xml",
+        "bytes": 9898,
+        "sha256": "2a0080ea6603f48992ffd12297cbf2c5ed56bf61f813840a922d0d0caf4a258f"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.ai.zero.ZeroMatchPolicyComponentTest.xml",
+        "bytes": 978,
+        "sha256": "1c937481e9d23dca6760e5f62aa7ba290e69b74300b2ce74cd060674f28fd72b"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.learning.reference.LearningBaselineOptionTest.xml",
+        "bytes": 538,
+        "sha256": "f3940bb76bb4f82cef64690206e32e843ef8e5565d7d2898cd9098a2a3116457"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.learning.regression.SafetyPlanningCasesTest.xml",
+        "bytes": 843,
+        "sha256": "d69d85fa9fe13a4d09a91f89ab2af98abe7bf6ec23ac61db22a5d07e606b6a3d"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.model.RomanianStreakContractTest.xml",
+        "bytes": 4079,
+        "sha256": "e2ce7a5bbfb534c6fff0a2be42f2c59a7613029f3756310d8415d5141ef44b67"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.rules.GameRulesBoundaryTest.xml",
+        "bytes": 897,
+        "sha256": "e33a90f14d52ab4f1ea2b1f06753d9e4fe9babb42aa978ec7b78aff9b07cb7cc"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.rules.HowToPlayDocumentationTest.xml",
+        "bytes": 5961,
+        "sha256": "565907ca9b7e6fccf9c5b6ae01a1fcea02d89a96c6a0a2cb60c83e9e02f694d8"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.rules.RomanianWhistRulesTest.xml",
+        "bytes": 2073,
+        "sha256": "cffe7966f9a0b9673ab9d69d356f2c38975cc7499136a75f9fd3b14fd1012dbf"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.scoring.ZeroMatchScoringComponentTest.xml",
+        "bytes": 1902,
+        "sha256": "fd6a6897863e40ac33b933aa78f42aa4a71fed7a4a424952b02ebea71c7f30ad"
+      },
+      {
+        "path": "baseline/junit/TEST-ro.whistlab.core.session.GameCheckpointRejectionTest.xml",
+        "bytes": 4891,
+        "sha256": "af03a3d62ca20f439e7cdde4cfaf57e0a3c3f0389953a3017681db3a87bb657e"
+      }
+    ],
+    "gradleLog": {
+      "path": "baseline/gradle.log",
+      "bytes": 2156,
+      "sha256": "e9b39efec319d8da5df761398be2d2bb578ffac148a7dd36ca04581bf50aace3"
+    },
+    "canonicalHtml": {
+      "path": "baseline/extent/whist-algorithm-game-core-quickRegressionTest.html",
+      "bytes": 9957426,
+      "sha256": "7fcac8206363e09e4d7b26b5a00fd62425f58432dabb107424ed7ece4e2df3d4"
+    }
+  },
+  "rejectedMutations": [
+    {
+      "rule": "mandatory-trump",
+      "selectedTest": "ro.whistlab.core.rules.RomanianWhistRulesTest.rw04VoidWithTrumpMustCutAndCannotDiscardEvenAnAce",
+      "exitCode": 1,
+      "sourcePath": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/rules/GameRules.java",
+      "changedLine": {
+        "original": "return trumps.isEmpty() ? following : ImmutableLists.copy(trumps);",
+        "mutant": "return trumps.isEmpty() ? following : ImmutableLists.copy(hand);"
+      },
+      "assertion": {
+        "type": "org.opentest4j.AssertionFailedError",
+        "message": "org.opentest4j.AssertionFailedError: RomanianWhistRulesTest.java:74 · legal(List.of(lowTrump, card(Suit.CLUBS, 14), highTrump), Suit.HEARTS, Trump.SPADES) must equal List.of(lowTrump, highTrump) ==> expected: <[Card[suit=SPADES, rank=7], Card[suit=SPADES, rank=14]]> but was: <[Card[suit=SPADES, rank=7], Card[suit=CLUBS, rank=14], Card[suit=SPADES, rank=14]]>",
+        "sourceFrame": "at ro.whistlab.core.rules.RomanianWhistRulesTest.rw04VoidWithTrumpMustCutAndCannotDiscardEvenAnAce(RomanianWhistRulesTest.java:74)"
+      },
+      "originalSource": {
+        "path": "mandatory-trump/original.java",
+        "bytes": 6508,
+        "sha256": "9835d489da7ba937e6e016c2c5a47bd5c62694ed8a10bf3fda634f851ee27f99"
+      },
+      "mutantSource": {
+        "path": "mandatory-trump/mutant.java",
+        "bytes": 6506,
+        "sha256": "15c861c7f7170a683d91412f8bfae43963c1fcf5ba5ce3e0cbf8d513783f7c90"
+      },
+      "patch": {
+        "path": "mandatory-trump/one-rule.diff",
+        "bytes": 914,
+        "sha256": "be7ddfc7dcb3ad93ee539fca4514046f7c884d57ca0eff90252ea467618e58ca"
+      },
+      "junit": {
+        "path": "mandatory-trump/junit/TEST-ro.whistlab.core.rules.RomanianWhistRulesTest.xml",
+        "bytes": 6478,
+        "sha256": "b8a25e30162054348d3ea2a1886d7d70d6d98c0245bf855419001924da7e4ba9"
+      },
+      "gradleLog": {
+        "path": "mandatory-trump/gradle.log",
+        "bytes": 2505,
+        "sha256": "99b4e08955b700d34374007bbf09b116eab397dc777b94a083488fa48e18114b"
+      }
+    },
+    {
+      "rule": "trick-winner",
+      "selectedTest": "ro.whistlab.core.rules.RomanianWhistRulesTest.rw05HighestTrumpWinsRegardlessOfSeatOrPlayPosition",
+      "exitCode": 1,
+      "sourcePath": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/rules/GameRules.java",
+      "changedLine": {
+        "original": ".thenComparingInt(play -> play.card().rank());",
+        "mutant": ".thenComparingInt(play -> play.card().suit() == trumpSuit ? -play.card().rank() : play.card().rank());"
+      },
+      "assertion": {
+        "type": "org.opentest4j.AssertionFailedError",
+        "message": "org.opentest4j.AssertionFailedError: RomanianWhistRulesTest.java:121 · GameRules.winningSeat(trick, Trump.SPADES) must equal (leader + 1) % 4 ==> expected: <1> but was: <3>",
+        "sourceFrame": "at ro.whistlab.core.rules.RomanianWhistRulesTest.rw05HighestTrumpWinsRegardlessOfSeatOrPlayPosition(RomanianWhistRulesTest.java:121)"
+      },
+      "originalSource": {
+        "path": "trick-winner/original.java",
+        "bytes": 6508,
+        "sha256": "9835d489da7ba937e6e016c2c5a47bd5c62694ed8a10bf3fda634f851ee27f99"
+      },
+      "mutantSource": {
+        "path": "trick-winner/mutant.java",
+        "bytes": 6564,
+        "sha256": "e3c076ddf871bf2668d1b6f99d831ced21b7e83254513f34812fd66428b26b5a"
+      },
+      "patch": {
+        "path": "trick-winner/one-rule.diff",
+        "bytes": 895,
+        "sha256": "6d360b2febb0d11cfd5caaaa76821c4d03dbc0ccfff7ba4aeffb61239e497700"
+      },
+      "junit": {
+        "path": "trick-winner/junit/TEST-ro.whistlab.core.rules.RomanianWhistRulesTest.xml",
+        "bytes": 6104,
+        "sha256": "2ee1bf2810847770bfc420d521ad684a7e429703202dd7c11976ea9dfcaa6cf0"
+      },
+      "gradleLog": {
+        "path": "trick-winner/gradle.log",
+        "bytes": 2504,
+        "sha256": "a8ec6fb68717d181c286cad09bcb170ee40d1edf72640cc74b53f9d3dc157e02"
+      }
+    },
+    {
+      "rule": "one-card-streak-reset",
+      "selectedTest": "ro.whistlab.core.model.RomanianStreakContractTest.rs09OppositeOneCardOutcomeBreaksEitherSeriesWithoutStartingAnother",
+      "exitCode": 1,
+      "sourcePath": "whist-lab-app/game-core/src/main/java/ro/whistlab/core/rules/RomanianScoring.java",
+      "changedLine": {
+        "original": "int next = exact ? Math.max(0, previousStreak) : Math.min(0, previousStreak);",
+        "mutant": "int next = handSize == 1 ? previousStreak : (exact ? Math.max(0, previousStreak) : Math.min(0, previousStreak));"
+      },
+      "assertion": {
+        "type": "org.opentest4j.AssertionFailedError",
+        "message": "org.opentest4j.AssertionFailedError: RomanianStreakContractTest.java:54 · RomanianScoring.score(0, 1, 1, before).nextStreak() must equal 0 ==> expected: <0> but was: <1>",
+        "sourceFrame": "at ro.whistlab.core.model.RomanianStreakContractTest.rs09OppositeOneCardOutcomeBreaksEitherSeriesWithoutStartingAnother(RomanianStreakContractTest.java:54)"
+      },
+      "originalSource": {
+        "path": "one-card-streak-reset/original.java",
+        "bytes": 2136,
+        "sha256": "918788c8a915d637aab29e6f101b0da5f4cbd7ab0d25a6874df58999a2931778"
+      },
+      "mutantSource": {
+        "path": "one-card-streak-reset/mutant.java",
+        "bytes": 2171,
+        "sha256": "5ca551a5356c1ca982836e863e0c222b6141dd5b3bec0c93958bedb9455126a3"
+      },
+      "patch": {
+        "path": "one-card-streak-reset/one-rule.diff",
+        "bytes": 1051,
+        "sha256": "f5aa9d774b81958e85790b984854294fd552b6f599514e6b9ddfa31969bb4d09"
+      },
+      "junit": {
+        "path": "one-card-streak-reset/junit/TEST-ro.whistlab.core.model.RomanianStreakContractTest.xml",
+        "bytes": 6145,
+        "sha256": "9b0bad22dcba2cfe999bde03c4ff8f2a0642ae46e201e89ea28f06c06fa5e377"
+      },
+      "gradleLog": {
+        "path": "one-card-streak-reset/gradle.log",
+        "bytes": 2536,
+        "sha256": "992c1819dad86ea8645f9c35d1116e0409db01b277265fbbc34825b9f47aed84"
+      }
+    }
+  ]
+}

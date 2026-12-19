@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_REPORT_CONSUMER_RECOVERY_QUALIFICATION",
+  "id": "RPT-03",
+  "status": "PASS",
+  "source": {
+    "main": "52d839d52fdbef52894542e2c193edfc0150580c",
+    "main_RO": "692929e9b8e8ea438e37b87828cf10ccd3d65a8b",
+    "equivalentExecutableInputs": true,
+    "publicationSourceTree": "2d7a2845a78e614b9a191548102f00bde2258459",
+    "profileBlob": "7951845e2619001536809dc6a264678f42522209",
+    "driver": {
+      "path": "RealRenderRecoveryProbe.java",
+      "bytes": 10462,
+      "sha256": "b458092bc6aa012b64590f2e8fa7ec04b0739c319cd924ea9329c3cb10ea9048"
+    },
+    "controller": {
+      "path": "qualify-selected.ps1",
+      "bytes": 3412,
+      "sha256": "3011c88392bc14a513e043693613557a3d1559f319ac8c505e18795a375020b2"
+    }
+  },
+  "dependencies": [
+    {
+      "coordinate": "atf.api:atf-reporting:1.0.0-j35",
+      "sha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d"
+    },
+    {
+      "coordinate": "com.aventstack:extentreports:5.1.2",
+      "origin": "shared Maven cache",
+      "sha256": "256bc4e2a0f0f393b23b977fe88c3e6e630acaf0a1479f84870b7090414be0c5"
+    }
+  ],
+  "input": {
+    "comparedValues": 3072,
+    "declaredMaximumComparisons": 2048.0,
+    "charactersPerValue": 3000,
+    "originalFailures": 1,
+    "images": 1,
+    "junit": {
+      "path": "source-original/TEST-original.xml",
+      "bytes": 15579,
+      "sha256": "f3229cdb03d8c3889af34a304a65f73f4eeb0da4b0ee5aff3193ca00ebb1dbd2"
+    },
+    "originalInvocation": "[engine:junit-jupiter]/[class:atf.tests.reporting.acceptance.heap.RealRenderSourceTest]/[method:deliberateMismatchIsRetained()]",
+    "capture": {
+      "path": "source-original/captures/89af117dab5ec160f0e40c01e4039d95da6c8ff616a3963080b72404eaf4e1dd.json",
+      "bytes": 9762382,
+      "sha256": "521d7a0936f98acaa92e5445a62effde756ecbb623328a1c1ddcd22190fc8244"
+    },
+    "previousCanonical": {
+      "path": "qualified-baseline/bounded.html",
+      "bytes": 2619895,
+      "sha256": "528927e7e0aa267225aeaf030509831c367bab03d0093fea4ea11a58feacd1bf"
+    }
+  },
+  "failure": {
+    "pid": 9448,
+    "started": "2026-12-19T21:56:15.3719312Z",
+    "exitCode": 1,
+    "heapMiB": 128,
+    "elapsedMs": 10746,
+    "recordedAtUtc": "2026-12-19T21:56:24.1252478Z",
+    "failedStage": "RENDER_AND_FINALIZE",
+    "cause": "java.lang.OutOfMemoryError",
+    "canonicalBeforeSha256": "528927e7e0aa267225aeaf030509831c367bab03d0093fea4ea11a58feacd1bf",
+    "canonicalAfterSha256": "528927e7e0aa267225aeaf030509831c367bab03d0093fea4ea11a58feacd1bf",
+    "originalJUnitAfterSha256": "f3229cdb03d8c3889af34a304a65f73f4eeb0da4b0ee5aff3193ca00ebb1dbd2",
+    "originalCaptureAfterSha256": "521d7a0936f98acaa92e5445a62effde756ecbb623328a1c1ddcd22190fc8244",
+    "promoted": false,
+    "stderr": {
+      "path": "qualified-pid/failure-128m/stderr.log",
+      "bytes": 7565,
+      "sha256": "e8c40f939ffc7d3347addc06e2a2694e92814ed7695132f68640d85f7a9b620f"
+    },
+    "publication": {
+      "path": "qualified-pid/failure-128m/publication.json",
+      "bytes": 690,
+      "sha256": "648bddbd702228a80fcdc3d5dfd72cc0c055d42df03a5c96cd9027716c7af87a"
+    },
+    "causeFrames": [
+      "Exception in thread \"main\" java.lang.OutOfMemoryError: Java heap space",
+      "at atf.reporting.markup.ExtentReportNavigationView.inject(ExtentReportNavigationView.java:40)",
+      "at atf.reporting.extent.session.ExtentReportPublicationPipeline.injectNavigationAndFailureView(ExtentReportPublicationPipeline.java:103)",
+      "at atf.reporting.extent.session.ExtentReportPublicationPipeline.publish(ExtentReportPublicationPipeline.java:70)",
+      "at atf.reporting.extent.session.ExtentReportPublicationPipeline.publish(ExtentReportPublicationPipeline.java:54)",
+      "at atf.reporting.extent.session.ExtentReportFinalizer.finalizeReport(ExtentReportFinalizer.java:16)",
+      "at atf.reporting.extent.session.ExtentReportSessionPublication.publish(ExtentReportSessionPublication.java:38)",
+      "at atf.reporting.extent.session.ExtentReportSession.close(ExtentReportSession.java:200)"
+    ]
+  },
+  "recovery": {
+    "pid": 9516,
+    "started": "2026-12-19T21:56:24.253558Z",
+    "exitCode": 0,
+    "heapMiB": 384,
+    "elapsedMs": 9962,
+    "phases": [
+      "RENDER_AND_FINALIZE",
+      "VERIFY",
+      "PROMOTE"
+    ],
+    "comparisonsVerified": 3072,
+    "bodyCharactersVerified": 9312084,
+    "originalPngVerified": true,
+    "originalJUnitAfterSha256": "f3229cdb03d8c3889af34a304a65f73f4eeb0da4b0ee5aff3193ca00ebb1dbd2",
+    "originalCaptureAfterSha256": "521d7a0936f98acaa92e5445a62effde756ecbb623328a1c1ddcd22190fc8244",
+    "report": {
+      "path": "qualified-pid/report.html",
+      "bytes": 13029672,
+      "sha256": "358f6fa7b8cc0bfc17f0207f7445c2dac73130e17b06e121d210f10e4e8ccfee"
+    },
+    "stdout": {
+      "path": "qualified-pid/recovery-384m/stdout.log",
+      "bytes": 1310,
+      "sha256": "cb825bf756aaee2a54e99164b1b21639cc7105ff606f87fc2fbec4d3eedfa3a1"
+    },
+    "publication": {
+      "path": "qualified-pid/recovery-384m/publication.json",
+      "bytes": 1118,
+      "sha256": "0c30f5ec321ddfcd4fd8459aad77c076be05014ee5e641bc14b9c5a1b4d48411"
+    }
+  }
+}

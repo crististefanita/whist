@@ -4,13 +4,6 @@
 
 Priorități deschise și criterii de închidere. [Dosarul versiunii curente](../../artifacts/README.md)
 
-## Următoarele ToDo-uri
-
-| ToDo | Proba următoare |
-|---|---|
-| [RPT-03](ATF_Reporting.md#rpt-bounded-report-heap--finalizare-sigură-pentru-suite-mari) | Provoacă un eșec al rendererului Extent într-un JVM izolat. Verifică hash-urile JUnit și HTML-ului canonic, apoi refă și promovează raportul complet într-un proces nou, din aceleași capturi. |
-| [Regresia motorului Whist](ATF_Ai.md#evoluția-motorului) | Rulează testele pe sursa de bază și pe trei mutații temporare independente. Fiecare aserțiune trebuie să detecteze modificarea regulii de atu obligatoriu, de câștigare a levatei sau de rupere a seriei. |
-
 ## Registre active
 
 | Arie | Responsabilitate și criterii |
@@ -33,7 +26,7 @@ Tabelul urmărește criteriile de acceptanță rămase, în ordinea scorului.
 | IOS-02 | P1 | 95 | Califică perechile funcționale și de randare rămase, păstrând rolurile observațiilor și proveniența dovezilor reutilizate. [Registru](platform/ATF_iOS.md#ios-conformance-parity) |
 | WEB-07 | P1 | 92 | Compară colectarea, istoricul, setările și Joacă din nou pe același Android, în RO/EN cu text normal și mărit. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
 | AI-01 | P1 | 91 | Calibrează inferența Hard la 2–8 cărți pe loturi noi independente; califică separat interpretarea distribuției posterioare și progresul strategic. [Registru](ATF_Ai.md#lacune-și-limite-de-calificare) |
-| RPT-03 | P1 | 90 | Califică vârfurile izolate de randare/navigare ale bibliotecii, reducerea generică a copierilor și recuperarea procesului consumator dincolo de profilul de intrare limitat. [Registru](ATF_Reporting.md#rpt-bounded-report-heap--finalizare-sigură-pentru-suite-mari) |
+| RPT-03 | P1 | 90 | Măsoară separat vârfurile de memorie ale bibliotecii la randare și navigare și califică reducerea copierilor integrale repetate. [Registru](ATF_Reporting.md#rpt-bounded-report-heap--finalizare-sigură-pentru-suite-mari) |
 | WEB-16 | P1 | 90 | Califică dimensionarea nativă și continuitatea APK–Chrome pe același Android, cu diagnosticele vizibile ale widgeturilor. [Registru](platform/ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](platform/ATF_Android.md#acceptanță-nativă-android-17) |
 | UI-01 | P1 | 86 | Califică anteturile, chenarele, notificările și numele Unicode rămase în APK-urile consumatoare. [Registru](platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
