@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "baseline": "0.33.8",
+  "sourceSha256": "3dd6728694b4e520d7e5146f10975d961a25134f",
+  "currentLog": "langgraph-completion-test.log",
+  "currentLogSha256": "d19e3bd218e7f206a5a617aff867c61727b9c230d776e21595374db68af0d614",
+  "changedPilot": [
+    "release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs",
+    "release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs"
+  ],
+  "releaseToolsReused": 14,
+  "releaseToolsSelected": 7
+}

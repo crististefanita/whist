@@ -1,0 +1,7 @@
+{
+  "test": "mountedCardsAndLayoutOwnersSurvivePhaseAndActorChanges",
+  "reason": "OWNED_BROWSER_WORKER_STALLED",
+  "workerPid": 3068,
+  "checkpoint": "1c8b532fa3b6a136c624ebeb58abd9a04fbbc122207e5c6d2456df62ddd0e524",
+  "observedUtc": "2026-12-18T22:36:26.8116401+00:00"
+}

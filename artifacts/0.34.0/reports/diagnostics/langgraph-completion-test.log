@@ -1,0 +1,10 @@
+✔ coordinator parity preserves the READY_FOR_HUMAN_REVIEW receipt through both boundaries (13059.8126ms)
+✔ coordinator parity preserves the BLOCKED receipt through both boundaries (3400.193ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16764.8869

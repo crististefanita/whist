@@ -1,0 +1,10 @@
+{
+  "version": "0.34.0",
+  "mode": "changes",
+  "previousVersion": "0.33.8",
+  "points": [
+    "Show the complete private hand on entry to the first manual turn in the compact viewport.",
+    "Replay the same sealed RAG pause without dispatching commands."
+  ],
+  "evidenceUrlTemplate": "https://github.com/crististefanita/whist/blob/{evidenceCommit}/artifacts/0.34.0/reports/README.md"
+}

@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "baseline": "0.33.8",
+  "version": "0.34.0",
+  "changeRisk": "behaviorChange",
+  "signedPayloadComparison": {
+    "status": "PASS",
+    "entries": 42,
+    "unchangedEntries": 40,
+    "changedEntries": [
+      "AndroidManifest.xml",
+      "classes21.dex"
+    ],
+    "versionName": [
+      "0.33.9",
+      "0.34.0"
+    ],
+    "versionCode": [
+      87,
+      88
+    ],
+    "previousApkSha256": "de3b8f0a7c02f6ebabbf529e813e3766461020658bf4503ecce603faa4b205f2",
+    "candidateApkSha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+    "changedDexClass": "ro.whistlab.app.BuildConfig",
+    "changedFields": [
+      "versionName",
+      "versionCode"
+    ]
+  },
+  "previousCandidate": {
+    "version": "0.33.9",
+    "verdict": "BLOCKED",
+    "check": "VERSION_TRANSITION",
+    "verdictSha256": "d743fd2f36766b658a06cebcace8ca0c0dc0f77cbf85c27c0c8ec3f6224c3303",
+    "pauseReplay": [
+      {
+        "status": "PASS",
+        "stage": "admit-evidence",
+        "runId": "c1480d19-4eda-48e2-b03b-00ddac9eaa78",
+        "verdict": null,
+        "reused": [
+          "admit-evidence"
+        ],
+        "dispatched": 0,
+        "receiptHashes": [
+          "5587fbbe211d79505914da6201894adff6ea8debbb579d5eadc658f05fe195b8"
+        ],
+        "files": [
+          "01-admit-evidence.json:5587FBBE211D79505914DA6201894ADFF6EA8DEBBB579D5EADC658F05FE195B8"
+        ]
+      },
+      {
+        "status": "PASS",
+        "stage": "evaluate",
+        "runId": "c1480d19-4eda-48e2-b03b-00ddac9eaa78",
+        "verdict": "BLOCKED",
+        "reused": [
+          "admit-evidence",
+          "evaluate"
+        ],
+        "dispatched": 0,
+        "receiptHashes": [
+          "5587fbbe211d79505914da6201894adff6ea8debbb579d5eadc658f05fe195b8",
+          "f2d05c85998b374d7c3c42851bf17f535dd69ba966ccfba53d7043bcc6c56d4f"
+        ],
+        "files": [
+          "01-admit-evidence.json:5587FBBE211D79505914DA6201894ADFF6EA8DEBBB579D5EADC658F05FE195B8",
+          "02-evaluate.json:F2D05C85998B374D7C3C42851BF17F535DD69BA966CCFBA53D7043BCC6C56D4F"
+        ]
+      }
+    ]
+  }
+}

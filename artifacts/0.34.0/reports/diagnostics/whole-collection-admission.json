@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "baseline": "0.33.8",
+  "candidatePlanSha256": "a909d482c208c06b93e17abdce629f21f43109b44d60bc79ba903a898b6c192d",
+  "componentReusePlanSha256": "a0e5d8fc6c6f45c99ce56b88f7ec319642f810cdf677726294ce78fe639a94b1",
+  "wholeCollectionPrecedence": {
+    "release-tools": {
+      "decision": "REUSE",
+      "reason": "RAG_GATE_ONLY",
+      "origin": "4b6c0026250c52da2704879f882cc99f73f1a1ca20bc30c25c9b67b04b8737a1",
+      "verifiedPreviousCandidate": [
+        "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseHardStopComponentTest]/[method:excludesLiveCommandsBeforeRetryingUnacceptedStage(java.nio.file.Path)]",
+        "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseHardStopComponentTest]/[method:recoversSealedStagesAfterForcedTermination(java.nio.file.Path)]",
+        "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest]/[method:rejectsTamperedOrForeignRecoveryBeforeCommands(java.nio.file.Path)]",
+        "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest]/[method:resumeRequiresAnExistingAttemptAndInitCannotRestartIt(java.nio.file.Path)]",
+        "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest]/[method:preservesAnUnadmittedVerdictAndResumesAtEvaluation(java.nio.file.Path)]",
+        "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest]/[method:publishesOnlyAnAlreadyCompletedReplay(java.nio.file.Path)]",
+        "[engine:junit-platform-suite]/[suite:atf.release.tools.ReleaseToolsComponentSuite]/[engine:junit-jupiter]/[class:atf.release.tools.recovery.LangGraphReleaseRecoveryComponentTest]/[method:reusesSealedStagesAcrossProcesses(java.nio.file.Path)]"
+      ]
+    }
+  }
+}

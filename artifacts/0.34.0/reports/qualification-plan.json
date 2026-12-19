@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "releaseVersion": "0.34.0",
+  "channel": "TEST",
+  "changeRisk": "behaviorChange",
+  "declaredPlatforms": [
+    "android"
+  ],
+  "componentGroups": [
+    "atf-validation",
+    "atf-test-android",
+    "atf-tests",
+    "whist-lab-app-bidding",
+    "whist-lab-app-commands",
+    "whist-lab-app-display",
+    "whist-lab-app-history",
+    "whist-lab-app-achievements",
+    "whist-lab-app-atf-card-table-ui",
+    "whist-lab-app-ai",
+    "whist-lab-app-rules",
+    "whist-lab-app-card-table-core",
+    "release-tools",
+    "atf-tests-documentation",
+    "atf-tests-provenance",
+    "atf-tests-android",
+    "atf-tests-github",
+    "atf-tests-orchestration",
+    "atf-tests-reporting"
+  ],
+  "userFlowChanged": true,
+  "scope": {
+    "baselineVersion": "0.33.8",
+    "baselineCommit": "3dd6728694b4e520d7e5146f10975d961a25134f",
+    "baselineFingerprint": "eac9a4a34c65db658fe71ebdee330a95ff6ac86d48a1e03999f6adaff942b686",
+    "candidateFingerprint": "3c58f14f8f5e7f81b09d359fb2cbf69798baad438eb83d74d8e86d26716c63d7"
+  },
+  "e2e": {
+    "status": "PASS",
+    "groups": [
+      "history-release-sanity",
+      "responsive-ui-sanity",
+      "signed-release-achievements",
+      "signed-release-auto-game",
+      "signed-release-bidding",
+      "signed-release-home-profile",
+      "signed-release-smoke"
+    ],
+    "executionProfile": {
+      "api": 28,
+      "displayProfile": "1080x1920@440",
+      "responsiveProfiles": "720x1280@360,1080x1920@440"
+    }
+  }
+}

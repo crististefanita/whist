@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "failedInvocations": 1,
+  "failedAttempts": 1,
+  "attempts": [
+    {
+      "group": "atf-tests-android",
+      "id": "[engine:junit-platform-suite]/[suite:atf.tests.suites.components.AtfAndroidComponentSuite]/[engine:junit-jupiter]/[class:atf.tests.governance.documentation.release.rag.nativeproof.WhistSurfaceAdapterComponentTest]/[method:mountedCardsAndLayoutOwnersSurvivePhaseAndActorChanges(atf.android.evidence.component.ComponentInputs)]",
+      "attempt": "components",
+      "outcome": "FAIL",
+      "path": "retry-attempts/components/atf-tests-android/46ead76a0a29b098779095ca7e578884e6f1e2486f11be254db3a4206809bfac.json",
+      "captureSha256": "13198ae44a552e1960508b95996b987120a1d13f65634315a611c15d0c031b7c",
+      "checkpointSha256": "caebf2aea098c32555c9ae8249859a38e44bc112c0c157b4aef640afc24b7e8c"
+    }
+  ],
+  "runtime": {}
+}

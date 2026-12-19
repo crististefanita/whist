@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_RELEASE_FAST_FORWARD",
+  "status": "PASS",
+  "exactReleaseSource": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+  "exactReleaseApkSha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+  "editions": {
+    "en": {
+      "incoming": "1f901db7339ca613044ee23d2b8c60746e1f8187",
+      "source": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+      "target": "113d672e52a5267e45078c3f5c16b4afe97b7094"
+    },
+    "ro": {
+      "incoming": "06d841e7a6de4ef81b12bf48a036388f3e9a07bc",
+      "source": "31fafaa6e40ce48b132571dae2443511e37aaa10",
+      "target": "31fafaa6e40ce48b132571dae2443511e37aaa10"
+    }
+  }
+}
