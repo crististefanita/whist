@@ -2,9 +2,17 @@
 
 ## Pe scurt
 
-Observațiile pe Android API 28 identifică APK-ul semnat Whist Lab 0.34.0. AND-02 rămâne deschis până la verificările rămase pe profilul înalt și la calificarea matricei AutoGame pe profilul compact.
+Candidatul Whist Lab 0.34.0, semnat TEST, a fost verificat pe Android API 28. AND-02 rămâne deschis pentru combinațiile compacte și observațiile pe profilul înalt încă de calificat.
 
-## Observații native
+## Poziția locurilor și comenzile AutoGame
+
+- La cinci locuri, EN și text 100% pe profilul 720×1280 px la 360 dpi, toate cele cinci dreptunghiuri au rămas fixe între licitare și jocul manual în aceeași mână. Prima carte legală a fost vizibilă integral la 142×261 px. [Licitare](evidence/seat-lock-five-en-100/returned-manual-bid.png) · [Joc manual](evidence/seat-lock-five-en-100/manual-play.png)
+- Un diagnostic separat a menținut tura de licitare a omului pe Android. AutoGame a dezactivat toate alegerile și butonul de confirmare. Două apăsări, pe o alegere și pe buton, au lăsat licitația nepusă. [Comenzi blocate](evidence/seat-lock-five-en-100/bid-lock-active.png) · [Ierarhie după apăsări](evidence/seat-lock-five-en-100/bid-lock-after-taps.xml) În jocul normal, ierarhia îl arată pe You la rând în AutoGame, cu o carte care nu acceptă apăsări. Captura sincronizată PNG și XML a acelei ture rămâne deschisă. [Ierarhie joc](evidence/seat-lock-five-en-100/auto-human-play-hierarchy.xml)
+- AutoGame a terminat mâna și a afișat scorul fără insignă de tură. La mâna următoare licitarea manuală era activă, iar AutoGame era debifat. [Scor](evidence/seat-lock-five-en-100/auto-score.xml) · [Revenirea la licitare](evidence/seat-lock-five-en-100/returned-manual-bid.xml)
+- În verificarea Down & Up cu zece cărți, titlul a derulat odată cu masa, iar locurile de sus au rămas integral vizibile. Două locuri de sus au avut o diferență verticală de un pixel între licitare și joc. [Joc cu zece cărți](evidence/seat-lock-five-en-100/dense-manual-play.png)
+- Candidatul final a fost compilat Maven offline cu cache-ul comun și fără copii private ale JAR-urilor terțe. Referința la patru locuri pe primul candidat a citit direct 26 de JAR-uri și s-a întrerupt când Android și-a repornit serviciile. [Recipisa candidatului](receipt-seat-lock.json)
+
+## Observații native pe versiunea publicată 0.34.0
 
 | Verificare | Profil | Rezultat | Dovezi |
 |---|---|---|---|
