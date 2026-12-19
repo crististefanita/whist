@@ -12,7 +12,7 @@ The selection of data for analysis has distinct mechanisms with explicit status:
 |---|---|
 | Active corpus | [whist-active-corpus](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs): trace re-scoring, protected origins, rarity-weighted coverage and exchanges with strict progress in the declared budget. |
 | Diagnostic examples | [whist-casebook](../../whist-lab-app/ai-lab/tools/corpus/whist-casebook.mjs): selects family gains and regressions, plus contract errors by hand size; the chosen games extract the first eligible observations of the actor by size and type of decision. |
-| Sub-set by category | Extension contract without generic selection qualified in the project; requires a parent manifest, explicit criteria and [separate acceptance](../feedback/ATF_Ai.md). |
+| Sub-set by category | The [focus selector](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus-focus.mjs) verifies a subset of a declared development manifest, enforces minimum coverage per lesson and checks it against the evaluation registry. |
 
 ```mermaid
 flowchart LR
@@ -29,6 +29,22 @@ flowchart LR
 - Both preserve provenance; the categories and examples extracted are not code coverage and do not label an action as optimal.
 
 </details>
+
+## Select a subset by category
+
+Supply the SHA-256 of the parent `manifest.json`, the JSON criteria and a fresh output directory. The selector uses the four-player Romanian Whist seed namespace. Each criterion sets `lesson` and `minimumGames`, counted by distinct deal seeds and deduplicated traces.
+
+```text
+node whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs focus <active-folder> <manifest-sha256> <criteria.json> <fresh-output>
+```
+
+For example, `{"schemaVersion":1,"criteria":[{"lesson":"independent/2/exact/zero/void","minimumGames":1}]}` asks for one eligible deal matching that lesson.
+
+The selector reads the seed and player count from the sealed parent before opening any game. Regenerate older manifests that lack these fields with the [active corpus curator](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs).
+
+The selector verifies the development inventory and game bytes against the parent. It checks the shared evaluation registry and refuses reserved lots or insufficient coverage before publication. The output preserves selected game bytes and records the parent, criteria and registry hashes and the observed coverage.
+
+[Focus selector qualification](../../release/whist-focus-selection/README.md)
 
 ## Diagnostic categories
 

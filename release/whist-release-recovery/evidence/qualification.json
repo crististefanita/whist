@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_RAG_DELIVERY_RECOVERY_PARITY",
+  "id": "RAG-21",
+  "status": "PASS_SCOPED",
+  "host": {
+    "platform": "win32",
+    "architecture": "x64",
+    "systemRelease": "10.0.26300",
+    "systemVersion": "Windows 11 Enterprise Evaluation",
+    "logicalCpus": 4,
+    "node": "v24.24.0",
+    "sampleHostCount": 1
+  },
+  "source": {
+    "qualificationBaseline": "c947bba2d7496abba2b78f36d93474bf510f0b67",
+    "historicalProject": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+    "reviewedRomanianRef": "31fafaa6e40ce48b132571dae2443511e37aaa10",
+    "releaseVersion": "0.34.0",
+    "coordinatorFilesVerifiedIdentical": 10,
+    "runtime": {
+      "langGraphVersion": "1.7.7",
+      "integrity": "sha512-Ld4LddzssjOSQ5YCccRpToj220fY5OftDa/NRTgZpcJD+8OC5KN3hcy1E5/oZgO9CemH6SHB1Ni5HQGIeX2m1Q==",
+      "nodeVersion": "v24.24.0",
+      "packageLockSha256": "5aa1e4c800f116afddf377febbdcdbca321010a84d7af68fef229fb51c0adea0",
+      "dependencyInstall": "npm ci --offline --ignore-scripts --no-audit --no-fund",
+      "java": [
+        "openjdk 21.0.12.1 2026-08-18 LTS",
+        "OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)",
+        "OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)"
+      ]
+    }
+  },
+  "input": {
+    "filesVerified": 208,
+    "plan": {
+      "ready": {
+        "path": "dossier/artifacts/0.34.0/reports/qualification-plan.json",
+        "bytes": 1482,
+        "sha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62"
+      },
+      "blocked": {
+        "path": "blocked-plan.json",
+        "bytes": 1482,
+        "sha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532"
+      }
+    },
+    "retainedCanonicalExtent": {
+      "path": "dossier/artifacts/0.34.0/reports/component/atf-tests/component-report.html",
+      "bytes": 7221886,
+      "sha256": "bb41b0e77a3476fa41ad83e9ff70ec5b92b039fc9f0a92810aa53366f7a683f2"
+    },
+    "retainedNativeExtent": {
+      "path": "dossier/artifacts/0.34.0/reports/e2e/history-release-sanity/report.html",
+      "bytes": 3189937,
+      "sha256": "216eb8eb6845c0d72b07a57414c3a68af93b74c77940738bef2d7c620336f28d"
+    },
+    "retainedNativeJunit": {
+      "path": "e2e-history-release-sanity/junit/TEST-atf.android.e2e.release.WhistReleaseHomeE2eTest.xml",
+      "bytes": 17988,
+      "sha256": "06fa25d41768c87edead1f4b5ae58d11e94bd269deedd5c9f51a0dae6949c901"
+    },
+    "controlledPlanChange": {
+      "path": "/scope/candidateFingerprint",
+      "original": "3c58f14f8f5e7f81b09d359fb2cbf69798baad438eb83d74d8e86d26716c63d7",
+      "mutant": "eac9a4a34c65db658fe71ebdee330a95ff6ac86d48a1e03999f6adaff942b686"
+    },
+    "javaGateDependencies": [
+      {
+        "path": "com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.jar",
+        "bytes": 1649454,
+        "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+      },
+      {
+        "path": "com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar",
+        "bytes": 78492,
+        "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+      },
+      {
+        "path": "com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.jar",
+        "bytes": 581927,
+        "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+      }
+    ]
+  },
+  "scenarios": {
+    "ready": {
+      "verdict": "READY_FOR_HUMAN_REVIEW",
+      "semanticDigest": "f82285734dbcec42837ced93cc4f7c5bf82cbb7a80c2217e969706a9c1ee7255",
+      "normalizedFields": [
+        "evaluatedAtUtc",
+        "timing",
+        "writesOnly"
+      ],
+      "candidateSha256": "0cd87b2de7050bbd8afcf883b395cb5cbbefafef93416613333da906bbb53996",
+      "sourceSha256": "a286867e8d136368cde1b57d240a37a662053ec891f88a20fa2b0bf99f5c0eb7",
+      "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+      "planSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "blockingChecks": [],
+      "runs": [
+        {
+          "mode": "deterministic",
+          "runId": "0588b380-ba2f-49b0-84e3-4ddde2dcb541",
+          "exitCode": 0,
+          "receiptHashes": [
+            "11e93223dee646cc5b21fc6c7c43c59b58292dac875f4ac7aecab0b70faf268d",
+            "9355d6a5290a81f540d42d5eb339e39a13d66e78de75f16c7f7db570c0b34b60",
+            "4f50bec5b1f8446942ab098098be4da48429fb7c7bc2b500951d0d41172bb02a"
+          ],
+          "stageLogHashes": [
+            "5f6a41407c19ea4d7d1996d4c2fb6a38017a364981df29f7829c94e4909ca38e",
+            "46c3f762d144fc17a1b18cf0ce87aab48f5e1178f0817cc64ea6ccfc2aa48373",
+            "28c0666b2dfbb3323f9c85a35bb4ad8182c479aa816df1f0e9c179797dbd416b"
+          ],
+          "verdict": {
+            "path": "ready-paused-deterministic/verdict.json",
+            "bytes": 265886,
+            "sha256": "ebda42aba3817ef4ef386958ced05bc3dd8ec68d1f9da6cb7879913d06f4c7f0"
+          },
+          "reusedAtResume": [
+            "admit-evidence",
+            "evaluate"
+          ],
+          "resumedStages": [
+            "verify-verdict"
+          ],
+          "completeReplayDispatches": 0,
+          "completeReplayRetainedHashes": true,
+          "completionReceiptSha256": "654ccc6cc95379dd4316d659e00942441cc7d1dbffce1709ebabeff6571b8070",
+          "resumeTiming": {
+            "wrapperMs": 28794.2798,
+            "workerMs": 22553.9116,
+            "inputAdmissionMs": 11203.073400000001,
+            "remainderMs": 11350.838199999998
+          },
+          "verifyVerdictMs": 11279.046
+        },
+        {
+          "mode": "langgraph",
+          "runId": "795e0ce4-75a9-42c1-9d6a-f7be1974d537",
+          "exitCode": 0,
+          "receiptHashes": [
+            "1934126ecc48538f17e8207176973dffa7c70934d449cefc638d1be17f4a023f",
+            "3023cfe99feae8ffe1efab6bd141502c7c022fced12f92f2413fdac32eec5e93",
+            "8ae4ce7ad55ab1a7cdc965c66abf1e27c7b926c0b6b5490dd44461ea48ca099d"
+          ],
+          "stageLogHashes": [
+            "5f6a41407c19ea4d7d1996d4c2fb6a38017a364981df29f7829c94e4909ca38e",
+            "be9592c119553d745ed724018dc4719de3bfb2610268de323d9d2b2dbe0e3ecf",
+            "84b303f538712244ace64cb8731efeb4fb9c7ba7ff6b50f092099845008f1626"
+          ],
+          "verdict": {
+            "path": "ready-paused-langgraph/verdict.json",
+            "bytes": 265884,
+            "sha256": "9ef2821fc66a8ec6c45b8f0726d993801dc26620b65e3d3483d9ac0156afb8dc"
+          },
+          "reusedAtResume": [
+            "admit-evidence",
+            "evaluate"
+          ],
+          "resumedStages": [
+            "verify-verdict"
+          ],
+          "completeReplayDispatches": 0,
+          "completeReplayRetainedHashes": true,
+          "completionReceiptSha256": "b8ac39ec0a7a383cff04fbd14ec658fb6143284cb875889b7416e05280a75c7c",
+          "resumeTiming": {
+            "wrapperMs": 16272.6828,
+            "workerMs": 14273.4393,
+            "inputAdmissionMs": 2961.6639999999998,
+            "remainderMs": 11311.775300000001
+          },
+          "verifyVerdictMs": 9010.363
+        }
+      ]
+    },
+    "blocked": {
+      "verdict": "BLOCKED",
+      "semanticDigest": "021c0f87f1b9dc3261a74513cd116354fe89355f4efe6b6c97afc6ce72724841",
+      "normalizedFields": [
+        "evaluatedAtUtc",
+        "timing",
+        "writesOnly"
+      ],
+      "candidateSha256": "0cd87b2de7050bbd8afcf883b395cb5cbbefafef93416613333da906bbb53996",
+      "sourceSha256": "a286867e8d136368cde1b57d240a37a662053ec891f88a20fa2b0bf99f5c0eb7",
+      "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+      "planSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532",
+      "blockingChecks": [
+        "DIFF_SCOPE"
+      ],
+      "runs": [
+        {
+          "mode": "deterministic",
+          "runId": "6cdb34f4-e3b5-40ec-af32-2b2187f76867",
+          "exitCode": 2,
+          "receiptHashes": [
+            "460f89637d081a73a0b2ae9916422def177e0b8a136524308c4a2f6e7994d2c3",
+            "b1cac7ce50033dd9425ae637a51c7bdc09e1e88b3a19ae3be16fbe864efd8b52",
+            "0407f8a912a2ba488c31adb7cc3baec3f340a912c66cbdaffea15d5924150fa9"
+          ],
+          "stageLogHashes": [
+            "db5a253baac344f07192072013170ecd283a652bf8a6152097470e511e59c3e7",
+            "cc726e09af15c6eb00747c380ab9697cd2675d8e1f0cddfb50985194f609730b",
+            "be78c195022928a98f2305d134cf5893c099b14a05b15007fd03f38588a7110c"
+          ],
+          "verdict": {
+            "path": "blocked-paused-deterministic/verdict.json",
+            "bytes": 266002,
+            "sha256": "e637f29039bc3ce0579a882d77d661f68d11cae6154c7bb5ed3cd46f90d804e1"
+          },
+          "reusedAtResume": [
+            "admit-evidence",
+            "evaluate"
+          ],
+          "resumedStages": [
+            "verify-verdict"
+          ],
+          "completeReplayDispatches": 0,
+          "completeReplayRetainedHashes": true,
+          "completionReceiptSha256": "c202d01adfb33343c5e3e36ab31fc837806d7b7ff23432d14ec2b73a7e87ab78",
+          "changedVerdictControl": {
+            "code": "RELEASE_RECOVERY_VERDICT_CHANGED",
+            "exitCode": 1,
+            "dispatched": 0
+          },
+          "resumeTiming": {
+            "wrapperMs": 12806.9628,
+            "workerMs": 10846.847199999998,
+            "inputAdmissionMs": 2663.428,
+            "remainderMs": 8183.419199999998
+          },
+          "verifyVerdictMs": 8136.5412
+        },
+        {
+          "mode": "langgraph",
+          "runId": "c41ff8d8-2658-489f-a5e8-dd05e8178a67",
+          "exitCode": 2,
+          "receiptHashes": [
+            "f519bfda8f9ef0723bf01532b7c4b8f1a2afd00496192a57f0d404f5058436d5",
+            "fb9d20700647b2c8d905bc88b2dabdfa39091e03d0377119cbb647545fcbb5fe",
+            "9b1ebe0a7f104fd051a03c262b9308350074ee7ba57c5c7211c9539fa74ad7b9"
+          ],
+          "stageLogHashes": [
+            "136e5feaf7cb09ff90130e38f8cad05e6fa5d9bde760c070dfdc1632b6ca8ed2",
+            "3cca3fe595bede094b7684c19f1e8c7a64093f79b5f9d95a8248539ac19a5213",
+            "6e21e7dc00843efe4334f6012c993f59d3b6fa2c1436d914239bb4d611514c9f"
+          ],
+          "verdict": {
+            "path": "blocked-paused-langgraph/verdict.json",
+            "bytes": 265997,
+            "sha256": "c4e098bddfacf04445b5accefe59781247d286a2be0379abff7dc3bfde55af16"
+          },
+          "reusedAtResume": [
+            "admit-evidence",
+            "evaluate"
+          ],
+          "resumedStages": [
+            "verify-verdict"
+          ],
+          "completeReplayDispatches": 0,
+          "completeReplayRetainedHashes": true,
+          "completionReceiptSha256": "472a598c11477a12107c0fb79ae12577c55c89fd66b1e513bcbe079b05accf15",
+          "changedVerdictControl": {
+            "code": "RELEASE_RECOVERY_VERDICT_CHANGED",
+            "exitCode": 1,
+            "dispatched": 0
+          },
+          "resumeTiming": {
+            "wrapperMs": 17315.6456,
+            "workerMs": 15209.282500000001,
+            "inputAdmissionMs": 5008.7078,
+            "remainderMs": 10200.574700000001
+          },
+          "verifyVerdictMs": 8439.7543
+        }
+      ]
+    }
+  },
+  "adoption": {
+    "status": "OPEN",
+    "observations": {
+      "ready": {
+        "recoveryImprovement": {
+          "graphWorkerMs": 14273.4393,
+          "deterministicWorkerMs": 22553.9116,
+          "workerPercent": 36.714129446175534,
+          "graphWrapperMs": 16272.6828,
+          "deterministicWrapperMs": 28794.2798,
+          "wrapperPercent": 43.48640454622518,
+          "sampleCountPerCoordinator": 1
+        },
+        "uninterruptedOverhead": null
+      },
+      "blocked": {
+        "recoveryImprovement": {
+          "graphWorkerMs": 15209.282500000001,
+          "deterministicWorkerMs": 10846.847199999998,
+          "workerPercent": -40.21846366564474,
+          "graphWrapperMs": 17315.6456,
+          "deterministicWrapperMs": 12806.9628,
+          "wrapperPercent": -35.20493399106305,
+          "sampleCountPerCoordinator": 1
+        },
+        "uninterruptedOverhead": null
+      }
+    },
+    "reasons": [
+      "Single Windows host",
+      "Historical prepublication dossier and controlled plan variation",
+      "Limited timing observations without representative host medians"
+    ],
+    "thresholds": {
+      "medianRecoveryImprovementMinimumPercent": 20,
+      "uninterruptedOverheadMaximumPercent": 5
+    },
+    "independentCurrentCheckoutLegacyBlock": [
+      "COMPONENT_SOURCE_BINDING"
+    ]
+  },
+  "rawReceipt": {
+    "path": "receipt.json",
+    "bytes": 24973,
+    "sha256": "db1a2131e4028634e96089c16c9b82f2855ec36d440c601de3b6ccdb7cae39e8"
+  }
+}

@@ -23,12 +23,10 @@ Track the remaining distribution and orchestration acceptance. See the [governan
 ## LangGraph shadow pilot
 
 - **RAG-21 · P2 · 84/100.** Qualify interruption boundaries and production adoption thresholds on representative hosts.
-- In 0.34.0, replay after evidence admission and verdict evaluation returned the original receipts with zero stage dispatches. [Replay receipt](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
 - Apply the acceptance matrix to the remaining delivery stages. [Execution flows](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
 
 | To close | Acceptance evidence |
 | --- | --- |
-| Coverage | Pair deterministic and graph runs on representative hosts and interruption points, with the same evidence for ready and blocked dossiers. |
-| Identity and parity | On representative hosts, corroborate the original report and JUnit identities, verdict agreement and zero repeated side effects. |
-| Stage receipts | A repeated sealed pause must return the same receipts and dispatch zero stages. Comparison on representative hosts remains open. |
+| Coverage | Extend paired runs beyond the Windows evaluation boundary to representative hosts and interruption points, using matching inputs for ready and blocked dossiers. |
+| Identity and parity | On the remaining host and interruption matrix, corroborate original report and JUnit identities, verdict agreement, and zero repeated stage dispatches or side effects. |
 | Performance | Measure input admission and stage execution separately on representative hosts. Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |

@@ -322,6 +322,8 @@ Keep the recovery receipt beside the selection summary. A stage receipt identifi
 
 A resumed LangGraph node can re-enter from its beginning. These thresholds apply to any coordinator of real commands. [LangGraph workflow reference](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 
+[0.34.0 sealed pause replay](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) · [Windows recovery parity evidence](../../../release/whist-release-recovery/README.md)
+
 [Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
 
 ## Maven preparation boundaries
