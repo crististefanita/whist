@@ -322,6 +322,8 @@ Păstrează proba de reluare lângă bilanțul selecției. O recipisă de etapă
 
 Un nod LangGraph reluat poate porni de la început. Aceste praguri se aplică oricărui coordonator al comenzilor reale. [Îndrumarul LangGraph pentru fluxuri](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 
+[Reluarea pauzelor sigilate în 0.34.0](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) · [Dovezile parității recuperării pe Windows](../../../release/whist-release-recovery/README.md)
+
 [Decizia deschisă și probele controlate](../../feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
 
 ## Limitele pregătirii Maven

@@ -12,7 +12,7 @@ Selecția datelor pentru analiză are mecanisme distincte, cu statut explicit:
 |---|---|
 | Corpus activ | [whist-active-corpus](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs): deduplicare a urmelor, origini protejate, acoperire ponderată prin raritate și schimburi cu progres strict, în bugetul declarat. |
 | Exemple de diagnostic | [whist-casebook](../../whist-lab-app/ai-lab/tools/corpus/whist-casebook.mjs): selectează câștiguri și regresii pe familie, plus erori de contract pe mărimea mâinii; din partidele alese extrage primele observații eligibile ale actorului după mărime și tipul deciziei. |
-| Subset focalizat după categorii | Contract de extindere, fără selector generic calificat în proiect; cere manifest părinte, criterii explicite și [acceptanță proprie](../feedback/ATF_Ai.md). |
+| Subset focalizat după categorii | [Selectorul focalizat](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus-focus.mjs) verifică un subset al manifestului de dezvoltare declarat, impune acoperirea minimă pentru fiecare lecție și consultă registrul de evaluare. |
 
 ```mermaid
 flowchart LR
@@ -29,6 +29,22 @@ flowchart LR
 - Ambele păstrează proveniența; categoriile și exemplele extrase nu sunt acoperire de cod și nu etichetează o acțiune drept optimă.
 
 </details>
+
+## Selectarea unui subset după categorii
+
+Furnizați SHA-256 pentru `manifest.json` părinte, criteriile JSON și un director de ieșire nou. Selectorul folosește spațiul de distribuții pentru Whist românesc la patru jucători. Fiecare criteriu declară `lesson` și `minimumGames`, calculate pe distribuții cu seed distinct și urme deduplicate.
+
+```text
+node whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs focus <active-folder> <manifest-sha256> <criteria.json> <fresh-output>
+```
+
+De exemplu, `{"schemaVersion":1,"criteria":[{"lesson":"independent/2/exact/zero/void","minimumGames":1}]}` cere o distribuție eligibilă pentru acea lecție.
+
+Selectorul citește seedul și numărul de jucători din manifestul părinte sigilat înainte să deschidă jocurile. Regenerați manifestele vechi care nu conțin aceste câmpuri cu [utilitarul pentru corpusul activ](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs).
+
+Selectorul verifică inventarul de dezvoltare și octeții jocurilor față de manifestul părinte. Consultă registrul comun de evaluare și refuză loturile rezervate sau acoperirea insuficientă înainte de publicare. Rezultatul păstrează octeții jocurilor selectate, hashurile pentru manifestul părinte, criterii și registru, precum și acoperirea măsurată.
+
+[Calificarea selectorului focalizat](../../release/whist-focus-selection/README.md)
 
 ## Categorii de diagnostic
 

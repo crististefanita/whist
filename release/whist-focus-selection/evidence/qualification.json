@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_CORPUS_FOCUS_QUALIFICATION",
+  "status": "PASS",
+  "source": {
+    "implementation": "2f33f1f925ae243ddbe0e4807c77dd4fed3c07d7",
+    "mainBase": "c947bba2d7496abba2b78f36d93474bf510f0b67",
+    "mainRoBase": "8726752c3751418df887b1f85bc5f7ffd57d1444",
+    "matchedCodeBlobs": {
+      "whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs": "4fb7d511c08f0322fadbfc562fd41d116553f355",
+      "whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs": "8de4d30b9e84fe1e14452bfd2944488c7750d8c7",
+      "whist-lab-app/ai-lab/tools/corpus/whist-corpus-focus.mjs": "4062adfcdca695f74118769172c6b50850612802",
+      "whist-lab-app/ai-lab/tools/corpus/whist-corpus-focus.test.mjs": "96bd496d37f212a42bf0e4f001aa4cbf40ab461d",
+      "whist-lab-app/ai-lab/tools/qualification/whist-evaluation-registry.mjs": "5da042f0ef6d29b4859e92953bec8f0d4d722e39"
+    }
+  },
+  "entryPoint": "whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs focus",
+  "components": [
+    {
+      "edition": "en",
+      "passed": 7,
+      "failed": 0,
+      "logSha256": "58224da2dc244816f55056843edb3d223c68b22d7465c60218c177043d27c76f"
+    },
+    {
+      "edition": "ro",
+      "passed": 7,
+      "failed": 0,
+      "logSha256": "47719629af7486dfe0e2109375c32ec734712364ae98398acaa91200767fbbd2"
+    }
+  ],
+  "commandLineQualification": {
+    "schemaVersion": 1,
+    "kind": "WHIST_CORPUS_FOCUS_CLI_QUALIFICATION",
+    "status": "PASS",
+    "sourceCommit": "2f33f1f925ae243ddbe0e4807c77dd4fed3c07d7",
+    "nodeVersion": "v24.24.0",
+    "parent": {
+      "path": "curated-parent/manifest.json",
+      "bytes": 32448,
+      "sha256": "f59b28e04947d525cc5a02923a42ff5ccf3f5bcb5f54e129f5b7ac61d5ad8093"
+    },
+    "criteria": {
+      "path": "criteria.json",
+      "bytes": 126,
+      "sha256": "91fa7223e67e0a74ba9367629b0485e000a176895357c6c1a80f8c4b8ab780aa"
+    },
+    "registryStateSeal": "bee14c731c85626f5755826fc1c31520efeea01d1bb09d84d47a499656245231",
+    "registryUnchanged": true,
+    "sourceGames": 3,
+    "selectedGames": 2,
+    "coverage": [
+      {
+        "lesson": "expert/2/two-voids/exact",
+        "minimumGames": 2,
+        "distinctSeeds": 2,
+        "gameIds": [
+          "generated-component-4-11",
+          "generated-component-4-12"
+        ]
+      }
+    ],
+    "preservedSources": [
+      {
+        "path": "selected/games/generated-component-4-11.json",
+        "bytes": 79921,
+        "sha256": "88b9799fb0e5ecc2496e9d6b499e2ccf4892adfb4c6079829c1aac979f1ec381"
+      },
+      {
+        "path": "selected/games/generated-component-4-12.json",
+        "bytes": 79982,
+        "sha256": "15ff0fa5dbb3dbb8e1d2a562dd9b488e08c550ac7cbea0548dfc7bb1cc413db0"
+      }
+    ],
+    "result": {
+      "path": "selected/manifest.json",
+      "bytes": 1390,
+      "sha256": "803671f46bef91cf586e036cfb5ef2a2c9465e4b4c82fdeb3fa036d518e37a3a"
+    },
+    "output": {
+      "path": "focus.stdout.log",
+      "bytes": 269,
+      "sha256": "4f44f077bd6e6c5a1741089407c060d40df3902613f18dde77647389492d843a"
+    },
+    "negative": {
+      "exit": 1,
+      "cause": "Development focus refuses a reserved evaluation lot",
+      "payloadWasAbsent": true,
+      "outputAbsent": true,
+      "diagnostic": {
+        "path": "reserved-refusal.stderr.log",
+        "bytes": 52,
+        "sha256": "d13a44a36beaffef1030c8ebc94acde3aa47b32f47129d34113fbca7efd92c76"
+      }
+    }
+  },
+  "relatedComponents": {
+    "passed": 32,
+    "log": {
+      "path": "related-tests.log",
+      "bytes": 4607,
+      "sha256": "cf7f0d383e1e699016f62e3871ce04befeb90b18798ff0a9ba32154b32c661ed"
+    }
+  },
+  "standardGradle": {
+    "task": ":ai-lab:testTools",
+    "offline": true,
+    "tests": 170,
+    "passed": 159,
+    "failed": 11,
+    "log": {
+      "path": "gradle-testTools.log",
+      "bytes": 42296,
+      "sha256": "6d9da960dfe48edec18ecff2594be1b3813aaefa95215325584b9f6c367add33"
+    }
+  },
+  "reproducedBaseline": [
+    {
+      "path": "known-baseline-collection-registry.log",
+      "bytes": 16583,
+      "sha256": "a56e4061de663b86989f88e6b8e5a399d77cbe64f083d79149ae02300edd13f7"
+    },
+    {
+      "path": "known-baseline-other-failures.log",
+      "bytes": 1271,
+      "sha256": "f4553ec9a50fe96a2eb10c282e712c1b7c76f413360faff4b39641a3a4f01dd2"
+    }
+  ],
+  "independentRetests": [
+    {
+      "correctedHarness": "External fixture added authentic launcher and pinned wrapper inputs plus required source staging files.",
+      "passes": 8,
+      "log": {
+        "path": "collection-registry-qualified-fixture.log",
+        "bytes": 991,
+        "sha256": "ffcf02f7f323f497825b84d0f69d02bb52e780d10f1fab3ad3360c5736212243"
+      }
+    },
+    {
+      "correctedHarness": "Exported the candidate with autocrlf=false and eol=lf to preserve sealed model bytes.",
+      "passes": 2,
+      "log": {
+        "path": "model-lf-bytes.log",
+        "bytes": 327,
+        "sha256": "b7d667c9f8f45fd217cfacb815196e6a12f126a5cc58b1bc19beffcbd7c21e2b"
+      }
+    },
+    {
+      "correctedHarness": "Started Node with --max-old-space-size=256 as declared by the workload profile.",
+      "passes": 1,
+      "log": {
+        "path": "explicit-heap-corpus-workload.log",
+        "bytes": 1022,
+        "sha256": "869982907a31651a98478aeaf150cfe521f7beb3df0b9c8ef0644f0cb5ff1294"
+      }
+    }
+  ]
+}
