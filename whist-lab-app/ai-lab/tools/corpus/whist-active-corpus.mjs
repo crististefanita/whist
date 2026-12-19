@@ -132,7 +132,8 @@ export async function curate(archive,output,options={},publication={}){
   const bytes=await fs.readFile(path.join(directory,name)),g=JSON.parse(bytes);
   check(g.partition==='development','Partition mismatch '+name);check(name===g.id+'.json','Filename identity mismatch');
   validateGame(g);
-  entries.push({id:g.id,file:'games/development/'+name,sha256:hash(bytes),bytes:bytes.length,traceHash:traceHash(g),lessons:lessons(g)});
+  entries.push({id:g.id,file:'games/development/'+name,sha256:hash(bytes),bytes:bytes.length,seed:g.seed,
+   players:g.rules.players,traceHash:traceHash(g),lessons:lessons(g)});
   if(entries.length%250===0)console.log('Validated development archive: '+entries.length);
  }
  const selection=selectGames(entries,options),active=[];
@@ -149,13 +150,16 @@ export async function curate(archive,output,options={},publication={}){
  return manifest;
  },{...publication,forbiddenRoots:[archive]});
 }
-export async function loadActiveGame(folder,manifest,entry){
+export async function readActiveGame(folder,manifest,entry){
  check(manifest.schemaVersion===1&&manifest.partition==='development','Development active manifest required');
  check(manifest.games.length===manifest.activeGames,'Active inventory count mismatch');
  check(manifest.games.some(e=>e.id===entry.id&&e.sha256===entry.sha256&&e.file===entry.file),'Game absent from active manifest');
  check(entry.file==='games/'+entry.id+'.json'&&/^[a-zA-Z0-9_.-]+$/.test(entry.id),'Unsafe active game path');
  const bytes=await fs.readFile(path.join(folder,entry.file));check(hash(bytes)===entry.sha256,'Active game hash mismatch');
- const game=JSON.parse(bytes);check(game.id===entry.id&&game.partition==='development','Active identity/partition mismatch');validateGame(game);return game;
+ const game=JSON.parse(bytes);check(game.id===entry.id&&game.partition==='development','Active identity/partition mismatch');return {game,bytes};
+}
+export async function loadActiveGame(folder,manifest,entry){
+ const {game}=await readActiveGame(folder,manifest,entry);validateGame(game);return game;
 }
 export async function resolveActivePointer(pointerFile){
  const pointer=JSON.parse(await fs.readFile(pointerFile));check(pointer.schemaVersion===1&&pointer.partition==='development','Development active pointer required');
