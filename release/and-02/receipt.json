@@ -325,9 +325,9 @@
       "score": {
         "xml": "evidence/tall-6-en/manual-score.xml",
         "png": "evidence/tall-6-en/manual-score.png",
-        "hierarchyStartedUtc": "2026-12-19T17:38:16.1329299+00:00",
-        "hierarchyCapturedUtc": "2026-12-19T17:38:18.9452303+00:00",
-        "captureCompletedUtc": "2026-12-19T17:38:20.2066915+00:00",
+        "hierarchyStartedUtc": "2026-12-19T19:38:16.1329299+02:00",
+        "hierarchyCapturedUtc": "2026-12-19T19:38:18.9452303+02:00",
+        "captureCompletedUtc": "2026-12-19T19:38:20.2066915+02:00",
         "pngRasterPixels": {
           "width": 1080,
           "height": 1920
@@ -718,9 +718,9 @@
               "width": 1080,
               "height": 1920
             },
-            "hierarchyStartedUtc": "2026-12-19T17:39:22.0660844+00:00",
-            "hierarchyCapturedUtc": "2026-12-19T17:39:23.5571827+00:00",
-            "captureCompletedUtc": "2026-12-19T17:39:24.6189220+00:00"
+            "hierarchyStartedUtc": "2026-12-19T19:39:22.0660844+02:00",
+            "hierarchyCapturedUtc": "2026-12-19T19:39:23.5571827+02:00",
+            "captureCompletedUtc": "2026-12-19T19:39:24.618922+02:00"
           },
           "play": {
             "xml": "evidence/compact-5-en-full/manual-play.xml",
@@ -729,9 +729,9 @@
               "width": 1080,
               "height": 1920
             },
-            "hierarchyStartedUtc": "2026-12-19T17:40:10.9505172+00:00",
-            "hierarchyCapturedUtc": "2026-12-19T17:40:12.4350112+00:00",
-            "captureCompletedUtc": "2026-12-19T17:40:15.9104956+00:00"
+            "hierarchyStartedUtc": "2026-12-19T19:40:10.9505172+02:00",
+            "hierarchyCapturedUtc": "2026-12-19T19:40:12.4350112+02:00",
+            "captureCompletedUtc": "2026-12-19T19:40:15.9104956+02:00"
           }
         }
       },
@@ -742,9 +742,9 @@
           "width": 1080,
           "height": 1920
         },
-        "hierarchyStartedUtc": "2026-12-19T17:39:47.8249409+00:00",
-        "hierarchyCapturedUtc": "2026-12-19T17:39:49.2793333+00:00",
-        "captureCompletedUtc": "2026-12-19T17:39:50.8101767+00:00"
+        "hierarchyStartedUtc": "2026-12-19T19:39:47.8249409+02:00",
+        "hierarchyCapturedUtc": "2026-12-19T19:39:49.2793333+02:00",
+        "captureCompletedUtc": "2026-12-19T19:39:50.8101767+02:00"
       }
     },
     {
@@ -827,9 +827,9 @@
           "width": 1080,
           "height": 1920
         },
-        "hierarchyStartedUtc": "2026-12-19T17:41:16.8985190+00:00",
-        "hierarchyCapturedUtc": "2026-12-19T17:41:18.2772076+00:00",
-        "captureCompletedUtc": "2026-12-19T17:41:19.5405550+00:00"
+        "hierarchyStartedUtc": "2026-12-19T19:41:16.898519+02:00",
+        "hierarchyCapturedUtc": "2026-12-19T19:41:18.2772076+02:00",
+        "captureCompletedUtc": "2026-12-19T19:41:19.540555+02:00"
       }
     },
     {
@@ -996,13 +996,22 @@
       "privateThirdPartyJars": 0,
       "sha256Before": "2c691f9329dafab514d28627beaef949eb19e48979600607ae16644d71746b3d",
       "sha256After": "2c691f9329dafab514d28627beaef949eb19e48979600607ae16644d71746b3d"
+    },
+    "warmedRetry": {
+      "androidOutcome": "HOST_SESSION_INTERRUPTED",
+      "lastObservedStages": [
+        "MANUAL_SCORE",
+        "AUTOGAME_BIDDING"
+      ],
+      "cleanup": "PASS"
     }
   },
   "completeness": {
     "tallThreeSeatVisualSynchronization": "OPEN",
     "tallSixSeatActorChanges": "OPEN",
     "remainingTallRomanianObservations": "OPEN",
-    "compactAutoGameActorAndSeatMatrix": "OPEN"
+    "compactAutoGameActorAndSeatMatrix": "OPEN",
+    "compactAutoGameNormalText": "OPEN_ANDROID_FRAMEWORK_INTERRUPTION"
   },
   "originalArchive": {
     "runReceipt": {
@@ -1179,6 +1188,41 @@
       "path": "native-focused-remaining130/data-isolation-ready.json",
       "bytes": 1703,
       "sha256": "9c9eaf77a85c9bb703edeacd034123e40ac0a27a4db4d168f55b5e9fe6872fb3"
+    },
+    "remaining130RunReceipt": {
+      "path": "native-focused-remaining130/receipt.json",
+      "bytes": 1609,
+      "sha256": "66afbed3119c5f0c58e537ec298f990a411a2bf0a67df2a93a84231ace26a3b1"
+    },
+    "compact130CompleteComparison": {
+      "path": "analysis-compact-130-complete/aggregate.json",
+      "bytes": 72266,
+      "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+    },
+    "mavenWarmedInterruption": {
+      "path": "maven-native-auto-02/host-interruption.json",
+      "bytes": 251,
+      "sha256": "d77db175fb71fba9787f1fcde0d5ec8d46dc4138ce76767bfddb3027cdc0edfa"
+    },
+    "mavenWarmedCleanup": {
+      "path": "maven-native-auto-02/data-isolation-cleanup.json",
+      "bytes": 548,
+      "sha256": "674d5eddbb0ab522e489d1d62450add7bbfc8bfde1ef6872b4f9e0b665cd15a8"
+    },
+    "mavenWarmedBidding": {
+      "path": "maven-native-auto-02/android-artifacts/signed-release-auto-game/auto-bidding-6.xml",
+      "bytes": 18529,
+      "sha256": "8b6b084523ce153abc552453234630d7c3a41e78268b3ebba63fb74328546d39"
+    },
+    "font100Interruption": {
+      "path": "native-focused-normal100/android-framework-interruption.json",
+      "bytes": 1250,
+      "sha256": "b3032193f3244d2ead622463af5bdbc642f7fc530d66d70090841db75e416aa6"
+    },
+    "font100Cleanup": {
+      "path": "native-focused-normal100/data-isolation-cleanup.json",
+      "bytes": 548,
+      "sha256": "77428e3e64f244c4b76a17556281849b90d9e2d9023046bd0336febd1ef9a377"
     }
   },
   "files": [
@@ -1591,6 +1635,1718 @@
       "path": "evidence/compact-5-ro-full/auto-score.png",
       "bytes": 221727,
       "sha256": "46a2fcde250228af35a71c557249f6faae8e719e5512d03fd45ff1cebf6ed536"
+    }
+  ],
+  "compactMatrix": [
+    {
+      "seatCount": 3,
+      "language": "EN",
+      "fontScale": 1.3,
+      "manualCardHeightsPx": [
+        261
+      ],
+      "waitingCardHeightsPx": [
+        117
+      ],
+      "verticalSeatShiftsPx": [
+        -144
+      ],
+      "activeHuman": "HIERARCHY_ONLY",
+      "collection": "FULL_RASTER_AND_HIERARCHY",
+      "score": "NO_BADGE",
+      "manualReturn": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+      "sources": [
+        {
+          "run": "native-focused-remaining130",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": true,
+          "activeHuman": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "collection": {
+            "scope": "FULL_RASTER_AND_HIERARCHY",
+            "frames": [
+              {
+                "frame": "005",
+                "pngUptimeMs": 33103811,
+                "visibleFaces": 3,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-remaining130/compact-3-EN/auto-enable-action-samples/005-after.xml",
+                    "bytes": 10081,
+                    "sha256": "2c3e4ab1ad52bdc25ee98223058165c7293880605c7db707fb1836d4d3d2682e"
+                  },
+                  "xml": {
+                    "path": "native-focused-remaining130/compact-3-EN/auto-enable-action-samples/005.xml",
+                    "bytes": 10081,
+                    "sha256": "91b81dd4c28bef16cd421a8b522795c39e51f2795b05c0a5571332889e4c656e"
+                  },
+                  "png": {
+                    "path": "native-focused-remaining130/compact-3-EN/auto-enable-action-samples/005.png",
+                    "bytes": 213511,
+                    "sha256": "1656a751cfe34d5bfa2a0fc3bb3569da27ba6c82b630c18d304c5fb077968962"
+                  }
+                }
+              }
+            ]
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-3-EN/auto-score.xml",
+              "bytes": 7606,
+              "sha256": "603340fce954353f95669bb1515c3c75d04cb015db028afe7884b4900dda831f"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-3-EN/auto-score.png",
+              "bytes": 234566,
+              "sha256": "5204fcc47a2eff72a6ac7b23487af185e7b92bc139bdff75a6600f002754225e"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-3-EN/returned-manual-bid.xml",
+              "bytes": 9570,
+              "sha256": "43e6668f09919be9a4eae7035795a9c97e8ada46b0f5568dbe6b4a63244d40cf"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-3-EN/returned-manual-bid.png",
+              "bytes": 221152,
+              "sha256": "b438d20c18d8180efb3e0daa32922c9b0aebf18397397bbc15a44bfd013f7103"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Iris",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Ana",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "You",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-remaining130/compact-3-EN/observation.json",
+              "bytes": 4022,
+              "sha256": "a7aba62856a58f41d4e5dfd558373636489841aaaefdd3cbcac9e702f2570d50"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-remaining130-compact-3-EN/semantics.json",
+              "bytes": 8836,
+              "sha256": "e8e354e70b015d6a59b83bb54a15001e635847e99e9800ccae19ef9f25bc529c"
+            },
+            "apkReadiness": {
+              "path": "native-focused-remaining130/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "9c9eaf77a85c9bb703edeacd034123e40ac0a27a4db4d168f55b5e9fe6872fb3"
+            },
+            "runReceipt": {
+              "path": "native-focused-remaining130/receipt.json",
+              "bytes": 1609,
+              "sha256": "66afbed3119c5f0c58e537ec298f990a411a2bf0a67df2a93a84231ace26a3b1"
+            }
+          }
+        },
+        {
+          "run": "native-focused-first",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": false,
+          "activeHuman": {
+            "scope": "HIERARCHY_ONLY",
+            "frames": [
+              {
+                "frame": "004",
+                "pngUptimeMs": 32148397,
+                "visibleFaces": null,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-first/compact-3-EN/auto-enable-action-samples/004-after.xml",
+                    "bytes": 9908,
+                    "sha256": "6bd66138972bea5c17b127802e793762bc594443c1c34a71c25993491a96c757"
+                  },
+                  "xml": {
+                    "path": "native-focused-first/compact-3-EN/auto-enable-action-samples/004.xml",
+                    "bytes": 9908,
+                    "sha256": "c3c1d8d0357413a9a6ded92a001c0f979962e60ef4c643f86bea28e94a5abf90"
+                  },
+                  "png": {
+                    "path": "native-focused-first/compact-3-EN/auto-enable-action-samples/004.png",
+                    "bytes": 98246,
+                    "sha256": "0a13710964fef0a1b03545a4214163fb1a7f28f2839de1e739dfb1adee713ea7"
+                  }
+                }
+              }
+            ]
+          },
+          "collection": {
+            "scope": "HIERARCHY_ONLY",
+            "frames": [
+              {
+                "frame": "007",
+                "pngUptimeMs": 32149828,
+                "visibleFaces": null,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-first/compact-3-EN/auto-enable-action-samples/007-after.xml",
+                    "bytes": 10076,
+                    "sha256": "1ef2e7d85b3f7d64035df6109dcf196ff5c289d61bf4833b3521ade7c726b470"
+                  },
+                  "xml": {
+                    "path": "native-focused-first/compact-3-EN/auto-enable-action-samples/007.xml",
+                    "bytes": 10076,
+                    "sha256": "84b27146c18b5bd10bd05eb1fcf4d7edbe37fdae65e97fa3a781e08d8d57d5fd"
+                  },
+                  "png": {
+                    "path": "native-focused-first/compact-3-EN/auto-enable-action-samples/007.png",
+                    "bytes": 120012,
+                    "sha256": "0f01b3a13593e3f183d16ee0140575666322b0498cf3976ab009ffba000188cc"
+                  }
+                }
+              }
+            ]
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-first/compact-3-EN/auto-score.xml",
+              "bytes": 7604,
+              "sha256": "b39ed1762de754da134c5f0b7d92bc64c74ccb1ac272aea0b56d4980e021141d"
+            },
+            "png": {
+              "path": "native-focused-first/compact-3-EN/auto-score.png",
+              "bytes": 233247,
+              "sha256": "b1c98cb3c7b9e048838e32cc3c8bbf5406e9f621a38a60f4d68fb47c47f66cc6"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-first/compact-3-EN/returned-manual-bid.xml",
+              "bytes": 9975,
+              "sha256": "54493bcc49cc4e1f5cbd60a2e83c337651a6c42f1134855f1e54e61b8b2ec3f4"
+            },
+            "png": {
+              "path": "native-focused-first/compact-3-EN/returned-manual-bid.png",
+              "bytes": 221310,
+              "sha256": "90e34d2283c153e8c950dccae38064b2a1599c58c0993acaa7631462709bcd8f"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Teo",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Lia",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "You",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [
+            {
+              "frame": "004",
+              "heightPx": 117,
+              "bounds": "[289,1050][431,1167]",
+              "xml": {
+                "path": "native-focused-first/compact-3-EN/auto-enable-action-samples/004.xml",
+                "bytes": 9908,
+                "sha256": "c3c1d8d0357413a9a6ded92a001c0f979962e60ef4c643f86bea28e94a5abf90"
+              },
+              "afterXml": {
+                "path": "native-focused-first/compact-3-EN/auto-enable-action-samples/004-after.xml",
+                "bytes": 9908,
+                "sha256": "6bd66138972bea5c17b127802e793762bc594443c1c34a71c25993491a96c757"
+              }
+            }
+          ],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-first/compact-3-EN/observation.json",
+              "bytes": 4019,
+              "sha256": "428f899a085fe5ff79f774e035f4fe97c5791bc3c40d7839c09c4919b06298e6"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-first-compact-3-EN/semantics.json",
+              "bytes": 17560,
+              "sha256": "b7f4f69be36fbf90231001f805eb62c203390530118c6303b9c4fbaa29c02e44"
+            },
+            "apkReadiness": {
+              "path": "native-focused-first/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "8c93e02900ca2c4d2f32d6de5d38b3ff596257f5ab665a2393f73fd0411aacfb"
+            },
+            "runReceipt": {
+              "path": "native-focused-first/receipt.json",
+              "bytes": 1480,
+              "sha256": "820f410677c7da30d983b0d3eae86935b3fcc42da28b67723ca75ea0966fe8b4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seatCount": 3,
+      "language": "RO",
+      "fontScale": 1.3,
+      "manualCardHeightsPx": [
+        261
+      ],
+      "waitingCardHeightsPx": [
+        49
+      ],
+      "verticalSeatShiftsPx": [
+        -212
+      ],
+      "activeHuman": "HIERARCHY_ONLY",
+      "collection": "FULL_RASTER_AND_HIERARCHY",
+      "score": "NO_BADGE",
+      "manualReturn": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+      "sources": [
+        {
+          "run": "native-focused-remaining130",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": true,
+          "activeHuman": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "collection": {
+            "scope": "FULL_RASTER_AND_HIERARCHY",
+            "frames": [
+              {
+                "frame": "005",
+                "pngUptimeMs": 33182187,
+                "visibleFaces": 3,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-remaining130/compact-3-RO/auto-enable-action-samples/005-after.xml",
+                    "bytes": 10165,
+                    "sha256": "6c7f2a8d5e67df8a54e797b180c23fd9708d821c23622d7e0255a06bc3f9d6aa"
+                  },
+                  "xml": {
+                    "path": "native-focused-remaining130/compact-3-RO/auto-enable-action-samples/005.xml",
+                    "bytes": 10165,
+                    "sha256": "d982fb7f7f5a3e2634e3a039130ae65a633a6650cbdad69894a6a9de2e73578d"
+                  },
+                  "png": {
+                    "path": "native-focused-remaining130/compact-3-RO/auto-enable-action-samples/005.png",
+                    "bytes": 223238,
+                    "sha256": "bcc43f9b9790f49dd718d4d790631bf37a01edf3750cf176afc0651351feea2c"
+                  }
+                }
+              }
+            ]
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-3-RO/auto-score.xml",
+              "bytes": 7762,
+              "sha256": "c1c6024d0703d5ca02a49ca9601d94c258eb23f8e90179ec040b467468b81311"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-3-RO/auto-score.png",
+              "bytes": 240148,
+              "sha256": "10f91618863c507824bf678f5234f18af6a632d4d8b1c0f570545dc41c0e61cb"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-3-RO/returned-manual-bid.xml",
+              "bytes": 16291,
+              "sha256": "ef42bf96e25d7ccf4c7849375ed22d73eefc4b9c0afa430ec61a4ce7d31f08de"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-3-RO/returned-manual-bid.png",
+              "bytes": 223069,
+              "sha256": "926fb25b22c12e71ba9802ad97839abf448fc99711f1fb1e6d3a4902397172c0"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Lia",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Paul",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Tu",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-remaining130/compact-3-RO/observation.json",
+              "bytes": 4041,
+              "sha256": "836939c6644b68bfa9bc8c22da2f5b133a5d9562eb5d0ed18be56d662d6bd239"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-remaining130-compact-3-RO/semantics.json",
+              "bytes": 8995,
+              "sha256": "b9e60c4ee7638805933b749c7b2519bff5b5794aa0524b706514cf949c564881"
+            },
+            "apkReadiness": {
+              "path": "native-focused-remaining130/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "9c9eaf77a85c9bb703edeacd034123e40ac0a27a4db4d168f55b5e9fe6872fb3"
+            },
+            "runReceipt": {
+              "path": "native-focused-remaining130/receipt.json",
+              "bytes": 1609,
+              "sha256": "66afbed3119c5f0c58e537ec298f990a411a2bf0a67df2a93a84231ace26a3b1"
+            }
+          }
+        },
+        {
+          "run": "native-focused-first",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": false,
+          "activeHuman": {
+            "scope": "HIERARCHY_ONLY",
+            "frames": [
+              {
+                "frame": "006",
+                "pngUptimeMs": 32216103,
+                "visibleFaces": null,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-first/compact-3-RO/auto-enable-action-samples/006-after.xml",
+                    "bytes": 10223,
+                    "sha256": "837cb353e23a34e1f41e2df7ae6c12fce0b4ee8885997a8feb23222ffac01b54"
+                  },
+                  "xml": {
+                    "path": "native-focused-first/compact-3-RO/auto-enable-action-samples/006.xml",
+                    "bytes": 10223,
+                    "sha256": "29a9189d3806324a3a6192560b6cdc6d80afd0be2c3622846c15ce5c6da04d6d"
+                  },
+                  "png": {
+                    "path": "native-focused-first/compact-3-RO/auto-enable-action-samples/006.png",
+                    "bytes": 121003,
+                    "sha256": "4438a39f1e57ea09c45b1728bf7fe9d57af26484debbbcf0848116892db7fbd5"
+                  }
+                }
+              }
+            ]
+          },
+          "collection": {
+            "scope": "HIERARCHY_ONLY",
+            "frames": [
+              {
+                "frame": "007",
+                "pngUptimeMs": 32216677,
+                "visibleFaces": null,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-first/compact-3-RO/auto-enable-action-samples/007-after.xml",
+                    "bytes": 10176,
+                    "sha256": "2d88f0dc5ef5236aa7d96e98470bcccdc3da255fcd621de4b922f077e29079db"
+                  },
+                  "xml": {
+                    "path": "native-focused-first/compact-3-RO/auto-enable-action-samples/007.xml",
+                    "bytes": 10176,
+                    "sha256": "78f12c5d214059f6d71529b3d49893f8516f3d8cdeb9f16f135d0100e058d8c1"
+                  },
+                  "png": {
+                    "path": "native-focused-first/compact-3-RO/auto-enable-action-samples/007.png",
+                    "bytes": 128417,
+                    "sha256": "af49274df24c8355e28c1c7d8468814684435578333c5121c920e89ce5326266"
+                  }
+                }
+              },
+              {
+                "frame": "008",
+                "pngUptimeMs": 32217884,
+                "visibleFaces": null,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-first/compact-3-RO/auto-enable-action-samples/008-after.xml",
+                    "bytes": 9008,
+                    "sha256": "a5215316300337c08c05df72a74660acc1c14f9f4df4856b0afe67c2a71d08ed"
+                  },
+                  "xml": {
+                    "path": "native-focused-first/compact-3-RO/auto-enable-action-samples/008.xml",
+                    "bytes": 9008,
+                    "sha256": "bbf1b5d78d676a36c6cbad5df752c5d9b9ba02b712006945b86fc13344da6109"
+                  },
+                  "png": {
+                    "path": "native-focused-first/compact-3-RO/auto-enable-action-samples/008.png",
+                    "bytes": 128689,
+                    "sha256": "353315bdf1af42ef5acadb746cd6cba09356f15e1b248f62fa48855c76fe585e"
+                  }
+                }
+              }
+            ]
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-first/compact-3-RO/auto-score.xml",
+              "bytes": 7768,
+              "sha256": "1b08cd27bf1fe7d51e2718cce895a57ae6223fbae898006043587c183776e7b5"
+            },
+            "png": {
+              "path": "native-focused-first/compact-3-RO/auto-score.png",
+              "bytes": 240016,
+              "sha256": "9f60902f4cbe22148821aea6f756e61423bb97db747850861bcbe80bc1858819"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-first/compact-3-RO/returned-manual-bid.xml",
+              "bytes": 16288,
+              "sha256": "a7801439f6bb37c8bf7410018f1a27554dd2795ffb54e64c6eae1d72fe0ecc64"
+            },
+            "png": {
+              "path": "native-focused-first/compact-3-RO/returned-manual-bid.png",
+              "bytes": 228748,
+              "sha256": "1732d2c140978ae65be0757a39abb48eea1d7d1469facbf4ffdf63969f0467a9"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Oana",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Dora",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Tu",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [
+            {
+              "frame": "006",
+              "heightPx": 49,
+              "bounds": "[289,1118][431,1167]",
+              "xml": {
+                "path": "native-focused-first/compact-3-RO/auto-enable-action-samples/006.xml",
+                "bytes": 10223,
+                "sha256": "29a9189d3806324a3a6192560b6cdc6d80afd0be2c3622846c15ce5c6da04d6d"
+              },
+              "afterXml": {
+                "path": "native-focused-first/compact-3-RO/auto-enable-action-samples/006-after.xml",
+                "bytes": 10223,
+                "sha256": "837cb353e23a34e1f41e2df7ae6c12fce0b4ee8885997a8feb23222ffac01b54"
+              }
+            }
+          ],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-first/compact-3-RO/observation.json",
+              "bytes": 4059,
+              "sha256": "94a12acb1a7bd9d843f9cba38ef4048a9156d05b07e40b0d52b071a55269cccc"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-first-compact-3-RO/semantics.json",
+              "bytes": 17046,
+              "sha256": "15b0625c69547d11e5b7871af8e734c2a001d5f0c6c92be65803a2610eac36bf"
+            },
+            "apkReadiness": {
+              "path": "native-focused-first/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "8c93e02900ca2c4d2f32d6de5d38b3ff596257f5ab665a2393f73fd0411aacfb"
+            },
+            "runReceipt": {
+              "path": "native-focused-first/receipt.json",
+              "bytes": 1480,
+              "sha256": "820f410677c7da30d983b0d3eae86935b3fcc42da28b67723ca75ea0966fe8b4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seatCount": 4,
+      "language": "EN",
+      "fontScale": 1.3,
+      "manualCardHeightsPx": [
+        261
+      ],
+      "waitingCardHeightsPx": [],
+      "verticalSeatShiftsPx": [
+        -144
+      ],
+      "activeHuman": "OPEN",
+      "collection": "FULL_RASTER_AND_HIERARCHY",
+      "score": "NO_BADGE",
+      "manualReturn": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+      "sources": [
+        {
+          "run": "native-focused-remaining130",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": true,
+          "activeHuman": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "collection": {
+            "scope": "FULL_RASTER_AND_HIERARCHY",
+            "frames": [
+              {
+                "frame": "006",
+                "pngUptimeMs": 33244122,
+                "visibleFaces": 4,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-remaining130/compact-4-EN/auto-enable-action-samples/006-after.xml",
+                    "bytes": 11853,
+                    "sha256": "2a61fdcbcdf506260d9417818497f4a859914eecde829514003ae4a3aa97aafa"
+                  },
+                  "xml": {
+                    "path": "native-focused-remaining130/compact-4-EN/auto-enable-action-samples/006.xml",
+                    "bytes": 11853,
+                    "sha256": "07b229f5b1b22f951166018f97e1c6e9c82ee1e4f82e5b81a0f34607cb0933f9"
+                  },
+                  "png": {
+                    "path": "native-focused-remaining130/compact-4-EN/auto-enable-action-samples/006.png",
+                    "bytes": 232730,
+                    "sha256": "251beb035d81e99c1f93234fc8275a4ea3a72e06e2d8312c4d008524e5f8bd28"
+                  }
+                }
+              }
+            ]
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-4-EN/auto-score.xml",
+              "bytes": 8740,
+              "sha256": "1087b7254d1120c73cf6a89a5c9c51652e578d22b0a133032dae0d8a87489d23"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-4-EN/auto-score.png",
+              "bytes": 219645,
+              "sha256": "ba58860c90ce721ba8b8b5b36e57a88e23b232cac7f97da98949784ebb9468d2"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-4-EN/returned-manual-bid.xml",
+              "bytes": 18514,
+              "sha256": "f0e5f4b0b60b73557bae4c5fe59044d574a445e179231cfba155baf2b2387e13"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-4-EN/returned-manual-bid.png",
+              "bytes": 234772,
+              "sha256": "4f868e03b27409d58159f4de72cdee92488ed1c06c8790846e0f1beab38ce089"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Lia",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Paul",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Nora",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "You",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-remaining130/compact-4-EN/observation.json",
+              "bytes": 4185,
+              "sha256": "7b0d36a36c1b68652acaff1bdca5fe4ab733e4492295dde45c0ac137ebaa8e15"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-remaining130-compact-4-EN/semantics.json",
+              "bytes": 9578,
+              "sha256": "ab7a459ebced9a39dd6dae6569f55e2e00a2c73d4f4e4828e4efc5e79c27a581"
+            },
+            "apkReadiness": {
+              "path": "native-focused-remaining130/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "9c9eaf77a85c9bb703edeacd034123e40ac0a27a4db4d168f55b5e9fe6872fb3"
+            },
+            "runReceipt": {
+              "path": "native-focused-remaining130/receipt.json",
+              "bytes": 1609,
+              "sha256": "66afbed3119c5f0c58e537ec298f990a411a2bf0a67df2a93a84231ace26a3b1"
+            }
+          }
+        },
+        {
+          "run": "native-focused-first",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": false,
+          "activeHuman": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "collection": {
+            "scope": "HIERARCHY_ONLY",
+            "frames": [
+              {
+                "frame": "007",
+                "pngUptimeMs": 32288581,
+                "visibleFaces": null,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-first/compact-4-EN/auto-enable-action-samples/007-after.xml",
+                    "bytes": 11841,
+                    "sha256": "cc77937522cac5a040957942a663e17d06bd0e670e5736a7ebd687d57f9da6c0"
+                  },
+                  "xml": {
+                    "path": "native-focused-first/compact-4-EN/auto-enable-action-samples/007.xml",
+                    "bytes": 11841,
+                    "sha256": "07bb340b713ac2ae2e77065d7fdb4e480f38ea7701ff70da392cde4ffd31bead"
+                  },
+                  "png": {
+                    "path": "native-focused-first/compact-4-EN/auto-enable-action-samples/007.png",
+                    "bytes": 137201,
+                    "sha256": "50039e80911d22842579ccb0dbed2a977439ad752d24dcd025c7733c9ee22da6"
+                  }
+                }
+              }
+            ]
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-first/compact-4-EN/auto-score.xml",
+              "bytes": 9147,
+              "sha256": "20b4b79fe79fb8795ec09e476249774997b25a244cef70b40d41c6aec2a92f49"
+            },
+            "png": {
+              "path": "native-focused-first/compact-4-EN/auto-score.png",
+              "bytes": 225233,
+              "sha256": "9e2fce69abe73aaf83840c7e19b76cbdf4ce2de018ec5e221f38840fad52db3a"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-first/compact-4-EN/returned-manual-bid.xml",
+              "bytes": 10523,
+              "sha256": "c4a8a6826a16341550664492d7b4ae9c7c4c49a8d88f01f14916d740fef3bd5f"
+            },
+            "png": {
+              "path": "native-focused-first/compact-4-EN/returned-manual-bid.png",
+              "bytes": 235688,
+              "sha256": "5cd3d0ddc5718fb4b62410cfcc2cde75b0634c457258ae106457892d09275e17"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Emil",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Luca",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Ana",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "You",
+              "deltaTopPx": -144,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-first/compact-4-EN/observation.json",
+              "bytes": 4193,
+              "sha256": "23310c4360ed5247cada792e0b3b9ead69665439868693261dae44c351bcbcb6"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-first-compact-4-EN/semantics.json",
+              "bytes": 18705,
+              "sha256": "7d4d8227e7bb668b6711e29ed699a993bbc1c4c166c19ef120b8e813c3987785"
+            },
+            "apkReadiness": {
+              "path": "native-focused-first/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "8c93e02900ca2c4d2f32d6de5d38b3ff596257f5ab665a2393f73fd0411aacfb"
+            },
+            "runReceipt": {
+              "path": "native-focused-first/receipt.json",
+              "bytes": 1480,
+              "sha256": "820f410677c7da30d983b0d3eae86935b3fcc42da28b67723ca75ea0966fe8b4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seatCount": 4,
+      "language": "RO",
+      "fontScale": 1.3,
+      "manualCardHeightsPx": [
+        261
+      ],
+      "waitingCardHeightsPx": [
+        49
+      ],
+      "verticalSeatShiftsPx": [
+        -212
+      ],
+      "activeHuman": "HIERARCHY_ONLY",
+      "collection": "HIERARCHY_ONLY",
+      "score": "NO_BADGE",
+      "manualReturn": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+      "sources": [
+        {
+          "run": "native-focused-first",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": false,
+          "activeHuman": {
+            "scope": "HIERARCHY_ONLY",
+            "frames": [
+              {
+                "frame": "004",
+                "pngUptimeMs": 32355422,
+                "visibleFaces": null,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-first/compact-4-RO/auto-enable-action-samples/004-after.xml",
+                    "bytes": 11395,
+                    "sha256": "4bf4b5112ec0177e50ac41a6355ffc77343f055fa84176c2ebba28216d8202fa"
+                  },
+                  "xml": {
+                    "path": "native-focused-first/compact-4-RO/auto-enable-action-samples/004.xml",
+                    "bytes": 11395,
+                    "sha256": "619de6e47b6941c94d3c4f1db54960fafb0e79e55ed2a7787849fd2436c2f55f"
+                  },
+                  "png": {
+                    "path": "native-focused-first/compact-4-RO/auto-enable-action-samples/004.png",
+                    "bytes": 125115,
+                    "sha256": "88a373ef33330fb7579ac360241bbba917a54e3026ac7aaf6e14f7fd367fb6c3"
+                  }
+                }
+              }
+            ]
+          },
+          "collection": {
+            "scope": "HIERARCHY_ONLY",
+            "frames": [
+              {
+                "frame": "007",
+                "pngUptimeMs": 32356745,
+                "visibleFaces": null,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-first/compact-4-RO/auto-enable-action-samples/007-after.xml",
+                    "bytes": 11946,
+                    "sha256": "b9224c2b06e535b801e8d88a61c7a516cf7904c53927db58e2ed8224e6687d4b"
+                  },
+                  "xml": {
+                    "path": "native-focused-first/compact-4-RO/auto-enable-action-samples/007.xml",
+                    "bytes": 11946,
+                    "sha256": "478952822fa061012a3eb08c88e13fba68fd20f806c4f12d1baf18af08005313"
+                  },
+                  "png": {
+                    "path": "native-focused-first/compact-4-RO/auto-enable-action-samples/007.png",
+                    "bytes": 143088,
+                    "sha256": "0c047f05a9d4f8f294444886e4a2ab1f5a7b5c4040c524eed66a2c1b75bd83a7"
+                  }
+                }
+              }
+            ]
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-first/compact-4-RO/auto-score.xml",
+              "bytes": 9126,
+              "sha256": "4ddb00bc3000db9becde42c46d256a5f9bfbe8abc26aeb65280aa9b68ec4286f"
+            },
+            "png": {
+              "path": "native-focused-first/compact-4-RO/auto-score.png",
+              "bytes": 232268,
+              "sha256": "8ec8077cc6c90352432702b1505447ebd6c37d7086a2ea1256ee0227b397a7df"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-first/compact-4-RO/returned-manual-bid.xml",
+              "bytes": 10278,
+              "sha256": "727dfefba5511739cc29bca89cc7ba71d5eb4a1971726dca919507f540635922"
+            },
+            "png": {
+              "path": "native-focused-first/compact-4-RO/returned-manual-bid.png",
+              "bytes": 242735,
+              "sha256": "be5f5b85b2535b894fedeaebbd3fd6090916454a21c603db51305bccec85515b"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Iris",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Teo",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Dinu",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Tu",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [
+            {
+              "frame": "004",
+              "heightPx": 49,
+              "bounds": "[289,1118][431,1167]",
+              "xml": {
+                "path": "native-focused-first/compact-4-RO/auto-enable-action-samples/004.xml",
+                "bytes": 11395,
+                "sha256": "619de6e47b6941c94d3c4f1db54960fafb0e79e55ed2a7787849fd2436c2f55f"
+              },
+              "afterXml": {
+                "path": "native-focused-first/compact-4-RO/auto-enable-action-samples/004-after.xml",
+                "bytes": 11395,
+                "sha256": "4bf4b5112ec0177e50ac41a6355ffc77343f055fa84176c2ebba28216d8202fa"
+              }
+            }
+          ],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-first/compact-4-RO/observation.json",
+              "bytes": 4204,
+              "sha256": "9b7c29c2a1e74e289b730fd6e306c6035f06057a8fcacfabfe5fd0a3b15e15c1"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-first-compact-4-RO/semantics.json",
+              "bytes": 19589,
+              "sha256": "0bd99ca5f2792db9dc074700f390e465a86277d3d8cd300b8c69ba8b23613084"
+            },
+            "apkReadiness": {
+              "path": "native-focused-first/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "8c93e02900ca2c4d2f32d6de5d38b3ff596257f5ab665a2393f73fd0411aacfb"
+            },
+            "runReceipt": {
+              "path": "native-focused-first/receipt.json",
+              "bytes": 1480,
+              "sha256": "820f410677c7da30d983b0d3eae86935b3fcc42da28b67723ca75ea0966fe8b4"
+            }
+          }
+        },
+        {
+          "run": "native-focused-remaining130",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": true,
+          "activeHuman": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "collection": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-4-RO/auto-score.xml",
+              "bytes": 8914,
+              "sha256": "87e5c998bbbd5723fd19725ffdd767e0a5ab26c05da6620697113452da63abff"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-4-RO/auto-score.png",
+              "bytes": 235322,
+              "sha256": "beded774b91a8490ddb2f27afdf0276949d3877668a217002796ee27b2fde539"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-4-RO/returned-manual-bid.xml",
+              "bytes": 17975,
+              "sha256": "10508ef82f7f09ee8b90cc20a3ede75cf88ac19ecc3eb0500b561a7ddc50ba55"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-4-RO/returned-manual-bid.png",
+              "bytes": 240825,
+              "sha256": "7e0ea31de5fbf6385e98b15633c50c3cd3411efdbabec231e321f62d5e05beaf"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Oana",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Eva",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Ion",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Tu",
+              "deltaTopPx": -212,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-remaining130/compact-4-RO/observation.json",
+              "bytes": 4202,
+              "sha256": "9320d768c1a2f7065348ae397fba88533d2e6299352e0215365e63a276fbd5c1"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-remaining130-compact-4-RO/semantics.json",
+              "bytes": 7216,
+              "sha256": "159f224206745fac5205d86b7f0f4a4ad5396cc4cb8c46cf66c2b47f7921db09"
+            },
+            "apkReadiness": {
+              "path": "native-focused-remaining130/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "9c9eaf77a85c9bb703edeacd034123e40ac0a27a4db4d168f55b5e9fe6872fb3"
+            },
+            "runReceipt": {
+              "path": "native-focused-remaining130/receipt.json",
+              "bytes": 1609,
+              "sha256": "66afbed3119c5f0c58e537ec298f990a411a2bf0a67df2a93a84231ace26a3b1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seatCount": 5,
+      "language": "EN",
+      "fontScale": 1.3,
+      "manualCardHeightsPx": [
+        261
+      ],
+      "waitingCardHeightsPx": [],
+      "verticalSeatShiftsPx": [
+        -148
+      ],
+      "activeHuman": "OPEN",
+      "collection": "FULL_RASTER_AND_HIERARCHY",
+      "score": "NO_BADGE",
+      "manualReturn": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+      "sources": [
+        {
+          "run": "native-focused-remaining130",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": true,
+          "activeHuman": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "collection": {
+            "scope": "FULL_RASTER_AND_HIERARCHY",
+            "frames": [
+              {
+                "frame": "005",
+                "pngUptimeMs": 32765712,
+                "visibleFaces": 5,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-remaining130/compact-5-EN/auto-enable-action-samples/005-after.xml",
+                    "bytes": 13638,
+                    "sha256": "dd6ddc5675e2e7c6e4ee5aec34fb13438a306375134bf54a2aabf7cd578dde0c"
+                  },
+                  "xml": {
+                    "path": "native-focused-remaining130/compact-5-EN/auto-enable-action-samples/005.xml",
+                    "bytes": 13638,
+                    "sha256": "3b27319e80cfb9a7ba738d483ec3c568aa2f0f77a3e01ae6823b2bbc510fb40e"
+                  },
+                  "png": {
+                    "path": "native-focused-remaining130/compact-5-EN/auto-enable-action-samples/005.png",
+                    "bytes": 260976,
+                    "sha256": "f9974b8f9abb98a26b9f50f28acfa032ba2737d8a56883c16132b9562e03f4ac"
+                  }
+                }
+              }
+            ]
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-5-EN/auto-score.xml",
+              "bytes": 9886,
+              "sha256": "e6b7c887221c32654381039a0e6e20d59d7cc2ac54cdc61075fd6d1d6e98c2f7"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-5-EN/auto-score.png",
+              "bytes": 223477,
+              "sha256": "d94199c2040a35b960d9b456c21497528d65aa7e0a2e574e4897c942300b75c5"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-5-EN/returned-manual-bid.xml",
+              "bytes": 11935,
+              "sha256": "83ab3fe652a331018b28e76272b006272b0c871aa3e779fb9b112e87245ffc46"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-5-EN/returned-manual-bid.png",
+              "bytes": 526590,
+              "sha256": "aea01dfecfbbc467ef7ac731e3dd322380bae36fd7c39a55d931dfb3f3784f54"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Mara",
+              "deltaTopPx": -148,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Dinu",
+              "deltaTopPx": -148,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Oana",
+              "deltaTopPx": -148,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "You",
+              "deltaTopPx": -148,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Vlad",
+              "deltaTopPx": -148,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-remaining130/compact-5-EN/observation.json",
+              "bytes": 4350,
+              "sha256": "f9364175f1078b2adfa755fcfa3c7bcc363a928e05dd8a00d7ddf95caf6c5b27"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-remaining130-compact-5-EN/semantics.json",
+              "bytes": 9928,
+              "sha256": "7b0e448ed37c863f2d444104a42d792e378c2fbc270e9bd76983d332ad2a5766"
+            },
+            "apkReadiness": {
+              "path": "native-focused-remaining130/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "9c9eaf77a85c9bb703edeacd034123e40ac0a27a4db4d168f55b5e9fe6872fb3"
+            },
+            "runReceipt": {
+              "path": "native-focused-remaining130/receipt.json",
+              "bytes": 1609,
+              "sha256": "66afbed3119c5f0c58e537ec298f990a411a2bf0a67df2a93a84231ace26a3b1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seatCount": 5,
+      "language": "RO",
+      "fontScale": 1.3,
+      "manualCardHeightsPx": [
+        261
+      ],
+      "waitingCardHeightsPx": [],
+      "verticalSeatShiftsPx": [
+        -216
+      ],
+      "activeHuman": "OPEN",
+      "collection": "FULL_RASTER_AND_HIERARCHY",
+      "score": "NO_BADGE",
+      "manualReturn": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+      "sources": [
+        {
+          "run": "native-focused-remaining130",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": true,
+          "activeHuman": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "collection": {
+            "scope": "FULL_RASTER_AND_HIERARCHY",
+            "frames": [
+              {
+                "frame": "006",
+                "pngUptimeMs": 32854576,
+                "visibleFaces": 5,
+                "files": {
+                  "afterXml": {
+                    "path": "native-focused-remaining130/compact-5-RO/auto-enable-action-samples/006-after.xml",
+                    "bytes": 13786,
+                    "sha256": "b99fe8ce4e033c80deada716c7d1545c652f02efe666e1bd0e176737aa32d92f"
+                  },
+                  "xml": {
+                    "path": "native-focused-remaining130/compact-5-RO/auto-enable-action-samples/006.xml",
+                    "bytes": 13786,
+                    "sha256": "8f278c5d3886bb5e7ae39d6cbf319f5dbc316711bd7c5ba21852f468c1626cb9"
+                  },
+                  "png": {
+                    "path": "native-focused-remaining130/compact-5-RO/auto-enable-action-samples/006.png",
+                    "bytes": 271350,
+                    "sha256": "6da5f47d378f486ba56c9bbf02e956ac179b05144b97ee6bbed8f8a80db70b9c"
+                  }
+                }
+              }
+            ]
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-5-RO/auto-score.xml",
+              "bytes": 10082,
+              "sha256": "5042fba809997be609d362d36e5d5af6a24b551fc158f99a3adb27b215b89d19"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-5-RO/auto-score.png",
+              "bytes": 221727,
+              "sha256": "46a2fcde250228af35a71c557249f6faae8e719e5512d03fd45ff1cebf6ed536"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-5-RO/returned-manual-bid.xml",
+              "bytes": 11073,
+              "sha256": "e49ea7c47d178bdaca61ecac04b418bee610171199326187b9271fca2c903751"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-5-RO/returned-manual-bid.png",
+              "bytes": 257202,
+              "sha256": "558a313ace64f1f37df6614476ba10743c572ba24e40c1ec9763266def270e2b"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Paul",
+              "deltaTopPx": -216,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Oana",
+              "deltaTopPx": -216,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Emil",
+              "deltaTopPx": -216,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Tu",
+              "deltaTopPx": -216,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Luca",
+              "deltaTopPx": -216,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-remaining130/compact-5-RO/observation.json",
+              "bytes": 4385,
+              "sha256": "748b4a7b156bf7c87677c131eb94205288f8662a9bc62ff0fa995638af359fa0"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-remaining130-compact-5-RO/semantics.json",
+              "bytes": 10356,
+              "sha256": "495cff0b83660cf4c362b485fd3c11fd5485e852e9bfe056a0cc34eca4640ec8"
+            },
+            "apkReadiness": {
+              "path": "native-focused-remaining130/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "9c9eaf77a85c9bb703edeacd034123e40ac0a27a4db4d168f55b5e9fe6872fb3"
+            },
+            "runReceipt": {
+              "path": "native-focused-remaining130/receipt.json",
+              "bytes": 1609,
+              "sha256": "66afbed3119c5f0c58e537ec298f990a411a2bf0a67df2a93a84231ace26a3b1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seatCount": 6,
+      "language": "EN",
+      "fontScale": 1.3,
+      "manualCardHeightsPx": [
+        261
+      ],
+      "waitingCardHeightsPx": [],
+      "verticalSeatShiftsPx": [
+        -148
+      ],
+      "activeHuman": "OPEN",
+      "collection": "OPEN",
+      "score": "NO_BADGE",
+      "manualReturn": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+      "sources": [
+        {
+          "run": "native-focused-remaining130",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": true,
+          "activeHuman": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "collection": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-6-EN/auto-score.xml",
+              "bytes": 11228,
+              "sha256": "07e2d7e56af0d919d7de495bd0a1d9ac9b39d2e5ccf3b867c7ad97f4d86b8f4a"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-6-EN/auto-score.png",
+              "bytes": 218068,
+              "sha256": "75fb1c64ae32b1cd2171ac394f248c73dc660f0f76bd41d639882d2d73fa72ed"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-6-EN/returned-manual-bid.xml",
+              "bytes": 21864,
+              "sha256": "fd4093487443446d9ea6ae85264a978a45ca868575a6e4844697b4404c6bb088"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-6-EN/returned-manual-bid.png",
+              "bytes": 265538,
+              "sha256": "620b5fb86ec27e95a42a04bc8c2f9a772f0edf82a407eec8f13bddad3b30301f"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Vlad",
+              "deltaTopPx": -148,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Lia",
+              "deltaTopPx": -148,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Toma",
+              "deltaTopPx": -148,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Oana",
+              "deltaTopPx": -148,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "You",
+              "deltaTopPx": -148,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Luca",
+              "deltaTopPx": -148,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-remaining130/compact-6-EN/observation.json",
+              "bytes": 4511,
+              "sha256": "71c401b0530cbe94133ba81c5a46390526cf70fe3118f02ecf95d8461060d03c"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-remaining130-compact-6-EN/semantics.json",
+              "bytes": 7125,
+              "sha256": "5b552c308d1cef035e2d7886fa1f70319faa7f79a509f5cc3a58b576964eb7d0"
+            },
+            "apkReadiness": {
+              "path": "native-focused-remaining130/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "9c9eaf77a85c9bb703edeacd034123e40ac0a27a4db4d168f55b5e9fe6872fb3"
+            },
+            "runReceipt": {
+              "path": "native-focused-remaining130/receipt.json",
+              "bytes": 1609,
+              "sha256": "66afbed3119c5f0c58e537ec298f990a411a2bf0a67df2a93a84231ace26a3b1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seatCount": 6,
+      "language": "RO",
+      "fontScale": 1.3,
+      "manualCardHeightsPx": [
+        261
+      ],
+      "waitingCardHeightsPx": [],
+      "verticalSeatShiftsPx": [
+        -216
+      ],
+      "activeHuman": "OPEN",
+      "collection": "OPEN",
+      "score": "NO_BADGE",
+      "manualReturn": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+      "sources": [
+        {
+          "run": "native-focused-remaining130",
+          "driverStatus": "CAPTURED",
+          "fullRasterInput": true,
+          "activeHuman": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "collection": {
+            "scope": "OPEN",
+            "frames": []
+          },
+          "score": {
+            "scope": "NO_BADGE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-6-RO/auto-score.xml",
+              "bytes": 11458,
+              "sha256": "726ef6b40a793035b800b33901adc5ee233ef648666ac0f4064bbb3e27267018"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-6-RO/auto-score.png",
+              "bytes": 216997,
+              "sha256": "137ef4f41825efda9e2dc706f7a9ef09e83a6da447b82ffdd48fc9d3e7785c2e"
+            }
+          },
+          "manualReturn": {
+            "scope": "MANUAL_BID_WITH_AUTOGAME_INACTIVE",
+            "xml": {
+              "path": "native-focused-remaining130/compact-6-RO/returned-manual-bid.xml",
+              "bytes": 21365,
+              "sha256": "baae14917f3d31b289a61610c11dd51d515d4c547f18bd990a2f0d55e1927e39"
+            },
+            "png": {
+              "path": "native-focused-remaining130/compact-6-RO/returned-manual-bid.png",
+              "bytes": 272984,
+              "sha256": "87f369f6bec846c17d915cb981da4a3228c4613d799aca1a03c7973bd14a1d05"
+            }
+          },
+          "seatDeltas": [
+            {
+              "seat": "Teo",
+              "deltaTopPx": -216,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Eva",
+              "deltaTopPx": -216,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Luca",
+              "deltaTopPx": -216,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Ion",
+              "deltaTopPx": -216,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Tu",
+              "deltaTopPx": -216,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            },
+            {
+              "seat": "Alex",
+              "deltaTopPx": -216,
+              "deltaX": 0,
+              "deltaWidth": 0,
+              "deltaHeight": 0
+            }
+          ],
+          "waitingCards": [],
+          "manualCardHeightsPx": [
+            261
+          ],
+          "archive": {
+            "aggregate": {
+              "path": "analysis-compact-130-complete/aggregate.json",
+              "bytes": 72266,
+              "sha256": "4067d405591787d96d870c8f08f89c417ec0b64b7d0174f382f5707f209d9829"
+            },
+            "observation": {
+              "path": "native-focused-remaining130/compact-6-RO/observation.json",
+              "bytes": 4527,
+              "sha256": "a9f2804516dce77464e1d9c07c7bdf9e483734bcc175d0a07bf54c27d6ec245b"
+            },
+            "semantics": {
+              "path": "analysis-compact-130-complete/native-focused-remaining130-compact-6-RO/semantics.json",
+              "bytes": 7091,
+              "sha256": "ac80347e2c210aed0f87a2a4f863a893cd4309729ec486ee860c89b506bfb0a9"
+            },
+            "apkReadiness": {
+              "path": "native-focused-remaining130/data-isolation-ready.json",
+              "bytes": 1703,
+              "sha256": "9c9eaf77a85c9bb703edeacd034123e40ac0a27a4db4d168f55b5e9fe6872fb3"
+            },
+            "runReceipt": {
+              "path": "native-focused-remaining130/receipt.json",
+              "bytes": 1609,
+              "sha256": "66afbed3119c5f0c58e537ec298f990a411a2bf0a67df2a93a84231ace26a3b1"
+            }
+          }
+        }
+      ]
     }
   ]
 }

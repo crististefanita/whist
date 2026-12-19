@@ -17,11 +17,32 @@ Observațiile pe Android API 28 identifică APK-ul semnat Whist Lab 0.34.0. AND-
 | Poziția celor cinci locuri la licitare și joc | 720×1280 px, 360 dpi, EN/RO, text la 130% | Toate cele cinci chenare s-au deplasat în sus cu 148 px în EN și 216 px în RO. Lățimea, înălțimea și poziția orizontală au rămas constante. Prima carte disponibilă pentru joc manual a rămas vizibilă integral la 142×261 px. | [Ierarhie licitare EN](evidence/compact-5-en-full/manual-bid.xml) · [Ierarhie joc EN](evidence/compact-5-en-full/manual-play.xml) · [Ierarhie licitare RO](evidence/compact-5-ro/manual-bid.xml) · [Ierarhie joc RO](evidence/compact-5-ro/manual-play.xml) |
 | Poziția celor șase locuri la licitare și joc | 720×1280 px, 360 dpi, EN/RO, text la 130% | Toate cele șase chenare s-au deplasat în sus cu 148 px în EN și 216 px în RO. Prima carte disponibilă pentru joc manual a măsurat 261 px în înălțime, iar insigna a lipsit la scor în ambele limbi. Cadrele tranzitorii AutoGame nu au avut ierarhii stabile pentru un verdict vizual. | [Recipisă tehnică](receipt.json) |
 
+## Matricea AutoGame pe profilul compact
+
+Profilul folosește 720×1280 px la 360 dpi. Înălțimea cărții este măsurată în ierarhie. PNG + XML indică acordul între rasterul complet și ierarhia stabilă din jurul capturii.
+
+| Locuri | Limbă | Text | Deplasare verticală (px) | Carte manuală / în așteptare (px) | Actor uman și blocarea comenzilor | Colectare | Scor și revenire |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | EN | 130% | −144 | 261 / 117 | XML | PNG + XML | Fără insignă, licitare manuală |
+| 3 | RO | 130% | −212 | 261 / 49 | XML | PNG + XML | Fără insignă, licitare manuală |
+| 4 | EN | 130% | −144 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
+| 4 | RO | 130% | −212 | 261 / 49 | XML | XML | Fără insignă, licitare manuală |
+| 5 | EN | 130% | −148 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
+| 5 | RO | 130% | −216 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
+| 6 | EN | 130% | −148 | 261 / — | Deschis | Deschis | Fără insignă, licitare manuală |
+| 6 | RO | 130% | −216 | 261 / — | Deschis | Deschis | Fără insignă, licitare manuală |
+
+Toate cele opt combinații au revenit la licitarea manuală după scorul AutoGame. În cinci combinații, rasterul complet și ierarhia stabilă confirmă lipsa insignei la colectare. Rămâne de surprins în aceeași captură rasterul complet și blocarea comenzilor când AutoGame joacă în locul omului.
+
+La text 100%, Android și-a repornit serviciile de sistem și a revenit la utilizatorul inițial. Utilizatorul temporar a fost eliminat, iar rularea nu a dat un verdict pentru matrice la această mărime a textului.
+
 ## Rularea Maven de referință
 
 Classpath-ul Maven offline a citit direct 26 de JAR-uri terțe din cache-ul comun și a scris zero copii private. Amprenta cache-ului a rămas aceeași.
 
-Interfața sistemului Android a încetat să răspundă în timpul testului AutoGame selectat la patru locuri. Testul a înregistrat o eroare și nu a stabilit verdictul pentru comportamentul aplicației.
+- Interfața sistemului Android a încetat să răspundă în testul AutoGame la patru locuri, iar Maven a înregistrat o eroare.
+- A doua încercare a ajuns la scorul manual și la licitarea AutoGame înainte să se întrerupă sesiunea gazdă.
+- Ambele încercări au păstrat utilizatorul Android inițial. Testul Maven a rămas fără verdict nativ.
 
 ## Dovezi păstrate
 
