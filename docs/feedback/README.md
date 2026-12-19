@@ -13,7 +13,7 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 | AND-02 | On the compact profile at five seats, the full 142×261 px card face is visible when the first manual turn opens and after a vertical swipe, in EN/RO at 130% text. A separate three-seat scenario reaches all 17 cards on both portrait profiles. | [Compact receipt](../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json) · [17-card scenario](../../artifacts/0.34.0/reports/e2e/responsive-ui-sanity/execution.json) |
 | RAG-21 | Replay after evidence admission and after verdict evaluation returned the original receipts and dispatched zero stages. | [Receipt](../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) |
 
-The AND-02 follow-up captured the complete tall five-seat trick in EN and measured compact seat shifts in both languages. Compact AutoGame and the remaining tall actor samples stay open. [Native evidence](../../release/and-02/README.md)
+The AND-02 follow-up captured the complete tall five-seat trick in EN and RO and measured compact seat shifts in both languages. Compact AutoGame and the remaining tall actor samples stay open. [Native evidence](../../release/and-02/README.md)
 
 [Android Display](platform/ATF_Android.md#display-launcher-staging) closed after the standard launcher compiled `PlayerNames` and passed the JVM component matrix in both editions.
 

@@ -9,6 +9,7 @@ The Android API 28 observations identify the signed Whist Lab 0.34.0 APK. AND-02
 | Check | Profile | Result | Evidence |
 |---|---|---|---|
 | Five-seat manual trick | 1080×2448 px, 440 dpi, EN, 130% text | The complete trick showed five distinct faces and no actor badge. Stable play samples showed the badge move from You to Mara, Dora and Luca. The score had no badge. | [Completed trick PNG](evidence/tall-5-en/005.png) · [Score PNG](evidence/tall-5-en/007.png) · [Sampling timeline](evidence/tall-5-en/timeline.tsv) |
+| Five-seat manual trick | 1080×2448 px, 440 dpi, RO, 130% text | The complete trick showed five distinct faces at fixed seats and no turn badge. The score had no badge. Earlier actor transitions in RO remain open. | [Completed trick PNG](evidence/tall-5-ro/005.png) · [Score PNG](evidence/tall-5-ro/manual-score.png) · [Sampling timeline](evidence/tall-5-ro/timeline.tsv) |
 | Three-seat manual play | 1080×2448 px, 440 dpi, EN, 130% text | The hierarchy showed You, Dinu and Toma at fixed seats. In one transition the PNG still showed the badge above You while the hierarchy marked Dinu. The complete trick showed three faces, and the score had no badge. | [Transition PNG](evidence/tall-3-en/002.png) · [Transition hierarchy](evidence/tall-3-en/002.xml) · [Completed trick PNG](evidence/tall-3-en/004.png) |
 | Six-seat manual play | 1080×2448 px, 440 dpi, EN, 130% text | The last manual turn showed five cards and the badge only on You. The complete trick showed six distinct faces and no badge, and the score had no badge. Earlier actor transitions remain open. | [Before the last card](evidence/tall-6-en/001.png) · [Completed trick PNG](evidence/tall-6-en/003.png) · [Score hierarchy](evidence/tall-6-en/manual-score.xml) |
 | Three-seat AutoGame controls | 720×1280 px, 360 dpi, EN, 130% text | The sampled hierarchy showed You as the active AutoGame actor and no enabled manual card. The score had no badge and manual bidding returned on the next hand. The PNG cropped the private hand, so complete visual acceptance stays open. | [Active hierarchy](evidence/compact-3-en/004.xml) · [Score hierarchy](evidence/compact-3-en/auto-score.xml) · [Returned manual bid](evidence/compact-3-en/returned-manual-bid.xml) |
@@ -23,6 +24,14 @@ Profiles use 720×1280 px at 360 dpi. Card heights are measured in the hierarchy
 
 | Seats | Language | Text | Seat ΔY (px) | Manual / waiting card (px) | Human actor and lock | Collection | Score and return |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | EN | 100% | −57 | 261 / — | Open | PNG + XML | No badge, manual bid |
+| 3 | RO | 100% | −57 | 261 / — | Open | PNG + XML | No badge, manual bid |
+| 4 | EN | 100% | −57 | 261 / — | Open | PNG + XML | No badge, manual bid |
+| 4 | RO | 100% | −57 | 261 / — | Open | PNG + XML | No badge, manual bid |
+| 5 | EN | 100% | — | — / — | Open | Open | Open |
+| 5 | RO | 100% | −61 | 261 / — | Open | PNG + XML | No badge, manual bid |
+| 6 | EN | 100% | −61 | 261 / — | Open | PNG + XML | No badge, manual bid |
+| 6 | RO | 100% | −61 | 261 / — | Open | PNG + XML | No badge, manual bid |
 | 3 | EN | 130% | −144 | 261 / 117 | XML | PNG + XML | No badge, manual bid |
 | 3 | RO | 130% | −212 | 261 / 49 | XML | PNG + XML | No badge, manual bid |
 | 4 | EN | 130% | −144 | 261 / — | Open | PNG + XML | No badge, manual bid |
@@ -32,17 +41,17 @@ Profiles use 720×1280 px at 360 dpi. Card heights are measured in the hierarchy
 | 6 | EN | 130% | −148 | 261 / — | Open | Open | No badge, manual bid |
 | 6 | RO | 130% | −216 | 261 / — | Open | Open | No badge, manual bid |
 
-All eight combinations returned to manual bidding after the AutoGame score. The full raster and stable hierarchy show no actor badge at collection in five combinations. The complete raster and disabled controls during the human AutoGame turn remain to be captured together.
-
-At 100% text, Android restarted its system framework and returned to the original user. The disposable user was removed and the run yielded no matrix verdict at this text size.
+- At 130% text, all eight combinations returned to manual bidding after the AutoGame score. The full raster and stable hierarchy show no actor badge at collection in five combinations. The complete raster and disabled controls during the human AutoGame turn remain to be captured together.
+- At 100% text, 7 of 8 combinations showed no actor badge at score and returned to manual bidding. PNG and stable XML confirmed 7 collections. At five seats in RO the seats moved up by 61 px. [PNG RO](evidence/compact-5-ro-100/007.png)
+- The five-seat EN run at 100% text lost the game window. The targeted retry could not capture the bid screen.
 
 ## Maven reference
 
-The offline Maven classpath read 26 third-party JARs directly from the shared cache and wrote zero private copies. The cache fingerprint stayed the same.
+On API 28 at 1080×1920 px, 440 dpi, the signed four-seat Maven test passed. AutoGame played only the current hand and returned control for the next manual bid. The offline classpath read 26 third-party JARs directly from the shared cache with zero private copies.
 
 - Android System UI stopped responding during the four-seat AutoGame test and Maven recorded an error.
 - The next attempt reached manual scoring and AutoGame bidding before the host session ended.
-- Both attempts preserved the original Android user. The Maven selector yielded no native verdict.
+- The disposable Android users were removed and the original user was preserved.
 
 ## Retained evidence
 

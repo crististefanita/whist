@@ -8,7 +8,7 @@ Qualify history and interface changes on the installed APK with a declared setup
 
 **Compact profile, 0.34.0.** The full card is visible at the first manual turn with five seats, EN/RO and 130% text. [Android receipt](../../../artifacts/0.34.0/reports/diagnostics/and-02/receipt.json)
 
-- **AND-02 follow-up.** On API 28, the five-seat EN run at 1080×2448 px, 440 dpi and 130% text showed all five trick faces. The sampled badge followed the active turn and disappeared on the complete trick and score. All eight compact combinations at 130% text moved the seats up from bidding to the first manual turn by 144–148 px in EN and 212–216 px in RO. [Native evidence](../../../release/and-02/README.md)
+- **AND-02 follow-up.** On API 28 at 1080×2448 px, 440 dpi and 130% text, both five-seat runs showed all five trick faces without a badge at collection or score. Stable EN samples showed the badge follow the active turn. All eight compact combinations at 130% text moved the seats up from bidding to the first manual turn by 144–148 px in EN and 212–216 px in RO. [Native evidence](../../../release/and-02/README.md)
 - At three seats on the tall profile in EN, the sampled hierarchy followed the active turn at fixed seats. One PNG still showed the previous badge while the surrounding hierarchy marked the new actor. Visual synchronization in that transition remains open.
 - At six seats on the tall profile in EN, the last manual actor had the sole badge. The completed trick showed six faces, and the badge was absent on the complete trick and score. Earlier actor transitions still need qualification.
 - At five seats on the compact profile at 130% text, the sampled AutoGame collections in EN and RO showed all five faces without a badge. Both scores had no badge. Active human turns and layout stability remain open in the matrix.
@@ -17,7 +17,7 @@ The display profiles guide holds geometry and text. The common interface registr
 
 | Priority | Remaining qualification | Closure criterion |
 |---|---|---|
-| P1 | Tall-profile actor changes | Recheck the three-seat badge transition, verify six-seat actor changes and complete the remaining RO observations. Keep the qualified five-seat EN trick evidence. |
+| P1 | Tall-profile actor changes | Recheck the three-seat badge transition, verify six-seat actor changes and complete the remaining RO observations. Keep the qualified five-seat EN and RO trick evidence. |
 | P1 | AutoGame actor and seat matrix | At 3–6 seats, in RO/EN and on the compact profile including enlarged text, only the current actor has a badge during bidding or play. AutoGame keeps the badge on the human seat while playing for it and locks manual controls. Collection and score have no actor badge. Seats stay fixed across phases and the card face and lift stay visible. |
 
 Components verify projection and geometry. To close the remaining native rows, keep the APK hash, original capture and hierarchy XML for the focused scenario on each profile. The fast AutoGame badge and enlarged-text matrix remain open.
