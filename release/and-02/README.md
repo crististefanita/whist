@@ -4,6 +4,25 @@
 
 Candidatul Whist Lab 0.34.0, semnat TEST, a fost verificat pe Android API 28. AND-02 rămâne deschis pentru combinațiile compacte și observațiile pe profilul înalt încă de calificat.
 
+<a id="five-seat-localized-autogame"></a>
+## AutoGame la cinci locuri în română și engleză
+
+Același APK 0.34.0 semnat TEST a fost verificat pe Android API 28. În fiecare scenariu, toate cele cinci chenare au păstrat aceleași coordonate între licitare și joc. PNG-ul fizic de 1080×1920 px și cele două ierarhii confirmă un singur actor, AutoGame bifat și cartea indisponibilă pentru joc manual. [Recipisa matricei](receipt-five-seat-matrix.json)
+
+| Profil compact | Actor | Carte manuală / în așteptare (px) | Interval XML și PNG | Dovezi |
+|---|---|---:|---:|---|
+| RO 100% | Tu | 261 / 261 | 236 ms | [PNG](evidence/five-seat-matrix/ro-100/auto-human-play.png) · [XML dinainte](evidence/five-seat-matrix/ro-100/auto-human-play-before.xml) · [XML de după](evidence/five-seat-matrix/ro-100/auto-human-play-after.xml) |
+| EN 130% | You | 261 / 183 | 333 ms | [PNG](evidence/five-seat-matrix/en-130/auto-human-play.png) · [XML dinainte](evidence/five-seat-matrix/en-130/auto-human-play-before.xml) · [XML de după](evidence/five-seat-matrix/en-130/auto-human-play-after.xml) |
+| RO 130% | Tu | 261 / 149 | 364 ms | [PNG](evidence/five-seat-matrix/ro-130/auto-human-play.png) · [XML dinainte](evidence/five-seat-matrix/ro-130/auto-human-play-before.xml) · [XML de după](evidence/five-seat-matrix/ro-130/auto-human-play-after.xml) |
+
+Pentru EN 130% și RO 130%, o derulare scurtă a adus controlul AutoGame în zona vizibilă după măsurarea locurilor la licitare și joc. Tabelul consemnează înălțimea vizibilă în fiecare ierarhie.
+
+Caseta AutoGame a fost decupată în EN 130% (37 px) și RO 130% (3 px). Starea bifată este confirmată de XML.
+
+Vizibilitatea integrală a cărții și a comenzii AutoGame în același cadru rămâne deschisă acolo unde tabelul consemnează o carte decupată.
+
+La scor, insigna a lipsit în toate cele trei probe, iar mâna următoare a revenit la licitare manuală. Cele 81 de teste offline au citit 26 de JAR-uri terțe direct din cache-ul comun.
+
 <a id="dense-seats-and-synchronized-autogame"></a>
 ## Locurile cu zece cărți și captura sincronizată AutoGame
 
@@ -33,7 +52,7 @@ Observațiile de mai jos provin de pe candidatul TEST anterior.
 | Joc manual la șase locuri | 1080×2448 px, 440 dpi, EN, text la 130% | Ultima tură manuală a afișat cinci cărți și insigna doar la You. Levata completă a afișat șase fețe distincte, iar la levata completă și la scor insigna a lipsit. Schimbările anterioare de actor rămân deschise. | [Înainte de ultima carte](evidence/tall-6-en/001.png) · [PNG levată completă](evidence/tall-6-en/003.png) · [Ierarhie scor](evidence/tall-6-en/manual-score.xml) |
 | Comenzile AutoGame la trei locuri | 720×1280 px, 360 dpi, EN, text la 130% | Ierarhia capturată îl indica pe You ca actor în AutoGame, cu toate cărțile manuale dezactivate. Scorul nu avea insignă, iar licitarea manuală a revenit la mâna următoare. PNG-ul a decupat mâna privată, iar acceptanța vizuală completă rămâne deschisă. | [Ierarhie AutoGame activ](evidence/compact-3-en/004.xml) · [Ierarhie scor](evidence/compact-3-en/auto-score.xml) · [Revenirea la licitare](evidence/compact-3-en/returned-manual-bid.xml) |
 | Înălțimea accesibilă a cărții în AutoGame | 720×1280 px, 360 dpi, EN/RO, text la 130% | Prima carte disponibilă pentru joc manual a măsurat 261 px în fiecare ierarhie. Când AutoGame juca în locul omului, cartea indisponibilă pentru atingere măsura 117 px la trei locuri în EN și 49 px la trei și patru locuri în RO. PNG-urile originale au decupat afișajul fizic. | [Trei locuri EN](evidence/compact-3-en/004.xml) · [Trei locuri RO](evidence/compact-3-ro/006.xml) · [Patru locuri RO](evidence/compact-4-ro/004.xml) |
-| Colectarea levatei în AutoGame la cinci locuri | 720×1280 px, 360 dpi, EN/RO, text la 130% | Levatele complete au afișat cinci fețe distincte, fără insignă. Insigna a lipsit și la scor în ambele limbi. Rămâne de surprins pe tot ecranul tura omului în timpul AutoGame. | [PNG colectare EN](evidence/compact-5-en-full/005.png) · [PNG colectare RO](evidence/compact-5-ro-full/006.png) |
+| Colectarea levatei în AutoGame la cinci locuri | 720×1280 px, 360 dpi, EN/RO, text la 130% | Levatele complete au afișat cinci fețe distincte, fără insignă. Insigna a lipsit și la scor în ambele limbi. În versiunea publicată, probele au surprins colectarea. | [PNG colectare EN](evidence/compact-5-en-full/005.png) · [PNG colectare RO](evidence/compact-5-ro-full/006.png) |
 | Poziția celor cinci locuri la licitare și joc | 720×1280 px, 360 dpi, EN/RO, text la 130% | Toate cele cinci chenare s-au deplasat în sus cu 148 px în EN și 216 px în RO. Lățimea, înălțimea și poziția orizontală au rămas constante. Prima carte disponibilă pentru joc manual a rămas vizibilă integral la 142×261 px. | [Ierarhie licitare EN](evidence/compact-5-en-full/manual-bid.xml) · [Ierarhie joc EN](evidence/compact-5-en-full/manual-play.xml) · [Ierarhie licitare RO](evidence/compact-5-ro/manual-bid.xml) · [Ierarhie joc RO](evidence/compact-5-ro/manual-play.xml) |
 | Poziția celor șase locuri la licitare și joc | 720×1280 px, 360 dpi, EN/RO, text la 130% | Toate cele șase chenare s-au deplasat în sus cu 148 px în EN și 216 px în RO. Prima carte disponibilă pentru joc manual a măsurat 261 px în înălțime, iar insigna a lipsit la scor în ambele limbi. Cadrele tranzitorii AutoGame nu au avut ierarhii stabile pentru un verdict vizual. | [Recipisă tehnică](receipt.json) |
 
@@ -48,19 +67,19 @@ Profilul folosește 720×1280 px la 360 dpi. Înălțimea cărții este măsurat
 | 4 | EN | 100% | −57 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
 | 4 | RO | 100% | −57 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
 | 5 | EN | 100% | 0 | 261 / 261 | [PNG + XML](#dense-seats-and-synchronized-autogame) | Deschis | Fără insignă, licitare manuală |
-| 5 | RO | 100% | −61 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
+| 5 | RO | 100% | 0 | 261 / 261 | [PNG + XML](#five-seat-localized-autogame) | PNG + XML | Fără insignă, licitare manuală |
 | 6 | EN | 100% | −61 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
 | 6 | RO | 100% | −61 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
 | 3 | EN | 130% | −144 | 261 / 117 | XML | PNG + XML | Fără insignă, licitare manuală |
 | 3 | RO | 130% | −212 | 261 / 49 | XML | PNG + XML | Fără insignă, licitare manuală |
 | 4 | EN | 130% | −144 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
 | 4 | RO | 130% | −212 | 261 / 49 | XML | XML | Fără insignă, licitare manuală |
-| 5 | EN | 130% | −148 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
-| 5 | RO | 130% | −216 | 261 / — | Deschis | PNG + XML | Fără insignă, licitare manuală |
+| 5 | EN | 130% | 0 | 261 / 183 | [PNG + XML](#five-seat-localized-autogame) | PNG + XML | Fără insignă, licitare manuală |
+| 5 | RO | 130% | 0 | 261 / 149 | [PNG + XML](#five-seat-localized-autogame) | PNG + XML | Fără insignă, licitare manuală |
 | 6 | EN | 130% | −148 | 261 / — | Deschis | Deschis | Fără insignă, licitare manuală |
 | 6 | RO | 130% | −216 | 261 / — | Deschis | Deschis | Fără insignă, licitare manuală |
 
-- La text 130%, toate cele opt combinații au revenit la licitarea manuală după scorul AutoGame. În cinci combinații, rasterul complet și ierarhia stabilă confirmă lipsa insignei la colectare. Rămâne de surprins în aceeași captură rasterul complet și blocarea comenzilor când AutoGame joacă în locul omului.
+- La text 130%, toate cele opt combinații au revenit la licitarea manuală după scorul AutoGame. În cinci combinații, rasterul complet și ierarhia stabilă confirmă lipsa insignei la colectare. Capturile actorului pentru candidatul TEST sunt consemnate în tabel.
 - În versiunea 0.34.0 publicată, la text 100%, în 7 din 8 combinații insigna a lipsit la scor și a revenit licitarea manuală. PNG-ul și ierarhia stabilă confirmă colectarea în 7 cazuri. La cinci locuri în RO, locurile s-au deplasat în sus cu 61 px. [PNG RO](evidence/compact-5-ro-100/007.png)
 - La cinci locuri în EN, cu text la 100%, captura versiunii 0.34.0 publicate a pierdut fereastra jocului. Rezultatul din tabel provine de pe candidatul TEST mai nou.
 

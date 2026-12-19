@@ -1,0 +1,9 @@
+focusOrdinal	observedMs	nativePath	class	text	contentDescription	enabled	clickable	bounds	checked
+1	45670038	0/0/0/0/0/0/2	android.widget.CheckBox	Auto play	Stop auto-play	true	true	463 59 693 96	true
+2	45670039	0/0/0/0/0/2/0/0/0	android.widget.LinearLayout		Eva. Bid 0. Tricks won 0. Score 9 pts	true	false	45 283 203 440	false
+3	45670039	0/0/0/0/0/2/0/1/0	android.widget.LinearLayout		Radu. Bid 0. Tricks won 0. Score 15 pts. DEALER	true	false	517 283 675 440	false
+4	45670039	0/0/0/0/0/2/0/3/0	android.widget.LinearLayout		Ana. Bid 0. Tricks won 0. Score 3 pts	true	false	45 827 203 984	false
+5	45670039	0/0/0/0/0/2/0/4/0	android.widget.TextView	PLAY NOW		true	false	281 786 439 820	false
+6	45670039	0/0/0/0/0/2/0/4/1	android.widget.LinearLayout		You. Bid 0. Tricks won 0. Score 16 pts. Current turn. PLAY NOW	true	false	281 827 439 984	false
+7	45670039	0/0/0/0/0/2/0/5/0	android.widget.LinearLayout		Teo. Bid 0. Tricks won 0. Score 15 pts	true	false	517 827 675 984	false
+8	45670042	0/0/0/0/0/2/1/0/0	android.widget.FrameLayout		Queen of diamonds. Waiting for your turn	true	false	289 984 431 1167	false

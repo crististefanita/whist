@@ -1,0 +1,9 @@
+focusOrdinal	observedMs	nativePath	class	text	contentDescription	enabled	clickable	bounds	checked
+1	43731633	0/0/0/0/2	android.widget.CheckBox	Automat	Oprește jocul automat	true	true	510 59 693 167	true
+2	43731633	0/0/0/1/0/1/0/0/0	android.widget.LinearLayout		Radu. Licitat 1. Levate câștigate 0. Scor 0 pct.	true	false	45 259 203 393	false
+3	43731633	0/0/0/1/0/1/0/1/0	android.widget.LinearLayout		Teo. Licitat 0. Levate câștigate 0. Scor 0 pct.	true	false	517 259 675 393	false
+4	43731633	0/0/0/1/0/1/0/3/0	android.widget.LinearLayout		Toma. Licitat 0. Levate câștigate 0. Scor 0 pct.	true	false	45 772 203 906	false
+5	43731633	0/0/0/1/0/1/0/4/0	android.widget.TextView	JOACĂ ACUM		true	false	281 739 439 765	false
+6	43731635	0/0/0/1/0/1/0/4/1	android.widget.LinearLayout		Tu. Licitat 0. Levate câștigate 0. Scor 0 pct.. La rând. JOACĂ ACUM	true	false	281 772 439 906	false
+7	43731635	0/0/0/1/0/1/0/5/0	android.widget.LinearLayout		Lia. Licitat 1. Levate câștigate 0. Scor 0 pct.. ÎMPĂRȚITOR	true	false	517 772 675 906	false
+8	43731637	0/0/0/1/0/1/1/0/0	android.widget.FrameLayout		9 de cupă. Așteaptă rândul tău	true	false	289 906 431 1167	false
