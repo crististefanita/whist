@@ -1,0 +1,391 @@
+{
+  "kind": "WHIST_ANDROID_AND02_FIVE_SEAT_MATRIX",
+  "status": "PASS_FOCUSED",
+  "version": "0.34.0",
+  "signature": "TEST",
+  "apkBuildCommit": "ad0ae2f4317782279ba56d359595d462d0b2a31f",
+  "apkSha256": "9a933d8a32707865981aeea69b306d7dad7912f48a821fd7534e0576a34a7c88",
+  "sourceCommits": {
+    "main": "802079e3ec2179eb06e07622bb1b9a36ec7cb768",
+    "main_RO": "6faa09ecf61df8f66ef89089f11dc8c8f95894bd"
+  },
+  "android": {
+    "api": 28,
+    "seats": 5,
+    "layoutWidth": 720,
+    "layoutHeight": 1280,
+    "layoutDensityDpi": 360,
+    "rasterWidth": 1080,
+    "rasterHeight": 1920,
+    "isolatedUserRestored": true
+  },
+  "observations": {
+    "ro-100": {
+      "locale": "RO",
+      "textScale": 1.0,
+      "hand": 1,
+      "mode": "Românesc (1–8–1)",
+      "fixedSeatBounds": {
+        "Radu": "[45,259][203,393]",
+        "Teo": "[517,259][675,393]",
+        "Toma": "[45,772][203,906]",
+        "Tu": "[281,772][439,906]",
+        "Lia": "[517,772][675,906]"
+      },
+      "changedSeats": [],
+      "actor": "Tu",
+      "noManualCardCommand": true,
+      "manualCardBounds": "[289,906][431,1167]",
+      "waitingCards": {
+        "9 de cupă": {
+          "state": "Așteaptă rândul tău",
+          "bounds": "[289,906][431,1167]",
+          "enabled": "true",
+          "clickable": "false"
+        }
+      },
+      "activationViewportGestures": 0,
+      "visibleToggleHeight": 108,
+      "togglePartiallyClipped": false,
+      "viewportCardChanges": {},
+      "activeCards": 1,
+      "autoCardBoundsChanges": {},
+      "hierarchyScope": "full-app-hierarchy",
+      "manualCommandScope": "full visible app hierarchy",
+      "observedBracketMs": 236,
+      "bitmapCallMs": 26,
+      "focusedBracketMs": 233,
+      "fullBracketMs": 236,
+      "focusedReads": 8,
+      "scoreWithoutBadge": true,
+      "returnedToManualBid": true,
+      "uncheckedToggleVisibleOnReturn": true,
+      "provenance": {
+        "case": "RO-100-2",
+        "runReceiptSha256": "ae475af94c02e9fbf12c3a33529cc103d0fc06b69f5babe35f5b9e2d2e1915b9",
+        "caseReceiptSha256": "165f47dfd01b7e21998008d9ebaab066ab0c9611ba877c300a39402e808a4fdb",
+        "runnerSha256": "39b80ec560ef3e0d63e9cf7f3dfc094df39134baf6e67b334b93c32fa2642fc2",
+        "samplerSha256": "0a67cb943bb8be66ff223e5d3f2641971a2bc1219bd480c2883efc0fbca68e6d"
+      }
+    },
+    "en-130": {
+      "locale": "EN",
+      "textScale": 1.3,
+      "hand": 4,
+      "mode": "Romanian (1–8–1)",
+      "fixedSeatBounds": {
+        "Eva": "[45,205][203,362]",
+        "Radu": "[517,205][675,362]",
+        "Ana": "[45,749][203,906]",
+        "You": "[281,749][439,906]",
+        "Teo": "[517,749][675,906]"
+      },
+      "changedSeats": [],
+      "actor": "You",
+      "noManualCardCommand": true,
+      "manualCardBounds": "[289,906][431,1167]",
+      "waitingCards": {
+        "Queen of diamonds": {
+          "state": "Waiting for your turn",
+          "bounds": "[289,984][431,1167]",
+          "enabled": "true",
+          "clickable": "false"
+        }
+      },
+      "activationViewportGestures": 4,
+      "visibleToggleHeight": 37,
+      "togglePartiallyClipped": true,
+      "viewportCardChanges": {
+        "Queen of diamonds": {
+          "activationVisibleHeight": 183,
+          "activation": "[289,984][431,1167]",
+          "ungestured": "[289,906][431,1167]",
+          "ungesturedVisibleHeight": 261
+        }
+      },
+      "activeCards": 1,
+      "autoCardBoundsChanges": {},
+      "hierarchyScope": "full-app-hierarchy",
+      "manualCommandScope": "full visible app hierarchy",
+      "observedBracketMs": 333,
+      "bitmapCallMs": 24,
+      "focusedBracketMs": 317,
+      "fullBracketMs": 333,
+      "focusedReads": 8,
+      "scoreWithoutBadge": true,
+      "returnedToManualBid": true,
+      "uncheckedToggleVisibleOnReturn": false,
+      "provenance": {
+        "case": "EN-130-4",
+        "runReceiptSha256": "1764371d6fe9739f957848ea53cb63a4982ecbc73edc9f8865af35e219d369ec",
+        "caseReceiptSha256": "de1f250b7a83a89e463a9078ec09c5fa56be9bdba7aa1f3d8250b5e46c6f3d59",
+        "runnerSha256": "bf7ff7a106651dc692141b468313476dd5b067efdc790cbd5062f4b21ccf524c",
+        "samplerSha256": "0a67cb943bb8be66ff223e5d3f2641971a2bc1219bd480c2883efc0fbca68e6d"
+      }
+    },
+    "ro-130": {
+      "locale": "RO",
+      "textScale": 1.3,
+      "hand": 2,
+      "mode": "Românesc (1–8–1)",
+      "fixedSeatBounds": {
+        "Nora": "[45,171][203,328]",
+        "Mara": "[517,171][675,328]",
+        "Dora": "[45,749][203,906]",
+        "Tu": "[281,749][439,906]",
+        "Emil": "[517,749][675,906]"
+      },
+      "changedSeats": [],
+      "actor": "Tu",
+      "noManualCardCommand": true,
+      "manualCardBounds": "[289,906][431,1167]",
+      "waitingCards": {
+        "Valet de caro": {
+          "state": "Așteaptă rândul tău",
+          "bounds": "[289,1018][431,1167]",
+          "enabled": "true",
+          "clickable": "false"
+        }
+      },
+      "activationViewportGestures": 2,
+      "visibleToggleHeight": 3,
+      "togglePartiallyClipped": true,
+      "viewportCardChanges": {
+        "Valet de caro": {
+          "activationVisibleHeight": 149,
+          "activation": "[289,1018][431,1167]",
+          "ungestured": "[289,906][431,1167]",
+          "ungesturedVisibleHeight": 261
+        }
+      },
+      "activeCards": 1,
+      "autoCardBoundsChanges": {},
+      "hierarchyScope": "full-app-hierarchy",
+      "manualCommandScope": "full visible app hierarchy",
+      "observedBracketMs": 364,
+      "bitmapCallMs": 43,
+      "focusedBracketMs": 333,
+      "fullBracketMs": 364,
+      "focusedReads": 8,
+      "scoreWithoutBadge": true,
+      "returnedToManualBid": true,
+      "uncheckedToggleVisibleOnReturn": false,
+      "provenance": {
+        "case": "RO-130-3",
+        "runReceiptSha256": "ae475af94c02e9fbf12c3a33529cc103d0fc06b69f5babe35f5b9e2d2e1915b9",
+        "caseReceiptSha256": "4648a8fb6262b7a2668febe0de80b1b3c29ea0ad3544ba4ded38ce904580ee9f",
+        "runnerSha256": "39b80ec560ef3e0d63e9cf7f3dfc094df39134baf6e67b334b93c32fa2642fc2",
+        "samplerSha256": "0a67cb943bb8be66ff223e5d3f2641971a2bc1219bd480c2883efc0fbca68e6d"
+      }
+    }
+  },
+  "componentVerification": {
+    "offline": true,
+    "tests": 81,
+    "suites": 5,
+    "directThirdPartyJars": 26,
+    "privateThirdPartyJars": 0,
+    "sharedFingerprintBefore": "2c691f9329dafab514d28627beaef949eb19e48979600607ae16644d71746b3d",
+    "sharedFingerprintAfter": "2c691f9329dafab514d28627beaef949eb19e48979600607ae16644d71746b3d",
+    "reportReceiptSha256": "674b6e76ae5710f96549ae74f45f39369df0c8475776724f6d22d600ba7f2d8b"
+  },
+  "independentVerificationSha256": "d421910fe1914632b5027dadf55f66e0508a7b877c373bf7972f82393ce03b97",
+  "remainingScope": "Unverified compact actor, layout and collection combinations plus remaining tall-profile transitions.",
+  "files": [
+    {
+      "path": "evidence/five-seat-matrix/ro-100/manual-bid.xml",
+      "bytes": 11099,
+      "sha256": "ba545ec7844faa78a7bc1d5fb60e715cfea582a1928c39332eb4031151cf2e48"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-100/manual-bid.png",
+      "bytes": 219977,
+      "sha256": "2b94d97fe89bed9370e47932f4a33fb83dae8d9e750780a27943dc4584f18074"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-100/manual-play.xml",
+      "bytes": 10807,
+      "sha256": "b33fb5089904ded273d9829ef4ae6c90925111805d5c7a1a04f43948e6f6c95f"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-100/manual-play.png",
+      "bytes": 208758,
+      "sha256": "0cf1ac9e31bc3975af1d39eea93e15eaea98da3881c89ea854f39158bd9eeb1c"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-100/auto-human-play.png",
+      "bytes": 210387,
+      "sha256": "888fba7810eedab843eddddde286a8b6ba760d1ad52ed148c3efb360518b08d7"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-100/auto-human-play-before.xml",
+      "bytes": 10810,
+      "sha256": "6438fc048aba8043fc089dc8306de04393121e18b87091e90fa3d6c117d2855c"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-100/auto-human-play-after.xml",
+      "bytes": 10810,
+      "sha256": "373a0ec0799cec46149e01ed6953da6f71f4f8c831b6082ff472081ff9d07742"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-100/auto-enable.tsv",
+      "bytes": 53,
+      "sha256": "52e96328b162f6a03967d81b1409ddd46a38ab69ea4762dc05b28a8012305b90"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-100/capture-brackets.tsv",
+      "bytes": 553,
+      "sha256": "c78cb0f3a61dcec73412997a4755f654f0c2af08e3dfc11a6c629af52733ecb9"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-100/capture-focus.tsv",
+      "bytes": 1172,
+      "sha256": "b35f91ae925da702c5ed6d4207f1ca582295a00e9618507c48f7ac4d67058cbf"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-100/auto-score.xml",
+      "bytes": 10282,
+      "sha256": "7a25113ea95a453d4485635c72a4739238ce4a837ae206bd43bede825a1b9abc"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-100/returned-manual-bid.xml",
+      "bytes": 10863,
+      "sha256": "f54e5c335dd8362ff72857ab5b9702487b6424cd24c20524534bd854ddb80cf7"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/manual-bid.xml",
+      "bytes": 9994,
+      "sha256": "d0bdcfea367318ae9b24ee5e967e0a2091598ab8f9d970718238adaf47a7005c"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/manual-bid.png",
+      "bytes": 220454,
+      "sha256": "91e62859dece4729af16f34d90f5f23cc431c0c0432477e20fb5fff3101e862d"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/manual-play.xml",
+      "bytes": 10319,
+      "sha256": "5ee173267accc6743d0426eae1396a8f3ab1abb569ec295c322efbdc5bc21a2e"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/manual-play.png",
+      "bytes": 217654,
+      "sha256": "9e6375b7a249d422c57289f765f75800530dc7e1dae32c03fdcbe71639080652"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/auto-human-play.png",
+      "bytes": 237032,
+      "sha256": "064db12a569f9aa2a9f20b4bbf4f107eeba217f72ff5a87b887210ae668a5e06"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/auto-human-play-before.xml",
+      "bytes": 11126,
+      "sha256": "598ef16c67e527e275c83a5c041633a82f195c75d7a9ec4763df067de12b65c5"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/auto-human-play-after.xml",
+      "bytes": 11126,
+      "sha256": "d2c2e2f5e42511e6936ca577f8300a19d0f10f90bac54590863d5b15aa3d163f"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/auto-enable.tsv",
+      "bytes": 53,
+      "sha256": "d06ece1bf5989cc38f921b10dd79011a321b32ecdde616682511ad3240163683"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/capture-brackets.tsv",
+      "bytes": 553,
+      "sha256": "8c3692e079ca4cb0c144423c8cefbc2694bba852b34e508ebbe6b4c8ade49212"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/capture-focus.tsv",
+      "bytes": 1108,
+      "sha256": "d4deb908cb5573114803aeac80689e1ea54cb5e86e10d726f801fe07f757a3b8"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/auto-score.xml",
+      "bytes": 9882,
+      "sha256": "381a9e746b5ecb76c245dc1f0f484cf243398c62f7fa64fe39d7ecab2859754f"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/returned-manual-bid.xml",
+      "bytes": 10008,
+      "sha256": "a73a37d7309863431dfd1ed53a904a155b4052d3a0b1dc45bc54336d5d9edabe"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/auto-activation-viewport.xml",
+      "bytes": 11120,
+      "sha256": "199612dc4d0a6e61482b2789bc9c54d14c1fcc47daf22efd0e9fa294d567d2ee"
+    },
+    {
+      "path": "evidence/five-seat-matrix/en-130/auto-activation-viewport.png",
+      "bytes": 236592,
+      "sha256": "9d93499f068474a48c96fc624f7b5bb1f87849d294133e53d1a3738c8a6f3adc"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/manual-bid.xml",
+      "bytes": 9754,
+      "sha256": "2c8bdc2e6986ab29c23841f3b49f28266d540051e8d051b2b8a84abc0d54c74e"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/manual-bid.png",
+      "bytes": 201857,
+      "sha256": "16976a21e771cc6a97e5948f0e3c1ed385dd4490dcc32464749ad9293a817499"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/manual-play.xml",
+      "bytes": 9462,
+      "sha256": "354a5c757b56a0ed17c5c084d547130f7bf827119e999c466a231f81524e93be"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/manual-play.png",
+      "bytes": 192717,
+      "sha256": "7b67946a4eab84d8dc51c51d897ef090e699a2fdf10276b8c6b6e8ce6cb8dae9"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/auto-human-play.png",
+      "bytes": 229055,
+      "sha256": "feefa87af91ad5b6e0d14c13397b9ed8c347fa758e2178f911818dc1cb597aa7"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/auto-human-play-before.xml",
+      "bytes": 10669,
+      "sha256": "bafeb4a2de47664534db85505b63ca958535ee227b6739b2c5be8ce89456e30c"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/auto-human-play-after.xml",
+      "bytes": 10669,
+      "sha256": "9300012b39356d5f61ebb1a46234a0442a064553245164c639c3c43fa9e5d193"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/auto-enable.tsv",
+      "bytes": 53,
+      "sha256": "7c612dc7de692d0ba62e9871be1231e4f757d60e2d2c4f3430090fbfb12ab942"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/capture-brackets.tsv",
+      "bytes": 553,
+      "sha256": "2261c79038b4b07c39d69bc7dac19a33005f6a67810d5772a0bb4629acb6badd"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/capture-focus.tsv",
+      "bytes": 1187,
+      "sha256": "9e3eb00c7eb1930453f1ede63ab6f7e1b8208c84428fcadf66b0f08cdd67696c"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/auto-score.xml",
+      "bytes": 10082,
+      "sha256": "82b83b3d5eda69ab45ad74c90a2bf3398b58ec040a31d2a78ecffdd2ecf759f6"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/returned-manual-bid.xml",
+      "bytes": 9517,
+      "sha256": "076c3c3729f9e71a592e3228115c44bf84c2e3f9e7b04c84307b627c7296e962"
+    },
+    {
+      "path": "evidence/five-seat-matrix/ro-130/auto-activation-viewport.xml",
+      "bytes": 10666,
+      "sha256": "3d84f7b1e66c2bea7ccf69d2d15dcd9f8b10817b65863d27084d2236ba45334d"
+    }
+  ]
+}

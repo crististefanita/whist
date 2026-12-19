@@ -4,6 +4,25 @@
 
 The TEST-signed Whist Lab 0.34.0 candidate was rerun on Android API 28. AND-02 remains open for the remaining compact matrix and tall-profile observations.
 
+<a id="five-seat-localized-autogame"></a>
+## Five-seat AutoGame in Romanian and English
+
+The same TEST-signed 0.34.0 APK was verified on Android API 28. All five seat bounds stayed fixed from bidding to play in every scenario. The physical 1080×1920 PNG and both hierarchies show a single actor, AutoGame checked, and the card unavailable for manual play. [Matrix receipt](receipt-five-seat-matrix.json)
+
+| Compact profile | Actor | Manual / waiting card (px) | XML and PNG bracket | Evidence |
+|---|---|---:|---:|---|
+| RO 100% | Tu | 261 / 261 | 236 ms | [PNG](evidence/five-seat-matrix/ro-100/auto-human-play.png) · [XML before](evidence/five-seat-matrix/ro-100/auto-human-play-before.xml) · [XML after](evidence/five-seat-matrix/ro-100/auto-human-play-after.xml) |
+| EN 130% | You | 261 / 183 | 333 ms | [PNG](evidence/five-seat-matrix/en-130/auto-human-play.png) · [XML before](evidence/five-seat-matrix/en-130/auto-human-play-before.xml) · [XML after](evidence/five-seat-matrix/en-130/auto-human-play-after.xml) |
+| RO 130% | Tu | 261 / 149 | 364 ms | [PNG](evidence/five-seat-matrix/ro-130/auto-human-play.png) · [XML before](evidence/five-seat-matrix/ro-130/auto-human-play-before.xml) · [XML after](evidence/five-seat-matrix/ro-130/auto-human-play-after.xml) |
+
+In EN 130% and RO 130%, a short scroll exposed the AutoGame control after the bidding and play seat measurements. The table records the visible height in each hierarchy.
+
+The AutoGame checkbox was clipped in EN 130% (37 px) and RO 130% (3 px). The XML confirms its checked state.
+
+Simultaneous full visibility of the card and the AutoGame control stays open where the table records a clipped card.
+
+The score had no turn badge in all three observations, and the next hand returned to manual bidding. The 81 offline component tests read 26 third-party JARs directly from the shared cache.
+
 <a id="dense-seats-and-synchronized-autogame"></a>
 ## Dense seats and synchronized AutoGame
 
@@ -33,7 +52,7 @@ These observations describe the preceding TEST candidate.
 | Six-seat manual play | 1080×2448 px, 440 dpi, EN, 130% text | The last manual turn showed five cards and the badge only on You. The complete trick showed six distinct faces and no badge, and the score had no badge. Earlier actor transitions remain open. | [Before the last card](evidence/tall-6-en/001.png) · [Completed trick PNG](evidence/tall-6-en/003.png) · [Score hierarchy](evidence/tall-6-en/manual-score.xml) |
 | Three-seat AutoGame controls | 720×1280 px, 360 dpi, EN, 130% text | The sampled hierarchy showed You as the active AutoGame actor and no enabled manual card. The score had no badge and manual bidding returned on the next hand. The PNG cropped the private hand, so complete visual acceptance stays open. | [Active hierarchy](evidence/compact-3-en/004.xml) · [Score hierarchy](evidence/compact-3-en/auto-score.xml) · [Returned manual bid](evidence/compact-3-en/returned-manual-bid.xml) |
 | Accessible waiting card during AutoGame | 720×1280 px, 360 dpi, EN/RO, 130% text | The first manual card measured 261 px in each hierarchy. While AutoGame played for the human seat, the non-clickable card measured 117 px at three seats in EN and 49 px at three and four seats in RO. The original sampled PNGs cropped the physical display. | [Three seats EN](evidence/compact-3-en/004.xml) · [Three seats RO](evidence/compact-3-ro/006.xml) · [Four seats RO](evidence/compact-4-ro/004.xml) |
-| Five-seat AutoGame collection | 720×1280 px, 360 dpi, EN/RO, 130% text | The complete tricks showed five distinct faces and no badge. Both scores had no badge. A full-screen sample of the human seat during active AutoGame is still needed. | [EN collection PNG](evidence/compact-5-en-full/005.png) · [RO collection PNG](evidence/compact-5-ro-full/006.png) |
+| Five-seat AutoGame collection | 720×1280 px, 360 dpi, EN/RO, 130% text | The complete tricks showed five distinct faces and no badge. Both scores had no badge. These release samples cover collection. | [EN collection PNG](evidence/compact-5-en-full/005.png) · [RO collection PNG](evidence/compact-5-ro-full/006.png) |
 | Five-seat layout between bidding and play | 720×1280 px, 360 dpi, EN/RO, 130% text | All five seat rectangles moved up by 148 px in EN and 216 px in RO. Width, height and horizontal position stayed fixed. The first card available for manual play remained fully visible at 142×261 px. | [EN bidding hierarchy](evidence/compact-5-en-full/manual-bid.xml) · [EN play hierarchy](evidence/compact-5-en-full/manual-play.xml) · [RO bidding hierarchy](evidence/compact-5-ro/manual-bid.xml) · [RO play hierarchy](evidence/compact-5-ro/manual-play.xml) |
 | Six-seat layout between bidding and play | 720×1280 px, 360 dpi, EN/RO, 130% text | All six seat rectangles moved up by 148 px in EN and 216 px in RO. The first manual card measured 261 px in height, and neither score showed a badge. The AutoGame transient samples did not yield stable hierarchy brackets for a visual verdict. | [Technical receipt](receipt.json) |
 
@@ -48,19 +67,19 @@ Profiles use 720×1280 px at 360 dpi. Card heights are measured in the hierarchy
 | 4 | EN | 100% | −57 | 261 / — | Open | PNG + XML | No badge, manual bid |
 | 4 | RO | 100% | −57 | 261 / — | Open | PNG + XML | No badge, manual bid |
 | 5 | EN | 100% | 0 | 261 / 261 | [PNG + XML](#dense-seats-and-synchronized-autogame) | Open | No badge, manual bid |
-| 5 | RO | 100% | −61 | 261 / — | Open | PNG + XML | No badge, manual bid |
+| 5 | RO | 100% | 0 | 261 / 261 | [PNG + XML](#five-seat-localized-autogame) | PNG + XML | No badge, manual bid |
 | 6 | EN | 100% | −61 | 261 / — | Open | PNG + XML | No badge, manual bid |
 | 6 | RO | 100% | −61 | 261 / — | Open | PNG + XML | No badge, manual bid |
 | 3 | EN | 130% | −144 | 261 / 117 | XML | PNG + XML | No badge, manual bid |
 | 3 | RO | 130% | −212 | 261 / 49 | XML | PNG + XML | No badge, manual bid |
 | 4 | EN | 130% | −144 | 261 / — | Open | PNG + XML | No badge, manual bid |
 | 4 | RO | 130% | −212 | 261 / 49 | XML | XML | No badge, manual bid |
-| 5 | EN | 130% | −148 | 261 / — | Open | PNG + XML | No badge, manual bid |
-| 5 | RO | 130% | −216 | 261 / — | Open | PNG + XML | No badge, manual bid |
+| 5 | EN | 130% | 0 | 261 / 183 | [PNG + XML](#five-seat-localized-autogame) | PNG + XML | No badge, manual bid |
+| 5 | RO | 130% | 0 | 261 / 149 | [PNG + XML](#five-seat-localized-autogame) | PNG + XML | No badge, manual bid |
 | 6 | EN | 130% | −148 | 261 / — | Open | Open | No badge, manual bid |
 | 6 | RO | 130% | −216 | 261 / — | Open | Open | No badge, manual bid |
 
-- At 130% text, all eight combinations returned to manual bidding after the AutoGame score. The full raster and stable hierarchy show no actor badge at collection in five combinations. The complete raster and disabled controls during the human AutoGame turn remain to be captured together.
+- At 130% text, all eight combinations returned to manual bidding after the AutoGame score. The full raster and stable hierarchy show no actor badge at collection in five combinations. The table records the human-turn captures from the TEST candidate.
 - In published 0.34.0 at 100% text, 7 of 8 combinations showed no actor badge at score and returned to manual bidding. PNG and stable XML confirmed 7 collections. At five seats in RO the seats moved up by 61 px. [PNG RO](evidence/compact-5-ro-100/007.png)
 - The published 0.34.0 five-seat EN run at 100% text lost the game window. The result in the row above comes from the newer TEST candidate.
 

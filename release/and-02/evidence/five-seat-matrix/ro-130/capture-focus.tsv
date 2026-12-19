@@ -1,0 +1,9 @@
+focusOrdinal	observedMs	nativePath	class	text	contentDescription	enabled	clickable	bounds	checked
+1	44095166	0/0/0/0/0/0/2	android.widget.CheckBox	Automat	Oprește jocul automat	true	true	475 59 693 62	true
+2	44095166	0/0/0/0/0/2/0/0/0	android.widget.LinearLayout		Nora. Licitat 1. Levate câștigate 0. Scor 5 pct.	true	false	45 283 203 440	false
+3	44095166	0/0/0/0/0/2/0/1/0	android.widget.LinearLayout		Mara. Licitat 0. Levate câștigate 0. Scor -1 pct.	true	false	517 283 675 440	false
+4	44095166	0/0/0/0/0/2/0/3/0	android.widget.LinearLayout		Dora. Licitat 1. Levate câștigate 0. Scor -1 pct.	true	false	45 861 203 1018	false
+5	44095166	0/0/0/0/0/2/0/4/0	android.widget.TextView	JOACĂ ACUM		true	false	281 786 439 854	false
+6	44095166	0/0/0/0/0/2/0/4/1	android.widget.LinearLayout		Tu. Licitat 0. Levate câștigate 0. Scor -1 pct.. La rând. JOACĂ ACUM	true	false	281 861 439 1018	false
+7	44095166	0/0/0/0/0/2/0/5/0	android.widget.LinearLayout		Emil. Licitat 0. Levate câștigate 0. Scor 5 pct.. ÎMPĂRȚITOR	true	false	517 861 675 1018	false
+8	44095167	0/0/0/0/0/2/1/0/0	android.widget.FrameLayout		Valet de caro. Așteaptă rândul tău	true	false	289 1018 431 1167	false
