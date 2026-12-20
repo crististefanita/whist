@@ -147,6 +147,8 @@ flowchart LR
 
 ## Reproductibilitate și limite
 
+Calificarea pe poziții generate la patru jucători consemnează legalitatea distribuirilor, numărul de eșantioane și mărimea efectivă a eșantionului pentru Hard. [Dovezile eșantionării Hard](../../release/hard-world-support/README.md)
+
 - `BidSampleEvidence` admite tranzacțional un eșantion complet: identitățile licitațiilor legale sunt unice, valorile contractului exact sunt în `[0,1]`, iar ponderile, utilitățile și agregatele propuse trebuie să fie finite și reprezentabile. Un rând respins lasă neschimbate mediile, varianța perechilor, numărul brut și dimensiunea efectivă a eșantionului.
 - Frecvența ponderată a contractului, punctele așteptate, numărul brut și dimensiunea efectivă a eșantionului au sensuri separate. Componentele compară acumulatorul și funcția scorului românesc cu aritmetică independentă pe populații finite; rezultatele controlate nu calibrează eșantionarea lumii ascunse și nu demonstrează joc mai puternic.
 

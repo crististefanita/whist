@@ -94,6 +94,8 @@ flowchart LR
 
 O probă offline a evaluat referințele interne pentru corpurile de raport identice octet cu octet, verificând proprietarii și valorile originale. [Dovezile referințelor în raportul detașat](../../../release/report-body-references/README.md)
 
+Proba pe raportul detașat verifică textul integral, verdictele comparațiilor și fiecare PNG original deschis din checkpointul său. [Dovezile capturilor și ale raportului detașat](../../../release/compact-checkpoint/README.md)
+
 ## Citirea rezultatelor consemnate
 
 | Arhivă | Scop verificat | Unde se verifică |
