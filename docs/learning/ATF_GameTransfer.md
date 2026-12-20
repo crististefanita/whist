@@ -70,8 +70,8 @@ In a fully observable game, the observation may contain the entire permitted sta
 
 | Lesson | New application | Verification |
 |---|---|---|
-| The comment does not establish the intention of the product | Separate requirement **confirmed **, behaviour **observed** and hypothesis **assumed **. | A known defect is detected without copying the current pending response. |
-| Mock has declared limits | Modulate states, transitions and refusals, then face a selection with the actual product. | The pattern difference and the violation of a requirement receive distinct diagnoses. |
+| Sources for the expected result | Record the confirmed rule, observed behavior and assumptions awaiting evidence separately. | Derive the expectation independently and verify that the known-bad control disagrees. |
+| Limits of the mock | Model states, transitions and refusals. Check representative cases at the real product entry point. | Report differences in the mock separately from product results. [Last-bid qualification](../../release/whist-bid-observation/README.md) |
 | Defeat locates analysis | Reduce the first divergence to a property and its border. | The valid neighbor rules out too wide a rule; a game's victory does not become an optimal label. |
 | Prediction differs from decision | The model estimates behaviour; policy follows the stated objective. | The predictive error, legality and strategic progress have separate criteria. |
 | The parameter and context have different rhythms | Recalculate the features of events; change parameters only by identified candidate. | The same source and configuration shall retain the definition of characteristics, units and fallback. |
