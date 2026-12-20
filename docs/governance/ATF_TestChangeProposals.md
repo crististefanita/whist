@@ -1558,7 +1558,7 @@ testChanges:
 
 ## Reporting
 
-[Reporting feedback](../feedback/ATF_Reporting.md)
+[Report resource qualification](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope)
 
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
@@ -1638,7 +1638,7 @@ testChanges:
 
 ## Local test infrastructure
 
-[Qualification execution](../testing/execution/ATF_QualificationExecution.md) · [Android adapter test ownership](../testing/ATF_Android.md#test-areas) · [Reporting feedback](../feedback/ATF_Reporting.md)
+[Qualification execution](../testing/execution/ATF_QualificationExecution.md) · [Android adapter test ownership](../testing/ATF_Android.md#test-areas) · [Report resource qualification](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope)
 
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>

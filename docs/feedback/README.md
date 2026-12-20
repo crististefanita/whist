@@ -10,7 +10,6 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 |---|---|
 | [AI players](ATF_Ai.md) | Hard inference, empirical calibration, playing strength and transfer to a second adapter. |
 | [Platforms and shared interface](platform/README.md) | Android and browser qualification, with criteria for shared components. |
-| [Reporting](ATF_Reporting.md) | Render and navigation memory on representative production profiles. |
 | [Governance](ATF_Governance.md) | LangGraph adoption and release acceptance. |
 | [Whist Achievements](ATF_Achievements.md) | Calibration with human players. |
 
@@ -24,7 +23,6 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Compare the last card, collection and adjusted history from a shared APK–Chrome checkpoint. Verify settings, Achievements, Play again and reopening in RO/EN at normal and enlarged text. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
 | AI-01 | P1 | 91 | Calibrate Hard estimates on independently observed positions and evaluate playing-strength gains separately. [Register](ATF_Ai.md#levels-and-qualification-limits) |
-| RPT-03 | P1 | 90 | Qualify fewer full-document writes in supported library workflows and verify their memory impact on representative production profiles. [Register](ATF_Reporting.md#rpt-bounded-report-heap---safe-completion-for-large-suites) |
 | WEB-16 | P1 | 90 | Qualify native-calibrated sizing and APK/Chrome continuity on the same Android device, with visible widget diagnostics. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Qualify remaining headers, player boxes, notifications and Unicode name input in consumer APKs. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |

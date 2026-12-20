@@ -21,7 +21,7 @@ Both arms preserved the same visible owners, verdicts and full values offline. T
 
 Browser working-set ranges overlap. The largest interval between Windows samples was 1.116 s.
 
-The remaining production qualification is tracked in [RPT-03](../../docs/feedback/ATF_Reporting.md).
+The two production Gradle profiles have their own measurements. [Production report qualification](../report-production-peaks/README.md)
 
 - [Qualification receipt](evidence/qualification.json)
 - [Reporting resource contract](../../docs/testing/reporting/ATF_Presentation.md#consumer-resource-envelope)

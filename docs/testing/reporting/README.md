@@ -46,7 +46,7 @@ LIB -->|produces| HTML["Standalone HTML"]
 
 | Mechanism | Owning contract |
 |---|---|
-| Selection, grouping and navigation | [Presentation policy](ATF_Presentation.md) |
+| Selection, grouping and navigation | [Presentation policy](ATF_Presentation.md) · [Resource qualification](ATF_Presentation.md#consumer-resource-envelope) |
 | Actions, comparisons and images | [Android contract](ATF_Android.md) |
 | Original execution and republishing | [Time measurement](ATF_PhaseTiming.md) |
 | Recording and purpose-specific acceptance | [Result handoff](ATF_Handoff.md) |

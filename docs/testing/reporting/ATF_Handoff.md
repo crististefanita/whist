@@ -115,4 +115,4 @@ To export the optional Extent companion, pass `-Datf.game.report.presentation=co
 | [WhistExtentFeedback](../../../atf-test-android/src/main/java/atf/android/whist/evidence/WhistExtentFeedback.java) | Updates the external navigation index after audit. Acceptance comes from the scope record and its pointer. |
 | [Handoff components](../../../atf-test-android/tools/test_whist_ui_handoff.py) | Check immutable imports and the accepted pointer after a later failure or an older republication. |
 
-[Publication architecture](README.md) · [Android contract](ATF_Android.md) · [Handoff criteria](../../feedback/ATF_Reporting.md)
+[Publication architecture](README.md) · [Android contract](ATF_Android.md) · [Report resource qualification](ATF_Presentation.md#consumer-resource-envelope)
