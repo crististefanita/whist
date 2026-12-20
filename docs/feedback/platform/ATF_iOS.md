@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Aplicația iOS locală reutilizează interfața comună completă și motorul TeaVM. IOS-01 și IOS-02 urmăresc acceptanța Android–iOS rămasă; ingineria în simulator local nu activează semnarea, distribuția sau politica de release iOS suspendată.
+IOS-01 și IOS-02 sunt amânate. La reluarea lucrului pe iOS, porniți de la dovezile păstrate și de la verificările pereche de mai jos.
 
 <a id="ios-presentation-parity"></a>
 

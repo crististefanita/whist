@@ -6,7 +6,7 @@ Registrele de aici păstrează acceptanța rămasă pe platforme. [Ghidurile pla
 
 - [Verificări rămase pentru afișare și interfață pe Android](ATF_Android.md)
 - [Interfața comună pentru jocuri de cărți](ATF_CardUi_Extraction.md)
-- [Paritatea iOS cu Android](ATF_iOS.md)
+- [Paritatea iOS cu Android, amânată](ATF_iOS.md)
 - [Calificarea adaptorului Web](ATF_UiBrowser.md)
 
 [Indexul părinte](../README.md).
