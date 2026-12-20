@@ -20,7 +20,7 @@ flowchart LR
 
 - The production application contains the shared renderer, fonts, cards and engine.
 - The earlier Java-to-native bridge and GameStore are confined to the reference test target; they are not a second production runtime.
-- RAG remains parked for iOS while this local adapter is qualified.
+- RAG qualification for iOS is deferred.
 
 </details>
 
@@ -92,6 +92,6 @@ For the full reference test target, prepare the pinned J2ObjC distribution and r
 | Native E2E | One readable four-player journey for profile, manual/AutoGame play, score/history and reopening; one matched-checkpoint acceptance case for normal/enlarged RO/EN rendering, including horizontal access to a long hand. Each case keeps at most four normal captures. |
 | Reference components | The translated engine and prototype checkpoint format remain independently checked, without standing in for the production renderer. |
 
-Implementation and qualification are distinct. [IOS-01 and IOS-02](../docs/feedback/platform/ATF_iOS.md) remain open for missing or unmeasured Android–iOS acceptance; a shared bundle alone does not establish equal painted geometry on every device.
+The remaining Android–iOS acceptance is deferred. Resume with the paired checks and evidence recorded in feedback. Painted geometry still requires device measurements when the builds use the same bundle. [IOS-01 and IOS-02](../docs/feedback/platform/ATF_iOS.md)
 
 [Platform scope](../docs/platform/ATF_iOSDelivery.md) · [Shared test strategy](../docs/testing/ATF_TestingGuide.md) · [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview)

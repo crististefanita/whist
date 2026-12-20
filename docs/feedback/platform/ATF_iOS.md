@@ -2,7 +2,7 @@
 
 ## Overview
 
-The local iOS application reuses the complete shared interface and TeaVM engine. IOS-01 and IOS-02 track remaining Android–iOS acceptance; local simulator engineering does not activate signing, distribution or the parked iOS release policy.
+IOS-01 and IOS-02 are deferred. When iOS work resumes, use the retained evidence and the remaining paired checks below.
 
 <a id="ios-presentation-parity"></a>
 
