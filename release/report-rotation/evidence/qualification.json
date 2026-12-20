@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_REPORT_ROTATION_TIMING",
+  "status": "PASS",
+  "scope": "Repository catalog rotation and native report handoff on retained release evidence.",
+  "source": {
+    "checkoutCommit": "478c2c6d2ea8d67bf8bae789b3d5caeba141db6f",
+    "beforeCommit": "e7f730830585e69dc2a19464af127c1884fd0806",
+    "publishedRotationCommit": "1ba867581a13bee6c685a11a399d4a314966a73f",
+    "producerBlobs": {
+      "atf-tests/tools/evaluate-release-rag.mjs": "ad241846fdd67c23d3a901fc17f94f67e94f209f",
+      "atf-tests/tools/prepare-android-e2e.mjs": "55f6d3fbef2e2d43533a6414ae754bfba0ae1d9b",
+      "atf-tests/tools/apply-android-e2e.mjs": "03298459e27c6aee14f07e8a88a069893e638882",
+      "atf-tests/tools/release-timing.mjs": "fe3709e3dd6f05a44fe44369774255edebc2d03a",
+      "release-tools/scripts/Invoke-ReleaseToolsJavaGate.ps1": "90a24bce76c68f915d090e38e13d835d75255865"
+    }
+  },
+  "catalog": {
+    "status": "PASS",
+    "rotationCommit": "1ba867581a13bee6c685a11a399d4a314966a73f",
+    "candidateVersion": "0.34.0",
+    "sourceManifestSha256": "0e8b98b0bf8a49fccc2a05f47bfc56305e63782e5fd3c8ba3a635d74866f371a",
+    "observations": [
+      {
+        "phase": "before",
+        "checkoutCommit": "e7f730830585e69dc2a19464af127c1884fd0806",
+        "activeVersion": "0.33.8",
+        "retained": [
+          "0.33.8",
+          "0.33.7"
+        ],
+        "catalogSha256": "43540a000f87fd58d60cb97b63d2b8286f9ad2c155e9323ccda45909dc3d7c11",
+        "retentionEvidence": [
+          {
+            "path": "artifacts/index.json",
+            "sha256": "43540a000f87fd58d60cb97b63d2b8286f9ad2c155e9323ccda45909dc3d7c11",
+            "jsonPointer": "/",
+            "line": 1
+          },
+          {
+            "path": "artifacts/0.33.8/release-validation.json",
+            "sha256": "f358c3cc1729f499590c6ab8659c5d4732634f71a1c41bf6172f5845ded02a72",
+            "jsonPointer": "/",
+            "line": 1
+          },
+          {
+            "path": "artifacts/0.33.7/release-validation.json",
+            "sha256": "fd1254ca53a60f360a0c152cfb31411e6577043fa6f8048cb418578872410716",
+            "jsonPointer": "/",
+            "line": 1
+          }
+        ],
+        "cataloguedCandidate": false,
+        "testScope": {
+          "baselineVersion": "0.33.8",
+          "baselineCommit": "3dd6728694b4e520d7e5146f10975d961a25134f",
+          "baselineFingerprint": "eac9a4a34c65db658fe71ebdee330a95ff6ac86d48a1e03999f6adaff942b686",
+          "candidateFingerprint": "3c58f14f8f5e7f81b09d359fb2cbf69798baad438eb83d74d8e86d26716c63d7"
+        },
+        "scopeEvidence": [
+          {
+            "path": "artifacts/index.json",
+            "sha256": "43540a000f87fd58d60cb97b63d2b8286f9ad2c155e9323ccda45909dc3d7c11",
+            "jsonPointer": "/versions",
+            "line": 4
+          },
+          {
+            "path": "artifacts/0.33.8/release-validation.json",
+            "sha256": "f358c3cc1729f499590c6ab8659c5d4732634f71a1c41bf6172f5845ded02a72",
+            "jsonPointer": "/source",
+            "line": 30
+          },
+          {
+            "path": "artifacts/0.33.8/reports/apk-inputs.json",
+            "sha256": "ee980192e67461176b807ed00b495e4b9b1fcb8eb1b8d8690c1217be71bf0eb5",
+            "jsonPointer": "/fingerprint",
+            "line": 4
+          }
+        ]
+      },
+      {
+        "phase": "current",
+        "checkoutCommit": "478c2c6d2ea8d67bf8bae789b3d5caeba141db6f",
+        "activeVersion": "0.34.0",
+        "retained": [
+          "0.34.0",
+          "0.33.8"
+        ],
+        "catalogSha256": "dc063467d66afb73f6703acbf49b3182fb8ad49ae20a6cbcdb7e9f739bb7433a",
+        "retentionEvidence": [
+          {
+            "path": "artifacts/index.json",
+            "sha256": "dc063467d66afb73f6703acbf49b3182fb8ad49ae20a6cbcdb7e9f739bb7433a",
+            "jsonPointer": "/",
+            "line": 1
+          },
+          {
+            "path": "artifacts/0.34.0/release-validation.json",
+            "sha256": "2cd80eb7d4eb1cb86f83901f4eecf1575a5725e5f59895b4fa2802b1d107f295",
+            "jsonPointer": "/",
+            "line": 1
+          },
+          {
+            "path": "artifacts/0.33.8/release-validation.json",
+            "sha256": "f358c3cc1729f499590c6ab8659c5d4732634f71a1c41bf6172f5845ded02a72",
+            "jsonPointer": "/",
+            "line": 1
+          }
+        ],
+        "cataloguedCandidate": true,
+        "testScope": {
+          "baselineVersion": "0.33.8",
+          "baselineCommit": "3dd6728694b4e520d7e5146f10975d961a25134f",
+          "baselineFingerprint": "eac9a4a34c65db658fe71ebdee330a95ff6ac86d48a1e03999f6adaff942b686",
+          "candidateFingerprint": "3c58f14f8f5e7f81b09d359fb2cbf69798baad438eb83d74d8e86d26716c63d7"
+        },
+        "scopeEvidence": [
+          {
+            "path": "artifacts/index.json",
+            "sha256": "dc063467d66afb73f6703acbf49b3182fb8ad49ae20a6cbcdb7e9f739bb7433a",
+            "jsonPointer": "/versions",
+            "line": 4
+          },
+          {
+            "path": "artifacts/0.33.8/release-validation.json",
+            "sha256": "f358c3cc1729f499590c6ab8659c5d4732634f71a1c41bf6172f5845ded02a72",
+            "jsonPointer": "/source",
+            "line": 30
+          },
+          {
+            "path": "artifacts/0.33.8/reports/apk-inputs.json",
+            "sha256": "ee980192e67461176b807ed00b495e4b9b1fcb8eb1b8d8690c1217be71bf0eb5",
+            "jsonPointer": "/fingerprint",
+            "line": 4
+          }
+        ]
+      }
+    ]
+  },
+  "gitSeal": {
+    "status": "PASS",
+    "remote": {
+      "refs/heads/main": "478c2c6d2ea8d67bf8bae789b3d5caeba141db6f",
+      "refs/heads/main_RO": "236c0dfe67072e031e2f80de33974e3ee0849083"
+    },
+    "trackedPayloadsVerified": [
+      "0.33.8",
+      "0.33.7",
+      "0.34.0",
+      "0.33.8"
+    ],
+    "effects": "READ_ONLY"
+  },
+  "handoff": {
+    "status": "PASS",
+    "group": "signed-release-achievements",
+    "releaseVersion": "0.34.0",
+    "original": {
+      "installedApkSha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+      "compilationSha256": "f16a1e77052689baad5670b4bd2b80cfdd60575416f87c1edd23716b9c2585f0",
+      "publishedManifestSha256": "2cd80eb7d4eb1cb86f83901f4eecf1575a5725e5f59895b4fa2802b1d107f295",
+      "preparedManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+      "nativeHtmlSha256": "823837bacd94d3543389c81a7bdc118b10d3938a328c50857f652a0ba482cbfc",
+      "nativeJUnitSha256": "9e4ae4ed5f44e690c98af017680bbf08359625f8b9dca2c07faac36fa9591b94",
+      "native": {
+        "class": "atf.android.e2e.release.WhistReleaseHomeE2eTest",
+        "method": "signedAchievementsCatalogueOpensWithOrderedLocalProgress",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "isolationReadySha256": "51c849d78428c5fb04ac015c9cd66c592feefc23280b211be1f4977540052ffb",
+      "isolationCleanupSha256": "8f7877d0cbffe860fffd54c63deee16be5b9f5f8d3f0b44b3ec070d11b59b7e8"
+    },
+    "handoff": {
+      "imported": {
+        "group": "signed-release-achievements",
+        "files": 6
+      },
+      "files": [
+        {
+          "path": "reports/e2e/signed-release-achievements/execution.json",
+          "sha256": "b5dd3f60a9b7a6159dcc7079878689e5d063f78e131fca2c884bdb4209dda54d",
+          "bytes": 1494
+        },
+        {
+          "path": "reports/e2e/signed-release-achievements/report.html",
+          "sha256": "823837bacd94d3543389c81a7bdc118b10d3938a328c50857f652a0ba482cbfc",
+          "bytes": 3197754
+        },
+        {
+          "path": "reports/e2e/signed-release-achievements/source-provenance.json",
+          "sha256": "e63055b7c72f57b9d5298be0d7d117ce8a788128bf50b1832c118ae1faf3c4bf",
+          "bytes": 1042
+        },
+        {
+          "path": "reports/e2e/sources/3c58f14f8f5e7f81b09d359fb2cbf69798baad438eb83d74d8e86d26716c63d7/source-inputs.json",
+          "sha256": "0e8b98b0bf8a49fccc2a05f47bfc56305e63782e5fd3c8ba3a635d74866f371a",
+          "bytes": 326789
+        },
+        {
+          "path": "reports/e2e/isolation/99b9efe4d5264df58d1360545067cf30/data-isolation-ready.json",
+          "sha256": "51c849d78428c5fb04ac015c9cd66c592feefc23280b211be1f4977540052ffb",
+          "bytes": 1702
+        },
+        {
+          "path": "reports/e2e/isolation/99b9efe4d5264df58d1360545067cf30/data-isolation-cleanup.json",
+          "sha256": "8f7877d0cbffe860fffd54c63deee16be5b9f5f8d3f0b44b3ec070d11b59b7e8",
+          "bytes": 548
+        }
+      ],
+      "outputHtmlSha256": "823837bacd94d3543389c81a7bdc118b10d3938a328c50857f652a0ba482cbfc",
+      "outputJUnitSha256": "9e4ae4ed5f44e690c98af017680bbf08359625f8b9dca2c07faac36fa9591b94",
+      "adjacentReportSha256": "216eb8eb6845c0d72b07a57414c3a68af93b74c77940738bef2d7c620336f28d",
+      "preparedManifestAfterSha256": "2073b69abc8b0cd7faaafa00d0843d7d813186223c0322bc24682e4a9ecbfea3"
+    },
+    "lifecycleEffect": "NONE",
+    "newNativeExecution": false
+  },
+  "verification": {
+    "javaOriginal": {
+      "filesVerified": 208,
+      "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+      "status": "PASS"
+    },
+    "javaReplay": {
+      "status": "PASS",
+      "manifestSha256": "2073b69abc8b0cd7faaafa00d0843d7d813186223c0322bc24682e4a9ecbfea3",
+      "filesVerified": 208
+    },
+    "cachedRuntimeJars": [
+      {
+        "file": "jackson-databind-2.17.2.jar",
+        "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c",
+        "fromSharedCache": true
+      },
+      {
+        "file": "jackson-annotations-2.17.2.jar",
+        "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1",
+        "fromSharedCache": true
+      },
+      {
+        "file": "jackson-core-2.17.2.jar",
+        "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46",
+        "fromSharedCache": true
+      }
+    ]
+  },
+  "sampleCountPerPhase": 1,
+  "measurements": [
+    {
+      "stage": "rag.catalog-before",
+      "status": "PASS",
+      "startedUtc": "2026-12-20T08:41:27.321Z",
+      "endedUtc": "2026-12-20T08:41:27.370Z",
+      "elapsedMs": 48
+    },
+    {
+      "stage": "rag.source-scope-before",
+      "status": "PASS",
+      "startedUtc": "2026-12-20T08:41:27.404Z",
+      "endedUtc": "2026-12-20T08:42:01.227Z",
+      "elapsedMs": 33823
+    },
+    {
+      "stage": "rag.catalog-current",
+      "status": "PASS",
+      "startedUtc": "2026-12-20T08:42:01.266Z",
+      "endedUtc": "2026-12-20T08:42:01.310Z",
+      "elapsedMs": 44
+    },
+    {
+      "stage": "rag.source-scope-current",
+      "status": "PASS",
+      "startedUtc": "2026-12-20T08:42:02.160Z",
+      "endedUtc": "2026-12-20T08:42:33.866Z",
+      "elapsedMs": 33534
+    },
+    {
+      "stage": "rag.catalog-git-seal-before",
+      "status": "PASS",
+      "startedUtc": "2026-12-20T08:46:06.690Z",
+      "endedUtc": "2026-12-20T08:46:53.110Z",
+      "elapsedMs": 46420
+    },
+    {
+      "stage": "rag.catalog-git-seal-current",
+      "status": "PASS",
+      "startedUtc": "2026-12-20T08:46:53.113Z",
+      "endedUtc": "2026-12-20T08:47:12.574Z",
+      "elapsedMs": 25933
+    },
+    {
+      "stage": "report.handoff-export",
+      "status": "PASS",
+      "startedUtc": "2026-12-20T08:42:48.285Z",
+      "endedUtc": "2026-12-20T08:42:49.564Z",
+      "elapsedMs": 1280
+    },
+    {
+      "stage": "report.handoff-apply",
+      "status": "PASS",
+      "startedUtc": "2026-12-20T08:42:49.586Z",
+      "endedUtc": "2026-12-20T08:42:50.841Z",
+      "elapsedMs": 1255
+    },
+    {
+      "stage": "report.handoff-junit-original",
+      "status": "PASS",
+      "startedUtc": "2026-12-20T08:42:50.845Z",
+      "endedUtc": "2026-12-20T08:42:50.856Z",
+      "elapsedMs": 11
+    },
+    {
+      "stage": "report.java-verify-original",
+      "status": "PASS",
+      "startedUtc": "2026-12-20T08:45:13.5576721Z",
+      "endedUtc": "2026-12-20T08:47:38.8293077Z",
+      "elapsedMs": 149842
+    },
+    {
+      "stage": "report.java-verify-handoff",
+      "status": "PASS",
+      "startedUtc": "2026-12-20T08:47:38.9005820Z",
+      "endedUtc": "2026-12-20T08:50:18.3996605Z",
+      "elapsedMs": 215854
+    }
+  ],
+  "remoteEffect": "NONE",
+  "githubInventory": "NOT_MEASURED",
+  "evidence": {
+    "catalog-observations.json": {
+      "bytes": 4329,
+      "sha256": "6712642ca93b19963215971bc0e6b11da13a1807c857734c8d9a4b8e36b18ffe"
+    },
+    "handoff-observations.json": {
+      "bytes": 2996,
+      "sha256": "80af3cf933b558c22e2787ff07a162ad4e783872ad04abf45e7e3d9237f47aba"
+    },
+    "catalog-timing.json": {
+      "bytes": 891,
+      "sha256": "311a289f05114db4dda3eb82acefffa68b40c3501e899da9b371cd00be1b16a1"
+    },
+    "handoff-timing.json": {
+      "bytes": 703,
+      "sha256": "bf27dd25fedb4c536459aabd70dc0e15fdb3a2b4f40bd9ecec5775747735b150"
+    },
+    "catalog-git-seal-observations.json": {
+      "bytes": 295,
+      "sha256": "7a805a0f689e5c7cd453802458fd2e4e893e700825db99aeac281bea0150f553"
+    },
+    "catalog-git-seal-timing.json": {
+      "bytes": 519,
+      "sha256": "786a97b45311a720418f323c3ca32bcfdc429870466d32cb9f4031a4224d4167"
+    },
+    "java-runtime-classpath.txt": {
+      "bytes": 348,
+      "sha256": "adc0d649cd56ed2e05de6224337a018b3410c582955a62eb1f509305922a10ce"
+    },
+    "java-verify-original.log": {
+      "bytes": 123,
+      "sha256": "7cba0c5e202d4cc80825726c9adee36f2b9812ac6d36b75d10830d68a4307a65"
+    },
+    "native-match.jsonl": {
+      "bytes": 3110,
+      "sha256": "6351e8aa69324c82a90441304f9703595ffe24c0c795e78e3b9bfb5bd026302a"
+    },
+    "java-timing.json": {
+      "bytes": 536,
+      "sha256": "2a72c381cc7a32af9a10dfa321dd73004e9cb5a17edf0a90f3a61d9027185cae"
+    },
+    "java-cached-dependencies.json": {
+      "bytes": 488,
+      "sha256": "e45b686ba9525c5c287344b84c26e22def08a79570ab4eb9829f170b696548a6"
+    },
+    "java-verify-handoff.log": {
+      "bytes": 123,
+      "sha256": "a63bbb1b91c457cca3f36a2e4e6d52e69292a98fdd8df6a349477affae8ea850"
+    }
+  },
+  "equivalentRomanianSource": "236c0dfe67072e031e2f80de33974e3ee0849083",
+  "rawReceiptSha256": "66dace3b734203f0dafd8657132439e7bd3dd78c2a4aedd212a666940149b2ec",
+  "independentByteVerificationSha256": "5ebacc71d5b3e5ea426cf3de35342d2783e35be4adff3a0a5e99e70f09fd0ca7"
+}

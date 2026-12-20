@@ -262,6 +262,8 @@ Freshness policy reads UTC timestamps with milliseconds and a `Z` suffix. Expiry
 
 The [executable policy](../../../release-tools/config/release-platform-rag-policy.json) defines these windows. RAG rechecks GitHub inventory freshness at the end of current evaluation; historical revalidation uses the original verdict and pinned evidence.
 
+Measure repository catalog validation and report handoff in separate intervals. Bind both observations to the report and JUnit originals so elapsed time can be compared without changing the execution identity. [Report rotation timing evidence](../../../release/report-rotation/README.md)
+
 <a id="web-verdict-evidence"></a>
 
 ## Web verdict evidence

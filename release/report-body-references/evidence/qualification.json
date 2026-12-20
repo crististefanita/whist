@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_EXTENT_BODY_REFERENCES_FEASIBILITY",
+  "status": "PASS_SCOPED",
+  "criterion": "RPT-EXTENT-REPEATED-PAYLOAD",
+  "scope": "Exact internal reference evaluation for a retained component report",
+  "source": {
+    "release": "0.34.0",
+    "reporting": "1.0.0-j35",
+    "component": "atf-test-android",
+    "candidateBase": "478c2c6d2ea8d67bf8bae789b3d5caeba141db6f",
+    "romanianBase": "236c0dfe67072e031e2f80de33974e3ee0849083",
+    "originalExecutionSha256": "df8c3ae7e5414cb4d3163c8532f630a6de7f73c338ba1f3f221b0d15371e7900",
+    "releaseValidationSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28"
+  },
+  "verification": {
+    "prototype": {
+      "status": "STATIC_PASS",
+      "source": "rag-0340/dossier/artifacts/0.34.0/reports/component/atf-test-android/component-report.html",
+      "originalFile": "original-extent.html",
+      "candidateFile": "detached/report.html",
+      "originalBytes": 32908144,
+      "originalSha256": "078c3a613f87dacae1ef2c2a0d39ee925c7974d4eb32b3b94fd7eafe37f3f787",
+      "compactBytes": 17362599,
+      "compactSha256": "b6fed8ed6e026d8415644641eaec5a81160645db122569663a8b86cde2202d35",
+      "restoredSha256": "078c3a613f87dacae1ef2c2a0d39ee925c7974d4eb32b3b94fd7eafe37f3f787",
+      "bodyOccurrences": 2671,
+      "exactDistinctBodies": 1623,
+      "sharedBodies": 393,
+      "referenceSlots": 1441,
+      "unchangedUniqueBodySlots": 1230,
+      "grossDuplicateBodyBytes": 15791839,
+      "netSavedBytes": 15545545,
+      "identicalFullRestoration": true,
+      "rejections": [
+        {
+          "control": "namespace collision",
+          "outcome": "REFUSED",
+          "cause": "BODY_NAMESPACE_COLLISION"
+        },
+        {
+          "control": "unavailable hash",
+          "outcome": "REFUSED",
+          "cause": "REFERENCE_TARGET_MISSING"
+        },
+        {
+          "control": "switched to a different actual body",
+          "outcome": "REFUSED",
+          "cause": "REFERENCE_OWNER_CHANGED"
+        },
+        {
+          "control": "reference lost position",
+          "outcome": "REFUSED",
+          "cause": "REFERENCE_OWNER_CHANGED"
+        },
+        {
+          "control": "missing owner reference",
+          "outcome": "REFUSED",
+          "cause": "REFERENCE_MISSING"
+        },
+        {
+          "control": "body digest mismatch",
+          "outcome": "REFUSED",
+          "cause": "REFERENCE_BODY_DIGEST_CHANGED"
+        },
+        {
+          "control": "duplicate store key",
+          "outcome": "REFUSED",
+          "cause": "DUPLICATE_REFERENCE_KEY"
+        }
+      ]
+    },
+    "netSavedPercent": 47.24,
+    "browser": {
+      "status": "PASS_OFFLINE_DOM_EQUALITY",
+      "reproducer": "Playwright Java 1.49.0 with cached Chromium headless shell build 1148",
+      "offline": true,
+      "matchedOwnedBodies": 2671,
+      "matchedProjectedBodies": 14,
+      "matchedInlinePngResources": 2,
+      "matchedPngTextOccurrencesInBodies": 42,
+      "matchedNavigation": [
+        [
+          "nav-test",
+          "#test-view"
+        ],
+        [
+          "nav-category",
+          "#category-view"
+        ],
+        [
+          "nav-fails",
+          "#atf-fails-view"
+        ],
+        [
+          "nav-overview",
+          "#dashboard-view"
+        ]
+      ],
+      "comparedControlsInDom": [
+        {
+          "position": 341,
+          "ownerSlot": 116,
+          "owner": "620",
+          "status": "pass",
+          "labels": [
+            "Component input: JUnit display name",
+            "Full captured input — part 1/1"
+          ],
+          "tabIndex": 0,
+          "textLength": 8,
+          "textSha256": "178cd923223bdfb6abcb9eaadc8def51b9dc763ba912807007ecfc595776e43b"
+        },
+        {
+          "position": 2590,
+          "ownerSlot": 26,
+          "owner": "2326",
+          "status": "pass",
+          "labels": [
+            "Component input: JUnit display name",
+            "Full captured input — part 1/1"
+          ],
+          "tabIndex": 0,
+          "textLength": 8,
+          "textSha256": "178cd923223bdfb6abcb9eaadc8def51b9dc763ba912807007ecfc595776e43b"
+        },
+        {
+          "position": 1,
+          "ownerSlot": 1,
+          "owner": "261",
+          "status": "pass",
+          "labels": [
+            "Live source execution provenance",
+            "Full captured input — part 1/1"
+          ],
+          "tabIndex": 0,
+          "textLength": 1670,
+          "textSha256": "94cc3b4ada4d449c0ba1757fc1df7431c3f2efd44e09b9b8d0c1fa390ec341e4"
+        }
+      ],
+      "interactiveDisclosure": "SEPARATE_CONTROL_NOT_QUALIFIED_IN_THIS_RECEIPT"
+    },
+    "browserJarBytes": [
+      {
+        "jar": "playwright-1.49.0.jar",
+        "sha256": "e30a312f31efacab23f606447e6f130d71ae5554840c775e3bc63d135df6cbff"
+      },
+      {
+        "jar": "driver-1.49.0.jar",
+        "sha256": "11e9ad53d59a885bc765804a9c84f8f613adbfc2f06bd5050e3533431f2fd419"
+      },
+      {
+        "jar": "driver-bundle-1.49.0.jar",
+        "sha256": "9daf56421e746bc55e7be4ddff7f9ea887901ddaec4b7b8b0361134927e0455f"
+      },
+      {
+        "jar": "gson-2.11.0.jar",
+        "sha256": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": "body-references.mjs",
+      "bytes": 8962,
+      "sha256": "3c0c6dd8df0f6f89d6da12a319a0d9f3e4d8f198035434492ab9770727f5b4ad"
+    },
+    {
+      "path": "snapshot.js",
+      "bytes": 2191,
+      "sha256": "86ea70f3ccf046ded03aa402930101388cbeefbf7ea6c634630d36aa85d38e57"
+    },
+    {
+      "path": "static-receipt.json",
+      "bytes": 1688,
+      "sha256": "0b66e713be5bd5c468f762c1da327d917119a3df1fa8fe7f4a4416bc87f9bf46"
+    },
+    {
+      "path": "browser-verified-inventory.json",
+      "bytes": 880210,
+      "sha256": "859997019a364306f019d271e4843adb6504fa1bfb202c8e35a085d96d60c0a9"
+    },
+    {
+      "path": "browser-qualified.log",
+      "bytes": 6168,
+      "sha256": "3cac1916f97dbfc0dca22fdbf390f4839c8a9e2d36aec3e2673899215fc43146"
+    }
+  ],
+  "equivalentInputBlobs": {
+    "artifacts/0.34.0/reports/component/atf-test-android/component-report.html": "5bca70a70541dbe9f03a3595e8fd1423d8a0ddb0",
+    "artifacts/index.json": "d117613dd041164e0d47d76256ac72ffacadf091",
+    "atf-tests/tools/evaluate-release-rag.mjs": "ad241846fdd67c23d3a901fc17f94f67e94f209f",
+    "atf-tests/tools/prepare-android-e2e.mjs": "55f6d3fbef2e2d43533a6414ae754bfba0ae1d9b",
+    "atf-tests/tools/apply-android-e2e.mjs": "03298459e27c6aee14f07e8a88a069893e638882",
+    "lib/atf-reporting-1.0.0-j35.jar": "eba8c2390bb5daf74701bd196da5ad8324ca89e2"
+  },
+  "rawReceiptSha256": "42051d19f09f2456a9e7bbba48e49adc3cf8599e917e266b2cef39683485d672",
+  "independentByteVerificationSha256": "5ebacc71d5b3e5ea426cf3de35342d2783e35be4adff3a0a5e99e70f09fd0ca7"
+}

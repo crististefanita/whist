@@ -2,7 +2,7 @@
 
 ## Overview
 
-Qualify isolated library peaks, repeated payloads and cost during report rotation. [Reporting and publication contracts](../testing/reporting/README.md)
+Qualify isolated library peaks and repeated payloads. [Reporting and publication contracts](../testing/reporting/README.md)
 
 ## RPT-BOUNDED-REPORT-HEAP - Safe completion for large suites
 
@@ -19,15 +19,8 @@ Qualify isolated library peaks, repeated payloads and cost during report rotatio
 **P2 · component HTML compaction without reducing evidence.** Identical Payload can increase the size and navigation time of the report. Accurate profiling belongs to the external run dossier; the criterion follows the compaction mechanism and the audit maintenance. Reusable capabilities follow [common routing](README.md#change-ownership).
 
 - [ ] The compact profile must keep each owner, comparison, verdict and fully accessible offline body in the same HTML. Do not remove values or move content to ZIP, JSON or external files.
-- [ ] Evaluate internal content-addressed references for repeated byte-identical bodies. Each invocation must expose its complete original content; the content may be stored once in the autonomous HTML.
 - [ ] Keep the PNG inline Base64 and navigation to the original checkpoint; the text optimisation shall not alter the identity of the capture or the association of the owner.
 - [ ] Expose a size summary by category and a configurable presentation option. The preview may shorten, but the whole body and criterion PASS/FAIL remain verifiable.
 - [ ] Qualify HTML alone in an empty directory with repeated, long, different payloads and Base64. Confront byte-for-byte each visible value and check the final report hash.
 
 Measurement justifies investigating the reduction of redundancy; it does not prove that all similar bodies make the same sense. References can be unified only for identical payloads, and the verdict cannot depend on compact mode.
-
-## Cost during report rotation
-
-Measure RAG's live catalog checks and report handoff as separate steps during rotation, using the [shared Maven cache](../../scripts/README.md#preconditions-after-entry).
-
-[Retention](../learning/ATF_Retention.md)

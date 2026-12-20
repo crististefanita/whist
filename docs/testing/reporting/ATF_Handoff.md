@@ -92,6 +92,8 @@ flowchart LR
 
 [Detached audit contract](ATF_Audit.md)
 
+An offline rehearsal evaluated internal references for repeated byte-identical report bodies against their original owners and values. [Detached report reference evidence](../../../release/report-body-references/README.md)
+
 ## Reading the recorded results
 
 | Archive | Verified scope | Where to check |
