@@ -23,12 +23,6 @@ Prefixul nativ confirmă un rând complet și reluarea în română și engleză
 | Integritate | Consultarea istoricului și reluarea păstrează toate rândurile și totalurile, cu marcaje la mâna și locul corect. |
 | Separatoare | Țintă de 2,1 dp, cu o singură rotunjire în pixeli. Aliniați separatoarele între antet și corp. Rasterul de componentă verifică geometria și culoarea JVM. APK-ul instalat verifică fonturile și pixelii Android. |
 
-Verifică sufixele cunoscute ale licitațiilor și levatelor și prefixul necunoscut după importul unei salvări vechi, conform [modelului istoricului](../../game/ATF_ScoreHistory.md).
-
-| Prioritate | Cerință rămasă | Criteriu de închidere |
-|---|---|---|
-| P2 | Acceptanța nativă a importului unui istoric vechi | Reluați partida cu totalurile și prefixul necunoscut intacte. Marcați numai rezultatele cunoscute. Verificați împreună locul, mâna, licitatul, levatele, punctele și totalul. |
-
 ## Persistență și coordonare
 
 [Comenzile și salvarea](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#comenzi-salvare-și-erori) au porturi de componentă pentru refuz, checkpoint, clasament și continuare. Randarea nu înregistrează rezultate; recuperarea stocării native și costul pe dispozitiv păstrează calificare distinctă.
