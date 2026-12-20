@@ -1,0 +1,985 @@
+{
+  "status": "PASS_SCOPED",
+  "profile": "hard-romanian-earlier-trump-stock-finite-v1",
+  "profileSha256": "9e542c52811768b1515914c0cc2d1b37c0337996dd8840ca0d04d5007ca14b78",
+  "sourceCommit": "4fbd6649b3721e0945ec46886d0296434a8b7195",
+  "identicalRomanianRuntimeCommit": "67c358521b0d024018b0d10e50dd5a13b91e8246",
+  "eventsInArrayOrder": [
+    "exactContract",
+    "anyFutureTrick",
+    "cardOwnedBySeat",
+    "cardInStock"
+  ],
+  "compressedOrders": 1328858,
+  "controlledShuffles": 244,
+  "positions": 12,
+  "supportWorldsAcrossFixtures": 46095,
+  "distinctSupportSizes": [
+    126,
+    160,
+    1000,
+    1260,
+    1568,
+    2100,
+    2520,
+    7425,
+    12870,
+    15680
+  ],
+  "coveredWorldsAcrossFixtures": 35914,
+  "idealShufflePairsAcrossFixtures": 130025710080,
+  "productionFrequencyDraws": 196608,
+  "nonuniformIdealFixtures": 8,
+  "observedBeyondUniformNoiseP99": 7,
+  "maxIdealTvToUniform": 0.15427350427350425,
+  "maxObservedTvToUniform": 0.369511569276148,
+  "maxObservedTvToIdeal": 0.37188001752351596,
+  "maxUniformP99Tv": 0.3705307318239796,
+  "pooledVariableEvents": [
+    {
+      "event": "exactContract",
+      "nonconstantFixtures": 7,
+      "drawsPerEstimate": 32,
+      "productionPooledRmse": 0.07300317208453126,
+      "uniformReferencePooledRmse": 0.061707751381472414,
+      "productionMeanReplicateSd": 0.056821159252346,
+      "maxAbsoluteProductionBias": 0.10370122142044413,
+      "maxAbsoluteIdealProposalShift": 0.1105654482819165
+    },
+    {
+      "event": "exactContract",
+      "nonconstantFixtures": 7,
+      "drawsPerEstimate": 128,
+      "productionPooledRmse": 0.05025611989647106,
+      "uniformReferencePooledRmse": 0.03088777660080918,
+      "productionMeanReplicateSd": 0.027166804177029994,
+      "maxAbsoluteProductionBias": 0.10848744006948685,
+      "maxAbsoluteIdealProposalShift": 0.1105654482819165
+    },
+    {
+      "event": "exactContract",
+      "nonconstantFixtures": 7,
+      "drawsPerEstimate": 512,
+      "productionPooledRmse": 0.044733913749790175,
+      "uniformReferencePooledRmse": 0.01501947682129067,
+      "productionMeanReplicateSd": 0.013953012440372881,
+      "maxAbsoluteProductionBias": 0.1109758803513432,
+      "maxAbsoluteIdealProposalShift": 0.1105654482819165
+    },
+    {
+      "event": "anyFutureTrick",
+      "nonconstantFixtures": 9,
+      "drawsPerEstimate": 32,
+      "productionPooledRmse": 0.07612667583365557,
+      "uniformReferencePooledRmse": 0.06807858497922353,
+      "productionMeanReplicateSd": 0.06391913902137146,
+      "maxAbsoluteProductionBias": 0.10370122142044502,
+      "maxAbsoluteIdealProposalShift": 0.1105654482819185
+    },
+    {
+      "event": "anyFutureTrick",
+      "nonconstantFixtures": 9,
+      "drawsPerEstimate": 128,
+      "productionPooledRmse": 0.048448834945641055,
+      "uniformReferencePooledRmse": 0.0338429780672772,
+      "productionMeanReplicateSd": 0.030616532371249783,
+      "maxAbsoluteProductionBias": 0.10848744006948763,
+      "maxAbsoluteIdealProposalShift": 0.1105654482819185
+    },
+    {
+      "event": "anyFutureTrick",
+      "nonconstantFixtures": 9,
+      "drawsPerEstimate": 512,
+      "productionPooledRmse": 0.040692817160129485,
+      "uniformReferencePooledRmse": 0.017030375831597458,
+      "productionMeanReplicateSd": 0.015938313154209363,
+      "maxAbsoluteProductionBias": 0.11097588035134442,
+      "maxAbsoluteIdealProposalShift": 0.1105654482819185
+    },
+    {
+      "event": "cardOwnedBySeat",
+      "nonconstantFixtures": 12,
+      "drawsPerEstimate": 32,
+      "productionPooledRmse": 0.08438987492395393,
+      "uniformReferencePooledRmse": 0.07877566032763844,
+      "productionMeanReplicateSd": 0.07927368065848328,
+      "maxAbsoluteProductionBias": 0.05927734374999999,
+      "maxAbsoluteIdealProposalShift": 0.08846153846153842
+    },
+    {
+      "event": "cardOwnedBySeat",
+      "nonconstantFixtures": 12,
+      "drawsPerEstimate": 128,
+      "productionPooledRmse": 0.05318104475002332,
+      "uniformReferencePooledRmse": 0.03943315209696953,
+      "productionMeanReplicateSd": 0.04011249611253896,
+      "maxAbsoluteProductionBias": 0.09052734374999999,
+      "maxAbsoluteIdealProposalShift": 0.08846153846153842
+    },
+    {
+      "event": "cardOwnedBySeat",
+      "nonconstantFixtures": 12,
+      "drawsPerEstimate": 512,
+      "productionPooledRmse": 0.03837092969243783,
+      "uniformReferencePooledRmse": 0.02057895043343803,
+      "productionMeanReplicateSd": 0.019756752034472566,
+      "maxAbsoluteProductionBias": 0.08747558593749999,
+      "maxAbsoluteIdealProposalShift": 0.08846153846153842
+    },
+    {
+      "event": "cardInStock",
+      "nonconstantFixtures": 12,
+      "drawsPerEstimate": 32,
+      "productionPooledRmse": 0.08626242998329293,
+      "uniformReferencePooledRmse": 0.08128449797170861,
+      "productionMeanReplicateSd": 0.08081234914001223,
+      "maxAbsoluteProductionBias": 0.059277343750000044,
+      "maxAbsoluteIdealProposalShift": 0.08846153846153848
+    },
+    {
+      "event": "cardInStock",
+      "nonconstantFixtures": 12,
+      "drawsPerEstimate": 128,
+      "productionPooledRmse": 0.05442960768277903,
+      "uniformReferencePooledRmse": 0.041102000009900434,
+      "productionMeanReplicateSd": 0.04160916731711967,
+      "maxAbsoluteProductionBias": 0.09052734375000004,
+      "maxAbsoluteIdealProposalShift": 0.08846153846153848
+    },
+    {
+      "event": "cardInStock",
+      "nonconstantFixtures": 12,
+      "drawsPerEstimate": 512,
+      "productionPooledRmse": 0.03894390405117447,
+      "uniformReferencePooledRmse": 0.020869007396056287,
+      "productionMeanReplicateSd": 0.02008567631481197,
+      "maxAbsoluteProductionBias": 0.08747558593750004,
+      "maxAbsoluteIdealProposalShift": 0.08846153846153848
+    }
+  ],
+  "controls": [
+    "reject forbidden trump discard and incorrect trump winner",
+    "independently replay legal observed history for each capacity assignment",
+    "verify the actual deal and independent finite production support",
+    "compare representative compatibility/slot arrangements against controlled real production shuffles",
+    "validate hidden stock exactly once as all unordered undealt cards",
+    "compare weighted estimates with a uniform finite reference and the exact ideal proposal mean",
+    "confirm unsupported three-seat likelihood remains neutral in every world"
+  ],
+  "scopeLimit": "Fixed seeded legal Romanian Whist positions, true three/four seat observations, hands five to seven and two to four completed tricks, one public turned trump card and a nonempty hidden stock. Uniform finite target with the pinned four-seat heuristic bid likelihood and neutral three-seat likelihood, deterministic continuation and declared binary ownership/stock events. No calibration on independently observed positions or policy playing-strength claim.",
+  "strata": [
+    {
+      "seats": 3,
+      "likelihood": "uniform neutral likelihood, no public bid evidence admitted",
+      "positions": 6,
+      "stockCounts": [
+        5,
+        8
+      ],
+      "exactNonuniformProposals": 3
+    },
+    {
+      "seats": 4,
+      "likelihood": "production public bid heuristic",
+      "positions": 6,
+      "stockCounts": [
+        3,
+        7
+      ],
+      "exactNonuniformProposals": 5
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "81071/3/5/2/1",
+      "seats": 3,
+      "startingCards": 5,
+      "completedTricks": 2,
+      "playedIntoTrick": 1,
+      "suit": "SPADES",
+      "stock": 8,
+      "worlds": 12870,
+      "covered": 9248,
+      "idealTvToUniform": 0,
+      "observedTvToIdeal": 0.3581049850214681,
+      "controlledShuffles": 10,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 14
+      },
+      "marginalSeat": 0,
+      "targets": [
+        {
+          "uniformPriorExact": 0,
+          "idealProposalWeightedExact": 0,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.5297591297591298,
+          "idealProposalWeightedExact": 0.5297591297591298,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.23076923076923078,
+          "idealProposalWeightedExact": 0.23076923076923078,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.6153846153846154,
+          "idealProposalWeightedExact": 0.6153846153846154,
+          "idealProposalMinusUniformPrior": 0
+        }
+      ]
+    },
+    {
+      "id": "81173/3/5/2/2",
+      "seats": 3,
+      "startingCards": 5,
+      "completedTricks": 2,
+      "playedIntoTrick": 2,
+      "suit": "HEARTS",
+      "stock": 8,
+      "worlds": 1260,
+      "covered": 1260,
+      "idealTvToUniform": 0.10707070707070708,
+      "observedTvToIdeal": 0.1078177585941261,
+      "controlledShuffles": 16,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 9
+      },
+      "marginalSeat": 1,
+      "targets": [
+        {
+          "uniformPriorExact": 0.047619047619047616,
+          "idealProposalWeightedExact": 0.0437950937950938,
+          "idealProposalMinusUniformPrior": -0.00382395382395382
+        },
+        {
+          "uniformPriorExact": 1,
+          "idealProposalWeightedExact": 1,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.2,
+          "idealProposalWeightedExact": 0.24141414141414141,
+          "idealProposalMinusUniformPrior": 0.0414141414141414
+        },
+        {
+          "uniformPriorExact": 0.8,
+          "idealProposalWeightedExact": 0.7585858585858586,
+          "idealProposalMinusUniformPrior": -0.04141414141414146
+        }
+      ]
+    },
+    {
+      "id": "81347/3/5/2/1",
+      "seats": 3,
+      "startingCards": 5,
+      "completedTricks": 2,
+      "playedIntoTrick": 1,
+      "suit": "CLUBS",
+      "stock": 8,
+      "worlds": 7425,
+      "covered": 6417,
+      "idealTvToUniform": 0.15427350427350425,
+      "observedTvToIdeal": 0.26592768125971283,
+      "controlledShuffles": 16,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 11
+      },
+      "marginalSeat": 1,
+      "targets": [
+        {
+          "uniformPriorExact": 0.04040404040404041,
+          "idealProposalWeightedExact": 0.04711954711954712,
+          "idealProposalMinusUniformPrior": 0.0067155067155067125
+        },
+        {
+          "uniformPriorExact": 0.8694949494949495,
+          "idealProposalWeightedExact": 0.8748501498501499,
+          "idealProposalMinusUniformPrior": 0.005355200355200318
+        },
+        {
+          "uniformPriorExact": 0.2,
+          "idealProposalWeightedExact": 0.28846153846153844,
+          "idealProposalMinusUniformPrior": 0.08846153846153842
+        },
+        {
+          "uniformPriorExact": 0.8,
+          "idealProposalWeightedExact": 0.7115384615384616,
+          "idealProposalMinusUniformPrior": -0.08846153846153848
+        }
+      ]
+    },
+    {
+      "id": "81071/3/6/3/1",
+      "seats": 3,
+      "startingCards": 6,
+      "completedTricks": 3,
+      "playedIntoTrick": 1,
+      "suit": "CLUBS",
+      "stock": 5,
+      "worlds": 1568,
+      "covered": 1568,
+      "idealTvToUniform": 0.07714285714285715,
+      "observedTvToIdeal": 0.12749248976934519,
+      "controlledShuffles": 16,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 9
+      },
+      "marginalSeat": 1,
+      "targets": [
+        {
+          "uniformPriorExact": 0.9617346938775511,
+          "idealProposalWeightedExact": 0.97,
+          "idealProposalMinusUniformPrior": 0.008265306122448912
+        },
+        {
+          "uniformPriorExact": 1,
+          "idealProposalWeightedExact": 1,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.28125,
+          "idealProposalWeightedExact": 0.2675,
+          "idealProposalMinusUniformPrior": -0.013749999999999984
+        },
+        {
+          "uniformPriorExact": 0.46875,
+          "idealProposalWeightedExact": 0.4825,
+          "idealProposalMinusUniformPrior": 0.013749999999999984
+        }
+      ]
+    },
+    {
+      "id": "81173/3/6/3/2",
+      "seats": 3,
+      "startingCards": 6,
+      "completedTricks": 3,
+      "playedIntoTrick": 2,
+      "suit": "SPADES",
+      "stock": 5,
+      "worlds": 126,
+      "covered": 126,
+      "idealTvToUniform": 0,
+      "observedTvToIdeal": 0.03546723865327381,
+      "controlledShuffles": 16,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 10
+      },
+      "marginalSeat": 1,
+      "targets": [
+        {
+          "uniformPriorExact": 0.6111111111111112,
+          "idealProposalWeightedExact": 0.6111111111111112,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.3888888888888889,
+          "idealProposalWeightedExact": 0.3888888888888889,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.2857142857142857,
+          "idealProposalWeightedExact": 0.2857142857142857,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.7142857142857143,
+          "idealProposalWeightedExact": 0.7142857142857143,
+          "idealProposalMinusUniformPrior": 0
+        }
+      ]
+    },
+    {
+      "id": "81347/3/6/3/1",
+      "seats": 3,
+      "startingCards": 6,
+      "completedTricks": 3,
+      "playedIntoTrick": 1,
+      "suit": "SPADES",
+      "stock": 5,
+      "worlds": 2520,
+      "covered": 2516,
+      "idealTvToUniform": 0,
+      "observedTvToIdeal": 0.15780959356398805,
+      "controlledShuffles": 10,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 13
+      },
+      "marginalSeat": 0,
+      "targets": [
+        {
+          "uniformPriorExact": 0,
+          "idealProposalWeightedExact": 0,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.07817460317460317,
+          "idealProposalWeightedExact": 0.07817460317460317,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.3,
+          "idealProposalWeightedExact": 0.3,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.5,
+          "idealProposalWeightedExact": 0.5,
+          "idealProposalMinusUniformPrior": 0
+        }
+      ]
+    },
+    {
+      "id": "81071/4/6/4/2",
+      "seats": 4,
+      "startingCards": 6,
+      "completedTricks": 4,
+      "playedIntoTrick": 2,
+      "suit": "CLUBS",
+      "stock": 7,
+      "worlds": 1260,
+      "covered": 1260,
+      "idealTvToUniform": 0.08302669552669553,
+      "observedTvToIdeal": 0.10762665289113861,
+      "controlledShuffles": 21,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 7
+      },
+      "marginalSeat": 2,
+      "targets": [
+        {
+          "uniformPriorExact": 0,
+          "idealProposalWeightedExact": 0,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.17072097377816625,
+          "idealProposalWeightedExact": 0.16776153254191134,
+          "idealProposalMinusUniformPrior": -0.0029594412362549116
+        },
+        {
+          "uniformPriorExact": 0.22167407011907256,
+          "idealProposalWeightedExact": 0.25983883784026196,
+          "idealProposalMinusUniformPrior": 0.0381647677211894
+        },
+        {
+          "uniformPriorExact": 0.7783259298809286,
+          "idealProposalWeightedExact": 0.7401611621597375,
+          "idealProposalMinusUniformPrior": -0.03816476772119115
+        }
+      ]
+    },
+    {
+      "id": "81173/4/6/4/3",
+      "seats": 4,
+      "startingCards": 6,
+      "completedTricks": 4,
+      "playedIntoTrick": 3,
+      "suit": "SPADES",
+      "stock": 7,
+      "worlds": 160,
+      "covered": 160,
+      "idealTvToUniform": 0.10648148148148147,
+      "observedTvToIdeal": 0.037733109085648156,
+      "controlledShuffles": 16,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 9
+      },
+      "marginalSeat": 1,
+      "targets": [
+        {
+          "uniformPriorExact": 0.5980557725530438,
+          "idealProposalWeightedExact": 0.7086212208349603,
+          "idealProposalMinusUniformPrior": 0.1105654482819165
+        },
+        {
+          "uniformPriorExact": 0.4019442274469571,
+          "idealProposalWeightedExact": 0.2913787791650386,
+          "idealProposalMinusUniformPrior": -0.1105654482819185
+        },
+        {
+          "uniformPriorExact": 0.12646750427801104,
+          "idealProposalWeightedExact": 0.14984816030596274,
+          "idealProposalMinusUniformPrior": 0.023380656027951696
+        },
+        {
+          "uniformPriorExact": 0.8735324957219895,
+          "idealProposalWeightedExact": 0.8501518396940373,
+          "idealProposalMinusUniformPrior": -0.02338065602795225
+        }
+      ]
+    },
+    {
+      "id": "81347/4/6/4/2",
+      "seats": 4,
+      "startingCards": 6,
+      "completedTricks": 4,
+      "playedIntoTrick": 2,
+      "suit": "DIAMONDS",
+      "stock": 7,
+      "worlds": 126,
+      "covered": 126,
+      "idealTvToUniform": 0.06934523809523813,
+      "observedTvToIdeal": 0.03035281549685845,
+      "controlledShuffles": 71,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 10
+      },
+      "marginalSeat": 2,
+      "targets": [
+        {
+          "uniformPriorExact": 0,
+          "idealProposalWeightedExact": 0,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0,
+          "idealProposalWeightedExact": 0,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.4491170691025061,
+          "idealProposalWeightedExact": 0.44636044173632755,
+          "idealProposalMinusUniformPrior": -0.0027566273661785434
+        },
+        {
+          "uniformPriorExact": 0.5508829308974937,
+          "idealProposalWeightedExact": 0.5536395582636725,
+          "idealProposalMinusUniformPrior": 0.0027566273661787655
+        }
+      ]
+    },
+    {
+      "id": "81071/4/7/4/2",
+      "seats": 4,
+      "startingCards": 7,
+      "completedTricks": 4,
+      "playedIntoTrick": 2,
+      "suit": "SPADES",
+      "stock": 3,
+      "worlds": 2100,
+      "covered": 2100,
+      "idealTvToUniform": 0,
+      "observedTvToIdeal": 0.1409641229538692,
+      "controlledShuffles": 17,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 8
+      },
+      "marginalSeat": 3,
+      "targets": [
+        {
+          "uniformPriorExact": 0.10397396469136824,
+          "idealProposalWeightedExact": 0.10397396469136826,
+          "idealProposalMinusUniformPrior": 1.3877787807814457e-17
+        },
+        {
+          "uniformPriorExact": 0.10397396469136824,
+          "idealProposalWeightedExact": 0.10397396469136826,
+          "idealProposalMinusUniformPrior": 1.3877787807814457e-17
+        },
+        {
+          "uniformPriorExact": 0.4144437146039651,
+          "idealProposalWeightedExact": 0.4144437146039651,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.5855562853960361,
+          "idealProposalWeightedExact": 0.5855562853960351,
+          "idealProposalMinusUniformPrior": -9.992007221626409e-16
+        }
+      ]
+    },
+    {
+      "id": "81173/4/7/4/3",
+      "seats": 4,
+      "startingCards": 7,
+      "completedTricks": 4,
+      "playedIntoTrick": 3,
+      "suit": "HEARTS",
+      "stock": 3,
+      "worlds": 1000,
+      "covered": 1000,
+      "idealTvToUniform": 0.06449441504997061,
+      "observedTvToIdeal": 0.10240241551385212,
+      "controlledShuffles": 19,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 8
+      },
+      "marginalSeat": 2,
+      "targets": [
+        {
+          "uniformPriorExact": 0,
+          "idealProposalWeightedExact": 0,
+          "idealProposalMinusUniformPrior": 0
+        },
+        {
+          "uniformPriorExact": 0.010620221662001321,
+          "idealProposalWeightedExact": 0.011542850982327905,
+          "idealProposalMinusUniformPrior": 0.0009226293203265842
+        },
+        {
+          "uniformPriorExact": 0.4018670759292097,
+          "idealProposalWeightedExact": 0.43351700155223805,
+          "idealProposalMinusUniformPrior": 0.03164992562302832
+        },
+        {
+          "uniformPriorExact": 0.5981329240707886,
+          "idealProposalWeightedExact": 0.5664829984477633,
+          "idealProposalMinusUniformPrior": -0.031649925623025266
+        }
+      ]
+    },
+    {
+      "id": "81347/4/7/4/2",
+      "seats": 4,
+      "startingCards": 7,
+      "completedTricks": 4,
+      "playedIntoTrick": 2,
+      "suit": "SPADES",
+      "stock": 3,
+      "worlds": 15680,
+      "covered": 10133,
+      "idealTvToUniform": 0.023809523809523794,
+      "observedTvToIdeal": 0.37188001752351596,
+      "controlledShuffles": 16,
+      "marginalCard": {
+        "suit": "SPADES",
+        "rank": 11
+      },
+      "marginalSeat": 0,
+      "targets": [
+        {
+          "uniformPriorExact": 0.1462408797649261,
+          "idealProposalWeightedExact": 0.14624351109109063,
+          "idealProposalMinusUniformPrior": 0.000002631326164515002
+        },
+        {
+          "uniformPriorExact": 0.15601290590959369,
+          "idealProposalWeightedExact": 0.15572308991299882,
+          "idealProposalMinusUniformPrior": -0.000289815996594861
+        },
+        {
+          "uniformPriorExact": 0.37702480658229925,
+          "idealProposalWeightedExact": 0.3894924900380382,
+          "idealProposalMinusUniformPrior": 0.012467683455738954
+        },
+        {
+          "uniformPriorExact": 0.3778091133810363,
+          "idealProposalWeightedExact": 0.3572545604006365,
+          "idealProposalMinusUniformPrior": -0.020554552980399765
+        }
+      ]
+    }
+  ],
+  "stratifiedMetrics": [
+    {
+      "seats": 3,
+      "event": "exactContract",
+      "draws": 32,
+      "variablePositions": 4,
+      "productionRmse": 0.05299865689106823,
+      "uniformRmse": 0.05329911256959325,
+      "maxExactProposalShift": 0.008265306122448912
+    },
+    {
+      "seats": 3,
+      "event": "exactContract",
+      "draws": 128,
+      "variablePositions": 4,
+      "productionRmse": 0.024577443636245064,
+      "uniformRmse": 0.026101042947930333,
+      "maxExactProposalShift": 0.008265306122448912
+    },
+    {
+      "seats": 3,
+      "event": "exactContract",
+      "draws": 512,
+      "variablePositions": 4,
+      "productionRmse": 0.014363050698649299,
+      "uniformRmse": 0.01238558157392245,
+      "maxExactProposalShift": 0.008265306122448912
+    },
+    {
+      "seats": 3,
+      "event": "anyFutureTrick",
+      "draws": 32,
+      "variablePositions": 4,
+      "productionRmse": 0.07195065380370014,
+      "uniformRmse": 0.07370691774932904,
+      "maxExactProposalShift": 0.005355200355200318
+    },
+    {
+      "seats": 3,
+      "event": "anyFutureTrick",
+      "draws": 128,
+      "variablePositions": 4,
+      "productionRmse": 0.03417734735275495,
+      "uniformRmse": 0.035212183562231276,
+      "maxExactProposalShift": 0.005355200355200318
+    },
+    {
+      "seats": 3,
+      "event": "anyFutureTrick",
+      "draws": 512,
+      "variablePositions": 4,
+      "productionRmse": 0.018011226145893993,
+      "uniformRmse": 0.018217724287230244,
+      "maxExactProposalShift": 0.005355200355200318
+    },
+    {
+      "seats": 3,
+      "event": "cardOwnedBySeat",
+      "draws": 32,
+      "variablePositions": 6,
+      "productionRmse": 0.08384253605080993,
+      "uniformRmse": 0.07370933149942467,
+      "maxExactProposalShift": 0.08846153846153842
+    },
+    {
+      "seats": 3,
+      "event": "cardOwnedBySeat",
+      "draws": 128,
+      "variablePositions": 6,
+      "productionRmse": 0.05800295076707165,
+      "uniformRmse": 0.03770337157526017,
+      "maxExactProposalShift": 0.08846153846153842
+    },
+    {
+      "seats": 3,
+      "event": "cardOwnedBySeat",
+      "draws": 512,
+      "variablePositions": 6,
+      "productionRmse": 0.04449479864856735,
+      "uniformRmse": 0.019704274763227374,
+      "maxExactProposalShift": 0.08846153846153842
+    },
+    {
+      "seats": 3,
+      "event": "cardInStock",
+      "draws": 32,
+      "variablePositions": 6,
+      "productionRmse": 0.08693478287499697,
+      "uniformRmse": 0.0793350306415591,
+      "maxExactProposalShift": 0.08846153846153848
+    },
+    {
+      "seats": 3,
+      "event": "cardInStock",
+      "draws": 128,
+      "variablePositions": 6,
+      "productionRmse": 0.06003436380917975,
+      "uniformRmse": 0.04120616291500275,
+      "maxExactProposalShift": 0.08846153846153848
+    },
+    {
+      "seats": 3,
+      "event": "cardInStock",
+      "draws": 512,
+      "variablePositions": 6,
+      "productionRmse": 0.04477418206440697,
+      "uniformRmse": 0.020930519251342827,
+      "maxExactProposalShift": 0.08846153846153848
+    },
+    {
+      "seats": 4,
+      "event": "exactContract",
+      "draws": 32,
+      "variablePositions": 3,
+      "productionRmse": 0.09322162018866134,
+      "uniformRmse": 0.07139501490785516,
+      "maxExactProposalShift": 0.1105654482819165
+    },
+    {
+      "seats": 4,
+      "event": "exactContract",
+      "draws": 128,
+      "variablePositions": 3,
+      "productionRmse": 0.07132914356831555,
+      "uniformRmse": 0.03630117276118248,
+      "maxExactProposalShift": 0.1105654482819165
+    },
+    {
+      "seats": 4,
+      "event": "exactContract",
+      "draws": 512,
+      "variablePositions": 3,
+      "productionRmse": 0.06628894421175571,
+      "uniformRmse": 0.017939549085747804,
+      "maxExactProposalShift": 0.1105654482819165
+    },
+    {
+      "seats": 4,
+      "event": "anyFutureTrick",
+      "draws": 32,
+      "variablePositions": 5,
+      "productionRmse": 0.0793093318976054,
+      "uniformRmse": 0.06321614461280411,
+      "maxExactProposalShift": 0.1105654482819185
+    },
+    {
+      "seats": 4,
+      "event": "anyFutureTrick",
+      "draws": 128,
+      "variablePositions": 5,
+      "productionRmse": 0.05736417380216727,
+      "uniformRmse": 0.032706369395818814,
+      "maxExactProposalShift": 0.1105654482819185
+    },
+    {
+      "seats": 4,
+      "event": "anyFutureTrick",
+      "draws": 512,
+      "variablePositions": 5,
+      "productionRmse": 0.052164223844959896,
+      "uniformRmse": 0.01601724942595934,
+      "maxExactProposalShift": 0.1105654482819185
+    },
+    {
+      "seats": 4,
+      "event": "cardOwnedBySeat",
+      "draws": 32,
+      "variablePositions": 6,
+      "productionRmse": 0.08493368664982001,
+      "uniformRmse": 0.08353528458094135,
+      "maxExactProposalShift": 0.0381647677211894
+    },
+    {
+      "seats": 4,
+      "event": "cardOwnedBySeat",
+      "draws": 128,
+      "variablePositions": 6,
+      "productionRmse": 0.0478759307347714,
+      "uniformRmse": 0.04109017815078596,
+      "maxExactProposalShift": 0.0381647677211894
+    },
+    {
+      "seats": 4,
+      "event": "cardOwnedBySeat",
+      "draws": 512,
+      "variablePositions": 6,
+      "productionRmse": 0.031062346726341575,
+      "uniformRmse": 0.021417935426624093,
+      "maxExactProposalShift": 0.0381647677211894
+    },
+    {
+      "seats": 4,
+      "event": "cardInStock",
+      "draws": 32,
+      "variablePositions": 6,
+      "productionRmse": 0.08558479526015217,
+      "uniformRmse": 0.08318829325168466,
+      "maxExactProposalShift": 0.03816476772119115
+    },
+    {
+      "seats": 4,
+      "event": "cardInStock",
+      "draws": 128,
+      "variablePositions": 6,
+      "productionRmse": 0.048177168316844085,
+      "uniformRmse": 0.04099757245801223,
+      "maxExactProposalShift": 0.03816476772119115
+    },
+    {
+      "seats": 4,
+      "event": "cardInStock",
+      "draws": 512,
+      "variablePositions": 6,
+      "productionRmse": 0.032070671117977914,
+      "uniformRmse": 0.02080731369644989,
+      "maxExactProposalShift": 0.03816476772119115
+    }
+  ],
+  "independentArithmeticAudit": {
+    "status": "PASS",
+    "partitionedLabeledWorlds": 46095,
+    "repeatedEstimates": 36864
+  },
+  "cachedProductionCompilation": {
+    "commits": [
+      "efb7e831f9d8600c1b70f22a05638b471a12f792",
+      "15e1e365d6e196e44570e70bccbb7718975d9c43"
+    ],
+    "runtimeInputs": [
+      {
+        "path": "whist-lab-app/game-core/src/main",
+        "identicalGitObjectInComparedCommits": "6709df20b90e2b3303bc213d3d7eea26195f0b69"
+      },
+      {
+        "path": "whist-lab-app/card-table-names/src/main",
+        "identicalGitObjectInComparedCommits": "4d5555cc8d2f3db329607b6fe33da9a8a6176390"
+      },
+      {
+        "path": "whist-lab-app/algorithm-build/settings.gradle",
+        "identicalGitObjectInComparedCommits": "7bc2fa730a282b8258e542e6770d40eb1cb14c13"
+      },
+      {
+        "path": "whist-lab-app/algorithm-build/build.gradle",
+        "identicalGitObjectInComparedCommits": "913d0061e2d0ee2127782f333f6b17d5d87b0b61"
+      },
+      {
+        "path": "whist-lab-app/game-core/build.gradle",
+        "identicalGitObjectInComparedCommits": "ea4d6262979f866fb9fed787abc61c73f563687c"
+      },
+      {
+        "path": "whist-lab-app/card-table-names/build.gradle",
+        "identicalGitObjectInComparedCommits": "9b869479bdb7d3b02a0c09effab2dbfe20191bff"
+      }
+    ],
+    "currentReviewedCommits": [
+      "4fbd6649b3721e0945ec46886d0296434a8b7195",
+      "67c358521b0d024018b0d10e50dd5a13b91e8246"
+    ],
+    "previousQualifiedProofCommit": "a21884ba9e3ae8afe398b73897a4e92810cb7ce4",
+    "modules": [
+      {
+        "module": "game-core",
+        "classCount": 84
+      },
+      {
+        "module": "card-table-names",
+        "classCount": 1
+      }
+    ],
+    "sharedJars": [
+      {
+        "jar": "jackson-annotations-2.17.2.jar",
+        "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+      },
+      {
+        "jar": "jackson-core-2.17.2.jar",
+        "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+      },
+      {
+        "jar": "jackson-databind-2.17.2.jar",
+        "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+      }
+    ]
+  },
+  "archivedArtifactSha256": {
+    "profile.json": "9e542c52811768b1515914c0cc2d1b37c0337996dd8840ca0d04d5007ca14b78",
+    "TrumpStockQualification.java": "db7a216214ddcb33f660db5d6a41f547685125590116db20617c8c99f55b15e4",
+    "invoke-qualification.ps1": "87124687df1ead600f28c58997f60e199617100c7f995bc3e0e288020e58d548",
+    "run-seal.json": "c96d1282099e0edda302816efee5df8b25cd215b139da7896cf3b62df9802357",
+    "qualification.json": "9ab326e7a287c9528a7f7788429447db766704c533343bda79e2658fcbe38053",
+    "observations.json": "6ff15d048dadc353678ba3b3903064484b09d0df763fb2c17ead1a612a2fad8b",
+    "qualification.log": "503a9bd964659514172f12c94f2fa79fa16a35b7673a54f8e07a77be026b251a",
+    "compile.log": "b9416b068f59dca283bc91cda05155693a14d435329fd5522098771775c82af2",
+    "independent-audit.mjs": "b51ddecf7ddedb9dbdc77b17307f85169e5a19cd849d240dc6c4dd2a5f7f93ad",
+    "neutral-likelihood-preflight.log": "b2048076c5e491ab7472a228020c5d734dbbc587781084cb9a061ac39c91b2f9",
+    "neutral-likelihood-preflight-seal.json": "f4ac9c3077b14aa551e8c534b9f2be4e6cbcd8f5b36fa5405b182490f79faaed",
+    "neutral-likelihood-preflight.java": "30b08dd7975b87a14175b5d593298cd7c4e8ca1e776f54676b0ffb7b5867e3e0",
+    "retained-reference-run-seal.json": "7aeabd9e8299b6753b1ae8e614cf9f7161211baf8ad92996688fe0e61febcd9f"
+  }
+}
