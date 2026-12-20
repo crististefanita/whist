@@ -100,6 +100,7 @@ flowchart LR
 | Fixed seats | Compare exact seat rectangles between bidding and play. Record card bounds and the APK, locale, font scale and viewport. |
 | AutoGame | Observe the score and the return to a manual bid. A fast active-turn observation needs its own capture. |
 | Unicode names | Record native input and paste, selection, the tenth code point, rejection of the eleventh and the name after restarting the activity. |
+| Trick collection at 3–6 seats | The signed debug APK was checked at each seat count for card bounds, clipping, restoration after cancellation and normal collection before the final score. [Native collection qualification](../../release/android-collection-seat-matrix/README.md) |
 
 A check covers its recorded profile, locale and seat count. Keep the failed attempt and retry only its unresolved observation.
 
