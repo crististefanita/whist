@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "Shared Android AutoGame header preserves game state on rebuild and emits one intent per enabled touch",
+  "scope": {
+    "stockProfile": true,
+    "bothLanguages": true,
+    "inputRoute": "Down/up MotionEvents routed through the attached Android CheckBox dispatchTouchEvent",
+    "phasePlayScoreReplay": false,
+    "remaining": [
+      "Whist phase/ticker lifecycle including pause and replay",
+      "compact or enlarged text",
+      "other pinned AAR consumers"
+    ]
+  },
+  "sourceRefs": {
+    "main": "53f39c86084daff5ddf210f852f9f61fc90c51a1",
+    "main_RO": "cb1f2d86e95955e9bd690ee31cc4527e1c0e3d31"
+  },
+  "app": {
+    "sha256": "5b0b61bf048c619e5f05de8c6b97a22679c8ae23b44b9ac1ee13c32738ed430b",
+    "buildRef": "2b971cc2ba10825561c1b8acb554e24d84df4280"
+  },
+  "profile": {
+    "api": 28,
+    "resolution": "1080x1920",
+    "dpi": 440,
+    "fontScale": 1,
+    "portrait": true
+  },
+  "nativeCases": [
+    {
+      "user": 21,
+      "language": "EN",
+      "mode": "component",
+      "api": 28,
+      "fontScale": 1,
+      "portrait": true,
+      "inputRoute": "View.dispatchTouchEvent",
+      "enabledCases": [
+        {
+          "initialGameValue": false,
+          "initialDispatches": 0,
+          "rebuildDispatches": 0,
+          "taps": 1,
+          "changed": [
+            true
+          ],
+          "retainedAfterTap": true
+        },
+        {
+          "initialGameValue": true,
+          "initialDispatches": 0,
+          "rebuildDispatches": 0,
+          "taps": 1,
+          "changed": [
+            false
+          ],
+          "retainedAfterTap": false
+        }
+      ],
+      "disabledTapDispatches": 0,
+      "absentWhenNoAction": true,
+      "status": "PASS"
+    },
+    {
+      "user": 21,
+      "language": "RO",
+      "mode": "component",
+      "api": 28,
+      "fontScale": 1,
+      "portrait": true,
+      "inputRoute": "View.dispatchTouchEvent",
+      "enabledCases": [
+        {
+          "initialGameValue": false,
+          "initialDispatches": 0,
+          "rebuildDispatches": 0,
+          "taps": 1,
+          "changed": [
+            true
+          ],
+          "retainedAfterTap": true
+        },
+        {
+          "initialGameValue": true,
+          "initialDispatches": 0,
+          "rebuildDispatches": 0,
+          "taps": 1,
+          "changed": [
+            false
+          ],
+          "retainedAfterTap": false
+        }
+      ],
+      "disabledTapDispatches": 0,
+      "absentWhenNoAction": true,
+      "status": "PASS"
+    }
+  ],
+  "gradle": {
+    "status": "PASS",
+    "normalCommand": ":app:testDebugUnitTest --tests ro.whistlab.app.screens.AutoGameHeaderComponentTest --offline",
+    "task": ":app:testDebugDisplayComponents",
+    "tests": 8,
+    "xml": {
+      "path": "focused/build/app/test-results/testDebugDisplayComponents/TEST-ro.whistlab.app.screens.AutoGameHeaderComponentTest.xml",
+      "bytes": 1605,
+      "sha256": "6a37d6b36cf52d227e0f763dd9a76ffacca13141eac95b576779f3fd36efe76e"
+    },
+    "collections": [
+      {
+        "task": ":app:testDebugAchievementsComponents",
+        "tests": 28
+      },
+      {
+        "task": ":app:testDebugBiddingComponents",
+        "tests": 255
+      },
+      {
+        "task": ":app:testDebugCommandsComponents",
+        "tests": 128
+      },
+      {
+        "task": ":app:testDebugDisplayComponents",
+        "tests": 112
+      },
+      {
+        "task": ":app:testDebugHistoryComponents",
+        "tests": 71
+      }
+    ]
+  },
+  "cleanup": {
+    "leaseActive": false,
+    "ownerChromeBaseline": true,
+    "ownedWhistPackagesAbsent": true,
+    "status": "PASS",
+    "removedUser": 21,
+    "restoredOwner": "0"
+  },
+  "images": [
+    {
+      "path": "native-evidence/component-en-widget/component-rebuilt-checked.png",
+      "bytes": 21174,
+      "sha256": "8edd8dcc660938ab624ba5017c07c563a420043a15af43068adeddf1ff2254c8",
+      "language": "EN",
+      "mode": "component",
+      "role": "component-rebuilt-checked",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "native-evidence/component-ro-widget/component-rebuilt-checked.png",
+      "bytes": 20450,
+      "sha256": "c18c9308a4d8d259f6a3fa1481329b8a57515e615f2b360f78b9afd2e923b846",
+      "language": "RO",
+      "mode": "component",
+      "role": "component-rebuilt-checked",
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "evidence": [
+    {
+      "path": "native-runner/component-en-widget.log",
+      "bytes": 29261,
+      "sha256": "1e5e0c51dae0cf9f48b12b47723380265569575ab29afecfc6e635f76848ba93"
+    },
+    {
+      "path": "native-evidence/component-en-widget/observation.json",
+      "bytes": 649,
+      "sha256": "1df10097d133f87fd27ba649110b8f8ca3948dc1b0ac50d3c7e82ffaee8186b0"
+    },
+    {
+      "path": "native-runner/component-ro-widget.log",
+      "bytes": 28297,
+      "sha256": "f8839b5acf4e64d704acda338e0e55d72f073da36ed67b79611420fc3255f4a6"
+    },
+    {
+      "path": "native-evidence/component-ro-widget/observation.json",
+      "bytes": 649,
+      "sha256": "365446dc6a375ea438e225c5006efc29fbdd6066cd0b18daad2a44be839e4624"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 2347,
+      "sha256": "f23f5419a7e6e2f5806c3ef3f970e7b35aeb8af164c4ed1aec95c335b6b190c7"
+    },
+    {
+      "path": "native-runner/AndroidManifest.xml",
+      "bytes": 458,
+      "sha256": "0d5573399961d2899b4eaa5a4ab2c79cd9c64369c293aa9e40134fb45cb0b4ec"
+    },
+    {
+      "path": "native-runner/HeaderInstrumentation.java",
+      "bytes": 14302,
+      "sha256": "1a283514cc0ff2cc53a47b0becf5fe439751dc40cc24c654410a8e9a47d9c52a"
+    },
+    {
+      "path": "native-runner/probe-source.json",
+      "bytes": 1550,
+      "sha256": "519a5bc4aebe1ca3de646a07a53c6b6975a9a78a2027a6d9fa80df469c4ebd8d"
+    },
+    {
+      "path": "native-runner/build.log",
+      "bytes": 420,
+      "sha256": "ec0fee7ac87f016f961e1609c50e785364504c583032690b5905ae3d27543367"
+    },
+    {
+      "path": "device-admitted.json",
+      "bytes": 969,
+      "sha256": "8fb75c7bf2a5b65e74f05ea1a228a841ae7c441c92ff13ca61a4e5291f038b0e"
+    },
+    {
+      "path": "device-original.json",
+      "bytes": 852,
+      "sha256": "a4b21d86bd902fc26d3744bbf9f5e20839ce209c3cfb62da89503929202d9d68"
+    },
+    {
+      "path": "device-cleanup.json",
+      "bytes": 941,
+      "sha256": "f02e8ca508e0425d2feb7e495203e81f19d0b74880777796b3edbb5eef6d6fbb"
+    },
+    {
+      "path": "cleanup-receipt.json",
+      "bytes": 167,
+      "sha256": "86457d9111b24f83ce3c027d52426d843b8526787b2ff155939f67e147418eb4"
+    },
+    {
+      "path": "cache.init.gradle",
+      "bytes": 732,
+      "sha256": "97a246cd046614c2ebe4927cc33f573f8f94e595495c2444d3024afd329752dd"
+    },
+    {
+      "path": "focused/invocation.json",
+      "bytes": 907,
+      "sha256": "2a9c717e33244c9ace52c63aa000b77e690dec149954be06183b81074a786fba"
+    },
+    {
+      "path": "focused/gradle.log",
+      "bytes": 5758,
+      "sha256": "f45c5b14fb7306cab44f9e7554df0c17f07a5a2ab5d2cb6e3807fc5672b44f8e"
+    },
+    {
+      "path": "focused/exit-code.txt",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "focused/build/app/test-results/testDebugDisplayComponents/TEST-ro.whistlab.app.screens.AutoGameHeaderComponentTest.xml",
+      "bytes": 1605,
+      "sha256": "6a37d6b36cf52d227e0f763dd9a76ffacca13141eac95b576779f3fd36efe76e"
+    },
+    {
+      "path": "focused/report/whist-lab-app-app-testDebugAchievementsComponents.html",
+      "bytes": 3395431,
+      "sha256": "31c09c11170b67ffde759bba701c16a06c83358f56c4289998d27c1d2a6b1b01"
+    },
+    {
+      "path": "focused/report/whist-lab-app-app-testDebugBiddingComponents.html",
+      "bytes": 16892351,
+      "sha256": "531810691d3d7aa8c3bb31d37b9d99b5711b8ed9133a1ad05be8c192cffc55e5"
+    },
+    {
+      "path": "focused/report/whist-lab-app-app-testDebugCommandsComponents.html",
+      "bytes": 5881560,
+      "sha256": "600becd194f9c0fa1ad8e05df5fb31d4b38d1e69acc1aae16452ddbae1ca4894"
+    },
+    {
+      "path": "focused/report/whist-lab-app-app-testDebugDisplayComponents.html",
+      "bytes": 6712154,
+      "sha256": "9090e9e88422b2f1137a25f41169104d6f398b8392aca897419fe6d240d1889f"
+    },
+    {
+      "path": "focused/report/whist-lab-app-app-testDebugHistoryComponents.html",
+      "bytes": 11756584,
+      "sha256": "8c2b8e01d46ed19c683b6c0bfc6545896db832b2730cee0557766b23115a39a7"
+    }
+  ],
+  "diagnosticEvidence": [
+    {
+      "path": "native-runner/component-en.log",
+      "bytes": 29209,
+      "sha256": "aad2b32a69601c68d62bcf0fcdded4f01f08cb6f705e4f52319f31becf82e32a"
+    },
+    {
+      "path": "native-runner/component-ro.log",
+      "bytes": 30833,
+      "sha256": "d5073e92012904419808b6ee4dbf02acacc71ae4700fed2827f22537eb56f911"
+    },
+    {
+      "path": "native-runner/component-en-retry.log",
+      "bytes": 3313,
+      "sha256": "55048b4919c2fe2845c7ec6fd969d535e1edf649da7f737bad5ee27f196fd368"
+    },
+    {
+      "path": "native-runner/phase-en.log",
+      "bytes": 4261,
+      "sha256": "166a3bbceb1b87f11c3eabd8d98c876360743540da7e063e90a0770c8fbf71f3"
+    },
+    {
+      "path": "native-runner/build-first.log",
+      "bytes": 1882,
+      "sha256": "9704e4963a25820c29a74fded442c060254c56ad38748ca1b2da11b06f531de7"
+    },
+    {
+      "path": "native-runner/build-second.log",
+      "bytes": 420,
+      "sha256": "ec0fee7ac87f016f961e1609c50e785364504c583032690b5905ae3d27543367"
+    },
+    {
+      "path": "native-runner/build-third.log",
+      "bytes": 420,
+      "sha256": "ec0fee7ac87f016f961e1609c50e785364504c583032690b5905ae3d27543367"
+    },
+    {
+      "path": "native-runner/HeaderInstrumentation-first.java.txt",
+      "bytes": 13848,
+      "sha256": "a0305fbf083093a90a1722bb196d869705836f4bc751d3f0ce5edcaee16c9b88"
+    },
+    {
+      "path": "native-runner/HeaderInstrumentation-second.java.txt",
+      "bytes": 14151,
+      "sha256": "23ea83afa8e9197ab11bfb2c40711a83143fce5a65680071db540fc797d7e2ed"
+    },
+    {
+      "path": "native-runner/probe-source-first.json",
+      "bytes": 1550,
+      "sha256": "a630507137095c42d4da70123b515ba6b87489b9854f51e6990813480d03bfb2"
+    },
+    {
+      "path": "native-runner/probe-source-second.json",
+      "bytes": 1550,
+      "sha256": "75da2394eec2f0bd8d7182b0407c95b50583f809e67e2733c3279e657a16f1b5"
+    },
+    {
+      "path": "focused/client-threads.log",
+      "bytes": 14638,
+      "sha256": "e496f7da7f2e51da137c140133d0fc952b0ebf967805d11d786a9b952d83c6d6"
+    },
+    {
+      "path": "focused/daemon-2732-threads.log",
+      "bytes": 12298,
+      "sha256": "2ddb6e752ca580ec9c8d2636a44c17f0cfec3519d1175968a605ed9781f64162"
+    }
+  ]
+}

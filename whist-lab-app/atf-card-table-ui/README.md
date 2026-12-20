@@ -148,7 +148,7 @@ Meniul mesei folosește `TableMenuContent`: acțiunea directă și localizată p
 [`GameTitleBar`](src/main/java/ro/cardtable/ui/screens/GameTitleBar.java) măsoară titlul și bifa nativă înainte de a alege rândul. Titlul poate ocupa cel mult două rânduri și păstrează descrierea completă pentru accesibilitate. Bifa rămâne pe primul rând cât timp titlul are cel puțin 1,5 ori lățimea acțiunii din stânga; controlul trece pe rândul următor când spațiul ar face titlul ilizibil.
 
 - Rentz poate furniza două rânduri de titlu prin același antet măsurat. Jocul păstrează contractul, progresul și acțiunile din meniu.
-- Adaptorul furnizează `Automat` în română și `Auto play` în engleză, descrierea acțiunii și valoarea curentă. Încărcarea stării nu emite intenții, iar o atingere emite o schimbare booleană.
+- Adaptorul furnizează `Automat` în română și `Auto play` în engleză, cu descrierea acțiunii și valoarea curentă. Montarea sau refacerea antetului restabilește valoarea cu zero apeluri. O atingere a controlului activ emite o singură schimbare booleană. [Calificarea nativă a antetului AutoGame](../../release/android-autogame-header-contract/README.md)
 - Sub antet, Whist așază progresul și licitațiile în stânga, iar atuul în dreapta. Rentz și Hold’em pot așeza în același loc detaliile specifice mâinii sau etapei.
 - Verificările JVM acoperă decizia de dispunere, inclusiv la limita unui pixel. Proba instrumentată măsoară textele în RO și EN și ținta tactilă de minimum 48 × 48 dp. [Testele native](src/androidTest/README.md)
 
