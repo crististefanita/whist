@@ -85,12 +85,14 @@ RAG înregistrează independent fiecare task validat înainte să înceapă urm�
 
 ## Reguli, politici și memorie
 
+Taskul implicit `:game-core:test` publică raportul Extent o singură dată, la închiderea workerului. Invocările JUnit și dovezile de audit se acumulează până la publicare, iar un verificator separat confruntă identitățile și verdictele. Selecțiile care cer checkpointuri la nivel de clasă le pot folosi în continuare. [Calificarea Gradle completă](../../../release/game-core-660/README.md)
+
 Partidele offline complete și verificările combinatorii ale regulilor aparțin colecțiilor de componentă, cu configurări legale și motor real. Învățarea AI și loturile rezervate de evaluare sunt opționale; o metrică a politicii este distinctă de oracolul jocului legal.
 
 | Proces | Contractul declarat de resurse |
 |---|---|
-| Worker de test | Un worker, heap 512 MiB, fără oprire timpurie care ascunde invocările ulterioare. |
-| Verificatorul raportului | Heap 384 MiB pentru reconcilierea JUnit/HTML originală. |
+| Worker de test | Un worker execută toate invocările selectate. Rularea implicită `:game-core:test` fără checkpointuri are heap de 1.024 MiB pentru randarea Extent finală. Valoarea comună implicită este 512 MiB. |
+| Verificatorul raportului | Un proces independent confruntă JUnit original cu HTML. Pentru raportul complet al rulării implicite `:game-core:test` fără checkpointuri, heapul verificatorului este de 768 MiB. Valoarea comună implicită este 384 MiB. |
 | Matricea de componentă | Agregă comparațiile exhaustive și prima nepotrivire precisă; nu emite milioane de rânduri PASS. |
 
 ## Rulare și limite

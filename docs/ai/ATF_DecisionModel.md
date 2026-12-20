@@ -147,6 +147,8 @@ flowchart LR
 
 ## Reproductibilitate și limite
 
+`meanContractPoints` reprezintă media ponderată a punctelor de contract din continuările admise. Comparația cu RoundSix folosește același prefix public, cu ponderi neutre pentru licitații. Un final forțat de două levate verifică separat estimarea ponderată și frecvența contractului exact. [Calificarea Gradle a motorului](../../release/game-core-660/README.md)
+
 Calificarea pe poziții generate la patru jucători consemnează legalitatea distribuirilor, numărul de eșantioane și mărimea efectivă a eșantionului pentru Hard. [Dovezile eșantionării Hard](../../release/hard-world-support/README.md)
 
 - `BidSampleEvidence` admite tranzacțional un eșantion complet: identitățile licitațiilor legale sunt unice, valorile contractului exact sunt în `[0,1]`, iar ponderile, utilitățile și agregatele propuse trebuie să fie finite și reprezentabile. Un rând respins lasă neschimbate mediile, varianța perechilor, numărul brut și dimensiunea efectivă a eșantionului.

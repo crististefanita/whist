@@ -192,6 +192,7 @@ flowchart LR
 - Admiterea preia hash-urile manifestului și planului intern din același inventar al candidatului. Planul extern are hash propriu. Fiecare reluare recitește inventarul.
 - Lanțul calculează hash-ul acelorași octeți pe care îi validează. LangGraph pornește de la prima recipisă lipsă. Lanțul complet returnează verdictul admis fără lansarea grafului sau execuția comenzilor. O verigă lipsă sau o recipisă alterată oprește reluarea înainte de citirea dovezilor externe ale etapelor.
 - Dacă o întrerupere lasă `verdict.json` înaintea recipisei 02, reluarea păstrează acei octeți în `unadmitted-verdict-*.json` și execută evaluatorul. Recipisa 02 și hash-ul exact al verdictului guvernează reutilizarea.
+- Proba Windows întrerupe execuția după scrierea verdictului și înainte de publicarea recipisei 02. Verifică păstrarea octeților, reutilizarea admiterii, o singură repetare a evaluării și redeschiderea fără execuții pentru dosarele pregătite și blocate. [Calificarea reluării](../../../release/rag-preseal-recovery/README.md)
 - Supervizorul Windows permite o singură reluare simultană și închide arborele anterior de procese înainte de reîncercare. Responsabilii livrării controlează execuția suitelor, semnarea, promovarea și publicarea.
 
 </details>

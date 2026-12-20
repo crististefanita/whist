@@ -1,0 +1,296 @@
+{
+  "status": "PASS",
+  "task": ":game-core:test",
+  "baselineCommits": {
+    "main": "7552f8a860ded5a5163248ed4a0d69f8b2a9041c",
+    "main_RO": "ca9875a414c65f0e8f65a46de8b17b1a5bf1a7bf"
+  },
+  "identicalGradleGitObjects": {
+    ".gitattributes": "49cd05b92f505fcb31a8b6143a2a88a950ac6d3f",
+    "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/LargeHandStrategyTest.java": "4dcc4e59ff3bf5f88e13295de35c368f58feacd2",
+    "whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java": "bc6f557ee02b1e6e3813c7132b787a7471e31d39",
+    "whist-lab-app/game-core/src/test/resources/app-help/english.txt": "222153676cb73c1936f7b635dcfbc1219305aea8",
+    "whist-lab-app/gradle/component-audit.gradle": "b7006e93bd979168f72ea47f294d92e434566fec",
+    "whist-lab-app/test-audit/src/test/java/atf/gradle/audit/GradleAuditBridgeComponentTest.java": "fe9e621de2e83e232af58df897e4894e24e13f52",
+    "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleAuditedTest.java": "783693207835641f79c723dd2281f1cbfa9c4284",
+    "whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleReport.java": "126d6badabdcce90d97476fd166112ff7d318378"
+  },
+  "normalGradle": {
+    "version": "9.6.1",
+    "workerHeapMiB": 1024,
+    "verifierHeapMiB": 768,
+    "editionRuns": {
+      "main": {
+        "testedCommit": "15e1e365d6e196e44570e70bccbb7718975d9c43",
+        "tests": 660,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "report": {
+          "name": "whist-algorithm-game-core-test.html",
+          "bytes": 75920635,
+          "sha256": "5376c01c39d8254f3977fe95a1b2d4867c1a07a0cc84e8ccb82e50d643ad7b38"
+        },
+        "junitSuites": 68,
+        "junitIndexSha256": "996573cf3668a026150bf760c8869b66ebd4d003322b05cf96e46142bdbf741b",
+        "gradleLogSha256": "83b99463ec889d30bbce7373f0779f5278272f108d5be7da2681b4f1632b2912",
+        "elapsedSeconds": 1026.615633,
+        "realRegressionCases": [
+          "ro.whistlab.core.ai.policy.LargeHandStrategyTest#conditionedContractPointsMatchForcedContinuationScores",
+          "ro.whistlab.core.ai.policy.LargeHandStrategyTest#conditionedExactFrequencyCountsOnlyCompletedContracts"
+        ]
+      },
+      "main_RO": {
+        "testedCommit": "52b7e119345ed4af95325ec8c874adf27efcc91d",
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 660,
+        "report": {
+          "name": "whist-algorithm-game-core-test.html",
+          "bytes": 75920654,
+          "sha256": "665dd555ad5a9d13f3c8d3f4a0a0af3a638210a0355b3de8b4be6ee30bf52338"
+        },
+        "junitSuites": 68,
+        "junitIndexSha256": "01c0dc7f3a1908da6d2fdf83128735c99dd9bcd9150082ff937cfa1601598e93",
+        "gradleLogSha256": "8e735b204c8c748e7f6d1accd9afd9a71b1ef42e7d0a84188ce90623fea4bb8b",
+        "elapsedSeconds": 1017.5300883,
+        "realRegressionCases": [
+          "ro.whistlab.core.ai.policy.LargeHandStrategyTest#conditionedContractPointsMatchForcedContinuationScores",
+          "ro.whistlab.core.ai.policy.LargeHandStrategyTest#conditionedExactFrequencyCountsOnlyCompletedContracts"
+        ]
+      }
+    }
+  },
+  "previousSyntheticRows": [
+    "ro.whistlab.core.testing.OriginalVariantModelTest#classMethod",
+    "ro.whistlab.core.testing.codec.ObservedPositionJsonComponentTest#classMethod"
+  ],
+  "singleRenderAt512MiB": {
+    "junitPassed": 658,
+    "failure": "FreeMarker final rendering exhausted the Java heap",
+    "gradleLogSha256": "65ff6e0f2f5a92bc3546f1dda2ec8df9cbd82ee52c2ea5fedb259e7e475c3e37"
+  },
+  "originalVerifierAt384MiB": {
+    "failure": "The independent HTML inspector exhausted the Java heap",
+    "gradleLogSha256": "d539dd36aa3010857694e483d6d3b430c1d3d22af309add782bf0c167cdf5960"
+  },
+  "helpFixtureSources": {
+    "englishPublishedGitBlob": "222153676cb73c1936f7b635dcfbc1219305aea8",
+    "romanianPublishedGitBlob": "3b1daa5b3b988186ea98bacb95635bc92dba1d24"
+  },
+  "roundSix": {
+    "receiptSha256": "fc1ebf40fb0996793147215ab41049d18466c32864a04fea2bb45d7fe9228a58",
+    "status": "PASS",
+    "baseline": "7552f8a860ded5a5163248ed4a0d69f8b2a9041c",
+    "comparatorRevision": "81334556ac1d09f55d075f1c864ed1d1a1f58a8a",
+    "revised": "e9d0c72dbdf2924eed36ab2b4b41e3c493ee940a",
+    "testClass": "ro.whistlab.core.ai.policy.LargeHandStrategyTest",
+    "task": ":game-core:test",
+    "tests": {
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "retainedMethods": [
+      "oneCardBidsMaximizeExactChanceUnderTheSamePublicBidPrefix",
+      "safetyRankingDoesNotRelabelPointEvidenceAsProbability"
+    ],
+    "addedMethods": [
+      "conditionedContractPointsMatchForcedContinuationScores",
+      "conditionedExactFrequencyCountsOnlyCompletedContracts"
+    ],
+    "changedGradleTest": "whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/LargeHandStrategyTest.java",
+    "unchangedFrozenRoundSixGitTree": "61d4f4e1deea2897998839a2f6a13e0ae0fcf45e",
+    "unchangedRuntimeGitTree": "565366381748d33dcfc6c33fc471bf1be18434f8",
+    "controls": [
+      {
+        "name": "uniform-points",
+        "assertion": "Conditioned point evidence is the normalized weighted score",
+        "status": "REJECTED_AS_INTENDED"
+      },
+      {
+        "name": "uniform-frequency",
+        "assertion": "Exact-contract frequency counts normalized weight only where the bid is met",
+        "status": "REJECTED_AS_INTENDED"
+      },
+      {
+        "name": "points-as-frequency",
+        "assertion": "Conditioned point evidence is the normalized weighted score",
+        "status": "REJECTED_AS_INTENDED"
+      },
+      {
+        "name": "frequency-as-points",
+        "assertion": "Exact-contract frequency counts normalized weight only where the bid is met",
+        "status": "REJECTED_AS_INTENDED"
+      }
+    ],
+    "priorComparatorReceiptSha256": "6528dfb5bcd95dbd9a58675d23c700c1dd12cc1bf46d1e4ed8e498ae877a5c82",
+    "sha256": {
+      "invocation.json": "bd5c3a266bdc575e3f3f6842c7313f0557372903b68249c95b6d3c8f27494b54",
+      "roundsix-two-contracts.patch": "8f8cb60a77539ff7c03de455286cd198da039873e0a2076757b68e2819f7a8c6",
+      "gradle.log": "241043b016b94af9fb57888cced9c0d43fb44ce252e008071f57c2c08a2fbb56",
+      "regression-classpath.tsv": "fd7dddbc5ffe19eb039493cea2c566deaef2c67a78faa0f19fde6b23d52513b3",
+      "gradle-build/game-core/test-results/test/TEST-ro.whistlab.core.ai.policy.LargeHandStrategyTest.xml": "4cb75c09b36e3876a70eb877c8deb003c04a371932d827a384e2b7f481913734",
+      "component/whist-algorithm-game-core-test.html": "07a4ad947e2ac2993e7ea64e713f1f10314bbc688e0e87313b021aceca738478",
+      "run-controls.ps1": "0699b5847eadd612677d35a2090a6de84d2fe509337050593329d943e549e667",
+      "SingleJUnitMethod.java": "8fbd53c89b6584d43f11c3767cc887867b22162439e01194c06b06ae1f85877e",
+      "positive-points.log": "9fadbcee6adeee50c591729da763230d42f5b1d802529fbf8811161f2b521c06",
+      "positive-frequency.log": "9fadbcee6adeee50c591729da763230d42f5b1d802529fbf8811161f2b521c06",
+      "uniform-points.log": "5089a3193977b538463bf99238a655e7896bb208e82fadf7373cfc976f901a39",
+      "uniform-points.html": "d89aedd8af322dbf79ae9a3d16c77f058e0f17a91314d6bce5ba703d52803e67",
+      "uniform-frequency.log": "bdc1956cbb475bf61f894f79645baccb346b8f157d5cd7e642519a86d306c6e5",
+      "uniform-frequency.html": "38d98d1bc9ab412371eb4f824424d29200b21f8422cab88c9b834e3b927415e8",
+      "points-as-frequency.log": "8fa1ccac9b1fec3afb4d876eef4665b1c2a0f7b93d873e4c99804cfb0e37147a",
+      "points-as-frequency.html": "769eaa0641c2cde2fbcd578847e63a2f79386b13e95403fca35cadd947f5b81d",
+      "frequency-as-points.log": "c465b626798afdd1dd64a663c13405d155379b115b34df5f20387085cfd9b680",
+      "frequency-as-points.html": "ca043bcf5c1aba0cb60d8bfdfe2755371ca73d1ab4416116512055d217f4463a",
+      "controls/uniform/MonteCarloAi.java": "7ceac7c62091eef974b8172daa3595099c3e7ee2e9b9459c1ceab0cf52df46d5",
+      "controls/points-as-frequency/MonteCarloAi.java": "63493c8027da7f08da6e93df8567acf893b42c2435ae9d6e12df4cb03f668e4f",
+      "controls/frequency-as-points/MonteCarloAi.java": "71ecf521be23662e981426ba1c71ff34490f02831624c32d03c5e29b873b2062"
+    }
+  },
+  "reportBridge": {
+    "receiptSha256": "32ed09aba399c74a0ad46ade515078280a0b6c54ced17091fd0493cffee3da6b",
+    "status": "PASS",
+    "sourceCommit": "04828b63fe2a996e5a314d3402e025b98319bbb4",
+    "baseline": "7552f8a860ded5a5163248ed4a0d69f8b2a9041c",
+    "task": ":test-audit:test",
+    "cases": [
+      "finalOnlyPublicationRetainsFailureAndFollowingInvocation",
+      "failedFinalRenderDoesNotAcknowledgeAStaleReport",
+      "classCheckpointStillPublishesAnInterimReport"
+    ],
+    "junitHtmlIdentities": 3,
+    "artifacts": [
+      {
+        "path": "gradle-build/test-audit/test-results/test/TEST-atf.gradle.audit.GradleAuditBridgeComponentTest.xml",
+        "bytes": 3280,
+        "sha256": "431f0f28c9e9165debaeb5846f7d36b27424baa24b22e0f66d25cd1f34ff96f9"
+      },
+      {
+        "path": "receipt-bridge/whist-algorithm-test-audit-test.html",
+        "bytes": 2462854,
+        "sha256": "b1cc74e6bdb5877d4b5a5ccd661b9a0ed94455aefe0aedf2c187a67a3336175e"
+      },
+      {
+        "path": "receipt-bridge-gradle-qualified.log",
+        "bytes": 1650,
+        "sha256": "4ffe07f08abbd84368b57e13f20f1a1c6746ffda1d8b53895146f318bc725d79"
+      }
+    ]
+  },
+  "verifierCalibration": {
+    "receiptSha256": "59f61834bb663f1182b8e347563e2ba0c0497d22608edfbdc6834284d4a69b4d",
+    "status": "PASS",
+    "runtime": "Java 21.0.12.1+1",
+    "verifierMaxHeapMiB": 768,
+    "identities": 660,
+    "report": {
+      "file": "whist-algorithm-game-core-test.html",
+      "bytes": 75919945,
+      "sha256": "f875bc669bc63d3d4ef27a96fd52cba8e83b95cbb7f5534055eeb1f1cf173274"
+    },
+    "junit": {
+      "files": 68,
+      "inventorySha256": "58f0a9e8682a22916238cd7484a03a7b6f23c5b3c32af587522def7e4998fc50"
+    },
+    "logSha256": "f3aaba60befceb2be39dc3dd5b12e61b2c670df5b8060047c565802f4903ec97",
+    "buildClasspathSha256": "3a74798607e1201f4653b493b8655a3065db5979ec745291240f540f1e30759f"
+  },
+  "helpEditionControls": {
+    "receiptSha256": "a964912a3eaf9609871833e994006609d28e93543fe7471ba93e35cb33f9dd4f",
+    "status": "PASS",
+    "revised": "bb60a916a2904068725289bda26a134a55c46bc9",
+    "task": ":game-core:test",
+    "testedClass": "ro.whistlab.core.rules.documentation.HelpMarkdownComponentTest",
+    "testIds": [
+      "thePublishedGuideMatchesEveryRuleInTheAppHelp",
+      "independentChangesToTheTrumpObligationAndZeroAwardAreIdentified"
+    ],
+    "exactGradleJUnitHtml": 4,
+    "editionFixtures": {
+      "en": {
+        "revision": "7552f8a860ded5a5163248ed4a0d69f8b2a9041c",
+        "files": {
+          "docs/game/README.md": "6a2164fec1e26c5b693a2415c4590a79ee3d9e543c81da931f57616b812dd354",
+          "docs/game/ATF_RulesEn.md": "0ff82779b64a699339df9173504440c1ea198917115c4b6db5e74f44006dc15f",
+          "docs/game/ATF_RulesRo.md": "0ff82779b64a699339df9173504440c1ea198917115c4b6db5e74f44006dc15f",
+          "whist-lab-app/game-core/src/test/resources/app-help/english.txt": "0ff82779b64a699339df9173504440c1ea198917115c4b6db5e74f44006dc15f",
+          "whist-lab-app/game-core/src/test/resources/app-help/romanian.txt": "e20927ae0a0893ff77f0aa9b9d28755ee8addb38648aba3fbe881a1c604f9e9b"
+        }
+      },
+      "ro": {
+        "revision": "ca9875a414c65f0e8f65a46de8b17b1a5bf1a7bf",
+        "files": {
+          "docs/game/README.md": "b3d81874b4a900fc75ac8daeb4741a748f664e9a80fe715f4320d5184b42c4ba",
+          "docs/game/ATF_RulesEn.md": "e20927ae0a0893ff77f0aa9b9d28755ee8addb38648aba3fbe881a1c604f9e9b",
+          "docs/game/ATF_RulesRo.md": "e20927ae0a0893ff77f0aa9b9d28755ee8addb38648aba3fbe881a1c604f9e9b",
+          "whist-lab-app/game-core/src/test/resources/app-help/english.txt": "0ff82779b64a699339df9173504440c1ea198917115c4b6db5e74f44006dc15f",
+          "whist-lab-app/game-core/src/test/resources/app-help/romanian.txt": "e20927ae0a0893ff77f0aa9b9d28755ee8addb38648aba3fbe881a1c604f9e9b"
+        }
+      },
+      "wrong-local-language": {
+        "revision": "ca9875a414c65f0e8f65a46de8b17b1a5bf1a7bf",
+        "files": {
+          "docs/game/README.md": "b3d81874b4a900fc75ac8daeb4741a748f664e9a80fe715f4320d5184b42c4ba",
+          "docs/game/ATF_RulesEn.md": "e20927ae0a0893ff77f0aa9b9d28755ee8addb38648aba3fbe881a1c604f9e9b",
+          "docs/game/ATF_RulesRo.md": "0ff82779b64a699339df9173504440c1ea198917115c4b6db5e74f44006dc15f",
+          "whist-lab-app/game-core/src/test/resources/app-help/english.txt": "0ff82779b64a699339df9173504440c1ea198917115c4b6db5e74f44006dc15f",
+          "whist-lab-app/game-core/src/test/resources/app-help/romanian.txt": "e20927ae0a0893ff77f0aa9b9d28755ee8addb38648aba3fbe881a1c604f9e9b"
+        }
+      },
+      "broken-frozen-english": {
+        "revision": "ca9875a414c65f0e8f65a46de8b17b1a5bf1a7bf",
+        "files": {
+          "docs/game/README.md": "b3d81874b4a900fc75ac8daeb4741a748f664e9a80fe715f4320d5184b42c4ba",
+          "docs/game/ATF_RulesEn.md": "e20927ae0a0893ff77f0aa9b9d28755ee8addb38648aba3fbe881a1c604f9e9b",
+          "docs/game/ATF_RulesRo.md": "e20927ae0a0893ff77f0aa9b9d28755ee8addb38648aba3fbe881a1c604f9e9b",
+          "whist-lab-app/game-core/src/test/resources/app-help/english.txt": "3d5374ad12d2b17373517c6afe16e115a9214db251b509f5184cab5a3bbb5db8",
+          "whist-lab-app/game-core/src/test/resources/app-help/romanian.txt": "e20927ae0a0893ff77f0aa9b9d28755ee8addb38648aba3fbe881a1c604f9e9b"
+        }
+      }
+    },
+    "editionReplay": {
+      "en": 4,
+      "ro": 4
+    },
+    "englishFixture": {
+      "path": "whist-lab-app/game-core/src/test/resources/app-help/english.txt",
+      "gitBlob": "222153676cb73c1936f7b635dcfbc1219305aea8",
+      "publishedCommit": "7552f8a860ded5a5163248ed4a0d69f8b2a9041c"
+    },
+    "controls": [
+      {
+        "fixture": "wrong-local-language",
+        "language": "RO",
+        "assertion": "No rule, heading or example differs from the app help",
+        "status": "REJECTED_AS_INTENDED"
+      },
+      {
+        "fixture": "broken-frozen-english",
+        "language": "EN",
+        "assertion": "Frozen help fixture does not match its published snapshot",
+        "status": "REJECTED_AS_INTENDED"
+      }
+    ],
+    "sha256": {
+      "invocation.json": "0d3ded34abf9cca77b04a0508304a011b013d9d98b32cd7fe738bcaf61c58958",
+      "gradle.log": "610ed0615f1b9ecf3ae05804de38b787ab6dfc8d6704a84472b7a59990439ef6",
+      "gradle-build/game-core/test-results/test/TEST-ro.whistlab.core.rules.documentation.HelpMarkdownComponentTest.xml": "468fa46021d7733e3fe6d3e944f0d22eb6331672a3bf9cd6d3bc6a69c6c6acd1",
+      "component/whist-algorithm-game-core-test.html": "4f9d6cd34f633564bfa9bfa383835b44028a04f68e3c44b5c6af604de657a658",
+      "create-edition-fixtures.mjs": "ea179a3528159745f9859927c31cd31da10814c81eb22af4de8e8716470536aa",
+      "run-edition-checks.ps1": "eafa4d2a91fe32fc6c62b95da87b8614e229a7ce76b9cb964f9007e25ac90124",
+      "edition-fixture-inputs.json": "9c461b8daab8965c3930c8dc1c28202ad277526ce33b30ba370ff4b8c8114db4",
+      "en.log": "233bb76b5a7c0ab58bdc80865f0cf0deab6adf0422fb1dfdf5f81fa4b17882e8",
+      "en.html": "a452de07be0f9497cf384b19d85e1beaa0cf6ad6d24440c313db5ce1006fab64",
+      "ro.log": "b9d1b2da24958e1219f54352ee8559ba9d39656981669bd4190f6ee773568af8",
+      "ro.html": "8245103329699b62563f184bf63954f47a831a4066ce5fe5e97e15b13db3782d",
+      "wrong-local-language.log": "0f81c5bc630a2682f85bab9dda0fd53e97a0302e9fda1099b487c4cafecb86a9",
+      "wrong-local-language.html": "8963511028e54afc2243305f4ab57aa93fe45e07795c5fc70cf8c70accb0a12f",
+      "broken-frozen-english.log": "86e7b33f9b2724e1589d230635dbfeb699484e5d50b152d63935223079e1702f",
+      "broken-frozen-english.html": "9edc65bf974d104eeafd1625c4fc0006aba83c3d140841d2bc220e912ede9890"
+    }
+  }
+}

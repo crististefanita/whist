@@ -1625,6 +1625,46 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: GRADLE-CORE-660-EN
+    status: ACTIVE
+    base: 7552f8a860ded5a5163248ed4a0d69f8b2a9041c
+    expires: 2027-01-19
+    reason: >-
+      Check conditioned contract points under the correct probability model and retain neutral RoundSix parity.
+      Qualify one final Extent publication for all 658 original test methods and both added contract regressions.
+      Preserve explicit checkpoint selections.
+      Validate the published local rules and the opposite-language help on both documentation editions.
+    proof: 'gradlew.bat -p algorithm-build :game-core:test --offline --no-daemon'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/LargeHandStrategyTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java
+      - whist-lab-app/game-core/src/test/resources/app-help/english.txt
+      - whist-lab-app/gradle/component-audit.gradle
+      - whist-lab-app/test-audit/src/test/java/atf/gradle/audit/GradleAuditBridgeComponentTest.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleAuditedTest.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleReport.java
+  - id: GRADLE-CORE-660-RO
+    status: ACTIVE
+    base: ca9875a414c65f0e8f65a46de8b17b1a5bf1a7bf
+    expires: 2027-01-19
+    reason: >-
+      Check conditioned contract points under the correct probability model and retain neutral RoundSix parity.
+      Qualify one final Extent publication for all 658 original test methods and both added contract regressions.
+      Preserve explicit checkpoint selections.
+      Validate the published local rules and the opposite-language help on both documentation editions.
+    proof: 'gradlew.bat -p algorithm-build :game-core:test --offline --no-daemon'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/ai/policy/LargeHandStrategyTest.java
+      - whist-lab-app/game-core/src/test/java/ro/whistlab/core/rules/documentation/HelpMarkdownComponentTest.java
+      - whist-lab-app/game-core/src/test/resources/app-help/english.txt
+      - whist-lab-app/gradle/component-audit.gradle
+      - whist-lab-app/test-audit/src/test/java/atf/gradle/audit/GradleAuditBridgeComponentTest.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleAuditedTest.java
+      - whist-lab-app/test-audit/src/testFixtures/java/atf/gradle/audit/GradleReport.java
   - id: RELEASE-0300-VERSION-EN
     status: ACTIVE
     base: 4ef74afc8a426cbb13293e303760396f87e750e4
