@@ -20,6 +20,8 @@ import ro.whistlab.core.session.GameSession;
 import static atf.gradle.audit.assertions.GradleAssertions.*;import java.util.*;import org.junit.Test;import ro.whistlab.core.baseline.v4.RoundFourAiPolicy;import ro.whistlab.core.baseline.v6.RoundSixMonteCarloAi;import ro.whistlab.coach.IndependentPlayer;
 /** Strategy contracts follow the declared objective; frozen point-only policies remain explicit references. */
 public class LargeHandStrategyTest extends atf.gradle.audit.GradleAuditedTest {
+    private static final int FORCED_CARD_SAMPLES = 32;
+
  @Test public void oneCardBidsMaximizeExactChanceUnderTheSamePublicBidPrefix(){
   int changed=0;for(int seed=91;seed<111;seed++){var game=GameSession.newGame(atf.gradle.audit.GradleInputs.created("Game configuration before creation", new GameConfig(4,GameMode.ROMANIAN_WHIST,AiDifficulty.EXPERT,seed,true,10)));
    while(game.snapshot().phase()==GamePhase.BIDDING){var s=game.snapshot();int seat=s.biddingSeat();var view=MonteCarloAi.observe(s,seat);double chance=OneCardBidBelief.probability(view);var legal=GameRules.allowedBids(1,s.bidTotal(),s.bidsSubmitted()==3);
@@ -71,9 +73,39 @@ public class LargeHandStrategyTest extends atf.gradle.audit.GradleAuditedTest {
             var legal = GameRules.legalCards(view.hand(), led, view.trump(), view.mode());
             assertTrue("Both ranking paths select a legal card",
                     legal.contains(current.card()) && legal.contains(unconditioned.card()));
-            if (which == 2) verifyConditionedPoints(view, current);
         }
         assertTrue("RoundSix parity covers at least six candidate scores", compared >= 6);
+    }
+
+    @Test public void conditionedContractPointsMatchForcedContinuationScores() {
+        var fixture = forcedContinuation();
+        for (var candidate : fixture.decision().candidates()) {
+            var expected = fixture.expectation(candidate.card());
+            atf.gradle.audit.GradleInputs.fixture("Forced continuations give the weighted score of each card",
+                    "public view", fixture.view(), "candidate", candidate, "expected points", expected.points(),
+                    "uniform points", expected.uniformPoints());
+            assertEquals("The conditioned candidates use the declared sampled budget", FORCED_CARD_SAMPLES, candidate.samples());
+            assertEquals("Conditioned point evidence is the normalized weighted score", expected.points(), candidate.meanContractPoints(), 1e-10);
+            assertTrue("This fixture detects uniform weighting of contract points",
+                    Math.abs(expected.points() - expected.uniformPoints()) > 1e-10);
+        }
+    }
+
+    @Test public void conditionedExactFrequencyCountsOnlyCompletedContracts() {
+        var fixture = forcedContinuation();
+        boolean distinguishesUniformFrequency = false;
+        for (var candidate : fixture.decision().candidates()) {
+            var expected = fixture.expectation(candidate.card());
+            atf.gradle.audit.GradleInputs.fixture("Forced continuations yield separate exact-contract evidence",
+                    "public view", fixture.view(), "candidate", candidate, "exact frequency", expected.exactFrequency(),
+                    "uniform frequency", expected.uniformFrequency());
+            assertEquals("Exact-contract frequency counts normalized weight only where the bid is met",
+                    expected.exactFrequency(), candidate.exactContractProbability(), 1e-10);
+            assertTrue("Point totals and exact-contract frequency differ for these candidates",
+                    Math.abs(expected.points() - expected.exactFrequency()) > 1e-10);
+            distinguishesUniformFrequency |= Math.abs(expected.exactFrequency() - expected.uniformFrequency()) > 1e-10;
+        }
+        assertTrue("At least one candidate detects uniform weighting of exact contracts", distinguishesUniformFrequency);
     }
 
     private static MonteCarloAi.View withoutFirstOpposingZeroBid(MonteCarloAi.View view) {
@@ -89,40 +121,44 @@ public class LargeHandStrategyTest extends atf.gradle.audit.GradleAuditedTest {
                 view.streakPenaltyPoints());
     }
 
-    private static void verifyConditionedPoints(MonteCarloAi.View view, MonteCarloAi.Decision decision) {
+    private static ForcedContinuation forcedContinuation() {
+        var view = MonteCarloAi.observe(frame(2).snapshot(), 0);
+        var decision = MonteCarloAi.chooseCard(view);
         // After the actor plays last to the first trick, every player has exactly one forced card left.
-        int samples = 32;
-        assertTrue("The forced continuation starts without a prior win or series bonus",
-                view.trick().size() == 3 && view.seats().stream().allMatch(s -> s.won() == 0 && s.streak() == 0 && s.bid() == 0));
+        if (view.trick().size() != 3 || decision.candidates().size() != 2
+                || !view.seats().stream().allMatch(s -> s.won() == 0 && s.streak() == 0 && Integer.valueOf(0).equals(s.bid()))) {
+            throw new IllegalStateException("Expected two choices on the first trick with zero bids and no series bonus");
+        }
         var worlds = new ArrayList<List<List<Card>>>();
-        for (int sample = 0; sample < samples; sample++) {
+        for (int sample = 0; sample < FORCED_CARD_SAMPLES; sample++) {
             worlds.add(PossibleDeals.sample(view, new Random(MonteCarloAi.seed(view, sample))));
         }
         var weights = worlds.stream().mapToDouble(world -> BidConditioning.likelihood(view, world)).toArray();
-        double weightTotal = Arrays.stream(weights).sum();
-        for (var candidate : decision.candidates()) {
+        return new ForcedContinuation(view, decision, worlds, weights, Arrays.stream(weights).sum());
+    }
+
+    private record ForcedExpectation(double points, double uniformPoints, double exactFrequency, double uniformFrequency) { }
+
+    private record ForcedContinuation(MonteCarloAi.View view, MonteCarloAi.Decision decision,
+                                      List<List<List<Card>>> worlds, double[] weights, double weightTotal) {
+        ForcedExpectation expectation(Card first) {
             double weightedPoints = 0;
             double exactWeight = 0;
             int rawPoints = 0;
-            for (int i = 0; i < samples; i++) {
-                int won = forcedTricksWon(view, worlds.get(i), candidate.card());
+            int rawExact = 0;
+            for (int i = 0; i < worlds.size(); i++) {
+                int won = forcedTricksWon(view, worlds.get(i), first);
                 // In Romanian Whist with bid zero and a neutral streak, zero tricks earns 5 points.
                 int points = won == 0 ? 5 : -won;
                 weightedPoints += points * weights[i];
                 rawPoints += points;
-                if (won == 0) exactWeight += weights[i];
+                if (won == 0) {
+                    exactWeight += weights[i];
+                    rawExact++;
+                }
             }
-            double expectedPoints = weightedPoints / weightTotal;
-            double expectedFrequency = exactWeight / weightTotal;
-            atf.gradle.audit.GradleInputs.fixture("Forced continuations separate normalized weighted points from frequency",
-                    "candidate", candidate, "expected points", expectedPoints, "exact frequency", expectedFrequency,
-                    "uniform points", rawPoints / (double) samples);
-            assertEquals("The conditioned candidates use the declared sampled budget", samples, candidate.samples());
-            assertEquals("Conditioned point evidence is the normalized weighted score", expectedPoints, candidate.meanContractPoints(), 1e-10);
-            assertEquals("Exact-contract frequency retains its separate interpretation", expectedFrequency, candidate.exactContractProbability(), 1e-10);
-            assertTrue("This fixture detects uniform weighting and frequency substitution",
-                    Math.abs(expectedPoints - rawPoints / (double) samples) > 1e-10
-                            && Math.abs(expectedPoints - expectedFrequency) > 1e-10);
+            return new ForcedExpectation(weightedPoints / weightTotal, rawPoints / (double) worlds.size(),
+                    exactWeight / weightTotal, rawExact / (double) worlds.size());
         }
     }
 
