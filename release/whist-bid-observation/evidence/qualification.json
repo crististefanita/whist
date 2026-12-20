@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "P2 transfer qualification with confirmed rules, actual product observation and an explicit unresolved assumption",
+  "sourceRefs": {
+    "main": "08db8d37ad040c46946c61ab070052ed39a9093f",
+    "main_RO": "9bceddd51878edfdb7d60958827311ccc552ed91"
+  },
+  "sourcePathBlobs": {
+    "whist-lab-app/game-core/src/main": "6709df20b90e2b3303bc213d3d7eea26195f0b69",
+    "whist-lab-app/game-core/build.gradle": "ea4d6262979f866fb9fed787abc61c73f563687c",
+    "whist-lab-app/card-table-names/src/main": "4d5555cc8d2f3db329607b6fe33da9a8a6176390",
+    "whist-lab-app/card-table-names/build.gradle": "9b869479bdb7d3b02a0c09effab2dbfe20191bff",
+    "whist-lab-app/algorithm-build/settings.gradle": "7bc2fa730a282b8258e542e6770d40eb1cb14c13",
+    "whist-lab-app/algorithm-build/build.gradle": "913d0061e2d0ee2127782f333f6b17d5d87b0b61",
+    "whist-lab-app/algorithm-build/gradle.properties": "a1342f85ea7aacd0bdfe7ac8e92d1653cb43d12e",
+    "pom.xml": "ca47fc5dcdf047b2e5dbc3d55fca4232bed23e32"
+  },
+  "rule": {
+    "file": "docs/game/ATF_RulesEn.md",
+    "section": "bidding",
+    "predicate": "A bid in [0, handSize] is legal unless it is final and the bid total would equal the hand size.",
+    "englishBlob": "222153676cb73c1936f7b635dcfbc1219305aea8",
+    "romanianBlob": "3b1daa5b3b988186ea98bacb95635bc92dba1d24"
+  },
+  "claimRegistry": [
+    {
+      "id": "LAST-BID-UNEQUAL-TOTAL",
+      "state": "CONFIRMED",
+      "source": "Rule document, Bidding subsection",
+      "check": [
+        "final-forbidden",
+        "final-lower-neighbor",
+        "final-upper-neighbor",
+        "intermediate-equal-total"
+      ],
+      "result": "VERIFIED_IN_THIS_FIXTURE"
+    },
+    {
+      "id": "RUNTIME-BID-TRANSITION",
+      "state": "OBSERVED",
+      "source": "Production GameSession.submitBid and restoreComplete",
+      "check": [
+        "same saved state after refusal",
+        "lower and upper neighbors open play",
+        "intermediate equality stays in bidding",
+        "restored refusal leaves same state",
+        "restored legal retry equals direct acceptance"
+      ],
+      "result": "VERIFIED_IN_THIS_FIXTURE"
+    },
+    {
+      "id": "RESTRICTION-UNDERSTOOD",
+      "state": "ASSUMED",
+      "claim": "A new player understands the unavailable bid from the visible interface without explanation.",
+      "needed": "Human observation from the actual interface",
+      "authorization": "UNVERIFIED",
+      "result": "UNVERIFIED"
+    }
+  ],
+  "fixture": {
+    "profile": "romanian-last-bid-product-observation-v1",
+    "mode": "ROMANIAN_WHIST",
+    "players": 4,
+    "seed": 20261220,
+    "handSize": 4,
+    "handIndex": 6
+  },
+  "productionObservation": {
+    "api": [
+      "GameSession.newGame",
+      "GameSession.submitBid",
+      "GameSession.saveState",
+      "GameSession.restoreComplete"
+    ],
+    "cases": [
+      {
+        "id": "final-forbidden",
+        "prior": [
+          0,
+          1,
+          1
+        ],
+        "bid": 2,
+        "ruleAllows": false,
+        "mockAllows": true,
+        "mockMatchesRule": false,
+        "direct": {
+          "accepted": false,
+          "fullStateUnchanged": true,
+          "phase": "BIDDING",
+          "total": 2,
+          "bidsSubmitted": 3,
+          "refusal": "IllegalArgumentException"
+        },
+        "restored": {
+          "accepted": false,
+          "fullStateUnchanged": true,
+          "phase": "BIDDING",
+          "total": 2,
+          "bidsSubmitted": 3,
+          "refusal": "IllegalArgumentException"
+        },
+        "snapshots": [
+          {
+            "path": "runtime-snapshots/final-forbidden-before.json",
+            "bytes": 2745,
+            "sha256": "05a956fd3331c21f789901e91f5f690af5dd5afa23d529ef3ade7222b5742bf0"
+          },
+          {
+            "path": "runtime-snapshots/final-forbidden-after.json",
+            "bytes": 2745,
+            "sha256": "05a956fd3331c21f789901e91f5f690af5dd5afa23d529ef3ade7222b5742bf0"
+          },
+          {
+            "path": "runtime-snapshots/final-forbidden-restored-after.json",
+            "bytes": 2745,
+            "sha256": "05a956fd3331c21f789901e91f5f690af5dd5afa23d529ef3ade7222b5742bf0"
+          }
+        ]
+      },
+      {
+        "id": "final-lower-neighbor",
+        "prior": [
+          0,
+          1,
+          1
+        ],
+        "bid": 1,
+        "ruleAllows": true,
+        "mockAllows": true,
+        "mockMatchesRule": true,
+        "direct": {
+          "accepted": true,
+          "fullStateUnchanged": false,
+          "phase": "PLAYING",
+          "total": 3,
+          "bidsSubmitted": 4,
+          "refusal": null
+        },
+        "restored": {
+          "accepted": true,
+          "fullStateUnchanged": false,
+          "phase": "PLAYING",
+          "total": 3,
+          "bidsSubmitted": 4,
+          "refusal": null
+        },
+        "snapshots": [
+          {
+            "path": "runtime-snapshots/final-lower-neighbor-before.json",
+            "bytes": 2745,
+            "sha256": "05a956fd3331c21f789901e91f5f690af5dd5afa23d529ef3ade7222b5742bf0"
+          },
+          {
+            "path": "runtime-snapshots/final-lower-neighbor-after.json",
+            "bytes": 2742,
+            "sha256": "fe04a1e41314391cbf59bdb580411cd23e822b53ea0aa9187f2d889c3502a2d5"
+          },
+          {
+            "path": "runtime-snapshots/final-lower-neighbor-restored-after.json",
+            "bytes": 2742,
+            "sha256": "fe04a1e41314391cbf59bdb580411cd23e822b53ea0aa9187f2d889c3502a2d5"
+          }
+        ]
+      },
+      {
+        "id": "final-upper-neighbor",
+        "prior": [
+          0,
+          1,
+          1
+        ],
+        "bid": 3,
+        "ruleAllows": true,
+        "mockAllows": true,
+        "mockMatchesRule": true,
+        "direct": {
+          "accepted": true,
+          "fullStateUnchanged": false,
+          "phase": "PLAYING",
+          "total": 5,
+          "bidsSubmitted": 4,
+          "refusal": null
+        },
+        "restored": {
+          "accepted": true,
+          "fullStateUnchanged": false,
+          "phase": "PLAYING",
+          "total": 5,
+          "bidsSubmitted": 4,
+          "refusal": null
+        },
+        "snapshots": [
+          {
+            "path": "runtime-snapshots/final-upper-neighbor-before.json",
+            "bytes": 2745,
+            "sha256": "05a956fd3331c21f789901e91f5f690af5dd5afa23d529ef3ade7222b5742bf0"
+          },
+          {
+            "path": "runtime-snapshots/final-upper-neighbor-after.json",
+            "bytes": 2742,
+            "sha256": "a8d84bb85e8052448e9e7d9657e74bb0516e70d63894de3bf8c4b308bf7a54f4"
+          },
+          {
+            "path": "runtime-snapshots/final-upper-neighbor-restored-after.json",
+            "bytes": 2742,
+            "sha256": "a8d84bb85e8052448e9e7d9657e74bb0516e70d63894de3bf8c4b308bf7a54f4"
+          }
+        ]
+      },
+      {
+        "id": "intermediate-equal-total",
+        "prior": [
+          0,
+          2
+        ],
+        "bid": 2,
+        "ruleAllows": true,
+        "mockAllows": true,
+        "mockMatchesRule": true,
+        "direct": {
+          "accepted": true,
+          "fullStateUnchanged": false,
+          "phase": "BIDDING",
+          "total": 4,
+          "bidsSubmitted": 3,
+          "refusal": null
+        },
+        "restored": {
+          "accepted": true,
+          "fullStateUnchanged": false,
+          "phase": "BIDDING",
+          "total": 4,
+          "bidsSubmitted": 3,
+          "refusal": null
+        },
+        "snapshots": [
+          {
+            "path": "runtime-snapshots/intermediate-equal-total-before.json",
+            "bytes": 2748,
+            "sha256": "b274d4587a551e99fe234c39c80f32d345a6a5c84b334c599f441aa0751ca396"
+          },
+          {
+            "path": "runtime-snapshots/intermediate-equal-total-after.json",
+            "bytes": 2745,
+            "sha256": "e4195987e6eefb8e3d99ebff0f702796123b56aa7b756da2ae97d4865c1ad788"
+          },
+          {
+            "path": "runtime-snapshots/intermediate-equal-total-restored-after.json",
+            "bytes": 2745,
+            "sha256": "e4195987e6eefb8e3d99ebff0f702796123b56aa7b756da2ae97d4865c1ad788"
+          }
+        ]
+      }
+    ],
+    "legalCorrection": {
+      "outcome": {
+        "accepted": true,
+        "fullStateUnchanged": false,
+        "phase": "PLAYING",
+        "total": 3,
+        "bidsSubmitted": 4,
+        "refusal": null
+      },
+      "snapshots": [
+        {
+          "path": "runtime-snapshots/corrected-bid-after-refusal.json",
+          "bytes": 2742,
+          "sha256": "fe04a1e41314391cbf59bdb580411cd23e822b53ea0aa9187f2d889c3502a2d5"
+        },
+        {
+          "path": "runtime-snapshots/corrected-bid-after-restored-refusal.json",
+          "bytes": 2742,
+          "sha256": "fe04a1e41314391cbf59bdb580411cd23e822b53ea0aa9187f2d889c3502a2d5"
+        }
+      ]
+    }
+  },
+  "negativeControl": {
+    "name": "range-only mock",
+    "predicate": "Any bid in [0, handSize] is accepted",
+    "expectedFailure": "final-forbidden",
+    "scope": "Model disagreement with the independent rule; it has no authority over the product verdict.",
+    "falsePositives": [
+      "final-forbidden"
+    ]
+  },
+  "regression": {
+    "task": ":game-core:test",
+    "offline": true,
+    "maxWorkers": 1,
+    "tests": 23,
+    "suites": [
+      {
+        "suite": "ro.whistlab.core.rules.RomanianWhistRulesTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "evidence": {
+          "path": "regression/junit/TEST-ro.whistlab.core.rules.RomanianWhistRulesTest.xml",
+          "bytes": 2076,
+          "sha256": "7d69bd659f44e4f0eeea8b3cdd83f4ce4cf88441a14364f654909255ae2c680b"
+        }
+      },
+      {
+        "suite": "ro.whistlab.core.session.GameCheckpointIntegrityTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "evidence": {
+          "path": "regression/junit/TEST-ro.whistlab.core.session.GameCheckpointIntegrityTest.xml",
+          "bytes": 961,
+          "sha256": "d72d1ee3568a15888426a3d49c7466b6154b9cd7f6eaef1ffd08d464c3ea2e38"
+        }
+      },
+      {
+        "suite": "ro.whistlab.core.session.RomanianWhistSessionTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "evidence": {
+          "path": "regression/junit/TEST-ro.whistlab.core.session.RomanianWhistSessionTest.xml",
+          "bytes": 1420,
+          "sha256": "6925221bd632cca9a24aabe2c3a41de2ef487b044a227f978291e55b167e0b7b"
+        }
+      }
+    ],
+    "cache": "Whist shared Maven cache",
+    "externalJars": [
+      "extentreports-5.1.2.jar",
+      "jackson-annotations-2.17.2.jar",
+      "jackson-core-2.17.2.jar",
+      "jackson-databind-2.17.2.jar",
+      "jackson-dataformat-yaml-2.17.2.jar",
+      "gson-2.15.0.jar",
+      "error_prone_annotations-2.50.0.jar",
+      "rxjava-3.1.6.jar",
+      "junit-4.13.2.jar",
+      "apiguardian-api-1.1.2.jar",
+      "freemarker-2.3.32.jar",
+      "hamcrest-core-1.3.jar",
+      "jsoup-1.23.2.jar",
+      "junit-jupiter-api-5.11.0.jar",
+      "junit-platform-commons-1.11.0.jar",
+      "opentest4j-1.3.0.jar",
+      "lombok-1.18.26.jar",
+      "reactive-streams-1.0.4.jar",
+      "snakeyaml-2.2.jar"
+    ],
+    "projectLibraryInputs": [
+      {
+        "name": "atf-reporting-1.0.0-j35.jar",
+        "sha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d"
+      },
+      {
+        "name": "atf-test-kit-1.0.0-k6.jar",
+        "sha256": "ef8b0e38bc927fd30adaa97b1846549c5c9691c52b3eba5bd75c6d0e2cb51248"
+      }
+    ],
+    "coverageAgent": "Existing Gradle cache, project-pinned JaCoCo 0.8.16."
+  },
+  "rawDirectory": "next-ai-hard",
+  "evidence": [
+    {
+      "path": "claim-plan.json",
+      "bytes": 2384,
+      "sha256": "272b7379f265c74db24731c1e04a66c5adfe5e20ad226e01e4245cd69bab7fab"
+    },
+    {
+      "path": "AuctionObservation.java",
+      "bytes": 10568,
+      "sha256": "02da292c2a651eb4e2cb421471c2406860c4b286fdbe73a8642448ad1583b2b8"
+    },
+    {
+      "path": "invoke-observation.ps1",
+      "bytes": 4402,
+      "sha256": "13a5f63d80814248a2d19ad8793e4b9bb9b42ccc2109d1ba6fbaf49c5ae88a21"
+    },
+    {
+      "path": "runtime-preflight.json",
+      "bytes": 2653,
+      "sha256": "51dfe8676f6ab9750006bdd7a4b44b90e437dfee2e7a3bd23d12892378288052"
+    },
+    {
+      "path": "runtime-observations.json",
+      "bytes": 2904,
+      "sha256": "74358ec431a944ad6333a675dbe049d099a696ccb3632f44808965c00bb687cc"
+    },
+    {
+      "path": "harness-run.log",
+      "bytes": 78,
+      "sha256": "9426f51de4c862869f321c28756e8f3d2dc1f9b48fed26c64701a0812269bf29"
+    },
+    {
+      "path": "gradle-regression.log",
+      "bytes": 2494,
+      "sha256": "eb04f00ccbfbea984c2c45a167b17fac29e1b238b986de2fcffc7b35f344f0d3"
+    },
+    {
+      "path": "regression/classpath.tsv",
+      "bytes": 6286,
+      "sha256": "0dadcb3ee7ff556b382f4563b4978811426ba9bbeeaaa32f0a62c5ceceda7410"
+    }
+  ]
+}
