@@ -17,6 +17,6 @@ Registrul urmărește acceptanța nativă rămasă a interfeței Android comune 
 ## Controlul comun „Automat”
 
 - Verificați atingerea și spațiul controlului pe APK compact și cu text mărit în ambele limbi. [Contractul antetului](../../../whist-lab-app/atf-card-table-ui/README.md#antetul-mesei)
-- Confruntați bifarea la licitație, oprirea la scor, pauza și reluarea în Whist. Verificați separat poziționarea antetului în consumatorul care folosește AAR-ul. [Acceptanța nativă](ATF_Android.md#acceptanța-nativă-a-proporțiilor-și-ordinii)
+- Verificați poziționarea antetului în fiecare consumator al AAR-ului. [Acceptanța nativă](ATF_Android.md#acceptanța-nativă-a-proporțiilor-și-ordinii)
 
 [Matricea afișajului](../../testing/components/ATF_DisplayComponents.md) · [Calificarea pachetului Web](../../../atf-ui-browser/README.md#bibliotecă-pentru-adaptoare)

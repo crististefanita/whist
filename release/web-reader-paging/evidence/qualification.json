@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 standard desktop reader paging and dismissal",
+  "scope": "Help and Achievements, RO and EN, on compiled Whist Pages in Microsoft Edge. Standard viewport and default text.",
+  "browser": "Edg/159.0.4402.55",
+  "profile": {
+    "width": 1280,
+    "height": 720,
+    "dpr": 1,
+    "zoom": 1,
+    "font": "16px"
+  },
+  "sourceRefs": {
+    "main": "85b7cc30ce1cbd7bb8d42b64e691dfd25ff98c52",
+    "main_RO": "8ba10fb3db96f65bd442bde056c938bdd63dd212"
+  },
+  "site": {
+    "buildSourceRefs": {
+      "main": "08db8d37ad040c46946c61ab070052ed39a9093f",
+      "main_RO": "9bceddd51878edfdb7d60958827311ccc552ed91"
+    },
+    "verifiedAssetCount": 31,
+    "inventorySha256": "19c7111fc20db347c6b8dc9445a369120fbe344a9ff9875353714f9b454b2621",
+    "cache": "Shared Maven repository plus the existing pinned Gradle artifact cache"
+  },
+  "cases": [
+    {
+      "language": "en",
+      "reader": "help",
+      "pages": 11,
+      "displayedItems": 11,
+      "labels": {
+        "previous": "Previous",
+        "next": "Next",
+        "close": "Close"
+      },
+      "events": [
+        "Previous disabled on first page; pointer leaves it unchanged",
+        "Next disabled on last page; pointer leaves it unchanged",
+        "Previous traverses identical reader content backwards",
+        "Close from page 2 restores ordinary localized home controls",
+        "Reader reopens at page 1; New game opens actual setup after dismissal"
+      ]
+    },
+    {
+      "language": "en",
+      "reader": "achievements",
+      "pages": 11,
+      "displayedItems": 66,
+      "labels": {
+        "previous": "Previous",
+        "next": "Next",
+        "close": "Close"
+      },
+      "events": [
+        "Previous disabled on first page; pointer leaves it unchanged",
+        "Next disabled on last page; pointer leaves it unchanged",
+        "Previous traverses identical reader content backwards",
+        "Close from page 2 restores ordinary localized home controls",
+        "Reader reopens at page 1; New game opens actual setup after dismissal"
+      ]
+    },
+    {
+      "language": "ro",
+      "reader": "help",
+      "pages": 11,
+      "displayedItems": 11,
+      "labels": {
+        "previous": "Înapoi",
+        "next": "Înainte",
+        "close": "Închide"
+      },
+      "events": [
+        "Previous disabled on first page; pointer leaves it unchanged",
+        "Next disabled on last page; pointer leaves it unchanged",
+        "Previous traverses identical reader content backwards",
+        "Close from page 2 restores ordinary localized home controls",
+        "Reader reopens at page 1; New game opens actual setup after dismissal"
+      ]
+    },
+    {
+      "language": "ro",
+      "reader": "achievements",
+      "pages": 11,
+      "displayedItems": 66,
+      "labels": {
+        "previous": "Înapoi",
+        "next": "Înainte",
+        "close": "Închide"
+      },
+      "events": [
+        "Previous disabled on first page; pointer leaves it unchanged",
+        "Next disabled on last page; pointer leaves it unchanged",
+        "Previous traverses identical reader content backwards",
+        "Close from page 2 restores ordinary localized home controls",
+        "Reader reopens at page 1; New game opens actual setup after dismissal"
+      ]
+    }
+  ],
+  "rawEvidence": {
+    "root": "live-temp/web16-pager-todo",
+    "files": [
+      {
+        "path": "verify-compiled-pager.mjs",
+        "bytes": 16236,
+        "sha256": "292906d524a22b08011434797e2121586094ea0038d1a5e43c8757baac9952f7"
+      },
+      {
+        "path": "qualification-full.json",
+        "bytes": 115267,
+        "sha256": "3c369a7de3060ef0f5934867f8c417e8afe9b8574356bcee09a81801209fcea7"
+      },
+      {
+        "path": "en-help-first.png",
+        "bytes": 42726,
+        "sha256": "a29e0251bee65eed0a3ff7b8d7ffaefab5abefb8bf9793560ec1567abdb2d412",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "en-help-last.png",
+        "bytes": 62627,
+        "sha256": "a9f3d806145691753b7feeb31c70b9c4a6ec424016f2f5271548074ff14430d5",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "en-help-closed.png",
+        "bytes": 45065,
+        "sha256": "0daa84842086521875c8e528168a364609e8f683a8141137970933c9fc4bced5",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "en-achievements-first.png",
+        "bytes": 54478,
+        "sha256": "ee072380cf707b0db028c44d6780cb2520412399e5f6be1da2e5e82c8fd2cb45",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "en-achievements-last.png",
+        "bytes": 57057,
+        "sha256": "56035c1ceec977b79d02ed11e9d08240b161a85c06eb0d66d206f6302ec774f0",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "en-achievements-closed.png",
+        "bytes": 45065,
+        "sha256": "0daa84842086521875c8e528168a364609e8f683a8141137970933c9fc4bced5",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-help-first.png",
+        "bytes": 46976,
+        "sha256": "dd24388b277978a505f980d8f0fb681f583afc9857f006c97c207a03f74b35e4",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-help-last.png",
+        "bytes": 62825,
+        "sha256": "9fe430705e39f8b30ade42b9e6a479ae78968ff3f0a6431aa79bd8300766a53f",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-help-closed.png",
+        "bytes": 43757,
+        "sha256": "aa6a9f73ab5faabd4350b950723c78bac654a925c7e7da00a7f238b8e0860acb",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-achievements-first.png",
+        "bytes": 51383,
+        "sha256": "6293f0b1399ba54450634c5272dbd34a14ea1cd8ca18592cf14dfaaf70f1502a",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-achievements-last.png",
+        "bytes": 53032,
+        "sha256": "f84247a1e461b678592b2b89db5c1eaea4b8b1b84d59de45704df801b7b346bc",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-achievements-closed.png",
+        "bytes": 43757,
+        "sha256": "aa6a9f73ab5faabd4350b950723c78bac654a925c7e7da00a7f238b8e0860acb",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  }
+}
