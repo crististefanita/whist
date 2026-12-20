@@ -147,6 +147,8 @@ flowchart LR
 
 ## Reproducibility and limits
 
+`meanContractPoints` is the weighted mean of Romanian Whist contract scores from the admitted continuations. The RoundSix comparison uses the same public prefix with neutral bid weights. A forced two-trick continuation checks the weighted estimate and the exact-contract frequency separately. [Gradle game-core qualification](../../release/game-core-660/README.md)
+
 The generated four-player qualification records legal world support, sample counts and effective sample size for Hard. [Hard sampler evidence](../../release/hard-world-support/README.md)
 
 - `BidSampleEvidence` admits a complete sample transactionally: legal bid identities are unique, exact-contract values lie in `[0,1]`, and weights, utilities and prospective aggregates must be finite and representable. A rejected row leaves means, paired variance, raw count and effective sample size unchanged.

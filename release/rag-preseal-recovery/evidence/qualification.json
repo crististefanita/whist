@@ -1,0 +1,233 @@
+{
+  "status": "PASS",
+  "archiveReceiptSha256": "aab263818649e90562884453359906a44258ed42db979b6517c91022312274ca",
+  "qualification": {
+    "schemaVersion": 1,
+    "kind": "WHIST_RAG_PRESEAL_INTERRUPTION_PARITY",
+    "status": "PASS_SCOPED",
+    "criterion": "RAG-21",
+    "releaseVersion": "0.34.0",
+    "baseline": "7552f8a860ded5a5163248ed4a0d69f8b2a9041c",
+    "historicalProject": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+    "historicalRomanianRef": "31fafaa6e40ce48b132571dae2443511e37aaa10",
+    "host": {
+      "platform": "win32",
+      "architecture": "x64",
+      "systemRelease": "10.0.26300",
+      "systemVersion": "Windows 11 Enterprise Evaluation",
+      "logicalCpus": 4
+    },
+    "toolchain": {
+      "node": "v24.24.0",
+      "langGraph": "1.7.7",
+      "java": [
+        "openjdk 21.0.12.1 2026-08-18 LTS",
+        "OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)",
+        "OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)"
+      ]
+    },
+    "boundary": {
+      "step": "after evaluator verdict and log, after fsync of staged receipt 02, before atomic receipt hard link",
+      "interruption": "kill the owned Node launcher and let the Windows supervisor terminate the supervised worker",
+      "instrumentation": "external Node preload pauses only the receipt 02 hard link in the interrupted invocation",
+      "rerun": "normal CLI with clean environment and original inputs",
+      "acceptedStageDispatchesRepeated": 0,
+      "unsealedEvaluatorRetriesPerCase": 1,
+      "sealedReplayDispatches": 0
+    },
+    "bindings": {
+      "trackedCoordinatorFileSha256": {
+        "release-recovery.mjs": "1ded91f897d43fdd3fa88cbfc60c9e11c946153c62c70cc95a308cbcfaa8bb81",
+        "release-recovery-inputs.mjs": "d19f9c56b47028348567cb53cf2756f893b72feb188f132b847888ca420e8c93",
+        "release-recovery-supervision.mjs": "0eb88e8a9fdc277ee05c06a3ab99d4591ce77159f5c270a1a45f610c33cc346f",
+        "release-recovery-supervisor.ps1": "c3a4480f223e527fb0b026c0425c38209226486590d7d5df8e6b9f75c13d83a3",
+        "release-recovery-job.cs": "5d4e09a9675c1022afc0239899f3f6bd31b01f122bdda503059f095789cc6144",
+        "checkpoint.mjs": "8cfa1354a85e60a79eb78e6548b20b04de1224e6fb67e1e5812d5fbaaed19e93",
+        "package.json": "b4d7439097c81e6dfaacc95418090689a4afe0434ce69df7a8cf13f053290ac5",
+        "package-lock.json": "5aa1e4c800f116afddf377febbdcdbca321010a84d7af68fef229fb51c0adea0"
+      },
+      "trackedStageRunnerSha256": {
+        "release-tools/scripts/Invoke-ReleaseRag.ps1": "d63619da16b114ef67d0acb1cf7aac669a82548fa5516ecaceecae0ebebc1a4e",
+        "release-tools/scripts/Invoke-ReleaseToolsJavaGate.ps1": "6271da1525bd16bfdae84f42d21bd68472fa55947eab17474c39d218cc74ac64",
+        "atf-tests/tools/evaluate-release-rag.mjs": "994a86e1d67d70d7851ab790b7e1073e67445f19b631f233fb032ff7c395a0da",
+        "release-tools/pom.xml": "84590462ee1cac346b27533c5fa8e7efb22cd1b5d7d033e93a09fdffdb507302"
+      },
+      "releaseToolsJavaSourceTree": "aec1d9c1d9a6ef241f69079878d9987e4434253e",
+      "preservedEvidence": [
+        {
+          "path": "dossier/artifacts/0.34.0/reports/component/atf-tests/component-report.html",
+          "sha256": "bb41b0e77a3476fa41ad83e9ff70ec5b92b039fc9f0a92810aa53366f7a683f2",
+          "bytes": 7221886,
+          "unchangedAcrossResumeAndReplay": true
+        },
+        {
+          "path": "dossier/artifacts/0.34.0/reports/e2e/history-release-sanity/report.html",
+          "sha256": "216eb8eb6845c0d72b07a57414c3a68af93b74c77940738bef2d7c620336f28d",
+          "bytes": 3189937,
+          "unchangedAcrossResumeAndReplay": true
+        },
+        {
+          "path": "e2e-history-release-sanity/junit/TEST-atf.android.e2e.release.WhistReleaseHomeE2eTest.xml",
+          "sha256": "06fa25d41768c87edead1f4b5ae58d11e94bd269deedd5c9f51a0dae6949c901",
+          "bytes": 17988,
+          "unchangedAcrossResumeAndReplay": true
+        }
+      ],
+      "directSharedCacheDependencies": [
+        {
+          "path": "com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.jar",
+          "bytes": 1649454,
+          "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+        },
+        {
+          "path": "com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar",
+          "bytes": 78492,
+          "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+        },
+        {
+          "path": "com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.jar",
+          "bytes": 581927,
+          "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+        }
+      ],
+      "archivedReproductionSha256": {
+        "hook": "72aa04045befe2b687b12eb89dc5f5700a6a5af9affed38a7c0d97713324c10d",
+        "driver": "bfc6b28894d76cf389906cd25d7a972a6b9866ab8a3aeb0d990608a153410137"
+      }
+    },
+    "cases": [
+      {
+        "scenario": "ready",
+        "coordinator": "langgraph",
+        "verdict": "READY_FOR_HUMAN_REVIEW",
+        "status": "PASS",
+        "filesVerified": 208,
+        "planSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+        "verdictSemanticSha256": "f82285734dbcec42837ced93cc4f7c5bf82cbb7a80c2217e969706a9c1ee7255",
+        "receipts": {
+          "admissionSha256": "c03c00dee5776aa8c934bc84fcb658acd63cb7150d32fa46ad783f876c8b6026",
+          "previousVerdictSha256": "b7cdf4b8eb490489c880cd706977290074c7b42ed7398fa20df244a6ca8749d9",
+          "preservedUnadmittedSha256": "b7cdf4b8eb490489c880cd706977290074c7b42ed7398fa20df244a6ca8749d9",
+          "acceptedVerdictSha256": "0a8dd423fdacbe06e12347bcf6f72fc51b572790030768d5ea4f193bcf2fddf7"
+        },
+        "interruption": {
+          "ownerExitSignal": "SIGKILL",
+          "elapsedMs": 399205.2401,
+          "sealedAdmission": true,
+          "sealedEvaluation": false
+        },
+        "resume": {
+          "inputAdmissionMs": 57367.624599999996,
+          "admissionStageReusedMs": 69851.70429999998,
+          "pendingStages": [
+            "evaluate",
+            "verify-verdict"
+          ],
+          "executedStagesMs": {
+            "evaluate": 147786.40260000003,
+            "verify-verdict": 26934.583899999998
+          },
+          "workerElapsedMs": 247543.2194,
+          "outerElapsedMs": 257446.48630000005
+        },
+        "replay": {
+          "inputAdmissionMs": 10169.0525,
+          "executedStages": [],
+          "outerElapsedMs": 15149.885100000072
+        },
+        "stagedUnsealedReceiptSha256": "d850470839eed0fa8b9af9340b2b39729e0c576925771550eaf312797d5b5fae",
+        "archivedCaseSha256": "d24508858f96b9c173f491b3d544e51b56ebaf6aa04792e0ecf4419ba9dedaf3",
+        "journal": {
+          "beforeActiveFiles": 5,
+          "afterActiveFiles": 10,
+          "preservedPrefixFiles": 4,
+          "executeLogsBefore": {
+            "admit-evidence": 1,
+            "evaluate": 1,
+            "verify-verdict": 0
+          },
+          "executeLogsAfter": {
+            "admit-evidence": 1,
+            "evaluate": 2,
+            "verify-verdict": 1
+          },
+          "archivedBeforeSha256": "0cb95e2b783fe3c2c36e4ece9eeeca431c503a3fc65ca3ab7c4103badadf2575",
+          "archivedAfterSha256": "d64ce091112db8a44cfd949c856ba5967c1934177f423e98945698cf5f00a275"
+        },
+        "historicalDeterministic": {
+          "verdictMatched": true,
+          "sourcePlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+          "candidateManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28"
+        }
+      },
+      {
+        "scenario": "blocked",
+        "coordinator": "langgraph",
+        "verdict": "BLOCKED",
+        "status": "PASS",
+        "filesVerified": 208,
+        "planSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532",
+        "verdictSemanticSha256": "021c0f87f1b9dc3261a74513cd116354fe89355f4efe6b6c97afc6ce72724841",
+        "receipts": {
+          "admissionSha256": "e7c514bebac56767b27bb947172b2ba53ed02461769a76b07d28cad985a203ce",
+          "previousVerdictSha256": "c0b370b1510fa564a8f1d0fe434ac8d36bc9dd435be9228c0c7a9ef8de60f61d",
+          "preservedUnadmittedSha256": "c0b370b1510fa564a8f1d0fe434ac8d36bc9dd435be9228c0c7a9ef8de60f61d",
+          "acceptedVerdictSha256": "65867d7f10d5eed73b2df675ab340f2979416afc36500c21869269ce3c9bd515"
+        },
+        "interruption": {
+          "ownerExitSignal": "SIGKILL",
+          "elapsedMs": 531819.2141,
+          "sealedAdmission": true,
+          "sealedEvaluation": false
+        },
+        "resume": {
+          "inputAdmissionMs": 55166.01119999999,
+          "admissionStageReusedMs": 130224.34590000001,
+          "pendingStages": [
+            "evaluate",
+            "verify-verdict"
+          ],
+          "executedStagesMs": {
+            "evaluate": 147659.8968,
+            "verify-verdict": 26704.75899999999
+          },
+          "workerElapsedMs": 244523.2006,
+          "outerElapsedMs": 253620.79359999998
+        },
+        "replay": {
+          "inputAdmissionMs": 10024.4805,
+          "executedStages": [],
+          "outerElapsedMs": 14987.18339999998
+        },
+        "stagedUnsealedReceiptSha256": "d1acfc1511a103aef7fffdb74f322881812c1883f63c3184caea9f81d685a38f",
+        "archivedCaseSha256": "f011bdd9e81a77d11ca1f21eba4f18a60b09ac1444cc272fbfb4f80aa27bc453",
+        "journal": {
+          "beforeActiveFiles": 5,
+          "afterActiveFiles": 10,
+          "preservedPrefixFiles": 4,
+          "executeLogsBefore": {
+            "admit-evidence": 1,
+            "evaluate": 1,
+            "verify-verdict": 0
+          },
+          "executeLogsAfter": {
+            "admit-evidence": 1,
+            "evaluate": 2,
+            "verify-verdict": 1
+          },
+          "archivedBeforeSha256": "683037b13237b431089831fc4a1b0948240585356d93cdda0267e39683a47020",
+          "archivedAfterSha256": "5b2de4ebd0c5ac82402918f4ae30a58d0f8597d6d29c3f789584be2000498d99"
+        },
+        "historicalDeterministic": {
+          "verdictMatched": true,
+          "sourcePlanSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532",
+          "candidateManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28"
+        }
+      }
+    ],
+    "remaining": [
+      "other host and interruption profiles",
+      "paired performance qualification on representative hosts"
+    ]
+  }
+}

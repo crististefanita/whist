@@ -85,12 +85,14 @@ RAG records each validated task independently before starting the next task. Reu
 
 ## Rules, policies and memory
 
+The default `:game-core:test` publishes Extent once at worker shutdown. JUnit invocations and audit evidence accumulate until publication, then a separate verifier checks case identities and outcomes. Class checkpoints remain available in the selections that request them. [Complete Gradle qualification](../../../release/game-core-660/README.md)
+
 Full offline games and combinatorial rule checks belong to component collections with legal setups and the real engine. AI learning and reserved evaluation lots are opt-in; a policy metric is distinct from a legal-game oracle.
 
 | Process | Declared resource contract |
 |---|---|
-| Test worker | One worker, 512 MiB heap, no early failure hiding later invocations. |
-| Report verifier | 384 MiB heap for original JUnit/HTML reconciliation. |
+| Test worker | One worker runs all selected invocations. The default uncheckpointed `:game-core:test` has a 1,024 MiB heap for its final Extent render. The shared default is 512 MiB. |
+| Report verifier | An independent process reconciles original JUnit with HTML. The default uncheckpointed `:game-core:test` uses a 768 MiB verifier heap for its complete report. The shared default is 384 MiB. |
 | Component matrix | Aggregate exhaustive comparisons and the first precise mismatch; do not emit millions of PASS rows. |
 
 ## Execution and limits

@@ -192,6 +192,7 @@ flowchart LR
 - Candidate admission takes the manifest and enclosed plan digests from the same file inventory. External plans retain their own hash. Each resume reads the inventory again.
 - The chain hashes the same bytes it validates. LangGraph starts at the first missing receipt. A complete chain returns the admitted verdict with zero graph dispatches and zero stage commands. Gaps or altered receipts stop resume before opening any external stage evidence.
 - If an interruption leaves `verdict.json` before receipt 02, resume keeps those bytes as `unadmitted-verdict-*.json` and runs the evaluator. Receipt 02 and its exact verdict hash govern reuse.
+- The Windows recovery probe interrupts after the evaluator writes its verdict and before receipt 02 publication. It verifies retained bytes, reuse of admission, one evaluation retry and zero work on a completed replay for both ready and blocked dossiers. [Recovery qualification](../../../release/rag-preseal-recovery/README.md)
 - The Windows supervisor serializes recovery and drains the previous process tree before retry. The release owners control suite execution, signing, promotion and publication.
 
 </details>

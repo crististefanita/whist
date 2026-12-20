@@ -27,6 +27,6 @@ Track the remaining distribution and orchestration acceptance. See the [governan
 
 | To close | Acceptance evidence |
 | --- | --- |
-| Coverage | Extend paired runs beyond the Windows evaluation boundary to representative hosts and interruption points, using matching inputs for ready and blocked dossiers. |
+| Coverage | Extend paired ready and blocked runs to other interruption boundaries on representative hosts, using matching inputs. |
 | Identity and parity | On the remaining host and interruption matrix, corroborate original report and JUnit identities, verdict agreement, and zero repeated stage dispatches or side effects. |
 | Performance | Measure input admission and stage execution separately on representative hosts. Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |
