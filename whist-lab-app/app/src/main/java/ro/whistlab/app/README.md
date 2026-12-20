@@ -255,6 +255,8 @@ Oprirea, revenirea la meniu și deschiderea dialogurilor suspendă automatizarea
 
 ### AutoGame pentru mâna activă
 
+- Oprirea din antet anulează răspunsul AI pentru locul uman înainte să poată aplica o comandă. Probele cu licitația și cartea deja pregătite verifică sesiunea salvată și jurnalul comenzilor acceptate după livrare. [Calificarea opririi AutoGame](../../../../../../../../release/autogame-pending-stop/README.md)
+
 - Bifa din dreapta antetului pornește automatizarea pentru mâna curentă. Antetul comun păstrează titlul și bifa deasupra rândului cu progres, licitații și atu. Meniul mesei afișează oprirea cât timp automatizarea este activă. [Antetul comun](../../../../../../../atf-card-table-ui/README.md#antetul-mesei)
 - Lease-ul permite `AiTurnRequest` să calculeze pentru locul uman numai cât timp este activ; coordonarea, verificarea snapshot-ului și aplicarea unică rămân pe calea AI existentă.
 - Ajungerea la scor, schimbarea mâinii, pornirea unei partide sau revenirea la meniul principal închide lease-ul. Automatizarea nu se transferă la mâna următoare.

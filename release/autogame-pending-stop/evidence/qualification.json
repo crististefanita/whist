@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "baselines": {
+    "main": "a21884ba9e3ae8afe398b73897a4e92810cb7ce4",
+    "main_RO": "21b4605cb924e397c1f8c62d4945926d5f1dc64c"
+  },
+  "identicalGitObjects": {
+    "whist-lab-app/app/src/main/java/ro/whistlab/app/MainActivity.java": "2620a88a9a63fdafba23d8c9302cfcaad9614cde",
+    "whist-lab-app/app/src/main/java/ro/whistlab/app/lifecycle/AutoGameHand.java": "20ced46bcd48c6ce7bcabf664cc31266dd02f7a7",
+    "whist-lab-app/app/src/main/java/ro/whistlab/app/lifecycle/AiTurnCoordinator.java": "2ebdd21cf74021d69d11d5fb9988ccce91e6c84c",
+    "whist-lab-app/app/src/main/java/ro/whistlab/app/lifecycle/AiTurnRequest.java": "291a391ccef1656a59c60c04ddf09f60a46291ef",
+    "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameScreen.java": "a748e45be1cf026d867fe7b6f5cce9dab8125f46",
+    "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java": "d104ed53e0ca9572430f3ac5129b985766214427"
+  },
+  "archivedReceiptSha256": "bf86e243349083df2e72b84978da9230db18f03a21ad811e5d536a2941ab5821",
+  "qualification": {
+    "schemaVersion": 1,
+    "status": "PASS_SCOPED",
+    "criterion": "Whist Android AutoGame Stop while a human-seat AI response is pending",
+    "baseline": "a21884ba9e3ae8afe398b73897a4e92810cb7ce4",
+    "sourceCommit": "bbb1c26809938d19130168e13a40d8f81f839112",
+    "candidateGitBlobs": {
+      "whist-lab-app/app/src/main/java/ro/whistlab/app/MainActivity.java": "2620a88a9a63fdafba23d8c9302cfcaad9614cde",
+      "whist-lab-app/app/src/main/java/ro/whistlab/app/lifecycle/AutoGameHand.java": "20ced46bcd48c6ce7bcabf664cc31266dd02f7a7",
+      "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameScreen.java": "a748e45be1cf026d867fe7b6f5cce9dab8125f46",
+      "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java": "d104ed53e0ca9572430f3ac5129b985766214427"
+    },
+    "focusedTest": {
+      "task": ":app:testDebugDisplayComponents",
+      "entryPoint": ":app:testDebugUnitTest",
+      "class": "ro.whistlab.app.screens.AutoGameHeaderComponentTest",
+      "regression": "headerCanStopAutoGameBeforeAnAlreadyQueuedHumanDecisionIsDelivered",
+      "collectionJUnitHtmlMatched": 111,
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "observations": {
+      "fixture": "Four-seat Romanian Whist, one-card hand, human as bidding or playing actor",
+      "phases": [
+        "BIDDING",
+        "PLAYING"
+      ],
+      "languages": [
+        "EN",
+        "RO"
+      ],
+      "controlledScenarios": 4,
+      "productionPath": "GameScreen AutoPlay binding runs the AutoGameHand transition used by MainActivity and cancels AiTurnCoordinator delivery",
+      "afterStop": "Complete GameSession.SaveState including bids and trick history unchanged; no accepted decision or checkpoint persistence",
+      "afterRestart": "The current decision on the same actor reaches the accepted decision and checkpoint observers exactly once"
+    },
+    "negativeControl": {
+      "mutation": "Omit AI invalidation only during Stop; preserve invalidation during start",
+      "refusedAt": "A late result cannot change any game state or accepted bid or trick history"
+    },
+    "scope": "Android app JVM component against the production header callback and session owner. The journals are controlled observer lists of accepted decisions and saved checkpoints. Native touch rendering and browser command revisions are outside this result.",
+    "artifacts": [
+      {
+        "path": "positive/invocation.json",
+        "bytes": 893,
+        "sha256": "9ce52b43d53cc1463e1ae2489567e396a7d16527a8a932d2dab82ee619df1833"
+      },
+      {
+        "path": "positive/display-completion.log",
+        "bytes": 4788,
+        "sha256": "ee083707852f74bbf8f42ea79f8474bca7f0de692850787c0fdc7642ef5b17b3"
+      },
+      {
+        "path": "positive/build/app/test-results/testDebugDisplayComponents/TEST-ro.whistlab.app.screens.AutoGameHeaderComponentTest.xml",
+        "bytes": 1436,
+        "sha256": "a56aab69d77e9d907faac63e78fdd56fb24a08d3f1a4fb60f996c12d8b90a6bd"
+      },
+      {
+        "path": "positive/report/whist-lab-app-app-testDebugDisplayComponents.html",
+        "bytes": 6674256,
+        "sha256": "60d0c95c97d24c9797ee0398f3296c6fbe05a40b8becee8a41552885fee9348d"
+      },
+      {
+        "path": "run.ps1",
+        "bytes": 1434,
+        "sha256": "cf9960219af5fff669db2d033345b5df88bc76bb2d74599980a0a221479aae8f"
+      },
+      {
+        "path": "cache.init.gradle",
+        "bytes": 732,
+        "sha256": "97a246cd046614c2ebe4927cc33f573f8f94e595495c2444d3024afd329752dd"
+      },
+      {
+        "path": "probe.ps1",
+        "bytes": 4508,
+        "sha256": "e0b6729f967c2582678e5e8ec03635718da82b09d6177f9230f887330da79fd2"
+      },
+      {
+        "path": "isolated-control/positive.log",
+        "bytes": 34,
+        "sha256": "e049b83224eb66077787030c0407c4c2e71e6e47074e5addadedec5cf641a796"
+      },
+      {
+        "path": "isolated-control/negative.log",
+        "bytes": 5484,
+        "sha256": "b0ac9c70729c0e553ad429c815b3d632624a5a9cff6f9f3e92f35aa0c597f33d"
+      },
+      {
+        "path": "isolated-control/without-stop-cancellation/AutoGameHand.java",
+        "bytes": 1610,
+        "sha256": "a55f9e4e70943846325d1fa52bc5da98bed33a0944a55ae302e33ec4cd150985"
+      },
+      {
+        "path": "isolated-control/positive.html",
+        "bytes": 2491645,
+        "sha256": "6af8fdabad0c5cbe48c607ffca7dda38d2c4cc780da40a85abee4d010cd52861"
+      },
+      {
+        "path": "isolated-control/negative.html",
+        "bytes": 2446783,
+        "sha256": "04d79166d94bd9cac5c0d306a49f7c43a476fef18f99d29551bac661959e999b"
+      }
+    ]
+  }
+}

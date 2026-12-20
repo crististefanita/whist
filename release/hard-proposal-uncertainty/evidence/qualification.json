@@ -1,0 +1,805 @@
+{
+  "status": "PASS",
+  "baselines": {
+    "main": "a21884ba9e3ae8afe398b73897a4e92810cb7ce4",
+    "main_RO": "21b4605cb924e397c1f8c62d4945926d5f1dc64c"
+  },
+  "identicalGitObjects": {
+    "whist-lab-app/game-core/src/main": "6709df20b90e2b3303bc213d3d7eea26195f0b69",
+    "whist-lab-app/card-table-names/src/main": "4d5555cc8d2f3db329607b6fe33da9a8a6176390",
+    "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai": "2beb15fde00d27d5e6a6fb4e29400b61afdd2218",
+    "whist-lab-app/game-core/src/main/java/ro/whistlab/core/rules/GameRules.java": "a9880ee736c8e2bceca96b7254e920aef57990e8",
+    "whist-lab-app/game-core/build.gradle": "ea4d6262979f866fb9fed787abc61c73f563687c",
+    "whist-lab-app/card-table-names/build.gradle": "9b869479bdb7d3b02a0c09effab2dbfe20191bff",
+    "whist-lab-app/algorithm-build/build.gradle": "913d0061e2d0ee2127782f333f6b17d5d87b0b61",
+    "whist-lab-app/algorithm-build/settings.gradle": "7bc2fa730a282b8258e542e6770d40eb1cb14c13"
+  },
+  "archivedReceiptSha256": "3189e0e75f72ec10fba222b0e001e59801fea20986d860dc83d101173b32c6a1",
+  "qualification": {
+    "status": "PASS_SCOPED",
+    "sourceCommit": "a21884ba9e3ae8afe398b73897a4e92810cb7ce4",
+    "identicalRomanianRuntimeCommit": "21b4605cb924e397c1f8c62d4945926d5f1dc64c",
+    "proposalAndContract": {
+      "archivedReceiptSha256": "d2815e244ee3ad142382853a15d02320415986b97e09034caf9f69ac1ed7ae21",
+      "status": "PASS",
+      "profile": "ai-01-hard-finite-proposal-uncertainty-ro4-v1",
+      "profileSha256": "2f7e1202e984b85eeaa27bc53aec38c0586c092dd82aab0e5f036d8b9551892d",
+      "sourceCommit": "a21884ba9e3ae8afe398b73897a4e92810cb7ce4",
+      "identicalRomanianRuntimeCommit": "21b4605cb924e397c1f8c62d4945926d5f1dc64c",
+      "eventsInArrayOrder": [
+        "exactContract",
+        "anyFutureTrick"
+      ],
+      "positions": 12,
+      "supportWorldsAcrossFixtures": 386,
+      "distinctSupportSizes": [
+        2,
+        3,
+        4,
+        6,
+        27,
+        60,
+        90
+      ],
+      "coveredWorldsAcrossFixtures": 386,
+      "idealShufflePairsAcrossFixtures": 389016,
+      "productionFrequencyDraws": 98304,
+      "nonuniformIdealFixtures": 2,
+      "observedBeyondUniformNoiseP99": 2,
+      "maxIdealTvToUniform": 0.11111111111111113,
+      "maxObservedTvToUniform": 0.11385091145833334,
+      "maxObservedTvToIdeal": 0.04212782118055556,
+      "maxUniformP99Tv": 0.04920247395833333,
+      "pooledVariableEvents": [
+        {
+          "event": "exactContract",
+          "nonconstantFixtures": 1,
+          "drawsPerEstimate": 32,
+          "productionPooledRmse": 0.09306883285788005,
+          "uniformReferencePooledRmse": 0.08642338179333815,
+          "productionMeanReplicateSd": 0.09341838521514274,
+          "maxAbsoluteProductionBias": 0.0017299131155390501,
+          "maxAbsoluteIdealProposalShift": 0
+        },
+        {
+          "event": "exactContract",
+          "nonconstantFixtures": 1,
+          "drawsPerEstimate": 128,
+          "productionPooledRmse": 0.04206985792824507,
+          "uniformReferencePooledRmse": 0.0460815125240666,
+          "productionMeanReplicateSd": 0.04192024311880013,
+          "maxAbsoluteProductionBias": 0.005127876968755274,
+          "maxAbsoluteIdealProposalShift": 0
+        },
+        {
+          "event": "anyFutureTrick",
+          "nonconstantFixtures": 1,
+          "drawsPerEstimate": 32,
+          "productionPooledRmse": 0.09306883285788005,
+          "uniformReferencePooledRmse": 0.08642338179333815,
+          "productionMeanReplicateSd": 0.09341838521514274,
+          "maxAbsoluteProductionBias": 0.0017299131155390501,
+          "maxAbsoluteIdealProposalShift": 0
+        },
+        {
+          "event": "anyFutureTrick",
+          "nonconstantFixtures": 1,
+          "drawsPerEstimate": 128,
+          "productionPooledRmse": 0.04206985792824507,
+          "uniformReferencePooledRmse": 0.0460815125240666,
+          "productionMeanReplicateSd": 0.04192024311880013,
+          "maxAbsoluteProductionBias": 0.005127876968755274,
+          "maxAbsoluteIdealProposalShift": 0
+        }
+      ],
+      "controls": [
+        "uniform total variation zero on equal counts",
+        "point mass total variation against four worlds equals three quarters",
+        "weighted oracle two points of weights 1 and 3 returns three quarters",
+        "reject one impossible capacity-preserving world in constrained fixtures"
+      ],
+      "scopeLimit": "Generated exact finite reference in the 8-card late no-trump slice only. Sampled-budget diagnostics isolate the production proposal even where Hard may use exact enumeration. No posterior calibration on external data, playing-strength claims, or proposal correction.",
+      "independentArithmeticAudit": {
+        "status": "PASS",
+        "fixtures": [
+          "818239/8/0",
+          "818239/8/3",
+          "991931/8/0",
+          "991931/8/3",
+          "112319/8/0",
+          "112319/8/3",
+          "447913/8/0",
+          "447913/8/3",
+          "592043/8/0",
+          "592043/8/3",
+          "731293/8/0",
+          "731293/8/3"
+        ],
+        "nonoverlappingPreviouslyUsedSeeds": true
+      },
+      "runtimeProvenance": {
+        "cachedGradleRuntimeCommit": "efb7e831f9d8600c1b70f22a05638b471a12f792",
+        "independentGradleRuntimeCommit": "15e1e365d6e196e44570e70bccbb7718975d9c43",
+        "exactMatchingClassCounts": {
+          "game-core": 84,
+          "card-table-names": 1
+        },
+        "commonGitObjects": {
+          "whist-lab-app/game-core/src/main": "6709df20b90e2b3303bc213d3d7eea26195f0b69",
+          "whist-lab-app/card-table-names/src/main": "4d5555cc8d2f3db329607b6fe33da9a8a6176390",
+          "whist-lab-app/algorithm-build/settings.gradle": "7bc2fa730a282b8258e542e6770d40eb1cb14c13",
+          "whist-lab-app/algorithm-build/build.gradle": "913d0061e2d0ee2127782f333f6b17d5d87b0b61",
+          "whist-lab-app/game-core/build.gradle": "ea4d6262979f866fb9fed787abc61c73f563687c",
+          "whist-lab-app/card-table-names/build.gradle": "9b869479bdb7d3b02a0c09effab2dbfe20191bff"
+        },
+        "directSharedCacheJarSha256": {
+          "jackson-annotations-2.17.2.jar": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1",
+          "jackson-core-2.17.2.jar": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46",
+          "jackson-databind-2.17.2.jar": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+        }
+      },
+      "fixtures": [
+        {
+          "id": "818239/8/0",
+          "actor": 0,
+          "supportWorlds": 60,
+          "coveredWorlds": 60,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 64800,
+          "idealTvToUniform": 0,
+          "observedTvToUniform": 0.03125,
+          "observedTvToIdeal": 0.03125000000000001,
+          "uniformTvP99": 0.04205729166666666,
+          "targets": [
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 1,
+              "idealProposalWeightedExact": 1,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        },
+        {
+          "id": "818239/8/3",
+          "actor": 3,
+          "supportWorlds": 2,
+          "coveredWorlds": 2,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 36,
+          "idealTvToUniform": 0,
+          "observedTvToUniform": 0.001953125,
+          "observedTvToIdeal": 0.001953125,
+          "uniformTvP99": 0.0140380859375,
+          "targets": [
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        },
+        {
+          "id": "991931/8/0",
+          "actor": 2,
+          "supportWorlds": 90,
+          "coveredWorlds": 90,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 64800,
+          "idealTvToUniform": 0,
+          "observedTvToUniform": 0.03905978732638889,
+          "observedTvToIdeal": 0.03905978732638889,
+          "uniformTvP99": 0.04920247395833333,
+          "targets": [
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 1,
+              "idealProposalWeightedExact": 1,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        },
+        {
+          "id": "991931/8/3",
+          "actor": 1,
+          "supportWorlds": 6,
+          "coveredWorlds": 6,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 36,
+          "idealTvToUniform": 0,
+          "observedTvToUniform": 0.0064697265625,
+          "observedTvToIdeal": 0.0064697265625,
+          "uniformTvP99": 0.020670572916666657,
+          "targets": [
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        },
+        {
+          "id": "112319/8/0",
+          "actor": 0,
+          "supportWorlds": 6,
+          "coveredWorlds": 6,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 64800,
+          "idealTvToUniform": 0,
+          "observedTvToUniform": 0.0133056640625,
+          "observedTvToIdeal": 0.0133056640625,
+          "uniformTvP99": 0.01806640625,
+          "targets": [
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 1,
+              "idealProposalWeightedExact": 1,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        },
+        {
+          "id": "112319/8/3",
+          "actor": 3,
+          "supportWorlds": 4,
+          "coveredWorlds": 4,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 36,
+          "idealTvToUniform": 0,
+          "observedTvToUniform": 0.0106201171875,
+          "observedTvToIdeal": 0.0106201171875,
+          "uniformTvP99": 0.0152587890625,
+          "targets": [
+            {
+              "uniformPriorExact": 0.5259116348773589,
+              "idealProposalWeightedExact": 0.5259116348773589,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 0.5259116348773589,
+              "idealProposalWeightedExact": 0.5259116348773589,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        },
+        {
+          "id": "447913/8/0",
+          "actor": 2,
+          "supportWorlds": 90,
+          "coveredWorlds": 90,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 64800,
+          "idealTvToUniform": 0,
+          "observedTvToUniform": 0.04212782118055556,
+          "observedTvToIdeal": 0.04212782118055556,
+          "uniformTvP99": 0.04809299045138889,
+          "targets": [
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 1,
+              "idealProposalWeightedExact": 1,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        },
+        {
+          "id": "447913/8/3",
+          "actor": 1,
+          "supportWorlds": 2,
+          "coveredWorlds": 2,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 36,
+          "idealTvToUniform": 0,
+          "observedTvToUniform": 0.002197265625,
+          "observedTvToIdeal": 0.002197265625,
+          "uniformTvP99": 0.01513671875,
+          "targets": [
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        },
+        {
+          "id": "592043/8/0",
+          "actor": 2,
+          "supportWorlds": 90,
+          "coveredWorlds": 90,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 64800,
+          "idealTvToUniform": 0,
+          "observedTvToUniform": 0.03809407552083333,
+          "observedTvToIdeal": 0.03809407552083335,
+          "uniformTvP99": 0.048095703125,
+          "targets": [
+            {
+              "uniformPriorExact": 1,
+              "idealProposalWeightedExact": 1,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 1,
+              "idealProposalWeightedExact": 1,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        },
+        {
+          "id": "592043/8/3",
+          "actor": 1,
+          "supportWorlds": 3,
+          "coveredWorlds": 3,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 36,
+          "idealTvToUniform": 0.11111111111111113,
+          "observedTvToUniform": 0.11385091145833334,
+          "observedTvToIdeal": 0.008205837673611105,
+          "uniformTvP99": 0.014973958333333343,
+          "targets": [
+            {
+              "uniformPriorExact": 1,
+              "idealProposalWeightedExact": 1,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        },
+        {
+          "id": "731293/8/0",
+          "actor": 3,
+          "supportWorlds": 27,
+          "coveredWorlds": 27,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 64800,
+          "idealTvToUniform": 0.04888888888888889,
+          "observedTvToUniform": 0.06656448929398148,
+          "observedTvToIdeal": 0.030538013599537034,
+          "uniformTvP99": 0.028528284143518517,
+          "targets": [
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 1,
+              "idealProposalWeightedExact": 1,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        },
+        {
+          "id": "731293/8/3",
+          "actor": 2,
+          "supportWorlds": 6,
+          "coveredWorlds": 6,
+          "proposalDraws": 8192,
+          "idealShufflePairs": 36,
+          "idealTvToUniform": 0,
+          "observedTvToUniform": 0.010498046875,
+          "observedTvToIdeal": 0.010498046875,
+          "uniformTvP99": 0.019124348958333343,
+          "targets": [
+            {
+              "uniformPriorExact": 1,
+              "idealProposalWeightedExact": 1,
+              "idealProposalMinusUniformPrior": 0
+            },
+            {
+              "uniformPriorExact": 0,
+              "idealProposalWeightedExact": 0,
+              "idealProposalMinusUniformPrior": 0
+            }
+          ]
+        }
+      ],
+      "archivedArtifactSha256": {
+        "profile.json": "2f7e1202e984b85eeaa27bc53aec38c0586c092dd82aab0e5f036d8b9551892d",
+        "FiniteQualification.java": "78903778c6638ccba1a473b4f87a64688eed31ca8e9991447fedaa0f14b2268b",
+        "invoke-qualification.ps1": "46864e62a5a4fa8ad52fa78a1a89cac42d3dd301a60cc86d84739001a14b96e7",
+        "run-seal.json": "7aeabd9e8299b6753b1ae8e614cf9f7161211baf8ad92996688fe0e61febcd9f",
+        "qualification.log": "198278dae2a9c858db827ee1881d1d5e5504aff00b8e2a7fc766913cda942ec9",
+        "qualification.json": "b5d945b9378e260983d3737b03fb8a13ba34cab5f81d59de372ec4f6c285d3f2",
+        "observations.json": "2ca65df2574b4497e86028399e13b6ce11d23b9f1cc0c36f9300648a7db434f4",
+        "audit-receipt.mjs": "110499d1da737b18071843055ec74142b20423110195acf4a447ff2383952944"
+      }
+    },
+    "ownership": {
+      "archivedReceiptSha256": "1fbe99514b10411eef0bb3d55b3ec42ae0434441718134ada2a79eb5ce2e6a4f",
+      "status": "PASS",
+      "profile": "ai-01-hard-finite-ownership-uncertainty-ro4-v1",
+      "profileSha256": "cd4a17ed9e207dd3131f6c20de00937dec86068cfcc78d6e8e615fa3e0790501",
+      "sourceCommit": "a21884ba9e3ae8afe398b73897a4e92810cb7ce4",
+      "baseReceiptSha256": "d2815e244ee3ad142382853a15d02320415986b97e09034caf9f69ac1ed7ae21",
+      "positions": 12,
+      "nonconstantOwnershipMarginals": 12,
+      "nonzeroExactOwnershipShifts": 2,
+      "maxAbsoluteExactOwnershipShift": 0.05563603034263409,
+      "maxExactWeightedJointTv": 0.11116059397331716,
+      "pooled": [
+        {
+          "productionMeanJointTv": 0.3250251921167631,
+          "productionPooledMarginalRmse": 0.08609566430390882,
+          "productionMeanReplicateSd": 0.08430274693366883,
+          "uniformControlMeanReplicateSd": 0.0841445164463337,
+          "uniformControlPooledMarginalRmse": 0.08491469262582116,
+          "drawsPerEstimate": 32,
+          "uniformControlMeanJointTv": 0.32152968999916065
+        },
+        {
+          "productionMeanJointTv": 0.16426943752286402,
+          "productionPooledMarginalRmse": 0.04692038441784176,
+          "productionMeanReplicateSd": 0.043485077029249385,
+          "uniformControlMeanReplicateSd": 0.04181600212138361,
+          "uniformControlPooledMarginalRmse": 0.042103546089127614,
+          "drawsPerEstimate": 128,
+          "uniformControlMeanJointTv": 0.15745612279342006
+        }
+      ],
+      "scopeLimit": "Additional hidden-card diagnostic only. Marginal selection is by declared finite support order, not production output or human training data. No actual gameplay probability calibration, stronger-play claim, or change to Hard's ability to enumerate these fixtures.",
+      "independentArithmeticAudit": {
+        "status": "PASS",
+        "independentlySelectedAndRecomputedMarginals": 12
+      },
+      "fixtures": [
+        {
+          "id": "818239/8/0",
+          "supportWorlds": 60,
+          "event": {
+            "card": {
+              "suit": "HEARTS",
+              "rank": 14
+            },
+            "owner": 1,
+            "eventWorlds": 30,
+            "exactUniformPrior": 0.4321647172430143,
+            "exactIdealProposal": 0.4321647172430143,
+            "idealProposalMinusUniformPrior": 0
+          },
+          "exactWeightedJointTv": 2.5153490401663703e-17,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.08878336496806855
+            },
+            {
+              "draws": 128,
+              "rmse": 0.04047363623276826
+            }
+          ]
+        },
+        {
+          "id": "818239/8/3",
+          "supportWorlds": 2,
+          "event": {
+            "card": {
+              "suit": "DIAMONDS",
+              "rank": 12
+            },
+            "owner": 1,
+            "eventWorlds": 1,
+            "exactUniformPrior": 0.5691334702341116,
+            "exactIdealProposal": 0.5691334702341116,
+            "idealProposalMinusUniformPrior": 0
+          },
+          "exactWeightedJointTv": 2.7755575615628914e-17,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.08905863599817086
+            },
+            {
+              "draws": 128,
+              "rmse": 0.045983501917167845
+            }
+          ]
+        },
+        {
+          "id": "991931/8/0",
+          "supportWorlds": 90,
+          "event": {
+            "card": {
+              "suit": "DIAMONDS",
+              "rank": 9
+            },
+            "owner": 0,
+            "eventWorlds": 30,
+            "exactUniformPrior": 0.33988690539143634,
+            "exactIdealProposal": 0.3398869053914364,
+            "idealProposalMinusUniformPrior": 5.551115123125783e-17
+          },
+          "exactWeightedJointTv": 2.5153490401663703e-17,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.08804359532529657
+            },
+            {
+              "draws": 128,
+              "rmse": 0.044648475106152545
+            }
+          ]
+        },
+        {
+          "id": "991931/8/3",
+          "supportWorlds": 6,
+          "event": {
+            "card": {
+              "suit": "DIAMONDS",
+              "rank": 8
+            },
+            "owner": 0,
+            "eventWorlds": 2,
+            "exactUniformPrior": 0.37920268462345724,
+            "exactIdealProposal": 0.37920268462345724,
+            "idealProposalMinusUniformPrior": 0
+          },
+          "exactWeightedJointTv": 1.3877787807814457e-17,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.07945500432708909
+            },
+            {
+              "draws": 128,
+              "rmse": 0.044284657603481416
+            }
+          ]
+        },
+        {
+          "id": "112319/8/0",
+          "supportWorlds": 6,
+          "event": {
+            "card": {
+              "suit": "DIAMONDS",
+              "rank": 11
+            },
+            "owner": 1,
+            "eventWorlds": 3,
+            "exactUniformPrior": 0.5313965908316116,
+            "exactIdealProposal": 0.5313965908316116,
+            "idealProposalMinusUniformPrior": 0
+          },
+          "exactWeightedJointTv": 0,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.09734767479417379
+            },
+            {
+              "draws": 128,
+              "rmse": 0.04601480685040994
+            }
+          ]
+        },
+        {
+          "id": "112319/8/3",
+          "supportWorlds": 4,
+          "event": {
+            "card": {
+              "suit": "SPADES",
+              "rank": 13
+            },
+            "owner": 0,
+            "eventWorlds": 2,
+            "exactUniformPrior": 0.4740883651226411,
+            "exactIdealProposal": 0.4740883651226411,
+            "idealProposalMinusUniformPrior": 0
+          },
+          "exactWeightedJointTv": 4.163336342344337e-17,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.08992708154533356
+            },
+            {
+              "draws": 128,
+              "rmse": 0.047888772474292726
+            }
+          ]
+        },
+        {
+          "id": "447913/8/0",
+          "supportWorlds": 90,
+          "event": {
+            "card": {
+              "suit": "DIAMONDS",
+              "rank": 7
+            },
+            "owner": 0,
+            "eventWorlds": 30,
+            "exactUniformPrior": 0.3004098257946223,
+            "exactIdealProposal": 0.3004098257946223,
+            "idealProposalMinusUniformPrior": 0
+          },
+          "exactWeightedJointTv": 2.7755575615628914e-17,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.07668505988730043
+            },
+            {
+              "draws": 128,
+              "rmse": 0.04011226356173822
+            }
+          ]
+        },
+        {
+          "id": "447913/8/3",
+          "supportWorlds": 2,
+          "event": {
+            "card": {
+              "suit": "DIAMONDS",
+              "rank": 13
+            },
+            "owner": 0,
+            "eventWorlds": 1,
+            "exactUniformPrior": 0.47988797951058176,
+            "exactIdealProposal": 0.4798879795105819,
+            "idealProposalMinusUniformPrior": 1.1102230246251565e-16
+          },
+          "exactWeightedJointTv": 5.551115123125783e-17,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.09286932970282204
+            },
+            {
+              "draws": 128,
+              "rmse": 0.048270114051692084
+            }
+          ]
+        },
+        {
+          "id": "592043/8/0",
+          "supportWorlds": 90,
+          "event": {
+            "card": {
+              "suit": "HEARTS",
+              "rank": 14
+            },
+            "owner": 0,
+            "eventWorlds": 30,
+            "exactUniformPrior": 0.3319397744727763,
+            "exactIdealProposal": 0.33193977447277634,
+            "idealProposalMinusUniformPrior": 5.551115123125783e-17
+          },
+          "exactWeightedJointTv": 4.466912950640278e-17,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.09122688457303998
+            },
+            {
+              "draws": 128,
+              "rmse": 0.045856755338318025
+            }
+          ]
+        },
+        {
+          "id": "592043/8/3",
+          "supportWorlds": 3,
+          "event": {
+            "card": {
+              "suit": "HEARTS",
+              "rank": 14
+            },
+            "owner": 0,
+            "eventWorlds": 2,
+            "exactUniformPrior": 0.6664439069387478,
+            "exactIdealProposal": 0.6108078765961137,
+            "idealProposalMinusUniformPrior": -0.05563603034263409
+          },
+          "exactWeightedJointTv": 0.11116059397331716,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.09484826255030866
+            },
+            {
+              "draws": 128,
+              "rmse": 0.06885288292822812
+            }
+          ]
+        },
+        {
+          "id": "731293/8/0",
+          "supportWorlds": 27,
+          "event": {
+            "card": {
+              "suit": "SPADES",
+              "rank": 11
+            },
+            "owner": 0,
+            "eventWorlds": 9,
+            "exactUniformPrior": 0.2763759107060978,
+            "exactIdealProposal": 0.3020122508894346,
+            "idealProposalMinusUniformPrior": 0.025636340183336825
+          },
+          "exactWeightedJointTv": 0.04821182365135623,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.07284880373632793
+            },
+            {
+              "draws": 128,
+              "rmse": 0.04535983822511149
+            }
+          ]
+        },
+        {
+          "id": "731293/8/3",
+          "supportWorlds": 6,
+          "event": {
+            "card": {
+              "suit": "DIAMONDS",
+              "rank": 12
+            },
+            "owner": 0,
+            "eventWorlds": 2,
+            "exactUniformPrior": 0.277399415904878,
+            "exactIdealProposal": 0.27739941590487793,
+            "idealProposalMinusUniformPrior": -5.551115123125783e-17
+          },
+          "exactWeightedJointTv": 2.7755575615628914e-17,
+          "productionMarginalRmse": [
+            {
+              "draws": 32,
+              "rmse": 0.06615599621994481
+            },
+            {
+              "draws": 128,
+              "rmse": 0.038213659619380516
+            }
+          ]
+        }
+      ],
+      "archivedArtifactSha256": {
+        "ownership-profile.json": "cd4a17ed9e207dd3131f6c20de00937dec86068cfcc78d6e8e615fa3e0790501",
+        "OwnershipQualification.java": "a72dd63615d652f4142baca09df92524b74492b608dbbfce56e3dea33552cbac",
+        "invoke-ownership.ps1": "3e415ae94f8043dc59d048589c4e7042de932484ebd4f10aff373cdce1aeff09",
+        "ownership-run-seal.json": "70ae4a8932205e0cd6c601d35eec9810d08affe153f9825cd12b9c2d42dee076",
+        "ownership-results.json": "ce2437df96f045a46d3b5e6d2c69da5059d6ffe45ed0e3e900e9f2cf661be507",
+        "ownership-observations.json": "b40cd0a14428dbd06add7610cdaa45aaa6fdfeaae9ec8b6c60c57fe64fe2cbf1",
+        "ownership.log": "35c3ecfdd3d4b483277bc51488b03b424fcf48c99b8ceade2f5ccc740daa273b",
+        "audit-ownership.mjs": "62a00b9f1854acb6efb7da5b67065077580752c3d172b5c9c3723b3f686684de"
+      }
+    }
+  }
+}

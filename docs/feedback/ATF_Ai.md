@@ -9,7 +9,7 @@ Responsabilul politicilor Whist deține aceste criterii de cercetare și calific
 | Prioritate | Subiect | Stare și criteriu de închidere |
 |---|---|---|
 | P1 | Inferența cărților la 2–8 cărți | Ponderarea generală după comportamentul fiecărui adversar rămâne experimentală. Activarea cere model identificat, suport legal, regularizare și progres separat pe loturi noi. Modelul activ de o carte are domeniu separat. [Inferența comportamentului](../ai/ATF_RulesConfiguration.md#inferența-comportamentului) |
-| P1 | Interpretarea probabilităților | Măsurați abaterile distribuției de propunere și incertitudinea estimărilor ponderate pe date independente. Calibrați estimările înainte de a interpreta o frecvență de model ca probabilitate a lumii ascunse. [Contractul de admitere a eșantioanelor](../ai/ATF_DecisionModel.md#reproductibilitate-și-limite) și oracolele didactice finite nu stabilesc un posterior calibrat. |
+| P1 | Interpretarea probabilităților | Extindeți măsurarea abaterii și a incertitudinii la mâini mai timpurii și la propuneri cu atu și stoc. Calibrați estimările pe poziții observate independent înainte de a le interpreta ca probabilități ale lumii ascunse. [Contractul de admitere a eșantioanelor](../ai/ATF_DecisionModel.md#reproductibilitate-și-limite) și oracolele didactice finite nu stabilesc un posterior calibrat. |
 | P1 | Cost pe mediul țintă și progres strategic | [Calificarea JVM](../ai/ATF_CostQualification.md) deține componentele, bugetele și măsurarea pe poziții generate la 2–8 cărți. Latența și consumul pe dispozitiv cer profil Android identificat; progresul strategic cere evaluare separată pe rol, adversar și loc, cu surse înghețate. Niciunul nu se deduce din costul JVM. |
 
 ## Reutilizarea mecanismelor
