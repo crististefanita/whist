@@ -6,11 +6,14 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import org.junit.Test;
 import ro.cardtable.ui.screens.GameTitleBar;
+import ro.whistlab.app.animation.CollectionFixtures;
 import ro.whistlab.app.bidding.HumanBidSelection;
 import ro.whistlab.app.lifecycle.AiTurnCoordinator;
 import ro.whistlab.app.lifecycle.AiTurnRequest;
 import ro.whistlab.app.lifecycle.AutoGameHand;
+import ro.whistlab.app.lifecycle.CompletedTrickPause;
 import ro.whistlab.app.localization.WhistUiText;
+import ro.whistlab.app.presentation.PresentationRefresh;
 import ro.whistlab.app.screens.GameScreen.AutoGameHeaderContent;
 import ro.whistlab.core.config.AiDifficulty;
 import ro.whistlab.core.config.GameConfig;
@@ -29,8 +32,10 @@ public final class AutoGameHeaderComponentTest extends atf.gradle.audit.GradleAu
     @Test public void staleFirstDrawCannotConsumeTheReplacementCallback() {
         var mounted = new java.util.concurrent.atomic.AtomicReference<>("old table");
         var actions = new java.util.ArrayList<String>();
-        var old = new GameScreen.FirstDraw(() -> mounted.get().equals("old table"), () -> actions.add("old"));
-        var replacement = new GameScreen.FirstDraw(() -> mounted.get().equals("replacement"), () -> actions.add("replacement"));
+        var old = new GameScreen.CollectionBinding(() -> mounted.get().equals("old table"), () -> actions.add("old"),
+                () -> { }, listener -> { }, listener -> { });
+        var replacement = new GameScreen.CollectionBinding(() -> mounted.get().equals("replacement"),
+                () -> actions.add("replacement"), () -> { }, listener -> { }, listener -> { });
         atf.gradle.audit.GradleInputs.fixture("Retained pre-draw callback delivered after table replacement",
                 "initialOwner", mounted.get(), "replacement", "replacement");
         mounted.set("replacement");
@@ -39,6 +44,93 @@ public final class AutoGameHeaderComponentTest extends atf.gradle.audit.GradleAu
         assertTrue("The replacement callback still draws", replacement.onPreDraw());
         replacement.onPreDraw();
         assertEquals("Only the replacement starts collection and runs once", java.util.List.of("replacement"), actions);
+    }
+
+    @Test public void detachingTheCollectionTablePreservesItsBudgetUntilTheReplacementDraws() {
+        for (boolean drewBeforeDetach : List.of(false, true)) {
+            var scenario = new CollectionDetachScenario();
+            var savedGame = scenario.game.saveState();
+            var previous = scenario.mount();
+            if (drewBeforeDetach) previous.onPreDraw();
+            scenario.now = 400;
+            long remaining = drewBeforeDetach ? 1100 : 1500;
+            atf.gradle.audit.GradleInputs.fixture("Completed five-seat trick, native listener callbacks on controlled owner time",
+                    "game", savedGame, "drew before detach", drewBeforeDetach, "detach uptime", scenario.now,
+                    "remaining time", remaining);
+
+            previous.onViewDetachedFromWindow(null);
+            assertEquals("Detaching the current table suspends the deadline and queues one refresh", 1, scenario.refreshes.size());
+            assertEquals("The old table releases both its pre-draw and attachment listeners", 2, scenario.released.size());
+            previous.onViewDetachedFromWindow(null);
+            scenario.refresh.request();
+            assertEquals("A duplicate detach and a concurrent configuration refresh share one queued render", 1,
+                    scenario.refreshes.size());
+
+            scenario.now = 50_000;
+            scenario.continueIfDue();
+            previous.onPreDraw();
+            assertEquals("An abandoned table cannot restart its deadline", 0, scenario.deadline);
+            assertEquals("No continuation can run during the detached interval", 0, scenario.continuations);
+            Runnable refresh = scenario.refreshes.get(0);
+            refresh.run();
+            var latest = scenario.binding;
+            refresh.run();
+            assertSame("Only one new binding is installed by the refresh", latest, scenario.binding);
+            assertEquals("Mounting a replacement still waits for the replacement's first draw", 0, scenario.deadline);
+
+            scenario.now = 60_000;
+            latest.onPreDraw();
+            latest.onPreDraw();
+            previous.onViewDetachedFromWindow(null);
+            previous.onPreDraw();
+            assertEquals("Only the replacement can start the full outstanding visible time", scenario.now + remaining,
+                    scenario.deadline);
+            assertEquals("Repeated and abandoned draws cannot reschedule the deadline", drewBeforeDetach ? 2 : 1, scenario.starts);
+            assertEquals("An abandoned detach leaves the current presentation alone", 1, scenario.refreshes.size());
+            scenario.now = scenario.deadline - 1;
+            scenario.continueIfDue();
+            assertEquals("Continuation waits for the last visible millisecond", 0, scenario.continuations);
+            scenario.now++;
+            scenario.continueIfDue();
+            scenario.continueIfDue();
+            assertEquals("Continuation is delivered once at the original visible budget", 1, scenario.continuations);
+            assertEquals("Showing the completed trick leaves the session checkpoint intact", savedGame, scenario.game.saveState());
+        }
+    }
+
+    private static final class CollectionDetachScenario {
+        final GameSession game = CollectionFixtures.completed(5, 2, 2, true);
+        final CompletedTrickPause pause = new CompletedTrickPause();
+        final List<Runnable> refreshes = new ArrayList<>();
+        final List<GameScreen.CollectionBinding> released = new ArrayList<>();
+        final PresentationRefresh refresh = new PresentationRefresh(this::suspend, this::mount, refreshes::add, () -> true);
+        GameScreen.CollectionBinding binding;
+        long now, deadline;
+        int starts, continuations;
+
+        GameScreen.CollectionBinding mount() {
+            var remaining = pause.evaluate(game, now).remainingMillis();
+            pause.suspend(now);
+            binding = new GameScreen.CollectionBinding(() -> true, () -> {
+                pause.resume(now);
+                deadline = now + remaining;
+                starts++;
+            }, refresh::request, released::add, released::add);
+            return binding;
+        }
+
+        void suspend() {
+            pause.suspend(now);
+            binding.cancel();
+            deadline = 0;
+        }
+
+        void continueIfDue() {
+            if (deadline == 0 || now < deadline) return;
+            deadline = 0;
+            assertFalse("Completion consumes the entire outstanding budget", pause.evaluate(game, now).active());
+            continuations++;
+        }
     }
 
     @Test public void gameViewportKeepsItsOffsetAcrossPhasesOfTheSameHand() {
