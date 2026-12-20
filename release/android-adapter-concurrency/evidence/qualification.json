@@ -1,0 +1,247 @@
+{
+  "qualification": "PASS",
+  "consumer": "AndroidUiDriver using the production AdbClient and CommandProcess Java implementations",
+  "boundary": "Device-free, one consumer per target serial, distinct output directories, explicitly bounded commands, controlled local Windows subprocesses implementing the selected ADB CLI calls.",
+  "broadMavenReactors": "Interrupted before reactor summary",
+  "mavenCompatibility": "Focused normal offline AdbClient and CommandProcess component tests passed in both editions",
+  "cache": "C:/work/3/whist-jars/maven-repository",
+  "fixtureSources": {
+    "java": {
+      "bytes": 9957,
+      "sha256": "fbd22274ca2acc66ba3d034ee7151965fada3074e86546056e2889dbcd11e0a5"
+    },
+    "adb": {
+      "bytes": 5392,
+      "sha256": "e6119457e33b99d477daff17d7ba56e53b77028a0bc6c8e2a67291ae10e5114d"
+    }
+  },
+  "sourceRevisions": {
+    "main": "e64122597916a5ff34d57d0a21ff1e7184da7580",
+    "main_RO": "321f222de592d8fc7fc1725512a4102ebfa78aef"
+  },
+  "sourceBlobs": [
+    {
+      "mainBlob": "ca47fc5dcdf047b2e5dbc3d55fca4232bed23e32",
+      "path": "pom.xml",
+      "romanianBlob": "ca47fc5dcdf047b2e5dbc3d55fca4232bed23e32",
+      "identical": true
+    },
+    {
+      "mainBlob": "b544c6203dfdad03c3dc33201c6414bb46b13cd4",
+      "path": "atf-test-android/pom.xml",
+      "romanianBlob": "b544c6203dfdad03c3dc33201c6414bb46b13cd4",
+      "identical": true
+    },
+    {
+      "mainBlob": "3d1d10b4bc2efb956f5b5df76895c826ddf821f8",
+      "path": "atf-test-android/src/main/java/atf/android/AdbClient.java",
+      "romanianBlob": "eb43e84de77c3e7283463d783005d5b64c99cbdf",
+      "identical": false
+    },
+    {
+      "mainBlob": "f5e601aaccf4434b3e82f3a50d26fdf675d83e0e",
+      "path": "atf-test-android/src/main/java/atf/android/process/CommandProcess.java",
+      "romanianBlob": "760d830a4c41829bad10f91c5d21433e3fb5be21",
+      "identical": false
+    },
+    {
+      "mainBlob": "230e71e222fe3bfdfabb24adb0aca7148962f27a",
+      "path": "atf-test-android/src/test/java/atf/android/e2e/driver/AndroidUiDriver.java",
+      "romanianBlob": "230e71e222fe3bfdfabb24adb0aca7148962f27a",
+      "identical": true
+    },
+    {
+      "mainBlob": "730eead46dd3cdc995b38fdd9b1bba69cfa1ae5f",
+      "path": "atf-test-android/src/test/java/atf/android/e2e/driver/UiDeviceCapture.java",
+      "romanianBlob": "730eead46dd3cdc995b38fdd9b1bba69cfa1ae5f",
+      "identical": true
+    },
+    {
+      "mainBlob": "7ec98cc8ed69d18e2b588e7c959c6f3f876235d1",
+      "path": "atf-test-android/src/test/java/atf/android/e2e/driver/actions/AndroidUiActions.java",
+      "romanianBlob": "7ec98cc8ed69d18e2b588e7c959c6f3f876235d1",
+      "identical": true
+    },
+    {
+      "mainBlob": "92a65d364dcf0d803e900bad82871c21860f9506",
+      "path": "atf-test-android/src/test/java/atf/android/suites/AndroidUnitSuite.java",
+      "romanianBlob": "92a65d364dcf0d803e900bad82871c21860f9506",
+      "identical": true
+    },
+    {
+      "mainBlob": "94dee5a63053b716242d6138787cf37474bde7d3",
+      "path": "atf-test-android/src/test/java/atf/android/suites/AndroidComponentSuite.java",
+      "romanianBlob": "94dee5a63053b716242d6138787cf37474bde7d3",
+      "identical": true
+    }
+  ],
+  "editions": [
+    {
+      "edition": "main",
+      "cases": [
+        "success",
+        "shared-client",
+        "exit-isolation",
+        "interrupt-isolation"
+      ],
+      "windowsFixtureSubprocesses": 26,
+      "overlapPairs": [
+        [
+          {
+            "case": "alpha-dump",
+            "serial": "alpha",
+            "pid": 14168,
+            "socket": "tcp:127.0.0.1:5131"
+          },
+          {
+            "case": "beta-dump",
+            "serial": "beta",
+            "pid": 14212,
+            "socket": "tcp:127.0.0.1:5132"
+          }
+        ],
+        [
+          {
+            "case": "shared-text",
+            "serial": "shared",
+            "pid": 13524,
+            "socket": "tcp:127.0.0.1:5133"
+          },
+          {
+            "case": "shared-binary",
+            "serial": "shared",
+            "pid": 7056,
+            "socket": "tcp:127.0.0.1:5133"
+          }
+        ],
+        [
+          {
+            "case": "failed-capture",
+            "serial": "failed",
+            "pid": 13764,
+            "socket": "tcp:127.0.0.1:5134"
+          },
+          {
+            "case": "failure-peer-dump",
+            "serial": "failure-peer",
+            "pid": 3340,
+            "socket": "tcp:127.0.0.1:5135"
+          }
+        ],
+        [
+          {
+            "case": "cancelled-capture",
+            "serial": "cancelled",
+            "pid": 10604,
+            "socket": "tcp:127.0.0.1:5136"
+          },
+          {
+            "case": "cancel-peer-dump",
+            "serial": "cancel-peer",
+            "pid": 12956,
+            "socket": "tcp:127.0.0.1:5137"
+          }
+        ]
+      ],
+      "directSharedCacheJars": 26,
+      "mavenClasses": [
+        "atf.android.AdbClientContractTest",
+        "atf.android.process.CommandProcessComponentTest"
+      ],
+      "mavenJUnit": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "probeArtifacts": 73,
+      "observationsSha256": "ec7e05bd39414daffda33b52af7071c81250835c8c6179df1afd08544f392948"
+    },
+    {
+      "edition": "main_RO",
+      "cases": [
+        "success",
+        "shared-client",
+        "exit-isolation",
+        "interrupt-isolation"
+      ],
+      "windowsFixtureSubprocesses": 26,
+      "overlapPairs": [
+        [
+          {
+            "case": "alpha-dump",
+            "serial": "alpha",
+            "pid": 13576,
+            "socket": "tcp:127.0.0.1:5131"
+          },
+          {
+            "case": "beta-dump",
+            "serial": "beta",
+            "pid": 5352,
+            "socket": "tcp:127.0.0.1:5132"
+          }
+        ],
+        [
+          {
+            "case": "shared-text",
+            "serial": "shared",
+            "pid": 2044,
+            "socket": "tcp:127.0.0.1:5133"
+          },
+          {
+            "case": "shared-binary",
+            "serial": "shared",
+            "pid": 5092,
+            "socket": "tcp:127.0.0.1:5133"
+          }
+        ],
+        [
+          {
+            "case": "failed-capture",
+            "serial": "failed",
+            "pid": 11556,
+            "socket": "tcp:127.0.0.1:5134"
+          },
+          {
+            "case": "failure-peer-dump",
+            "serial": "failure-peer",
+            "pid": 3264,
+            "socket": "tcp:127.0.0.1:5135"
+          }
+        ],
+        [
+          {
+            "case": "cancelled-capture",
+            "serial": "cancelled",
+            "pid": 10904,
+            "socket": "tcp:127.0.0.1:5136"
+          },
+          {
+            "case": "cancel-peer-dump",
+            "serial": "cancel-peer",
+            "pid": 4348,
+            "socket": "tcp:127.0.0.1:5137"
+          }
+        ]
+      ],
+      "directSharedCacheJars": 26,
+      "mavenClasses": [
+        "atf.android.AdbClientContractTest",
+        "atf.android.process.CommandProcessComponentTest"
+      ],
+      "mavenJUnit": {
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "probeArtifacts": 73,
+      "observationsSha256": "d5c52c4a240ad43bc42acc62eb0326a3e9d830f64025345d6c9585a06f74bc13"
+    }
+  ],
+  "rawReceipt": {
+    "path": "android-adapter-concurrency/qualification-focused-v3.json",
+    "bytes": 51082,
+    "sha256": "0f98108e0c3e0c487a0b4f19052da1b54418fc463bbb4174f2e0ea5223a45606"
+  }
+}

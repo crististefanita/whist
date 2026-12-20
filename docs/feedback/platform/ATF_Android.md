@@ -46,7 +46,3 @@ O schimbare de geometrie sau stil se leagă de sursele și APK-ul inspectate. Ca
 **AND-03 · P1 · 89/100.** Califică fereastra, reluarea și memoria pe un dispozitiv API 37 identificat. Verifică navigarea prin gesturi și trei butoane, decupajul, tastatura și câteva mâini. Păstrează hash-ul APK-ului, memoria și motivul terminării procesului. [Contractul livrării Android](../../platform/ATF_AndroidDelivery.md)
 
 [Exportul replay din buildul de depanare](../../../whist-lab-app/app/src/debug/java/ro/whistlab/app/fixtures/OriginalMatchReplay.java) înlocuiește atomic observația prin API-ul Android disponibil la minSdk 24. Gestul Back predictiv pentru ținta API 36+ rămâne în acceptanța nativă.
-
-## Calificarea adaptorului Android
-
-- **Concurență.** Califică utilizarea concurentă a adaptorului Android la consumator. [Responsabilitatea testelor](../../testing/ATF_Android.md#suprafețe-testate)

@@ -14,6 +14,8 @@ JVM verifică regulile jocului și tranzițiile controlate de stare. Verificări
 
 [Test Kit](../../lib/README.TestKit.md#scope-și-integrare) deține primitivele comune și verificările lor controlate. Consumatorul care execută adaptorul Android califică utilizarea sa concurentă.
 
+Calificarea la consumator a suprapus două fluxuri ADB cu seriale și directoare de ieșire distincte. Cazurile au folosit un termen-limită explicit și pozitiv în ambele ediții. [Calificarea concurenței adaptorului](../../release/android-adapter-concurrency/README.md)
+
 ## Pregătire și izolare
 
 ```mermaid
