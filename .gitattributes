@@ -20,3 +20,6 @@ lib/*-tools-loader.mjs -text
 
 # The launcher parses the pinned wrapper properties in their canonical LF form.
 /whist-lab-app/gradle/wrapper/gradle-wrapper.properties text eol=lf
+
+# The frozen English help includes its published final blank line.
+/whist-lab-app/game-core/src/test/resources/app-help/english.txt text eol=lf whitespace=-blank-at-eof
