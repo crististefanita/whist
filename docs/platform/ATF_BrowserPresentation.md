@@ -200,6 +200,8 @@ Chenarul de atu încarcă local un subset Noto Sans Symbols 2 cu cele patru simb
 
 [Matricea afișajului](../testing/reporting/ATF_Display.md) definește profilurile și normalizarea. [Contractul sanity pereche](../testing/components/ATF_TableContinuity.md#rolurile-sanity-pereche) definește rolurile ordonate și bugetele capturilor.
 
+Pe același emulator Android API 28, în portret standard și cu scara implicită a textului, APK-ul de depanare semnat și Chrome au folosit același checkpoint final românesc 1–8–1. Setările, Realizările, „Joacă din nou” și redeschiderea au trecut în ambele limbi. [Dovezi pentru navigarea standard în pereche](../../release/web-navigation-reopen/README.md)
+
 ### Spațiul etichetei de acțiune
 
 | Contract | Responsabilitate |

@@ -21,7 +21,7 @@ Tabelul ordonează criteriile de acceptanță după scor. Criteriile iOS sunt am
 
 | ID | Prioritate | Scor | Criteriu de închidere |
 |---|---:|---:|---|
-| WEB-07 | P1 | 92 | Compară ultima carte, colectarea și istoricul cu ajustări, de la același checkpoint APK–Chrome. Verifică setările, Realizările, Joacă din nou și redeschiderea în RO/EN cu text normal și mărit. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
+| WEB-07 | P1 | 92 | Compară ultima carte, colectarea și istoricul cu ajustări, de la același checkpoint APK–Chrome. Extinde verificarea setărilor, Realizărilor, a acțiunii „Joacă din nou” și a redeschiderii la text mărit în RO/EN. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
 | AI-01 | P1 | 91 | Calibrează estimările Hard pe poziții observate independent și verifică separat progresul strategic. [Registru](ATF_Ai.md#lacune-și-limite-de-calificare) |
 | WEB-16 | P1 | 90 | Califică dimensionarea nativă și continuitatea APK–Chrome pe același Android, cu diagnosticele vizibile ale widgeturilor. [Registru](platform/ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](platform/ATF_Android.md#acceptanță-nativă-android-17) |

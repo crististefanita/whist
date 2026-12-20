@@ -8,11 +8,11 @@ Registrul urmărește acceptanța APK și Chrome pe același dispozitiv și veri
 
 | ID | Probă rămasă | Criteriu de închidere |
 |---|---|---|
-| WEB-07 | Cel mult două mâini românești 1–8–1 cu patru locuri, pornite din același checkpoint APK–Chrome. | Compară ultima carte, colectarea și istoricul cu ajustări. Verifică setările, Realizările, Joacă din nou și redeschiderea în RO/EN, cu text normal și mărit. |
+| WEB-07 | Cel mult două mâini românești 1–8–1 cu patru locuri, pornite din același checkpoint APK–Chrome. | Compară ultima carte, colectarea și istoricul cu ajustări. Extinde verificarea setărilor, Realizărilor, a acțiunii „Joacă din nou” și a redeschiderii la text mărit în RO/EN. |
 
 ### Dovezi pereche pentru WEB-07 pe API 28
 
-Califică proba WEB-07 rămasă pe API 28, urmând [procedura de comparație APK și Chrome](../../platform/ATF_BrowserPresentation.md#paired-device-evidence). Păstrează capturile originale pentru checkpointul comun și raportează comparațiile RO/EN rămase, cu text normal și mărit.
+Califică proba WEB-07 rămasă pe API 28, urmând [procedura de comparație APK și Chrome](../../platform/ATF_BrowserPresentation.md#paired-device-evidence). Păstrează capturile originale pentru comparațiile de joc și istoric rămase și pentru verificările funcționale cu text mărit în RO/EN.
 
 ## Adoptarea pachetului comun
 
