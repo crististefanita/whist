@@ -23,10 +23,6 @@ Matricea urmărește verificările rămase pentru afișare și raster. [Integrit
 | Integritatea marcajelor | Verificați că marcajele rămân la mâna și locul corecte după redeschiderea istoricului pe profilurile native rămase. |
 | Separatoare | Țintă de 2,1 dp, cu o singură rotunjire în pixeli. Aliniați separatoarele între antet și corp. Rasterul de componentă verifică geometria și culoarea JVM. APK-ul instalat verifică fonturile și pixelii Android. |
 
-## Persistență și coordonare
-
-[Comenzile și salvarea](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#comenzi-salvare-și-erori) au probe de componentă pentru refuz, checkpoint, clasament și reluare. Recuperarea stocării native cere calificare pe APK-ul instalat.
-
 ## Calificarea modificărilor vizuale
 
 | Prioritate | Suprafață | Verificare necesară înainte de acceptare |
@@ -54,4 +50,3 @@ O schimbare de geometrie sau stil se leagă de sursele și APK-ul inspectate. Ca
 ## Calificarea adaptorului Android
 
 - **Concurență.** Califică utilizarea concurentă a adaptorului Android la consumator. [Responsabilitatea testelor](../../testing/ATF_Android.md#suprafețe-testate)
-- **Profil temporar.** Componentele controlate verifică întreruperea și identitatea. Acceptanța nativă trebuie să confirme pregătirea și recuperarea profilului temporar deținut, pe APK semnat. [Contractul de recuperare](../../testing/execution/ATF_QualificationExecution.md#recuperarea-utilizatorului-temporar)

@@ -481,6 +481,8 @@ Obțineți o rezervare activă pentru același serial și calea originală a rul
 
 `Invoke-AtfAndroidDisposableUser.ps1 -Phase Recover` cere `RunRoot`, `Serial`, `AdbExecutable`, `LeasePath`, `LeaseId` și `OwnershipJournal`. Consemnează ID-urile rezervărilor de creare și recuperare cu `applicationVerdict: NOT_RUN`; nu generează chitanțe de pregătire reușită sau curățare E2E reușită. Jurnalul păstrează erorile de pregătire și curățare; reluați pregătirea doar după confirmarea recuperării deținerii.
 
+- APK-ul Android semnat a fost verificat cu profilul Owner inițial fără pachetele Whist. Profilul de test a fost deblocat, recuperarea a refăcut starea inițială sub aceeași rezervare, iar un profil nou a trecut toate cazurile de stocare. [Dovada profilului temporar](../../../release/android-storage-recovery/README.md#profilul-temporar)
+
 
 ## Reluarea unei calificări
 

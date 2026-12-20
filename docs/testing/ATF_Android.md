@@ -72,6 +72,7 @@ flowchart LR
 | Inventarul fazelor | Folosește ordinea și ID-urile cazurilor din proiect. [Planul fazelor de stocare](../../config/native-storage-components.json) |
 | Limita probei | Componentele native de stocare păstrează comparațiile datelor și recipisele fazelor. Calificarea release-ului, afișarea randată și latența checkpoint-ului au dovezi separate. |
 | Durata checkpointului | Proba nativă măsoară separat pregătirea, scrierea sincronă și salvarea completă pe firul care deține sesiunea Android. [Dovezile măsurătorilor](../../release/android-checkpoint-latency/README.md) |
+| Recuperare nativă pe APK-ul semnat | Cele patru faze au verificat toate cele 19 cazuri pe Android API 28. Proba a acoperit scrierile întrerupte, recuperarea exactă între procese și păstrarea datelor deteriorate, cu mesaje de eroare în ambele limbi. [Calificarea recuperării stocării](../../release/android-storage-recovery/README.md) |
 
 ## E2E-ul Whist Lab
 
