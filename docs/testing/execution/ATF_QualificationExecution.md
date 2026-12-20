@@ -193,6 +193,7 @@ flowchart LR
 - Lanțul calculează hash-ul acelorași octeți pe care îi validează. LangGraph pornește de la prima recipisă lipsă. Lanțul complet returnează verdictul admis fără lansarea grafului sau execuția comenzilor. O verigă lipsă sau o recipisă alterată oprește reluarea înainte de citirea dovezilor externe ale etapelor.
 - Dacă o întrerupere lasă `verdict.json` înaintea recipisei 02, reluarea păstrează acei octeți în `unadmitted-verdict-*.json` și execută evaluatorul. Recipisa 02 și hash-ul exact al verdictului guvernează reutilizarea.
 - Proba Windows întrerupe execuția după scrierea verdictului și înainte de publicarea recipisei 02. Verifică păstrarea octeților, reutilizarea admiterii, o singură repetare a evaluării și redeschiderea fără execuții pentru dosarele pregătite și blocate. [Calificarea reluării](../../../release/rag-preseal-recovery/README.md)
+- Proba de verificare pe Windows folosește dosare admise și blocate înainte și după publicarea recipisei 03. Înainte de publicare reutilizează 01 și 02 și repetă o singură dată verificarea neadmisă. Lanțul complet se redeschide fără lansarea etapelor. [Dovada reluării verificării](../../../release/rag-verification-recovery/README.md)
 - Supervizorul Windows permite o singură reluare simultană și închide arborele anterior de procese înainte de reîncercare. Responsabilii livrării controlează execuția suitelor, semnarea, promovarea și publicarea.
 
 </details>

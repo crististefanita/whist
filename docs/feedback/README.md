@@ -30,7 +30,7 @@ Tabelul urmărește criteriile de acceptanță rămase, în ordinea scorului.
 | WEB-16 | P1 | 90 | Califică dimensionarea nativă și continuitatea APK–Chrome pe același Android, cu diagnosticele vizibile ale widgeturilor. [Registru](platform/ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](platform/ATF_Android.md#acceptanță-nativă-android-17) |
 | UI-01 | P1 | 86 | Califică anteturile, chenarele, notificările și numele Unicode rămase în APK-urile consumatoare. [Registru](platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
-| RAG-21 | P2 | 84 | Extinde paritatea recuperării pentru dosarele gata de revizie și blocate la alte puncte de întrerupere, pe gazde reprezentative. Verifică pragurile de adoptare. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |
+| RAG-21 | P2 | 84 | Califică punctele de întrerupere rămase pe gazde reprezentative și verifică pragurile de cost pentru adoptare. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |
 | WEB-15 | P2 | 77 | Încheie acceptanța Whist Web, inclusiv activarea explicită a chenarelor măsurate, apoi califică JAR-urile runtime/test identice și adaptoarele specifice jocului la consumatorii rămași. [Registru](platform/ATF_UiBrowser.md#adoptarea-pachetului-comun) |
 
 ## Responsabilitatea schimbării

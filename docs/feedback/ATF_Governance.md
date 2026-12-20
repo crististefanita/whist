@@ -27,6 +27,6 @@ Urmărește acceptanța rămasă pentru distribuție și orchestrare. Controalel
 
 | Pentru închidere | Dovezi de acceptare |
 | --- | --- |
-| Acoperire | Extindeți rulările pereche ale dosarelor gata de revizie și blocate la alte puncte de întrerupere, pe gazde reprezentative și cu intrări identice. |
-| Identitate și paritate | În matricea rămasă de gazde și puncte de întrerupere, confirmați identitățile originale ale rapoartelor și invocărilor JUnit, paritatea verdictului și absența etapelor sau efectelor repetate. |
+| Acoperire | Extinde execuțiile pereche pentru dosare admise și blocate la punctele de întrerupere rămase, pe gazde reprezentative și cu aceleași intrări. |
+| Identitate și paritate | Confirmă identitățile originale ale rapoartelor și ale rezultatelor JUnit, acordul verdictelor, lipsa relansării etapelor admise și lipsa efectelor secundare duplicate pe matricea rămasă. |
 | Performanță | Măsoară separat admiterea intrărilor și execuția etapelor pe gazdele reprezentative. Respectă [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |
