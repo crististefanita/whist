@@ -18,7 +18,7 @@ Qualify the remaining WEB-07 sample on API 28 using the [paired APK and Chrome p
 
 | ID | Remaining work | Closure criterion |
 |---|---|---|
-| WEB-15 | Distribution stays deferred until Whist Web acceptance is complete. | Close Whist Web display gaps before packaging or distributing to Rentz/Hold’em. Require explicit measured-frame opt-in and negative checks that borrowing its theme leaves legacy geometry unchanged. Then qualify identical runtime/test bytes in consumers without changing Android artifacts; keep admitted packages immutable. |
+| WEB-15 | Distribution stays deferred until Whist Web acceptance is complete. | Close Whist Web display gaps before packaging or distributing to Rentz/Hold’em. Then qualify identical runtime/test bytes in consumers without changing Android artifacts; keep admitted packages immutable. |
 
 ## WEB-16 Responsive game surface and menu typography
 

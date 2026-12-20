@@ -31,7 +31,7 @@ flowchart LR
 <summary><strong>Legend — policy, measurement and committed display</strong></summary>
 
 - The useful policy viewport selects the compact layout. Increasing the required height of a fitted scene leaves that policy unchanged.
-- Whist opts into `usesMeasuredSeatFrames`. Other adapters keep raw seat geometry and own their action-label reservation.
+- Whist opts into `usesMeasuredSeatFrames`. Other adapters keep raw seat geometry and own their action-label reservation. [Qualified frame opt-in and palette reuse](../../release/web-measured-frame-adoption/README.md)
 - `PlayerSeatMetrics` keeps the native heading reserve and frame expansion. Measure a seat's intrinsic content independently of its previous assigned height.
 - Reserve a band for every action label, including hidden labels. Combine measured non-board flow and `minimumBoardHeight` before laying out the hidden table.
 - Keep the seat anchors across bidding, play and collection for the same match, viewport, language and text scale. Previous absolute children and AutoGame overlays cannot request a new fit.
