@@ -3,7 +3,7 @@
   "kind": "WHIST_EXTENT_BODY_REFERENCES_FEASIBILITY",
   "status": "PASS_SCOPED",
   "criterion": "RPT-EXTENT-REPEATED-PAYLOAD",
-  "scope": "Exact internal reference evaluation for a retained component report",
+  "scope": "Evaluation of exact in-document references on a retained component report",
   "source": {
     "release": "0.34.0",
     "reporting": "1.0.0-j35",
@@ -70,16 +70,15 @@
         }
       ]
     },
-    "netSavedPercent": 47.24,
     "browser": {
-      "status": "PASS_OFFLINE_DOM_EQUALITY",
-      "reproducer": "Playwright Java 1.49.0 with cached Chromium headless shell build 1148",
+      "status": "PASS",
+      "browser": "131.0.6778.33",
       "offline": true,
       "matchedOwnedBodies": 2671,
       "matchedProjectedBodies": 14,
-      "matchedInlinePngResources": 2,
-      "matchedPngTextOccurrencesInBodies": 42,
-      "matchedNavigation": [
+      "retainedInlinePngResourceReferences": 2,
+      "retainedPngTextOccurrencesInBodies": 42,
+      "navigation": [
         [
           "nav-test",
           "#test-view"
@@ -97,48 +96,40 @@
           "#dashboard-view"
         ]
       ],
-      "comparedControlsInDom": [
+      "blockedRequestsOriginal": [],
+      "blockedRequestsCandidate": [],
+      "openedSamples": [
         {
-          "position": 341,
-          "ownerSlot": 116,
-          "owner": "620",
-          "status": "pass",
+          "fullVisibleCharacters": 8,
           "labels": [
             "Component input: JUnit display name",
             "Full captured input — part 1/1"
           ],
-          "tabIndex": 0,
-          "textLength": 8,
-          "textSha256": "178cd923223bdfb6abcb9eaadc8def51b9dc763ba912807007ecfc595776e43b"
+          "owner": "655",
+          "fullVisibleSha256": "173f51cfadbdaf0dcabe5609a7598ed87b0b8f59880979425ba3419b8a2fdc37",
+          "position": 1110
         },
         {
-          "position": 2590,
-          "ownerSlot": 26,
-          "owner": "2326",
-          "status": "pass",
+          "fullVisibleCharacters": 8,
           "labels": [
             "Component input: JUnit display name",
             "Full captured input — part 1/1"
           ],
-          "tabIndex": 0,
-          "textLength": 8,
-          "textSha256": "178cd923223bdfb6abcb9eaadc8def51b9dc763ba912807007ecfc595776e43b"
+          "owner": "2099",
+          "fullVisibleSha256": "173f51cfadbdaf0dcabe5609a7598ed87b0b8f59880979425ba3419b8a2fdc37",
+          "position": 2457
         },
         {
-          "position": 1,
-          "ownerSlot": 1,
-          "owner": "261",
-          "status": "pass",
+          "fullVisibleCharacters": 1670,
           "labels": [
             "Live source execution provenance",
             "Full captured input — part 1/1"
           ],
-          "tabIndex": 0,
-          "textLength": 1670,
-          "textSha256": "94cc3b4ada4d449c0ba1757fc1df7431c3f2efd44e09b9b8d0c1fa390ec341e4"
+          "owner": "261",
+          "fullVisibleSha256": "94cc3b4ada4d449c0ba1757fc1df7431c3f2efd44e09b9b8d0c1fa390ec341e4",
+          "position": 1
         }
-      ],
-      "interactiveDisclosure": "SEPARATE_CONTROL_NOT_QUALIFIED_IN_THIS_RECEIPT"
+      ]
     },
     "browserJarBytes": [
       {
@@ -157,13 +148,19 @@
         "jar": "gson-2.11.0.jar",
         "sha256": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b"
       }
-    ]
+    ],
+    "netSavedPercent": 47.24
   },
   "evidence": [
     {
       "path": "body-references.mjs",
       "bytes": 8962,
       "sha256": "3c0c6dd8df0f6f89d6da12a319a0d9f3e4d8f198035434492ab9770727f5b4ad"
+    },
+    {
+      "path": "OfflineBodies.java",
+      "bytes": 10891,
+      "sha256": "5c7d871e60930fb8bcd602617bdbd21ac9b69f5a8b45ce589c9136213858ef2a"
     },
     {
       "path": "snapshot.js",
@@ -176,6 +173,11 @@
       "sha256": "0b66e713be5bd5c468f762c1da327d917119a3df1fa8fe7f4a4416bc87f9bf46"
     },
     {
+      "path": "browser-receipt.json",
+      "bytes": 1097,
+      "sha256": "986476d8f7a1be54d947eaf83d488e122e8778a244fd15130279d8634c9f479f"
+    },
+    {
       "path": "browser-verified-inventory.json",
       "bytes": 880210,
       "sha256": "859997019a364306f019d271e4843adb6504fa1bfb202c8e35a085d96d60c0a9"
@@ -184,6 +186,11 @@
       "path": "browser-qualified.log",
       "bytes": 6168,
       "sha256": "3cac1916f97dbfc0dca22fdbf390f4839c8a9e2d36aec3e2673899215fc43146"
+    },
+    {
+      "path": "browser-controls.log",
+      "bytes": 1437,
+      "sha256": "1b764d0c8c07dd63d556b5232497a16b655f6b9e4c022277b23a0b969e752d6e"
     }
   ],
   "equivalentInputBlobs": {
@@ -194,6 +201,6 @@
     "atf-tests/tools/apply-android-e2e.mjs": "03298459e27c6aee14f07e8a88a069893e638882",
     "lib/atf-reporting-1.0.0-j35.jar": "eba8c2390bb5daf74701bd196da5ad8324ca89e2"
   },
-  "rawReceiptSha256": "42051d19f09f2456a9e7bbba48e49adc3cf8599e917e266b2cef39683485d672",
+  "rawReceiptSha256": "bcddc46378543eef1a3cb8e3b5677ab43c1de2e0de52ff85ce8be7b15acad26d",
   "independentByteVerificationSha256": "5ebacc71d5b3e5ea426cf3de35342d2783e35be4adff3a0a5e99e70f09fd0ca7"
 }
