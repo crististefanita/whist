@@ -12,7 +12,7 @@ Califică istoricul și schimbările de interfață pe APK-ul instalat, cu preco
 
 ### P1 — calificarea nativă a istoricului cu două coloane
 
-Prefixul nativ confirmă un rând complet și reluarea în română și engleză. Matricea de mai jos urmărește restul populației și marcajele în raster. Componentele califică proiecția, persistența și geometria.
+Matricea urmărește verificările rămase pentru afișare și raster. [Integritatea istoricului și reluarea](../../game/ATF_ScoreHistory.md#verificarea-mecanismului) au dovezi separate.
 
 | Suprafață | Criteriu de închidere |
 |---|---|
@@ -20,7 +20,7 @@ Prefixul nativ confirmă un rând complet și reluarea în română și engleză
 | Dreptunghi de serie | Desenați contur normal după cinci reușite eligibile și roșu după cinci ratări eligibile, chiar când totalul rămâne pozitiv. Ajustarea ±5/±10 apare numai în celula `P` a mâinii care o declanșează. Celelalte celule rămân nemarcate. |
 | Randare | Pe APK-ul care include marcajul, capturați cele patru laturi, cifrele și semnul lizibile, spațiul până la contur și eventualele suprapuneri, inclusiv la text mărit. Păstrați rasterul original ca probă de aspect. |
 | Tăietură oblică | Afișați o tăietură lizibilă la licitațiile ratate, inclusiv la zero și text mărit. Comparați pixelii Android cu un contract reușit și verificați lizibilitatea cifrei. |
-| Integritate | Consultarea istoricului și reluarea păstrează toate rândurile și totalurile, cu marcaje la mâna și locul corect. |
+| Integritatea marcajelor | Verificați că marcajele rămân la mâna și locul corecte după redeschiderea istoricului pe profilurile native rămase. |
 | Separatoare | Țintă de 2,1 dp, cu o singură rotunjire în pixeli. Aliniați separatoarele între antet și corp. Rasterul de componentă verifică geometria și culoarea JVM. APK-ul instalat verifică fonturile și pixelii Android. |
 
 ## Persistență și coordonare
@@ -34,7 +34,6 @@ Prefixul nativ confirmă un rând complet și reluarea în română și engleză
 | P2 | Colectarea levatei la 3–6 locuri | Verificați limitele și decuparea pe APK-ul identificat. Anularea restaurează transformările, iar ultima levată se încheie înainte de scor. |
 | P2 | Întreruperi native ale colectării | Verificați pixelii la pauză/reluare, dialoguri suprapuse, schimbări de configurație și înlocuirea mesei după detașare, pe APK-ul instalat în portret. Verificați ritmul cadrelor cu animațiile activate. |
 | P1 | Masă, carte și atu | Declarați profilurile și verificați textul mărit, intersecțiile reale și maparea coordonatelor logice pe rasterul original. |
-| P1 | Istoric și reluare | Accesați fiecare mână încheiată și fiecare loc, păstrând scorul și mâna curentă. |
 | P1 | Accesibilitate și localizare | Verificați ordinea navigării asistate, etichetele valorilor necunoscute/negative și primul și ultimul element derulabil în ambele limbi. Verificați titlul complet al dialogului și numele din prima și ultima coloană înainte și după derulare la text mărit. Verificați separat legenda. |
 | P2 | Nume configurat și insignă de tură | Verificați nume de lungime maximă în fiecare loc cu insigna activă. Cereți identitate lizibilă, o regulă explicită de prescurtare și acces la numele complet. |
 

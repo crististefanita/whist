@@ -10,7 +10,7 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 |---|---|
 | [Jucători AI](ATF_Ai.md) | Inferența Hard, calibrarea pe date observate, progresul strategic și transferul la al doilea adaptor. |
 | [Platforme și interfață comună](platform/README.md) | Calificare nativă, browser, paritate și componente comune. |
-| [Raportare](ATF_Reporting.md) | Memoria la randare și compactarea în producție cu păstrarea dovezilor de audit. |
+| [Raportare](ATF_Reporting.md) | Memoria la randare și navigare pentru profiluri reprezentative de producție. |
 | [Guvernanță](ATF_Governance.md) | Adoptarea LangGraph și acceptanța livrării. |
 | [Realizări Whist](ATF_Achievements.md) | Calibrarea cu jucători umani. |
 

@@ -96,6 +96,8 @@ O probă offline a evaluat referințele interne pentru corpurile de raport ident
 
 Proba pe raportul detașat verifică textul integral, verdictele comparațiilor și fiecare PNG original deschis din checkpointul său. [Dovezile capturilor și ale raportului detașat](../../../release/compact-checkpoint/README.md)
 
+Pentru exportul Extent opțional, transmiteți `-Datf.game.report.presentation=compact` procesului care rulează `GameReportSession`. Sesiunea păstrează raportul canonic și scrie un HTML autonom la `compact/<SHA-256 canonic>/<numele raportului>`, relativ la directorul lui. Rezumatul arată dimensiunile pe categorii, iar fiecare observație păstrează textul integral. [Calificarea exportului compact în producție](../../../release/component-compact-report/README.md)
+
 ## Citirea rezultatelor consemnate
 
 | Arhivă | Scop verificat | Unde se verifică |

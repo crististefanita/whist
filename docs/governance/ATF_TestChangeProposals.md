@@ -1565,6 +1565,26 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: COMPACT-EXTENT-REPORT-EN
+    status: ACTIVE
+    base: e477988fdedfc622f184e97faf8b89151f0e82d1
+    expires: 2027-01-20
+    reason: >-
+      Qualify the opt-in compact Extent companion and preserve canonical reporting evidence.
+    proof: 'mvn -B -o -ntp -pl atf-tests -am -Dtest=GameReportPublicationContractTest -Dsurefire.failIfNoSpecifiedTests=false -Datf.game.report.presentation=compact test'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: COMPACT-EXTENT-REPORT-RO
+    status: ACTIVE
+    base: 65d5118cf50b58a7648a7759448480a9b02f7f7d
+    expires: 2027-01-20
+    reason: >-
+      Califică fișierul Extent compact opțional și păstrează dovezile canonice de raportare.
+    proof: 'mvn -B -o -ntp -pl atf-tests -am -Dtest=GameReportPublicationContractTest -Dsurefire.failIfNoSpecifiedTests=false -Datf.game.report.presentation=compact test'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
   - id: WHIST-REPORTING-J34-EN
     status: ACTIVE
     base: 61c42f6d3fe8e6e9d8749056d35172ce5112fda4

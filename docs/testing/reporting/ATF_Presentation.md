@@ -54,6 +54,7 @@ Colecțiile marcate explicit pentru păstrare completă se păstrează conform p
 | JSON | Documente complete la limite de obiect sau tablou; un element indivizibil peste buget este refuzat. |
 | Capturi Android | PNG integral original, asociat punctului de control; selecția nu înlocuiește ori decupează imaginea. |
 | Observație fără comparații | API-ul explicit pentru materiale atașate, fără aserțiuni de domeniu inventate. |
+| Raport compact | Exportul opțional folosește referințe interne pentru textele de observație identice octet cu octet. [Exportul compact](ATF_Handoff.md#livrabil-compact-și-excepții) |
 
 Fiecare fragment JSON este un document complet. Formele numerice originale se păstrează prin formatare și fragmentare; lipsa ori reordonarea unei părți invalidează completitudinea.
 
