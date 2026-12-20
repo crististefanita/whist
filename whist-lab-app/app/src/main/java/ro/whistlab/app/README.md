@@ -215,7 +215,7 @@ flowchart LR
 - [The components of persistence](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceComponentTest.java) checks order and stop steps through controlled ports; blocking uses handshake without performance threshold.
 - [Components of the numerical codecon](../../../../../test/java/ro/whistlab/app/persistence/GameSessionNumbersComponentTest.java) faces actual rescue, valid neighbor, seedbed limits and loss of precision, with the same cause located in the field.
 - [Rating components](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceRankingComponentTest.java) faces the retrial with the actual repository and a restored session, without duplicate points or places.
-- Recovery of Android storage and latency I/O keep on device [qualification](../../../../../../../../docs/feedback/platform/ATF_Android.md#persistence-and-coordination).
+- [Native storage recovery](../../../../../../../../docs/testing/ATF_Android.md#storage-recovery) and [checkpoint timing](../../../../../../../../release/android-checkpoint-latency/README.md) have distinct device evidence.
 
 ## Automatic turn coordination
 

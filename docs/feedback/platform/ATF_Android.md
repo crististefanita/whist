@@ -25,11 +25,7 @@ The native prefix confirms a complete row and the resumption in Romanian and Eng
 
 ## Persistence and coordination
 
-[Commands and persistence](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#commands-persistence-and-errors) have component ports for rejection, checkpoints, rankings and continuation. Rendering does not record results; native storage recovery and device cost require separate qualification.
-
-| Priority | Gap and source | Verification level and closure criterion |
-|---|---|---|
-| P2 | Synchronous checkpoint latency is not qualified on-device; component ordering does not establish responsiveness. | Identify environment and state; measure writing separately from AI computation and rendering. Preserve ordering and original errors before moving I/O between executors. |
+[Commands and persistence](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#commands-persistence-and-errors) have component checks for rejected actions, checkpoints, rankings and resumption. Native storage recovery requires qualification on the installed APK.
 
 ## Qualification of visual changes
 

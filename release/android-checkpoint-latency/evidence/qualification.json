@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "subject": "Synchronous checkpoint persistence on identified Android target",
+  "source": {
+    "apk": {
+      "roots": [
+        "whist-lab-app",
+        "lib"
+      ],
+      "apkSha256": "5b0b61bf048c619e5f05de8c6b97a22679c8ae23b44b9ac1ee13c32738ed430b",
+      "apk": "C:/work/3/whist/live-temp/collection-lifecycle-native/build/app/outputs/apk/debug/app-debug.apk",
+      "compiledFrom": "2b971cc2ba10825561c1b8acb554e24d84df4280",
+      "compared": [
+        {
+          "base": "4767f9e65b70553a615b581c406da3277d4ca44b",
+          "allDifferences": []
+        },
+        {
+          "base": "118d3f92026ec57e62656652fed9eef1125d616e",
+          "allDifferences": [
+            "lib/README.Console.md",
+            "lib/README.Core.md",
+            "lib/README.Governance.md",
+            "lib/README.Mock.md",
+            "lib/README.Reporting.md",
+            "lib/README.TestKit.md",
+            "lib/README.md",
+            "whist-lab-app/README.md",
+            "whist-lab-app/ai-lab/README.md",
+            "whist-lab-app/ai-lab/experiments/bid-models/README.md",
+            "whist-lab-app/ai-lab/experiments/round12-rejected-information/README.md",
+            "whist-lab-app/ai-lab/experiments/round5-rejected-bid-prior/README.md",
+            "whist-lab-app/ai-lab/src/test/README.md",
+            "whist-lab-app/ai-lab/tools/README.md",
+            "whist-lab-app/algorithm-build/README.md",
+            "whist-lab-app/app/src/androidTest/README.md",
+            "whist-lab-app/app/src/main/java/ro/whistlab/app/README.md",
+            "whist-lab-app/app/src/rasterTest/README.md",
+            "whist-lab-app/app/src/test/README.md",
+            "whist-lab-app/atf-card-table-ui/README.md",
+            "whist-lab-app/atf-card-table-ui/src/androidTest/README.md",
+            "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/README.md",
+            "whist-lab-app/atf-card-table-ui/src/test/README.md",
+            "whist-lab-app/card-table-core/README.md",
+            "whist-lab-app/card-table-core/src/test/README.md",
+            "whist-lab-app/card-table-core/src/testFixtures/README.md",
+            "whist-lab-app/card-table-core/src/unitTest/README.md",
+            "whist-lab-app/card-table-names/README.md",
+            "whist-lab-app/game-core/README.md",
+            "whist-lab-app/game-core/src/test/README.md",
+            "whist-lab-app/ios-bridge/src/test/README.md",
+            "whist-lab-app/test-audit/README.md",
+            "whist-lab-app/test-audit/src/test/README.md",
+            "whist-lab-app/test-audit/src/testFixtures/README.md",
+            "whist-lab-app/whist-presentation/README.md"
+          ]
+        }
+      ]
+    },
+    "proofCompilation": {
+      "dependencies": "Reused the retained offline Gradle app/game-core build classpath by original paths; no project or dependency JAR was copied.",
+      "classpath": [
+        {
+          "path": "C:/tools/whist-android-sdk/platforms/android-36/android.jar",
+          "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+        },
+        {
+          "path": "C:/work/3/whist/live-temp/legacy-history-android/build/app/intermediates/compile_app_classes_jar/debug/bundleDebugClassesToCompileJar/classes.jar",
+          "sha256": "a4fcc5704f15507207e2b6c3ad0d129a68f2c790eed5fe5c9d00b3a14b2c1031"
+        },
+        {
+          "path": "C:/work/3/whist/live-temp/legacy-history-android/build/game-core/libs/game-core.jar",
+          "sha256": "1fcbf84b000c66b70f0784ba396e594ae0d71d35e359d10e3436c4af1ad78a6a"
+        }
+      ],
+      "sourceSha256": "9f291799da9ea114a61363a6fd37d0acce2d53a8cab53538ae4462f92c1f2480",
+      "runnerSha256": "061fa196c636e897b48df051f6fe717221633b6acb1572d17a869b0fe937c9be"
+    }
+  },
+  "device": {
+    "api": 28,
+    "model": "Android SDK built for x86_64",
+    "orientation": "portrait",
+    "profile": "1080x1920@440",
+    "fontScale": "1.0",
+    "originalUserId": 0,
+    "testUserId": 13,
+    "cleanup": "PASS"
+  },
+  "procedure": {
+    "positions": "Seed 401, Romanian Whist at four seats; legal zero bids and first legal card. States generated before the clock.",
+    "thread": "Main Looper of signed target process. No Activity render, AI computation, achievements, ranking or replay in the latency series.",
+    "clock": "SystemClock.elapsedRealtimeNanos",
+    "precommit": "SaveState extraction, JSON encoding/metadata/serialization, preference access/edit/putString and delegation before real commit.",
+    "commit": "Real Android SharedPreferences.Editor.commit, synchronous. Android memory update, queue wait and disk work are all included.",
+    "whole": "Elapsed across the exact production GameSessionStore.save call. No phase is inferred by comparing separate experiments.",
+    "checks": "Distinct match ID each write, 121 unique preference-file SHA-256 values, actual disk XML matches serialized payload, production restore equals original SaveState. Readback and timing setup outside measured interval.",
+    "first": "First checkpoint file creation in newly isolated app data; distinct from warmed distributions, with no claim of storage hardware cache coldness.",
+    "estimate": "Nearest rank p50/p95. The order of the three positions rotates by cycle."
+  },
+  "firstWrite": {
+    "fixture": "opening-auction",
+    "phase": "first-write",
+    "id": "latency-fixture-0001",
+    "hand": 1,
+    "handSize": 1,
+    "state": "BIDDING",
+    "historyPlayed": 0,
+    "completedHands": 0,
+    "precommitNs": 92817390,
+    "commitNs": 51073880,
+    "returnNs": 122990,
+    "totalNs": 144014260,
+    "jsonUtf8Bytes": 1151,
+    "xmlBytes": 2189,
+    "xmlSha256": "5d58a4d8aaad1982e224677901d0357d00dc49c7ce57b99ddec6a95234e4257b",
+    "precommitMs": {
+      "min": 92.817,
+      "p50": 92.817,
+      "p95": 92.817,
+      "max": 92.817
+    },
+    "commitMs": {
+      "min": 51.074,
+      "p50": 51.074,
+      "p95": 51.074,
+      "max": 51.074
+    },
+    "returnMs": {
+      "min": 0.123,
+      "p50": 0.123,
+      "p95": 0.123,
+      "max": 0.123
+    },
+    "totalMs": {
+      "min": 144.014,
+      "p50": 144.014,
+      "p95": 144.014,
+      "max": 144.014
+    }
+  },
+  "measuredSamples": 108,
+  "summaries": {
+    "opening-auction": {
+      "measurements": 36,
+      "warmupDiscards": 4,
+      "phase": "BIDDING",
+      "hand": 1,
+      "handSize": 1,
+      "playedInHand": 0,
+      "completedHands": 0,
+      "jsonUtf8Bytes": 1151,
+      "xmlBytes": 2189,
+      "precommitMs": {
+        "min": 0.408,
+        "p50": 1.367,
+        "p95": 75.62,
+        "max": 88.388
+      },
+      "commitMs": {
+        "min": 9.602,
+        "p50": 27.479,
+        "p95": 113.686,
+        "max": 123.916
+      },
+      "returnMs": {
+        "min": 0.025,
+        "p50": 0.046,
+        "p95": 1.688,
+        "max": 6.304
+      },
+      "totalMs": {
+        "min": 10.137,
+        "p50": 31.228,
+        "p95": 154.574,
+        "max": 175.976
+      }
+    },
+    "mid-hand-eight": {
+      "measurements": 36,
+      "warmupDiscards": 4,
+      "phase": "PLAYING",
+      "hand": 11,
+      "handSize": 8,
+      "playedInHand": 13,
+      "completedHands": 10,
+      "jsonUtf8Bytes": 2390,
+      "xmlBytes": 4408,
+      "precommitMs": {
+        "min": 0.457,
+        "p50": 1.154,
+        "p95": 23.847,
+        "max": 28.012
+      },
+      "commitMs": {
+        "min": 5.669,
+        "p50": 24.123,
+        "p95": 140.925,
+        "max": 152.089
+      },
+      "returnMs": {
+        "min": 0.026,
+        "p50": 0.053,
+        "p95": 0.424,
+        "max": 0.838
+      },
+      "totalMs": {
+        "min": 6.541,
+        "p50": 24.878,
+        "p95": 142.697,
+        "max": 173.114
+      }
+    },
+    "final-settlement": {
+      "measurements": 36,
+      "warmupDiscards": 4,
+      "phase": "SCORE",
+      "hand": 24,
+      "handSize": 1,
+      "playedInHand": 4,
+      "completedHands": 24,
+      "jsonUtf8Bytes": 2149,
+      "xmlBytes": 3387,
+      "precommitMs": {
+        "min": 0.467,
+        "p50": 1.426,
+        "p95": 13.76,
+        "max": 16.658
+      },
+      "commitMs": {
+        "min": 6.019,
+        "p50": 24.108,
+        "p95": 109.816,
+        "max": 112.839
+      },
+      "returnMs": {
+        "min": 0.025,
+        "p50": 0.051,
+        "p95": 0.351,
+        "max": 2.744
+      },
+      "totalMs": {
+        "min": 7.408,
+        "p50": 28.376,
+        "p95": 110.802,
+        "max": 126.742
+      }
+    }
+  },
+  "orderingAndErrorControls": {
+    "successful": [
+      "checkpoint",
+      "hand-progress",
+      "ranking",
+      "replay"
+    ],
+    "refused": [
+      "checkpoint",
+      "storage-error"
+    ],
+    "refusedError": "Android could not save the current game",
+    "priorDiskUnchanged": true,
+    "originalIOExceptionIdentityPreserved": true
+  },
+  "limit": "One identified API 28 stock emulator once; no physical-device, system-wide frame-budget, or population-wide responsiveness claim.",
+  "evidence": [
+    {
+      "path": "CheckpointLatencyInstrumentation.java",
+      "bytes": 16961,
+      "sha256": "9f291799da9ea114a61363a6fd37d0acce2d53a8cab53538ae4462f92c1f2480"
+    },
+    {
+      "path": "AndroidManifest.xml",
+      "bytes": 472,
+      "sha256": "82ae47dcb01edff42072cc65730ad0d0a3347c61e1ff2732d0b1f635e6512cc4"
+    },
+    {
+      "path": "build-probe.ps1",
+      "bytes": 2264,
+      "sha256": "b0406419027fbd098d29ab559f8835e481a02e4506386b1de771b195781af0bf"
+    },
+    {
+      "path": "run-native.ps1",
+      "bytes": 9843,
+      "sha256": "0da04497e2817b90dd58014b8656145a223100f305b0ba355bfb2482e86eb75a"
+    },
+    {
+      "path": "apk-input-parity.json",
+      "bytes": 2425,
+      "sha256": "d3dedd84e4788e59285571d95a9e0af52fe45b6f0f171df9038755a5d9be6774"
+    },
+    {
+      "path": "probe-source.json",
+      "bytes": 990,
+      "sha256": "105d4f28a01f8048bde9c3305742b04d89e57bfc980e1da1b74802d903613cd7"
+    },
+    {
+      "path": "build-probe.log",
+      "bytes": 420,
+      "sha256": "ec0fee7ac87f016f961e1609c50e785364504c583032690b5905ae3d27543367"
+    },
+    {
+      "path": "run-native-retry.ps1",
+      "bytes": 9793,
+      "sha256": "229921f2c750e1b9fdf80f9c0a3141675081c771e3e1f971e02d1c16efe2aebe"
+    },
+    {
+      "path": "setup-attempt-note.json",
+      "bytes": 521,
+      "sha256": "928a3ec7cb08902746e99c484219adca7dc2d998a259ce299bacb83d55b2532c"
+    },
+    {
+      "path": "stock-api28-retry/native-qualification.json",
+      "bytes": 884,
+      "sha256": "5c25810227e5cffe471432258dd27b3524d1ac99e02f733bdc3bdc0a4d0f4450"
+    },
+    {
+      "path": "stock-api28-retry/checkpoint-samples.json",
+      "bytes": 42671,
+      "sha256": "ffabcb76a73f6edbf6e9d4738a147a5e4627f98b1f191257aebffa0b5f34bbf8"
+    },
+    {
+      "path": "stock-api28-retry/instrumentation.log",
+      "bytes": 57556,
+      "sha256": "e13281be27cec2968179d73f2512d44a5192060b86c4bdbcc9cc3614f6cbd08c"
+    },
+    {
+      "path": "stock-api28-retry/data-isolation-cleanup.json",
+      "bytes": 319,
+      "sha256": "e1f327d29876a173aecfaf1649015a2015cab61ca2190e164979628c52876fd1"
+    },
+    {
+      "path": "stock-api28-retry/installed-identities.json",
+      "bytes": 437,
+      "sha256": "432dffad2ecb023fdc56ef32faecc53b0994af4b0dd4ea5afcf956b7fbf43b51"
+    },
+    {
+      "path": "stock-api28-retry/data-isolation-ready.json",
+      "bytes": 1702,
+      "sha256": "a2ae141e329846b574085e2db199837375b2edf354bae228c357eab99a6e0a95"
+    },
+    {
+      "path": "stock-api28-retry/android-preflight.json",
+      "bytes": 397,
+      "sha256": "59faa263c90bd390ed90c7d7da3813d81afcf5e6a16ff31e6317d9a379874060"
+    },
+    {
+      "path": "audit-checkpoint.mjs",
+      "bytes": 7114,
+      "sha256": "2e25d6d96b4961f631c6d4cd1cc8671f0727e814c256edf2dd5005e09bfd92d3"
+    }
+  ]
+}
