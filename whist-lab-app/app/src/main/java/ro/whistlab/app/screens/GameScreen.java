@@ -23,6 +23,7 @@ import android.widget.TextView;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
 import java.util.function.LongSupplier;
 import ro.whistlab.core.model.Card;
 import ro.whistlab.core.session.GamePhase;
@@ -59,7 +60,7 @@ public final class GameScreen {
     private int viewportHand;
     private boolean initialHandRevealed;
     private boolean scrollTitleWithTable;
-    private Runnable cancelFirstDraw = () -> { };
+    private CollectionBinding collectionBinding;
     private ro.whistlab.app.observation.WhistSurfaceObservation observation;
 
     public ro.cardtable.ui.observation.RenderedSurface observeTable() {
@@ -69,8 +70,7 @@ public final class GameScreen {
 
     public void cancelCollection() {
         if (observation != null) { observation.dispose(); observation = null; }
-        cancelFirstDraw.run();
-        cancelFirstDraw = () -> { };
+        if (collectionBinding != null) { collectionBinding.cancel(); collectionBinding = null; }
         if (currentTable != null) { currentTable.cancelCollection(); currentTable = null; }
     }
     private final ScreenViews views;
@@ -201,33 +201,64 @@ public final class GameScreen {
 
     private void attachAtFirstDraw(TablePage page, GameTablePanel table, LongSupplier startCollection, Runnable resized) {
         var observer = table.getViewTreeObserver();
-        var firstDraw = new FirstDraw(() -> currentTable == table && (!page.compact() || initialHandRevealed), () -> {
-            cancelFirstDraw.run();
-            cancelFirstDraw = () -> { };
-            long deadline = startCollection.getAsLong();
-            if (deadline > 0) table.collectCompletedTrick(deadline - SystemClock.uptimeMillis(), resized);
-        });
-        cancelFirstDraw = () -> (observer.isAlive() ? observer : table.getViewTreeObserver())
-                .removeOnPreDrawListener(firstDraw);
-        observer.addOnPreDrawListener(firstDraw);
+        collectionBinding = new CollectionBinding(
+                () -> currentTable == table && table.isAttachedToWindow() && (!page.compact() || initialHandRevealed),
+                () -> {
+                    long deadline = startCollection.getAsLong();
+                    if (deadline > 0) table.collectCompletedTrick(deadline - SystemClock.uptimeMillis(), resized);
+                }, resized,
+                listener -> (observer.isAlive() ? observer : table.getViewTreeObserver()).removeOnPreDrawListener(listener),
+                table::removeOnAttachStateChangeListener);
+        table.addOnAttachStateChangeListener(collectionBinding);
+        observer.addOnPreDrawListener(collectionBinding);
     }
 
-    static final class FirstDraw implements ViewTreeObserver.OnPreDrawListener {
-        private final BooleanSupplier ownsTable;
+    /** Keeps Android detachment tied to the visible-time budget even without a running animator. */
+    static final class CollectionBinding implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+        private final BooleanSupplier ready;
         private final Runnable draw;
+        private final Runnable detached;
+        private final Consumer<CollectionBinding> removePreDraw;
+        private final Consumer<CollectionBinding> removeAttachment;
         private boolean pending = true;
+        private boolean cancelled;
 
-        FirstDraw(BooleanSupplier ownsTable, Runnable draw) {
-            this.ownsTable = ownsTable;
+        CollectionBinding(BooleanSupplier ready, Runnable draw, Runnable detached,
+                          Consumer<CollectionBinding> removePreDraw, Consumer<CollectionBinding> removeAttachment) {
+            this.ready = ready;
             this.draw = draw;
+            this.detached = detached;
+            this.removePreDraw = removePreDraw;
+            this.removeAttachment = removeAttachment;
         }
 
         @Override public boolean onPreDraw() {
-            if (pending && ownsTable.getAsBoolean()) {
-                pending = false;
+            if (pending && ready.getAsBoolean()) {
+                stopPreDraw();
                 draw.run();
             }
             return true;
+        }
+
+        @Override public void onViewAttachedToWindow(View ignored) { }
+
+        @Override public void onViewDetachedFromWindow(View ignored) {
+            if (cancelled) return;
+            cancel();
+            detached.run();
+        }
+
+        void cancel() {
+            if (cancelled) return;
+            cancelled = true;
+            stopPreDraw();
+            removeAttachment.accept(this);
+        }
+
+        private void stopPreDraw() {
+            if (!pending) return;
+            pending = false;
+            removePreDraw.accept(this);
         }
     }
 
