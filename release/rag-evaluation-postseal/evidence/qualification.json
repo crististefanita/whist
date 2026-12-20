@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_RAG_POST_EVALUATION_PUBLICATION_RECOVERY",
+  "status": "PASS_SCOPED",
+  "criterion": "RAG-21",
+  "source": {
+    "historical": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+    "main": "53f39c86084daff5ddf210f852f9f61fc90c51a1",
+    "main_RO": "cb1f2d86e95955e9bd690ee31cc4527e1c0e3d31",
+    "historicalRomanianRef": "31fafaa6e40ce48b132571dae2443511e37aaa10",
+    "qualificationFixture": "Whist 0.34.0",
+    "historicalEvaluatorPathDifferences": [
+      "atf-tests/tools/documentation-editions.mjs",
+      "atf-tests/tools/release-test-scope.mjs",
+      "artifacts/index.json"
+    ]
+  },
+  "scope": "Windows local LangGraph qualification of actual owner interruption immediately after the evaluation receipt is published, distinct from a normal deliberate pause. Both scenarios start with fresh real admission. Signing, promotion, publishing, remote services, other hosts and adoption thresholds remain outside this run.",
+  "host": {
+    "platform": "win32",
+    "architecture": "x64",
+    "systemRelease": "10.0.26300",
+    "systemVersion": "Windows 11 Enterprise Evaluation",
+    "logicalCpus": 4
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "langGraph": "1.7.7",
+    "java": [
+      "openjdk 21.0.12.1 2026-08-18 LTS",
+      "OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)",
+      "OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)"
+    ]
+  },
+  "boundary": {
+    "receipt": "02-evaluate.json",
+    "position": "after atomic hard link before the verification stage",
+    "acceptedDispatchesRepeated": 0,
+    "pendingVerificationExecutionsPerCase": 1,
+    "completedReplayDispatches": 0
+  },
+  "evidenceRoot": "C:/work/3/whist/live-temp/rag21-eval-postseal",
+  "verifiedInputs": {
+    "filesVerified": 208,
+    "original": [
+      {
+        "path": "dossier/artifacts/0.34.0/reports/component/atf-tests/component-report.html",
+        "bytes": 7221886,
+        "sha256": "bb41b0e77a3476fa41ad83e9ff70ec5b92b039fc9f0a92810aa53366f7a683f2"
+      },
+      {
+        "path": "dossier/artifacts/0.34.0/reports/e2e/history-release-sanity/report.html",
+        "bytes": 3189937,
+        "sha256": "216eb8eb6845c0d72b07a57414c3a68af93b74c77940738bef2d7c620336f28d"
+      },
+      {
+        "path": "e2e-history-release-sanity/junit/TEST-atf.android.e2e.release.WhistReleaseHomeE2eTest.xml",
+        "bytes": 17988,
+        "sha256": "06fa25d41768c87edead1f4b5ae58d11e94bd269deedd5c9f51a0dae6949c901"
+      }
+    ],
+    "javaGateDependencies": [
+      {
+        "path": "com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.jar",
+        "bytes": 1649454,
+        "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+      },
+      {
+        "path": "com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar",
+        "bytes": 78492,
+        "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+      },
+      {
+        "path": "com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.jar",
+        "bytes": 581927,
+        "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+      }
+    ],
+    "controlledPlanChange": {
+      "path": "/scope/candidateFingerprint",
+      "original": "3c58f14f8f5e7f81b09d359fb2cbf69798baad438eb83d74d8e86d26716c63d7",
+      "mutant": "eac9a4a34c65db658fe71ebdee330a95ff6ac86d48a1e03999f6adaff942b686"
+    }
+  },
+  "cases": [
+    {
+      "scenario": "ready",
+      "verdict": "READY_FOR_HUMAN_REVIEW",
+      "cliExitCode": 0,
+      "runId": "e209dd33-142a-46e9-9e8c-091e7e6880ec",
+      "planSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+      "semanticSha256": "f82285734dbcec42837ced93cc4f7c5bf82cbb7a80c2217e969706a9c1ee7255",
+      "controlledBlockingChecks": [],
+      "receipts": {
+        "run.json": "026c11640833c0fa6e301bf4011493ba7f947d89b76f0bb497241e176d1714fe",
+        "01-admit-evidence.json": "dbcdd4386023e645f024b442178a413985e9dff87228f619ddd0d9c25d071c90",
+        "02-evaluate.json": "f08d4bbe4b9108ad31c42056d68c813729c64d24615cc8286f73beac3093ed3d",
+        "03-verify-verdict.json": "ef1b3a0d1a95849a23e0e22fa3c41b701e3835739a1d1b362fa9842d872a652b",
+        "verdict.json": "2a3ec7a6ebfd9a7d0286c6546f20c45103ff121e39c1bff4ed2f8d1b4619b58a"
+      },
+      "actualReferenceParity": {
+        "langgraph": true,
+        "deterministic": true
+      },
+      "kill": {
+        "boundary": "after atomic link of 02-evaluate and before any verify-verdict dispatch",
+        "ownerPid": 2816,
+        "workerPid": 12072,
+        "signal": "SIGKILL",
+        "stagedReceiptSha256": "f08d4bbe4b9108ad31c42056d68c813729c64d24615cc8286f73beac3093ed3d",
+        "publishedReceiptSha256": "f08d4bbe4b9108ad31c42056d68c813729c64d24615cc8286f73beac3093ed3d",
+        "verdictSha256": "2a3ec7a6ebfd9a7d0286c6546f20c45103ff121e39c1bff4ed2f8d1b4619b58a",
+        "beforeResumeLogs": {
+          "admit-evidence": 1,
+          "evaluate": 1,
+          "verify-verdict": 0
+        },
+        "outerElapsedMs": 1119050.6885
+      },
+      "resume": {
+        "inputAdmissionMs": 61361.4747,
+        "reused": [
+          "admit-evidence",
+          "evaluate"
+        ],
+        "executed": [
+          "verify-verdict"
+        ],
+        "stageElapsedMs": {
+          "admit-evidence": 417087.0356,
+          "evaluate": 609358.4018999999,
+          "verify-verdict": 41534.3799
+        },
+        "workerElapsedMs": 108521.03520000001,
+        "outerElapsedMs": 119867.05270000012
+      },
+      "completedReplay": {
+        "inputAdmissionMs": 18971.517300000003,
+        "reused": [
+          "admit-evidence",
+          "evaluate",
+          "verify-verdict"
+        ],
+        "executed": [],
+        "stageElapsedMs": {
+          "admit-evidence": 417087.0356,
+          "evaluate": 609358.4018999999,
+          "verify-verdict": 41534.3799
+        },
+        "workerElapsedMs": 19210.891600000003,
+        "outerElapsedMs": 24531.520499999868
+      },
+      "lifecycleEffect": "NONE",
+      "evidence": [
+        {
+          "path": "ready/summary.json",
+          "bytes": 5202,
+          "sha256": "a8d3b47062d3f691ccf981f844d7efd3ec5f1177b0d24ac78435be4837bdae86"
+        },
+        {
+          "path": "ready/after-02.marker.json",
+          "bytes": 719,
+          "sha256": "9f285a76fde589472966c3ba583148be373edc8be389e1ed94d07321581f4c88"
+        },
+        {
+          "path": "ready/after-02.step.json",
+          "bytes": 3797,
+          "sha256": "3766b3f259b6dd866284b75271eea6b52a056c05e7a6bc6ecd3d568b7f6de36a"
+        },
+        {
+          "path": "ready/resume-after-02.invocation.json",
+          "bytes": 891,
+          "sha256": "785d54d10b11c4284ba441f3665849b48e43bf40968a5ba1d7770969984f695b"
+        },
+        {
+          "path": "ready/resume-after-02.stdout",
+          "bytes": 1491,
+          "sha256": "f52b076f37071799eb4dcf6dbe1e2aefc8b6328a46588e55a7e25b5ecf4e0ec4"
+        },
+        {
+          "path": "ready/resume-after-02.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "ready/completed-replay.invocation.json",
+          "bytes": 891,
+          "sha256": "2f04df2e0b9c3449d40e690345b3139d60b4969d5f3c0de3862cf404086c95db"
+        },
+        {
+          "path": "ready/completed-replay.stdout",
+          "bytes": 1500,
+          "sha256": "1c83a9bdc64c1bb6f6f3cebc39ef03fa0674a186467d1a6b7dbce1e1f3ef9e27"
+        },
+        {
+          "path": "ready/completed-replay.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "ready/completed.journal.json",
+          "bytes": 834,
+          "sha256": "94ab03996f054089563aa0cd740d2b54fef11fecdc51a72fb6851b17a1b9c938"
+        },
+        {
+          "path": "ready/journal/.langgraph-checkpoint-fW7VUx/checkpoint.json",
+          "bytes": 680,
+          "sha256": "f08d4bbe4b9108ad31c42056d68c813729c64d24615cc8286f73beac3093ed3d"
+        },
+        {
+          "path": "ready/journal/01-admit-evidence.json",
+          "bytes": 670,
+          "sha256": "dbcdd4386023e645f024b442178a413985e9dff87228f619ddd0d9c25d071c90"
+        },
+        {
+          "path": "ready/journal/02-evaluate.json",
+          "bytes": 680,
+          "sha256": "f08d4bbe4b9108ad31c42056d68c813729c64d24615cc8286f73beac3093ed3d"
+        },
+        {
+          "path": "ready/journal/03-verify-verdict.json",
+          "bytes": 685,
+          "sha256": "ef1b3a0d1a95849a23e0e22fa3c41b701e3835739a1d1b362fa9842d872a652b"
+        },
+        {
+          "path": "ready/journal/admit-evidence-865c9dc6-94d4-46f1-813f-332cae28f0e9.log",
+          "bytes": 124,
+          "sha256": "db5a253baac344f07192072013170ecd283a652bf8a6152097470e511e59c3e7"
+        },
+        {
+          "path": "ready/journal/evaluate-d9408e2b-bb33-41cd-a82f-74d11fe0c74f.log",
+          "bytes": 156,
+          "sha256": "622d58de5344b8e8ab2d479feae21558ff146452e66b77880d20ac06d3484e32"
+        },
+        {
+          "path": "ready/journal/run.json",
+          "bytes": 2226,
+          "sha256": "026c11640833c0fa6e301bf4011493ba7f947d89b76f0bb497241e176d1714fe"
+        },
+        {
+          "path": "ready/journal/verdict.json",
+          "bytes": 265906,
+          "sha256": "2a3ec7a6ebfd9a7d0286c6546f20c45103ff121e39c1bff4ed2f8d1b4619b58a"
+        },
+        {
+          "path": "ready/journal/verify-verdict-87423101-b721-4118-84c7-24723c1e4fcb.log",
+          "bytes": 350,
+          "sha256": "bd7284a2788e477761c0235e756ad66206b22abe97e2380f958c0bad8c739c73"
+        }
+      ]
+    },
+    {
+      "scenario": "blocked",
+      "verdict": "BLOCKED",
+      "cliExitCode": 2,
+      "runId": "5684d589-21ed-46f6-833c-ff9d2866b802",
+      "planSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532",
+      "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+      "semanticSha256": "021c0f87f1b9dc3261a74513cd116354fe89355f4efe6b6c97afc6ce72724841",
+      "controlledBlockingChecks": [
+        "DIFF_SCOPE"
+      ],
+      "receipts": {
+        "run.json": "590c0f0ad2a0b0065a31381c23552229c1eeae709cbc84482bd4ff1a469791c5",
+        "01-admit-evidence.json": "e02ea149288ddae63bb6c18c02f99420d41352ebfd988cf3f3e73725add4429e",
+        "02-evaluate.json": "abd77710ad9eff7adf24bff9852e1dced80d2d56f8b8359e87e7a9c7de434629",
+        "03-verify-verdict.json": "64ac3ef544a3251fce6d78a99d67269315dab0484e51a83a2634d3e1ad0e87c5",
+        "verdict.json": "3dc767ac6a198c43c8fb4509b0d8934f47257a2c5a4306ec97b66a40ee6c9d87"
+      },
+      "actualReferenceParity": {
+        "langgraph": true,
+        "deterministic": true
+      },
+      "kill": {
+        "boundary": "after atomic link of 02-evaluate and before any verify-verdict dispatch",
+        "ownerPid": 6908,
+        "workerPid": 12064,
+        "signal": "SIGKILL",
+        "stagedReceiptSha256": "abd77710ad9eff7adf24bff9852e1dced80d2d56f8b8359e87e7a9c7de434629",
+        "publishedReceiptSha256": "abd77710ad9eff7adf24bff9852e1dced80d2d56f8b8359e87e7a9c7de434629",
+        "verdictSha256": "3dc767ac6a198c43c8fb4509b0d8934f47257a2c5a4306ec97b66a40ee6c9d87",
+        "beforeResumeLogs": {
+          "admit-evidence": 1,
+          "evaluate": 1,
+          "verify-verdict": 0
+        },
+        "outerElapsedMs": 1126081.3857
+      },
+      "resume": {
+        "inputAdmissionMs": 55428.9888,
+        "reused": [
+          "admit-evidence",
+          "evaluate"
+        ],
+        "executed": [
+          "verify-verdict"
+        ],
+        "stageElapsedMs": {
+          "admit-evidence": 409946.5786,
+          "evaluate": 616699.3742,
+          "verify-verdict": 36843.402400000006
+        },
+        "workerElapsedMs": 103363.7738,
+        "outerElapsedMs": 114603.23750000005
+      },
+      "completedReplay": {
+        "inputAdmissionMs": 19641.987699999998,
+        "reused": [
+          "admit-evidence",
+          "evaluate",
+          "verify-verdict"
+        ],
+        "executed": [],
+        "stageElapsedMs": {
+          "admit-evidence": 409946.5786,
+          "evaluate": 616699.3742,
+          "verify-verdict": 36843.402400000006
+        },
+        "workerElapsedMs": 19854.2073,
+        "outerElapsedMs": 24134.716500000097
+      },
+      "lifecycleEffect": "NONE",
+      "evidence": [
+        {
+          "path": "blocked/summary.json",
+          "bytes": 5180,
+          "sha256": "1e28031703ee853dd5ab0d84fe0b5a518d11efe65645a1d5e6ab63d4ad40a6fb"
+        },
+        {
+          "path": "blocked/after-02.marker.json",
+          "bytes": 721,
+          "sha256": "61e682ef722aec18f28ce55889973352cad69aa386b036304399349f33d2246a"
+        },
+        {
+          "path": "blocked/after-02.step.json",
+          "bytes": 3758,
+          "sha256": "a4781c8947e05ae9c00bf7359322d69aaea8fd5b20f6fd7b2180dc14aa2c4556"
+        },
+        {
+          "path": "blocked/resume-after-02.invocation.json",
+          "bytes": 872,
+          "sha256": "f45e4b75c9566fed47e8a9a2538bb5b3a9c7f49387a2089cbbb0dd2105de43da"
+        },
+        {
+          "path": "blocked/resume-after-02.stdout",
+          "bytes": 1441,
+          "sha256": "6fc22d1f79f13b1323e6e1aba48067a1cd37bb4b3afe1aa4aad06225a421d357"
+        },
+        {
+          "path": "blocked/resume-after-02.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "blocked/completed-replay.invocation.json",
+          "bytes": 871,
+          "sha256": "57aede9c2575c3287bffa612b1275fe8ec4a27629191ab924d35c437d0d129ac"
+        },
+        {
+          "path": "blocked/completed-replay.stdout",
+          "bytes": 1449,
+          "sha256": "ae125dc1a970a9b958364238a863c827ff95c983c72d4cee22d7824bc21d639d"
+        },
+        {
+          "path": "blocked/completed-replay.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "blocked/completed.journal.json",
+          "bytes": 834,
+          "sha256": "9cbcf62c1a17c261d4c53f0798ad8a6cef489abdd80936dda1c71d8ec101a9ba"
+        },
+        {
+          "path": "blocked/journal/.langgraph-checkpoint-EKAMxn/checkpoint.json",
+          "bytes": 659,
+          "sha256": "abd77710ad9eff7adf24bff9852e1dced80d2d56f8b8359e87e7a9c7de434629"
+        },
+        {
+          "path": "blocked/journal/01-admit-evidence.json",
+          "bytes": 670,
+          "sha256": "e02ea149288ddae63bb6c18c02f99420d41352ebfd988cf3f3e73725add4429e"
+        },
+        {
+          "path": "blocked/journal/02-evaluate.json",
+          "bytes": 659,
+          "sha256": "abd77710ad9eff7adf24bff9852e1dced80d2d56f8b8359e87e7a9c7de434629"
+        },
+        {
+          "path": "blocked/journal/03-verify-verdict.json",
+          "bytes": 678,
+          "sha256": "64ac3ef544a3251fce6d78a99d67269315dab0484e51a83a2634d3e1ad0e87c5"
+        },
+        {
+          "path": "blocked/journal/admit-evidence-32708836-b6ec-467c-a37b-7eea581f00d4.log",
+          "bytes": 124,
+          "sha256": "db5a253baac344f07192072013170ecd283a652bf8a6152097470e511e59c3e7"
+        },
+        {
+          "path": "blocked/journal/evaluate-29e9149f-773b-4105-ba90-ef91eae4bc9a.log",
+          "bytes": 143,
+          "sha256": "0ccb5bb3c89d3a9d902a8b40165741c065b3c35b8bee040022a1841442508526"
+        },
+        {
+          "path": "blocked/journal/run.json",
+          "bytes": 2200,
+          "sha256": "590c0f0ad2a0b0065a31381c23552229c1eeae709cbc84482bd4ff1a469791c5"
+        },
+        {
+          "path": "blocked/journal/verdict.json",
+          "bytes": 266022,
+          "sha256": "3dc767ac6a198c43c8fb4509b0d8934f47257a2c5a4306ec97b66a40ee6c9d87"
+        },
+        {
+          "path": "blocked/journal/verify-verdict-ff9c2739-28fc-42d6-8389-c9a9a4df28f7.log",
+          "bytes": 335,
+          "sha256": "df0ba5825edf69b23950e009f938e7b1111d0978ff4888a32a6ee7092e5056b4"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "source-binding.json",
+      "bytes": 22316,
+      "sha256": "467d1e31d573cbbad3d66c5061797a490755974c32b2e3df22029244c09abda4"
+    },
+    {
+      "path": "evaluate-link-cut.mjs",
+      "bytes": 1883,
+      "sha256": "b025ed1355a6133c9fc1aa50d3f7872a2be6ae173605182333c482405bd718dc"
+    },
+    {
+      "path": "qualify-evaluation-postseal.mjs",
+      "bytes": 14420,
+      "sha256": "fa4a66b00df2c038dbd8a96673266141737eb8e5d74482ba4fd7fd76993facaf"
+    },
+    {
+      "path": "seal-postseal.mjs",
+      "bytes": 10120,
+      "sha256": "56872d3bb290d4c69c3ba944a744226d3531c66ed66d2bb681775eedbb275d8c"
+    },
+    {
+      "path": "fresh-execution-bindings.json",
+      "bytes": 2046,
+      "sha256": "16ac98eb00e9b567495a734d37ecf37cf76cadbbfde3d210c0aaae8f8acb6f56"
+    },
+    {
+      "path": "admission-progress.json",
+      "bytes": 766,
+      "sha256": "d5dc69d339a00111c6c8f0174d16d97f7f64e5fa1089060cc3d5a65e788c00ec"
+    },
+    {
+      "path": "historical-verdict-parity.json",
+      "bytes": 501,
+      "sha256": "af1fad08988643dff676e4c1de925f69c778b9f0d4e400005f389207cbe804e6"
+    },
+    {
+      "path": "check-postseal-hook.mjs",
+      "bytes": 3290,
+      "sha256": "806c1bb1b3871df7b05d4f8a7f75efdf7831bcb0ec1f0435d4fdfa8dc614882b"
+    },
+    {
+      "path": "hook-sanity/validation.json",
+      "bytes": 855,
+      "sha256": "273aaae705705b5b6ddc7a0ecbe177466f15b81a4d6a7160776ec1cdb6e854d3"
+    }
+  ]
+}

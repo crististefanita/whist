@@ -16,7 +16,7 @@ This register tracks the remaining native and consumer acceptance of the shared 
 
 ## Shared AutoGame control
 
-- Check touch targets and control spacing on compact APKs and with enlarged text in both languages. Rebuilding the header preserves the game-provided value, and one tap produces one intent. [Header contract](../../../whist-lab-app/atf-card-table-ui/README.md#table-header)
+- Check touch targets and control spacing on compact APKs and with enlarged text in both languages. [Header contract](../../../whist-lab-app/atf-card-table-ui/README.md#table-header)
 - Verify the ticker during bidding, score stops, pause and replay in Whist. Separately check header placement in each AAR consumer. [Native acceptance](ATF_Android.md#native-acceptance-of-proportions-and-order)
 
 [Display matrix](../../testing/components/ATF_DisplayComponents.md) · [Web package qualification](../../../atf-ui-browser/README.md#adapter-library)

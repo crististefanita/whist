@@ -148,9 +148,9 @@ The table popup uses `TableMenuContent`: a direct localized score-history action
 [`GameTitleBar`](src/main/java/ro/cardtable/ui/screens/GameTitleBar.java) measures the title and the native tick before choosing the line. The title may take up to two rows and shall keep the full description for accessibility. The check shall be first as long as the title is at least 1,5 times the width of the action on the left; the check shall be carried out in the next row when the space would make the title illegible.
 
 - Rentz may provide two rows of the title by the same measured header. The game keeps the contract, progress and actions on the menu.
-- The adapter provides `Automat` in Romanian and `Auto play` in English, the description of the action and the current value. The state load does not emit intentions and a touch emits a boolean change.
+- The adapter supplies `Automat` in Romanian and `Auto play` in English with an action description and the current value. Mounting or rebuilding the header restores that value with zero callbacks. A tap on an enabled control emits one boolean change. [Native AutoGame header qualification](../../release/android-autogame-header-contract/README.md)
 - Under the header, Whist places progress and bids on the left, and the trump on the right. Rentz and Hold'em can place the hand or stage details in the same place.
-- JVM checks cover the arrangement decision, including at the limit of a pixel. The instrumented sample measures the texts in EN and EN and the tactile target of minimum 48 × 48 d. [Tests native](src/androidTest/README.md)
+- JVM checks cover the arrangement decision, including at the limit of a pixel. The instrumented sample measures the texts in RO and EN and the tactile target of minimum 48 × 48 d. [Tests native](src/androidTest/README.md)
 
 The trump scale uses `TrumpTileMetrics` for shared nominal sizes and sizes. Android measures native glyphs, and the browser uses the calculated font of the item. Same sample checks rank, symbol and text classification without the trump.
 
