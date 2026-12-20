@@ -50,8 +50,10 @@ subprojects { owner ->
                     }
                     def execution = owner.providers.exec {
                         ignoreExitValue = true
+                        // The independent verifier parses the entire artifact for the unpartitioned core suite.
+                        def verifierHeap = finalReportOnly ? '-Xmx768m' : '-Xmx384m'
                         def verifier = [new File(System.getProperty('java.home'), 'bin/java').absolutePath,
-                                '-Xmx384m', '-cp', testTask.classpath.asPath,
+                                verifierHeap, '-cp', testTask.classpath.asPath,
                                 'atf.gradle.audit.verification.GradleReportVerifier', report.absolutePath,
                                 testTask.reports.junitXml.outputLocation.get().asFile.absolutePath]
                         if (checkpoint) verifier.addAll([checkpointPlan.absolutePath, testTask.path])
