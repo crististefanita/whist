@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_AI_LAB_TEST_TOOLS_QUALIFICATION",
+  "status": "PASS",
+  "command": ".\\gradlew.bat -p algorithm-build :ai-lab:testTools --offline --no-daemon",
+  "gradle": "9.6.1",
+  "checkout": "Windows core.autocrlf=true",
+  "executableBlobs": {
+    ".gitattributes": "8330742178da13757f78a04049eef1f3bedf6c67",
+    "whist-lab-app/ai-lab/tools/qualification/whist-collection-registry.test.mjs": "58d278806b8c4f82df345acb8b7b23f654a80f44",
+    "whist-lab-app/ai-lab/tools/testing/corpus-workload.test.mjs": "f0ee63daf483b08d3fdf06590cea77fb93ab78f8"
+  },
+  "checkoutBytes": [
+    {
+      "path": "config/whist-bid-model.json",
+      "bytes": 20273,
+      "sha256": "71b51b8a028768d2fecbcd34b97f22e88585c213953d844f074de68ea155f51d"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/tools/bidding/learned-bid-evidence.java",
+      "bytes": 5072,
+      "sha256": "8e6fb1ddcaf8780f18d3f004f886292922b215b102e87f49f7f21bc8bd612168"
+    },
+    {
+      "path": "whist-lab-app/ai-lab/experiments/bid-models/shared/game-core/src/main/java/ro/whistlab/core/LearnedBidEvidence.java",
+      "bytes": 5697,
+      "sha256": "135f001bd5a418d89d5a5fc307918086ad09c10bff0b26a13e5b4b187509bb2b"
+    },
+    {
+      "path": "whist-lab-app/gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 368,
+      "sha256": "89f62533208a72b7a8cc2892b6b3540c445fa6175508297d932dae57d653591a"
+    }
+  ],
+  "unchangedTestPopulation": 170,
+  "baseline": {
+    "source": "c93ccea97ca3ec99ceb7600c3762519dd3f8ec69",
+    "failed": 11,
+    "passed": 159,
+    "log": {
+      "file": "baseline-gradle.log",
+      "bytes": 42397,
+      "sha256": "26ada0d32a4fb80408b749b07cf79ab035e402755f819e4fd66649fbcde97955"
+    }
+  },
+  "runs": [
+    {
+      "edition": "en",
+      "base": "c93ccea97ca3ec99ceb7600c3762519dd3f8ec69",
+      "source": "210954945287e117136db1075190db4d99a7de6c",
+      "nodeVersion": "v24.24.0",
+      "counts": {
+        "tests": 170,
+        "pass": 170,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": {
+        "file": "gradle-en.log",
+        "bytes": 25145,
+        "sha256": "4813a0797d6a08c0f13babf1a15891612697a7c88268a3b363e02d8c4f4f0444"
+      },
+      "elapsedMs": 143424.2595,
+      "workload": {
+        "profile": "distinct-romanian-corpus-v1",
+        "profileSha256": "0abc9bcb9f29523b1378737ad4f56ea7de1e0498e48ae005dec5efc3127afb84",
+        "sourceGames": 96,
+        "uniqueTraces": 96,
+        "sourceBytes": 3031401,
+        "seats": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "seriesBonuses": [
+          5,
+          10
+        ],
+        "activeGames": 16,
+        "activeBytes": 523137,
+        "inventoryRows": 96,
+        "curationMs": 1274.7042000000001,
+        "recoveryMs": 1256.2554999999998,
+        "fileWriteAndSyncMs": 127.4607999999995,
+        "promotionMs": 1.2871000000000095,
+        "readValidationSelectionAndOtherMs": 1145.9563000000007,
+        "processPeakRssBytes": 85073920,
+        "maxProcessRssBytes": 536870912,
+        "heapBudgetBytes": 268435456,
+        "curationBudgetMs": 90000,
+        "recoveryBudgetMs": 90000,
+        "sourceHashesPreserved": true,
+        "heldoutUntouched": true,
+        "originalPublicationPreserved": true,
+        "exactClaimRecovery": true,
+        "recoveredSelectionIdentical": true
+      }
+    },
+    {
+      "edition": "ro",
+      "base": "a71543e9b5fcb9d2269a2d95c5062b99a92a06d5",
+      "source": "e672e885770cbd288987abd8aaa9a20abe2d7177",
+      "nodeVersion": "v24.24.0",
+      "counts": {
+        "tests": 170,
+        "pass": 170,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": {
+        "file": "gradle-ro.log",
+        "bytes": 25146,
+        "sha256": "9c9a888e5862c14e295d125abe0e2229438465697ef7e5de78a66fff87b2cda4"
+      },
+      "elapsedMs": 151852.5661,
+      "workload": {
+        "profile": "distinct-romanian-corpus-v1",
+        "profileSha256": "0abc9bcb9f29523b1378737ad4f56ea7de1e0498e48ae005dec5efc3127afb84",
+        "sourceGames": 96,
+        "uniqueTraces": 96,
+        "sourceBytes": 3031401,
+        "seats": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "seriesBonuses": [
+          5,
+          10
+        ],
+        "activeGames": 16,
+        "activeBytes": 523137,
+        "inventoryRows": 96,
+        "curationMs": 2092.4284,
+        "recoveryMs": 954.0739000000003,
+        "fileWriteAndSyncMs": 232.46989999999846,
+        "promotionMs": 13.67390000000023,
+        "readValidationSelectionAndOtherMs": 1846.284600000001,
+        "processPeakRssBytes": 84271104,
+        "maxProcessRssBytes": 536870912,
+        "heapBudgetBytes": 268435456,
+        "curationBudgetMs": 90000,
+        "recoveryBudgetMs": 90000,
+        "sourceHashesPreserved": true,
+        "heldoutUntouched": true,
+        "originalPublicationPreserved": true,
+        "exactClaimRecovery": true,
+        "recoveredSelectionIdentical": true
+      }
+    }
+  ]
+}
