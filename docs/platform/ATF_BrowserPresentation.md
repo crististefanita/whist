@@ -267,6 +267,8 @@ Score actions have dedicated shared roles: primary actions use 24 logical units 
 
 The regular history profile removes bold headings and uses two logical units with the Whist divider color. Existing callers retain the legacy native constructor and the unchanged default Web appearance. Appearance is per table; clearing it restores defaults without changing unrelated styles.
 
+- The standard desktop Whist Pages qualification covers paging and dismissal for Game Rules and Achievements in English and Romanian. It records both disabled boundaries and the return to a working home menu. [Reader qualification](../../release/web-reader-paging/README.md)
+
 New shared UI coordinates use two-part 0.x versions. Existing three-part coordinates may only be reused after their input manifest and artifact hashes are verified; changed bytes require a new coordinate. Runtime, portable tests and checksums are delivered together.
 
 ### Shared contract, separate platform adapters

@@ -98,7 +98,7 @@ flowchart LR
 |---|---|
 | Table actor | Keep the seat hierarchy and screenshot together. The seat description carries the turn marker when the compact layout has no separate badge node. |
 | Fixed seats | Compare exact seat rectangles between bidding and play. Record card bounds and the APK, locale, font scale and viewport. |
-| AutoGame | Observe the score and the return to a manual bid. A fast active-turn observation needs its own capture. |
+| AutoGame | Record control state through bidding and play, a stable checkpoint during a pause, the first move on resume, the score and the return to manual bidding. [Native lifecycle qualification](../../release/android-autogame-lifecycle/README.md) |
 | Unicode names | Record native input and paste, selection, the tenth code point, rejection of the eleventh and the name after restarting the activity. |
 | Trick collection at 3–6 seats | The signed debug APK was checked at each seat count for card bounds, clipping, restoration after cancellation and normal collection before the final score. [Native collection qualification](../../release/android-collection-seat-matrix/README.md) |
 
