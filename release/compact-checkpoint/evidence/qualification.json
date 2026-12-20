@@ -1,0 +1,168 @@
+{
+  "status": "PASS",
+  "baselines": {
+    "main": "efb7e831f9d8600c1b70f22a05638b471a12f792",
+    "main_RO": "69d711f2daac609be473e5b2aa60894a8ad9d07e"
+  },
+  "identicalGitObjects": {
+    "artifacts/0.34.0/reports/e2e/signed-release-achievements/report.html": "9c5369dc1ea2b9ed53df15649389e64313c20aff",
+    "lib/atf-reporting-1.0.0-j35.jar": "eba8c2390bb5daf74701bd196da5ad8324ca89e2"
+  },
+  "archivedReceiptSha256": "918d652218d3eddf043113a1a28bb9eeae1f52f32cf332624d61631edbb66923",
+  "qualification": {
+    "criterion": "RPT-EXTENT-REPEATED-PAYLOAD detached genuine Android checkpoint PNG and owner parity",
+    "outcome": "PASS_SCOPED",
+    "sourceRevisions": {
+      "main": "efb7e831f9d8600c1b70f22a05638b471a12f792",
+      "main_RO": "69d711f2daac609be473e5b2aa60894a8ad9d07e"
+    },
+    "fixture": {
+      "report": "New pinned J35 Extent report with synthetic payload repetitions and comparison inputs in the one report carrying two genuine archived Android checkpoint PNGs.",
+      "androidOrigin": {
+        "path": "artifacts/0.34.0/reports/e2e/signed-release-achievements/report.html",
+        "gitBlob": "9c5369dc1ea2b9ed53df15649389e64313c20aff",
+        "sha256": "823837bacd94d3543389c81a7bdc118b10d3938a328c50857f652a0ba482cbfc",
+        "run": "Android 0.34.0 signed installed APK E2E",
+        "installedApkSha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+        "nativeJUnitSha256": "9e4ae4ed5f44e690c98af017680bbf08359625f8b9dca2c07faac36fa9591b94",
+        "test": "atf.android.e2e.release.WhistReleaseHomeE2eTest#signedAchievementsCatalogueOpensWithOrderedLocalProgress",
+        "checkpoints": [
+          {
+            "screenshotId": "atf-screenshot-screenshot-1",
+            "assertionLabel": "Open UI assertion — Achievement catalogue opens on the installed APK — PASS",
+            "testId": "1",
+            "testTitle": "WhistReleaseHomeE2eTest",
+            "originalScenario": "Signed release — achievements and local progress",
+            "originalPhase": "TEST BODY",
+            "originalStepId": "8",
+            "originalStep": "THEN Achievement catalogue opens on the installed APK",
+            "sha256": "2966d92a957623f50932405d85e77628295104c98ce174884a16e0b68412034c",
+            "bytes": 189545,
+            "retainedFixtureFile": "checkpoint-1.png"
+          },
+          {
+            "screenshotId": "atf-screenshot-screenshot-2",
+            "assertionLabel": "Open UI assertion — The first goal exposes its own eligibility condition — PASS",
+            "testId": "1",
+            "testTitle": "WhistReleaseHomeE2eTest",
+            "originalScenario": "Signed release — achievements and local progress",
+            "originalPhase": "TEST BODY",
+            "originalStepId": "10",
+            "originalStep": "THEN The first goal exposes its own eligibility condition",
+            "sha256": "a73d2bac9f3738aa082106e17f940b8e2b753c114ebb97b6723dc4dba807d6ab",
+            "bytes": 159940,
+            "retainedFixtureFile": "checkpoint-2.png"
+          }
+        ]
+      },
+      "renderer": {
+        "path": "lib/atf-reporting-1.0.0-j35.jar",
+        "gitBlob": "eba8c2390bb5daf74701bd196da5ad8324ca89e2",
+        "sha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d"
+      }
+    },
+    "compaction": {
+      "beforeBytes": 2945365,
+      "afterBytes": 2925512,
+      "savedBytes": 19853,
+      "sourceSha256": "9470bd2386b1e613fea245046da78965a7971b1640a75357513f75bc9abaae35",
+      "detachedSha256": "b4189afc8367793650178f97168b2642445c65e9ef582a115f020ae2b57307f7",
+      "restoredSha256": "9470bd2386b1e613fea245046da78965a7971b1640a75357513f75bc9abaae35",
+      "byteForByteFullReconstruction": true,
+      "identicalTextGroups": 2,
+      "completeReferencedBodies": 8,
+      "untouchedUniqueBodies": 1,
+      "staticRefusals": [
+        "BODY_NAMESPACE_COLLISION",
+        "REFERENCE_TARGET_MISSING",
+        "REFERENCE_OWNER_CHANGED",
+        "REFERENCE_OWNER_CHANGED",
+        "REFERENCE_MISSING",
+        "REFERENCE_BODY_DIGEST_CHANGED",
+        "DUPLICATE_REFERENCE_KEY"
+      ]
+    },
+    "browser": {
+      "engine": "Chromium 131.0.6778.33 via Playwright Java 1.49.0",
+      "offline": true,
+      "detachedFiles": [
+        "report.html"
+      ],
+      "nonLocalRequests": 0,
+      "javascriptErrors": 0,
+      "completeVisibleBodies": 9,
+      "comparisonVerdicts": [
+        {
+          "assertion": "Synthetic value catalogue",
+          "result": "✅",
+          "actual": "open",
+          "expected": "open",
+          "owner": "Catalogue checkpoint owner"
+        },
+        {
+          "assertion": "Synthetic value firstGoal",
+          "result": "❌",
+          "actual": "closed",
+          "expected": "open",
+          "owner": "First goal checkpoint owner"
+        }
+      ],
+      "checkpointDialogs": [
+        {
+          "pngBytes": 189545,
+          "pngSha256": "2966d92a957623f50932405d85e77628295104c98ce174884a16e0b68412034c",
+          "phase": "Catalogue checkpoint evidence",
+          "checkpoint": "Achievement catalogue opens on the installed APK",
+          "visibleCaption": "UI screenshot — Achievement catalogue opens on the installed APK — PASS",
+          "owner": "Catalogue checkpoint owner",
+          "returnFocusToSameCheckpointLink": true
+        },
+        {
+          "pngBytes": 159940,
+          "pngSha256": "a73d2bac9f3738aa082106e17f940b8e2b753c114ebb97b6723dc4dba807d6ab",
+          "phase": "First goal checkpoint evidence",
+          "checkpoint": "The first goal exposes its own eligibility condition",
+          "visibleCaption": "UI screenshot — The first goal exposes its own eligibility condition — PASS",
+          "owner": "First goal checkpoint owner",
+          "returnFocusToSameCheckpointLink": true
+        }
+      ],
+      "negativeControls": [
+        {
+          "status": "REFUSED",
+          "control": "missing-png",
+          "cause": "CHECKPOINT_INLINE_PNG_MISSING"
+        },
+        {
+          "status": "REFUSED",
+          "control": "wrong-owner",
+          "cause": "CHECKPOINT_OWNER_WRONG"
+        },
+        {
+          "status": "REFUSED",
+          "control": "wrong-png",
+          "cause": "CHECKPOINT_IMAGE_BYTES_WRONG"
+        }
+      ]
+    },
+    "dependencies": {
+      "sharedMavenCache": "local shared Maven repository",
+      "browserDistribution": "cached Chromium headless shell 1148",
+      "jarsDownloaded": 0,
+      "jarsCopied": 0
+    },
+    "evidence": {
+      "originalFixture": "original-rendered.html",
+      "detachedReport": "detached/report.html",
+      "rawStaticProof": {
+        "path": "static-receipt.json",
+        "sha256": "9960a871f6d83118724c021b35fe22839107cfe6ce5bc8d94a9a39bce71fdc2b"
+      },
+      "rawBrowserProof": {
+        "path": "browser-receipt.json",
+        "sha256": "b3284911e1a15f7381f29b7be060f146473fbc01d0679f8cfaaff034a42057f6"
+      }
+    },
+    "scope": "Representative detached profile only. General producer integration, larger artifact policy, and default activation remain open."
+  }
+}

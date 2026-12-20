@@ -147,6 +147,8 @@ flowchart LR
 
 ## Reproducibility and limits
 
+The generated four-player qualification records legal world support, sample counts and effective sample size for Hard. [Hard sampler evidence](../../release/hard-world-support/README.md)
+
 - `BidSampleEvidence` admits a complete sample transactionally: legal bid identities are unique, exact-contract values lie in `[0,1]`, and weights, utilities and prospective aggregates must be finite and representable. A rejected row leaves means, paired variance, raw count and effective sample size unchanged.
 - Weighted contract frequency, expected points, raw sample count and effective sample size have separate meanings. Components compare the accumulator and Romanian score function with independent finite-population arithmetic; those controlled outcomes neither calibrate the hidden-world sampler nor demonstrate stronger play.
 - The same full observation and implementation shall produce the same decision.

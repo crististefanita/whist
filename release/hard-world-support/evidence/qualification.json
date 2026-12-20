@@ -1,0 +1,165 @@
+{
+  "status": "PASS",
+  "baselines": {
+    "main": "efb7e831f9d8600c1b70f22a05638b471a12f792",
+    "main_RO": "69d711f2daac609be473e5b2aa60894a8ad9d07e"
+  },
+  "identicalGitObjects": {
+    "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai": "2beb15fde00d27d5e6a6fb4e29400b61afdd2218",
+    "whist-lab-app/game-core/src/main/java/ro/whistlab/core/rules/GameRules.java": "a9880ee736c8e2bceca96b7254e920aef57990e8",
+    "whist-lab-app/game-core/build.gradle": "ea4d6262979f866fb9fed787abc61c73f563687c",
+    "whist-lab-app/algorithm-build/settings.gradle": "7bc2fa730a282b8258e542e6770d40eb1cb14c13",
+    "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/MonteCarloAi.java": "fb1d1852e54e04c88304bf213ef080ce59e97ad0",
+    "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/simulation/PossibleDeals.java": "5b5e72a95cbcecad60c8c4938fb06b9dfef9b918",
+    "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/inference/BidConditioning.java": "624ff2b1e6d2b59c48492b93498053e90560e91e",
+    "whist-lab-app/game-core/src/main/java/ro/whistlab/core/ai/engine/inference/BidSampleEvidence.java": "58c9287bc295a910998b5d493b8e6b7a59c2ce17"
+  },
+  "archivedReceiptSha256": "f95f8a1eae3bdccbdf9c62e6ce2eb61c17907cf659f99013820df87ec571883e",
+  "archivedInputs": {
+    "profile.json": "22f5518798e7701d9abc719faba1c510e38b908ae31628517fa0b504b14b88dd",
+    "WorldQualification.java": "35cf60f80343288d24318b690873ca8d4606333e782147990bc06d59ad809bff",
+    "positions.json": "a3634598f579f8e8de252365c24dfa5c79f88e79ecaaa8bb97cb02d73decbe1d",
+    "gradle-classes.log": "b760a039a8ec4edc8afa438ddedd6622b8a813a19de562f61a2659e6b0b0f02f",
+    "BaselineStrategyProbe.java": "02bcbaee1f392de6e4b236c5a9413ab79b25b326c6bd0cecc1b9b89a25fb6e3f",
+    "baseline-strategy-probe.log": "d48d497c108b6fbf886a4b55f6d8348eaa4418081161bd04e748ec00b3d49803"
+  },
+  "qualification": {
+    "profile": "ai-01-hard-hidden-worlds-generated-ro4-v1",
+    "sourceCommit": "efb7e831f9d8600c1b70f22a05638b471a12f792",
+    "status": "PASS",
+    "seeds": [
+      27182818,
+      31415926,
+      16180339,
+      14142135
+    ],
+    "handSizes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "positions": 136,
+    "proposalAttempts": 17408,
+    "proposalAccepted": 17408,
+    "upcardPositions": 116,
+    "publicPlayPositions": 52,
+    "ledVoidPositions": 36,
+    "mandatoryTrumpVoidPositions": 24,
+    "proposalWeightRanges": {
+      "ess": [
+        121.0869045870135,
+        128
+      ],
+      "essFraction": [
+        0.945991442086043,
+        1
+      ],
+      "maxNormalizedWeight": [
+        0.0078125,
+        0.01411497531373439
+      ],
+      "rawWeight": [
+        0.02569490675615752,
+        1
+      ]
+    },
+    "varyingClueWeightPositionsBySize": {
+      "2": 12,
+      "3": 16,
+      "4": 16,
+      "5": 16,
+      "6": 16,
+      "7": 16,
+      "8": 16
+    },
+    "hardBranches": {
+      "bid": 56,
+      "card-exact": 4,
+      "card-no-estimate": 16,
+      "card-sample": 60
+    },
+    "hardBidAttempts": [
+      32,
+      64,
+      96,
+      128
+    ],
+    "hardSampledCardAttempts": [
+      32
+    ],
+    "hardAttempts": 6208,
+    "hardEstimatedWorlds": 6394,
+    "hardWeightRanges": {
+      "ess": [
+        5.936170642191488,
+        128
+      ],
+      "essFraction": [
+        0.9478472414444881,
+        1
+      ],
+      "maxNormalizedWeight": [
+        0.0078125,
+        0.1883877307739119
+      ],
+      "rawWeight": [
+        0.029254407897382196,
+        1
+      ]
+    },
+    "hardDisplayedEssAgreements": 120,
+    "exactLateEightCard": [
+      {
+        "seed": 27182818,
+        "independentWorlds": 60,
+        "productionWorlds": 60,
+        "sampledDistinctWorlds": 56
+      },
+      {
+        "seed": 31415926,
+        "independentWorlds": 90,
+        "productionWorlds": 90,
+        "sampledDistinctWorlds": 64
+      },
+      {
+        "seed": 16180339,
+        "independentWorlds": 30,
+        "productionWorlds": 30,
+        "sampledDistinctWorlds": 29
+      },
+      {
+        "seed": 14142135,
+        "independentWorlds": 6,
+        "productionWorlds": 6,
+        "sampledDistinctWorlds": 6
+      }
+    ],
+    "controls": [
+      "altered own hand",
+      "assigned turned card",
+      "duplicate current card",
+      "led-suit violation",
+      "mandatory-trump violation",
+      "real world accepted",
+      "reassigned played card",
+      "wrong seat capacity"
+    ],
+    "scopeLimit": "component support and budget only; no holdout registry, uniformity claim, posterior calibration, or promotion"
+  },
+  "baselineRegression": {
+    "status": "BASELINE_MISMATCH_REPRODUCED",
+    "test": "LargeHandStrategyTest.safetyRankingDoesNotRelabelPointEvidenceAsProbability",
+    "differingCandidatePointEstimates": 6,
+    "example": {
+      "fixture": 0,
+      "card": "AS",
+      "expected": -1.859375,
+      "actual": -1.862407916553627,
+      "tolerance": 1e-10
+    }
+  }
+}

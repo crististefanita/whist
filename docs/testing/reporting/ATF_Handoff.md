@@ -94,6 +94,8 @@ flowchart LR
 
 An offline rehearsal evaluated internal references for repeated byte-identical report bodies against their original owners and values. [Detached report reference evidence](../../../release/report-body-references/README.md)
 
+The detached report probe verifies complete bodies, comparison verdicts and each original PNG opened from its checkpoint. [Checkpoint and detached report evidence](../../../release/compact-checkpoint/README.md)
+
 ## Reading the recorded results
 
 | Archive | Verified scope | Where to check |
