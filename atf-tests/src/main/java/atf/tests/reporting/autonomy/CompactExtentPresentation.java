@@ -5,8 +5,11 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -43,16 +46,18 @@ public final class CompactExtentPresentation {
         };
     }
 
-    public static void publish(Path original) throws IOException {
-        Path directory = original.toAbsolutePath().normalize().getParent().resolve("compact");
+    public static Path publish(Path original) throws IOException {
+        String source = Files.readString(original);
+        Path directory = original.toAbsolutePath().normalize().getParent().resolve("compact").resolve(sha256(source));
         Path target = directory.resolve(original.getFileName());
-        String presentation = render(Files.readString(original));
+        String presentation = render(source);
         Files.createDirectories(directory);
         Path pending = Files.createTempFile(directory, ".extent-", ".html");
         try {
             Files.writeString(pending, presentation);
             verify(original, pending);
             ReportPublicationCoordinator.publishAtomic(pending, target);
+            return target;
         } finally {
             Files.deleteIfExists(pending);
         }
@@ -192,6 +197,12 @@ public final class CompactExtentPresentation {
             previous = edit.end();
         }
         return result.append(source, previous, source.length()).toString();
+    }
+
+    private static String sha256(String value) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException impossible) { throw new IllegalStateException(impossible); }
     }
 
     private static int bytes(String value) { return value.getBytes(StandardCharsets.UTF_8).length; }

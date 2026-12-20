@@ -14,7 +14,7 @@ public final class GameReportSession implements AtfReportPorts.Session {
     private final AtfReportPorts.Session delegate;
     private final GameReportPresentation presentation;
     private final boolean compactPresentation;
-    private boolean closed, started, optionalReserved;
+    private boolean closed, started, optionalReserved, compactScenarioStarted;
     public record OptionalContext(long originalItems,long retainedItems,long originalCharacters,long retainedCharacters) {
         public OptionalContext {
             if(originalItems<0||retainedItems<0||retainedItems>originalItems||originalCharacters<0||retainedCharacters<0||retainedCharacters>originalCharacters)
@@ -50,11 +50,11 @@ public final class GameReportSession implements AtfReportPorts.Session {
     }
 
     @Override public AtfReportPorts.Scenario startScenario(String testClass, String testPackage, String scenario, Collection<String> tags) {
-        var created = delegate.startScenario(testClass, testPackage, scenario, tags); started = true;
-        return wrap(created);
+        return wrap(delegate.startScenario(testClass, testPackage, scenario, tags));
     }
 
     private AtfReportPorts.Scenario wrap(AtfReportPorts.Scenario scenario) {
+        compactScenarioStarted = compactPresentation;
         return new AtfReportPorts.Scenario() {
             @Override public String id() { return scenario.id(); }
 
@@ -80,7 +80,7 @@ public final class GameReportSession implements AtfReportPorts.Session {
         if (closed) return;
         closed = true; delegate.close();
         if (presentation.refusal != null) throw new IllegalStateException("Game report audit INCOMPLETE", presentation.refusal);
-        if (compactPresentation && started) {
+        if (compactScenarioStarted) {
             try { CompactExtentPresentation.publish(reportPath()); }
             catch (java.io.IOException failure) { throw new UncheckedIOException("Cannot publish compact game report", failure); }
         }
