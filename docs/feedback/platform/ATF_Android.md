@@ -27,7 +27,6 @@ Matricea urmărește verificările rămase pentru afișare și raster. [Integrit
 
 | Prioritate | Suprafață | Verificare necesară înainte de acceptare |
 |---|---|---|
-| P2 | Colectarea levatei la 3–6 locuri | Verificați limitele și decuparea pe APK-ul identificat. Anularea restaurează transformările, iar ultima levată se încheie înainte de scor. |
 | P2 | Întreruperi native ale colectării | Verificați pixelii la pauză/reluare, dialoguri suprapuse, schimbări de configurație și înlocuirea mesei după detașare, pe APK-ul instalat în portret. Verificați ritmul cadrelor cu animațiile activate. |
 | P1 | Masă, carte și atu | Declarați profilurile și verificați textul mărit, intersecțiile reale și maparea coordonatelor logice pe rasterul original. |
 | P1 | Accesibilitate și localizare | Verificați ordinea navigării asistate, etichetele valorilor necunoscute/negative și primul și ultimul element derulabil în ambele limbi. Verificați titlul complet al dialogului și numele din prima și ultima coloană înainte și după derulare la text mărit. Verificați separat legenda. |

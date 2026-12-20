@@ -1,0 +1,278 @@
+{
+  "qualification": "PASS_SCOPED",
+  "criterion": "Android P2 trick collection at 3 to 6 seats",
+  "profile": {
+    "bootCompleted": true,
+    "api": 28,
+    "displayProfile": "1080x1920@440"
+  },
+  "scope": "Installed signed debug APK on Android API 28, stock portrait 1080x1920@440, default text scale and system animations enabled. Legal single-card hands with final human action in the real Activity, natural and intentionally cancelled collection, native attached-view screen bounds and clipping.",
+  "apk": {
+    "compiledFrom": "2b971cc2ba10825561c1b8acb554e24d84df4280",
+    "sha256": "5b0b61bf048c619e5f05de8c6b97a22679c8ae23b44b9ac1ee13c32738ed430b",
+    "sourceRevisions": [
+      {
+        "edition": "main",
+        "commit": "ae094003ae33aaf82144001aa0896826e9b960a7"
+      },
+      {
+        "edition": "main_RO",
+        "commit": "d1c2bb76252bfe3aae4848bbed06aee5ad47192b"
+      }
+    ]
+  },
+  "instrumentation": {
+    "runnerSha256": "8c653cb45f7bc41ace1c8b35e7969e25d95379a1a657e83c2bd7628a20581fc4",
+    "sourceSha256": "404cb0def98a48fe61a34899e7becb44be6aab27ec5b601c243473deedb42203",
+    "sharedCache": "C:/work/3/whist-jars/maven-repository"
+  },
+  "geometryBoundary": "Individual transformed face and global visible bounds match within Android coordinate-rounding tolerance. Motion rows and original attached decor rasters are preserved.",
+  "records": [
+    {
+      "seats": 3,
+      "modes": [
+        {
+          "mode": "natural",
+          "winner": 0,
+          "frames": 2,
+          "cardsPerFrame": 3,
+          "terminalState": "FINISHED",
+          "fractionAtScore": 1,
+          "cancellationRestored": false
+        },
+        {
+          "mode": "cancel",
+          "winner": 2,
+          "frames": 2,
+          "cardsPerFrame": 3,
+          "terminalState": "CANCELLED",
+          "fractionAtScore": 0.019999999552965164,
+          "cancellationRestored": true
+        }
+      ]
+    },
+    {
+      "seats": 4,
+      "modes": [
+        {
+          "mode": "natural",
+          "winner": 1,
+          "frames": 3,
+          "cardsPerFrame": 4,
+          "terminalState": "FINISHED",
+          "fractionAtScore": 1,
+          "cancellationRestored": false
+        },
+        {
+          "mode": "cancel",
+          "winner": 3,
+          "frames": 2,
+          "cardsPerFrame": 4,
+          "terminalState": "CANCELLED",
+          "fractionAtScore": 0.03400000184774399,
+          "cancellationRestored": true
+        }
+      ]
+    },
+    {
+      "seats": 5,
+      "modes": [
+        {
+          "mode": "natural",
+          "winner": 2,
+          "frames": 3,
+          "cardsPerFrame": 5,
+          "terminalState": "FINISHED",
+          "fractionAtScore": 1,
+          "cancellationRestored": false
+        },
+        {
+          "mode": "cancel",
+          "winner": 4,
+          "frames": 2,
+          "cardsPerFrame": 5,
+          "terminalState": "CANCELLED",
+          "fractionAtScore": 0.03799999877810478,
+          "cancellationRestored": true
+        }
+      ]
+    },
+    {
+      "seats": 6,
+      "modes": [
+        {
+          "mode": "natural",
+          "winner": 3,
+          "frames": 3,
+          "cardsPerFrame": 6,
+          "terminalState": "FINISHED",
+          "fractionAtScore": 1,
+          "cancellationRestored": false
+        },
+        {
+          "mode": "cancel",
+          "winner": 5,
+          "frames": 2,
+          "cardsPerFrame": 6,
+          "terminalState": "CANCELLED",
+          "fractionAtScore": 0.009999999776482582,
+          "cancellationRestored": true
+        }
+      ]
+    }
+  ],
+  "rasters": [
+    {
+      "path": "png_3_natural_motion.png",
+      "bytes": 72643,
+      "sha256": "cb9c532518094d350b4281a59fb752b9d0cec3c6bdceb1253b9504ea2a8892a0",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_3_natural_score.png",
+      "bytes": 84150,
+      "sha256": "240beee07c11e97bf10c781a689870ed55b1626033a3d0eae507940f2ecc8caa",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_3_cancel_motion.png",
+      "bytes": 75398,
+      "sha256": "9402c1c7ddf8b98f6d5890c7f314abdcaaa85817f565fb4ba98f00aa9e88e855",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_3_cancel_restored.png",
+      "bytes": 74374,
+      "sha256": "ffdb676daa4fe2fea42dce68f6a99cb21eecb1e449d71bfded8aecd7070b28a4",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_3_cancel_score.png",
+      "bytes": 84670,
+      "sha256": "98dcb887db2ba8c5bb40d59da21077569a8855d7f28ce53ff21cb78791244f5e",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_4_natural_motion.png",
+      "bytes": 86358,
+      "sha256": "793f510f2e7e77a7159eec07ab4092eb1764df00894a1c7fdab4c1c4126ba69d",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_4_natural_score.png",
+      "bytes": 86569,
+      "sha256": "5b3ede90260ab37983e6cc2fd2e3f4d207ee1cbd82dddf1b126fd38f112b06a6",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_4_cancel_motion.png",
+      "bytes": 87251,
+      "sha256": "5c2ff635ada47f7c221afb4e30c3563057a6fdc8642c96f3d219fea04ede80ba",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_4_cancel_restored.png",
+      "bytes": 87166,
+      "sha256": "b173df5982e6d780ad22715405590419520152c7c4f069e3ae2bf071f63c1fa1",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_4_cancel_score.png",
+      "bytes": 86596,
+      "sha256": "eaabc34450531580b55c552252a5e5de0d82d71d0a5c3e9548d3543e6d8574f4",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_5_natural_motion.png",
+      "bytes": 79050,
+      "sha256": "73b54e47ce072d08ce9ded2a7ef71bef4181bbee727b3893b6e2cf3d6e6a43f6",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_5_natural_score.png",
+      "bytes": 90159,
+      "sha256": "78630b8cc82734367b53dbc12ccb384bd965a6e74898e85f0c9ece46c7eb97c7",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_5_cancel_motion.png",
+      "bytes": 83873,
+      "sha256": "1089e5ad7c33599e5b23d7d2cdb6cfbcf9858e6e16716d3fc59ff7a225f7deb0",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_5_cancel_restored.png",
+      "bytes": 80889,
+      "sha256": "66b64031948f5361129db225dcb736dc0f5df4103218fbeede8e6c4402bf2cb8",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_5_cancel_score.png",
+      "bytes": 90116,
+      "sha256": "920d8abd57a1d7026e8746fbff481bf9180ba1927acde6916fa8e210202244c3",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_6_natural_motion.png",
+      "bytes": 87275,
+      "sha256": "08c2645a83b8b5e851a9c3b7aeafb04ea5a659270ca8ab14cf8eedaccfb5c050",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_6_natural_score.png",
+      "bytes": 88484,
+      "sha256": "f05a50bc851abcd46745ad8dd6dc336765a905acd2c1897179df762cc42e63e9",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_6_cancel_motion.png",
+      "bytes": 89801,
+      "sha256": "1434fc12efd7ec3299c6e3e1b2ae72187feeac27997a7f6fc26fcd28dd12ff1f",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_6_cancel_restored.png",
+      "bytes": 84316,
+      "sha256": "22aa4f54109bfa53e9b108946a1f2794339bfd1a87baadf4128501a908c2f616",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "png_6_cancel_score.png",
+      "bytes": 88495,
+      "sha256": "7d6f7b2a253326272b65782b7b0823fdcc56652028c84fca5bc83e54a203af6e",
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "cleanup": {
+    "status": "PASS",
+    "originalUserId": 0,
+    "removedUserId": 18,
+    "leaseActive": false
+  },
+  "rawEvidence": {
+    "directory": "android-trick-collection-3-6/retry-v2",
+    "sha256": "f84c4cf9d45c7bab92a3aad809ae94a4775e90967c1b12c4d82aacdec329dd4a",
+    "bytes": 13821
+  },
+  "firstAttempt": "android-trick-collection-3-6/stock-api28 preserved original raw traces with exploratory observation-window failures; test observation was corrected with no APK or tracked source changes."
+}

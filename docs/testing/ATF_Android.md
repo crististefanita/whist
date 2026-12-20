@@ -100,6 +100,7 @@ flowchart LR
 | Locuri fixe | Compară dreptunghiurile exacte între licitare și joc. Înregistrează limitele cărții, APK-ul, limba, scara textului și profilul. |
 | AutoGame | Observă punctajul și revenirea la licitare manuală. Marcajul din timpul turei automate cere propria captură. |
 | Nume Unicode | Înregistrează intrarea și lipirea nativă, selecția, al zecelea punct de cod, respingerea celui de-al unsprezecelea și numele după repornirea activității. |
+| Colectarea levatei la 3–6 locuri | APK-ul de depanare semnat a fost verificat la fiecare număr de locuri pentru limitele cărților, decupare, restaurarea după anulare și colectarea normală înainte de scorul final. [Calificarea nativă a colectării](../../release/android-collection-seat-matrix/README.md) |
 
 O probă acoperă profilul, limba și numărul de locuri înregistrate. Păstrează încercarea eșuată și reia doar observația rămasă.
 
