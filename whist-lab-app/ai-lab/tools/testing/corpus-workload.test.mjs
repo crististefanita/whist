@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {spawn} from 'node:child_process';
+import {execFile, spawn} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
+import {promisify} from 'node:util';
 import {curate, traceHash} from '../corpus/whist-active-corpus.mjs';
 import {validateGame} from '../corpus/whist-corpus.mjs';
 import {createLegalGame} from './legal-game-fixture.mjs';
@@ -13,9 +14,20 @@ import test from 'node:test';
 const profileBytes = await fs.readFile(new URL('../qualification/corpus-workload-profile.json', import.meta.url));
 const profile = JSON.parse(profileBytes);
 const mib = 1024 * 1024;
+const heapOption = `--max-old-space-size=${profile.heapMiB}`;
+const observationPrefix = 'Declared corpus workload observations: ';
 
 test('declared distinct corpus workload qualifies complete publication and same-workload recovery', async t => {
-    assert.ok(process.execArgv.includes(`--max-old-space-size=${profile.heapMiB}`), 'The declared heap is enforced at process launch');
+    if (!process.execArgv.includes(heapOption)) {
+        const env = {...process.env};
+        delete env.NODE_TEST_CONTEXT;
+        const {stdout} = await promisify(execFile)(process.execPath, [heapOption, '--test', '--test-reporter=spec',
+            fileURLToPath(import.meta.url)], {env});
+        const observations = stdout.split(/\r?\n/).filter(line => line.startsWith(observationPrefix));
+        assert.equal(observations.length, 1, stdout);
+        console.log(observations[0]);
+        return;
+    }
     const root = await scratch(t), archive = path.join(root, 'archive');
     const directory = path.join(archive, 'games', 'development'), output = path.join(root, 'active');
     const heldout = path.join(archive, 'games', 'heldout', 'DO_NOT_READ.json');
@@ -61,7 +73,7 @@ test('declared distinct corpus workload qualifies complete publication and same-
     const originalHashes = await directoryHashes(output);
     const marker = path.join(root, 'ready.json'), retryOutput = path.join(root, 'recovered');
     const childScript = fileURLToPath(new URL('../qualification/active-corpus-hard-stop-child.mjs', import.meta.url));
-    const child = spawn(process.execPath, [`--max-old-space-size=${profile.heapMiB}`, childScript, archive, retryOutput, marker, String(profile.maxActiveGames)],
+    const child = spawn(process.execPath, [heapOption, childScript, archive, retryOutput, marker, String(profile.maxActiveGames)],
         {stdio: ['ignore', 'pipe', 'pipe']});
     let diagnostic = ''; child.stdout.on('data', chunk => { diagnostic += chunk; }); child.stderr.on('data', chunk => { diagnostic += chunk; });
     const closed = new Promise((resolve, reject) => { child.once('close', (code, signal) => resolve({code, signal})); child.once('error', reject); });
@@ -95,7 +107,7 @@ test('declared distinct corpus workload qualifies complete publication and same-
         await noPrivateState(root, 'active'); await noPrivateState(root, 'recovered');
         const peakRss = Math.max(process.resourceUsage().maxRSS * 1024, observation.processPeakRssBytes);
         assert.ok(peakRss > 0 && peakRss <= profile.maxProcessRssMiB * mib, 'Both process lifetimes fit the declared RSS budget');
-        console.log('Declared corpus workload observations: ' + JSON.stringify({profile: profile.id, profileSha256: hash(profileBytes),
+        console.log(observationPrefix + JSON.stringify({profile: profile.id, profileSha256: hash(profileBytes),
             sourceGames: sources.length, uniqueTraces: traces.size, sourceBytes: archiveBytes, seats: [...seats], seriesBonuses: [...bonusRules],
             activeGames: original.activeGames, activeBytes: original.activeBytes, inventoryRows: original.sourceGames,
             curationMs, recoveryMs, ...phases,

@@ -12,3 +12,11 @@ lib/*.jar -text
 lib/*.zip -text
 
 lib/*-tools-loader.mjs -text
+
+# Preserve the exact bytes used for bidding model generation and verification.
+/config/whist-bid-model.json -text
+/whist-lab-app/ai-lab/tools/bidding/learned-bid-evidence.java -text
+/whist-lab-app/ai-lab/experiments/bid-models/shared/game-core/src/main/java/ro/whistlab/core/LearnedBidEvidence.java -text
+
+# The launcher parses the pinned wrapper properties in their canonical LF form.
+/whist-lab-app/gradle/wrapper/gradle-wrapper.properties text eol=lf

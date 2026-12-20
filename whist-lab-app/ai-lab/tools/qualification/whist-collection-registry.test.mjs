@@ -34,11 +34,16 @@ async function fixture(action) {
     const folder=await fs.mkdtemp(path.join(os.tmpdir(),'whist-collection-registry-'));
     const root=path.join(folder,'project'),registry=path.join(folder,'canonical-registry');
     try {
-        for(const dir of ['scripts','config','whist-lab-app/ai-lab/tools/qualification','whist-lab-app/game-core/src/main/java']) {
+        const wrapper = 'whist-lab-app/gradle/wrapper';
+        for(const dir of ['scripts','config','lib','docs/game',wrapper,'whist-lab-app/ai-lab/tools/qualification','whist-lab-app/game-core/src/main/java']) {
             await fs.mkdir(path.join(root,dir),{recursive:true});
         }
-        await fs.copyFile(path.join(project,'scripts/run-whist-collection.ps1'),path.join(root,'scripts/run-whist-collection.ps1'));
-        await fs.copyFile(path.join(project,'scripts/Register-WhistDevelopmentExposure.ps1'),path.join(root,'scripts/Register-WhistDevelopmentExposure.ps1'));
+        for (const file of ['scripts/run-whist-collection.ps1', 'scripts/Register-WhistDevelopmentExposure.ps1',
+            'scripts/AtfLauncherCapabilities.ps1', 'pom.xml', 'config/gradle-audit-collections.properties',
+            'docs/game/README.md', 'docs/game/ATF_RulesRo.md', 'docs/game/ATF_RulesEn.md',
+            `${wrapper}/gradle-wrapper.properties`, `${wrapper}/gradle-wrapper.jar`]) {
+            await fs.copyFile(path.join(project,file),path.join(root,file),fs.constants.COPYFILE_FICLONE);
+        }
         await fs.copyFile(fileURLToPath(new URL('./whist-evaluation-registry.mjs',import.meta.url)),path.join(root,'whist-lab-app/ai-lab/tools/qualification/whist-evaluation-registry.mjs'));
         await fs.copyFile(fileURLToPath(new URL('./half-open-interval.mjs',import.meta.url)),path.join(root,'whist-lab-app/ai-lab/tools/qualification/half-open-interval.mjs'));
         await fs.copyFile(fileURLToPath(new URL('./WhistEvaluationInputs.psm1',import.meta.url)),path.join(root,'whist-lab-app/ai-lab/tools/qualification/WhistEvaluationInputs.psm1'));
