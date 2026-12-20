@@ -26,7 +26,7 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 | WEB-16 | P1 | 90 | Qualify native-calibrated sizing and APK/Chrome continuity on the same Android device, with visible widget diagnostics. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Qualify remaining headers, player boxes, notifications and Unicode name input in consumer APKs. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
-| RAG-21 | P2 | 84 | Qualify the remaining interruption points across representative hosts and verify adoption cost thresholds. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
+| RAG-21 | P2 | 84 | Extend paired ready and blocked recovery to the remaining interruption points and representative hosts. Verify adoption cost thresholds. [Register](ATF_Governance.md#langgraph-shadow-pilot) |
 | WEB-15 | P2 | 77 | Finish Whist Web acceptance, including measured-frame opt-in, before qualifying identical runtime/test JARs and game-specific adapters at the remaining consumers. [Register](platform/ATF_UiBrowser.md#shared-package-adoption) |
 | IOS-01 | P2 | 1 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P2 | 1 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](platform/ATF_iOS.md#ios-conformance-parity) |
