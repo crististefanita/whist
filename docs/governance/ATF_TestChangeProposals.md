@@ -1625,6 +1625,28 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: AND-COLLECTION-DETACH-EN
+    status: ACTIVE
+    base: ce2d77225e0bda14296a4e6cdd1aafcb219d9a5e
+    expires: 2027-01-19
+    reason: >-
+      Verify that Android table detachment preserves the visible trick interval and only the replacement can continue it.
+    proof: 'gradlew.bat :app:testDebugDisplayComponents --offline'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+  - id: AND-COLLECTION-DETACH-RO
+    status: ACTIVE
+    base: 7db1cbaca096ade6ec08be907c90e4dec816c0fd
+    expires: 2027-01-19
+    reason: >-
+      Verify that Android table detachment preserves the visible trick interval and only the replacement can continue it.
+    proof: 'gradlew.bat :app:testDebugDisplayComponents --offline'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
   - id: AUTOGAME-PENDING-STOP-EN
     status: ACTIVE
     base: a21884ba9e3ae8afe398b73897a4e92810cb7ce4

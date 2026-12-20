@@ -42,7 +42,7 @@ Check known bid and trick suffixes and the unknown prefix after a legacy import 
 | Priority | Surface | Required check prior to acceptance |
 |---|---|---|
 | P2 | Trick collection at 3–6 seats | Verify bounds and clipping on the identified APK. Cancelling restores transforms and the last trick finishes before score. |
-| P2 | Collection interruption | Check pause/resume, menus and overlapping dialogs, successive resizes, configuration changes, detachment and disabled animations. Only the latest geometry receives a scene. Stale callbacks leave abandoned routes untouched and preserve suspended time. Check pixels and fluidity on Android in the portrait configuration declared by the manifest. |
+| P2 | Native collection interruptions | Verify pixels around pause/resume, overlapping dialogs, configuration changes and replacement after detachment on the installed portrait APK. Check frame pacing with animations enabled. |
 | P1 | Table, card and trump | Declare profiles and check enlarged text, actual intersections and logical coordinates mapped to the original raster. |
 | P1 | History and resume | Access every settled hand and seat while preserving the score and current hand. |
 | P1 | Accessibility and localization | Verify assistive traversal order, labels for unknown/negative values and the first and last scrollable item in both languages. Check the full dialog title and the first and last column names before and after scrolling at enlarged text. Check the legend separately. |

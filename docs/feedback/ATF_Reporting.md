@@ -2,15 +2,15 @@
 
 ## Overview
 
-Qualify isolated library peaks and repeated payloads. [Reporting and publication contracts](../testing/reporting/README.md)
+Extend memory qualification to representative production profiles and qualify lossless report compaction. [Reporting and publication contracts](../testing/reporting/README.md)
 
 ## RPT-BOUNDED-REPORT-HEAP - Safe completion for large suites
 
-**RPT-03 · P1 · 90/100.** The [declared consumer profiles](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope) scope the covered input envelope. The library still needs isolated measurements and evidence that repeated full-document copies can be reduced.
+**RPT-03 · P1 · 90/100.** Extend the [isolated Extent measurements](../../release/report-isolated-peaks/README.md) to representative production profiles within the [consumer input envelope](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope).
 
 | Owner | Closure criterion |
 |---|---|
-| Reporting library | Measure render and navigation peaks separately and demonstrate the reduction of repeated full-document copies. |
+| Reporting library | Qualify fewer full-document writes in supported library workflows. Verify the effect on render and navigation peaks for representative production profiles. |
 
 [Verified publication contract](../testing/reporting/ATF_Audit.md#verified-component-publication)
 

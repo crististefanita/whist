@@ -645,7 +645,7 @@
     "whist-lab-app/app/src/test/java/ro/whistlab/app/score/ScoreHistoryTableComponentTest.java": "12a2f1d7c40fb02d6e01af275581d872b9835f48347a1eb03fb00d8337e3f94b",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/score/award/SeriesPointsFrameComponentTest.java": "904e34bc457653e3cd4d540f6fac50a0ce6bf6a3f22115891841df739228dba8",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/score/layout/HistoryViewportComponentTest.java": "5b23804f2be24a4818c1c98990fbd470917120e0769405a6ceadab15043ec8db",
-    "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java": "a6256f82303e19f657ae631e4d34338df1b0c1a0a8b2469b6799eb717df0a6a8",
+    "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java": "d57dd713d71e7f3a2376e475b0ff2b8bcdff1cd77bd446be2e23828fbdf7bba4",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/GameMenuContentComponentTest.java": "d7bc3fb4d124d327e949000c9620ec3de59dfe62e76b59ebc11c43563b426191",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/MatchSetupComponentTest.java": "c9ae320478a855815a3e35e9bdb5ea30a925632e8385beeb49291596460d90ad",
     "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/WhistMenuContentComponentTest.java": "9f2f73fcf7fef4c3aa88fa24a8ecf288c1fddd36b72a65ed10c20a6e1ea1bd54",
