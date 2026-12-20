@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-07 standard paired functional navigation",
+  "scope": "Settings and locale round trip, localized Achievements, final score, Play again and reopening in RO and EN on the same Android API 28 standard portrait device at default text scale.",
+  "sourceRefs": {
+    "main": "08db8d37ad040c46946c61ab070052ed39a9093f",
+    "main_RO": "9bceddd51878edfdb7d60958827311ccc552ed91"
+  },
+  "profile": {
+    "platform": "Android",
+    "api": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1
+  },
+  "checkpoint": {
+    "file": "final-checkpoint.json",
+    "sha256": "7ca570c940f580a38958040a935d55dfe863d5812388152582bc6873a2bcb814",
+    "bytes": 2134,
+    "matchId": "full-four-seat-history-6144",
+    "rules": {
+      "mode": "ROMANIAN_WHIST",
+      "playerCount": 4,
+      "difficulty": "NORMAL",
+      "streakBonuses": false,
+      "streakBonusPoints": 5,
+      "streakPenaltyPoints": 5,
+      "allowZeroGame": false
+    },
+    "source": {
+      "path": "android-full-history-resume/stock-api28/final-checkpoint.json",
+      "bytes": 2134,
+      "sha256": "7ca570c940f580a38958040a935d55dfe863d5812388152582bc6873a2bcb814"
+    },
+    "version": 8,
+    "completedHands": 24
+  },
+  "native": {
+    "apk": {
+      "path": "collection-lifecycle-native/build/app/outputs/apk/debug/app-debug.apk",
+      "bytes": 2269353,
+      "sha256": "5b0b61bf048c619e5f05de8c6b97a22679c8ae23b44b9ac1ee13c32738ed430b",
+      "buildRef": "2b971cc2ba10825561c1b8acb554e24d84df4280",
+      "task": ":app:assembleDebug --offline",
+      "signatureVerified": true
+    },
+    "runner": {
+      "path": "native-runner/web-flow-proof.apk",
+      "bytes": 20823,
+      "sha256": "9b36ce656a0283ed89f8c2536eb9503549b89b698233c4a5c5c80b4998b3a46b",
+      "sourceSha256": "7a3ab689fb4c491d3f87d33199f82037654f55f37c87a962a3b0075891b5657f",
+      "signatureVerified": true
+    },
+    "reopening": "Real Activity recreation with the saved new match",
+    "cases": [
+      {
+        "language": "ro",
+        "status": "PASS",
+        "instrumentationCode": -1,
+        "observations": {
+          "language": "RO",
+          "beforeSettingsMatchId": "full-four-seat-history-6144",
+          "settings": [
+            "Setări joc",
+            "Game setup",
+            "Setări joc"
+          ],
+          "localeSwitch": "PASS",
+          "afterSettingsMatchId": "full-four-seat-history-6144",
+          "achievements": [
+            "Realizări",
+            "Ai obținut 0 din 55 de realizări. Grup recomandat: 1.",
+            "1. Primii pași · 0/5 obținute · Recomandat",
+            "Prima partidă",
+            "Ușor · Progres 0/1",
+            "Primul contract exact",
+            "Ușor · Progres 0/1",
+            "Jucător constant",
+            "Mediu · Progres 0/5",
+            "Licitații confirmate",
+            "Mediu · Progres 0/20",
+            "Trei victorii"
+          ],
+          "finalMatchId": "full-four-seat-history-6144",
+          "finalAction": "Joacă din nou",
+          "freshMatchId": "8d4ec0c0-d38f-4868-a358-a0c0e3042c55",
+          "freshHandIndex": 0,
+          "reopened": true,
+          "status": "PASS"
+        },
+        "log": {
+          "path": "native-runner/instrumentation-RO-isolated.log",
+          "bytes": 347620,
+          "sha256": "0e731e00ca52da382fa9ab0c740d0e347898724feb10ed2fa15066df32038043"
+        }
+      },
+      {
+        "language": "en",
+        "status": "PASS",
+        "instrumentationCode": -1,
+        "observations": {
+          "language": "EN",
+          "beforeSettingsMatchId": "full-four-seat-history-6144",
+          "settings": [
+            "Game setup",
+            "Setări joc",
+            "Game setup"
+          ],
+          "localeSwitch": "PASS",
+          "afterSettingsMatchId": "full-four-seat-history-6144",
+          "achievements": [
+            "Achievements",
+            "0 of 55 achievements earned. Recommended group: 1.",
+            "1. Getting started · 0/5 complete · Recommended",
+            "First match",
+            "Easy · Progress 0/1",
+            "First exact contract",
+            "Easy · Progress 0/1",
+            "Regular player",
+            "Medium · Progress 0/5",
+            "Contracts confirmed",
+            "Medium · Progress 0/20",
+            "Three victories"
+          ],
+          "finalMatchId": "full-four-seat-history-6144",
+          "finalAction": "Play again",
+          "freshMatchId": "711b735c-68c5-47c3-a895-23e7c5d2f3bc",
+          "freshHandIndex": 0,
+          "reopened": true,
+          "status": "PASS"
+        },
+        "log": {
+          "path": "native-runner/instrumentation-EN-isolated.log",
+          "bytes": 363186,
+          "sha256": "0c1bb462e6c4f8a392d7fa03c560fcb806a8611d465fccc2d95aff6809db64df"
+        }
+      }
+    ],
+    "images": [
+      {
+        "path": "native-runner/isolated-captures/ro-achievements.png",
+        "bytes": 155011,
+        "sha256": "65343ba372a680408c8c06e833821364f2a38528c8d24d43a3cda7f909e88a8f",
+        "width": 1080,
+        "height": 1920,
+        "language": "ro",
+        "role": "achievements",
+        "source": "png_ro_achievements"
+      },
+      {
+        "path": "native-runner/isolated-captures/ro-final.png",
+        "bytes": 102997,
+        "sha256": "330ae63175ef22323aab8bc1c3d985ca025b83fe91c9bb872c41df9df5c1056a",
+        "width": 1080,
+        "height": 1920,
+        "language": "ro",
+        "role": "final",
+        "source": "png_ro_final"
+      },
+      {
+        "path": "native-runner/isolated-captures/en-achievements.png",
+        "bytes": 168274,
+        "sha256": "dce6fb6c413bf0a141d4ab28b9f7874e7499a40eac6438abbabbba81d9acf758",
+        "width": 1080,
+        "height": 1920,
+        "language": "en",
+        "role": "achievements",
+        "source": "png_en_achievements"
+      },
+      {
+        "path": "native-runner/isolated-captures/en-final.png",
+        "bytes": 101359,
+        "sha256": "ac2c0b65c80151dc3896cf3cbf2c6173b4d557794fcc260d918191cd29d3da94",
+        "width": 1080,
+        "height": 1920,
+        "language": "en",
+        "role": "final",
+        "source": "png_en_final"
+      }
+    ]
+  },
+  "chrome": {
+    "browser": "Chrome/101.0.4951.61",
+    "reopening": "New browser document with the same persisted profile",
+    "cases": [
+      {
+        "language": "ro",
+        "steps": [
+          {
+            "name": "Restore the common checkpoint into the real mounted profile",
+            "status": "PASS",
+            "observed": {
+              "matchId": "full-four-seat-history-6144",
+              "home": "Whist",
+              "viewport": [
+                393,
+                571
+              ],
+              "devicePixelRatio": 2.75,
+              "visualScale": 1
+            }
+          },
+          {
+            "name": "Open setup and change locale without changing the saved match",
+            "status": "PASS",
+            "observed": {
+              "mode": "ROMANIAN_WHIST",
+              "seats": "4",
+              "title": "Game setup"
+            }
+          },
+          {
+            "name": "Open and dismiss the localized Achievements catalogue",
+            "status": "PASS",
+            "observed": {
+              "heading": "Realizări",
+              "title": "player-dialog-title",
+              "total": 55,
+              "value": 0,
+              "summary": "Ai obținut 0 din 55 de realizări. Grup recomandat: 1."
+            }
+          },
+          {
+            "name": "Resume the final score and start a fresh first hand through Play again",
+            "status": "PASS",
+            "observed": {
+              "previous": "full-four-seat-history-6144",
+              "next": "a027cef4-f2f8-4b1b-9b84-e46f395afd99",
+              "history": 0,
+              "hand": 0,
+              "rules": {
+                "mode": "ROMANIAN_WHIST",
+                "playerCount": 4,
+                "difficulty": "NORMAL",
+                "streakBonuses": false,
+                "streakBonusPoints": 5,
+                "streakPenaltyPoints": 5,
+                "allowZeroGame": false
+              },
+              "progressUnchanged": true,
+              "rankingUnchanged": true
+            }
+          },
+          {
+            "name": "Reopen Chromium with the same profile and resume the fresh match",
+            "status": "PASS",
+            "observed": {
+              "matchId": "a027cef4-f2f8-4b1b-9b84-e46f395afd99",
+              "language": "ro",
+              "hand": 0,
+              "exactProfileReopened": true,
+              "progressUnchanged": true
+            }
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "language": "en",
+        "steps": [
+          {
+            "name": "Restore the common checkpoint into the real mounted profile",
+            "status": "PASS",
+            "observed": {
+              "matchId": "full-four-seat-history-6144",
+              "home": "Whist",
+              "viewport": [
+                393,
+                571
+              ],
+              "devicePixelRatio": 2.75,
+              "visualScale": 1
+            }
+          },
+          {
+            "name": "Open setup and change locale without changing the saved match",
+            "status": "PASS",
+            "observed": {
+              "mode": "ROMANIAN_WHIST",
+              "seats": "4",
+              "title": "Setări joc"
+            }
+          },
+          {
+            "name": "Open and dismiss the localized Achievements catalogue",
+            "status": "PASS",
+            "observed": {
+              "heading": "Achievements",
+              "title": "player-dialog-title",
+              "total": 55,
+              "value": 0,
+              "summary": "0 of 55 achievements earned. Recommended group: 1."
+            }
+          },
+          {
+            "name": "Resume the final score and start a fresh first hand through Play again",
+            "status": "PASS",
+            "observed": {
+              "previous": "full-four-seat-history-6144",
+              "next": "a5b95f9b-c723-402b-b299-c78c95ddb9b4",
+              "history": 0,
+              "hand": 0,
+              "rules": {
+                "mode": "ROMANIAN_WHIST",
+                "playerCount": 4,
+                "difficulty": "NORMAL",
+                "streakBonuses": false,
+                "streakBonusPoints": 5,
+                "streakPenaltyPoints": 5,
+                "allowZeroGame": false
+              },
+              "progressUnchanged": true,
+              "rankingUnchanged": true
+            }
+          },
+          {
+            "name": "Reopen Chromium with the same profile and resume the fresh match",
+            "status": "PASS",
+            "observed": {
+              "matchId": "a5b95f9b-c723-402b-b299-c78c95ddb9b4",
+              "language": "en",
+              "hand": 0,
+              "exactProfileReopened": true,
+              "progressUnchanged": true
+            }
+          }
+        ],
+        "status": "PASS"
+      }
+    ],
+    "images": [
+      {
+        "path": "chrome-api28-stock/ro-achievements.png",
+        "bytes": 145047,
+        "sha256": "4b940615d530f4adefd49fe1a31e839aa9efa10c73e0baffa444a709e7380044",
+        "width": 1080,
+        "height": 1722
+      },
+      {
+        "path": "chrome-api28-stock/ro-final.png",
+        "bytes": 106810,
+        "sha256": "c7764bc353db11e7fee9e52de51176b4c0de82d6a039dc29b17766a672bc831c",
+        "width": 1080,
+        "height": 1722
+      },
+      {
+        "path": "chrome-api28-stock/en-achievements.png",
+        "bytes": 157572,
+        "sha256": "cce86e26bfdf20f5ac9de00aa8775744f47210c8f740488d071cc78ef63f1eb7",
+        "width": 1080,
+        "height": 1722
+      },
+      {
+        "path": "chrome-api28-stock/en-final.png",
+        "bytes": 100402,
+        "sha256": "a97340fd3d33e377dcdaf2c6fb73a349a1ad861811a79e0136ed9f798a202cd3",
+        "width": 1080,
+        "height": 1722
+      }
+    ],
+    "siteAssets": {
+      "count": 31,
+      "uploadedBytesMatch": true,
+      "manifest": {
+        "path": "android-assets-verified.json",
+        "bytes": 4059,
+        "sha256": "6d119e0d560b68979c3bfef576a886b4e6318d5588253274dad4f7d8838b4441"
+      }
+    }
+  },
+  "cache": "C:/work/3/whist-jars/maven-repository",
+  "cleanup": {
+    "status": "PASS",
+    "activeLease": false,
+    "receipt": {
+      "path": "cleanup-receipt.json",
+      "bytes": 1615,
+      "sha256": "c7c8784b4dcb344a0479bbed2330b33cdf4a2a02bdabaa5fa5bbc77c614a3440"
+    }
+  },
+  "evidence": [
+    {
+      "path": "android-preflight.json",
+      "bytes": 397,
+      "sha256": "4aee57795a82be8b310ec538de3e9235244077d87e617db7979002b59f93c5c4"
+    },
+    {
+      "path": "setup-release.json",
+      "bytes": 642,
+      "sha256": "b019099f02311a18e51ad5ed342bd9acd266f3ceddfb89150741751b958c9008"
+    },
+    {
+      "path": "device-admitted.json",
+      "bytes": 969,
+      "sha256": "d86c79281d8400c3fe9c197378d7b896c8e022e645061b0d34b911bf59a54d3d"
+    },
+    {
+      "path": "seal-app-signature.log",
+      "bytes": 972,
+      "sha256": "03131ea329b33f2cb4202a31b8546d18bd8383a904f25daff72cea5040b55291"
+    },
+    {
+      "path": "seal-runner-signature.log",
+      "bytes": 971,
+      "sha256": "8ea575401afe32e39e59e381e44c06d72f93cd18edede2659817a135b1479a44"
+    },
+    {
+      "path": "chrome-api28-stock/qualification.json",
+      "bytes": 10637,
+      "sha256": "fc8f2962290b96659eac5a3d0fcaafa730bb30a970c32facd4c76f067a2803cf"
+    },
+    {
+      "path": "chrome-api28-stock-console.log",
+      "bytes": 906,
+      "sha256": "569e00f2df7573ca3c31c6d0a3d35cffddf5a02a9fd52c2fe9f558e8c9724b92"
+    }
+  ]
+}

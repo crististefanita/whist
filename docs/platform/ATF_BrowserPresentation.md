@@ -200,6 +200,8 @@ The trump tile loads a local subset of Noto Sans Symbols 2 containing the four s
 
 The [display matrix](../testing/reporting/ATF_Display.md) defines profiles and normalization. The [paired sanity contract](../testing/components/ATF_TableContinuity.md#paired-sanity-roles) defines the ordered roles and capture budgets.
 
+On one API 28 Android emulator in standard portrait with default text scale, the signed debug APK and Chrome used the same Romanian 1–8–1 final checkpoint. Both languages passed setup, Achievements, Play again and reopening. [Paired standard navigation evidence](../../release/web-navigation-reopen/README.md)
+
 ### Action-label clearance
 
 | Contract | Responsibility |

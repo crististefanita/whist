@@ -8,11 +8,11 @@ This register tracks same-device APK and Chrome acceptance and the checks still 
 
 | ID | Remaining sample | Closure criterion |
 |---|---|---|
-| WEB-07 | Up to two Romanian 1–8–1 hands with four seats, starting from the same APK–Chrome checkpoint. | Compare the last card, collection and adjusted history. Check settings, Achievements, Play again and reopening in RO/EN at normal and enlarged text. |
+| WEB-07 | Up to two Romanian 1–8–1 hands with four seats, starting from the same APK–Chrome checkpoint. | Compare the last card, collection and adjusted history. Extend the checks for settings, Achievements, Play again and reopening to enlarged text in RO/EN. |
 
 ### Paired evidence for WEB-07 on API 28
 
-Qualify the remaining WEB-07 sample on API 28 using the [paired APK and Chrome procedure](../../platform/ATF_BrowserPresentation.md#paired-device-evidence). Retain original captures for the shared checkpoint and report the remaining RO/EN comparisons at normal and enlarged text.
+Qualify the remaining WEB-07 sample on API 28 using the [paired APK and Chrome procedure](../../platform/ATF_BrowserPresentation.md#paired-device-evidence). Retain original captures for the remaining play and history comparisons and for the functional checks with enlarged text in RO/EN.
 
 ## Shared-package adoption
 
