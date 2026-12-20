@@ -1,0 +1,635 @@
+{
+  "armEvidence": {
+    "periodic": {
+      "result": {
+        "exitCode": 0,
+        "elapsedMillis": 284243,
+        "finished": "2026-12-20T17:58:47.176067100Z"
+      },
+      "command": {
+        "launcher": "public Gradle Tooling API BuildLauncher",
+        "installation": "C:\\tools\\gradle\\gradle-9.6.1",
+        "project": "C:\\work\\3\\whist\\rpt03-production-resume\\whist-lab-app\\algorithm-build",
+        "source": "e64122597916a5ff34d57d0a21ff1e7184da7580",
+        "tasks": [
+          ":ai-lab:test",
+          ":game-core:test"
+        ],
+        "arguments": [
+          "--offline",
+          "--no-build-cache",
+          "--console=plain",
+          "--max-workers=1",
+          "--no-parallel",
+          "--project-cache-dir",
+          "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\project-cache",
+          "-I",
+          "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\shared-measure.init.gradle",
+          "-Pwhist.auditOutput=C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report",
+          "-Pwhist.auditSource=e64122597916a5ff34d57d0a21ff1e7184da7580"
+        ],
+        "gradleUser": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\gradle-user",
+        "mode": "periodic",
+        "readOnlyDependencyCache": "C:/work/3/whist/live-temp/roundsix-memory-rag-delivery/full-en-512/gradle-user/caches",
+        "started": "2026-12-20T17:54:01.059010900Z"
+      },
+      "digests": {
+        "command.json": "a8aefc834464cf6fa90c7be4624fb1f79fb79c6ac348fa0780f85b6f73cf19a7",
+        "result.json": "f81143d4c8980bb06f47074ce8a2764ab57d50d57f6843d7b8d03fc4c3331080",
+        "task-progress.tsv": "5d4898460c060b4507d718272615242cad7d054352797417d5c0f2e369e70ff5",
+        "gradle.log": "16a1e16ea5eff3d5bca79ddecb7aba673fdaa8eba74d216de6ba6cd9582aa7ff",
+        "host-memory-before-gradle.json": "b37ad996189823cac86df00cab71e4cfccab905d8e51ef47a9c8252412c2330e"
+      }
+    },
+    "terminal": {
+      "result": {
+        "exitCode": 0,
+        "elapsedMillis": 107767,
+        "finished": "2026-12-20T18:00:39.747432900Z"
+      },
+      "command": {
+        "launcher": "public Gradle Tooling API BuildLauncher",
+        "installation": "C:\\tools\\gradle\\gradle-9.6.1",
+        "project": "C:\\work\\3\\whist\\rpt03-production-resume\\whist-lab-app\\algorithm-build",
+        "source": "e64122597916a5ff34d57d0a21ff1e7184da7580",
+        "tasks": [
+          ":ai-lab:test",
+          ":game-core:test"
+        ],
+        "arguments": [
+          "--offline",
+          "--no-build-cache",
+          "--console=plain",
+          "--max-workers=1",
+          "--no-parallel",
+          "--project-cache-dir",
+          "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\project-cache",
+          "-I",
+          "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\shared-measure.init.gradle",
+          "-Pwhist.auditOutput=C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-terminal\\report",
+          "-Pwhist.auditSource=e64122597916a5ff34d57d0a21ff1e7184da7580"
+        ],
+        "gradleUser": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\gradle-user",
+        "mode": "terminal",
+        "readOnlyDependencyCache": "C:/work/3/whist/live-temp/roundsix-memory-rag-delivery/full-en-512/gradle-user/caches",
+        "started": "2026-12-20T17:58:47.218320400Z"
+      },
+      "digests": {
+        "command.json": "56bd046b54d7ea9153342bce7227a4a365b1b4232ba82e4a148eb6e65d23f12b",
+        "result.json": "2bdbd2ad553011d07da176bb1939284d959ff5c12f9bce1a14fd4d492f7f5fdb",
+        "task-progress.tsv": "6c25998711214de1ef27bb84e171355b858f883232df371f91b795a665b2e3ea",
+        "gradle.log": "c31962c2316c0b87ff36cfbd22d0bd5ebf0477d18c8a91ba25c6f0c8c67edade",
+        "host-memory-before-gradle.json": "10b00c1f519333fbea99d90b40831bdacee48046d7f874c6135d70e9c128677f"
+      }
+    }
+  },
+  "bootstrap": {
+    "comparison": {
+      "observed": "2026-12-20T19:56:31.4838437+02:00",
+      "previous": {
+        "method": "Offline installed Gradle CLI Windows client",
+        "source": "../reconciled-pairs/bootstrap-resume-observation.json",
+        "sourceSha256": "e23f6c774baf811cf1cf1811e66accc8e5fc3551a4fa735c7c7f3d3cd6ef6128",
+        "clientPid": 3764,
+        "daemonPid": 11868,
+        "clientStarted": "2026-12-20T19:30:59+02:00",
+        "daemonStarted": "2026-12-20T19:33:57+02:00",
+        "roundedTimestampDeltaSeconds": 178
+      },
+      "current": {
+        "method": "Public Gradle Tooling API single client for two builds, same installed distribution",
+        "clientPid": 9652,
+        "daemonPid": 6880,
+        "clientStarted": "2026-12-20T19:53:55.1155680+02:00",
+        "daemonStarted": "2026-12-20T19:54:10.6940160+02:00",
+        "deltaSeconds": 15.578448,
+        "armCommand": "arm-periodic/command.json",
+        "armCommandSha256": "a8aefc834464cf6fa90c7be4624fb1f79fb79c6ac348fa0780f85b6f73cf19a7"
+      },
+      "boundary": "Process creation only. These observations do not compare completion time or isolate tooling from host boot timing, read-only prewarm, filesystem cache or other concurrent load."
+    },
+    "comparisonSha256": "2656c475fa9da409995a44532474ae54c84eaa3afcab284a719f6441da366133",
+    "unexpectedHostRebootEvidenceSha256": "eb2a7d9b2cf2849bf079d3259ed699b12e6ca34fc5b98ac6048bdcc61359217d"
+  },
+  "criterion": "RPT-03",
+  "status": "PASS_SCOPED",
+  "sourceBase": "e64122597916a5ff34d57d0a21ff1e7184da7580",
+  "pin": "atf.api:atf-reporting:1.0.0-j35 SHA-256 2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d",
+  "comparison": "Normal JVM Gradle JUnit worker. External instrumentation only. Periodic calls public flush at class end and public close at completion. Terminal suppresses per-class flush through the existing bridge property.",
+  "bounds": [
+    "One pair per actual production profile on one host.",
+    "Heap and browser working-set peaks are observed samples.",
+    "The browser samples the Chromium process tree in a separate fresh offline run while opening real invocation evidence.",
+    "Per-class public flush calls are counted from completed JUnit class owners and the pinned bridge lifecycle. Stage sizes are samples of complete private HTML after an observed flush; filesystem events can coalesce and are not counts of physical writes.",
+    "No conclusion about PNG-heavy production stacks, deployment-wide memory limits or measured differences outside these profiles.",
+    "Core audit inventories reconcile exactly. AI reconciles exactly after the two explicitly labelled same-loader and Set-semantic checks; original reports and raw values are retained."
+  ],
+  "profiles": [
+    {
+      "profile": "ai",
+      "pairs": 1,
+      "exactJUnitOwnerAndOutcomeInventory": true,
+      "exactAuditInventory": false,
+      "aiSemanticReconciliation": {
+        "contractSource": "whist-lab-app/ai-lab/src/test/java/ro/whistlab/coach/IndependentPlayerContractTest.java:30,49-51",
+        "contractSourceSha256": "1a32ebe2f2593cae4dca15fc4c8a74a317f9e9230ff7ab14633a72ad903067c4",
+        "rules": [
+          "Within-worker same-instance assertion on the exact URLClassLoader-labelled comparison",
+          "Exact unique set of declared record fields independent of order on the exact Set-labelled comparison"
+        ],
+        "periodicOriginalRows": {
+          "sameLoaderIdentity": [
+            "assertSame · GradleAssertions.java:59 · IndependentPlayerContractTest.java:30 · The planner must load from its production runtime",
+            "java.net.URLClassLoader@5524cca1",
+            "java.net.URLClassLoader@5524cca1",
+            "✅"
+          ],
+          "unorderedRecordFieldSet": [
+            "assertEquals · GradleAssertions.java:18 · IndependentPlayerContractTest.java:50 · fields must equal Set.of(\"seat\", \"dealer\", \"size\", \"trump\", \"hand\", \"seats\", \"trick\", \"history\", \"turnedCard\", \"streakBonuses\", \"streakBonusPoints\", \"streakPenaltyPoints\")",
+            "[turnedCard, streakPenaltyPoints, streakBonuses, trump, streakBonusPoints, hand, dealer, size, trick, history, seat, seats]",
+            "[seat, turnedCard, trump, size, dealer, streakPenaltyPoints, trick, history, streakBonusPoints, seats, streakBonuses, hand]",
+            "✅"
+          ]
+        },
+        "terminalOriginalRows": {
+          "sameLoaderIdentity": [
+            "assertSame · GradleAssertions.java:59 · IndependentPlayerContractTest.java:30 · The planner must load from its production runtime",
+            "java.net.URLClassLoader@273444fe",
+            "java.net.URLClassLoader@273444fe",
+            "✅"
+          ],
+          "unorderedRecordFieldSet": [
+            "assertEquals · GradleAssertions.java:18 · IndependentPlayerContractTest.java:50 · fields must equal Set.of(\"seat\", \"dealer\", \"size\", \"trump\", \"hand\", \"seats\", \"trick\", \"history\", \"turnedCard\", \"streakBonuses\", \"streakBonusPoints\", \"streakPenaltyPoints\")",
+            "[dealer, size, trick, history, seat, seats, turnedCard, streakPenaltyPoints, streakBonuses, trump, streakBonusPoints, hand]",
+            "[seat, turnedCard, trump, size, dealer, streakPenaltyPoints, trick, history, streakBonusPoints, seats, streakBonuses, hand]",
+            "✅"
+          ]
+        },
+        "rejectedNegativeControls": [
+          "different-loader-identities",
+          "wrong-loader-type",
+          "wrong-set-member",
+          "missing-set-member",
+          "duplicate-set-member",
+          "changed-verdict"
+        ],
+        "allOtherAuditValuesAndBrowserObservationsExact": true
+      },
+      "periodic": {
+        "source": "trial-ai-1-periodic",
+        "mode": "periodic",
+        "task": ":ai-lab:test",
+        "workerPid": 4688,
+        "report": {
+          "bytes": 2716662,
+          "sha256": "c43e3d7729f7f3e1c5827b4aafa5c6301dc09a49b7836f1f3b85bb56f6374c80"
+        },
+        "invocations": 11,
+        "ownerClasses": 1,
+        "comparisonRows": 122,
+        "originalCapturedValues": 45,
+        "ownedInlinePngs": 0,
+        "observationsOpened": 3,
+        "observedHeap": {
+          "workerCap": "128m",
+          "sampledRenderPeakMiB": 43.3,
+          "sampledClosePeakMiB": 43.3,
+          "sampledCompositionPeakMiB": 43.1,
+          "sampledVerificationPeakMiB": 55.4,
+          "sampledFlushPeakMiB": 43.1,
+          "intervalsMs": 158,
+          "activeSamples": 138
+        },
+        "browser": {
+          "hostMemoryBefore": {
+            "measuredAt": "2026-12-20T20:02:44.2230828+02:00",
+            "freePhysicalKiB": 3702940,
+            "totalVisibleKiB": 9392004
+          },
+          "browserVersion": "131.0.6778.33",
+          "offline": true,
+          "nonLocalRequests": 0,
+          "javascriptErrors": 0,
+          "baselinePeakMiB": 157.1,
+          "navigationPeakMiB": 310.6,
+          "largestNavigationSamplingGapMs": 647,
+          "samples": 78
+        },
+        "writes": {
+          "perClassPublicFlushCalls": 1,
+          "terminalPublicCloseCalls": 1,
+          "sampledCompleteFlushStages": [
+            {
+              "startEpochMillis": 1797789406357,
+              "endEpochMillis": 1797789406692,
+              "bytes": 317249,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-11159838524898793931\\whist-algorithm-ai-lab-test.html"
+            }
+          ],
+          "sampledCompleteFlushStageBytes": 317249,
+          "observedFilesystemEvents": 12,
+          "uniqueObservedPaths": [
+            "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-11159838524898793931\\whist-algorithm-ai-lab-test.html",
+            "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\whist-algorithm-ai-lab-test.html"
+          ],
+          "publishedBytes": 2716662
+        },
+        "evidence": {
+          "command.json": "a8aefc834464cf6fa90c7be4624fb1f79fb79c6ac348fa0780f85b6f73cf19a7",
+          "task-progress.tsv": "5d4898460c060b4507d718272615242cad7d054352797417d5c0f2e369e70ff5",
+          "completed-worker-evidence.json": "ea0b82f2babbff8ecf85f7de03193760bfd3f9a736e890bf6181224b15b6909d",
+          "task.json": "d8984508103cca6e7d02b6029ce1cf180100c8f92e38052c8656ee6044794426",
+          "gradle.log": "16a1e16ea5eff3d5bca79ddecb7aba673fdaa8eba74d216de6ba6cd9582aa7ff",
+          "file-events.tsv": "f12c39b3fa21b8e41d2ea89906fc891970880607c594ff004df666248755d38f",
+          "flush-stages.tsv": "fcc392e2c5fc6fbe960b400b5a20743514ba3cc2d560e3c91c60a52c259c62fb",
+          "publication-observed.txt": "1db6cb5d7c6a6a4b1b3017ab57732352f3d8080fb08a4feb0d1d1d1c1d28fbed",
+          "inspection.json": "ec24bd17049b9f99e8e4612be7b2255f05b7349e97df7039d6f5bdb0ef56c412",
+          "heap.csv": "db4b34e625cd279556f64c52cddb87d3b1eadbba5bcb23b5bf60efe71566802a",
+          "browser/navigation.json": "274846e2adaf72e3e57e9b3c9f03e9a69306e283c4596448c93f2a17fb0c6cf0",
+          "browser/windows-memory.csv": "a594df731d4126d078110eee1af75952ee259d49b9188a5fc4530697da16af90",
+          "browser/events.csv": "025318eeedba600988596436ac990ed49ccb6102cbcd277ff14a66b359a7d2bd",
+          "host-memory-before-browser.json": "0c3a15d5111bec635c03cb2d2951d3dd7b6b5c54d96656344126eaa461db6ba4"
+        }
+      },
+      "terminal": {
+        "source": "trial-ai-1-terminal",
+        "mode": "terminal",
+        "task": ":ai-lab:test",
+        "workerPid": 13156,
+        "report": {
+          "bytes": 2716660,
+          "sha256": "89eca775599cf81666365c12800d376659784adadb537eb6b7b88fb6a0934897"
+        },
+        "invocations": 11,
+        "ownerClasses": 1,
+        "comparisonRows": 122,
+        "originalCapturedValues": 45,
+        "ownedInlinePngs": 0,
+        "observationsOpened": 3,
+        "observedHeap": {
+          "workerCap": "128m",
+          "sampledRenderPeakMiB": 43.1,
+          "sampledClosePeakMiB": 43.1,
+          "sampledCompositionPeakMiB": 42,
+          "sampledVerificationPeakMiB": 38.3,
+          "sampledFlushPeakMiB": null,
+          "intervalsMs": 477,
+          "activeSamples": 133
+        },
+        "browser": {
+          "hostMemoryBefore": {
+            "measuredAt": "2026-12-20T20:03:18.5259450+02:00",
+            "freePhysicalKiB": 3691024,
+            "totalVisibleKiB": 9392004
+          },
+          "browserVersion": "131.0.6778.33",
+          "offline": true,
+          "nonLocalRequests": 0,
+          "javascriptErrors": 0,
+          "baselinePeakMiB": 242.6,
+          "navigationPeakMiB": 419.9,
+          "largestNavigationSamplingGapMs": 695,
+          "samples": 71
+        },
+        "writes": {
+          "perClassPublicFlushCalls": 0,
+          "terminalPublicCloseCalls": 1,
+          "sampledCompleteFlushStages": [],
+          "sampledCompleteFlushStageBytes": 0,
+          "observedFilesystemEvents": 6,
+          "uniqueObservedPaths": [
+            "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-terminal\\report\\.atf-extent-session-15408104088796060850\\whist-algorithm-ai-lab-test.html",
+            "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-terminal\\report\\whist-algorithm-ai-lab-test.html"
+          ],
+          "publishedBytes": 2716660
+        },
+        "evidence": {
+          "command.json": "56bd046b54d7ea9153342bce7227a4a365b1b4232ba82e4a148eb6e65d23f12b",
+          "task-progress.tsv": "6c25998711214de1ef27bb84e171355b858f883232df371f91b795a665b2e3ea",
+          "completed-worker-evidence.json": "0b4d0f7e7351808a6d69f7218773ffe4d7faaf616618444efb395f142ad7e303",
+          "task.json": "f74cbb0ac7b7a326ab44a005d46b5c0949e4e64cb00f62fb0995bbb0402d4721",
+          "gradle.log": "c31962c2316c0b87ff36cfbd22d0bd5ebf0477d18c8a91ba25c6f0c8c67edade",
+          "file-events.tsv": "15f323756b4f6329d4d709701d15a5ba38a516a211415f93489e511ef94f3b94",
+          "flush-stages.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "publication-observed.txt": "cadf96b3a74740be6db874729d846341fe8ec7e0b5b86fe5cea7cce999ca9464",
+          "inspection.json": "a3bd647c4f313bbeb50c13dfd65804ba8dfc2d5fe3735fae92573054be3c54bb",
+          "heap.csv": "6fb7674c8a44bb5b585a2ff09aa17fab4a41fca59b212de66525d7f82b72d841",
+          "browser/navigation.json": "45c371f96fc3e6a5d1f8f5d9d2b6a3ae44e27da55345f3e60967a71b4614f57b",
+          "browser/windows-memory.csv": "aba628c8ee89fcccf8a43b9797b04339314698744b0390f2f34c2ebd03f9ea56",
+          "browser/events.csv": "46b796cb3c80a77c56b57bb439ba049066dd6feb8dd5313efda4168a9e13e6cf",
+          "host-memory-before-browser.json": "7b171d7a34f5b2c7b0970861f77f7336ad11907fccb688815fc9ec7fe8d833e5"
+        }
+      }
+    },
+    {
+      "profile": "game",
+      "pairs": 1,
+      "exactJUnitOwnerAndOutcomeInventory": true,
+      "exactAuditInventory": true,
+      "periodic": {
+        "source": "trial-game-1-periodic",
+        "mode": "periodic",
+        "task": ":game-core:test",
+        "workerPid": 3840,
+        "report": {
+          "bytes": 7946828,
+          "sha256": "91359ae41e8dadd01e6fec81c525f12c8ecabed9dcd438abf4f6e6f94a3e2bd1"
+        },
+        "invocations": 51,
+        "ownerClasses": 6,
+        "comparisonRows": 5663,
+        "originalCapturedValues": 571,
+        "ownedInlinePngs": 0,
+        "observationsOpened": 3,
+        "observedHeap": {
+          "workerCap": "1024m",
+          "sampledRenderPeakMiB": 197.5,
+          "sampledClosePeakMiB": 150.6,
+          "sampledCompositionPeakMiB": 179.5,
+          "sampledVerificationPeakMiB": 205.4,
+          "sampledFlushPeakMiB": 197.5,
+          "intervalsMs": 1130,
+          "activeSamples": 326
+        },
+        "browser": {
+          "hostMemoryBefore": {
+            "measuredAt": "2026-12-20T20:03:51.1140679+02:00",
+            "freePhysicalKiB": 3777100,
+            "totalVisibleKiB": 9392004
+          },
+          "browserVersion": "131.0.6778.33",
+          "offline": true,
+          "nonLocalRequests": 0,
+          "javascriptErrors": 0,
+          "baselinePeakMiB": 154.3,
+          "navigationPeakMiB": 870.3,
+          "largestNavigationSamplingGapMs": 652,
+          "samples": 353
+        },
+        "writes": {
+          "perClassPublicFlushCalls": 6,
+          "terminalPublicCloseCalls": 1,
+          "sampledCompleteFlushStages": [
+            {
+              "startEpochMillis": 1797789466598,
+              "endEpochMillis": 1797789469554,
+              "bytes": 74216,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            },
+            {
+              "startEpochMillis": 1797789471563,
+              "endEpochMillis": 1797789471876,
+              "bytes": 74216,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            },
+            {
+              "startEpochMillis": 1797789471924,
+              "endEpochMillis": 1797789472313,
+              "bytes": 228515,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            },
+            {
+              "startEpochMillis": 1797789477252,
+              "endEpochMillis": 1797789477592,
+              "bytes": 487161,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            },
+            {
+              "startEpochMillis": 1797789498709,
+              "endEpochMillis": 1797789498980,
+              "bytes": 487161,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            },
+            {
+              "startEpochMillis": 1797789499250,
+              "endEpochMillis": 1797789499279,
+              "bytes": 487161,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            },
+            {
+              "startEpochMillis": 1797789499394,
+              "endEpochMillis": 1797789499587,
+              "bytes": 5248289,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            },
+            {
+              "startEpochMillis": 1797789499916,
+              "endEpochMillis": 1797789500222,
+              "bytes": 5248289,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            },
+            {
+              "startEpochMillis": 1797789500301,
+              "endEpochMillis": 1797789500386,
+              "bytes": 5248289,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            },
+            {
+              "startEpochMillis": 1797789500507,
+              "endEpochMillis": 1797789500815,
+              "bytes": 5428809,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            },
+            {
+              "startEpochMillis": 1797789501245,
+              "endEpochMillis": 1797789501561,
+              "bytes": 5428809,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            },
+            {
+              "startEpochMillis": 1797789501663,
+              "endEpochMillis": 1797789502637,
+              "bytes": 5547414,
+              "stage": "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html"
+            }
+          ],
+          "sampledCompleteFlushStageBytes": 33988329,
+          "observedFilesystemEvents": 55,
+          "uniqueObservedPaths": [
+            "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\.atf-extent-session-1943393085019545099\\whist-algorithm-game-core-test.html",
+            "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-periodic\\report\\whist-algorithm-game-core-test.html"
+          ],
+          "publishedBytes": 7946828
+        },
+        "evidence": {
+          "command.json": "a8aefc834464cf6fa90c7be4624fb1f79fb79c6ac348fa0780f85b6f73cf19a7",
+          "task-progress.tsv": "5d4898460c060b4507d718272615242cad7d054352797417d5c0f2e369e70ff5",
+          "completed-worker-evidence.json": "a18772c81d18a6b6d31039cd7a220e2256e93bbca64940cc392adedac82ba534",
+          "task.json": "ccdb7c1d6b1f8ad26893a0ff0cfad8692d80b8d4c7623f93ed09d81695e039e6",
+          "gradle.log": "16a1e16ea5eff3d5bca79ddecb7aba673fdaa8eba74d216de6ba6cd9582aa7ff",
+          "file-events.tsv": "b7adc91b65acccfdc5c596ee78b86b13ea74aa7fea053883e83949da325c8b7c",
+          "flush-stages.tsv": "90a2164745b6938d78cc8b4eef84ecadeadd4000543a51aa8e59c8d54ad22400",
+          "publication-observed.txt": "9101841545b3e40b836c35976ea0e595581ea445c64837e657b4baf023378021",
+          "inspection.json": "38cbdeae72d41863bad26afd4955af5d8429cccdf08b970115e698ad1dbf110a",
+          "heap.csv": "b5c99958e8073d550f6fae58c1269b737642d422c1ac17c952f83e6589c6c5de",
+          "browser/navigation.json": "20246b35674dcaae7136835dc28c95ab45f2f4fc52cb463f1ff20532468545e2",
+          "browser/windows-memory.csv": "646ac757950b01d265163a381f57b20da67cf7111e8c39c5ad7cba26b0d800ac",
+          "browser/events.csv": "520df25e72fa335f09dbc55651904a9a7989437093f30d20d79cf053633f5f19",
+          "host-memory-before-browser.json": "b2754848b82fc563956a39472d267f28c626c81c921bd357ac1d70f7693b5a3a"
+        }
+      },
+      "terminal": {
+        "source": "trial-game-1-terminal",
+        "mode": "terminal",
+        "task": ":game-core:test",
+        "workerPid": 1628,
+        "report": {
+          "bytes": 7946828,
+          "sha256": "589df77495eeca03e24aefa830ab8646c4a79214f80a0b5274bca3e7742db1c3"
+        },
+        "invocations": 51,
+        "ownerClasses": 6,
+        "comparisonRows": 5663,
+        "originalCapturedValues": 571,
+        "ownedInlinePngs": 0,
+        "observationsOpened": 3,
+        "observedHeap": {
+          "workerCap": "1024m",
+          "sampledRenderPeakMiB": 180.6,
+          "sampledClosePeakMiB": 180.6,
+          "sampledCompositionPeakMiB": 160.7,
+          "sampledVerificationPeakMiB": 201.8,
+          "sampledFlushPeakMiB": null,
+          "intervalsMs": 475,
+          "activeSamples": 262
+        },
+        "browser": {
+          "hostMemoryBefore": {
+            "measuredAt": "2026-12-20T20:04:48.1973873+02:00",
+            "freePhysicalKiB": 4253232,
+            "totalVisibleKiB": 9392004
+          },
+          "browserVersion": "131.0.6778.33",
+          "offline": true,
+          "nonLocalRequests": 0,
+          "javascriptErrors": 0,
+          "baselinePeakMiB": 160.5,
+          "navigationPeakMiB": 866.7,
+          "largestNavigationSamplingGapMs": 383,
+          "samples": 305
+        },
+        "writes": {
+          "perClassPublicFlushCalls": 0,
+          "terminalPublicCloseCalls": 1,
+          "sampledCompleteFlushStages": [],
+          "sampledCompleteFlushStageBytes": 0,
+          "observedFilesystemEvents": 6,
+          "uniqueObservedPaths": [
+            "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-terminal\\report\\.atf-extent-session-5428048364090401792\\whist-algorithm-game-core-test.html",
+            "C:\\work\\3\\whist\\live-temp\\rpt03-production-resume\\tooling-pairs\\arm-terminal\\report\\whist-algorithm-game-core-test.html"
+          ],
+          "publishedBytes": 7946828
+        },
+        "evidence": {
+          "command.json": "56bd046b54d7ea9153342bce7227a4a365b1b4232ba82e4a148eb6e65d23f12b",
+          "task-progress.tsv": "6c25998711214de1ef27bb84e171355b858f883232df371f91b795a665b2e3ea",
+          "completed-worker-evidence.json": "6d884d6d4c78574da4fdeede440194b8442dc0bc8a3a205b6637fde99c0646e9",
+          "task.json": "bcfa4b3e353c841bcdce60c7fa941b98e2f0dc5f63c5b2533429235bb1fa599c",
+          "gradle.log": "c31962c2316c0b87ff36cfbd22d0bd5ebf0477d18c8a91ba25c6f0c8c67edade",
+          "file-events.tsv": "488715f679ad1062729c863a7ba30eb9f743e418aaf3dd0b9aa3b11c26a0ceb6",
+          "flush-stages.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "publication-observed.txt": "d0d7ae92282e53258faebe86a32d482c6fcf39492ec338b92a8629c9739606fa",
+          "inspection.json": "3e03c1349b0eca5344351b1791b46aa5781cfba401595821800abc83d6edd90e",
+          "heap.csv": "64acad6c3b746819db27541c9441e7e56f2cb69e29c474931891ad8115a8ae8e",
+          "browser/navigation.json": "bd5d72eae284590a154aa25b4da9da931c2ad2a7bcb68986b9d52d6360dfbe20",
+          "browser/windows-memory.csv": "4dc2d540af5dfd1418b8e95bb7059f82f82e69ae9a372df4167699b6d93d5acc",
+          "browser/events.csv": "859a380e36390cc8dc2c289f091b727cba782942df6f499b4ccc693edc1a2866",
+          "host-memory-before-browser.json": "660b044b6a1d2ade71c7ae9c0195ebf033ddea74e2c2934b00971daa43190703"
+        }
+      }
+    }
+  ],
+  "rawReceiptSha256": "9900df116ea96725df803cd62c99d337b8ad1dd159d1d2cf24a093c2292849a2",
+  "qualifiedEditionInputs": {
+    "source": {
+      "en": "e64122597916a5ff34d57d0a21ff1e7184da7580",
+      "ro": "321f222de592d8fc7fc1725512a4102ebfa78aef"
+    },
+    "scopedRoots": [
+      "whist-lab-app/algorithm-build",
+      "whist-lab-app/game-core",
+      "whist-lab-app/ai-lab",
+      "whist-lab-app/test-audit",
+      "lib"
+    ],
+    "runtimeDifferences": [],
+    "markdownDifferences": [
+      "lib/README.Console.md",
+      "lib/README.Core.md",
+      "lib/README.Governance.md",
+      "lib/README.Mock.md",
+      "lib/README.Reporting.md",
+      "lib/README.TestKit.md",
+      "lib/README.md",
+      "whist-lab-app/ai-lab/README.md",
+      "whist-lab-app/ai-lab/experiments/bid-models/README.md",
+      "whist-lab-app/ai-lab/experiments/round12-rejected-information/README.md",
+      "whist-lab-app/ai-lab/experiments/round5-rejected-bid-prior/README.md",
+      "whist-lab-app/ai-lab/src/test/README.md",
+      "whist-lab-app/ai-lab/tools/README.md",
+      "whist-lab-app/algorithm-build/README.md",
+      "whist-lab-app/game-core/README.md",
+      "whist-lab-app/game-core/src/test/README.md",
+      "whist-lab-app/test-audit/README.md",
+      "whist-lab-app/test-audit/src/test/README.md",
+      "whist-lab-app/test-audit/src/testFixtures/README.md"
+    ]
+  },
+  "bootstrapOperatorEvidence": {
+    "installedDistributionProbe": {
+      "result": "DONE jars=341 elapsedMs=150362.3 slowestMs=10189.2 slowest=plugins\\gradle-test-kit-9.6.1.jar",
+      "sha256": "81afb4dcb50d45b142896a1a7ef5f2907036cbfbffa8d5ec88a6b04a231e39d7",
+      "lineCount": 683,
+      "observed": "Java ZipFile opens of the installed Gradle distribution, read-only, before the resumed Gradle task run. Root cause of host I/O latency undetermined."
+    },
+    "postRebootProbe": {
+      "log": "gradle-zip-inventory-after-reboots.log",
+      "sha256": "0fc11002f5b2baaba754c0e3ffc83b19dc4a04fa05f62608e132ae6237ab0392",
+      "result": "DONE jars=341 elapsedMs=227608.0 slowestMs=13383.1 slowest=gradle-process-services-base-9.6.1.jar"
+    },
+    "hostRestarts": {
+      "timeZone": "UTC",
+      "bootsObserved": [
+        "2026-12-20T17:26:45Z",
+        "2026-12-20T17:40:44Z",
+        "2026-12-20T17:42:59Z"
+      ],
+      "eventIds": [
+        41,
+        6005,
+        6008
+      ],
+      "source": "Windows System log / Kernel-Power / Hyper-V-Hypervisor / EventLog",
+      "causality": "Unexpected host restarts recorded. Cause not assigned.",
+      "freshPhysicalMemoryMiB": {
+        "free": 5405,
+        "total": 9172
+      },
+      "resourceControl": "Run targeted Maven qualification before next heavy Gradle measurement. Keep evidence for interrupted builds."
+    },
+    "bootComparison": {
+      "observed": "2026-12-20T19:56:31.4838437+02:00",
+      "previous": {
+        "method": "Offline installed Gradle CLI Windows client",
+        "source": "../reconciled-pairs/bootstrap-resume-observation.json",
+        "sourceSha256": "e23f6c774baf811cf1cf1811e66accc8e5fc3551a4fa735c7c7f3d3cd6ef6128",
+        "clientPid": 3764,
+        "daemonPid": 11868,
+        "clientStarted": "2026-12-20T19:30:59+02:00",
+        "daemonStarted": "2026-12-20T19:33:57+02:00",
+        "roundedTimestampDeltaSeconds": 178
+      },
+      "current": {
+        "method": "Public Gradle Tooling API single client for two builds, same installed distribution",
+        "clientPid": 9652,
+        "daemonPid": 6880,
+        "clientStarted": "2026-12-20T19:53:55.1155680+02:00",
+        "daemonStarted": "2026-12-20T19:54:10.6940160+02:00",
+        "deltaSeconds": 15.578448,
+        "armCommand": "arm-periodic/command.json",
+        "armCommandSha256": "a8aefc834464cf6fa90c7be4624fb1f79fb79c6ac348fa0780f85b6f73cf19a7"
+      },
+      "boundary": "Process creation only. These observations do not compare completion time or isolate tooling from host boot timing, read-only prewarm, filesystem cache or other concurrent load."
+    }
+  }
+}

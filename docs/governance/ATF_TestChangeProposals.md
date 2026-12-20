@@ -1558,7 +1558,7 @@ testChanges:
 
 ## Raportare
 
-[Feedback pentru raportare](../feedback/ATF_Reporting.md)
+[Calificarea resurselor de raportare](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope)
 
 <details>
 <summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
@@ -1638,7 +1638,7 @@ testChanges:
 
 ## Infrastructura locală de testare
 
-[Execuția calificării](../testing/execution/ATF_QualificationExecution.md) · [Responsabilitatea testelor adaptorului Android](../testing/ATF_Android.md#suprafețe-testate) · [Feedback pentru raportare](../feedback/ATF_Reporting.md)
+[Execuția calificării](../testing/execution/ATF_QualificationExecution.md) · [Responsabilitatea testelor adaptorului Android](../testing/ATF_Android.md#suprafețe-testate) · [Calificarea resurselor de raportare](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope)
 
 <details>
 <summary><strong>Declarații de test legate de bazele revizuite</strong></summary>

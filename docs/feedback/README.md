@@ -10,7 +10,6 @@ Priorități deschise și criterii de închidere. [Dosarul versiunii curente](..
 |---|---|
 | [Jucători AI](ATF_Ai.md) | Inferența Hard, calibrarea pe date observate, progresul strategic și transferul la al doilea adaptor. |
 | [Platforme și interfață comună](platform/README.md) | Calificare pe Android și în browser, cu criterii pentru componentele comune. |
-| [Raportare](ATF_Reporting.md) | Memoria la randare și navigare pentru profiluri reprezentative de producție. |
 | [Guvernanță](ATF_Governance.md) | Adoptarea LangGraph și acceptanța livrării. |
 | [Realizări Whist](ATF_Achievements.md) | Calibrarea cu jucători umani. |
 
@@ -24,7 +23,6 @@ Tabelul ordonează criteriile de acceptanță după scor. Criteriile iOS sunt am
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Compară ultima carte, colectarea și istoricul cu ajustări, de la același checkpoint APK–Chrome. Verifică setările, Realizările, Joacă din nou și redeschiderea în RO/EN cu text normal și mărit. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
 | AI-01 | P1 | 91 | Calibrează estimările Hard pe poziții observate independent și verifică separat progresul strategic. [Registru](ATF_Ai.md#lacune-și-limite-de-calificare) |
-| RPT-03 | P1 | 90 | Califică reducerea scrierilor integrale în fluxurile acceptate ale bibliotecii și verifică impactul asupra memoriei pe profiluri reprezentative de producție. [Registru](ATF_Reporting.md#rpt-bounded-report-heap--finalizare-sigură-pentru-suite-mari) |
 | WEB-16 | P1 | 90 | Califică dimensionarea nativă și continuitatea APK–Chrome pe același Android, cu diagnosticele vizibile ale widgeturilor. [Registru](platform/ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](platform/ATF_Android.md#acceptanță-nativă-android-17) |
 | UI-01 | P1 | 86 | Califică anteturile, chenarele, notificările și numele Unicode rămase în APK-urile consumatoare. [Registru](platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |

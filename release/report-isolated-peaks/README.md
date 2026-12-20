@@ -21,7 +21,7 @@ Ambele variante au păstrat aceiași proprietari, aceleași verdicte și acelea�
 
 Intervalele de memorie rezidentă ale browserului se suprapun. Cel mai mare interval între eșantioanele Windows a fost de 1,116 s.
 
-Calificarea rămasă pentru producție figurează în [RPT-03](../../docs/feedback/ATF_Reporting.md).
+Cele două profiluri Gradle din producție au măsurători separate. [Calificarea rapoartelor de producție](../report-production-peaks/README.md)
 
 - [Recipisa de calificare](evidence/qualification.json)
 - [Contractul de resurse pentru raportare](../../docs/testing/reporting/ATF_Presentation.md#consumer-resource-envelope)

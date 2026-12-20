@@ -46,7 +46,7 @@ LIB -->|produce| HTML["HTML autonom"]
 
 | Mecanism | Contract responsabil |
 |---|---|
-| Selecție, grupare și navigare | [Politica prezentării](ATF_Presentation.md) |
+| Selecție, grupare și navigare | [Politica prezentării](ATF_Presentation.md) · [Calificarea resurselor](ATF_Presentation.md#consumer-resource-envelope) |
 | Acțiuni, comparații și imagini | [Contractul Android](ATF_Android.md) |
 | Execuție originală și republicare | [Măsurarea timpilor](ATF_PhaseTiming.md) |
 | Înregistrare și acceptare pe scop | [Predarea rezultatelor](ATF_Handoff.md) |

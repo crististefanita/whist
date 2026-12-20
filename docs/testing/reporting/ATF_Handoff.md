@@ -115,4 +115,4 @@ Pentru exportul Extent opțional, transmiteți `-Datf.game.report.presentation=c
 | [WhistExtentFeedback](../../../atf-test-android/src/main/java/atf/android/whist/evidence/WhistExtentFeedback.java) | Actualizează indexul extern de navigare după audit. Acceptarea rezultă din înregistrarea scopului și pointerul său. |
 | [Componentele predării](../../../atf-test-android/tools/test_whist_ui_handoff.py) | Verifică importul imuabil și pointerul de acceptare după un eșec ulterior sau după republicarea unei rulări mai vechi. |
 
-[Arhitectura publicării](README.md) · [Contractul Android](ATF_Android.md) · [Criterii pentru predare](../../feedback/ATF_Reporting.md)
+[Arhitectura publicării](README.md) · [Contractul Android](ATF_Android.md) · [Calificarea resurselor de raportare](ATF_Presentation.md#consumer-resource-envelope)
