@@ -87,7 +87,8 @@ public final class GradleAuditBridgeComponentTest extends GradleAuditedTest {
         assertTrue("The earlier publication is valid", JUnitCore.runClasses(BridgeCases.Passing.class).wasSuccessful());
         GradleReport.closeCurrent();
         var digest = java.security.MessageDigest.getInstance("SHA-256");
-        byte[] before = digest.digest(java.nio.file.Files.readAllBytes(report));
+        var hex = java.util.HexFormat.of();
+        String before = hex.formatHex(digest.digest(java.nio.file.Files.readAllBytes(report)));
         String property = "atf.gradle.audit.finalReportOnly";
         String previous = System.getProperty(property);
         String completion = "atf.gradle.audit.workerReceipt";
@@ -104,7 +105,8 @@ public final class GradleAuditBridgeComponentTest extends GradleAuditedTest {
             }
             assertThrows(RuntimeException.class, GradleReport::closeCurrent);
             assertFalse("A failed final render does not acknowledge the worker", java.nio.file.Files.exists(receipt));
-            assertArrayEquals("The earlier HTML is still intact", before, digest.digest(java.nio.file.Files.readAllBytes(report)));
+            assertEquals("The earlier HTML is still intact", before,
+                    hex.formatHex(digest.digest(java.nio.file.Files.readAllBytes(report))));
         } finally {
             set(property, previous);
             set(completion, previousCompletion);
