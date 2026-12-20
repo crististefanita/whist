@@ -126,6 +126,18 @@ public final class GradleReport {
 
     public static void close() { GradlePublication.run(() -> { try { for (var entry : RUNS.entrySet()) finish(entry.getKey(), entry.getValue()); } finally { RUNS.clear(); } }); }
 
+    private static void recordWorkerCompletion(Path file) {
+        String configured = System.getProperty("atf.gradle.audit.workerReceipt", "");
+        if (configured.isBlank() || !file.equals(path())) return;
+        Path receipt = Path.of(configured);
+        try {
+            java.nio.file.Files.createDirectories(receipt.getParent());
+            java.nio.file.Files.createFile(receipt);
+        } catch (java.io.IOException error) {
+            throw new java.io.UncheckedIOException(error);
+        }
+    }
+
     private static void finish(Path file, State run) {
         var started = java.time.Instant.now();
         long ticks = System.nanoTime();
@@ -138,6 +150,7 @@ public final class GradleReport {
         }
         try { recordTiming(file, started, ticks, "PASS"); }
         catch (java.io.IOException failure) { throw new java.io.UncheckedIOException(failure); }
+        recordWorkerCompletion(file);
     }
 
     private static void recordTiming(Path file, java.time.Instant started, long ticks, String status) throws java.io.IOException {

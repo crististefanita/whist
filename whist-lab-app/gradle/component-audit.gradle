@@ -22,8 +22,11 @@ subprojects { owner ->
                 systemProperty 'atf.gradle.audit.catalog', new File(rootProject.project(':test-audit').projectDir.parentFile.parentFile, 'config/gradle-audit-collections.properties').absolutePath
                 systemProperty 'atf.gradle.audit.source', providers.gradleProperty('whist.auditSource').getOrElse('Local workspace; source identity not supplied')
                 // This task publishes one complete report. Checkpoint runs keep their class snapshots.
-                if (testTask.path == ':game-core:test' && !checkpoint) {
+                def finalReportOnly = testTask.path == ':game-core:test' && !checkpoint
+                def workerReceipt = owner.layout.buildDirectory.file("component-verification/${testTask.name}.worker-complete")
+                if (finalReportOnly) {
                     systemProperty 'atf.gradle.audit.finalReportOnly', 'true'
+                    systemProperty 'atf.gradle.audit.workerReceipt', workerReceipt.get().asFile.absolutePath
                 }
                 reports.html.required = false
                 reports.junitXml.required = true // Temporary independent oracle; not a second final report.
@@ -32,9 +35,17 @@ subprojects { owner ->
                 outputs.file(verification)
                 doFirst {
                     verification.get().asFile.delete()
+                    if (finalReportOnly) java.nio.file.Files.deleteIfExists(workerReceipt.get().asFile.toPath())
                     if (checkpoint) report.parentFile.mkdirs()
                 }
                 doLast {
+                    if (finalReportOnly) {
+                        def receipt = workerReceipt.get().asFile.toPath()
+                        if (!java.nio.file.Files.isRegularFile(receipt)) {
+                            throw new GradleException("The test worker did not finish and inspect the current component report: ${report}")
+                        }
+                        java.nio.file.Files.delete(receipt)
+                    }
                     def execution = owner.providers.exec {
                         ignoreExitValue = true
                         def verifier = [new File(System.getProperty('java.home'), 'bin/java').absolutePath,
