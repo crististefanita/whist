@@ -25,6 +25,8 @@ subprojects { owner ->
                 def finalReportOnly = testTask.path == ':game-core:test' && !checkpoint
                 def workerReceipt = owner.layout.buildDirectory.file("component-verification/${testTask.name}.worker-complete")
                 if (finalReportOnly) {
+                    // The single complete Extent render retains the full scenario model and text.
+                    maxHeapSize = '1024m'
                     systemProperty 'atf.gradle.audit.finalReportOnly', 'true'
                     systemProperty 'atf.gradle.audit.workerReceipt', workerReceipt.get().asFile.absolutePath
                 }
