@@ -92,6 +92,8 @@ flowchart LR
 
 [Contractul auditului detașat](ATF_Audit.md)
 
+O probă offline a evaluat referințele interne pentru corpurile de raport identice octet cu octet, verificând proprietarii și valorile originale. [Dovezile referințelor în raportul detașat](../../../release/report-body-references/README.md)
+
 ## Citirea rezultatelor consemnate
 
 | Arhivă | Scop verificat | Unde se verifică |

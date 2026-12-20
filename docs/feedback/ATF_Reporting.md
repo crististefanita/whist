@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Califică vârfurile izolate ale bibliotecii, conținutul repetat și costul rotației rapoartelor. [Contractele de raportare și publicare](../testing/reporting/README.md)
+Califică vârfurile izolate ale bibliotecii și conținutul repetat. [Contractele de raportare și publicare](../testing/reporting/README.md)
 
 ## RPT-BOUNDED-REPORT-HEAP — finalizare sigură pentru suite mari
 
@@ -19,15 +19,8 @@ Califică vârfurile izolate ale bibliotecii, conținutul repetat și costul rot
 **P2 · compactarea HTML-ului de componentă fără reducerea dovezilor.** Payload-urile identice pot crește dimensiunea și timpul de navigare al raportului. Profilarea exactă aparține dosarului extern al execuției; criteriul urmărește mecanismul de compactare și păstrarea auditabilității. Capabilitățile reutilizabile urmează [rutarea comună](README.md#responsabilitatea-schimbării).
 
 - [ ] Profilul compact trebuie să păstreze fiecare owner, comparație, verdict și corp integral accesibil offline în același HTML. Nu eliminați valori și nu mutați conținutul în ZIP, JSON ori fișiere externe.
-- [ ] Evaluați referințe interne content-addressed pentru corpuri byte-identice repetate. Fiecare invocare trebuie să afișeze conținutul integral corect; conținutul poate fi stocat o singură dată în HTML autonom.
 - [ ] Păstrați capturile PNG inline Base64 și navigarea către checkpoint-ul original; optimizarea textului nu trebuie să altereze identitatea capturii sau asocierea ownerului.
 - [ ] Expuneți un sumar de dimensiune pe categorie și o opțiune de prezentare configurabilă. Preview-ul se poate scurta, dar corpul integral și criteriul PASS/FAIL rămân verificabile.
 - [ ] Calificați HTML-ul singur într-un director gol, cu payload-uri repetate, lungi, diferite și Base64. Confruntați byte-for-byte fiecare valoare vizibilă și verificați hash-ul raportului final.
 
 Măsurarea justifică investigarea reducerii redundanței; nu dovedește că toate corpuri similare au același sens. Referințele se pot unifica numai pentru payload-uri identice, iar verdictul nu poate depinde de modul compact.
-
-## Costul rotației rapoartelor
-
-Măsoară separat verificările RAG pe catalogul real și predarea rapoartelor în timpul rotației, cu [cache-ul Maven comun](../../scripts/README.md#precondiții-după-intrare).
-
-[Retenție](../learning/ATF_Retention.md)
