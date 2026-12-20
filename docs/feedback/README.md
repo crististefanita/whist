@@ -10,7 +10,7 @@ Open priorities and closure criteria. [Current release dossier](../../artifacts/
 |---|---|
 | [AI players](ATF_Ai.md) | Hard inference, empirical calibration, playing strength and transfer to a second adapter. |
 | [Platforms and shared interface](platform/README.md) | Native qualification, browser, parity and shared components. |
-| [Reporting](ATF_Reporting.md) | Renderer memory and production compaction with intact audit evidence. |
+| [Reporting](ATF_Reporting.md) | Render and navigation memory on representative production profiles. |
 | [Governance](ATF_Governance.md) | LangGraph adoption and release acceptance. |
 | [Whist Achievements](ATF_Achievements.md) | Calibration with human players. |
 

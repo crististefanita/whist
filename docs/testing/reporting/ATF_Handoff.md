@@ -96,6 +96,8 @@ An offline rehearsal evaluated internal references for repeated byte-identical r
 
 The detached report probe verifies complete bodies, comparison verdicts and each original PNG opened from its checkpoint. [Checkpoint and detached report evidence](../../../release/compact-checkpoint/README.md)
 
+To export the optional Extent companion, pass `-Datf.game.report.presentation=compact` to the process running `GameReportSession`. The session keeps the canonical report and writes one standalone HTML at `compact/<canonical SHA-256>/<report filename>` relative to its directory. The Overview lists sizes by category, and each observation retains its complete body. [Production compact qualification](../../../release/component-compact-report/README.md)
+
 ## Reading the recorded results
 
 | Archive | Verified scope | Where to check |

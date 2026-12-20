@@ -1,0 +1,349 @@
+{
+  "criterion": "RPT-EXTENT-REPEATED-PAYLOAD",
+  "status": "PASS_SCOPED",
+  "scope": "Extents produced by the Whist GameReportSession consumer, including canonical audit output and the explicit compact companion.",
+  "source": {
+    "base": "e477988fdedfc622f184e97faf8b89151f0e82d1",
+    "commit": "98881d2341b65ffa6952031cecfb920b649ac3ba",
+    "files": [
+      {
+        "path": "atf-tests/src/main/java/atf/tests/reporting/GameReportSession.java",
+        "blob": "50e078fd43ea91104be72fee08fc9342ebab7a9f",
+        "sha256": "0eb4a415de5b6b400c1df4e0feb7384e37691fb9e8b2f3648b615786e2b2fa40"
+      },
+      {
+        "path": "atf-tests/src/main/java/atf/tests/reporting/autonomy/CompactExtentPresentation.java",
+        "blob": "b1ff54d3db1b0838045415a1f2a649d46c3671f2",
+        "sha256": "419dfdf0d8c21f638a8a4fb7673edf307341a78a6c05af6e41f91d44a3fa8118"
+      }
+    ]
+  },
+  "publication": {
+    "original": "Canonical Extent HTML under the current report path",
+    "setting": "-Datf.game.report.presentation=compact",
+    "companion": "compact/<canonical SHA-256>/<same HTML name>",
+    "exactBodyEquality": true,
+    "originalRestoredByteForByte": true
+  },
+  "tests": [
+    {
+      "profile": "original",
+      "log": "original-test.log",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "profile": "compact",
+      "log": "compact-test.log",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "fixture": {
+    "verdictInputs": "Controlled PASS and FAIL comparison values under the original report owners",
+    "captures": "Two PNGs from the retained installed Android 0.34.0 achievement checkpoints",
+    "androidOrigin": {
+      "path": "artifacts/0.34.0/reports/e2e/signed-release-achievements/report.html",
+      "gitBlob": "9c5369dc1ea2b9ed53df15649389e64313c20aff",
+      "sha256": "823837bacd94d3543389c81a7bdc118b10d3938a328c50857f652a0ba482cbfc",
+      "run": "Android 0.34.0 signed installed APK E2E",
+      "installedApkSha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+      "nativeJUnitSha256": "9e4ae4ed5f44e690c98af017680bbf08359625f8b9dca2c07faac36fa9591b94",
+      "test": "atf.android.e2e.release.WhistReleaseHomeE2eTest#signedAchievementsCatalogueOpensWithOrderedLocalProgress",
+      "checkpoints": [
+        {
+          "screenshotId": "atf-screenshot-screenshot-1",
+          "assertionLabel": "Open UI assertion — Achievement catalogue opens on the installed APK — PASS",
+          "testId": "1",
+          "testTitle": "WhistReleaseHomeE2eTest",
+          "originalScenario": "Signed release — achievements and local progress",
+          "originalPhase": "TEST BODY",
+          "originalStepId": "8",
+          "originalStep": "THEN Achievement catalogue opens on the installed APK",
+          "sha256": "2966d92a957623f50932405d85e77628295104c98ce174884a16e0b68412034c",
+          "bytes": 189545,
+          "retainedFixtureFile": "checkpoint-1.png"
+        },
+        {
+          "screenshotId": "atf-screenshot-screenshot-2",
+          "assertionLabel": "Open UI assertion — The first goal exposes its own eligibility condition — PASS",
+          "testId": "1",
+          "testTitle": "WhistReleaseHomeE2eTest",
+          "originalScenario": "Signed release — achievements and local progress",
+          "originalPhase": "TEST BODY",
+          "originalStepId": "10",
+          "originalStep": "THEN The first goal exposes its own eligibility condition",
+          "sha256": "a73d2bac9f3738aa082106e17f940b8e2b753c114ebb97b6723dc4dba807d6ab",
+          "bytes": 159940,
+          "retainedFixtureFile": "checkpoint-2.png"
+        }
+      ]
+    }
+  },
+  "results": {
+    "originalBytes": 2953488,
+    "compactBytes": 2932560,
+    "netSavedBytes": 20928,
+    "sharedBodies": 2,
+    "ownerReferences": 8,
+    "categories": [
+      {
+        "name": "Observation bodies (original / compact)",
+        "value": "37202 / 15008 bytes"
+      },
+      {
+        "name": "Inline PNG URLs",
+        "value": "466028 bytes"
+      },
+      {
+        "name": "Other original report content",
+        "value": "2450258 bytes"
+      },
+      {
+        "name": "Shared bodies / owner references",
+        "value": "2 / 8"
+      }
+    ],
+    "offlineBrowser": "Chromium 131.0.6778.33 via Playwright Java 1.49.0",
+    "bodyCount": 10,
+    "comparisonCount": 2,
+    "checkpointCount": 2,
+    "blockedNonLocalRequests": 0,
+    "scriptErrors": 0,
+    "refusedMutations": 10,
+    "sameDirectoryReruns": {
+      "status": "PASS",
+      "sameCanonicalFilename": true,
+      "defaultHasNoCompanion": true,
+      "failedPublicationHasNoCompanion": true,
+      "previousCompanionPreserved": true,
+      "refusal": "REPORT_EXTERNAL_RESOURCE: https://fixture.invalid/rejected.png",
+      "previousSha": "30f64da5b1e67059a46dee10f9ee99df7543e3785b2e524e5dbbaef6c50feb3d",
+      "defaultSha": "090eb78fc44779c5369a837c751233837578a1f29a24009875891279b89d96a4",
+      "newSha": "02c6cca8ea8efab2e04ba8e4c9e6f97f323ebe5ba1084a7f23ad2b60a9011d63",
+      "refusedSha": "c36a5563f28c7cd113039d4c98120d160ed0c6afd68e5754c33cb36fc3ad75b2",
+      "previousCompactSha": "464c87af83379b8dbe5feca146842cbad7e0a404b6d847356d44a09daab4e7ce",
+      "newCompactSha": "89c45539d7cc1a8f5c108a46b107db0a6098c083b6fffc05540187457325e368"
+    }
+  },
+  "dependencies": {
+    "java": "openjdk 21.0.12.1 2026-08-18 LTS",
+    "reportingJar": {
+      "file": "lib/atf-reporting-1.0.0-j35.jar",
+      "sha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d"
+    },
+    "sharedMavenTail": "C:/work/3/whist-jars/maven-repository"
+  },
+  "evidence": [
+    {
+      "path": "maven-command.txt",
+      "sha256": "a38ac40b36e2c8c3f4e80bb5b183e0cba93bf2d79b9a22f786f21f7f2d263194"
+    },
+    {
+      "path": "original-test.log",
+      "sha256": "34a6b4405bc3d06c1e5b54b025a48e6201d0a10d49ba92b4bf6307d05532b52a"
+    },
+    {
+      "path": "compact-test.log",
+      "sha256": "4e6844ec72cfcf31ad4fb3f42faad572c6cbd0b6d0b797ebce72ffa4b5d57e3e"
+    },
+    {
+      "path": "fixture.log",
+      "sha256": "f34e38f34cc371de351c3a75718e293ac32a4a2b11c55d2f20780a27e56996ca"
+    },
+    {
+      "path": "production.log",
+      "sha256": "4431d6b1eae82090120b5d850e89c3d3b51aaaa014ff4846dee31f7bc406c5f6"
+    },
+    {
+      "path": "default-production.log",
+      "sha256": "1078b9f9cd19ac09d9aadeddacdf11a7bd990d95f903a16f9a0a333f1d9866df"
+    },
+    {
+      "path": "reuse-default.log",
+      "sha256": "314a7000e100a0982636b52da6396fec9740bb8bc0ae271e5431570ca4afd912"
+    },
+    {
+      "path": "reuse-compact.log",
+      "sha256": "64ab82558f891b3cf405a12ffe8d044f91434f2a3ca3ab5bc80e02d97c98f870"
+    },
+    {
+      "path": "reuse-receipt.json",
+      "sha256": "0fc33c24c8ff53b98eb0906f07d1a4345f78a1dc4303474a456574e6bbea2ca2"
+    },
+    {
+      "path": "static-receipt.json",
+      "sha256": "edf48a2c87dd19274f9da8bfaeb76007cc8274fd7aa075dc5558fba81227d6e8"
+    },
+    {
+      "path": "browser-receipt.json",
+      "sha256": "64c03eb682275c48ccf1157380f77eb8be0c36df4016c04890e1e7de55e345f4"
+    },
+    {
+      "path": "browser.log",
+      "sha256": "a8606037a792b50b8ee36cd6dcc646654d80dfd65ee42132cfdc886a48e21f45"
+    },
+    {
+      "path": "detached-original/report.html",
+      "sha256": "30f64da5b1e67059a46dee10f9ee99df7543e3785b2e524e5dbbaef6c50feb3d"
+    },
+    {
+      "path": "detached/report.html",
+      "sha256": "464c87af83379b8dbe5feca146842cbad7e0a404b6d847356d44a09daab4e7ce"
+    },
+    {
+      "path": "ProductionCompactFixture.java",
+      "sha256": "e833c71ec36fe7a73e8f1ffbe855df38edef35713d96213dbae60f5732d4c9a0"
+    },
+    {
+      "path": "ProductionOfflineReview.java",
+      "sha256": "f1e79a1d35ed71d3dd9aeabbee6d09383b3d78556704876081a3d9c928cbe3cf"
+    },
+    {
+      "path": "RefuseCompact.java",
+      "sha256": "feeb7ef562ccc97bba8d69ec0b728fca14c55737083f6687e2b54d9709b896e3"
+    },
+    {
+      "path": "VerifyCompact.java",
+      "sha256": "453645a711265f4f93a47b12f4c2cd1378d616b67b4077afb855879031034357"
+    },
+    {
+      "path": "run-maven.ps1",
+      "sha256": "7f623c768ab0de424cd2ebc6a87b3c3b440f347c1f1f75738934b31117da27d8"
+    },
+    {
+      "path": "run-production.ps1",
+      "sha256": "af12a59323016aaaa43529573c8ccd9b597ec3482fe9f4142564c7d46ffd64e8"
+    },
+    {
+      "path": "run-review.ps1",
+      "sha256": "a95a164658321874e7d08fd4f2da3c6ce7fd623b53f399a9c23fa164af838d18"
+    },
+    {
+      "path": "run-fixture.mjs",
+      "sha256": "135a4eae95447112bfdd96e207bb0cf1c5396d33b8710d39b168a544cb758a92"
+    },
+    {
+      "path": "run-static.mjs",
+      "sha256": "81b81f089dc9b2a732da95a1b083c63afe68f806793a75580bd21536d2f7ea14"
+    },
+    {
+      "path": "mutate-checkpoints.mjs",
+      "sha256": "7e1799564a7ea81ff768531608543547900cf4d58f389b6281230daac2abd00e"
+    },
+    {
+      "path": "snapshot.js",
+      "sha256": "d1fbac75c3fc8f435f2a4520f2685ed62a5c8dedc243beef268ea51f58b69d1b"
+    },
+    {
+      "path": "fixture-classpath.txt",
+      "sha256": "e252b0467326a94b6e40c76a2d2f7dda54694dcec84e2fa5a32268b4fe85592f"
+    },
+    {
+      "path": "browser-cache-classpath.txt",
+      "sha256": "fef99f9c9ed204b5e8adee685e996c87e18a80850dd8b59771bc932b2eca36f2"
+    }
+  ],
+  "rawReceiptSha256": "5e66e608b1f079822be404ee3313c64dc30c5e22446e61f2273df734e03b899e",
+  "artifactIdentity": {
+    "canonicalHtml": "30f64da5b1e67059a46dee10f9ee99df7543e3785b2e524e5dbbaef6c50feb3d",
+    "companionHtml": "464c87af83379b8dbe5feca146842cbad7e0a404b6d847356d44a09daab4e7ce",
+    "restoredCanonicalHtml": "30f64da5b1e67059a46dee10f9ee99df7543e3785b2e524e5dbbaef6c50feb3d"
+  },
+  "offlineChecks": {
+    "capturedBrowser": "Chromium 131.0.6778.33 via Playwright Java 1.49.0",
+    "checkpointDialogs": [
+      {
+        "visibleCaption": "UI screenshot — Achievement catalogue opens on the installed APK — PASS",
+        "owner": "Catalogue checkpoint owner",
+        "returnFocusToSameCheckpointLink": true,
+        "pngBytes": 189545,
+        "pngSha256": "2966d92a957623f50932405d85e77628295104c98ce174884a16e0b68412034c",
+        "phase": "Catalogue checkpoint evidence",
+        "checkpoint": "Achievement catalogue opens on the installed APK"
+      },
+      {
+        "visibleCaption": "UI screenshot — The first goal exposes its own eligibility condition — PASS",
+        "owner": "First goal checkpoint owner",
+        "returnFocusToSameCheckpointLink": true,
+        "pngBytes": 159940,
+        "pngSha256": "a73d2bac9f3738aa082106e17f940b8e2b753c114ebb97b6723dc4dba807d6ab",
+        "phase": "First goal checkpoint evidence",
+        "checkpoint": "The first goal exposes its own eligibility condition"
+      }
+    ],
+    "nonLocalRequests": 0,
+    "visibleComparisons": [
+      {
+        "expected": "open",
+        "owner": "Catalogue checkpoint owner",
+        "assertion": "Synthetic value catalogue",
+        "result": "✅",
+        "actual": "open"
+      },
+      {
+        "expected": "open",
+        "owner": "First goal checkpoint owner",
+        "assertion": "Synthetic value firstGoal",
+        "result": "❌",
+        "actual": "closed"
+      }
+    ]
+  },
+  "refusalControls": [
+    {
+      "control": "wrong-shared-value",
+      "status": "REFUSED",
+      "reason": "Compact report differs from the original audit artifact"
+    },
+    {
+      "control": "missing-target",
+      "status": "REFUSED",
+      "reason": "Missing compact body target"
+    },
+    {
+      "control": "missing-reference",
+      "status": "REFUSED",
+      "reason": "Compact report differs from the original audit artifact"
+    },
+    {
+      "control": "near-match-replaced",
+      "status": "REFUSED",
+      "reason": "Compact report differs from the original audit artifact"
+    },
+    {
+      "control": "mutated-reader",
+      "status": "REFUSED",
+      "reason": "Compact body reader changed"
+    },
+    {
+      "control": "mutated-size-summary",
+      "status": "REFUSED",
+      "reason": "Compact presentation metadata changed"
+    },
+    {
+      "control": "changed-verdict",
+      "status": "REFUSED",
+      "reason": "Compact report differs from the original audit artifact"
+    },
+    {
+      "control": "missing-png",
+      "cause": "CHECKPOINT_INLINE_PNG_MISSING",
+      "status": "REFUSED"
+    },
+    {
+      "control": "wrong-owner",
+      "cause": "CHECKPOINT_OWNER_WRONG",
+      "status": "REFUSED"
+    },
+    {
+      "control": "wrong-png",
+      "cause": "CHECKPOINT_IMAGE_BYTES_WRONG",
+      "status": "REFUSED"
+    }
+  ]
+}

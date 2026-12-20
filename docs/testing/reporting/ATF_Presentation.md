@@ -54,6 +54,7 @@ Collections explicitly marked for full storage shall be kept in accordance with 
 | JSON | Full documents at object or array boundaries; an indivisible element over budget is denied. |
 | Android captures | The original whole PNG associated with the control point; the selection does not replace or cut the image. |
 | Observation without comparison | The explicit API for attached materials without invented domain assertions. |
+| Compact companion | The optional export shares byte-identical observation bodies through internal references. [Compact export](ATF_Handoff.md#compact-handoff-and-exceptions) |
 
 Every JSON fragment is a complete document. The original numerical forms shall be maintained by formatting and fragmentation; a missing or reordered fragment invalidates completeness.
 

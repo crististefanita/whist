@@ -12,7 +12,7 @@ Qualify history and interface changes on the installed APK with a declared setup
 
 ### P1 - Native qualification of the two-column history
 
-The native prefix confirms a complete row and the resumption in Romanian and English. The matrix below follows the rest of the population and the raster markings. The components qualify for projection, persistence and geometry.
+The matrix tracks remaining native presentation and raster checks. [History integrity and resumption](../../game/ATF_ScoreHistory.md#verification-of-mechanism) has its own evidence.
 
 | Surface | Closure criterion |
 |---|---|
@@ -20,7 +20,7 @@ The native prefix confirms a complete row and the resumption in Romanian and Eng
 | Streak rectangle | Draw a regular outline after five eligible successes and red after five eligible failures, even with a positive total. The ±5/±10 award appears only in the `P` cell of the triggering hand. All other cells remain clear. |
 | Rendering | On the APK that contains the marking, capture all four sides, legible digits and sign, clearance to the outline and any overlaps, including at enlarged text. Keep the original raster as the evidence for appearance. |
 | Missed-contract slash | Show a legible slash on missed bids, including zero and enlarged text. Compare its Android pixels with a fulfilled contract and verify that the digit remains readable. |
-| Integrity | Browsing history and resuming keep all rows and totals, with marks on the correct hand and seat. |
+| Marker integrity | Check that markers remain associated with the right hand and seat after reopening history on the remaining native profiles. |
 | Separators | Target 2.1 dp, with one rounding to device pixels. Align boundaries between headings and body. The component raster establishes JVM geometry and color. The installed APK establishes Android fonts and pixels. |
 
 ## Persistence and coordination
@@ -34,7 +34,6 @@ The native prefix confirms a complete row and the resumption in Romanian and Eng
 | P2 | Trick collection at 3–6 seats | Verify bounds and clipping on the identified APK. Cancelling restores transforms and the last trick finishes before score. |
 | P2 | Native collection interruptions | Verify pixels around pause/resume, overlapping dialogs, configuration changes and replacement after detachment on the installed portrait APK. Check frame pacing with animations enabled. |
 | P1 | Table, card and trump | Declare profiles and check enlarged text, actual intersections and logical coordinates mapped to the original raster. |
-| P1 | History and resume | Access every settled hand and seat while preserving the score and current hand. |
 | P1 | Accessibility and localization | Verify assistive traversal order, labels for unknown/negative values and the first and last scrollable item in both languages. Check the full dialog title and the first and last column names before and after scrolling at enlarged text. Check the legend separately. |
 | P2 | Configured name and turn badge | Verify maximum-length names at every seat with the badge active. Require legible identity and a defined abbreviation rule with access to the full name. |
 

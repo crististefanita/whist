@@ -1,0 +1,210 @@
+{
+  "qualification": "PASS",
+  "signedAndroidApkSha256": "5b0b61bf048c619e5f05de8c6b97a22679c8ae23b44b9ac1ee13c32738ed430b",
+  "signedRunnerSha256": "8335b12c69568e0fc69516ce9fc57e0c0b3884509b420d813616b4d65cd62656",
+  "sourceParity": [
+    "e477988fdedfc622f184e97faf8b89151f0e82d1",
+    "65d5118cf50b58a7648a7759448480a9b02f7f7d"
+  ],
+  "dependencies": {
+    "sharedMavenCache": "whist-jars/maven-repository",
+    "directClasspath": [
+      {
+        "artifact": "android-36/android.jar",
+        "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+      },
+      {
+        "artifact": "bundleDebugClassesToCompileJar/classes.jar",
+        "sha256": "a4fcc5704f15507207e2b6c3ad0d129a68f2c790eed5fe5c9d00b3a14b2c1031"
+      },
+      {
+        "artifact": "libs/game-core.jar",
+        "sha256": "1fcbf84b000c66b70f0784ba396e594ae0d71d35e359d10e3436c4af1ad78a6a"
+      }
+    ]
+  },
+  "profile": "Android API 28 stock portrait / 1080x1920 @ 440 / 100% font / English UI",
+  "session": {
+    "mode": "Romanian Whist",
+    "seats": 4,
+    "legalSeed": 6144,
+    "scheduledHands": 24
+  },
+  "nativeHistory": {
+    "route": "Resume game → Game menu → Score history → Close",
+    "active": {
+      "settledCells": 92,
+      "pendingCells": 4,
+      "activeHand": 24,
+      "playedCards": 3,
+      "scrolls": 2
+    },
+    "reopened": {
+      "settledCells": 92,
+      "pendingCells": 4,
+      "activeHand": 24,
+      "scrolls": 2
+    },
+    "final": {
+      "settledCells": 96,
+      "exactContracts": 28,
+      "missedContracts": 68,
+      "scrolls": 2,
+      "totals": [
+        -21,
+        19,
+        24,
+        -11
+      ]
+    },
+    "sameSettledCellsBeforeAndAfter": 92
+  },
+  "checkpoint": {
+    "activeSha256BeforeAfterAndNewProcess": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52",
+    "beforePid": 27040,
+    "reopenedPid": 27473,
+    "finalSha256": "7ca570c940f580a38958040a935d55dfe863d5812388152582bc6873a2bcb814"
+  },
+  "cleanup": {
+    "originalUser": 0,
+    "removedTestUser": 14,
+    "remaining": "Owner only, probe/app packages absent"
+  },
+  "evidence": {
+    "attempt": "stock-api28",
+    "screenshots": [
+      "active_initial-first.png",
+      "active_initial-last.png",
+      "active_reopen-first.png",
+      "active_reopen-last.png",
+      "settled-first.png",
+      "settled-last.png"
+    ],
+    "artifacts": {
+      "active_initial-first.png": {
+        "bytes": 301879,
+        "sha256": "59efb38435870b8ebcc178d9e78e6bc6b10ffcbbf9ca7ffb686c4cee1d3c202f"
+      },
+      "active_initial-last.png": {
+        "bytes": 147480,
+        "sha256": "15801361aaa185aadf336e73a05f15fe67041c6fcb952eb5b34111517699dd4b"
+      },
+      "active_reopen-first.png": {
+        "bytes": 301917,
+        "sha256": "9151f1fbecc31464df685aa5ca02c9e774121b42d7dc598d1fadfbb26393f0f8"
+      },
+      "active_reopen-last.png": {
+        "bytes": 306757,
+        "sha256": "9a32615bb7a6edac1d9105690e9467d9221df2076fce28a489988f5da51ec9a4"
+      },
+      "after-checkpoint.json": {
+        "bytes": 2055,
+        "sha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+      },
+      "android-preflight.json": {
+        "bytes": 397,
+        "sha256": "2cbe533fe3c7168e305ff758bc9f551aabefe224a24d639d19f004ba22a72be9"
+      },
+      "before-checkpoint.json": {
+        "bytes": 2055,
+        "sha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+      },
+      "data-isolation-cleanup.json": {
+        "bytes": 314,
+        "sha256": "63bc001cce567c9ee9ca40d398cdb5dde3a46c31d30015466ebe102de8536a8d"
+      },
+      "data-isolation-ready.json": {
+        "bytes": 1703,
+        "sha256": "ec890be85d4103ae8dee20910a511e03bc4b705bd215aabe8edb58871c12597d"
+      },
+      "data-isolation-recovery-70baf15b3e504753bb159a4dcd50ccb3.json": {
+        "bytes": 425,
+        "sha256": "7f372d4ddf4f41e62df38ff07d7060c66bf2ab5c98657af47b0fb7cc71132356"
+      },
+      "device-lease.json": {
+        "bytes": 104,
+        "sha256": "b23d40b13f30182800ef00b2193634b086ea15cced03652405b387b06df7e4bb"
+      },
+      "final-checkpoint.json": {
+        "bytes": 2134,
+        "sha256": "7ca570c940f580a38958040a935d55dfe863d5812388152582bc6873a2bcb814"
+      },
+      "initial-instrumentation.log": {
+        "bytes": 1737123,
+        "sha256": "a8d111fa6df816f12bab0a2029adee21d4f0119ef8914c6ac3740045bb9c0455"
+      },
+      "initial-observations.json": {
+        "bytes": 837235,
+        "sha256": "391cb83285439f2b9440b7b4c51fb5753d8cae1b6100b5f98ac91caf707456d8"
+      },
+      "installed-identities.json": {
+        "bytes": 439,
+        "sha256": "4c2307cb360b1c12d8b68feef5aeacc67da544b0c941de0119a8c6695ef2e592"
+      },
+      "native-qualification.json": {
+        "bytes": 3048,
+        "sha256": "e0736c42df4fe811955347b4a9c12715523f54263f4990fe04937d1c828597ee"
+      },
+      "ownership.json": {
+        "bytes": 522,
+        "sha256": "9cd3ff6e4fd3b52e20af8d71c7b2782cd42ba7cb9fdfb8572e84290470311c5e"
+      },
+      "prepare.log": {
+        "bytes": 97,
+        "sha256": "dc771a120c24c4e40caef36f412c8f77be86c44ed0b71806aabba4de5d0889a1"
+      },
+      "reopen-instrumentation.log": {
+        "bytes": 3464565,
+        "sha256": "73498fe9bd744554a25162d11c2748debe414da441c956ef3198b3cf03247808"
+      },
+      "reopen-observations.json": {
+        "bytes": 1673936,
+        "sha256": "728a0992967a8027bb0727a9c1baf899eed0ce8a18166e0c45851cfff2d77d34"
+      },
+      "reopened-checkpoint.json": {
+        "bytes": 2055,
+        "sha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+      },
+      "runner-install.log": {
+        "bytes": 78,
+        "sha256": "b1cbb1904fcb3dbcc8eca513a1fdee37bab1f137be883cef36cb39e0a54aadc1"
+      },
+      "settled-first.png": {
+        "bytes": 138938,
+        "sha256": "c697dfd88e020aefd3a2e572bdbd9964947fb17d46b6217d202cf1dad1c2df49"
+      },
+      "settled-last.png": {
+        "bytes": 149122,
+        "sha256": "188806ba0999c62106c2203e72094c9fe60df3e478929acce29de9eac7bafef9"
+      },
+      "setup-release.json": {
+        "bytes": 642,
+        "sha256": "6ff5c9c7eb5b797c67d0b394117fe0f2c7a3b287a97e51af3b3b1a814ab80308"
+      },
+      "teardown-1.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "sourceSha256": "b2ac54ee24c70d3b9b630a421504d39e61b3eea7db1bac036388d81f8a7a8129"
+  },
+  "criterion": "Android native history and resumption",
+  "rawReceiptSha256": "fab16235e365764bb80d29826beb39ee88e17a628aa6fd9dbc5578a1d7769954",
+  "apkProvenance": {
+    "compiledFrom": "2b971cc2ba10825561c1b8acb554e24d84df4280",
+    "gradle": "9.6.1",
+    "task": ":app:assembleDebug",
+    "offline": true,
+    "runtimeInputDiffsByEdition": [
+      {
+        "commit": "e477988fdedfc622f184e97faf8b89151f0e82d1",
+        "differences": []
+      },
+      {
+        "commit": "65d5118cf50b58a7648a7759448480a9b02f7f7d",
+        "differences": []
+      }
+    ],
+    "sourceParityReceiptSha256": "ea5f6eb617b5a049ca8683453d9a4756567df8e60c6cd31220ea613137e58b3c"
+  }
+}
