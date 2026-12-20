@@ -58,21 +58,56 @@ public final class GradleAuditBridgeComponentTest extends GradleAuditedTest {
     @Test public void finalOnlyPublicationRetainsFailureAndFollowingInvocation() throws Exception {
         String property = "atf.gradle.audit.finalReportOnly";
         String previous = System.getProperty(property);
+        String completion = "atf.gradle.audit.workerReceipt";
+        String previousCompletion = System.getProperty(completion);
+        Path receipt = report.resolveSibling("worker-complete");
         try {
             System.setProperty(property, "true");
+            System.setProperty(completion, receipt.toString());
             var result = JUnitCore.runClasses(BridgeCases.Failure.class, BridgeCases.Passing.class);
             assertEquals("The original failure remains in JUnit", 1, result.getFailureCount());
             try (var files = java.nio.file.Files.walk(report.getParent())) {
                 assertFalse("Class completion did not render the cumulative report", files.anyMatch(file ->
                         file.getFileName().equals(report.getFileName()) && java.nio.file.Files.isRegularFile(file)));
             }
+            assertFalse("The worker receipt is absent before finalization", java.nio.file.Files.exists(receipt));
             GradleReport.closeCurrent();
+            assertTrue("Only completed publication records worker success", java.nio.file.Files.isRegularFile(receipt));
             var receipts = GradleReportVerifier.receipts(report);
             assertEquals("One final report preserves both outcomes", java.util.Map.of(
                     BridgeCases.Failure.class.getName() + "#invalid", "FAIL",
                     BridgeCases.Passing.class.getName() + "#valid", "PASS"), receipts);
         } finally {
             set(property, previous);
+            set(completion, previousCompletion);
+        }
+    }
+
+    @Test public void failedFinalRenderDoesNotAcknowledgeAStaleReport() throws Exception {
+        assertTrue("The earlier publication is valid", JUnitCore.runClasses(BridgeCases.Passing.class).wasSuccessful());
+        GradleReport.closeCurrent();
+        var digest = java.security.MessageDigest.getInstance("SHA-256");
+        byte[] before = digest.digest(java.nio.file.Files.readAllBytes(report));
+        String property = "atf.gradle.audit.finalReportOnly";
+        String previous = System.getProperty(property);
+        String completion = "atf.gradle.audit.workerReceipt";
+        String previousCompletion = System.getProperty(completion);
+        Path receipt = report.resolveSibling("worker-complete");
+        try {
+            System.setProperty(property, "true");
+            System.setProperty(completion, receipt.toString());
+            assertTrue("The current JUnit inventory also passes", JUnitCore.runClasses(BridgeCases.Passing.class).wasSuccessful());
+            try (var files = java.nio.file.Files.list(report.getParent())) {
+                var staging = files.filter(java.nio.file.Files::isDirectory).toList();
+                assertEquals("The current invocation owns one private stage", 1, staging.size());
+                java.nio.file.Files.createDirectory(staging.get(0).resolve(report.getFileName()));
+            }
+            assertThrows(RuntimeException.class, GradleReport::closeCurrent);
+            assertFalse("A failed final render does not acknowledge the worker", java.nio.file.Files.exists(receipt));
+            assertArrayEquals("The earlier HTML is still intact", before, digest.digest(java.nio.file.Files.readAllBytes(report)));
+        } finally {
+            set(property, previous);
+            set(completion, previousCompletion);
         }
     }
 
