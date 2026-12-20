@@ -133,6 +133,8 @@ flowchart LR
 - Recipisa măsoară octeții alocați de firul de publicare și consemnează duratele etapelor existente.
 - Vârfurile cumulative de heap descriu JVM-ul izolat. Navigarea în browser și vârfurile de memorie ale etapelor interne ale bibliotecii cer măsurători proprii. [Matricea profilurilor](../../../config/report-heap-profile.json) · [Componenta de măsurare](../../../atf-tests/src/test/java/atf/tests/reporting/acceptance/heap/ReportHeapComponentTest.java)
 
+O probă cu date fixe măsoară randarea finală cu rendererul Extent declarat într-un JVM nou și deschide HTML-ul generat într-un arbore Chromium separat, fără rețea. Controlul adaugă trei scrieri integrale intermediare înaintea aceleiași publicări finale. [Măsurătorile izolate](../../../release/report-isolated-peaks/README.md)
+
 Controlul raportului eșantionat păstrează eșecul original și confirmă inventarul omisiunilor în HTML. Cazul negativ șterge doar identificatorul omis și păstrează comparațiile originale. [Componenta de selecție și omisiuni](../../../atf-tests/src/test/java/atf/tests/learning/EvidenceSelectionContractTest.java)
 
 ### Guvernanța performanței

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "Android collection table detachment preserves time and invalidates abandoned callbacks",
+  "candidate": "2b971cc2ba10825561c1b8acb554e24d84df4280",
+  "editionCodeRefs": {
+    "en": "804fd16c05471f953b369fc9fd0aae743af2ccf9",
+    "ro": "62396ab8b34393260e6aa98bb1fceb1c15ba43a9"
+  },
+  "sourceGitBlobs": {
+    "whist-lab-app/app/src/main/java/ro/whistlab/app/screens/GameScreen.java": "bd0bf090325f949965600b75f6ee234548dd9eaa",
+    "whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java": "20d6deda7454425dd776a14add731ffaf5bcbfd7"
+  },
+  "focusedTest": {
+    "task": ":app:testDebugDisplayComponents",
+    "class": "ro.whistlab.app.screens.AutoGameHeaderComponentTest",
+    "regression": "detachingTheCollectionTablePreservesItsBudgetUntilTheReplacementDraws",
+    "classes": 1,
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fullDisplay": {
+    "task": ":app:testDebugDisplayComponents",
+    "classes": 19,
+    "tests": 112,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "negativeControl": {
+    "sourceCommit": "564e9c5b0c8ae44cef29f41571fa70dcb0c12ff9",
+    "mutation": "Omit only the refresh notification after detachment, retaining cancellation and both listener removals",
+    "refusedAt": "Detaching the current table suspends the deadline and queues one refresh"
+  },
+  "componentObservation": {
+    "fixture": "Five-seat Romanian Whist, real completed trick, controlled Android listener and deadline delivery",
+    "productionPath": "GameScreen.CollectionBinding receives detach and closes its Android callbacks, then requests the same PresentationRefresh used for a changed viewport",
+    "scenarios": [
+      {
+        "detach": "before the original first draw",
+        "remainingMillis": 1500
+      },
+      {
+        "detach": "400 ms after the original first draw",
+        "remainingMillis": 1100
+      }
+    ],
+    "result": "No timer during detachment. Only the replacement first draw sets a deadline. The final visible millisecond triggers one continuation, with the original session checkpoint intact."
+  },
+  "cache": {
+    "offline": true,
+    "sharedMaven": "C:/work/3/whist-jars/maven-repository",
+    "sharedMavenTestJars": [
+      "junit:junit:4.13.2",
+      "org.hamcrest:hamcrest-core:1.3"
+    ],
+    "preexistingGradleDependency": "org.json:json:20240205"
+  },
+  "native": {
+    "environment": "Android API 28 stock portrait emulator, 1080 x 1920, 440 dpi, font scale 1.0, signed debug APK",
+    "apkSha256": "5b0b61bf048c619e5f05de8c6b97a22679c8ae23b44b9ac1ee13c32738ed430b",
+    "cases": [
+      {
+        "systemAnimations": "enabled",
+        "visibleBudgetMs": 1500
+      },
+      {
+        "systemAnimations": "disabled",
+        "visibleBudgetMs": 1500
+      }
+    ],
+    "observation": "Actual table detached before pre-draw, stale callback rejected, replacement collected and score released listeners.",
+    "screenshotsUse": "Diagnostics. A blank capture and system overlays prevent raster and frame-pacing qualification.",
+    "screenshots": [
+      {
+        "path": "collection-lifecycle-native/device-stock-portrait/animations-enabled-replacement.png",
+        "bytes": 6150,
+        "sha256": "99eef6d3c69cac3889e825524faef0b2d76adb505e36f1d027adc406db3bb784"
+      },
+      {
+        "path": "collection-lifecycle-native/device-stock-portrait/animations-enabled-score.png",
+        "bytes": 392028,
+        "sha256": "4138d5bcf0041f82526dfd8483104a1f45840e96d84ac70325008bc3f6b63cac"
+      },
+      {
+        "path": "collection-lifecycle-native/device-stock-portrait/animations-disabled-replacement.png",
+        "bytes": 319763,
+        "sha256": "d051f39c6779e78eedc8abf53e6bb6db3848e205037dacce278bdd6b319bbf3b"
+      },
+      {
+        "path": "collection-lifecycle-native/device-stock-portrait/animations-disabled-score.png",
+        "bytes": 392037,
+        "sha256": "a8f11a0d05c8f436402b5a2a4f164e5dbb81b7d68e4258ca4bdea920b526f019"
+      }
+    ],
+    "isolationRestored": true
+  },
+  "rawEvidence": [
+    {
+      "path": "collection-lifecycle/qualification.json",
+      "bytes": 10206,
+      "sha256": "80c50dc75342ab5b7c5b675a8f8f4780a69782c5d649dcb0e9763d5961776796"
+    },
+    {
+      "path": "collection-lifecycle-native/candidate-apk.json",
+      "bytes": 312,
+      "sha256": "ab95cf9a5585a65b8a3eb763bc3b97da27bdd438a5e2d90160bd6a1022387c13"
+    },
+    {
+      "path": "collection-lifecycle-native/device-stock-portrait/native-qualification.json",
+      "bytes": 1547,
+      "sha256": "51033e6d3f4004b272c22be19b42cd35d0260ad49fd966ae84972bbe1b942bec"
+    },
+    {
+      "path": "collection-lifecycle-native/device-stock-portrait/data-isolation-cleanup.json",
+      "bytes": 548,
+      "sha256": "789f856eaa4ba3b23dbf43cdf4f885f7cfba312d0f26b1d2e01e6ddc01a59b4d"
+    },
+    {
+      "path": "collection-lifecycle-native/device-stock-portrait/raster-review.json",
+      "bytes": 1178,
+      "sha256": "4c91ccf5222d0f2242b9c37445dface73db94e4929c938eca5694f87b258a7f6"
+    }
+  ]
+}

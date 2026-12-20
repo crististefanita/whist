@@ -2,15 +2,15 @@
 
 ## Pe scurt
 
-Califică vârfurile izolate ale bibliotecii și conținutul repetat. [Contractele de raportare și publicare](../testing/reporting/README.md)
+Extinde calificarea memoriei la profiluri reprezentative de producție și califică compactarea fără pierderea auditului. [Contractele de raportare și publicare](../testing/reporting/README.md)
 
 ## RPT-BOUNDED-REPORT-HEAP — finalizare sigură pentru suite mari
 
-**RPT-03 · P1 · 90/100.** [Profilurile declarate ale consumatorului](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope) delimitează populația deja calificată. Biblioteca mai are nevoie de măsurători izolate și de dovezi că poate reduce copierile integrale repetate.
+**RPT-03 · P1 · 90/100.** Extinde [măsurătorile izolate în Extent](../../release/report-isolated-peaks/README.md) la profiluri de producție reprezentative din [limitele de intrare ale consumatorului](../testing/reporting/ATF_Presentation.md#consumer-resource-envelope).
 
 | Responsabil | Criteriu de închidere |
 |---|---|
-| Biblioteca Reporting | Măsoară separat vârfurile de memorie la randare și navigare și demonstrează reducerea copierilor integrale repetate. |
+| Biblioteca Reporting | Califică reducerea scrierilor integrale în fluxurile acceptate ale bibliotecii. Verifică efectul asupra vârfurilor la randare și navigare pentru profiluri reprezentative de producție. |
 
 [Contractul publicării verificate](../testing/reporting/ATF_Audit.md#publicarea-verificată-a-componentelor)
 

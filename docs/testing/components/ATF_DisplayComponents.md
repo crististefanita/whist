@@ -204,6 +204,7 @@ Selecțiile Gradle ale aplicației, motorului și bibliotecii grafice folosesc [
 - Rolurile obligatorii lipsă sau duplicate sunt refuzate înainte de măsurare.
 - Înlocuirea sau părăsirea ecranului invalidează proprietarul original. O redesenare în timpul capturii trebuie refuzată de verificarea finală a epocii.
 - Un callback întârziat de primă desenare se oprește înainte de a modifica ascultătorul mesei noi. Callback-ul curent pornește colectarea o singură dată.
+- Detașarea mesei curente elimină ambii ascultători ai colectării și suspendă intervalul vizibil. Masa nouă reia intervalul la prima desenare, iar apelurile întârziate ale mesei vechi nu o afectează. [Dovezile colectării pe Android](../../../release/collection-interruption/README.md)
 - Fixture-urile Android controlate verifică acest contract de integrare separat de vizibilitatea glifelor native.
 
 ```mermaid
