@@ -323,17 +323,7 @@ public final class MainActivity extends Activity {
 
     private void toggleAutoGameHand() {
         if (game == null) return;
-        GameSession.Snapshot state = game.snapshot();
-        if (autoGameHand.activeFor(state)) {
-            autoGameHand.stop();
-            aiTurns.cancel();
-            humanBids.cancel();
-        } else if (state.phase() == GamePhase.BIDDING || state.phase() == GamePhase.PLAYING) {
-            aiTurns.cancel();
-            humanBids.cancel();
-            autoGameHand.start(state);
-        } else return;
-        driveAutomatedTurns();
+        if (autoGameHand.toggle(game.snapshot(), aiTurns, humanBids)) driveAutomatedTurns();
     }
 
     private Runnable suspendGameMenu() {
