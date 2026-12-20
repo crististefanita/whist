@@ -8,6 +8,8 @@ import org.junit.rules.ExternalResource;
 public abstract class GradleAuditedTest {
     @Rule public final GradleAuditRule componentAudit = new GradleAuditRule(this);
     @ClassRule public static final ExternalResource componentPublication = new ExternalResource() {
-        @Override protected void after() { GradleReport.flush(); }
+        @Override protected void after() {
+            if (!Boolean.getBoolean("atf.gradle.audit.finalReportOnly")) GradleReport.flush();
+        }
     };
 }

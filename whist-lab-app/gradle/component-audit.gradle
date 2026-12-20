@@ -21,6 +21,10 @@ subprojects { owner ->
                 systemProperty 'atf.gradle.audit.scope', "${rootProject.name}/${owner.name}:${testTask.name}"
                 systemProperty 'atf.gradle.audit.catalog', new File(rootProject.project(':test-audit').projectDir.parentFile.parentFile, 'config/gradle-audit-collections.properties').absolutePath
                 systemProperty 'atf.gradle.audit.source', providers.gradleProperty('whist.auditSource').getOrElse('Local workspace; source identity not supplied')
+                // This task publishes one complete report. Checkpoint runs keep their class snapshots.
+                if (testTask.path == ':game-core:test' && !checkpoint) {
+                    systemProperty 'atf.gradle.audit.finalReportOnly', 'true'
+                }
                 reports.html.required = false
                 reports.junitXml.required = true // Temporary independent oracle; not a second final report.
                 outputs.file(report)
