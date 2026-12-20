@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_ANDROID_LEGACY_HISTORY_NATIVE_QUALIFICATION",
+  "status": "PASS_SCOPED",
+  "source": {
+    "changed": [],
+    "qualifiedBase": "4fbd6649b3721e0945ec46886d0296434a8b7195",
+    "apkSha256": "5b0b61bf048c619e5f05de8c6b97a22679c8ae23b44b9ac1ee13c32738ed430b",
+    "apk": "C:/work/3/whist/live-temp/collection-lifecycle-native/build/app/outputs/apk/debug/app-debug.apk",
+    "builtFrom": "2b971cc2ba10825561c1b8acb554e24d84df4280",
+    "trackedPaths": [
+      "whist-lab-app",
+      "lib"
+    ]
+  },
+  "android": {
+    "api": 28,
+    "profile": "1080x1920@440",
+    "fontScale": "1.0",
+    "orientation": "portrait",
+    "cleanup": "PASS"
+  },
+  "scenario": {
+    "legacyVersion": 2,
+    "priorHands": 1,
+    "knownHand": 2,
+    "openingTotals": [
+      5,
+      5,
+      -1,
+      5
+    ],
+    "originalRoute": "Signed Android APK reads checkpoint from its Android preference store, Resume game opens current score, Score history opens the native dialog",
+    "knownSeats": [
+      {
+        "seat": 0,
+        "player": "Legacy",
+        "bid": 0,
+        "tricks": 0,
+        "points": 5,
+        "total": 10,
+        "outcome": "EXACT"
+      },
+      {
+        "seat": 1,
+        "player": "Toma",
+        "bid": 0,
+        "tricks": 0,
+        "points": 5,
+        "total": 10,
+        "outcome": "EXACT"
+      },
+      {
+        "seat": 2,
+        "player": "Teo",
+        "bid": 0,
+        "tricks": 1,
+        "points": -1,
+        "total": -2,
+        "outcome": "MISSED"
+      },
+      {
+        "seat": 3,
+        "player": "Dinu",
+        "bid": 0,
+        "tricks": 0,
+        "points": 5,
+        "total": 10,
+        "outcome": "EXACT"
+      }
+    ],
+    "actualDialogAccessibility": true,
+    "plots": "Attached production ScoreHistoryView app-view Canvas captures without compositor claim",
+    "legacyChecks": [
+      {
+        "observation": "initial",
+        "nativeCells": [
+          {
+            "seat": 0,
+            "hand": 1,
+            "description": "Legacy, Hand 1, Bid unrecorded, Points unrecorded, Total 5, unrecorded",
+            "bounds": "186 189 400 275",
+            "strikePixels": 0,
+            "bidText": "—",
+            "totalText": "5"
+          },
+          {
+            "seat": 1,
+            "hand": 1,
+            "description": "Toma, Hand 1, Bid unrecorded, Points unrecorded, Total 5, unrecorded",
+            "bounds": "406 189 620 275",
+            "strikePixels": 0,
+            "bidText": "—",
+            "totalText": "5"
+          },
+          {
+            "seat": 2,
+            "hand": 1,
+            "description": "Teo, Hand 1, Bid unrecorded, Points unrecorded, Total -1, unrecorded",
+            "bounds": "626 189 840 275",
+            "strikePixels": 0,
+            "bidText": "—",
+            "totalText": "-1"
+          },
+          {
+            "seat": 3,
+            "hand": 1,
+            "description": "Dinu, Hand 1, Bid unrecorded, Points unrecorded, Total 5, unrecorded",
+            "bounds": "846 189 1060 275",
+            "strikePixels": 0,
+            "bidText": "—",
+            "totalText": "5"
+          },
+          {
+            "seat": 0,
+            "hand": 2,
+            "description": "Legacy, Hand 2, Bid 0, Contract made, Points +5, Total 10",
+            "bounds": "186 275 400 361",
+            "strikePixels": 0,
+            "bidText": "0",
+            "totalText": "10"
+          },
+          {
+            "seat": 1,
+            "hand": 2,
+            "description": "Toma, Hand 2, Bid 0, Contract made, Points +5, Total 10",
+            "bounds": "406 275 620 361",
+            "strikePixels": 0,
+            "bidText": "0",
+            "totalText": "10"
+          },
+          {
+            "seat": 2,
+            "hand": 2,
+            "description": "Teo, Hand 2, Bid 0, Missed contract, Points -1, Total -2",
+            "bounds": "626 275 840 361",
+            "strikePixels": 168,
+            "bidText": "0",
+            "totalText": "-2"
+          },
+          {
+            "seat": 3,
+            "hand": 2,
+            "description": "Dinu, Hand 2, Bid 0, Contract made, Points +5, Total 10",
+            "bounds": "846 275 1060 361",
+            "strikePixels": 0,
+            "bidText": "0",
+            "totalText": "10"
+          }
+        ]
+      },
+      {
+        "observation": "reopen",
+        "nativeCells": [
+          {
+            "seat": 0,
+            "hand": 1,
+            "description": "Legacy, Hand 1, Bid unrecorded, Points unrecorded, Total 5, unrecorded",
+            "bounds": "186 189 400 275",
+            "strikePixels": 0,
+            "bidText": "—",
+            "totalText": "5"
+          },
+          {
+            "seat": 1,
+            "hand": 1,
+            "description": "Toma, Hand 1, Bid unrecorded, Points unrecorded, Total 5, unrecorded",
+            "bounds": "406 189 620 275",
+            "strikePixels": 0,
+            "bidText": "—",
+            "totalText": "5"
+          },
+          {
+            "seat": 2,
+            "hand": 1,
+            "description": "Teo, Hand 1, Bid unrecorded, Points unrecorded, Total -1, unrecorded",
+            "bounds": "626 189 840 275",
+            "strikePixels": 0,
+            "bidText": "—",
+            "totalText": "-1"
+          },
+          {
+            "seat": 3,
+            "hand": 1,
+            "description": "Dinu, Hand 1, Bid unrecorded, Points unrecorded, Total 5, unrecorded",
+            "bounds": "846 189 1060 275",
+            "strikePixels": 0,
+            "bidText": "—",
+            "totalText": "5"
+          },
+          {
+            "seat": 0,
+            "hand": 2,
+            "description": "Legacy, Hand 2, Bid 0, Contract made, Points +5, Total 10",
+            "bounds": "186 275 400 361",
+            "strikePixels": 0,
+            "bidText": "0",
+            "totalText": "10"
+          },
+          {
+            "seat": 1,
+            "hand": 2,
+            "description": "Toma, Hand 2, Bid 0, Contract made, Points +5, Total 10",
+            "bounds": "406 275 620 361",
+            "strikePixels": 0,
+            "bidText": "0",
+            "totalText": "10"
+          },
+          {
+            "seat": 2,
+            "hand": 2,
+            "description": "Teo, Hand 2, Bid 0, Missed contract, Points -1, Total -2",
+            "bounds": "626 275 840 361",
+            "strikePixels": 168,
+            "bidText": "0",
+            "totalText": "-2"
+          },
+          {
+            "seat": 3,
+            "hand": 2,
+            "description": "Dinu, Hand 2, Bid 0, Contract made, Points +5, Total 10",
+            "bounds": "846 275 1060 361",
+            "strikePixels": 0,
+            "bidText": "0",
+            "totalText": "10"
+          }
+        ]
+      }
+    ],
+    "completeControl": [
+      {
+        "seat": 0,
+        "hand": 1,
+        "description": "Legacy, Hand 1, Bid 0, Contract made, Points +5, Total 5",
+        "bounds": "186 189 400 275",
+        "strikePixels": 0,
+        "bidText": "0",
+        "totalText": "5"
+      },
+      {
+        "seat": 1,
+        "hand": 1,
+        "description": "Toma, Hand 1, Bid 0, Contract made, Points +5, Total 5",
+        "bounds": "406 189 620 275",
+        "strikePixels": 0,
+        "bidText": "0",
+        "totalText": "5"
+      },
+      {
+        "seat": 2,
+        "hand": 1,
+        "description": "Teo, Hand 1, Bid 0, Missed contract, Points -1, Total -1",
+        "bounds": "626 189 840 275",
+        "strikePixels": 168,
+        "bidText": "0",
+        "totalText": "-1"
+      },
+      {
+        "seat": 3,
+        "hand": 1,
+        "description": "Dinu, Hand 1, Bid 0, Contract made, Points +5, Total 5",
+        "bounds": "846 189 1060 275",
+        "strikePixels": 0,
+        "bidText": "0",
+        "totalText": "5"
+      },
+      {
+        "seat": 0,
+        "hand": 2,
+        "description": "Legacy, Hand 2, Bid 0, Contract made, Points +5, Total 10",
+        "bounds": "186 275 400 361",
+        "strikePixels": 0,
+        "bidText": "0",
+        "totalText": "10"
+      },
+      {
+        "seat": 1,
+        "hand": 2,
+        "description": "Toma, Hand 2, Bid 0, Contract made, Points +5, Total 10",
+        "bounds": "406 275 620 361",
+        "strikePixels": 0,
+        "bidText": "0",
+        "totalText": "10"
+      },
+      {
+        "seat": 2,
+        "hand": 2,
+        "description": "Teo, Hand 2, Bid 0, Missed contract, Points -1, Total -2",
+        "bounds": "626 275 840 361",
+        "strikePixels": 168,
+        "bidText": "0",
+        "totalText": "-2"
+      },
+      {
+        "seat": 3,
+        "hand": 2,
+        "description": "Dinu, Hand 2, Bid 0, Contract made, Points +5, Total 10",
+        "bounds": "846 275 1060 361",
+        "strikePixels": 0,
+        "bidText": "0",
+        "totalText": "10"
+      }
+    ]
+  },
+  "gradle": {
+    "task": ":app:testDebugHistoryComponents",
+    "offline": true,
+    "classes": 12,
+    "tests": 71,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "canonicalReportPaths": [
+      "history-recovery-report/whist-lab-app-app-testDebugHistoryComponents.html"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "fixture/legacy-v2.json",
+      "bytes": 1239,
+      "sha256": "f3489196af614d7cac377dd8ddf22edf4a55e8b68747b9bb8a022c9ecf93dec0"
+    },
+    {
+      "path": "fixture/complete-control.json",
+      "bytes": 1326,
+      "sha256": "e175c14f7966b416236915b6d21913ca87802c572dfc40dac8f8b155f23eca6c"
+    },
+    {
+      "path": "fixture/expected.json",
+      "bytes": 618,
+      "sha256": "2809591716227663a2e5fd2c47071fc91d683e738bfef333e3d1becfbc2f7e45"
+    },
+    {
+      "path": "fixture/native-preflight.json",
+      "bytes": 2227,
+      "sha256": "4c64cf258847766e73574801160880332342a7b2f5db6d757b33a0d70d0c7861"
+    },
+    {
+      "path": "HistoryInstrumentation.java",
+      "bytes": 19862,
+      "sha256": "17996d11e57cd240ee940c6d53dea40eeb79ec413123051c98b7dea4af4b8616"
+    },
+    {
+      "path": "build-proof.ps1",
+      "bytes": 1213,
+      "sha256": "5fb288f9d3d22adcbffdaf927103808d9f91eab314b9c128ae87929fa6b9e8fc"
+    },
+    {
+      "path": "run-native-app-view.ps1",
+      "bytes": 11113,
+      "sha256": "9c3209a86652efcf3b6f2ba5077f305cf99e0e145519378062ec51f44c89b04a"
+    },
+    {
+      "path": "app-view-runner-source.json",
+      "bytes": 179,
+      "sha256": "18f5c5bf3aab87e2e0e08e6887e5523ec944c219e4422b2603d8278f4b9425c1"
+    },
+    {
+      "path": "history-proof.apk",
+      "bytes": 20823,
+      "sha256": "816db608b8431fdb0c748dc2461282470566acb7b76c0b2fbfaf3238bffdf5db"
+    },
+    {
+      "path": "history-recovery-invocation.json",
+      "bytes": 931,
+      "sha256": "1921feef2db7ae6c354560cace92b509148f61de71a20ef7a14b625a7c5ff1f0"
+    },
+    {
+      "path": "history-recovery-gradle.log",
+      "bytes": 5239,
+      "sha256": "4d8cadc2756b171788ce2900301a9381a31b4fed6a27043d14ea4acd6827f5c3"
+    },
+    {
+      "path": "history-recovery-exit-code.txt",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "history-recovery-validation.json",
+      "bytes": 1775,
+      "sha256": "9cee9fc1df705a48a9b0410c219cfc4855579cfc7014589a44581fc49cba020d"
+    },
+    {
+      "path": "apk-source-parity.json",
+      "bytes": 400,
+      "sha256": "24348ad2b02db321d4ebb5032198fdab694e11ddf6a60da207362d708c8ff02c"
+    },
+    {
+      "path": "stock-api28-app-view/native-qualification.json",
+      "bytes": 2248,
+      "sha256": "6a9b0038c08694effc0a4d594d1d5be76609f66562a9a52030aeff9dc95e226d"
+    },
+    {
+      "path": "stock-api28-app-view/data-isolation-cleanup.json",
+      "bytes": 318,
+      "sha256": "36e8a5d499b204b5a222897d81acb24e01c13bfd82a59d669103dedc5459c977"
+    },
+    {
+      "path": "stock-api28-app-view/installed-identities.json",
+      "bytes": 431,
+      "sha256": "6283b3332451c1695f5c8153a6ba0561709fa23bb4532ecb73c72913ee7a704b"
+    },
+    {
+      "path": "stock-api28-app-view/legacy-roundtrip.json",
+      "bytes": 1350,
+      "sha256": "38576124d9bd410166ecae7b018fb49492243a392d7ff633e577e5b36ad1b33a"
+    },
+    {
+      "path": "stock-api28-app-view/legacy-instrumentation.log",
+      "bytes": 759734,
+      "sha256": "30706634464f1e4bb9200f8a43a3a94ea27ce070bfcc14d87a4c2909705dd4f9"
+    },
+    {
+      "path": "stock-api28-app-view/legacy-initial.png",
+      "bytes": 28955,
+      "sha256": "ea29ee74d26b1f4badf6f6bea4daee78638758a26b42a50ba0a7ee9aff5e22bb"
+    },
+    {
+      "path": "stock-api28-app-view/legacy-reopen.png",
+      "bytes": 28955,
+      "sha256": "ea29ee74d26b1f4badf6f6bea4daee78638758a26b42a50ba0a7ee9aff5e22bb"
+    },
+    {
+      "path": "stock-api28-app-view/complete-instrumentation.log",
+      "bytes": 380011,
+      "sha256": "50af14d26311fb7cc2d126e3bec925064916aac58081557dbb8b39dda00af925"
+    },
+    {
+      "path": "stock-api28-app-view/complete-initial.png",
+      "bytes": 29825,
+      "sha256": "d0f790e047a1fc04422f599632eb7626992d29af105a09a55cc61ac00526f5bf"
+    },
+    {
+      "path": "stock-api28-app-view/legacy-observations.json",
+      "bytes": 508649,
+      "sha256": "e3eb277edcd5ff09e5336496c4247b1a5fcc06d90e68da7dafc5859bbc84d75a"
+    },
+    {
+      "path": "stock-api28-app-view/complete-observations.json",
+      "bytes": 254204,
+      "sha256": "3b2c355875790bbcf8f0dd6a2e3657e51bf929e447fb1a1f7f542d5b994e7b14"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.ScoreHistoryCheckpointTest.xml",
+      "bytes": 1582,
+      "sha256": "7a2df3714e3054116ad32b89f1f994b5fa6cdda68324cafa2f4a8dc6be6f0ae6"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.ScoreHistoryGridMetricsComponentTest.xml",
+      "bytes": 2210,
+      "sha256": "f54a77704ed65e5240de4f80f74638caf2862e436d91f0d4670432e84be52c7f"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.ScoreHistoryMeasureComponentTest.xml",
+      "bytes": 1901,
+      "sha256": "74719a798582d0421ac531798a526fd4c9159f9aa5cc313281f47566822eb175"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.ScoreHistoryOutcomeComponentTest.xml",
+      "bytes": 1479,
+      "sha256": "5343783086a8618208f2adbb83d246b6cf61cec9eef8427ccf7a38940864c75e"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.ScoreHistorySeriesComponentTest.xml",
+      "bytes": 861,
+      "sha256": "d55f204a84883b70a50105f6bb3d48805f6e47e9beee387be1a360e2bb38d35f"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.ScoreHistoryTableComponentTest.xml",
+      "bytes": 1773,
+      "sha256": "712a43d48bc8ff96f8e8720bbb06207651f0df7b467dd76b8c94bb3a0647062e"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.award.SeriesPointsFrameComponentTest.xml",
+      "bytes": 1352,
+      "sha256": "62e06e433fa534c17f10f2699596d16878bf2dcddde30b3e6eff65a3b5e8b0df"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.layout.HistoryViewportComponentTest.xml",
+      "bytes": 1624,
+      "sha256": "2d87afa585a8f015a0b966e95564edd4c35df43fb80dc958ef81f6a00d75aded"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.raster.ScoreHistoryCumulativeComponentTest.xml",
+      "bytes": 1092,
+      "sha256": "921117da129ef34ce7d3e5b2f3a9afd6c290b6e87d11a317997234dbc03f30b0"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.raster.ScoreHistoryPhoneRasterComponentTest.xml",
+      "bytes": 543,
+      "sha256": "eec301851ab3b6f5ed75bfc73b14acc97f1f04570b8eb5c2ad64d5151a0cf301"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.raster.ScoreHistoryRecoveryRasterComponentTest.xml",
+      "bytes": 765,
+      "sha256": "dea49bbb98f631d2405890ffe79ddca2199d53619fe1cc43e7533777f5157f1b"
+    },
+    {
+      "path": "build/app/test-results/testDebugHistoryComponents/TEST-ro.whistlab.app.score.raster.ScoreHistoryResponsiveRasterComponentTest.xml",
+      "bytes": 733,
+      "sha256": "5a938cf703cd0ff610e5c0ee5c57537e3cd226cbcda2a22152d6463d05a74934"
+    },
+    {
+      "path": "history-recovery-report/whist-lab-app-app-testDebugHistoryComponents.html",
+      "bytes": 11756699,
+      "sha256": "e35f7f880fcc262ca7f197bc5c856bfb97ebbde1b45d6d75bf874ffff20fda19"
+    }
+  ]
+}

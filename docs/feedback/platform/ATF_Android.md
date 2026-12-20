@@ -23,12 +23,6 @@ The native prefix confirms a complete row and the resumption in Romanian and Eng
 | Integrity | Browsing history and resuming keep all rows and totals, with marks on the correct hand and seat. |
 | Separators | Target 2.1 dp, with one rounding to device pixels. Align boundaries between headings and body. The component raster establishes JVM geometry and color. The installed APK establishes Android fonts and pixels. |
 
-Check known bid and trick suffixes and the unknown prefix after a legacy import against the [history model](../../game/ATF_ScoreHistory.md).
-
-| Priority | Remaining requirement | Closure criterion |
-|---|---|---|
-| P2 | Native acceptance of a legacy history import | Resume with totals and the unknown prefix intact. Mark only known outcomes. Check the seat, hand, bid, tricks, points and total together. |
-
 ## Persistence and coordination
 
 [Commands and persistence](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#commands-persistence-and-errors) have component ports for rejection, checkpoints, rankings and continuation. Rendering does not record results; native storage recovery and device cost require separate qualification.
