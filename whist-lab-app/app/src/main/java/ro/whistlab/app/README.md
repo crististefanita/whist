@@ -215,7 +215,7 @@ flowchart LR
 - [Componentele persistenței](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceComponentTest.java) verifică ordinea și oprirea etapelor prin porturi controlate; blocarea folosește handshake, fără prag de performanță.
 - [Componentele codec-ului numeric](../../../../../test/java/ro/whistlab/app/persistence/GameSessionNumbersComponentTest.java) confruntă salvarea reală, vecinul valid, limitele seed-ului și refuzul pierderii de precizie, cu aceeași cauză localizată pe câmp.
 - [Componentele clasamentului](../../../../../test/java/ro/whistlab/app/persistence/GamePersistenceRankingComponentTest.java) confruntă reîncercarea cu repository-ul real și o sesiune restaurată, fără puncte sau locuri duplicate.
-- Recuperarea stocării Android și latența I/O pe dispozitiv păstrează [calificarea proprie](../../../../../../../../docs/feedback/platform/ATF_Android.md#persistență-și-coordonare).
+- [Recuperarea stocării native](../../../../../../../../docs/testing/ATF_Android.md#recuperarea-stocării) și [măsurarea checkpointului](../../../../../../../../release/android-checkpoint-latency/README.md) au dovezi distincte pe dispozitiv.
 
 ## Coordonarea turelor automate
 

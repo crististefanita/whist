@@ -71,6 +71,7 @@ flowchart LR
 | Lansator nativ | Furnizează un `RunRoot` extern nou, `ApkPath`, `TestApkPath` și `OriginalApkPath`. [Lansator](../../scripts/run-native-storage-components.ps1) |
 | Inventarul fazelor | Folosește ordinea și ID-urile cazurilor din proiect. [Planul fazelor de stocare](../../config/native-storage-components.json) |
 | Limita probei | Componentele native de stocare păstrează comparațiile datelor și recipisele fazelor. Calificarea release-ului, afișarea randată și latența checkpoint-ului au dovezi separate. |
+| Durata checkpointului | Proba nativă măsoară separat pregătirea, scrierea sincronă și salvarea completă pe firul care deține sesiunea Android. [Dovezile măsurătorilor](../../release/android-checkpoint-latency/README.md) |
 
 ## E2E-ul Whist Lab
 

@@ -25,11 +25,7 @@ Prefixul nativ confirmă un rând complet și reluarea în română și engleză
 
 ## Persistență și coordonare
 
-[Comenzile și salvarea](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#comenzi-salvare-și-erori) au porturi de componentă pentru refuz, checkpoint, clasament și continuare. Randarea nu înregistrează rezultate; recuperarea stocării native și costul pe dispozitiv păstrează calificare distinctă.
-
-| Prioritate | Lacună și sursă | Nivel și criteriu de închidere |
-|---|---|---|
-| P2 | Latența checkpoint-ului sincron nu este calificată pe dispozitiv; ordinea componentelor nu certifică reactivitatea. | Mediu și stare identificate, costul scrierii separat de calculul AI și randare; păstrați ordinea și cauza erorii înaintea unei eventuale mutări a I/O între executori. |
+[Comenzile și salvarea](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#comenzi-salvare-și-erori) au probe de componentă pentru refuz, checkpoint, clasament și reluare. Recuperarea stocării native cere calificare pe APK-ul instalat.
 
 ## Calificarea modificărilor vizuale
 
