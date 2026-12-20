@@ -23,10 +23,6 @@ The matrix tracks remaining native presentation and raster checks. [History inte
 | Marker integrity | Check that markers remain associated with the right hand and seat after reopening history on the remaining native profiles. |
 | Separators | Target 2.1 dp, with one rounding to device pixels. Align boundaries between headings and body. The component raster establishes JVM geometry and color. The installed APK establishes Android fonts and pixels. |
 
-## Persistence and coordination
-
-[Commands and persistence](../../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md#commands-persistence-and-errors) have component checks for rejected actions, checkpoints, rankings and resumption. Native storage recovery requires qualification on the installed APK.
-
 ## Qualification of visual changes
 
 | Priority | Surface | Required check prior to acceptance |
@@ -54,4 +50,3 @@ The [debug replay export](../../../whist-lab-app/app/src/debug/java/ro/whistlab/
 ## Android adapter qualification
 
 - **Concurrency.** Qualify concurrent use of the Android adapter at the consumer. [Test ownership](../../testing/ATF_Android.md#test-areas)
-- **Disposable profile.** Controlled components verify interruption and identity. Native acceptance still needs an owned disposable profile to become ready and recover on the signed APK. [Recovery contract](../../testing/execution/ATF_QualificationExecution.md#disposable-user-recovery)

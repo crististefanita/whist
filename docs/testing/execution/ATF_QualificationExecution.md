@@ -481,6 +481,8 @@ Acquire an active lease for the same serial and original run path before recover
 
 `Invoke-AtfAndroidDisposableUser.ps1 -Phase Recover` requires `RunRoot`, `Serial`, `AdbExecutable`, `LeasePath`, `LeaseId` and `OwnershipJournal`. It records creation and recovery lease IDs with `applicationVerdict: NOT_RUN`; it does not generate successful readiness or E2E-cleanup receipts. The journal preserves preparation and cleanup failures; rerun preparation only after ownership recovery is confirmed.
 
+- Verified on a signed Android APK with Owner initially free of Whist packages. The owned user reached the unlocked state, recovery restored the Owner-only baseline under the same lease and a fresh user completed all storage cases. [Disposable-profile evidence](../../../release/android-storage-recovery/README.md#disposable-profile)
+
 
 ## Resume a qualification
 

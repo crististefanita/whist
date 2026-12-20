@@ -72,6 +72,7 @@ flowchart LR
 | Phase inventory | Use the checked-in order and case IDs. [Storage phase plan](../../config/native-storage-components.json) |
 | Evidence boundary | Native storage components keep data comparisons and phase receipts. Release qualification, rendered display and checkpoint latency have separate evidence. |
 | Checkpoint timing | The native probe separates preparation, synchronous commit and total save time on the Android session owner. [Checkpoint timing evidence](../../release/android-checkpoint-latency/README.md) |
+| Native recovery on the signed APK | The four ordered phases verified all 19 cases on Android API 28. They covered interrupted writes, byte-exact recovery across processes and retained damaged data with error messages in both languages. [Storage recovery qualification](../../release/android-storage-recovery/README.md) |
 
 ## Whist Lab E2E
 
