@@ -255,6 +255,8 @@ Stopping, returning to the menu and opening of dialogues suspend automation. The
 
 ### AutoGame for active hand
 
+- Stopping from the active header cancels the human-seat AI response before it can apply a command. The queued bid and card probes check the saved session and accepted command trace after delivery. [AutoGame stop qualification](../../../../../../../../release/autogame-pending-stop/README.md)
+
 - The right header tick starts automation for the current hand. The common Header keeps the title and the tick above the row with progress, bids and trump. The table menu displays the stop while the automation is active. [Shared header](../../../../../../../atf-card-table-ui/README.md#table-header)
 - The leasehold allows `AiTurnRequest` to calculate for the human place only while it is active; coordination, checking the snapshots and single application remain on the existing AI path.
 - The score, the hand change, the starting of a game or the return to the main menu closes the leastcase. Automation shall not be transferred to the next hand.

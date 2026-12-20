@@ -147,6 +147,8 @@ flowchart LR
 
 ## Reproducibility and limits
 
+An independent finite enumeration measures proposal bias and weighted estimate uncertainty for declared late four-seat positions. The receipt records the uniform reference, the exact weighted target and repeated estimate errors. [Hard sampler distribution evidence](../../release/hard-proposal-uncertainty/README.md)
+
 `meanContractPoints` is the weighted mean of Romanian Whist contract scores from the admitted continuations. The RoundSix comparison uses the same public prefix with neutral bid weights. A forced two-trick continuation checks the weighted estimate and the exact-contract frequency separately. [Gradle game-core qualification](../../release/game-core-660/README.md)
 
 The generated four-player qualification records legal world support, sample counts and effective sample size for Hard. [Hard sampler evidence](../../release/hard-world-support/README.md)

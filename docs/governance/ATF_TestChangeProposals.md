@@ -1625,6 +1625,30 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: AUTOGAME-PENDING-STOP-EN
+    status: ACTIVE
+    base: a21884ba9e3ae8afe398b73897a4e92810cb7ce4
+    expires: 2027-01-19
+    reason: >-
+      Qualify the active AutoGame stop action against a completed bid or card result queued on the owner thread.
+      Check the exact saved session, accepted command journal and positive delivery control.
+    proof: 'gradlew.bat :app:testDebugDisplayComponents --offline'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
+  - id: AUTOGAME-PENDING-STOP-RO
+    status: ACTIVE
+    base: 21b4605cb924e397c1f8c62d4945926d5f1dc64c
+    expires: 2027-01-19
+    reason: >-
+      Qualify the active AutoGame stop action against a completed bid or card result queued on the owner thread.
+      Check the exact saved session, accepted command journal and positive delivery control.
+    proof: 'gradlew.bat :app:testDebugDisplayComponents --offline'
+    paths:
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+      - whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java
   - id: GRADLE-CORE-660-EN
     status: ACTIVE
     base: 7552f8a860ded5a5163248ed4a0d69f8b2a9041c
