@@ -44,6 +44,13 @@ public final class GameScreen {
                     copy.autoGameHand(), copy.stopAutoGameHand());
         }
 
+        static GameTitleBar.AutoPlay control(GamePhase phase, WhistUiText copy, MenuActions actions, int color) {
+            var state = state(phase, actions.autoGameActive(), copy);
+            return state.visible() ? new GameTitleBar.AutoPlay(state.label(), state.startDescription(),
+                    state.stopDescription(), state.checked(), true, color,
+                    ignored -> { if (actions.autoGame() != null) actions.autoGame().run(); }) : null;
+        }
+
         private AutoGameHeaderContent() { }
     }
 
@@ -247,10 +254,7 @@ public final class GameScreen {
         title.setSingleLine(false);
         title.setContentDescription(copy.gameTitle(state.mode()));
         title.setTag("game-title");
-        var autoGame = AutoGameHeaderContent.state(state.phase(), actions.autoGameActive(), copy);
-        var control = autoGame.visible() ? new GameTitleBar.AutoPlay(autoGame.label(),
-                autoGame.startDescription(), autoGame.stopDescription(), autoGame.checked(), true, titleColor,
-                ignored -> { if (actions.autoGame() != null) actions.autoGame().run(); }) : null;
+        var control = AutoGameHeaderContent.control(state.phase(), copy, actions, titleColor);
         GameTitleBar titleBar = new GameTitleBar(activity, menuButton, title, control);
         titleBar.setTag("game-header");
         return titleBar;

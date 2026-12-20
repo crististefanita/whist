@@ -1,11 +1,27 @@
 package ro.whistlab.app.screens;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 import org.junit.Test;
 import ro.cardtable.ui.screens.GameTitleBar;
-import ro.whistlab.app.screens.GameScreen.AutoGameHeaderContent;
+import ro.whistlab.app.bidding.HumanBidSelection;
+import ro.whistlab.app.lifecycle.AiTurnCoordinator;
+import ro.whistlab.app.lifecycle.AiTurnRequest;
+import ro.whistlab.app.lifecycle.AutoGameHand;
 import ro.whistlab.app.localization.WhistUiText;
+import ro.whistlab.app.screens.GameScreen.AutoGameHeaderContent;
+import ro.whistlab.core.config.AiDifficulty;
+import ro.whistlab.core.config.GameConfig;
+import ro.whistlab.core.model.Card;
+import ro.whistlab.core.model.Suit;
+import ro.whistlab.core.model.Trump;
+import ro.whistlab.core.rules.GameMode;
+import ro.whistlab.core.rules.GameRules;
 import ro.whistlab.core.rules.HowToPlay;
 import ro.whistlab.core.session.GamePhase;
+import ro.whistlab.core.session.GameSession;
 import static atf.gradle.audit.assertions.GradleAssertions.*;
 
 /** The opt-in control follows the Rentz header pattern and only exists during an active hand. */
@@ -57,6 +73,93 @@ public final class AutoGameHeaderComponentTest extends atf.gradle.audit.GradleAu
                     assertEquals("Accessible start action", copy.autoGameHand(), control.startDescription());
                     assertEquals("Accessible stop action", copy.stopAutoGameHand(), control.stopDescription());
                 }
+    }
+
+    @Test public void headerCanStopAutoGameBeforeAnAlreadyQueuedHumanDecisionIsDelivered() throws Exception {
+        for (GamePhase phase : List.of(GamePhase.BIDDING, GamePhase.PLAYING)) {
+            for (HowToPlay.Language language : HowToPlay.Language.values()) {
+                verifyPendingStop(phase, language);
+            }
+        }
+    }
+
+    private static void verifyPendingStop(GamePhase phase, HowToPlay.Language language) throws Exception {
+        var game = humanTurn(phase);
+        var before = game.saveState();
+        var lease = new AutoGameHand();
+        var humanBids = new HumanBidSelection();
+        var deliveries = new LinkedBlockingQueue<Runnable>();
+        var journal = new ArrayList<AiTurnRequest.Decision>();
+        var checkpoints = new ArrayList<GameSession.SaveState>();
+        var copy = new WhistUiText(language);
+        try (var aiTurns = new AiTurnCoordinator(deliveries::add)) {
+            var clicks = new ArrayList<Boolean>();
+            Runnable toggle = () -> clicks.add(lease.toggle(game.snapshot(), aiTurns, humanBids));
+            atf.gradle.audit.GradleInputs.fixture("Original human turn and controlled owner callback queue",
+                    "phase", phase, "language", language, "saved state", before);
+
+            header(game, lease, copy, toggle).changed().accept(true);
+            assertTrue("One header action starts the hand lease", lease.activeFor(game.snapshot()));
+            assertTrue("The real AI request enters the worker", queue(game, lease, aiTurns, journal, checkpoints));
+            Runnable late = deliveries.poll(10, TimeUnit.SECONDS);
+            assertNotNull("A computed decision must reach the controlled owner queue", late);
+            assertTrue("The decision remains pending until the owner applies it", aiTurns.isPending());
+
+            var stop = header(game, lease, copy, toggle);
+            assertTrue("The active header still offers Stop while the AI result is pending",
+                    stop.enabled() && stop.checked());
+            assertEquals("The pending control exposes the localized Stop action", copy.stopAutoGameHand(), stop.stopDescription());
+            stop.changed().accept(false);
+            assertEquals("The two header actions perform exactly one start and one stop",
+                    List.of(true, true), clicks);
+            assertFalse("Stop clears the hand lease", lease.activeFor(game.snapshot()));
+            assertEquals("Stop keeps the complete session checkpoint", before, game.saveState());
+            late.run();
+            assertFalse("No AI request stays pending after the stale delivery", aiTurns.isPending());
+            assertEquals("A late result cannot change any game state or accepted bid or trick history", before, game.saveState());
+            assertTrue("A late result cannot reach the accepted command or persistence journals",
+                    journal.isEmpty() && checkpoints.isEmpty());
+
+            header(game, lease, copy, toggle).changed().accept(true);
+            assertTrue("Restart can queue a new decision on the same human turn", queue(game, lease, aiTurns, journal, checkpoints));
+            Runnable current = deliveries.poll(10, TimeUnit.SECONDS);
+            assertNotNull("The next computed result reaches the owner queue", current);
+            current.run();
+            assertEquals("A current decision on the same fixture changes the checkpoint exactly once", 1, checkpoints.size());
+            assertEquals("Only the current command reaches the journal", 1, journal.size());
+            assertFalse("The accepted decision does change the game", before.equals(game.saveState()));
+            assertEquals("The saved game is the accepted checkpoint", game.saveState(), checkpoints.get(0));
+        }
+    }
+
+    private static GameTitleBar.AutoPlay header(GameSession game, AutoGameHand lease, WhistUiText copy, Runnable toggle) {
+        var state = game.snapshot();
+        var actions = new GameScreen.MenuActions(null, null, null, null, null, toggle, lease.activeFor(state), null);
+        return AutoGameHeaderContent.control(state.phase(), copy, actions, 0);
+    }
+
+    private static boolean queue(GameSession game, AutoGameHand lease, AiTurnCoordinator aiTurns,
+            List<AiTurnRequest.Decision> journal, List<GameSession.SaveState> checkpoints) {
+        var request = new AiTurnRequest(game, lease.activeFor(game.snapshot()));
+        return aiTurns.submit(request::evaluate, decision -> {
+            if (request.applyTo(game, decision)) {
+                journal.add(decision);
+                checkpoints.add(game.saveState());
+            }
+        }, error -> { throw new AssertionError(error); });
+    }
+
+    private static GameSession humanTurn(GamePhase phase) {
+        var game = GameSession.fromDeal(GameConfig.newMatch(4, GameMode.ROMANIAN_WHIST, AiDifficulty.NORMAL, 9081, true, 10),
+                List.of(List.of(new Card(Suit.HEARTS, 14)), List.of(new Card(Suit.HEARTS, 13)),
+                        List.of(new Card(Suit.HEARTS, 12)), List.of(new Card(Suit.HEARTS, 11))), Trump.NO_TRUMP, 3);
+        if (phase == GamePhase.PLAYING) {
+            while (game.snapshot().phase() == GamePhase.BIDDING) {
+                var state = game.snapshot();
+                game.submitBid(state.biddingSeat(), GameRules.allowedBids(1, state.bidTotal(), state.bidsSubmitted() == 3).get(0));
+            }
+        }
+        return game;
     }
 
     @Test public void completedScoreScreensDoNotShowOrCarryAnActiveHeaderControl() {

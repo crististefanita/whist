@@ -1,6 +1,7 @@
 package ro.whistlab.app.lifecycle;
 
 import java.util.Objects;
+import ro.whistlab.app.bidding.HumanBidSelection;
 import ro.whistlab.core.session.GamePhase;
 import ro.whistlab.core.session.GameSession;
 
@@ -23,6 +24,17 @@ public final class AutoGameHand {
         if (state.phase() != GamePhase.BIDDING && state.phase() != GamePhase.PLAYING)
             throw new IllegalStateException("Auto-game is available only during the current hand");
         handIndex = state.handIndex();
+    }
+
+    /** A header or menu action changes the lease and invalidates earlier AI work together. */
+    public boolean toggle(GameSession.Snapshot state, AiTurnCoordinator aiTurns, HumanBidSelection humanBids) {
+        boolean stopping = activeFor(state);
+        if (!stopping && state.phase() != GamePhase.BIDDING && state.phase() != GamePhase.PLAYING) return false;
+        if (stopping) stop();
+        aiTurns.cancel();
+        humanBids.cancel();
+        if (!stopping) start(state);
+        return true;
     }
 
     public void stop() { handIndex = -1; }
