@@ -3,12 +3,15 @@ import ro.whistlab.core.testing.match.PlayerObservations;
 
 import ro.whistlab.core.ai.engine.MonteCarloAi;
 import ro.whistlab.core.ai.engine.OneCardBidBelief;
+import ro.whistlab.core.ai.engine.inference.BidConditioning;
+import ro.whistlab.core.ai.simulation.PossibleDeals;
 import ro.whistlab.core.config.AiDifficulty;
 import ro.whistlab.core.config.GameConfig;
 import ro.whistlab.core.testing.match.OfflineMatchHarness;
 import ro.whistlab.core.learning.regression.RolloutPolicyRegressionTest;
 import ro.whistlab.core.learning.tournament.AiTrainingTournamentTest;
 import ro.whistlab.core.model.Card;
+import ro.whistlab.core.model.PlayedCard;
 import ro.whistlab.core.model.Trump;
 import ro.whistlab.core.rules.GameMode;
 import ro.whistlab.core.rules.GameRules;
@@ -40,12 +43,102 @@ public class LargeHandStrategyTest extends atf.gradle.audit.GradleAuditedTest {
   while(game.snapshot().phase()==GamePhase.BIDDING){var s=game.snapshot();game.submitBid(s.biddingSeat(),which==1&&s.biddingSeat()==0?1:0);}if(which==2){game.playCard(1,c("10H"));game.playCard(2,c("JH"));game.playCard(3,c("QH"));}return game;
  }
 
- @Test public void safetyRankingDoesNotRelabelPointEvidenceAsProbability(){
-  int compared=0;for(int which=0;which<3;which++){var game=frame(which);var view=MonteCarloAi.observe(game.snapshot(),0);var current=MonteCarloAi.chooseCard(view);var frozen=(RoundSixMonteCarloAi.View)RolloutPolicyRegressionTest.frozenView(view);var reference=RoundSixMonteCarloAi.chooseCard(frozen);
+    @Test public void safetyRankingDoesNotRelabelPointEvidenceAsProbability() {
+        int compared = 0;
+        for (int which = 0; which < 3; which++) {
+            var view = MonteCarloAi.observe(frame(which).snapshot(), 0);
+            var current = MonteCarloAi.chooseCard(view);
+            var neutral = withoutFirstOpposingZeroBid(view);
+            var unconditioned = MonteCarloAi.chooseCard(neutral);
+            var frozen = (RoundSixMonteCarloAi.View) RolloutPolicyRegressionTest.frozenView(neutral);
+            var reference = RoundSixMonteCarloAi.chooseCard(frozen);
+            atf.gradle.audit.GradleInputs.fixture("RoundSix and current decisions on the same incomplete public bid prefix",
+                    "frame", which, "public view", view, "neutral view", neutral, "reference", reference,
+                    "neutral decision", unconditioned, "conditioned decision", current);
+            assertEquals("The incomplete prefix contributes no bid weights", 0, BidConditioning.evidenceCount(neutral));
+            assertEquals("RoundSix and the current neutral model cover the same candidate count",
+                    reference.candidates().size(), unconditioned.candidates().size());
+            var neutralCards = unconditioned.candidates().stream().map(MonteCarloAi.Candidate::card).toList();
+            var conditionedCards = current.candidates().stream().map(MonteCarloAi.Candidate::card).toList();
+            assertEquals("Bid evidence preserves candidate coverage", neutralCards, conditionedCards);
+            for (var candidate : unconditioned.candidates()) {
+                double expected = reference.candidates().stream().filter(c -> c.card().equals(candidate.card()))
+                        .findFirst().orElseThrow().meanContractPoints();
+                assertEquals("Neutral point estimates agree with frozen RoundSix", expected, candidate.meanContractPoints(), 1e-10);
+                compared++;
+            }
+            var led = view.trick().isEmpty() ? null : view.trick().get(0).card().suit();
+            var legal = GameRules.legalCards(view.hand(), led, view.trump(), view.mode());
+            assertTrue("Both ranking paths select a legal card",
+                    legal.contains(current.card()) && legal.contains(unconditioned.card()));
+            if (which == 2) verifyConditionedPoints(view, current);
+        }
+        assertTrue("RoundSix parity covers at least six candidate scores", compared >= 6);
+    }
 
-   atf.gradle.audit.GradleInputs.fixture("Fixture before first assertion", "compared", compared, "current", current, "frozen", frozen, "game", game, "reference", reference, "view", view, "which", which);
-   assertEquals("current.candidates().size() must equal reference.candidates().size()", reference.candidates().size(),current.candidates().size());for(var candidate:current.candidates()){double expected=reference.candidates().stream().filter(c->c.card().equals(candidate.card())).findFirst().orElseThrow().meanContractPoints();assertEquals("Public meanContractPoints retains its original numeric meaning",expected,candidate.meanContractPoints(),1e-10);compared++;}
-   assertTrue("GameRules.legalCards(view.hand(), view.trick().isEmpty() ? null : view.trick().get(0).card().suit(), view.trump(), view.mode()).contains(current.card()) must hold", GameRules.legalCards(view.hand(),view.trick().isEmpty()?null:view.trick().get(0).card().suit(),view.trump(),view.mode()).contains(current.card()));
-  }assertTrue("compared >= 6 must hold", compared>=6);
- }
+    private static MonteCarloAi.View withoutFirstOpposingZeroBid(MonteCarloAi.View view) {
+        var seats = new ArrayList<>(view.seats());
+        int firstOpponent = (view.dealer() + 1) % seats.size();
+        if (firstOpponent == view.seat()) firstOpponent = (firstOpponent + 1) % seats.size();
+        var opponent = seats.get(firstOpponent);
+        // A missing public bid ends the eligible prefix. Both evaluators still use target zero here.
+        if (!Integer.valueOf(0).equals(opponent.bid())) throw new IllegalStateException("Fixture must retain a zero target");
+        seats.set(firstOpponent, new MonteCarloAi.Seat(opponent.remaining(), null, opponent.won(), opponent.total(), opponent.streak()));
+        return new MonteCarloAi.View(view.mode(), view.trump(), view.seat(), view.dealer(), view.handSize(), view.hand(),
+                seats, view.trick(), view.history(), view.turnedCard(), view.streakBonuses(), view.streakBonusPoints(),
+                view.streakPenaltyPoints());
+    }
+
+    private static void verifyConditionedPoints(MonteCarloAi.View view, MonteCarloAi.Decision decision) {
+        // After the actor plays last to the first trick, every player has exactly one forced card left.
+        int samples = 32;
+        assertTrue("The forced continuation starts without a prior win or series bonus",
+                view.trick().size() == 3 && view.seats().stream().allMatch(s -> s.won() == 0 && s.streak() == 0 && s.bid() == 0));
+        var worlds = new ArrayList<List<List<Card>>>();
+        for (int sample = 0; sample < samples; sample++) {
+            worlds.add(PossibleDeals.sample(view, new Random(MonteCarloAi.seed(view, sample))));
+        }
+        var weights = worlds.stream().mapToDouble(world -> BidConditioning.likelihood(view, world)).toArray();
+        double weightTotal = Arrays.stream(weights).sum();
+        for (var candidate : decision.candidates()) {
+            double weightedPoints = 0;
+            double exactWeight = 0;
+            int rawPoints = 0;
+            for (int i = 0; i < samples; i++) {
+                int won = forcedTricksWon(view, worlds.get(i), candidate.card());
+                // In Romanian Whist with bid zero and a neutral streak, zero tricks earns 5 points.
+                int points = won == 0 ? 5 : -won;
+                weightedPoints += points * weights[i];
+                rawPoints += points;
+                if (won == 0) exactWeight += weights[i];
+            }
+            double expectedPoints = weightedPoints / weightTotal;
+            double expectedFrequency = exactWeight / weightTotal;
+            atf.gradle.audit.GradleInputs.fixture("Forced continuations separate normalized weighted points from frequency",
+                    "candidate", candidate, "expected points", expectedPoints, "exact frequency", expectedFrequency,
+                    "uniform points", rawPoints / (double) samples);
+            assertEquals("The conditioned candidates use the declared sampled budget", samples, candidate.samples());
+            assertEquals("Conditioned point evidence is the normalized weighted score", expectedPoints, candidate.meanContractPoints(), 1e-10);
+            assertEquals("Exact-contract frequency retains its separate interpretation", expectedFrequency, candidate.exactContractProbability(), 1e-10);
+            assertTrue("This fixture detects uniform weighting and frequency substitution",
+                    Math.abs(expectedPoints - rawPoints / (double) samples) > 1e-10
+                            && Math.abs(expectedPoints - expectedFrequency) > 1e-10);
+        }
+    }
+
+    private static int forcedTricksWon(MonteCarloAi.View view, List<List<Card>> world, Card first) {
+        var openingTrick = new ArrayList<>(view.trick());
+        int actor = view.seat();
+        openingTrick.add(new PlayedCard(actor, first));
+        int openingWinner = GameRules.winningSeat(openingTrick, view.trump());
+        var finalTrick = new ArrayList<PlayedCard>();
+        for (int offset = 0; offset < world.size(); offset++) {
+            int seat = (openingWinner + offset) % world.size();
+            var hand = world.get(seat);
+            var card = seat == actor ? hand.stream().filter(c -> !c.equals(first)).findFirst().orElseThrow() : hand.get(0);
+            finalTrick.add(new PlayedCard(seat, card));
+        }
+        int finalWinner = GameRules.winningSeat(finalTrick, view.trump());
+        return (openingWinner == actor ? 1 : 0) + (finalWinner == actor ? 1 : 0);
+    }
 }
