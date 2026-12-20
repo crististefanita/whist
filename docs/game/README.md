@@ -8,7 +8,7 @@ Fiecare variantă are propriul contract pentru pachet, program, atu, licitare ș
 
 | Întrebare | Ghid |
 |---|---|
-| Cum se joacă Whist românesc? | [Reguli în română](ATF_RulesRo.md) și [engleză](ATF_RulesEn.md). |
+| Cum se joacă Whist românesc? | [Reguli în română](ATF_RulesRo.md) și [reguli în engleză](https://github.com/crististefanita/whist/blob/main/docs/game/ATF_RulesEn.md). |
 | Ce schimbă nivelul jucătorului? | [Normal și Hard](ATF_Levels.md). |
 | Ce date păstrează fiecare mână încheiată? | [Istoricul scorului](ATF_ScoreHistory.md). |
 | Cum se configurează numele și se păstrează topurile? | [Profilul jucătorului și clasamentele locale](ATF_PlayerRecords.md). |
@@ -78,4 +78,4 @@ La o carte, un rezultat de același tip păstrează seria. Rezultatul opus într
 4. Actualizați ajutorul RO/EN și manifestele afectate.
 5. Verificați separat integrarea Android prin scenarii activate explicit.
 
-[Motorul de reguli](../../whist-lab-app/game-core/README.md) · [Reguli RO](ATF_RulesRo.md) · [Rules EN](ATF_RulesEn.md) · [Colecții](../testing/execution/ATF_Collections.md)
+[Motorul de reguli](../../whist-lab-app/game-core/README.md) · [Reguli RO](ATF_RulesRo.md) · [Reguli EN](https://github.com/crististefanita/whist/blob/main/docs/game/ATF_RulesEn.md) · [Colecții](../testing/execution/ATF_Collections.md)
