@@ -55,6 +55,38 @@ public final class GradleAuditBridgeComponentTest extends GradleAuditedTest {
         assertTrue("The original failure remains inspectable", java.nio.file.Files.readString(report).contains("Controlled original mismatch"));
     }
 
+    @Test public void finalOnlyPublicationRetainsFailureAndFollowingInvocation() throws Exception {
+        String property = "atf.gradle.audit.finalReportOnly";
+        String previous = System.getProperty(property);
+        try {
+            System.setProperty(property, "true");
+            var result = JUnitCore.runClasses(BridgeCases.Failure.class, BridgeCases.Passing.class);
+            assertEquals("The original failure remains in JUnit", 1, result.getFailureCount());
+            try (var files = java.nio.file.Files.walk(report.getParent())) {
+                assertFalse("Class completion did not render the cumulative report", files.anyMatch(file ->
+                        file.getFileName().equals(report.getFileName()) && java.nio.file.Files.isRegularFile(file)));
+            }
+            GradleReport.closeCurrent();
+            var receipts = GradleReportVerifier.receipts(report);
+            assertEquals("One final report preserves both outcomes", java.util.Map.of(
+                    BridgeCases.Failure.class.getName() + "#invalid", "FAIL",
+                    BridgeCases.Passing.class.getName() + "#valid", "PASS"), receipts);
+        } finally {
+            set(property, previous);
+        }
+    }
+
+    @Test public void classCheckpointStillPublishesAnInterimReport() throws Exception {
+        var result = JUnitCore.runClasses(BridgeCases.Passing.class);
+        assertTrue("The checkpoint fixture passed", result.wasSuccessful());
+        try (var files = java.nio.file.Files.walk(report.getParent())) {
+            assertTrue("Class completion renders the staged checkpoint snapshot", files.anyMatch(file ->
+                    !file.equals(report) && file.getFileName().equals(report.getFileName()) && java.nio.file.Files.isRegularFile(file)));
+        }
+        GradleReport.closeCurrent();
+        assertEquals(java.util.Map.of(BridgeCases.Passing.class.getName() + "#valid", "PASS"), GradleReportVerifier.receipts(report));
+    }
+
     @Test public void expectedNestedAssertionFailureDoesNotPoisonTheOuterContract() throws Exception {
         var result = JUnitCore.runClasses(BridgeCases.ExpectedFailure.class); GradleReport.closeCurrent();
         assertTrue(result.getFailures().toString(), result.wasSuccessful());
