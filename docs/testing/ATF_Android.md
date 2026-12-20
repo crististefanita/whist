@@ -14,6 +14,8 @@ The JVM verifies the game rules and controlled state transitions. Native checks 
 
 [Test Kit](../../lib/README.TestKit.md#purpose-and-integration) owns the shared primitives and their controlled checks. Android-adapter concurrency is qualified by the consumer running the adapter.
 
+The consumer qualification exercised two overlapping ADB flows with distinct serials and output roots. Cases used an explicit positive timeout in both editions. [Adapter concurrency qualification](../../release/android-adapter-concurrency/README.md)
+
 ## Preparation and containment
 
 ```mermaid
