@@ -149,6 +149,8 @@ flowchart LR
 
 O enumerare finită independentă măsoară abaterea propunerilor și incertitudinea estimărilor ponderate pe poziții declarate de final la patru jucători. Recipisa consemnează referința uniformă, valoarea ponderată exactă și erorile estimărilor repetate. [Dovezile distribuției propunerilor Hard](../../release/hard-proposal-uncertainty/README.md)
 
+- Profilul mai timpuriu, la trei și patru locuri, verifică suportul finit cu atu public și stoc nefolosit. Măsoară distribuția propunerilor și incertitudinea estimărilor ponderate față de o referință finită uniformă. [Dovezile Hard cu atu și stoc](../../release/hard-proposal-trump-stock/README.md)
+
 `meanContractPoints` reprezintă media ponderată a punctelor de contract din continuările admise. Comparația cu RoundSix folosește același prefix public, cu ponderi neutre pentru licitații. Un final forțat de două levate verifică separat estimarea ponderată și frecvența contractului exact. [Calificarea Gradle a motorului](../../release/game-core-660/README.md)
 
 Calificarea pe poziții generate la patru jucători consemnează legalitatea distribuirilor, numărul de eșantioane și mărimea efectivă a eșantionului pentru Hard. [Dovezile eșantionării Hard](../../release/hard-world-support/README.md)
