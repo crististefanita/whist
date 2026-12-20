@@ -31,7 +31,7 @@ flowchart LR
 <summary><strong>Legendă — politică, măsurare și afișaj aplicat</strong></summary>
 
 - Viewportul util pentru politică selectează așezarea compactă. Creșterea înălțimii necesare pentru încadrare păstrează politica selectată.
-- Whist activează explicit `usesMeasuredSeatFrames`. Celelalte adaptoare păstrează geometria brută a locurilor și gestionează rezerva pentru etichetele de acțiune.
+- Whist activează explicit `usesMeasuredSeatFrames`. Celelalte adaptoare păstrează geometria brută a locurilor și gestionează rezerva pentru etichetele de acțiune. [Calificarea chenarelor măsurate și a paletei reutilizate](../../release/web-measured-frame-adoption/README.md)
 - `PlayerSeatMetrics` păstrează rezerva nativă a antetului și extinderea chenarului. Măsoară conținutul intrinsec al unui loc independent de înălțimea atribuită anterior.
 - Rezervă o bandă pentru fiecare etichetă de acțiune, inclusiv pentru etichetele ascunse. Combină fluxul măsurat din afara mesei cu `minimumBoardHeight` înainte de a așeza masa ascunsă.
 - Păstrează ancorele locurilor între licitare, joc și colectare pentru aceeași partidă, același viewport, aceeași limbă și aceeași scară a textului. Copiii poziționați anterior și suprapunerile AutoGame nu pot cere o nouă încadrare.

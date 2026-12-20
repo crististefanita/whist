@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-15 measured-frame opt-in and legacy palette-only geometry control",
+  "sourceRefs": {
+    "main": "6aa7a37f89ff4af3e60f4b4d10327256956e5c8d",
+    "main_RO": "926f645aca7754408987a6117062581e842ab4cf"
+  },
+  "profile": {
+    "width": 1280,
+    "height": 720,
+    "deviceScaleFactor": 1,
+    "textScale": 1
+  },
+  "browser": "Edg/159.0.4402.55",
+  "webPages": {
+    "entry": "Unmodified packed Pages runtime through its real TeaVM Worker and the actual desktop DOM",
+    "sourceBuild": "08db8d37ad040c46946c61ab070052ed39a9093f",
+    "checkpoint": {
+      "source": "android-full-history-resume/stock-api28/before-checkpoint.json",
+      "sha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+    },
+    "siteAssetCount": 31,
+    "assetManifest": {
+      "path": "android-assets-verified.json",
+      "bytes": 4059,
+      "sha256": "6d119e0d560b68979c3bfef576a886b4e6318d5588253274dad4f7d8838b4441"
+    },
+    "capturedMeasurements": {
+      "width": "353",
+      "height": "405",
+      "mode": "ROMANIAN_WHIST",
+      "seatHeight": "60",
+      "actorClearance": "15",
+      "seatNaturalHeight": "43",
+      "seatNameHeight": "15",
+      "fontScale": "1",
+      "bidOptions": "0",
+      "players": "4",
+      "viewport": "626",
+      "handWidth": "353",
+      "cards": "1",
+      "handIndexWidth": "25"
+    },
+    "fittedSeats": [
+      {
+        "left": 132,
+        "top": 317,
+        "right": 220,
+        "bottom": 377
+      },
+      {
+        "left": 0,
+        "top": 63,
+        "right": 88,
+        "bottom": 123
+      },
+      {
+        "left": 132,
+        "top": 34,
+        "right": 220,
+        "bottom": 94
+      },
+      {
+        "left": 265,
+        "top": 63,
+        "right": 353,
+        "bottom": 123
+      }
+    ],
+    "rawControlSeatHeights": [
+      60,
+      60,
+      60,
+      60
+    ],
+    "intrinsicPlus12SeatHeights": [
+      75,
+      75,
+      75,
+      75
+    ],
+    "badgeMinimumBoardHeights": {
+      "noReserve": 272,
+      "measured": 302,
+      "added12": 326
+    },
+    "rendererAssets": {
+      "table.mjs": "529925a38638c00560353b77bff4f86b2821d40117f7af9406dc3ee4fa197f88",
+      "table.css": "c53d7d57d7ddef68f5df040af571091627627defd1c56cb4f5334c4ccc899819",
+      "viewport.mjs": "1e81cab47be45f41d8540658c6c862d4363ca1163a974aede2658b1f885187fc",
+      "table-menu.mjs": "dcd5d0cfd158ff9b482c27681229bef10f1b093b4c7c93595143de600fae8dcf",
+      "seat-presentation.mjs": "d83a3985b15849abbfd7a18ce728cc2cc68f8605732f83140668cac7666471a9"
+    }
+  },
+  "legacy": {
+    "entry": "Production BrowserServer and a controlled BrowserGame consumer using default, generic surface and real Whist match inputs",
+    "tokenBoundary": "The consumer borrows the shipped Whist palette and applies its paper color. The generic surface remains selected. Selecting surface=whist is a separate renderer choice.",
+    "surface": "table",
+    "themeBundle": {
+      "tokenCount": 82,
+      "fullSetImported": true,
+      "sizingToken": {
+        "name": "--whist-hand-slot",
+        "color": "116px"
+      },
+      "percentageSerialization": [
+        {
+          "name": "--whist-score-col-1",
+          "jvm": "14.772727519540588%",
+          "pages": "14.772726977680172%",
+          "deltaPercentagePoints": 5.418604160922769e-7
+        },
+        {
+          "name": "--whist-score-col-2",
+          "jvm": "14.772727519540588%",
+          "pages": "14.772726977680172%",
+          "deltaPercentagePoints": 5.418604160922769e-7
+        },
+        {
+          "name": "--whist-score-col-3",
+          "jvm": "15.530303289773437%",
+          "pages": "15.530303154308333%",
+          "deltaPercentagePoints": 1.3546510402306922e-7
+        },
+        {
+          "name": "--whist-score-col-4",
+          "jvm": "17.04545483023914%",
+          "pages": "17.04545437868879%",
+          "deltaPercentagePoints": 4.5155034911203984e-7
+        }
+      ]
+    },
+    "paintToken": {
+      "name": "--whist-paper",
+      "value": "#f6f5ed",
+      "neutral": "rgb(23, 79, 60)",
+      "borrowed": "rgb(246, 245, 237)"
+    },
+    "visibleHandHeight": 93.214,
+    "stage": [
+      414,
+      896
+    ],
+    "seatHeights": [
+      55,
+      55,
+      55,
+      55
+    ],
+    "measuredFields": {
+      "width": "398",
+      "height": "652",
+      "mode": "",
+      "seatHeight": "55",
+      "actorClearance": "32",
+      "fontScale": "1",
+      "bidOptions": "0",
+      "players": "4",
+      "viewport": "896",
+      "handWidth": "398",
+      "cards": "1",
+      "seatNaturalHeight": "85",
+      "seatNameHeight": "20"
+    },
+    "exactPaintedGeometryUnchanged": true,
+    "geometryPayloadUnchanged": true,
+    "defaultIgnoresMeasuredFields": true,
+    "explicitOptInControl": {
+      "seatHeights": [
+        127,
+        127,
+        127,
+        127
+      ],
+      "differsFromLegacy": true
+    },
+    "separateConsumerBoundary": "Controlled fixture only. Rentz/Hold’em package admission, identical runtime/test artifact adoption, and remaining web acceptance stay pending."
+  },
+  "normalChecks": {
+    "component": "PASS",
+    "compiledPagesContract": "PASS"
+  },
+  "buildInputs": {
+    "stage": "next-web-flow/build-bound/browser-a993115cf7604d15a3d605b9283c0eb2",
+    "jars": [
+      {
+        "file": "card-table-web.jar",
+        "bytes": 62347,
+        "sha256": "6be346edf8fff15c5e3630b40e2af690cf4108c97d350d128d38a962c5a2853b"
+      },
+      {
+        "file": "card-table-core.jar",
+        "bytes": 92124,
+        "sha256": "b61da382d7ec2e1612c62a197c4dc5a9208ba120dee1e9c024a8e8f7cb48a605"
+      }
+    ],
+    "whistAdapterClass": {
+      "file": "classes/ro/whistlab/browser/WhistBrowser.class",
+      "sha256": "67a0e71196804b28cb3524806000e3927e891eacb5ee1cbdc479e3705244eda9"
+    },
+    "cachedJson": {
+      "coordinate": "org.json:json:20240205",
+      "source": "Existing Gradle cache path reused directly by the original packed build",
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+    }
+  },
+  "captureCount": 3,
+  "evidence": [
+    {
+      "path": "qualification-full.json",
+      "bytes": 28500,
+      "sha256": "a9a1a95dc16ce4ed9e9657a1494741b28938cb4f4bb8cc0a914216eb69eee7bd"
+    },
+    {
+      "path": "source-parity.json",
+      "bytes": 1854,
+      "sha256": "ea81b2ff9df7a733774239f3d7e1bd019754599443a79240a25a1fcc071e862e"
+    },
+    {
+      "path": "normal-component.log",
+      "bytes": 7050,
+      "sha256": "5b14028fe82efda34257b09719507d000be3dddddcc74f3b0f2c903902f1fd1e"
+    },
+    {
+      "path": "normal-pages.log",
+      "bytes": 58,
+      "sha256": "1a737e979a2300537b7102bd4839b2d9b71b2a18ec1c0c60935162a569641bc8"
+    },
+    {
+      "path": "pages-contract/whist-pages-checks.json",
+      "bytes": 1080,
+      "sha256": "ecb38787446eb19eef10bf2a5922dfbd72511e66201bda4b6577b89d8c267140"
+    },
+    {
+      "path": "FrameThemeConsumer.java",
+      "bytes": 2588,
+      "sha256": "d98cbc3856cf6ec203af94571eaffd1abfbc935231c5569fa4fa4d70449d5b5a"
+    },
+    {
+      "path": "verify-theme-opt-in.mjs",
+      "bytes": 14154,
+      "sha256": "866339592dbaea4004fb5cefbd5049efac0c6120f8ae2d7ffc2d0aef8cba4b9c"
+    },
+    {
+      "path": "probe-launch.log",
+      "bytes": 193,
+      "sha256": "5a7a3bb5b613e0a48e839a59703dfdca7105a067e346111794b98e101739a90f"
+    },
+    {
+      "path": "classpath.json",
+      "bytes": 1054,
+      "sha256": "2773319328f4c3fe54293b5467cd1775b14ca87740f4848d6429d27c0799b87a"
+    },
+    {
+      "path": "seal-theme-qualification.mjs",
+      "bytes": 5839,
+      "sha256": "c4e60a2d0eec68f60961eda4668764b621fd4fb8de48b093406e5d7ed5fdcc3f"
+    },
+    {
+      "path": "verify-theme-bundle.mjs",
+      "bytes": 3380,
+      "sha256": "d4daf3bafadd6d9d8a712f2de3c7ec4f776ae9f4c8850872e076b10d9535373b"
+    },
+    {
+      "path": "theme-bundle-audit.json",
+      "bytes": 7241,
+      "sha256": "f10d74c8cfbe2f84ab8c7e996eaae07be60e2de6851113e63d689bbb896f620c"
+    },
+    {
+      "path": "theme-bundle-audit.log",
+      "bytes": 116,
+      "sha256": "e088b22cb4b73e5ad944a6d66802805448b39a34ea643978218f7662be399256"
+    },
+    {
+      "path": "whist-pages-measured.png",
+      "bytes": 38234,
+      "sha256": "cbc5be56d5da1acb840acc138b94ce10536e6f638c487607de3299e5e2da72bb"
+    },
+    {
+      "path": "legacy-neutral.png",
+      "bytes": 30204,
+      "sha256": "f3298b664ac7eedba252f29756d8086273b4a7ed4d87fc9a13336511d9f34f60"
+    },
+    {
+      "path": "legacy-borrowed-whist-palette.png",
+      "bytes": 30265,
+      "sha256": "a97831f7a693c30e7a0dc9044ad62caa7cb75519c9cc0164ab9ec44fb5203f55"
+    }
+  ],
+  "diagnosticEvidence": [
+    {
+      "path": "probe-launch-attempt1.log",
+      "bytes": 867,
+      "sha256": "460883e9f931a53ab38e5cea933ef5c75509f2ecc37bbd8d0bdf4de1f127259f"
+    },
+    {
+      "path": "verify-theme-opt-in-attempt1.mjs",
+      "bytes": 12336,
+      "sha256": "ece3ab1bc1d3ce1b9e389525c26d261babc3dd280aef5966af008a4a92059d80"
+    },
+    {
+      "path": "whist-pages-measured-attempt1.png",
+      "bytes": 38234,
+      "sha256": "cbc5be56d5da1acb840acc138b94ce10536e6f638c487607de3299e5e2da72bb"
+    },
+    {
+      "path": "probe-launch-attempt2.log",
+      "bytes": 3550,
+      "sha256": "0bac914d6721d6b13a7a5ac0b008e9180c89c75653beec698bc64be6207430ac"
+    },
+    {
+      "path": "verify-theme-opt-in-attempt2.mjs",
+      "bytes": 12339,
+      "sha256": "1533bbf79309f2769fad883856674665d57fd479cbc841e639de15338ef0d609"
+    },
+    {
+      "path": "whist-pages-measured-attempt2.png",
+      "bytes": 38234,
+      "sha256": "cbc5be56d5da1acb840acc138b94ce10536e6f638c487607de3299e5e2da72bb"
+    },
+    {
+      "path": "probe-launch-attempt3.log",
+      "bytes": 989,
+      "sha256": "60f5a977ef07842110b2782c0a1d2ac61b22ca5ed7592c8e7168007493954d48"
+    },
+    {
+      "path": "verify-theme-opt-in-attempt3.mjs",
+      "bytes": 12837,
+      "sha256": "4ae5b6f43278bc0414cd87555ee2c9b1cd36216b021fdce90d5b83ea6f46c047"
+    },
+    {
+      "path": "whist-pages-measured-attempt3.png",
+      "bytes": 38234,
+      "sha256": "cbc5be56d5da1acb840acc138b94ce10536e6f638c487607de3299e5e2da72bb"
+    },
+    {
+      "path": "probe-launch-attempt4.log",
+      "bytes": 989,
+      "sha256": "fd4b44428b517dd7a42c79fdae757274f9d8e6a23d451e2e5d6828c075474eec"
+    },
+    {
+      "path": "verify-theme-opt-in-attempt4.mjs",
+      "bytes": 13053,
+      "sha256": "cc94174bad630c9efcffc9fd16e42b7a13891dcd42ca4e80d37337301c0a6dd4"
+    },
+    {
+      "path": "whist-pages-measured-attempt4.png",
+      "bytes": 38234,
+      "sha256": "cbc5be56d5da1acb840acc138b94ce10536e6f638c487607de3299e5e2da72bb"
+    },
+    {
+      "path": "probe-launch-attempt5.log",
+      "bytes": 988,
+      "sha256": "42a2e242be20f66c384e9f2da7f0054ad16f6d62b913dcd67260de753e9cf422"
+    },
+    {
+      "path": "verify-theme-opt-in-attempt5.mjs",
+      "bytes": 13578,
+      "sha256": "3846f889b922f58140f0500883f364995b5b6c938ad836b38d059d3621a03100"
+    },
+    {
+      "path": "whist-pages-measured-attempt5.png",
+      "bytes": 38234,
+      "sha256": "cbc5be56d5da1acb840acc138b94ce10536e6f638c487607de3299e5e2da72bb"
+    }
+  ]
+}

@@ -27,7 +27,7 @@ Tabelul ordonează criteriile de acceptanță după scor. Criteriile iOS sunt am
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](platform/ATF_Android.md#acceptanță-nativă-android-17) |
 | UI-01 | P1 | 86 | Califică anteturile, chenarele, notificările și numele Unicode rămase în APK-urile consumatoare. [Registru](platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
 | RAG-21 | P2 | 84 | Extinde reluarea pereche pentru dosare pregătite și blocate la punctele de întrerupere rămase și pe alte gazde reprezentative. Verifică pragurile de cost pentru adoptare. [Registru](ATF_Governance.md#pilot-langgraph-în-umbră) |
-| WEB-15 | P2 | 77 | Încheie acceptanța Whist Web, inclusiv activarea explicită a chenarelor măsurate, apoi califică JAR-urile runtime/test identice și adaptoarele specifice jocului la consumatorii rămași. [Registru](platform/ATF_UiBrowser.md#adoptarea-pachetului-comun) |
+| WEB-15 | P2 | 77 | Încheie acceptanța Whist Web, apoi califică JAR-urile identice de rulare și de test și adaptoarele specifice jocului la consumatorii rămași. [Registru](platform/ATF_UiBrowser.md#adoptarea-pachetului-comun) |
 | IOS-01 | P2 | 1 | Califică suprafețele pereche rămase, animația intermediară și viewport-ul inițial al mâinilor dense pe iOS și Android. [Registru](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P2 | 1 | Califică perechile funcționale și de randare rămase, păstrând rolurile observațiilor și proveniența dovezilor reutilizate. [Registru](platform/ATF_iOS.md#ios-conformance-parity) |
 
