@@ -27,6 +27,6 @@ Track the remaining distribution and orchestration acceptance. See the [governan
 
 | To close | Acceptance evidence |
 | --- | --- |
-| Coverage | Extend matched ready and blocked runs beyond the qualified Windows receipt publication points, including on other representative hosts. |
+| Coverage | Qualify the remaining delivery-stage interruptions with matched ready and blocked dossiers. Recheck recovery on other representative hosts. |
 | Identity and parity | Corroborate original report and JUnit identities, verdict agreement, and zero repeated dispatches of accepted stages or duplicate side effects on the remaining matrix. |
 | Performance | Measure input admission and stage execution separately on representative hosts. Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |
