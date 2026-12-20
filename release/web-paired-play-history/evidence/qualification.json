@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-07 paired standard-profile last card, collection and adjusted history",
+  "sourceRefs": {
+    "main": "6aa7a37f89ff4af3e60f4b4d10327256956e5c8d",
+    "main_RO": "926f645aca7754408987a6117062581e842ab4cf"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "languages": [
+      "en",
+      "ro"
+    ]
+  },
+  "fixtures": {
+    "lastCard": {
+      "hand": 24,
+      "pre": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52",
+      "post": "7ca570c940f580a38958040a935d55dfe863d5812388152582bc6873a2bcb814",
+      "lastCard": {
+        "seat": 0,
+        "rank": 14,
+        "suit": "CLUBS"
+      },
+      "winner": 0,
+      "totals": [
+        -21,
+        19,
+        24,
+        -11
+      ]
+    },
+    "adjusted": {
+      "hand": 9,
+      "sha256": "c6700a2f3b937201105c07c1dc940a25e376cbf70ab8d73d1d1e5773b472260d",
+      "visibleP": [
+        -14,
+        62,
+        60,
+        60
+      ],
+      "adjustments": [
+        -5,
+        10,
+        10,
+        10
+      ],
+      "unplayedMarkerFree": true
+    }
+  },
+  "native": {
+    "apkSha256": "5b0b61bf048c619e5f05de8c6b97a22679c8ae23b44b9ac1ee13c32738ed430b",
+    "apkBuildRef": "2b971cc2ba10825561c1b8acb554e24d84df4280",
+    "cases": [
+      {
+        "language": "en",
+        "kind": "play",
+        "status": "PASS",
+        "inputSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52",
+        "animator": "FINISHED",
+        "frames": 3,
+        "scoreCheckpointSha256": "7ca570c940f580a38958040a935d55dfe863d5812388152582bc6873a2bcb814",
+        "exactCommittedBytes": true
+      },
+      {
+        "language": "en",
+        "kind": "history",
+        "status": "PASS",
+        "inputSha256": "c6700a2f3b937201105c07c1dc940a25e376cbf70ab8d73d1d1e5773b472260d",
+        "visibleP": [
+          -14,
+          62,
+          60,
+          60
+        ],
+        "adjustments": [
+          -5,
+          10,
+          10,
+          10
+        ],
+        "markedPixels": [
+          137,
+          137,
+          137,
+          137
+        ],
+        "initialAdjacent": {
+          "previous": 4,
+          "future": 4
+        },
+        "reopenedAdjacent": {
+          "previous": 4,
+          "future": 4
+        },
+        "checkpointPreserved": true,
+        "explicitRankingDefault": true
+      },
+      {
+        "language": "ro",
+        "kind": "play",
+        "status": "PASS",
+        "inputSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52",
+        "animator": "FINISHED",
+        "frames": 3,
+        "scoreCheckpointSha256": "7ca570c940f580a38958040a935d55dfe863d5812388152582bc6873a2bcb814",
+        "exactCommittedBytes": true
+      },
+      {
+        "language": "ro",
+        "kind": "history",
+        "status": "PASS",
+        "inputSha256": "c6700a2f3b937201105c07c1dc940a25e376cbf70ab8d73d1d1e5773b472260d",
+        "visibleP": [
+          -14,
+          62,
+          60,
+          60
+        ],
+        "adjustments": [
+          -5,
+          10,
+          10,
+          10
+        ],
+        "markedPixels": [
+          139,
+          139,
+          139,
+          139
+        ],
+        "initialAdjacent": {
+          "previous": 4,
+          "future": 4
+        },
+        "reopenedAdjacent": {
+          "previous": 4,
+          "future": 4
+        },
+        "checkpointPreserved": true,
+        "explicitRankingDefault": true
+      }
+    ]
+  },
+  "chrome": {
+    "version": "Chrome/101.0.4951.61",
+    "siteAssets": {
+      "status": "PASS",
+      "count": 31,
+      "uploadedBytesMatch": true
+    },
+    "cases": [
+      {
+        "language": "en",
+        "kind": "play",
+        "status": "PASS",
+        "inputSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52",
+        "frames": 9,
+        "scoreCheckpointSha256": "41c31774e1d82da185d916fa8aee9783f43ee91115706d1ad79aa721c0bc36f6",
+        "exactCommittedBytes": false,
+        "totals": [
+          -21,
+          19,
+          24,
+          -11
+        ]
+      },
+      {
+        "language": "en",
+        "kind": "history",
+        "status": "PASS",
+        "inputSha256": "c6700a2f3b937201105c07c1dc940a25e376cbf70ab8d73d1d1e5773b472260d",
+        "visibleP": [
+          -14,
+          62,
+          60,
+          60
+        ],
+        "adjustments": [
+          -5,
+          10,
+          10,
+          10
+        ],
+        "markerRows": [
+          9
+        ],
+        "checkpointPreserved": true
+      },
+      {
+        "language": "ro",
+        "kind": "play",
+        "status": "PASS",
+        "inputSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52",
+        "frames": 6,
+        "scoreCheckpointSha256": "41c31774e1d82da185d916fa8aee9783f43ee91115706d1ad79aa721c0bc36f6",
+        "exactCommittedBytes": false,
+        "totals": [
+          -21,
+          19,
+          24,
+          -11
+        ]
+      },
+      {
+        "language": "ro",
+        "kind": "history",
+        "status": "PASS",
+        "inputSha256": "c6700a2f3b937201105c07c1dc940a25e376cbf70ab8d73d1d1e5773b472260d",
+        "visibleP": [
+          -14,
+          62,
+          60,
+          60
+        ],
+        "adjustments": [
+          -5,
+          10,
+          10,
+          10
+        ],
+        "markerRows": [
+          9
+        ],
+        "checkpointPreserved": true
+      }
+    ],
+    "finalComparison": [
+      "final phase",
+      "match identity",
+      "ordered last trick",
+      "winner seat",
+      "per-hand score deltas and totals",
+      "visible cumulative totals"
+    ],
+    "finalSerializationMatchesNative": false,
+    "finalFullJsonArchived": false
+  },
+  "cleanup": {
+    "status": "PASS",
+    "leaseActive": false,
+    "restoredOwner": "0"
+  },
+  "images": [
+    {
+      "path": "native-evidence/play-en-first/before.png",
+      "bytes": 100822,
+      "sha256": "f95141b90f6b28a746e1b880aea1f5c4e812749270e3cfe7c2a38041f12e8523",
+      "client": "APK",
+      "language": "en",
+      "kind": "play",
+      "role": "before",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "native-evidence/play-en-first/collection.png",
+      "bytes": 92638,
+      "sha256": "137a51d94eec91281f99e94cfc458e21260003d473b7543c47b384f67f984332",
+      "client": "APK",
+      "language": "en",
+      "kind": "play",
+      "role": "collection",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "native-evidence/play-en-first/score.png",
+      "bytes": 101359,
+      "sha256": "ac2c0b65c80151dc3896cf3cbf2c6173b4d557794fcc260d918191cd29d3da94",
+      "client": "APK",
+      "language": "en",
+      "kind": "play",
+      "role": "score",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "native-evidence/history-en-third/history-initial.png",
+      "bytes": 128026,
+      "sha256": "d19d7f26a421e1762f5d1b1311d57ef2656c5e532766b6f3aa6b8e2271376564",
+      "client": "APK",
+      "language": "en",
+      "kind": "history",
+      "role": "history-initial",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "native-evidence/history-en-third/history-reopened.png",
+      "bytes": 127974,
+      "sha256": "bcc044c5f2345c1c43ffa0bee5be9943b1a96f97e741dadd47bcbfcaebad4329",
+      "client": "APK",
+      "language": "en",
+      "kind": "history",
+      "role": "history-reopened",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "native-evidence/play-ro-first/before.png",
+      "bytes": 103212,
+      "sha256": "e7d2a17e4dae164312e0cd0d31c31e12af4aefdc241cd0113af0e3234770003e",
+      "client": "APK",
+      "language": "ro",
+      "kind": "play",
+      "role": "before",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "native-evidence/play-ro-first/collection.png",
+      "bytes": 95295,
+      "sha256": "59fe4d29d65ba150f70956884033ee4bd472b44acd000d241799ec96052d8b8a",
+      "client": "APK",
+      "language": "ro",
+      "kind": "play",
+      "role": "collection",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "native-evidence/play-ro-first/score.png",
+      "bytes": 102997,
+      "sha256": "330ae63175ef22323aab8bc1c3d985ca025b83fe91c9bb872c41df9df5c1056a",
+      "client": "APK",
+      "language": "ro",
+      "kind": "play",
+      "role": "score",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "native-evidence/history-ro-third/history-initial.png",
+      "bytes": 123198,
+      "sha256": "2f4d61783e466f3a9415a6c7f65e756c9b334805e622fcd99f10bb579efcd742",
+      "client": "APK",
+      "language": "ro",
+      "kind": "history",
+      "role": "history-initial",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "native-evidence/history-ro-third/history-reopened.png",
+      "bytes": 123259,
+      "sha256": "a1aa48422adf2079cf018751dfcd72dfcca41ac2e36170074b75756569c9b1f7",
+      "client": "APK",
+      "language": "ro",
+      "kind": "history",
+      "role": "history-reopened",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "chrome-api28-first/en-play-before.png",
+      "bytes": 97295,
+      "sha256": "dcb35441f375ca89fa046aa01296b0ab0fdafde4d074b984d5a26bb4ea6c38e7",
+      "client": "Chrome",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "path": "chrome-api28-first/en-collection.png",
+      "bytes": 94115,
+      "sha256": "e3db16bf1fd65181d521638d6764441b1f8b678c0f378b837e5969be91ad052f",
+      "client": "Chrome",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "path": "chrome-api28-first/en-play-score.png",
+      "bytes": 161810,
+      "sha256": "184262ee589b46298f36712383d7b00753da508cce8d4fef78613a014c9dd80c",
+      "client": "Chrome",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "path": "chrome-api28-first/en-history.png",
+      "bytes": 74528,
+      "sha256": "450a5139fa2a5c972cad096e735b2e38e8c31c01367d68e36fa0415d1d6bc128",
+      "client": "Chrome",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "path": "chrome-api28-first/en-history-reopened.png",
+      "bytes": 74528,
+      "sha256": "450a5139fa2a5c972cad096e735b2e38e8c31c01367d68e36fa0415d1d6bc128",
+      "client": "Chrome",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "path": "chrome-api28-first/ro-play-before.png",
+      "bytes": 103059,
+      "sha256": "6301ec413a31997f7e6cf075310a71e3d626d49788140c9b43c89d6b6a93aedf",
+      "client": "Chrome",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "path": "chrome-api28-first/ro-collection.png",
+      "bytes": 98636,
+      "sha256": "4e2bb871b78e6b505f3db53917365648a58ac3abf9f28b2b5420f6f5415c1910",
+      "client": "Chrome",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "path": "chrome-api28-first/ro-play-score.png",
+      "bytes": 157091,
+      "sha256": "aefe6763a7f1dd9801980a5dd6de5df9c1d37c16e5ccb8128fab7e7960342cc5",
+      "client": "Chrome",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "path": "chrome-api28-first/ro-history.png",
+      "bytes": 74778,
+      "sha256": "3205c4f8a32558c60ea3c8f3e6191e215438f4f46236575c1ce842fbbdd8ef2c",
+      "client": "Chrome",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "path": "chrome-api28-first/ro-history-reopened.png",
+      "bytes": 74778,
+      "sha256": "3205c4f8a32558c60ea3c8f3e6191e215438f4f46236575c1ce842fbbdd8ef2c",
+      "client": "Chrome",
+      "width": 1080,
+      "height": 1722
+    }
+  ],
+  "evidence": [
+    {
+      "path": "provenance.json",
+      "bytes": 6882,
+      "sha256": "9eda028225abb4fd8bb0e3ecf9fa7529f1fc4b37444955ab46e8ad3d85da5e5f"
+    },
+    {
+      "path": "before.json",
+      "bytes": 2055,
+      "sha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+    },
+    {
+      "path": "after.json",
+      "bytes": 2134,
+      "sha256": "7ca570c940f580a38958040a935d55dfe863d5812388152582bc6873a2bcb814"
+    },
+    {
+      "path": "adjusted.json",
+      "bytes": 2340,
+      "sha256": "c6700a2f3b937201105c07c1dc940a25e376cbf70ab8d73d1d1e5773b472260d"
+    },
+    {
+      "path": "adjusted-oracle.json",
+      "bytes": 1466,
+      "sha256": "67f4b7c12bfcdb2bd2160da793ec24502ef9bef0ea607b9966068acf3685b1d6"
+    },
+    {
+      "path": "device-admitted.json",
+      "bytes": 969,
+      "sha256": "a707698d23207150cdbd8f5d774efd97ea3fd1f6023b12a284ef1f439d1e07aa"
+    },
+    {
+      "path": "device-cleanup.json",
+      "bytes": 941,
+      "sha256": "33fc19aaa22806a382b19264c3909a3fad19efddfd63cf5d123b21115dd04b37"
+    },
+    {
+      "path": "cleanup-receipt.json",
+      "bytes": 324,
+      "sha256": "4b496a2222c4c4024081765545e14046f5dcef641bee433894f88254d5aea143"
+    },
+    {
+      "path": "site-cleanup.json",
+      "bytes": 136,
+      "sha256": "088f6adeba923cdb07083079ccb1b90dc0a65cc892954ce67a326f4e75a3e062"
+    },
+    {
+      "path": "site-upload-verification.json",
+      "bytes": 73,
+      "sha256": "e625a596aea9ef796cf6381c4ecbf949f2046b98e9094b21e96afde0c7d60a73"
+    },
+    {
+      "path": "device-assets-sha256.log",
+      "bytes": 2578,
+      "sha256": "4e254096e4fbfc6abd9fa87285741fb4f57b44f8bca24c85592656c1f5ab2158"
+    },
+    {
+      "path": "chrome-onboarding.json",
+      "bytes": 290,
+      "sha256": "7bc87378f812b42e4c514809be05fec8a1d3f45bfbe56a83e62f8871239039d2"
+    },
+    {
+      "path": "native-runner/build.log",
+      "bytes": 544,
+      "sha256": "b2669a31df7e310a58f307f66cc8a8712d51054dc465e3d441ddd0f0cba91666"
+    },
+    {
+      "path": "native-runner/build-first.log",
+      "bytes": 544,
+      "sha256": "b2669a31df7e310a58f307f66cc8a8712d51054dc465e3d441ddd0f0cba91666"
+    },
+    {
+      "path": "native-runner/probe-source.json",
+      "bytes": 1053,
+      "sha256": "41af7c588948d4e8fd68c66e232829c26029685bd54f324f48e9e0251d091629"
+    },
+    {
+      "path": "native-runner/probe-source-first.json",
+      "bytes": 1053,
+      "sha256": "07c34b3f20151ef9d14c05a7ef3240ea0a6529b54b1b8752f80833de71ce7a72"
+    },
+    {
+      "path": "probe-chrome.mjs",
+      "bytes": 12791,
+      "sha256": "8c5cee395a5841e37d846fdd7d486a4cd6340166c6901a08d462088c69c9153a"
+    },
+    {
+      "path": "chrome-api28-first/qualification.json",
+      "bytes": 60045,
+      "sha256": "2c290df1859465cf574526dcc0fd2f36a34e51bfddef99f6a806f3abba302a3e"
+    },
+    {
+      "path": "native-runner/play-en-first.log",
+      "bytes": 400576,
+      "sha256": "c0caee4cb69332000b82e72bea3420718f247962ebe90c4bc5192c789b37dfeb"
+    },
+    {
+      "path": "native-evidence/play-en-first/observations.json",
+      "bytes": 1978,
+      "sha256": "0ffe51ede5f7a8c21190c293d6d809376e068db0e3b1836c36aeecb9ff854b1c"
+    },
+    {
+      "path": "native-evidence/play-en-first/audit.json",
+      "bytes": 693,
+      "sha256": "00e2ab139537c640c262b7a249d011efc0974bb9a3b2fd4addb55f991b54af9b"
+    },
+    {
+      "path": "native-evidence/history-en-third/persisted-adjusted.json",
+      "bytes": 2363,
+      "sha256": "e315318bd3fc6c901437ddbcd0372910233a46387b8383da1db27b07de00c9b8"
+    },
+    {
+      "path": "native-runner/history-en-third.log",
+      "bytes": 351936,
+      "sha256": "a29ae7d301ff6e29fe9d431ff98bd6674ae9bac99eeefb71459d37e7dfddf7fe"
+    },
+    {
+      "path": "native-evidence/history-en-third/observations.json",
+      "bytes": 1997,
+      "sha256": "ad68a922806e68dbaa3378ed282b9c7a9a606acce91baf88863e0b022c502f38"
+    },
+    {
+      "path": "native-evidence/history-en-third/audit.json",
+      "bytes": 523,
+      "sha256": "8340fec0f1073c85bb5ffbf1078896e6387186176cc1f731c07506f8c302be4c"
+    },
+    {
+      "path": "native-runner/play-ro-first.log",
+      "bytes": 409549,
+      "sha256": "c0b2b7a66a318e1e7a56f93c18a190fc00003caee3c237b9720ede7edd40d978"
+    },
+    {
+      "path": "native-evidence/play-ro-first/observations.json",
+      "bytes": 1974,
+      "sha256": "d0704fbbdb25230d84e3aec3cbf6c726fa70e0c4d689ea7e34f2b9128fb90600"
+    },
+    {
+      "path": "native-evidence/play-ro-first/audit.json",
+      "bytes": 693,
+      "sha256": "3f151d4dd91478abbe0787d859a29dc197fd0d8f03145e795c89037a7a963a0b"
+    },
+    {
+      "path": "native-evidence/history-ro-third/persisted-adjusted.json",
+      "bytes": 2363,
+      "sha256": "e315318bd3fc6c901437ddbcd0372910233a46387b8383da1db27b07de00c9b8"
+    },
+    {
+      "path": "native-runner/history-ro-third.log",
+      "bytes": 339179,
+      "sha256": "2b12a783f08556995915f1fe0a25b9404e9429803efee83b91bbe5fdb47ffc61"
+    },
+    {
+      "path": "native-evidence/history-ro-third/observations.json",
+      "bytes": 2089,
+      "sha256": "3e847bf517f33e498ceea3ce0e068e94a9b8f31113c5c5a3786bcb99e7ca964d"
+    },
+    {
+      "path": "native-evidence/history-ro-third/audit.json",
+      "bytes": 523,
+      "sha256": "6316bdcfd5c67bef2d76ca1d279ddae3280f785e8e07089dff155d0bae92863b"
+    }
+  ]
+}
