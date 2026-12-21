@@ -458,7 +458,7 @@
     "atf-ui-browser/src/test/java/ro/cardtable/testing/browser/StaticSiteHost.java": "0b1085a205ace984dd58142c5c99e839422ee2ddf14a930840537fb59ec2d455",
     "atf-ui-browser/tests/BrowserExtent.java": "b2ba37ca41dc2748969a15ea809fd498ba204db13695641cb25cca6d94b49c4c",
     "atf-ui-browser/tests/BrowserUi.java": "0680e3600d63c3ee356de689c7476a932f4988581d885529941ed32e74ee6258",
-    "atf-ui-browser/tests/Publish-BrowserExtent.ps1": "c4a179040ea8e710f47b5cc2291a9a87f35233a2de48439d0ba13e14bbb3e902",
+    "atf-ui-browser/tests/Publish-BrowserExtent.ps1": "3ad097646725f8903ab87b8709e29f5aa14e732822c10d8add51544e202edacb",
     "atf-ui-browser/tests/Run-BrowserUi.ps1": "d7520616c453b5a8876063cc9a5488ad1c9a25bbe814bf886a31a8a049a0809a",
     "atf-ui-browser/tests/WhistParity.java": "0b91fa254f32a67950bf8efe36cdb49ceda6be75bf5233e1f1564be5176df259",
     "atf-ui-browser/tests/achievement-owner.test.mjs": "ccd184c960d7b571ae7afdf85a8b151476863b4b0ae5f9f9319bc8efda80b5df",

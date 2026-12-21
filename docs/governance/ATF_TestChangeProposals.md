@@ -2141,3 +2141,44 @@ testChanges:
 ```
 
 </details>
+
+## Browser Extent publisher
+
+<details>
+<summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
+
+```yaml
+testChanges:
+  - id: WEB16-EXTENT-POM-EN
+    status: ACTIVE
+    base: 819f3b576c8bf793623d6fa62f24764df31fe765
+    expires: 2027-01-20
+    reason: Resolve the Reporting binary from the Maven POM and preserve paired Android and Chrome scenarios with their inline evidence.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=BrowserExtentPublicationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.browser.BrowserExtentPublicationComponentTest#pairedSanityPublishesEverySemanticRoleAndItsOwnFourImages
+      negative:
+        - atf.tests.reporting.browser.BrowserExtentPublicationComponentTest#missingCaptureIsRejectedBeforeReportCreation
+    paths:
+      - atf-ui-browser/tests/Publish-BrowserExtent.ps1
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+  - id: WEB16-EXTENT-POM-RO
+    status: ACTIVE
+    base: 204c8b145e9c4ec313ecc32f4d4225ede376c026
+    expires: 2027-01-20
+    reason: Resolve the Reporting binary from the Maven POM and preserve paired Android and Chrome scenarios with their inline evidence.
+    proof: 'mvn -o -pl atf-tests -am -Dtest=BrowserExtentPublicationComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    checks:
+      positive:
+        - atf.tests.reporting.browser.BrowserExtentPublicationComponentTest#pairedSanityPublishesEverySemanticRoleAndItsOwnFourImages
+      negative:
+        - atf.tests.reporting.browser.BrowserExtentPublicationComponentTest#missingCaptureIsRejectedBeforeReportCreation
+    paths:
+      - atf-ui-browser/tests/Publish-BrowserExtent.ps1
+      - config/atf-component-dependencies.json
+      - config/atf-component-reader-seals.json
+```
+
+</details>
