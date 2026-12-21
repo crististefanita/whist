@@ -6,7 +6,11 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $EvidenceRoot).ProviderPath
 $owner = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).ProviderPath
-$jar = Join-Path $owner 'lib/atf-reporting-1.0.0-j24.jar'
+[xml]$pom = Get-Content -LiteralPath (Join-Path $owner 'pom.xml') -Raw
+$version = $pom.project.properties.'atf.reporting.version'
+if ([string]::IsNullOrWhiteSpace($version)) { throw 'The project POM does not declare atf.reporting.version.' }
+$jar = Join-Path $owner "lib/atf-reporting-$($version.Trim()).jar"
+if (!(Test-Path -LiteralPath $jar -PathType Leaf)) { throw "Required Browser Extent Reporting JAR is missing: $jar" }
 $dependencies = (Get-Content -LiteralPath $MavenClasspathFile -Raw).Trim()
 $classpath = @($jar,$dependencies) -join [IO.Path]::PathSeparator
 $classes = Join-Path $root '_publisher-classes'
