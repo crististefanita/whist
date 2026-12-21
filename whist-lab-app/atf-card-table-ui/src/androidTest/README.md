@@ -13,7 +13,7 @@ Each row shall have a full text, without ellipse, in the allotted width. The bat
 Build in the external workspace, install the isolated test APK and start the native runner.
 
 ```powershell
-.\gradlew.bat --offline :atf-card-table-ui:assembleDebugAndroidTest
+.\gradlew.bat --offline :card-table-android:assembleDebugAndroidTest
 adb shell am instrument -w ro.cardtable.ui.test/ro.cardtable.ui.seat.SeatFrameComponentInstrumentation
 ```
 

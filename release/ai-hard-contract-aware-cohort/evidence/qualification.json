@@ -1,0 +1,1158 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHIST_AI01_PAIRED_STRATEGIC_PRODUCTION_ENGINE_OBSERVATION",
+  "status": "PASS_DEVELOPMENT_OBSERVATION",
+  "criterion": "AI-01 strategic playing strength, four-seat Romanian 1–8–1 repeat on a new development cohort and contract-aware opponent",
+  "conclusion": "POSITIVE_WITHIN_SCOPED_COMPARISON",
+  "source": {
+    "main": "1cece5a7d763169b8c7914b87f85eaf5c70b64cb",
+    "main_RO": "588e779c5047a7eb2c0f3c31d48cad723e49647b"
+  },
+  "sourceTrees": {
+    "whist-lab-app/game-core/src/main": "6709df20b90e2b3303bc213d3d7eea26195f0b69",
+    "whist-lab-app/game-core/build.gradle": "ea4d6262979f866fb9fed787abc61c73f563687c",
+    "whist-lab-app/card-table-names/src/main": "4d5555cc8d2f3db329607b6fe33da9a8a6176390",
+    "whist-lab-app/card-table-names/build.gradle": "9b869479bdb7d3b02a0c09effab2dbfe20191bff",
+    "whist-lab-app/algorithm-build/settings.gradle": "7bc2fa730a282b8258e542e6770d40eb1cb14c13",
+    "whist-lab-app/algorithm-build/build.gradle": "913d0061e2d0ee2127782f333f6b17d5d87b0b61",
+    "whist-lab-app/algorithm-build/gradle.properties": "a1342f85ea7aacd0bdfe7ac8e92d1653cb43d12e",
+    "pom.xml": "ca47fc5dcdf047b2e5dbc3d55fca4232bed23e32"
+  },
+  "compiledClasses": {
+    "session/GameSession": "dea8d02290dd091e1d554a18156d38e887b24a54bced4ffcfcfd01b80d8dc420",
+    "ai/policy/AiPolicy": "d665232ee66e091290f20f33012dee6c467e684b2b0c973504262d40cd8944fd",
+    "ai/engine/MonteCarloAi": "9e32f684ad9f4666185726e89a1fef0c912c6ae69970fd1f72acf9e20a1275ee",
+    "rules/GameRules": "5dcd7c2391cd748fef913fb1999f8c1b0e4fde55660379f89a025fe7a199ffd2",
+    "rules/RomanianScoring": "4c5a7135fe87662ccc14084b3fcb845d1b0f09fd85861f008efa1fcaacdd580b",
+    "ObservedStrategyPairs": "48c01f053a8bf00583655b35c84f01f1a539edf836daf62b2a17f1a6d3f8ab6a"
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "java": [
+      "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+      "OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)",
+      "OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)"
+    ],
+    "classBuild": {
+      "priorReceipt": "C:/work/3/whist/live-temp/next-ai-hard/runtime-preflight.json",
+      "priorReceiptSha256": "51dfe8676f6ab9750006bdd7a4b44b90e437dfee2e7a3bd23d12892378288052",
+      "exactProductionSourceRefs": {
+        "main": "08db8d37ad040c46946c61ab070052ed39a9093f",
+        "main_RO": "9bceddd51878edfdb7d60958827311ccc552ed91"
+      },
+      "priorClasspath": [
+        "C:/work/3/whist/live-temp/next-ai-hard/gradle-build/game-core/classes/java/main",
+        "C:/work/3/whist/live-temp/next-ai-hard/gradle-build/card-table-names/classes/java/main"
+      ],
+      "reusedGradleInputs": [
+        "whist-lab-app/game-core/src/main",
+        "whist-lab-app/game-core/build.gradle",
+        "whist-lab-app/card-table-names/src/main",
+        "whist-lab-app/card-table-names/build.gradle",
+        "whist-lab-app/algorithm-build/settings.gradle",
+        "whist-lab-app/algorithm-build/build.gradle",
+        "whist-lab-app/algorithm-build/gradle.properties",
+        "pom.xml"
+      ],
+      "rationale": "Reused retained offline Gradle outputs after exact traced build/source parity for both named editions and verified cached JARs."
+    },
+    "sharedMaven": "C:/work/3/whist-jars/maven-repository",
+    "jars": [
+      {
+        "path": "C:\\work\\3\\whist-jars\\maven-repository\\com\\fasterxml\\jackson\\core\\jackson-core\\2.17.2\\jackson-core-2.17.2.jar",
+        "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+      },
+      {
+        "path": "C:\\work\\3\\whist-jars\\maven-repository\\com\\fasterxml\\jackson\\core\\jackson-annotations\\2.17.2\\jackson-annotations-2.17.2.jar",
+        "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+      },
+      {
+        "path": "C:\\work\\3\\whist-jars\\maven-repository\\com\\fasterxml\\jackson\\core\\jackson-databind\\2.17.2\\jackson-databind-2.17.2.jar",
+        "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+      }
+    ]
+  },
+  "qualification": {
+    "independentAudit": {
+      "totalMatches": 96,
+      "completeSeedSchedules": 12,
+      "hands": 2304,
+      "legalActions": 45312,
+      "independentlyReproducedOpponentActions": 33984,
+      "bootstrap": {
+        "clusters": 12,
+        "replicates": 20000,
+        "rngSeed": "0x2401a01"
+      },
+      "negativeControlObserved": {
+        "seed": 68511758098601,
+        "match": "public_contract/0/NORMAL",
+        "forbiddenFinalBid": {
+          "hand": 1,
+          "error": "Illegal final bid equality"
+        },
+        "duplicatePlayedCard": {
+          "hand": 1,
+          "error": "Card absent or already played"
+        }
+      }
+    },
+    "overall": {
+      "pairs": 48,
+      "seedClusters": 12,
+      "pointDelta95": [
+        30.041666666666668,
+        45.583333333333336
+      ],
+      "meanDeltas": {
+        "score": 37.75,
+        "margin": 41.5,
+        "exact": 4.125,
+        "base": 28.791666666666668,
+        "streak": 8.958333333333334,
+        "soleFirst": 0.6458333333333334,
+        "tiedFirst": 0
+      },
+      "sizeStats": {
+        "1": {
+          "normal": {
+            "n": 384,
+            "exact": 264,
+            "base": 1232,
+            "streak": 0
+          },
+          "hard": {
+            "n": 384,
+            "exact": 287,
+            "base": 1388,
+            "streak": 0
+          }
+        },
+        "2": {
+          "normal": {
+            "n": 96,
+            "exact": 52,
+            "base": 221,
+            "streak": 0
+          },
+          "hard": {
+            "n": 96,
+            "exact": 67,
+            "base": 328,
+            "streak": 20
+          }
+        },
+        "3": {
+          "normal": {
+            "n": 96,
+            "exact": 39,
+            "base": 156,
+            "streak": 0
+          },
+          "hard": {
+            "n": 96,
+            "exact": 66,
+            "base": 336,
+            "streak": 20
+          }
+        },
+        "4": {
+          "normal": {
+            "n": 96,
+            "exact": 46,
+            "base": 206,
+            "streak": -10
+          },
+          "hard": {
+            "n": 96,
+            "exact": 66,
+            "base": 341,
+            "streak": 10
+          }
+        },
+        "5": {
+          "normal": {
+            "n": 96,
+            "exact": 43,
+            "base": 201,
+            "streak": 0
+          },
+          "hard": {
+            "n": 96,
+            "exact": 56,
+            "base": 281,
+            "streak": 30
+          }
+        },
+        "6": {
+          "normal": {
+            "n": 96,
+            "exact": 37,
+            "base": 165,
+            "streak": -30
+          },
+          "hard": {
+            "n": 96,
+            "exact": 63,
+            "base": 350,
+            "streak": 50
+          }
+        },
+        "7": {
+          "normal": {
+            "n": 96,
+            "exact": 48,
+            "base": 259,
+            "streak": -10
+          },
+          "hard": {
+            "n": 96,
+            "exact": 67,
+            "base": 378,
+            "streak": 60
+          }
+        },
+        "8": {
+          "normal": {
+            "n": 192,
+            "exact": 89,
+            "base": 448,
+            "streak": -50
+          },
+          "hard": {
+            "n": 192,
+            "exact": 144,
+            "base": 868,
+            "streak": 140
+          }
+        }
+      },
+      "pairedPointDirections": {
+        "positive": 45,
+        "zero": 0,
+        "negative": 3
+      },
+      "soleFirst": {
+        "normal": 7,
+        "hard": 38
+      },
+      "tiedFirst": {
+        "normal": 0,
+        "hard": 0
+      }
+    },
+    "byOpponent": {
+      "public_contract": {
+        "pairs": 48,
+        "seedClusters": 12,
+        "pointDelta95": [
+          30.041666666666668,
+          45.583333333333336
+        ],
+        "meanDeltas": {
+          "score": 37.75,
+          "margin": 41.5,
+          "exact": 4.125,
+          "base": 28.791666666666668,
+          "streak": 8.958333333333334,
+          "soleFirst": 0.6458333333333334,
+          "tiedFirst": 0
+        },
+        "sizeStats": {
+          "1": {
+            "normal": {
+              "n": 384,
+              "exact": 264,
+              "base": 1232,
+              "streak": 0
+            },
+            "hard": {
+              "n": 384,
+              "exact": 287,
+              "base": 1388,
+              "streak": 0
+            }
+          },
+          "2": {
+            "normal": {
+              "n": 96,
+              "exact": 52,
+              "base": 221,
+              "streak": 0
+            },
+            "hard": {
+              "n": 96,
+              "exact": 67,
+              "base": 328,
+              "streak": 20
+            }
+          },
+          "3": {
+            "normal": {
+              "n": 96,
+              "exact": 39,
+              "base": 156,
+              "streak": 0
+            },
+            "hard": {
+              "n": 96,
+              "exact": 66,
+              "base": 336,
+              "streak": 20
+            }
+          },
+          "4": {
+            "normal": {
+              "n": 96,
+              "exact": 46,
+              "base": 206,
+              "streak": -10
+            },
+            "hard": {
+              "n": 96,
+              "exact": 66,
+              "base": 341,
+              "streak": 10
+            }
+          },
+          "5": {
+            "normal": {
+              "n": 96,
+              "exact": 43,
+              "base": 201,
+              "streak": 0
+            },
+            "hard": {
+              "n": 96,
+              "exact": 56,
+              "base": 281,
+              "streak": 30
+            }
+          },
+          "6": {
+            "normal": {
+              "n": 96,
+              "exact": 37,
+              "base": 165,
+              "streak": -30
+            },
+            "hard": {
+              "n": 96,
+              "exact": 63,
+              "base": 350,
+              "streak": 50
+            }
+          },
+          "7": {
+            "normal": {
+              "n": 96,
+              "exact": 48,
+              "base": 259,
+              "streak": -10
+            },
+            "hard": {
+              "n": 96,
+              "exact": 67,
+              "base": 378,
+              "streak": 60
+            }
+          },
+          "8": {
+            "normal": {
+              "n": 192,
+              "exact": 89,
+              "base": 448,
+              "streak": -50
+            },
+            "hard": {
+              "n": 192,
+              "exact": 144,
+              "base": 868,
+              "streak": 140
+            }
+          }
+        },
+        "pairedPointDirections": {
+          "positive": 45,
+          "zero": 0,
+          "negative": 3
+        },
+        "soleFirst": {
+          "normal": 7,
+          "hard": 38
+        },
+        "tiedFirst": {
+          "normal": 0,
+          "hard": 0
+        }
+      }
+    },
+    "bySeat": {
+      "0": {
+        "pairs": 12,
+        "seedClusters": 12,
+        "pointDelta95": [
+          23.333333333333332,
+          49.666666666666664
+        ],
+        "meanDeltas": {
+          "score": 35.583333333333336,
+          "margin": 37.25,
+          "exact": 4,
+          "base": 27.25,
+          "streak": 8.333333333333334,
+          "soleFirst": 0.6666666666666666,
+          "tiedFirst": 0
+        },
+        "sizeStats": {
+          "1": {
+            "normal": {
+              "n": 96,
+              "exact": 60,
+              "base": 271,
+              "streak": 0
+            },
+            "hard": {
+              "n": 96,
+              "exact": 72,
+              "base": 348,
+              "streak": 0
+            }
+          },
+          "2": {
+            "normal": {
+              "n": 24,
+              "exact": 15,
+              "base": 71,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 15,
+              "base": 73,
+              "streak": 0
+            }
+          },
+          "3": {
+            "normal": {
+              "n": 24,
+              "exact": 10,
+              "base": 42,
+              "streak": 10
+            },
+            "hard": {
+              "n": 24,
+              "exact": 15,
+              "base": 76,
+              "streak": 0
+            }
+          },
+          "4": {
+            "normal": {
+              "n": 24,
+              "exact": 10,
+              "base": 42,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 11,
+              "base": 51,
+              "streak": 0
+            }
+          },
+          "5": {
+            "normal": {
+              "n": 24,
+              "exact": 9,
+              "base": 39,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 14,
+              "base": 74,
+              "streak": 10
+            }
+          },
+          "6": {
+            "normal": {
+              "n": 24,
+              "exact": 10,
+              "base": 48,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 15,
+              "base": 80,
+              "streak": 10
+            }
+          },
+          "7": {
+            "normal": {
+              "n": 24,
+              "exact": 15,
+              "base": 89,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 19,
+              "base": 109,
+              "streak": 10
+            }
+          },
+          "8": {
+            "normal": {
+              "n": 48,
+              "exact": 22,
+              "base": 111,
+              "streak": -20
+            },
+            "hard": {
+              "n": 48,
+              "exact": 38,
+              "base": 229,
+              "streak": 60
+            }
+          }
+        },
+        "pairedPointDirections": {
+          "positive": 12,
+          "zero": 0,
+          "negative": 0
+        },
+        "soleFirst": {
+          "normal": 1,
+          "hard": 9
+        },
+        "tiedFirst": {
+          "normal": 0,
+          "hard": 0
+        }
+      },
+      "1": {
+        "pairs": 12,
+        "seedClusters": 12,
+        "pointDelta95": [
+          31.75,
+          56.833333333333336
+        ],
+        "meanDeltas": {
+          "score": 43.666666666666664,
+          "margin": 51.833333333333336,
+          "exact": 4.833333333333333,
+          "base": 33.666666666666664,
+          "streak": 10,
+          "soleFirst": 1,
+          "tiedFirst": 0
+        },
+        "sizeStats": {
+          "1": {
+            "normal": {
+              "n": 96,
+              "exact": 67,
+              "base": 313,
+              "streak": 0
+            },
+            "hard": {
+              "n": 96,
+              "exact": 73,
+              "base": 353,
+              "streak": 0
+            }
+          },
+          "2": {
+            "normal": {
+              "n": 24,
+              "exact": 13,
+              "base": 55,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 16,
+              "base": 75,
+              "streak": 10
+            }
+          },
+          "3": {
+            "normal": {
+              "n": 24,
+              "exact": 10,
+              "base": 40,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 20,
+              "base": 107,
+              "streak": 0
+            }
+          },
+          "4": {
+            "normal": {
+              "n": 24,
+              "exact": 14,
+              "base": 70,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 23,
+              "base": 129,
+              "streak": 0
+            }
+          },
+          "5": {
+            "normal": {
+              "n": 24,
+              "exact": 11,
+              "base": 53,
+              "streak": -10
+            },
+            "hard": {
+              "n": 24,
+              "exact": 13,
+              "base": 59,
+              "streak": 0
+            }
+          },
+          "6": {
+            "normal": {
+              "n": 24,
+              "exact": 8,
+              "base": 31,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 17,
+              "base": 92,
+              "streak": 20
+            }
+          },
+          "7": {
+            "normal": {
+              "n": 24,
+              "exact": 10,
+              "base": 46,
+              "streak": -10
+            },
+            "hard": {
+              "n": 24,
+              "exact": 14,
+              "base": 74,
+              "streak": 30
+            }
+          },
+          "8": {
+            "normal": {
+              "n": 48,
+              "exact": 23,
+              "base": 114,
+              "streak": -20
+            },
+            "hard": {
+              "n": 48,
+              "exact": 38,
+              "base": 237,
+              "streak": 20
+            }
+          }
+        },
+        "pairedPointDirections": {
+          "positive": 12,
+          "zero": 0,
+          "negative": 0
+        },
+        "soleFirst": {
+          "normal": 0,
+          "hard": 12
+        },
+        "tiedFirst": {
+          "normal": 0,
+          "hard": 0
+        }
+      },
+      "2": {
+        "pairs": 12,
+        "seedClusters": 12,
+        "pointDelta95": [
+          9.833333333333334,
+          41.916666666666664
+        ],
+        "meanDeltas": {
+          "score": 26.916666666666668,
+          "margin": 29.916666666666668,
+          "exact": 3.4166666666666665,
+          "base": 22.75,
+          "streak": 4.166666666666667,
+          "soleFirst": 0.3333333333333333,
+          "tiedFirst": 0
+        },
+        "sizeStats": {
+          "1": {
+            "normal": {
+              "n": 96,
+              "exact": 74,
+              "base": 355,
+              "streak": 0
+            },
+            "hard": {
+              "n": 96,
+              "exact": 76,
+              "base": 370,
+              "streak": 0
+            }
+          },
+          "2": {
+            "normal": {
+              "n": 24,
+              "exact": 10,
+              "base": 33,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 19,
+              "base": 99,
+              "streak": 10
+            }
+          },
+          "3": {
+            "normal": {
+              "n": 24,
+              "exact": 9,
+              "base": 33,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 15,
+              "base": 70,
+              "streak": 0
+            }
+          },
+          "4": {
+            "normal": {
+              "n": 24,
+              "exact": 12,
+              "base": 55,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 17,
+              "base": 87,
+              "streak": 10
+            }
+          },
+          "5": {
+            "normal": {
+              "n": 24,
+              "exact": 14,
+              "base": 73,
+              "streak": 10
+            },
+            "hard": {
+              "n": 24,
+              "exact": 13,
+              "base": 63,
+              "streak": 0
+            }
+          },
+          "6": {
+            "normal": {
+              "n": 24,
+              "exact": 11,
+              "base": 53,
+              "streak": -20
+            },
+            "hard": {
+              "n": 24,
+              "exact": 15,
+              "base": 77,
+              "streak": 0
+            }
+          },
+          "7": {
+            "normal": {
+              "n": 24,
+              "exact": 14,
+              "base": 85,
+              "streak": 10
+            },
+            "hard": {
+              "n": 24,
+              "exact": 16,
+              "base": 88,
+              "streak": 20
+            }
+          },
+          "8": {
+            "normal": {
+              "n": 48,
+              "exact": 22,
+              "base": 109,
+              "streak": 10
+            },
+            "hard": {
+              "n": 48,
+              "exact": 36,
+              "base": 215,
+              "streak": 20
+            }
+          }
+        },
+        "pairedPointDirections": {
+          "positive": 10,
+          "zero": 0,
+          "negative": 2
+        },
+        "soleFirst": {
+          "normal": 5,
+          "hard": 9
+        },
+        "tiedFirst": {
+          "normal": 0,
+          "hard": 0
+        }
+      },
+      "3": {
+        "pairs": 12,
+        "seedClusters": 12,
+        "pointDelta95": [
+          24.5,
+          66.08333333333333
+        ],
+        "meanDeltas": {
+          "score": 44.833333333333336,
+          "margin": 47,
+          "exact": 4.25,
+          "base": 31.5,
+          "streak": 13.333333333333334,
+          "soleFirst": 0.5833333333333334,
+          "tiedFirst": 0
+        },
+        "sizeStats": {
+          "1": {
+            "normal": {
+              "n": 96,
+              "exact": 63,
+              "base": 293,
+              "streak": 0
+            },
+            "hard": {
+              "n": 96,
+              "exact": 66,
+              "base": 317,
+              "streak": 0
+            }
+          },
+          "2": {
+            "normal": {
+              "n": 24,
+              "exact": 14,
+              "base": 62,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 17,
+              "base": 81,
+              "streak": 0
+            }
+          },
+          "3": {
+            "normal": {
+              "n": 24,
+              "exact": 10,
+              "base": 41,
+              "streak": -10
+            },
+            "hard": {
+              "n": 24,
+              "exact": 16,
+              "base": 83,
+              "streak": 20
+            }
+          },
+          "4": {
+            "normal": {
+              "n": 24,
+              "exact": 10,
+              "base": 39,
+              "streak": -10
+            },
+            "hard": {
+              "n": 24,
+              "exact": 15,
+              "base": 74,
+              "streak": 0
+            }
+          },
+          "5": {
+            "normal": {
+              "n": 24,
+              "exact": 9,
+              "base": 36,
+              "streak": 0
+            },
+            "hard": {
+              "n": 24,
+              "exact": 16,
+              "base": 85,
+              "streak": 20
+            }
+          },
+          "6": {
+            "normal": {
+              "n": 24,
+              "exact": 8,
+              "base": 33,
+              "streak": -10
+            },
+            "hard": {
+              "n": 24,
+              "exact": 16,
+              "base": 101,
+              "streak": 20
+            }
+          },
+          "7": {
+            "normal": {
+              "n": 24,
+              "exact": 9,
+              "base": 39,
+              "streak": -10
+            },
+            "hard": {
+              "n": 24,
+              "exact": 18,
+              "base": 107,
+              "streak": 0
+            }
+          },
+          "8": {
+            "normal": {
+              "n": 48,
+              "exact": 22,
+              "base": 114,
+              "streak": -20
+            },
+            "hard": {
+              "n": 48,
+              "exact": 32,
+              "base": 187,
+              "streak": 40
+            }
+          }
+        },
+        "pairedPointDirections": {
+          "positive": 11,
+          "zero": 0,
+          "negative": 1
+        },
+        "soleFirst": {
+          "normal": 1,
+          "hard": 8
+        },
+        "tiedFirst": {
+          "normal": 0,
+          "hard": 0
+        }
+      }
+    },
+    "limits": [
+      "Twelve newly drawn schedules, disjoint from recorded prior strategic comparison; rotated seats and hands are clustered.",
+      "Complete policy effect includes changed downstream decisions and bidding, not a component ablation.",
+      "The configured shared registry was absent. The pre-frozen run is recorded as exposed development, with a history-import receipt. It cannot provide reserved-lot qualification, probability calibration, target-device cost, human confirmation or a promotion decision."
+    ]
+  },
+  "raw": [
+    {
+      "path": "raw/68511758098601.json",
+      "bytes": 191808,
+      "sha256": "7f27945884dd53d442fb13b97f2b25f45a7bea7938a91d272d9174537e4bd49b"
+    },
+    {
+      "path": "raw/167345821348917.json",
+      "bytes": 191757,
+      "sha256": "eec000c0cb98dab284794237bddc39b04074932d0c6b4a2703d2d70a7ba8ad6e"
+    },
+    {
+      "path": "raw/88909302024618.json",
+      "bytes": 191816,
+      "sha256": "104202d64c61901cf897124cf15ae4f2d54eb8b80e839a648440e34d0765f7d2"
+    },
+    {
+      "path": "raw/192428360606510.json",
+      "bytes": 191858,
+      "sha256": "f52009e2efc862083e1fe6ac0ffddf950d2f260d8e2b30a841ff09652b71db79"
+    },
+    {
+      "path": "raw/80768727621122.json",
+      "bytes": 191755,
+      "sha256": "e64786081a0cbc33ed9d18e8cc9b1b73d5607d0dad7c4fac6026a26047d0941a"
+    },
+    {
+      "path": "raw/220229779981879.json",
+      "bytes": 191811,
+      "sha256": "4dd19aaa0fb68c0ba2dad705bc68222b8e99e372ca3d2947cb10c500e59a7836"
+    },
+    {
+      "path": "raw/238070580271845.json",
+      "bytes": 191822,
+      "sha256": "09568dbafe93e0474e7c43be575957af4e8e40fe30d3562b2034a94424d3e70c"
+    },
+    {
+      "path": "raw/220458598206094.json",
+      "bytes": 191840,
+      "sha256": "d3b9cc7ff491bad2024e24028a093b93e4807c0cc0961e16f0cb8e343e8eafe4"
+    },
+    {
+      "path": "raw/240982914578139.json",
+      "bytes": 191757,
+      "sha256": "04734269805f60ad2a4e3c683a97bc2f906756dc4075461c1de8b0be0a2c6f41"
+    },
+    {
+      "path": "raw/248073602006516.json",
+      "bytes": 191690,
+      "sha256": "1e6e70c8782dbb84a105e2d26ea0bb2b28cb191685dda50a9ed897bdbfc82f51"
+    },
+    {
+      "path": "raw/220298286868860.json",
+      "bytes": 191876,
+      "sha256": "348b070cb66e32ed0305a76cdd208d084f2624845197ed13073f28dc666dd0c6"
+    },
+    {
+      "path": "raw/250939907657422.json",
+      "bytes": 191755,
+      "sha256": "18035fc90e16dc5eb80c0c6f8d56697f681341c526e497690857b2f3f57e28f4"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "claim-plan.json",
+      "bytes": 4273,
+      "sha256": "483e6a4143445d3d79695ae9404176087f0c0e6a74e3fad5030aacfb8e6f9d5b"
+    },
+    {
+      "path": "development-exposure-import.json",
+      "bytes": 2402,
+      "sha256": "d4d1f978769bb162e30c4443561cd1e74afee3466470d98edce23eb56ce9ffa2"
+    },
+    {
+      "path": "runtime-preflight.json",
+      "bytes": 3984,
+      "sha256": "635be8dc64ddf06d1aebbca5c1a9880b6401fdb472ac829044c15e98614d08dc"
+    },
+    {
+      "path": "runtime-classpath.txt",
+      "bytes": 590,
+      "sha256": "ba02c29d599370059271cfd014de561a4a8c9b4c122bd0f4dd4337fcfdab95f7"
+    },
+    {
+      "path": "harness-compile.log",
+      "bytes": 421,
+      "sha256": "0778477b0c829674749b94212e23ef812faa7d2e1faeffe0dd98e55a0bdf29cd"
+    },
+    {
+      "path": "first-seed-audit.log",
+      "bytes": 215,
+      "sha256": "4235678c84a2652c18068e09683adb3ecb495ece2044243318a46b4d5efa99fd"
+    },
+    {
+      "path": "ObservedStrategyPairs.java",
+      "bytes": 8956,
+      "sha256": "637fd684e1ca67d2c9912d8ef468be7f559000d87aa85815cc843e044295493a"
+    },
+    {
+      "path": "build-observer-retained.ps1",
+      "bytes": 4384,
+      "sha256": "3c4b46294881b6a2154b20abf0890cc4fc30cb67cd061780f5bd685e58c48e99"
+    },
+    {
+      "path": "run-observer.mjs",
+      "bytes": 2712,
+      "sha256": "00d74758108195f7de5147169904fc4cf253bdb66b69539b835be016210968a9"
+    },
+    {
+      "path": "verify-pairs.mjs",
+      "bytes": 19886,
+      "sha256": "b8a5ad9bad137234248f04ee3f61c3c1d9d4fbac5659dfeaf820f322c21d2b1d"
+    },
+    {
+      "path": "analysis.json",
+      "bytes": 31719,
+      "sha256": "4ea9376cd92122543a19b412e10d12a4b266c421e547c8f12fd388edcdc7a8c4"
+    },
+    {
+      "path": "paired-results.json",
+      "bytes": 122223,
+      "sha256": "a7fb002c988a889792a6003c6378d3d252e60388d15782faf3804773dd6ca05f"
+    },
+    {
+      "path": "runner-logs/68511758098601.invocation.json",
+      "bytes": 1124,
+      "sha256": "6cde3608f6384a28d8ed84afc09f5cbac6e9f09e00a715f5c3ee7b44c439c14e"
+    },
+    {
+      "path": "runner-logs/167345821348917.invocation.json",
+      "bytes": 1126,
+      "sha256": "219a66ea266c5c5492b7f543a1ca1b20b449650d5c102a9c8c3ffd75bc0b7a7c"
+    },
+    {
+      "path": "runner-logs/88909302024618.invocation.json",
+      "bytes": 1123,
+      "sha256": "47d356855360732eb779079e5d1b42087a0106b4fbd3251523bec12b81e3a4a2"
+    },
+    {
+      "path": "runner-logs/192428360606510.invocation.json",
+      "bytes": 1125,
+      "sha256": "1be2837298ae2854c33ed0887dbe1a0adfcb4368f774476ff16eb0c06a43bf05"
+    },
+    {
+      "path": "runner-logs/80768727621122.invocation.json",
+      "bytes": 1124,
+      "sha256": "c9a73842cb9ca550e9556d882f03db5ea4b433896aab8834363c20ccbf0af701"
+    },
+    {
+      "path": "runner-logs/220229779981879.invocation.json",
+      "bytes": 1125,
+      "sha256": "2fde03a3145cb9b9c30e20cc077ce742794b24318b50fc8d714b8ecbb2f92572"
+    },
+    {
+      "path": "runner-logs/238070580271845.invocation.json",
+      "bytes": 1126,
+      "sha256": "e740c1c9ead1144f5653f4a6c6d7b315eaf90fb8d39c1f348ef681dd7ae5ea49"
+    },
+    {
+      "path": "runner-logs/220458598206094.invocation.json",
+      "bytes": 1125,
+      "sha256": "72ee92e0c0b0f2956c17525d0631f50aebe683fd6b1c0e6bf7e24a2aa49495fd"
+    },
+    {
+      "path": "runner-logs/240982914578139.invocation.json",
+      "bytes": 1126,
+      "sha256": "21b208d2b9ee3ade4e2b83a364b3f12c4d8ef56b7a44e28dd29c38452e7aec6d"
+    },
+    {
+      "path": "runner-logs/248073602006516.invocation.json",
+      "bytes": 1125,
+      "sha256": "0ef52aaa31f01957e7fe96ed18051c19985afea954a78268e5800d4faa9fd220"
+    },
+    {
+      "path": "runner-logs/220298286868860.invocation.json",
+      "bytes": 1125,
+      "sha256": "12a0147852d3b47157f36a437f43ddd47c550840c37768feeb0e787ba8eeb219"
+    },
+    {
+      "path": "runner-logs/250939907657422.invocation.json",
+      "bytes": 1126,
+      "sha256": "dbee247c16be64fbc4787138f6603b36a0d15f7995668f355c64cf921e26a1c1"
+    }
+  ]
+}

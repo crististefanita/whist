@@ -31,6 +31,7 @@ Each candidate is an identified change to bidding or card selection. Before exec
 ## Interpretation
 
 - The frozen JVM comparison of production Hard and Normal used 64 complete game pairs and seed-clustered uncertainty. It records scores and exact bids separately from probability interpretation. [Scoped strategic evidence](../../release/hard-normal-strategy-pairs/README.md)
+- The additional production JVM comparison covered 48 paired games against a contract-aware opponent, using frozen development schedules and all four seats. [Contract-aware cohort](../../release/ai-hard-contract-aware-cohort/README.md)
 
 - A seed with rotated seats gives several correlated games.
 - Read exact contracts, points and tie-split wins separately.

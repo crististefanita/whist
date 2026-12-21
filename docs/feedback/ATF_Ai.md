@@ -11,7 +11,7 @@ Whist policy manager holds these research and qualification criteria. The rules 
 | P1 | Bidding inference at 2–8 cards | The joint weighting of opponents' behavior remains experimental. Activation requires identified pattern, legal support, regularization and separate progress on new lots. The active one-card model has a separate domain. [Behavior inference](../ai/ATF_RulesConfiguration.md#behavior-inference) |
 | P1 | Probability interpretation | Calibrate Hard estimates against independently observed positions before treating them as hidden-world probabilities. [Sample admission](../ai/ATF_DecisionModel.md#reproducibility-and-limits) |
 | P1 | Cost on the target device | Measure latency and resource use on an identified Android profile. [JVM measurements and budgets](../ai/ATF_CostQualification.md) |
-| P1 | Strategic strength | Check whether any gain persists on a larger independent set of deals and opponent policies, with results by seat and role. [Offline evaluation](../learning/README.md#interpretation) |
+| P1 | Strategic strength | Confirm strategic strength on admitted reserved deals and representative opponent policies, with results by seat and role. [Offline evaluation](../learning/README.md#interpretation) |
 
 ## Re-use of mechanisms
 

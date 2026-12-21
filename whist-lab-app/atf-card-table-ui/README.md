@@ -52,7 +52,7 @@ flowchart LR
 
 ## Existing integration of the Whist
 
-- The application consumes the module through `implementation project(':atf-card-table-ui')`.
+- The application consumes the module through `implementation project(':card-table-android')`.
 - `WhistMenuContent` designs the actual text; `MenuScreens` keeps the game navigation, configuration and instructions.
 - `PlayerSettingsDialog` supplies Whist’s NFC-aware length measurement and save callback. The common dialogue applies the filter to the field.
 - Existing geometry, theme and drawing facades delegate to the shared implementation, keeping the types used by the application and its tests. `WhistCardFace` projects the domain card before the drawing.
@@ -78,7 +78,7 @@ The facades are compatibility adapters with a single implementation of the algor
 From the temporary copy of the Android root `whist-lab-app`, with PowerShell 7, JDK 21 and the Android cache prepared, the module is built without the application's tasks.
 
 ```powershell
-.\gradlew.bat --offline --no-daemon :card-table-android:testDebugUnitTest :atf-card-table-ui:lintRelease :atf-card-table-ui:assembleDebugAndroidTest
+.\gradlew.bat --offline --no-daemon :card-table-android:testDebugUnitTest :card-table-android:lintRelease :card-table-android:assembleDebugAndroidTest
 ```
 
 | Selection | Independent waiting |
@@ -124,7 +124,7 @@ ATF root. The export uses the libraries/card-table-ui directory from the externa
 .\scripts\export-card-table-ui.ps1
 ```
 
-- `:atf-card-table-ui` is the name of the Gradle project. The distribution coordinate is `ro.cardtable:card-table-ui`, with the declared version in the building. The export contains AAR, POM, Gradle metadata and source JAR.
+- `:card-table-android` is the Gradle project name. Its sources live in the `atf-card-table-ui` directory. The distribution coordinate is `ro.cardtable:card-table-ui`, with the declared version in the building. The export contains AAR, POM, Gradle metadata and source JAR.
 - [Export](../../scripts/export-card-table-ui.ps1) keeps the production input manifest and SHA-256 for each coordinate file. Repeated export with the same entries checks the artifacts and reuses them. The change of entries under an existing coordination requires a new version.
 - Whist is consuming the project from the source. Rentz and Hold'em shall each accept the fixed version after the content and provenance have been confronted. The source version and each co-ordinated allowed to the consumer have their own evidence.
 - The AAR includes Android classes, the manifest and resources such as CardTableTheme. The Maven coordinate pins the dependency and the export records provenance and hashes. [Web distribution](../../atf-ui-browser/README.md#adapter-library) compiles a portable subset and publishes a separate JAR.

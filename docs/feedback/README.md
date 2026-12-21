@@ -22,7 +22,7 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 | ID | Priority | Score | Closure criterion |
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Extend settings, Achievements, Play again and reopening checks to enlarged text in RO/EN on the same APK–Chrome device. [Register](platform/ATF_UiBrowser.md#qualification-on-the-same-device) |
-| AI-01 | P1 | 91 | Calibrate Hard estimates on independently observed positions. Confirm playing strength on additional deal cohorts and opponent policies. [Register](ATF_Ai.md#levels-and-qualification-limits) |
+| AI-01 | P1 | 91 | Calibrate Hard estimates on independently observed positions. Qualify strategic strength on reserved independent deals and representative opponent policies. [Register](ATF_Ai.md#levels-and-qualification-limits) |
 | WEB-16 | P1 | 90 | Extend the same-device APK–Chrome comparison and its widget diagnostics to compact and enlarged-text profiles. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md#native-acceptance-on-android-17) |
 | UI-01 | P1 | 86 | Qualify remaining headers, player boxes, notifications and Unicode name input in consumer APKs. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |

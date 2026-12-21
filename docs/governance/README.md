@@ -7,6 +7,7 @@ Governance converts the principles of structure into local executable checks. Th
 ## Complementary guides
 
 - [Good documentation practices](ATF_Documentation.md): organization, drafting, legends, navigation and live revision.
+- Compare README-first ownership, discovery and executable proof across ATF repositories. [Distributed Executable Knowledge Architecture](ATF_ExecutableKnowledge.md)
 - [Change of tests](ATF_TestChanges.md): independent expectations, negative control and responsibility transfer.
 - [Package responsibilities](source/ATF_Packages.md): engine structure, application and tests, cohesion and dependency limits.
 - [Native static analysis](source/ATF_StaticAnalysis.md): pinned tools, main/test scope, bytecode boundaries and review of original observations.
