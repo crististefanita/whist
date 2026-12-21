@@ -27,12 +27,16 @@ The [Maven suite catalog](../../../config/atf-test-suites.json) binds each prima
 
 ### Executable dependency selection
 
-The [dependency policy](../../../config/atf-component-dependencies.json) and [graph builder](../../../atf-tests/tools/atf-component-dependencies.mjs) refine ATF ownership using the current source inventory. Java type and import references, executable Node imports and process inputs, and PowerShell module and function references form transitive edges. An owner is selected when one of its leaf classes reaches the changed input; cycles preserve every reachable consumer.
+The candidate graph selects owners to run and identifies original evidence that can be admitted for reuse.
 
-Repository-wide checks have explicit observer scopes, and generated imports name their producer inputs. These declarations distinguish a fixture that reads the live repository from a helper that reads an injected directory. Strings containing example paths do not, by themselves, establish executable Node dependencies.
+- The [dependency policy](../../../config/atf-component-dependencies.json) pins providers, executable edges, observer scopes and reader roles.
+- The [graph builder](../../../atf-tests/tools/atf-component-dependencies.mjs) follows Java types and imports, Node imports and process inputs, and PowerShell modules and functions. Cycles retain every reachable consumer.
+- Declared observer scopes account for repository-wide checks. Generated imports name their producer inputs, and executable reads distinguish live sources from injected fixtures.
 
 ```mermaid
 flowchart LR
+    accTitle: Select owners and admit existing evidence
+    accDescr: The candidate graph routes a source change to affected owners, original evidence checks, or full qualification.
     INPUT[Changed source] -->|queries| GRAPH[Pinned candidate graph]
     GRAPH -->|reachable leaf or observer scope| RUN[Execute affected owners]
     GRAPH -->|no affected dependency| ADMIT[Verify original evidence]
@@ -41,17 +45,16 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend: conservative dependency admission</strong></summary>
+<summary><strong>Legend — dependency decisions</strong></summary>
 
-- Edges describe executable dependencies at class or module granularity, not method-level runtime tracing.
-- Mixed responsibilities may therefore select more consumers than one individual execution uses.
-- Missing roots, changed policy, stale hashes, omitted sources, undeclared generated providers and unowned inputs select all ATF owners.
-- The plan and component admission read the pinned candidate graph. The admission command uses `--source-root` to select the same snapshot.
-- A historical report without this policy cannot bootstrap selective dependency reuse.
+- A reachable leaf or observer selects its owner. Class and module scope can include more consumers than one execution exercises.
+- The planner and admission command use the same pinned candidate graph. Admission identifies it with `--source-root`.
+- Missing roots, undeclared providers, unreviewed sources and historical evidence use the conservative path.
 
 </details>
 
-The topology policy pins provider populations, executable edges, observer patterns and reader roles. The separate [reader-seal inventory](../../../config/atf-component-reader-seals.json) pins reviewed bodies; its hash does not become a global dependency. Line endings are normalized only for body seals; source manifests and original evidence retain exact byte hashes.
+- The [reader-seal inventory](../../../config/atf-component-reader-seals.json) pins reviewed bodies separately from executable topology. Selection follows the changed bodies and their consumers.
+- Body seals normalize line endings. Source manifests and original evidence keep exact byte hashes.
 
 | Change or admission boundary | Selection |
 |---|---|
@@ -65,14 +68,17 @@ A topology refresh establishes a new admission baseline. Evidence from a differe
 
 Dependency fixtures reuse the verified source manifest when it belongs to the staged execution. Standalone runs capture the source inputs directly.
 
-The read-only proposal command uses a freshly captured source inventory and writes two new files outside the checkout:
+The read-only proposal command captures a fresh source inventory and writes two new files outside the checkout.
 
 ```powershell
 .\scripts\Get-AtfSourceInputs.ps1 -SourceRoot (Get-Location).Path -AsJson > '<scratch-root>/source-inputs.json'
 node .\atf-tests\tools\atf-dependency-cli.mjs '<scratch-root>/source-inputs.json' '<scratch-root>/reader-policy-proposal.json'
 ```
 
-Review the declared reader scopes and generated providers before adopting both proposals: the requested topology file and its sibling `atf-component-reader-seals.json`. The command neither updates the checked-in policy nor grants a qualification verdict; changed readers or selection machinery require the reviewed positive and negative test-change controls. The reuse plan records the topology hash, seal hash, changed readers and dependency chain or observer scope behind each selection; immutable receipt, JUnit identity and Extent admission remain mandatory.
+- Review the declared reader scopes and generated providers before adopting the topology proposal and its sibling `atf-component-reader-seals.json`. Changes to readers or selection need reviewed positive and negative controls.
+- The proposal creates candidate policy files for review. Qualification admits the reviewed inputs and original evidence separately.
+- The reuse plan records the topology and seal hashes, the changed readers and the dependency chain or observer scope for each selection. Admission requires original receipts, JUnit identities and Extent hashes.
+- The [concurrent Maven proof](../../../release/deka-reader-fixture-repair/README.md#concurrent-reader-selection) links the selection controls to the two complete ownership class runs.
 
 - `prepare-component-reuse.mjs` verifies the original source, release snapshot, root run, JUnit identities and report hashes before copying unchanged bytes. The evaluator requires every new ATF owner whenever the candidate source contains the new descriptor, independently of the claimed release version. Historical sources without that descriptor retain the monolithic contract; their reports cannot be relabeled as partition evidence.
 

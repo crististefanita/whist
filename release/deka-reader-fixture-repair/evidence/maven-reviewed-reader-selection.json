@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "criterion": "Reviewed reader selection with concurrent Maven execution",
+  "baseRefs": {
+    "main": "eab3719e8835930424d60f45301be530c9c8318e",
+    "main_RO": "79b203e0f4db4cd1c933bda6f8f9aadabc28837d"
+  },
+  "qualifyingSourceRefs": {
+    "en": "eab3719e8835930424d60f45301be530c9c8318e",
+    "ro": "3aedb5351e7c8acac8652839f259cd30515b5e1b"
+  },
+  "class": "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest",
+  "method": "reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports",
+  "nodeContract": "atf-tests/tools/atf-component-ownership.test.mjs",
+  "nodeSelector": "reviewed reader updates",
+  "baseline": {
+    "previousConcurrentRomanianOutcome": "PT45S after 45.917 s in the second audited Node process",
+    "previousConcurrentEnglishMethodSeconds": 55.052,
+    "previousSerialRomanianMethodSeconds": 20.609
+  },
+  "decision": {
+    "romanianReviewedReaderSelectionDeadline": "PT2M",
+    "matchingContract": "RO NodeReleaseContracts default",
+    "selectedScope": "Second audited Node command only",
+    "readerBodySha256": "bf18d78cef84b929877a34b2923a930fb7607e35e85ec987427354168a1d5f3d",
+    "unchangedRomanianTopologySha256": "a6217c465d23a2e82ee8b71c177db10eebd5c28ade05ebdf9868e717b2c7443d"
+  },
+  "validation": {
+    "expectedTestCounts": {
+      "main": 8,
+      "main_RO": 7
+    },
+    "scope": "Full offline Maven ownership suites, with actual RO reviewed reader selection while EN ownership tests are active",
+    "rawEvidenceRoot": "C:/work/3/whist/live-temp/reader-selection-and-docs/maven"
+  }
+}

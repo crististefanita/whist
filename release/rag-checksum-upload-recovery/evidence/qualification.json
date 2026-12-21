@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "criterion": "RAG-21",
+  "status": "PASS_SCOPED",
+  "scope": "Lost response after checksum sidecar acceptance and before promotion. Separate Windows Node processes used the real coordinator, sealed Whist 0.34.0 ready and blocked dossiers, and a persistent local simulated transport.",
+  "refs": {
+    "main": "eab3719e8835930424d60f45301be530c9c8318e",
+    "main_RO": "79b203e0f4db4cd1c933bda6f8f9aadabc28837d"
+  },
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "node": "v24.24.0"
+  },
+  "originalInputs": {
+    "version": "0.34.0",
+    "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+    "verifiedOriginalFiles": 208,
+    "originalInventorySha256": "a6763392756fee7ad60692fce156697d87c1b9bad543c28ae8062fd858f89c8b",
+    "reportAndJUnitIdentities": 40,
+    "priorStageReceipts": [
+      {
+        "verdict": "40eb0fbaad792445444943060256f75f59b65952989ed4796f4b40da32511ddf",
+        "stage": [
+          "fbc484cda2eaac682056d53d708e2bdbbc8d80a487f371534930111728edee1a",
+          "fa1850121d7388968639f4f56adb22343bd63da517a2e880ac5265e53d09f106",
+          "31fe75b7de5dbfd27b439b91a8d4861c276fe1ea99904f968417e4f4a6bee128"
+        ]
+      },
+      {
+        "verdict": "09afa135c59456dfbfc0ab3b34c4050a09d674d2ddc357c30f2880c05eaa45fc",
+        "stage": [
+          "e5c7259eeb1a976f38fadd5d444ed12201524c7796b3f0ecfdb45f0fdc19e104",
+          "df95845251e0d2d39cfcf619460437b22f91ec1146b48f27272a69ab4fe76666",
+          "cfce5b33e5137ac3ccfdf166c1653eccf93a519cd0e625b32073d504f9d0e9a9"
+        ]
+      }
+    ]
+  },
+  "editions": [
+    {
+      "edition": "main",
+      "blocked": {
+        "status": "BLOCKED",
+        "reason": "GITHUB_QUALIFICATION_MISMATCH",
+        "pid": 2412
+      },
+      "interrupted": {
+        "status": "INTERRUPTED",
+        "cause": "GITHUB_TRANSPORT",
+        "pid": 10580
+      },
+      "checkpoint": {
+        "draft": true,
+        "uploadPending": "WhistLab-0.34.0.apk.sha256",
+        "releaseId": 941
+      },
+      "resumed": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 12060
+      },
+      "repeated": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 11712
+      },
+      "releaseId": 941,
+      "assets": [
+        {
+          "id": 990,
+          "name": "WhistLab-0.34.0.apk",
+          "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae"
+        },
+        {
+          "id": 991,
+          "name": "WhistLab-0.34.0.apk.sha256",
+          "sha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a"
+        }
+      ],
+      "verifiedBothAssetsBeforePromotion": true,
+      "recovery": {
+        "reads": 14,
+        "writes": {
+          "promote": 1,
+          "upload": 0,
+          "createDraft": 0
+        }
+      },
+      "replay": {
+        "reads": 8,
+        "writes": 0
+      },
+      "componentTests": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "evidence": {
+          "path": "component-tests-verified-main.log",
+          "bytes": 781,
+          "sha256": "be2868badc55ac9571166a2ab83f8739551d0b836f06650d5c3bbb989e240e98"
+        }
+      },
+      "rawEvidence": [
+        {
+          "path": "checksum-response-recovery-verified-main/blocked.stdout.log",
+          "bytes": 73,
+          "sha256": "b53b5240e4fa0e3fa936a5ed4e58a04aa4b5054c247b32d89d5720339bd64321"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main/blocked.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main/ready-cut.stdout.log",
+          "bytes": 64,
+          "sha256": "6607eb575819d1a63774d4a0e6053e521ff7849f1e5ae5989c0ce20197f03b64"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main/ready-cut.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main/ready-retry.stdout.log",
+          "bytes": 51,
+          "sha256": "5e580413ad7ac37efb4048a873d33a721287c0c017d06393606ab2b413f18945"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main/ready-retry.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main/ready-repeat.stdout.log",
+          "bytes": 51,
+          "sha256": "f41392f3e926d4431c54a5934dab9ca6279b1c4cf3066f76d554563228e948cb"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main/ready-repeat.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main/interruption-state.json",
+          "bytes": 2730,
+          "sha256": "31d96d1510763139c61f8539ee832490945845145134a50d3f70ec2adba3fa99"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main/ready/transport.jsonl",
+          "bytes": 4840,
+          "sha256": "a93ec12c77dac8b50e4afa86169a38d677657f8108c599f1653ac2a0eb18fa9d"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main/ready/simulated-service.json",
+          "bytes": 1811,
+          "sha256": "de5074327bc3fe9f24fd88dcdaed83db903e6275b0eb6e850a414fed9be6650e"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main/ready/journal/github-publication.json",
+          "bytes": 810,
+          "sha256": "2d58f0e95f45eb35a6b7345fb6414e0fd9cf6949ac832d55b9ae7a247dbebf17"
+        }
+      ]
+    },
+    {
+      "edition": "main_RO",
+      "blocked": {
+        "status": "BLOCKED",
+        "reason": "GITHUB_QUALIFICATION_MISMATCH",
+        "pid": 276
+      },
+      "interrupted": {
+        "status": "INTERRUPTED",
+        "cause": "GITHUB_TRANSPORT",
+        "pid": 6732
+      },
+      "checkpoint": {
+        "draft": true,
+        "uploadPending": "WhistLab-0.34.0.apk.sha256",
+        "releaseId": 941
+      },
+      "resumed": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 10812
+      },
+      "repeated": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 11700
+      },
+      "releaseId": 941,
+      "assets": [
+        {
+          "id": 990,
+          "name": "WhistLab-0.34.0.apk",
+          "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae"
+        },
+        {
+          "id": 991,
+          "name": "WhistLab-0.34.0.apk.sha256",
+          "sha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a"
+        }
+      ],
+      "verifiedBothAssetsBeforePromotion": true,
+      "recovery": {
+        "reads": 14,
+        "writes": {
+          "promote": 1,
+          "upload": 0,
+          "createDraft": 0
+        }
+      },
+      "replay": {
+        "reads": 8,
+        "writes": 0
+      },
+      "componentTests": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "evidence": {
+          "path": "component-tests-verified-main_RO.log",
+          "bytes": 780,
+          "sha256": "5d0b9e49f04583b6607064fb523824de55a74a851125c09bb899e45ea7d94572"
+        }
+      },
+      "rawEvidence": [
+        {
+          "path": "checksum-response-recovery-verified-main_RO/blocked.stdout.log",
+          "bytes": 72,
+          "sha256": "fd93d58ed3e112cd687c73a3d824222f86c3a9e4549efd5c6b52de5c5bd517f6"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main_RO/blocked.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main_RO/ready-cut.stdout.log",
+          "bytes": 63,
+          "sha256": "eef8ebad8e753462ad5a5df09cb13c28b96c1bf68d3e2e322d48718ce714b5c1"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main_RO/ready-cut.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main_RO/ready-retry.stdout.log",
+          "bytes": 51,
+          "sha256": "63f6b9696a7476ad3a329cfdecf6fb1139c43ba8b9aad559dd2661bb7fbdac94"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main_RO/ready-retry.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main_RO/ready-repeat.stdout.log",
+          "bytes": 51,
+          "sha256": "eef9babc1f087c5abb6a6a376ae5454a8921c2bc354830fc8651d09f68d89ba2"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main_RO/ready-repeat.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main_RO/interruption-state.json",
+          "bytes": 2729,
+          "sha256": "31841bef72dd8768046887e12203f31eb46a4b275b52165033adece370948c22"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main_RO/ready/transport.jsonl",
+          "bytes": 4821,
+          "sha256": "8c61ef0f9f3b70ead4ad3f0a4ca7948e340dc970e97b6e46a233f8083ef64644"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main_RO/ready/simulated-service.json",
+          "bytes": 1811,
+          "sha256": "de5074327bc3fe9f24fd88dcdaed83db903e6275b0eb6e850a414fed9be6650e"
+        },
+        {
+          "path": "checksum-response-recovery-verified-main_RO/ready/journal/github-publication.json",
+          "bytes": 810,
+          "sha256": "7b5cefe183ac47da1f6d0208840b7e0de3d421787f2e90fedb745f97b882d34e"
+        }
+      ]
+    }
+  ],
+  "sourceBinding": {
+    "fileCountPerEdition": 38,
+    "evidence": {
+      "path": "source-binding.json",
+      "bytes": 9226,
+      "sha256": "8e882b5c3dfa78d3256841b942617fe7771ca98866524beffa0ba9d28f862977"
+    }
+  },
+  "openAcceptance": [
+    "Separate-process sealed-dossier qualification for a lost draft-creation acknowledgement (unit coverage already present).",
+    "Other delivery checkpoints, representative hosts and adoption thresholds on protected paths."
+  ],
+  "evidence": [
+    {
+      "path": "bind-exact-runtime.mjs",
+      "bytes": 2727,
+      "sha256": "cab36b00b801d944f6be54939a845a9ab9de1d2f20e1f567583181c2fcf255bd"
+    },
+    {
+      "path": "delivery-retry-probe.mjs",
+      "bytes": 15396,
+      "sha256": "a504f24559bb2c912df70805dc9fa455d346cca3ae8679ca815201cddd3d6751"
+    },
+    {
+      "path": "no-network.mjs",
+      "bytes": 87,
+      "sha256": "fa18b069b134ed9859eba9664d0608a7b82af7c1ed78e542b1a525584a694e15"
+    },
+    {
+      "path": "qualification-main.json",
+      "bytes": 18264,
+      "sha256": "74407a220f013e04f145bee3643bb4835b5c4fdbd5a779030f0a82975364b7d5"
+    },
+    {
+      "path": "qualification-main_RO.json",
+      "bytes": 18298,
+      "sha256": "5a532a69682a7dc9becf2184e153664061cc61a13e18e21e7a1b9a09733c12a5"
+    },
+    {
+      "path": "component-tests-verified-main.log",
+      "bytes": 781,
+      "sha256": "be2868badc55ac9571166a2ab83f8739551d0b836f06650d5c3bbb989e240e98"
+    },
+    {
+      "path": "component-tests-verified-main_RO.log",
+      "bytes": 780,
+      "sha256": "5d0b9e49f04583b6607064fb523824de55a74a851125c09bb899e45ea7d94572"
+    }
+  ]
+}

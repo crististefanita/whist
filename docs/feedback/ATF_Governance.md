@@ -27,6 +27,6 @@ Track the remaining distribution and orchestration acceptance. See the [governan
 
 | To close | Acceptance evidence |
 | --- | --- |
-| Coverage | Qualify the remaining delivery-stage interruption points with matched ready and blocked dossiers. Recheck recovery on other representative hosts. |
+| Coverage | Qualify the remaining delivery interruptions with matched ready and blocked dossiers in separate processes, starting with lost acknowledgement after draft creation. Recheck recovery on other representative hosts. |
 | Identity and parity | Corroborate original report and JUnit identities, verdict agreement, and zero repeated dispatches of accepted stages or duplicate side effects on the remaining matrix. |
 | Performance | Measure input admission and stage execution separately on representative hosts. Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |

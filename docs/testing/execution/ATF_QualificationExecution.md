@@ -174,6 +174,8 @@ The component ownership catalog accepts its exact LF and CRLF checkout forms for
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Resume an admitted LangGraph verdict
+    accDescr: The receipt chain refuses an invalid run, dispatches its first missing stage, or returns the admitted verdict.
     RUN["Resume + pinned inputs"] -->|run.json exists| CHAIN["Receipt chain"]
     RUN -->|run.json missing| STOP["Refusal"]
     CHAIN -->|rejects drift or gaps| STOP
@@ -184,20 +186,32 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — receipts, scheduling and authority</strong></summary>
+<summary><strong>Legend — receipt chain and dispatch</strong></summary>
 
-- The chain starts at stage 01. Each receipt binds its stage, the run ID and the preceding record’s hash, starting with `run.json`.
-- Initialize a fresh external root explicitly. `--resume` requires `run.json` and refuses a missing or deleted attempt before dispatch. Initialization refuses an existing identity and leaves it unchanged.
-- Resume rechecks the input identities, stage logs (stdout and stderr), and the exact SHA-256 of `verdict.json` once evaluation has been accepted.
-- Candidate admission takes the manifest and enclosed plan digests from the same file inventory. External plans retain their own hash. Each resume reads the inventory again.
-- The chain hashes the same bytes it validates. LangGraph starts at the first missing receipt. A complete chain returns the admitted verdict with zero graph dispatches and zero stage commands. Gaps or altered receipts stop resume before opening any external stage evidence.
-- If an interruption leaves `verdict.json` before receipt 02, resume keeps those bytes as `unadmitted-verdict-*.json` and runs the evaluator. Receipt 02 and its exact verdict hash govern reuse.
+- The run starts from `run.json`. Receipts bind the stage, run ID and preceding record hash. A gap or changed receipt stops dispatch before external stage evidence is opened.
+- LangGraph schedules from the first missing receipt. A complete chain returns the admitted verdict with zero graph dispatches and zero stage commands.
+- Before receipt 02, recovery preserves an existing `verdict.json` as `unadmitted-verdict-*.json` and runs the evaluator. Receipt 02 and its exact verdict hash govern reuse.
+
+</details>
+
+<details>
+<summary><strong>Checks — pinned identity and byte admission</strong></summary>
+
+- Initialize a fresh external root explicitly. Resume requires the original `run.json`. Initialization refuses and preserves an existing identity.
+- Resume rechecks input identities and stage logs, then the exact SHA-256 of the accepted verdict. Hashing and validation use the same bytes.
+- The manifest and enclosed plan come from one candidate inventory. An external plan has its own hash. Resume reads the inventory again.
+- The Windows supervisor serializes recovery and drains the previous process tree before retry. The release owners control suite execution, signing, promotion and publication.
+
+</details>
+
+<details>
+<summary><strong>Evidence — qualified verdict checkpoints</strong></summary>
+
 - The Windows identity probe interrupts immediately before and after atomic publication of `run.json` on ready and blocked dossiers. Resume refuses an absent identity, then runs stages 01–03 once from the published identity. The coordinator refuses concurrent recovery and reinitialization. A completed replay dispatches no stages. [Run identity recovery evidence](../../../release/rag-run-identity-recovery/README.md)
 - The Windows admission probe covers ready and blocked dossiers on both sides of atomic receipt 01 publication. It retries unaccepted admission once, reuses the accepted receipt byte for byte and confirms zero stage dispatches on completed replay. [Admission recovery evidence](../../../release/rag-admission-recovery/README.md)
 - The Windows recovery probe interrupts after the evaluator writes its verdict and before receipt 02 publication. It verifies retained bytes, reuse of admission, one evaluation retry and zero work on a completed replay for both ready and blocked dossiers. [Recovery qualification](../../../release/rag-preseal-recovery/README.md)
 - The Windows evaluation probe stops immediately after receipt 02 is published. Recovery reuses admission, evaluation and the exact verdict bytes, then runs only verification for both the ready and blocked dossiers. A completed replay dispatches no stages. [Evaluation publication recovery evidence](../../../release/rag-evaluation-postseal/README.md)
 - The Windows verification probe exercises ready and blocked dossiers on both sides of publication of receipt 03. Before publication it reuses 01 and 02 and repeats the unaccepted verification once. The completed chain reopens with zero stage commands. [Verification recovery evidence](../../../release/rag-verification-recovery/README.md)
-- The Windows supervisor serializes recovery and drains the previous process tree before retry. The release owners control suite execution, signing, promotion and publication.
 
 </details>
 
@@ -270,11 +284,37 @@ node $Recovery @RagInputs --resume --publish-completion
 
 After a completed replay, `--publish-completion` publishes `completed-replay.json` atomically. Repeating the request verifies the existing receipt and preserves its bytes. A different receipt blocks recovery. [Windows completion handoff qualification](../../../release/rag-completion-handoff-recovery/README.md)
 
-The upload recovery probe loses the response after the transport accepts the APK. A new Node process reuses the accepted APK and completes the checksum upload and simulated promotion. [APK upload recovery on Windows](../../../release/rag-apk-upload-recovery/README.md)
+<a id="delivery-interruption-evidence"></a>
 
-After the transport accepts promotion and loses the acknowledgement, fresh processes reconcile the same published release and verify both asset bytes through reads alone. [Promotion acknowledgement recovery on Windows](../../../release/rag-promotion-ack-recovery/README.md)
+#### Recover an interrupted delivery
 
-The Windows probe stopped the delivery process after simulated promotion while it still held the journal lock. A fresh process refused delivery before using the transport until the operator confirmed the process had exited and removed the stale fixture lock. [Assisted recovery after a locked delivery stops](../../../release/rag-journal-lock-recovery/README.md)
+Reopen the publication journal to reconcile accepted effects and complete pending delivery work. These Windows proofs use a persistent simulated transport.
+
+```mermaid
+flowchart LR
+    accTitle: Recover simulated delivery from the publication journal
+    accDescr: An open journal leads to effect reconciliation. A stale lock requires an operator check before reopening.
+    START["Interrupted delivery"] -->|reopens| JOURNAL["Publication journal"]
+    JOURNAL -->|available| RECONCILE["Reconcile accepted effects"]
+    JOURNAL -->|stale lock| OPERATOR["Verify owner exit and clear lock"]
+    OPERATOR -->|retries| JOURNAL
+    RECONCILE -->|resumes pending work| VERIFY["Verify release and asset bytes"]
+```
+
+<details>
+<summary><strong>Legend — delivery recovery</strong></summary>
+
+- The journal binds the candidate and accepted effects. Recovery rechecks the release and asset identities before writing.
+- A locked journal blocks transport calls until the operator verifies that the owner exited and clears its stale lock.
+
+</details>
+
+| Interruption boundary | Verified recovery |
+| --- | --- |
+| APK accepted | Reuse the accepted APK, upload the sidecar and promote the draft. [APK upload recovery](../../../release/rag-apk-upload-recovery/README.md) |
+| Checksum sidecar accepted | Reuse the matching sidecar and finish promotion without sending it again. [Checksum upload recovery](../../../release/rag-checksum-upload-recovery/README.md) |
+| Draft promoted | Read back the accepted release and both matching assets. [Promotion acknowledgement recovery](../../../release/rag-promotion-ack-recovery/README.md) |
+| Journal remains locked | Verify the stopped process and clear the stale fixture lock before retry. [Assisted lock recovery](../../../release/rag-journal-lock-recovery/README.md) |
 
 <details>
 <summary><strong>Controls — pinned inputs and process recovery</strong></summary>
