@@ -32,5 +32,50 @@
     },
     "scope": "Full offline Maven ownership suites, with actual RO reviewed reader selection while EN ownership tests are active",
     "rawEvidenceRoot": "C:/work/3/whist/live-temp/reader-selection-and-docs/maven"
+  },
+  "result": {
+    "status": "PASS",
+    "editions": {
+      "en": {
+        "candidate": "eab3719e8835930424d60f45301be530c9c8318e",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "reviewedReaderSeconds": 52.631,
+        "junitSha256": "46dcc10de109f968ef331fcde4677abbeae74d7855237a9d3fb74dd8d1b77701"
+      },
+      "ro": {
+        "candidate": "3aedb5351e7c8acac8652839f259cd30515b5e1b",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "reviewedReaderSeconds": 27.064,
+        "junitSha256": "7d78f5d24aa496a29423e07d20a3f82dd27703ca648a842bf660736f343da2dd"
+      }
+    },
+    "concurrentClasses": {
+      "verified": true,
+      "samples": 141,
+      "observedSpanSeconds": 134.985,
+      "firstWitnessUtc": "2026-12-21T16:19:56.7213071Z",
+      "lastWitnessUtc": "2026-12-21T16:22:11.7068402Z"
+    },
+    "romanianReviewedReaderDuringEnglishOwnership": {
+      "verified": true,
+      "samples": 21,
+      "observedSpanSeconds": 24.083,
+      "firstWitnessUtc": "2026-12-21T16:21:02.2565343Z",
+      "lastWitnessUtc": "2026-12-21T16:21:26.3399831Z"
+    },
+    "sameNamedReaderCommands": {
+      "verified": true,
+      "samples": 13,
+      "observedSpanSeconds": 15.342,
+      "firstWitnessUtc": "2026-12-21T16:21:10.9975390Z",
+      "lastWitnessUtc": "2026-12-21T16:21:26.3399831Z"
+    },
+    "sharedJarCountPerEdition": 30
   }
 }

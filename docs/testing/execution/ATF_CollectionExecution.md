@@ -35,8 +35,6 @@ Graful candidatului selectează responsabilii care rulează și identifică dove
 
 ```mermaid
 flowchart LR
-    accTitle: Selectează responsabilii și admite dovezile existente
-    accDescr: Graful candidatului direcționează schimbarea către responsabilii afectați, verificarea dovezilor originale sau calificarea completă.
     INPUT[Sursa schimbată] -->|interoghează| GRAPH[Graful candidatului fixat]
     GRAPH -->|clasă finală accesibilă sau domeniu observat| RUN[Execută responsabilii afectați]
     GRAPH -->|nicio dependență afectată| ADMIT[Verifică dovezile originale]

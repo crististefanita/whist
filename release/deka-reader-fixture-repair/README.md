@@ -20,8 +20,6 @@
 
 ```mermaid
 flowchart LR
-    accTitle: Verifică selecția cititorilor când EN și RO rulează concurent
-    accDescr: Cache-ul Maven comun alimentează ambele suite de proprietate, care înregistrează dovezi JUnit și Extent independente.
     CACHE["Cache Maven comun"] -->|alimentează| EN["Suita EN"]
     CACHE -->|alimentează| RO["Suita RO"]
     EN -->|înregistrează| EVIDENCE["JUnit și Extent"]

@@ -174,8 +174,6 @@ Catalogul de ownership acceptă formele LF și CRLF ale acelorași octeți la se
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Reia un verdict LangGraph admis
-    accDescr: Lanțul respinge o rulare invalidă, lansează prima etapă lipsă sau returnează verdictul admis.
     RUN["Reluare cu intrări fixate"] -->|run.json există| CHAIN["Lanț de recipise"]
     RUN -->|run.json lipsește| STOP["Refuz"]
     CHAIN -->|respinge modificări sau goluri| STOP
@@ -292,8 +290,6 @@ Redeschide jurnalul publicării pentru a reconcilia efectele acceptate și a în
 
 ```mermaid
 flowchart LR
-    accTitle: Reia livrarea simulată din jurnalul publicării
-    accDescr: Jurnalul disponibil duce la reconcilierea efectelor. Blocarea rămasă cere verificarea operatorului înainte de redeschidere.
     START["Livrare întreruptă"] -->|redeschide| JOURNAL["Jurnalul publicării"]
     JOURNAL -->|disponibil| RECONCILE["Reconciliază efectele acceptate"]
     JOURNAL -->|blocare rămasă| OPERATOR["Verifică oprirea și deblochează"]
