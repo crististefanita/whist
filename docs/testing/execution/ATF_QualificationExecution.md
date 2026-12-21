@@ -268,7 +268,7 @@ node $Recovery @RagInputs --resume --publish-completion
 
 </details>
 
-După reluarea completă, `--publish-completion` publică atomic `completed-replay.json`. Repetarea cererii verifică recipisa existentă și îi păstrează octeții. O recipisă diferită oprește reluarea.
+După reluarea completă, `--publish-completion` publică atomic `completed-replay.json`. Repetarea cererii verifică recipisa existentă și îi păstrează octeții. O recipisă diferită oprește reluarea. [Calificarea predării locale pe Windows](../../../release/rag-completion-handoff-recovery/README.md)
 
 <details>
 <summary><strong>Controale — intrări fixate și recuperarea proceselor</strong></summary>
