@@ -2,7 +2,6 @@
   "schemaVersion": 1,
   "criterion": "DEKA ownership fixture",
   "scope": "Windows Node ownership contract, release test selection and component evidence reuse",
-  "implementationCommit": "d7b8b8ece7d7b8ac005a364ecb3515f2eac96978",
   "baseRefs": {
     "main": "afaf75b4ca7a0ce8cf41ca5a409b2c127cb10df5",
     "main_RO": "1502b27d81739fca569d08ee191faaccc9073f76"
@@ -80,5 +79,6 @@
       "sha256": "b6d5da812143523320c39afeb1b7a8ed1631093d2bf6498e6d84bb9b5d4ae55a"
     }
   },
-  "evidenceRoot": "C:/work/3/whist/live-temp/deka-fixture-and-todo/fixture"
+  "evidenceRoot": "C:/work/3/whist/live-temp/deka-fixture-and-todo/fixture",
+  "testGitBlob": "6df6ca165831505a14e581e1e767ecf0adcee77e"
 }

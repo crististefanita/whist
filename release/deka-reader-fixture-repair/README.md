@@ -11,7 +11,7 @@ Fixture-ul compus inițial atribuia un sigiliu modificat unui cititor fără sig
 | Control | Selecție așteptată |
 | --- | --- |
 | Schimbare doar de cod în cititorul Android | Trei grupuri rulează și patru reutilizează rapoartele originale. |
-| Schimbare de cod și actualizarea sigiliului revizuit pentru cititorul de guvernanță a documentației | Aceleași trei grupuri rulează. Celelalte patru păstrează octeții originali ai rapoartelor, rezultatelor JUnit și recipiselor. |
+| Schimbare de cod și actualizarea sigiliului revizuit pentru cititorul de guvernanță a documentației | Aceleași trei grupuri rulează. Celelalte patru păstrează octeții originali ai rapoartelor Extent și ai recipiselor, inclusiv identitățile JUnit. |
 | Schimbare de sigiliu fără cititor corespondent | Rulează toate cele șapte grupuri. |
 
 - [Recipisa de calificare](evidence/qualification.json)
