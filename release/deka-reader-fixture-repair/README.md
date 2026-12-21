@@ -15,5 +15,6 @@ The original compound fixture attributed a changed seal to a reader that had no 
 | A seal change with no matching reader | All seven groups run. |
 
 - [Qualification receipt](evidence/qualification.json)
+- [Maven documentation reuse qualification](evidence/maven-documentation-reuse.json)
 - [Whist executable knowledge](../../docs/governance/ATF_ExecutableKnowledge.md)
 - [Chess executable test matrix](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md)

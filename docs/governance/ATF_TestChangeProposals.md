@@ -13,6 +13,15 @@ This register holds the active proposals for changes to protected tests. Each en
 
 ```yaml
 testChanges:
+  - id: WHIST-DOCUMENTATION-REUSE-DEADLINE-RO
+    status: ACTIVE
+    base: 8f55d891bbf9c71150234d0a913fd9ec64f3a897
+    expires: 2027-01-11
+    reason: Allow the complete documentation reuse contract to finish within its own measured execution budget without changing its assertions or other ownership tests.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/suites/AtfCollectionOwnershipComponentTest.java
+      - config/atf-component-reader-seals.json
   - id: WHIST-DEKA-READER-SELECTION-EN
     status: ACTIVE
     base: afaf75b4ca7a0ce8cf41ca5a409b2c127cb10df5

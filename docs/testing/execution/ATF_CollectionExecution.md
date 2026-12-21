@@ -434,6 +434,8 @@ flowchart LR
 
 Use `run-component-suites.ps1 -ReuseFrom <rejected-run> -RunRoot <new-external-run>` with the required `-Groups`, explicit Git review base and configured local tool/cache paths. `-ResumeFrom` remains restricted to identical complete snapshots; documentation edits require a new snapshot. Compiler reuse remains an independent byte-verified decision.
 
+The ownership component test runs the complete documentation selection, including independent receipt reuse and refusal cases. The Maven qualification records the elapsed time and the execution budget for each edition. [Maven documentation reuse qualification](../../../release/deka-reader-fixture-repair/evidence/maven-documentation-reuse.json)
+
 <a id="launcher-fixtures"></a>
 
 ## Launcher fixture cost and diagnostics

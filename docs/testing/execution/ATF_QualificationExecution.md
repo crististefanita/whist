@@ -274,6 +274,8 @@ The upload recovery probe loses the response after the transport accepts the APK
 
 After the transport accepts promotion and loses the acknowledgement, fresh processes reconcile the same published release and verify both asset bytes through reads alone. [Promotion acknowledgement recovery on Windows](../../../release/rag-promotion-ack-recovery/README.md)
 
+The Windows probe stopped the delivery process after simulated promotion while it still held the journal lock. A fresh process refused delivery before using the transport until the operator confirmed the process had exited and removed the stale fixture lock. [Assisted recovery after a locked delivery stops](../../../release/rag-journal-lock-recovery/README.md)
+
 <details>
 <summary><strong>Controls — pinned inputs and process recovery</strong></summary>
 
