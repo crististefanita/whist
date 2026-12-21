@@ -49,3 +49,44 @@ The pilot verifies its files against the clean checkout before it starts loading
 - 2 of 4 pairs stayed within 5% on this host. Representative hosts and recovery timing remain open.
 
 - [Verified startup and cost receipt](evidence/verified-sdk-startup-cost.json)
+
+<a id="blocked-common-checks"></a>
+
+## Common checks on BLOCKED
+
+Two fresh pairs used the same sealed BLOCKED dossier in opposite coordinator order. The expected blocker was `DIFF_SCOPE`.
+
+```mermaid
+flowchart LR
+    D["Deterministic"] -->|dispatches| E["Common evaluator"]
+    L["LangGraph"] -->|dispatches| E
+    E -->|checks| P["Payload path, size and SHA-256"]
+    P -->|then verifies| S["Source path, SHA-256 and inventory"]
+    S -->|feeds| V["Remaining checks and verdict"]
+```
+
+<details>
+<summary><strong>Legend — common evaluator</strong></summary>
+
+- Payload and source verification admit at most four concurrent file checks per phase. Paths are validated before reads.
+- Payload keeps the earliest failure in manifest order. Source collects the file diagnostics in that order. The independent inventory checks remain part of the evaluator.
+- The 5% limit uses the full elapsed time of each pair. The individual check timings in the receipt show what happened inside the common evaluator.
+
+</details>
+
+| Coordinator order | Deterministic | LangGraph | Difference | Within 5% |
+| --- | ---: | ---: | ---: | --- |
+| D → L | 143.8 s | 148.2 s | +3.1% | Yes |
+| L → D | 48.1 s | 81.8 s | +70.2% | No |
+
+| Pair and mode | Payload integrity | Source snapshot |
+| --- | ---: | ---: |
+| 1 · Deterministic | 4.2 s | 15.6 s |
+| 1 · LangGraph | 2.4 s | 12.2 s |
+| 2 · Deterministic | 0.6 s | 2.9 s |
+| 2 · LangGraph | 1.9 s | 6.4 s |
+
+- The reversed pair’s common evaluation took 38.9 s under LangGraph and 19.8 s under the deterministic coordinator. The earlier evidence-admission stage took 17.8 s and 10.3 s, respectively.
+- 1 of 2 pairs stayed within 5% on this host. Representative hosts and median recovery cost remain open.
+
+- [BLOCKED common-checks receipt](evidence/blocked-common-checks.json)

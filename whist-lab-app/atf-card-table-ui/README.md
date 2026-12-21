@@ -65,6 +65,12 @@ The facades are compatibility adapters with a single implementation of the algor
 
 - The consumer owns persistence of the name saved through the shared dialog. The signed APK observations use the standard Android profile. [Rentz native evidence](../../release/rentz-native-name-acceptance/README.md)
 
+<a id="native-table-verification"></a>
+
+### Native table order and play
+
+- The signed consumer APK verifies its clockwise seats and one legal touch on the active card. The normal four-seat Rentz proof is bound to the exact package and Android profile. [Rentz table evidence](../../release/rentz-native-table-acceptance/README.md)
+
 ### Card rank typography
 
 `CardFaceMetrics` owns rank typography for Android and Web. Table faces scale the complete hand contract; trump tiles keep their separate typography.
