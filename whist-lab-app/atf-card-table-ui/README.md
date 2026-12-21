@@ -55,12 +55,15 @@ flowchart LR
 - The application consumes the module through `implementation project(':card-table-android')`.
 - `WhistMenuContent` designs the actual text; `MenuScreens` keeps the game navigation, configuration and instructions.
 - `PlayerSettingsDialog` supplies Whist’s NFC-aware length measurement and save callback. The common dialogue applies the filter to the field.
-- The [Rentz native observation](../../release/rentz-native-name-acceptance/README.md) follows the common name dialog through the consumer’s saved caption and reopened value on the standard profile.
 - Existing geometry, theme and drawing facades delegate to the shared implementation, keeping the types used by the application and its tests. `WhistCardFace` projects the domain card before the drawing.
 
 The facades are compatibility adapters with a single implementation of the algorithm in the library. Their removal requires explicit migration of callers and the preservation of the inventory of tests.
 
 ## Verification
+
+### Native name dialog
+
+- The consumer owns persistence of the name saved through the shared dialog. The signed APK observations use the standard Android profile. [Rentz native evidence](../../release/rentz-native-name-acceptance/README.md)
 
 ### Card rank typography
 

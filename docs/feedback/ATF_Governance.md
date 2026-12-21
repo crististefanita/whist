@@ -29,4 +29,4 @@ Track the remaining distribution and orchestration acceptance. See the [governan
 | --- | --- |
 | Coverage | Repeat separate-process delivery recovery with matched ready and blocked dossiers on other representative hosts. |
 | Identity and parity | Corroborate original report and JUnit identities, verdict agreement, and zero repeated dispatches of accepted stages or duplicate side effects on the remaining matrix. |
-| Performance | Measure input admission and stage execution separately on representative hosts. Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |
+| Performance | Repeat matched measurements on representative hosts. Verify both [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |

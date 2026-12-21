@@ -348,10 +348,11 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — recovery comparison</strong></summary>
+<summary><strong>Legend — coordinator comparison</strong></summary>
 
 - SHA-256 binds each result to the original receipt.
 - Both routes compare the verdict and the commands that ran.
+- Record input admission, stage execution and total elapsed time separately for each run root.
 
 </details>
 
@@ -359,7 +360,8 @@ The producer verifies a fresh stage once before sealing it. The coordinator comp
 
 ### Adoption criteria
 
-Keep the recovery receipt beside the selection summary. A stage receipt identifies the admitted command. Invocation counts show which tests ran while preparing the dossier.
+- Keep the recovery receipt beside the selection summary.
+- Use the stage receipts and invocation counts to trace admitted commands and tests.
 
 | Condition | Required proof |
 | --- | --- |
@@ -370,9 +372,10 @@ Keep the recovery receipt beside the selection summary. A stage receipt identifi
 
 A resumed LangGraph node can re-enter from its beginning. These thresholds apply to any coordinator of real commands. [LangGraph workflow reference](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 
-[0.34.0 sealed pause replay](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) · [Windows recovery parity evidence](../../../release/whist-release-recovery/README.md)
-
-[Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
+- [0.34.0 sealed pause replay](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
+- [Windows recovery parity evidence](../../../release/whist-release-recovery/README.md)
+- [Uninterrupted Windows cost observation](../../../release/whist-release-recovery/README.md#uninterrupted-cost)
+- [Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
 
 ## Maven preparation boundaries
 
