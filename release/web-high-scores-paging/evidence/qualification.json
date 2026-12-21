@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 standard desktop Rankings paging, range selection and dismissal",
+  "scope": "Compiled Whist Pages in Chromium desktop at the standard viewport and default text, with RO and EN selected at startup.",
+  "browser": "Chrome/131.0.6778.33",
+  "sourceRefs": {
+    "main": "819f3b576c8bf793623d6fa62f24764df31fe765",
+    "main_RO": "204c8b145e9c4ec313ecc32f4d4225ede376c026"
+  },
+  "site": {
+    "buildSourceRefs": {
+      "main": "08db8d37ad040c46946c61ab070052ed39a9093f",
+      "main_RO": "9bceddd51878edfdb7d60958827311ccc552ed91"
+    },
+    "verifiedAssetCount": 31,
+    "inventorySha256": "19c7111fc20db347c6b8dc9445a369120fbe344a9ff9875353714f9b454b2621",
+    "cache": "Shared Maven repository plus the existing pinned Gradle artifact cache"
+  },
+  "preparation": {
+    "matchId": "ccf056e2-14d7-4eab-87a2-c00b955dc0e2",
+    "hands": 21,
+    "realRows": 3,
+    "demonstrationRows": 10
+  },
+  "cases": [
+    {
+      "language": "ro",
+      "board": "ROMANIAN_WHIST:3:NORMAL:10:10:zero",
+      "profile": {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612,
+        "zoom": 1,
+        "font": "16px"
+      },
+      "labels": {
+        "previous": {
+          "rendered": "Înapoi",
+          "semantic": "Înapoi"
+        },
+        "next": {
+          "rendered": "Înainte",
+          "semantic": "Înainte"
+        },
+        "close": {
+          "rendered": "ÎNCHIDE",
+          "semantic": "Închide"
+        }
+      },
+      "variants": [
+        {
+          "limit": 20,
+          "pages": 3,
+          "rows": 13
+        },
+        {
+          "limit": 10,
+          "pages": 2,
+          "rows": 10
+        }
+      ],
+      "events": [
+        "Top 10 switch resets pagination and shows exactly the first ten ranked engine entries",
+        "Close from page 2 restores the home; reopening retains Top 10 on page 1 and allows switching back to Top 20",
+        "Read-only ranking dialog preserve the match and ranking data"
+      ]
+    },
+    {
+      "language": "en",
+      "board": "ROMANIAN_WHIST:3:NORMAL:10:10:zero",
+      "profile": {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1.0000000149011612,
+        "zoom": 1,
+        "font": "16px"
+      },
+      "labels": {
+        "previous": {
+          "rendered": "Previous",
+          "semantic": "Previous"
+        },
+        "next": {
+          "rendered": "Next",
+          "semantic": "Next"
+        },
+        "close": {
+          "rendered": "CLOSE",
+          "semantic": "Close"
+        }
+      },
+      "variants": [
+        {
+          "limit": 20,
+          "pages": 3,
+          "rows": 13
+        },
+        {
+          "limit": 10,
+          "pages": 2,
+          "rows": 10
+        }
+      ],
+      "events": [
+        "Top 10 switch resets pagination and shows exactly the first ten ranked engine entries",
+        "Close from page 2 restores the home; reopening retains Top 10 on page 1 and allows switching back to Top 20",
+        "Read-only ranking dialog preserves the match and ranking data"
+      ]
+    }
+  ],
+  "runNote": "The first runner completed RO and expected the fixture-only English label. The production English label is High scores. The corrected EN-startup session used the same completed game and persisted ranking data.",
+  "rawEvidence": {
+    "root": "live-temp/web16-independent-standard",
+    "files": [
+      {
+        "path": "seal-ranking-qualification.mjs",
+        "bytes": 5123,
+        "sha256": "22e9067528f67d84b64638435acccb01dfe9c175ac33dd75320952f345bc0da9"
+      },
+      {
+        "path": "engine-preflight.json",
+        "bytes": 25541,
+        "sha256": "bf1a737b830a49d50f87ee727099803b42bc87bc7322fbc375d04d934eee508b"
+      },
+      {
+        "path": "prepare-engine-ranking.mjs",
+        "bytes": 1953,
+        "sha256": "3708a0748a7303ae29666ad3e6371ed74c3f277604731fb8517961f13491f655"
+      },
+      {
+        "path": "ranking-pipe-final/fixture-browser-startup.mjs",
+        "bytes": 3545,
+        "sha256": "25a948edc5837867fe5e4af88160c4e65017b99dae947e2d5d6c279ed34b96fa"
+      },
+      {
+        "path": "ranking-pipe-final/verify-compiled-ranking.mjs",
+        "bytes": 19856,
+        "sha256": "ff31ea25285a7e79c46dfaf43dda2c1107c9b8102714c79cea80bf5d98235c62"
+      },
+      {
+        "path": "ranking-pipe-final/game-source.json",
+        "bytes": 20866,
+        "sha256": "5000fc9243c35833fef8fca28e6a962b03619a193daee626229a0d57e2e369bb"
+      },
+      {
+        "path": "ranking-pipe-final/failure.json",
+        "bytes": 24497,
+        "sha256": "ae7ef55f4b9a9e0f1f71eda00dc38003022b4054ace0e55cab1ed95dac31921c"
+      },
+      {
+        "path": "ranking-en-final/game-source.json",
+        "bytes": 20866,
+        "sha256": "5000fc9243c35833fef8fca28e6a962b03619a193daee626229a0d57e2e369bb"
+      },
+      {
+        "path": "ranking-en-final/verify-compiled-ranking.mjs",
+        "bytes": 19952,
+        "sha256": "9582d381517ded36638122c86969fabf5364edce615f4f138fd0e43cd79277c8"
+      },
+      {
+        "path": "ranking-en-final/qualification-full.json",
+        "bytes": 30012,
+        "sha256": "12771d7183a2f410dc59c4f2f214d268995a5a4641334ebc82868b78b0eb0395"
+      },
+      {
+        "path": "ranking-en-final/qualification-portable.json",
+        "bytes": 5560,
+        "sha256": "10b1a70f54cb0d8e55ae86d784ed9ef7c873b628a556373a3271d557ca271a57"
+      },
+      {
+        "path": "edge-process-cleanup.json",
+        "bytes": 738,
+        "sha256": "60b226e0bdc2d5b961989a953f1adc16cefc766326044117fcf221d8bf8b51fc"
+      },
+      {
+        "path": "ranking-pipe-final/ro-top-20-first.png",
+        "bytes": 38800,
+        "sha256": "f45b9475d3bd55c5ae5658a2603752045085e21e69807c460460da7ef9e5779f",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ranking-pipe-final/ro-top-20-last.png",
+        "bytes": 32706,
+        "sha256": "e8af1b48123c461bcf05ca514af99e0d2b0b510c18a74335608ffc97b2896c9a",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ranking-pipe-final/ro-top-10-first.png",
+        "bytes": 38588,
+        "sha256": "6ab0a136106217891d4ca83a313bdf729631125b64c5b9ae1a4269655df30c9d",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ranking-pipe-final/ro-top-10-last.png",
+        "bytes": 37763,
+        "sha256": "987254892009c9c3934a4ca97060079600df456a9f0622faf17b23d10478701a",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ranking-pipe-final/ro-rankings-closed.png",
+        "bytes": 45047,
+        "sha256": "c853e58547bb1c4127a9281194c7a8a1ec9dbd38319e761e27fb933f302daeef",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ranking-en-final/en-top-20-first.png",
+        "bytes": 39742,
+        "sha256": "ebcd9f4b546f9260abf98afbd5e75fd3d1332f3470f95c0087776e53252eff75",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ranking-en-final/en-top-20-last.png",
+        "bytes": 33063,
+        "sha256": "9b3c8aaf2032062da3b05a738c7c50c12a4320eaf3c97001a38dccf1cadbc818",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ranking-en-final/en-top-10-first.png",
+        "bytes": 39529,
+        "sha256": "74ee2ba1335b28b90da34cd9ee318ef022d071243b0e0e2aa44e423522f62f18",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ranking-en-final/en-top-10-last.png",
+        "bytes": 38265,
+        "sha256": "fcdaabc71feac676e3dac78f177f8f28bae9113ce26b33a9ce38efa6098db25a",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ranking-en-final/en-rankings-closed.png",
+        "bytes": 46682,
+        "sha256": "8b41a063914585be3c8cf38f31ac61fdc1633779ec06433a9c1a1ca406d04c3a",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  }
+}
