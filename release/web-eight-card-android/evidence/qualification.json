@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 APK–Chrome comparison for the same eight-card Whist deal on one stock Android device",
+  "sourceRefs": {
+    "main": "56b4fbca16f5f2a6b23d08245218e8efec4789d3",
+    "main_RO": "c3b74bf2da556d8157890bceaf9211e7e9670691"
+  },
+  "profile": {
+    "api": 28,
+    "densityDpi": 440,
+    "textScale": 1,
+    "orientation": "portrait",
+    "physicalWidth": 1080,
+    "physicalHeight": 1920,
+    "appliedBrowserScale": 1,
+    "locales": [
+      "EN",
+      "RO"
+    ]
+  },
+  "artifactIdentity": {
+    "sameBootAndTestUserBeforeAndAfter": true,
+    "apkSha256": "5b0b61bf048c619e5f05de8c6b97a22679c8ae23b44b9ac1ee13c32738ed430b",
+    "chromePackageSha256": "619decf444afdd20804deff95c60af8928e1ce0c62523ca04bd2a76756958a7f",
+    "chrome": "Chrome/101.0.4951.61",
+    "nativeProbeSha256": "2835c2153b422d9be7070f2907d5fc84633ccc410851818f07cb34f6ac93630f",
+    "siteAssetsVerifiedOnDevice": 31
+  },
+  "checkpoints": [
+    {
+      "phase": "bidding",
+      "path": "web16-dense-normal-native/fixtures/bidding.json",
+      "bytes": 2244,
+      "sha256": "0783bb6cdb32ab441f044724f1e030644293d935890b42dcacab6ec8b366ee4e"
+    },
+    {
+      "phase": "playing",
+      "path": "web16-dense-normal-native/fixtures/playing.json",
+      "bytes": 2232,
+      "sha256": "6b24876648be803228cb51852f9c04472e8319c7746179b665f0511308d28d58"
+    }
+  ],
+  "pairedCases": [
+    {
+      "language": "en",
+      "phase": "bidding",
+      "result": "PASS",
+      "manualAction": "Seat zero submitted bid 0",
+      "checkpointSha256": "0783bb6cdb32ab441f044724f1e030644293d935890b42dcacab6ec8b366ee4e",
+      "nativeAfter": "576ee2406c11f5bc0ee30d62ddd8fdc71afc90ea467e38f336d4ffb18641bc38",
+      "chromeAfter": "9955f36d1bfadfc8849923be185329fda185ade4dc7db4262564bfa5497c1eb5"
+    },
+    {
+      "language": "en",
+      "phase": "playing",
+      "result": "PASS",
+      "manualAction": "Seat zero deposited 7♠ and retained seven cards",
+      "checkpointSha256": "6b24876648be803228cb51852f9c04472e8319c7746179b665f0511308d28d58",
+      "nativeAfter": "b083d2daf9cad331a362eb6f3d60c46f75e58bc72199fd765065ea93cd005308",
+      "chromeAfter": "3421faa82c3c6330b227db5238dc858a29c305122dd9387ac2a3c08c9a70baaf"
+    },
+    {
+      "language": "ro",
+      "phase": "bidding",
+      "result": "PASS",
+      "manualAction": "Seat zero submitted bid 0",
+      "checkpointSha256": "0783bb6cdb32ab441f044724f1e030644293d935890b42dcacab6ec8b366ee4e",
+      "nativeAfter": "576ee2406c11f5bc0ee30d62ddd8fdc71afc90ea467e38f336d4ffb18641bc38",
+      "chromeAfter": "9955f36d1bfadfc8849923be185329fda185ade4dc7db4262564bfa5497c1eb5"
+    },
+    {
+      "language": "ro",
+      "phase": "playing",
+      "result": "PASS",
+      "manualAction": "Seat zero deposited 7♠ and retained seven cards",
+      "checkpointSha256": "6b24876648be803228cb51852f9c04472e8319c7746179b665f0511308d28d58",
+      "nativeAfter": "b083d2daf9cad331a362eb6f3d60c46f75e58bc72199fd765065ea93cd005308",
+      "chromeAfter": "3421faa82c3c6330b227db5238dc858a29c305122dd9387ac2a3c08c9a70baaf"
+    }
+  ],
+  "geometry": {
+    "apkViewportDp": [
+      392.73,
+      626.18
+    ],
+    "chromeViewportCssPx": [
+      393.09,
+      571.27
+    ],
+    "handCardsAtMount": 8,
+    "handWidthApkDp": 352.73,
+    "handWidthChromeCssPx": 353,
+    "handHeightApkDp": 116,
+    "handHeightChromeCssPx": 116,
+    "homeAndSetupScrollOverflow": false,
+    "bottomAnchorClearanceApproximately": 2
+  },
+  "renderingEvidence": {
+    "pairedMounts": 4,
+    "manualActionPairs": 4,
+    "inlineOriginalPngs": 24,
+    "report": {
+      "path": "web16-dense-normal-delivery/extent/extent-browser.html",
+      "bytes": 6277237,
+      "sha256": "296ea7a8e227065e75018176c36793172cdecc3455d680cff51409a9f7691473"
+    }
+  },
+  "deviceCleanup": {
+    "outcome": "PASS",
+    "ownerRestored": true,
+    "deviceLeaseReleased": true,
+    "siteRemoved": true
+  },
+  "evidence": [
+    {
+      "path": "web16-dense-normal-delivery/qualification-portable.json",
+      "bytes": 17222,
+      "sha256": "9c0ee81fdfb8a93203be184ba302278c17cf2894e8b4de511968583ad6c2bc5a"
+    },
+    {
+      "path": "web16-dense-normal-delivery/paired-actions.json",
+      "bytes": 14976,
+      "sha256": "e5c45beee46ee9cd38c3f9f3581a0233ccd95ab34451f113fadac8cedcb0bcf4"
+    },
+    {
+      "path": "web16-dense-normal-delivery/independent-pair-review.json",
+      "bytes": 22339,
+      "sha256": "985c4f1be6e3c70865ff697fd040e56f70e434bafa82342d194c303cb6a19b4d"
+    },
+    {
+      "path": "web16-dense-normal-delivery/provenance.json",
+      "bytes": 9815,
+      "sha256": "a4bd21e9a026d6d2e52c27a538491116745acac153d8fd66e883845d49e3abc3"
+    },
+    {
+      "path": "web16-dense-normal-delivery/android/service-recovery.json",
+      "bytes": 598,
+      "sha256": "533d86eca80f287503fa957d7e7074c2e52533ed0557c82a18aa9827d95c440e"
+    },
+    {
+      "path": "web16-dense-normal-delivery/android/device-identity-before.json",
+      "bytes": 591,
+      "sha256": "2d52ba0b7770c037e9b8dbc672b226dbb31df0cefc938258958524e84c075eef"
+    },
+    {
+      "path": "web16-dense-normal-delivery/android/device-identity-after.json",
+      "bytes": 591,
+      "sha256": "dfb1ef7eb2040326dc94f1873bfc867d673408073d8d43e1642e1571fb103080"
+    },
+    {
+      "path": "web16-dense-normal-delivery/android/site-upload-verification.json",
+      "bytes": 218,
+      "sha256": "eb03d82d1dfc5d1a9917773c7b46a26d6bebb9000d0d9c1b59c388c34eb67ddd"
+    },
+    {
+      "path": "web16-dense-normal-delivery/android/site-cleanup.json",
+      "bytes": 151,
+      "sha256": "d231c3a316af29141769ed444c877856ee05a1d162358c1e7a9a778b53e648bb"
+    },
+    {
+      "path": "web16-dense-normal-delivery/android/device-cleanup.json",
+      "bytes": 941,
+      "sha256": "6136e16c66d2c92573f6fcc8a5862bd3d05e1096a0c82a7ef23bf1c8698b416d"
+    },
+    {
+      "path": "web16-dense-normal-delivery/extent/inline-image-origins.json",
+      "bytes": 7058,
+      "sha256": "4804662a8455a306f3d97e0f8166a4fff7c0d064abe0a715bb907712ea0c7689"
+    },
+    {
+      "path": "web16-dense-normal-delivery/extent/extent-browser.html",
+      "bytes": 6277237,
+      "sha256": "296ea7a8e227065e75018176c36793172cdecc3455d680cff51409a9f7691473"
+    },
+    {
+      "path": "web16-dense-normal-browser/qualification-browser-chrome-run-02.json",
+      "bytes": 42281,
+      "sha256": "c2e8d17df72792578166813d016afa7bcca82db14d4ede3325ae3c8b6d6594cd"
+    },
+    {
+      "path": "web16-dense-normal-browser/chrome-blocked-initial-receipt.json",
+      "bytes": 1140,
+      "sha256": "9774bacc4d97e38fffc3e0b9e0d09cadbe3913021af0d24a4056c6c05665b0f8"
+    },
+    {
+      "path": "web16-dense-normal-browser/chrome-recovery-cdp-site-proof.json",
+      "bytes": 822,
+      "sha256": "3a28be64e7e7800e84d5de4c3b2266f29f891a05c85c95f9931d7de4f7637dd6"
+    },
+    {
+      "path": "web16-dense-normal-browser/chrome-recovery-first-run.json",
+      "bytes": 131,
+      "sha256": "4ebcba8598540d9ecf2d9794865d7668f3eee1b291720698836ee30356b02132"
+    },
+    {
+      "path": "web16-dense-normal-browser/chrome-recovery-sync-declined.json",
+      "bytes": 168,
+      "sha256": "197d71c6234f7ff95232be1e58160516770aec537c11444552910259091f7372"
+    },
+    {
+      "path": "web16-dense-normal-native/native-qualification.json",
+      "bytes": 70992,
+      "sha256": "4340b90dd18f51d865115d02cb7767acb5d5d1c0827f07e03fa837b09c9d71a4"
+    },
+    {
+      "path": "web16-dense-normal-native/native-action-qualification.json",
+      "bytes": 7360,
+      "sha256": "63d90e4b92c9ca12220e58e28ad8b7f075c1b3ff020053ed98232d12eb9f66df"
+    }
+  ]
+}

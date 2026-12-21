@@ -201,6 +201,7 @@ The trump tile loads a local subset of Noto Sans Symbols 2 containing the four s
 The [display matrix](../testing/reporting/ATF_Display.md) defines profiles and normalization. The [paired sanity contract](../testing/components/ATF_TableContinuity.md#paired-sanity-roles) defines the ordered roles and capture budgets.
 
 - On one API 28 Android emulator in standard portrait with default text scale, the signed debug APK and Chrome used the same Romanian 1–8–1 final checkpoint. Both languages passed setup, Achievements, Play again and reopening. [Paired standard navigation evidence](../../release/web-navigation-reopen/README.md)
+- The standard Android qualification pairs the signed APK and Chrome on one emulator. It covers Home and Setup bounds, the eight-card checkpoint, and manual bidding and play in EN and RO. [Eight-card Android evidence](../../release/web-eight-card-android/README.md)
 - The paired play probe used separate legal checkpoints for the final trick and the adjusted history. It observed all four faces moving before score and verified the signed history markers after reopening. [Paired final trick and adjusted history](../../release/web-paired-play-history/README.md)
 - Reconciliation of the retained Android pair records the four moving faces and score in both languages with APK bounds in dp and Chrome bounds in CSS pixels. The POM-bound publisher carries the original captures inline in Extent. [Standard Android widget diagnostics](../../release/web-android-normal-diagnostics/README.md)
 
