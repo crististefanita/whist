@@ -18,7 +18,7 @@ Qualify the remaining WEB-07 sample on API 28 using the [paired APK and Chrome p
 
 | ID | Remaining work | Closure criterion |
 |---|---|---|
-| WEB-15 | Distribution stays deferred until Whist Web acceptance is complete. | Reconcile the archived launcher source for Rentz 0.6. Close the Whist Web display gaps before distributing a new pair. Then qualify the Rentz and Hold’em adapters against the producer bytes and verify Android artifact identity before and after the checks. |
+| WEB-15 | Distribution stays deferred until Whist Web acceptance is complete. | Close the Whist Web display gaps before distributing a new pair. Then qualify the Rentz and Hold’em adapters against the producer bytes and verify Android artifact identity before and after the checks. |
 
 ## WEB-16 Responsive game surface and menu typography
 
@@ -31,6 +31,6 @@ The API 28 sample covers four-seat resumption and two score checkpoints. For the
 | Surface | Required observation |
 |---|---|
 | Layout and text | Record visible bounds and scroll ranges on compact and desktop profiles. Include three-player labels and dense hands. Compare intrinsic seat sizes and native heading/frame reserves. Confirm that options inherit the selected-value text role, dialogs apply text scale once, and score cells distinguish bid, tricks, hand delta and total. |
-| Paging and paint | Verify the remaining history readers on desktop and reader dismissal on compact profiles in both languages. Check compact outlines and contrast. At 3–6 seats compare headers, trump, seat rows, painted text, hand nodes, scroll and deposited faces across AI/human handoffs. |
+| Paging and paint | Verify the live-play entry to score history on desktop, and reader dismissal on compact profiles in both languages. Check compact outlines and contrast. At 3–6 seats compare headers, trump, seat rows, painted text, hand nodes, scroll and deposited faces across AI/human handoffs. |
 | Same-device comparison | On one Android device, use the same eight-card checkpoint to compare bidding and play, then measure Home and Setup bounds and scroll in EN and RO. Extend the pair to the compact and enlarged-text profiles and retain a desktop reference. Record the viewport, density, APK and browser identities, widget observations and inline Extent captures. |
 | Verdict | Leave native acceptance open while the paired comparison is pending or any widget reports an error, even with zero assertion failures. Record the APK and test artifact identities before interpreting the result. |

@@ -270,6 +270,7 @@ The regular history profile removes bold headings and uses two logical units wit
 
 - The standard desktop Whist Pages qualification covers paging and dismissal for Game Rules and Achievements in English and Romanian. It records both disabled boundaries and the return to a working home menu. [Reader qualification](../../release/web-reader-paging/README.md)
 - The standard desktop high-scores qualification covers Top 10 and Top 20, both paging boundaries and menu return in English and Romanian. The displayed rows are reconciled with the compiled engine response. [High-scores qualification](../../release/web-high-scores-paging/README.md)
+- Standard desktop Whist Pages restores the saved final match in English and Romanian. The score history and final-score evidence reconciles the displayed values with the checkpoint and records reader dismissal. [Desktop score history](../../release/web-score-history-desktop/README.md)
 
 New shared UI coordinates use two-part 0.x versions. Existing three-part coordinates may only be reused after their input manifest and artifact hashes are verified; changed bytes require a new coordinate. Runtime, portable tests and checksums are delivered together.
 
