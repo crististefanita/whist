@@ -150,14 +150,31 @@ test('unchanged receipts preserve original JUnit identities, Extent bytes and ha
 
 test('reviewed reader updates reuse unrelated original receipts through the live graph and release planner', async t => {
   const targetInputs = liveDependencyInputs(path.resolve(fileURLToPath(new URL('../../', import.meta.url))));
+  const affected = ['atf-tests', 'atf-tests-documentation', 'atf-tests-orchestration'];
+
+  const unsealed = 'atf-test-android/src/main/java/atf/android/AdbClient.java';
+  const unsealedInputs = new Map(targetInputs);
+  unsealedInputs.set(unsealed, digest('prior unsealed body'));
+  const codeOnly = deriveReleaseTestScope(unsealedInputs, targetInputs, atfGroups);
+  assert.deepEqual(codeOnly.runComponentGroups, affected);
+  assert.deepEqual(codeOnly.requiredE2eGroups, []);
+
+  unsealedInputs.set(atfReaderSealsPath, digest('prior reviewed seals'));
+  const conservative = deriveReleaseTestScope(unsealedInputs, targetInputs, atfGroups);
+  const sealEvidence = componentEvidenceScope(affected[0], targetInputs, unsealedInputs)
+    .dependencyEvidence.find(row => row.path === atfReaderSealsPath);
+  assert.equal(sealEvidence?.reason, 'DEPENDENCY_READER_SCOPE_UNKNOWN');
+  assert.equal(sealEvidence?.status, 'CONSERVATIVE');
+  assert.deepEqual(conservative.runComponentGroups, atfGroups);
+  assert.deepEqual(conservative.requiredE2eGroups, []);
+
+  // Use a reviewed reader with the same owners for the compound change.
+  const reader = 'atf-tests/src/main/java/atf/tests/documentation/DocumentationGovernance.java';
   const sourceInputs = new Map(targetInputs);
-  // Controlled prior body on the same admitted graph, with a distinct reviewed seal.
-  const reader = 'atf-test-android/src/main/java/atf/android/AdbClient.java';
   sourceInputs.set(reader, digest('prior reader body'));
   sourceInputs.set(atfReaderSealsPath, digest('prior reviewed seals'));
   const f = await fixture(t, {sourceInputs, targetInputs});
   const plan = deriveReleaseTestScope(sourceInputs, targetInputs, atfGroups);
-  const affected = ['atf-tests', 'atf-tests-documentation', 'atf-tests-orchestration'];
   assert.deepEqual(plan.runComponentGroups, affected);
   assert.deepEqual(plan.requiredE2eGroups, []);
   const decisions = await prepareComponentReuse(f.target, f.previous, atfGroups);
@@ -169,6 +186,8 @@ test('reviewed reader updates reuse unrelated original receipts through the live
     for (const name of ['execution.json', 'component-report.html'])
       assert.deepEqual(await fs.readFile(path.join(f.target, row.group, name)), await fs.readFile(path.join(f.previous, row.group, name)));
   }
+  t.diagnostic(JSON.stringify({unsealed, codeOnly: codeOnly.runComponentGroups,
+    unexplainedSeal: conservative.runComponentGroups, reason: sealEvidence.reason}));
   t.diagnostic(JSON.stringify({qualifiedOwners: atfGroups.length, execute: plan.runComponentGroups,
     reused: decisions.filter(row => row.decision === 'REUSE').map(row => row.group), originalReportBytesPreserved: true}));
 });

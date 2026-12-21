@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "criterion": "RAG-21",
+  "status": "PASS_SCOPED",
+  "scope": "Persisted draft promotion with lost acknowledgement. The real publication coordinator in fresh Windows Node processes used the sealed, same-manifest ready and blocked Whist 0.34.0 dossiers and a local persistent transport fixture.",
+  "refs": {
+    "main": "afaf75b4ca7a0ce8cf41ca5a409b2c127cb10df5",
+    "main_RO": "1502b27d81739fca569d08ee191faaccc9073f76"
+  },
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "node": "v24.24.0"
+  },
+  "originalInputs": {
+    "version": "0.34.0",
+    "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+    "verifiedOriginalFiles": 208,
+    "originalInventorySha256": "a6763392756fee7ad60692fce156697d87c1b9bad543c28ae8062fd858f89c8b",
+    "reportAndJUnitIdentities": 40,
+    "priorStageReceipts": [
+      {
+        "verdict": "40eb0fbaad792445444943060256f75f59b65952989ed4796f4b40da32511ddf",
+        "stage": [
+          "fbc484cda2eaac682056d53d708e2bdbbc8d80a487f371534930111728edee1a",
+          "fa1850121d7388968639f4f56adb22343bd63da517a2e880ac5265e53d09f106",
+          "31fe75b7de5dbfd27b439b91a8d4861c276fe1ea99904f968417e4f4a6bee128"
+        ]
+      },
+      {
+        "verdict": "09afa135c59456dfbfc0ab3b34c4050a09d674d2ddc357c30f2880c05eaa45fc",
+        "stage": [
+          "e5c7259eeb1a976f38fadd5d444ed12201524c7796b3f0ecfdb45f0fdc19e104",
+          "df95845251e0d2d39cfcf619460437b22f91ec1146b48f27272a69ab4fe76666",
+          "cfce5b33e5137ac3ccfdf166c1653eccf93a519cd0e625b32073d504f9d0e9a9"
+        ]
+      }
+    ]
+  },
+  "editions": [
+    {
+      "edition": "main",
+      "blocked": {
+        "status": "BLOCKED",
+        "reason": "GITHUB_QUALIFICATION_MISMATCH",
+        "pid": 5440
+      },
+      "interrupted": {
+        "status": "INTERRUPTED",
+        "cause": "GITHUB_TRANSPORT",
+        "pid": 11736
+      },
+      "resumed": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 11952
+      },
+      "repeated": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 6844
+      },
+      "releaseId": 941,
+      "assets": [
+        {
+          "id": 990,
+          "name": "WhistLab-0.34.0.apk",
+          "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae"
+        },
+        {
+          "id": 991,
+          "name": "WhistLab-0.34.0.apk.sha256",
+          "sha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a"
+        }
+      ],
+      "recoveryGetRequests": 16,
+      "recoveryWrites": 0,
+      "originalEffectCounts": {
+        "createDraft": 1,
+        "upload": 2,
+        "promote": 1
+      },
+      "observedPending": {
+        "serviceDraft": false,
+        "journalPublishedAtPresent": false
+      },
+      "rawEvidenceFiles": 12
+    },
+    {
+      "edition": "main_RO",
+      "blocked": {
+        "status": "BLOCKED",
+        "reason": "GITHUB_QUALIFICATION_MISMATCH",
+        "pid": 4704
+      },
+      "interrupted": {
+        "status": "INTERRUPTED",
+        "cause": "GITHUB_TRANSPORT",
+        "pid": 10696
+      },
+      "resumed": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 9372
+      },
+      "repeated": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 11456
+      },
+      "releaseId": 941,
+      "assets": [
+        {
+          "id": 990,
+          "name": "WhistLab-0.34.0.apk",
+          "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae"
+        },
+        {
+          "id": 991,
+          "name": "WhistLab-0.34.0.apk.sha256",
+          "sha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a"
+        }
+      ],
+      "recoveryGetRequests": 16,
+      "recoveryWrites": 0,
+      "originalEffectCounts": {
+        "createDraft": 1,
+        "upload": 2,
+        "promote": 1
+      },
+      "observedPending": {
+        "serviceDraft": false,
+        "journalPublishedAtPresent": false
+      },
+      "rawEvidenceFiles": 12
+    }
+  ],
+  "sourceBinding": {
+    "productionEntrypoints": [
+      {
+        "file": "atf-tests/tools/publish-github-release.mjs",
+        "main": "fbac38b935d763086e69bb91927d0d638eae1b232b0d0cf16582aa0dee30b0fa",
+        "main_RO": "fbac38b935d763086e69bb91927d0d638eae1b232b0d0cf16582aa0dee30b0fa"
+      },
+      {
+        "file": "atf-tests/tools/github-release-journal.mjs",
+        "main": "d5e29f41a55a3b2b0cbeff37942f69ab42091a717e7443a776826c841f9e1ed1",
+        "main_RO": "d5e29f41a55a3b2b0cbeff37942f69ab42091a717e7443a776826c841f9e1ed1"
+      },
+      {
+        "file": "atf-tests/tools/github-release-api.mjs",
+        "main": "7097b7a2e5aab483fc583b56b0289d3542278c36c623544d6c04c8ae644c8512",
+        "main_RO": "510e963a8e5766ab3a7354f0ed5f5ba7d1829679c41f71b8aae7e682cc0fe52b"
+      }
+    ],
+    "readOnlyOriginalROFiles": 37,
+    "testedComponents": 3
+  },
+  "openAcceptance": [
+    "Other delivery effects",
+    "Forced process termination while the journal lock remains held",
+    "Additional representative hosts and adoption-cost thresholds"
+  ],
+  "evidence": [
+    {
+      "path": "delivery-retry-probe.mjs",
+      "bytes": 14340,
+      "sha256": "f4dde53d917bd991bbacef9662a23e9bf5ca6ff2dad35e0cf1456147b62e9fc7"
+    },
+    {
+      "path": "qualification-main.json",
+      "bytes": 12882,
+      "sha256": "8a8057316701704ee484f8710c8df7d56f03fe8356702f7e05ff142b444fe95c"
+    },
+    {
+      "path": "qualification-main_RO.json",
+      "bytes": 12921,
+      "sha256": "5cc111137a6dd5b8bad0d4cf189cebd7476ecbf93675ca6bd6be0fe814ad23a2"
+    },
+    {
+      "path": "ro-runtime-binding.json",
+      "bytes": 4391,
+      "sha256": "708ec5275efb513726e9eb1477dbbbd9c4a4b1c2163b2b4c4d14b66cbdf55aa9"
+    },
+    {
+      "path": "component-tests.log",
+      "bytes": 403,
+      "sha256": "5e5db3293ab9b52f828126752a0b276b4c5dff08d065f810e605c9a02d28b04c"
+    }
+  ]
+}

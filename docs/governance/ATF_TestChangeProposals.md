@@ -13,6 +13,24 @@ Registrul cuprinde propunerile active de modificare a testelor protejate. Fiecar
 
 ```yaml
 testChanges:
+  - id: WHIST-DEKA-READER-SELECTION-EN
+    status: ACTIVE
+    base: afaf75b4ca7a0ce8cf41ca5a409b2c127cb10df5
+    expires: 2027-01-11
+    reason: Califică selecția exactă pentru un cititor revizuit și păstrează selecția completă pentru cititorul fără sigiliu.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - config/atf-component-reader-seals.json
+  - id: WHIST-DEKA-READER-SELECTION-RO
+    status: ACTIVE
+    base: 1502b27d81739fca569d08ee191faaccc9073f76
+    expires: 2027-01-11
+    reason: Califică selecția exactă pentru un cititor revizuit și păstrează selecția completă pentru cititorul fără sigiliu.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/atf-component-ownership.test.mjs
+      - config/atf-component-reader-seals.json
   - id: ACH01-VIEWPORT-OFFSET-EN
     status: ACTIVE
     base: 4ef74afc8a426cbb13293e303760396f87e750e4

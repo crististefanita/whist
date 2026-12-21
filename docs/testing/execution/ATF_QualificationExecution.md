@@ -272,6 +272,8 @@ După reluarea completă, `--publish-completion` publică atomic `completed-repl
 
 Proba de reluare pierde răspunsul după ce transportul acceptă APK-ul. Un proces Node nou reutilizează APK-ul acceptat și încheie încărcarea sumei de control și promovarea simulată. [Reluarea încărcării APK pe Windows](../../../release/rag-apk-upload-recovery/README.md)
 
+După ce transportul acceptă promovarea și pierde confirmarea, procese noi reconciliază aceeași publicare și verifică prin citiri octeții ambelor fișiere. [Reluarea după pierderea confirmării promovării pe Windows](../../../release/rag-promotion-ack-recovery/README.md)
+
 <details>
 <summary><strong>Controale — intrări fixate și recuperarea proceselor</strong></summary>
 
