@@ -227,6 +227,8 @@ Pentru un telefon conectat la rețeaua de test, `-ListenAddress $LocalLanAddress
 
 Whist construiește Web și APK din surse. Biblioteca pentru celelalte jocuri se exportă în două formate, cu verificări proprii la fiecare consumator.
 
+- Biblioteca Web 0.6 are dovezi din lansatorul consumatorului Rentz. Calificarea consemnează identitatea JAR-urilor de rulare și de test și comportamentul observat în Rentz. [Calificarea în Rentz](../release/web-rentz-pinned-adoption/README.md)
+
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24,"wrap":true}}}%%
 flowchart LR
