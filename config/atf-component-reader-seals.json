@@ -367,7 +367,7 @@
     "atf-tests/tools/atf-component-dependencies.mjs": "45fad526399263288563cecf798a425cb4c096295997045b9d497280a36bbafc",
     "atf-tests/tools/atf-component-dependencies.test.mjs": "814d9d01267c18d5603dda000b317a6a2012e2f85a6e20b45505ef8fbdcea41b",
     "atf-tests/tools/atf-component-ownership.mjs": "e139c94320389ce560e4ec04de9ec65ae22c334fa3c974b40e20288ea42aad37",
-    "atf-tests/tools/atf-component-ownership.test.mjs": "87c53f42e63eb4f3026773430e82fafdba7a623b513fa35b94c83175d17d6f60",
+    "atf-tests/tools/atf-component-ownership.test.mjs": "a5f8afb4c691124af4ea545ee698c6e1fb752c91a17ab129c40e28db1c481199",
     "atf-tests/tools/atf-dependency-cli.mjs": "704c0d01ea60502b5e990c65ab0cd66061b577ca578a8f418ecb4cc462b256dc",
     "atf-tests/tools/atf-dependency-fixture.mjs": "a3cc25b8f629278ccf00240627aa09cf94cfe38d5d33aede161dd6f8c9dfb2c3",
     "atf-tests/tools/atf-dependency-references.mjs": "80b8582c6bf152355423fdaf859bac308c47e7bf1042a222fee3b07a4949a23d",

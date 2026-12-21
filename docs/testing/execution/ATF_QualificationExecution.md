@@ -272,6 +272,8 @@ After a completed replay, `--publish-completion` publishes `completed-replay.jso
 
 The upload recovery probe loses the response after the transport accepts the APK. A new Node process reuses the accepted APK and completes the checksum upload and simulated promotion. [APK upload recovery on Windows](../../../release/rag-apk-upload-recovery/README.md)
 
+After the transport accepts promotion and loses the acknowledgement, fresh processes reconcile the same published release and verify both asset bytes through reads alone. [Promotion acknowledgement recovery on Windows](../../../release/rag-promotion-ack-recovery/README.md)
+
 <details>
 <summary><strong>Controls — pinned inputs and process recovery</strong></summary>
 
