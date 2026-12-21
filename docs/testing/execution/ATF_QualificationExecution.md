@@ -383,7 +383,7 @@ A resumed LangGraph node can re-enter from its beginning. These thresholds apply
 - [Windows recovery parity evidence](../../../release/whist-release-recovery/README.md)
 - [Uninterrupted Windows cost observation](../../../release/whist-release-recovery/README.md#uninterrupted-cost)
 - [Follow-up cost after overlapping SDK startup](../../../release/whist-release-recovery/README.md#verified-sdk-startup-cost)
-- [Common checks and BLOCKED measurements](../../../release/whist-release-recovery/README.md#blocked-common-checks)
+- [BLOCKED admission, evaluation and cost](../../../release/whist-release-recovery/README.md#blocked-admission-evaluation)
 - [Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
 
 ## Maven preparation boundaries

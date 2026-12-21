@@ -45,6 +45,12 @@ Create content from a confirmed snapshot, pass a callback keyed by stable row id
 
 [Module boundary and packaging](../../../../../../../README.md) · [Component strategy](../../../../../../../../../docs/testing/README.md)
 
+<a id="rentz-native-history"></a>
+
+### Rentz native history acceptance
+
+- The signed Rentz APK verifies its game-owned Δ and Σ labels, row details and reopening at the same settled checkpoint. [Native history evidence](../../../../../../../../../release/rentz-native-score-history/README.md)
+
 ## Result action typography
 
 Score actions have dedicated shared roles: primary actions use 24 logical units and secondary actions use 21, a 50% increase over the legacy 16/14 roles. Android consumes sp and Web consumes rem; user accessibility scaling applies once.

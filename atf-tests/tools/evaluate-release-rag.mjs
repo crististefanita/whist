@@ -145,8 +145,8 @@ export function matchesPublishedComponent(binding, origin, execution, reportSha2
 // A small strict JSON reader keeps duplicate keys and trailing data from changing a receipt silently.
 class StrictJsonReader {
   constructor(text) { this.text = text; this.at = 0; this.line = 1; this.lines = new Map(); }
-  parse() {
-    const value = this.value(''); this.space();
+  parse(lineDepth) {
+    const value = this.value('', lineDepth); this.space();
     if (this.at !== this.text.length) throw Error('JSON_TRAILING_DATA');
     return {value, lines: this.lines};
   }
@@ -165,7 +165,7 @@ class StrictJsonReader {
     }
     throw Error('JSON_UNTERMINATED_STRING');
   }
-  value(pointer) {
+  value(pointer, lineDepth) {
     this.space(); const char = this.text[this.at];
     if (char === '{') {
       this.advance(); this.space(); const object = Object.create(null); const seen = new Set();
@@ -175,8 +175,9 @@ class StrictJsonReader {
         if (seen.has(key.value)) throw Error('JSON_DUPLICATE_KEY:' + key.value);
         seen.add(key.value); this.space();
         if (this.text[this.at++] !== ':') throw Error('JSON_COLON');
-        const child = pointer + '/' + key.value.replaceAll('~', '~0').replaceAll('/', '~1');
-        this.lines.set(child, key.line); object[key.value] = this.value(child); this.space();
+        const child = lineDepth > 0 ? pointer + '/' + key.value.replaceAll('~', '~0').replaceAll('/', '~1') : '';
+        if (lineDepth > 0) this.lines.set(child, key.line);
+        object[key.value] = this.value(child, lineDepth - 1); this.space();
         const next = this.text[this.at];
         if (next === '}') { this.advance(); return object; }
         if (next !== ',') throw Error('JSON_OBJECT_SEPARATOR');
@@ -187,7 +188,7 @@ class StrictJsonReader {
       this.advance(); this.space(); const array = [];
       if (this.text[this.at] === ']') { this.advance(); return array; }
       while (true) {
-        array.push(this.value(pointer + '/' + array.length)); this.space();
+        array.push(this.value(lineDepth > 0 ? pointer + '/' + array.length : '', lineDepth - 1)); this.space();
         const next = this.text[this.at];
         if (next === ']') { this.advance(); return array; }
         if (next !== ',') throw Error('JSON_ARRAY_SEPARATOR');
@@ -220,10 +221,10 @@ function inside(root, relative) {
 function isWithin(parent, child) { return child === parent || child.startsWith(parent + path.sep); }
 function lineCount(text) { return text.split('\n').length; }
 
-export async function strictJson(file) {
+export async function strictJson(file, {lineDepth = Infinity} = {}) {
   if ((await fs.lstat(file)).isSymbolicLink()) throw Error('JSON_SYMLINK:' + file);
   const bytes = await fs.readFile(file); const text = bytes.toString('utf8');
-  const parsed = new StrictJsonReader(text).parse();
+  const parsed = new StrictJsonReader(text).parse(lineDepth);
   return {value: parsed.value, lines: parsed.lines, bytes, sha256: digest(bytes), text};
 }
 export async function regularFile(root, relative) {
@@ -374,7 +375,8 @@ async function readTestScope(project, source, version, candidateInputs, policy, 
       || baseline.source?.inputManifest !== 'reports/apk-inputs.json') throw Error('BASELINE_NOT_QUALIFIED:' + baselineVersion);
 
   const inputFile = directory + baseline.source.inputManifest;
-  const baselineInputsDoc = await strictJson(await regularFile(project, inputFile));
+  // This check cites only the top-level fingerprint in the inventory receipt.
+  const baselineInputsDoc = await strictJson(await regularFile(project, inputFile), {lineDepth: 1});
   const previous = componentInputMap(baselineInputsDoc.value.files);
   const baselineFingerprint = inputFingerprint(previous);
   const entries = baseline.integrity?.files?.filter(entry => entry.path === baseline.source.inputManifest);
@@ -945,9 +947,14 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
 
   const binding = policy.ragEvaluator?.componentSourceBinding ?? {};
   const bindingProblems = [], bindingEvidence = [];
-  const readPayloadJson = async relative => {
-    const document = await strictJson(await regularFile(candidate, relative));
+  // Component evidence cites the receipt root; duplicate detection still traverses nested JSON.
+  const readBoundPayloadJson = async relative => {
+    const document = await strictJson(await regularFile(candidate, relative), {lineDepth: 0});
     if (declared.get(relative)?.sha256 !== document.sha256) throw Error('RECEIPT_HASH:' + relative);
+    return document;
+  };
+  const readPayloadJson = async relative => {
+    const document = await readBoundPayloadJson(relative);
     bindingEvidence.push(citation(relative, document.sha256, '', 1));
     return document;
   };
@@ -957,10 +964,23 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
   const readOriginReceipts = id => {
     if (!originReceipts.has(id)) {
       originReceipts.set(id, (async () => {
-        const run = (await readPayloadJson(originPath(binding.runReceipt, id))).value;
-        const provenance = await readPayloadJson(originPath(binding.provenanceReceipt, id));
         const planPath = reusePlanPath(id);
-        const reusePlan = declared.has(planPath) ? await readPayloadJson(planPath) : null;
+        const paths = [originPath(binding.runReceipt, id), originPath(binding.provenanceReceipt, id)];
+        if (declared.has(planPath)) paths.push(planPath);
+        const documents = [];
+        try {
+          await mapBounded(paths, async (relative, index) => {
+            documents[index] = await readBoundPayloadJson(relative);
+          });
+        } finally {
+          // Keep the accepted evidence prefix in receipt order even when reads finish out of order.
+          for (const [index, document] of documents.entries()) {
+            if (!document) break;
+            bindingEvidence.push(citation(paths[index], document.sha256, '', 1));
+          }
+        }
+        const [runDocument, provenance, reusePlan = null] = documents;
+        const run = runDocument.value;
         verifyComponentReuseBinding(reusePlan, run, provenance);
         return {run, provenance};
       })());

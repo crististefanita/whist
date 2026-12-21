@@ -126,6 +126,28 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: RAG-21-BOUNDED-ADMISSION-EVALUATION-EN
+    status: ACTIVE
+    base: 65fce9ee3b03931818bf0f37bc538426a0184c54
+    expires: 2027-01-13
+    reason: Bound streamed Java admission and independent component receipt reads while preserving exact sizes, hashes, strict parsing, citations and validation order.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ReleaseEvidenceGateComponentTest,ReleaseRagProvenanceComponentTest#modernComponentReusePlanMustMatchAttemptBeforeOriginEvidenceIsAccepted,ReleaseRagProvenanceComponentTest#aPinnedComponentCandidateProducesCitedHumanReviewWithoutChangingInputsOrCallingE2e" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - release-tools/src/main/java/atf/release/tools/ReleaseEvidenceGate.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseEvidenceGateComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
+  - id: RAG-21-BOUNDED-ADMISSION-EVALUATION-RO
+    status: ACTIVE
+    base: c8c46f0406b689642b041b5085a95a17d83ef86f
+    expires: 2027-01-13
+    reason: Bound streamed Java admission and independent component receipt reads while preserving exact sizes, hashes, strict parsing, citations and validation order.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ReleaseEvidenceGateComponentTest,ReleaseRagProvenanceComponentTest#modernComponentReusePlanMustMatchAttemptBeforeOriginEvidenceIsAccepted,ReleaseRagProvenanceComponentTest#aPinnedComponentCandidateProducesCitedHumanReviewWithoutChangingInputsOrCallingE2e" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - release-tools/src/main/java/atf/release/tools/ReleaseEvidenceGate.java
+      - release-tools/src/test/java/atf/release/tools/ReleaseEvidenceGateComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
   - id: RAG-21-BOUNDED-COMMON-CHECKS-EN
     status: ACTIVE
     base: 415ea6d00570135c766b8ac975e224f740b3ba63

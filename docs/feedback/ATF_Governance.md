@@ -29,4 +29,4 @@ Track the remaining distribution and orchestration acceptance. See the [governan
 | --- | --- |
 | Coverage | Repeat separate-process delivery recovery with matched ready and blocked dossiers on other representative hosts. |
 | Identity and parity | Corroborate original report and JUnit identities, verdict agreement, and zero repeated dispatches of accepted stages or duplicate side effects on the remaining matrix. |
-| Performance | Use representative hosts to measure uninterrupted overhead and median recovery time. Compare the results with the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). [Measured BLOCKED checks](../../release/whist-release-recovery/README.md#blocked-common-checks) |
+| Performance | Measure uninterrupted overhead in both coordinator orders and median recovery time on representative hosts. Compare the results with the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). [BLOCKED admission, evaluation and cost](../../release/whist-release-recovery/README.md#blocked-admission-evaluation) |

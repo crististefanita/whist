@@ -90,3 +90,43 @@ flowchart LR
 - 1 of 2 pairs stayed within 5% on this host. Representative hosts and median recovery cost remain open.
 
 - [BLOCKED common-checks receipt](evidence/blocked-common-checks.json)
+
+<a id="blocked-admission-evaluation"></a>
+
+## BLOCKED admission and evaluation
+
+A complete BLOCKED run warmed the sealed dossier before two measured pairs. The measured order alternated the coordinators, with a fresh run directory each time.
+
+```mermaid
+flowchart LR
+    M["Sealed dossier"] -->|declares| J["Java admission"]
+    J -->|seals| A["Admitted evidence"]
+    A -->|feeds| E["Node evaluation"]
+    E -->|produces| V["Advisory verdict"]
+    V -->|submits| C["Canonical Java verification"]
+```
+
+<details>
+<summary><strong>Legend — admission and evaluation</strong></summary>
+
+- Admission streams declared files through up to four readers. It validates paths, counts bytes, checks SHA-256 and reports failures in manifest order.
+- Evaluation reads independent component receipts concurrently and preserves every source binding and citation used by the verdict.
+- The 5% limit compares elapsed time across the complete measured flows. The warm-up and individual stages have their own records.
+
+</details>
+
+| Coordinator order | Deterministic | LangGraph | Difference | Within 5% |
+| --- | ---: | ---: | ---: | --- |
+| D → L | 430.5 s | 143.2 s | -66.74% | Yes |
+| L → D | 79.4 s | 118.7 s | +49.52% | No |
+
+| Pair and mode | Evidence admission | Evaluation | Verdict verification |
+| --- | ---: | ---: | ---: |
+| 1 · Deterministic | 44.5 s | 242.9 s | 22.7 s |
+| 1 · LangGraph | 26.4 s | 57.5 s | 13.7 s |
+| 2 · Deterministic | 12.5 s | 38.2 s | 10.9 s |
+| 2 · LangGraph | 17.3 s | 56.6 s | 21.7 s |
+
+One pair stayed within 5%. Representative hosts and median recovery cost remain open.
+
+- [Admission and evaluation receipt](evidence/blocked-admission-evaluation.json)
