@@ -14,7 +14,12 @@
     "romanianTimeouts": 2,
     "priorQualifiedRomanianNodeCases": 27,
     "priorQualifiedRomanianNodeCaseSeconds": 150.9,
-    "englishMavenMethodSeconds": 231.975
+    "englishMavenMethodSeconds": 231.975,
+    "freshRomanianNode": {
+      "passed": 27,
+      "elapsedSeconds": 77.23,
+      "selectorUnchanged": true
+    }
   },
   "decision": {
     "romanianDocumentationDeadline": "PT5M",
@@ -29,5 +34,11 @@
       "main_RO": 7
     },
     "rawEvidenceRoot": "C:/work/3/whist/live-temp/maven-reuse-and-todo/maven"
+  },
+  "reviewedRomanianReader": {
+    "path": "atf-tests/src/test/java/atf/tests/governance/suites/AtfCollectionOwnershipComponentTest.java",
+    "sha256": "b2779bb5b532719fb603bedebeebfff3b0d7ce67976c885769d50128e1752e09",
+    "qualifiedReaders": 795,
+    "topologySha256": "a6217c465d23a2e82ee8b71c177db10eebd5c28ade05ebdf9868e717b2c7443d"
   }
 }

@@ -434,13 +434,13 @@ flowchart LR
 
 Folosiți `run-component-suites.ps1 -ReuseFrom <rejected-run> -RunRoot <new-external-run>` cu selecțiile `-Groups` necesare, baza Git explicită pentru revizie și căile locale configurate ale uneltelor/cache-ului. `-ResumeFrom` rămâne limitat la snapshot-uri complete identice; editarea documentației cere un snapshot nou. Reutilizarea compilatorului rămâne o decizie independentă, verificată la nivel de octeți.
 
-Testul Maven de proprietate rulează întreaga selecție de documentație, inclusiv cazurile de reutilizare independentă a recipiselor și de refuz. Calificarea consemnează durata și limita de execuție pentru fiecare ediție. [Calificarea reutilizării documentației prin Maven](../../../release/deka-reader-fixture-repair/evidence/maven-documentation-reuse.json)
+Testul Maven de proprietate rulează întreaga selecție de documentație, inclusiv cazurile de reutilizare independentă a recipiselor și de refuz. În ediția românească, această invocare folosește un termen Java separat de cinci minute. Calificarea consemnează durata și limita de execuție pentru fiecare ediție. [Calificarea reutilizării documentației prin Maven](../../../release/deka-reader-fixture-repair/evidence/maven-documentation-reuse.json)
 
 <a id="launcher-fixtures"></a>
 
 ## Costul și diagnosticele fixture-urilor de lansare
 
-[Profilul resurselor](../../../config/launcher-fixture-profile.json) declară memoria suitei, execuția serială a proceselor copil, limitele fluxurilor și opțiunile JVM ale suitei. Valoarea implicită `timeoutMs: 0` lasă comenzile obișnuite ale fixture-urilor să se încheie. Controlul de timeout stabilește explicit un termen pentru comanda testată.
+[Profilul resurselor](../../../config/launcher-fixture-profile.json) declară memoria suitei, execuția serială a proceselor copil, limitele fluxurilor și opțiunile JVM ale suitei. Valoarea implicită `timeoutMs: 90000` stabilește o limită de 90 de secunde pentru comenzile din acest profil. Controlul de timeout stabilește explicit un termen pentru comanda testată.
 
 - [Runnerul colecțiilor](../../../scripts/run-component-suites.ps1) cere SDK-ul API 36 configurat înaintea Maven numai pentru grupul de fixture-uri `atf-tests-android`. Celelalte grupuri Maven nu moștenesc această cerință; selecțiile Gradle ale aplicației își păstrează propriul prag SDK, iar runnerul restaurează valorile mediului la închiderea scopului.
 
