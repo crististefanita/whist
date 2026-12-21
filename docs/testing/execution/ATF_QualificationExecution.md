@@ -268,7 +268,7 @@ node $Recovery @RagInputs --resume --publish-completion
 
 </details>
 
-After a completed replay, `--publish-completion` publishes `completed-replay.json` atomically. Repeating the request verifies the existing receipt and preserves its bytes. A different receipt blocks recovery.
+After a completed replay, `--publish-completion` publishes `completed-replay.json` atomically. Repeating the request verifies the existing receipt and preserves its bytes. A different receipt blocks recovery. [Windows completion handoff qualification](../../../release/rag-completion-handoff-recovery/README.md)
 
 <details>
 <summary><strong>Controls — pinned inputs and process recovery</strong></summary>
