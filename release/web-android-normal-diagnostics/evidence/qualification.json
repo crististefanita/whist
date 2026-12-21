@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED_ARCHIVE",
+  "createdNewDeviceObservation": false,
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "languages": [
+      "en",
+      "ro"
+    ]
+  },
+  "scope": "EN/RO stock four-seat final-card use, measured moving deposit faces and the resulting score",
+  "input": {
+    "hand": 24,
+    "pre": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52",
+    "post": "7ca570c940f580a38958040a935d55dfe863d5812388152582bc6873a2bcb814",
+    "lastCard": {
+      "seat": 0,
+      "rank": 14,
+      "suit": "CLUBS"
+    },
+    "winner": 0,
+    "totals": [
+      -21,
+      19,
+      24,
+      -11
+    ]
+  },
+  "sourceRefs": {
+    "main": "819f3b576c8bf793623d6fa62f24764df31fe765",
+    "main_RO": "204c8b145e9c4ec313ecc32f4d4225ede376c026"
+  },
+  "apkSha256": "5b0b61bf048c619e5f05de8c6b97a22679c8ae23b44b9ac1ee13c32738ed430b",
+  "chrome": "Chrome/101.0.4951.61",
+  "remaining": [
+    "Fresh eight-card phase pair",
+    "Home and Setup widget geometry and scroll",
+    "Other Android and desktop profiles"
+  ],
+  "archives": [
+    {
+      "file": "web07-play-pair/qualification-portable.json",
+      "bytes": 16844,
+      "sha256": "02b840fafee90c7496035da11116d60e7703281ea6034e5413b46fef41bb2c77"
+    },
+    {
+      "file": "web07-play-pair/chrome-api28-first/qualification.json",
+      "bytes": 60045,
+      "sha256": "2c290df1859465cf574526dcc0fd2f36a34e51bfddef99f6a806f3abba302a3e"
+    },
+    {
+      "file": "next-web-flow/qualification-portable.json",
+      "bytes": 13657,
+      "sha256": "ea72bb555f419130063c740c0dd628c780aa9d091c88993480b121778d53490e"
+    }
+  ],
+  "reportInput": {
+    "file": "paired-android.json",
+    "bytes": 61577,
+    "sha256": "be04075ea4dc3fa304ce3f00b96b9d45ed1984e21956d20fc4d817c4e8d7811b"
+  },
+  "images": [
+    {
+      "file": "images/en-apk-before.png",
+      "title": "Archive · EN Android APK · legal last card",
+      "original": "web07-play-pair/native-evidence/play-en-first/before.png",
+      "bytes": 100822,
+      "sha256": "f95141b90f6b28a746e1b880aea1f5c4e812749270e3cfe7c2a38041f12e8523",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "file": "images/en-apk-collection.png",
+      "title": "Archive · EN Android APK · actual moving face bounds",
+      "original": "web07-play-pair/native-evidence/play-en-first/collection.png",
+      "bytes": 92638,
+      "sha256": "137a51d94eec91281f99e94cfc458e21260003d473b7543c47b384f67f984332",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "file": "images/en-apk-score.png",
+      "title": "Archive · EN Android APK · score",
+      "original": "web07-play-pair/native-evidence/play-en-first/score.png",
+      "bytes": 101359,
+      "sha256": "ac2c0b65c80151dc3896cf3cbf2c6173b4d557794fcc260d918191cd29d3da94",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "file": "images/en-chrome-before.png",
+      "title": "Archive · EN Android Chrome · legal last card",
+      "original": "web07-play-pair/chrome-api28-first/en-play-before.png",
+      "bytes": 97295,
+      "sha256": "dcb35441f375ca89fa046aa01296b0ab0fdafde4d074b984d5a26bb4ea6c38e7",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "file": "images/en-chrome-collection.png",
+      "title": "Archive · EN Android Chrome · actual moving DOM faces",
+      "original": "web07-play-pair/chrome-api28-first/en-collection.png",
+      "bytes": 94115,
+      "sha256": "e3db16bf1fd65181d521638d6764441b1f8b678c0f378b837e5969be91ad052f",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "file": "images/en-chrome-score.png",
+      "title": "Archive · EN Android Chrome · score",
+      "original": "web07-play-pair/chrome-api28-first/en-play-score.png",
+      "bytes": 161810,
+      "sha256": "184262ee589b46298f36712383d7b00753da508cce8d4fef78613a014c9dd80c",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "file": "images/ro-apk-before.png",
+      "title": "Archive · RO Android APK · legal last card",
+      "original": "web07-play-pair/native-evidence/play-ro-first/before.png",
+      "bytes": 103212,
+      "sha256": "e7d2a17e4dae164312e0cd0d31c31e12af4aefdc241cd0113af0e3234770003e",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "file": "images/ro-apk-collection.png",
+      "title": "Archive · RO Android APK · actual moving face bounds",
+      "original": "web07-play-pair/native-evidence/play-ro-first/collection.png",
+      "bytes": 95295,
+      "sha256": "59fe4d29d65ba150f70956884033ee4bd472b44acd000d241799ec96052d8b8a",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "file": "images/ro-apk-score.png",
+      "title": "Archive · RO Android APK · score",
+      "original": "web07-play-pair/native-evidence/play-ro-first/score.png",
+      "bytes": 102997,
+      "sha256": "330ae63175ef22323aab8bc1c3d985ca025b83fe91c9bb872c41df9df5c1056a",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "file": "images/ro-chrome-before.png",
+      "title": "Archive · RO Android Chrome · legal last card",
+      "original": "web07-play-pair/chrome-api28-first/ro-play-before.png",
+      "bytes": 103059,
+      "sha256": "6301ec413a31997f7e6cf075310a71e3d626d49788140c9b43c89d6b6a93aedf",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "file": "images/ro-chrome-collection.png",
+      "title": "Archive · RO Android Chrome · actual moving DOM faces",
+      "original": "web07-play-pair/chrome-api28-first/ro-collection.png",
+      "bytes": 98636,
+      "sha256": "4e2bb871b78e6b505f3db53917365648a58ac3abf9f28b2b5420f6f5415c1910",
+      "width": 1080,
+      "height": 1722
+    },
+    {
+      "file": "images/ro-chrome-score.png",
+      "title": "Archive · RO Android Chrome · score",
+      "original": "web07-play-pair/chrome-api28-first/ro-play-score.png",
+      "bytes": 157091,
+      "sha256": "aefe6763a7f1dd9801980a5dd6de5df9c1d37c16e5ccb8128fab7e7960342cc5",
+      "width": 1080,
+      "height": 1722
+    }
+  ],
+  "qualification": "Original captured pixels and widget measurements were reconciled without a new device run.",
+  "sourceReconciliationSha256": "6fa7e252922afd29f106777f855252cfca5118a914cc0749a2963ecf64d6a7d4",
+  "currentLiveAttempt": {
+    "status": "BLOCKED",
+    "sha256": "c6034c48d51da8d51b1e2170cb392db6791aa5ac65c158c1b69e5eaf983e84ed",
+    "evidence": "live-temp/web16-apk-chrome-normal/qualification-portable.json",
+    "deviceRestored": true
+  },
+  "extent": {
+    "originalInlineImages": 12,
+    "report": {
+      "bytes": 4255896,
+      "sha256": "dfcf4924b6c3c682f7e2e22a59d7ede70195045f2cc3837d5174d2b59653b8c6"
+    },
+    "publisherSource": "atf-ui-browser/tests/Publish-BrowserExtent.ps1",
+    "reporting": {
+      "version": "1.0.0-j35",
+      "bytes": 1105904,
+      "sha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d"
+    },
+    "Jars": [
+      {
+        "coordinatePath": "com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar",
+        "bytes": 1016385,
+        "sha256": "256bc4e2a0f0f393b23b977fe88c3e6e630acaf0a1479f84870b7090414be0c5"
+      },
+      {
+        "coordinatePath": "com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.jar",
+        "bytes": 1649454,
+        "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+      },
+      {
+        "coordinatePath": "com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar",
+        "bytes": 78492,
+        "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+      },
+      {
+        "coordinatePath": "com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.jar",
+        "bytes": 581927,
+        "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+      },
+      {
+        "coordinatePath": "com/google/code/gson/gson/2.15.0/gson-2.15.0.jar",
+        "bytes": 316396,
+        "sha256": "96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d"
+      },
+      {
+        "coordinatePath": "io/reactivex/rxjava3/rxjava/3.1.6/rxjava-3.1.6.jar",
+        "bytes": 2659416,
+        "sha256": "34682bd3ec6f043c5defb589a2d18113ba3e2d2372dd401744f8e4815c1db638"
+      },
+      {
+        "coordinatePath": "org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar",
+        "bytes": 11640,
+        "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+      },
+      {
+        "coordinatePath": "org/freemarker/freemarker/2.3.32/freemarker-2.3.32.jar",
+        "bytes": 1736381,
+        "sha256": "04d65ec1bde6cea20e3495d5e78ef96ab774d9936434861d3254bd88e7e94f92"
+      },
+      {
+        "coordinatePath": "org/slf4j/slf4j-api/2.0.19/slf4j-api-2.0.19.jar",
+        "bytes": 70246,
+        "sha256": "e91ff6d720609e7a194ffe758c3ed5c84e798617ae07b0a0f6a4fe229741b4bb"
+      },
+      {
+        "coordinatePath": "org/jsoup/jsoup/1.23.2/jsoup-1.23.2.jar",
+        "bytes": 537806,
+        "sha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+      }
+    ],
+    "pairedInput": {
+      "inputOriginal": "be04075ea4dc3fa304ce3f00b96b9d45ed1984e21956d20fc4d817c4e8d7811b",
+      "inputPublisher": "07373db670c61717f351f20ba6da928561c872998f7d8c8621796548912c3c48",
+      "source": "Identical observations and PNG bytes. Relative capture paths point to the evidence root supported by the publisher.",
+      "captures": [
+        "en-apk-before.png",
+        "en-apk-collection.png",
+        "en-apk-score.png",
+        "en-chrome-before.png",
+        "en-chrome-collection.png",
+        "en-chrome-score.png",
+        "ro-apk-before.png",
+        "ro-apk-collection.png",
+        "ro-apk-score.png",
+        "ro-chrome-before.png",
+        "ro-chrome-collection.png",
+        "ro-chrome-score.png"
+      ]
+    },
+    "baselineLauncher": "Reproduced missing Reporting runtime",
+    "verifiedEditions": [
+      "en",
+      "ro"
+    ],
+    "originalImages": [
+      {
+        "name": "en-apk-before.png",
+        "sha256": "f95141b90f6b28a746e1b880aea1f5c4e812749270e3cfe7c2a38041f12e8523"
+      },
+      {
+        "name": "en-apk-collection.png",
+        "sha256": "137a51d94eec91281f99e94cfc458e21260003d473b7543c47b384f67f984332"
+      },
+      {
+        "name": "en-apk-score.png",
+        "sha256": "ac2c0b65c80151dc3896cf3cbf2c6173b4d557794fcc260d918191cd29d3da94"
+      },
+      {
+        "name": "en-chrome-before.png",
+        "sha256": "dcb35441f375ca89fa046aa01296b0ab0fdafde4d074b984d5a26bb4ea6c38e7"
+      },
+      {
+        "name": "en-chrome-collection.png",
+        "sha256": "e3db16bf1fd65181d521638d6764441b1f8b678c0f378b837e5969be91ad052f"
+      },
+      {
+        "name": "en-chrome-score.png",
+        "sha256": "184262ee589b46298f36712383d7b00753da508cce8d4fef78613a014c9dd80c"
+      },
+      {
+        "name": "ro-apk-before.png",
+        "sha256": "e7d2a17e4dae164312e0cd0d31c31e12af4aefdc241cd0113af0e3234770003e"
+      },
+      {
+        "name": "ro-apk-collection.png",
+        "sha256": "59fe4d29d65ba150f70956884033ee4bd472b44acd000d241799ec96052d8b8a"
+      },
+      {
+        "name": "ro-apk-score.png",
+        "sha256": "330ae63175ef22323aab8bc1c3d985ca025b83fe91c9bb872c41df9df5c1056a"
+      },
+      {
+        "name": "ro-chrome-before.png",
+        "sha256": "6301ec413a31997f7e6cf075310a71e3d626d49788140c9b43c89d6b6a93aedf"
+      },
+      {
+        "name": "ro-chrome-collection.png",
+        "sha256": "4e2bb871b78e6b505f3db53917365648a58ac3abf9f28b2b5420f6f5415c1910"
+      },
+      {
+        "name": "ro-chrome-score.png",
+        "sha256": "aefe6763a7f1dd9801980a5dd6de5df9c1d37c16e5ccb8128fab7e7960342cc5"
+      }
+    ],
+    "reportPath": "live-temp/web16-apk-chrome-normal/archival-reconciliation/publisher-input/extent-browser.html"
+  }
+}

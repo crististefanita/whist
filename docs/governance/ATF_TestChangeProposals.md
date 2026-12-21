@@ -2144,6 +2144,8 @@ testChanges:
 
 ## Publicatorul Extent pentru browser
 
+Lansatorul PowerShell și classpath-ul din cache au fost verificate în ambele ediții. Raportul pereche păstrează și capturile originale ale dispozitivului inline. [Recipisa de calificare](../../release/web-android-normal-diagnostics/evidence/qualification.json)
+
 <details>
 <summary><strong>Declarații de test legate de bazele revizuite</strong></summary>
 

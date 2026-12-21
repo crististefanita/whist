@@ -30,6 +30,8 @@ Fiecare candidat reprezintă o modificare identificată a licitării sau a alege
 
 ## Interpretare
 
+- Comparația JVM dintre Hard și Normal din producție a folosit 64 de perechi de partide complete și a grupat incertitudinea pe seed. Dovezile tratează separat scorul, contractele exacte și interpretarea probabilităților. [Calificarea strategică pe profil](../../release/hard-normal-strategy-pairs/README.md)
+
 - Un seed cu locurile rotite dă mai multe partide corelate.
 - Contractele exacte, punctele și victoriile împărțite la egalitate se citesc separat.
 - Numărul lumilor fezabile enumerate este o măsură a domeniului demonstrației. O probabilitate necesită și un model al distribuției lor.
