@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "ownerRecovery": {
+    "status": "PASS",
+    "removedOwnedUserId": 16,
+    "originalOwnerRestored": true,
+    "ownerPackagesAndConfigUnchanged": true,
+    "leaseReleased": true,
+    "noWholeDeviceRestartRequested": true,
+    "receipt": "native-reopen/owner-recovery-receipt.json",
+    "receiptSha256": "3ed096e75995ce1a9d770a1e59b24d4401379bfe0e214840be82435ae2baac8f"
+  },
+  "status": "OBSERVED_SCOPED",
+  "criterion": "UI-01 / UIX03 ordinary Rentz name edit, save and immediate dialog reopening",
+  "feedbackRefs": {
+    "main": "7a6dd8ce6e37615d5dbcc2c1360b7ceb87c544d9",
+    "main_RO": "4bcdedcb59d33994af81572d2593596504dbc538"
+  },
+  "release": {
+    "tag": "v0.36.6",
+    "sourceCommit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+    "manifestCommit": "8d6f8b0b981747c9de4843669fc5f671b0025224",
+    "manifestBlob": "9dfd25b7b92a10520b9b3593a02dfea75878a90e",
+    "apkName": "RentzLab-0.36.6.apk",
+    "bytes": 970198,
+    "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+    "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829",
+    "assetId": 871979840,
+    "appId": "ro.rentzlab.app",
+    "pinnedAar": {
+      "coordinate": "ro.cardtable:card-table-ui:0.3",
+      "sourceBlob": "a2c669804c167254c70258712189e86077daec83",
+      "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4"
+    }
+  },
+  "observation": {
+    "uiLanguage": "EN",
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "originalOwnerFontScale": "1.0",
+    "untouchedDisposableFontScaleSetting": "null",
+    "exactInstalledReleaseMatched": true,
+    "exactInstalledProbeMatched": true,
+    "checkedEditorFocusBeforeEdit": true,
+    "initialText": "Ana",
+    "checkedSelection": [
+      0,
+      3
+    ],
+    "savedName": "Ștefan",
+    "saveCaptionEvidence": {
+      "checkedValue": "Player: Ștefan",
+      "kind": "prior exact source assertion reached before later failure",
+      "sourceLine": 103
+    },
+    "immediateReopenEvidence": {
+      "directLiveNode": "android.widget.EditText text=Ștefan hint=Your name visible=true inputFocus=false editable=true",
+      "wrapperFailedAtSourceLine": 105,
+      "orderedSourceControlLines": [
+        64,
+        79,
+        86,
+        102,
+        103,
+        104,
+        105
+      ],
+      "rawTrace": "native-focus/probe-edit-initial.log"
+    },
+    "wrapper": {
+      "status": "FAIL",
+      "phase": "optional post-save autofocus check on the reopened dialog",
+      "instrumentationCode": 0
+    },
+    "originalRunRestoration": {
+      "status": "PASS",
+      "ownerBaselineUnchanged": true,
+      "leaseReleased": true,
+      "evidence": "native-focus/cleanup-receipt.json"
+    }
+  },
+  "laterAttempt": {
+    "status": "BLOCKED_AT_PROBE_INSTALL",
+    "whileInstallingProbe": "Android package manager service broken pipe",
+    "noSuccessfulColdRestartWitness": true,
+    "originalTeardownStatus": "UNVERIFIED",
+    "subsequentOwnerRecovery": "PASS",
+    "originalFailure": "native-reopen/native-failure.log",
+    "originalTeardown": "native-reopen/cleanup-receipt.json"
+  },
+  "remaining": [
+    "Cold restart persistence on the signed Rentz APK",
+    "Soft keyboard/IME and exact replacement route",
+    "Untested languages, name length and supplementary-plane behavior",
+    "Other consumers, native widgets and AAR adoption/cost"
+  ],
+  "evidence": [
+    {
+      "path": "native-reopen/owner-recovery-receipt.json",
+      "bytes": 538,
+      "sha256": "3ed096e75995ce1a9d770a1e59b24d4401379bfe0e214840be82435ae2baac8f"
+    },
+    {
+      "path": "native-reopen/device-restored-by-recovery.json",
+      "bytes": 5861,
+      "sha256": "82cbe6dc2dc5143f0f764c0cd489a255212a69d16e38c6eddcbc8e0a758c6333"
+    },
+    {
+      "path": "native-reopen/device-original.json",
+      "bytes": 5861,
+      "sha256": "82cbe6dc2dc5143f0f764c0cd489a255212a69d16e38c6eddcbc8e0a758c6333"
+    },
+    {
+      "path": "native-reopen/native-failure.log",
+      "bytes": 623,
+      "sha256": "936f7635ac523a99ccea2a08b678e29d4f2c982ca77b6dd39422f98ba4c84504"
+    },
+    {
+      "path": "native-reopen/cleanup-receipt.json",
+      "bytes": 443,
+      "sha256": "35a5da55c0ececf4d9894ba68251b09e0fdd98cd528c82940e0481c544bac84c"
+    },
+    {
+      "path": "native-reopen/owner-recovery.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-reopen/ownership.json",
+      "bytes": 522,
+      "sha256": "1bc5d1b0238b2368b8428a9554b03659834828cd5bd281b0506be7ba32dfbed9"
+    },
+    {
+      "path": "recover-rentz-device.ps1",
+      "bytes": 4243,
+      "sha256": "07acc0c0a5ec6d9e54f33de4316078a74c613f7929cf0427c96780bb9ead9fcf"
+    },
+    {
+      "path": "rentz-release-apk.json",
+      "bytes": 1131,
+      "sha256": "d2719d1cd6efe209d2192e50d73f83792b55ca0f0ee75a6a6c218f8c192facfc"
+    },
+    {
+      "path": "rentz-apk-certificate.log",
+      "bytes": 314,
+      "sha256": "897d064d95e5d17275c5e0b9ad0e5f65ca59ebb163e22efcda85aa9d369318f9"
+    },
+    {
+      "path": "rentz-apk-badging.log",
+      "bytes": 657,
+      "sha256": "c60a70b11996ad95dd968a48703c897d851753c3125ff0a95ba908314949a391"
+    },
+    {
+      "path": "RentzLab-0.36.6.apk",
+      "bytes": 970198,
+      "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac"
+    },
+    {
+      "path": "probe-v3/probe-apk.json",
+      "bytes": 527,
+      "sha256": "13b526c4e9313fe8594dceeffef1639c86ba36f5577b6f15a4bd079a5c93554a"
+    },
+    {
+      "path": "probe-v3/probe-certificate.log",
+      "bytes": 310,
+      "sha256": "9679fada8113deffa010c840c9b866ff2fcb7c5b97089bff2a114b7802471036"
+    },
+    {
+      "path": "probe-v3/rentz-uix03-proof.apk",
+      "bytes": 16727,
+      "sha256": "d1fc74d758a1b43d256586db6dc81ea4d8cff8a9092fb76a7eeb1cf2e4c92374"
+    },
+    {
+      "path": "probe-v3/RentzPublishedNameInstrumentation.java",
+      "bytes": 15250,
+      "sha256": "c80e4269146d74f0b52b6d525a12d325384d57012c27dbb91b5dc36783f80af0"
+    },
+    {
+      "path": "probe-v3/AndroidManifest.xml",
+      "bytes": 409,
+      "sha256": "c5aba8a867f255dc729df49d6170a1d8cdc201dd84182ed9d87c9cd33e6372c9"
+    },
+    {
+      "path": "native-focus/android-preflight.json",
+      "bytes": 397,
+      "sha256": "4eb6743814c9d96fa45f56ba4c91961376102543a81712e18354835c4982d633"
+    },
+    {
+      "path": "native-focus/data-isolation-ready.json",
+      "bytes": 1703,
+      "sha256": "2888fe407089c800dee4da6dc33ff77eb2c2f20c3e890bd07504b752984aaddb"
+    },
+    {
+      "path": "native-focus/data-isolation-cleanup.json",
+      "bytes": 548,
+      "sha256": "c245944e279ededbd94fa0e91962e7ac144381620308e23b4d2392a9fdf09c99"
+    },
+    {
+      "path": "native-focus/device-original.json",
+      "bytes": 5861,
+      "sha256": "82cbe6dc2dc5143f0f764c0cd489a255212a69d16e38c6eddcbc8e0a758c6333"
+    },
+    {
+      "path": "native-focus/device-restored.json",
+      "bytes": 5861,
+      "sha256": "82cbe6dc2dc5143f0f764c0cd489a255212a69d16e38c6eddcbc8e0a758c6333"
+    },
+    {
+      "path": "native-focus/cleanup-receipt.json",
+      "bytes": 141,
+      "sha256": "74320cfa1185061742a764ef04bac1330256dc4ac9d403e07d4e38266f2827da"
+    },
+    {
+      "path": "native-focus/probe-admission.json",
+      "bytes": 421,
+      "sha256": "695fcc78fe544a7e72de28c2cebe8136c2b23961a2f22e1ebc4b4707976a92b7"
+    },
+    {
+      "path": "native-focus/probe-edit-initial.log",
+      "bytes": 1330,
+      "sha256": "a1b32ad00aba027217fc3a28fe27e880c381b34182bd6d4fa90c22afc2631777"
+    },
+    {
+      "path": "native-focus/native-failure.log",
+      "bytes": 548,
+      "sha256": "63fc9811f324e2541d58444b77790f0136fbd1e7cce40d039ab162f82c24b215"
+    },
+    {
+      "path": "native-focus/start-edit.log",
+      "bytes": 168,
+      "sha256": "52d3579c25349d855b63113ffb98dcee2efc82ae0121a8cdd62ad43b88924993"
+    },
+    {
+      "path": "native-focus/device-setup.log",
+      "bytes": 97,
+      "sha256": "79694bb3900d19ca175afeefe0a30069e94f6dc573ed59bceb28765ff3a8cf7f"
+    },
+    {
+      "path": "native-focus/device-teardown.log",
+      "bytes": 69,
+      "sha256": "9f05c8e7b0a4187c36c5c820c5544df291fc81e93272903dc447aa658b08712c"
+    }
+  ]
+}
