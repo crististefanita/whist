@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "Viewport contract of the existing Rentz 0.6 browser runtime and test pin",
+  "sourceRefs": {
+    "main": "fd8f72bfe000ea9d358b32592edf0c82d77e2f75",
+    "main_RO": "ee9a929f88e2f0ed0fb32dd469ba5d198995af76"
+  },
+  "consumer": {
+    "commit": "8d6f8b0b981747c9de4843669fc5f671b0025224",
+    "repository": "crististefanita/rentz"
+  },
+  "declaredProducer": {
+    "commit": "5d41b45b40c11dad541ac2fd46df8c38c4b21cb7",
+    "repository": "crististefanita/whist"
+  },
+  "packageVersion": "0.6",
+  "packageArtifacts": [
+    {
+      "path": "atf-ui-browser-0.6.jar",
+      "bytes": 563074,
+      "sha256": "956f23463909155e800ed779d925c72738ae373c18767037e6633b8a6c98da7f",
+      "consumerGitBlob": "659e8e89667a857228dbb1c75a4b0c7c3a9e80fe"
+    },
+    {
+      "path": "atf-ui-browser-0.6-tests.jar",
+      "bytes": 62679,
+      "sha256": "c1eb39b23c8a0e43ab989cc2aae505db7d5a5f40b31235d54f57a23a9ff1cf4c",
+      "consumerGitBlob": "c82a6dfcbab64b224e9fd284b7a1064eec393cb8"
+    }
+  ],
+  "viewport": {
+    "mobileCases": 6,
+    "desktopCases": 18,
+    "monotonicityChecks": 14,
+    "invalidCases": 8,
+    "totalCases": 51,
+    "constrainedWidth": {
+      "width": 414,
+      "height": 896,
+      "scale": 0.46875,
+      "frameWidth": 194.0625,
+      "frameHeight": 420
+    },
+    "shortHeight": {
+      "width": 414,
+      "height": 896,
+      "scale": 0.5580357142857143,
+      "frameWidth": 231.02678571428572,
+      "frameHeight": 500
+    },
+    "readableFloor": {
+      "width": 414,
+      "height": 896,
+      "scale": 0.6808035714285714,
+      "frameWidth": 281.85267857142856,
+      "frameHeight": 610
+    }
+  },
+  "evidence": {
+    "root": "live-temp/next-consumer-todo",
+    "files": [
+      {
+        "path": "pinned-viewport.log",
+        "bytes": 464,
+        "sha256": "be7ce8c08c41d975c6eeca7c34e8ef610cf071e39a6285ae6239ce5b08482607"
+      },
+      {
+        "path": "packaged-asset-attribution.json",
+        "bytes": 1150,
+        "sha256": "98c9e657ce0f1ea38df12167fbedb1697970ecbe4d09987a868c72b1e13d6db7"
+      },
+      {
+        "path": "pinned-viewport/viewport-contract.mjs",
+        "bytes": 4627,
+        "sha256": "fbacb3ce3d7858532d975dc74ee8fdbd45278611a6f32817bad2372849b4bdbe"
+      },
+      {
+        "path": "pinned-viewport/ro/cardtable/browser/web/viewport.mjs",
+        "bytes": 3931,
+        "sha256": "1e81cab47be45f41d8540658c6c862d4363ca1163a974aede2658b1f885187fc"
+      }
+    ]
+  },
+  "normalLauncher": {
+    "status": "PASS",
+    "command": "atf-ui-browser/Test-RentzBrowserComponents.ps1 -WorkRoot <external evidence root>",
+    "exitCode": 0,
+    "componentAssertions": 10187,
+    "consumerCaseRoutines": [
+      "boardFactsAndActorLabelsUseTheNativeRentzProjection",
+      "settlementUsesTheNativeThreeColumnContract",
+      "everyContractSharesTheNativeScoreAndMenuProjection",
+      "sharedPresentationComesFromTheLibrary",
+      "everyTrickCardIsVisible",
+      "setupSupportsEveryTableSize",
+      "ro.cardtable.browser.BrowserSessionRentzContractTest.run",
+      "browserPaletteDefinesTheSharedShellTheme",
+      "mainMenuDedicationUsesTheSharedPhotoWithLocalizedSantaText",
+      "browserRulesStayAlignedWithRentzScoring",
+      "contractChoicesFollowTheSelectedLanguage",
+      "browserNameMatchesNativeProfileContract",
+      "checkpointsRestoreTheSamePublicDecision",
+      "legalCardsAndSequenceAgree",
+      "browserHandOrderMatchesAndroid",
+      "automaticTurnsKeepTheirOrderAndTiming",
+      "rentzPlaybackKeepsThePlayedCardAndSequenceInLockstep",
+      "completedHandHistorySeparatesDeltaAndTotal",
+      "scoreHistoryUsesRentzSymbolsAndLocalizedLegend",
+      "browserScoreProjectionMatchesTheSettledEngineForEveryContract",
+      "browserRentzAwardsOnlyOneZeroForEveryTableSize",
+      "browserFinalStandingsUseAndroidCompetitionTies",
+      "profileAndAchievementProgressSurviveAdapterRecreation",
+      "profileRestoreRejectsInvalidEvidenceWithoutRewritingIt"
+    ],
+    "consumerEffects": {
+      "nativeSeatFactsInBothLanguages": "boardFactsAndActorLabelsUseTheNativeRentzProjection",
+      "nativeSettlementColumns": "settlementUsesTheNativeThreeColumnContract",
+      "gameSpecificMenusAndCaptions": "everyContractSharesTheNativeScoreAndMenuProjection",
+      "setupThreeToSixSeats": "ro.cardtable.browser.BrowserSessionRentzContractTest.run",
+      "AndroidCardOrder": "browserHandOrderMatchesAndroid",
+      "legalPlaybackAndTurnOrder": "rentzPlaybackKeepsThePlayedCardAndSequenceInLockstep",
+      "localizedScoreHistory": "scoreHistoryUsesRentzSymbolsAndLocalizedLegend",
+      "checkpointReplay": "checkpointsRestoreTheSamePublicDecision"
+    },
+    "sharedViewportCases": 51,
+    "wrongSourceCommitRejected": true,
+    "catalog": {
+      "status": "PASS",
+      "task": ":app:generateRentzAchievementCatalog",
+      "generator": {
+        "path": "rentz-lab-app/app/achievement-catalog.gradle",
+        "bytes": 3072,
+        "sha256": "d802811ce69f2175cb5adcc195c3e46f4a128592aea8d2f77997d79eff87a188"
+      },
+      "rules": {
+        "path": "rentz-lab-app/app/src/main/achievement-rules/rentz-gameplay-achievements.yaml",
+        "bytes": 5969,
+        "sha256": "41d01312385c4d011d3bb5166139c8b80785345ea09906002906be36b903a8dd"
+      },
+      "generated": {
+        "path": "rentz-evidence/gradle-output/app/generated/sources/rentzAchievements/java/ro/rentzlab/app/achievements/GameplayAchievementCatalogData.java",
+        "bytes": 6340,
+        "sha256": "f0868142d0c2854445b6f447e769c26e3f5a73aa1b2e640e278c29ab47e872f4"
+      },
+      "generatedRules": 18
+    },
+    "externalDependency": {
+      "coordinate": "org.json:json:20240205",
+      "readFromExistingGradleCache": true,
+      "sha256": "e89df61466f0807f8a86db0e8805a837e59462c8ca47c67786e432133c490aca"
+    }
+  },
+  "provenance": {
+    "version": "0.6",
+    "declaredSource": "5d41b45b40c11dad541ac2fd46df8c38c4b21cb7",
+    "manifestInputs": 103,
+    "byteOrUniformCheckoutMatches": 99,
+    "jarResourceTextMatchesAfterNormalization": [
+      "atf-ui-browser/src/main/web/viewport.mjs",
+      "atf-ui-browser/src/main/web/Roboto-NOTICE.txt"
+    ],
+    "sourceInputsStillUnreconciled": [
+      "atf-ui-browser/Start-CardTableBrowser.ps1"
+    ],
+    "resourceLineEndings": {
+      "viewport.mjs": {
+        "crlf": 61,
+        "bareLf": 1,
+        "bom": false
+      },
+      "Roboto-NOTICE.txt": {
+        "crlf": 1,
+        "bareLf": 202,
+        "bom": false
+      }
+    },
+    "recoveredSource": {
+      "status": "PASS",
+      "producerCommit": "5d41b45b40c11dad541ac2fd46df8c38c4b21cb7",
+      "coordinate": "ro.cardtable:card-table-core:0.3",
+      "sourceJar": "ro/cardtable/card-table-core/0.3/card-table-core-0.3-sources.jar",
+      "sourceJarSha256": "d24ec4ab25d13350f0edbdcdc204293efae960d72b1fe18959ab71c4230a3987",
+      "entry": "ro/cardtable/ui/score/HistoryContent.java",
+      "bytes": 2054,
+      "sha256": "a1a1ebf781d4cca70fc218ec84c2e1ef1dd166a3097834bfa0b78246cdfc61af"
+    },
+    "launcherSearch": {
+      "archiveCopiesChecked": 13,
+      "exactMatches": 0
+    },
+    "reviewEvidence": [
+      {
+        "path": "two-todos-parallel-delivery/rentz-source-provenance-audit.json",
+        "bytes": 34307,
+        "sha256": "b8d5c3eda45b917f4d65625b3206f19ccea532b9a8bc06334278d78ee9b58a55"
+      },
+      {
+        "path": "two-todos-parallel-delivery/rentz-runtime-entry-audit.json",
+        "bytes": 1597,
+        "sha256": "43a1cb538760ac2dd6844dbac7246bfacae535c56dc43f200c7bdb1e93115a52"
+      },
+      {
+        "path": "two-todos-parallel-delivery/rentz-provenance-classification.json",
+        "bytes": 693,
+        "sha256": "07c4fc15b5365f172d123e5b701356bcedd6996d9e009602fe7ef328d5d1ddf8"
+      },
+      {
+        "path": "two-todos-parallel-delivery/rentz-history-sources-audit.json",
+        "bytes": 474,
+        "sha256": "ad3b0c81dabc8b3d95e4d689a1ee6581f8918f4aa65c29f3be58521f41e8a885"
+      },
+      {
+        "path": "two-todos-parallel-delivery/rentz-launcher-archive-search.json",
+        "bytes": 3143,
+        "sha256": "a84e24333f593097b280e9ca22a27015ea709a8b3015c4a265c963a1a1caef86"
+      }
+    ]
+  },
+  "additionalEvidence": [
+    {
+      "path": "next-consumer-todo/pin-admission-before.json",
+      "bytes": 35376,
+      "sha256": "0fcf96cfed2d8d7372d029c1e7b68eb51237d30c7560c6e677f8380fd83dba6c"
+    },
+    {
+      "path": "next-consumer-todo/launcher-result.json",
+      "bytes": 568,
+      "sha256": "1a55e9f5aec40b3297c2ff8956c33047f28fd36e60c2444304b5d852ecd5a1a3"
+    },
+    {
+      "path": "next-consumer-todo/rentz-launcher.log",
+      "bytes": 861,
+      "sha256": "94202db901bd700721742b867f60b23311b6881f6081b0b7efec9456013c3e3b"
+    },
+    {
+      "path": "next-consumer-todo/wrong-source-negative.log",
+      "bytes": 76,
+      "sha256": "d39d33a6f533b971540184ba3dd1bc02617ccbf04735ba869b87ecfa3962a7f2"
+    },
+    {
+      "path": "next-consumer-todo/verify-rentz-pin.mjs",
+      "bytes": 12870,
+      "sha256": "086178718598c4a687c10b28d0ca352fb961dfd95dc374c9a5377d04f244ddec"
+    },
+    {
+      "path": "next-consumer-todo/run-rentz-pin.ps1",
+      "bytes": 2608,
+      "sha256": "e0c57d46883ef9821b896aa069e8c458536b610c55c98dbb24c7f93207211214"
+    },
+    {
+      "path": "next-consumer-todo/packaged-asset-attribution.json",
+      "bytes": 1150,
+      "sha256": "98c9e657ce0f1ea38df12167fbedb1697970ecbe4d09987a868c72b1e13d6db7"
+    },
+    {
+      "path": "next-consumer-todo/rentz-evidence/rentz-achievement-catalog.log",
+      "bytes": 1214,
+      "sha256": "28a3fa52203bc619d3a70f7e88e90ba6d11a4d7afda9e12dedecaba2ef0cf9d6"
+    },
+    {
+      "path": "next-consumer-todo/rentz-evidence/gradle-output/app/generated/sources/rentzAchievements/java/ro/rentzlab/app/achievements/GameplayAchievementCatalogData.java",
+      "bytes": 6340,
+      "sha256": "f0868142d0c2854445b6f447e769c26e3f5a73aa1b2e640e278c29ab47e872f4"
+    },
+    {
+      "path": "next-consumer-todo/pinned-viewport-qualification.json",
+      "bytes": 2569,
+      "sha256": "8950b681ce9d62315e0b1eced31f1ad6593f64f6bc9d07ed85087e307d92af07"
+    },
+    {
+      "path": "next-consumer-todo/standalone-cleanup.json",
+      "bytes": 288,
+      "sha256": "ab5a839f9e79449da66a63e17be51d1665158f5c8e8ecdc6c39865446dadff73"
+    },
+    {
+      "path": "next-consumer-todo/packaged-asset-line-endings.json",
+      "bytes": 291,
+      "sha256": "447a7242c3b9864e2692d3cdbabbbb4a330acee67c3468d0675afdd14a241a6e"
+    },
+    {
+      "path": "next-consumer-todo/deterministic-source-byteforms.json",
+      "bytes": 982,
+      "sha256": "47383a23f297de43f0e9c4b159a66a74ba1b7dbfd66fb7dd4d4bf48cff941808"
+    },
+    {
+      "path": "next-consumer-todo/runtime-entry-normalization.json",
+      "bytes": 1597,
+      "sha256": "43a1cb538760ac2dd6844dbac7246bfacae535c56dc43f200c7bdb1e93115a52"
+    },
+    {
+      "path": "next-consumer-todo/history-sources-audit.json",
+      "bytes": 474,
+      "sha256": "ad3b0c81dabc8b3d95e4d689a1ee6581f8918f4aa65c29f3be58521f41e8a885"
+    },
+    {
+      "path": "next-consumer-todo/qualification-portable.json",
+      "bytes": 10624,
+      "sha256": "dc6c32c1191f871000fe67430ed6cff947e4b5ae4a73178ae43c5480b81bfd6d"
+    },
+    {
+      "path": "next-consumer-todo/ordinary-process-cleanup.json",
+      "bytes": 51,
+      "sha256": "211260473fdef17b2b8cf75fa6857ddca03e2596882240f95ffc3c2ff192e97c"
+    }
+  ]
+}
