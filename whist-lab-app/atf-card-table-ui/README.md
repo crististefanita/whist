@@ -55,6 +55,7 @@ flowchart LR
 - Aplicația consumă modulul prin `implementation project(':card-table-android')`.
 - `WhistMenuContent` proiectează textul real; `MenuScreens` păstrează navigarea, configurarea și instrucțiunile jocului.
 - `PlayerSettingsDialog` furnizează măsurarea Whist a lungimii după NFC și callback-ul de salvare. Dialogul comun aplică filtrul asupra câmpului.
+- [Observația nativă Rentz](../../release/rentz-native-name-acceptance/README.md) urmărește dialogul de nume comun până la eticheta salvată și valoarea afișată la redeschidere, la profil standard.
 - Fațadele existente pentru geometrie, temă și desen delegă implementării comune, păstrând tipurile folosite de aplicație și testele sale. `WhistCardFace` proiectează cartea domeniului înaintea desenului.
 
 Fațadele sunt adaptoare de compatibilitate, cu o singură implementare a algoritmului în bibliotecă. Eliminarea lor cere migrarea explicită a apelanților și păstrarea inventarului de teste.
