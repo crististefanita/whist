@@ -2144,6 +2144,8 @@ testChanges:
 
 ## Browser Extent publisher
 
+The PowerShell launcher and the cached classpath were exercised in both editions. The paired report also preserves the original device captures inline. [Qualification receipt](../../release/web-android-normal-diagnostics/evidence/qualification.json)
+
 <details>
 <summary><strong>Test-change declarations bound to reviewed baselines</strong></summary>
 
