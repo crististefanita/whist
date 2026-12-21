@@ -126,6 +126,24 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: RAG-21-COMMON-CATALOG-EN
+    status: ACTIVE
+    base: 7411de78509dd202509a5ec41abef3fdd2fb64ab
+    expires: 2027-01-19
+    reason: Limitează citirile catalogului de guvernanță, verifică toate căile și amprentele originale, păstrează prima cale respinsă și măsoară catalogul în interiorul verificării comune a surselor.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=QualifiedCatalogContextComponentTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-qualification-context.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
+  - id: RAG-21-COMMON-CATALOG-RO
+    status: ACTIVE
+    base: 7abcf5cfd28a2ead0046a7d4869eeea311903a46
+    expires: 2027-01-19
+    reason: Limitează citirile catalogului de guvernanță, verifică toate căile și amprentele originale, păstrează prima cale respinsă și măsoară catalogul în interiorul verificării comune a surselor.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=QualifiedCatalogContextComponentTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/component-qualification-context.test.mjs
+      - atf-tests/tools/evaluate-release-rag.mjs
   - id: RAG-21-REVERSE-COMMON-COST-EN
     status: ACTIVE
     base: 975d3218cc979aec7c246f12f4c6382dc1e34f24

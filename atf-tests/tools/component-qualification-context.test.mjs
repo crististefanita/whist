@@ -75,11 +75,24 @@ test('live catalog drift missing files and corrupt APK bytes are rejected indepe
   await verifyGovernanceReleaseSnapshot(root, files);
   for (const [file, text] of [['artifacts/index.json', 'changed'], ['artifacts/current/game.apk', 'bad']]) {
     await fs.writeFile(path.join(root, file), text);
-    await assert.rejects(verifyGovernanceReleaseSnapshot(root, files), /COMPONENT_RELEASE_SNAPSHOT_CHANGED/);
+    await assert.rejects(verifyGovernanceReleaseSnapshot(root, files), {
+      message: 'COMPONENT_RELEASE_SNAPSHOT_CHANGED: ' + file
+    });
     await fs.writeFile(path.join(root, file), file.endsWith('.apk') ? 'apk' : 'catalog');
   }
+  await fs.writeFile(path.join(root, 'artifacts/index.json'), 'changed');
+  await fs.writeFile(path.join(root, 'artifacts/current/game.apk'), 'bad');
+  await assert.rejects(verifyGovernanceReleaseSnapshot(root, files), {
+    message: 'COMPONENT_RELEASE_SNAPSHOT_CHANGED: artifacts/index.json'
+  });
+  await assert.rejects(verifyGovernanceReleaseSnapshot(root, new Map([...files].reverse())), {
+    message: 'COMPONENT_RELEASE_SNAPSHOT_CHANGED: artifacts/current/game.apk'
+  });
+  await fs.writeFile(path.join(root, 'artifacts/index.json'), 'catalog');
   await fs.unlink(path.join(root, 'artifacts/current/game.apk'));
-  await assert.rejects(verifyGovernanceReleaseSnapshot(root, files), /COMPONENT_RELEASE_SNAPSHOT_CHANGED/);
+  await assert.rejects(verifyGovernanceReleaseSnapshot(root, files), {
+    message: 'COMPONENT_RELEASE_SNAPSHOT_CHANGED: receipt-only: artifacts/current/game.apk'
+  });
   assert.deepEqual(origin.qualificationContext, f.context);
 });
 

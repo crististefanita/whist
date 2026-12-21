@@ -5,6 +5,8 @@ import {verifyComponentReuseBinding} from './component-reuse-binding.mjs';
 import {recoveryArtifactRows, readRecoveryArtifacts} from './component-recovery-artifacts.mjs';
 import {componentInputMap, digest, inputFingerprint, safeRelative} from './source-input-identity.mjs';
 export {componentInputMap, digest, inputFingerprint} from './source-input-identity.mjs';
+import {createHash} from 'node:crypto';
+import {createReadStream} from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -340,11 +342,12 @@ export async function verifyGovernanceReleaseSnapshot(project, inputs) {
   const paths = (await inventory(releaseRoot, 'runs')).map(file => 'artifacts/' + file);
   const differences = summarizeListDiff([...inputs.keys()], paths, 'receipt', 'catalog');
   if (differences.length) throw Error('COMPONENT_RELEASE_SNAPSHOT_CHANGED: ' + differences.join(', '));
-  for (const [file, expected] of inputs) {
-    if (digest(await fs.readFile(await regularFile(project, file))) !== expected) {
-      throw Error('COMPONENT_RELEASE_SNAPSHOT_CHANGED: ' + file);
-    }
-  }
+  await mapBounded([...inputs], async ([file, expected]) => {
+    const absolute = await regularFile(project, file);
+    const hash = createHash('sha256');
+    for await (const chunk of createReadStream(absolute, {highWaterMark: 1024 * 1024})) hash.update(chunk);
+    if (hash.digest('hex') !== expected) throw Error('COMPONENT_RELEASE_SNAPSHOT_CHANGED: ' + file);
+  });
 }
 
 async function sourceInventoryProblems(source, inputs) {
@@ -1049,7 +1052,8 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
         return bytes;
       }, origin);
       if (releaseSnapshotRequired(name, origin.sourceSet) && testScope?.catalogued === false) {
-        await verifyGovernanceReleaseSnapshot(project, origin.releaseInputs);
+        await timing.measure('rag.component_binding.governance_catalog',
+          () => verifyGovernanceReleaseSnapshot(project, origin.releaseInputs));
       }
       const scope = componentEvidenceScope(name, releaseSet, origin.sourceSet,
         {androidVersionMetadataOnly: testScope?.androidVersionMetadataOnly === true

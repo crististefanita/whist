@@ -38,3 +38,30 @@ flowchart LR
 - [Recipisa mesei native](evidence/qualification.json)
 - [Verificarea interfeței comune](../../whist-lab-app/atf-card-table-ui/README.md#native-table-verification)
 - [Acceptanța rămasă la consumatori](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere)
+
+<a id="rentz-native-header-autogame"></a>
+
+## Antetul comun și AutoGame în Rentz
+
+APK-ul Rentz 0.36.6 semnat a afișat antetul comun și controlul AutoGame pe Android API 28, la patru locuri, cu profil standard de ecran și text.
+
+```mermaid
+flowchart LR
+    H["Prima mână salvată"] -->|deschide| EN["Masă în engleză"]
+    EN -->|bifează| EC["AutoGame bifat în EN"]
+    EC -->|debifează| EN
+    EN -->|reia în RO| RO["Masă în română"]
+    RO -->|bifează| RC["Joc automat bifat în RO"]
+    RC -->|încheie mâna| S["Revizuirea mâinii încheiate"]
+```
+
+<details>
+<summary><strong>Legendă — controalele afișate și dovezile</strong></summary>
+
+- PNG și XML în EN confirmă bifarea și debifarea, cu Hand 1/32 și Tricks vizibile în antet.
+- RO reia aceeași mână cu Mâna 1/32, Levate și Joc automat. Bifarea se vede în PNG. Următoarea captură XML consemnează încheierea mâinii.
+- Revizuirea mâinii păstrează progresul și contractul, iar controlul dispare. Rămân de calificat debifarea manuală în RO, notificările și comparația costului între buildul din sursă și cel împachetat.
+
+</details>
+
+- [Recipisa antetului și a controlului AutoGame din Rentz](evidence/header-autogame.json)

@@ -169,3 +169,43 @@ Diferențele pe etape scad timpul determinist din timpul LangGraph.
 Ambele perechi au depășit limita de 5%. Verdictul a rămas BLOCKED cu DIFF_SCOPE. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
 
 - [Recipisa costului în ordine inversă și a etapelor](evidence/blocked-reverse-order-cost.json)
+
+<a id="blocked-common-evaluator-variation"></a>
+
+## Variația evaluatorului comun pe BLOCKED
+
+Câte o încălzire integrală în fiecare mod a precedat perechea inversată, controlul direct și repetarea inversă, pe același dosar BLOCKED sigilat și pe o singură gazdă Windows.
+
+```mermaid
+flowchart LR
+    D["Determinist"] -->|lansează| E["Evaluator Node"]
+    L["LangGraph"] -->|lansează| E
+    E -->|leagă dovezile| B["Legarea surselor componentelor"]
+    B -->|verifică catalogul curent| C["Catalogul de guvernanță"]
+```
+
+<details>
+<summary><strong>Legendă — fluxul integral și verificarea catalogului</strong></summary>
+
+- Catalogul are un inventar independent. Maximum patru citiri validează căile și calculează SHA-256 în flux. Prima eroare urmează ordinea recipisei.
+- Timpul catalogului face parte din legarea surselor componentelor. Limita de 5% folosește durata integrală a fluxului.
+- Rulările consecutive în același mod arată variația observată pe această gazdă. Măsurarea păstrează ambele ordini și ambele perechi inverse.
+
+</details>
+
+| Ordinea coordonatorilor | Determinist | LangGraph | Diferență | Catalog D / L | În limita de 5% |
+| --- | ---: | ---: | ---: | ---: | --- |
+| L → D | 192,8 s | 282,9 s | +46,72% | 22,2 s / 15,2 s | Nu |
+| D → L | 136,7 s | 193,2 s | +41,34% | 12,0 s / 6,6 s | Nu |
+| L → D repetată | 115,5 s | 119,0 s | +3,04% | 4,0 s / 2,8 s | Da |
+
+Diferențele în același mod scad timpul primei rulări din timpul celei următoare.
+
+| Mod consecutiv | Diferență integrală | Diferență evaluare | Diferență catalog |
+| --- | ---: | ---: | ---: |
+| Determinist | -56,1 s | -60,0 s | -10,2 s |
+| LangGraph | -74,2 s | -3,2 s | -3,7 s |
+
+O pereche din trei s-a încadrat în limita de 5%. Verdictul a rămas BLOCKED cu DIFF_SCOPE. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
+
+- [Recipisa variației evaluatorului comun și a fluxului integral](evidence/blocked-common-evaluator-variation.json)
