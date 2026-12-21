@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "criterion": "Maven documentation evidence reuse",
+  "class": "atf.tests.governance.suites.AtfCollectionOwnershipComponentTest",
+  "method": "documentationChangesReuseIndependentOriginalReceipts",
+  "selector": "documentation|unchanged|payload",
+  "sourceGitBlobRo": "c3f5ca8eb25854fa7cd4fac8f1b253ad6c3b1539",
+  "baseRefs": {
+    "main": "906822d109e0a4b04aa8b85f6a8d8cda4d008d08",
+    "main_RO": "8f55d891bbf9c71150234d0a913fd9ec64f3a897"
+  },
+  "baseline": {
+    "romanianDeadline": "PT45S",
+    "romanianTimeouts": 2,
+    "priorQualifiedRomanianNodeCases": 27,
+    "priorQualifiedRomanianNodeCaseSeconds": 150.9,
+    "englishMavenMethodSeconds": 231.975
+  },
+  "decision": {
+    "romanianDocumentationDeadline": "PT5M",
+    "otherRomanianOwnershipDeadlines": "PT45S",
+    "coverage": "Full existing selector and assertions",
+    "english": "Same ownership Java source and runner profile"
+  },
+  "validation": {
+    "command": "mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test",
+    "expectedTestCounts": {
+      "main": 8,
+      "main_RO": 7
+    },
+    "rawEvidenceRoot": "C:/work/3/whist/live-temp/maven-reuse-and-todo/maven"
+  }
+}

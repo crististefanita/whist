@@ -15,5 +15,6 @@ Fixture-ul compus inițial atribuia un sigiliu modificat unui cititor fără sig
 | Schimbare de sigiliu fără cititor corespondent | Rulează toate cele șapte grupuri. |
 
 - [Recipisa de calificare](evidence/qualification.json)
+- [Calificarea reutilizării documentației prin Maven](evidence/maven-documentation-reuse.json)
 - [Arhitectura executabilă Whist](../../docs/governance/ATF_ExecutableKnowledge.md)
 - [Matricea executabilă Chess](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md)

@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "criterion": "RAG-21",
+  "status": "PASS_SCOPED",
+  "scope": "Forced Windows termination of an owned publication process while the production journal lock is held, with operator-assisted recovery under the documented PID check. The real coordinator uses matched original Ready and Blocked Whist 0.34.0 dossiers and a persistent isolated transport fixture.",
+  "refs": {
+    "main": "906822d109e0a4b04aa8b85f6a8d8cda4d008d08",
+    "main_RO": "8f55d891bbf9c71150234d0a913fd9ec64f3a897"
+  },
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "node": "v24.24.0"
+  },
+  "originalInputs": {
+    "version": "0.34.0",
+    "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+    "verifiedOriginalFiles": 208,
+    "originalInventorySha256": "a6763392756fee7ad60692fce156697d87c1b9bad543c28ae8062fd858f89c8b",
+    "reportAndJUnitIdentities": 40,
+    "priorStageReceipts": [
+      {
+        "verdict": "40eb0fbaad792445444943060256f75f59b65952989ed4796f4b40da32511ddf",
+        "stage": [
+          "fbc484cda2eaac682056d53d708e2bdbbc8d80a487f371534930111728edee1a",
+          "fa1850121d7388968639f4f56adb22343bd63da517a2e880ac5265e53d09f106",
+          "31fe75b7de5dbfd27b439b91a8d4861c276fe1ea99904f968417e4f4a6bee128"
+        ]
+      },
+      {
+        "verdict": "09afa135c59456dfbfc0ab3b34c4050a09d674d2ddc357c30f2880c05eaa45fc",
+        "stage": [
+          "e5c7259eeb1a976f38fadd5d444ed12201524c7796b3f0ecfdb45f0fdc19e104",
+          "df95845251e0d2d39cfcf619460437b22f91ec1146b48f27272a69ab4fe76666",
+          "cfce5b33e5137ac3ccfdf166c1653eccf93a519cd0e625b32073d504f9d0e9a9"
+        ]
+      }
+    ]
+  },
+  "editions": [
+    {
+      "edition": "main",
+      "blocked": {
+        "status": "BLOCKED",
+        "reason": "GITHUB_QUALIFICATION_MISMATCH",
+        "pid": 10800
+      },
+      "forcedStop": {
+        "pid": 12328,
+        "result": {
+          "code": null,
+          "signal": "SIGKILL"
+        },
+        "initialLockBytes": {
+          "pid": 12328,
+          "startedAtUtc": "2026-12-21T15:19:11.750Z"
+        },
+        "provedActiveBeforeStop": true
+      },
+      "withStaleLock": {
+        "status": "LOCKED",
+        "cause": "GITHUB_JOURNAL_LOCKED",
+        "pid": 12540,
+        "transportCalls": 0
+      },
+      "operator": {
+        "documentedProcedure": "Check recorded PID before removing a stale lock",
+        "pid": 12328,
+        "processState": "ESRCH",
+        "removedOneRelativePath": "forced-stop-01-main/ready/journal/github-publication.json.lock",
+        "pathIdentity": {
+          "device": "787372790",
+          "inode": "7036874418740778"
+        },
+        "sha256": "bcb194f1adc84afa5b6e7f21cdcb7dbddbf03e46f8f90842ec6fa87ef84eaf84",
+        "allOtherFilesRetained": true
+      },
+      "firstRecovery": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 8340
+      },
+      "completedReplay": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 5076
+      },
+      "releaseId": 941,
+      "assetIds": [
+        990,
+        991
+      ],
+      "recoveryReads": 16,
+      "recoveryWrites": 0,
+      "originalEffectCounts": {
+        "createDraft": 1,
+        "upload": 2,
+        "promote": 1
+      },
+      "verifiedRawFiles": [
+        {
+          "path": "forced-stop-01-main/blocked.stdout.log",
+          "bytes": 74,
+          "sha256": "bc884b393b004f6b43751564efc5aef2237767ca69c88267c2c6fbbe29eb5a30"
+        },
+        {
+          "path": "forced-stop-01-main/blocked.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main/ready-cut.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main/ready-cut.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main/ready-retry.stdout.log",
+          "bytes": 50,
+          "sha256": "3106ba7e41fba0c6d9de7782c12da8e8a2c7afe1ce5dbf16c540b617152cd812"
+        },
+        {
+          "path": "forced-stop-01-main/ready-retry.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main/ready-repeat.stdout.log",
+          "bytes": 50,
+          "sha256": "9a2ef08343d731bc8c2101802582ddd5e4c347f54430b82370ff6bd8cfcd6e20"
+        },
+        {
+          "path": "forced-stop-01-main/ready-repeat.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main/ready-locked.stdout.log",
+          "bytes": 64,
+          "sha256": "858ce0affbfef993887e7c9dc4f33684e08b95984b337cc449269da08c3bd9a7"
+        },
+        {
+          "path": "forced-stop-01-main/ready-locked.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main/original-lock.json",
+          "bytes": 56,
+          "sha256": "bcb194f1adc84afa5b6e7f21cdcb7dbddbf03e46f8f90842ec6fa87ef84eaf84"
+        },
+        {
+          "path": "forced-stop-01-main/interruption-state.json",
+          "bytes": 3331,
+          "sha256": "7b338b8305743e90eeb26b887b9f88b33d4cf53b2a9e3622b8b10fee34298a9e"
+        },
+        {
+          "path": "forced-stop-01-main/operator-release.json",
+          "bytes": 413,
+          "sha256": "906e3ab84490e255589e0a087a29e33f57bec32ffbb2daa12c20958ad02c5c8e"
+        },
+        {
+          "path": "forced-stop-01-main/ready/awaiting-promotion-ack.json",
+          "bytes": 66,
+          "sha256": "af55345f23d739d861ac112838621601293acbc9e5a80f986bdc4e25f3c7b9ae"
+        },
+        {
+          "path": "forced-stop-01-main/ready/transport.jsonl",
+          "bytes": 4367,
+          "sha256": "15e647aa4f03964c757d090f2bede7b3919325dfae59d174f26bab8b6de70606"
+        },
+        {
+          "path": "forced-stop-01-main/ready/simulated-service.json",
+          "bytes": 1811,
+          "sha256": "de5074327bc3fe9f24fd88dcdaed83db903e6275b0eb6e850a414fed9be6650e"
+        },
+        {
+          "path": "forced-stop-01-main/ready/journal/github-publication.json",
+          "bytes": 810,
+          "sha256": "6f8305f2331546d6b1926242f971c590fe997df5d1fe9eb3bb1e4d147c07bf96"
+        }
+      ]
+    },
+    {
+      "edition": "main_RO",
+      "blocked": {
+        "status": "BLOCKED",
+        "reason": "GITHUB_QUALIFICATION_MISMATCH",
+        "pid": 8540
+      },
+      "forcedStop": {
+        "pid": 11368,
+        "result": {
+          "code": null,
+          "signal": "SIGKILL"
+        },
+        "initialLockBytes": {
+          "pid": 11368,
+          "startedAtUtc": "2026-12-21T15:19:12.233Z"
+        },
+        "provedActiveBeforeStop": true
+      },
+      "withStaleLock": {
+        "status": "LOCKED",
+        "cause": "GITHUB_JOURNAL_LOCKED",
+        "pid": 1860,
+        "transportCalls": 0
+      },
+      "operator": {
+        "documentedProcedure": "Check recorded PID before removing a stale lock",
+        "pid": 11368,
+        "processState": "ESRCH",
+        "removedOneRelativePath": "forced-stop-01-main_RO/ready/journal/github-publication.json.lock",
+        "pathIdentity": {
+          "device": "787372790",
+          "inode": "7318349395451439"
+        },
+        "sha256": "8d7bea1269fd4e7d0f7190a783e7596015db492f0f7371f1f9ac147cc765c627",
+        "allOtherFilesRetained": true
+      },
+      "firstRecovery": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 8276
+      },
+      "completedReplay": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 3436
+      },
+      "releaseId": 941,
+      "assetIds": [
+        990,
+        991
+      ],
+      "recoveryReads": 16,
+      "recoveryWrites": 0,
+      "originalEffectCounts": {
+        "createDraft": 1,
+        "upload": 2,
+        "promote": 1
+      },
+      "verifiedRawFiles": [
+        {
+          "path": "forced-stop-01-main_RO/blocked.stdout.log",
+          "bytes": 73,
+          "sha256": "9645af2fb6eb1218647adb633ffba23434375f8c3e67cd35ff1451a59fe9609a"
+        },
+        {
+          "path": "forced-stop-01-main_RO/blocked.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready-cut.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready-cut.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready-retry.stdout.log",
+          "bytes": 50,
+          "sha256": "716fe415f1690cd1bb060d1d49032a6ad4547ad4ecc2b54180f97eccb9779c7e"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready-retry.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready-repeat.stdout.log",
+          "bytes": 50,
+          "sha256": "4521d830f8c82a7c1e69f87a5fdcc0b6ad060030de206faf5e60705ec9f9d870"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready-repeat.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready-locked.stdout.log",
+          "bytes": 63,
+          "sha256": "68006fd74fbba0be64906f838ac295e30ec8d218a8fa27a6874db25f640a7c42"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready-locked.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "forced-stop-01-main_RO/original-lock.json",
+          "bytes": 56,
+          "sha256": "8d7bea1269fd4e7d0f7190a783e7596015db492f0f7371f1f9ac147cc765c627"
+        },
+        {
+          "path": "forced-stop-01-main_RO/interruption-state.json",
+          "bytes": 3333,
+          "sha256": "0f90f9e5700a7bd1fef96973b2af0705264c1d3a489715b7804982b5720f2756"
+        },
+        {
+          "path": "forced-stop-01-main_RO/operator-release.json",
+          "bytes": 416,
+          "sha256": "29d1488a4851ee8b9bd442b122a0d92e84f980e3692f60a7bced9e7e6ea9d7ab"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready/awaiting-promotion-ack.json",
+          "bytes": 66,
+          "sha256": "b39d408cff453011961c4348a0fe18baff3f68fb31d68990a3f7394f2eb754bd"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready/transport.jsonl",
+          "bytes": 4367,
+          "sha256": "5546740465da66791f9038abed4084f9a7abbccedbd99fd06370cec9983f0928"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready/simulated-service.json",
+          "bytes": 1811,
+          "sha256": "de5074327bc3fe9f24fd88dcdaed83db903e6275b0eb6e850a414fed9be6650e"
+        },
+        {
+          "path": "forced-stop-01-main_RO/ready/journal/github-publication.json",
+          "bytes": 810,
+          "sha256": "963aae5136b82ada3689d102ba1a3fb3a4bca8377f80e527fea53383a6824559"
+        }
+      ]
+    }
+  ],
+  "sourceBinding": {
+    "productionEntrypoints": [
+      {
+        "file": "atf-tests/tools/publish-github-release.mjs",
+        "main": "fbac38b935d763086e69bb91927d0d638eae1b232b0d0cf16582aa0dee30b0fa",
+        "main_RO": "fbac38b935d763086e69bb91927d0d638eae1b232b0d0cf16582aa0dee30b0fa"
+      },
+      {
+        "file": "atf-tests/tools/github-release-journal.mjs",
+        "main": "d5e29f41a55a3b2b0cbeff37942f69ab42091a717e7443a776826c841f9e1ed1",
+        "main_RO": "d5e29f41a55a3b2b0cbeff37942f69ab42091a717e7443a776826c841f9e1ed1"
+      },
+      {
+        "file": "atf-tests/tools/github-release-api.mjs",
+        "main": "7097b7a2e5aab483fc583b56b0289d3542278c36c623544d6c04c8ae644c8512",
+        "main_RO": "510e963a8e5766ab3a7354f0ed5f5ba7d1829679c41f71b8aae7e682cc0fe52b"
+      }
+    ],
+    "readOnlyOriginalROFiles": 37,
+    "testedComponents": 3
+  },
+  "openAcceptance": [
+    "Other delivery effects",
+    "Additional representative hosts and adoption-cost thresholds"
+  ],
+  "evidence": [
+    {
+      "path": "delivery-retry-probe.mjs",
+      "bytes": 19062,
+      "sha256": "bb4e243cae64c1cdc2362b50ffc0a4f2290962cf4934d634f33083a111a3c216"
+    },
+    {
+      "path": "qualification-main.json",
+      "bytes": 14305,
+      "sha256": "f9eb347632fdd7b15872753cd648f785c89f8cfa1181782264d6bd84f05d6a39"
+    },
+    {
+      "path": "qualification-main_RO.json",
+      "bytes": 14360,
+      "sha256": "6380d40a4f1fc90103425448a51fdb0e444a99e456799c6e2d041a50f98339a3"
+    },
+    {
+      "path": "ro-runtime-binding.json",
+      "bytes": 4391,
+      "sha256": "ffcdf4c4cfebffdc69697e166622d28cce5dd14502fce3ecb2e07f4799dc727d"
+    },
+    {
+      "path": "component-tests.log",
+      "bytes": 391,
+      "sha256": "8842b9d75000f6c2beeff174f317310ceefb7335cf9a7f34a7fb746d0e1cc562"
+    }
+  ]
+}

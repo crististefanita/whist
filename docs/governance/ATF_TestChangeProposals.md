@@ -13,6 +13,15 @@ Registrul cuprinde propunerile active de modificare a testelor protejate. Fiecar
 
 ```yaml
 testChanges:
+  - id: WHIST-DOCUMENTATION-REUSE-DEADLINE-RO
+    status: ACTIVE
+    base: 8f55d891bbf9c71150234d0a913fd9ec64f3a897
+    expires: 2027-01-11
+    reason: Permite executarea completă a contractului de reutilizare a documentației într-un interval propriu măsurat și păstrează aserțiunile și celelalte teste de proprietate.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/suites/AtfCollectionOwnershipComponentTest.java
+      - config/atf-component-reader-seals.json
   - id: WHIST-DEKA-READER-SELECTION-EN
     status: ACTIVE
     base: afaf75b4ca7a0ce8cf41ca5a409b2c127cb10df5

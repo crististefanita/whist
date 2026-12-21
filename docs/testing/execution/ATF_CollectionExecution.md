@@ -434,6 +434,8 @@ flowchart LR
 
 Folosiți `run-component-suites.ps1 -ReuseFrom <rejected-run> -RunRoot <new-external-run>` cu selecțiile `-Groups` necesare, baza Git explicită pentru revizie și căile locale configurate ale uneltelor/cache-ului. `-ResumeFrom` rămâne limitat la snapshot-uri complete identice; editarea documentației cere un snapshot nou. Reutilizarea compilatorului rămâne o decizie independentă, verificată la nivel de octeți.
 
+Testul Maven de proprietate rulează întreaga selecție de documentație, inclusiv cazurile de reutilizare independentă a recipiselor și de refuz. Calificarea consemnează durata și limita de execuție pentru fiecare ediție. [Calificarea reutilizării documentației prin Maven](../../../release/deka-reader-fixture-repair/evidence/maven-documentation-reuse.json)
+
 <a id="launcher-fixtures"></a>
 
 ## Costul și diagnosticele fixture-urilor de lansare

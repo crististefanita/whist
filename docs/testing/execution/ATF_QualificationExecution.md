@@ -274,6 +274,8 @@ Proba de reluare pierde răspunsul după ce transportul acceptă APK-ul. Un proc
 
 După ce transportul acceptă promovarea și pierde confirmarea, procese noi reconciliază aceeași publicare și verifică prin citiri octeții ambelor fișiere. [Reluarea după pierderea confirmării promovării pe Windows](../../../release/rag-promotion-ack-recovery/README.md)
 
+Proba Windows a oprit procesul de livrare după promovarea simulată, cât încă deținea blocarea jurnalului. Un proces nou a refuzat livrarea înainte de a folosi transportul până când operatorul a confirmat terminarea procesului și a eliminat blocarea rămasă în fixture. [Recuperarea asistată după oprirea livrării cu jurnalul blocat](../../../release/rag-journal-lock-recovery/README.md)
+
 <details>
 <summary><strong>Controale — intrări fixate și recuperarea proceselor</strong></summary>
 
