@@ -305,7 +305,7 @@
     "atf-tests/src/test/java/atf/tests/governance/source/workspace/PrimaryBranchGovernanceTest.java": "49da82c1103801e17ab781f292776ea6e8d687dc3f189ca13a7b0dd049cc74ee",
     "atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneGovernanceTest.java": "a037e0e2d753fa4aa1b58d1c303ddba291bb0d4ec518eff7df358b1bb52cb904",
     "atf-tests/src/test/java/atf/tests/governance/source/workspace/WorkspaceHygieneRules.java": "ed7eeb981a88362c9373aee887728cf52f6fefad74358d75b024a486ebfdc338",
-    "atf-tests/src/test/java/atf/tests/governance/suites/AtfCollectionOwnershipComponentTest.java": "cb4fe681847ab061a3d0a564275d568a740fbe7fe20b57637064df95ce9eb849",
+    "atf-tests/src/test/java/atf/tests/governance/suites/AtfCollectionOwnershipComponentTest.java": "b2779bb5b532719fb603bedebeebfff3b0d7ce67976c885769d50128e1752e09",
     "atf-tests/src/test/java/atf/tests/governance/suites/SuiteOwnershipGovernanceTest.java": "00f97f297e4f2ea8f1757bcb8c48a8d853089654b8a6c3995a90bce443f5922c",
     "atf-tests/src/test/java/atf/tests/governance/support/GovernanceProject.java": "fd1727215bbac83624a56ecfe91a3a9045ae612f5b6da31d32f72de8744a8982",
     "atf-tests/src/test/java/atf/tests/governance/support/LauncherCapabilitiesComponentTest.java": "88b7eb2b546bbfef5e0b222a14d6c015218e645484398f8e53b93769d88d462e",
