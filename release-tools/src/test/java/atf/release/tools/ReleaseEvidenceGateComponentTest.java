@@ -20,13 +20,19 @@ class ReleaseEvidenceGateComponentTest {
         Path candidate = Files.createDirectory(scratch.resolve("candidate"));
         byte[] receipt = "component receipt".getBytes(StandardCharsets.UTF_8);
         Files.createDirectories(candidate.resolve("reports"));
-        Files.write(candidate.resolve("reports/component.json"), receipt);
-        Path manifest = writeManifest(candidate, "reports/component.json", receipt.length, sha256(receipt));
+        String[] rows = new String[5];
+        for (int i = 0; i < rows.length; i++) {
+            String relative = "reports/component-" + i;
+            byte[] content = i == 0 ? new byte[128 * 1024 + 1] : receipt;
+            Files.write(candidate.resolve(relative), content);
+            rows[i] = row(relative, content.length, sha256(content));
+        }
+        Path manifest = writeManifest(candidate, rows);
         byte[] original = Files.readAllBytes(manifest);
 
         ReleaseEvidenceGate.Result result = new ReleaseEvidenceGate().verify(candidate, manifest);
 
-        assertEquals(1, result.filesVerified());
+        assertEquals(rows.length, result.filesVerified());
         assertEquals(sha256(original), result.manifestSha256());
         assertArrayEquals(original, Files.readAllBytes(manifest));
     }
@@ -48,9 +54,31 @@ class ReleaseEvidenceGateComponentTest {
                 assertThrows(IllegalArgumentException.class, () -> new ReleaseEvidenceGate().verify(candidate, privateKey)).getMessage());
     }
 
+    @Test void concurrentChecksReportTheFirstManifestFailure(@TempDir Path scratch) throws Exception {
+        Path candidate = Files.createDirectory(scratch.resolve("candidate"));
+        byte[] receipt = new byte[128 * 1024 + 1];
+        String wrongHash = sha256(receipt);
+        receipt[receipt.length - 1] = 1;
+        Files.write(candidate.resolve("first.bin"), receipt);
+        Path manifest = writeManifest(candidate,
+                row("first.bin", receipt.length, wrongHash),
+                row("missing.bin", 1, "0".repeat(64)),
+                row("invalid.bin", -1, "0".repeat(64)));
+
+        assertEquals("RELEASE_EVIDENCE_BYTES_OR_HASH:first.bin",
+                assertThrows(IllegalArgumentException.class, () -> new ReleaseEvidenceGate().verify(candidate, manifest)).getMessage());
+    }
+
     private static Path writeManifest(Path candidate, String path, long bytes, String hash) throws Exception {
-        String json = "{\"integrity\":{\"files\":[{\"path\":\"" + path + "\",\"bytes\":" + bytes
-                + ",\"sha256\":\"" + hash + "\"}]}}";
+        return writeManifest(candidate, row(path, bytes, hash));
+    }
+
+    private static String row(String path, long bytes, String hash) {
+        return "{\"path\":\"" + path + "\",\"bytes\":" + bytes + ",\"sha256\":\"" + hash + "\"}";
+    }
+
+    private static Path writeManifest(Path candidate, String... rows) throws Exception {
+        String json = "{\"integrity\":{\"files\":[" + String.join(",", rows) + "]}}";
         Path manifest = candidate.resolve("release-validation.json");
         Files.writeString(manifest, json);
         return manifest;

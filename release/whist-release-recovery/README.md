@@ -90,3 +90,43 @@ flowchart LR
 - O pereche din două s-a încadrat în limita de 5% pe această gazdă. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
 
 - [Recipisa verificărilor comune pe BLOCKED](evidence/blocked-common-checks.json)
+
+<a id="blocked-admission-evaluation"></a>
+
+## Admiterea și evaluarea BLOCKED
+
+O rulare BLOCKED completă a încălzit dosarul sigilat înainte de cele două perechi măsurate. Ordinea coordonatorilor a fost inversată, cu un director nou la fiecare rulare.
+
+```mermaid
+flowchart LR
+    M["Dosar sigilat"] -->|declară| J["Admitere Java"]
+    J -->|sigilează| A["Dovezi admise"]
+    A -->|furnizează| E["Evaluare Node"]
+    E -->|produce| V["Verdict consultativ"]
+    V -->|transmite| C["Verificare canonică Java"]
+```
+
+<details>
+<summary><strong>Legendă — admiterea și evaluarea</strong></summary>
+
+- Admiterea citește în flux fișierele declarate, cu maximum patru citiri simultane. Validează căile, numără octeții, verifică SHA-256 și raportează erorile în ordinea manifestului.
+- Evaluarea citește în paralel recipisele independente ale componentelor și păstrează legarea la sursă și citările folosite de verdict.
+- Limita de 5% compară duratele integrale măsurate. Încălzirea și etapele individuale au înregistrări proprii.
+
+</details>
+
+| Ordinea coordonatorilor | Determinist | LangGraph | Diferență | În limita de 5% |
+| --- | ---: | ---: | ---: | --- |
+| D → L | 430,5 s | 143,2 s | -66,74% | Da |
+| L → D | 79,4 s | 118,7 s | +49,52% | Nu |
+
+| Pereche și mod | Admiterea dovezilor | Evaluare | Verificarea verdictului |
+| --- | ---: | ---: | ---: |
+| 1 · Determinist | 44,5 s | 242,9 s | 22,7 s |
+| 1 · LangGraph | 26,4 s | 57,5 s | 13,7 s |
+| 2 · Determinist | 12,5 s | 38,2 s | 10,9 s |
+| 2 · LangGraph | 17,3 s | 56,6 s | 21,7 s |
+
+O singură pereche s-a încadrat în limita de 5%. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
+
+- [Recipisa admiterii și evaluării](evidence/blocked-admission-evaluation.json)

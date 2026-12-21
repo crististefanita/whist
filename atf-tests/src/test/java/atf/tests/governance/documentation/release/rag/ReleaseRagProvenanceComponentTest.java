@@ -135,6 +135,18 @@ class ReleaseRagProvenanceComponentTest {
         AuditedAssertions.assertTrue(citation.path("sha256").asText().matches("[0-9a-f]{64}"));
         AuditedAssertions.assertTrue(citation.path("line").asInt() > 0);
         AuditedAssertions.assertEquals("/source", citation.path("jsonPointer").asText());
+
+        String baselineInputs = "artifacts/" + BASELINE + "/reports/apk-inputs.json";
+        List<String> baselineLines = Files.readAllLines(fixture.project().resolve(baselineInputs));
+        int fingerprintLine = java.util.stream.IntStream.range(0, baselineLines.size())
+                .filter(index -> baselineLines.get(index).contains("\"fingerprint\""))
+                .findFirst().orElseThrow() + 1;
+        JsonNode scopeEvidence = findCheck(verdict, "DIFF_SCOPE").path("evidence");
+        int baselineCitationIndex = scopeEvidence.findValuesAsText("path").indexOf(baselineInputs);
+        AuditedAssertions.assertTrue(baselineCitationIndex >= 0, "The diff cites the sealed baseline inventory");
+        JsonNode scopeCitation = scopeEvidence.get(baselineCitationIndex);
+        AuditedAssertions.assertEquals("/fingerprint", scopeCitation.path("jsonPointer").asText());
+        AuditedAssertions.assertEquals(fingerprintLine, scopeCitation.path("line").asInt());
     }
 
     @Test void reportSchemaAdmissionPreservesLegacyHtmlAndRejectsXmlModeMissingModernSchemaAndMixedPaths() throws Exception {
@@ -437,6 +449,10 @@ class ReleaseRagProvenanceComponentTest {
         var valid = evaluateAndRead(fixture);
         AuditedAssertions.assertEquals("PASS", check(valid, "COMPONENT_SOURCE_BINDING"),
                 details(valid, "COMPONENT_SOURCE_BINDING").toString());
+        List<String> attemptEvidence = findCheck(valid, "COMPONENT_SOURCE_BINDING").path("evidence").findValuesAsText("path");
+        AuditedAssertions.assertEquals(List.of("reports/component/source-component-run.json",
+                "reports/component/source-provenance.json", "reports/component/component-reuse.json"),
+                attemptEvidence.subList(1, 4), "Attempt citations keep their receipt order");
 
         Files.writeString(planFile, "\n", java.nio.file.StandardOpenOption.APPEND);
         refreshPayload(fixture.candidate());
@@ -446,6 +462,16 @@ class ReleaseRagProvenanceComponentTest {
         AuditedAssertions.assertTrue(details(altered, "COMPONENT_SOURCE_BINDING").stream()
                 .anyMatch(value -> value.contains("COMPONENT_REUSE_PLAN_CHECKSUM")),
                 "Updating the aggregate payload does not replace the original attempt binding");
+
+        Files.writeString(runFile, "{\"results\":[{\"exitCode\":0,\"exitCode\":1}]}");
+        refreshPayload(fixture.candidate());
+        var duplicate = evaluateAndRead(fixture);
+        AuditedAssertions.assertEquals("BLOCKED", check(duplicate, "COMPONENT_SOURCE_BINDING"));
+        AuditedAssertions.assertTrue(details(duplicate, "COMPONENT_SOURCE_BINDING").contains(
+                "Component attempt: JSON_DUPLICATE_KEY:exitCode"), "Root-only citation indexing still rejects nested duplicate keys");
+        var duplicateEvidence = findCheck(duplicate, "COMPONENT_SOURCE_BINDING").path("evidence").findValuesAsText("path");
+        AuditedAssertions.assertEquals(List.of("release-validation.json"), duplicateEvidence,
+                "A rejected first receipt preserves only the source citation");
     }
 
     @Test void aNewCandidateCannotReuseGovernanceFromADifferentReleaseInventory() throws Exception {

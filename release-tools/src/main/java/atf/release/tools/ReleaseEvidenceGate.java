@@ -9,16 +9,23 @@ import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.Locale;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.regex.Pattern;
 
 /** Independently checks the byte inventory cited by a candidate release manifest. */
 public final class ReleaseEvidenceGate {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Pattern SHA_256 = Pattern.compile("[0-9a-f]{64}");
+    private static final int FILE_READERS = 4;
+    private static final int HASH_BUFFER_BYTES = 64 * 1024;
 
     public Result verify(Path candidateDirectory, Path manifestPath) throws IOException {
         Path root = candidateDirectory.toRealPath();
@@ -30,20 +37,64 @@ public final class ReleaseEvidenceGate {
         if (!inventory.isArray() || inventory.isEmpty()) throw new IllegalArgumentException("RELEASE_EVIDENCE_INVENTORY_MISSING");
 
         Set<String> seen = new HashSet<>();
-        for (JsonNode row : inventory) {
-            String relative = requiredText(row, "path");
-            long expectedBytes = requiredLong(row, "bytes");
-            String expectedHash = requiredText(row, "sha256");
-            if (!SHA_256.matcher(expectedHash).matches() || expectedBytes < 0 || !seen.add(relative)) {
-                throw new IllegalArgumentException("RELEASE_EVIDENCE_RECEIPT_INVALID");
+        Deque<Future<Void>> pending = new ArrayDeque<>();
+        try (var readers = Executors.newFixedThreadPool(Math.min(FILE_READERS, inventory.size()))) {
+            for (JsonNode row : inventory) {
+                if (pending.size() == FILE_READERS) await(pending.removeFirst());
+                String relative;
+                long expectedBytes;
+                String expectedHash;
+                try {
+                    relative = requiredText(row, "path");
+                    expectedBytes = requiredLong(row, "bytes");
+                    expectedHash = requiredText(row, "sha256");
+                    if (!SHA_256.matcher(expectedHash).matches() || expectedBytes < 0 || !seen.add(relative)) {
+                        throw new IllegalArgumentException("RELEASE_EVIDENCE_RECEIPT_INVALID");
+                    }
+                } catch (IllegalArgumentException invalid) {
+                    // Report any earlier file failure before this manifest row's failure.
+                    while (!pending.isEmpty()) await(pending.removeFirst());
+                    throw invalid;
+                }
+                pending.addLast(readers.submit(() -> {
+                    verifyFile(root, relative, expectedBytes, expectedHash);
+                    return null;
+                }));
             }
-            Path file = resolveFile(root, safeRelative(relative));
-            byte[] bytes = Files.readAllBytes(file);
-            if (bytes.length != expectedBytes || !sha256(bytes).equals(expectedHash)) {
-                throw new IllegalArgumentException("RELEASE_EVIDENCE_BYTES_OR_HASH:" + relative);
+            while (!pending.isEmpty()) await(pending.removeFirst());
+        }
+        return new Result(seen.size(), HexFormat.of().formatHex(newSha256().digest(manifestBytes)));
+    }
+
+    private static void verifyFile(Path root, String relative, long expectedBytes, String expectedHash) throws IOException {
+        Path file = resolveFile(root, safeRelative(relative));
+        MessageDigest hash = newSha256();
+        long bytes = 0;
+        byte[] buffer = new byte[HASH_BUFFER_BYTES];
+        try (var input = Files.newInputStream(file)) {
+            for (int count; (count = input.read(buffer)) != -1;) {
+                bytes += count;
+                hash.update(buffer, 0, count);
             }
         }
-        return new Result(seen.size(), sha256(manifestBytes));
+        if (bytes != expectedBytes || !HexFormat.of().formatHex(hash.digest()).equals(expectedHash)) {
+            throw new IllegalArgumentException("RELEASE_EVIDENCE_BYTES_OR_HASH:" + relative);
+        }
+    }
+
+    private static void await(Future<Void> check) throws IOException {
+        try {
+            check.get();
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IOException("RELEASE_EVIDENCE_CHECK_INTERRUPTED", interrupted);
+        } catch (ExecutionException failed) {
+            Throwable cause = failed.getCause();
+            if (cause instanceof IOException io) throw io;
+            if (cause instanceof RuntimeException runtime) throw runtime;
+            if (cause instanceof Error error) throw error;
+            throw new IOException(cause);
+        }
     }
 
     private static String requiredText(JsonNode row, String property) {
@@ -90,9 +141,9 @@ public final class ReleaseEvidenceGate {
         return normalized;
     }
 
-    private static String sha256(byte[] bytes) {
+    private static MessageDigest newSha256() {
         try {
-            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+            return MessageDigest.getInstance("SHA-256");
         } catch (NoSuchAlgorithmException impossible) {
             throw new IllegalStateException("SHA-256 unavailable", impossible);
         }

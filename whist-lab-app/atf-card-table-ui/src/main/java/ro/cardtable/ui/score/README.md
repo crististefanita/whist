@@ -45,6 +45,12 @@ Creați conținutul dintr-un snapshot confirmat, furnizați un callback bazat pe
 
 [Frontiera modulului și împachetare](../../../../../../../README.md) · [Strategia de componente](../../../../../../../../../docs/testing/README.md)
 
+<a id="rentz-native-history"></a>
+
+### Acceptanța istoricului nativ Rentz
+
+- APK-ul Rentz semnat verifică etichetele Δ și Σ, detaliile rândului și redeschiderea la același punct confirmat. [Dovezile istoricului nativ](../../../../../../../../../release/rentz-native-score-history/README.md)
+
 ## Tipografia acțiunilor de rezultat
 
 Acțiunile scorului au roluri comune dedicate: acțiunile principale folosesc 24 de unități logice, iar cele secundare 21, cu 50% peste rolurile vechi 16/14. Android consumă sp, iar Web rem; mărirea accesibilă se aplică o singură dată.
