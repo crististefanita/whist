@@ -2,7 +2,7 @@
 
 ## Overview
 
-The publication logic from both Whist editions ran against a persistent simulated transport on Windows. The ready and blocked dossiers were the original sealed 0.34.0 evidence.
+The publication logic from both Whist editions ran against a persistent simulated transport on Windows. The ready and blocked dossiers came from the original sealed 0.34.0 evidence.
 
 ## Evidence
 

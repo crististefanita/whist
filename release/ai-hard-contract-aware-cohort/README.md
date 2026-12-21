@@ -2,7 +2,7 @@
 
 ## Overview
 
-The production JVM compared Hard and Normal on the same deals and focal seat against a contract-aware opponent. Twelve frozen development schedules covered all four seats, for 48 paired games and 96 completed matches.
+The production JVM compared Hard and Normal on the same deals and focal seat against a contract-aware opponent. Twelve seeds fixed before the development run covered all four seats, for 48 paired games and 96 completed matches.
 
 ## Evidence
 
