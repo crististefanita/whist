@@ -270,6 +270,8 @@ node $Recovery @RagInputs --resume --publish-completion
 
 After a completed replay, `--publish-completion` publishes `completed-replay.json` atomically. Repeating the request verifies the existing receipt and preserves its bytes. A different receipt blocks recovery. [Windows completion handoff qualification](../../../release/rag-completion-handoff-recovery/README.md)
 
+The upload recovery probe loses the response after the transport accepts the APK. A new Node process reuses the accepted APK and completes the checksum upload and simulated promotion. [APK upload recovery on Windows](../../../release/rag-apk-upload-recovery/README.md)
+
 <details>
 <summary><strong>Controls — pinned inputs and process recovery</strong></summary>
 

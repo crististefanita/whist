@@ -29,7 +29,7 @@ The comparison covers 13 ATF repositories available locally. It uses the local r
 | `atf_j1` [`816d18d3`](https://github.com/crististefanita/atf_j1/blob/816d18d30d35f67820ec8022676e10acd39babfd/atf-test-auto-ex/docs/execution/README.md) | 4 | 4 | 3 | 2 | 4 | 3 | 20/30 | AutoEx and Shop own separate selectors and visible evidence. Repository-wide contextual selection remains mostly a reader workflow. |
 | `atf_j2` [`6d22f649`](https://github.com/crististefanita/atf_j2/blob/6d22f6496de6bce87e6788a7161cec5ddbc5e04a/atf-test-eventuate/README.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Eventuate, JDBC and publication have explicit owners and test routes. The retrieval pilot is bounded to captured mock evidence. |
 | `atf_j3` [`94639657`](https://github.com/crististefanita/atf_j3/blob/9463965793cacf17dfa4a4e8230ae157e18dc8e2/docs/assessment/ATF_Speech_Rag_Review.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Speech review checks admitted citations and separates transcription proof from platform delivery. Cross-route selection remains bounded. |
-| `atf_j4` [`1cece5a7`](https://github.com/crististefanita/whist/blob/1cece5a7d763169b8c7914b87f85eaf5c70b64cb/config/README.md) | 4 | 4 | 4 | 3 | 5 | 3 | 23/30 | Source owners, selectors and published dossiers bind claims to files and reports. Semantic owner routing is explicitly mapped for a limited set of mechanisms. |
+| `atf_j4` [`1cece5a7`](https://github.com/crististefanita/whist/blob/1cece5a7d763169b8c7914b87f85eaf5c70b64cb/config/README.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Source owners, selectors and published dossiers bind claims to files and reports. Semantic owner routing is explicitly mapped for a limited set of mechanisms. |
 | `atf_j5` [`8d6f8b0b`](https://github.com/crististefanita/rentz/blob/8d6f8b0b981747c9de4843669fc5f671b0025224/docs/rentz/verification/ATF_TestMatrix.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | The Rentz matrix separates engine, adapters and delivery. The evidence review pilot and shared browser package still have their own adoption scope. |
 | `atf_j6` [`f5cace3d`](https://github.com/crististefanita/atf_j6/blob/f5cace3d9e9bb43a800d984a6e84243507a0f52d/docs/governance/README.md) | 3 | 3 | 3 | 2 | 4 | 3 | 18/30 | Hold’em has factual documentation checks and an APK receipt. Choosing proofs across engine, browser and publication is largely manual. |
 | `atf_j7` [`b7e02dc7`](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md) | 4 | 4 | 4 | 3 | 5 | 4 | 24/30 | Chess binds producer ownership to exact selectors and proof boundaries. The test matrix and owner navigation provide a strong route for contextual discovery. |
@@ -46,7 +46,7 @@ Four Maven owners, nine Gradle owners and one launcher owner are scored separate
 | [atf-validation](../../atf-validation/README.md) | 4 | 5 | 4 | 3 | 4 | 4 | 24/30 | JSON clauses lead to exact cases. AI grounding and comparison still need equally direct entries. |
 | [atf-test-android](../../atf-test-android/README.md) | 4 | 4 | 4 | 3 | 5 | 3 | 23/30 | Admission, cleanup and evidence handoff cross the native module and the root scripts. |
 | [release-tools](../../release-tools/README.md) | 4 | 4 | 5 | 3 | 5 | 3 | 24/30 | Several launcher generations and dossiers make the recovery entry depend on the exact delivery stage. |
-| [atf-tests](../../atf-tests/README.md) | 4 | 3 | 4 | 3 | 5 | 3 | 22/30 | Collections are explicit. The first entry routes reporting more directly than some other audit roles. |
+| [atf-tests](../../atf-tests/README.md) | 4 | 3 | 4 | 3 | 4 | 3 | 21/30 | Collections are explicit. The first entry routes reporting more directly than some other audit roles. |
 | [scripts](../../scripts/README.md) | 4 | 3 | 4 | 3 | 4 | 3 | 21/30 | Launchers declare their scope. Several recovery and evidence contracts still need assembly from separate guides. |
 | [app](../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md) | 4 | 4 | 4 | 3 | 5 | 3 | 23/30 | The app owns native orchestration. Widget evidence still depends on the admitted signed artifact and the relevant native flow. |
 | [game-core](../../whist-lab-app/game-core/README.md) | 4 | 5 | 4 | 3 | 5 | 4 | 25/30 | Rules and legal moves can be verified in focused suites. Rule-specific routes can bring the retained examples closer to their owner. |
@@ -68,6 +68,8 @@ Four Maven owners, nine Gradle owners and one launcher owner are scored separate
 | [atf-governance-kit](../../lib/README.Governance.md) `1.0.0-g20` | 4 | 4 | 5 | 3 | 5 | 4 | 25/30 |
 
 ## Chess calibration and parallel improvements
+
+On Windows, the ownership spot check passed 52 cases and found one stale reader fixture. The conservative selector used all seven groups for the reader without a seal. A second control with a sealed reader selected the three expected groups. The fixture alignment remains open.
 
 Chess makes the path from the source owner to the exact selector visible in one matrix. The prerequisites and retained report scope are part of the same route. [Chess executable test matrix](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md)
 
