@@ -307,6 +307,7 @@ flowchart LR
 
 | Interruption boundary | Verified recovery |
 | --- | --- |
+| Draft created, acknowledgement lost | Find the existing draft in the authenticated release inventory, record its original ID and finish the pending uploads. [Draft creation recovery](../../../release/rag-draft-ack-recovery/README.md) |
 | APK accepted | Reuse the accepted APK, upload the sidecar and promote the draft. [APK upload recovery](../../../release/rag-apk-upload-recovery/README.md) |
 | Checksum sidecar accepted | Reuse the matching sidecar and finish promotion without sending it again. [Checksum upload recovery](../../../release/rag-checksum-upload-recovery/README.md) |
 | Draft promoted | Read back the accepted release and both matching assets. [Promotion acknowledgement recovery](../../../release/rag-promotion-ack-recovery/README.md) |

@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "criterion": "RAG-21",
+  "status": "PASS_SCOPED",
+  "scope": "Lost response after accepted draft creation and before either upload. Separate Windows Node processes used the real coordinator, sealed Whist 0.34.0 ready and blocked dossiers, and a persistent local simulated transport. A restart recovered the original draft from the second authenticated release inventory page.",
+  "refs": {
+    "main": "7a6dd8ce6e37615d5dbcc2c1360b7ceb87c544d9",
+    "main_RO": "4bcdedcb59d33994af81572d2593596504dbc538"
+  },
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "node": "v24.24.0"
+  },
+  "originalInputs": {
+    "version": "0.34.0",
+    "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+    "verifiedOriginalFiles": 208,
+    "originalInventorySha256": "a6763392756fee7ad60692fce156697d87c1b9bad543c28ae8062fd858f89c8b",
+    "reportAndJUnitIdentities": 40,
+    "priorStageReceipts": [
+      {
+        "verdict": "40eb0fbaad792445444943060256f75f59b65952989ed4796f4b40da32511ddf",
+        "stage": [
+          "fbc484cda2eaac682056d53d708e2bdbbc8d80a487f371534930111728edee1a",
+          "fa1850121d7388968639f4f56adb22343bd63da517a2e880ac5265e53d09f106",
+          "31fe75b7de5dbfd27b439b91a8d4861c276fe1ea99904f968417e4f4a6bee128"
+        ]
+      },
+      {
+        "verdict": "09afa135c59456dfbfc0ab3b34c4050a09d674d2ddc357c30f2880c05eaa45fc",
+        "stage": [
+          "e5c7259eeb1a976f38fadd5d444ed12201524c7796b3f0ecfdb45f0fdc19e104",
+          "df95845251e0d2d39cfcf619460437b22f91ec1146b48f27272a69ab4fe76666",
+          "cfce5b33e5137ac3ccfdf166c1653eccf93a519cd0e625b32073d504f9d0e9a9"
+        ]
+      }
+    ]
+  },
+  "editions": [
+    {
+      "edition": "main",
+      "blocked": {
+        "status": "BLOCKED",
+        "reason": "GITHUB_QUALIFICATION_MISMATCH",
+        "pid": 8396
+      },
+      "interrupted": {
+        "status": "INTERRUPTED",
+        "cause": "GITHUB_TRANSPORT",
+        "pid": 9352
+      },
+      "checkpoint": {
+        "createPending": true,
+        "localReleaseId": null,
+        "uploadPending": null,
+        "acceptedDraftId": 941,
+        "tag": "v0.34.0",
+        "candidateMarker": "<!-- atf-publication:3be9f05dcd9f28d5de17cf834221292901a5e5be9fcc187c19baa486dfb40bdc -->",
+        "acceptedAssetCount": 0
+      },
+      "resumed": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 2748
+      },
+      "repeated": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 9104
+      },
+      "releaseId": 941,
+      "assets": [
+        {
+          "id": 990,
+          "name": "WhistLab-0.34.0.apk",
+          "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae"
+        },
+        {
+          "id": 991,
+          "name": "WhistLab-0.34.0.apk.sha256",
+          "sha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a"
+        }
+      ],
+      "verifiedBothAssetsBeforePromotion": true,
+      "recovery": {
+        "reads": 19,
+        "writes": {
+          "createDraft": 0,
+          "upload": 2,
+          "promote": 1
+        },
+        "authenticatedInventoryPages": [
+          1,
+          2
+        ],
+        "originalDraftFoundOnPage": 2
+      },
+      "replay": {
+        "reads": 8,
+        "writes": 0
+      },
+      "componentTests": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "evidence": {
+          "path": "component-tests-verified-main.log",
+          "bytes": 992,
+          "sha256": "34c8909cd64b9ccbb1fe37109f7e618dd3dea8f0db46faeb0d6b94c0fcd3d44e"
+        }
+      },
+      "rawEvidence": [
+        {
+          "path": "draft-response-recovery-main/blocked.stdout.log",
+          "bytes": 73,
+          "sha256": "f5efd8982837d7500742a79bd210cf29a8e8905aa419cfd0309dabe8df7e0271"
+        },
+        {
+          "path": "draft-response-recovery-main/blocked.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "draft-response-recovery-main/ready-cut.stdout.log",
+          "bytes": 63,
+          "sha256": "fee84714ea5bba8ee6e2856c9744d0e28cfc7465d7eb51da45935c8fff78635b"
+        },
+        {
+          "path": "draft-response-recovery-main/ready-cut.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "draft-response-recovery-main/ready-retry.stdout.log",
+          "bytes": 50,
+          "sha256": "c032b138a3ef331f6eeeeb19c2b5060356841afd0e5b65f651b6170cce81028a"
+        },
+        {
+          "path": "draft-response-recovery-main/ready-retry.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "draft-response-recovery-main/ready-repeat.stdout.log",
+          "bytes": 50,
+          "sha256": "0256b9fa4c6d0c077e7f16ad6c251edc0b16aa749ce49b44cf239c1477e10ea0"
+        },
+        {
+          "path": "draft-response-recovery-main/ready-repeat.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "draft-response-recovery-main/interruption-state.json",
+          "bytes": 2040,
+          "sha256": "a57faca0452bf028fb7b421eb7101adc2d813ff5c844acc81a114cf6a25a4de0"
+        },
+        {
+          "path": "draft-response-recovery-main/ready/transport.jsonl",
+          "bytes": 5224,
+          "sha256": "3aaac1faa2e3a9ff881af9bf6494a9671363610ec17864836004affe3ab9bb95"
+        },
+        {
+          "path": "draft-response-recovery-main/ready/simulated-service.json",
+          "bytes": 1811,
+          "sha256": "de5074327bc3fe9f24fd88dcdaed83db903e6275b0eb6e850a414fed9be6650e"
+        },
+        {
+          "path": "draft-response-recovery-main/ready/journal/github-publication.json",
+          "bytes": 810,
+          "sha256": "15451121181022e1973cc57a910776194c6a3156a3aabeb0fd7615883f28bdbd"
+        }
+      ]
+    },
+    {
+      "edition": "main_RO",
+      "blocked": {
+        "status": "BLOCKED",
+        "reason": "GITHUB_QUALIFICATION_MISMATCH",
+        "pid": 5276
+      },
+      "interrupted": {
+        "status": "INTERRUPTED",
+        "cause": "GITHUB_TRANSPORT",
+        "pid": 10824
+      },
+      "checkpoint": {
+        "createPending": true,
+        "localReleaseId": null,
+        "uploadPending": null,
+        "acceptedDraftId": 941,
+        "tag": "v0.34.0",
+        "candidateMarker": "<!-- atf-publication:3be9f05dcd9f28d5de17cf834221292901a5e5be9fcc187c19baa486dfb40bdc -->",
+        "acceptedAssetCount": 0
+      },
+      "resumed": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 9228
+      },
+      "repeated": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 11864
+      },
+      "releaseId": 941,
+      "assets": [
+        {
+          "id": 990,
+          "name": "WhistLab-0.34.0.apk",
+          "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae"
+        },
+        {
+          "id": 991,
+          "name": "WhistLab-0.34.0.apk.sha256",
+          "sha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a"
+        }
+      ],
+      "verifiedBothAssetsBeforePromotion": true,
+      "recovery": {
+        "reads": 19,
+        "writes": {
+          "createDraft": 0,
+          "upload": 2,
+          "promote": 1
+        },
+        "authenticatedInventoryPages": [
+          1,
+          2
+        ],
+        "originalDraftFoundOnPage": 2
+      },
+      "replay": {
+        "reads": 8,
+        "writes": 0
+      },
+      "componentTests": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "evidence": {
+          "path": "component-tests-verified-main_RO.log",
+          "bytes": 993,
+          "sha256": "abaa3e5181a220f0418f0d5fb7b7de843e17937004f3bbc544e4a209cd9d2c16"
+        }
+      },
+      "rawEvidence": [
+        {
+          "path": "draft-response-recovery-main_RO/blocked.stdout.log",
+          "bytes": 73,
+          "sha256": "7dada4501817280bc7387df94f5cd6fe1ff1eab1ac181c5d51c996e583eda7cf"
+        },
+        {
+          "path": "draft-response-recovery-main_RO/blocked.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "draft-response-recovery-main_RO/ready-cut.stdout.log",
+          "bytes": 64,
+          "sha256": "10aba1f92762edb063e12571029fc172d7fb9ee31002931d568f7e7e17ee3f8e"
+        },
+        {
+          "path": "draft-response-recovery-main_RO/ready-cut.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "draft-response-recovery-main_RO/ready-retry.stdout.log",
+          "bytes": 50,
+          "sha256": "bcf5ae6352fb1f50a1baec8e9038c8077fec668b21743102cfa9e8cf323f6db1"
+        },
+        {
+          "path": "draft-response-recovery-main_RO/ready-retry.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "draft-response-recovery-main_RO/ready-repeat.stdout.log",
+          "bytes": 51,
+          "sha256": "8164b5353dc4aa17af7818326699318643fdb1f97cb72c5ed2e4ec5d9ac0d304"
+        },
+        {
+          "path": "draft-response-recovery-main_RO/ready-repeat.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "draft-response-recovery-main_RO/interruption-state.json",
+          "bytes": 2041,
+          "sha256": "a98f71c7926fdd4f4f2cd95a9d300a25f793f56363007ff9313e82972a4c6d30"
+        },
+        {
+          "path": "draft-response-recovery-main_RO/ready/transport.jsonl",
+          "bytes": 5241,
+          "sha256": "aa3e278f836ebc79004af270eb74654af709f6cab68900aadc24dbbc7e21a355"
+        },
+        {
+          "path": "draft-response-recovery-main_RO/ready/simulated-service.json",
+          "bytes": 1811,
+          "sha256": "de5074327bc3fe9f24fd88dcdaed83db903e6275b0eb6e850a414fed9be6650e"
+        },
+        {
+          "path": "draft-response-recovery-main_RO/ready/journal/github-publication.json",
+          "bytes": 810,
+          "sha256": "2dd0191d96f4d955f75e1bd6a0838fdb545266fdf5626adb5a971ba42620b04c"
+        }
+      ]
+    }
+  ],
+  "sourceBinding": {
+    "fileCountPerEdition": 38,
+    "evidence": {
+      "path": "source-binding.json",
+      "bytes": 9226,
+      "sha256": "30f82db596a57afde70c20e4b92d0ffe6d7c44c07358303d8c91a8525fd515f1"
+    }
+  },
+  "openAcceptance": [
+    "Recovery and identity parity on additional representative hosts across the interruption matrix.",
+    "Representative-host recovery, input-admission and stage-execution costs against production adoption thresholds."
+  ],
+  "evidence": [
+    {
+      "path": "bind-exact-runtime.mjs",
+      "bytes": 2727,
+      "sha256": "2d519f3364eedd1e1bd7a942b6a552092aa498e6e33b343c2668a6216237d5e7"
+    },
+    {
+      "path": "delivery-retry-probe.mjs",
+      "bytes": 18516,
+      "sha256": "76bce1a38a900b09694c079dc90941361cceea2540d4fc45e65232ebf56200a9"
+    },
+    {
+      "path": "no-network.mjs",
+      "bytes": 87,
+      "sha256": "fa18b069b134ed9859eba9664d0608a7b82af7c1ed78e542b1a525584a694e15"
+    },
+    {
+      "path": "qualification-main.json",
+      "bytes": 18236,
+      "sha256": "fbe227f05215d8efacef9ce171b461a1293023e32cb577449d5a3c5a064c0522"
+    },
+    {
+      "path": "qualification-main_RO.json",
+      "bytes": 18278,
+      "sha256": "59439fe71e55948bbb240b77196518337adb140db64849b21d74683be253e04e"
+    },
+    {
+      "path": "component-tests-verified-main.log",
+      "bytes": 992,
+      "sha256": "34c8909cd64b9ccbb1fe37109f7e618dd3dea8f0db46faeb0d6b94c0fcd3d44e"
+    },
+    {
+      "path": "component-tests-verified-main_RO.log",
+      "bytes": 993,
+      "sha256": "abaa3e5181a220f0418f0d5fb7b7de843e17937004f3bbc544e4a209cd9d2c16"
+    }
+  ]
+}

@@ -13,7 +13,5 @@ The publication logic from both Whist editions ran in separate Node processes on
 | Two fresh-process resumptions | Both reconciled the same release ID and the original APK and checksum sidecar bytes. They issued only GET requests, with zero duplicate writes. |
 | Original evidence | The 208 original proof files and the existing receipts retained their original checksums. |
 
-Other delivery interruptions, forced termination while the journal lock is held, and recovery and adoption thresholds on representative hosts remain open.
-
 - [Qualification receipt](evidence/qualification.json)
-- [Qualification and recovery](../../docs/testing/execution/ATF_QualificationExecution.md)
+- [Qualification and recovery](../../docs/testing/execution/ATF_QualificationExecution.md#delivery-interruption-evidence)

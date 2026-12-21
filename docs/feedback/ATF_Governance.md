@@ -23,10 +23,10 @@ Track the remaining distribution and orchestration acceptance. See the [governan
 ## LangGraph shadow pilot
 
 - **RAG-21 · P2 · 84/100.** Qualify interruption boundaries and production adoption thresholds on representative hosts.
-- Apply the acceptance matrix to the remaining delivery stages. [Execution flows](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
+- Use the qualified interruption matrix to reproduce the delivery recovery checks. [Execution flows](../testing/execution/ATF_QualificationExecution.md#orchestration-and-the-langgraph-adoption-gate)
 
 | To close | Acceptance evidence |
 | --- | --- |
-| Coverage | Qualify the remaining delivery interruptions with matched ready and blocked dossiers in separate processes, starting with lost acknowledgement after draft creation. Recheck recovery on other representative hosts. |
+| Coverage | Repeat separate-process delivery recovery with matched ready and blocked dossiers on other representative hosts. |
 | Identity and parity | Corroborate original report and JUnit identities, verdict agreement, and zero repeated dispatches of accepted stages or duplicate side effects on the remaining matrix. |
 | Performance | Measure input admission and stage execution separately on representative hosts. Meet the [adoption thresholds](../testing/execution/ATF_QualificationExecution.md#adoption-criteria). |

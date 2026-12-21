@@ -16,6 +16,4 @@
 | Completed replay | Issued eight reads and zero writes. |
 | Original evidence | The 208 proof files and previous receipts retained their original hashes. |
 
-Separate-process qualification of lost draft-creation acknowledgement and adoption on representative hosts remains open.
-
 - [Qualification receipt](evidence/qualification.json)
