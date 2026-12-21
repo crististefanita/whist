@@ -251,6 +251,29 @@ export async function readApkArtifact(root, release) {
     sidecar: {path: sidecarPath, bytes: sidecar.length, sha256: digest(sidecar)}};
 }
 
+async function mapBounded(items, mapper) {
+  const values = new Array(items.length);
+  let next = 0;
+  let failureIndex = items.length, failure;
+  async function worker() {
+    while (next < failureIndex) {
+      const index = next++;
+      try {
+        values[index] = await mapper(items[index], index);
+      } catch (error) {
+        if (index < failureIndex) {
+          failureIndex = index;
+          failure = error;
+        }
+      }
+    }
+  }
+  // Drain active checks and keep the first failure in input order.
+  await Promise.all(Array.from({length: Math.min(4, items.length)}, () => worker()));
+  if (failureIndex !== items.length) throw failure;
+  return values;
+}
+
 async function inventory(root, ignoredDirectory) {
   const found = [];
   async function visit(directory) {
@@ -652,10 +675,10 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
             || !Number.isSafeInteger(item.bytes) || item.bytes < 0) throw Error('INVALID_RECEIPT_ENTRY:' + relative);
         declared.set(relative, item);
       }
-      for (const [relative, item] of declared) {
+      await mapBounded([...declared], async ([relative, item]) => {
         const file = await regularFile(candidate, relative), bytes = await fs.readFile(file);
         if (bytes.length !== item.bytes || digest(bytes) !== item.sha256) throw Error('PAYLOAD_MISMATCH:' + relative);
-      }
+      });
       const actual = await inventory(candidate);
       const expected = ['release-validation.json', ...declared.keys()].sort();
       payloadOkay = actual.length === expected.length && actual.every((name, index) => name === expected[index]);
@@ -692,18 +715,23 @@ export async function evaluateRelease({projectRoot, candidateDir, sourceRoot, pl
     if (!HASH.test(manifest.source?.workingTreeFingerprint ?? '') || fingerprint !== inputDoc.value.fingerprint
         || fingerprint !== manifest.source.workingTreeFingerprint) sourceProblems.push('The calculated fingerprint differs from the input manifest or release fingerprint.');
     const seen = new Set();
-    for (const row of Array.isArray(rows) ? rows : []) {
+    const sourceChecks = rows.map(row => {
       let relative;
       try { relative = safeRelative(row.path); }
-      catch (error) { sourceProblems.push(error.message); continue; }
-      if (seen.has(relative)) { sourceProblems.push(`Duplicate source-manifest entry: ${relative}`); continue; }
+      catch (error) { return {problem: error.message}; }
+      if (seen.has(relative)) return {problem: `Duplicate source-manifest entry: ${relative}`};
       seen.add(relative);
-      if (!HASH.test(row.sha256 ?? '')) { sourceProblems.push(`Invalid SHA-256 in source manifest: ${relative}`); continue; }
+      if (!HASH.test(row.sha256 ?? '')) return {problem: `Invalid SHA-256 in source manifest: ${relative}`};
+      return {relative, sha256: row.sha256};
+    });
+    const fileProblems = await mapBounded(sourceChecks, async ({relative, sha256, problem}) => {
+      if (problem !== undefined) return problem;
       try {
         const file = await regularFile(source, relative), actualHash = digest(await fs.readFile(file));
-        if (actualHash !== row.sha256) sourceProblems.push(`Hash mismatch for ${relative}: manifest=${row.sha256}, source=${actualHash}`);
-      } catch (error) { sourceProblems.push(`Missing or inaccessible source ${relative}: ${error.message}`); }
-    }
+        if (actualHash !== sha256) return `Hash mismatch for ${relative}: manifest=${sha256}, source=${actualHash}`;
+      } catch (error) { return `Missing or inaccessible source ${relative}: ${error.message}`; }
+    });
+    for (const problem of fileProblems) if (problem !== undefined) sourceProblems.push(problem);
     sourceProblems.push(...await sourceInventoryProblems(source, componentInputMap(rows)));
     sourceOkay = sourceProblems.length === 0;
   } catch (error) { sourceOkay = false; sourceProblems.push(`The source manifest cannot be read: ${error.message}`); }

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "UIX04 Rentz native standard-profile table order and one legal move exactly once",
+  "feedbackRefs": {
+    "main": "415ea6d00570135c766b8ac975e224f740b3ba63",
+    "main_RO": "36e2286a3d07f84c9752792dad0d78ecaeb50376"
+  },
+  "input": {
+    "profile": {
+      "androidApi": 28,
+      "display": "1080x1920@440",
+      "fontScale": "standard",
+      "playerProfile": "fresh disposable user",
+      "package": "ro.rentzlab.app",
+      "release": "0.36.6",
+      "pinnedUi": "ro.cardtable:card-table-ui:0.3"
+    },
+    "autoPlay": false,
+    "language": "EN",
+    "players": 4,
+    "opponentLevel": "Hard",
+    "app": {
+      "releaseTag": "v0.36.6",
+      "sourceCommit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+      "manifestCommit": "8d6f8b0b981747c9de4843669fc5f671b0025224",
+      "manifestBlob": "9dfd25b7b92a10520b9b3593a02dfea75878a90e",
+      "bytes": 970198,
+      "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+      "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829",
+      "pinnedAar": {
+        "coordinate": "ro.cardtable:card-table-ui:0.3",
+        "sourceBlob": "a2c669804c167254c70258712189e86077daec83",
+        "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4"
+      }
+    }
+  },
+  "result": {
+    "seatOrder": [
+      "You",
+      "Ion",
+      "Luca",
+      "Lia"
+    ],
+    "anchors": [
+      "bottom",
+      "left",
+      "top",
+      "right"
+    ],
+    "hand": "1/32",
+    "contract": "Tricks",
+    "selectedCard": "9S",
+    "handCounts": [
+      8,
+      7,
+      7
+    ],
+    "immediateTable": [
+      "9S"
+    ],
+    "nextActor": "Ion",
+    "legalMoveInputCount": 1,
+    "laterTapCount": 0,
+    "ownerRestoration": "PASS",
+    "hierarchy": [
+      {
+        "screen": "screen-08",
+        "status": "UNAVAILABLE",
+        "diagnostic": "ERROR: null root node returned by UiTestAutomationBridge.",
+        "evidence": {
+          "path": "rag21-blocked-and-todo/secondary/native-uix04/screen-08-hierarchy.log",
+          "bytes": 59,
+          "sha256": "03df3acbb061e8724961b6980f150d801858d9c4d9a3fa1f832afe3a6ff5c228"
+        }
+      },
+      {
+        "screen": "screen-10",
+        "status": "UNAVAILABLE",
+        "diagnostic": "ERROR: null root node returned by UiTestAutomationBridge.",
+        "evidence": {
+          "path": "rag21-blocked-and-todo/secondary/native-uix04/screen-10-hierarchy.log",
+          "bytes": 59,
+          "sha256": "03df3acbb061e8724961b6980f150d801858d9c4d9a3fa1f832afe3a6ff5c228"
+        }
+      }
+    ]
+  },
+  "scope": "One native Rentz consumer on the identified profile. Hold’em and other consumers, alternate formats and broader native acceptance remain separate.",
+  "evidence": {
+    "initialBoard": {
+      "path": "rag21-blocked-and-todo/secondary/native-uix04/screen-05.png",
+      "bytes": 89697,
+      "sha256": "4085022ad5776c41e5c9538d5846e82aa28692d991cf5b87e13cb99a686664fb"
+    },
+    "beforeMove": {
+      "path": "rag21-blocked-and-todo/secondary/native-uix04/screen-08.png",
+      "bytes": 91557,
+      "sha256": "75cb067cc75eec40b6f60c03e84d76f6ea33fccec9297d75831734f6cae977d4"
+    },
+    "immediateAfter": {
+      "path": "rag21-blocked-and-todo/secondary/native-uix04/screen-09.png",
+      "bytes": 101310,
+      "sha256": "d243ebdc9bdcb4f5813f4dd3d12379732a023287bf650a6570187931edeff9af"
+    },
+    "stableAfter": {
+      "path": "rag21-blocked-and-todo/secondary/native-uix04/screen-10.png",
+      "bytes": 102986,
+      "sha256": "7a041313b7073db299106b3e29124b3a228af240c5e9d8251c1be6f3d55531aa"
+    },
+    "plan": {
+      "path": "rag21-blocked-and-todo/secondary/qualification-plan.json",
+      "bytes": 1404,
+      "sha256": "a9d0caeb5ba419d6729867fdc891b1862aac1729da1666bbd6df6b32a99ea409"
+    }
+  }
+}

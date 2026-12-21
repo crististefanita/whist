@@ -126,6 +126,26 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: RAG-21-BOUNDED-COMMON-CHECKS-EN
+    status: ACTIVE
+    base: 415ea6d00570135c766b8ac975e224f740b3ba63
+    expires: 2027-01-13
+    reason: Limitează verificările paralele pentru fișierele din dosar și instantaneul sursă, păstrând căile sigure, amprentele, inventarele complete și diagnosticele în ordinea manifestului.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ReleaseRagGithubComponentTest#boundedPayloadVerificationReportsTheFirstDeclaredMismatch,ReleaseRagGithubComponentTest#publishedCandidateRejectsAnUnsealedLocalFileDespiteAnExactPublishedGitDossier,ReleaseRagProvenanceComponentTest#changedSourceAndArtifactBytesBlockWithSeparateDiagnostics" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagGithubComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
+  - id: RAG-21-BOUNDED-COMMON-CHECKS-RO
+    status: ACTIVE
+    base: 36e2286a3d07f84c9752792dad0d78ecaeb50376
+    expires: 2027-01-13
+    reason: Limitează verificările paralele pentru fișierele din dosar și instantaneul sursă, păstrând căile sigure, amprentele, inventarele complete și diagnosticele în ordinea manifestului.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=ReleaseRagGithubComponentTest#boundedPayloadVerificationReportsTheFirstDeclaredMismatch,ReleaseRagGithubComponentTest#publishedCandidateRejectsAnUnsealedLocalFileDespiteAnExactPublishedGitDossier,ReleaseRagProvenanceComponentTest#changedSourceAndArtifactBytesBlockWithSeparateDiagnostics" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/tools/evaluate-release-rag.mjs
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagGithubComponentTest.java
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/ReleaseRagProvenanceComponentTest.java
   - id: RAG-21-VERIFIED-PILOT-STARTUP-EN
     status: ACTIVE
     base: 10b15b146ca2049220a49fa8a24701da40199b70

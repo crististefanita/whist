@@ -246,6 +246,7 @@ class ReleaseRagProvenanceComponentTest {
 
     @Test void changedSourceAndArtifactBytesBlockWithSeparateDiagnostics() throws Exception {
         RagCandidateFixture fixture = create(temporary);
+        Files.delete(fixture.source().resolve("README.md"));
         Files.writeString(fixture.source().resolve("src/Game.java"), "class Changed {}\n");
         Files.writeString(fixture.candidate().resolve("WhistLab-" + VERSION + ".apk"), "tampered apk");
         int exit = evaluate(fixture, fixture.output());
@@ -255,7 +256,11 @@ class ReleaseRagProvenanceComponentTest {
         AuditedAssertions.assertEquals("BLOCKED", check(verdict, "SOURCE_SNAPSHOT"));
         AuditedAssertions.assertEquals("BLOCKED", check(verdict, "PAYLOAD_INTEGRITY"));
         AuditedAssertions.assertEquals("BLOCKED", check(verdict, "APK_IDENTITY"));
-        AuditedAssertions.assertTrue(details(verdict, "SOURCE_SNAPSHOT").stream().anyMatch(value -> value.contains("src/Game.java") && value.contains("Hash mismatch")));
+        List<String> sourceDetails = details(verdict, "SOURCE_SNAPSHOT");
+        AuditedAssertions.assertEquals(3, sourceDetails.size());
+        AuditedAssertions.assertTrue(sourceDetails.get(0).startsWith("Missing or inaccessible source README.md:"));
+        AuditedAssertions.assertTrue(sourceDetails.get(1).startsWith("Hash mismatch for src/Game.java:"));
+        AuditedAssertions.assertEquals("manifest-only: README.md", sourceDetails.get(2));
         AuditedAssertions.assertTrue(details(verdict, "PAYLOAD_INTEGRITY").stream().anyMatch(value -> value.contains("PAYLOAD_MISMATCH")));
     }
 

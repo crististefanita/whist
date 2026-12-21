@@ -1,0 +1,40 @@
+# Rentz · Ordinea mesei și o mutare legală pe Android
+
+## Pe scurt
+
+APK-ul Rentz 0.36.6 publicat și semnat a rulat prima mână Tricks la o masă cu patru locuri. Observația a folosit profilul standard Android API 28 la 1080 × 1920 și 440 dpi, cu interfața în engleză și Auto play debifat.
+
+## Ordinea locurilor în sens orar
+
+```mermaid
+flowchart LR
+    Y["You · Jos"] -->|precedă| I["Ion · Stânga"]
+    I -->|precedă| L["Luca · Sus"]
+    L -->|precedă| R["Lia · Dreapta"]
+    R -->|revine la| Y
+```
+
+<details>
+<summary><strong>Legendă — locuri și rândul la joc</strong></summary>
+
+- Săgețile urmăresc ordinea fizică observată în sens orar, de la jucătorul uman aflat jos.
+- După deschiderea levatei, indicatorul PLAYING a trecut de la You la Ion, iar cele patru locuri și-au păstrat poziția.
+- Dovada leagă capturile PNG de dinainte și de după atingerea unică, plus o imagine ulterioară fără alte atingeri ale jucătorului.
+
+</details>
+
+## Mutarea legală
+
+| Observație | Înainte de atingere | Imediat după |
+| --- | --- | --- |
+| Mâna jucătorului | 8 cărți, inclusiv 9♠ | 7 cărți, cu 9♠ scoasă din mână |
+| Levata | Goală | 9♠ este singura carte din centru |
+| Locul activ | You, jos | Ion, în stânga |
+
+- Captura ulterioară a păstrat aceleași locuri și șapte cărți în mâna jucătorului.
+- Instrumentul de ierarhie Android a raportat lipsa nodului rădăcină. La pornire, interfața de sistem a răspuns după acțiunea standard Wait.
+- Dispozitivul a revenit la profilul Owner după eliminarea utilizatorului temporar.
+
+- [Recipisa mesei native](evidence/qualification.json)
+- [Verificarea interfeței comune](../../whist-lab-app/atf-card-table-ui/README.md#native-table-verification)
+- [Acceptanța rămasă la consumatori](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere)

@@ -82,6 +82,24 @@ class ReleaseRagGithubComponentTest {
                 details(unsealed, "GITHUB_RETENTION"));
     }
 
+    @Test void boundedPayloadVerificationReportsTheFirstDeclaredMismatch() throws Exception {
+        RagCandidateFixture fixture = create(temporary);
+        String first = "00-payload-hash.txt", second = "01-payload-missing.txt";
+        Path candidate = fixture.candidate();
+        Files.writeString(candidate.resolve(first), "original");
+        Files.writeString(candidate.resolve(second), "original");
+        refreshPayload(candidate);
+
+        Files.writeString(candidate.resolve(first), "modified");
+        Files.delete(candidate.resolve(second));
+
+        AuditedAssertions.assertEquals(2, evaluate(fixture, fixture.output()));
+        var verdict = JSON.readTree(fixture.output().toFile());
+        AuditedAssertions.assertEquals("BLOCKED", check(verdict, "PAYLOAD_INTEGRITY"));
+        AuditedAssertions.assertEquals(List.of("PAYLOAD_MISMATCH:" + first), details(verdict, "PAYLOAD_INTEGRITY"));
+        AuditedAssertions.assertEquals("PASS", check(verdict, "SOURCE_SNAPSHOT"));
+    }
+
     @Test void publishedCandidateRejectsAnUnsealedLocalFileDespiteAnExactPublishedGitDossier() throws Exception {
         RagCandidateFixture fixture = create(temporary);
         selectAuthenticatedPublication(fixture);

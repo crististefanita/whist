@@ -49,3 +49,44 @@ Pilotul își verifică fișierele față de revizia curată, apoi încarcă Lan
 - 2 dintre cele 4 perechi s-au încadrat în limita de 5% pe această gazdă. Rămân deschise probele pe gazde reprezentative și măsurarea recuperării.
 
 - [Recipisa costului și a pornirii verificate](evidence/verified-sdk-startup-cost.json)
+
+<a id="blocked-common-checks"></a>
+
+## Verificările comune pe BLOCKED
+
+Două perechi de rulări noi au folosit același dosar BLOCKED sigilat, cu ordinea coordonatorilor inversată. Motivul așteptat al blocării a fost `DIFF_SCOPE`.
+
+```mermaid
+flowchart LR
+    D["Determinist"] -->|lansează| E["Evaluator comun"]
+    L["LangGraph"] -->|lansează| E
+    E -->|verifică| P["Căi, dimensiuni și SHA-256 pentru dosar"]
+    P -->|continuă cu| S["Căi, SHA-256 și inventar pentru sursă"]
+    S -->|alimentează| V["Verificări rămase și verdict"]
+```
+
+<details>
+<summary><strong>Legendă — evaluatorul comun</strong></summary>
+
+- Verificarea dosarului și a sursei admite cel mult patru fișiere în paralel în fiecare fază. Căile se validează înainte de citire.
+- Verificarea dosarului păstrează prima eroare din manifest. Pentru sursă, diagnosticele urmează aceeași ordine. Evaluatorul păstrează verificările independente de inventar.
+- Limita de 5% folosește durata integrală a perechii. Timpii din recipisă arată separat costul verificărilor din evaluator.
+
+</details>
+
+| Ordinea coordonatorilor | Determinist | LangGraph | Diferență | În limita de 5% |
+| --- | ---: | ---: | ---: | --- |
+| D → L | 143,8 s | 148,2 s | +3,1% | Da |
+| L → D | 48,1 s | 81,8 s | +70,2% | Nu |
+
+| Pereche și mod | Integritatea fișierelor | Instantaneul sursă |
+| --- | ---: | ---: |
+| 1 · Determinist | 4,2 s | 15,6 s |
+| 1 · LangGraph | 2,4 s | 12,2 s |
+| 2 · Determinist | 0,6 s | 2,9 s |
+| 2 · LangGraph | 1,9 s | 6,4 s |
+
+- În perechea inversă, evaluarea comună a durat 38,9 s prin LangGraph și 19,8 s prin coordonarea deterministă. Admiterea anterioară a dovezilor a durat 17,8 s, respectiv 10,3 s.
+- O pereche din două s-a încadrat în limita de 5% pe această gazdă. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
+
+- [Recipisa verificărilor comune pe BLOCKED](evidence/blocked-common-checks.json)

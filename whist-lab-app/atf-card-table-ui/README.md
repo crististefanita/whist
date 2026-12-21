@@ -65,6 +65,12 @@ Fațadele sunt adaptoare de compatibilitate, cu o singură implementare a algori
 
 - Consumatorul răspunde de persistența numelui salvat din dialogul comun. Observațiile pe APK-ul semnat folosesc profilul Android standard. [Dovezi native Rentz](../../release/rentz-native-name-acceptance/README.md)
 
+<a id="native-table-verification"></a>
+
+### Ordinea mesei și mutarea nativă
+
+- APK-ul semnat al consumatorului verifică ordinea locurilor în sens orar și o atingere legală pe cartea activă. Proba Rentz la patru locuri leagă observația de pachet și de profilul Android. [Dovezile mesei Rentz](../../release/rentz-native-table-acceptance/README.md)
+
 ### Tipografia rangurilor cărților
 
 `CardFaceMetrics` deține tipografia rangurilor pentru Android și Web. Fețele de pe masă scalează întregul contract al mâinii; zona de atu își păstrează tipografia separată.
