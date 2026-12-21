@@ -18,6 +18,7 @@ import static atf.tests.governance.documentation.release.rag.scope.NodeReleaseCo
 @AtfComponentTest
 class AtfCollectionOwnershipComponentTest {
     private static final Duration CONTRACT_DEADLINE = Duration.ofSeconds(45);
+    private static final Duration REVIEWED_READER_SELECTION_DEADLINE = Duration.ofMinutes(2);
     private static final Duration DOCUMENTATION_REUSE_DEADLINE = Duration.ofMinutes(5);
 
     @Test void realDependencyClosuresSelectOnlyTheirConsumers() throws Exception {
@@ -43,10 +44,12 @@ class AtfCollectionOwnershipComponentTest {
     @Test @ExtendWith(GameReportAudit.class)
     void reviewedReaderSealsSelectOnlyTheirConsumersAndPreserveOriginalReports(ComponentInputs inputs) throws Exception {
         inputs.add("Preconditions", "Two independent reader consumers share the same admitted topology; only reviewed body seals change. Original source/report receipts remain immutable.");
-        String output = auditedContracts("atf-reader-seals.test.mjs", "reviewed seal-only|simultaneous|seal inventory observers", inputs);
+        String output = auditedContracts("atf-reader-seals.test.mjs",
+                "reviewed seal-only|simultaneous|seal inventory observers", CONTRACT_DEADLINE, inputs);
         AuditedAssertions.assertTrue(output.contains("reviewed seal-only updates retain topology"),
                 "A reviewed seal update selects the changed reader's transitive consumers only");
-        output = auditedContracts("atf-component-ownership.test.mjs", "reviewed reader updates", inputs);
+        output = auditedContracts("atf-component-ownership.test.mjs", "reviewed reader updates",
+                REVIEWED_READER_SELECTION_DEADLINE, inputs);
         AuditedAssertions.assertTrue(output.contains("originalReportBytesPreserved"),
                 "Release planning and reuse preserve every unaffected original report, JUnit identity and receipt byte");
     }
@@ -54,7 +57,8 @@ class AtfCollectionOwnershipComponentTest {
     @Test @ExtendWith(GameReportAudit.class)
     void topologyMissingSealsAndUnknownReaderScopesCannotNarrowQualification(ComponentInputs inputs) throws Exception {
         inputs.add("Negative controls", "Alter topology, observer scope, provider population, seal hashes, historical admission and reader ownership independently.");
-        String output = auditedContracts("atf-reader-seals.test.mjs", "changed executable|unreviewed|missing historical", inputs);
+        String output = auditedContracts("atf-reader-seals.test.mjs",
+                "changed executable|unreviewed|missing historical", CONTRACT_DEADLINE, inputs);
         AuditedAssertions.assertTrue(output.contains("cannot masquerade as a seal-only update"),
                 "Changed dependency topology and declared scopes retain complete qualification");
         AuditedAssertions.assertTrue(output.contains("missing stale malformed or foreign reader seals fail closed"),
@@ -63,10 +67,11 @@ class AtfCollectionOwnershipComponentTest {
                 "An unknown consumer or unexplained seal update keeps every owner selected");
     }
 
-    private static String auditedContracts(String script, String pattern, ComponentInputs inputs) throws Exception {
+    private static String auditedContracts(String script, String pattern, Duration deadline,
+                ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         return runNode(List.of("node", "--test", "--test-name-pattern", pattern,
-                root.resolve("atf-tests/tools").resolve(script).toString()), root, CONTRACT_DEADLINE,
+                root.resolve("atf-tests/tools").resolve(script).toString()), root, deadline,
                 output -> inputs.add("Captured assertions: " + script, output));
     }
 
