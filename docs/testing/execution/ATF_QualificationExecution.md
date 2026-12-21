@@ -341,18 +341,24 @@ Pentru comparația de adoptare, porniți două directoare cu aceleași intrări 
 
 ```mermaid
 flowchart LR
-    I["Intrări sigilate"] -->|LangGraph| C["Admitere, evaluare, verificare"]
-    I -->|Determinist| C
-    C -->|SHA-256| R["Efecte și verdict"]
-    R -->|Compară| A["Ready / Blocked"]
+    I["Același dosar sigilat"] -->|leagă| V["Verifică fișierele pilotului"]
+    V -->|permite| P["Sigilează inventarul intrărilor"]
+    V -->|Rulare nouă LangGraph| S["Încarcă SDK-ul"]
+    P -->|Determinist| C["Admite dovezi, evaluează, verifică verdictul"]
+    P -->|LangGraph| G["Coordonare prin graf"]
+    S -->|inițializează| G
+    G -->|lansează| C
+    C -->|SHA-256| R["Recipise de etapă și verdict"]
+    R -->|susține| A["Compară paritatea și durata totală"]
 ```
 
 <details>
 <summary><strong>Legendă — comparația coordonatorilor</strong></summary>
 
-- SHA-256 leagă fiecare rezultat de recipisa originală.
-- Ambele trasee compară verdictul și comenzile executate.
-- Consemnează separat admiterea intrărilor, execuția etapelor și timpul total pentru fiecare director de rulare.
+- Cei doi coordonatori execută aceleași trei comenzi de etapă după admiterea intrărilor.
+- O rulare LangGraph nouă încarcă SDK-ul în paralel cu calculul amprentelor, după verificarea fișierelor pilotului față de revizia curată. Etapele așteaptă admiterea.
+- Recipisele etapelor leagă verdictul și efectele comenzilor de intrările sigilate.
+- Folosește durata totală pentru pragul de 5%. Timpii de admitere, de așteptare a SDK-ului și de etapă localizează diferențele.
 
 </details>
 
@@ -368,13 +374,15 @@ Producătorul verifică o etapă nouă o singură dată, înainte de sigilare. C
 | Reluare verificată | Reverificați ID-ul rulării, amprenta sursei și recipisele dovezilor. Demonstrați refuzul înaintea unei comenzi rămase dacă dovezile sunt invalide. |
 | Acoperirea întreruperilor | Testați pe gazde și în puncte de întrerupere reprezentative. Păstrați selecția suitelor și identitățile originale ale rapoartelor și ale rezultatelor JUnit. Detectați repetarea efectelor secundare. |
 | Paritatea verdictului | Comparați dosare gata de revizie și dosare blocate prin ambele căi, cu aceleași intrări proaspete. Confirmați reutilizarea etapelor admise și păstrați decizia de promovare la responsabilul de livrare. |
-| Costul recuperării | Măsurați un timp median de recuperare cu cel puțin 20% mai mic și un cost de cel mult 5% în rulări neîntrerupte față de lansatorul determinist. |
+| Costul rulării neîntrerupte | Măsoară fiecare rulare de la pornirea procesului la ieșire pe aceeași gazdă, cu directoare noi și aceleași intrări sigilate. Costul suplimentar față de lansatorul determinist poate fi de cel mult 5%. |
+| Costul recuperării | Măsoară un timp median de recuperare cu cel puțin 20% mai mic față de lansatorul determinist. |
 
 Un nod LangGraph reluat poate porni de la început. Aceste praguri se aplică oricărui coordonator al comenzilor reale. [Îndrumarul LangGraph pentru fluxuri](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 
 - [Reluarea pauzelor sigilate în 0.34.0](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
 - [Dovezile parității recuperării pe Windows](../../../release/whist-release-recovery/README.md)
 - [Măsurarea costului rulării neîntrerupte pe Windows](../../../release/whist-release-recovery/README.md#uninterrupted-cost)
+- [Măsurarea costului după încărcarea SDK-ului în paralel](../../../release/whist-release-recovery/README.md#verified-sdk-startup-cost)
 - [Decizia deschisă și probele controlate](../../feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
 
 ## Limitele pregătirii Maven

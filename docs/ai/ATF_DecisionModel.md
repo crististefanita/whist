@@ -166,3 +166,9 @@ Calificarea pe poziții generate la patru jucători consemnează legalitatea dis
 - Bugetul de simulare controlează costul și incertitudinea estimatorului; mărirea lui nu demonstrează singură progres strategic.
 
 [Configurarea regulilor și ponderilor](ATF_RulesConfiguration.md) · [Proiectarea testelor](../testing/components/ATF_AiComponents.md) · [Arhitectura învățării](README.md)
+
+<a id="hard-one-card-calibration"></a>
+
+### Calibrare la o carte
+
+Calibrarea la o carte compară estimarea Hard și estimarea fără licitații pe aceleași distribuții. Intervalul diferenței de eroare Brier include zero pentru ambele politici testate. [Dovezile calibrării la o carte](../../release/hard-one-card-calibration/README.md)

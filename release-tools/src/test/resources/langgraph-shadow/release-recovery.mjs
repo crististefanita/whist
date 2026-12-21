@@ -33,8 +33,10 @@ function validateStage(stage, outcome, evaluation) {
   }
 }
 
-async function runLangGraph({ pending, dispatch }) {
-  const { Annotation, END, START, StateGraph } = await import('@langchain/langgraph');
+const importLangGraph = () => import('@langchain/langgraph');
+
+async function runLangGraph({ pending, dispatch }, sdk) {
+  const { Annotation, END, START, StateGraph } = sdk ?? await importLangGraph();
   const graph = new StateGraph(Annotation.Root({ completed: Annotation() }));
   for (const stage of pending) {
     graph.addNode(stage, async ({ completed }) => {
@@ -167,14 +169,30 @@ async function main(args, script) {
   }
   const started = performance.now();
   const options = parseArgs(JSON.parse(carried));
-  const inputs = await releaseRecoveryInputs(options);
+  let graphPreparation;
+  let graphStartup;
+  const prepareGraph = () => {
+    const started = performance.now();
+    graphPreparation = importLangGraph().then(sdk => ({ sdk, elapsedMs: performance.now() - started }));
+    // Report import failure at dispatch, after input admission has resolved.
+    graphPreparation.catch(() => {});
+    return graphPreparation;
+  };
+  const prefetch = options.deterministic || options.resume ? undefined : prepareGraph;
+  const inputs = await releaseRecoveryInputs(options, prefetch);
   const inputAdmissionMs = performance.now() - started;
   const result = await executeReleaseFlow({ ...options, root: inputs.root, binding: inputs.binding,
     execute: stage => runReleaseStage(inputs, stage),
-    verifyReceipt: (stage, outcome) => verifyReleaseStageReceipt(inputs, stage, outcome)
+    verifyReceipt: (stage, outcome) => verifyReleaseStageReceipt(inputs, stage, outcome),
+    graphRunner: async flow => {
+      const started = performance.now();
+      const { sdk, elapsedMs } = await (graphPreparation ?? prepareGraph());
+      graphStartup = { elapsedMs, waitMs: performance.now() - started };
+      await runLangGraph(flow, sdk);
+    }
   });
   const coordinator = options.deterministic ? 'deterministic' : 'langgraph';
-  console.log(JSON.stringify({ ...result, coordinator, inputAdmissionMs, elapsedMs: performance.now() - started }));
+  console.log(JSON.stringify({ ...result, coordinator, inputAdmissionMs, graphStartup, elapsedMs: performance.now() - started }));
   return result.status === 'PAUSED' ? 75 : result.receipts.at(-1).outcome.exitCode;
 }
 
