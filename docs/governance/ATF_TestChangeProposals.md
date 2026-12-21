@@ -126,6 +126,26 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: RAG-21-VERIFIED-PILOT-STARTUP-EN
+    status: ACTIVE
+    base: 10b15b146ca2049220a49fa8a24701da40199b70
+    expires: 2027-01-13
+    reason: Overlap LangGraph initialization with the external inventory after each pilot file matches the reviewed checkout. Retain the admission gate and the sealed receipt chain.
+    proof: 'mvn -o -B -ntp -pl release-tools -am "-Dtest=LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses,LangGraphReleaseRecoveryComponentTest#rejectsTamperedOrForeignRecoveryBeforeCommands" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
+  - id: RAG-21-VERIFIED-PILOT-STARTUP-RO
+    status: ACTIVE
+    base: 710e1208bffd2948e198202a7b100a8c31176853
+    expires: 2027-01-13
+    reason: Overlap LangGraph initialization with the external inventory after each pilot file matches the reviewed checkout. Retain the admission gate and the sealed receipt chain.
+    proof: 'mvn -o -B -ntp -pl release-tools -am "-Dtest=LangGraphReleaseRecoveryComponentTest#reusesSealedStagesAcrossProcesses,LangGraphReleaseRecoveryComponentTest#rejectsTamperedOrForeignRecoveryBeforeCommands" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery-inputs.mjs
+      - release-tools/src/test/resources/langgraph-shadow/release-recovery.mjs
+      - release-tools/src/test/resources/langgraph-shadow/shadow.test.mjs
   - id: WHIST-0310-METADATA-EN
     status: ACTIVE
     base: e6c3e7d9fb9aafe0a89e2a40430da27d55da2b51

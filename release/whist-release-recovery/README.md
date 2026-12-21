@@ -2,7 +2,7 @@
 
 ## Overview
 
-This evidence covers deterministic and LangGraph recovery of the prepublication Whist 0.34.0 dossier on one identified Windows host. It pairs a genuine ready dossier with a controlled blocked variant.
+The evidence uses a genuine ready dossier and a controlled blocked variant of Whist 0.34.0. It covers recovery parity, uninterrupted cost, SDK loading and the wait before dispatch.
 
 ## Evidence
 
@@ -27,3 +27,25 @@ One Windows host ran each sealed dossier end to end through both coordinators. B
 - Adoption still requires representative hosts and recovery timing.
 
 - [Uninterrupted run receipt](evidence/uninterrupted-adoption-observation.json)
+
+<a id="verified-sdk-startup-cost"></a>
+
+## Cost after overlapping SDK startup
+
+The pilot verifies its files against the clean checkout before it starts loading LangGraph alongside inventory hashing. Both coordinators then run the same three commands on each sealed dossier.
+
+| Dossier | Order | Deterministic | LangGraph | Change | SDK wait at dispatch |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Ready for review | D → L | 232.3 s | 103.4 s | -55.5% | 0.01 ms |
+| Ready for review | L → D | 93.0 s | 47.9 s | -48.5% | 0.01 ms |
+| Blocked | L → D | 90.4 s | 449.3 s | +397.2% | 0.02 ms |
+| Blocked | D → L | 52.7 s | 112.2 s | +112.7% | 0.01 ms |
+
+- D is deterministic and L is LangGraph. Each pair uses fresh run roots. The percentage uses monotonic elapsed time from process launch to exit.
+- The SDK column measures the wait when the graph can dispatch. The receipt also records full SDK loading time, input admission and command durations.
+- Both modes agreed on the verdicts. The Node suite passed 16 tests, including pilot mismatch refusal and receipt parity.
+
+- The slowest evaluation spent 237.4 s checking the source snapshot and 78.9 s checking payload integrity. Both checks are shared.
+- 2 of 4 pairs stayed within 5% on this host. Representative hosts and recovery timing remain open.
+
+- [Verified startup and cost receipt](evidence/verified-sdk-startup-cost.json)

@@ -341,18 +341,24 @@ For the adoption comparison, start separate run roots with the same sealed input
 
 ```mermaid
 flowchart LR
-    I["Sealed inputs"] -->|LangGraph| C["Admit, evaluate, verify"]
-    I -->|Deterministic| C
-    C -->|SHA-256| R["Command effects and verdict"]
-    R -->|Compare| A["Ready / Blocked"]
+    I["Same sealed dossier"] -->|binds| V["Verify pilot files"]
+    V -->|unlocks| P["Seal the input inventory"]
+    V -->|Fresh LangGraph run| S["Load the SDK"]
+    P -->|Deterministic| C["Admit evidence, evaluate, verify verdict"]
+    P -->|LangGraph| G["Graph coordination"]
+    S -->|provides| G
+    G -->|dispatches| C
+    C -->|SHA-256| R["Stage receipts and verdict"]
+    R -->|supports| A["Compare parity and elapsed time"]
 ```
 
 <details>
 <summary><strong>Legend — coordinator comparison</strong></summary>
 
-- SHA-256 binds each result to the original receipt.
-- Both routes compare the verdict and the commands that ran.
-- Record input admission, stage execution and total elapsed time separately for each run root.
+- The two coordinators run the same three stage commands after input admission.
+- A fresh LangGraph run loads the SDK alongside inventory hashing after the pilot files match the clean checkout. Stages wait for admission.
+- Stage receipts bind the verdict and command effects to the sealed inputs.
+- Use total elapsed time for the 5% threshold. Use input admission, time waiting for the SDK and stage timings to locate differences.
 
 </details>
 
@@ -368,13 +374,15 @@ The producer verifies a fresh stage once before sealing it. The coordinator comp
 | Verified resume | Recheck run ID, source fingerprint and evidence receipts. Prove refusal before a pending command when evidence is invalid. |
 | Interruption coverage | Exercise representative hosts and interruption points. Preserve suite selection and original report and JUnit identities, and detect repeated side effects. |
 | Verdict parity | Compare ready and blocked dossiers through both paths with identical fresh inputs. Confirm accepted-stage reuse and keep promotion with the release owner. |
-| Recovery cost | Measure at least 20% lower median recovery time and no more than 5% overhead for uninterrupted runs against the deterministic runner. |
+| Uninterrupted cost | Measure each run from process launch to exit on the same host, with fresh run roots and the same sealed inputs. Allow at most 5% overhead over the deterministic runner. |
+| Recovery cost | Measure at least 20% lower median recovery time against the deterministic runner. |
 
 A resumed LangGraph node can re-enter from its beginning. These thresholds apply to any coordinator of real commands. [LangGraph workflow reference](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 
 - [0.34.0 sealed pause replay](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
 - [Windows recovery parity evidence](../../../release/whist-release-recovery/README.md)
 - [Uninterrupted Windows cost observation](../../../release/whist-release-recovery/README.md#uninterrupted-cost)
+- [Follow-up cost after overlapping SDK startup](../../../release/whist-release-recovery/README.md#verified-sdk-startup-cost)
 - [Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
 
 ## Maven preparation boundaries

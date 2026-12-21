@@ -85,7 +85,7 @@ async function git(project, args) {
   return result.stdout.trim();
 }
 
-export async function releaseRecoveryInputs(options) {
+export async function releaseRecoveryInputs(options, onPilotVerified) {
   const [root, project, candidate, source, plan, retention] = await Promise.all([
     options.root, options.project, options.candidate, options.source, options.plan, options.retention
   ].map(value => value ? realpath(value) : undefined));
@@ -107,6 +107,7 @@ export async function releaseRecoveryInputs(options) {
     if (observed !== await hashFile(join(project, pilotDirectory, name))) throw new Error('RELEASE_RECOVERY_PILOT_DIFFERS');
     return observed;
   }));
+  onPilotVerified?.();
   const maven = options.maven ?? 'mvn';
   const planInCandidate = inside(candidate, plan);
   const [candidateFiles, sourceFiles, externalPlanSha256, retentionSha256, launcherSha256, mavenSha256] = await Promise.all([

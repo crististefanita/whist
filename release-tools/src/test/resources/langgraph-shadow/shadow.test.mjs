@@ -74,7 +74,17 @@ test('release identity binds the manifest and enclosed plan to the same candidat
   assert.notEqual(changed.candidateSha256, first.candidateSha256);
   assert.notEqual(changed.planSha256, first.planSha256);
   await rm(manifest);
-  await assert.rejects(binding(plan), /RELEASE_RECOVERY_INVENTORY_MEMBER/);
+  const options = { root, project, candidate, source, plan };
+  let pilotVerifications = 0;
+  await assert.rejects(releaseRecoveryInputs(options, () => { pilotVerifications++; }),
+    /RELEASE_RECOVERY_INVENTORY_MEMBER/);
+  assert.equal(pilotVerifications, 1, 'The pilot may initialize while the external inventory is checked');
+  await writeFile(join(pilot, 'checkpoint.mjs'), 'changed pilot');
+  git('add', '--all');
+  git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false',
+    'commit', '-qm', 'Foreign release pilot');
+  await assert.rejects(releaseRecoveryInputs(options, () => assert.fail('A foreign pilot must not start loading')),
+    /RELEASE_RECOVERY_PILOT_DIFFERS/);
 });
 
 for (const [verdict, exitCode] of [['READY_FOR_HUMAN_REVIEW', 0], ['BLOCKED', 2]]) {

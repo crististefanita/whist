@@ -165,3 +165,9 @@ The generated four-player qualification records legal world support, sample coun
 - The simulation budget controls the cost and uncertainty of the estimate; its increase does not demonstrate only strategic progress.
 
 [Configuration of rules and weights](ATF_RulesConfiguration.md) · [Projection of tests](../testing/components/ATF_AiComponents.md) · [Learning architecture](README.md)
+
+<a id="hard-one-card-calibration"></a>
+
+### One-card calibration
+
+The one-card calibration pairs the runtime Hard estimate and the estimate without bids on the same deals. The confidence interval for the Brier difference includes zero under both tested bidding policies. [One-card calibration evidence](../../release/hard-one-card-calibration/README.md)
