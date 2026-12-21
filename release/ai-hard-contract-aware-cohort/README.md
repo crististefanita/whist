@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Motorul JVM din producție a comparat Hard și Normal pe aceleași distribuții și același loc urmărit, cu un adversar care își adaptează jocul la contract. Cele 12 distribuții înghețate pentru dezvoltare au acoperit toate cele patru locuri, în 48 de perechi și 96 de partide încheiate.
+Motorul JVM din producție a comparat Hard și Normal pe aceleași distribuții și același loc urmărit, cu un adversar care își adaptează jocul la contract. Cele 12 semințe fixate înainte de rularea de dezvoltare au acoperit toate cele patru locuri, în 48 de perechi și 96 de partide încheiate.
 
 ## Dovezi
 

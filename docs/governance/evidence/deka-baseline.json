@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "scope": "Technical source identities for the published DEKA comparison. The comparative ratings are maintained in ATF_ExecutableKnowledge.md.",
+  "repositories": [
+    {
+      "id": "ATF_AI",
+      "name": "ATF Atlas",
+      "observedRevision": "c040095772fe47b0598687ffc05ef9aa4593d5fb",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "c040095772fe47b0598687ffc05ef9aa4593d5fb",
+      "contract": "atf-atlas/intake/README.md",
+      "contractUrl": "https://github.com/crististefanita/ATF_AI/blob/c040095772fe47b0598687ffc05ef9aa4593d5fb/atf-atlas/intake/README.md"
+    },
+    {
+      "id": "atf_CS",
+      "name": "C# automation",
+      "observedRevision": "db1ff6522824c821f8fb5b5931f4ba3963585b35",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "db1ff6522824c821f8fb5b5931f4ba3963585b35",
+      "contract": "docs/governance/RAG.md",
+      "contractUrl": "https://github.com/crististefanita/atf_CS/blob/db1ff6522824c821f8fb5b5931f4ba3963585b35/docs/governance/RAG.md"
+    },
+    {
+      "id": "atf_j0",
+      "name": "Published Java libraries",
+      "observedRevision": "9da0a8940396d70f32f8c31325bda618ad674cd4",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "9da0a8940396d70f32f8c31325bda618ad674cd4",
+      "contract": "docs/execution/ATF_Workspace_Synchronization.md",
+      "contractUrl": "https://github.com/crististefanita/atf_j0/blob/9da0a8940396d70f32f8c31325bda618ad674cd4/docs/execution/ATF_Workspace_Synchronization.md"
+    },
+    {
+      "id": "atf_j1",
+      "name": "Practice Shop and AutoEx",
+      "observedRevision": "816d18d30d35f67820ec8022676e10acd39babfd",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "816d18d30d35f67820ec8022676e10acd39babfd",
+      "contract": "atf-test-auto-ex/docs/execution/README.md",
+      "contractUrl": "https://github.com/crististefanita/atf_j1/blob/816d18d30d35f67820ec8022676e10acd39babfd/atf-test-auto-ex/docs/execution/README.md"
+    },
+    {
+      "id": "atf_j2",
+      "name": "Eventuate",
+      "observedRevision": "6d22f6496de6bce87e6788a7161cec5ddbc5e04a",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "bd1d707701968462878d490d7a91bc90c08252f3",
+      "contract": "atf-test-eventuate/README.md",
+      "contractUrl": "https://github.com/crististefanita/atf_j2/blob/6d22f6496de6bce87e6788a7161cec5ddbc5e04a/atf-test-eventuate/README.md"
+    },
+    {
+      "id": "atf_j3",
+      "name": "Speech Lab",
+      "observedRevision": "9463965793cacf17dfa4a4e8230ae157e18dc8e2",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "9463965793cacf17dfa4a4e8230ae157e18dc8e2",
+      "contract": "docs/assessment/ATF_Speech_Rag_Review.md",
+      "contractUrl": "https://github.com/crististefanita/atf_j3/blob/9463965793cacf17dfa4a4e8230ae157e18dc8e2/docs/assessment/ATF_Speech_Rag_Review.md"
+    },
+    {
+      "id": "atf_j4",
+      "name": "Whist Lab",
+      "observedRevision": "1cece5a7d763169b8c7914b87f85eaf5c70b64cb",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "1cece5a7d763169b8c7914b87f85eaf5c70b64cb",
+      "contract": "config/README.md",
+      "contractUrl": "https://github.com/crististefanita/whist/blob/1cece5a7d763169b8c7914b87f85eaf5c70b64cb/config/README.md"
+    },
+    {
+      "id": "atf_j5",
+      "name": "Rentz Lab",
+      "observedRevision": "8d6f8b0b981747c9de4843669fc5f671b0025224",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "8d6f8b0b981747c9de4843669fc5f671b0025224",
+      "contract": "docs/rentz/verification/ATF_TestMatrix.md",
+      "contractUrl": "https://github.com/crististefanita/rentz/blob/8d6f8b0b981747c9de4843669fc5f671b0025224/docs/rentz/verification/ATF_TestMatrix.md"
+    },
+    {
+      "id": "atf_j6",
+      "name": "Hold’em Lab",
+      "observedRevision": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "bf365ed109c2cf0e28fc0a1ea5a523314b94f54a",
+      "contract": "docs/governance/README.md",
+      "contractUrl": "https://github.com/crististefanita/atf_j6/blob/f5cace3d9e9bb43a800d984a6e84243507a0f52d/docs/governance/README.md"
+    },
+    {
+      "id": "atf_j7",
+      "name": "Chess Lab",
+      "observedRevision": "b7e02dc7a32403ca54ce3980194127d761de176c",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "09ad5fba6854be18d2364c8971e95d8f4b802c16",
+      "contract": "atf-tests/test-matrix.md",
+      "contractUrl": "https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md"
+    },
+    {
+      "id": "atf_j8",
+      "name": "Reusable Java UI automation",
+      "observedRevision": "7d3fe0e48dc7bea963bac087e7770e029afc1671",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "7d3fe0e48dc7bea963bac087e7770e029afc1671",
+      "contract": "docs/RAG.md",
+      "contractUrl": "https://github.com/crististefanita/atf_j8/blob/7d3fe0e48dc7bea963bac087e7770e029afc1671/docs/RAG.md"
+    },
+    {
+      "id": "atf_py",
+      "name": "Python automation",
+      "observedRevision": "513e471d6efe264643fd083657e84b4b840792d2",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "1baa9e4abd4e369b8f0e0da444bf267e68e334ff",
+      "contract": "docs/RAG.md",
+      "contractUrl": null
+    },
+    {
+      "id": "atf_ts",
+      "name": "TypeScript automation",
+      "observedRevision": "bb3bd9f448715709a07a158d51bdbc28205634dc",
+      "reference": "refs/remotes/origin/main",
+      "checkoutRevision": "bb3bd9f448715709a07a158d51bdbc28205634dc",
+      "contract": "atf-rag/README.md",
+      "contractUrl": "https://github.com/crististefanita/atf_ts/blob/bb3bd9f448715709a07a158d51bdbc28205634dc/atf-rag/README.md"
+    }
+  ],
+  "calibration": {
+    "id": "atf_j7",
+    "repository": "crististefanita/chess",
+    "revisions": {
+      "main": "b7e02dc7a32403ca54ce3980194127d761de176c",
+      "main_RO": "803cb145e7ef02fad010a9188b3c1111a39f9fc9"
+    },
+    "contract": "atf-tests/test-matrix.md"
+  },
+  "adjacent": [
+    {
+      "id": "atf_j8-evidence",
+      "classification": "evidence directory"
+    },
+    {
+      "id": "atlas",
+      "classification": "orientation repository"
+    }
+  ],
+  "importedLibraries": [
+    {
+      "artifact": "atf-core",
+      "version": "1.0.0-c6",
+      "owner": "lib/README.Core.md"
+    },
+    {
+      "artifact": "atf-reporting",
+      "version": "1.0.0-j35",
+      "owner": "lib/README.Reporting.md"
+    },
+    {
+      "artifact": "atf-console",
+      "version": "1.0.0-c3",
+      "owner": "lib/README.Console.md"
+    },
+    {
+      "artifact": "atf-mock",
+      "version": "1.0.0-m3",
+      "owner": "lib/README.Mock.md"
+    },
+    {
+      "artifact": "atf-test-kit",
+      "version": "1.0.0-k6",
+      "owner": "lib/README.TestKit.md"
+    },
+    {
+      "artifact": "atf-governance-kit",
+      "version": "1.0.0-g20",
+      "owner": "lib/README.Governance.md"
+    }
+  ]
+}

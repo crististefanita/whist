@@ -19,23 +19,23 @@ Descoperirea peste 3 cere urma unei sarcini în care Codex selectează proprieta
 
 ## Evaluarea repo-urilor ATF
 
-Comparația acoperă 13 repo-uri ATF disponibile local. Folosește revizia main urmărită local unde există și o revizie înregistrată în Git în rest. Atlas și directorul de dovezi J8 sunt resurse de sprijin din afara numărului de repo-uri.
+Comparația acoperă 13 repo-uri ATF disponibile local. Folosește revizia main urmărită local unde există și o revizie înregistrată în Git în rest. Atlas și directorul de dovezi pentru automatizarea UI reutilizabilă sunt resurse de sprijin. [Reviziile fixate și contractele proprietarilor](evidence/deka-baseline.json)
 
 | Repo | README-first | Localitate | Legături | Descoperire | Verificare | Simplitate | Total | Dovadă și distanță rămasă |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ATF_AI` [`c0400957`](https://github.com/crististefanita/ATF_AI/blob/c040095772fe47b0598687ffc05ef9aa4593d5fb/atf-atlas/intake/README.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Atlas leagă proprietarii, dovezile și verificarea la intrare. Descoperirea la consumatori are nevoie de trasee observate de la sarcină la probă. |
-| `atf_CS` [`db1ff652`](https://github.com/crististefanita/atf_CS/blob/db1ff6522824c821f8fb5b5931f4ba3963585b35/docs/governance/RAG.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Testele native fixează citările și păstrează verdictul Shop separat. Revizia LangGraph are ca perimetru dovezile capturate. |
-| `atf_j0` [`9da0a894`](https://github.com/crististefanita/atf_j0/blob/9da0a8940396d70f32f8c31325bda618ad674cd4/docs/execution/ATF_Workspace_Synchronization.md) | 4 | 5 | 4 | 3 | 5 | 3 | 24/30 | README-urile proprietarilor și proveniența pe versiuni susțin bibliotecile publicate. Sincronizarea între repo-uri și descoperirea încă cer pași expliciți. |
-| `atf_j1` [`816d18d3`](https://github.com/crististefanita/atf_j1/blob/816d18d30d35f67820ec8022676e10acd39babfd/atf-test-auto-ex/docs/execution/README.md) | 4 | 4 | 3 | 2 | 4 | 3 | 20/30 | AutoEx și Shop au selectori proprii și dovezi vizibile. Selecția contextuală în întregul repo depinde în mare parte de cititor. |
-| `atf_j2` [`6d22f649`](https://github.com/crististefanita/atf_j2/blob/6d22f6496de6bce87e6788a7161cec5ddbc5e04a/atf-test-eventuate/README.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Eventuate, JDBC și publicarea au proprietari și trasee de probă explicite. Pilotul de regăsire rămâne limitat la dovezile MOCK capturate. |
-| `atf_j3` [`94639657`](https://github.com/crististefanita/atf_j3/blob/9463965793cacf17dfa4a4e8230ae157e18dc8e2/docs/assessment/ATF_Speech_Rag_Review.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Revizia Speech verifică citări admise și separă proba de transcriere de livrarea pe platforme. Selecția între trasee are încă perimetru limitat. |
-| `atf_j4` [`1cece5a7`](https://github.com/crististefanita/whist/blob/1cece5a7d763169b8c7914b87f85eaf5c70b64cb/config/README.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Proprietarii surselor, selectorii și dosarele publicate leagă afirmațiile de fișiere și rapoarte. Rutarea semantică explicită acoperă încă un set limitat de mecanisme. |
-| `atf_j5` [`8d6f8b0b`](https://github.com/crististefanita/rentz/blob/8d6f8b0b981747c9de4843669fc5f671b0025224/docs/rentz/verification/ATF_TestMatrix.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Matricea Rentz separă motorul, adaptoarele și livrarea. Pilotul de revizie și pachetul Web comun au criterii proprii de adoptare. |
-| `atf_j6` [`f5cace3d`](https://github.com/crististefanita/atf_j6/blob/f5cace3d9e9bb43a800d984a6e84243507a0f52d/docs/governance/README.md) | 3 | 3 | 3 | 2 | 4 | 3 | 18/30 | Hold’em are verificări factuale ale documentației și o recipisă APK. Alegerea probelor între motor, browser și publicare rămâne în mare parte manuală. |
-| `atf_j7` [`b7e02dc7`](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md) | 4 | 4 | 4 | 3 | 5 | 4 | 24/30 | Chess leagă proprietarul de selectorii exacți și de limita probei. Matricea de teste și navigarea la proprietar oferă un traseu solid pentru descoperire. |
-| `atf_j8` [`7d3fe0e4`](https://github.com/crististefanita/atf_j8/blob/7d3fe0e48dc7bea963bac087e7770e029afc1671/docs/RAG.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Regăsirea cu citări și revizia dovezilor native sunt explicite. Traseul pentru dovezi capturate își păstrează perimetrul, iar adoptarea la nivel de sarcină cere mai multe urme. |
-| `atf_py` `513e471d` | 4 | 3 | 4 | 3 | 4 | 4 | 22/30 | Python are un traseu pytest scurt și citări Git cu probă de reluare. Mai multe intrări locale ar reduce dependența de ghidurile centrale. `docs/RAG.md` |
-| `atf_ts` [`bb3bd9f4`](https://github.com/crististefanita/atf_ts/blob/bb3bd9f448715709a07a158d51bdbc28205634dc/atf-rag/README.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Workspace-urile TypeScript fac vizibile limitele regăsirii, ale hook-urilor native și ale raportării Java. Reluarea LangGraph acoperă un flux de dovezi delimitat. |
+| ATF Atlas [`c0400957`](https://github.com/crististefanita/ATF_AI/blob/c040095772fe47b0598687ffc05ef9aa4593d5fb/atf-atlas/intake/README.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Atlas leagă proprietarii, dovezile și verificarea la intrare. Descoperirea la consumatori are nevoie de trasee observate de la sarcină la probă. |
+| Automatizare C# [`db1ff652`](https://github.com/crististefanita/atf_CS/blob/db1ff6522824c821f8fb5b5931f4ba3963585b35/docs/governance/RAG.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Testele native fixează citările și păstrează verdictul Shop separat. Revizia LangGraph are ca perimetru dovezile capturate. |
+| Biblioteci Java publicate `9da0a894` | 4 | 5 | 4 | 3 | 5 | 3 | 24/30 | README-urile proprietarilor și proveniența pe versiuni susțin bibliotecile publicate. Sincronizarea între repo-uri și descoperirea încă cer pași expliciți. `docs/execution/ATF_Workspace_Synchronization.md` |
+| Practice Shop și AutoEx `816d18d3` | 4 | 4 | 3 | 2 | 4 | 3 | 20/30 | AutoEx și Shop au selectori proprii și dovezi vizibile. Selecția contextuală în întregul repo depinde în mare parte de cititor. `atf-test-auto-ex/docs/execution/README.md` |
+| Eventuate `6d22f649` | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Eventuate, JDBC și publicarea au proprietari și trasee de probă explicite. Pilotul de regăsire rămâne limitat la dovezile MOCK capturate. `atf-test-eventuate/README.md` |
+| Speech Lab `94639657` | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Revizia Speech verifică citări admise și separă proba de transcriere de livrarea pe platforme. Selecția între trasee are încă perimetru limitat. `docs/assessment/ATF_Speech_Rag_Review.md` |
+| Whist Lab [`1cece5a7`](https://github.com/crististefanita/whist/blob/1cece5a7d763169b8c7914b87f85eaf5c70b64cb/config/README.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Proprietarii surselor, selectorii și dosarele publicate leagă afirmațiile de fișiere și rapoarte. Rutarea semantică explicită acoperă încă un set limitat de mecanisme. |
+| Rentz Lab [`8d6f8b0b`](https://github.com/crististefanita/rentz/blob/8d6f8b0b981747c9de4843669fc5f671b0025224/docs/rentz/verification/ATF_TestMatrix.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Matricea Rentz separă motorul, adaptoarele și livrarea. Pilotul de revizie și pachetul Web comun au criterii proprii de adoptare. |
+| Hold’em Lab `f5cace3d` | 3 | 3 | 3 | 2 | 4 | 3 | 18/30 | Hold’em are verificări factuale ale documentației și o recipisă APK. Alegerea probelor între motor, browser și publicare rămâne în mare parte manuală. `docs/governance/README.md` |
+| Chess Lab [`b7e02dc7`](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md) | 4 | 4 | 4 | 3 | 5 | 4 | 24/30 | Chess leagă proprietarul de selectorii exacți și de limita probei. Matricea de teste și navigarea la proprietar oferă un traseu solid pentru descoperire. |
+| Automatizare UI Java reutilizabilă `7d3fe0e4` | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Regăsirea cu citări și revizia dovezilor native sunt explicite. Traseul pentru dovezi capturate își păstrează perimetrul, iar adoptarea la nivel de sarcină cere mai multe urme. `docs/RAG.md` |
+| Automatizare Python `513e471d` | 4 | 3 | 4 | 3 | 4 | 4 | 22/30 | Python are un traseu pytest scurt și citări Git cu probă de reluare. Mai multe intrări locale ar reduce dependența de ghidurile centrale. `docs/RAG.md` |
+| Automatizare TypeScript [`bb3bd9f4`](https://github.com/crististefanita/atf_ts/blob/bb3bd9f448715709a07a158d51bdbc28205634dc/atf-rag/README.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Workspace-urile TypeScript fac vizibile limitele regăsirii, ale hook-urilor native și ale raportării Java. Reluarea LangGraph acoperă un flux de dovezi delimitat. |
 
 ## Evaluarea responsabilităților Whist
 
@@ -60,16 +60,17 @@ Notele acoperă separat patru proprietari Maven, nouă proprietari Gradle și pr
 
 | Integrare adoptată | README-first | Localitate | Legături | Descoperire | Verificare | Simplitate | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [atf-core](../../lib/README.Core.md) `1.0.0-c6` | 4 | 4 | 4 | 3 | 4 | 4 | 23/30 |
-| [atf-reporting](../../lib/README.Reporting.md) `1.0.0-j35` | 4 | 4 | 5 | 3 | 5 | 3 | 24/30 |
-| [atf-console](../../lib/README.Console.md) `1.0.0-c3` | 4 | 4 | 4 | 3 | 4 | 4 | 23/30 |
-| [atf-mock](../../lib/README.Mock.md) `1.0.0-m3` | 4 | 4 | 4 | 3 | 4 | 4 | 23/30 |
-| [atf-test-kit](../../lib/README.TestKit.md) `1.0.0-k6` | 4 | 4 | 4 | 3 | 4 | 4 | 23/30 |
-| [atf-governance-kit](../../lib/README.Governance.md) `1.0.0-g20` | 4 | 4 | 5 | 3 | 5 | 4 | 25/30 |
+| [atf-core](../../lib/README.Core.md) | 4 | 4 | 4 | 3 | 4 | 4 | 23/30 |
+| [atf-reporting](../../lib/README.Reporting.md) | 4 | 4 | 5 | 3 | 5 | 3 | 24/30 |
+| [atf-console](../../lib/README.Console.md) | 4 | 4 | 4 | 3 | 4 | 4 | 23/30 |
+| [atf-mock](../../lib/README.Mock.md) | 4 | 4 | 4 | 3 | 4 | 4 | 23/30 |
+| [atf-test-kit](../../lib/README.TestKit.md) | 4 | 4 | 4 | 3 | 4 | 4 | 23/30 |
+| [atf-governance-kit](../../lib/README.Governance.md) | 4 | 4 | 5 | 3 | 5 | 4 | 25/30 |
 
 ## Calibrare cu Chess și îmbunătățiri în paralel
 
-Proba punctuală de proprietate pe Windows a trecut 52 de cazuri și a găsit un fixture de cititor învechit. Selectorul conservator a ales toate cele șapte grupuri pentru cititorul fără sigiliu. Un al doilea control, cu un cititor sigilat, a ales cele trei grupuri așteptate. Alinierea fixture-ului rămâne deschisă.
+- Proba punctuală de proprietate pe Windows a trecut 52 de cazuri și a găsit un fixture de cititor învechit.
+- Cititorul fără sigiliu a selectat toate cele șapte grupuri. Controlul cu un cititor sigilat a selectat exact cele trei grupuri așteptate. Alinierea fixture-ului rămâne deschisă.
 
 Chess arată într-o singură matrice traseul de la proprietarul sursei la selectorul exact. Condițiile de pornire și perimetrul raportului păstrat fac parte din același traseu. [Matricea executabilă Chess](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md)
 

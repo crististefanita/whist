@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Logica de publicare din ambele ediții Whist a rulat pe Windows, cu un transport simulat și persistent. Dosarele pregătit și blocat au provenit din dovezile originale sigilate pentru 0.34.0.
+Logica de publicare din ambele ediții Whist a rulat pe Windows, cu un transport simulat și persistent. Dosarul pregătit și cel blocat au provenit din dovezile originale sigilate pentru 0.34.0.
 
 ## Dovezi
 
