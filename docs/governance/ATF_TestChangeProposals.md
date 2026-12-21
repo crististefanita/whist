@@ -13,6 +13,15 @@ Registrul cuprinde propunerile active de modificare a testelor protejate. Fiecar
 
 ```yaml
 testChanges:
+  - id: WHIST-REVIEWED-READER-SELECTION-DEADLINE-RO
+    status: ACTIVE
+    base: 79b203e0f4db4cd1c933bda6f8f9aadabc28837d
+    expires: 2027-01-11
+    reason: Aplică selecției cititorilor revizuiți termenul standard al contractelor Node când suitele de proprietate rulează în paralel și păstrează selectorii, aserțiunile și verificările dovezilor.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am -Dtest=AtfCollectionOwnershipComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/suites/AtfCollectionOwnershipComponentTest.java
+      - config/atf-component-reader-seals.json
   - id: WHIST-DOCUMENTATION-REUSE-DEADLINE-RO
     status: ACTIVE
     base: 8f55d891bbf9c71150234d0a913fd9ec64f3a897

@@ -27,6 +27,6 @@ Urmărește acceptanța rămasă pentru distribuție și orchestrare. Controalel
 
 | Pentru închidere | Dovezi de acceptare |
 | --- | --- |
-| Acoperire | Califică punctele de întrerupere rămase din livrare cu perechi de dosare pregătite și blocate. Reconfirmă reluarea pe alte gazde reprezentative. |
+| Acoperire | Califică întreruperile de livrare rămase în procese separate cu dosare pregătite și blocate, începând cu pierderea confirmării creării ciornei. Reconfirmă reluarea pe alte gazde reprezentative. |
 | Identitate și paritate | Confirmă identitățile originale ale rapoartelor și ale rezultatelor JUnit, acordul verdictelor, lipsa relansării etapelor admise și lipsa efectelor secundare duplicate pe matricea rămasă. |
 | Performanță | Măsoară separat admiterea intrărilor și execuția etapelor pe gazdele reprezentative. Respectă [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |

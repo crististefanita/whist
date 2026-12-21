@@ -27,12 +27,16 @@ Runnerul colecțiilor deține pregătirea izolată a surselor, admiterea depende
 
 ### Selecția după dependențe executabile
 
-[Politica dependențelor](../../../config/atf-component-dependencies.json) și [constructorul grafului](../../../atf-tests/tools/atf-component-dependencies.mjs) rafinează responsabilitatea ATF folosind inventarul actual al sursei. Referințele de tip și import Java, importurile executabile Node și intrările proceselor, precum și referințele la module și funcții PowerShell formează muchii tranzitive. Un responsabil este selectat când una dintre clasele sale finale ajunge la intrarea schimbată; ciclurile păstrează fiecare consumator accesibil.
+Graful candidatului selectează responsabilii care rulează și identifică dovezile originale care pot fi reutilizate.
 
-Controalele întregului repository au domenii explicite de observare, iar importurile generate identifică intrările producătorului lor. Aceste declarații deosebesc un fixture care citește repository-ul live de un ajutor care citește un director injectat. Șirurile cu exemple de căi nu stabilesc, singure, dependențe executabile Node.
+- [Politica dependențelor](../../../config/atf-component-dependencies.json) fixează furnizorii, muchiile executabile, domeniile observatorilor și rolurile cititorilor.
+- [Constructorul grafului](../../../atf-tests/tools/atf-component-dependencies.mjs) urmărește tipurile și importurile Java, importurile Node și intrările proceselor, precum și modulele și funcțiile PowerShell. Ciclurile păstrează toți consumatorii accesibili.
+- Domeniile declarate acoperă controalele din întregul depozit. Importurile generate identifică intrările producătorului, iar citirile executabile disting sursele live de fixture-urile injectate.
 
 ```mermaid
 flowchart LR
+    accTitle: Selectează responsabilii și admite dovezile existente
+    accDescr: Graful candidatului direcționează schimbarea către responsabilii afectați, verificarea dovezilor originale sau calificarea completă.
     INPUT[Sursa schimbată] -->|interoghează| GRAPH[Graful candidatului fixat]
     GRAPH -->|clasă finală accesibilă sau domeniu observat| RUN[Execută responsabilii afectați]
     GRAPH -->|nicio dependență afectată| ADMIT[Verifică dovezile originale]
@@ -41,17 +45,16 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: admiterea conservatoare a dependențelor</strong></summary>
+<summary><strong>Legendă — decizii după dependențe</strong></summary>
 
-- Muchiile descriu dependențe executabile la nivel de clasă sau modul, nu urmărirea metodelor la execuție.
-- Responsabilitățile mixte pot selecta, așadar, mai mulți consumatori decât folosește o singură execuție.
-- Rădăcinile lipsă, politica schimbată, hash-urile învechite, sursele omise, furnizorii generați nedeclarați și intrările fără responsabil selectează toți responsabilii ATF.
-- Planul și admiterea componentelor citesc graful din instantaneul candidatului. Comanda de admitere folosește `--source-root` pentru a selecta același instantaneu.
-- Un raport istoric fără această politică nu poate inițializa reutilizarea selectivă după dependențe.
+- O clasă finală accesibilă sau un observator selectează responsabilul. Domeniul la nivel de clasă și modul poate include mai mulți consumatori decât folosește o execuție.
+- Planificarea și admiterea folosesc același graf fixat al candidatului. Comanda de admitere îl identifică prin `--source-root`.
+- Rădăcinile lipsă, furnizorii nedeclarați, sursele nerevizuite și dovezile istorice urmează traseul conservator.
 
 </details>
 
-Politica topologiei fixează populațiile furnizorilor, muchiile executabile, tiparele observatorilor și rolurile cititorilor. [Inventarul separat al sigiliilor](../../../config/atf-component-reader-seals.json) fixează corpurile revizuite; hash-ul său nu devine o dependență globală. Sfârșiturile de linie se normalizează numai pentru sigiliile corpurilor; manifestele sursei și probele originale păstrează hash-urile octeților exacți.
+- [Inventarul sigiliilor](../../../config/atf-component-reader-seals.json) fixează corpurile revizuite separat de topologia executabilă. Selecția urmărește corpurile schimbate și consumatorii lor.
+- Sigiliile corpurilor normalizează sfârșiturile de linie. Manifestele sursei și dovezile originale păstrează hash-urile octeților exacți.
 
 | Schimbare sau limită de admitere | Selecție |
 |---|---|
@@ -65,14 +68,17 @@ Actualizarea topologiei stabilește o nouă bază de admitere. Dovezile dintr-o 
 
 Testele de dependențe reutilizează manifestul de sursă verificat când acesta este legat de copia de execuție. Rulările independente capturează inventarul direct.
 
-Comanda de propunere, numai pentru citire, folosește un inventar proaspăt al sursei și scrie două fișiere noi în afara checkout-ului:
+Comanda de propunere, numai pentru citire, capturează un inventar proaspăt al sursei și scrie două fișiere noi în afara checkout-ului.
 
 ```powershell
 .\scripts\Get-AtfSourceInputs.ps1 -SourceRoot (Get-Location).Path -AsJson > '<scratch-root>/source-inputs.json'
 node .\atf-tests\tools\atf-dependency-cli.mjs '<scratch-root>/source-inputs.json' '<scratch-root>/reader-policy-proposal.json'
 ```
 
-Revizuiți domeniile declarate ale cititorilor și furnizorii generați înaintea adoptării ambelor propuneri: fișierul solicitat pentru topologie și fișierul vecin `atf-component-reader-seals.json`. Comanda nu actualizează politica versionată și nu acordă un verdict de calificare; cititorii sau mecanismele de selecție schimbate cer controalele pozitive și negative revizuite ale modificării testelor. Planul reutilizării înregistrează hash-ul topologiei, hash-ul sigiliilor, cititorii schimbați și lanțul de dependențe sau domeniul observatorului care justifică fiecare selecție; admiterea receipt-ului imuabil, a identității JUnit și a raportului Extent rămâne obligatorie.
+- Revizuiește domeniile cititorilor și furnizorii generați înainte de adoptarea propunerii de topologie și a fișierului vecin `atf-component-reader-seals.json`. Schimbările cititorilor sau ale selecției cer controale pozitive și negative revizuite.
+- Propunerea creează fișiere candidat pentru revizie. Calificarea admite separat intrările revizuite și dovezile originale.
+- Planul de reutilizare înregistrează hash-urile topologiei și ale sigiliilor, cititorii schimbați și lanțul de dependențe sau domeniul observatorului pentru fiecare selecție. Admiterea cere recipisele originale, identitățile JUnit și hash-urile Extent.
+- [Proba Maven concurentă](../../../release/deka-reader-fixture-repair/README.md#concurrent-reader-selection) leagă controalele de selecție de cele două rulări complete ale clasei de proprietate.
 
 - `prepare-component-reuse.mjs` verifică sursa originală, snapshot-ul release-ului, rularea rădăcină, identitățile JUnit și hash-urile rapoartelor înaintea copierii octeților neschimbați. Evaluatorul cere fiecare responsabil ATF nou atunci când sursa candidatului conține noul descriptor, indiferent de versiunea de release declarată. Sursele istorice fără descriptor păstrează contractul monolitic; rapoartele lor nu pot fi reetichetate drept dovezi ale partițiilor.
 

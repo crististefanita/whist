@@ -174,6 +174,8 @@ Catalogul de ownership acceptă formele LF și CRLF ale acelorași octeți la se
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Reia un verdict LangGraph admis
+    accDescr: Lanțul respinge o rulare invalidă, lansează prima etapă lipsă sau returnează verdictul admis.
     RUN["Reluare cu intrări fixate"] -->|run.json există| CHAIN["Lanț de recipise"]
     RUN -->|run.json lipsește| STOP["Refuz"]
     CHAIN -->|respinge modificări sau goluri| STOP
@@ -184,20 +186,32 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — recipise, planificare și decizie</strong></summary>
+<summary><strong>Legendă — lanțul de recipise și execuția</strong></summary>
 
-- Lanțul începe la etapa 01. Fiecare recipisă leagă etapa ei, ID-ul rulării și hash-ul înregistrării precedente, pornind de la `run.json`.
-- Inițializați explicit o rădăcină externă nouă. `--resume` cere `run.json` și oprește înainte de execuție o încercare lipsă sau ștearsă. Inițializarea refuză o identitate existentă și o păstrează intactă.
-- Reluarea verifică identitatea intrărilor, jurnalele etapelor (stdout și stderr) și SHA-256 exact al fișierului `verdict.json` după admiterea etapei de evaluare.
-- Admiterea preia hash-urile manifestului și planului intern din același inventar al candidatului. Planul extern are hash propriu. Fiecare reluare recitește inventarul.
-- Lanțul calculează hash-ul acelorași octeți pe care îi validează. LangGraph pornește de la prima recipisă lipsă. Lanțul complet returnează verdictul admis fără lansarea grafului sau execuția comenzilor. O verigă lipsă sau o recipisă alterată oprește reluarea înainte de citirea dovezilor externe ale etapelor.
-- Dacă o întrerupere lasă `verdict.json` înaintea recipisei 02, reluarea păstrează acei octeți în `unadmitted-verdict-*.json` și execută evaluatorul. Recipisa 02 și hash-ul exact al verdictului guvernează reutilizarea.
+- Rularea pornește din `run.json`. Recipisele leagă etapa, ID-ul rulării și hash-ul înregistrării precedente. Un gol sau o recipisă schimbată oprește lansarea înainte de citirea dovezilor externe.
+- LangGraph programează execuția de la prima recipisă lipsă. Lanțul complet returnează verdictul admis fără lansarea grafului sau a comenzilor etapelor.
+- Înainte de recipisa 02, reluarea păstrează `verdict.json` ca `unadmitted-verdict-*.json` și rulează evaluatorul. Recipisa 02 și hash-ul exact al verdictului guvernează reutilizarea.
+
+</details>
+
+<details>
+<summary><strong>Controale — identitatea fixată și admiterea octeților</strong></summary>
+
+- Inițializează explicit o rădăcină externă nouă. Reluarea cere fișierul `run.json` original. Inițializarea refuză și păstrează o identitate existentă.
+- Reluarea verifică din nou identitățile intrărilor și logurile etapelor, apoi SHA-256 exact al verdictului acceptat. Hash-ul și validarea folosesc aceiași octeți.
+- Manifestul și planul intern vin din același inventar al candidatului. Un plan extern are hash propriu. Reluarea recitește inventarul.
+- Supervizorul Windows serializează recuperarea și închide arborele anterior înainte de reîncercare. Responsabilii livrării controlează execuția suitelor, semnarea, promovarea și publicarea.
+
+</details>
+
+<details>
+<summary><strong>Dovezi — checkpointurile calificate ale verdictului</strong></summary>
+
 - Proba Windows întrerupe rularea înainte și după publicarea atomică a fișierului `run.json`, pentru dosare pregătite și blocate. Reluarea refuză o identitate lipsă, apoi execută etapele 01–03 o singură dată de la identitatea publicată. Coordonatorul refuză reluarea concurentă și reinițializarea. Redeschiderea rulării complete nu lansează nicio etapă. [Dovada reluării de la identitatea rulării](../../../release/rag-run-identity-recovery/README.md)
 - Proba de admitere pe Windows acoperă dosare pregătite și blocate înainte și după publicarea atomică a recipisei 01. Reia o singură dată admiterea nepublicată, reutilizează recipisa publicată octet cu octet și redeschide dosarul complet cu zero etape lansate. [Dovada reluării admiterii](../../../release/rag-admission-recovery/README.md)
 - Proba Windows întrerupe execuția după scrierea verdictului și înainte de publicarea recipisei 02. Verifică păstrarea octeților, reutilizarea admiterii, o singură repetare a evaluării și redeschiderea fără execuții pentru dosarele pregătite și blocate. [Calificarea reluării](../../../release/rag-preseal-recovery/README.md)
 - Proba de evaluare pe Windows oprește execuția imediat după publicarea recipisei 02. Reluarea reutilizează admiterea, evaluarea și octeții exacți ai verdictului, apoi execută doar verificarea pentru dosarul pregătit și cel blocat. Redeschiderea dosarului complet nu lansează nicio etapă. [Dovada reluării după publicarea evaluării](../../../release/rag-evaluation-postseal/README.md)
 - Proba de verificare pe Windows folosește dosare admise și blocate înainte și după publicarea recipisei 03. Înainte de publicare reutilizează 01 și 02 și repetă o singură dată verificarea neadmisă. Lanțul complet se redeschide fără lansarea etapelor. [Dovada reluării verificării](../../../release/rag-verification-recovery/README.md)
-- Supervizorul Windows permite o singură reluare simultană și închide arborele anterior de procese înainte de reîncercare. Responsabilii livrării controlează execuția suitelor, semnarea, promovarea și publicarea.
 
 </details>
 
@@ -270,11 +284,37 @@ node $Recovery @RagInputs --resume --publish-completion
 
 După reluarea completă, `--publish-completion` publică atomic `completed-replay.json`. Repetarea cererii verifică recipisa existentă și îi păstrează octeții. O recipisă diferită oprește reluarea. [Calificarea predării locale pe Windows](../../../release/rag-completion-handoff-recovery/README.md)
 
-Proba de reluare pierde răspunsul după ce transportul acceptă APK-ul. Un proces Node nou reutilizează APK-ul acceptat și încheie încărcarea sumei de control și promovarea simulată. [Reluarea încărcării APK pe Windows](../../../release/rag-apk-upload-recovery/README.md)
+<a id="delivery-interruption-evidence"></a>
 
-După ce transportul acceptă promovarea și pierde confirmarea, procese noi reconciliază aceeași publicare și verifică prin citiri octeții ambelor fișiere. [Reluarea după pierderea confirmării promovării pe Windows](../../../release/rag-promotion-ack-recovery/README.md)
+#### Reia o livrare întreruptă
 
-Proba Windows a oprit procesul de livrare după promovarea simulată, cât încă deținea blocarea jurnalului. Un proces nou a refuzat livrarea înainte de a folosi transportul până când operatorul a confirmat terminarea procesului și a eliminat blocarea rămasă în fixture. [Recuperarea asistată după oprirea livrării cu jurnalul blocat](../../../release/rag-journal-lock-recovery/README.md)
+Redeschide jurnalul publicării pentru a reconcilia efectele acceptate și a încheia livrarea rămasă. Probele Windows folosesc un transport simulat și persistent.
+
+```mermaid
+flowchart LR
+    accTitle: Reia livrarea simulată din jurnalul publicării
+    accDescr: Jurnalul disponibil duce la reconcilierea efectelor. Blocarea rămasă cere verificarea operatorului înainte de redeschidere.
+    START["Livrare întreruptă"] -->|redeschide| JOURNAL["Jurnalul publicării"]
+    JOURNAL -->|disponibil| RECONCILE["Reconciliază efectele acceptate"]
+    JOURNAL -->|blocare rămasă| OPERATOR["Verifică oprirea și deblochează"]
+    OPERATOR -->|reîncearcă| JOURNAL
+    RECONCILE -->|reia operațiile rămase| VERIFY["Verifică publicarea și octeții"]
+```
+
+<details>
+<summary><strong>Legendă — recuperarea livrării</strong></summary>
+
+- Jurnalul leagă candidatul și efectele acceptate. Reluarea reverifică identitatea publicării și a fișierelor înaintea scrierilor.
+- Jurnalul blocat oprește accesul la transport până când operatorul confirmă oprirea procesului și elimină blocarea rămasă.
+
+</details>
+
+| Punct de întrerupere | Recuperare verificată |
+| --- | --- |
+| APK acceptat | Reutilizează APK-ul acceptat, încarcă fișierul sumei de control și promovează ciorna. [Reluarea încărcării APK](../../../release/rag-apk-upload-recovery/README.md) |
+| Fișierul sumei de control acceptat | Reutilizează fișierul cu suma de control potrivită și încheie promovarea fără să îl trimită din nou. [Reluarea încărcării sumei de control](../../../release/rag-checksum-upload-recovery/README.md) |
+| Ciornă promovată | Verifică prin citiri publicarea acceptată și ambele fișiere. [Reluarea confirmării promovării](../../../release/rag-promotion-ack-recovery/README.md) |
+| Jurnal rămas blocat | Verifică identitatea procesului oprit și elimină blocarea rămasă în fixture înainte de reîncercare. [Recuperarea asistată a blocării](../../../release/rag-journal-lock-recovery/README.md) |
 
 <details>
 <summary><strong>Controale — intrări fixate și recuperarea proceselor</strong></summary>
