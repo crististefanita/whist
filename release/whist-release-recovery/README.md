@@ -169,3 +169,43 @@ Stage differences use LangGraph elapsed time minus deterministic elapsed time.
 0 of 2 pairs stayed within 5%. The verdict remained BLOCKED with DIFF_SCOPE. Representative hosts and median recovery cost remain open.
 
 - [Reverse-order cost and stage receipts](evidence/blocked-reverse-order-cost.json)
+
+<a id="blocked-common-evaluator-variation"></a>
+
+## Common evaluator variation on BLOCKED
+
+A complete warm-up per mode preceded reverse, forward and reverse-repeat runs against the same sealed BLOCKED dossier on one Windows host.
+
+```mermaid
+flowchart LR
+    D["Deterministic"] -->|dispatches| E["Node evaluator"]
+    L["LangGraph"] -->|dispatches| E
+    E -->|binds evidence| B["Component source binding"]
+    B -->|verifies current catalog| C["Governance catalog"]
+```
+
+<details>
+<summary><strong>Legend — whole flow and nested catalog check</strong></summary>
+
+- The catalog is inventoried independently. Up to four readers validate paths and stream SHA-256. The earliest failure follows receipt order.
+- Catalog timing is part of component source binding. The elapsed time of the entire flow decides the 5% threshold.
+- Adjacent runs in the same mode show variation on this host. The measurement retains both coordinator orders and both reverse pairs.
+
+</details>
+
+| Coordinator order | Deterministic | LangGraph | Difference | Catalog D / L | Within 5% |
+| --- | ---: | ---: | ---: | ---: | --- |
+| L → D | 192.8 s | 282.9 s | +46.72% | 22.2 s / 15.2 s | No |
+| D → L | 136.7 s | 193.2 s | +41.34% | 12.0 s / 6.6 s | No |
+| L → D again | 115.5 s | 119.0 s | +3.04% | 4.0 s / 2.8 s | Yes |
+
+Same-mode differences compare the later run with the preceding run.
+
+| Adjacent mode | Full elapsed change | Evaluation change | Catalog change |
+| --- | ---: | ---: | ---: |
+| Deterministic | -56.1 s | -60.0 s | -10.2 s |
+| LangGraph | -74.2 s | -3.2 s | -3.7 s |
+
+1 of 3 pairs stayed within 5%. The verdict remained BLOCKED with DIFF_SCOPE. Representative hosts and median recovery time remain open.
+
+- [Common evaluator variation and full-flow receipt](evidence/blocked-common-evaluator-variation.json)

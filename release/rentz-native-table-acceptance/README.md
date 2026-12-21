@@ -38,3 +38,30 @@ flowchart LR
 - [Native table evidence](evidence/qualification.json)
 - [Shared UI verification requirements](../../whist-lab-app/atf-card-table-ui/README.md#native-table-verification)
 - [Remaining consumer acceptance](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions)
+
+<a id="rentz-native-header-autogame"></a>
+
+## Shared header and AutoGame in Rentz
+
+The signed Rentz 0.36.6 APK mounted the shared header and AutoGame control on Android API 28 at four seats with the standard display and font scale.
+
+```mermaid
+flowchart LR
+    H["Saved first hand"] -->|opens| EN["English table"]
+    EN -->|checks| EC["English AutoGame checked"]
+    EC -->|unchecks| EN
+    EN -->|resumes in RO| RO["Romanian table"]
+    RO -->|checks| RC["Romanian AutoGame checked"]
+    RC -->|settles| S["Settled hand review"]
+```
+
+<details>
+<summary><strong>Legend — mounted controls and evidence</strong></summary>
+
+- EN PNG and XML confirm both changes while Hand 1/32 and Tricks remain visible.
+- RO resumes the same hand with localized progress, contract and AutoGame labels. The checked state is visible in PNG. The next XML capture records settlement.
+- The settled review retains progress and contract and removes the control. Manual unchecking in RO, notifications and comparison of source and package build costs remain open.
+
+</details>
+
+- [Signed Rentz header and AutoGame receipt](evidence/header-autogame.json)

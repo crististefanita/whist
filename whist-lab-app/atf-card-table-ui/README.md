@@ -157,6 +157,8 @@ The table popup uses `TableMenuContent`: a direct localized score-history action
 
 [`GameTitleBar`](src/main/java/ro/cardtable/ui/screens/GameTitleBar.java) measures the title and the native tick before choosing the line. The title may take up to two rows and shall keep the full description for accessibility. The check shall be first as long as the title is at least 1,5 times the width of the action on the left; the check shall be carried out in the next row when the space would make the title illegible.
 
+- [Native Rentz header and AutoGame evidence](../../release/rentz-native-table-acceptance/README.md#rentz-native-header-autogame)
+
 - Rentz may provide two rows of the title by the same measured header. The game keeps the contract, progress and actions on the menu.
 - The adapter supplies `Automat` in Romanian and `Auto play` in English with an action description and the current value. Mounting or rebuilding the header restores that value with zero callbacks. A tap on an enabled control emits one boolean change. [Native AutoGame header qualification](../../release/android-autogame-header-contract/README.md)
 - Under the header, Whist places progress and bids on the left, and the trump on the right. Rentz and Hold'em can place the hand or stage details in the same place.
