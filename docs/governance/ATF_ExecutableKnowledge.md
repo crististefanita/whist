@@ -29,7 +29,7 @@ Comparația acoperă 13 repo-uri ATF disponibile local. Folosește revizia main 
 | `atf_j1` [`816d18d3`](https://github.com/crististefanita/atf_j1/blob/816d18d30d35f67820ec8022676e10acd39babfd/atf-test-auto-ex/docs/execution/README.md) | 4 | 4 | 3 | 2 | 4 | 3 | 20/30 | AutoEx și Shop au selectori proprii și dovezi vizibile. Selecția contextuală în întregul repo depinde în mare parte de cititor. |
 | `atf_j2` [`6d22f649`](https://github.com/crististefanita/atf_j2/blob/6d22f6496de6bce87e6788a7161cec5ddbc5e04a/atf-test-eventuate/README.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Eventuate, JDBC și publicarea au proprietari și trasee de probă explicite. Pilotul de regăsire rămâne limitat la dovezile MOCK capturate. |
 | `atf_j3` [`94639657`](https://github.com/crististefanita/atf_j3/blob/9463965793cacf17dfa4a4e8230ae157e18dc8e2/docs/assessment/ATF_Speech_Rag_Review.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Revizia Speech verifică citări admise și separă proba de transcriere de livrarea pe platforme. Selecția între trasee are încă perimetru limitat. |
-| `atf_j4` [`1cece5a7`](https://github.com/crististefanita/whist/blob/1cece5a7d763169b8c7914b87f85eaf5c70b64cb/config/README.md) | 4 | 4 | 4 | 3 | 5 | 3 | 23/30 | Proprietarii surselor, selectorii și dosarele publicate leagă afirmațiile de fișiere și rapoarte. Rutarea semantică explicită acoperă încă un set limitat de mecanisme. |
+| `atf_j4` [`1cece5a7`](https://github.com/crististefanita/whist/blob/1cece5a7d763169b8c7914b87f85eaf5c70b64cb/config/README.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Proprietarii surselor, selectorii și dosarele publicate leagă afirmațiile de fișiere și rapoarte. Rutarea semantică explicită acoperă încă un set limitat de mecanisme. |
 | `atf_j5` [`8d6f8b0b`](https://github.com/crististefanita/rentz/blob/8d6f8b0b981747c9de4843669fc5f671b0025224/docs/rentz/verification/ATF_TestMatrix.md) | 4 | 4 | 4 | 3 | 4 | 3 | 22/30 | Matricea Rentz separă motorul, adaptoarele și livrarea. Pilotul de revizie și pachetul Web comun au criterii proprii de adoptare. |
 | `atf_j6` [`f5cace3d`](https://github.com/crististefanita/atf_j6/blob/f5cace3d9e9bb43a800d984a6e84243507a0f52d/docs/governance/README.md) | 3 | 3 | 3 | 2 | 4 | 3 | 18/30 | Hold’em are verificări factuale ale documentației și o recipisă APK. Alegerea probelor între motor, browser și publicare rămâne în mare parte manuală. |
 | `atf_j7` [`b7e02dc7`](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md) | 4 | 4 | 4 | 3 | 5 | 4 | 24/30 | Chess leagă proprietarul de selectorii exacți și de limita probei. Matricea de teste și navigarea la proprietar oferă un traseu solid pentru descoperire. |
@@ -46,7 +46,7 @@ Notele acoperă separat patru proprietari Maven, nouă proprietari Gradle și pr
 | [atf-validation](../../atf-validation/README.md) | 4 | 5 | 4 | 3 | 4 | 4 | 24/30 | Clauzele JSON duc la cazuri exacte. Grounding-ul AI și comparațiile au nevoie de intrări la fel de directe. |
 | [atf-test-android](../../atf-test-android/README.md) | 4 | 4 | 4 | 3 | 5 | 3 | 23/30 | Admiterea, curățarea și predarea dovezilor traversează modulul nativ și scripturile de la rădăcină. |
 | [release-tools](../../release-tools/README.md) | 4 | 4 | 5 | 3 | 5 | 3 | 24/30 | Mai multe generații de lansatoare și dosare fac ca intrarea de recuperare să depindă de etapa exactă de livrare. |
-| [atf-tests](../../atf-tests/README.md) | 4 | 3 | 4 | 3 | 5 | 3 | 22/30 | Colecțiile sunt explicite. Intrarea principală trimite mai direct la raportare decât la unele roluri de audit. |
+| [atf-tests](../../atf-tests/README.md) | 4 | 3 | 4 | 3 | 4 | 3 | 21/30 | Colecțiile sunt explicite. Intrarea principală trimite mai direct la raportare decât la unele roluri de audit. |
 | [scripts](../../scripts/README.md) | 4 | 3 | 4 | 3 | 4 | 3 | 21/30 | Lansatoarele își declară perimetrul. Unele contracte de recuperare și dovezi trebuie urmărite în ghiduri separate. |
 | [app](../../whist-lab-app/app/src/main/java/ro/whistlab/app/README.md) | 4 | 4 | 4 | 3 | 5 | 3 | 23/30 | Aplicația deține orchestrarea nativă. Dovada widgeturilor depinde de artefactul semnat admis și de fluxul nativ relevant. |
 | [game-core](../../whist-lab-app/game-core/README.md) | 4 | 5 | 4 | 3 | 5 | 4 | 25/30 | Regulile și mutările legale au suite focalizate. Traseele pe reguli pot apropia exemplele păstrate de proprietar. |
@@ -68,6 +68,8 @@ Notele acoperă separat patru proprietari Maven, nouă proprietari Gradle și pr
 | [atf-governance-kit](../../lib/README.Governance.md) `1.0.0-g20` | 4 | 4 | 5 | 3 | 5 | 4 | 25/30 |
 
 ## Calibrare cu Chess și îmbunătățiri în paralel
+
+Proba punctuală de proprietate pe Windows a trecut 52 de cazuri și a găsit un fixture de cititor învechit. Selectorul conservator a ales toate cele șapte grupuri pentru cititorul fără sigiliu. Un al doilea control, cu un cititor sigilat, a ales cele trei grupuri așteptate. Alinierea fixture-ului rămâne deschisă.
 
 Chess arată într-o singură matrice traseul de la proprietarul sursei la selectorul exact. Condițiile de pornire și perimetrul raportului păstrat fac parte din același traseu. [Matricea executabilă Chess](https://github.com/crististefanita/chess/blob/b7e02dc7a32403ca54ce3980194127d761de176c/atf-tests/test-matrix.md)
 

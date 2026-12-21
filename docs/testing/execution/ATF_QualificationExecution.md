@@ -270,6 +270,8 @@ node $Recovery @RagInputs --resume --publish-completion
 
 După reluarea completă, `--publish-completion` publică atomic `completed-replay.json`. Repetarea cererii verifică recipisa existentă și îi păstrează octeții. O recipisă diferită oprește reluarea. [Calificarea predării locale pe Windows](../../../release/rag-completion-handoff-recovery/README.md)
 
+Proba de reluare pierde răspunsul după ce transportul acceptă APK-ul. Un proces Node nou reutilizează APK-ul acceptat și încheie încărcarea sumei de control și promovarea simulată. [Reluarea încărcării APK pe Windows](../../../release/rag-apk-upload-recovery/README.md)
+
 <details>
 <summary><strong>Controale — intrări fixate și recuperarea proceselor</strong></summary>
 

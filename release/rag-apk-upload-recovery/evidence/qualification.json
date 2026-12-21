@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "criterion": "RAG-21",
+  "status": "PASS_SCOPED",
+  "scope": "Publication boundary after the transport durably accepts the original APK and before it acknowledges the upload. The real GitHub publication coordinator runs in fresh Windows Node processes against an isolated persistent transport fixture. Ready and Blocked are the original, matched sealed Whist 0.34.0 RAG verdicts.",
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "node": "v24.24.0"
+  },
+  "refs": {
+    "main": "1cece5a7d763169b8c7914b87f85eaf5c70b64cb",
+    "main_RO": "588e779c5047a7eb2c0f3c31d48cad723e49647b"
+  },
+  "candidate": {
+    "version": "0.34.0",
+    "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+    "verifiedOriginalFiles": 208,
+    "inventorySha256": "a6763392756fee7ad60692fce156697d87c1b9bad543c28ae8062fd858f89c8b",
+    "reportAndJUnitIdentities": 40,
+    "priorAcceptedReceipts": [
+      {
+        "verdict": "40eb0fbaad792445444943060256f75f59b65952989ed4796f4b40da32511ddf",
+        "stage": [
+          "fbc484cda2eaac682056d53d708e2bdbbc8d80a487f371534930111728edee1a",
+          "fa1850121d7388968639f4f56adb22343bd63da517a2e880ac5265e53d09f106",
+          "31fe75b7de5dbfd27b439b91a8d4861c276fe1ea99904f968417e4f4a6bee128"
+        ]
+      },
+      {
+        "verdict": "09afa135c59456dfbfc0ab3b34c4050a09d674d2ddc357c30f2880c05eaa45fc",
+        "stage": [
+          "e5c7259eeb1a976f38fadd5d444ed12201524c7796b3f0ecfdb45f0fdc19e104",
+          "df95845251e0d2d39cfcf619460437b22f91ec1146b48f27272a69ab4fe76666",
+          "cfce5b33e5137ac3ccfdf166c1653eccf93a519cd0e625b32073d504f9d0e9a9"
+        ]
+      }
+    ]
+  },
+  "editions": [
+    {
+      "name": "main",
+      "blocked": {
+        "status": "BLOCKED",
+        "reason": "GITHUB_QUALIFICATION_MISMATCH",
+        "pid": 672
+      },
+      "interrupted": {
+        "status": "INTERRUPTED",
+        "cause": "GITHUB_TRANSPORT",
+        "pid": 12096
+      },
+      "resumed": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 4120
+      },
+      "apkSha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+      "originalRemoteAssetId": 990,
+      "duplicateEffects": 0,
+      "transportRequests": 33,
+      "effects": [
+        {
+          "mode": "ready-cut",
+          "effect": "create-draft",
+          "asset": null
+        },
+        {
+          "mode": "ready-cut",
+          "effect": "upload",
+          "asset": "WhistLab-0.34.0.apk"
+        },
+        {
+          "mode": "ready-retry",
+          "effect": "upload",
+          "asset": "WhistLab-0.34.0.apk.sha256"
+        },
+        {
+          "mode": "ready-retry",
+          "effect": "promote",
+          "asset": null
+        }
+      ]
+    },
+    {
+      "name": "main_RO",
+      "blocked": {
+        "status": "BLOCKED",
+        "reason": "GITHUB_QUALIFICATION_MISMATCH",
+        "pid": 268
+      },
+      "interrupted": {
+        "status": "INTERRUPTED",
+        "cause": "GITHUB_TRANSPORT",
+        "pid": 4372
+      },
+      "resumed": {
+        "status": "PUBLISHED",
+        "releaseId": 941,
+        "pid": 3140
+      },
+      "apkSha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+      "originalRemoteAssetId": 990,
+      "duplicateEffects": 0,
+      "transportRequests": 33,
+      "effects": [
+        {
+          "mode": "ready-cut",
+          "effect": "create-draft",
+          "asset": null
+        },
+        {
+          "mode": "ready-cut",
+          "effect": "upload",
+          "asset": "WhistLab-0.34.0.apk"
+        },
+        {
+          "mode": "ready-retry",
+          "effect": "upload",
+          "asset": "WhistLab-0.34.0.apk.sha256"
+        },
+        {
+          "mode": "ready-retry",
+          "effect": "promote",
+          "asset": null
+        }
+      ]
+    }
+  ],
+  "binding": {
+    "sourceFiles": [
+      {
+        "file": "atf-tests/tools/publish-github-release.mjs",
+        "main": "fbac38b935d763086e69bb91927d0d638eae1b232b0d0cf16582aa0dee30b0fa",
+        "main_RO": "fbac38b935d763086e69bb91927d0d638eae1b232b0d0cf16582aa0dee30b0fa"
+      },
+      {
+        "file": "atf-tests/tools/github-release-journal.mjs",
+        "main": "d5e29f41a55a3b2b0cbeff37942f69ab42091a717e7443a776826c841f9e1ed1",
+        "main_RO": "d5e29f41a55a3b2b0cbeff37942f69ab42091a717e7443a776826c841f9e1ed1"
+      },
+      {
+        "file": "atf-tests/tools/github-release-api.mjs",
+        "main": "7097b7a2e5aab483fc583b56b0289d3542278c36c623544d6c04c8ae644c8512",
+        "main_RO": "510e963a8e5766ab3a7354f0ed5f5ba7d1829679c41f71b8aae7e682cc0fe52b"
+      }
+    ],
+    "mainRoOriginalModuleAndConfigCount": 37
+  },
+  "componentRegression": {
+    "checks": 3,
+    "failures": 0
+  },
+  "provenance": {
+    "network": "Local injected transport only; no external calls.",
+    "inputs": "The original PREPARED release-candidate files and accepted RAG receipts were read and their SHA-256 identities rechecked.",
+    "jvm": "This delivery boundary uses Node and Git. No Java compilation or JAR copies."
+  },
+  "openScope": [
+    "Other delivery effects",
+    "Forced process termination while the journal lock remains held",
+    "Additional representative host runs and adoption-cost thresholds"
+  ],
+  "rawEvidence": [
+    {
+      "path": "delivery-retry-probe.mjs",
+      "bytes": 13444,
+      "sha256": "782b70060d69aa6f72fbf8a6aa3c8aee804dba2223e12165dd60a87a8f82a953"
+    },
+    {
+      "path": "qualification-main.json",
+      "bytes": 12297,
+      "sha256": "e35161326eda9c919cb24c77426ff5e62978485f0770a2bee487c84c8eca6d03"
+    },
+    {
+      "path": "qualification-main_RO.json",
+      "bytes": 12327,
+      "sha256": "c75d9c51c350fa8f9de77349e17e359be0f28d4b646aec58f79fe00e471fda93"
+    },
+    {
+      "path": "ro-runtime-binding.json",
+      "bytes": 4391,
+      "sha256": "bc772019a0035c5a901a58b97c881c9527f84d381e601ca1baf24836f53829a7"
+    },
+    {
+      "path": "component-tests.json",
+      "bytes": 512,
+      "sha256": "eb206fba8eecdf4de047117a29d37f472dc2b9569f07a89a04d1c1d4d5a918a2"
+    }
+  ]
+}
