@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "criterion": "RAG-21 uninterrupted adoption-cost observation",
+  "status": "PASS_SCOPED",
+  "scope": "Matched real Windows deterministic and LangGraph uninterrupted runs on ready and controlled blocked Whist 0.34.0 dossiers, one trial per scenario and mode.",
+  "qualifiedHost": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "logicalCpus": 4,
+    "node": "v24.24.0",
+    "sampleHostCount": 1
+  },
+  "plan": {
+    "schemaVersion": 1,
+    "criterion": "RAG-21 bounded uninterrupted adoption-cost observation",
+    "hostScope": "One local Windows host. Historical sealed Whist 0.34.0 fixture on the real deterministic and LangGraph orchestration paths.",
+    "modeOrder": {
+      "ready": [
+        "deterministic",
+        "langgraph"
+      ],
+      "blocked": [
+        "langgraph",
+        "deterministic"
+      ]
+    },
+    "uninterruptedOverhead": {
+      "formula": "100 × (LangGraph elapsed − deterministic elapsed) ÷ deterministic elapsed",
+      "denominator": "Matched deterministic process in the same dossier scenario and timing metric",
+      "primaryMetric": "external wall elapsed measured at the Windows wrapper",
+      "secondaryMetric": "runner elapsed emitted by the actual coordinator worker",
+      "thresholdPercent": 5,
+      "interpretation": "Evaluate raw values separately for each scenario and metric. No pooling across READY and BLOCKED."
+    },
+    "timingFields": [
+      "external wrapper wall elapsed",
+      "coordinator worker elapsed",
+      "input admission elapsed",
+      "three per-stage elapsed values"
+    ],
+    "integrity": [
+      "Both modes execute all three stages exactly once in new run roots",
+      "No reuse, signing, publishing or promotion",
+      "Match semantic verdict and expected blockers within a scenario",
+      "Validate stage receipts, canonical verifier identity and original dossier evidence hashes"
+    ],
+    "limitations": [
+      "Single ordered observation per scenario and mode, not a representative-host median.",
+      "Shared per-experiment Maven build and writable overlay can warm between cases; host contention and filesystem warm-up were not controlled.",
+      "No interruption or resume was timed. The recovery improvement threshold and cross-host adoption stay open.",
+      "The first READY deterministic run included a read-only thread snapshot for a slow verifier. The diagnostic and first-run warm-up are retained as observation context."
+    ],
+    "perScenarioModeSampleCount": 1,
+    "evidence": {
+      "path": "comparison-protocol.json",
+      "bytes": 1949,
+      "sha256": "23b6385fea0232e4685c0741b53769d2fcb4b91cb66286b6922b1ca3a7444926"
+    }
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "langGraphVersion": "1.7.7",
+    "packageLockSha256": "5aa1e4c800f116afddf377febbdcdbca321010a84d7af68fef229fb51c0adea0",
+    "dependencySource": "Previously verified pinned offline pilot/runtime",
+    "sourceCommit": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+    "currentRunnerRefs": {
+      "main": "10749b5960ac2e96e5240c4b50731a5c2b508341",
+      "main_RO": "e40b9c1840fd318623fa5b389d89c31c365fedb6"
+    },
+    "currentRunnerFileMatches": {
+      "main": 10,
+      "main_RO": 10
+    },
+    "evidence": {
+      "path": "runtime-and-dossier-provenance.json",
+      "bytes": 7284,
+      "sha256": "df010ba1fceb01540ff2cfaf0a168b98a666478f04121cab9ad7ac56d1d78b04"
+    }
+  },
+  "originalInput": {
+    "version": "0.34.0",
+    "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+    "originalFiles": 208,
+    "originalInventorySha256": "a6763392756fee7ad60692fce156697d87c1b9bad543c28ae8062fd858f89c8b",
+    "plans": {
+      "ready": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "blocked": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532"
+    },
+    "controlledBlockedChange": "scope.candidateFingerprint",
+    "candidateFingerprint": {
+      "ready": "3c58f14f8f5e7f81b09d359fb2cbf69798baad438eb83d74d8e86d26716c63d7",
+      "blocked": "eac9a4a34c65db658fe71ebdee330a95ff6ac86d48a1e03999f6adaff942b686"
+    },
+    "rule": "Compare normalized Windows CRLF bytes with the indexed Git blob; raw executed bytes retain their independently archived SHA-256.",
+    "canonicalExtent": {
+      "path": "dossier/artifacts/0.34.0/reports/component/atf-tests/component-report.html",
+      "bytes": 7221886,
+      "sha256": "bb41b0e77a3476fa41ad83e9ff70ec5b92b039fc9f0a92810aa53366f7a683f2"
+    },
+    "nativeExtent": {
+      "path": "dossier/artifacts/0.34.0/reports/e2e/history-release-sanity/report.html",
+      "bytes": 3189937,
+      "sha256": "216eb8eb6845c0d72b07a57414c3a68af93b74c77940738bef2d7c620336f28d"
+    },
+    "nativeJUnit": {
+      "path": "e2e-history-release-sanity/junit/TEST-atf.android.e2e.release.WhistReleaseHomeE2eTest.xml",
+      "bytes": 17988,
+      "sha256": "06fa25d41768c87edead1f4b5ae58d11e94bd269deedd5c9f51a0dae6949c901"
+    }
+  },
+  "serialExecution": {
+    "verified": true,
+    "timingClock": "Monotonic Stopwatch",
+    "independentUtcCompletionEvidence": {
+      "path": "host-clock-and-serial-proof.json",
+      "bytes": 2067,
+      "sha256": "e434050abfa74c879ada5198f157aecbfe2fac5ee4df41159f35dc223f2e18f7"
+    },
+    "utcVersusMonotonicDifferenceObserved": true
+  },
+  "scenarios": {
+    "ready": {
+      "verdict": "READY_FOR_HUMAN_REVIEW",
+      "expectedBlockers": [],
+      "comparison": {
+        "semanticParity": true,
+        "sourceBindingParity": true,
+        "semanticSha256": "f82285734dbcec42837ced93cc4f7c5bf82cbb7a80c2217e969706a9c1ee7255",
+        "wrapperWall": {
+          "langGraphMs": 749759.7695,
+          "deterministicMs": 647740.0864,
+          "overheadPercent": 15.750095638978198,
+          "thresholdPercent": 5,
+          "observedWithinThreshold": false
+        },
+        "coordinatorElapsed": {
+          "langGraphMs": 736026.8993,
+          "deterministicMs": 633818.9709999999,
+          "overheadPercent": 16.125728792677645,
+          "thresholdPercent": 5,
+          "observedWithinThreshold": false
+        },
+        "inputAdmission": {
+          "deterministicMs": 93806.25289999999,
+          "langGraphMs": 20841.7724
+        },
+        "stageCosts": [
+          {
+            "stage": "admit-evidence",
+            "deterministicMs": 294995.91599999997,
+            "langGraphMs": 56862.5121
+          },
+          {
+            "stage": "evaluate",
+            "deterministicMs": 219133.04759999993,
+            "langGraphMs": 576144.7692
+          },
+          {
+            "stage": "verify-verdict",
+            "deterministicMs": 25326.65480000002,
+            "langGraphMs": 59948.53090000001
+          }
+        ]
+      },
+      "runs": {
+        "deterministic": {
+          "runId": "02bf25e2-593b-4781-81bb-00f8fb01678a",
+          "utcStarted": "2026-12-21T17:30:13.6766815Z",
+          "exitCode": 0,
+          "verdict": "READY_FOR_HUMAN_REVIEW",
+          "wrapperWallMs": 647740.0864,
+          "coordinatorElapsedMs": 633818.9709999999,
+          "inputAdmissionMs": 93806.25289999999,
+          "postAdmissionWorkerMs": 540012.7180999999,
+          "stages": [
+            {
+              "stage": "admit-evidence",
+              "exitCode": 0,
+              "elapsedMs": 294995.91599999997,
+              "receipt": {
+                "path": "ready-deterministic/01-admit-evidence.json",
+                "bytes": 677,
+                "sha256": "0e506d63c2ec718cbf6652d81251be4a7ca1f63c8d98a0ee50540f5af1c97131"
+              },
+              "log": {
+                "path": "ready-deterministic/admit-evidence-8cd6c658-2c73-4d4a-b087-be71b594eb93.log",
+                "bytes": 124,
+                "sha256": "25bcc558cbbf5ce2c6de501f9eec5f1bf67c5491f7d87712eef6014c806ee4af"
+              }
+            },
+            {
+              "stage": "evaluate",
+              "exitCode": 0,
+              "elapsedMs": 219133.04759999993,
+              "receipt": {
+                "path": "ready-deterministic/02-evaluate.json",
+                "bytes": 681,
+                "sha256": "82e3444fcd70101695ddf83e758e9c76139aed6d78cf2f89a446e67691c6047f"
+              },
+              "log": {
+                "path": "ready-deterministic/evaluate-270c5023-d6ca-4b57-9dd3-8eb1d821a703.log",
+                "bytes": 175,
+                "sha256": "91c9835a25a69690f1c529ba0f147657c4e23fe2662dfd4a8059842c5de259d8"
+              }
+            },
+            {
+              "stage": "verify-verdict",
+              "exitCode": 0,
+              "elapsedMs": 25326.65480000002,
+              "receipt": {
+                "path": "ready-deterministic/03-verify-verdict.json",
+                "bytes": 692,
+                "sha256": "974e39fe560ca50f23121d5c5b905f1a8008d60e161ade243b5f740c8035f3cc"
+              },
+              "log": {
+                "path": "ready-deterministic/verify-verdict-206d3d3f-874d-44a6-b194-8f8e52e65c00.log",
+                "bytes": 350,
+                "sha256": "45203a7f44cffec4b420549b3651c505a06df9977b1f4a86882d5578efa05da5"
+              }
+            }
+          ],
+          "raw": {
+            "invocation": {
+              "path": "ready-deterministic.invocation.json",
+              "bytes": 947,
+              "sha256": "6dcca7bfdf4f4411fe30355a2101ccba50ce7812f23dccc693ec949310ae7552"
+            },
+            "stdout": {
+              "path": "ready-deterministic.stdout.json",
+              "bytes": 1517,
+              "sha256": "9dbbdb74ea8d64bc9685e2dad7eb2c48b006eb9ac892c46adc0d798722494b72"
+            },
+            "stderr": {
+              "path": "ready-deterministic.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "binding": {
+              "path": "ready-deterministic/run.json",
+              "bytes": 2279,
+              "sha256": "d34b22c48ccd586b59413316f785642813dc61f8f6e78eb5d86ad27e17efabf1"
+            },
+            "verdict": {
+              "path": "ready-deterministic/verdict.json",
+              "bytes": 265923,
+              "sha256": "40a607befca116a7ff832f887bea20cf2515ccc1fc3aa3bef05bc19b4bbdeacf"
+            }
+          }
+        },
+        "langgraph": {
+          "runId": "f0593c70-0188-41d6-91dc-c3218f0abf8b",
+          "utcStarted": "2026-12-21T17:41:33.7466494Z",
+          "exitCode": 0,
+          "verdict": "READY_FOR_HUMAN_REVIEW",
+          "wrapperWallMs": 749759.7695,
+          "coordinatorElapsedMs": 736026.8993,
+          "inputAdmissionMs": 20841.7724,
+          "postAdmissionWorkerMs": 715185.1269,
+          "stages": [
+            {
+              "stage": "admit-evidence",
+              "exitCode": 0,
+              "elapsedMs": 56862.5121,
+              "receipt": {
+                "path": "ready-langgraph/01-admit-evidence.json",
+                "bytes": 669,
+                "sha256": "463799b5b1a485dc3a43191d690579b7e18a7f3b16b04a385fa9a9fe9ab7ccba"
+              },
+              "log": {
+                "path": "ready-langgraph/admit-evidence-10df5651-2868-43d4-a7ef-4278320f87b7.log",
+                "bytes": 124,
+                "sha256": "c6a230dd15aff7a010b87809cce89f033d4841235f79b6f1ac361bc0718a353a"
+              }
+            },
+            {
+              "stage": "evaluate",
+              "exitCode": 0,
+              "elapsedMs": 576144.7692,
+              "receipt": {
+                "path": "ready-langgraph/02-evaluate.json",
+                "bytes": 674,
+                "sha256": "fb5d0bcb20b7edd4a6492a1843230b2c34b4b4444edfd67b83aa676cf076b4f6"
+              },
+              "log": {
+                "path": "ready-langgraph/evaluate-279030ac-c235-4793-9cc7-4c453ebbb942.log",
+                "bytes": 171,
+                "sha256": "6c1ac3a7b3816e84d8826207339212d175ee42dc491ec6656956cb85f9e955dd"
+              }
+            },
+            {
+              "stage": "verify-verdict",
+              "exitCode": 0,
+              "elapsedMs": 59948.53090000001,
+              "receipt": {
+                "path": "ready-langgraph/03-verify-verdict.json",
+                "bytes": 692,
+                "sha256": "fc5be62b4d199e88be6beae1c1b444a1741512bd9f328b2f5d4030b848f9b778"
+              },
+              "log": {
+                "path": "ready-langgraph/verify-verdict-735c5001-6ce7-40d3-b810-5372c2e45368.log",
+                "bytes": 350,
+                "sha256": "355758fbeb83af71c149a3afdd4723fa3ed52758ab19f7b7a9c1e21ecffb0ded"
+              }
+            }
+          ],
+          "raw": {
+            "invocation": {
+              "path": "ready-langgraph.invocation.json",
+              "bytes": 915,
+              "sha256": "261f9c8d074fb4ecd92b6059a06e2a999055f2fc4e0aaeaf837ef2893e445a00"
+            },
+            "stdout": {
+              "path": "ready-langgraph.stdout.json",
+              "bytes": 1485,
+              "sha256": "03a786d58b2acb3e47e29553b6901284a174a945d132baa4867ea0762140be08"
+            },
+            "stderr": {
+              "path": "ready-langgraph.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "binding": {
+              "path": "ready-langgraph/run.json",
+              "bytes": 2241,
+              "sha256": "3329402cf17ad6f0e866b9061d0feee36545e152bcf37b026c130ebf5c08605b"
+            },
+            "verdict": {
+              "path": "ready-langgraph/verdict.json",
+              "bytes": 265920,
+              "sha256": "ebaab04fe935528ac5f31b4f7d6241ebc16d4ada10e1cd58857bd7965b42bb01"
+            }
+          }
+        }
+      }
+    },
+    "blocked": {
+      "verdict": "BLOCKED",
+      "expectedBlockers": [
+        "DIFF_SCOPE"
+      ],
+      "comparison": {
+        "semanticParity": true,
+        "sourceBindingParity": true,
+        "semanticSha256": "021c0f87f1b9dc3261a74513cd116354fe89355f4efe6b6c97afc6ce72724841",
+        "wrapperWall": {
+          "langGraphMs": 405008.1953,
+          "deterministicMs": 167025.8971,
+          "overheadPercent": 142.48227510343364,
+          "thresholdPercent": 5,
+          "observedWithinThreshold": false
+        },
+        "coordinatorElapsed": {
+          "langGraphMs": 393995.6997,
+          "deterministicMs": 161021.0128,
+          "overheadPercent": 144.68589089634642,
+          "thresholdPercent": 5,
+          "observedWithinThreshold": false
+        },
+        "inputAdmission": {
+          "deterministicMs": 16089.636299999998,
+          "langGraphMs": 62354.130600000004
+        },
+        "stageCosts": [
+          {
+            "stage": "admit-evidence",
+            "deterministicMs": 32649.400400000002,
+            "langGraphMs": 46066.71859999999
+          },
+          {
+            "stage": "evaluate",
+            "deterministicMs": 96303.2262,
+            "langGraphMs": 244070.2114
+          },
+          {
+            "stage": "verify-verdict",
+            "deterministicMs": 15132.34109999999,
+            "langGraphMs": 25536.36540000001
+          }
+        ]
+      },
+      "runs": {
+        "deterministic": {
+          "runId": "ede22673-419b-459d-b00b-a32f7bf743f3",
+          "utcStarted": "2026-12-21T18:00:15.0804584Z",
+          "exitCode": 2,
+          "verdict": "BLOCKED",
+          "wrapperWallMs": 167025.8971,
+          "coordinatorElapsedMs": 161021.0128,
+          "inputAdmissionMs": 16089.636299999998,
+          "postAdmissionWorkerMs": 144931.3765,
+          "stages": [
+            {
+              "stage": "admit-evidence",
+              "exitCode": 0,
+              "elapsedMs": 32649.400400000002,
+              "receipt": {
+                "path": "blocked-deterministic/01-admit-evidence.json",
+                "bytes": 677,
+                "sha256": "7e1b5b4b9ab320d8f10c470e1b86a3b9bc541c91a30c0051d7ad6f074032474a"
+              },
+              "log": {
+                "path": "blocked-deterministic/admit-evidence-b39b98e6-a970-4ae1-9b90-10d8c9b671a4.log",
+                "bytes": 124,
+                "sha256": "c6a230dd15aff7a010b87809cce89f033d4841235f79b6f1ac361bc0718a353a"
+              }
+            },
+            {
+              "stage": "evaluate",
+              "exitCode": 2,
+              "elapsedMs": 96303.2262,
+              "receipt": {
+                "path": "blocked-deterministic/02-evaluate.json",
+                "bytes": 658,
+                "sha256": "2d42c4a873b27414ba39571d198998c2535be6658b2f8393e67fd5f966e85652"
+              },
+              "log": {
+                "path": "blocked-deterministic/evaluate-a4cac059-e30d-49b4-8910-37ca78f9ec4a.log",
+                "bytes": 162,
+                "sha256": "60b701013fa7a7b604d93b42bac1a48e67ae610fac5076bd0f77997f02af2f80"
+              }
+            },
+            {
+              "stage": "verify-verdict",
+              "exitCode": 2,
+              "elapsedMs": 15132.34109999999,
+              "receipt": {
+                "path": "blocked-deterministic/03-verify-verdict.json",
+                "bytes": 677,
+                "sha256": "911e3082f71f182c1d706d7afb8520926bcb72fa75b20233ee9fb7a843b4ad85"
+              },
+              "log": {
+                "path": "blocked-deterministic/verify-verdict-ccde68da-214c-4bcd-92d5-120342b4ae73.log",
+                "bytes": 335,
+                "sha256": "528e834ac9830b5ee50410c73fd195d2e6dc96b15d4cd2661c7977f568f27716"
+              }
+            }
+          ],
+          "raw": {
+            "invocation": {
+              "path": "blocked-deterministic.invocation.json",
+              "bytes": 932,
+              "sha256": "579c319a082aa41078194c236c12998107488b35d22ec89b5067f37cd00088df"
+            },
+            "stdout": {
+              "path": "blocked-deterministic.stdout.json",
+              "bytes": 1459,
+              "sha256": "40e584cb72574f9d7f5ffdb963a0af51f330277a234a4fc793bf9e6eff3c3456"
+            },
+            "stderr": {
+              "path": "blocked-deterministic.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "binding": {
+              "path": "blocked-deterministic/run.json",
+              "bytes": 2253,
+              "sha256": "3138fcb3bdb0e053f6061b4ca7e72f644c4bf3c97cc32f42c0811a8d2c5c2ce6"
+            },
+            "verdict": {
+              "path": "blocked-deterministic/verdict.json",
+              "bytes": 266035,
+              "sha256": "a4e9af9b8428a32741a7fd2d759f75fc4b5304d60e7e69a17d68dd8c4c3c6925"
+            }
+          }
+        },
+        "langgraph": {
+          "runId": "d362d98b-f962-4270-82a8-ded3429876b4",
+          "utcStarted": "2026-12-21T17:53:26.1476052Z",
+          "exitCode": 2,
+          "verdict": "BLOCKED",
+          "wrapperWallMs": 405008.1953,
+          "coordinatorElapsedMs": 393995.6997,
+          "inputAdmissionMs": 62354.130600000004,
+          "postAdmissionWorkerMs": 331641.56909999996,
+          "stages": [
+            {
+              "stage": "admit-evidence",
+              "exitCode": 0,
+              "elapsedMs": 46066.71859999999,
+              "receipt": {
+                "path": "blocked-langgraph/01-admit-evidence.json",
+                "bytes": 676,
+                "sha256": "8fc0d1188ab624fe11a82d191e07efd1917d3b8ee4207d367e97c46d795dce5a"
+              },
+              "log": {
+                "path": "blocked-langgraph/admit-evidence-0cd8707b-acaa-4996-8369-caf0ac5ce07d.log",
+                "bytes": 124,
+                "sha256": "25bcc558cbbf5ce2c6de501f9eec5f1bf67c5491f7d87712eef6014c806ee4af"
+              }
+            },
+            {
+              "stage": "evaluate",
+              "exitCode": 2,
+              "elapsedMs": 244070.2114,
+              "receipt": {
+                "path": "blocked-langgraph/02-evaluate.json",
+                "bytes": 659,
+                "sha256": "23466f1fd4f8acfed618307525acf4eb734f96152f60a330bbb6f5e38cbe86ce"
+              },
+              "log": {
+                "path": "blocked-langgraph/evaluate-7bd96d26-c5b9-4242-8da7-7fdc8e9debc3.log",
+                "bytes": 158,
+                "sha256": "4e73036f1e21353350134df587532a687c57cd3c096bddc50c0f2e8ab2d297dc"
+              }
+            },
+            {
+              "stage": "verify-verdict",
+              "exitCode": 2,
+              "elapsedMs": 25536.36540000001,
+              "receipt": {
+                "path": "blocked-langgraph/03-verify-verdict.json",
+                "bytes": 677,
+                "sha256": "9060a27787c1ce430dd175c5fec335d5aa69ca1bd93a562a2cc4ecbf3ba01a31"
+              },
+              "log": {
+                "path": "blocked-langgraph/verify-verdict-bf89a358-d318-4eca-98c6-142fe7f1b8ce.log",
+                "bytes": 335,
+                "sha256": "2835854665bfadc74bf97cdc44b828ab06adc6e677320eadda921af034e6e9d7"
+              }
+            }
+          ],
+          "raw": {
+            "invocation": {
+              "path": "blocked-langgraph.invocation.json",
+              "bytes": 900,
+              "sha256": "f0636117fce8a54ea758976e626dc7c32d26e1eba9228e36f0f691e3cee0d7aa"
+            },
+            "stdout": {
+              "path": "blocked-langgraph.stdout.json",
+              "bytes": 1455,
+              "sha256": "79e9a4a3d9cb892bbb0b2c3aa01db642a0d5236d3833a84719ac203d71b4b4e2"
+            },
+            "stderr": {
+              "path": "blocked-langgraph.stderr.log",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "binding": {
+              "path": "blocked-langgraph/run.json",
+              "bytes": 2215,
+              "sha256": "841c55874e82844f4261580090b569624ff6080eface7b18e5698f9435a9b58b"
+            },
+            "verdict": {
+              "path": "blocked-langgraph/verdict.json",
+              "bytes": 266035,
+              "sha256": "980bbbd095771cf82b97125b490892d98f9bceeb2cef128c0e136bbf0b0c2948"
+            }
+          }
+        }
+      }
+    }
+  },
+  "adoptionGate": {
+    "status": "OPEN",
+    "recoveryImprovementThresholdMeasured": false,
+    "representativeHostRequirement": "Cross-host recovery and adoption measurements remain open."
+  },
+  "evidence": [
+    {
+      "path": "run-uninterrupted.ps1",
+      "bytes": 3931,
+      "sha256": "86484884add19a110b0a014f38669279563cba8267068f85b085ae81aefe710e"
+    },
+    {
+      "path": "bind-provenance.mjs",
+      "bytes": 4945,
+      "sha256": "cf33a8ba6b22fe5dee31d6b9bed3570cf6afcb17c076726d3f5f9e6c31b03f5f"
+    },
+    {
+      "path": "runtime-and-dossier-provenance.json",
+      "bytes": 7284,
+      "sha256": "df010ba1fceb01540ff2cfaf0a168b98a666478f04121cab9ad7ac56d1d78b04"
+    },
+    {
+      "path": "comparison-protocol.json",
+      "bytes": 1949,
+      "sha256": "23b6385fea0232e4685c0741b53769d2fcb4b91cb66286b6922b1ca3a7444926"
+    },
+    {
+      "path": "admit-jvm-thread-snapshot.log",
+      "bytes": 17272,
+      "sha256": "8fdc2a014d2f7c0e2da5a60a92997366c5841c5ef503cca0e07af3c22c17e4a0"
+    },
+    {
+      "path": "ready-comparison-preview.json",
+      "bytes": 930,
+      "sha256": "09bc0573252d521e61abcefaa80d93e6f26fc2b4eb557a83f1e3c054c2df9fc1"
+    },
+    {
+      "path": "host-clock-and-serial-proof.json",
+      "bytes": 2067,
+      "sha256": "e434050abfa74c879ada5198f157aecbfe2fac5ee4df41159f35dc223f2e18f7"
+    }
+  ]
+}

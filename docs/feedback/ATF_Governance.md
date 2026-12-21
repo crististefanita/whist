@@ -29,4 +29,4 @@ Urmărește acceptanța rămasă pentru distribuție și orchestrare. Controalel
 | --- | --- |
 | Acoperire | Repetă recuperarea livrării, în procese separate, pe alte gazde reprezentative, cu dosare pregătite și blocate. |
 | Identitate și paritate | Confirmă identitățile originale ale rapoartelor și ale rezultatelor JUnit, acordul verdictelor, lipsa relansării etapelor admise și lipsa efectelor secundare duplicate pe matricea rămasă. |
-| Performanță | Măsoară separat admiterea intrărilor și execuția etapelor pe gazdele reprezentative. Respectă [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |
+| Performanță | Repetă măsurătorile pe gazde reprezentative. Verifică ambele [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |

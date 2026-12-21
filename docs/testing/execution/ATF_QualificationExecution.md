@@ -348,10 +348,11 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — comparația reluării</strong></summary>
+<summary><strong>Legendă — comparația coordonatorilor</strong></summary>
 
 - SHA-256 leagă fiecare rezultat de recipisa originală.
 - Ambele trasee compară verdictul și comenzile executate.
+- Consemnează separat admiterea intrărilor, execuția etapelor și timpul total pentru fiecare director de rulare.
 
 </details>
 
@@ -359,7 +360,8 @@ Producătorul verifică o etapă nouă o singură dată, înainte de sigilare. C
 
 ### Criterii de adoptare
 
-Păstrează proba de reluare lângă bilanțul selecției. O recipisă de etapă dovedește comanda admisă. Bilanțul invocărilor arată ce teste au rulat la pregătirea dosarului.
+- Păstrează recipisa de reluare lângă bilanțul selecției.
+- Urmărește comenzile admise și testele prin recipisele de etapă și numărul invocărilor.
 
 | Condiție | Dovadă necesară |
 | --- | --- |
@@ -370,9 +372,10 @@ Păstrează proba de reluare lângă bilanțul selecției. O recipisă de etapă
 
 Un nod LangGraph reluat poate porni de la început. Aceste praguri se aplică oricărui coordonator al comenzilor reale. [Îndrumarul LangGraph pentru fluxuri](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 
-[Reluarea pauzelor sigilate în 0.34.0](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json) · [Dovezile parității recuperării pe Windows](../../../release/whist-release-recovery/README.md)
-
-[Decizia deschisă și probele controlate](../../feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
+- [Reluarea pauzelor sigilate în 0.34.0](../../../artifacts/0.34.0/reports/diagnostics/rag/pause-replay.json)
+- [Dovezile parității recuperării pe Windows](../../../release/whist-release-recovery/README.md)
+- [Măsurarea costului rulării neîntrerupte pe Windows](../../../release/whist-release-recovery/README.md#uninterrupted-cost)
+- [Decizia deschisă și probele controlate](../../feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
 
 ## Limitele pregătirii Maven
 

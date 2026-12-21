@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "criterion": "UI-01 / UIX03 Rentz native standard soft keyboard and saved player name after real cold process restart",
+  "feedbackCandidates": {
+    "main": "10749b5960ac2e96e5240c4b50731a5c2b508341",
+    "main_RO": "e40b9c1840fd318623fa5b389d89c31c365fedb6"
+  },
+  "ownerRestoration": {
+    "status": "PASS",
+    "originalOwnerId": 0,
+    "onlyOriginalUser": true,
+    "ownerStateMatched": true,
+    "runOwnedProfileRemoved": true,
+    "leaseReleased": true
+  },
+  "release": {
+    "version": "0.36.6",
+    "apkSha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+    "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829",
+    "sourceCommit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+    "aar": {
+      "coordinate": "ro.cardtable:card-table-ui:0.3",
+      "sourceBlob": "a2c669804c167254c70258712189e86077daec83",
+      "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4"
+    },
+    "installedApkVerified": true
+  },
+  "profile": {
+    "androidApi": 28,
+    "nativeDisplay": "1080x1920@440",
+    "fontScaleSetting": "null",
+    "ownerFontScale": "1.0",
+    "appLanguage": "EN",
+    "languageForced": false
+  },
+  "softKeyboard": {
+    "stockIme": "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME",
+    "shownInSystemDumpsys": true,
+    "visibleKeyImage": "native-stock2/03-keyboard.png",
+    "imageSha256": "2a8f8bac0a31ccc19453a02212dc55a613ee627c8a2f5de40204b41756b5b61d",
+    "systemWitness": "native-stock2/keyboard-window.log",
+    "systemWitnessSha256": "321bb8b6ca3b9c7204eeb5932d3ad670a5013c73c031a25e2545d27fcdb85c09",
+    "keyTapCount": 3,
+    "keys": [
+      {
+        "label": "A",
+        "x": 113,
+        "y": 1435,
+        "action": "adb shell input tap",
+        "atUtc": "2026-12-21T19:50:32.6554808+02:00",
+        "afterTapScreenshot": "03-keyboard-tap-1.png",
+        "afterTapSha256": "9fc99fab375051fe854bbbe851add3994af4fd0fff0a829037a17aed1384a7b1"
+      },
+      {
+        "label": "n",
+        "x": 754,
+        "y": 1573,
+        "action": "adb shell input tap",
+        "atUtc": "2026-12-21T19:50:38.5274341+02:00",
+        "afterTapScreenshot": "03-keyboard-tap-2.png",
+        "afterTapSha256": "e712c87fe140e95f3a0c2b10a2a6b32f0d3eb719e847d0a319fab85f35546280"
+      },
+      {
+        "label": "a",
+        "x": 113,
+        "y": 1435,
+        "action": "adb shell input tap",
+        "atUtc": "2026-12-21T19:50:43.5712844+02:00",
+        "afterTapScreenshot": "03-keyboard-tap-3.png",
+        "afterTapSha256": "93dde1d3b8e98c9e55555f0fbd46eb8fc3319bbf3a930cf8509868f6ec75a8be"
+      }
+    ],
+    "entered": "Ana",
+    "saveCaption": "Player: Ana",
+    "reopenedImmediately": "Ana",
+    "route": "Native touchscreen taps in the visible stock keyboard, no injected characters or clipboard"
+  },
+  "coldRestart": {
+    "forceStopRequestedUtc": "2026-12-21T19:51:28.8956251+02:00",
+    "oldPid": 27606,
+    "observedAbsentAtUtc": "2026-12-21T19:51:30.8563004+02:00",
+    "absenceObservation": "pidof exited 1 with empty stdout",
+    "freshPid": 29317,
+    "freshPidObservedAtUtc": "2026-12-21T19:51:38.1037598+02:00",
+    "newProcessHomeCaption": "Player: Ana",
+    "newProcessEditor": "Ana",
+    "stockHierarchyEditor": "Ana",
+    "stockHierarchy": "native-stock2/08-restart-dialog.xml",
+    "image": "native-stock2/08-restart-dialog.png",
+    "imageSha256": "2ad42760e9089f0e9fdd7809b340d71df2be9b654a80e04664004f4765147195",
+    "stockHierarchySha256": "ce02c7bbbb0579c018eb12ae4121fe7f2db28263f69fb5e0e6a62509f9919ffa",
+    "verifiedWithoutRequiringAutofocus": true
+  },
+  "priorDiacriticsObservation": "draft-ack-and-todo/other/qualification-portable.json",
+  "earlierAttempt": "Instrumentation-install attempt interrupted by Android Package Manager service loss before application observation; Owner recovery passed. A stock-only setup reached home and restored Owner after a PowerShell fixture variable conflict before any tap. The successful stock run installed only the signed release APK.",
+  "scope": "Ordinary Latin soft-key typing and exact same saved name on Rentz 0.36.6 Android. Prior accented edit/save/immediate reopening is its own observation. Other consumers and length boundaries are separate.",
+  "rawEvidenceFolder": "rentz-restart-and-adoption/rentz/native-stock2"
+}
