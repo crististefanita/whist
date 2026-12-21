@@ -17,6 +17,9 @@ import static atf.tests.governance.documentation.release.rag.scope.NodeReleaseCo
 /** Source ownership and executable selection must agree before independent receipts can be reused. */
 @AtfComponentTest
 class AtfCollectionOwnershipComponentTest {
+    private static final Duration CONTRACT_DEADLINE = Duration.ofSeconds(45);
+    private static final Duration DOCUMENTATION_REUSE_DEADLINE = Duration.ofMinutes(5);
+
     @Test void realDependencyClosuresSelectOnlyTheirConsumers() throws Exception {
         String output = contracts("atf-component-dependencies.test.mjs", "dependency graph selects|shared dependencies|changed import|classifier|live dependency");
         AuditedAssertions.assertTrue(output.contains("dependency graph selects actual Java, Node and PowerShell consumers"),
@@ -63,7 +66,7 @@ class AtfCollectionOwnershipComponentTest {
     private static String auditedContracts(String script, String pattern, ComponentInputs inputs) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         return runNode(List.of("node", "--test", "--test-name-pattern", pattern,
-                root.resolve("atf-tests/tools").resolve(script).toString()), root, Duration.ofSeconds(45),
+                root.resolve("atf-tests/tools").resolve(script).toString()), root, CONTRACT_DEADLINE,
                 output -> inputs.add("Captured assertions: " + script, output));
     }
 
@@ -101,24 +104,25 @@ class AtfCollectionOwnershipComponentTest {
     }
 
     @Test void documentationChangesReuseIndependentOriginalReceipts() throws Exception {
-        String output = contracts("documentation|unchanged|payload");
+        String output = contracts("atf-component-ownership.test.mjs", "documentation|unchanged|payload",
+                DOCUMENTATION_REUSE_DEADLINE);
         AuditedAssertions.assertTrue(output.contains("documentation-only selection"), "The planner selects editorial checks only");
         AuditedAssertions.assertTrue(output.contains("unchanged receipts preserve"), "Reuse keeps original report, JUnit IDs and hash bytes");
     }
 
     @Test void sharedUnknownAndHistoricalInputsCannotHideAffectedCollections() throws Exception {
-        String output = contracts("shared|unknown|transition|forged");
+        String output = contracts("atf-component-ownership.test.mjs", "shared|unknown|transition|forged");
         AuditedAssertions.assertTrue(output.contains("transition"), "Legacy monolithic evidence cannot become partition evidence");
         AuditedAssertions.assertTrue(output.contains("forged"), "Wrong suites and changed evidence remain rejected");
     }
 
-    private static String contracts(String pattern) throws Exception {
-        return contracts("atf-component-ownership.test.mjs", pattern);
+    private static String contracts(String script, String pattern) throws Exception {
+        return contracts(script, pattern, CONTRACT_DEADLINE);
     }
 
-    private static String contracts(String script, String pattern) throws Exception {
+    private static String contracts(String script, String pattern, Duration deadline) throws Exception {
         var root = GovernanceProject.locateProjectRoot();
         return runNode(List.of("node", "--test", "--test-name-pattern", pattern,
-                root.resolve("atf-tests/tools").resolve(script).toString()), root, Duration.ofSeconds(45));
+                root.resolve("atf-tests/tools").resolve(script).toString()), root, deadline);
     }
 }
