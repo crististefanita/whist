@@ -7,6 +7,7 @@ Guvernanța transformă principiile de structură în verificări executabile lo
 ## Ghiduri complementare
 
 - [Bune practici documentare](ATF_Documentation.md): organizare, redactare, legende, navigare și revizie live.
+- Compară intrările README-first, proprietarii, descoperirea și proba executabilă între repo-urile ATF. [Distributed Executable Knowledge Architecture](ATF_ExecutableKnowledge.md)
 - [Schimbarea testelor](ATF_TestChanges.md): așteptări independente, control negativ și transferul responsabilității.
 - [Responsabilitățile pachetelor](source/ATF_Packages.md): structura motorului, aplicației și testelor, coeziune și limite de dependență.
 

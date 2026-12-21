@@ -13,7 +13,7 @@ Fiecare rând trebuie să aibă text integral, fără elipsă, în lățimea alo
 Construiți în workspace-ul extern, instalați APK-ul de test izolat și porniți runnerul nativ.
 
 ```powershell
-.\gradlew.bat --offline :atf-card-table-ui:assembleDebugAndroidTest
+.\gradlew.bat --offline :card-table-android:assembleDebugAndroidTest
 adb shell am instrument -w ro.cardtable.ui.test/ro.cardtable.ui.seat.SeatFrameComponentInstrumentation
 ```
 

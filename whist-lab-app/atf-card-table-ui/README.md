@@ -52,7 +52,7 @@ flowchart LR
 
 ## Integrarea existentă Whist
 
-- Aplicația consumă modulul prin `implementation project(':atf-card-table-ui')`.
+- Aplicația consumă modulul prin `implementation project(':card-table-android')`.
 - `WhistMenuContent` proiectează textul real; `MenuScreens` păstrează navigarea, configurarea și instrucțiunile jocului.
 - `PlayerSettingsDialog` furnizează măsurarea Whist a lungimii după NFC și callback-ul de salvare. Dialogul comun aplică filtrul asupra câmpului.
 - Fațadele existente pentru geometrie, temă și desen delegă implementării comune, păstrând tipurile folosite de aplicație și testele sale. `WhistCardFace` proiectează cartea domeniului înaintea desenului.
@@ -78,7 +78,7 @@ Fațadele sunt adaptoare de compatibilitate, cu o singură implementare a algori
 Din copia temporară a rădăcinii Android `whist-lab-app`, cu PowerShell 7, JDK 21 și cache-ul Android pregătit, modulul se construiește fără sarcini ale aplicației.
 
 ```powershell
-.\gradlew.bat --offline --no-daemon :card-table-android:testDebugUnitTest :atf-card-table-ui:lintRelease :atf-card-table-ui:assembleDebugAndroidTest
+.\gradlew.bat --offline --no-daemon :card-table-android:testDebugUnitTest :card-table-android:lintRelease :card-table-android:assembleDebugAndroidTest
 ```
 
 | Selecție | Așteptare independentă |
@@ -124,7 +124,7 @@ Din rădăcina ATF. Exportul folosește directorul libraries/card-table-ui din d
 .\scripts\export-card-table-ui.ps1
 ```
 
-- `:atf-card-table-ui` este numele proiectului Gradle. Coordonata de distribuție este `ro.cardtable:card-table-ui`, cu versiunea declarată în build. Exportul conține AAR, POM, metadate Gradle și JAR-ul de surse.
+- `:card-table-android` este numele proiectului Gradle. Sursele lui sunt în directorul `atf-card-table-ui`. Coordonata de distribuție este `ro.cardtable:card-table-ui`, cu versiunea declarată în build. Exportul conține AAR, POM, metadate Gradle și JAR-ul de surse.
 - [Exportul](../../scripts/export-card-table-ui.ps1) păstrează manifestul intrărilor de producție și SHA-256 pentru fiecare fișier al coordonatei. Un export repetat cu aceleași intrări verifică artefactele și le reutilizează. Modificarea intrărilor sub o coordonată existentă cere o versiune nouă.
 - Whist consumă proiectul din sursă. Rentz și Hold’em admit fiecare versiunea fixată, după confruntarea conținutului și a provenienței. Versiunea din sursă și fiecare coordonată admisă la consumator au dovezi proprii.
 - AAR-ul include clasele, manifestul și resursele Android, inclusiv CardTableTheme. Dependența se fixează prin coordonata Maven, cu proveniență și hash-uri. [Distribuția Web](../../atf-ui-browser/README.md#bibliotecă-pentru-adaptoare) compilează direct o selecție de surse portabile din modul și publică un JAR separat.
