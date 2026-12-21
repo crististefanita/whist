@@ -35,8 +35,6 @@ The candidate graph selects owners to run and identifies original evidence that 
 
 ```mermaid
 flowchart LR
-    accTitle: Select owners and admit existing evidence
-    accDescr: The candidate graph routes a source change to affected owners, original evidence checks, or full qualification.
     INPUT[Changed source] -->|queries| GRAPH[Pinned candidate graph]
     GRAPH -->|reachable leaf or observer scope| RUN[Execute affected owners]
     GRAPH -->|no affected dependency| ADMIT[Verify original evidence]

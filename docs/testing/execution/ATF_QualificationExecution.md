@@ -174,8 +174,6 @@ The component ownership catalog accepts its exact LF and CRLF checkout forms for
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    accTitle: Resume an admitted LangGraph verdict
-    accDescr: The receipt chain refuses an invalid run, dispatches its first missing stage, or returns the admitted verdict.
     RUN["Resume + pinned inputs"] -->|run.json exists| CHAIN["Receipt chain"]
     RUN -->|run.json missing| STOP["Refusal"]
     CHAIN -->|rejects drift or gaps| STOP
@@ -292,8 +290,6 @@ Reopen the publication journal to reconcile accepted effects and complete pendin
 
 ```mermaid
 flowchart LR
-    accTitle: Recover simulated delivery from the publication journal
-    accDescr: An open journal leads to effect reconciliation. A stale lock requires an operator check before reopening.
     START["Interrupted delivery"] -->|reopens| JOURNAL["Publication journal"]
     JOURNAL -->|available| RECONCILE["Reconcile accepted effects"]
     JOURNAL -->|stale lock| OPERATOR["Verify owner exit and clear lock"]

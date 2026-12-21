@@ -20,8 +20,6 @@
 
 ```mermaid
 flowchart LR
-    accTitle: Verify reviewed reader selection while EN and RO run concurrently
-    accDescr: The shared Maven cache supplies both ownership suites, which record independent JUnit and Extent evidence.
     CACHE["Shared Maven cache"] -->|supplies| EN["EN ownership suite"]
     CACHE -->|supplies| RO["RO ownership suite"]
     EN -->|records| EVIDENCE["JUnit and Extent"]
