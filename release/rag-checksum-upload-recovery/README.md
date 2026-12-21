@@ -16,6 +16,4 @@
 | Redeschiderea după finalizare | A făcut opt citiri și zero scrieri. |
 | Probe originale | Cele 208 fișiere de dovadă și recipisele anterioare și-au păstrat hash-urile. |
 
-Rămân deschise calificarea în procese separate după pierderea confirmării creării ciornei și adoptarea pe gazde reprezentative.
-
 - [Recipisa de calificare](evidence/qualification.json)

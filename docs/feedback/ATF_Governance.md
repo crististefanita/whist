@@ -23,10 +23,10 @@ Urmărește acceptanța rămasă pentru distribuție și orchestrare. Controalel
 ## Pilot LangGraph în umbră
 
 - **RAG-21 · P2 · 84/100.** Calificați punctele de întrerupere și pragurile de adoptare pe gazde reprezentative.
-- Aplică matricea de acceptanță etapelor de livrare rămase. [Fluxurile de execuție](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
+- Folosește matricea punctelor de întrerupere calificate pentru a reproduce verificările de recuperare. [Fluxurile de execuție](../testing/execution/ATF_QualificationExecution.md#orchestrare-și-poarta-de-adoptare-langgraph)
 
 | Pentru închidere | Dovezi de acceptare |
 | --- | --- |
-| Acoperire | Califică întreruperile de livrare rămase în procese separate cu dosare pregătite și blocate, începând cu pierderea confirmării creării ciornei. Reconfirmă reluarea pe alte gazde reprezentative. |
+| Acoperire | Repetă recuperarea livrării, în procese separate, pe alte gazde reprezentative, cu dosare pregătite și blocate. |
 | Identitate și paritate | Confirmă identitățile originale ale rapoartelor și ale rezultatelor JUnit, acordul verdictelor, lipsa relansării etapelor admise și lipsa efectelor secundare duplicate pe matricea rămasă. |
 | Performanță | Măsoară separat admiterea intrărilor și execuția etapelor pe gazdele reprezentative. Respectă [pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare). |

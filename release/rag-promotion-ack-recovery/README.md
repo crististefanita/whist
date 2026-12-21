@@ -13,7 +13,5 @@ Logica de publicare din ambele ediții Whist a rulat pe Windows, în procese Nod
 | Două reluări în procese noi | Ambele au reconciliat același ID de publicare și octeții originali ai APK-ului și ai fișierului cu suma de control. Au trimis doar cereri GET, cu zero scrieri duplicate. |
 | Dovezi originale | Cele 208 fișiere originale de dovadă și recipisele existente și-au păstrat sumele de control. |
 
-Rămân deschise celelalte întreruperi de livrare, oprirea forțată cât timp jurnalul este blocat și pragurile de recuperare și adoptare pe gazde reprezentative.
-
 - [Recipisa de calificare](evidence/qualification.json)
-- [Calificare și recuperare](../../docs/testing/execution/ATF_QualificationExecution.md)
+- [Calificare și recuperare](../../docs/testing/execution/ATF_QualificationExecution.md#delivery-interruption-evidence)

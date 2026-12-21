@@ -307,6 +307,7 @@ flowchart LR
 
 | Punct de întrerupere | Recuperare verificată |
 | --- | --- |
+| Ciornă creată, confirmare pierdută | Găsește ciorna existentă în inventarul autentificat, înregistrează ID-ul original și reia încărcările rămase. [Recuperarea după crearea ciornei](../../../release/rag-draft-ack-recovery/README.md) |
 | APK acceptat | Reutilizează APK-ul acceptat, încarcă fișierul sumei de control și promovează ciorna. [Reluarea încărcării APK](../../../release/rag-apk-upload-recovery/README.md) |
 | Fișierul sumei de control acceptat | Reutilizează fișierul cu suma de control potrivită și încheie promovarea fără să îl trimită din nou. [Reluarea încărcării sumei de control](../../../release/rag-checksum-upload-recovery/README.md) |
 | Ciornă promovată | Verifică prin citiri publicarea acceptată și ambele fișiere. [Reluarea confirmării promovării](../../../release/rag-promotion-ack-recovery/README.md) |
