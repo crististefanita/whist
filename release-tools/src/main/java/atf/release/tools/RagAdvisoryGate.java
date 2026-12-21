@@ -32,7 +32,8 @@ public final class RagAdvisoryGate {
                 || inside(project, realVerdict) || inside(candidate, realVerdict) || inside(source, realVerdict)) {
             throw new IllegalArgumentException("RAG_VERDICT_OUTPUT_BOUNDARY");
         }
-        JsonNode report = JSON.readTree(Files.readAllBytes(realVerdict));
+        byte[] verdictBytes = Files.readAllBytes(realVerdict);
+        JsonNode report = JSON.readTree(verdictBytes);
         if (report.path("schemaVersion").asInt(-1) != 1 || !"ATF_RELEASE_RAG_VERDICT".equals(text(report, "kind"))) {
             throw new IllegalArgumentException("RAG_VERDICT_SCHEMA");
         }
@@ -48,7 +49,7 @@ public final class RagAdvisoryGate {
 
         String expectedOutput = project.relativize(realVerdict).toString().replace('\\', '/');
         if (!expectedOutput.equals(text(report, "writesOnly"))) throw new IllegalArgumentException("RAG_VERDICT_OUTPUT_IDENTITY");
-        return new Assessment(status, text(report, "releaseVersion"), digest(realVerdict),
+        return new Assessment(status, text(report, "releaseVersion"), sha256(verdictBytes),
                 text(report, "candidateManifestSha256"), report.path("checks").size());
     }
 
@@ -57,10 +58,11 @@ public final class RagAdvisoryGate {
         if (Files.isSymbolicLink(manifestPath) || !Files.isRegularFile(manifestPath, LinkOption.NOFOLLOW_LINKS)) {
             throw new IllegalArgumentException("RAG_CANDIDATE_MANIFEST_MISSING");
         }
-        JsonNode manifest = JSON.readTree(Files.readAllBytes(manifestPath));
+        byte[] manifestBytes = Files.readAllBytes(manifestPath);
+        JsonNode manifest = JSON.readTree(manifestBytes);
         String version = text(report, "releaseVersion");
         if (!VERSION.matcher(version).matches() || !version.equals(text(manifest.path("release"), "versionName"))
-                || !digest(manifestPath).equals(text(report, "candidateManifestSha256"))
+                || !sha256(manifestBytes).equals(text(report, "candidateManifestSha256"))
                 || !text(manifest.path("source"), "sourceCommit").equals(text(report, "sourceCommit"))
                 || !text(manifest.path("source"), "workingTreeFingerprint").equals(text(report, "workingTreeFingerprint"))) {
             throw new IllegalArgumentException("RAG_CANDIDATE_IDENTITY_MISMATCH");
@@ -120,10 +122,6 @@ public final class RagAdvisoryGate {
 
     private static boolean inside(Path root, Path file) {
         return file.equals(root) || file.startsWith(root);
-    }
-
-    private static String digest(Path file) throws IOException {
-        return sha256(Files.readAllBytes(file));
     }
 
     private static String sha256(byte[] bytes) {

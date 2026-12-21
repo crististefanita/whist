@@ -130,3 +130,42 @@ flowchart LR
 One pair stayed within 5%. Representative hosts and median recovery cost remain open.
 
 - [Admission and evaluation receipt](evidence/blocked-admission-evaluation.json)
+
+<a id="blocked-reverse-order-cost"></a>
+
+## Reverse-order cost on BLOCKED
+
+The sealed BLOCKED dossier completed one warm-up per mode before the reverse pair and forward control on one Windows host.
+
+```mermaid
+flowchart LR
+    D["Deterministic"] -->|dispatches| A["Evidence admission"]
+    L["LangGraph"] -->|dispatches| A
+    A -->|passes bound inputs| E["Node evaluation"]
+    E -->|submits verdict| V["Java verdict verification"]
+```
+
+<details>
+<summary><strong>Legend — coordinator order and shared stages</strong></summary>
+
+- D is the deterministic coordinator and L is LangGraph. Each timed run executes the three stages in a new run directory.
+- Evaluation batches pinned Git objects by edition. Java parses and hashes the same bytes for the verdict and candidate manifest.
+- The 5% limit uses the full elapsed time of each pair. The per-stage differences explain the result and the two warm-ups are recorded separately.
+
+</details>
+
+| Order | Deterministic | LangGraph | Difference | Within 5% |
+| --- | ---: | ---: | ---: | --- |
+| L → D | 55.4 s | 89.1 s | +60.77% | No |
+| D → L | 39.0 s | 41.5 s | +6.44% | No |
+
+Stage differences use LangGraph elapsed time minus deterministic elapsed time.
+
+| Order | Input binding | Evidence admission | Evaluation | Verdict verification | Remaining time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L → D | +3.1 s | +3.8 s | +25.8 s | +2.4 s | -1.5 s |
+| D → L | +2.1 s | -0.0 s | +0.8 s | -0.4 s | +0.1 s |
+
+0 of 2 pairs stayed within 5%. The verdict remained BLOCKED with DIFF_SCOPE. Representative hosts and median recovery cost remain open.
+
+- [Reverse-order cost and stage receipts](evidence/blocked-reverse-order-cost.json)
