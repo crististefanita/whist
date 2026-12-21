@@ -11,7 +11,7 @@ The original compound fixture attributed a changed seal to a reader that had no 
 | Control | Expected selection |
 | --- | --- |
 | Code-only change to the Android reader | Three groups run and four reuse their original reports. |
-| Code and matching reviewed seal change for the documentation governance reader | The same three groups run and the other four retain their original report, JUnit and receipt bytes. |
+| Code and matching reviewed seal change for the documentation governance reader | The same three groups run. The other four retain their original Extent report and receipt bytes, including JUnit identities. |
 | A seal change with no matching reader | All seven groups run. |
 
 - [Qualification receipt](evidence/qualification.json)
