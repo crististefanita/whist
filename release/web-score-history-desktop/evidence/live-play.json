@@ -1,0 +1,741 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "WEB-16 live-play entry to score history on standard desktop Whist Pages",
+  "scope": "Compiled Whist Pages JVM engine web worker in standard desktop Chromium, 1280×720 and 100% in Romanian and English, same supported four-seat in-progress checkpoint.",
+  "browser": "Chrome/131.0.6778.33",
+  "profile": {
+    "width": 1280,
+    "height": 720,
+    "dpr": 1.0000000149011612,
+    "zoom": 1,
+    "font": "16px"
+  },
+  "sourceRefs": {
+    "main": "56b4fbca16f5f2a6b23d08245218e8efec4789d3",
+    "main_RO": "c3b74bf2da556d8157890bceaf9211e7e9670691"
+  },
+  "build": {
+    "sourceRefs": {
+      "main": "08db8d37ad040c46946c61ab070052ed39a9093f",
+      "main_RO": "9bceddd51878edfdb7d60958827311ccc552ed91"
+    },
+    "runtimeChanged": {
+      "main": [],
+      "main_RO": []
+    },
+    "verifiedAssetCount": 31,
+    "inventorySha256": "19c7111fc20db347c6b8dc9445a369120fbe344a9ff9875353714f9b454b2621",
+    "manifestSha256": "bc2a5244bd5e6a3cdab33341f4ba296c7f4400005b3f7c51a0da109b188ce441",
+    "compiledEngineSha256": "2ae8c17869c16c11549c2ed70bcd1bc7ad93e19d07c6f30c43aaf1d0ceea6b85",
+    "cache": "Verified identical retained Pages runtime built using the shared Maven cache and pinned Gradle artifact cache"
+  },
+  "checkpoint": {
+    "input": {
+      "path": "before.json",
+      "bytes": 2055,
+      "sha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+    },
+    "terminalOracle": {
+      "path": "after.json",
+      "bytes": 2134,
+      "sha256": "7ca570c940f580a38958040a935d55dfe863d5812388152582bc6873a2bcb814"
+    },
+    "producer": {
+      "path": "qualification-portable.json",
+      "bytes": 16844,
+      "sha256": "02b840fafee90c7496035da11116d60e7703281ea6034e5413b46fef41bb2c77"
+    },
+    "matchId": "full-four-seat-history-6144",
+    "playingHand": 24,
+    "seat": 0,
+    "lastCard": {
+      "seat": 0,
+      "rank": 14,
+      "suit": "CLUBS"
+    },
+    "deposited": [
+      [
+        1,
+        "8♥"
+      ],
+      [
+        2,
+        "10♠"
+      ],
+      [
+        3,
+        "A♠"
+      ]
+    ],
+    "priorCompletedHands": 23
+  },
+  "cases": [
+    {
+      "language": "ro",
+      "status": "PASS",
+      "menu": {
+        "accessibleLabel": "Meniu joc",
+        "entries": [
+          [
+            "score-history",
+            "Istoricul scorului"
+          ],
+          [
+            "score-sheet",
+            "Scorul partidei"
+          ],
+          [
+            "settings",
+            "Numele tău"
+          ],
+          [
+            "rankings",
+            "Clasamente"
+          ],
+          [
+            "home",
+            "Meniu principal"
+          ]
+        ]
+      },
+      "historyTitle": "Istoricul scorului",
+      "ledger": {
+        "expectedSha256": "95899c9f08189cf75b98f217f635b8c6df2fd83dfe2699eaec393d318e757e43",
+        "observedSha256": "95899c9f08189cf75b98f217f635b8c6df2fd83dfe2699eaec393d318e757e43",
+        "hands": 23,
+        "seats": 4,
+        "cells": 92,
+        "first": {
+          "hand": 1,
+          "cards": 1,
+          "status": "recorded",
+          "seats": [
+            {
+              "name": "Cristi",
+              "bid": 1,
+              "delta": -1,
+              "total": -1,
+              "missed": true
+            },
+            {
+              "name": "Vlad",
+              "bid": 1,
+              "delta": 6,
+              "total": 6,
+              "missed": false
+            },
+            {
+              "name": "Teo",
+              "bid": 1,
+              "delta": -1,
+              "total": -1,
+              "missed": true
+            },
+            {
+              "name": "Eva",
+              "bid": 1,
+              "delta": -1,
+              "total": -1,
+              "missed": true
+            }
+          ]
+        },
+        "lastCompleted": {
+          "hand": 23,
+          "cards": 1,
+          "status": "recorded",
+          "seats": [
+            {
+              "name": "Cristi",
+              "bid": 1,
+              "delta": 6,
+              "total": -20,
+              "missed": false
+            },
+            {
+              "name": "Vlad",
+              "bid": 1,
+              "delta": -1,
+              "total": 14,
+              "missed": true
+            },
+            {
+              "name": "Teo",
+              "bid": 1,
+              "delta": -1,
+              "total": 19,
+              "missed": true
+            },
+            {
+              "name": "Eva",
+              "bid": 1,
+              "delta": -1,
+              "total": -16,
+              "missed": true
+            }
+          ]
+        },
+        "activeSlot": {
+          "cards": 1,
+          "status": "current",
+          "cells": [
+            {
+              "bid": "0",
+              "total": "—",
+              "missed": false,
+              "series": null,
+              "description": "Cristi, Mână 24, Licitat 0, Puncte neînregistrat, Total —, neîncheiată"
+            },
+            {
+              "bid": "0",
+              "total": "—",
+              "missed": false,
+              "series": null,
+              "description": "Vlad, Mână 24, Licitat 0, Puncte neînregistrat, Total —, neîncheiată"
+            },
+            {
+              "bid": "0",
+              "total": "—",
+              "missed": false,
+              "series": null,
+              "description": "Teo, Mână 24, Licitat 0, Puncte neînregistrat, Total —, neîncheiată"
+            },
+            {
+              "bid": "0",
+              "total": "—",
+              "missed": false,
+              "series": null,
+              "description": "Eva, Mână 24, Licitat 0, Puncte neînregistrat, Total —, neîncheiată"
+            }
+          ]
+        }
+      },
+      "scroll": {
+        "begin": 0,
+        "end": 464.79998779296875,
+        "startVisible": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "endVisible": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      "actions": [
+        {
+          "action": "Resume the in-progress final hand",
+          "label": "Reia partida",
+          "checkpointSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+        },
+        {
+          "action": "Open the real game menu",
+          "checkpointSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+        },
+        {
+          "action": "Open Score history directly from the live menu and reconcile all rows",
+          "label": "Istoricul scorului",
+          "checkpointSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+        },
+        {
+          "action": "Wheel to the active final slot without replacing rows",
+          "checkpointSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+        },
+        {
+          "action": "Dismiss the reader and restore the same legal play, table and checkpoint",
+          "label": "Închide",
+          "checkpointSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+        },
+        {
+          "action": "Play the retained legal last card and settle the same game",
+          "accessibleCard": "As de treflă. Carte legală",
+          "checkpointSha256": "41c31774e1d82da185d916fa8aee9783f43ee91115706d1ad79aa721c0bc36f6"
+        }
+      ],
+      "final": {
+        "exactCommittedBytes": false,
+        "checkpointSha256": "41c31774e1d82da185d916fa8aee9783f43ee91115706d1ad79aa721c0bc36f6",
+        "rankingPolicy": {
+          "native": false,
+          "web": "omitted"
+        },
+        "totals": [
+          -21,
+          19,
+          24,
+          -11
+        ],
+        "rows": [
+          [
+            "Cristi",
+            "0",
+            "1",
+            "-1",
+            "-21"
+          ],
+          [
+            "Vlad",
+            "0",
+            "0",
+            "+5",
+            "19"
+          ],
+          [
+            "Teo",
+            "0",
+            "0",
+            "+5",
+            "24"
+          ],
+          [
+            "Eva",
+            "0",
+            "0",
+            "+5",
+            "-11"
+          ]
+        ],
+        "winnerSeat": 0,
+        "terminalHand": 24
+      }
+    },
+    {
+      "language": "en",
+      "status": "PASS",
+      "menu": {
+        "accessibleLabel": "Game menu",
+        "entries": [
+          [
+            "score-history",
+            "Score history"
+          ],
+          [
+            "score-sheet",
+            "Score sheet"
+          ],
+          [
+            "settings",
+            "Your name"
+          ],
+          [
+            "rankings",
+            "High scores"
+          ],
+          [
+            "home",
+            "Main menu"
+          ]
+        ]
+      },
+      "historyTitle": "Score history",
+      "ledger": {
+        "expectedSha256": "95899c9f08189cf75b98f217f635b8c6df2fd83dfe2699eaec393d318e757e43",
+        "observedSha256": "95899c9f08189cf75b98f217f635b8c6df2fd83dfe2699eaec393d318e757e43",
+        "hands": 23,
+        "seats": 4,
+        "cells": 92,
+        "first": {
+          "hand": 1,
+          "cards": 1,
+          "status": "recorded",
+          "seats": [
+            {
+              "name": "Cristi",
+              "bid": 1,
+              "delta": -1,
+              "total": -1,
+              "missed": true
+            },
+            {
+              "name": "Vlad",
+              "bid": 1,
+              "delta": 6,
+              "total": 6,
+              "missed": false
+            },
+            {
+              "name": "Teo",
+              "bid": 1,
+              "delta": -1,
+              "total": -1,
+              "missed": true
+            },
+            {
+              "name": "Eva",
+              "bid": 1,
+              "delta": -1,
+              "total": -1,
+              "missed": true
+            }
+          ]
+        },
+        "lastCompleted": {
+          "hand": 23,
+          "cards": 1,
+          "status": "recorded",
+          "seats": [
+            {
+              "name": "Cristi",
+              "bid": 1,
+              "delta": 6,
+              "total": -20,
+              "missed": false
+            },
+            {
+              "name": "Vlad",
+              "bid": 1,
+              "delta": -1,
+              "total": 14,
+              "missed": true
+            },
+            {
+              "name": "Teo",
+              "bid": 1,
+              "delta": -1,
+              "total": 19,
+              "missed": true
+            },
+            {
+              "name": "Eva",
+              "bid": 1,
+              "delta": -1,
+              "total": -16,
+              "missed": true
+            }
+          ]
+        },
+        "activeSlot": {
+          "cards": 1,
+          "status": "current",
+          "cells": [
+            {
+              "bid": "0",
+              "total": "—",
+              "missed": false,
+              "series": null,
+              "description": "Cristi, Hand 24, Bid 0, Points unrecorded, Total —, not completed"
+            },
+            {
+              "bid": "0",
+              "total": "—",
+              "missed": false,
+              "series": null,
+              "description": "Vlad, Hand 24, Bid 0, Points unrecorded, Total —, not completed"
+            },
+            {
+              "bid": "0",
+              "total": "—",
+              "missed": false,
+              "series": null,
+              "description": "Teo, Hand 24, Bid 0, Points unrecorded, Total —, not completed"
+            },
+            {
+              "bid": "0",
+              "total": "—",
+              "missed": false,
+              "series": null,
+              "description": "Eva, Hand 24, Bid 0, Points unrecorded, Total —, not completed"
+            }
+          ]
+        }
+      },
+      "scroll": {
+        "begin": 0,
+        "end": 464.79998779296875,
+        "startVisible": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "endVisible": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      "actions": [
+        {
+          "action": "Resume the in-progress final hand",
+          "label": "Resume game",
+          "checkpointSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+        },
+        {
+          "action": "Open the real game menu",
+          "checkpointSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+        },
+        {
+          "action": "Open Score history directly from the live menu and reconcile all rows",
+          "label": "Score history",
+          "checkpointSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+        },
+        {
+          "action": "Wheel to the active final slot without replacing rows",
+          "checkpointSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+        },
+        {
+          "action": "Dismiss the reader and restore the same legal play, table and checkpoint",
+          "label": "Close",
+          "checkpointSha256": "7abc40aaf6f27adb1018003373c188b678c4bd14c6acd229e46d5585b2703f52"
+        },
+        {
+          "action": "Play the retained legal last card and settle the same game",
+          "accessibleCard": "Ace of clubs. Legal card",
+          "checkpointSha256": "41c31774e1d82da185d916fa8aee9783f43ee91115706d1ad79aa721c0bc36f6"
+        }
+      ],
+      "final": {
+        "exactCommittedBytes": false,
+        "checkpointSha256": "41c31774e1d82da185d916fa8aee9783f43ee91115706d1ad79aa721c0bc36f6",
+        "rankingPolicy": {
+          "native": false,
+          "web": "omitted"
+        },
+        "totals": [
+          -21,
+          19,
+          24,
+          -11
+        ],
+        "rows": [
+          [
+            "Cristi",
+            "0",
+            "1",
+            "-1",
+            "-21"
+          ],
+          [
+            "Vlad",
+            "0",
+            "0",
+            "+5",
+            "19"
+          ],
+          [
+            "Teo",
+            "0",
+            "0",
+            "+5",
+            "24"
+          ],
+          [
+            "Eva",
+            "0",
+            "0",
+            "+5",
+            "-11"
+          ]
+        ],
+        "winnerSeat": 0,
+        "terminalHand": 24
+      }
+    }
+  ],
+  "rawEvidence": {
+    "root": "live-temp/web16-parallel-next-todo",
+    "files": [
+      {
+        "path": "verify-live-history.mjs",
+        "bytes": 27344,
+        "sha256": "a24627258731debbbc6751a7a1ad10f5824876e0b698a099c3da4d8f3ac7a07d"
+      },
+      {
+        "path": "chromium-pipe.mjs",
+        "bytes": 3545,
+        "sha256": "25a948edc5837867fe5e4af88160c4e65017b99dae947e2d5d6c279ed34b96fa"
+      },
+      {
+        "path": "qualification-full.json",
+        "bytes": 106915,
+        "sha256": "119bad463ef3dee3c9877af045bbdf8323e426f7e7c1ffb2472f244695ba4d4b"
+      },
+      {
+        "path": "ro-live-history-observed.json",
+        "bytes": 31718,
+        "sha256": "fb480b1d885691894279ce7dcd962b6980a5259e70d6948299604199370cfad6"
+      },
+      {
+        "path": "ro-settled-checkpoint.json",
+        "bytes": 7735,
+        "sha256": "4e80a92fbf216d67666a46e168c58a39af0de2f8f88ab7e10291971847be639b"
+      },
+      {
+        "path": "en-live-history-observed.json",
+        "bytes": 31001,
+        "sha256": "a384eb6a992b710b27170c8736ca1e30c4dbf2667ede19f85a39316bcee48796"
+      },
+      {
+        "path": "en-settled-checkpoint.json",
+        "bytes": 7735,
+        "sha256": "4e80a92fbf216d67666a46e168c58a39af0de2f8f88ab7e10291971847be639b"
+      },
+      {
+        "path": "ro-play-before.png",
+        "bytes": 42367,
+        "sha256": "e6b5900433c2a60472e33e2b3868391e02c81cf73f735de45fe3fd2170e9f8b5",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-game-menu.png",
+        "bytes": 46224,
+        "sha256": "5cb3ea2d7cd91f63ae2deedb9fae02bcefd7e03d30a14ba564066e4793471460",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-history-top.png",
+        "bytes": 57014,
+        "sha256": "6220f6cb5fa1dfb39a8e837b0ba792a422a22df1ee33274bf34b431f8a8a2c2b",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-history-bottom.png",
+        "bytes": 61052,
+        "sha256": "35b8198448ce2eea248cfd53089cc5dd1a0778c75546cd63b16e09100a6b1e89",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-play-restored.png",
+        "bytes": 42367,
+        "sha256": "e6b5900433c2a60472e33e2b3868391e02c81cf73f735de45fe3fd2170e9f8b5",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-final-score.png",
+        "bytes": 58162,
+        "sha256": "f63869e0c366e0d9d7d7e4ef550fe88d77f61c9339c26ab574567e555eefa49e",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "en-play-before.png",
+        "bytes": 40207,
+        "sha256": "52f16dcbd5fe4937ecf5526471ffbe67a7d3b06a6292461c71eea4a80d375955",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "en-game-menu.png",
+        "bytes": 44947,
+        "sha256": "fb63c0134b15427f6ef00597106d2c2e62cd39da70bfcdb0541d8bf2df3b72cd",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "en-history-top.png",
+        "bytes": 58485,
+        "sha256": "1d50241a738450dbbdf93c6d1717fbb0840e49995fff8c4aa57f8416e31afacb",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "en-history-bottom.png",
+        "bytes": 62962,
+        "sha256": "a8aa6de8c7733eb05bf45ef86e3b96a288a944f1eec4bd2ca9e8b995b88a0aa1",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "en-play-restored.png",
+        "bytes": 40207,
+        "sha256": "52f16dcbd5fe4937ecf5526471ffbe67a7d3b06a6292461c71eea4a80d375955",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "en-final-score.png",
+        "bytes": 60280,
+        "sha256": "483566e50fda19467c162b3c1a7b13c0faa3812462d00f631f30c6bf3861bad6",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "path": "ro-play-before.html",
+        "bytes": 6448,
+        "sha256": "c8e9f10bccb716e46ca77e4831a9979bfee2675c487b9f0c1b249530c612194b"
+      },
+      {
+        "path": "ro-history.html",
+        "bytes": 23723,
+        "sha256": "f70273a7dd0890a9fea26e6659f0d644a15bc70c40683a4ac83c9f1b7abeecc8"
+      },
+      {
+        "path": "ro-play-restored.html",
+        "bytes": 6448,
+        "sha256": "c8e9f10bccb716e46ca77e4831a9979bfee2675c487b9f0c1b249530c612194b"
+      },
+      {
+        "path": "ro-final-score.html",
+        "bytes": 1334,
+        "sha256": "236b4a9105d57650f9275661339dcc113821719f533e5187a3d928d06e214312"
+      },
+      {
+        "path": "en-play-before.html",
+        "bytes": 6361,
+        "sha256": "517086dc059f203c03357e078569a87c5a76980d488fcc76a8edc87835d06196"
+      },
+      {
+        "path": "en-history.html",
+        "bytes": 23072,
+        "sha256": "c5ac5b69b633e700f9b1f2e7a139453f443f82aaa0c2ef8df3bb16e336dfeced"
+      },
+      {
+        "path": "en-play-restored.html",
+        "bytes": 6361,
+        "sha256": "517086dc059f203c03357e078569a87c5a76980d488fcc76a8edc87835d06196"
+      },
+      {
+        "path": "en-final-score.html",
+        "bytes": 1278,
+        "sha256": "e8d5b44bcb4f321d1c6005edf6b1ffd6408acc77a8dc1ea997952056fb2b1ca1"
+      }
+    ]
+  }
+}

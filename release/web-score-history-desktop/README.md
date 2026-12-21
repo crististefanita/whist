@@ -13,5 +13,11 @@ The compiled Whist Pages build restored the same completed four-seat match in En
 | Scrolling and closing | The wheel reached row 24. Closing the history from that position restored the same final score. |
 | Restore | Main menu and Resume game reopened the same final score. The checkpoint checksum stayed identical throughout. |
 
-- [Qualification receipt](evidence/qualification.json)
+## History during play
+
+- The table menu opened Score history during the final hand. All 23 completed hands and 92 player entries matched the checkpoint. The active hand showed its bids, with points and totals pending.
+- Scrolling reached the active row. Closing the history restored the same trick and checkpoint. The last legal card produced the same final scores in both languages.
+
+- [Final score qualification](evidence/qualification.json)
+- [Live-play qualification](evidence/live-play.json)
 - [Shared browser menu and history adapters](../../docs/platform/ATF_BrowserPresentation.md#shared-menu-and-history-adapters)
