@@ -383,7 +383,7 @@ Un nod LangGraph reluat poate porni de la început. Aceste praguri se aplică or
 - [Dovezile parității recuperării pe Windows](../../../release/whist-release-recovery/README.md)
 - [Măsurarea costului rulării neîntrerupte pe Windows](../../../release/whist-release-recovery/README.md#uninterrupted-cost)
 - [Măsurarea costului după încărcarea SDK-ului în paralel](../../../release/whist-release-recovery/README.md#verified-sdk-startup-cost)
-- [Admiterea, evaluarea și costul pe BLOCKED](../../../release/whist-release-recovery/README.md#blocked-admission-evaluation)
+- [Costul în ordine inversă pe BLOCKED](../../../release/whist-release-recovery/README.md#blocked-reverse-order-cost)
 - [Decizia deschisă și probele controlate](../../feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
 
 ## Limitele pregătirii Maven

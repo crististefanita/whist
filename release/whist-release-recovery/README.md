@@ -130,3 +130,42 @@ flowchart LR
 O singură pereche s-a încadrat în limita de 5%. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
 
 - [Recipisa admiterii și evaluării](evidence/blocked-admission-evaluation.json)
+
+<a id="blocked-reverse-order-cost"></a>
+
+## Costul în ordine inversă pe BLOCKED
+
+Dosarul BLOCKED sigilat a parcurs câte o încălzire integrală în fiecare mod, apoi perechea inversată și controlul în ordine directă pe aceeași gazdă Windows.
+
+```mermaid
+flowchart LR
+    D["Determinist"] -->|lansează| A["Admiterea dovezilor"]
+    L["LangGraph"] -->|lansează| A
+    A -->|furnizează intrările legate| E["Evaluare Node"]
+    E -->|transmite verdictul| V["Verificare Java a verdictului"]
+```
+
+<details>
+<summary><strong>Legendă — ordinea coordonatorilor și etapele comune</strong></summary>
+
+- D este coordonatorul determinist, iar L este LangGraph. Fiecare rulare cronometrată execută cele trei etape într-un director nou.
+- Evaluarea grupează obiectele Git fixate pe ediții. Java folosește aceiași octeți la parsarea și amprentarea verdictului și a manifestului candidat.
+- Limita de 5% folosește durata integrală a fiecărei perechi. Diferențele pe etape explică rezultatul, iar cele două încălziri au înregistrări proprii.
+
+</details>
+
+| Ordine | Determinist | LangGraph | Diferență | În limita de 5% |
+| --- | ---: | ---: | ---: | --- |
+| L → D | 55,4 s | 89,1 s | +60,77% | Nu |
+| D → L | 39,0 s | 41,5 s | +6,44% | Nu |
+
+Diferențele pe etape scad timpul determinist din timpul LangGraph.
+
+| Ordine | Legarea intrărilor | Admiterea dovezilor | Evaluare | Verificarea verdictului | Timpul rămas |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| L → D | +3,1 s | +3,8 s | +25,8 s | +2,4 s | -1,5 s |
+| D → L | +2,1 s | -0,0 s | +0,8 s | -0,4 s | +0,1 s |
+
+Ambele perechi au depășit limita de 5%. Verdictul a rămas BLOCKED cu DIFF_SCOPE. Rămân de calificat gazdele reprezentative și timpul median de recuperare.
+
+- [Recipisa costului în ordine inversă și a etapelor](evidence/blocked-reverse-order-cost.json)

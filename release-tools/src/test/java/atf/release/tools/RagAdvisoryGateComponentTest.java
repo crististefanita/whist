@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Tag;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.security.MessageDigest;
 import java.util.Base64;
 import java.util.HexFormat;
@@ -41,6 +42,28 @@ class RagAdvisoryGateComponentTest {
         assertFalse(assessment.mayPublish());
         assertArrayEquals(manifestBefore, Files.readAllBytes(fixture.candidate.resolve("release-validation.json")));
         assertArrayEquals(sourceBefore, Files.readAllBytes(fixture.source.resolve("source.txt")));
+    }
+
+    @Test void bindsBlockedAssessmentToTheExactVerdictAndCandidateBytes(@TempDir Path scratch) throws Exception {
+        Fixture fixture = fixture(scratch, "BLOCKED", "NONE");
+        Path manifest = fixture.candidate.resolve("release-validation.json");
+        byte[] manifestBytes = Files.readAllBytes(manifest);
+        byte[] verdictBytes = Files.readAllBytes(fixture.verdict);
+        RagAdvisoryGate gate = new RagAdvisoryGate();
+
+        RagAdvisoryGate.Assessment assessment = gate.verify(fixture.project, fixture.candidate, fixture.source, fixture.verdict);
+        assertEquals("BLOCKED", assessment.verdict());
+        assertEquals(sha256(verdictBytes), assessment.verdictSha256());
+        assertEquals(sha256(manifestBytes), assessment.candidateManifestSha256());
+        assertTrue(assessment.humanReviewRequired());
+        assertFalse(assessment.mayPromote());
+        assertFalse(assessment.maySign());
+        assertFalse(assessment.mayPublish());
+        assertArrayEquals(verdictBytes, Files.readAllBytes(fixture.verdict));
+
+        Files.writeString(manifest, "\n", StandardOpenOption.APPEND);
+        assertEquals("RAG_CANDIDATE_IDENTITY_MISMATCH", assertThrows(IllegalArgumentException.class,
+                () -> gate.verify(fixture.project, fixture.candidate, fixture.source, fixture.verdict)).getMessage());
     }
 
     @Test void blocksPromotionStateWrongHashesAndVerdictsInsideInputs(@TempDir Path scratch) throws Exception {

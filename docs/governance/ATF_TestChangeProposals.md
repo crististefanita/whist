@@ -126,6 +126,25 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: RAG-21-REVERSE-COMMON-COST-EN
+    status: ACTIVE
+    base: 975d3218cc979aec7c246f12f4c6382dc1e34f24
+    expires: 2027-01-13
+    reason: Leagă verificarea consultativă Java de octeții parsați și testează instantaneele fixate ale edițiilor.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=RagAdvisoryGateComponentTest,ComponentEvidenceScopeComponentTest#disposablePackageRegistrationReconcilesObservedBytesAndPreservesTheOriginalCause+currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - release-tools/src/main/java/atf/release/tools/RagAdvisoryGate.java
+      - release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java
+  - id: RAG-21-REVERSE-COMMON-COST-RO
+    status: ACTIVE
+    base: 80fb20afa373e5d90987e536977eb28d99597cd5
+    expires: 2027-01-13
+    reason: Leagă verificarea consultativă Java de octeții parsați și testează instantaneele fixate ale edițiilor. Confirmă cazurile de disponibilitate ale fixture-ului RO și documentația bilingvă în procese separate, cu termene proprii.
+    proof: 'mvn -o -B -ntp -pl atf-tests -am "-Dtest=RagAdvisoryGateComponentTest,ComponentEvidenceScopeComponentTest#disposablePackageRegistrationReconcilesObservedBytesAndPreservesTheOriginalCause+currentDocumentationEditionsRejectUnreviewedProseAndMismatchedRecords" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/tests/governance/documentation/release/rag/scope/ComponentEvidenceScopeComponentTest.java
+      - release-tools/src/main/java/atf/release/tools/RagAdvisoryGate.java
+      - release-tools/src/test/java/atf/release/tools/RagAdvisoryGateComponentTest.java
   - id: RAG-21-BOUNDED-ADMISSION-EVALUATION-EN
     status: ACTIVE
     base: 65fce9ee3b03931818bf0f37bc538426a0184c54

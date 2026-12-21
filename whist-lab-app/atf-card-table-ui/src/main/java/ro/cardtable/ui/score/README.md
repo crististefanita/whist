@@ -50,6 +50,7 @@ Creați conținutul dintr-un snapshot confirmat, furnizați un callback bazat pe
 ### Acceptanța istoricului nativ Rentz
 
 - APK-ul Rentz semnat verifică etichetele Δ și Σ, detaliile rândului și redeschiderea la același punct confirmat. [Dovezile istoricului nativ](../../../../../../../../../release/rentz-native-score-history/README.md)
+- La șase locuri, istoricul nativ aliniază anteturile cu scorurile la derularea orizontală și permite navigarea din tastatură între rânduri și celule. [Dovezile derulării și focusului](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-scroll-focus)
 
 ## Tipografia acțiunilor de rezultat
 

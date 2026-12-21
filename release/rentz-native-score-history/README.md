@@ -33,8 +33,34 @@ flowchart LR
 | Vlad | −60 | −60 |
 | Dinu | 0 | 0 |
 
-Derularea pe mai multe rânduri, traversarea focusului și celelalte configurații rămân de calificat.
+[Derularea și focusul la șase locuri](#rentz-native-history-scroll-focus) extind acoperirea nativă.
 
 - [Recipisa istoricului nativ](evidence/qualification.json)
 - [Contractul widgeturilor de scor și istoric](../../whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/score/README.md#rentz-native-history)
 - [Acceptanța rămasă la consumatori](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere)
+
+<a id="rentz-native-history-scroll-focus"></a>
+
+## Derulare orizontală și focus din tastatură la șase locuri
+
+APK-ul Rentz 0.36.6 semnat a încheiat două mâini la o masă cu șase locuri, în engleză, pe profilul Android standard.
+
+```mermaid
+flowchart LR
+    H["Două rânduri confirmate"] -->|glisează în tabel| S["Nora și Paul vizibili"]
+    S -->|glisează antetul înapoi| H
+    H -->|Tab| T["Focus pe rândul Tricks"]
+    T -->|D-pad jos| W["Focus pe rândul Whist"]
+    W -->|D-pad dreapta| C["Focus pe Δ/Σ 30/30 pentru You"]
+```
+
+<details>
+<summary><strong>Legendă — derulare sincronizată și focus din tastatură</strong></summary>
+
+- Două glisări în tabel au deplasat anteturile Alex și Lia și celulele lor cu aceiași 331 px, iar etichetele mâinilor au rămas fixe. O glisare pe antet a readus coloanele la pozițiile inițiale.
+- Tab și săgețile au mutat focusul pe primul rând, pe al doilea și apoi pe celula cu perechea accesibilă 30/30 din al doilea rând.
+- Închiderea a revenit la punctul confirmat al mâinii a doua, iar istoricul redeschis a păstrat ambele rânduri. Rămân de calificat derularea verticală, focusul prin servicii de accesibilitate și celelalte configurații ale consumatorilor.
+
+</details>
+
+- [Recipisa derulării orizontale și a focusului din tastatură](evidence/scroll-focus.json)

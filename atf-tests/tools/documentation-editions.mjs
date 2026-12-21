@@ -21,6 +21,7 @@ const LINK = /!?\[(?:[^[\]]|\[[^[\]]*\])*\]\(((?:[^()]|\([^()]*\))*)\)/g;
 const REPO_LINK = /^https:\/\/github\.com\/crististefanita\/whist\/blob\/(?:main|main_RO)\//;
 const romanianGuide = 'docs/game/ATF_RulesRo.md';
 const romanianHelpFixture = 'whist-lab-app/game-core/src/test/resources/app-help/romanian.txt';
+const configuration = 'config/atf-governance-policy.json';
 const utf8 = new TextDecoder('utf-8', {fatal: true});
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -58,11 +59,27 @@ function filesAt(project, commit, paths) {
   return files;
 }
 
-function readEdition(project, commit) {
-  const paths = git(project, ['ls-tree', '-r', '--name-only', '-z', commit]).toString().split('\0')
-    .filter(path => path.endsWith('.md'));
-  if (!paths.length) throw new Error('Empty documentation inventory at ' + commit);
-  return filesAt(project, commit, paths);
+function readEdition(project, commit, additional) {
+  const paths = git(project, ['ls-tree', '-r', '--name-only', '-z', commit]).toString().split('\0');
+  const documents = paths.filter(path => path.endsWith('.md'));
+  if (!documents.length) throw new Error('Empty documentation inventory at ' + commit);
+  const included = additional.filter(path => paths.includes(path));
+  let files;
+  try {
+    files = filesAt(project, commit, [...documents, ...included]);
+  } catch (error) {
+    if (!included.length) throw error;
+    // Keep the former per-read Git buffer and error order when a larger batch fails.
+    files = filesAt(project, commit, documents);
+  }
+  const extra = new Map();
+  for (const path of included) {
+    if (files.has(path)) {
+      extra.set(path, files.get(path));
+      files.delete(path);
+    }
+  }
+  return {files, paths, readExtra: path => extra.get(path) ?? filesAt(project, commit, [path]).get(path)};
 }
 
 function linkDestination(path, link) {
@@ -164,13 +181,14 @@ export function compareDocumentationEditions(englishFiles, romanianFiles) {
 export function inspectDocumentationEditions(project, englishRef, romanianRef) {
   const englishCommit = resolveCommit(project, englishRef);
   const romanianCommit = resolveCommit(project, romanianRef);
-  const romanian = readEdition(project, romanianCommit);
-  const checked = compareDocumentationEditions(readEdition(project, englishCommit), romanian);
-  const guide = romanian.get(romanianGuide);
-  if (!guide && git(project, ['ls-tree', '-r', '--name-only', englishCommit, '--', romanianHelpFixture]).length) {
+  const romanian = readEdition(project, romanianCommit, [configuration]);
+  const guide = romanian.files.get(romanianGuide);
+  const english = readEdition(project, englishCommit, guide ? [configuration, romanianHelpFixture] : [configuration]);
+  const checked = compareDocumentationEditions(english.files, romanian.files);
+  if (!guide && english.paths.includes(romanianHelpFixture)) {
     checked.problems.push('The reviewed Romanian edition is missing ' + romanianGuide + '.');
   } else if (guide) {
-    const fixture = filesAt(project, englishCommit, [romanianHelpFixture]).get(romanianHelpFixture);
+    const fixture = english.readExtra(romanianHelpFixture);
     const lines = bytes => utf8.decode(bytes).replaceAll('\r\n', '\n').replace(/\n$/, '').split('\n');
     const expected = lines(fixture), published = lines(guide);
     const differences = Array.from({length: Math.max(expected.length, published.length)}, (_, index) => index)
@@ -180,11 +198,9 @@ export function inspectDocumentationEditions(project, englishRef, romanianRef) {
     if (differences.length) checked.problems.push('Published Romanian rules differ from the qualified app help at lines '
       + differences.slice(0, 10).join(', ') + '.');
   }
-  const configuration = 'config/atf-governance-policy.json';
-  const language = commit => JSON.parse(utf8.decode(filesAt(project, commit, [configuration]).get(configuration)))
-    .documentationLanguage ?? 'ro';
-  if (language(englishCommit) !== 'en') checked.problems.push('The English branch must configure English documentation governance.');
-  if (language(romanianCommit) !== 'ro') checked.problems.push('The Romanian branch must configure Romanian documentation governance.');
+  const language = edition => JSON.parse(utf8.decode(edition.readExtra(configuration))).documentationLanguage ?? 'ro';
+  if (language(english) !== 'en') checked.problems.push('The English branch must configure English documentation governance.');
+  if (language(romanian) !== 'ro') checked.problems.push('The Romanian branch must configure Romanian documentation governance.');
   checked.review = {...checked.review, schemaVersion:2, romanianCommit};
   return {englishCommit, romanianCommit, ...checked};
 }

@@ -181,12 +181,13 @@ class ComponentEvidenceScopeComponentTest {
     }
 
     @Test void disposablePackageRegistrationReconcilesObservedBytesAndPreservesTheOriginalCause() throws Exception {
-        String output = runContracts("android-package-registration.test.mjs", "android-user-readiness.test.mjs", "documentation-editions.test.mjs");
+        String output = runContracts("android-package-registration.test.mjs", "android-user-readiness.test.mjs");
         AuditedAssertions.assertTrue(output.contains("7 controlled package-registration outcomes"),
                 "The isolated-user gate covers completion after timeout, missing registration and wrong APK bytes.");
-        AuditedAssertions.assertTrue(output.contains("bounded transition observations"),
-                "The controlled readiness cases distinguish observed transitions from a locked or booting user.");
-        AuditedAssertions.assertTrue(output.contains("an unchanged layout cannot hide unreviewed Romanian or English prose"),
+        AuditedAssertions.assertTrue(output.contains("8 controlled Android user readiness outcomes; BOOTING is never application readiness"),
+                "The eight controlled readiness cases verify that booting is never application readiness.");
+        String documentationOutput = runContracts("documentation-editions.test.mjs");
+        AuditedAssertions.assertTrue(documentationOutput.contains("an unchanged layout cannot hide unreviewed Romanian or English prose"),
                 "A pinned bilingual pair remains immutable and the current pair still requires review after edits.");
     }
 
