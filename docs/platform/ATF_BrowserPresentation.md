@@ -270,6 +270,7 @@ Profilul obișnuit al istoricului elimină antetele îngroșate și folosește d
 
 - Calificarea Whist Pages pe desktop standard acoperă paginarea și închiderea pentru Reguli de joc și Realizări în engleză și română. Dovezile consemnează ambele limite inactive și revenirea la meniul principal funcțional. [Calificarea cititoarelor](../../release/web-reader-paging/README.md)
 - Calificarea clasamentelor pe desktop standard acoperă Top 10, Top 20, ambele limite ale paginării și revenirea la meniu în engleză și română. Rândurile afișate sunt confruntate cu răspunsul motorului compilat. [Calificarea clasamentelor](../../release/web-high-scores-paging/README.md)
+- Pe desktop standard, Whist Pages restaurează jocul final salvat în engleză și română. Dovezile pentru istoricul scorului și scorul final confruntă valorile afișate cu checkpointul și consemnează închiderea istoricului. [Istoricul scorului pe desktop](../../release/web-score-history-desktop/README.md)
 
 Coordonatele UI comune noi folosesc versiuni 0.x cu două segmente. Coordonatele existente cu trei segmente se pot doar reutiliza după verificarea manifestului intrărilor și a hash-urilor; octeții modificați cer o coordonată nouă. Biblioteca de execuție, testele portabile și hash-urile se livrează împreună.
 

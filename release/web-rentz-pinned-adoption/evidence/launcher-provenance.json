@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "Identify and preserve the physical Start-CardTableBrowser.ps1 bytes recorded by the already-adopted Rentz Web 0.6 manifest",
+  "version": "0.6",
+  "producer": {
+    "repository": "crististefanita/whist",
+    "commit": "5d41b45b40c11dad541ac2fd46df8c38c4b21cb7",
+    "launcher": "atf-ui-browser/Start-CardTableBrowser.ps1",
+    "role": "Export source input"
+  },
+  "consumerManifest": {
+    "repository": "crististefanita/rentz",
+    "commit": "8d6f8b0b981747c9de4843669fc5f671b0025224",
+    "blob": "103072341fe23759011fc623c0500c5b0fdebb43",
+    "sha256": "0e096bcea4682a66afc290084df2fb18f197a0b3d4eeee331caee1774d9aa7ef",
+    "identicalPaths": [
+      "atf-ui-browser/lib/browser-build-0.6.json",
+      "atf-ui-browser/lib/browser-build.json"
+    ],
+    "launcherSha256": "550073aa780a83cfff8fc42cccf1e4a707475d03c686ae17b20b3dbde5dd85bd"
+  },
+  "gitBlob": {
+    "blob": "e9263e7d018b426b32708c32f428dfe98b7cf9fb",
+    "bytes": 4165,
+    "sha256": "96412e97acbd4b782791afed7e83e2e065bfa04b8ca55a5fe87a1d8cb1c9ddac",
+    "lineEndings": {
+      "crlf": 0,
+      "lf": 79
+    }
+  },
+  "recovered": {
+    "checkoutRef": "b0ac0e13502890d0930001d77c0b192b8507e1c2",
+    "source": "atf-ui-browser/Start-CardTableBrowser.ps1",
+    "retainedCopy": {
+      "path": "rentz06-launcher-provenance/source-snapshot/Start-CardTableBrowser.ps1",
+      "bytes": 4209,
+      "sha256": "550073aa780a83cfff8fc42cccf1e4a707475d03c686ae17b20b3dbde5dd85bd"
+    },
+    "matchedManifestSha256": true,
+    "lineEndings": {
+      "crlf": 44,
+      "lf": 35
+    },
+    "sameTextAsProducerBlobAfterLineEndingNormalization": true
+  },
+  "sourceInputCoverage": {
+    "total": 103,
+    "reproducedFromGitOrKnownCheckoutForms": 99,
+    "recoveredExactInputPaths": [
+      "atf-ui-browser/Start-CardTableBrowser.ps1",
+      "atf-ui-browser/src/main/web/viewport.mjs",
+      "atf-ui-browser/src/main/web/Roboto-NOTICE.txt",
+      "whist-lab-app/card-table-core/src/main/java/ro/cardtable/ui/score/HistoryContent.java"
+    ],
+    "unreconciledInputs": []
+  },
+  "distributedFiles": [
+    {
+      "path": "atf-ui-browser-0.6.jar",
+      "bytes": 563074,
+      "sha256": "956f23463909155e800ed779d925c72738ae373c18767037e6633b8a6c98da7f"
+    },
+    {
+      "path": "atf-ui-browser-0.6.jar.sha256",
+      "bytes": 65,
+      "sha256": "052835f97e8dee9ac6f6aa0f6c1e5240803517a0e25bb086c963291207a4d0a5"
+    },
+    {
+      "path": "atf-ui-browser-0.6-tests.jar",
+      "bytes": 62679,
+      "sha256": "c1eb39b23c8a0e43ab989cc2aae505db7d5a5f40b31235d54f57a23a9ff1cf4c"
+    },
+    {
+      "path": "atf-ui-browser-0.6-tests.jar.sha256",
+      "bytes": 65,
+      "sha256": "b9e6189ae4a398deb71ba903b4a7dbf1289b289de284f604ee0580f9a59daddd"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "rentz06-launcher-provenance/qualification-portable.json",
+      "bytes": 7234,
+      "sha256": "5d6e36710362c48cfb07b11428e9f1ce12c9ee9e7259e8f3fd33fab164f7f812"
+    },
+    {
+      "path": "rentz06-launcher-provenance/checkout-observation.json",
+      "bytes": 513,
+      "sha256": "9ea24fa43788eccd51a4b7b629587e417c6808a867670d36a6cf67d303bcd62d"
+    },
+    {
+      "path": "rentz06-launcher-provenance/targeted-inventory.json",
+      "bytes": 4277,
+      "sha256": "137a313ca1fb451c10cf5c51ac8c567b3b500377629d89dddbdac3910add0321"
+    },
+    {
+      "path": "rentz06-launcher-provenance/package-bytes.json",
+      "bytes": 1933,
+      "sha256": "6eb38d7e4d1bd546a170f72a30ee674b57bf9208ed28e1453f0e79c1ee6ef744"
+    },
+    {
+      "path": "rentz-launcher-history-delivery/rentz-original-git-material.json",
+      "bytes": 5113,
+      "sha256": "464039c87e4557049f6b8395b739339b19295df387cb7eb53363e153d66487b3"
+    },
+    {
+      "path": "two-todos-parallel-delivery/rentz-qualification-with-provenance.json",
+      "bytes": 11373,
+      "sha256": "62fc7fc954e753b5b44481c64367dc48951282b36ce8818942eebf3c34e0bc08"
+    },
+    {
+      "path": "rentz06-provenance-distribution/github-distribution-corroboration.json",
+      "bytes": 19936,
+      "sha256": "1ea7ffc2faf213ce06cdb4e6fc772a6adb11870ab140d6386cea5ab0b5438da9"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ Califică proba WEB-07 rămasă pe API 28, urmând [procedura de comparație APK
 
 | ID | Lucrare rămasă | Criteriu de închidere |
 |---|---|---|
-| WEB-15 | Distribuirea rămâne amânată până la acceptanța completă Whist Web. | Reconciliați sursa arhivată a lansatorului pentru Rentz 0.6. Închideți lacunele Whist Web înaintea distribuirii unei perechi noi. Calificați apoi adaptoarele Rentz și Hold’em cu octeții producătorului și verificați identitatea artefactelor Android înainte și după probe. |
+| WEB-15 | Distribuirea rămâne amânată până la acceptanța completă Whist Web. | Închideți lacunele Whist Web înaintea distribuirii unei perechi noi. Calificați apoi adaptoarele Rentz și Hold’em cu octeții producătorului și verificați identitatea artefactelor Android înainte și după probe. |
 
 ## WEB-16 Suprafața de joc responsivă și tipografia meniurilor
 
@@ -31,6 +31,6 @@ Pragul pe API 28 acoperă reluarea la patru locuri și două checkpointuri de sc
 | Suprafață | Observație cerută |
 |---|---|
 | Geometrie și text | Înregistrați limitele vizibile și intervalele de derulare pe profiluri compacte și desktop. Includeți etichetele la trei locuri și mâinile dense. Comparați dimensiunea intrinsecă a chenarelor și spațiul rezervat de APK pentru titlu și chenare. Confirmați că opțiunile moștenesc tipografia valorii selectate, dialogurile aplică scara textului o singură dată, iar celulele separă licitatul, levatele, punctele mâinii și totalul. |
-| Paginare și desenare | Calificați cititoarele de istoric rămase pe desktop și închiderea cititoarelor pe profiluri compacte, în ambele limbi. Verificați conturul compact și contrastul. La 3–6 locuri comparați antetele, atuul, rândurile jucătorilor, textul randat, nodurile mâinii, poziția de derulare și fețele depuse la trecerile AI–om. |
+| Paginare și desenare | Calificați accesul la istoricul scorului din timpul jocului pe desktop și închiderea cititoarelor pe profiluri compacte, în ambele limbi. Verificați conturul compact și contrastul. La 3–6 locuri comparați antetele, atuul, rândurile jucătorilor, textul randat, nodurile mâinii, poziția de derulare și fețele depuse la trecerile AI–om. |
 | Comparație pe același dispozitiv | Pe același Android și cu același checkpoint de opt cărți, comparați licitarea și jocul, apoi măsurați limitele și derularea meniurilor principal și de configurare în EN și RO. Extindeți perechea la profilurile compacte și cu text mărit și păstrați o referință desktop. Includeți în Extent viewport-ul, densitatea, identitatea APK-ului și browserului, observațiile widgeturilor și capturile inline. |
 | Verdict | Acceptanța nativă rămâne deschisă cât comparația pereche lipsește sau orice widget raportează eroare, chiar cu zero aserțiuni eșuate. Înregistrați identitatea APK-ului și a artefactului testului înainte de interpretare. |

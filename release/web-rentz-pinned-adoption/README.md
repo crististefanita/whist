@@ -12,8 +12,10 @@ Lansatorul normal de componente Rentz a rulat la commitul `8d6f8b0b981747c9de484
 | Contractul comun de viewport | JAR-ul de test exportat conține contractul. Toate cele 51 de cazuri au trecut cu JAR-ul de rulare fixat. |
 | Adaptorul Rentz | Lansatorul normal a trecut 10.187 verificări, inclusiv proiecția nativă a scorului și istoricului, comenzile legale, ordinea turelor și restaurarea checkpointului. |
 
-- Arhiva reconciliază 102 din 103 intrări. Două resurse Web au același text ca în Git după normalizarea finalurilor de linie.
-- JAR-ul sursă Android al aceluiași producător conține exact octeții `HistoryContent.java` din manifest. Proveniența fișierului brut `Start-CardTableBrowser.ps1` rămâne deschisă.
+- Auditul de la adoptare reconciliase 102 din cele 103 intrări din manifest. Două resurse Web au același text ca în Git după normalizarea finalurilor de linie.
+- JAR-ul sursă Android al aceluiași producător conține exact octeții `HistoryContent.java` din manifest.
+- Fișierul fizic `Start-CardTableBrowser.ps1` recuperat din checkoutul live Whist are suma SHA-256 consemnată în manifest. Are 44 de finaluri CRLF și 35 LF. Blobul Git al producătorului are 79 de finaluri LF și același text după normalizare. Inventarul este acum reconciliat pentru toate cele 103 intrări.
 
-- [Recipisa de calificare](evidence/qualification.json)
+- [Recipisa de calificare la adoptare](evidence/qualification.json)
+- [Recipisa de proveniență a lansatorului](evidence/launcher-provenance.json)
 - [Biblioteca Web pentru adaptoare](../../atf-ui-browser/README.md#bibliotecă-pentru-adaptoare)
