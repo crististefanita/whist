@@ -2,25 +2,19 @@
 
 ## Overview
 
-This register tracks the remaining APK and Chrome acceptance on the same device. [Adapter documentation](../../../atf-ui-browser/README.md) · [Shared display plan](../../testing/ATF_TestingGuide.md#ui-three-module-plan)
+This register tracks the remaining APK and Chrome acceptance on the same device. [Paired APK and Chrome procedure](../../platform/ATF_BrowserPresentation.md#paired-device-evidence) · [Adapter documentation](../../../atf-ui-browser/README.md) · [Shared display plan](../../testing/ATF_TestingGuide.md#ui-three-module-plan)
 
 ## Qualification on the same device
 
+<a id="paired-evidence-for-web-07-on-api-28"></a>
+
 | ID | Remaining sample | Closure criterion |
 |---|---|---|
-| WEB-07 | Four-seat Romanian 1–8–1 on the same Android device, with enlarged text in RO/EN. | Compare settings, Achievements, Play again and reopening in the APK and Chrome. |
-
-### Paired evidence for WEB-07 on API 28
-
-Qualify the remaining WEB-07 sample on API 28 using the [paired APK and Chrome procedure](../../platform/ATF_BrowserPresentation.md#paired-device-evidence). Retain original captures for the functional checks with enlarged text in RO/EN.
+| WEB-07 | Four-seat Romanian 1–8–1 on the same API 28 Android device with enlarged text in RO/EN. | Compare settings, Achievements, Play again and reopening in the APK and Chrome. Retain the original captures. |
 
 ## WEB-16 Responsive game surface and menu typography
 
-**P1 · 90/100.** [Browser presentation](../../platform/ATF_BrowserPresentation.md) owns single-fit geometry, typography, paging and component evidence. Use the same legal checkpoint and compare the actual Android APK and Chrome renderers. [Retained Web observations](../../../artifacts/WEB/README.md)
-
-The API 28 sample covers four-seat resumption and two score checkpoints. For the remaining acceptance, measure dense hands, setup options and paging across the profiles below. [Layout boundary and Edge evidence](../../platform/ATF_BrowserPresentation.md#layout-transport-and-wide-viewports)
-
-**Remaining acceptance**
+**P1 · 90/100.** Compare the actual APK and Chrome renderers from the same legal checkpoint. [Browser presentation](../../platform/ATF_BrowserPresentation.md) · [Layout and transport verification](../../platform/ATF_BrowserPresentation.md#layout-transport-and-wide-viewports)
 
 | Surface | Required observation |
 |---|---|

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "fb64e2a0d56a63c6cbc80dfef13d0c31ab746697",
+    "main_RO": "8b83402897351da340f1946a5ce9bebd7b587e8f"
+  },
+  "criterion": "P2 browser version download, checksum and immutable release-note audit",
+  "browser": {
+    "schemaVersion": 1,
+    "status": "PASS",
+    "route": "SIGNED_OUT_BROWSER",
+    "version": "0.34.0",
+    "page": "https://github.com/crististefanita/whist/releases/tag/v0.34.0",
+    "releaseNotesAudit": "https://github.com/crististefanita/whist/blob/2920b431e2f0dbde87c7f19860e469465488de28/artifacts/0.34.0/reports/README.md",
+    "auditReachedFromReleaseNotes": true,
+    "assets": [
+      {
+        "name": "WhistLab-0.34.0.apk",
+        "url": "https://github.com/crististefanita/whist/releases/download/v0.34.0/WhistLab-0.34.0.apk",
+        "bytes": 2267133,
+        "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+        "retainedPath": "ai05-distribution-review/browser-assets/WhistLab-0.34.0.apk"
+      },
+      {
+        "name": "WhistLab-0.34.0.apk.sha256",
+        "url": "https://github.com/crististefanita/whist/releases/download/v0.34.0/WhistLab-0.34.0.apk.sha256",
+        "bytes": 86,
+        "sha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a",
+        "retainedPath": "ai05-distribution-review/browser-assets/WhistLab-0.34.0.apk.sha256"
+      }
+    ],
+    "matchingChecksumVerifiedFromReceivedFiles": true
+  },
+  "anonymousHttp": {
+    "status": "OBSERVED",
+    "observedAtUtc": "2026-12-22T19:13:23.118Z",
+    "scope": "no credentials, no cookies; first direct response",
+    "observations": [
+      {
+        "kind": "release-page",
+        "url": "https://github.com/crististefanita/whist/releases/tag/v0.34.0",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "kind": "WhistLab-0.34.0.apk",
+        "url": "https://github.com/crististefanita/whist/releases/download/v0.34.0/WhistLab-0.34.0.apk",
+        "method": "GET",
+        "status": 302
+      },
+      {
+        "kind": "WhistLab-0.34.0.apk.sha256",
+        "url": "https://github.com/crististefanita/whist/releases/download/v0.34.0/WhistLab-0.34.0.apk.sha256",
+        "method": "GET",
+        "status": 302
+      },
+      {
+        "kind": "immutable-audit-web-page",
+        "url": "https://github.com/crististefanita/whist/blob/2920b431e2f0dbde87c7f19860e469465488de28/artifacts/0.34.0/reports/README.md",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "kind": "release-metadata-api",
+        "url": "https://api.github.com/repos/crististefanita/whist/releases/tags/v0.34.0",
+        "method": "GET",
+        "status": 200
+      }
+    ]
+  },
+  "authenticatedApi": {
+    "status": "PASS",
+    "scope": "authenticated-api",
+    "observedAtUtc": "2026-12-22T19:13:23.118Z",
+    "repository": "crististefanita/whist",
+    "credentialSource": "existing-git-credential-helper",
+    "credentialAvailable": true,
+    "phase": "verified",
+    "repositoryVisibility": "public",
+    "release": {
+      "id": 488949504,
+      "tag": "v0.34.0",
+      "url": "https://github.com/crististefanita/whist/releases/tag/v0.34.0",
+      "publishedAt": "2026-12-19T09:28:54Z",
+      "target": "113d672e52a5267e45078c3f5c16b4afe97b7094",
+      "notesSha256": "8b803945996c97cdc27a7b2368e53e71e6ef57191ff172e26277ff90b30a337f",
+      "notesSha256FromPinnedBlob": "e7d5e330c433f4d38f234a3dc63d5f5e8be9d58acfb0b826fd224bac7706dfc7"
+    },
+    "assets": [
+      {
+        "id": 905287903,
+        "name": "WhistLab-0.34.0.apk",
+        "url": "https://github.com/crististefanita/whist/releases/download/v0.34.0/WhistLab-0.34.0.apk",
+        "size": 2267133,
+        "sha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+        "receivedBytes": 2267133,
+        "receivedSha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+        "responseChain": [
+          {
+            "host": "api.github.com",
+            "status": 302,
+            "authorizedRequest": true
+          },
+          {
+            "host": "release-assets.githubusercontent.com",
+            "status": 200,
+            "authorizedRequest": false
+          }
+        ]
+      },
+      {
+        "id": 905288146,
+        "name": "WhistLab-0.34.0.apk.sha256",
+        "url": "https://github.com/crististefanita/whist/releases/download/v0.34.0/WhistLab-0.34.0.apk.sha256",
+        "size": 86,
+        "sha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a",
+        "receivedBytes": 86,
+        "receivedSha256": "8039f9bd9320e67628ded465cbe88e0a97e8541b2106eb316ded32061564f09a",
+        "responseChain": [
+          {
+            "host": "api.github.com",
+            "status": 302,
+            "authorizedRequest": true
+          },
+          {
+            "host": "release-assets.githubusercontent.com",
+            "status": 200,
+            "authorizedRequest": false
+          }
+        ]
+      }
+    ],
+    "checksum": {
+      "declaredFilename": "WhistLab-0.34.0.apk",
+      "declaredSha256": "aa31dae3b22e5887a70b22b1ea8edd919862b512a8bd119630246f2e1e223aae",
+      "matchedReceivedApk": true
+    },
+    "audit": {
+      "url": "https://github.com/crististefanita/whist/blob/2920b431e2f0dbde87c7f19860e469465488de28/artifacts/0.34.0/reports/README.md",
+      "commit": "2920b431e2f0dbde87c7f19860e469465488de28",
+      "path": "artifacts/0.34.0/reports/README.md",
+      "bytes": 4075,
+      "sha256": "99f8676f8868101d8ee38cc7b739647bec28279f0a6f3df79ad8a2df4ecf5630",
+      "gitBlob": "e74b41107ee0c32d94bf4b6811229546fe3203e0",
+      "matchedPinnedGitContent": true
+    }
+  },
+  "authenticatedConnectorAudit": {
+    "schemaVersion": 1,
+    "status": "PASS",
+    "scope": "authenticated-github-connector-api-audit-read",
+    "observedAtUtc": "2026-12-22 19:12:40 UTC",
+    "verifiedConnectorAccountSession": true,
+    "repository": "crististefanita/whist",
+    "commit": "2920b431e2f0dbde87c7f19860e469465488de28",
+    "path": "artifacts/0.34.0/reports/README.md",
+    "canonicalUrl": "https://github.com/crististefanita/whist/blob/2920b431e2f0dbde87c7f19860e469465488de28/artifacts/0.34.0/reports/README.md",
+    "connectorGitBlob": "e74b41107ee0c32d94bf4b6811229546fe3203e0",
+    "expectedLocalGitBlob": "e74b41107ee0c32d94bf4b6811229546fe3203e0",
+    "matchesPinnedGitBlob": true,
+    "assetDownloadsCheckedOnConnector": false
+  },
+  "disposition": {
+    "currentPublicRelease": "VERIFIED_SIGNED_OUT_BROWSER",
+    "browserAuthForPrivateDistribution": "OPEN_NO_AUTHENTICATED_BROWSER_SESSION_OBSERVED"
+  }
+}

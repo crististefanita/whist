@@ -166,8 +166,16 @@ The generated four-player qualification records legal world support, sample coun
 
 [Configuration of rules and weights](ATF_RulesConfiguration.md) · [Projection of tests](../testing/components/ATF_AiComponents.md) · [Learning architecture](README.md)
 
+<a id="hard-probability-calibration"></a>
 <a id="hard-one-card-calibration"></a>
+<a id="one-card-calibration"></a>
 
-### One-card calibration
+### Hard probability calibration
 
-The one-card calibration pairs the runtime Hard estimate and the estimate without bids on the same deals. The confidence interval for the Brier difference includes zero under both tested bidding policies. [One-card calibration evidence](../../release/hard-one-card-calibration/README.md)
+| Hand size | Development evidence |
+|---|---|
+| [One card](../../release/hard-one-card-calibration/README.md) | 256 frozen deals under Normal, an independent rank-and-trump rule and Hard self-play. |
+| [Two cards](../../release/hard-two-card-calibration/README.md) and [three cards](../../release/hard-three-card-calibration/README.md) | 256 frozen development deals per size under production Normal. |
+| [Four cards](../../release/hard-four-card-calibration/README.md#results) and [five cards](../../release/hard-four-card-calibration/README.md#five-card-calibration) | Recorded simulations under Normal and mixed tables. Both sizes reuse the same eight previously exposed seed schedules. |
+
+[Remaining qualification criteria](../feedback/ATF_Ai.md#levels-and-qualification-limits)

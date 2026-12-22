@@ -8,9 +8,9 @@ Track the remaining distribution acceptance. See the [governance guides](../gove
 
 | Priority | Bounded gap | Closure criterion |
 |---|---|---|
-| P2 | Authenticated browser verification depends on an operator and a working GitHub session. | After publication, verify the version URL, received file and SHA-256, then open the audit at the commit linked in the release notes. Record anonymous responses and local browser restrictions separately. |
+| P2 | Browser verification for releases that require sign-in. | Open the published version in a signed-in browser. Download the APK and its SHA-256 file, compare the received APK with the checksum, and open the audit at the commit linked in the release notes. Record anonymous responses and local browser restrictions separately. |
 
-[Distribution checks](../platform/ATF_AndroidDelivery.md#automatic-distribution-checks) · [Anonymous access](../platform/ATF_AndroidDelivery.md#anonymous-access-and-public-route) · [Active release dossier](../../artifacts/README.md)
+[Distribution checks](../platform/ATF_AndroidDelivery.md#automatic-distribution-checks) · [Anonymous access](../platform/ATF_AndroidDelivery.md#anonymous-access-and-public-route) · [Browser qualification](../platform/ATF_AndroidDelivery.md#browser-download-qualification) · [Active release dossier](../../artifacts/README.md)
 
 ## Native acceptance of distribution
 

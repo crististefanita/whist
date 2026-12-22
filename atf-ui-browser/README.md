@@ -223,6 +223,8 @@ For a phone connected to the test network, `-ListenAddress $LocalLanAddress` sel
 - Wiping the site data, changing the browser or changing the origin creates a new profile. In private mode, retention follows browser policy.
 - Whist generates the catalog in `whist-presentation` without Android configuration and uses `org.json:json:20240205`. `-JsonLibrary` selects a JAR from another directory; `-CatalogSource` reuses output generated from the same checkout.
 
+<a id="package-for-adapters"></a>
+
 ## Adapter library
 
 Whist builds Web and APK from sources. The library for other games is exported in two formats with own checks on each consumer.
@@ -274,40 +276,15 @@ The admitted package retains the legacy viewport API with a 414 × 896 logical d
 
 The source packaging plan exports pagination, mounted-board continuity, automation ownership, delayed layout and responsive-dialog components. For a matching export, extract resources and tests externally and set `ATF_BROWSER_WEB_ROOT` and `ATF_BROWSER_RUNTIME_JAR` before running Node. `ATF_COMPONENT_CAPTURE_DIR` collects comparisons and photographs; consumer engine and adapter checks remain separate.
 
-## Adaptive Whist surface
+## Whist presentation contracts
 
-See the owning contract: [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPresentation.md#adaptive-whist-surface).
-
-### Packaging and portable adapters
-
-See [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPresentation.md#packaging-and-portable-adapters).
-
-### Portable Web and APK adapter contracts
-
-See [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPresentation.md#portable-web-and-apk-adapter-contracts).
+| Area | Owning sections |
+| --- | --- |
+| <a id="adaptive-whist-surface"></a><a id="packaging-and-portable-adapters"></a><a id="portable-web-and-apk-adapter-contracts"></a>Layout and adapters | [Adaptive surface](../docs/platform/ATF_BrowserPresentation.md#adaptive-whist-surface) · [Packaging](../docs/platform/ATF_BrowserPresentation.md#packaging-and-portable-adapters) · [Portable Web and APK contracts](../docs/platform/ATF_BrowserPresentation.md#portable-web-and-apk-adapter-contracts) |
+| <a id="action-label-clearance"></a><a id="score-text-and-shared-playback-checks"></a><a id="result-action-typography"></a>Labels and controls | [Action-label clearance](../docs/platform/ATF_BrowserPresentation.md#action-label-clearance) · [Score text and playback](../docs/platform/ATF_BrowserPresentation.md#score-text-and-shared-playback-checks) · [Result actions](../docs/platform/ATF_BrowserPresentation.md#result-action-typography) |
+| <a id="shared-menu-and-history-adapters"></a><a id="shared-contract-separate-platform-adapters"></a>Menus and history | [Shared adapters](../docs/platform/ATF_BrowserPresentation.md#shared-menu-and-history-adapters) · [Platform boundaries](../docs/platform/ATF_BrowserPresentation.md#shared-contract-separate-platform-adapters) |
 
 ## Verification
 
-See the owning contract: [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPresentation.md#verification).
-
-[Whist Web acceptance on the standard profile](../release/whist-web-acceptance/README.md) records the JVM and Pages runs and the anonymous deployment check.
-
-### Action-label clearance
-
-See [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPresentation.md#action-label-clearance).
-
-### Score text and shared playback checks
-
-See [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPresentation.md#score-text-and-shared-playback-checks).
-
-## Result action typography
-
-See the owning contract: [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPresentation.md#result-action-typography).
-
-## Shared menu and history adapters
-
-See the owning contract: [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPresentation.md#shared-menu-and-history-adapters).
-
-### Shared contract, separate platform adapters
-
-See [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPresentation.md#shared-contract-separate-platform-adapters).
+- [Browser verification](../docs/platform/ATF_BrowserPresentation.md#verification) defines which checks to run and what evidence to retain.
+- [Whist Web acceptance on the standard profile](../release/whist-web-acceptance/README.md) records the JVM and Pages runs and the anonymous deployment check.

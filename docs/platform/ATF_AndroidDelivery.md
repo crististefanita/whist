@@ -335,6 +335,20 @@ try {
 }
 ```
 
+<a id="browser-download-qualification"></a>
+
+#### Browser download qualification
+
+The checks on 22 December 2026 covered the published APK and SHA-256 file. [Whist 0.34.0 release](https://github.com/crististefanita/whist/releases/tag/v0.34.0)
+
+| Route | Observed result |
+|---|---|
+| Signed-out browser | Downloaded the APK and checksum file. The APK matched the checksum, and the link in the release notes opened the commit-pinned audit. |
+| Anonymous HTTP | The release page and pinned audit returned `200`. Both direct download links returned `302`. |
+| Authenticated GitHub API | Received the same APK and checksum bytes as the browser. The audit content matched the pinned commit. |
+
+[Qualification receipt](../../release/browser-download-audit/evidence/qualification.json) · [Pinned audit](https://github.com/crististefanita/whist/blob/2920b431e2f0dbde87c7f19860e469465488de28/artifacts/0.34.0/reports/README.md)
+
 ### Automatic distribution checks
 
 | Control | Purpose and limit |
