@@ -38,6 +38,8 @@ $testInputs = @(
     Join-Path $tests 'asset-revision.test.mjs'
     Join-Path $tests 'flow-budget.mjs'
     Join-Path $tests 'flow-budget.test.mjs'
+    Join-Path $tests 'sanity-plan.mjs'
+    Join-Path $checkout 'config/table-sanity-plan.json'
     Join-Path $tests 'ScoreTypographyProbe.java'
     Join-Path $tests 'MenuHistoryProbe.java'
     Join-Path $tests 'menu-history-contract.mjs'

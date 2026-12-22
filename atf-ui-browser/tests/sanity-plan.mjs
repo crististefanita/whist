@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {inspect} from 'node:util';
 
 const integer = n => Number.isInteger(n) && n >= -2147483648 && n <= 2147483647;
@@ -20,7 +20,10 @@ export function admitSanityContract(spec) {
   return Object.freeze({...spec, steps:Object.freeze([...spec.steps]), captureSteps:Object.freeze([...spec.captureSteps]), optionalSteps:Object.freeze([...spec.optionalSteps]), deals:Object.freeze([...spec.deals])});
 }
 
-export const tableSanityPlan = admitSanityContract(JSON.parse(readFileSync(new URL('../../config/table-sanity-plan.json', import.meta.url), 'utf8')));
+const planPath = existsSync(new URL('../Package-CardTableBrowser.ps1', import.meta.url))
+  ? new URL('../../config/table-sanity-plan.json', import.meta.url)
+  : new URL('./table-sanity-plan.json', import.meta.url);
+export const tableSanityPlan = admitSanityContract(JSON.parse(readFileSync(planPath, 'utf8')));
 
 export async function executeSanityPlan(plan, driver) {
   const admitted = admitSanityContract(plan);
