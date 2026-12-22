@@ -90,3 +90,29 @@ flowchart LR
 </details>
 
 - [Native history focus and reopening receipt](evidence/accessibility-focus-reopen.json)
+
+<a id="rentz-native-history-vertical-restore"></a>
+
+## Vertical scrolling and return from details
+
+The signed Rentz 0.36.6 APK settled 15 hands on Android API 28, at four seats in English with the standard display profile.
+
+```mermaid
+flowchart LR
+    SCORE[Settled score] -->|opens| TOP[History at the start]
+    TOP -->|scrolls| POSITION[Visible rows after the swipe]
+    POSITION -->|opens by row identity| DETAIL[Hand details]
+    DETAIL -->|returns to| POSITION
+    POSITION -->|closes at| SCORE
+```
+
+<details>
+<summary><strong>Legend — row identity and vertical position</strong></summary>
+
+- A vertical swipe moved row 3 by 189 px. Further scrolling brought the whole fifteenth row into view.
+- Opening the details of `3 · Rentz / Teo` and returning restored the same row positions in the same dialog. Closing and reopening preserved the settled game and started a new history view at the first row.
+- Seven native PNGs match their XML brackets. The details XML confirms the selected hand, and its PNG records the outgoing transition. Teardown restored the original Owner inventory and released the lease.
+
+</details>
+
+[Vertical scrolling and return receipt](evidence/vertical-restore.json)

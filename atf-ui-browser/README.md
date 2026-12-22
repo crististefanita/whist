@@ -289,6 +289,8 @@ See [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPre
 
 See the owning contract: [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPresentation.md#verification).
 
+[Whist Web acceptance on the standard profile](../release/whist-web-acceptance/README.md) records the JVM and Pages runs and the anonymous deployment check.
+
 ### Action-label clearance
 
 See [Browser presentation and adapter contracts](../docs/platform/ATF_BrowserPresentation.md#action-label-clearance).

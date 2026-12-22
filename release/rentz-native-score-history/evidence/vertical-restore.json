@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "scopedStatus": "PASS_SCOPED",
+  "criterion": "UIX05 Rentz native vertical overflow and same-dialog scroll-position restoration",
+  "feedbackRefs": {
+    "main": "973e9c943b72dfc156d404460f0523930e80f5ff",
+    "main_RO": "13b12eae2e2556bef9966f695946b669ff12e841"
+  },
+  "scope": {
+    "profile": {
+      "androidApi": 28,
+      "display": "1080x1920@440",
+      "fontScale": 1,
+      "language": "EN",
+      "seats": 4
+    },
+    "sameDialog": "The dialog temporarily hides its existing grid when showing details and makes that same grid visible on return.",
+    "freshDialog": "Dismissing the dialog closes its grid instance. Reopening builds a fresh grid from settled session rows.",
+    "fixture": "Normal new game and fifteen actual settled hands through the signed APK and its per-hand Auto play control."
+  },
+  "signedRelease": {
+    "tag": "v0.36.6",
+    "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+    "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829",
+    "applicationId": "ro.rentzlab.app",
+    "commit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+    "pinnedAar": {
+      "path": "rentz-lab-app/ui-library/ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.aar",
+      "coordinate": "ro.cardtable:card-table-ui:0.3",
+      "blob": "a2c669804c167254c70258712189e86077daec83",
+      "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4"
+    }
+  },
+  "sourceBoundary": {
+    "screen": {
+      "path": "rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/screens/RentzHistoryView.java",
+      "blob": "f861d3497407fb3688a056cf54cc4ac0e511a81b"
+    },
+    "adapter": {
+      "path": "rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/RentzHistoryGrid.java",
+      "blob": "f512aba4dd051e0bf642bfbe18b369a8ab3189e6"
+    }
+  },
+  "observer": {
+    "package": "ro.atf.rentz.historyprobe",
+    "targetPackage": "ro.atf.rentz.historyprobe",
+    "apkSha256": "e48b1f99f221014c0793c45e9b327b7ffdc6f4fdea27556f45929cd04851eba1",
+    "targetAppInstrumented": false,
+    "ownedDisposableProfile": true,
+    "mechanisms": [
+      "UiAutomation",
+      "native touchscreen drag",
+      "seven native PNG and matching XML witnesses"
+    ]
+  },
+  "measurements": {
+    "status": "PASS",
+    "phases": {
+      "settlement": {
+        "windowId": 60,
+        "pngSha256": "83bb7f77c83f1469cd970f97af5f649330c8fa175e059bfdfddacb015d4ed8b8",
+        "beforeXmlSha256": "b53c1ad5626d421182f4daeb0ad6d0314d532e7827f49ac63224a95a5f8aafcb",
+        "afterXmlSha256": "d598fa5f7432edb87f985d731d314a752dd62e11798cd0903fe5e358a72420da"
+      },
+      "history-top": {
+        "windowId": 70,
+        "pngSha256": "4a4c8ce51724876db4a17439c82b14e446fede96aa5af59c4e929ca4b71e645c",
+        "beforeXmlSha256": "eb3b5c1fe569d4a85f668826e3a2c6a215131a78795d7bcc110700e789332ab2",
+        "afterXmlSha256": "ff76bd1ec98d15b986c76fa2a8dac06d77ec8ad9f7b6ab0a5f1112021054238b"
+      },
+      "history-middle": {
+        "windowId": 70,
+        "pngSha256": "1ee60f0546e265c15fc9a88790c16a7a32ee2eaa21c662fdd15d8f4b7679d36f",
+        "beforeXmlSha256": "738942950e07d7ce15b77864e76dea26ebc234bd6e322d94c0ddafca4faa3730",
+        "afterXmlSha256": "512cee9cc8ab182fbc7c5dbd6e381b737cee87bd1b6f1e297ba36b6ee1b57678"
+      },
+      "history-returned": {
+        "windowId": 70,
+        "pngSha256": "736a57a19ab6104f76a74414d29300a1142774ab9ee93f6f028dd9f0972a1266",
+        "beforeXmlSha256": "f6c9675185d0bc8f624374547eff5870515dea6f9b5e06e97224438e3bef4056",
+        "afterXmlSha256": "ab898046c98eb5365532d3b956b7e52b24058775ec2a337f6337a043b7b5bddb"
+      },
+      "history-bottom": {
+        "windowId": 70,
+        "pngSha256": "3ef29443475df9983a6cdb5b1d988db4672eb0a68ffee3a8d90335bd03f01ba2",
+        "beforeXmlSha256": "2b6f2468f7e65d9888877937ecca03ddfbb6e34571eca5acd9e60cc0db04674e",
+        "afterXmlSha256": "e6026c9aded1415e5f292f84918adc04f3862ad0daffc0e2a3418e3a2df2eccb"
+      },
+      "settlement-closed": {
+        "windowId": 60,
+        "pngSha256": "fca5f55d87f188e9e665cc8a308e3d8265e97cbc956e1f249aeac3ad86c631c0",
+        "beforeXmlSha256": "000281a0b02c3e3a8535ce3e1f163bd1c529dc35e1a9ac721cedd4f4bc0c79ff",
+        "afterXmlSha256": "48920139a2a324e9f11bac6555cdd5dc5318ab4528a91f0c6ebd143c706b350b"
+      },
+      "history-reopened": {
+        "windowId": 71,
+        "pngSha256": "df9929e738d0938236b001853e4572a92820201cfde2676888317d167c42238b",
+        "beforeXmlSha256": "bfcf5e73002e96c9e43c4ed83860adab6603d651514fa7f3a57fed7f3902a804",
+        "afterXmlSha256": "21b419c7e2f0933823e9fd151199f551eeac7b267b27b5dfbd455e9db648a9b8"
+      }
+    },
+    "settledHands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "reconciledSeatPairs": 45,
+    "visibleScorePlayers": [
+      "You",
+      "Alex",
+      "Teo"
+    ],
+    "selected": {
+      "hand": 3,
+      "title": "Hand 3 · Rentz",
+      "chooser": "Teo",
+      "scores": [
+        {
+          "player": "You",
+          "delta": 100,
+          "total": 100,
+          "rank": 3,
+          "finishingAward": 100
+        },
+        {
+          "player": "Alex",
+          "delta": 0,
+          "total": -60,
+          "rank": 4,
+          "finishingAward": 0
+        },
+        {
+          "player": "Teo",
+          "delta": 300,
+          "total": 280,
+          "rank": 1,
+          "finishingAward": 300
+        },
+        {
+          "player": "Dora",
+          "delta": 200,
+          "total": 100,
+          "rank": 2,
+          "finishingAward": 200
+        }
+      ]
+    },
+    "viewport": {
+      "widthPx": 1080,
+      "heightPx": 1920,
+      "body": {
+        "left": 67,
+        "top": 402,
+        "right": 1013,
+        "bottom": 1514
+      },
+      "header": {
+        "left": 387,
+        "top": 250,
+        "right": 1013,
+        "bottom": 402
+      },
+      "legend": {
+        "left": 67,
+        "top": 1514,
+        "right": 1013,
+        "bottom": 1590
+      }
+    },
+    "visibleHands": {
+      "top": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "middle": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "returned": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "bottom": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "reopened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "displacement": [
+      {
+        "hand": 3,
+        "upwardPx": 189,
+        "previousTopPx": 638,
+        "movedTopPx": 449
+      },
+      {
+        "hand": 4,
+        "upwardPx": 189,
+        "previousTopPx": 756,
+        "movedTopPx": 567
+      },
+      {
+        "hand": 5,
+        "upwardPx": 189,
+        "previousTopPx": 874,
+        "movedTopPx": 685
+      },
+      {
+        "hand": 6,
+        "upwardPx": 189,
+        "previousTopPx": 992,
+        "movedTopPx": 803
+      },
+      {
+        "hand": 7,
+        "upwardPx": 189,
+        "previousTopPx": 1110,
+        "movedTopPx": 921
+      },
+      {
+        "hand": 8,
+        "upwardPx": 189,
+        "previousTopPx": 1228,
+        "movedTopPx": 1039
+      },
+      {
+        "hand": 9,
+        "upwardPx": 189,
+        "previousTopPx": 1346,
+        "movedTopPx": 1157
+      }
+    ],
+    "gestures": [
+      {
+        "windowId": 70,
+        "fromX": 697,
+        "fromY": 1329,
+        "toX": 697,
+        "toY": 1107
+      },
+      {
+        "windowId": 70,
+        "fromX": 697,
+        "fromY": 1329,
+        "toX": 697,
+        "toY": 640
+      }
+    ],
+    "lastSettledScores": [
+      {
+        "player": "You",
+        "delta": 0,
+        "total": 125
+      },
+      {
+        "player": "Alex",
+        "delta": 0,
+        "total": -345
+      },
+      {
+        "player": "Teo",
+        "delta": -100,
+        "total": 15
+      },
+      {
+        "player": "Dora",
+        "delta": 0,
+        "total": 345
+      }
+    ],
+    "restoration": {
+      "sameDialogExactPosition": true,
+      "freshDialogOriginalTop": true,
+      "ownerInventoryIdentical": true,
+      "leaseReleased": true,
+      "sameDialogFirstVisibleBefore": {
+        "hand": 2,
+        "contract": "King of hearts",
+        "chooser": "Alex",
+        "bounds": {
+          "left": 67,
+          "top": 402,
+          "right": 387,
+          "bottom": 449
+        }
+      },
+      "sameDialogFirstVisibleAfter": {
+        "hand": 2,
+        "contract": "King of hearts",
+        "chooser": "Alex",
+        "bounds": {
+          "left": 67,
+          "top": 402,
+          "right": 387,
+          "bottom": 449
+        }
+      }
+    },
+    "detailAccessibility": {
+      "windowId": 70,
+      "beforeXmlSha256": "6eb48667db514434ab193b276fffaa73e360a53d8d203798732cf48d2b4cb052",
+      "afterXmlSha256": "fc761f32a98a6ba4af47e702ee563f4effca4e8bee08350f69de0b80ee98eaa0"
+    },
+    "visualReview": {
+      "synchronizedPngXmlPairs": 7,
+      "excludedTransitionPng": {
+        "path": "uix05-rentz-history-vertical/native-rentz-history-vertical/details.png",
+        "bytes": 152902,
+        "sha256": "30e0b652ebf741647bc1f6202433315c93c57843998d806ad93a9c0270008bf3",
+        "observation": "The compositor still shows the outgoing history grid during the transition. The two XML trees give the details identity, places, awards and scores."
+      }
+    }
+  },
+  "remaining": "The native vertical contract in the remaining consumers and their game-specific columns, captions, awards and row actions."
+}

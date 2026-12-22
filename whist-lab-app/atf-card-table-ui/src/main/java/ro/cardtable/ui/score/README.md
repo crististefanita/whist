@@ -53,6 +53,8 @@ Create content from a confirmed snapshot, pass a callback keyed by stable row id
 - At six seats, native history keeps headers and scores aligned during horizontal scrolling and exposes keyboard focus across rows and score cells. [Scrolling and focus evidence](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-scroll-focus)
 - At four seats, a native accessibility focus action selects the second settled row and its action opens the matching details. [Accessibility focus and reopening](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-accessibility-focus)
 
+- At four seats, a vertical swipe reaches hidden rows and returning from details preserves the visible rows and their positions. [Vertical scrolling and return](../../../../../../../../../release/rentz-native-score-history/README.md#rentz-native-history-vertical-restore)
+
 ## Result action typography
 
 Score actions have dedicated shared roles: primary actions use 24 logical units and secondary actions use 21, a 50% increase over the legacy 16/14 roles. Android consumes sp and Web consumes rem; user accessibility scaling applies once.
