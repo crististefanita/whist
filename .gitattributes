@@ -23,3 +23,6 @@ lib/*-tools-loader.mjs -text
 
 # The frozen English help includes its published final blank line.
 /whist-lab-app/game-core/src/test/resources/app-help/english.txt text eol=lf whitespace=-blank-at-eof
+
+# Keep published Web JARs, checksums and receipts byte-exact.
+/atf-ui-browser/lib/* -text
