@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "d84a9140e7d1a18048ef36ac38737b477ff9e63d",
+    "main_RO": "bc0d8b32a79f192fc1d2216c4d4a53fce07e9ce4"
+  },
+  "criterion": "UI-01 / UIX03 packaged Hold’em AAR 0.3 native Unicode editor in Romanian",
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "appLanguage": "RO"
+  },
+  "apk": {
+    "status": "PASS",
+    "provenance": "retained-packaged-aar-debug-apk",
+    "applicationId": "ro.atf.holdem.android",
+    "version": "0.20.0",
+    "sha256": "3ab749416bf412317ba417370a62223f3dcfbded1dce3307780447dc6857fca5",
+    "bytes": 1269914,
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "verifiedV2": true,
+    "sourceCommit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d"
+  },
+  "aar": {
+    "id": "aar03",
+    "commit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+    "adapter": {
+      "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/HoldemActivity.java",
+      "blob": "74945187655d70875159df48490092eb4b4176f9"
+    },
+    "aar": {
+      "coordinate": "ro.cardtable:card-table-ui:0.3",
+      "path": "holdem-android/ui-library/ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.aar",
+      "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4",
+      "blob": "a2c669804c167254c70258712189e86077daec83",
+      "contains": "ro/cardtable/ui/profile/PlayerNameDialog.class",
+      "lengthFilter": "android.text.InputFilter.LengthFilter"
+    }
+  },
+  "result": {
+    "stockKeyboardText": "Ana",
+    "selection": {
+      "start": 0,
+      "end": 3
+    },
+    "unicodePaste": "Ștefan",
+    "nameAtLimitBeforeAndAfterExtraStockKey": "Ștefanabcd",
+    "savedName": "Ștefanabcd",
+    "coldHomeAndEditorName": "Ștefanabcd"
+  },
+  "coldProcess": {
+    "oldPid": 13670,
+    "oldDisappeared": true,
+    "newPid": 13879
+  },
+  "ownerBaselineConfirmed": true,
+  "leaseReleased": true,
+  "captureRoot": "uix03-native-names/native-holdem-aar03/",
+  "captures": [
+    {
+      "stage": "edit-home",
+      "windowId": 1,
+      "pngSha256": "16e7144d13f2cc107a5f6023b714adef3dbacedb968560d1d7b51adbea298b54",
+      "beforeXmlSha256": "eef26cf5e9666d06de4b7c7f583a32e0df7c6c69227c8f6f48b6839b358b6694",
+      "afterXmlSha256": "70be0bb9555052a2d0503968310840b496e94e8f3d4de9348d69235242af82a9"
+    },
+    {
+      "stage": "edit-keyboard",
+      "windowId": 8,
+      "pngSha256": "750a08bf2e58349def673599101da2cbfd922296078f3231d5fc87be1c469e98",
+      "beforeXmlSha256": "9001a19bfe094b9e666e2e1aaf507c0f6b6af068866089a275b25500c95551ca",
+      "afterXmlSha256": "60400208e6576abc9beeb563ac6ffc15ce749f1feb825736e5335006688afc1b",
+      "node": {
+        "class": "android.widget.EditText",
+        "text": "Nume la masă",
+        "description": "Numele jucătorului",
+        "bounds": "72 816 1008 937",
+        "focused": true,
+        "selectionStart": -1,
+        "selectionEnd": -1
+      }
+    },
+    {
+      "stage": "edit-latin-typing",
+      "windowId": 8,
+      "pngSha256": "99eef6d3c69cac3889e825524faef0b2d76adb505e36f1d027adc406db3bb784",
+      "beforeXmlSha256": "fe9a7e371ca30c80f59decc0b803d0b77ce908b5478771b6f341e7f3c3f542f6",
+      "afterXmlSha256": "584b878c4363a79a8ecd67ad2c9003ca6f0ad6e792d382142ce6772e09bd27c0",
+      "node": {
+        "class": "android.widget.EditText",
+        "text": "Ana",
+        "description": "Numele jucătorului",
+        "bounds": "72 471 1008 592",
+        "focused": true,
+        "selectionStart": 3,
+        "selectionEnd": 3
+      }
+    },
+    {
+      "stage": "edit-selected",
+      "windowId": 8,
+      "pngSha256": "7b1a8f08702cc28e7fb7aaaa985f0fffae293304f0df9dc4b991c2a444129686",
+      "beforeXmlSha256": "41d69ef690f44e7ecba7961088eb70e38be60f09aacc47f687061d32ffefc3b8",
+      "afterXmlSha256": "f5bab4e717a059afe6fc704b51b5c1359e8f6752cb6650615143a9409359fc39",
+      "node": {
+        "class": "android.widget.EditText",
+        "text": "Ana",
+        "description": "Numele jucătorului",
+        "bounds": "72 471 1008 592",
+        "focused": true,
+        "selectionStart": 0,
+        "selectionEnd": 3
+      }
+    },
+    {
+      "stage": "edit-unicode-pasted",
+      "windowId": 8,
+      "pngSha256": "96f9ff98071d849bd5a3142f54bb68cf2e6cbf3de13e5b7121c0f1efcc61bc42",
+      "beforeXmlSha256": "46a5de1c65d059545c8e8a379f194269b10464f228b41de31e58059b37076a7a",
+      "afterXmlSha256": "23980fd13d71857703f8c278f1cc28d717960fde4c8fcb9ee737b51d2c472886",
+      "node": {
+        "class": "android.widget.EditText",
+        "text": "Ștefan",
+        "description": "Numele jucătorului",
+        "bounds": "72 471 1008 592",
+        "focused": true,
+        "selectionStart": 6,
+        "selectionEnd": 6
+      }
+    },
+    {
+      "stage": "edit-at-limit",
+      "windowId": 8,
+      "pngSha256": "bdc861613e18f34f45b0e700f900a8a97283cca756a1ba054b4c79faff50bebf",
+      "beforeXmlSha256": "cc64e78ae72283976b81a52796c3f295712b5d7ca6407d214cd0e6e6f6177c72",
+      "afterXmlSha256": "8688a48ba1795693b8eefe9b2a18b71ccc3ca1f3a50e2b09eb12d4802ae12c3b",
+      "node": {
+        "class": "android.widget.EditText",
+        "text": "Ștefanabcd",
+        "description": "Numele jucătorului",
+        "bounds": "72 471 1008 592",
+        "focused": true,
+        "selectionStart": 10,
+        "selectionEnd": 10
+      }
+    },
+    {
+      "stage": "edit-extra-key-rejected",
+      "windowId": 8,
+      "pngSha256": "cbf87710333a4b68226343042343a978aa6a589f3f322cc2bbb3b4395b1d1199",
+      "beforeXmlSha256": "34d450aef1078b4d222943476f6e24df8416688e0dfca364df6d0bd909ea5eee",
+      "afterXmlSha256": "3507df3af4f0e3b8b6e59540e395b6426214bb4e5bd837b37c607cd1cd6cda65",
+      "node": {
+        "class": "android.widget.EditText",
+        "text": "Ștefanabcd",
+        "description": "Numele jucătorului",
+        "bounds": "72 471 1008 592",
+        "focused": true,
+        "selectionStart": 10,
+        "selectionEnd": 10
+      }
+    },
+    {
+      "stage": "edit-saved-home",
+      "windowId": 1,
+      "pngSha256": "4f9c487563f99411a3ac8d54bf8d4f94520b87269c6146e4c8aef98463024ee0",
+      "beforeXmlSha256": "1a288338e379a846fceeb20f01fe4551746c9c7e6cff68f1a98b78c94b00a3e1",
+      "afterXmlSha256": "2f8daf001306ecf356dc4fe9719b5a1dffb48000f184692a39f82e8bfb9ee552",
+      "node": {
+        "class": "android.widget.Button",
+        "text": "Profil · Ștefanabcd",
+        "description": "Profil · Ștefanabcd",
+        "bounds": "61 373 1019 505",
+        "focused": false,
+        "selectionStart": -1,
+        "selectionEnd": -1
+      }
+    },
+    {
+      "stage": "edit-immediate-reopen",
+      "windowId": 13,
+      "pngSha256": "19d2c191e78533d60b5781f0b427c79af8b5806d245b3cec89b14ffc3dbbd8db",
+      "beforeXmlSha256": "60fe203c3aa34a0404e7ec88dce0e49ede48ac91404eeea51cb3e68e8f880542",
+      "afterXmlSha256": "5b736ce334645b6d8ad1fd53cd99998ef0faf8ed94505acc3c34ebf566a15042",
+      "node": {
+        "class": "android.widget.EditText",
+        "text": "Ștefanabcd",
+        "description": "Numele jucătorului",
+        "bounds": "72 816 1008 937",
+        "focused": false,
+        "selectionStart": 0,
+        "selectionEnd": 0
+      }
+    },
+    {
+      "stage": "restart-cold-home",
+      "windowId": 16,
+      "pngSha256": "5525ad1dc84788a1934d3976cc940af845b65ed27425e7291241fea70628e202",
+      "beforeXmlSha256": "a2b6a1bf68e710ec6cedd567538ebafd909526073d7e3b64803a5a4841707804",
+      "afterXmlSha256": "55ad09c55d71ab24337a8d403b8c591c8b634f2994bc25b9f888cfda620f4ef5",
+      "node": {
+        "class": "android.widget.Button",
+        "text": "Profil · Ștefanabcd",
+        "description": "Profil · Ștefanabcd",
+        "bounds": "61 373 1019 505",
+        "focused": false,
+        "selectionStart": -1,
+        "selectionEnd": -1
+      }
+    },
+    {
+      "stage": "restart-cold-reopen",
+      "windowId": 22,
+      "pngSha256": "5525ad1dc84788a1934d3976cc940af845b65ed27425e7291241fea70628e202",
+      "beforeXmlSha256": "b8c74a70ee8595fe4606615044f1185f9ec59072dac8b4397f333d82898fd564",
+      "afterXmlSha256": "2fa79038750815e9c2b3cdf5b1a3aff43754b11d47146ecc616aa9038807821e",
+      "node": {
+        "class": "android.widget.EditText",
+        "text": "Ștefanabcd",
+        "description": "Numele jucătorului",
+        "bounds": "72 816 1008 937",
+        "focused": false,
+        "selectionStart": 0,
+        "selectionEnd": 0
+      }
+    }
+  ],
+  "visualReview": {
+    "run": "native-holdem-aar03",
+    "observed": {
+      "edit-home": "Romanian home, Română selected and native default caption Profil · Tu.",
+      "edit-keyboard": "Focused Romanian name dialog and caret are visible. The stock input method window is recorded in the system trace. The PNG precedes the keyboard surface.",
+      "edit-latin-typing": "Both XML snapshots show Ana in the focused native editor. The original PNG is a black frame; the following selection PNG shows Ana and the visible stock keyboard.",
+      "edit-selected": "Ana visibly selected in the same native editor with the stock keyboard visible. The XML confirms range 0..3.",
+      "edit-unicode-pasted": "Ștefan in the focused native editor with the stock keyboard visible.",
+      "edit-at-limit": "Ștefanabcd in the visible editor before the extra key.",
+      "edit-extra-key-rejected": "Ștefanabcd in the visible editor after the extra key. The entry value is the native editor field, separate from the keyboard suggestions.",
+      "edit-saved-home": "Profil · Ștefanabcd on the Romanian home. The keyboard surface is still exiting below the caption.",
+      "edit-immediate-reopen": "Ștefanabcd visible in the reopened Romanian native dialog.",
+      "restart-cold-home": "Profil · Ștefanabcd on the Romanian home in the new process. A system banner appears above the caption.",
+      "restart-cold-reopen": "Both XML snapshots show the same reopened native dialog and exact name in the new process. The screenshot still shows the preceding home screen and does not qualify as a synchronized dialog capture."
+    },
+    "synchronizedForClaim": [
+      "edit-home",
+      "edit-selected",
+      "edit-unicode-pasted",
+      "edit-at-limit",
+      "edit-extra-key-rejected",
+      "edit-saved-home",
+      "edit-immediate-reopen",
+      "restart-cold-home"
+    ]
+  },
+  "boundaries": [
+    "This receipt covers the retained packaged Hold’em AAR 0.3 APK in one ordinary Romanian interface profile.",
+    "The stock keyboard supplies ordinary letter taps. The platform clipboard and native editor Paste action supply the Romanian Unicode name.",
+    "The source binding and signer distinguish this packaged build from the published Hold’em AAR 0.1.10 APK."
+  ]
+}

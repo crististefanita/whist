@@ -1,8 +1,10 @@
-# Hard probability in four- and five-card Whist
+# Hard probability in four- to six-card Whist
+
+<a id="hard-probability-in-four--and-five-card-whist"></a>
 
 ## Overview
 
-The evaluation reuses recorded simulations of four-seat Romanian Standard Whist. At each recorded bid, it scores the estimated probability that the bid equals the final trick count. It covers hands 7 and 18 at four cards and hands 8 and 17 at five cards.
+The evaluation scores the estimated probability that a recorded bid equals the final trick count. It reuses recorded simulations of four-seat Romanian Standard Whist.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":8,"diagramPadding":16}}}%%
@@ -24,37 +26,26 @@ flowchart LR
 
 ## Results
 
-- Sample. The two hand sizes use 40 traces over the same eight previously exposed seed schedules, with 16 distinct deals per size.
-- Replay. The rules oracle checked 60,416 recorded legal actions in 128 matches, and the JVM reproduced the Normal decisions and full scores.
-- Negative controls. Altered trick labels, public bid prefixes and effective support failed the evidence checks.
+- Each hand size uses 40 recorded traces over the same eight previously exposed seed schedules, with 16 distinct deals per size.
+- The rules oracle checked 60,416 legal actions in 128 matches. The JVM reproduced the Normal decisions and full scores.
+- Negative controls rejected altered trick labels, public bid prefixes and effective support.
 
-### Four-card hands
+The table covers positions with earlier bids. Normal uses four production Normal policies. Mixed uses one Normal and three greedy policies that act on public information, with four seat rotations.
 
-| Positions with earlier bids | Forecast pairs | Hard Brier | Neutral Brier | Difference | 95% descriptive interval |
-|---|---:|---:|---:|---:|---|
-| Four production Normal policies | 48 | 0.19874 | 0.20836 | −0.00961 | [−0.01729, −0.00150] |
-| One Normal and three public greedy policies, four seat rotations | 192 | 0.19692 | 0.20598 | −0.00905 | [−0.01459, −0.00193] |
+| Hand size and receipt | Table | Forecast pairs | Hard Brier | Neutral Brier | Difference | 95% descriptive interval |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| <a id="four-card-hands"></a><a id="four-card-calibration"></a>[Four cards, hands 7 and 18](evidence/qualification.json) | Normal | 48 | 0.19874 | 0.20836 | −0.00961 | [−0.01729, −0.00150] |
+| Four cards | Mixed | 192 | 0.19692 | 0.20598 | −0.00905 | [−0.01459, −0.00193] |
+| <a id="five-card-hands"></a><a id="five-card-calibration"></a>[Five cards, hands 8 and 17](evidence/five-card-qualification.json) | Normal | 48 | 0.20641 | 0.21248 | −0.00607 | [−0.01431, +0.00109] |
+| Five cards | Mixed | 192 | 0.22037 | 0.22520 | −0.00483 | [−0.00997, +0.00023] |
+| <a id="six-card-calibration"></a>[Six cards, hands 9 and 16](evidence/six-card-qualification.json) | Normal | 48 | 0.17148 | 0.16499 | +0.00649 | [+0.00241, +0.01127] |
+| Six cards | Mixed | 192 | 0.21194 | 0.21150 | +0.00044 | [−0.00510, +0.00721] |
 
-- All 80 forecasts before the first bid matched the neutral control.
-
-Both hand-7 intervals and the mixed table’s Normal bidder interval include zero. Median sample counts were 64 for Hard and 32 for the neutral procedure. The comparison includes the realized effect of early stopping.
-
-[Four-card calibration receipt](evidence/qualification.json)
-
-<a id="five-card-calibration"></a>
-
-### Five-card hands
-
-| Positions with earlier bids | Forecast pairs | Hard Brier | Neutral Brier | Difference | 95% descriptive interval |
-|---|---:|---:|---:|---:|---|
-| Four production Normal policies | 48 | 0.20641 | 0.21248 | −0.00607 | [−0.01431, +0.00109] |
-| One Normal and three public greedy policies, four seat rotations | 192 | 0.22037 | 0.22520 | −0.00483 | [−0.00997, +0.00023] |
-
-- Both intervals include zero. All 80 pairs before the first bid matched.
-- Median sample counts were 64 for Hard and 48 for the neutral procedure on both tables, with production early stopping.
-
-[Five-card calibration receipt](evidence/five-card-qualification.json)
+- All 80 forecast pairs per hand size before the first bid matched the neutral control.
+- Four cards. Both hand-7 intervals and the mixed table’s Normal bidder interval include zero. Median sample counts were 64 for Hard and 32 for the neutral control, with production early stopping.
+- Five cards. Both intervals include zero. Median sample counts were 64 for Hard and 48 for the neutral control on both tables, with production early stopping.
+- Six cards. Hard scored worse than the neutral control at the all-Normal table. The mixed table interval includes zero. Both results describe the reused development sample.
 
 ### Remaining evidence
 
-Independent recorded play, hands of six to eight cards, the remaining policies and strategic strength on reserved deals are tracked in the [AI register](../../docs/feedback/ATF_Ai.md#levels-and-qualification-limits).
+[Open calibration and playing-strength criteria](../../docs/feedback/ATF_Ai.md#levels-and-qualification-limits) are maintained in the AI feedback register.

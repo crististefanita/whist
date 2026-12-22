@@ -176,6 +176,6 @@ The generated four-player qualification records legal world support, sample coun
 |---|---|
 | [One card](../../release/hard-one-card-calibration/README.md) | 256 frozen deals under Normal, an independent rank-and-trump rule and Hard self-play. |
 | [Two cards](../../release/hard-two-card-calibration/README.md) and [three cards](../../release/hard-three-card-calibration/README.md) | 256 frozen development deals per size under production Normal. |
-| [Four cards](../../release/hard-four-card-calibration/README.md#results) and [five cards](../../release/hard-four-card-calibration/README.md#five-card-calibration) | Recorded simulations under Normal and mixed tables. Both sizes reuse the same eight previously exposed seed schedules. |
+| [Four cards](../../release/hard-four-card-calibration/README.md#four-card-calibration) · [Five cards](../../release/hard-four-card-calibration/README.md#five-card-calibration) · [Six cards](../../release/hard-four-card-calibration/README.md#six-card-calibration) | Recorded simulations at Normal and mixed tables using the same eight previously exposed seed schedules. |
 
 [Remaining qualification criteria](../feedback/ATF_Ai.md#levels-and-qualification-limits)

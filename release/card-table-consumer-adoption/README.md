@@ -165,7 +165,7 @@ flowchart LR
 
 ## Native Unicode name editor
 
-The signed Hold’em 0.20.0 APK was exercised in English and the signed Whist 0.35.0 APK in Romanian, both on standard Android API 28. The probe used the stock keyboard for ordinary characters and the native editor’s Paste action for the Unicode name.
+The probe uses the system keyboard for ordinary characters and the native Paste action for Unicode. All builds ran on the standard Android API 28 profile at 100% text size.
 
 ```mermaid
 flowchart LR
@@ -178,17 +178,21 @@ flowchart LR
 <details>
 <summary><strong>Legend — focus, input and persistence</strong></summary>
 
-- The focused field exposed the exact selection before replacement. Paired PNG and XML show the edit, the saved caption and the immediate reopen.
+- In each run, the probe selected `Ana`, pasted `Ștefan` and typed `abcd`. Paired PNG and XML record the selection, the saved caption and the immediate reopen.
 - Pressing a further key at the ten-character limit did not change the stored text. The caption and reopened editor agreed after save and after a cold process restart.
 
 </details>
 
-| Consumer | Standard profile | Qualified evidence |
+| Build | Language and profile | Qualified outcome |
 |---|---|---|
-| Hold’em 0.20.0 signed | Android API 28, EN at 100%, four seats | Selected `Ana`, pasted `Ștefan`, typed `abcd` and rejected the eleventh key. Immediate and cold reopen both preserved `Ștefanabcd`. |
-| Whist 0.35.0 signed | Android API 28, RO at 100%, four seats | Selected `Ana`, pasted `Ștefan`, typed `abcd` and rejected the eleventh key. The saved name survived immediate and cold reopen. |
+| Signed Hold’em 0.20.0 | EN, four seats | Immediate and cold reopen preserved `Ștefanabcd`. |
+| Retained Hold’em 0.20.0 debug APK with AAR 0.3 | RO | The editor showed `Ștefanabcd` on immediate reopen and after restarting the app. |
+| Signed Whist 0.35.0 | RO, four seats | Immediate and cold reopen preserved `Ștefanabcd`. |
 
-For both APKs, the cold-home PNG records the saved caption and the cold-editor XML records the reopened text. The cold-editor PNG retained the preceding home frame.
+In the signed APK runs, the cold-home PNG records the saved caption and the cold-editor XML records the reopened text. The cold-editor PNG retained the preceding home frame.
 
-- [Native Unicode and focus receipt](evidence/native-unicode-name-editor.json)
+In the AAR 0.3 run, the first typing PNG is black and the cold-editor PNG retains the home screen. The selection PNG shows `Ana` and Gboard. The cold-home PNG and two cold-editor XML snapshots record `Ștefanabcd`.
+
+- [Native Unicode and focus receipt for the signed APKs](evidence/native-unicode-name-editor.json)
+- [Native name-editor receipt for Hold’em AAR 0.3](evidence/holdem-aar03-native-names.json)
 - [Rentz keyboard and cold restart](../rentz-native-name-acceptance/README.md)
