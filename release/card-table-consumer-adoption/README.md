@@ -1,4 +1,4 @@
-# Card Table 0.3 în Hold’em
+# Card Table UI 0.3 în Hold’em și Rentz
 
 ## Pe scurt
 
@@ -28,6 +28,7 @@ Toate cele 13 fișiere din cele trei coordonate fixate coincid cu Rentz. AAR-ul 
 - [Recipisa pachetului](evidence/holdem-card-table-0.3.json)
 - [Contractul bibliotecii comune](../../whist-lab-app/atf-card-table-ui/README.md#împachetare-și-consum)
 - [Controalele Android native Hold’em](#holdem-native-standard-profile)
+- [Geometria mesei native](#native-table-geometry)
 
 <a id="source-versus-aar-build-cost"></a>
 
@@ -102,3 +103,34 @@ flowchart LR
 [Dovezi native pentru Card Table UI 0.3](evidence/holdem-aar03-standard-profile.json)
 
 [Dialogul de realizări Rentz](../rentz-native-table-acceptance/README.md#rentz-native-achievement-notice)
+
+<a id="native-table-geometry"></a>
+
+## Geometria mesei native
+
+Calificarea acoperă patru locuri pe Android API 28 la 1080 × 1920, 440 dpi, în engleză cu text la 100%. Folosește ca reper APK-ul Hold’em semnat cu AAR 0.1.10, buildul Hold’em păstrat cu AAR 0.3 și APK-ul Rentz 0.36.6 semnat, tot cu AAR 0.3.
+
+```mermaid
+flowchart LR
+    APK["APK exact"] -->|rulează pe| DEVICE["Profil comun"]
+    DEVICE -->|capturează| FRAME["PNG și XML"]
+    FRAME -->|verifică| TABLE["Geometria mesei"]
+```
+
+<details>
+<summary><strong>Legendă — captură și contract</strong></summary>
+
+- Manifestul leagă fiecare APK de AAR-ul său. Capturile folosesc același profil de ecran și aceeași configurație de patru locuri.
+- XML-ul concordant înainte și după fiecare PNG identifică masa vizibilă și fereastra activă. Geometria se verifică după regulile de așezare ale fiecărui joc.
+
+</details>
+
+| Consumator | Scene calificate | Geometrie observată |
+|---|---|---|
+| Hold’em cu AAR 0.1.10 și 0.3 | Preflop și showdown pe ambele APK-uri, flop în joc pe APK-ul semnat | Dreptunghiurile locurilor coincid între APK-uri în fiecare scenă echivalentă. Cărțile proprii au 110 × 154 px, cele comune 94 × 132 px, ambele cu spații de 12 px. La showdown, cărțile comune câștigătoare se ridică cu 11 px. |
+| Rentz cu AAR 0.3 | Prima carte și următorul tur manual din prima mână de levate | Toate cele patru dreptunghiuri ale locurilor rămân fixe. Cartea 10♠ pleacă din evantaiul de opt cărți în centru, iar la următorul tur manual rămân șapte cărți. |
+
+Capturile PNG originale au furnizat 38 de măsurători ale fețelor, marginilor evantaiului și contururilor comune goale. La Hold’em, cărțile proprii obișnuite au conturul retras cu 8 px sus și 0 px la mijloc. La Rentz, cartea 10♠ din centru are retrageri de 17 px la colț și 3 px la mijloc, cu rangul desenat vizibil în negru.
+
+- [Dovada geometriei la patru locuri](evidence/native-table-geometry.json)
+- [Verificările comune ale mesei native](../../whist-lab-app/atf-card-table-ui/README.md#native-table-verification)

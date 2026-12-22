@@ -2,46 +2,58 @@
 
 ## Pe scurt
 
-Corpusul este o intrare externă pentru replay, selecție și analiză offline. Proiectul deține schema și validatoarele; fișierele partidelor, manifestele concrete și registrele loturilor rămân în depozitul extern configurat.
+Corpusul furnizează partide înregistrate pentru reluare, selecție și analiză offline. Schema și validatoarele aparțin proiectului, iar partidele și manifestele stau în depozitul extern configurat. [Registrul de evaluare](ATF_EvaluationRegistry.md) consemnează separat intervalele de seed-uri rezervate și expuse.
 
 ## Modelul datelor
+
+Reluarea primește fișierul partidei și valoarea SHA-256 așteptată. Pentru o intrare din arhivă, preia hash-ul din manifestul sursă.
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":32,"padding":8,"diagramPadding":16}}}%%
+flowchart LR
+    SOURCE["Fișier de joc"] -->|verifică| GATE{"Hash și reguli"}
+    GATE -->|admite| GAME["Partidă validă"]
+    GATE -->|respinge| STOP["Reluare refuzată"]
+    GAME -->|proiectează| OBS["Observație"]
+```
+
+<details>
+<summary><strong>Legendă — reluare și vizibilitate</strong></summary>
+
+- Unealta de reluare compară hash-ul așteptat cu octeții fișierului. Validatorul independent verifică apoi partida completă, inclusiv cine deține fiecare carte, mutările legale și scorul.
+- Observația cuprinde cărțile jucătorului și istoricul public de la momentul deciziei. Exportul observațiilor pentru antrenare cere și partiția `development`.
+- Hash-ul fixează identitatea octeților. Manifestul și registrul consemnează proveniența și eligibilitatea.
+
+</details>
 
 | Entitate | Contract |
 |---|---|
 | Partidă | Identitate, partiție, profil de reguli, politici și ordinea mâinilor. |
-| Mână | Dealer, distribuție, atu și carte întoarsă, licitații ordonate, levate și închiderea scorului. |
-| Observație | Mâna actorului și prefixul public disponibil la decizie. |
-| Manifest | Fișiere selectate, hash-uri, identitatea părintelui și scopul selecției. |
-| Registru de lot | Separarea dezvoltării de evaluare și evidența intervalelor deja consumate. |
-
-```mermaid
-flowchart LR
-    FILE[Partidă externă] -->|alimentează| ORACLE[Validator independent]
-    ORACLE -->|admite în partiție| MANIFEST[Manifest verificat]
-    MANIFEST -->|selectează explicit| REPLAY[Replay și analiză]
-    REPLAY -->|proiectează| OBS[Observații pentru diagnostic]
-```
-
-<details>
-<summary><strong>Legendă: accesul la date</strong></summary>
-
-- Validatorul poate verifica proprietatea tuturor cărților după încheierea jocului.
-- Politica primește proiecția permisă la decizie, iar analiza nu transformă mâinile adverse reale în intrări ale acelei politici.
-
-</details>
+| Mână | Dealer, distribuție, atu și carte întoarsă, licitații ordonate, levate și scor final. |
+| Observație | Cărțile jucătorului și acțiunile publice disponibile când decide. |
+| Manifest | Fișierele selectate și hash-urile lor, identitatea părintelui și scopul. |
+| Registru de evaluare | Alocarea partițiilor și evidența intervalelor de seed-uri expuse. |
 
 ## Partiții și integritate
 
-- Development permite analiza și ajustarea; selecția activă citește numai manifestul declarat.
-- Heldout este rezervat evaluării candidatului înghețat și se înregistrează ca expus la deschidere.
-- Reference păstrează intrări de compatibilitate; ele nu justifică o afirmație despre puterea actuală a unei politici.
-- Repetările aceleiași distribuții sau urme nu se numără drept observații independente.
-- În schema partidei, seed-ul este șir zecimal exact; parserul nu îl convertește printr-un număr JavaScript care ar pierde precizia tipului Java long.
-- Identitatea, partiția, căile și SHA-256 se verifică înainte de utilizare.
+| Partiție | Utilizare permisă |
+|---|---|
+| `development` | Analiză și ajustare. Fluxul obișnuit de învățare folosește manifestul activ configurat. |
+| `heldout` | Evaluarea unui candidat înghețat. Consemnează expunerea în registru înainte de folosirea lotului. |
+| `reference` | Verificări de compatibilitate. Afirmațiile despre puterea de joc cer un lot de evaluare dedicat. |
+
+- Verifică identitatea, partiția, căile și hash-urile declarate înainte de utilizare.
+- Numără o singură dată distribuțiile sau urmele repetate când verifici independența eșantionului.
+- Păstrează seed-ul ca șir zecimal exact pentru a păstra precizia tipului Java `long`.
 
 ## Utilizare
 
-[Configurația corpusului](../../config/learning-corpus.json) indică arhiva și pointerul activ. [Validatorul](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus.mjs) verifică regulile și scorul, iar [selectorul activ](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) controlează selecția.
+| Sarcină | Punct de intrare |
+|---|---|
+| Localizează arhiva și pointerul activ | [Configurația corpusului](../../config/learning-corpus.json) |
+| Verifică fișierul, regulile și scorul la reluare | [Reluarea din arhivă](../../whist-lab-app/ai-lab/tools/corpus/whist-archive-replay.mjs) și [validatorul de partide](../../whist-lab-app/ai-lab/tools/corpus/whist-corpus.mjs) |
+| Verifică manifestul curent de dezvoltare | [Curatorul activ](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) |
+| Decide ce partide selectezi și cum evaluezi politicile | [Criteriile selecției](ATF_Selection.md) și [protocolul evaluării](README.md) |
 
 ```powershell
 $gamePath = Read-Host 'External replay JSON file'
@@ -50,61 +62,61 @@ node whist-lab-app/ai-lab/tools/corpus/whist-corpus-cli.mjs replay $gamePath $ex
 node whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs verify-current
 ```
 
-[Replay-ul](../../whist-lab-app/ai-lab/tools/corpus/whist-archive-replay.mjs) cere hash-ul așteptat înaintea citirii, compară octeții și apoi verifică regulile; o intrare lipsă, schimbată sau ilegală este refuzată. Hash-ul identifică fișierul, fără să demonstreze proveniența ori corectitudinea jocului. Sarcina Gradle `:ai-lab:replayArchive` acceptă aceleași intrări prin `-Pwhist.archive.file` și `-Pwhist.archive.sha256` și nu face parte din `check`.
-
-Componentele implicite folosesc [date legale construite](../../whist-lab-app/ai-lab/tools/testing/legal-game-fixture.mjs), cu reguli de pregătire independente de validator. Arhiva externă este necesară numai pentru operațiile selectate asupra datelor păstrate.
-
-[Criteriile selecției](ATF_Selection.md) și [protocolul evaluării](README.md) explică folosirea corpusului pentru îmbunătățirea politicilor.
+- Gradle expune aceeași reluare prin `:ai-lab:replayArchive`, cu `-Pwhist.archive.file` și `-Pwhist.archive.sha256`. Rulează sarcina explicit pentru datele păstrate. Aceasta rulează în afara `check`.
+- Componentele implicite construiesc [fixture-uri legale locale](../../whist-lab-app/ai-lab/tools/testing/legal-game-fixture.mjs), independent de validator. Operațiile asupra datelor păstrate folosesc arhiva externă.
 
 ## Publicarea atomică a uneltelor
 
-[Curatorul activ](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) și [compozitorul loturilor pereche](../../whist-lab-app/ai-lab/tools/learning/whist-learning-batches.mjs) folosesc același [publicator de directoare](../../whist-lab-app/ai-lab/tools/qualification/atomic-directory.mjs). Apelantul furnizează un părinte existent și o destinație nouă în afara intrărilor imuabile; verificarea căilor canonice respinge și aliasurile către aceste intrări.
+[Curatorul activ](../../whist-lab-app/ai-lab/tools/corpus/whist-active-corpus.mjs) și [compozitorul loturilor pereche](../../whist-lab-app/ai-lab/tools/learning/whist-learning-batches.mjs) folosesc același [publicator de directoare](../../whist-lab-app/ai-lab/tools/qualification/atomic-directory.mjs). Ambele furnizează un director părinte existent și o destinație nouă, în afara intrărilor imuabile.
 
 ```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":32,"padding":8,"diagramPadding":16}}}%%
 flowchart LR
-    INPUT["Intrări imuabile"] -->|validează| CLAIM["Rezervare exclusivă"]
-    CLAIM -->|construiește privat| STAGE["Pregătire în director alăturat"]
-    STAGE -->|sincronizează fișierele și manifestul| READY["Rezultat complet"]
-    READY -->|redenumește o dată| OUTPUT["Director publicat"]
-    STAGE -->|la eșec| CLEAN["Curățare cu proprietar verificat"]
+    CLAIM["Rezervare"] -->|pregătește| STAGE["Director privat"]
+    STAGE -->|verifică și mută| OUTPUT["Rezultat publicat"]
+    STAGE -->|la eroare| CLEAN["Curățare selectivă"]
 ```
 
 <details>
-<summary><strong>Legendă: vizibilitate și proprietate</strong></summary>
+<summary><strong>Legendă — proprietate și vizibilitate</strong></summary>
 
-- Scriitorii cooperanți rezervă exclusiv aceeași destinație.
-- Consumatorii văd fie absența directorului final, fie un rezultat complet; fișierele private și rezervarea nu sunt acceptate drept date publicate.
+- Rezervarea exclusivă coordonează procesele cooperative. Directorul privat și directorul final sunt alăturate, pe același sistem de fișiere.
+- Uneltele sincronizează fișierele și scriu manifestul ultimul. Publicatorul reverifică rezervarea, proprietatea directorului privat și absența destinației înainte de redenumire.
+- Cititorii acceptă numai directorul final complet. Curățarea păstrează eroarea inițială și consemnează erorile proprii.
 
 </details>
 
-| Graniță | Contract |
+| Situație | Comportament cerut |
 |---|---|
-| Destinație existentă | Refuză fișierele, legăturile și directoarele, inclusiv directoarele goale; nu combină și nu șterge un rezultat anterior. |
-| Identitatea intrărilor | Păstrează octeții originali ai partidelor și invocărilor, hash-urile, populația perechilor și eșecurile înregistrate; numele pregătirii private nu devin identități ale rezultatului. |
-| Finalizare | Sincronizează fiecare fișier, scrie manifestul ultimul și verifică din nou rezervarea, proprietatea directorului privat și absența destinației înainte de promovare. |
-| Eșec tratat | Elimină numai pregătirea privată deținută și rezervarea originală; păstrează eroarea primară și eventualele eșecuri de curățare. Un eșec de curățare după promovare nu șterge rezultatul publicat. |
-| Proces întrerupt | O oprire brutală poate lăsa o rezervare și pregătirea privată; nu este permisă expirarea automată ori preluarea rezervării. Confirmați oprirea scriitorului, absența destinației finale, proprietatea înregistrată a rezervării și pregătirii, precum și potrivirea octeților intrărilor imuabile înainte de a elimina doar pregătirea privată și rezervarea exactă. Apoi reluați publicarea din intrările originale. |
+| Cale existentă | Refuză o destinație ocupată, inclusiv un director gol sau o legătură. Verificarea căilor canonice respinge și aliasurile către intrările imuabile. |
+| Identitatea intrărilor | Păstrează octeții originali ai partidelor și invocărilor, hash-urile, populația perechilor și eșecurile înregistrate. Identitățile rezultatelor provin din intrări. |
+| Eroare tratată | Elimină doar directorul privat deținut și rezervarea originală. Păstrează rezultatul deja publicat dacă eșuează curățarea ulterioară. |
+| Oprire brutală | Verifică dacă procesul s-a oprit, destinația lipsește, directorul și rezervarea au încă proprietatea înregistrată și octeții de intrare coincid. Elimină doar acel director privat și acea rezervare, apoi reia din intrările originale. Rezervările nu expiră automat. |
 
-Publicarea folosește un director alăturat pe același sistem de fișiere. Este un contract între scriitori cooperanți, nu protecție împotriva unui proces ostil care înlocuiește căile între verificări ori garanție de durabilitate la căderea alimentării.
+Garanția de vizibilitate acoperă procesele cooperative și publicarea prin redenumire pe același sistem de fișiere. Durabilitatea la căderea alimentării și înlocuirea ostilă a căilor rămân în afara contractului.
 
-Testele unitare pure acoperă granițele sistemului de fișiere și păstrarea erorilor publicatorului. [Componentele auditabile de publicare](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) generează local partide legale, compară independent hash-urile surselor și ale rezultatelor și controlează scriitorii concurenți și eșecurile la scriere/promovare; nu cer nici arhivă externă, nici capturi de ecran.
+[Componentele de publicare](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) generează partide local, compară independent hash-urile surselor și rezultatelor, injectează erori de scriere și redenumire și verifică recuperarea ambelor unelte după o oprire brutală. Recuperarea reverifică rezervarea exactă și hash-urile sursă. Compozitorul verifică și octeții invocării și populația completă a perechilor.
 
-- **Recuperare după oprire brutală:** testele cu procese copil lasă rezervarea de producție și directorul privat atât pentru curator, cât și pentru compozitorul de perechi. Refuză un concurent activ, observă terminarea copilului, reverifică inode-ul/conținutul rezervării exacte și hash-urile surselor imuabile, apoi elimină numai staging-ul și rezervarea deținute înainte de a rerula operația originală. Recuperarea compozitorului verifică octeții originali ai invocărilor și jocurilor, precum și populația completă de perechi.
-- **Limită:** arhiva și perechile sunt generate local în spațiu temporar. Componentele califică parcurgerea și comportamentul de recuperare din producție; nu pretind proveniența sau calificarea de performanță pentru o arhivă istorică externă păstrată.
+<details>
+<summary><strong>Proba de acoperire deterministă a lecțiilor</strong></summary>
 
-O componentă focalizată măsoară selecția deterministă de tip set-cover pe intrări sintetice:
+- Rulează 100, 1.000 și 5.000 de urme sintetice unice după încălzirea cu 128 de intrări. Cere acoperirea a 64/64 de lecții în limita a 100 de partide.
+- Reține octeții intrării serializate, numărul selectat, hash-urile selecției în ordine directă și inversă, durata și memoria JavaScript reținută după colectarea explicită.
+- Procesul copil declară un heap de 128 MiB și o limită de 60 de secunde. Memoria reținută măsoară alocările rămase după colectare. Alte componente acoperă I/O-ul arhivei, publicarea și recuperarea.
 
-- **Populație:** 100, 1.000 și 5.000 de urme unice după o încălzire cu 128 de intrări; fiecare rând cere acoperire 64/64 a lecțiilor și respectă limita de 100 de partide.
-- **Observații:** octeții intrării serializate, numărul selectat, hash-urile selecției în ordine directă/inversă, durata selectorului și memoria JavaScript reținută după colectarea explicită a gunoiului.
-- **Limite:** procesul copil declară heap de 128 MiB și timeout de 60 de secunde. Memoria reținută nu este vârful de memorie; proba nu exercită parsarea arhivei, validarea/copierea/publicarea integrală sau recuperarea după oprire brutală.
+</details>
 
 ## Calificarea sarcinii declarate
 
-[Profilul versionat al sarcinii](../../whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json) declară populația arhivei, semințele distincte, numărul de locuri, regulile seriilor, plafonul activ și bugetele de octeți/heap/RSS/timp înaintea execuției. [Componentele sarcinii](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) folosesc construcția independentă a fixture-urilor legale și validatorul și curatorul de producție.
+[Profilul versionat al sarcinii](../../whist-lab-app/ai-lab/tools/qualification/corpus-workload-profile.json) declară populația arhivei, seed-urile distincte, numărul de locuri, regulile seriilor, plafonul activ și bugetele de octeți, heap, RSS și timp. [Componentele sarcinii](../../atf-tests/src/test/java/atf/tests/learning/publication/CorpusPublicationComponentTest.java) construiesc independent fixture-uri legale și rulează validatorul și curatorul de producție.
 
-- Cereți o trasă semantică distinctă pentru fiecare înregistrare declarată; redenumirea jocurilor repetate nu poate demonstra diversitatea sarcinii.
-- Exercitați traversarea, validarea completă a regulilor/scorului, selecția, copierea și publicarea atomică, apoi întrerupeți aceeași operație pe aceeași arhivă imuabilă și recuperați numai revendicarea exactă a procesului oprit.
-- Reconciliați inventarul complet, hash-urile surselor și copiilor, santinela heldout, publicarea originală și selecția recuperată.
-- Măsurați separat procesarea completă a corpusului și recuperarea. Scrierea/sincronizarea fișierelor și promovarea sunt observate prin portul sistemului de fișiere; restul timpului include citiri, validare, selecție și alte costuri și nu este prezentat drept măsurare izolată a parserului.
-- Impuneți heap-ul copilului la lansare și comparați vârful RSS conservator pe durata procesului, inclusiv pregătirea fixture-urilor, cu bugetul declarat. Un vârf RSS pe durata procesului nu este un vârf de heap eșantionat ori memoria simultană cumulată a părintelui/copilului.
-- Păstrați observațiile, SHA-256 al profilului, octeții efectivi și timpii în raportul auditabil al componentei. Calificarea acestui profil nu califică orice dimensiune de arhivă, proveniența istorică, politica învățată sau puterea de joc.
+1. Cere o urmă semantică distinctă pentru fiecare înregistrare.
+2. Parcurge arhiva, validează, selectează, copiază și publică. Întrerupe și recuperează aceeași operație pe aceeași arhivă imuabilă.
+3. Reconciliază inventarul, hash-urile surselor și copiilor, santinela `heldout`, directorul publicat și selecția recuperată.
+4. Înregistrează hash-ul profilului, octeții efectivi, durata pregătirii inițiale și durata reluării după curățarea verificată.
+
+Raportul distinge trei măsurători.
+
+- Portul sistemului de fișiere observă scrierea, sincronizarea și promovarea la prima rulare. Restul duratei de pregătire include citirea, validarea și selecția.
+- Raportul păstrează maximul dintre vârfurile RSS ale celor două procese, inclusiv pregătirea fixture-urilor. Heap-ul procesului copil are buget separat, impus la lansare.
+- Calificarea se aplică sarcinii sintetice și bugetelor declarate. Proveniența și puterea de joc au dovezi proprii.

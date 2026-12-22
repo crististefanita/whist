@@ -8,7 +8,7 @@ Registrul urmărește acceptanța nativă rămasă a interfeței Android comune 
 
 | ID | Ce rămâne | Criteriu de închidere |
 |---|---|---|
-| UIX01 · UIX02 | Geometria și desenul la consumatori | Pe AAR-ul fixat pentru fiecare joc, compară ancorele, rotunjirile și lizibilitatea la același profil de ecran. Consemnează configurația, regiunea capturată și APK-ul. |
+| UIX01 · UIX02 | Configurațiile native suportate care mai rămân la scara normală | Compară ancorele, rotunjirile și lizibilitatea cărților pe AAR-ul fixat pentru fiecare joc. Folosește [profilul calificat la patru locuri pentru Hold’em și Rentz](../../../release/card-table-consumer-adoption/README.md#native-table-geometry) drept reper pentru dovezi și identitatea APK-ului. |
 | UIX03 | Tastatură, selecție și focus în scenariile rămase la consumatori | Califică dialogurile, profilurile de limbă și limitele de nume rămase la consumatori. [Proba Whist pentru limita numelui](https://github.com/crististefanita/whist/blob/2543abe89e7cdbc39923e7f771ff6b708c66dd7b/artifacts/0.32.3/reports/diagnostics/native-android/receipt.json) · [Tastatura și repornirea Rentz](../../../release/rentz-native-name-acceptance/README.md) |
 | UIX04 | Pozițiile și proiecțiile mesei | Consultă [dovezile Whist și verificările amânate](ATF_Android.md#acceptanța-nativă-a-proporțiilor-și-ordinii). Verifică ordinea locurilor și o mutare legală în configurațiile rămase la consumatori. [Ordinea locurilor și mutarea Rentz](../../../release/rentz-native-table-acceptance/README.md) |
 
