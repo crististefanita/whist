@@ -27,6 +27,6 @@ Urmărește acceptanța rămasă pentru distribuție și orchestrare. Controalel
 
 | Pentru închidere | Dovezi de acceptare |
 | --- | --- |
-| Acoperire | Repetă recuperarea livrării, în procese separate, pe alte gazde reprezentative, cu dosare pregătite și blocate. |
+| Acoperire | Califică celelalte puncte de întrerupere și repetă recuperarea în procese separate, cu aceleași dosare READY și BLOCKED, pe gazde reprezentative. [Observația după evaluare pe VM Windows](../../release/whist-release-recovery/README.md#post-evaluation-process-recovery) |
 | Identitate și paritate | Confirmă identitățile originale ale rapoartelor și ale rezultatelor JUnit, acordul verdictelor, lipsa relansării etapelor admise și lipsa efectelor secundare duplicate pe matricea rămasă. |
-| Performanță | Repetă ambele ordini pe gazde reprezentative. Păstrează durata integrală și timpii legării intrărilor, ai inventarului independent și ai evaluatorului. [Pragurile de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare) se aplică supracostului integral și timpului median de recuperare. [Legarea intrărilor la repetarea ordinii inverse](../../release/whist-release-recovery/README.md#blocked-input-binding-recheck) |
+| Performanță | Confirmă supracostul ≤5% în ambele ordini ale fluxului integral și câștigul median ≥20% la recuperarea în procese separate, pentru fiecare gazdă, dosar și punct de întrerupere. Păstrează durata integrală și timpii etapelor comune. [Criterii de adoptare](../testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare) · [Reluarea fluxului integral pe VM Windows](../../release/whist-release-recovery/README.md#blocked-input-binding-recheck) |

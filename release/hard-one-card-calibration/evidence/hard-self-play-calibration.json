@@ -1,0 +1,1594 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "AI-01 one-card Hard probability under production Hard self-play",
+  "conclusion": "LOWER_PAIRED_BRIER_ERROR_IN_HARD_SELF_PLAY",
+  "feedbackRefs": {
+    "main": "0d4806d353422a89b407974546985c39221183f3",
+    "main_RO": "647741d4da69cf90086746b55fce6b15965059b9"
+  },
+  "sourceRefs": {
+    "main": "0d4806d353422a89b407974546985c39221183f3",
+    "main_RO": "647741d4da69cf90086746b55fce6b15965059b9"
+  },
+  "sourceTrees": {
+    "whist-lab-app/game-core/src/main": "6709df20b90e2b3303bc213d3d7eea26195f0b69",
+    "whist-lab-app/game-core/build.gradle": "ea4d6262979f866fb9fed787abc61c73f563687c",
+    "whist-lab-app/card-table-names/src/main": "4d5555cc8d2f3db329607b6fe33da9a8a6176390",
+    "whist-lab-app/card-table-names/build.gradle": "9b869479bdb7d3b02a0c09effab2dbfe20191bff",
+    "whist-lab-app/algorithm-build/settings.gradle": "7bc2fa730a282b8258e542e6770d40eb1cb14c13",
+    "whist-lab-app/algorithm-build/build.gradle": "913d0061e2d0ee2127782f333f6b17d5d87b0b61",
+    "whist-lab-app/algorithm-build/gradle.properties": "a1342f85ea7aacd0bdfe7ac8e92d1653cb43d12e",
+    "pom.xml": "ca47fc5dcdf047b2e5dbc3d55fca4232bed23e32"
+  },
+  "executable": {
+    "javaVersion": "openjdk version \"21.0.12.1\" 2026-08-18 LTS\r\nOpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)",
+    "measuredClasses": {
+      "OneCardHardSelfPlay": "844350309233d1b20cc2410206ee15fd35fe49f102b5d8d8183acab1a2a2a56c",
+      "ro/whistlab/core/ai/engine/MonteCarloAi": "bc7487d5ff5a6083f4af1d7f1474006d7194b7fbce861b94392153f41382f646",
+      "ro/whistlab/core/ai/engine/OneCardBidBelief": "7d1382ee642e3e7ff72194cec1a781b36ccee2e2bf0f07d197a64fdbef16e5af",
+      "ro/whistlab/core/ai/policy/AiPolicy": "2d2e6ebc63891fc97fb250dca8a28b7a5a0c71a33cf7c49f5f47f126860a6697",
+      "ro/whistlab/core/session/GameSession": "18f936715631be08b52d0169c20f11d46e59a1af9bc0b41da7bf32078ee36bd8"
+    },
+    "materializedSourceFiles": 46,
+    "sourceInventorySha256": "4d34cf5a634ea04183aecd0cf55ad36a46362b22bf1e3f009fadefbc00adc109",
+    "jars": [
+      {
+        "name": "jackson-core-2.17.2.jar",
+        "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+      },
+      {
+        "name": "jackson-annotations-2.17.2.jar",
+        "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+      },
+      {
+        "name": "jackson-databind-2.17.2.jar",
+        "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+      }
+    ]
+  },
+  "scope": "Opening one-card hand, four seats, ROMANIAN_WHIST, turned trump",
+  "evidenceType": "Paired development calibration on previously observed engine-generated deals",
+  "protocol": {
+    "originalProof": {
+      "path": "release/hard-one-card-calibration/evidence/qualification.json",
+      "sha256": "dc678631edf6a4bc3cf04118c1e2439777ad3730cdd33f0d692083f3ba36ac28",
+      "sourceRefs": {
+        "main": "10b15b146ca2049220a49fa8a24701da40199b70",
+        "main_RO": "710e1208bffd2948e198202a7b100a8c31176853"
+      },
+      "anchors": [
+        {
+          "path": "claim-plan.json",
+          "bytes": 7143,
+          "sha256": "fde950528309a40e6bdac7f9fed378c8c90a715eda37e5ef1da139bf1b8039de"
+        },
+        {
+          "path": "OneCardCalibration.java",
+          "bytes": 5250,
+          "sha256": "66eef14b1768d1ab712c5e21a4315b6e9e8c3f10730a0ed0ee6cc7e02721d698"
+        },
+        {
+          "path": "runtime.json",
+          "bytes": 5354,
+          "sha256": "e93086f1b30f7b33afa28e4b016e68114358cdfe0f232da7c4a3cac201aed57a"
+        },
+        {
+          "path": "observations.json",
+          "bytes": 304981,
+          "sha256": "0ce3957f7750c6b81b5f8a41b9620d04b3d10765da91b7f2f738c2a36e289d29"
+        }
+      ]
+    },
+    "seedSource": "All 256 previously frozen deal IDs, in the same order, reused without filtering or drawing new deals.",
+    "opponentPolicies": {
+      "NORMAL": "Production AiPolicy.NORMAL. Bidding only; play is forced.",
+      "RANK_TRUMP": "Independent rule. Bid 1 on trump nine or higher or off-suit king/ace; otherwise bid 0. If only one bid is legal, use it. Play is forced.",
+      "HARD": "Production AiPolicy.chooseBid(snapshot, seat, HARD) in all four roles. The only legal card is played."
+    },
+    "primary": "Paired Brier error Hard minus baseline for bid orders 1–3, report each policy separately. Order 0 is a no-clue control. Bootstrap 20000 draws resampling complete seed clusters. The same seed across opponent and bid order is not independent.",
+    "calibration": "Five fixed bins [0,.2),[.2,.4),[.4,.6),[.6,.8),[.8,1]. Include empty bins. Report count, mean predicted probability and rate for each policy/model.",
+    "interpretation": "Interpret the new Hard self-play 95% delta interval using the pre-existing paired Brier rule. Negative throughout supports lower error, positive throughout supports higher error, and an interval spanning zero is inconclusive in this cohort. Compare controls on the identical deal IDs. No policy parameter changes, no new holdout or human-game claim, and no playing-strength claim."
+  },
+  "sample": {
+    "originalDealIds": 256,
+    "newHardDealPlays": 256,
+    "earlierControlDealPlays": 512,
+    "hardPositionsWithBidClues": 768,
+    "hardNoCluePositions": 256,
+    "coverage": {
+      "productionHardBids": 1024,
+      "onesByOrder": [
+        53,
+        44,
+        46,
+        123
+      ],
+      "winsBySeat": [
+        64,
+        74,
+        59,
+        59
+      ],
+      "auctionsDifferentFromNormal": 154,
+      "auctionsDifferentFromRankTrump": 161,
+      "priorBidPrefixesDifferentFromNormal": 334,
+      "priorBidPrefixesDifferentFromRankTrump": 346
+    }
+  },
+  "audit": {
+    "independentlyReplayedWinners": 768,
+    "verifiedNewHardWinners": 256,
+    "equalCardsWinnerAndNoBidBaselineAcrossPolicies": 256,
+    "incorrectWinner": "REJECTED",
+    "missingPublicBid": "REJECTED",
+    "earlierPublishedControls": "EXACT_REPRODUCTION"
+  },
+  "results": {
+    "NORMAL": {
+      "primary": {
+        "observations": 768,
+        "seedClusters": 256,
+        "orders": [
+          1,
+          2,
+          3
+        ],
+        "winRate": 0.19661458333333334,
+        "brier": {
+          "hard": 0.07566778295929175,
+          "baseline": 0.07417135504752294,
+          "delta": 0.0014964279117688079,
+          "delta95": [
+            -0.005426205089778253,
+            0.008715117341956662
+          ]
+        },
+        "calibration": {
+          "hard": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 579,
+              "meanForecast": 0.0521420702040442,
+              "winRate": 0.05872193436960276
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 64,
+              "meanForecast": 0.2532426790408104,
+              "winRate": 0.234375
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 4,
+              "meanForecast": 0.46361969124007185,
+              "winRate": 0.5
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 38,
+              "meanForecast": 0.6984713539217424,
+              "winRate": 0.6578947368421053
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 83,
+              "meanForecast": 0.9460152986117947,
+              "winRate": 0.9036144578313253
+            }
+          ],
+          "baseline": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 617,
+              "meanForecast": 0.05535551279697035,
+              "winRate": 0.06158833063209076
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 0,
+              "meanForecast": null,
+              "winRate": null
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 45,
+              "meanForecast": 0.5287356321839084,
+              "winRate": 0.4666666666666667
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 44,
+              "meanForecast": 0.6713222122704878,
+              "winRate": 0.75
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 62,
+              "meanForecast": 0.9038375973303664,
+              "winRate": 0.9516129032258065
+            }
+          ]
+        }
+      },
+      "zeroClueControl": {
+        "observations": 256,
+        "seedClusters": 256,
+        "orders": [
+          0
+        ],
+        "winRate": 0.41015625,
+        "brier": {
+          "hard": 0.18223813200127686,
+          "baseline": 0.18223813200127686,
+          "delta": 0,
+          "delta95": [
+            7.047314121155779e-19,
+            4.8382521947165635e-18
+          ]
+        },
+        "calibration": {
+          "hard": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 41,
+              "meanForecast": 0.14874444310945587,
+              "winRate": 0.12195121951219512
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 131,
+              "meanForecast": 0.29677358703418216,
+              "winRate": 0.31297709923664124
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 42,
+              "meanForecast": 0.4762667135819844,
+              "winRate": 0.5
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 14,
+              "meanForecast": 0.663265306122449,
+              "winRate": 0.7857142857142857
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 28,
+              "meanForecast": 0.9027093596059113,
+              "winRate": 0.9642857142857143
+            }
+          ],
+          "baseline": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 41,
+              "meanForecast": 0.14874444310945578,
+              "winRate": 0.12195121951219512
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 131,
+              "meanForecast": 0.29677358703418216,
+              "winRate": 0.31297709923664124
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 42,
+              "meanForecast": 0.4762667135819844,
+              "winRate": 0.5
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 14,
+              "meanForecast": 0.663265306122449,
+              "winRate": 0.7857142857142857
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 28,
+              "meanForecast": 0.9027093596059113,
+              "winRate": 0.9642857142857143
+            }
+          ]
+        }
+      },
+      "byOrder": [
+        {
+          "observations": 256,
+          "seedClusters": 256,
+          "orders": [
+            1
+          ],
+          "winRate": 0.2109375,
+          "brier": {
+            "hard": 0.08633292353476346,
+            "baseline": 0.09593252051365528,
+            "delta": -0.009599596978891817,
+            "delta95": [
+              -0.01739659346074924,
+              -0.0021538806888047168
+            ]
+          },
+          "calibration": {
+            "hard": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 210,
+                "meanForecast": 0.06930918648951785,
+                "winRate": 0.08571428571428572
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 2,
+                "meanForecast": 0.3020002114283335,
+                "winRate": 0.5
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 1,
+                "meanForecast": 0.44108555566275565,
+                "winRate": 0
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 28,
+                "meanForecast": 0.695316760348693,
+                "winRate": 0.7142857142857143
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 15,
+                "meanForecast": 0.9450137805845789,
+                "winRate": 1
+              }
+            ],
+            "baseline": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 205,
+                "meanForecast": 0.059979975169209894,
+                "winRate": 0.08780487804878048
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 0,
+                "meanForecast": null,
+                "winRate": null
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 19,
+                "meanForecast": 0.5271454498314752,
+                "winRate": 0.47368421052631576
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 16,
+                "meanForecast": 0.6604064039408867,
+                "winRate": 0.6875
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 16,
+                "meanForecast": 0.9200431034482759,
+                "winRate": 1
+              }
+            ]
+          }
+        },
+        {
+          "observations": 256,
+          "seedClusters": 256,
+          "orders": [
+            2
+          ],
+          "winRate": 0.2109375,
+          "brier": {
+            "hard": 0.07251886236870889,
+            "baseline": 0.06683039429573596,
+            "delta": 0.0056884680729729215,
+            "delta95": [
+              -0.0073668435948321745,
+              0.019391187806055324
+            ]
+          },
+          "calibration": {
+            "hard": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 179,
+                "meanForecast": 0.04495354635594488,
+                "winRate": 0.0335195530726257
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 31,
+                "meanForecast": 0.2340812343030218,
+                "winRate": 0.3548387096774194
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 2,
+                "meanForecast": 0.4628282471686511,
+                "winRate": 0.5
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 6,
+                "meanForecast": 0.7289406457796939,
+                "winRate": 0.16666666666666666
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 38,
+                "meanForecast": 0.9221642696621991,
+                "winRate": 0.9210526315789473
+              }
+            ],
+            "baseline": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 199,
+                "meanForecast": 0.05279682484672962,
+                "winRate": 0.05527638190954774
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 0,
+                "meanForecast": null,
+                "winRate": null
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 15,
+                "meanForecast": 0.5438423645320196,
+                "winRate": 0.3333333333333333
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 15,
+                "meanForecast": 0.6777504105090312,
+                "winRate": 0.8
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 27,
+                "meanForecast": 0.9025542784163472,
+                "winRate": 0.9629629629629629
+              }
+            ]
+          }
+        },
+        {
+          "observations": 256,
+          "seedClusters": 256,
+          "orders": [
+            3
+          ],
+          "winRate": 0.16796875,
+          "brier": {
+            "hard": 0.06815156297440339,
+            "baseline": 0.059751150333176184,
+            "delta": 0.008400412641227206,
+            "delta95": [
+              -0.006029869265305444,
+              0.024469869163204868
+            ]
+          },
+          "calibration": {
+            "hard": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 190,
+                "meanForecast": 0.03994023519804567,
+                "winRate": 0.05263157894736842
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 31,
+                "meanForecast": 0.2692584765277911,
+                "winRate": 0.0967741935483871
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 1,
+                "meanForecast": 0.48773671496022963,
+                "winRate": 1
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 4,
+                "meanForecast": 0.6748495711461627,
+                "winRate": 1
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 30,
+                "meanForecast": 0.9767273609615575,
+                "winRate": 0.8333333333333334
+              }
+            ],
+            "baseline": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 213,
+                "meanForecast": 0.05329525042978187,
+                "winRate": 0.04225352112676056
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 0,
+                "meanForecast": null,
+                "winRate": null
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 11,
+                "meanForecast": 0.5108822212270486,
+                "winRate": 0.6363636363636364
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 13,
+                "meanForecast": 0.6773399014778326,
+                "winRate": 0.7692307692307693
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 19,
+                "meanForecast": 0.8920145190562613,
+                "winRate": 0.8947368421052632
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "RANK_TRUMP": {
+      "primary": {
+        "observations": 768,
+        "seedClusters": 256,
+        "orders": [
+          1,
+          2,
+          3
+        ],
+        "winRate": 0.19661458333333334,
+        "brier": {
+          "hard": 0.0732457425775185,
+          "baseline": 0.07417135504752294,
+          "delta": -0.0009256124700044444,
+          "delta95": [
+            -0.00811433404639441,
+            0.006628612757358072
+          ]
+        },
+        "calibration": {
+          "hard": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 611,
+              "meanForecast": 0.033134035407854374,
+              "winRate": 0.060556464811783964
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 47,
+              "meanForecast": 0.25754548864186755,
+              "winRate": 0.3617021276595745
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 11,
+              "meanForecast": 0.4459170184922689,
+              "winRate": 0.7272727272727273
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 40,
+              "meanForecast": 0.6917020333017413,
+              "winRate": 0.8
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 59,
+              "meanForecast": 0.9462667862765339,
+              "winRate": 0.9661016949152542
+            }
+          ],
+          "baseline": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 617,
+              "meanForecast": 0.05535551279697035,
+              "winRate": 0.06158833063209076
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 0,
+              "meanForecast": null,
+              "winRate": null
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 45,
+              "meanForecast": 0.5287356321839084,
+              "winRate": 0.4666666666666667
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 44,
+              "meanForecast": 0.6713222122704878,
+              "winRate": 0.75
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 62,
+              "meanForecast": 0.9038375973303664,
+              "winRate": 0.9516129032258065
+            }
+          ]
+        }
+      },
+      "zeroClueControl": {
+        "observations": 256,
+        "seedClusters": 256,
+        "orders": [
+          0
+        ],
+        "winRate": 0.41015625,
+        "brier": {
+          "hard": 0.18223813200127686,
+          "baseline": 0.18223813200127686,
+          "delta": 0,
+          "delta95": [
+            7.047314121155779e-19,
+            4.8382521947165635e-18
+          ]
+        },
+        "calibration": {
+          "hard": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 41,
+              "meanForecast": 0.14874444310945587,
+              "winRate": 0.12195121951219512
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 131,
+              "meanForecast": 0.29677358703418216,
+              "winRate": 0.31297709923664124
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 42,
+              "meanForecast": 0.4762667135819844,
+              "winRate": 0.5
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 14,
+              "meanForecast": 0.663265306122449,
+              "winRate": 0.7857142857142857
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 28,
+              "meanForecast": 0.9027093596059113,
+              "winRate": 0.9642857142857143
+            }
+          ],
+          "baseline": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 41,
+              "meanForecast": 0.14874444310945578,
+              "winRate": 0.12195121951219512
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 131,
+              "meanForecast": 0.29677358703418216,
+              "winRate": 0.31297709923664124
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 42,
+              "meanForecast": 0.4762667135819844,
+              "winRate": 0.5
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 14,
+              "meanForecast": 0.663265306122449,
+              "winRate": 0.7857142857142857
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 28,
+              "meanForecast": 0.9027093596059113,
+              "winRate": 0.9642857142857143
+            }
+          ]
+        }
+      },
+      "byOrder": [
+        {
+          "observations": 256,
+          "seedClusters": 256,
+          "orders": [
+            1
+          ],
+          "winRate": 0.2109375,
+          "brier": {
+            "hard": 0.09155885115883523,
+            "baseline": 0.09593252051365528,
+            "delta": -0.004373669354820045,
+            "delta95": [
+              -0.014828935739935075,
+              0.006398847789737245
+            ]
+          },
+          "calibration": {
+            "hard": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 214,
+                "meanForecast": 0.055770360393252866,
+                "winRate": 0.09345794392523364
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 3,
+                "meanForecast": 0.30200021142831684,
+                "winRate": 0.3333333333333333
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 3,
+                "meanForecast": 0.4410855556628002,
+                "winRate": 0.6666666666666666
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 28,
+                "meanForecast": 0.6994195162722825,
+                "winRate": 0.8214285714285714
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 8,
+                "meanForecast": 0.9826593190591801,
+                "winRate": 1
+              }
+            ],
+            "baseline": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 205,
+                "meanForecast": 0.059979975169209894,
+                "winRate": 0.08780487804878048
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 0,
+                "meanForecast": null,
+                "winRate": null
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 19,
+                "meanForecast": 0.5271454498314752,
+                "winRate": 0.47368421052631576
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 16,
+                "meanForecast": 0.6604064039408867,
+                "winRate": 0.6875
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 16,
+                "meanForecast": 0.9200431034482759,
+                "winRate": 1
+              }
+            ]
+          }
+        },
+        {
+          "observations": 256,
+          "seedClusters": 256,
+          "orders": [
+            2
+          ],
+          "winRate": 0.2109375,
+          "brier": {
+            "hard": 0.06431931256239183,
+            "baseline": 0.06683039429573596,
+            "delta": -0.0025110817333441338,
+            "delta95": [
+              -0.01606640844595325,
+              0.011265772493347986
+            ]
+          },
+          "calibration": {
+            "hard": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 192,
+                "meanForecast": 0.02641200908000524,
+                "winRate": 0.03125
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 22,
+                "meanForecast": 0.2395887584223679,
+                "winRate": 0.5
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 5,
+                "meanForecast": 0.4516799871364118,
+                "winRate": 0.6
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 7,
+                "meanForecast": 0.6746959527503337,
+                "winRate": 0.7142857142857143
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 30,
+                "meanForecast": 0.9237590179679102,
+                "winRate": 0.9666666666666667
+              }
+            ],
+            "baseline": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 199,
+                "meanForecast": 0.05279682484672962,
+                "winRate": 0.05527638190954774
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 0,
+                "meanForecast": null,
+                "winRate": null
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 15,
+                "meanForecast": 0.5438423645320196,
+                "winRate": 0.3333333333333333
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 15,
+                "meanForecast": 0.6777504105090312,
+                "winRate": 0.8
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 27,
+                "meanForecast": 0.9025542784163472,
+                "winRate": 0.9629629629629629
+              }
+            ]
+          }
+        },
+        {
+          "observations": 256,
+          "seedClusters": 256,
+          "orders": [
+            3
+          ],
+          "winRate": 0.16796875,
+          "brier": {
+            "hard": 0.06385906401132885,
+            "baseline": 0.059751150333176184,
+            "delta": 0.004107913678152664,
+            "delta95": [
+              -0.010003070634100542,
+              0.01959687645840732
+            ]
+          },
+          "calibration": {
+            "hard": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 205,
+                "meanForecast": 0.015799672032594483,
+                "winRate": 0.05365853658536585
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 22,
+                "meanForecast": 0.2694402112086695,
+                "winRate": 0.22727272727272727
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 3,
+                "meanForecast": 0.44114353358149927,
+                "winRate": 1
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 5,
+                "meanForecast": 0.6722926414386815,
+                "winRate": 0.8
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 21,
+                "meanForecast": 0.9645569189907022,
+                "winRate": 0.9523809523809523
+              }
+            ],
+            "baseline": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 213,
+                "meanForecast": 0.05329525042978187,
+                "winRate": 0.04225352112676056
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 0,
+                "meanForecast": null,
+                "winRate": null
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 11,
+                "meanForecast": 0.5108822212270486,
+                "winRate": 0.6363636363636364
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 13,
+                "meanForecast": 0.6773399014778326,
+                "winRate": 0.7692307692307693
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 19,
+                "meanForecast": 0.8920145190562613,
+                "winRate": 0.8947368421052632
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "HARD": {
+      "primary": {
+        "observations": 768,
+        "seedClusters": 256,
+        "orders": [
+          1,
+          2,
+          3
+        ],
+        "winRate": 0.19661458333333334,
+        "brier": {
+          "hard": 0.0603080959313738,
+          "baseline": 0.07417135504752294,
+          "delta": -0.013863259116149142,
+          "delta95": [
+            -0.01934846112981146,
+            -0.008378336039785533
+          ]
+        },
+        "calibration": {
+          "hard": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 589,
+              "meanForecast": 0.049338990884086296,
+              "winRate": 0.04923599320882852
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 52,
+              "meanForecast": 0.2462786003505274,
+              "winRate": 0.21153846153846154
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 4,
+              "meanForecast": 0.4761549172386821,
+              "winRate": 0.75
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 40,
+              "meanForecast": 0.6870465994834344,
+              "winRate": 0.7
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 83,
+              "meanForecast": 0.9450490539720002,
+              "winRate": 0.963855421686747
+            }
+          ],
+          "baseline": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 617,
+              "meanForecast": 0.05535551279697035,
+              "winRate": 0.06158833063209076
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 0,
+              "meanForecast": null,
+              "winRate": null
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 45,
+              "meanForecast": 0.5287356321839084,
+              "winRate": 0.4666666666666667
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 44,
+              "meanForecast": 0.6713222122704878,
+              "winRate": 0.75
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 62,
+              "meanForecast": 0.9038375973303664,
+              "winRate": 0.9516129032258065
+            }
+          ]
+        }
+      },
+      "zeroClueControl": {
+        "observations": 256,
+        "seedClusters": 256,
+        "orders": [
+          0
+        ],
+        "winRate": 0.41015625,
+        "brier": {
+          "hard": 0.18223813200127686,
+          "baseline": 0.18223813200127686,
+          "delta": 0,
+          "delta95": [
+            7.047314121155779e-19,
+            4.8382521947165635e-18
+          ]
+        },
+        "calibration": {
+          "hard": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 41,
+              "meanForecast": 0.14874444310945587,
+              "winRate": 0.12195121951219512
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 131,
+              "meanForecast": 0.29677358703418216,
+              "winRate": 0.31297709923664124
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 42,
+              "meanForecast": 0.4762667135819844,
+              "winRate": 0.5
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 14,
+              "meanForecast": 0.663265306122449,
+              "winRate": 0.7857142857142857
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 28,
+              "meanForecast": 0.9027093596059113,
+              "winRate": 0.9642857142857143
+            }
+          ],
+          "baseline": [
+            {
+              "lo": 0,
+              "hi": 0.2,
+              "count": 41,
+              "meanForecast": 0.14874444310945578,
+              "winRate": 0.12195121951219512
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.4,
+              "count": 131,
+              "meanForecast": 0.29677358703418216,
+              "winRate": 0.31297709923664124
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.6,
+              "count": 42,
+              "meanForecast": 0.4762667135819844,
+              "winRate": 0.5
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.8,
+              "count": 14,
+              "meanForecast": 0.663265306122449,
+              "winRate": 0.7857142857142857
+            },
+            {
+              "lo": 0.8,
+              "hi": 1,
+              "count": 28,
+              "meanForecast": 0.9027093596059113,
+              "winRate": 0.9642857142857143
+            }
+          ]
+        }
+      },
+      "byOrder": [
+        {
+          "observations": 256,
+          "seedClusters": 256,
+          "orders": [
+            1
+          ],
+          "winRate": 0.2109375,
+          "brier": {
+            "hard": 0.08808813515670116,
+            "baseline": 0.09593252051365528,
+            "delta": -0.007844385356954114,
+            "delta95": [
+              -0.015339197814095321,
+              -0.000906043372112358
+            ]
+          },
+          "calibration": {
+            "hard": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 209,
+                "meanForecast": 0.06674439559392771,
+                "winRate": 0.0861244019138756
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 2,
+                "meanForecast": 0.3020002114282861,
+                "winRate": 0
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 1,
+                "meanForecast": 0.4410855556628438,
+                "winRate": 1
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 31,
+                "meanForecast": 0.686839085198713,
+                "winRate": 0.7096774193548387
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 13,
+                "meanForecast": 0.9575090775284435,
+                "winRate": 1
+              }
+            ],
+            "baseline": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 205,
+                "meanForecast": 0.059979975169209894,
+                "winRate": 0.08780487804878048
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 0,
+                "meanForecast": null,
+                "winRate": null
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 19,
+                "meanForecast": 0.5271454498314752,
+                "winRate": 0.47368421052631576
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 16,
+                "meanForecast": 0.6604064039408867,
+                "winRate": 0.6875
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 16,
+                "meanForecast": 0.9200431034482759,
+                "winRate": 1
+              }
+            ]
+          }
+        },
+        {
+          "observations": 256,
+          "seedClusters": 256,
+          "orders": [
+            2
+          ],
+          "winRate": 0.2109375,
+          "brier": {
+            "hard": 0.049174302151593054,
+            "baseline": 0.06683039429573596,
+            "delta": -0.01765609214414291,
+            "delta95": [
+              -0.02766466243061883,
+              -0.007904479053254317
+            ]
+          },
+          "calibration": {
+            "hard": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 184,
+                "meanForecast": 0.04283813598642195,
+                "winRate": 0.02717391304347826
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 24,
+                "meanForecast": 0.2253138779805656,
+                "winRate": 0.25
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 2,
+                "meanForecast": 0.48789869916584994,
+                "winRate": 0.5
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 6,
+                "meanForecast": 0.7026136460984858,
+                "winRate": 0.5
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 40,
+                "meanForecast": 0.9173645774357855,
+                "winRate": 0.975
+              }
+            ],
+            "baseline": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 199,
+                "meanForecast": 0.05279682484672962,
+                "winRate": 0.05527638190954774
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 0,
+                "meanForecast": null,
+                "winRate": null
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 15,
+                "meanForecast": 0.5438423645320196,
+                "winRate": 0.3333333333333333
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 15,
+                "meanForecast": 0.6777504105090312,
+                "winRate": 0.8
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 27,
+                "meanForecast": 0.9025542784163472,
+                "winRate": 0.9629629629629629
+              }
+            ]
+          }
+        },
+        {
+          "observations": 256,
+          "seedClusters": 256,
+          "orders": [
+            3
+          ],
+          "winRate": 0.16796875,
+          "brier": {
+            "hard": 0.04366185048582742,
+            "baseline": 0.059751150333176184,
+            "delta": -0.016089299847348762,
+            "delta95": [
+              -0.026224867717883755,
+              -0.0058685828527994775
+            ]
+          },
+          "calibration": {
+            "hard": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 196,
+                "meanForecast": 0.03688198943925658,
+                "winRate": 0.030612244897959183
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 26,
+                "meanForecast": 0.2613443739937415,
+                "winRate": 0.19230769230769232
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 1,
+                "meanForecast": 0.4877367149601847,
+                "winRate": 1
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 3,
+                "meanForecast": 0.6580568205287877,
+                "winRate": 1
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 30,
+                "meanForecast": 0.9765623458124952,
+                "winRate": 0.9333333333333333
+              }
+            ],
+            "baseline": [
+              {
+                "lo": 0,
+                "hi": 0.2,
+                "count": 213,
+                "meanForecast": 0.05329525042978187,
+                "winRate": 0.04225352112676056
+              },
+              {
+                "lo": 0.2,
+                "hi": 0.4,
+                "count": 0,
+                "meanForecast": null,
+                "winRate": null
+              },
+              {
+                "lo": 0.4,
+                "hi": 0.6,
+                "count": 11,
+                "meanForecast": 0.5108822212270486,
+                "winRate": 0.6363636363636364
+              },
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 13,
+                "meanForecast": 0.6773399014778326,
+                "winRate": 0.7692307692307693
+              },
+              {
+                "lo": 0.8,
+                "hi": 1,
+                "count": 19,
+                "meanForecast": 0.8920145190562613,
+                "winRate": 0.8947368421052632
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "remaining": [
+    "Calibration on independently recorded play",
+    "Validation for other modes and larger hands",
+    "Strategic strength on admitted reserved deals with representative opponent policies"
+  ],
+  "evidence": [
+    {
+      "path": "claim-plan.json",
+      "bytes": 9224,
+      "sha256": "621620805b75e33b9baa16e953df77e75140c3c1a7d8cbe1f414b041a46a7d7d"
+    },
+    {
+      "path": "OneCardHardSelfPlay.java",
+      "bytes": 4872,
+      "sha256": "335f3c5f06bb7abc95ac3ef9ed326bc1defddd7822a3932a4fb8ea1bd9322213"
+    },
+    {
+      "path": "run-hard-self-play.mjs",
+      "bytes": 10006,
+      "sha256": "95cc6f8c330484868dc6fb5e1625caa2cfb7abea593898dbc2ae9896899cf461"
+    },
+    {
+      "path": "production-source-inventory.json",
+      "bytes": 12118,
+      "sha256": "4d34cf5a634ea04183aecd0cf55ad36a46362b22bf1e3f009fadefbc00adc109"
+    },
+    {
+      "path": "compile-receipt.json",
+      "bytes": 68,
+      "sha256": "02f6c5f83d628da4e0e99d1b7df36f5c4002319261870697c2650bac736689c6"
+    },
+    {
+      "path": "runtime.json",
+      "bytes": 13020,
+      "sha256": "0d17f05578205b62601cac56dea8c3aca35078bdfbeb05722f88f4bcbd6d7df0"
+    },
+    {
+      "path": "execution.json",
+      "bytes": 196,
+      "sha256": "332203c74b308e00538cca2503e207fe17baa72e847957b5c0cbf38b2d019709"
+    },
+    {
+      "path": "hard-observations.json",
+      "bytes": 151378,
+      "sha256": "f5f322b34ca830899dea5422bbd6f05c5422ad551e58978db2515e0fc4d9b32f"
+    },
+    {
+      "path": "score-hard-self-play.mjs",
+      "bytes": 8746,
+      "sha256": "b0b438972fe46535413d35dd3da99ad67c0d2b7a9fb4dd1260ebce21853ffe08"
+    }
+  ]
+}

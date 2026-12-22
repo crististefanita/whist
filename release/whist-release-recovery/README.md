@@ -10,6 +10,7 @@ Fiecare coordonator reia rularea după evaluarea sigilată și execută o singur
 
 - [Recipisa de paritate a recuperării](evidence/qualification.json)
 - [Contractul de recuperare și criteriile de adoptare](../../docs/testing/execution/ATF_QualificationExecution.md#criterii-de-adoptare)
+- [Măsurarea curentă în procese separate](#post-evaluation-process-recovery)
 
 <a id="uninterrupted-cost"></a>
 
@@ -371,3 +372,41 @@ flowchart LR
 Toate cele trei perechi s-au încadrat în prag. Rămân de calificat gazdele reprezentative și câștigul median la recuperare.
 
 - [Recipisa cronometrării și intervalele monotone](evidence/blocked-input-binding-recheck.json)
+
+<a id="post-evaluation-process-recovery"></a>
+
+## Recuperarea după evaluare în procese separate
+
+O mașină virtuală Windows a rulat trei perechi pentru fiecare dosar, cu ordinea coordonatorilor alternată. Dosarele sigilate Whist 0.34.0 READY și BLOCKED au păstrat identitățile rapoartelor originale și ale fișierelor JUnit.
+
+```mermaid
+flowchart LR
+    P["Primul proces"] -->|sigilează admiterea și evaluarea| J["Jurnalul cu punctele 01 și 02"]
+    P -->|iese cu codul 75| F["Proces nou de reluare"]
+    J -->|furnizează etapele admise| F
+    F -->|lansează doar| V["03 · Verificarea Java a verdictului"]
+    V -->|sigilează finalizarea| R["Reluare opțională fără comenzi lansate"]
+```
+
+<details>
+<summary><strong>Legendă — punctul de recuperare și măsurarea</strong></summary>
+
+- Primul proces se oprește după evaluare. Următorul refolosește recipisele celor două etape admise, jurnalele și octeții verdictului, cu același identificator al rulării.
+- Cronometrul măsoară procesul nou `--resume` de la pornire până la ieșire. Încălzirile, pregătirea jurnalului și reluările după finalizare rămân în afara perechilor măsurate.
+- Câștigul este diferența dintre mediana deterministă și mediana LangGraph, împărțită la mediana deterministă. Pragul de 20% se aplică pe dosar, punct de întrerupere și gazdă.
+
+</details>
+
+| Dosar | Mediană determinist | Mediană LangGraph | Câștig | Câștig ≥20% |
+| --- | ---: | ---: | ---: | --- |
+| Pregătit pentru revizuire | 13,13 s | 16,14 s | −22,88% | Nu |
+| Blocat (DIFF_SCOPE) | 13,15 s | 15,39 s | −17,02% | Nu |
+
+Toate etapele admise au fost refolosite fără relansare. Cele patru reluări după finalizare nu au lansat nicio etapă și au păstrat întregul jurnal.
+
+Reluările LangGraph măsurate au așteptat între 1,41 și 1,96 s încărcarea SDK-ului înainte de verificarea finală. Reluările după finalizare au păstrat SDK-ul neîncărcat.
+
+Rămân de calificat gazdele reprezentative și celelalte puncte de întrerupere.
+
+- [Măsurarea în perechi și referința jurnalului sigilat](evidence/paired-process-resume-qualified.json)
+- [Criteriile rămase pentru adoptare](../../docs/feedback/ATF_Governance.md#pilot-langgraph-în-umbră)

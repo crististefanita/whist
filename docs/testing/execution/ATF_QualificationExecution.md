@@ -375,7 +375,7 @@ Producătorul verifică o etapă nouă o singură dată, înainte de sigilare. C
 | Acoperirea întreruperilor | Testați pe gazde și în puncte de întrerupere reprezentative. Păstrați selecția suitelor și identitățile originale ale rapoartelor și ale rezultatelor JUnit. Detectați repetarea efectelor secundare. |
 | Paritatea verdictului | Comparați dosare gata de revizie și dosare blocate prin ambele căi, cu aceleași intrări proaspete. Confirmați reutilizarea etapelor admise și păstrați decizia de promovare la responsabilul de livrare. |
 | Costul rulării neîntrerupte | Măsoară fiecare rulare de la pornirea procesului la ieșire pe aceeași gazdă, cu directoare noi și aceleași intrări sigilate. Costul suplimentar față de lansatorul determinist poate fi de cel mult 5%. |
-| Costul recuperării | Măsoară un timp median de recuperare cu cel puțin 20% mai mic față de lansatorul determinist. |
+| Costul recuperării | Măsoară procesul `--resume` de la pornire până la ieșire, pe aceeași gazdă și la același punct de întrerupere. Compară medianele deterministă și LangGraph pentru fiecare dosar. Mediana LangGraph trebuie să fie cu cel puțin 20% mai mică. |
 
 Un nod LangGraph reluat poate porni de la început. Aceste praguri se aplică oricărui coordonator al comenzilor reale. [Îndrumarul LangGraph pentru fluxuri](https://docs.langchain.com/oss/javascript/langgraph/thinking-in-graph-api)
 
@@ -387,6 +387,7 @@ Un nod LangGraph reluat poate porni de la început. Aceste praguri se aplică or
 - [Legarea intrărilor într-o fereastră rezervată](../../../release/whist-release-recovery/README.md#blocked-input-binding-exclusive)
 - [Instantaneul sursă într-o fereastră rezervată](../../../release/whist-release-recovery/README.md#blocked-source-snapshot-exclusive)
 - [Legarea intrărilor la repetarea ordinii inverse](../../../release/whist-release-recovery/README.md#blocked-input-binding-recheck)
+- [Recuperarea după evaluare în procese separate](../../../release/whist-release-recovery/README.md#post-evaluation-process-recovery)
 - [Decizia deschisă și probele controlate](../../feedback/ATF_Governance.md#pilot-langgraph-în-umbră)
 
 ## Limitele pregătirii Maven

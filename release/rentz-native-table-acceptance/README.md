@@ -93,3 +93,30 @@ flowchart LR
 </details>
 
 - [Recipisa încercării native și a restaurării](evidence/header-autogame-ro-attempt.json)
+
+<a id="rentz-ro-android-readiness"></a>
+
+### Disponibilitatea Android și reluarea probei Rentz RO
+
+O singură acțiune „Wait” în SystemUI a închis dialogul. Emulatorul Android API 28 autorizat a trecut verificarea de disponibilitate de 65 de secunde și a deschis APK-ul Rentz 0.36.6 semnat într-un profil temporar.
+
+```mermaid
+flowchart LR
+    W["Wait în SystemUI"] -->|închide dialogul| A["Lansator stabil timp de 65 de secunde"]
+    A -->|admite proba RO la patru locuri| H["Mâna 1/32 activă"]
+    H -->|înregistrează atingerea de bifare| T["Observație nativă"]
+    T -->|pierde prim-planul Rentz| B["Debifare manuală oprită"]
+```
+
+<details>
+<summary><strong>Legendă — reluarea probei native Rentz RO</strong></summary>
+
+- PNG și XML arată `Mâna 1/32`, `Levate` și controlul `Joc automat` debifat înainte de atingere.
+- Android UiAutomation a raportat `null root node` după prima atingere. Prim-planul a trecut la detaliile aplicației din Android, iar verificarea de prim-plan a împiedicat debifarea manuală.
+- Închiderea probei a eliminat profilul temporar și a confirmat restaurarea stării anterioare a profilului Owner.
+
+</details>
+
+Proba rămâne `BLOCKED` pentru debifarea manuală în aceeași mână.
+
+- [Recipisa disponibilității și a probei native](evidence/rentz-ro-device-readiness.json)
