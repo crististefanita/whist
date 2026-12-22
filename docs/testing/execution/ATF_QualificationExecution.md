@@ -388,6 +388,7 @@ A resumed LangGraph node can re-enter from its beginning. These thresholds apply
 - [Source snapshot in a reserved window](../../../release/whist-release-recovery/README.md#blocked-source-snapshot-exclusive)
 - [Input binding in the repeated reverse run](../../../release/whist-release-recovery/README.md#blocked-input-binding-recheck)
 - [Post-evaluation recovery in separate processes](../../../release/whist-release-recovery/README.md#post-evaluation-process-recovery)
+- [SDK overlap on a pending resume](../../../release/whist-release-recovery/README.md#resume-sdk-overlap)
 - [Open decision and controlled proofs](../../feedback/ATF_Governance.md#langgraph-shadow-pilot)
 
 ## Maven preparation boundaries

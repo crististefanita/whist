@@ -10,7 +10,8 @@ Each coordinator resumes after the sealed evaluation and runs final Java verific
 
 - [Recovery parity receipt](evidence/qualification.json)
 - [Recovery contract and adoption criteria](../../docs/testing/execution/ATF_QualificationExecution.md#adoption-criteria)
-- [Current separate-process benchmark](#post-evaluation-process-recovery)
+- [Separate-process baseline](#post-evaluation-process-recovery)
+- [Current SDK-overlap measurement](#resume-sdk-overlap)
 
 <a id="uninterrupted-cost"></a>
 
@@ -410,3 +411,44 @@ Representative hosts and the remaining interruption boundaries still require qua
 
 - [Paired measurement and sealed journal reference](evidence/paired-process-resume-qualified.json)
 - [Remaining adoption criteria](../../docs/feedback/ATF_Governance.md#langgraph-shadow-pilot)
+
+<a id="resume-sdk-overlap"></a>
+
+## SDK overlap on a pending resume
+
+After the pilot matches the checkout, a coherent journal with pending work allows LangGraph to load during input inventory. Full input identity and accepted receipts are verified before the next stage can run. A completed replay leaves the SDK unloaded.
+
+```mermaid
+flowchart LR
+    P["Pilot matched to clean checkout"] -->|opens startup check| J["Journal prefix and pending stage"]
+    P -->|starts inventory| I["Candidate and source hashes"]
+    J -->|allows speculative import| S["LangGraph SDK"]
+    I -->|admit complete input identity| V["Revalidate accepted receipts, logs and verdict"]
+    V -->|authorizes pending stage| X["Final verification"]
+    S -->|supplies graph after verification| X
+```
+
+<details>
+<summary><strong>Legend — startup and dispatch</strong></summary>
+
+- The early journal check can start an import. Only the complete bound recovery check can dispatch a command.
+- Deterministic runs use the same release commands and the same sealed inputs. Completed replays dispatch zero commands.
+- The 20% threshold uses the full new `--resume` process. SDK wait is a separate diagnostic.
+
+</details>
+
+| Dossier | Deterministic median | LangGraph median | Gain | Gain ≥20% |
+| --- | ---: | ---: | ---: | --- |
+| Ready for review | 11.97 s | 14.33 s | −19.72% | No |
+| Blocked (DIFF_SCOPE) | 11.44 s | 15.59 s | −36.24% | No |
+
+SDK wait at dispatch was 0.010–0.012 ms. The previous session recorded 1.41–1.96 s with the same sealed inputs.
+
+The shared final verification had deterministic and LangGraph medians of 8.23 s and 9.29 s on READY, and 7.59 s and 9.54 s on BLOCKED.
+
+The local VM used three pairs per dossier and retained all four zero-dispatch controls. The original reports and JUnit identities were preserved.
+
+The remaining interruption boundaries and representative hosts still require qualification.
+
+- [Paired startup-overlap receipt](evidence/resume-sdk-overlap.json)
+- [Separate-process baseline](#post-evaluation-process-recovery)

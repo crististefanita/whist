@@ -120,3 +120,33 @@ flowchart LR
 The retry remains `BLOCKED` for same-hand manual unchecking.
 
 - [Readiness and native retry receipt](evidence/rentz-ro-device-readiness.json)
+
+<a id="rentz-ro-foreground-qualification"></a>
+
+## Foreground after the AutoGame check touch
+
+ActivityManager attributed the earlier App Info launch for Google Play Services to Messaging in the disposable Android profile. Profile setup now quiets Messaging there with the other background packages.
+
+```mermaid
+flowchart LR
+    M["Earlier Messaging request"] -->|opened| A["App Info for Google Play Services"]
+    D["Owned disposable profile"] -->|quiets Messaging| R["Rentz RO reaches the opening hand"]
+    R -->|receives guarded check input| T["Stock checkbox touch"]
+    T -->|keeps Rentz in foreground| F["Same activity at 0.17 s and 0.52 s"]
+    F -->|later native frame shows| S["Hand settlement"]
+```
+
+<details>
+<summary><strong>Legend — isolation and focus evidence</strong></summary>
+
+- The first retry stopped at a separate App Info request from Nexus Launcher before Rentz launch. The second reached the active hand and encountered a null accessibility root before the tap.
+- The focused retry used the signed Rentz 0.36.6 APK at four seats on the standard Android API 28 profile. The activity window, resumed activity, owned user and app process matched at both observations.
+- The earliest PNG after the touch still showed the checkbox unchecked. A later PNG showed hand settlement, and the guard withheld a second tap.
+
+</details>
+
+ActivityManager recorded zero App Info launches or resumes in the focused retry. Teardown restored the original Owner inventory and released the lease.
+
+The visible checked state and the manual off transition with the required XML on the same active hand remain open.
+
+- [Foreground and restoration receipt](evidence/rentz-ro-foreground-qualification.json)

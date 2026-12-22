@@ -38,6 +38,7 @@ flowchart LR
 - An independent replay confirmed all 256 winners. Recorded play, other hand sizes and strategic strength remain open.
 
 - [Normal and independent-policy receipt](evidence/qualification.json)
+- [Two-card calibration](../hard-two-card-calibration/README.md)
 - [Hard self-play calibration receipt](evidence/hard-self-play-calibration.json)
 - [Decision model](../../docs/ai/ATF_DecisionModel.md#hard-one-card-calibration)
 - [Remaining AI acceptance](../../docs/feedback/ATF_Ai.md#levels-and-qualification-limits)
