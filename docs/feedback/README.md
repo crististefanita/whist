@@ -25,7 +25,7 @@ The table tracks remaining acceptance in score order. The iOS criteria are defer
 | AI-01 | P1 | 91 | Calibrate Hard on independently recorded play and qualify the remaining hand sizes and opponent policies. Confirm strategic strength on reserved independent deals with representative opponents. [Register](ATF_Ai.md#levels-and-qualification-limits) |
 | WEB-16 | P1 | 90 | Extend the same-device APK–Chrome comparison and its widget diagnostics to compact and enlarged-text profiles. [Register](platform/ATF_UiBrowser.md#web-16-responsive-game-surface-and-menu-typography) |
 | AND-03 | P1 | 89 | Qualify API 37 system navigation, resumption, enlarged text and memory on an identified device. [Register](platform/ATF_Android.md#native-acceptance-on-android-17) |
-| UI-01 | P1 | 86 | Qualify the remaining consumer headers, player boxes, notifications and Unicode name-input scenarios. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
+| UI-01 | P1 | 86 | Qualify remaining consumer geometry, seat order and Unicode name input. [Register](platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions) |
 | IOS-01 | P2 | 1 | Qualify remaining paired surfaces, intermediate animation and the initial viewport of dense hands on iOS and Android. [Register](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P2 | 1 | Qualify the remaining functional and rendering pairs, preserving named observation roles and the provenance of reused evidence. [Register](platform/ATF_iOS.md#ios-conformance-parity) |
 

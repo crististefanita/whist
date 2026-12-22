@@ -176,3 +176,11 @@ flowchart LR
 </details>
 
 - [Same-hand PNG and XML qualification receipt](evidence/rentz-ro-autogame-cycle.json)
+
+<a id="rentz-native-achievement-notice"></a>
+
+## Achievement notice at settlement
+
+The signed Rentz 0.36.6 APK showed its in-app achievement progress at the first manually played four-seat hand, in English at the standard Android scale. The notice recorded First completed hand and progress of 1/3 toward Three contracts. Dismissing it kept the same four settlement scores visible.
+
+[Rentz native achievement notice receipt](evidence/rentz-native-achievement-notice.json)

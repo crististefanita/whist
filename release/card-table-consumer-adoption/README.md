@@ -27,7 +27,7 @@ All 13 pinned files across the three coordinates match Rentz. The 95,564-byte AA
 - [Exact source reconstruction](evidence/card-table-0.3-source-materialization.json)
 - [Package receipt](evidence/holdem-card-table-0.3.json)
 - [Shared library contract](../../whist-lab-app/atf-card-table-ui/README.md#packaging-and-consumption)
-- [Remaining UIX06 criteria](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions)
+- [Hold’em native Android controls](#holdem-native-standard-profile)
 
 <a id="source-versus-aar-build-cost"></a>
 
@@ -66,3 +66,39 @@ flowchart LR
 The clean build with the shorter time changed between the two pairs. The admitted APKs agree on manifest bytes, resources and signer. DEX partitioning and generated helpers differ.
 
 - [Build cost and resolution receipt](evidence/card-table-0.3-source-vs-aar-cost.json)
+
+<a id="holdem-native-standard-profile"></a>
+
+## Hold’em on the standard Android profile
+
+Two Hold’em 0.20.0 builds ran a normal four-seat tournament on Android API 28 at the standard display scale. The released APK uses Card Table UI 0.1.10. The retained debug APK uses the pinned Card Table UI 0.3 AAR.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":32,"padding":8,"diagramPadding":16}}}%%
+flowchart LR
+    SETUP["Game setup"] -->|opens| TABLE["Table header"]
+    TABLE -->|toggles| AUTO["Auto play"]
+    TABLE -->|settles| SCORE["Hand score"]
+    SCORE -->|shows| NOTICE["Achievements"]
+    NOTICE -->|returns to| SCORE
+```
+
+<details>
+<summary><strong>Legend — native controls and in-app progress</strong></summary>
+
+- The setup checkbox switched the win-chance readout. In Hand 1, the shared Auto play checkbox turned on and off by touch and kept its 235 × 132 px target.
+- The first showdown earned the in-app achievement. Close returned to the same settlement, and Hand 2 began with Auto play unchecked and the win-chance readout present.
+- Native PNGs are bracketed by accessibility XML. Two setup captures of the released APK include a temporary launcher banner above the measured checkbox. Each run restored the original Owner inventory.
+
+</details>
+
+| Build | Standard-profile checks |
+| --- | --- |
+| Released APK · Card Table UI 0.1.10 | Header placement, setup checkbox, in-hand toggle and earned achievement dialog confirmed. |
+| Retained debug APK · Card Table UI 0.3 | The same sequence passed on the separately identified APK from the packaged build. |
+
+[Standard Android evidence](evidence/holdem-native-standard-profile.json)
+
+[Card Table UI 0.3 native evidence](evidence/holdem-aar03-standard-profile.json)
+
+[Rentz in-app achievement notice](../rentz-native-table-acceptance/README.md#rentz-native-achievement-notice)

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "2ce440967276d554cee6281f1d4721c2ede5df85",
+    "main_RO": "b8ea8b1f3bd6bb6c3cb9243627df82e308f9cfb9"
+  },
+  "criterion": "UIX06 shared in-app achievement progress notice on the published Rentz APK at the standard Android profile",
+  "release": {
+    "version": "0.36.6",
+    "applicationId": "ro.rentzlab.app",
+    "sourceCommit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+    "tag": "v0.36.6",
+    "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+    "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829",
+    "apkBytes": 970198,
+    "publishedUrl": "https://github.com/crististefanita/rentz/releases/download/v0.36.6/RentzLab-0.36.6.apk",
+    "pinnedAar": {
+      "coordinate": "ro.cardtable:card-table-ui:0.3",
+      "sourceBlob": "a2c669804c167254c70258712189e86077daec83",
+      "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4"
+    }
+  },
+  "profile": {
+    "api": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "language": "EN",
+    "seats": 4
+  },
+  "hand": "First settled hand, Tricks",
+  "manualCards": [
+    "Play K♠",
+    "Play 8♥",
+    "Play 9♥",
+    "Play 10♥",
+    "Play 7♦",
+    "Play J♦",
+    "Play Q♦",
+    "Play A♦"
+  ],
+  "priorAttempt": {
+    "status": "BLOCKED",
+    "reason": "The active Rentz accessibility root was unavailable before New game. No game command was dispatched.",
+    "restoration": "PASS"
+  },
+  "notice": {
+    "progress": [
+      "First completed hand · Unlocked",
+      "Three contracts · 1/3"
+    ],
+    "acknowledgment": "Touchscreen Close on the in-app notice in the same Rentz window",
+    "scoreRetained": true,
+    "score": [
+      {
+        "name": "You",
+        "delta": "-40",
+        "total": "-40"
+      },
+      {
+        "name": "Ana",
+        "delta": "-20",
+        "total": "-20"
+      },
+      {
+        "name": "Ion",
+        "delta": "-10",
+        "total": "-10"
+      },
+      {
+        "name": "Alex",
+        "delta": "-10",
+        "total": "-10"
+      }
+    ],
+    "nativeCaptures": [
+      {
+        "file": "chronology.txt",
+        "bytes": 1293,
+        "sha256": "a295d46e822f3a199aeb4405c1f700d019e696694a5bc05473db60a6cbe017a1"
+      },
+      {
+        "file": "notice.xml",
+        "bytes": 14809,
+        "sha256": "6190d4c4e14145a3c10d1496ecdc383f56fd782df21d9af08f69c8102a05d95e"
+      },
+      {
+        "file": "notice-after.xml",
+        "bytes": 14809,
+        "sha256": "e256012cbad8d4e48d84764651f7d828ebe6b35025fec20381a442224891f215"
+      },
+      {
+        "file": "notice.png",
+        "bytes": 116197,
+        "sha256": "155144b9390c2b33e6fbb541a2411c737d5fe842befb6cadb52c303ff1463605"
+      },
+      {
+        "file": "notice-dismissed.xml",
+        "bytes": 12941,
+        "sha256": "0d971ac866865f0c2ded0c325044d5406fdc96c123d223549aa9e403e25570ae"
+      },
+      {
+        "file": "notice-dismissed-after.xml",
+        "bytes": 12941,
+        "sha256": "b1fe93b3590f8386b63854513af56a72aac8382269e9bc7df49f66527a72adbd"
+      },
+      {
+        "file": "notice-dismissed.png",
+        "bytes": 97290,
+        "sha256": "2080c1c08232bf0712b04d9e1314593d2b5343e1ee7ffb199204059230d913fa"
+      }
+    ]
+  },
+  "capture": {
+    "separateHelperPackage": "ro.atf.rentz.noticeprobe",
+    "helperSha256": "fba2b428c6b5c88f076e9c30d910b62b7588aaf0f2fa2a38634cfb802b2137ef",
+    "appInstrumentationApplied": false
+  },
+  "restoration": {
+    "ownerInventoryIdentical": true,
+    "releasedOwnedLease": "82a7aa4268614088ae52c9a558be1ac1",
+    "leaseReleased": true
+  }
+}
