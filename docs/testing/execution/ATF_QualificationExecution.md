@@ -371,7 +371,7 @@ The producer verifies a fresh stage once before sealing it. The coordinator comp
 | Condition | Required proof |
 | --- | --- |
 | Verified resume | Recheck run ID, source fingerprint and evidence receipts. Prove refusal before a pending command when evidence is invalid. |
-| Interruption coverage | Exercise representative hosts and interruption points. Preserve suite selection and original report and JUnit identities, and detect repeated side effects. |
+| Interruption coverage | Exercise supported interruption points in the intended environment. Preserve suite selection, report and JUnit identities, and detect repeated side effects. |
 | Verdict parity | Compare ready and blocked dossiers through both paths with identical fresh inputs. Confirm accepted-stage reuse and keep promotion with the release owner. |
 | Final verification | Validate the actual requested plan and the candidate manifest against the advisory verdict. The Java receipt preserves the verdict and the release owner’s decision authority. |
 
