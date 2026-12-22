@@ -197,9 +197,39 @@ The published Whist 0.34.0 Test APK passed a loopback transfer through the relea
 | Request deadline | The client reported an HTTP request timeout before the delayed asset headers arrived. |
 | Signature and cleanup | The received APK matched its expected signer. Controls refused a missing or mismatched signer, and transport failures removed only the partial files owned by the run. |
 
-The device path still needs its own DownloadManager transfer, permission ownership, PackageManager signer checks, timeouts and cleanup.
-
 [Host transport and signer receipt](../../release/android-distribution/evidence/host-qualification.json)
+
+<a id="whist-distribution-native-evidence"></a>
+
+### Native DownloadManager transfer of the Whist APK
+
+The opt-in probe on Android API 28 verified the checksum file for the published Whist 0.34.0 Test APK. It used its own permission and app-specific download directory.
+
+```mermaid
+flowchart LR
+    A["Public APK and checksum"] -->|requests via Android| B["DownloadManager"]
+    B -->|opens owned downloads| C["Size, SHA-256 and ZIP CRC"]
+    C -->|reads verified archive| D["PackageManager identity and signer"]
+    D -->|records result| E["Receipt and cleanup"]
+```
+
+<details>
+<summary><strong>Legend — access and transfer</strong></summary>
+
+- Public access identifies the release endpoint. DownloadManager supplies the bytes for archive verification.
+- PackageManager reads the signature from the downloaded archive.
+
+</details>
+
+| Check | Observation |
+|---|---|
+| Access | The canonical GitHub URLs for the APK and checksum were accessible anonymously. |
+| Checksum | DownloadManager received all 86 bytes. They matched the expected SHA-256 and the checksum named the expected APK. |
+| APK | DownloadManager received 154,624 of 2,267,133 bytes before the watchdog expired while Android was waiting to retry. Full transfer, archive integrity and signer verification remain open on Android. |
+| Retry | The current helper built successfully. The emulator was unavailable through its ADB server before device admission. |
+| Cleanup | The probe removed its DownloadManager entries and downloaded files. The launcher removed the disposable user, restored the Owner baseline and released the lease. |
+
+[Versioned launcher](../../atf-test-android/tools/README.md#whist-native-distribution) · [Partial receipt](../../release/android-distribution/evidence/downloadmanager-qualification.json) · [Remaining controls](../feedback/ATF_Governance.md#native-acceptance-of-distribution)
 
 ## Process of a version
 

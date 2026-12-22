@@ -60,3 +60,24 @@ The signed Whist 0.34.0 Test APK opened a legal five-seat Hand 10 checkpoint on 
 - Four original PNGs with paired XML cover both horizontal positions at both openings. The receipt binds 34 measured raster regions to the exact APK, fixture and source editions.
 
 [Five-seat marker qualification receipt](evidence/five-seat-history-marks.json) · [Score history contract](../../docs/game/ATF_ScoreHistory.md)
+
+<a id="six-seat-native-history-marks"></a>
+
+## Six-seat zero bids and series marks
+
+The signed Whist 0.34.0 Test APK resumed a legal six-seat checkpoint in English at standard text size, in portrait on Android API 28. In both openings, a vertical drag reached Hands 10–12 and horizontal scrolling exposed the last two seats.
+
+| Seat | Bid | Tricks | `P` total | Series adjustment |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 2 | −17 | −5 |
+| 1 | 1 | 1 | 71 | +10 |
+| 2 | 0 | 0 | 67 | +10 |
+| 3 | 2 | 2 | 70 | +10 |
+| 4 | 0 | 0 | 69 | +10 |
+| 5 | 1 | 1 | 67 | +10 |
+
+- In Hand 11, the missed zero stayed readable and the red strike covered 180 raster pixels. The two fulfilled zeros remained readable and had zero strike pixels in both openings.
+- Each opening showed six series outlines on the assigned `P` cells and twelve clear `P` cells in the neighboring hands. The checkpoint stayed byte-identical after the dialog closed and reopened in the same app session.
+- Four original PNGs with paired XML cover both horizontal positions at both openings. The receipt binds 42 raster measurements to the APK, the controlled checkpoint and the source editions.
+
+[Six-seat marker qualification receipt](evidence/six-seat-history-marks.json)

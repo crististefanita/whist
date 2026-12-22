@@ -13,6 +13,29 @@ Tools belong to Android infrastructure. PowerShell module checks ADB transport, 
 | [whist_ui_handoff.py](whist_ui_handoff.py) | The overflow republishment, the integrity of the descriptor and acceptance on purpose. |
 | [test_whist_ui_handoff.py](test_whist_ui_handoff.py) | Refusing corruption and keeping acceptance to failures or old republics. |
 
+<a id="whist-native-distribution"></a>
+
+## Whist native distribution probe
+
+[DownloadManager probe](whist-download-manager/DownloadManagerProof.java) · [Probe manifest](whist-download-manager/AndroidManifest.xml) · [Launcher](../../scripts/run-whist-native-distribution.ps1)
+
+- On Windows, use PowerShell 7, a JDK, Android SDK Platform 36 and Build Tools 36.0.0. The build reuses the SDK files in place.
+- Choose a fresh result directory outside the checkout and the shared lease path for the intended Android API 28 device.
+- `Prepare` binds the current [published release](../../artifacts/README.md) to the helper sources and builds the disposable probe. `Run` installs the helper in an owned user and verifies the APK and checksum it receives through DownloadManager.
+
+```powershell
+$probe = @{
+    RunRoot    = $runRoot
+    JavaHome   = $javaHome
+    AndroidSdk = $androidSdk
+}
+./scripts/run-whist-native-distribution.ps1 -Phase Prepare @probe
+./scripts/run-whist-native-distribution.ps1 -Phase Run @probe `
+    -Serial $serial -AdbServerSocket $adbServerSocket -LeasePath $leasePath
+```
+
+Retain `prepare.json`, `device-transfer.json`, `device-cleanup.json` and `device-lease-release.json` from the external run. [Transfer contract and evidence](../../docs/platform/ATF_AndroidDelivery.md#whist-distribution-native-evidence)
+
 ## Verification
 
 | Surface | Profit test | Limit |

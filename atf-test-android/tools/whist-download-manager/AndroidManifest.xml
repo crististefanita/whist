@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="ro.atf.whist.downloadproof" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="28" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Whist download proof" />
+    <instrumentation android:name=".DownloadManagerProof" android:targetPackage="ro.atf.whist.downloadproof" />
+</manifest>

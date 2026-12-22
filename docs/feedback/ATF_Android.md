@@ -23,7 +23,7 @@ Use the [score history contract](../game/ATF_ScoreHistory.md#compatibility-and-u
 | Marker integrity | On the remaining native profiles, reopen history and reconcile each visible mark against its hand and seat. |
 | Separators | Compare Android pixels from the headings through the rows against the [display contract](../testing/reporting/ATF_Display.md#header-and-score-displays) for alignment and one rounding to device pixels. |
 
-[Five-seat native evidence](../../release/android-full-history-resume/README.md#five-seat-native-history-marks) covers a missed zero, a fulfilled zero and five series marks after reopening in English at standard text size.
+Native history at standard text size in English preserves missed and fulfilled zero bids and their row’s series marks after reopening. [Five seats](../../release/android-full-history-resume/README.md#five-seat-native-history-marks) · [Six seats](../../release/android-full-history-resume/README.md#six-seat-native-history-marks)
 
 ## Qualification of visual changes
 
