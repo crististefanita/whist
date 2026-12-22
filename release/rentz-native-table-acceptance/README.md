@@ -69,7 +69,7 @@ flowchart LR
 ### Romanian AutoGame wiring
 
 - Seven checks on the signed Rentz 0.36.6 APK trace the unchecked callback. It restores the start description, stops AutoGame, cancels pending human delegation and redraws the table. [Binary wiring receipt](evidence/header-autogame-ro-wiring.json)
-- Native acceptance still requires the manual RO transition while the same hand is active. [Remaining UIX06 criteria](../../docs/feedback/platform/ATF_CardUi_Extraction.md#priorities-and-closing-conditions)
+- The manual transition is captured in the [same-hand qualification](#rentz-ro-autogame-cycle).
 
 <a id="rentz-ro-autogame-manual-off-attempt"></a>
 
@@ -88,7 +88,7 @@ flowchart LR
 
 - The language selector stopped the first trial. The retry left the test profile before locale selection.
 - Both disposable profiles were removed and the original Owner state was verified.
-- Manual unchecking during a live Romanian hand remains open.
+- These attempts ended before manual unchecking in the active hand was observed.
 
 </details>
 
@@ -117,7 +117,7 @@ flowchart LR
 
 </details>
 
-The retry remains `BLOCKED` for same-hand manual unchecking.
+The retry ended before manual unchecking could be verified in the same hand.
 
 - [Readiness and native retry receipt](evidence/rentz-ro-device-readiness.json)
 
@@ -147,6 +147,32 @@ flowchart LR
 
 ActivityManager recorded zero App Info launches or resumes in the focused retry. Teardown restored the original Owner inventory and released the lease.
 
-The visible checked state and the manual off transition with the required XML on the same active hand remain open.
+A later attempt captures both transitions. [Same-hand PNG and XML qualification](#rentz-ro-autogame-cycle)
 
 - [Foreground and restoration receipt](evidence/rentz-ro-foreground-qualification.json)
+
+<a id="rentz-ro-autogame-cycle"></a>
+
+## AutoGame check and uncheck in the same Rentz RO hand
+
+The signed Rentz 0.36.6 APK ran on Android API 28 at four seats with the standard display profile. Both touches were observed in the active opening Tricks hand in Romanian.
+
+```mermaid
+flowchart LR
+    O["Active RO hand · AutoGame off"] -->|check| C["Same hand · AutoGame on"]
+    C -->|uncheck| U["Same hand · AutoGame off"]
+    O -->|records paired evidence| E["Native PNG and accessibility XML"]
+    C -->|records paired evidence| E
+    U -->|records paired evidence| E
+```
+
+<details>
+<summary><strong>Legend — native capture and acceptance</strong></summary>
+
+- Two fresh accessibility XML snapshots bracket each PNG. The same hand, contract, window and enabled checkbox were present at all three stages. The first and final PNGs are byte-identical.
+- The test helper used Android UiAutomation to read the accessibility tree and capture the screen of the signed APK. Each exported file was checked against its device digest.
+- The test ran in a disposable profile. Teardown restored the original Owner inventory and released the lease.
+
+</details>
+
+- [Same-hand PNG and XML qualification receipt](evidence/rentz-ro-autogame-cycle.json)

@@ -1,8 +1,8 @@
 # Hard probability in three-card Whist
 
-## Development calibration
+## Overview
 
-The first three-card hand in four-seat Romanian Standard Whist was evaluated on 256 frozen development schedules. The Hard estimate and its neutral bid-weight control both scored the exact trick count submitted as a Normal bid.
+The first three-card hand in four-seat Romanian Standard Whist was evaluated on 256 frozen development schedules. Both estimates score whether a submitted Normal bid matches the bidder's final trick count.
 
 | Population | Hard Brier | Neutral Brier | Difference | 95% deal-cluster interval |
 | --- | ---: | ---: | ---: | --- |

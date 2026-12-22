@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scopedStatus": "PASS",
+  "criterion": "Rentz RO same active hand, manual AutoGame check and uncheck, native PNG and platform accessibility XML",
+  "feedbackRefs": {
+    "main": "47ef795aa68cd4ab88ee8d80f138ed1307dfe852",
+    "main_RO": "b7b6c2b4d16937c185a5dcbf857f11b11567e4ce"
+  },
+  "signedRelease": {
+    "tag": "v0.36.6",
+    "applicationId": "ro.rentzlab.app",
+    "commit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+    "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+    "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829",
+    "publicationUrl": "https://github.com/crististefanita/rentz/releases/download/v0.36.6/RentzLab-0.36.6.apk"
+  },
+  "boundedFocusRefusal": {
+    "reachedOpeningHand": true,
+    "inputDispatched": false,
+    "ownerRestored": true,
+    "explanation": "Host focus check refused before launching instrumentation. The final run uses the previously qualified single-device command guard."
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "language": "RO",
+    "seats": 4
+  },
+  "disposableAdapterCommit": "47ef795aa68cd4ab88ee8d80f138ed1307dfe852",
+  "observationAdapter": {
+    "package": "ro.atf.rentz.checkboxprobe",
+    "instrumentationTarget": "ro.atf.rentz.checkboxprobe",
+    "rentzInstrumentationApplied": false,
+    "standalonePublicPlatformApis": [
+      "UiAutomation.getRootInActiveWindow",
+      "UiAutomation.getWindows",
+      "UiAutomation.takeScreenshot",
+      "UiAutomation.injectInputEvent"
+    ],
+    "helperApkSha256": "6d39776720bf24a0ae50dd1a78ad68a65cce953a4fc07ca7b142262db1580a6f",
+    "helperSourceSha256": "5f9483801fb1a708865c3ad6101e7277a4ce6e24de084fa96b026551f608f5ce",
+    "helperManifestSha256": "d393f2117ae1c0d7dd626033e2dffd625ba6eca82303532a3158e06ec00fd570"
+  },
+  "nativeObservation": {
+    "status": "PASS_SAME_ACTIVE_HAND_PNG_XML",
+    "appActivity": "ro.rentzlab.app.MainActivity",
+    "hand": "Mâna 1/32",
+    "contract": "Levate",
+    "twoDistinctTouches": true,
+    "source": "Self-instrumenting disposable helper on the public platform accessibility/UI automation APIs",
+    "stages": {
+      "before": {
+        "checked": false,
+        "enabled": true,
+        "checkable": true,
+        "description": "Joacă automat mâna curentă",
+        "deviceElapsedRealtimeNs": {
+          "preXmlStart": 175943211483871,
+          "preXmlEnd": 175943265659321,
+          "pngStart": 175943265940231,
+          "pngEnd": 175943475637281,
+          "postXmlStart": 175943475667741,
+          "postXmlEnd": 175943492797441
+        },
+        "pngSha256": "408e2b84cbec56e64a6b4124862c0c89f0bca732799b46614aee0e4472acfaa4",
+        "accessibilityBeforePngSha256": "7b83247f5e29931c0cf568fa30cc1c9b2f79dacddcd095ea992d8602f6a5bdb6",
+        "accessibilityAfterPngSha256": "8411a9686b09e2f6973e4fa721f96fb40d5ab7a6704bec60e4f043e8940cd0d8"
+      },
+      "on": {
+        "checked": true,
+        "enabled": true,
+        "checkable": true,
+        "description": "Oprește jocul automat",
+        "deviceElapsedRealtimeNs": {
+          "preXmlStart": 175943826452391,
+          "preXmlEnd": 175943996712151,
+          "pngStart": 175943997531831,
+          "pngEnd": 175944090999691,
+          "postXmlStart": 175944091014341,
+          "postXmlEnd": 175944107520041
+        },
+        "pngSha256": "3bfcd70868ffe4c90b0ff2702c35282f785699b7ed668b270d7921904da09ac4",
+        "accessibilityBeforePngSha256": "47daad152dd9ea49ae9b91df26d76eef76e1bcbc34e9d6464604802d96954bdd",
+        "accessibilityAfterPngSha256": "fb218c5482fdd5534423ce5dc5f74fa944bff5c9a0d8bad7b10b14c7b3f7062c"
+      },
+      "off": {
+        "checked": false,
+        "enabled": true,
+        "checkable": true,
+        "description": "Joacă automat mâna curentă",
+        "deviceElapsedRealtimeNs": {
+          "preXmlStart": 175944435036471,
+          "preXmlEnd": 175944605187771,
+          "pngStart": 175944605445771,
+          "pngEnd": 175944707594741,
+          "postXmlStart": 175944707614141,
+          "postXmlEnd": 175944719700731
+        },
+        "pngSha256": "408e2b84cbec56e64a6b4124862c0c89f0bca732799b46614aee0e4472acfaa4",
+        "accessibilityBeforePngSha256": "38ac6a5e9d7a611fef21513557b97b10b268ed70bb9e99a48ebdf015855b2127",
+        "accessibilityAfterPngSha256": "d571c156e12071210ac940202ba4a4a7fdeb53c5f6e0550e3e2a18c956ae5f50"
+      }
+    },
+    "visualAdmissionSha256": "1c5e2bf4c1c30246a488879c656c3e514ff757331ba5968510b964eced164f3f"
+  },
+  "preparatoryProfile": {
+    "result": "Stopped before Rentz launch due to pm path absent-package exit status",
+    "scopeCorrection": "Use pm list packages for an empty Owner package lookup.",
+    "ownerRestored": true
+  },
+  "restored": {
+    "state": "PASS",
+    "ownerInventoryIdentical": true,
+    "leaseReleased": true
+  },
+  "preparatoryCustodyLoss": {
+    "status": "CAPTURE_REPORTED_WITHOUT_RETAINED_RAW_FILES",
+    "ownerRestored": true,
+    "remedy": "Use a bounded Android instrumentation status channel with per-file length and SHA-256 verification before teardown."
+  },
+  "previousProofs": [
+    {
+      "qualificationSha256": "f5ad6508c226f6259520be6323b258ca6e7014c9f4918f58d785a6ac7eed8bee",
+      "auditSha256": "9b176d0b6879dcedaadb5929c9c58dce814bbab1710c9219d8507eb4c9fc3e98"
+    },
+    {
+      "qualificationSha256": "c0b328cd5dfa48021b7c13cbc2c9a60dd912a6086d4055e64b739af40a2060f4",
+      "auditSha256": "f3cfd36c9f72d6716b60baf53d09e3fd1f2c295b0fd7c7193e2917014b045460"
+    }
+  ],
+  "remaining": "Other UIX06 consumer cases remain outside this Rentz RO native criterion."
+}
