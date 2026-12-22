@@ -1,6 +1,7 @@
-# Probabilitatea Hard în Whist la patru–șase cărți
+# Probabilitatea Hard după mărimea mâinii în Whist
 
 <a id="probabilitatea-hard-în-whist-la-patru-și-cinci-cărți"></a>
+<a id="probabilitatea-hard-în-whist-la-patrușase-cărți"></a>
 
 ## Pe scurt
 
@@ -40,11 +41,14 @@ Tabelul cuprinde pozițiile cu licitații anterioare. Masa Normal folosește pat
 | Cinci cărți | Mixtă | 192 | 0,22037 | 0,22520 | −0,00483 | [−0,00997, +0,00023] |
 | <a id="six-card-calibration"></a>[Șase cărți, mâinile 9 și 16](evidence/six-card-qualification.json) | Normal | 48 | 0,17148 | 0,16499 | +0,00649 | [+0,00241, +0,01127] |
 | Șase cărți | Mixtă | 192 | 0,21194 | 0,21150 | +0,00044 | [−0,00510, +0,00721] |
+| <a id="seven-card-calibration"></a>[Șapte cărți, mâinile 10 și 15](evidence/seven-card-qualification.json) | Normal | 48 | 0,22425 | 0,22795 | −0,00371 | [−0,00904, +0,00140] |
+| Șapte cărți | Mixtă | 192 | 0,23637 | 0,23936 | −0,00299 | [−0,00763, +0,00121] |
 
 - Toate cele 80 de perechi de estimări dinaintea primei licitații au coincis cu controlul neutru la fiecare mărime de mână.
 - Patru cărți. Intervalele pentru mâna 7 și pentru licitatorul Normal la masa mixtă includ zero. Medianele au fost de 64 de eșantioane pentru Hard și 32 pentru controlul neutru, cu oprirea anticipată din producție.
 - Cinci cărți. Ambele intervale includ zero. Medianele au fost de 64 de eșantioane pentru Hard și 48 pentru controlul neutru la ambele mese, cu oprirea anticipată din producție.
 - Șase cărți. Hard a avut un scor mai slab decât controlul neutru la masa cu patru politici Normal. Intervalul pentru masa mixtă include zero. Ambele rezultate descriu eșantionul de dezvoltare refolosit.
+- Șapte cărți. Hard a avut un scor Brier observat mai mic la ambele mese. Ambele intervale descriptive includ zero.
 
 ### Dovezi rămase
 

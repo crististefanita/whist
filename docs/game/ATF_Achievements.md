@@ -103,8 +103,15 @@ Componenta Gradle verifică recrearea snapshot-ului, limitele poziției, rezolva
 - Compară valorile 5 și 10 ale bonusului/penalizării pe aceleași seed-uri; raportează Joc la 0 separat.
 - Folosește intervale de seed disjuncte între calibrare și holdout, păstrând împerecherea configurațiilor în fiecare fază. Amprenta distribuției include ordinea tuturor mâinilor, împărțitorii, cărțile și atuul.
 - Pentru pragurile noi, CSV-ul pe partidă păstrează măsura brută. Valoarea `NA` marchează o partidă fără numărul minim de ocazii eligibile.
-- Frecvența mică în auto-joc nu dovedește imposibilitatea umană; orice prag schimbat trebuie confirmat și să păstreze progresul salvat.
 
 Simularea de calibrare este un experiment separat de corpusul activ de învățare AI. Ea poate depista obiective fără ocazii, progresii redundante și praguri care nu se potrivesc politicilor simulate; rezultatele sale descriu auto-jocul Normal/Greu și nu sunt prezentate ca probabilități pentru oameni. Selecția de calibrare și holdout, seed-urile, configurația și hash-urile surselor trebuie păstrate împreună, în artefacte externe.
+
+<a id="human-calibration"></a>
+
+### Calibrare cu jucători umani
+
+- Folosește același protocol în română și engleză pentru a observa dacă jucătorii înțeleg descrierile, cum apreciază dificultatea și dacă ordinea de deblocare și ritmul progresului li se par firești.
+- Păstrează în seturi distincte observațiile de la jucători, datele de dezvoltare ale simulării și lotul rezervat. Simularea măsoară ocaziile și ratele de reușită pentru politicile declarate.
+- Cere observații repetate înainte de a schimba un prag sau o regulă de eligibilitate. Păstrează ID-urile realizărilor și verifică dacă progresul salvat rămâne compatibil.
 
 [Contractele variantelor](README.md) · [Componente JVM ale aplicației](../../whist-lab-app/app/src/test/README.md) · [Strategia de testare](../testing/README.md)

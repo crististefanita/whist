@@ -6,7 +6,7 @@ Registrul cuprinde propunerile active de modificare a testelor protejate. Fiecar
 
 ## Realizări Whist
 
-[Feedback pentru realizări](../feedback/ATF_Achievements.md)
+[Feedback pentru realizări](../feedback/README.md#achievements-human-calibration)
 
 <details>
 <summary><strong>Declarații de test legate de bazele revizuite</strong></summary>

@@ -1,0 +1,1022 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "feedbackRefs": {
+    "main": "326398d95b3f9034d82466b8ae2bf532c184fdaa",
+    "main_RO": "ba11c296fe2c1cae6a764cff168f0a4cac75ccbd"
+  },
+  "criterion": "UI-01 / UIX04 native physical seat order, manual Call and saved-game readback for retained Hold’em AAR 0.3",
+  "apk": {
+    "status": "PASS",
+    "provenance": "retained-packaged-aar-debug-apk",
+    "applicationId": "ro.atf.holdem.android",
+    "version": "0.20.0",
+    "sha256": "3ab749416bf412317ba417370a62223f3dcfbded1dce3307780447dc6857fca5",
+    "bytes": 1269914,
+    "certificateSha256": "b80c45a9b52ef0c83dcb929ba4aeb8775c836e5e6d587324d7ec725c079fb4c3",
+    "verifiedV2": true,
+    "sourceCommit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d"
+  },
+  "aar": {
+    "coordinate": "ro.cardtable:card-table-ui:0.3",
+    "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4",
+    "gitBlob": "a2c669804c167254c70258712189e86077daec83"
+  },
+  "profile": {
+    "androidApi": 28,
+    "display": "1080x1920@440",
+    "fontScale": 1,
+    "appLanguage": "EN",
+    "difficulty": "Normal"
+  },
+  "sourceAuthority": {
+    "commit": "f5cace3d9e9bb43a800d984a6e84243507a0f52d",
+    "bindings": {
+      "game": {
+        "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/LocalHoldemGame.java",
+        "blob": "8322fa35db9a936f52415c581497465087170c81"
+      },
+      "physicalSeat": {
+        "path": "holdem-core/src/main/java/ro/atf/holdem/core/HoldemTableViewState.java",
+        "blob": "0f5027c55f2a4d51fb0b58045366024c8fea920f"
+      },
+      "rows": {
+        "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/CompactSeatRows.java",
+        "blob": "2f727fa53299a437329f86799d0541fec5ea7567"
+      },
+      "view": {
+        "path": "holdem-android/app/src/main/java/ro/atf/holdem/android/HoldemTableView.java",
+        "blob": "fb71ca6f43e1e9a7b254b37a353d70386a4f9ff2"
+      }
+    },
+    "coreJar": {
+      "sha256": "54e39de0015d0af63b72bfbb7a99139930e59591abf6b9ac099c9c4f956b34fc",
+      "gitBlob": "ab8e526d9d081d3cde3a4bd10ac1891761514380"
+    }
+  },
+  "reference": {
+    "method": "Read TableSeatLayout.positions directly from the pinned packaged core dependency, then cross-check the physical dealer and blind roles and the viewer-relative wrap.",
+    "displayAnchors": {
+      "5": [
+        "SOUTH",
+        "SOUTH_WEST",
+        "NORTH_WEST",
+        "NORTH_EAST",
+        "SOUTH_EAST"
+      ],
+      "6": [
+        "SOUTH",
+        "SOUTH_WEST",
+        "NORTH_WEST",
+        "NORTH",
+        "NORTH_EAST",
+        "SOUTH_EAST"
+      ]
+    },
+    "seededProjection": "ui01-holdem-large-table/qualification-portable.json"
+  },
+  "cases": [
+    {
+      "seats": 5,
+      "profile": "normal EN",
+      "singleTouch": "one touchscreen Call bounds=541 1518 1039 1650 touched=790,1584 window=31 seats=5",
+      "coldProcess": {
+        "oldPid": 17825,
+        "oldDisappeared": true,
+        "newPid": 17947
+      },
+      "captures": {
+        "setup": {
+          "stage": "five-setup",
+          "windowId": 31,
+          "beforeXmlSha256": "d779c39d3be0d25557d3a64e62038a05dd32e5a4df3db109c9cdcf92ba879a6d",
+          "afterXmlSha256": "c33a8ece2954fa82ddbf1db5dac17af01d02ebf31636fce915334b6cb30f0574",
+          "pngSha256": "2c89f12d56df3698f043318c180329b2a8ff828ab7885d97eca39530879aad60",
+          "scene": {
+            "players": 5,
+            "difficulty": "Normal"
+          },
+          "stableSceneDuringPng": true
+        },
+        "before": {
+          "stage": "five-before",
+          "windowId": 31,
+          "beforeXmlSha256": "f34d4867208f7a4ca55898148a064c91e56f9b4bccb29fff5d2d252278a700dd",
+          "afterXmlSha256": "03f7f5993f083bdc9cd020a6358971835861e84516ebe3bb2f7c45dd09fbdb51",
+          "pngSha256": "c1c9cc7d037cd863d119e5a9543f22a162d9ae096f5e963705a82c566a3f1964",
+          "scene": {
+            "pot": 30,
+            "actor": "You",
+            "actorPhysicalSeat": 3,
+            "allStacksAndCommitted": 10000,
+            "clockwiseSeats": [
+              {
+                "physicalSeat": 3,
+                "displaySeat": 0,
+                "anchor": "SOUTH",
+                "name": "You",
+                "role": "",
+                "stack": 2000,
+                "inPot": 0,
+                "active": true,
+                "action": "To act",
+                "bounds": [
+                  377,
+                  1037,
+                  703,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 4,
+                "displaySeat": 1,
+                "anchor": "SOUTH_WEST",
+                "name": "Alex",
+                "role": "",
+                "stack": 2000,
+                "inPot": 0,
+                "active": false,
+                "action": "",
+                "bounds": [
+                  39,
+                  1037,
+                  365,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 0,
+                "displaySeat": 2,
+                "anchor": "NORTH_WEST",
+                "name": "Mara",
+                "role": "Dealer",
+                "stack": 2000,
+                "inPot": 0,
+                "active": false,
+                "action": "",
+                "bounds": [
+                  39,
+                  252,
+                  365,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 1,
+                "displaySeat": 3,
+                "anchor": "NORTH_EAST",
+                "name": "Ion",
+                "role": "Small blind",
+                "stack": 1990,
+                "inPot": 10,
+                "active": false,
+                "action": "Action #1 · Ion · Small blind +10 · Preflop · contribution 10",
+                "bounds": [
+                  715,
+                  252,
+                  1041,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 2,
+                "displaySeat": 4,
+                "anchor": "SOUTH_EAST",
+                "name": "Iris",
+                "role": "Big blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #2 · Iris · Big blind +20 · Preflop · contribution 20",
+                "bounds": [
+                  715,
+                  1037,
+                  1041,
+                  1192
+                ]
+              }
+            ]
+          },
+          "stableSceneDuringPng": true
+        },
+        "after": {
+          "stage": "five-after",
+          "windowId": 31,
+          "beforeXmlSha256": "a0494760b7acc62dba0868bf3864c22335e11edcd96beac38aaffbb3a48554d6",
+          "afterXmlSha256": "d6ae4f5949e00c70853f638ff2c6282354cab96c66503ebbe5a711c091e802da",
+          "pngSha256": "538af2d271bcfc91edbb89df780e21bab3018964a156f34790b8283e62bbe938",
+          "scene": {
+            "pot": 50,
+            "actor": "Alex",
+            "actorPhysicalSeat": 4,
+            "allStacksAndCommitted": 10000,
+            "clockwiseSeats": [
+              {
+                "physicalSeat": 3,
+                "displaySeat": 0,
+                "anchor": "SOUTH",
+                "name": "You",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #3 · You · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  377,
+                  1037,
+                  703,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 4,
+                "displaySeat": 1,
+                "anchor": "SOUTH_WEST",
+                "name": "Alex",
+                "role": "",
+                "stack": 2000,
+                "inPot": 0,
+                "active": true,
+                "action": "To act",
+                "bounds": [
+                  39,
+                  1037,
+                  365,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 0,
+                "displaySeat": 2,
+                "anchor": "NORTH_WEST",
+                "name": "Mara",
+                "role": "Dealer",
+                "stack": 2000,
+                "inPot": 0,
+                "active": false,
+                "action": "",
+                "bounds": [
+                  39,
+                  252,
+                  365,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 1,
+                "displaySeat": 3,
+                "anchor": "NORTH_EAST",
+                "name": "Ion",
+                "role": "Small blind",
+                "stack": 1990,
+                "inPot": 10,
+                "active": false,
+                "action": "Action #1 · Ion · Small blind +10 · Preflop · contribution 10",
+                "bounds": [
+                  715,
+                  252,
+                  1041,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 2,
+                "displaySeat": 4,
+                "anchor": "SOUTH_EAST",
+                "name": "Iris",
+                "role": "Big blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #2 · Iris · Big blind +20 · Preflop · contribution 20",
+                "bounds": [
+                  715,
+                  1037,
+                  1041,
+                  1192
+                ]
+              }
+            ]
+          },
+          "stableSceneDuringPng": true
+        },
+        "restored": {
+          "stage": "five-resume-restored",
+          "windowId": 44,
+          "beforeXmlSha256": "c3c1b23348b0334a8a8a39cd44f097cc6dae3d4c84bff46c77994f50372d6957",
+          "afterXmlSha256": "cf43aaf1d916f94d72dfabf35b63233ff7f96e4ed09350bbc1dce7c8dd895ddc",
+          "pngSha256": "442c8653b349233ba415cd68735fc78259a5c5faf3e4a120a59f19f212bd89a4",
+          "scene": {
+            "pot": 100,
+            "actor": "Iris",
+            "actorPhysicalSeat": 2,
+            "allStacksAndCommitted": 10000,
+            "clockwiseSeats": [
+              {
+                "physicalSeat": 3,
+                "displaySeat": 0,
+                "anchor": "SOUTH",
+                "name": "You",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #3 · You · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  377,
+                  1037,
+                  703,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 4,
+                "displaySeat": 1,
+                "anchor": "SOUTH_WEST",
+                "name": "Alex",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #4 · Alex · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  39,
+                  1037,
+                  365,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 0,
+                "displaySeat": 2,
+                "anchor": "NORTH_WEST",
+                "name": "Mara",
+                "role": "Dealer",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #5 · Mara · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  39,
+                  252,
+                  365,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 1,
+                "displaySeat": 3,
+                "anchor": "NORTH_EAST",
+                "name": "Ion",
+                "role": "Small blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #8 · Ion · Check +0 · Flop · contribution 20",
+                "bounds": [
+                  715,
+                  252,
+                  1041,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 2,
+                "displaySeat": 4,
+                "anchor": "SOUTH_EAST",
+                "name": "Iris",
+                "role": "Big blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": true,
+                "action": "To act, Action #7 · Iris · Check +0 · Preflop · contribution 20",
+                "bounds": [
+                  715,
+                  1037,
+                  1041,
+                  1192
+                ]
+              }
+            ]
+          },
+          "stableSceneDuringPng": false,
+          "sceneAfter": {
+            "pot": 100,
+            "actor": "You",
+            "actorPhysicalSeat": 3,
+            "allStacksAndCommitted": 10000,
+            "clockwiseSeats": [
+              {
+                "physicalSeat": 3,
+                "displaySeat": 0,
+                "anchor": "SOUTH",
+                "name": "You",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": true,
+                "action": "To act, Action #3 · You · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  377,
+                  1037,
+                  703,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 4,
+                "displaySeat": 1,
+                "anchor": "SOUTH_WEST",
+                "name": "Alex",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #4 · Alex · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  39,
+                  1037,
+                  365,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 0,
+                "displaySeat": 2,
+                "anchor": "NORTH_WEST",
+                "name": "Mara",
+                "role": "Dealer",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #5 · Mara · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  39,
+                  252,
+                  365,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 1,
+                "displaySeat": 3,
+                "anchor": "NORTH_EAST",
+                "name": "Ion",
+                "role": "Small blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #8 · Ion · Check +0 · Flop · contribution 20",
+                "bounds": [
+                  715,
+                  252,
+                  1041,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 2,
+                "displaySeat": 4,
+                "anchor": "SOUTH_EAST",
+                "name": "Iris",
+                "role": "Big blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #9 · Iris · Check +0 · Flop · contribution 20",
+                "bounds": [
+                  715,
+                  1037,
+                  1041,
+                  1192
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seats": 6,
+      "profile": "normal EN",
+      "singleTouch": "one touchscreen Call bounds=541 1518 1039 1650 touched=790,1584 window=49 seats=6",
+      "coldProcess": {
+        "oldPid": 18075,
+        "oldDisappeared": true,
+        "newPid": 18208
+      },
+      "captures": {
+        "setup": {
+          "stage": "six-setup",
+          "windowId": 49,
+          "beforeXmlSha256": "f98eb20217acd76b6a5851f6ae5339242ada68a7a9feb989f2eb001236444fc2",
+          "afterXmlSha256": "9f082c0af0ffa8d093b45c2d7c717f1df63562736022d6ed9045f5c8da383ed1",
+          "pngSha256": "7c882223c72595e429f83126773a38256d45803f0b9df9782a8f9593ab0353f1",
+          "scene": {
+            "players": 6,
+            "difficulty": "Normal"
+          },
+          "stableSceneDuringPng": true
+        },
+        "before": {
+          "stage": "six-before",
+          "windowId": 49,
+          "beforeXmlSha256": "b3a12f8fc00d6fc0555ee3eb34675094bc0eb5d59e40aabf9133814d29b6d7f3",
+          "afterXmlSha256": "d1e2a418095e928199d0a69b28b363127f0106067846248275d703b1e67a5f9a",
+          "pngSha256": "cb155cf9a534e5e81a550c5c943619c9aef7f7eca93f15fef5a9b2e3f8a678d5",
+          "scene": {
+            "pot": 30,
+            "actor": "You",
+            "actorPhysicalSeat": 3,
+            "allStacksAndCommitted": 12000,
+            "clockwiseSeats": [
+              {
+                "physicalSeat": 3,
+                "displaySeat": 0,
+                "anchor": "SOUTH",
+                "name": "You",
+                "role": "",
+                "stack": 2000,
+                "inPot": 0,
+                "active": true,
+                "action": "To act",
+                "bounds": [
+                  377,
+                  1037,
+                  703,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 4,
+                "displaySeat": 1,
+                "anchor": "SOUTH_WEST",
+                "name": "Toma",
+                "role": "",
+                "stack": 2000,
+                "inPot": 0,
+                "active": false,
+                "action": "",
+                "bounds": [
+                  39,
+                  1037,
+                  365,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 5,
+                "displaySeat": 2,
+                "anchor": "NORTH_WEST",
+                "name": "Paul",
+                "role": "",
+                "stack": 2000,
+                "inPot": 0,
+                "active": false,
+                "action": "",
+                "bounds": [
+                  39,
+                  252,
+                  365,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 0,
+                "displaySeat": 3,
+                "anchor": "NORTH",
+                "name": "Vlad",
+                "role": "Dealer",
+                "stack": 2000,
+                "inPot": 0,
+                "active": false,
+                "action": "",
+                "bounds": [
+                  377,
+                  252,
+                  703,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 1,
+                "displaySeat": 4,
+                "anchor": "NORTH_EAST",
+                "name": "Oana",
+                "role": "Small blind",
+                "stack": 1990,
+                "inPot": 10,
+                "active": false,
+                "action": "Action #1 · Oana · Small blind +10 · Preflop · contribution 10",
+                "bounds": [
+                  715,
+                  252,
+                  1041,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 2,
+                "displaySeat": 5,
+                "anchor": "SOUTH_EAST",
+                "name": "Emil",
+                "role": "Big blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #2 · Emil · Big blind +20 · Preflop · contribution 20",
+                "bounds": [
+                  715,
+                  1037,
+                  1041,
+                  1192
+                ]
+              }
+            ]
+          },
+          "stableSceneDuringPng": true
+        },
+        "after": {
+          "stage": "six-after",
+          "windowId": 49,
+          "beforeXmlSha256": "0cc1664d3d303ecad1520487375803c3e5ad943628736707ccc7f6f01eb1601b",
+          "afterXmlSha256": "8f452ebb3eb636781f17668f21db480ef83c12ef58f52eb939a66b12cc6519f4",
+          "pngSha256": "85652578733f83f770f5cb659616de89d397e98f7c30495c86a2a7b5ce4ad9f0",
+          "scene": {
+            "pot": 50,
+            "actor": "Toma",
+            "actorPhysicalSeat": 4,
+            "allStacksAndCommitted": 12000,
+            "clockwiseSeats": [
+              {
+                "physicalSeat": 3,
+                "displaySeat": 0,
+                "anchor": "SOUTH",
+                "name": "You",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #3 · You · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  377,
+                  1037,
+                  703,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 4,
+                "displaySeat": 1,
+                "anchor": "SOUTH_WEST",
+                "name": "Toma",
+                "role": "",
+                "stack": 2000,
+                "inPot": 0,
+                "active": true,
+                "action": "To act",
+                "bounds": [
+                  39,
+                  1037,
+                  365,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 5,
+                "displaySeat": 2,
+                "anchor": "NORTH_WEST",
+                "name": "Paul",
+                "role": "",
+                "stack": 2000,
+                "inPot": 0,
+                "active": false,
+                "action": "",
+                "bounds": [
+                  39,
+                  252,
+                  365,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 0,
+                "displaySeat": 3,
+                "anchor": "NORTH",
+                "name": "Vlad",
+                "role": "Dealer",
+                "stack": 2000,
+                "inPot": 0,
+                "active": false,
+                "action": "",
+                "bounds": [
+                  377,
+                  252,
+                  703,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 1,
+                "displaySeat": 4,
+                "anchor": "NORTH_EAST",
+                "name": "Oana",
+                "role": "Small blind",
+                "stack": 1990,
+                "inPot": 10,
+                "active": false,
+                "action": "Action #1 · Oana · Small blind +10 · Preflop · contribution 10",
+                "bounds": [
+                  715,
+                  252,
+                  1041,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 2,
+                "displaySeat": 5,
+                "anchor": "SOUTH_EAST",
+                "name": "Emil",
+                "role": "Big blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #2 · Emil · Big blind +20 · Preflop · contribution 20",
+                "bounds": [
+                  715,
+                  1037,
+                  1041,
+                  1192
+                ]
+              }
+            ]
+          },
+          "stableSceneDuringPng": true
+        },
+        "restored": {
+          "stage": "six-resume-restored",
+          "windowId": 63,
+          "beforeXmlSha256": "0fc25a1d4c589c691da8dc40962249c6894fc101e0e6cd5ee30f819c86063302",
+          "afterXmlSha256": "0398bbf749e4b87b1e00c1dedf932af37ebf32fa2483135f82cf86c27ac7f6ce",
+          "pngSha256": "e1c4d52b598d50fae5142265e9cdb7fa1da9b13c9bf6a8934f7ccd53c1028b8d",
+          "scene": {
+            "pot": 120,
+            "actor": "Oana",
+            "actorPhysicalSeat": 1,
+            "allStacksAndCommitted": 12000,
+            "clockwiseSeats": [
+              {
+                "physicalSeat": 3,
+                "displaySeat": 0,
+                "anchor": "SOUTH",
+                "name": "You",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #3 · You · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  377,
+                  1037,
+                  703,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 4,
+                "displaySeat": 1,
+                "anchor": "SOUTH_WEST",
+                "name": "Toma",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #4 · Toma · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  39,
+                  1037,
+                  365,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 5,
+                "displaySeat": 2,
+                "anchor": "NORTH_WEST",
+                "name": "Paul",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #5 · Paul · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  39,
+                  252,
+                  365,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 0,
+                "displaySeat": 3,
+                "anchor": "NORTH",
+                "name": "Vlad",
+                "role": "Dealer",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #6 · Vlad · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  377,
+                  252,
+                  703,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 1,
+                "displaySeat": 4,
+                "anchor": "NORTH_EAST",
+                "name": "Oana",
+                "role": "Small blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": true,
+                "action": "To act, Action #7 · Oana · Call +10 · Preflop · contribution 20",
+                "bounds": [
+                  715,
+                  252,
+                  1041,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 2,
+                "displaySeat": 5,
+                "anchor": "SOUTH_EAST",
+                "name": "Emil",
+                "role": "Big blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #8 · Emil · Check +0 · Preflop · contribution 20",
+                "bounds": [
+                  715,
+                  1037,
+                  1041,
+                  1192
+                ]
+              }
+            ]
+          },
+          "stableSceneDuringPng": false,
+          "sceneAfter": {
+            "pot": 120,
+            "actor": "Emil",
+            "actorPhysicalSeat": 2,
+            "allStacksAndCommitted": 12000,
+            "clockwiseSeats": [
+              {
+                "physicalSeat": 3,
+                "displaySeat": 0,
+                "anchor": "SOUTH",
+                "name": "You",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #3 · You · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  377,
+                  1037,
+                  703,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 4,
+                "displaySeat": 1,
+                "anchor": "SOUTH_WEST",
+                "name": "Toma",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #4 · Toma · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  39,
+                  1037,
+                  365,
+                  1192
+                ]
+              },
+              {
+                "physicalSeat": 5,
+                "displaySeat": 2,
+                "anchor": "NORTH_WEST",
+                "name": "Paul",
+                "role": "",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #5 · Paul · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  39,
+                  252,
+                  365,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 0,
+                "displaySeat": 3,
+                "anchor": "NORTH",
+                "name": "Vlad",
+                "role": "Dealer",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #6 · Vlad · Call +20 · Preflop · contribution 20",
+                "bounds": [
+                  377,
+                  252,
+                  703,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 1,
+                "displaySeat": 4,
+                "anchor": "NORTH_EAST",
+                "name": "Oana",
+                "role": "Small blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": false,
+                "action": "Action #9 · Oana · Check +0 · Flop · contribution 20",
+                "bounds": [
+                  715,
+                  252,
+                  1041,
+                  407
+                ]
+              },
+              {
+                "physicalSeat": 2,
+                "displaySeat": 5,
+                "anchor": "SOUTH_EAST",
+                "name": "Emil",
+                "role": "Big blind",
+                "stack": 1980,
+                "inPot": 20,
+                "active": true,
+                "action": "To act, Action #8 · Emil · Check +0 · Preflop · contribution 20",
+                "bounds": [
+                  715,
+                  1037,
+                  1041,
+                  1192
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "ownerBaselineConfirmed": true,
+  "leaseReleased": true,
+  "captureRoot": "uix04-holdem-native/native-holdem-large-table-confirmed/",
+  "diagnostic": {
+    "captureRoot": "uix04-holdem-native/native-holdem-large-table/",
+    "result": "Probe entered five-seat native play and stopped before the first touch. The visible button says Call · 20. The confirmed probe uses that observed caption.",
+    "ownerBaselineConfirmed": true,
+    "leaseReleased": true
+  },
+  "visualReview": {
+    "observed": {
+      "five-setup": "The native Tournament setup shows five Players and Normal difficulty.",
+      "five-before": "All five seat names, roles and anchors are visible. You is active, Pot is 30, and the Call · 20 button is visible on the lower right.",
+      "five-after": "All five seat names, roles and bounds are visible in the same positions. Alex is active, Pot is 50, and You shows Stack 1980, In pot 20 and #3 · Call +20.",
+      "five-resume-restored": "The restored PNG shows the human's retained #3 · Call +20, Pot 100 and Iris to act. A Pixel Launcher banner covers the upper seat labels. Both XML snapshots retain the full roster and the human Call; the actor advances from Iris to You across the bracket.",
+      "six-setup": "Six Players and Normal difficulty are legible. A Pixel Launcher banner covers the setup heading.",
+      "six-before": "You is active, Pot is 30, and Call · 20 is visible at lower right. A Pixel Launcher banner covers the upper seat names, which are present in both XML snapshots.",
+      "six-after": "All six seat names, roles and bounds are visible. Toma is active, Pot is 50, and You shows Stack 1980, In pot 20 and #3 · Call +20.",
+      "six-resume-restored": "The restored PNG shows the human's retained #3 · Call +20, Pot 120 and Oana to act. A Pixel Launcher banner covers the upper seat labels. Both XML snapshots retain the full roster and the human Call; the actor advances from Oana to Emil across the bracket."
+    },
+    "synchronizedForClaim": [
+      "five-setup",
+      "five-before",
+      "five-after",
+      "six-setup",
+      "six-after"
+    ],
+    "partialRasterStages": [
+      "five-resume-restored",
+      "six-before",
+      "six-resume-restored"
+    ]
+  },
+  "boundary": "Installed retained AAR 0.3 build, ordinary English profile, one tracked manual Call each at five and six seats. The JVM and staged Web minimum-raise reference remains separately labeled."
+}

@@ -139,14 +139,14 @@ Capturile PNG originale au furnizat 38 de măsurători ale fețelor, marginilor 
 
 ## Hold’em la cinci și șase locuri
 
-Proiecția JVM și rularea cu Browser 0.7 în copia de calificare au verificat o mărire legală la cinci și la șase locuri, pe profilul standard.
+Proiecția JVM și rularea cu Browser 0.7 în copia de calificare au verificat o mărire legală la cinci și la șase locuri. Pe APK-ul Hold’em instalat cu AAR 0.3, proba nativă a confirmat ordinea locurilor și o mutare legală.
 
 ```mermaid
 flowchart LR
     GAME["Turneu Normal"] -->|mapează| TABLE["Locuri fizice"]
     TABLE -->|identifică| TURN["Jucător activ"]
-    TURN -->|trimite| RAISE["Mărire minimă"]
-    RAISE -->|predă tura| NEXT["Următorul loc activ"]
+    TURN -->|trimite| MOVE["Mutare legală"]
+    MOVE -->|predă tura| NEXT["Următorul loc activ"]
 ```
 
 <details>
@@ -158,8 +158,24 @@ flowchart LR
 
 </details>
 
-- Geometria și atingerea pe APK-ul instalat rămân de verificat pe profilul standard, la cinci și la șase locuri. [Geometria Android la patru locuri](#native-table-geometry)
 - [Bonul pentru ordinea locurilor și mutarea legală](evidence/holdem-five-six-seat-preflight.json) · [Pachetul Web și adoptarea](../web-browser-07-shared-package/README.md#holdem-five-six-seat-web)
+
+<a id="holdem-five-six-seats-native"></a>
+
+### APK-ul instalat pe Android
+
+APK-ul de depanare Hold’em 0.20.0 cu AAR 0.3 a rulat pe profilul standard Android API 28, în engleză, cu text la 100%. Proba a identificat locurile fizice după ancorele versiunii fixate a bibliotecii și marcajele pentru dealer, blind mic și blind mare.
+
+| Locuri | Ordine în sens orar de la jucătorul uman | Următorul jucător după Call |
+|---:|---|---|
+| 5 | 3 → 4 → 0 → 1 → 2 | Alex |
+| 6 | 3 → 4 → 5 → 0 → 1 → 2 | Toma |
+
+- La fiecare masă, o atingere pe `Call · 20` a mărit potul de la 30 la 50, a predat tura unui adversar și a înregistrat acțiunea jucătorului în jurnal.
+- La reluarea într-un proces nou, masa s-a refăcut complet și a păstrat acțiunea inițială în timp ce jocul a continuat.
+- Un mesaj de sistem a acoperit etichetele de sus în trei PNG-uri. XML-urile pereche consemnează masa completă înainte de Call la șase locuri și după ambele reluări.
+
+[Dovada nativă pentru ordinea locurilor și mutarea legală](evidence/holdem-aar03-native-five-six-seat.json) · [Geometria Android la patru locuri](#native-table-geometry) · [Mutare legală în Rentz la patru locuri](../rentz-native-table-acceptance/README.md)
 
 <a id="native-unicode-name-editor"></a>
 
