@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED",
+  "criterion": "RAG-21 final Java verification binds an explicitly supplied plan to the sealed verdict",
+  "feedbackRefs": {
+    "main": "47ef795aa68cd4ab88ee8d80f138ed1307dfe852",
+    "main_RO": "b7b6c2b4d16937c185a5dcbf857f11b11567e4ce"
+  },
+  "sourceCommit": "c3158d570534a1419b74cfd71fee167ab97a5b94",
+  "historicalVerifier": {
+    "bridge": "0c87237e402c3639b3d069fc3f8cf9c7589e1702",
+    "currentEditionGateBlobParity": {
+      "release-tools/scripts/Invoke-ReleaseRag.ps1": "eae18eb311449c6cc1dd01d658e06a1105a6b8ab",
+      "release-tools/scripts/Invoke-ReleaseToolsJavaGate.ps1": "90a24bce76c68f915d090e38e13d835d75255865",
+      "release-tools/scripts/Resolve-ReleaseToolsProject.ps1": "1b8b0f41878bdadfd11081e28647316bc994d9e8",
+      "release-tools/src/main/java/atf/release/tools/ReleaseToolsCli.java": "40b1c517228a43783aece59714cf46cd087fe348",
+      "release-tools/src/main/java/atf/release/tools/RagAdvisoryGate.java": "9f8a412e8e485d5f5b5452dca9d357b630d51f0f",
+      "release-tools/src/main/java/atf/release/tools/ReleaseEvidenceGate.java": "032d5bdaf44fdfcba833977cc43122c9dc40b25e",
+      "release-tools/src/main/java/atf/release/tools/ReleaseProjectRoot.java": "41744d91f6c50b3434dae44511b1908914ee08a7",
+      "release-tools/src/main/java/atf/release/tools/SigningIdentityGate.java": "897191f4902f615c425c9ef08a1a20b917d0f1d5",
+      "release-tools/pom.xml": "f168fb2d48e73d0036498f416683bb7321864899",
+      "scripts/AtfQualificationSnapshot.ps1": "872960c55e90f990b3a5e8eee27785b6423944cb",
+      "scripts/AtfFileDigest.ps1": "ee3544b34a840fdbcbea86f44762481e7cd6414c",
+      "atf-tests/tools/qualification-temp-root.mjs": "b59b642f6a89e9450b395b60d9055ea499405b71"
+    }
+  },
+  "relevantRootPomProperties": {
+    "maven.compiler.release": "21",
+    "jackson.version": "2.17.2"
+  },
+  "fixture": {
+    "release": "0.34.0",
+    "manifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+    "readyPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+    "blockedPlanSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532"
+  },
+  "method": {
+    "launcher": "Invoke-ReleaseRag.ps1 -Stage verify-verdict",
+    "verifier": "Maven ReleaseToolsCli verify-rag",
+    "originalVerdictsUnchanged": true,
+    "fixedReplayVerdictCopiesChangedOnlyOutputIdentity": true,
+    "lifecycleRefusalFixtureChangedFields": [
+      "lifecycleEffect",
+      "writesOnly"
+    ],
+    "presentTimingAssessment": false
+  },
+  "observedBefore": [
+    {
+      "label": "ready",
+      "inputVerdictSha256": "94b1fd2767c9fee33c71e51e90bd6d28f69678ff7ed193d9a87c4dc8dd5aee3e",
+      "suppliedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "embeddedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "planMatches": true,
+      "commandExit": 0,
+      "receipt": {
+        "status": "PASS",
+        "maySign": false,
+        "mayPublish": false,
+        "verdict": "READY_FOR_HUMAN_REVIEW",
+        "mayPromote": false,
+        "verdictSha256": "94b1fd2767c9fee33c71e51e90bd6d28f69678ff7ed193d9a87c4dc8dd5aee3e",
+        "candidateManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+        "humanReviewRequired": true,
+        "checks": 19,
+        "releaseVersion": "0.34.0"
+      },
+      "refusal": "",
+      "log": "ready.log",
+      "logSha256": "083e0ae484edaf053716862e7f6e1e2bc5d4435776eccb03e8a20d408bb2749b"
+    },
+    {
+      "label": "blocked",
+      "inputVerdictSha256": "3b8f8d636515e9c94120e3fb2cce7507f290f8eed18263adc91ff93d995ebc70",
+      "suppliedPlanSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532",
+      "embeddedPlanSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532",
+      "planMatches": true,
+      "commandExit": 0,
+      "receipt": {
+        "checks": 19,
+        "humanReviewRequired": true,
+        "candidateManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+        "verdictSha256": "3b8f8d636515e9c94120e3fb2cce7507f290f8eed18263adc91ff93d995ebc70",
+        "mayPromote": false,
+        "verdict": "BLOCKED",
+        "mayPublish": false,
+        "maySign": false,
+        "status": "PASS",
+        "releaseVersion": "0.34.0"
+      },
+      "refusal": "",
+      "log": "blocked.log",
+      "logSha256": "8c50c32db4a8d71ff692dccb84e9a5e08f576b431a9795c57e53b6011ff844e5"
+    },
+    {
+      "label": "lifecycle-refusal",
+      "inputVerdictSha256": "4b3c18675679804ade0e09c95b0ca2f2664691d1538e8b67a3e952a68a59ab4f",
+      "suppliedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "embeddedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "planMatches": true,
+      "commandExit": 1,
+      "receipt": null,
+      "refusal": "RAG_VERDICT_SIDE_EFFECT",
+      "log": "lifecycle-refusal.log",
+      "logSha256": "72b31ed6c78c913adeeecf02fb542a1b284471ef64b828368dcc6ec977e1e133"
+    },
+    {
+      "label": "different-plan-diagnostic",
+      "inputVerdictSha256": "94b1fd2767c9fee33c71e51e90bd6d28f69678ff7ed193d9a87c4dc8dd5aee3e",
+      "suppliedPlanSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532",
+      "embeddedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "planMatches": false,
+      "commandExit": 0,
+      "receipt": {
+        "status": "PASS",
+        "maySign": false,
+        "mayPublish": false,
+        "verdict": "READY_FOR_HUMAN_REVIEW",
+        "mayPromote": false,
+        "verdictSha256": "94b1fd2767c9fee33c71e51e90bd6d28f69678ff7ed193d9a87c4dc8dd5aee3e",
+        "candidateManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+        "humanReviewRequired": true,
+        "checks": 19,
+        "releaseVersion": "0.34.0"
+      },
+      "refusal": "",
+      "log": "different-plan-diagnostic.log",
+      "logSha256": "083e0ae484edaf053716862e7f6e1e2bc5d4435776eccb03e8a20d408bb2749b"
+    }
+  ],
+  "observedAfter": [
+    {
+      "label": "ready",
+      "inputVerdictSha256": "11500c62af914690375a8105581d0850f14fed91c9c49b6aed841f618195f3c2",
+      "suppliedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "embeddedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "planMatches": true,
+      "commandExit": 0,
+      "receipt": {
+        "releaseVersion": "0.34.0",
+        "checks": 19,
+        "humanReviewRequired": true,
+        "candidateManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+        "verdictSha256": "11500c62af914690375a8105581d0850f14fed91c9c49b6aed841f618195f3c2",
+        "mayPromote": false,
+        "verdict": "READY_FOR_HUMAN_REVIEW",
+        "mayPublish": false,
+        "maySign": false,
+        "status": "PASS"
+      },
+      "refusal": "",
+      "log": "ready.log",
+      "logSha256": "06d705a57ba04ded8debf036feb3a2479558781e3f2c25a7d460363832ac8eda"
+    },
+    {
+      "label": "blocked",
+      "inputVerdictSha256": "630b9e3c99ee7b67eb39009df20099bd71b5ea251185558c5b3b0a96368e2250",
+      "suppliedPlanSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532",
+      "embeddedPlanSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532",
+      "planMatches": true,
+      "commandExit": 0,
+      "receipt": {
+        "candidateManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+        "humanReviewRequired": true,
+        "checks": 19,
+        "releaseVersion": "0.34.0",
+        "status": "PASS",
+        "maySign": false,
+        "mayPublish": false,
+        "verdict": "BLOCKED",
+        "mayPromote": false,
+        "verdictSha256": "630b9e3c99ee7b67eb39009df20099bd71b5ea251185558c5b3b0a96368e2250"
+      },
+      "refusal": "",
+      "log": "blocked.log",
+      "logSha256": "ac7f00180f2cf596ca44cd2856f372d2c9c5d185f614537024fc574db6dfdf97"
+    },
+    {
+      "label": "lifecycle-refusal",
+      "inputVerdictSha256": "734c3b81b7dda78d09ae87b912aeaf2cffc1d50445bc1c7fd21a3b235fbed003",
+      "suppliedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "embeddedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "planMatches": true,
+      "commandExit": 1,
+      "receipt": null,
+      "refusal": "RAG_VERDICT_SIDE_EFFECT",
+      "log": "lifecycle-refusal.log",
+      "logSha256": "a0f18b994a22dcf241a59479c92c27eceec6f491eb70ff874cfb870e84dea508"
+    },
+    {
+      "label": "identical-plan-copy",
+      "inputVerdictSha256": "11500c62af914690375a8105581d0850f14fed91c9c49b6aed841f618195f3c2",
+      "suppliedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "embeddedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "planMatches": true,
+      "commandExit": 0,
+      "receipt": {
+        "releaseVersion": "0.34.0",
+        "checks": 19,
+        "humanReviewRequired": true,
+        "candidateManifestSha256": "d23a2f7c399eba1e2c9dad7564d62152af7156c6723c101fb77cf52c2e8ffb28",
+        "verdictSha256": "11500c62af914690375a8105581d0850f14fed91c9c49b6aed841f618195f3c2",
+        "mayPromote": false,
+        "verdict": "READY_FOR_HUMAN_REVIEW",
+        "mayPublish": false,
+        "maySign": false,
+        "status": "PASS"
+      },
+      "refusal": "",
+      "log": "identical-plan-copy.log",
+      "logSha256": "06d705a57ba04ded8debf036feb3a2479558781e3f2c25a7d460363832ac8eda"
+    },
+    {
+      "label": "different-plan-refusal",
+      "inputVerdictSha256": "11500c62af914690375a8105581d0850f14fed91c9c49b6aed841f618195f3c2",
+      "suppliedPlanSha256": "981b306a605731cd33bdef7cda3969cf0fbd1fc33a59b2ecb4816b048fde0532",
+      "embeddedPlanSha256": "175b6a3052d49ca91262127dca99772bc3c9695f8049f8a82e2a393794491b62",
+      "planMatches": false,
+      "commandExit": 1,
+      "receipt": null,
+      "refusal": "RAG_PLAN_INPUT_MISMATCH",
+      "log": "different-plan-refusal.log",
+      "logSha256": "199b001cf5d67deb1fad3697dd3d48c5b0b7cb56ca118fea0877dde44970a497"
+    }
+  ],
+  "focusedMaven": {
+    "status": "PASS",
+    "command": "mvn -o -B -ntp -pl release-tools -am -Dtest=RagAdvisoryGateComponentTest,ReleaseToolsScriptBoundaryComponentTest -Dsurefire.failIfNoSpecifiedTests=false test",
+    "tests": [
+      {
+        "class": "RagAdvisoryGateComponentTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "names": [
+          "admitsOnlyAHashBoundReadOnlyReviewRecommendation",
+          "blocksPromotionStateWrongHashesAndVerdictsInsideInputs",
+          "verifiesAnIdenticalPlanCopyAndRefusesChangedBytesWithoutAReceipt",
+          "bindsBlockedAssessmentToTheExactVerdictAndCandidateBytes"
+        ],
+        "raw": "TEST-atf.release.tools.RagAdvisoryGateComponentTest.xml"
+      },
+      {
+        "class": "ReleaseToolsScriptBoundaryComponentTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "names": [
+          "adaptersUseTheOwningCheckoutAndPortableSigningIdentity",
+          "windowsBatchArgumentsDoNotUseTheBrokenCombinedProjectPropertyForm",
+          "operationAdaptersStaySeparateFromRagAndGameTestOwners"
+        ],
+        "raw": "TEST-atf.release.tools.ReleaseToolsScriptBoundaryComponentTest.xml"
+      }
+    ]
+  }
+}

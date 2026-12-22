@@ -371,7 +371,7 @@ Producătorul verifică o etapă nouă o singură dată, înainte de sigilare. C
 | Condiție | Dovadă necesară |
 | --- | --- |
 | Reluare verificată | Reverificați ID-ul rulării, amprenta sursei și recipisele dovezilor. Demonstrați refuzul înaintea unei comenzi rămase dacă dovezile sunt invalide. |
-| Acoperirea întreruperilor | Testați pe gazde și în puncte de întrerupere reprezentative. Păstrați selecția suitelor și identitățile originale ale rapoartelor și ale rezultatelor JUnit. Detectați repetarea efectelor secundare. |
+| Acoperirea întreruperilor | Verifică punctele de întrerupere suportate în mediul de rulare vizat. Păstrează selecția suitelor și identitățile rapoartelor și ale rezultatelor JUnit. Detectează repetarea efectelor secundare. |
 | Paritatea verdictului | Comparați dosare gata de revizie și dosare blocate prin ambele căi, cu aceleași intrări proaspete. Confirmați reutilizarea etapelor admise și păstrați decizia de promovare la responsabilul de livrare. |
 | Verificarea finală | Validează planul cerut și manifestul candidatului față de verdictul consultativ. Recipisa Java păstrează verdictul și dreptul responsabilului de livrare de a decide. |
 
