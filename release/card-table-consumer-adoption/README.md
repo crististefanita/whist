@@ -165,7 +165,7 @@ flowchart LR
 
 ## Editorul nativ pentru nume Unicode
 
-APK-ul Hold’em 0.20.0 semnat a fost verificat în engleză, iar APK-ul Whist 0.35.0 semnat în română, ambele pe profilul standard Android API 28. Proba a folosit tastatura sistemului pentru caracterele obișnuite și comanda nativă de lipire pentru numele Unicode.
+Proba folosește tastatura sistemului pentru caracterele obișnuite și comanda nativă de lipire pentru Unicode. Toate buildurile au rulat pe profilul standard Android API 28, cu text la 100%.
 
 ```mermaid
 flowchart LR
@@ -178,17 +178,21 @@ flowchart LR
 <details>
 <summary><strong>Legendă — focus, introducere și persistență</strong></summary>
 
-- Câmpul focalizat a expus exact selecția dinaintea înlocuirii. Perechile PNG și XML arată editarea, numele salvat și redeschiderea imediată.
+- În fiecare probă, câmpul a selectat `Ana`, a primit `Ștefan` prin lipire și `abcd` de la tastatură. Perechile PNG și XML arată selecția, numele salvat și redeschiderea imediată.
 - Apăsarea unei taste în plus la limita de zece caractere a păstrat textul. Numele afișat și cel din editorul redeschis au coincis după salvare și după repornirea procesului.
 
 </details>
 
-| Consumator | Profil standard | Probă calificată |
+| Build | Limbă și profil | Rezultat calificat |
 |---|---|---|
-| Hold’em 0.20.0 semnat | Android API 28, EN la 100%, patru locuri | A selectat `Ana`, a lipit `Ștefan`, a tastat `abcd` și a refuzat a unsprezecea tastă. Redeschiderea imediată și la rece au păstrat `Ștefanabcd`. |
-| Whist 0.35.0 semnat | Android API 28, RO la 100%, patru locuri | A selectat `Ana`, a lipit `Ștefan`, a tastat `abcd` și a refuzat a unsprezecea tastă. Numele salvat s-a păstrat la redeschiderea imediată și la rece. |
+| Hold’em 0.20.0 semnat | EN, patru locuri | `Ștefanabcd` s-a păstrat la redeschiderea imediată și la rece. |
+| APK-ul de depanare Hold’em 0.20.0 cu AAR 0.3 | RO | Editorul a afișat `Ștefanabcd` la redeschidere și după repornirea aplicației. |
+| Whist 0.35.0 semnat | RO, patru locuri | `Ștefanabcd` s-a păstrat la redeschiderea imediată și la rece. |
 
-La ambele APK-uri, captura PNG de pe ecranul principal după repornire arată numele salvat, iar XML-ul editorului redeschis confirmă textul. Captura PNG a editorului redeschis a păstrat cadrul anterior, de pe ecranul principal.
+Pentru APK-urile semnate, captura PNG de pe ecranul principal după repornire arată numele salvat, iar XML-ul editorului redeschis confirmă textul. Captura PNG a editorului redeschis a păstrat cadrul anterior, de pe ecranul principal.
 
-- [Dovada nativă pentru Unicode și focus](evidence/native-unicode-name-editor.json)
+În proba cu AAR 0.3, primul PNG din timpul tastării este negru, iar PNG-ul editorului după repornire arată încă ecranul principal. Captura selecției arată `Ana` și Gboard. Captura ecranului principal și cele două XML-uri ale editorului de după repornire confirmă `Ștefanabcd`.
+
+- [Dovada nativă pentru Unicode și focus pe APK-urile semnate](evidence/native-unicode-name-editor.json)
+- [Dovada editorului nativ pentru Hold’em cu AAR 0.3](evidence/holdem-aar03-native-names.json)
 - [Tastatura și repornirea Rentz](../rentz-native-name-acceptance/README.md)

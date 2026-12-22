@@ -22,10 +22,10 @@ Tabelul ordonează criteriile de acceptanță după scor. Criteriile iOS sunt am
 | ID | Prioritate | Scor | Criteriu de închidere |
 |---|---:|---:|---|
 | WEB-07 | P1 | 92 | Extinde la text mărit în RO/EN verificarea setărilor, Realizărilor, a acțiunii „Joacă din nou” și a redeschiderii pe același dispozitiv APK–Chrome. [Registru](platform/ATF_UiBrowser.md#calificarea-pe-același-dispozitiv) |
-| AI-01 | P1 | 91 | Calibrează Hard pe jocuri înregistrate independent și extinde probele de dezvoltare la șase–opt cărți și la politicile adverse rămase. Confirmă forța strategică pe distribuții independente rezervate, cu adversari reprezentativi. [Registru](ATF_Ai.md#lacune-și-limite-de-calificare) |
+| AI-01 | P1 | 91 | Calibrează Hard pe jocuri înregistrate independent și extinde probele de dezvoltare la șapte–opt cărți și la politicile adverse rămase. Confirmă forța strategică pe distribuții independente rezervate, cu adversari reprezentativi. [Registru](ATF_Ai.md#lacune-și-limite-de-calificare) |
 | WEB-16 | P1 | 90 | Extinde comparația APK–Chrome pe același Android și diagnosticele widgeturilor la profilurile compacte și cu text mărit. [Registru](platform/ATF_UiBrowser.md#web-16-suprafața-de-joc-responsivă-și-tipografia-meniurilor) |
 | AND-03 | P1 | 89 | Califică navigarea sistemului API 37, reluarea, textul mărit și memoria pe un dispozitiv identificat. [Registru](platform/ATF_Android.md#acceptanță-nativă-android-17) |
-| UI-01 | P1 | 86 | Califică restul configurațiilor native, ordinea locurilor și mutările legale după proba de proiecție la cinci și șase locuri. Încheie acceptanța editorului de nume pentru buildul rămas. [Registru](platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
+| UI-01 | P1 | 86 | Califică restul configurațiilor native, ordinea locurilor și mutările legale după proba de proiecție la cinci și șase locuri. [Registru](platform/ATF_CardUi_Extraction.md#priorități-și-condiții-de-închidere) |
 | IOS-01 | P2 | 1 | Califică suprafețele pereche rămase, animația intermediară și viewport-ul inițial al mâinilor dense pe iOS și Android. [Registru](platform/ATF_iOS.md#ios-presentation-parity) |
 | IOS-02 | P2 | 1 | Califică perechile funcționale și de randare rămase, păstrând rolurile observațiilor și proveniența dovezilor reutilizate. [Registru](platform/ATF_iOS.md#ios-conformance-parity) |
 
